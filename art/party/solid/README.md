@@ -16,3 +16,10 @@ Not in the game yet. Still to do: cut into the rig's layers (one render a bone, 
 - Strokes on plate go round the limb; along it they read as bark. Less than half as many as on cloth.
 - The knee's wing sits on the joint, not behind it. Both sides of a leg we can see need plate.
 - When a thing under them is cut away (planks, a sleeve), look for marks left hanging in the air.
+- The snout again (Cole, 2026-12-30): shorter still; `sn=41`.
+
+## Contrast (Cole is exploring it, 2026-12-30; nothing decided)
+He likes the heroes' high contrast, wonders about a middle ground (foes up a little, heroes down a little) and about a bold dark border as in Borderlands; it must sit with the backgrounds.
+Measured, light between the 10th and 90th percentile on 0-255: heroes 111-125, foes 97-148, the 70 rooms 94 in the middle (half of them 80-134).
+`FIG_PUNCH=0.5|1 node render_rig.js ...` redraws any old figure with more (engine.js, 0 by default): it moves plain foes (Thorn Knight 97 to 112), hardly the detailed ones. The border changes the look most.
+`scene_trial.py` makes the four versions in two rooms (lit by hand, not by the game).

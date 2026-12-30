@@ -71,7 +71,7 @@ def buckle(G,c,ax,bone,w=8,h=9,mat=BRASS):
 def strap(G,L,t,p0,p1,off,bone,w=6.,tilt=0.,buck=None,mat=LEATH,th=2.):
     n=40;ph=np.linspace(p0,p1,n);tt=t+tilt*np.linspace(-.5,.5,n);P=L.pt(tt,ph,off+1.2);G.tube(P,w*.5+1,mat,bone,rb=th,m=12,up=L.pt(tt,ph,off+5)-P,exp=5,lw=.85,name='strap',tb=.02)
     if buck is not None: a=L.ax(t,buck,off);buckle(G,L.pt(np.array(t+tilt*((buck-p0)/(p1-p0)-.5)),buck,off+3.),a,bone,w*.75,w*.85)
-def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL):
+def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL,wrap=0.):
     """a joint's plate: a cop that sits on the bend and looks where the joint points, lames over and under it, a wing on the outside.
     dA, dB: the directions of the two bones away from the joint"""
     dA,dB=nrm(dA),nrm(dB);f=nrm(front);S=np.asarray(side,float);H=30*sc
@@ -84,17 +84,17 @@ def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL):
         X,_=G.sheet(lambda U,V_:surf(t0+(t1-t0)*V_+.10*np.sign(t1)*(np.abs(U-.5)*2)**2*0,(U*2-1)*p,o),46,9,2.4,mat,bone,out=out,lw=.95,name=nm,uvs=(80,20));return X
     b={bones[0]:.5,bones[1]:.5}
     for i in range(lames,0,-1):
-        o=-1.-i*1.6;lame(-.72-i*.34,-.40-i*.30,o,1.62-.04*i,bones[0]);lame(.72+i*.34,.40+i*.30,o,1.62-.04*i,bones[1])
+        o=-1.-i*1.6;lame(-.72-i*.34,-.40-i*.30,o,1.62+wrap-.04*i,bones[0]);lame(.72+i*.34,.40+i*.30,o,1.62+wrap-.04*i,bones[1])
         for q in (-1.35,1.35): 
             for t,bb in ((-.86-i*.30,bones[0]),(.86+i*.30,bones[1])): p=surf(np.array(t),np.array(q),o+1.5);G.ball(p,(2.2,2.2,2.2),mat,bb,lw=.5,name='rivet')
-    X=lame(-.92,.92,2.2,1.70,b,'cop')
-    for row in (X[0],X[-1]): G.tube(row,2.0,mat,b,m=8,lw=.75,name='roll',tb=.06)
+    X=lame(-.92,.92,2.2,1.70+wrap,b,'cop')
+    for row in (X[0],X[-1]): G.tube(row,np.interp(np.linspace(0,1,len(row)),[0,.12,.88,1],[.4,2,2,.4]),mat,b,m=8,lw=.75,name='roll',tb=.06)
     if wing:
         c=k+sd*(r*1.10+3)+f*r*.34;W=r*.92
         def wf(U,V_):
             a=U*2*np.pi;R=W*(.80+.17*np.cos(2*a)+.10*np.cos(a+np.pi));R=R*(1-.22*np.exp(-((np.abs(a-np.pi))/.30)**2));q=V_*R;z=8*(1-V_**2)-3.5*V_**6*0+2.6*np.exp(-((np.sin(a)*V_)/.13)**2)*(1-V_)*1.0-6*V_*ss(.2,1,-np.cos(a));return c+f*(np.cos(a)*q)[...,None]*1.0-ax*(np.sin(a)*q)[...,None]+sd*z[...,None]
         X,_=G.sheet(wf,64,10,2.4,mat,b,out=sd,closed=True,lw=1.05,name='wing',uvs=(120,30));G.tube(np.vstack([X[-1],X[-1][:1]]),1.9,mat,b,m=8,lw=.8,name='roll',tb=.06)
-        G.ball(c+sd*8,(5.2,5.2,3.6),mat,b,ax=np.stack([f,ax,sd]),lw=.8,name='boss',tb=.05)
+        G.ball(c+sd*11.2,(6.2,6.2,4.2),mat,b,ax=np.stack([f,ax,sd]),nu=28,nv=14,lw=.85,name='boss',tb=.05,grp=777)
         for a in (.0,2.35,-2.35): q=c+f*np.cos(a)*W*.52-ax*np.sin(a)*W*.52+sd*6.2;G.ball(q,(2.2,2.2,1.6),BRASS,b,ax=np.stack([f,ax,sd]),lw=.5,name='rivet')
     return surf
 def sabaton(G,A,yaw,bone,shin,sc=1.,seed=0,near=True):
@@ -123,18 +123,20 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
     # glove leather filling the palm
     ax=np.stack([a,w,b]);G.sdf(lambda p:smin(sd_box(p,P(0,15,q+3),ax,(25*sc,18*sc,7*sc),7*sc),sd_cap(p,P(0,26,0),lerp(P(0,26,2),np.asarray(wr,float),.9),15*sc,14*sc),6),O-60*sc,O+60*sc+0*sc,2.2,LEATH,bone,name='glove',lw=.9,tb=-.15)
     for i in range(4):
-        x=(1.5-i)*sp;k=[.97,1.05,1.,.88][i];ch=[P(x,1,q+12.5),P(x,-(q+12)*k,q+5.5),P(x*.98,-(q+9.5)*k,-(q+4)),P(x*.96,-1,-(q+10)),P(x*.95,9,-(q+7))]
+        x=(1.5-i)*sp;k=[.97,1.05,1.,.88][i];ch=[P(x,1,q+12.5),P(x,-(q+9.)*k,q+4.5),P(x*.98,-(q+7.5)*k,-(q+2.5)),P(x*.96,-1,-(q+8)),P(x*.95,9,-(q+6))]
         G.tube(spline(np.array(ch),26),R*.86*sc*k,LEATH,bone,m=12,up=a,name='finger',lw=.7,tb=-.12)
         for j in range(3): # a plate on every joint of the finger, overlapping toward the tip
             p0,p1=ch[j],ch[j+1];m0=lerp(p0,p1,-.10);m1=lerp(p0,p1,.98);dd=nrm(p1-p0);o=perp(lerp(p0,p1,.5)-P(x,0,0),dd);n=9
             def fn(U,V_,m0=m0,m1=m1,o=o,dd=dd,k=k): an=(U-.5)*np.pi*1.05;rr=(R+3.6+1.3*np.exp(-((V_-.08)/.16)**2)-1.2*V_)*sc*k;return m0+(m1-m0)*V_[...,None]+(o*np.cos(an)[...,None]+a*(.60*np.sin(an))[...,None])*rr[...,None]
-            X,_=G.sheet(fn,18,n,1.6*sc,mat,bone,out=o,name='fplate',lw=1.05,uvs=(18,16),tint=.16);G.tube(X[0],.9*sc,mat,bone,m=6,lw=.5,name='roll',tb=.08)
+            X,_=G.sheet(fn,18,n,1.6*sc,mat,bone,out=o,name='fplate',lw=1.05,uvs=(18,16),tint=.16)
+        tp=ch[2];td=nrm(ch[3]-ch[2]);G.ball(tp+td*2*sc,(6.6*sc*k,7.6*sc,7.6*sc),mat,bone,ax=np.stack([a,td,np.cross(a,td)]),name='tip',lw=.95,tb=-.04)
         kn=P(x,.5,q+17.5);G.ball(kn,(6.6*sc*k,6.4*sc,6.0*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
     # thumb: along the haft over the first finger, plated
-    th=[P(24,30,q-3),P(36,17,q+1),P(35,-3,q+4),P(29,-(q+13),q-3)];G.tube(spline(np.array(th),18),[8.6*sc,8.2*sc,7.6*sc,6.2*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
+    th=[P(20,27,q+1),P(33,14,q+7),P(47,4,q+9),P(61,-2,q+7)];G.tube(spline(np.array(th),18),[8.8*sc,8.4*sc,7.8*sc,7.0*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
     for j in (0,1,2):
         p0,p1=th[j],th[j+1];dd=nrm(p1-p0);o=perp(a*.8+b*.7,dd);sdw=np.cross(dd,o)
         G.sheet(lambda U,V_,p0=p0,p1=p1:p0+(p1-p0)*(V_*1.05-.03)[...,None]+(o*np.cos((U-.5)*3.3)[...,None]+sdw*np.sin((U-.5)*3.3)[...,None])*((11.6-1.3*j-1.0*V_)*sc)[...,None],16,8,1.6*sc,mat,bone,out=o,name='fplate',lw=.8,uvs=(18,16))
+    G.ball(th[3],(9.6*sc,8.2*sc,8.*sc),mat,bone,ax=np.stack([nrm(th[3]-th[2]),np.cross(b,nrm(th[3]-th[2])),b]),name='tip',lw=.95)
     # the back of the hand: one domed plate from the knuckles to the wrist, a raised line for each tendon
     def bk(U,V_):
         x=(U-.5)*2;wd=lerp(31.5,25,V_)*1.0;y=5+34*V_;z=q+14.5+7.5*np.cos(x*1.2)-1.5*V_+3.2*np.sin(V_*np.pi)*np.cos(x*1.3)+1.3*np.cos(x*wd/sp*2*np.pi+np.pi)*(1-V_)**1.2-17*np.abs(x)**5;return P(0,0,0)+(a*(x*wd)[...,None]+w*y[...,None]+b*z[...,None])*sc

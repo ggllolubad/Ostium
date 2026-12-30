@@ -4,6 +4,7 @@ from parts import *
 BONES=['root','pelvis','torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','door','bedroll','back']
 J=dict(pelvis=V(0,320,0),torso=V(0,346,0),head=V(52,546,10),upperarm_n=V(-20,516,62),forearm_n=V(-46,408,92),hand_n=V(36,392,120),upperarm_f=V(66,502,-48),forearm_f=V(128,420,-70),hand_f=V(176,384,-34),
  thigh_n=V(-22,322,34),shin_n=V(-58,172,50),foot_n=V(-122,50,40),thigh_f=V(30,322,-34),shin_f=V(98,178,-26),foot_f=V(106,54,-34))
+J0={k:v.copy() for k,v in J.items()}
 YAW=32.; f0,r0=fwd(YAW),rgt(YAW)
 _h=np.array([200,232,300,335,372,410,450,490,518,540,556.]);_W=np.array([126,118,97,88,84,92,101,98,86,60,44.]);_D=np.array([112,106,88,78,73,80,88,85,72,52,42.]);_x=np.array([10,8,2,0,2,5,10,16,22,30,38.])
 def trunk(ph,h,off=0.,ex=2.25):
@@ -49,21 +50,28 @@ def body(G,path):
     # the belt on the hips, its buckle, pouch, keys, and the door-badge of the abbey
     bh=lambda a:347-5*np.cos(a)-3
     P=np.array([trunk(np.array(a),np.array(bh(a)),16.5) for a in np.linspace(0,2*np.pi,90)]);G.tube(P,8.5,LEATH,'pelvis',rb=2.6,up=(P-V(0,0,0))*V(1,0,1),exp=5,m=14,name='belt',lw=1.1,cap=False,tb=.03)
-    a=.42;buckle(G,trunk(np.array(a),np.array(bh(a)),20.),tn(np.array(a),np.array(bh(a))),'pelvis',10,11.5)
-    for a in (-.35,-.1,.9,1.15,2.05,2.35,2.65,2.95): G.ball(trunk(np.array(a),np.array(bh(a)),19.),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount')
-    c0=.62;L=lambda x,y,z:trunk(np.array(c0+x/100),np.array(bh(c0)+y),18.+z);G.tube(spline([L(-10,-2,2),L(-4,-14,5),L(1,-34,4),L(4,-58,2)],14),6.,LEATH,'pelvis',rb=2.1,up=tn(np.array(c0),np.array(330.))[2],exp=5,name='tongue',lw=.9);G.ball(L(4.5,-61,2),(6.4,7,2.6),BRASS,'pelvis',ax=tn(np.array(c0),np.array(300.)),lw=.8,name='chape')
-    # pouch
+    if LB: G.B.P.pop()
+    a=.42;LB or buckle(G,trunk(np.array(a),np.array(bh(a)),20.),tn(np.array(a),np.array(bh(a))),'pelvis',10,11.5)
+    for a in (() if LB else (-.35,-.1,.9,1.15,2.05,2.35,2.65,2.95)): G.ball(trunk(np.array(a),np.array(bh(a)),19.),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount')
+    c0=.62;L=lambda x,y,z:trunk(np.array(c0+x/100),np.array(bh(c0)+y),18.+z+(17 if LB else 0));G.tube(spline([L(-10,-2,2),L(-4,-14,5),L(1,-34,4),L(4,-58,2)],14),6.,LEATH,'pelvis',rb=2.1,up=tn(np.array(c0),np.array(330.))[2],exp=5,name='tongue',lw=.9);G.ball(L(4.5,-61,2),(6.4,7,2.6),BRASS,'pelvis',ax=tn(np.array(c0),np.array(300.)),lw=.8,name='chape')
+    if LB: import last_bastion as LBm;LBm.rondel(G)
+    else: pouch(G)
+    badge_(G,27. if LB else 0.)
+def pouch(G):
     R=tn(np.array(1.72),np.array(320.));c=trunk(np.array(1.72),np.array(322.),30.);
     G.sdf(lambda p:smin(sd_box(p,c+UP*2,R,(19,23,9),8),sd_ell(p,c-UP*13+R[2]*3,R,(22,17,13)),7),c-44,c+44,1.8,LEATH,'pelvis',name='pouch',lw=1.1,tb=-.08)
     def flap(U,V_): x=(U-.5)*2;y=22-(30+7*np.cos(x*1.5))*V_;z=11.5+3.6*np.sin(V_*2.6)*np.cos(x*1.1)-4*np.abs(x)**5;return c+(R[0]*(x*21)[...,None]+UP*y[...,None]+R[2]*z[...,None])
     X,_=G.sheet(flap,26,16,2.4,LEATH,'pelvis',out=R[2],name='flap',uvs=(42,36),tb=.10,lw=1.);G.tube(X[-1],1.4,LEATH,'pelvis',m=6,name='roll',lw=.5,tb=.12);G.tube(np.array([c+UP*8+R[2]*16,c-UP*13+R[2]*18.5,c-UP*21+R[2]*18]),3.6,LEATH,'pelvis',rb=1.6,up=R[2],exp=4,name='tab',lw=.8,tb=-.05);G.ball(c-UP*12+R[2]*20.5,(3.2,3.2,2.2),BRASS,'pelvis',ax=R,lw=.7,name='stud')
     for x in (-10,10): G.tube(np.array([c+R[0]*x+UP*16+R[2]*11,c+R[0]*x+UP*30+R[2]*5,c+R[0]*x+UP*32-R[2]*5]),4,LEATH,'pelvis',rb=1.8,up=R[2],exp=4,name='loop',lw=.8)
+def badge_(G,dz):
+    bh=lambda a:347-5*np.cos(a)-3
     # the badge: a small iron door on a cord
-    a=1.12;R=tn(np.array(a),np.array(300.));c=trunk(np.array(a),np.array(292.),20.);t=np.linspace(0,np.pi,14);o=np.vstack([[[-9,-14],[9,-14]],np.stack([9*np.cos(t),6+9*np.sin(t)],1)]);
+    a=1.12;R=tn(np.array(a),np.array(300.));c=trunk(np.array(a),np.array(292.),20.+dz);t=np.linspace(0,np.pi,14);o=np.vstack([[[-9,-14],[9,-14]],np.stack([9*np.cos(t),6+9*np.sin(t)],1)]);
     def badge(p): q=(p-c)@R.T;b=np.maximum(np.maximum(np.abs(q[:,0])-9.5,-q[:,1]-14),np.where(q[:,1]>5,np.hypot(q[:,0],q[:,1]-5)-9.5,-9));i=np.maximum(np.maximum(np.abs(q[:,0])-5.6,-q[:,1]-10),np.where(q[:,1]>5,np.hypot(q[:,0],q[:,1]-5)-5.6,-9));return np.minimum(np.maximum(np.maximum(b,-i),np.abs(q[:,2])-2.6),np.maximum(b,np.abs(q[:,2]+.6)-1.2))
     G.sdf(badge,c-20,c+20,.9,BRASS,'pelvis',name='badge',lw=.95);G.ball(c+R[2]*2.4-UP*2+R[0]*2.5,(1.5,1.5,1.2),STEEL,'pelvis',ax=R,lw=.5,name='stud')
-    G.tube(spline([trunk(np.array(a-.05),np.array(bh(a)),19.),c+UP*28+R[2]*3,c+UP*14+R[2]*1.5],10),1.3,LEATH,'pelvis',m=6,name='cord',lw=.6)
-def legs(G):
+    G.tube(spline([trunk(np.array(a-.05),np.array(bh(a)),19.+dz),c+UP*28+R[2]*3,c+UP*14+R[2]*1.5],10),1.3,LEATH,'pelvis',m=6,name='cord',lw=.6)
+def legs(G,path):
+    LB=path=='last_bastion'
     for sfx,yaw,side,near in (('f',4,r0*-1,False),('n',26,None,True)):
         h,k,a=J['thigh_'+sfx],J['shin_'+sfx],J['foot_'+sfx];f=fwd(yaw);sd=rgt(yaw) if near else -rgt(yaw);bT,bS,bF='thigh_'+sfx,'shin_'+sfx,'foot_'+sfx
         LT=Limb(h+V(0,6,0),k,f,sd,[50,49,45,37,31],[46,46,42,35,31],[50,48,42,34,29]);LS=Limb(k,a,f,sd,[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22])
@@ -77,10 +85,11 @@ def legs(G):
         # greave: two halves shut round the calf, a ridge down the shin, flared over the foot
         plate(G,LS,.10,.93,np.pi-1.45,np.pi+1.45,2.6,bS,prof=lambda v:5*v**7,roll1=1.8,name='greave back',tb=-.05)
         LS.keel=4.5;LS.kw=.17;plate(G,LS,.09,.95,-1.72,1.72,4.2,bS,prof=lambda v:6*v**8+1.5*(1-v)**6,cut1=lambda u:-.05*np.exp(-((u-.5)/.12)**2),roll1=2.2,rolls=1.4,nu=70,nv=34,dents=((.68,.40,.07,4),(.36,.62,.06,3)),name='greave',lw=1.2);LS.keel=0
-        for t in (.30,.70): strap(G,LS,t,*((1.15,2.75) if near else (-2.75,-1.15)),5.2,bS,w=6.5,buck=1.62 if near else -1.62,tilt=.02)
+        for t in ((.30,.70) if not (LB and near) else (.30,)): strap(G,LS,t,*((1.15,2.75) if near else (-2.75,-1.15)),5.2,bS,w=6.5,buck=1.62 if near else -1.62,tilt=.02)
         for t in (.22,.80): rivet(G,LS,t,1.55,5.5,bS,2.2,BRASS)
-        knee(G,k+f*4,h-k,a-k,f,sd,34.,(bT,bS),wing=near,sc=1.12,keel=6)
-        G.tube(np.array([k+f*3-f*np.cos(q)*36+rgt(yaw)*np.sin(q)*36 for q in np.linspace(-1.5,1.5,24)]),5,LEATH,bS,rb=1.8,up=UP*0+f,exp=5,name='kneestrap',lw=.85)
+        knee(G,k+f*4,h-k,a-k,f,sd,34.,(bT,bS),wing=near,sc=1.12,keel=6,wrap=0 if near else .62)
+        if not near: G.ball(k-f*4,(33,40,31),MAIL,bS,nu=60,nv=44,name='voider',lw=.9)
+        G.tube(np.array([k+f*3-f*np.cos(q)*37+rgt(yaw)*np.sin(q)*36 for q in np.linspace(-1.5,1.5,24)]),3.6,LEATH,bS,rb=1.8,up=UP*0+f,exp=5,name='kneestrap',lw=.85)
         sabaton(G,a,yaw,bF,bS,.97,near=near)
 def aventail(G,HC,fh,rh,pts=13,rim=(50,47),drop=(44,-40)):
     """the mail that hangs from the helm over the shoulders"""
@@ -96,7 +105,7 @@ def greathelm(G):
     def sh(a,h,o=0.):
         k=np.interp(h,[-60,-20,14,48,66],[1.06,1.02,1.0,.93,.86]);c,q=np.cos(a),np.sin(a);rf=(57+o)*k;rs=(48+o)*k;pr=6*np.exp(-np.abs(a)/.22);c2=np.sign(c)*np.abs(c)**(2/2.35);q2=np.sign(q)*np.abs(q)**(2/2.35);return HC+fh*(c2*rf+pr*(c>0))[...,None]+rh*(q2*rs)[...,None]+uh*np.asarray(h,float)[...,None]
     A=lambda U:(U*2-1)*np.pi;out=lambda P:P-HC-uh*((P-HC)@uh)[:,None]
-    _b=G.ball;Bl=lambda c,r,m,b,ax=None,**k:_b(c,r,m,b,ax=ax,**k) if ax is None or k.get('name')!='rivet' or ax[2][2]>.30 else None
+    _b=G.ball;Bl=lambda c,r,m,b,ax=None,**k:_b(c,r,m,b,ax=ax,**k) if ax is None or k.get('name')!='rivet' or ax[2][2]>.40 else None
     fr=lambda a:1-ss(1.12,1.34,np.abs(a))
     dent=lambda a,h:-6*np.exp(-((a-1.7)/.28)**2-((h-34)/13)**2)-5*np.exp(-((a-.95)/.2)**2-((h+36)/11)**2)
     G.sheet(lambda U,V_:sh(A(U),-52+108*V_,-6.),80,20,2,BLACK,'head',out=out,closed=True,name='dark',lw=0,tint=0)
@@ -163,7 +172,7 @@ def arms(G,path):
         Vv=np.vstack([qi+n*4,q+n*w[:,None]*.6,q-n*w[:,None]*.6,qi-n*4]);F=[]
         for r_ in range(4):
             for j in range(k-1): p0,p1=r_*k+j,r_*k+j+1;q0,q1=((r_+1)%4)*k+j,((r_+1)%4)*k+j+1;F+=[[p0,p1,q1],[p0,q1,q0]]
-        F+=[[0,k,2*k],[0,2*k,3*k],[k-1,3*k-1,2*k-1],[k-1,4*k-1,3*k-1]];F=orient(Vv-Vv.mean(0),np.array(F));v,fc,N,_=autosmooth(Vv,F,30);G.add(v,fc,STEEL,'mace',N=N,uv=v[:,:2],name='flange',lw=1.05,tb=.05,wr=.05);G.tube(q,1.1,STEEL,'mace',m=6,lw=.35,name='edge',tb=.30)
+        F+=[[0,k,2*k],[0,2*k,3*k],[k-1,3*k-1,2*k-1],[k-1,4*k-1,3*k-1]];F=orient(Vv-Vv.mean(0),np.array(F));v,fc,N,_=autosmooth(Vv,F,30);G.add(v,fc,STEEL,'mace',N=N,uv=v[:,:2],name='flange',lw=1.05,tb=.05,wr=.05,grp=8800+i);G.tube(q,1.3,STEEL,'mace',m=6,lw=1.05,name='edge',tb=.26,grp=8800+i)
     G.ball(P(Lm+37),(8,9,8),IRON,'mace',ax=np.stack([ux,a,uz]),name='finial',lw=.9)
     G.stain(M+V(6,10,30),13,.5);G.stain(M+V(-16,-14,20),8,1.6)
     G.tube(spline([P(-40)+V(0,-4,4),P(-52)+V(-14,-18,6),P(-52)+V(-10,-40,4),P(-46)+V(6,-22,8),P(-38)+V(4,-4,6)],24),1.7,LEATH,'mace',m=6,name='loop',lw=.7)
@@ -172,24 +181,24 @@ def arms(G,path):
     S,E,W=J['upperarm_f'],J['forearm_f'],J['hand_f'];L1=Limb(S,E,UP,r0,[38,34,30],[38,34,30]);L2=Limb(E,W,UP,r0,[29,27,22],[29,27,22])
     for L,b in ((L1,'upperarm_f'),(L2,'forearm_f')): G.sheet(lambda U,V_:L.pt(-.05+1.1*V_,U*2*np.pi,-2),50,20,3,QUILT,b,out=lambda P:P-L.c(((P-L.a)@L.T)/L.L),closed=True,name='sleeve',tb=-.15);plate(G,L,.15,.9,-3,3,3,b,roll0=2,roll1=2,name='far plate',tb=-.1)
     knee(G,E,S-E,W-E,-nrm(nrm(S-E)+nrm(W-E)),r0,26.,('upperarm_f','forearm_f'),wing=False,lames=1,keel=5)
-    en=DC-DN*13-DW*52+UP*402;G.tube(spline([en+UP*30,en+UP*14-DN*17,en-UP*14-DN*19,en-UP*34],24),9,LEATH,'door',rb=2.4,up=DN,exp=5,name='enarme',lw=1.)
+    en=DC-DN*13-DW*52+UP*(402 if not LB else 384);G.tube(spline([en+UP*30,en+UP*14-DN*17,en-UP*14-DN*19,en-UP*34],24),9,LEATH,'door',rb=2.4,up=DN,exp=5,name='enarme',lw=1.)
     for i in range(3): G.sheet(lambda U,V_:L1.pt(-.12+i*.16+.24*V_,(U-.5)*5,9-2*i+2*V_),40,8,2.6,STEEL,'upperarm_f',out=lambda P:P-L1.c(((P-L1.a)@L1.T)/L1.L),name='lame',tb=-.05)
 DYAW=38.;DW=nrm(V(np.cos(np.radians(DYAW)),0,-np.sin(np.radians(DYAW))));DN=nrm(V(np.sin(np.radians(DYAW)),0,np.cos(np.radians(DYAW))));DC=V(197,0,2)
 def door(G,path):
-    LB=path=='last_bastion';D=lambda x,y,z=0.:DC+DW*np.asarray(x,float)[...,None]+UP*np.asarray(y,float)[...,None]+DN*np.asarray(z,float)[...,None];ax=np.stack([DW,UP,DN]);w=162;n=4;r=G.r;tops=[541,546,539,544] if not LB else [506,452,498,470]
+    LB=path=='last_bastion';D=lambda x,y,z=0.:DC+DW*np.asarray(x,float)[...,None]+UP*np.asarray(y,float)[...,None]+DN*np.asarray(z,float)[...,None];ax=np.stack([DW,UP,DN]);w=162;n=4;r=G.r;tops=[541,546,539,544] if not LB else [482,450,492,464]
     for i in range(n):
         x=-w/2+w/n*(i+.5);hw=w/n/2-.9;top=tops[i];m=56;ys=np.r_[np.linspace(2,top-10,m),top-5,top-1.5,top];sd=r.random(3)*9
         G.tube(np.array([D(x+.7*np.sin(y*.013+sd[0]),y,0) for y in ys]),np.r_[np.full(m,hw),hw-.6,hw-2,hw-5],OAK,'door',rb=np.r_[np.full(m,9.5),9,8,5.5],up=DN,m=44,exp=9,name='plank',lw=1.15,tint=.24,disp=lambda s,p:.9*np.sin(s*37+sd[1]+2*np.sin(p))*np.abs(np.sin(s*9+sd[2])),rnd=.15+.22*i)
         # splinters where the top was hewn off
         for q in np.linspace(-hw+3,hw-3,7): l=(5+r.random()*11)*(1 if not LB else 1.9);G.tube(np.array([D(x+q,top-7,r.normal()*3),D(x+q+r.normal()*1.5,top+l*.4,0),D(x+q+r.normal()*3,top+l,0)]),[4.2,3,.5],OAK,'door',rb=[5.5,3.5,.5],up=DN,m=7,name='splinter',lw=.75,tb=.12)
     for x in (-w/2+22,w/2-22): pass
-    for y in (70,300,500): G.tube(np.array([D(-w/2+6,y,-14),D(w/2-6,y,-14)]),12,OAK,'door',rb=5,up=DN,exp=8,m=20,name='ledge',tb=-.2)
+    for y in ((70,300,500) if not LB else (70,300,414)): G.tube(np.array([D(-w/2+6,y,-14),D(w/2-6,y,-14)]),12,OAK,'door',rb=5,up=DN,exp=8,m=20,name='ledge',tb=-.2)
     # iron on the foot and up the leading edge
     def shoe(U,V_): a=(U-.5)*2;return D(a*(w/2+2.5),2+20*V_+2.5*np.sin(a*9)*V_,11.5)
     G.sheet(shoe,50,8,2.6,IRON,'door',out=DN,name='kick',uvs=(160,20),lw=1.05)
     for x in np.linspace(-w/2+9,w/2-9,8): G.ball(D(x,12,13.5),(3,3,2.2),IRON,'door',ax=ax,lw=.6,name='nail',tb=.1)
     # three strap hinges, forged: a barrel, a tapering strap, a split leaf at the end
-    for k,y in enumerate((118,296,462)):
+    for k,y in enumerate((118,296,462) if not LB else (118,296,420)):
         if LB and k==1: x1=10
         else: x1=w/2-16
         xs=np.linspace(-w/2-3,x1,40);t=(xs-xs[0])/(xs[-1]-xs[0]);dy=1.2*np.sin(xs*.05+k)
@@ -214,12 +223,12 @@ def door(G,path):
         G.sheet(rib,16,60,1.4,RED,'door',out=DN,name='strip',uvs=(15,l),lw=1.05)
     # the tally of kills, cut with a knife; gouges; a bolt's stump
     for i in range(12): 
-        g=i//5;x=-52+(i%5)*7.6+g*46;y=418
+        g=i//5;x=-52+(i%5)*7.6+g*46;y=418 if not LB else 374
         if i%5==4: G.tube(np.array([D(x-37,y-13,9.6),D(x+3,y+11,9.6)]),1.35,BLACK,'door',rb=.8,up=DN,m=6,name='tally',lw=.35,tint=0);G.tube(np.array([D(x-37,y-15,9.7),D(x+3,y+9,9.7)]),.8,BONE,'door',m=5,name='tally',lw=.1)
         else: s=r.normal()*1.5;G.tube(np.array([D(x+s,y+15+s,9.6),D(x-s,y-15,9.6)]),1.35,BLACK,'door',rb=.8,up=DN,m=6,name='tally',lw=.35,tint=0);G.tube(np.array([D(x+s+1.7,y+14+s,9.7),D(x-s+1.7,y-14,9.7)]),.8,BONE,'door',m=5,name='tally',lw=.1)
     for x,y,l,an in ((-8,250,34,-1.0),(48,170,46,-.8),(-50,350,24,.5),(20,520 if not LB else 330,30,-.5),(-20,60,26,.3)):
         d=DW*np.cos(an)+UP*np.sin(an);e=DW*-np.sin(an)+UP*np.cos(an);t=np.linspace(-1,1,14);P=np.array([D(x,y,9.7)+d*q*l/2 for q in t]);w_=np.sqrt(1-t**2)*3.8+.2;G.tube(P,w_,BLACK,'door',rb=.9,up=DN,m=8,name='gouge',lw=.7,tint=0);G.tube(P+e*4.2,w_*.42,BONE,'door',m=6,name='gouge',lw=.2,tb=.05)
-    b=D(-28,476 if not LB else 424,8);d=nrm(-DW*.45+UP*.42+DN*.8);G.tube(np.array([b,b+d*36]),3.1,OAK,'door',m=9,name='bolt',lw=.95,tb=.1);G.tube(np.array([b+d*34,b+d*41+UP*1.5,b+d*46-UP*1]),[3,1.8,.4],BONE,'door',m=6,name='stump',lw=.7)
+    b=D(-28,476 if not LB else 396,8);d=nrm(-DW*.45+UP*.42+DN*.8);G.tube(np.array([b,b+d*36]),3.1,OAK,'door',m=9,name='bolt',lw=.95,tb=.1);G.tube(np.array([b+d*34,b+d*41+UP*1.5,b+d*46-UP*1]),[3,1.8,.4],BONE,'door',m=6,name='stump',lw=.7)
     # his hand has been down it, wet
     for i,(x,y) in enumerate(((2,322),(11,329),(20,330),(29,325))): G.stain(D(x,y-22,10),8.5,5.5+i%2)
     G.stain(D(15,290,10),17,2.4);G.stain(D(-34,250,10),9,2.);G.stain(D(-14,170,10),7,1.5);G.stain(D(52,100,10),13,1.);G.stain(D(-20,18,10),60,.1,.8,1);G.stain(D(45,14,10),55,.1,.8,1)
@@ -228,17 +237,23 @@ def bedroll(G):
     e=c+d*62.5;ax1=perp(UP,d);ax2=np.cross(d,ax1);t=np.linspace(0,4.6*np.pi,120);G.tube(e+np.outer(np.cos(t)*(3+t/14.5*24),ax1)+np.outer(np.sin(t)*(3+t/14.5*24),ax2),2.4,QUILT,'bedroll',m=7,name='turns',lw=.9,tb=.12)
     for t in (-32,32): 
         for k in (0,5.5): G.ring(c+d*(t+k),d,27.5,27.5,2.9,HEMP,'bedroll',n=40,m=8,name='rope',lw=.8,tb=.1)
+def drop(M,d):
+    b=list(M['bones']);up=[i for i,n in enumerate(b) if n.split('_')[0] not in ('thigh','shin','foot','door')];w=M['W'][:,up].sum(1);M['V'][:,1]-=d*w
+    for r in M['ST0']:
+        if r[2]>230 and r[1]<125: r[2]-=d
 def lean(M,deg):
     """the upper body turned about the hips"""
-    w=M['W'][:,[list(M['bones']).index(b) for b in ('torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','bedroll','back')]].sum(1);w=np.where(M['V'][:,1]<330,0,w);a=-np.radians(deg)*w*ss(325,430,M['V'][:,1]);c,q=np.cos(a),np.sin(a);o=np.array([0,335.])
+    w=M['W'][:,[list(M['bones']).index(b) for b in ('torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','bedroll','back')]].sum(1);w=np.where(M['V'][:,1]<310,0,w);a=-np.radians(deg)*w*ss(305,410,M['V'][:,1]);c,q=np.cos(a),np.sin(a);o=np.array([0,315.])
     for k,z in (('V',o),('N',np.zeros(2))): x,y=M[k][:,0]-z[0],M[k][:,1]-z[1];M[k]=np.stack([c*x-q*y+z[0],q*x+c*y+z[1],M[k][:,2]],1).astype(np.float32)
     a=-np.radians(deg)
     for r in M['ST0']:
-        if r[2]>400 and r[1]<120: x,y=r[1]-o[0],r[2]-o[1];r[1],r[2]=np.cos(a)*x-np.sin(a)*y+o[0],np.sin(a)*x+np.cos(a)*y+o[1]
+        if r[2]>380 and r[1]<125: x,y=r[1]-o[0],r[2]-o[1];r[1],r[2]=np.cos(a)*x-np.sin(a)*y+o[0],np.sin(a)*x+np.cos(a)*y+o[1]
 def ragged(n,r,lo,hi): return lo+(hi-lo)*r.random(n)
 def make(path='base'):
     global G
-    G=Fig(BONES,{'base':11,'last_bastion':71}[path]);T=time.time();parts=[lambda:body(G,path),lambda:legs(G),lambda:arms(G,path),lambda:door(G,path)]
+    J.update({k:v.copy() for k,v in J0.items()})
+    if path=='last_bastion': J.update(thigh_n=V(-22,302,34),shin_n=V(-30,166,60),foot_n=V(-134,50,44),thigh_f=V(30,302,-34),shin_f=V(116,178,-26),foot_f=V(98,54,-34))
+    G=Fig(BONES,{'base':11,'last_bastion':71}[path]);T=time.time();parts=[lambda:body(G,path),lambda:legs(G,path),lambda:arms(G,path),lambda:door(G,path)]
     if path=='base': parts+=[lambda:greathelm(G),lambda:bedroll(G)]
     else:
         import last_bastion as LBm; parts+=[lambda:LBm.dress(G)]
@@ -247,13 +262,19 @@ def make(path='base'):
         A=J['foot_'+sfx]
         for d,q in ((0,30),(50,34),(95,26)): G.stain(V(A[0]+d,4,A[2]),q,.2,.75,1)
         G.stain(lerp(J['shin_'+sfx],A,.8)+V(6,0,20 if sfx=='n' else 0),30,1.,.5,1)
-    M=G.B.pack();M['ST0']=G.st;lean(M,7.) if path=='last_bastion' else None;M['ST']=np.array(G.st,np.float32);M['J']=J;print(path,'tris',len(M['F']),round(time.time()-T,1),flush=True);return M
+    for q in G.B.P:
+        w=q['W'].sum(0);n=G.B.bn[int(w.argmax())]
+        if n in ('upperarm_f','forearm_f','hand_f'): q['tb']=q['tb']+.30
+        elif n in ('thigh_f','shin_f'): q['tb']=q['tb']+.15
+    M=G.B.pack();M['ST0']=G.st;drop(M,20.) or lean(M,7.) if path=='last_bastion' else None;M['ST']=np.array(G.st,np.float32);M['J']=J;print(path,'tris',len(M['F']),round(time.time()-T,1),flush=True);return M
 def ao(M,n=36,dist=110.):
     from trimesh.ray.ray_pyembree import RayMeshIntersector
     import trimesh
     I=RayMeshIntersector(trimesh.Trimesh(M['V'],M['F'],process=False));g=np.random.default_rng(1);Vv=M['V'];N=M['N'];h=np.zeros(len(Vv))
     for _ in range(n): d=nrm(nrm(g.normal(size=(len(Vv),3)))+N).astype(np.float32);h+=I.intersects_any(Vv+N*.8,d)
-    M['ao']=(1-h/n).astype(np.float32)
+    a=1-h/n;F=M['F'];e=np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);e=np.vstack([e,e[:,::-1]]);d=np.bincount(e[:,0],minlength=len(a))+1
+    for _ in range(5): a=(a+np.bincount(e[:,0],a[e[:,1]],len(a)))/d   # few rays: their noise must not read as fur on plate
+    M['ao']=a.astype(np.float32)
 def shoot(M,px=1.4,ss_=2,box=(-235,335,-26,735),**k):
     import show; st=np.ascontiguousarray(M['ST'],np.float32); show.lib.stains(len(st),show.P(st)); return show.render(M,None,0,px,box,ss=ss_,**k)
 if __name__=='__main__':

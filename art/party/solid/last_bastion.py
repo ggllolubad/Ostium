@@ -17,7 +17,7 @@ def houndskull(G):
     A=lambda U:(U*2-1)*np.pi
     dent=lambda a,h:-6.5*np.exp(-((a-1.75)/.26)**2-((h-46)/12)**2)-5*np.exp(-((a-.9)/.24)**2-((h-60)/10)**2)-5*np.exp(-((a-2.4)/.2)**2-((h-2)/11)**2)
     # the face opening is cut from the skull: its front edge rises to the brow
-    edge=lambda a:np.where(np.abs(a)<1.32,28.-0*a,28-(28+46)*ss(1.32,1.56,np.abs(a)))
+    edge=lambda a:np.where(np.abs(a)<1.32,28.-0*a,28-(28+46)*ss(1.32,1.60,np.abs(a)))
     S_,_=G.sheet(lambda U,V_:(lambda a:(lambda h:sk(a,h,dent(a,h)))(edge(a)+(106-edge(a))*V_**.92))(A(U)),200,72,3.4,STEEL,'head',out=out,closed=True,name='skull',uvs=(300,150),lw=1.3)
     G.ball(HC+uh*106-fh*30,(3.8,5,3.8),STEEL,'head',name='apex',lw=.9)
     G.sheet(lambda U,V_:sk((U*2-1)*1.6,-44+80*V_,-9.),40,14,2,BLACK,'head',out=out,name='dark',lw=0,tint=0)
@@ -30,7 +30,7 @@ def houndskull(G):
     snA=nrm(fh*1.0-uh*.10);sh0=-13.  # the snout's axis droops a little; it leaves the face below the sights
     def vz(a,h,o=0.):
         a,h=np.broadcast_arrays(np.asarray(a,float),np.asarray(h,float));t=(h+58)/88;R=57+4*np.sin(np.pi*np.clip(t,0,1))-5*ss(-34,-58,h)+3*ss(8,30,h);Rs=50+2.5*np.sin(np.pi*np.clip(t,0,1))-2*ss(-34,-58,h);c,q=np.cos(a),np.sin(a)
-        x=q*Rs;dy=(h-sh0)/np.where(h>sh0,31.,45.);dx=x/52.;d=np.sqrt(dx**2+dy**2);g=np.clip(1-np.sqrt(d**2+.050),0,1)/(1-.2236);sn=61*g**1.06  # a blunt muzzle swelling out of the whole visor (Cole, 2026-12-30: a point read as a spike)
+        x=q*Rs;dy=(h-sh0)/np.where(h>sh0,31.,45.);dx=x/52.;d=np.sqrt(dx**2+dy**2);g=np.clip(1-np.sqrt(d**2+.050),0,1)/(1-.2236);sn=41*g**1.0  # a blunt muzzle swelling out of the whole visor (Cole, 2026-12-30: a point read as a spike)
         P=HC+fh*(c*(R+o)-3)[...,None]+rh*(q*(Rs+o))[...,None]+uh*h[...,None];return P+snA[None]*sn[...,None] if P.ndim==2 else P+snA*sn[...,None]
     top=lambda a:27.5-2.2*np.abs(a);bot=lambda a:-60+20*ss(.6,1.6,np.abs(a));am=1.74
     def rows(lo,hi,nu,nv,name,**k):
@@ -38,7 +38,7 @@ def houndskull(G):
     dv=lambda a,h:-4.5*np.exp(-((a-.92)/.14)**2-((h+30)/9)**2)-3.5*np.exp(-((a-.42)/.10)**2-((h-0)/7)**2)
     sT=lambda a:19.5-2.2*np.abs(a);sB=lambda a:13.5-2.2*np.abs(a)   # the sight, a finger wide, falling a little to the sides
     # under the sight: cheeks, snout and chin in one plate, fine enough for the point; the mouth is a slit below it
-    X,_=rows(bot,sB,260,190,'visor');U_,_=rows(sT,top,160,12,'visor brow',grp=0)
+    X,_=rows(bot,sB,260,190,'visor');U_,_=G.sheet(lambda U,V_:(lambda a:vz(a,sT(a)+(top(a)-sT(a))*V_,1.)*(1-V_[...,None]**.8)+sk(a*1.06,31.+0*a,3.6)*V_[...,None]**.8)((U*2-1)*am),160,12,3.,STEEL,'head',out=lambda P:P-HC,name='visor brow',uvs=(170,12),lw=.95,tb=.10)
     G.tube(X[0],2.6,STEEL,'head',m=8,name='roll',lw=.8,tb=.06)
     for sg in (1,-1): # the raised lip round each sight
         a=np.linspace(.07,1.18,50);loop=np.vstack([vz(sg*a,sT(a)+1.4,3.6),vz(sg*a[-1:]+sg*.045,(sT(a)+sB(a))[-1:]/2,3.),vz(sg*a[::-1],sB(a[::-1])-1.4,4.4),vz(sg*a[:1]-sg*.045,(sT(a)+sB(a))[:1]/2,4.)]);loop=np.vstack([loop,loop[:1]]);G.tube(loop,2.5,STEEL,'head',m=9,name='lip',lw=.9,tb=.10)
@@ -56,8 +56,8 @@ def houndskull(G):
     pv=sk(np.array(2.02),np.array(14.),7.);pn=nrm(out(pv[None])[0]);ar=np.array([vz(np.array(a),np.array(h),5.2) for a,h in ((1.26,9),(1.38,10),(1.52,11),(1.66,12))]);ar=np.vstack([ar,pv]);ar=spline(ar,24);G.tube(ar,np.interp(np.linspace(0,1,24),[0,.12,.3,1],[2,6.5,5.4,6.6]),STEEL,'head',rb=2.3,up=out(ar),exp=4,m=14,name='arm',lw=1.05,tb=.04)
     ax=axs(pv,pn);G.ball(pv+pn*2,(9.5,9.5,3.6),STEEL,'head',ax=ax,name='eye',lw=1.05,nu=24);G.ball(pv+pn*5.6,(4.4,4.4,3.2),BRASS,'head',ax=ax,name='pin',lw=.8)
     for i in (3,8): p=ar[i];G.ball(p+nrm(out(p[None])[0])*3,(2.3,2.3,1.8),BRASS,'head',ax=axs(p,out(p[None])[0]),lw=.5,name='rivet')
-    ch=spline(np.array([pv+pn*6-uh*3,pv+pn*7-uh*17-fh*6,pv+pn*5-uh*22-fh*16]),9)
-    for i,p in enumerate(ch): d=nrm(ch[min(i+1,8)]-ch[max(i-1,0)]);G.ring(p,nrm(pn+(uh*.9 if i%2 else 0*uh)),2.6,3.4,.85,STEEL,'head',n=14,m=5,lw=.35,name='chain',ref=d)
+    st=sk(np.array(2.62),np.array(8.),4.);G.ball(st,(3.2,3.6,3.),BRASS,'head',ax=axs(st,out(st[None])[0]),lw=.6,name='staple');mid=lerp(pv+pn*6,st,.5)-UP*13+pn*3;ch=spline(np.array([pv+pn*7-UP*3,lerp(pv+pn*7,mid,.6)-UP*5,mid,lerp(st,mid,.6)-UP*3,st+nrm(out(st[None])[0])*2-UP*2]),8)
+    for i,p in enumerate(ch): d=nrm(ch[min(i+1,7)]-ch[max(i-1,0)]);G.ring(p,nrm(pn+(uh*.9 if i%2 else 0*uh)),2.6,3.4,.85,STEEL,'head',n=14,m=5,lw=.35,name='chain',ref=d)
     G.ball(vz(np.array(.40),np.array(16.),-9.),(4.6,2.6,2),GLOW,'head',ax=axs(pv,fh+rh*.4),lw=0,name='eye',tint=0)
     # hurt: a split in the crown sheeted with lead, a gouge over the brow
     P=np.array([sk(np.array(a),np.array(h),1.) for a,h in zip(np.linspace(1.15,1.9,14)+.05*np.sin(np.arange(14)*2.2),np.linspace(86,52,14))]);w=np.sin(np.linspace(.06,1,14)*np.pi)**.7*2.6+.2;G.tube(P,w,BLACK,'head',rb=1.,up=out(P),m=7,name='split',lw=.8,tint=0)
@@ -70,14 +70,15 @@ def tabard(G):
     """the company's coat: linen gone the colour of the road, the abbey door on it, torn from the hem up"""
     r=np.random.default_rng(5);n=120;cut=np.interp(np.linspace(0,1,n),np.linspace(0,1,17),r.random(17))
     def fr(U,V_):
-        a=-1.05+2.45*U+.05*np.sin(V_*9)*ss(.9,1,U);h0=516-18*np.exp(-(a/.5)**2);hem=208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6;h=h0+(hem-h0)*V_;f_=ss(372,300,h);o=22+(5.5*np.sin(a*8+1+h*.012)+2.4*np.sin(a*15+h*.03))*ss(512,440,h)*(1-.6*ss(400,370,h))+f_*(7*np.sin(a*6.5+.4)+3*np.sin(a*13+h*.02))+6*ss(330,230,h);return trunk(a,h,o)-UP*0
+        a=-1.05+2.45*U+.05*np.sin(V_*9)*ss(.9,1,U);h0=516-18*np.exp(-(a/.5)**2);hem=208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6;h=h0+(hem-h0)*V_;f_=ss(372,300,h);o=23+(8.5*np.sin(a*8+1+h*.012)+3.2*np.sin(a*15+h*.03))*ss(512,440,h)*(1-.6*ss(400,370,h))+f_*(7*np.sin(a*6.5+.4)+3*np.sin(a*13+h*.02))+6*ss(330,230,h);return trunk(a,h,o)-UP*0
     X,_=G.sheet(fr,n,110,2.2,LINEN,'torso',out=OUT,name='tabard',uvs=(175,300),lw=1.25,tb=-.05)
     # the door sewn on the breast
-    def em(u,h): a=np.asarray(u)/98.*.82+.60;h=np.asarray(h,float)+26;return trunk(a,h,24.6+(5.5*np.sin(a*8+1+h*.012)+2.4*np.sin(a*15+h*.03))*ss(512,440,h))
+    def em(u,h): a=np.asarray(u)/98.*.82+.60;h=np.asarray(h,float)+26;return trunk(a,h,25.6+(8.5*np.sin(a*8+1+h*.012)+3.2*np.sin(a*15+h*.03))*ss(512,440,h))
     t=np.linspace(0,np.pi,24);o=np.vstack([[[-19,425-12]],[[-19,425]],np.stack([-19*np.cos(t),438+22*np.sin(t)],1),[[19,425]],[[19,425-12]],[[-19,425-12]]]);o=np.vstack([lerp(o[i],o[i+1],np.linspace(0,1,5,endpoint=False)[:,None]) for i in range(len(o)-1)]);G.tube(em(o[:,0],o[:,1]),2.5,RED,'torso',rb=1.,up=OUT(em(o[:,0],o[:,1])),m=8,name='device',lw=.6)
     for x in (-8,8): h=np.linspace(414,455,12);G.tube(em(np.full(12,x),h),1.4,RED,'torso',rb=.9,up=r0,m=7,name='device',lw=.4)
     # the belt goes over it again
-    bh=lambda a:350-5*np.cos(a)-3;P=np.array([trunk(np.array(a),np.array(bh(a)),30.) for a in np.linspace(-1.05,.95,50)]);G.tube(P,7.5,LEATH,'pelvis',rb=2.4,up=OUT(P),exp=5,m=14,name='belt',lw=1.1);buckle(G,trunk(np.array(.45),np.array(bh(.45)),33.5),tn(np.array(.45),np.array(bh(.45))),'pelvis',9.5,10.5)
+    bh=lambda a:350-5*np.cos(a)-3;oB=lambda a:np.interp((a+1.6)%6.2832-1.6,[-1.6,-1.15,-.9,1.35,1.62,4.6832],[17,17,33,33,18,17]);P=np.array([trunk(np.array(a),np.array(bh(a)),oB(a)) for a in np.linspace(0,2*np.pi,110)]);G.tube(P,8.2,LEATH,'pelvis',rb=2.6,up=OUT(P),exp=5,m=14,name='belt',lw=1.1,cap=False,tb=.03)
+    for a in (-.5,-.15,.95,1.25,2.1,2.4,2.7): G.ball(trunk(np.array(a),np.array(bh(a)),oB(a)+2.6),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount');buckle(G,trunk(np.array(.45),np.array(bh(.45)),36.8),tn(np.array(.45),np.array(bh(.45))),'pelvis',9.5,10.5)
     # mail patched on where a blade went through
     def pat(U,V_): a=.52+(U-.5)*.42;return trunk(a,292-34*V_+3*np.sin(U*8),36+3*np.sin(a*6.5+.4))
     G.sheet(pat,24,20,1.8,MAIL,'pelvis',out=OUT,name='patch',uvs=(44,36),lw=1.)
@@ -86,8 +87,9 @@ def bound_arm(G):
     """the near shoulder's plates are gone: linen round the arm, wet through"""
     S,E=J['upperarm_n'],J['forearm_n'];L=Limb(S+UP*30,E,nrm(f0*.9+r0*.3),r0,[34,45,44,38,33],[34,45,44,38,33])
     for i in range(12):
-        t0=.05+i*.058;til=(.15 if i%2 else -.10)*(1-.3*(i>9));n=60;ph=np.linspace(-.3,2*np.pi+.1,n);P=L.pt(t0+til*np.sin(ph+.6),ph,-1.5+.8*(i%3)+1.1*np.sin(ph*3+i));up=P-L.c(np.full(n,t0));G.tube(P,8.6*(1+.12*np.sin(ph*2+i)),LINEN,'upperarm_n',rb=2.0,up=up,exp=3,m=14,name='bandage',lw=1.,tint=.14,tb=.02)
+        t0=.05+i*.058;til=(.15 if i%2 else -.10)*(1-.3*(i>9));n=60;ph=np.linspace(-.3,2*np.pi+.1,n);P=L.pt(t0+til*np.sin(ph+.6),ph,-1.5+.8*(i%3)+1.1*np.sin(ph*3+i));up=P-L.c(np.full(n,t0));G.tube(P,8.6*(1+.12*np.sin(ph*2+i))*(.72 if i>9 else 1),LINEN,'upperarm_n',rb=2.0,up=up,exp=3,m=14,name='bandage',lw=1.,tint=.14,tb=.02)
     k=L.pt(np.array(.36),np.array(1.35),4.);G.ball(k,(8,7,6),LINEN,'upperarm_n',ax=L.ax(.36,1.35),name='knot',lw=1.)
+    q=L.pt(np.array(.70),np.array(1.0),3.);G.sheet(lambda U,V_:q+r0*(2+3*np.sin(V_*6))[...,None]+f0*((U-.5)*(12-3*V_)+6*np.sin(V_*4))[...,None]-UP*(V_*46+3*np.sin(U*8)*V_)[...,None],14,30,1.4,LINEN,'upperarm_n',out=r0,name='loose end',uvs=(12,46),lw=1.)
     for s_,l in ((1,34),(-1,24)): P=spline([k,k+V(5*s_,-9,6),k+V(8*s_,-l*.6,4),k+V(4*s_,-l,3)],16);G.tube(P,np.linspace(3,6,16),LINEN,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
     G.stain(L.pt(np.array(.22),np.array(1.5),3.),13,2.2,.9);G.stain(L.pt(np.array(.5),np.array(1.9),3.),12,1.5)
 def arrow(G,tip,d,l,bone,brk=False):
@@ -97,6 +99,24 @@ def arrow(G,tip,d,l,bone,brk=False):
     for k in range(3):
         q=k*2.094+.4;o=a*np.cos(q)+b*np.sin(q);G.sheet(lambda U,V_:e-d*(6+40*U)[...,None]+o*(2+V_*(11.5*(1-U)**.55+1.2*np.sin(U*40)*(V_>.8)))[...,None],40,8,.9,LINEN,bone,out=np.cross(d,o),name='fletch',uvs=(40,12),lw=.8,tb=.05)
     for t in (4,48): G.ring(e-d*t,d,3.,3.,1.,RED,bone,n=16,m=5,name='bind',lw=.35)
+def rondel(G):
+    """the long dagger at his hip, where the other man has a pouch"""
+    a=1.86;R=tn(np.array(a),np.array(330.));c=trunk(np.array(a),np.array(352.),30.);d=nrm(-UP*.93-f0*.30+r0*.12);x=np.cross(d,R[2]);P=lambda t:c+d*t
+    G.tube(np.array([P(t) for t in np.linspace(6,112,24)]),np.interp(np.linspace(0,1,24),[0,.9,1],[8.6,5.4,3.6]),LEATH,'pelvis',rb=np.interp(np.linspace(0,1,24),[0,1],[4.8,3.2]),up=R[2],m=14,name='sheath',lw=1.1,tb=-.04)
+    G.tube(np.array([P(96),P(108),P(117),P(120)]),[6,5.6,4.2,1.5],BRASS,'pelvis',rb=[4.2,4,3.2,1.2],up=R[2],m=14,name='chape',lw=.95)
+    for t in (14,44): G.ring(P(t),d,9.4-t*.03,6.2,2.6,BRASS,'pelvis',n=26,m=8,rt=1.5,ref=x,name='locket',lw=.8)
+    for t,r in ((2,14.5),(-39,13.5)): G.ball(P(t),(r,3.,r),STEEL,'pelvis',ax=np.stack([x,d,np.cross(x,d)]),nu=34,nv=10,name='rondel',lw=1.05)
+    G.tube(np.array([P(t) for t in np.linspace(-1,-37,12)]),[5.2,5.8,6.4,5.8,5.2],OAK,'pelvis',m=12,name='grip',lw=1.,tb=.05);G.ball(P(-43),(4,3.4,4),BRASS,'pelvis',name='button',lw=.7)
+    for s_ in (-1,1): G.tube(spline([trunk(np.array(a+.14*s_),np.array(346.),19.),P(16)+x*7*s_+R[2]*2,P(16)+x*8*s_-R[2]*2],10),3.4,LEATH,'pelvis',rb=1.6,up=R[2],exp=4,name='hanger',lw=.85)
+def shin_binding(G):
+    """the lower strap of the near greave is gone: linen tied over it, and wet"""
+    k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22])
+    for i in range(4):
+        n=60;ph=np.linspace(0,2*np.pi,n);t=.55+i*.062+(.05 if i%2 else -.04)*np.sin(ph+.5);P=L.pt(t,ph,6.+.9*(i%2)+1.1*np.sin(ph*3+i)+4.5);G.tube(P,7.4*(1+.12*np.sin(ph*2+i)),LINEN,'shin_n',rb=1.8,up=P-L.c(t),exp=3,m=14,name='binding',lw=1.,tint=.14,cap=False)
+    q=L.pt(np.array(.63),np.array(1.25),14.);G.ball(q,(7,6.5,5.5),LINEN,'shin_n',ax=L.ax(.63,1.25),name='knot',lw=1.)
+    for s_,l in ((1,30),(-1,22)): P=spline([q,q+V(5*s_,-7,5),q+V(9*s_,-l*.6,4),q+V(6*s_,-l,2)],14);G.tube(P,np.linspace(2.6,5.4,14),LINEN,'shin_n',rb=1.2,up=r0,exp=4,m=10,name='tail',lw=.9)
+    G.stain(L.pt(np.array(.60),np.array(1.75),8.),12,1.8,.9);G.sheet(lambda U,V_:L.pt(.22+.17*V_,.95+.62*(U-.5),7.2+1.6*np.sin(np.pi*U)*np.sin(np.pi*V_)),18,14,1.8,IRON,'shin_n',out=lambda P:P-L.c(((P-L.a)@L.T)/L.L),name='lead',uvs=(20,24),tb=.05)
+    for t,p in ((.245,.70),(.245,1.2),(.365,.70),(.365,1.2)): G.ball(L.pt(np.array(t),np.array(p),9.),(2.2,2.2,1.6),STEEL,'shin_n',ax=L.ax(t,p),lw=.5,name='rivet')
 def banner(G):
     """the company's banner, its pole snapped, lashed to his back"""
     b=trunk(np.array(np.pi+.10),np.array(400.),16.);t=b+V(-26,296,0)+r0*4;d=nrm(t-b);L=np.linalg.norm(t-b);G.tube(np.array([b+d*q for q in np.linspace(-20,L,40)]),6.2,OAK,'back',m=12,name='pole',lw=1.15,tb=.06)
@@ -112,12 +132,12 @@ def banner(G):
     G.stain(c-UP*104+nn*4-x*14,9,2.2,.85)
     for h in (420,500): P=np.array([trunk(np.array(a),np.array(h+12*np.cos(a)),13.) for a in np.linspace(np.pi-.5,np.pi+.7,16)]);G.tube(P,4,HEMP,'back',m=8,name='cord',lw=.8)
 def dress(G):
-    houndskull(G);tabard(G);bound_arm(G);banner(G)
-    for a,h,d,l in ((2.15,470.,V(-.86,.30,.40),128),(2.45,436.,V(-.95,.02,.30),150)): # each goes in through the back plate where we can see it
+    houndskull(G);shin_binding(G);tabard(G);bound_arm(G);banner(G)
+    for a,h,d,l in ((2.15,470.,V(-.86,.30,.40),128),(2.16,424.,V(-.90,-.04,.44),140)): # each goes in through the back plate where we can see it
         p=trunk(np.array(a),np.array(h),9.);R=tn(np.array(a),np.array(h));G.ball(p,(6.5,7.5,1.2),BLACK,'torso',ax=R,name='hole',lw=.9,tint=0,tb=-.5);G.ring(p+R[2]*.8,R[2],7.4,8.4,1.7,STEEL,'torso',n=22,m=7,name='burr',lw=.7,tb=.12);arrow(G,p-R[2]*4,d,l,'torso');G.stain(p-UP*7,7,3.,.9)
     arrow(G,V(BW.DC[0]-34,350,BW.DC[2]+38),nrm(V(.34,.38,.86)),40,'door',brk=True)
     # rope round the split door
-    for y in (96,254,402):
+    for y in (60,250,346):
         for k in (0,8.5): 
             t=np.linspace(0,2*np.pi,72);P=np.array([BW.DC+BW.DW*(np.sign(np.cos(q))*np.abs(np.cos(q))**.22*85)+BW.DN*(np.sign(np.sin(q))*np.abs(np.sin(q))**.35*15)+UP*(y+k+3*np.cos(q))for q in t]);G.tube(P,4.0,HEMP,'door',m=9,name='rope',lw=.95,cap=False,tb=.08)
         kn=BW.DC+BW.DW*18+BW.DN*18+UP*(y+4);G.ball(kn,(9.5,10,7),HEMP,'door',name='knot',lw=1.);G.ring(kn,nrm(BW.DW+UP*.5),8,8,3.8,HEMP,'door',n=24,m=8,name='knot',lw=.8)

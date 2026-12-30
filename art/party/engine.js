@@ -109,13 +109,15 @@ class Fig {
     const w = bb[2] - bb[0], h = bb[3] - bb[1], size = Math.max(4, Math.min(w, h));
     const base = o.fill || '#888';
     const sh = o.shade ?? (m === 'block' ? 0.5 : m === 'paint' ? 0.5 : 0.36);
-    const s = Math.min(size * sh * (m === 'block' ? 1.35 : 1), o.maxShade || 70), hl = Math.min(size * (o.hi ?? 0.08), 6);
+    const s = Math.min(size * sh * (m === 'block' ? 1.35 : 1), o.maxShade || 70), PU = +process.env.FIG_PUNCH || 0, hl = Math.min(size * (o.hi ?? 0.08), 6) * (1 + 1.1 * PU);
     const L = this.L, pad = 40;
     const rx = bb[0] - pad, ry = bb[1] - pad, rw = w + pad * 2, rh = h + pad * 2;
     const R = (f, extra = '') => `<rect x="${f1(rx)}" y="${f1(ry)}" width="${f1(rw)}" height="${f1(rh)}" fill="${f}" ${extra}/>`;
     const shadowC = o.shadow || mix(base, this.o.shadowTint, m === 'block' ? 0.88 : m === 'paint' ? 0.55 : 0.6);
+    const PSH = PU ? mix(shadowC, '#0b0a10', 0.34 * PU) : shadowC;
     const sMul = m === 'block' ? 1.35 : 1;
     const hiC = o.light || mix(base, this.o.keyTint, m === 'paint' ? 0.22 : 0.3);
+    const PHI = PU ? mix(hiC, '#fffaf0', 0.38 * PU) : hiC;
     const cid = this.id('c'), mid = this.id('m'), mid2 = this.id('m'), mid3 = this.id('m');
     const blur = m === 'paint' ? `filter="url(#soft${this.o.seed})"` : '';
     this.defs.push(`<clipPath id="${cid}"><path d="${d}"/></clipPath>`);
@@ -130,11 +132,12 @@ class Fig {
     if (o.noShade) {
       g += R(base);
     } else {
-      g += R(hiC);
+      g += R(PHI);
       g += `<path d="${d}" transform="translate(${f1(-L[0] * hl)},${f1(-L[1] * hl)})" fill="${base}"/>`;
       if (o.tex) g += R(`url(#${o.tex})`, `opacity="${o.texOp ?? 0.5}"`);
       if (o.grad !== false && m === 'paint') g += R(`url(#vgrad${this.o.seed})`, 'opacity="0.35"');
-      g += R(shadowC, `mask="url(#${mid})"`);
+      g += R(PSH, `mask="url(#${mid})"`);
+      if (PU) g += R(mix(shadowC, '#050409', 0.72), `mask="url(#${mid2})" opacity="${0.8 * PU}"`);
       if (this.o.hatch && o.hatch !== false && m !== 'block') g += R(`url(#hatch${this.o.seed})`, `mask="url(#${mid2})" opacity="${m === 'paint' ? 0.18 : 0.55}"`);
       if (m === 'ink' && o.hatch !== false && this.o.hatch) g += R(`url(#xhatch${this.o.seed})`, `mask="url(#${mid})" opacity="0.5"`);
       if (this.o.rim && o.rim !== false) {
@@ -148,7 +151,7 @@ class Fig {
     if (o.over) g += o.over;
     g += `<rect x="${f1(rx)}" y="${f1(ry)}" width="${f1(rw)}" height="${f1(rh)}" fill="url(#grit${this.o.seed})" opacity="${o.gritOp ?? 0.55}"/>`;
     g += '</g>';
-    const iw = o.inkW ?? this.o.inkW, ih = o.inkHeavy ?? this.o.inkHeavy;
+    const iw = (o.inkW ?? this.o.inkW) * (1 + 0.35 * PU), ih = (o.inkHeavy ?? this.o.inkHeavy) * (1 + 0.45 * PU);   // PU: a trial, 2026-12-30: how much more contrast (0: as always)
     if (iw > 0) {
       g += `<path d="${d}" fill="none" stroke="${this.o.ink}" stroke-width="${iw}" stroke-linejoin="round"/>`;
       this.defs.push(`<mask id="${mid3}" maskUnits="userSpaceOnUse" x="${rx}" y="${ry}" width="${rw}" height="${rh}">${R('#fff')}<path d="${d}" transform="translate(${f1(L[0] * s * 0.7)},${f1(L[1] * s * 0.7)})" fill="#000"/></mask>`);

@@ -106,7 +106,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
    else{f k=(1-ss(.45f,1.05f,d))*T[6];f z=cl(.35f+tn,.25f,1.2f);if(kd==1)mixc(c,.30f*z,.225f*z,.15f*z,k);else mixc(c,.10f*z,.09f*z,.09f*z,k);}}
   if(METAL||m==22||m==7){f k=ss(.66f,.30f,ao+(fb(rx*.09f,ry*.09f,rz*.09f)-.5f)*.5f)*.55f;f z=cl(.35f+tn,.25f,1.1f);mixc(c,.20f*z,.155f*z,.12f*z,k);}
   // hatching: strokes across the form, in the dark tones only, broken like a pen's
-  f hd=ss(.50f,.18f,tn)*L->hatch*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.42f:m==20?.45f:m==4?.45f:1);
+  f hd=ss(.50f,.18f,tn)*L->hatch*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1);
   if(hd>.01f){if(METAL)ha+=1.5708f;f ca=cosf(ha),sa=sinf(ha);f s=(u*ca+v*sa),q=(v*ca-u*sa);f sc=3.3f;s+=1.3f*(vn(q*.09f,s*.05f,rnd*40)-.5f)*2;f k=s/sc;f id=floorf(k);f e=fabsf(k-id-.5f)*2;f br=vn(q*.075f+h1(id,3,5)*40,id*1.7f,1);f wd=hd*.62f*ss(.30f,.5f,br);ink=mx(ink,(1-ss(wd-.18f,wd+.12f,e))*ss(0,.12f,wd)*.72f);}
   f ka[3]={am[0]*L->amb*occ+L->kcol[0]*kl,am[1]*L->amb*occ+L->kcol[1]*kl,am[2]*L->amb*occ+L->kcol[2]*kl};f kq=ka[0]*.3f+ka[1]*.55f+ka[2]*.15f+1e-4f;
   for(int k=0;k<3;k++){f q=lp(c[k],IK[k],cl(ink,0,1));q=lp(q,q*ka[k]/kq,L->grade);rgb[3*i+k]=q;nrm[3*i+k]=N0[k];pos[3*i+k]=k==0?rx:k==1?ry:rz;}
