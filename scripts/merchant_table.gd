@@ -66,6 +66,27 @@ var _sit: Tween
 static func on() -> bool:
 	return bool(UiStyle.settings.get("merchant_table", READY)) and not OS.get_cmdline_user_args().has("--old-merchant") and ResourceLoader.exists(HOME + "table.webp")
 
+## Every picture his table opens with, for the loader threads (FightLoad): the chart asks for them while he is within
+## reach. Read one by one as he was drawn, they held the game still, and the first sight of him was over before it
+## showed (Cole, 2026-12-28).
+static func pictures(wk: String) -> Array:
+	var out := []
+	for p in ["table", "arrive", "things", "things_s"]:
+		out.append(HOME + p + ".webp")
+	out.append(HOME + "light.png")
+	for p in ["find", "flask", "service", "supply", "things"]:
+		for v in ["", "mid_", "room_"]:
+			for s in ["", "_s"]:
+				out.append(HOME + "items/%s%s%s.webp" % [v, p, s])
+	for v in ["fig", "table"]:
+		for s in ["", "_l", "_g", "_f"]:
+			out.append(MerchantMan.DIR + v + s + ".webp")
+	for s in ["", "_l"]:
+		out.append(MerchantMan.DIR + "dress_%s%s.webp" % [wk, s])
+	for l in ["far", "mid"]:
+		out.append("res://assets/art/rooms/%s_%s.webp" % [Data.WORLDS[wk].rooms[1], l])
+	return out.filter(func(p): return ResourceLoader.exists(p))
+
 static func open(run_ui: RunUI) -> MerchantTable:
 	var t := MerchantTable.new()
 	t._stand(run_ui)
@@ -295,6 +316,21 @@ func _sit_down() -> void:
 			create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
 		return
 	_eye(0.0)
+	# the clock starts once he is on the screen: the frame that drew him first is long, and a tween begun before it
+	# spent the whole of his entrance in it
+	if DisplayServer.get_name() != "headless":
+		if man != null:
+			modulate.a = 0.0
+		var t0 := Time.get_ticks_msec()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		while is_inside_tree() and UiFlair.inked() and Time.get_ticks_msec() - t0 < 2000:
+			await get_tree().process_frame          # and once the ink has drained off him
+		if not is_inside_tree():
+			return
+		if u >= 1.0:                   # something was bought meanwhile: the eye is over the table already
+			modulate = Color.WHITE
+			return
 	_sit = create_tween()
 	if man != null:
 		modulate.a = 0.0

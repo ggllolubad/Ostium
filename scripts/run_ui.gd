@@ -2088,6 +2088,8 @@ func show_map() -> void:
 		show_end()
 		return
 	main.warm_company()   # the heroes' pictures and their cards' art start loading now, ahead of the next fight
+	if FightLoad.background and not Demo.web() and MerchantTable.on() and Run.next_nodes().any(func(q): return Run.node(q if q is String else String(q.id)).get("type", "") == "merchant"):
+		FightLoad.want(MerchantTable.pictures(String(Run.r.get("world", "drowned"))))
 	Tutor.offer.call_deferred("map")
 	var wk: String = String(Run.r.get("world", "drowned"))
 	Sfx.world(wk)
@@ -2302,7 +2304,12 @@ func _enter(n: Dictionary) -> void:
 		"event":
 			show_event(n)
 		"merchant":
-			show_merchant()
+			if MerchantTable.on():      # under ink until his pictures are in, as a fight comes up
+				main.enter_fight(MerchantTable.pictures(String(Run.r.get("world", "drowned"))), func():
+					show_merchant()
+					UiFlair.wipe(get_tree(), "merchant:%s" % Run.r.at, 0.5))
+			else:
+				show_merchant()
 		"shrine":
 			show_shrine()
 		"camp":
@@ -4163,16 +4170,11 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	else:
 		_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
 
-## A spoils card that replaces a Basic card. With one kind of Basic left it is replaced at once; with more, the
-## player chooses which on the next screen.
+## A spoils card that replaces a Basic card: the player chooses which on the next screen. It is asked with one kind
+## left as well (it was replaced at once, and read as a choice that sometimes never came; Cole, 2026-12-29).
 func _swap_for_basic(p: Dictionary, h: Dictionary, kind: String, picks: Array, cid: String, next: Callable) -> void:
 	var bs := Run.basics(h)
 	if bs.is_empty():
-		return
-	if bs.size() == 1:
-		Telemetry.offer(h, kind, picks, cid)
-		Run.swap_basic(h, bs[0], cid)
-		next.call()
 		return
 	Run.r.pending[0] = {"kind": "swap", "hero": p.hero, "card": cid, "picks": picks, "from": kind}
 	Run.save()

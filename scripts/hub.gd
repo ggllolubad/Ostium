@@ -938,7 +938,7 @@ func _go_home(b: Button) -> void:
 ## The settings, over the abbey, while a company is together (Cole, 2026-12-26: the title, where they stand, would end it).
 func _settings() -> void:
 	if main.settings_sheet == null or not is_instance_valid(main.settings_sheet):
-		main.settings_sheet = SettingsPanel.open(main, true)
+		main.settings_sheet = SettingsPanel.open(main)   # not as in a fight: the playtest switch belongs on it here
 
 func _leave_company() -> void:
 	var co: Coop = main.coop
@@ -1017,6 +1017,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if not visible or not input_on or (main.settings_sheet != null and is_instance_valid(main.settings_sheet)):
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()   # one press does one thing: it also opened the settings over the way back (Cole, 2026-12-29)
 		if panel != null:
 			close_panel()
 		elif place != "garth":
@@ -1025,7 +1026,6 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			back_to_title()   # Esc in the courtyard: the view rises back to the sky and the title (2026-12-03)
 		else:
 			_settings()      # in company Esc opens the settings, as in a fight; the gate is closed, or left, from the sign
-			get_viewport().set_input_as_handled()
 
 func _hover(p: Vector2) -> void:
 	var hit := ""

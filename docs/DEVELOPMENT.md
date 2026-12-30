@@ -106,6 +106,12 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
 
+## One screen at a time, and notes that go (2026-12-30)
+
+- Everything a fight is drawn with hangs from `main.fight_root`, shown only while `board` is visible. A finished fight is no longer merely covered by the next screen. Ask `main.fight_on_show()` before acting on a fight's key: `main.s` keeps the last fight after it is over.
+- A note that opens on hover and lives outside the thing it explains must call `NoteWatch.hold(note, thing)` (`scripts/note_watch.gd`) and set the meta `note`. It is taken away once the pointer is off that thing or the thing is out of view.
+- Release tests: `tests/stuck_notes_test.gd` (a fight under a wandering pointer; any note left on the screen fails the gate) and `tests/screens_test.gd` (nothing of a fight under the abbey, church or chart; Esc does one thing).
+
 ## Settings, keys and controllers (2026-12-10)
 
 The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound, Game and Controls. Everything is saved in `settings.json` through `UiStyle.settings`.

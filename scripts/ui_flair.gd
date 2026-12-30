@@ -293,6 +293,11 @@ static func covered() -> bool:
 	return _wipe_rect != null and is_instance_valid(_wipe_rect) and _wipe_rect.visible \
 		and float((_wipe_rect.material as ShaderMaterial).get_shader_parameter("t")) <= 0.001
 
+## True while more than a trace of ink is still on the screen.
+static func inked() -> bool:
+	return _wipe_rect != null and is_instance_valid(_wipe_rect) and _wipe_rect.visible \
+		and float((_wipe_rect.material as ShaderMaterial).get_shader_parameter("t")) < 0.75
+
 ## Ink floods in over dur, then `then` runs, then it drains away: for transitions that can wait (the Abbey's rooms).
 static func ink_through(tree: SceneTree, then: Callable, key := "", dur_in := 0.28, dur_out := 0.45, done := Callable()) -> void:
 	_ensure_wipe(tree)
