@@ -3084,7 +3084,9 @@ func _card_play_fx(a: Dictionary) -> void:
 		out.tween_callback(func(): cv.burn_away(0.8))
 	else:
 		out.tween_property(cv, "position:y", cv.position.y - 70.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-		out.parallel().tween_property(cv, "modulate:a", 0.0, 0.3)
+		# the card fades as one picture. Fading its parts inside the group left a black oblong for a frame at the end (2026-12-30)
+		out.parallel().tween_property(cv.body, "self_modulate:a", 0.0, 0.3)
+		out.parallel().tween_property(cv._halo, "self_modulate:a", 0.0, 0.3)
 		out.tween_callback(cv.queue_free)
 	await get_tree().create_timer(0.14 * hold).timeout
 

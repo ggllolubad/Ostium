@@ -226,6 +226,9 @@ their cards; 468 of 945 cards landed as the same plain rings; a struck foe recoi
 **Flicking** (`tests/motion_jitter.gd`, 60 fps, every clip of every rig). Three causes, all in `MotionPlayer`: the floor argued with a swing each frame (now
 `_floor_need` asks once, holds, lets go slowly, through a critically damped follow; what a hand holds may pass 30 px into the floor); an elbow folded past
 180 degrees jumped to the other limit (now followed across it); a planted foot or a second hand jumped when its target did (`_settle_joints`, the feet's `lag`).
+Counted the same way before and after over all 326 fight rigs (2026-12-30): snaps of 20 degrees or more 47 to 12, of 35 or more 24 to 2, of 12 or more 99 to 74; all
+findings together 494 to 441; jumps 564 to 342. So the worst is gone but **it is not finished**: most of what is left is small and in old foe clips, chiefly `sweep`, `strike`
+and `hit_heavy` (stilt_fowler, frozen_halberdier, highwayman, gas_burner, star_lighter first). A set is done when its own rig has none of 12 degrees or more.
 
 **Where a blow lands** (`scripts/blow_fx.gd`, `blow_trail.gd`, `spell_fx.gd`; shaders `ink_blow`, `ink_trail`, `flame_body`, `air_shock`). The stroke is drawn along the
 weapon's real path; the mark opens the way the weapon went; blood only when it wounds, sparks when it is blocked; both figures hang for 0.05 to 0.1 s; the struck one
