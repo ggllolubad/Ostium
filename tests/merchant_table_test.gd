@@ -25,6 +25,7 @@ func _initialize() -> void:
 	await buys()
 	await poor()
 	await limits()
+	await before_him()
 	await hover()
 	await keys()
 	await pages()
@@ -36,7 +37,7 @@ func _initialize() -> void:
 	print("all ok" if fails == 0 else "%d failed" % fails)
 	quit(1 if fails > 0 else 0)
 
-func sit(world := "drowned", heroes := 4, gold := 5000, kind := "merchant", sd := 5) -> void:
+func sit(world := "drowned", heroes := 4, gold := 5000, kind := "merchant", sd := 5, down := true) -> void:
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
 	ui.visible = true
@@ -53,7 +54,10 @@ func sit(world := "drowned", heroes := 4, gold := 5000, kind := "merchant", sd :
 	n.type = kind
 	Run.r.gold = gold
 	Run.r.belt = []
+	MerchantTable.done()
 	ui.show_merchant()
+	if down and T() != null and T().man != null:
+		T().sit_down(true)
 	await process_frame
 
 func T() -> MerchantTable:
@@ -135,6 +139,37 @@ func limits() -> void:
 	ok(Run.r.gold == g and T().hits.has(rel), "relics up to the cap and no further")
 	Run.r.relics = keep
 
+## As with the keepers of the abbey: he is met first, a press on him goes to his table, "Step back" comes up again (Cole, 2026-12-30).
+func before_him() -> void:
+	await sit("drowned", 4, 500, "merchant", 5, false)
+	ok(T().man != null and T().before and T().front.visible and not ui.screen.visible, "you stand before him first")
+	var open_: Array = T().hits.keys().filter(func(k): return (T().hits[k] as Control).is_visible_in_tree() and T().hits[k] is BaseButton)
+	open_.sort()
+	ok(open_ == ["btn:Leave", "him"], "only he and the way on can be pressed there %s" % [open_])
+	var b: ShrineView.Place = T().hits.him
+	for q in [Vector2(800, 380), Vector2(800, 640), Vector2(400, 860), Vector2(1250, 850)]:
+		ok(b._has_point(q - b.position), "he and his table are pressed at %s" % q)
+	for q in [Vector2(120, 300), Vector2(1450, 400), Vector2(800, 965)]:
+		ok(not b._has_point(q - b.position), "and not at %s" % q)
+	var g: int = Run.r.gold
+	press("him")
+	ok(not T().before and ui.screen.visible and ui.screen.modulate.a == 1.0 and not T().front.visible and Run.r.gold == g, "a press on him goes down to the table")
+	press("food")
+	ok(not T().before and ui.screen.visible and Run.r.gold < g, "what is bought leaves you at the table")
+	var kw: Node = root.get_node_or_null("KeyWalk")
+	if kw == null:
+		kw = load("res://scripts/key_walk.gd").new()
+		root.add_child(kw)
+	await process_frame
+	ok(KeyWalk_back("step back"), "Esc at the table steps back")
+	press("btn:Step back")
+	ok(T() != null and T().before and T().front.visible and not ui.screen.visible, "and you stand before him again")
+	press("him")
+	ok(not T().before and ui.screen.visible, "and may sit down again")
+
+func KeyWalk_back(w: String) -> bool:
+	return (load("res://scripts/key_walk.gd").BACK as Array).has(w) and (T().hits["btn:Step back"] as Button).text.to_lower() == w and (T().hits["btn:Step back"] as Button).is_visible_in_tree()
+
 func hover() -> void:
 	await sit()
 	for k in 4:
@@ -151,7 +186,7 @@ func hover() -> void:
 	ok(cv.modulate.a == 0.0 and cv.scale.x < 1.0, "and it lies down again")
 	for k in T().hits:
 		var c: Control = T().hits[k]
-		if c is Button and not String(k).begins_with("btn:"):
+		if c is Button and k != "him" and not String(k).begins_with("btn:"):
 			ok(c.tooltip_text.length() > 12, "%s says in full what it is" % k)
 
 func keys() -> void:
@@ -162,8 +197,12 @@ func keys() -> void:
 		root.add_child(kw)
 	await process_frame
 	var got: Array = kw.things().map(func(x): return x.get("node"))
-	var missed: Array = T().hits.keys().filter(func(k): return not (T().hits[k] is Label) and not got.has(T().hits[k]))
+	var missed: Array = T().hits.keys().filter(func(k): return not (T().hits[k] is Label) and not T().front.is_ancestor_of(T().hits[k]) and not got.has(T().hits[k]))
 	ok(missed.is_empty(), "the keyboard reaches everything on the table (missed: %s)" % [missed])
+	press("btn:Step back")
+	await process_frame
+	got = kw.things().map(func(x): return x.get("node"))
+	ok(got.has(T().hits.him) and got.has(T().hits["btn:Leave"]) and not got.has(T().hits.food), "and, before him, him and the way on")
 
 func pages() -> void:
 	await sit()
@@ -172,7 +211,7 @@ func pages() -> void:
 	ok(T() == null and UiFeel.till.x < 0, "striking a card has its page; the table waits")
 	ui.show_merchant()
 	await process_frame
-	ok(T() != null and T()._sit == null, "back at the table, without the arrival")
+	ok(T() != null and T()._sit == null and not T().before and ui.screen.visible, "back at the table itself")
 	press("upgrade2")
 	await process_frame
 	ok(T() == null, "upgrading has its page too")
@@ -182,8 +221,9 @@ func pages() -> void:
 	ok(T() == null and MerchantTable.kit == null and Run.r.resolving == "", "leaving lets the pictures go and the map come")
 
 func camp() -> void:
-	await sit("rime", 4, 300, "waypoint")
+	await sit("rime", 4, 300, "waypoint", 5, false)
 	ok(T().hits.has("btn:Back to the camp") and T().hits.has("btn:Leave the camp"), "the camp's market leads back to the camp and out of it")
+	ok(not Rect2(T().hits["btn:Back to the camp"].position, T().hits["btn:Back to the camp"].size).intersects(Rect2(T().hits["btn:Leave the camp"].position, T().hits["btn:Leave the camp"].size)), "side by side")
 	press("btn:Back to the camp")
 	await process_frame
 	ok(T() == null and Run.r.resolving != "", "back in the camp")
@@ -246,7 +286,7 @@ func layout() -> void:
 			var R := []
 			for k in T().hits:
 				var c: Control = T().hits[k]
-				if c is Label:
+				if c is Label or T().front.is_ancestor_of(c):      # (what stands before him is never there with the table's things)
 					continue
 				R.append([k, Rect2(c.position, c.size * c.scale).grow(-16 if String(k).begins_with("card") else -9)])
 			for i in R.size():

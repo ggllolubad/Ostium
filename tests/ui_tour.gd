@@ -382,7 +382,7 @@ func _run_screens() -> void:
 	var todo := [["map", func(): ui.show_map()], ["roster", func(): ui.show_roster()], ["event", func(): ui.show_event(n)],
 		["resolve", func(): ui._resolve_option(n, {"label": "Take it", "after": "You take what the dead no longer need.",
 			"outcome": [{"t": "relic"}, {"t": "gear"}, {"t": "gold", "n": 30}, {"t": "stress", "n": 5, "who": "all"}]})],
-		["merchant", func(): ui.show_merchant()], ["removal", func(): ui._pick_removal(50, ui.show_map)],
+		["merchant_before", func(): ui.show_merchant()], ["merchant", func(): ui.show_merchant(); ui.stall.sit_down(true)], ["removal", func(): ui._pick_removal(50, ui.show_map)],
 		["shrine", func(): ui.show_shrine()], ["cache", func(): ui.show_cache(n)], ["fieldcamp", func(): ui.show_field_camp()],
 		["waypoint", func(): ui.show_waypoint()], ["forge", func(): ui.show_forge()],
 		["upgrade", func(): ui._pick_upgrade(Run.r.heroes[0], ui.show_map)],

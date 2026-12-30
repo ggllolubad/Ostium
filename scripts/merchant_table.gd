@@ -16,7 +16,7 @@ const RED := Color("a3201a")
 const PAPER := Color(0.80, 0.78, 0.74)      # his slips are old: they never outshine what lies there
 const READ := 1.62                # a card taken up, against UiCard's own size
 const C_UP := 780.0               # its foot, once up: the price under it stays in sight
-const SIT_S := 1.05              # from the first sight of him down onto the table
+const SIT_S := 1.05              # from before him down onto the table
 const LIT := preload("res://shaders/merchant_lit.gdshader")
 const HEAPS := [1, 16, 41, 81, 131, 201, 301, 451]
 const TILL := [1, 40, 90, 150, 220, 300, 400, 520]
@@ -66,6 +66,28 @@ var _sit: Tween
 static func on() -> bool:
 	return bool(UiStyle.settings.get("merchant_table", READY)) and not OS.get_cmdline_user_args().has("--old-merchant") and ResourceLoader.exists(HOME + "table.webp")
 
+## Every picture his table opens with, for the loader threads (FightLoad): the chart asks for them while he is within
+## reach. Read one by one as he was drawn, they held the game still, and the first sight of him was over before it
+## showed (Cole, 2026-12-28).
+static func pictures(wk: String) -> Array:
+	var out := []
+	for p in ["table", "arrive", "things", "things_s"]:
+		out.append(HOME + p + ".webp")
+	out.append(HOME + "light.png")
+	for p in ["find", "flask", "service", "supply", "things"]:
+		for v in ["", "mid_", "room_"]:
+			for s in ["", "_s"]:
+				out.append(HOME + "items/%s%s%s.webp" % [v, p, s])
+	for v in ["fig", "table"]:
+		for s in ["", "_l", "_g", "_f"]:
+			out.append(MerchantMan.DIR + v + s + ".webp")
+	for s in ["", "_l"]:
+		out.append(MerchantMan.DIR + "dress_%s%s.webp" % [wk, s])
+	out.append(MerchantMan.DIR + "ring.webp")
+	for l in ["far", "mid"]:
+		out.append("res://assets/art/rooms/%s_%s.webp" % [Data.WORLDS[wk].rooms[1], l])
+	return out.filter(func(p): return ResourceLoader.exists(p))
+
 static func open(run_ui: RunUI) -> MerchantTable:
 	var t := MerchantTable.new()
 	t._stand(run_ui)
@@ -111,6 +133,16 @@ func _stand(run_ui: RunUI) -> void:
 	if man != null:
 		root.add_child(man.hands)
 		root.move_child(man.hands, marks.get_index() + 1)
+		ring = Sprite2D.new()            # the light round him while he is pointed at (tools/art/merchant/ring.py)
+		ring.texture = load(MerchantMan.DIR + "ring.webp")
+		ring.centered = false
+		var fr: Rect2 = man.look.fig.rect
+		ring.position = fr.position
+		ring.scale = fr.size / ring.texture.get_size()
+		ring.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		ring.visible = false
+		root.add_child(ring)
+		root.move_child(ring, man.get_index() + 1)      # it goes down behind his table, as he does
 	ui.add_child(self)
 	ui.move_child(self, 0)
 	ui.stall = self
@@ -196,11 +228,15 @@ func step(st: Dictionary) -> void:
 	_side(st, want)
 	_mine(want)
 	_settle(want)
+	_front()
 	_leave_links()
-	_eye(1.0)
-	if first:
+	if first and man != null:
 		_sat = key
-		_sit_down()
+		_meet()
+		return
+	_sat = key
+	if _sit == null or not _sit.is_valid() or not _sit.is_running():      # (a partner's purchase does not move this eye)
+		_eye(0.0 if before else 1.0)
 
 ## A picture of the table, drawn from the eye `c`, as a sheet that lies where the table is: it can be seen from anywhere near.
 func _flat(pic: String, r: Rect2, c: TableSet.Cam) -> void:
@@ -287,20 +323,98 @@ func _floor_on(n: Node2D, s: Sprite2D, k: float) -> void:
 		t.vertex_colors = PackedColorArray([Color(0.3, 0.3, 0.31), Color(0.3, 0.3, 0.31), Color(0.74, 0.74, 0.76), Color(0.74, 0.74, 0.76)])
 		n.add_child(t)
 
-## The eye comes upon him and goes down onto the table, about a second. Any press ends it.
-func _sit_down() -> void:
+## You come upon him as upon any keeper of the abbey (Cole, 2026-12-30): he stands behind his table and waits. Pointed at he is ringed in light and
+## named, a press on him goes down to the table, "Step back" there comes up to him again, and one goes on along the road from before him.
+var before := false              # standing before him
+var front: Control               # what can be pressed there: him, and the way on
+var caption: Label
+var ring: Sprite2D
+var _aim := 0.0                  # 0..1: he is pointed at
+var _tip := false                # his tip is due when the eye is down
+
+func _meet() -> void:
+	before = true
+	_eye(0.0)
+	modulate = Color.WHITE
+	if DisplayServer.get_name() != "headless" and not UiFlair.covered():
+		modulate.a = 0.0
+		create_tween().tween_property(self, "modulate:a", 1.0, 0.18)
+
+func sit_down(at_once := false) -> void:
+	if not before:
+		return
+	before = false
+	Sfx.play("ui.open")
+	_tip = true
+	if not Run.guest and not Run.meta.get("panels_seen", []).has("merchant"):
+		Run.meta.panels_seen = Run.meta.get("panels_seen", []) + ["merchant"]
+		Run.meta_save()
+	_go(1.0)
+	if at_once and _sit != null:
+		_sit.custom_step(9.0)
+
+func step_back() -> void:
+	if before or man == null:
+		return
+	before = true
+	Sfx.play("ui.close")
+	_go(0.0)
+
+## The eye's way between him and the table, about a second. Any press ends it.
+func _go(to: float) -> void:
+	front.visible = false
+	if _sit != null and _sit.is_valid():
+		_sit.kill()
+	_sit = null
 	if TableView.still_eye():
+		_eye(to)
 		if DisplayServer.get_name() != "headless":
 			modulate.a = 0.0
 			create_tween().tween_property(self, "modulate:a", 1.0, 0.15)
 		return
-	_eye(0.0)
 	_sit = create_tween()
-	if man != null:
-		modulate.a = 0.0
-		_sit.tween_property(self, "modulate:a", 1.0, 0.18)
-		_sit.tween_interval(0.42)
-	_sit.tween_method(_eye, 0.0, 1.0, SIT_S)
+	_sit.tween_method(_eye, u, to, SIT_S if to > 0.5 else SIT_S * 0.8)
+	_sit.tween_callback(_eye.bind(to))
+
+## Him, and the ways on. Built at every step, wherever one stands: in co-op the buttons of a screen are counted alike on every machine.
+func _front() -> void:
+	if front != null:
+		front.queue_free()
+	front = Control.new()
+	front.size = size
+	front.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(front)
+	if man == null:
+		front.visible = false
+		return
+	var P := PackedVector2Array((J.him as Array).map(func(p): return Vector2(p[0], p[1])))
+	var r := Rect2(P[0], Vector2.ZERO)
+	for p in P:
+		r = r.expand(p)
+	var b := ShrineView.Place.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_NONE
+	b.set_meta("no_flair", true)
+	b.set_meta("ink", "link")
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	b.position = r.position
+	b.size = r.size
+	for p in P:
+		b.shape.append(p - r.position)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.pressed.connect(sit_down)
+	front.add_child(b)
+	hits["him"] = b
+	caption = UiStyle.label("The Merchant  ·  His table", 22, UiStyle.font_sc, Color("f3e3c0"))      # as the abbey names its keepers (hub.gd caption)
+	caption.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	for k in ["shadow_offset_x", "shadow_offset_y"]:
+		caption.add_theme_constant_override(k, 2)
+	caption.add_theme_constant_override("shadow_outline_size", 6)
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.set_meta("no_flair", true)
+	caption.visible = false
+	front.add_child(caption)
 
 func _eye(to: float) -> void:
 	u = to
@@ -315,7 +429,13 @@ func _eye(to: float) -> void:
 		_stand_at(to)
 	if ui.screen != null and is_instance_valid(ui.screen):
 		ui.screen.modulate.a = smoothstep(0.8, 1.0, to)
+		ui.screen.visible = to > 0.8      # what lies on the table is pressed from over it, never from before him
+	if front != null and is_instance_valid(front):
+		front.visible = before and to <= 0.0
 	words.modulate.a = smoothstep(0.72, 1.0, to)
+	if _tip and to >= 1.0:
+		_tip = false
+		Tutor.offer.call_deferred("merchant")
 
 ## Everything as it is seen from the place the eye has reached.
 func _stand_at(to: float) -> void:
@@ -346,15 +466,34 @@ func _stand_at(to: float) -> void:
 		l._build()
 	marks.visible = to >= 1.0
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if man != null and lit != null:
 		lit.set_shader_parameter("clock", man.clock)
+	if ring == null or front == null:
+		return
+	var him: Button = hits.get("him")
+	var on: bool = front.visible and is_instance_valid(him) and him.is_hovered()
+	if on and _aim <= 0.0:
+		man.greet()
+	_aim = move_toward(_aim, 1.0 if on else 0.0, dt / 0.12)
+	# until he has once been sat down with, the light comes and goes by itself (as hub.gd _signs)
+	var lure := 0.0
+	if front.visible and not Run.meta.get("panels_seen", []).has("merchant"):
+		lure = 0.42 - 0.32 * cos(man.clock * 3.5)
+	ring.visible = front.visible and maxf(_aim, lure) > 0.0
+	ring.modulate.a = maxf(_aim, lure)
+	caption.visible = on
+	if on:
+		caption.reset_size()
+		caption.position = (get_local_mouse_position() + Vector2(18, 14)).clamp(Vector2(8, 8), size - caption.size - Vector2(8, 8))
 
 func _input(ev: InputEvent) -> void:
 	if _sit != null and _sit.is_valid() and _sit.is_running() and (ev is InputEventMouseButton or ev is InputEventKey) and ev.is_pressed():
 		_sit.kill()
 		modulate = Color.WHITE
-		_eye(1.0)
+		_eye(0.0 if before else 1.0)
+		if is_inside_tree():
+			get_viewport().set_input_as_handled()      # and presses nothing that lies under it
 
 # ------------------------------------------------------------------ the cards
 func _by_hero(st: Dictionary) -> Array:
@@ -646,16 +785,27 @@ func _line(tx: String, r: Array, fs: int, f: FontFile, al: int) -> void:
 	l.add_theme_constant_override("outline_size", 6)
 
 func _leave_links() -> void:
+	if man != null:
+		var s := Button.new()            # only this player's own eye moves: no button of the company's
+		s.text = "Step back"
+		s.focus_mode = Control.FOCUS_NONE
+		s.position = Vector2(J.back[0], J.back[1])
+		s.size = Vector2(J.back[2], J.back[3])
+		s.add_theme_font_size_override("font_size", 24)
+		Ink.link(s, true, true)
+		s.pressed.connect(step_back)
+		ui.screen.add_child(s)
+		hits["btn:Step back"] = s
 	ui.who = 1
 	var camp := String(Run.node(Run.r.at).get("type", "")) == "waypoint"
 	if camp:      # the camp's market: a way back to its other tents, besides leaving the camp altogether
 		_link("Back to the camp", J.back, func(): ui.show_waypoint(), "The forge, the infirmary and the rest of the camp.")
 		_link("Leave the camp", J.camp, func(): MerchantTable.done(); ui._done_node(""), "")
 	else:
-		_link("Leave", J.back, func(): MerchantTable.done(); ui._done_node(""), "Get up from the table.")
+		_link("Leave", J.back, func(): MerchantTable.done(); ui._done_node(""), "Go on along the road.")
 
 func _link(tx: String, r: Array, cb: Callable, tip: String) -> void:
-	var b := ui._btn(tx, Vector2(r[0], r[1]), Vector2(r[2], r[3]), cb, null, tip)
+	var b := ui._btn(tx, Vector2(r[0], r[1]), Vector2(r[2], r[3]), cb, front if man != null else null, tip)      # the ways on are taken from before him
 	b.add_theme_font_size_override("font_size", 26)
 	Ink.link(b, true, true)
 	hits["btn:" + tx] = b
