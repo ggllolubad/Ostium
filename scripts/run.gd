@@ -59,7 +59,14 @@ static func shape_of(k: String) -> Dictionary:
 
 ## How many layers this descent's map has (start to the end room).
 static func layers() -> int:
-	return int(shape().get("layers", LAYERS)) if not r.is_empty() else LAYERS
+	if r.is_empty():
+		return LAYERS
+	var walked: int = r.get("map", {}).get("layers", []).size()   # the map it is on: a descent saved before a length changed keeps its own
+	return walked if walked > 0 else layers_of(shape_id())
+
+## How long a descent of this shape is: the browser demo's Hunt is shorter.
+static func layers_of(k: String) -> int:
+	return Demo.LAYERS if Demo.active() and k == "hunt" else int(shape_of(k).get("layers", LAYERS))
 
 ## The midpoint waypoint's layer: the guardian, the legendaries, the camp.
 static func mid_layer() -> int:
@@ -315,7 +322,8 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		"belt": belt, "belt_max": int(meta.belt_max), "stash": [],
 		"supplies": start_supplies(asc, shape_key), "doom": 0, "nodes_moved": 0,
 		"map": {}, "at": "", "fights_won": 0, "elites_won": 0, "pilgrim": int(shape_of(shape_key).get("pilgrim", 0)),
-		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false}
+		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false,
+		"first_world": meta.get("cleared", []).is_empty()}   # no world won yet: the first rooms are kinder (Demo.NOT_FIRST; Cole, 2026-12-30)
 	meta.last_world = world
 	if meta.unlocked.has("quartermaster"): r.gold += 40
 	for src in party:
@@ -457,8 +465,9 @@ static func combat_setup() -> Dictionary:
 	# a world's own difficulty (worlds.json "difficulty", default 1): evens out worlds that are easier or harder than the
 	# rest at every Threat, on foe HP and damage alike (2026-12-03, from sweep v8 averaged over doors 1, 4, 7, 10, 13)
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
-	foe_hp *= wdiff
-	foe_dmg *= wdiff
+	var eased := Demo.ease_at(current_layer(), layers() - 1)   # the browser demo's first Hunt (demo.gd); 1 everywhere else
+	foe_hp *= wdiff * eased
+	foe_dmg *= wdiff * eased
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "relics": r.relics.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
 
@@ -879,7 +888,7 @@ static func relic_cap() -> int:
 static func _gen_map() -> void:
 	var nodes := {}
 	var layers := []
-	var N := layers()
+	var N := layers_of(shape_id())   # not layers(): the map of the descent before may still be there (press_on)
 	var mid := mid_layer()
 	for L in N:
 		var n := 1 if L in [0, mid, N - 1] else 2 + rint(3)
@@ -973,7 +982,7 @@ static func _pace_map(nodes: Dictionary, layers: Array) -> void:
 
 static func _node_type(L: int) -> String:
 	var sh := shape()
-	var N := layers()
+	var N := layers_of(shape_id())   # not layers(): the map of the descent before may still be there (press_on)
 	if bool(sh.get("camp_row", true)) and L == N - 2:
 		return "camp"   # a row of camps before the end, as Slay the Spire sets rest sites before its bosses
 	var w: Dictionary = sh.weights.duplicate()
@@ -1123,6 +1132,8 @@ static func room_for(n: Dictionary) -> int:
 		if tier == "foe":
 			var hard: bool = e.enemies.size() >= 3
 			if L < 4 and hard and i > first + 2:
+				continue
+			if L < 3 and (Demo.easing() or bool(r.get("first_world", false))) and Demo.NOT_FIRST.has(String(e.name)):
 				continue
 		cand.append(i)
 	if tier == "boss" and String(r.get("commission", "")) != "":

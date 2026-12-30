@@ -43,7 +43,10 @@ func _begin() -> void:
 func _furnish() -> void:
 	_gloom(Vector2(230, 42), Vector2(900, 190), 0.88, true)
 	_say(title, Vector2(24, 14), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
-	_say("The room is won.", Vector2(24, 46), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
+	var line := "The room is won."
+	if main.crypt and int(main.crypt_pos) < Data.CRYPT.fights.size() - 1:
+		line += "   Next: %s" % String(Data.CRYPT.fights[int(main.crypt_pos) + 1].name)
+	_say(line, Vector2(24, 46), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
 	_company()
 	for i in main.s.heroes.size():
 		_pack(i, i)

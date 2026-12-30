@@ -45,6 +45,8 @@ It is the "Web demo" export preset (Web, single-threaded, custom feature `demo`)
 
 To try demo mode in the editor or a desktop build, pass `-- --demo`.
 
+Its Hunt is 8 layers (`Demo.LAYERS`; the full game's is 13), and with tips it opens straight on the crypt's first fight, from the title: the yard and the church are met on the way back up. The first Hunt is also gentler (`Demo.ease_at`, 2026-12-30): foe health and damage start at 55% and rise to 80% at the King; once he has fallen (`meta.demo_done`) it plays as the full game does. The Barnacle Gate, a long fight against two armoured foes, is kept out of the first two layers there, and in the full game until a world is won (`Demo.NOT_FIRST`, `r.first_world`). To measure it, run the balance bots with the switch: `balance/descent.gd -- --demo door=1 party=bulwark,duelist,elementalist:lightning planner=casual ruler=drowned_king`. `tests/demo_test.gd` keeps the rules. A lost descent offers the full game too, since most demo players never reach the last sheet.
+
 ## Play data
 
 Exported builds record anonymous play data (`scripts/telemetry.gd`, Cole 2026-12-08): one record per descent (cards offered and taken, cards drawn, played, left unplayed, kept and played by Sly in each fight, upgrades, removals, decks and outcome) and one per launch (time per place, active and idle, the path between places, where the session ended, lessons left early). Only the solo player or co-op host records descents; the editor, tests and sims never record; players can turn it off in Settings ("Share anonymous play data").
@@ -103,6 +105,13 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - A resting hand's cards ignore the mouse; they answer 0.14 s after their hand opens, once they have spread.
 - The open hand is anchored under the pointer that opened it, so opening it can never slide it out from under the mouse and open a neighbour instead.
 - A lesson that points at a card (`card:<id>` in `data/tutorial.json`) holds that card's hand open.
+- **After changing a screen, look at its tip.** Every other picture tool turns the tips off, which is how the tips came to
+  describe panels that were no longer there. `tests/tips_shot.gd` pictures every tip over the screen it belongs to and says
+  FAIL when one points at something that is not there.
+- Every step of a tip names a `target`; one without lies over the middle of the screen, on the very thing it speaks of
+  (`tips_test` fails). Targets outside a fight are found in `scripts/tutor_spots.gd`. A tip waits while the camera moves.
+- **The crypt teaches all of combat, one hero at a time** (Cole, 2026-12-30). `data/crypt.json`: `heroes` (1, 2, 3, 3), `lessons` (round → lesson), `hands` (round → the four cards each hero is dealt, so what the lesson speaks of is there; only with tips on), and `dmg`, so that every fight has a blow worth stopping. The lessons are the `crypt` block of `data/tutorial.json`: like tips, but one a round, holding the screen until each thing is done; `covers` names the ordinary tips a finished one stands for. They play again each time the crypt is entered. Extra targets for them: `foe:<key>`, `hero:<key>`, `course:<name>`, `bar:<word>`. Its foes take a card's full damage (no Swarm). `tests/crypt_walk_test.gd` plays the whole of it by its own instructions; give it a display and a folder for a picture of every step. `balance/crypt_sim.gd` plays the fights with the balance bots.
+- A won fight in the crypt goes straight to the cards on the floor (`main._show_result`), like any other.
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
 

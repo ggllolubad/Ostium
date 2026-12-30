@@ -47,7 +47,9 @@ func _build() -> void:
 		sheet.add_child(fr)
 	_line(sheet, "Welcome to Ostium", 44, 70, 54, UiStyle.font_bl, UiStyle.RED_D)
 	_line(sheet, "Lead a company of heroes from the abbey, through its doors, into other worlds. Your foes write down what they will do each round. You lay your cards into the same plan, then watch it all play out.", 136, 92, 23, UiStyle.font_rm, UiStyle.INK)
-	_line(sheet, "There is a lot to learn. Tips explain each thing once, the first time you meet it.", 246, 34, 23, UiStyle.font_rm, UiStyle.INK)
+	# the demo says what there is to do in it, in order; the full game that tips will keep up with the player
+	_line(sheet, "In this demo: four lessons in the crypt, then the hunt for the Drowned King." if Demo.active()
+		else "There is a lot to learn. Tips explain each thing once, the first time you meet it.", 246, 34, 23, UiStyle.font_rm, UiStyle.INK)
 	var yes := ShopPanel.make_button("Play with tips", Vector2(SHEET.x / 2 - 190, 306), Vector2(380, 66), func(): _choose(true), 27)
 	Ink.banner(yes)
 	sheet.add_child(yes)
