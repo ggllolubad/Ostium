@@ -267,7 +267,7 @@ func _hero(h: Dictionary, i: int, it: Dictionary) -> void:
 			continue
 		var kind: String = "trinket" if slot.begins_with("trinket") else slot
 		var room_: bool = fits and String(g.slot) == kind
-		_shadow(_lbl(SLOT_NAMES[slot], q.position + Vector2(-2, q.size.y / 2.0 - 10), Vector2(q.size.x + 4, 20), 16, UiStyle.font_sc, Color("ffd890") if room_ else Color("bfa077"), HORIZONTAL_ALIGNMENT_CENTER, words))
+		_shadow(_lbl(SLOT_NAMES[slot], q.position + Vector2(-2, q.size.y / 2.0 - 10), Vector2(q.size.x + 4, 20), 16, UiStyle.font_sc, Color("ffd890") if room_ else Color("dcbf94"), HORIZONTAL_ALIGNMENT_CENTER, words))
 		var e := _spot_button()
 		_aim(e, {"rect": q, "tip": ("Put %s here." % Abbey.item_name(it)) if room_ else "%s: empty" % SLOT_NAMES[slot], "cb": func():
 			if room_:

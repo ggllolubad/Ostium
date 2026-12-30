@@ -118,6 +118,8 @@ static func _note_theme() -> Theme:
 func _go(to: float) -> void:
 	var s := ui.screen
 	var now := ui._lock()
+	if to > 0.5:
+		_painted(s)
 	if is_equal_approx(u, to) or now or TableView.still_eye():
 		lean(to, Callable(), true)
 		return
@@ -130,7 +132,22 @@ func _go(to: float) -> void:
 
 # ================================================================== words and buttons
 func _w(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZONTAL_ALIGNMENT_CENTER, w := 360.0) -> Label:
-	return say(t, at, fs, f, col, al, ui.screen, w)
+	return _on_cloth(say(t, at, fs, f, col, al, ui.screen, w), at)
+
+## What is written over the blanket is painted on it; what stands over the fire, and a number on a card, is not. A page over the blanket is written before the eye is there: `_painted` does the rest of it.
+func _on_cloth(l: Label, at: Vector2) -> Label:
+	if l.text.begins_with("×"):
+		return l
+	if at.y < 505.0 and u < 0.5:
+		l.set_meta("high", true)
+		return l
+	return LaidInk.paint(l, func(): return eye)
+
+func _painted(on: Node) -> void:
+	for l in on.find_children("*", "Label", true, false):
+		if l.get_meta("high", false):
+			l.remove_meta("high")
+			LaidInk.paint(l, func(): return eye)
 
 func _gloom(c: Vector2, sz: Vector2, a := 0.7) -> void:
 	var g := TextureRect.new()

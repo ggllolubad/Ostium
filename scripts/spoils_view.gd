@@ -342,6 +342,10 @@ func _say(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORI
 	l.position = at - Vector2(w * 0.5 if al == HORIZONTAL_ALIGNMENT_CENTER else (w if al == HORIZONTAL_ALIGNMENT_RIGHT else 0.0), 0)
 	return l
 
+## Written on the floor, not hung before it.
+func _down(l: Label) -> Label:
+	return LaidInk.paint(l, func(): return cam, 0.0, 0.8)
+
 ## A soft dark on the ground under words that must read on snow as well as on slate. It lies under the cards and things, never on them, and goes with the screen it was made for (`keep`: stays).
 func _gloom(c: Vector2, sz: Vector2, a := 0.88, keep := false) -> TextureRect:
 	var g := TextureRect.new()
@@ -442,7 +446,7 @@ func _furnish() -> void:
 	var up := Vector2(0, pan - (120.0 if ruler else 0.0))
 	purse = _thing("purse_open", _purse_at(pan > 0.0), NEARER if pan > 0.0 else 1.0, 32.0)
 	gold_g = _gloom(Vector2(PILE.x, 789) + up, Vector2(300, 110), 0.88, true)
-	gold_l = _say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT)
+	gold_l = _down(_say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT))
 	if paid:
 		UiFeel.seen("gold", int(Run.r.gold))
 		UiFeel.count(gold_l, "gold", int(Run.r.gold), "%d gold")
@@ -866,7 +870,7 @@ func _loot_words() -> void:
 		var big: bool = a[1]
 		var y: float = a[0].y + ((86.0 if ruler else 118.0) if big else 48.0)
 		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(430, 200) if big else Vector2(350, 150), 0.96)
-		var nm := _say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0)
+		var nm := _down(_say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0))
 		var w := 284.0 if big else minf(226.0, 860.0 / maxf(1, ls.size()) - 12.0)
 		var said := String(f[1])
 		if ruler and not big and UiStyle.font_it.get_string_size(said, HORIZONTAL_ALIGNMENT_CENTER, -1, 17).x > w:
@@ -943,6 +947,7 @@ func _lines(t: String, at: Vector2, fs: int, w: float, most: int) -> Label:
 	l.position = at - Vector2(w * 0.5, 0)
 	l.size = Vector2(w, most * (fs + 7))
 	ui.screen.add_child(l)
+	_down(l)
 	l.size = Vector2(w, most * (fs + 7))
 	return l
 

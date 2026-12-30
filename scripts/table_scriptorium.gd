@@ -18,11 +18,13 @@ var per := 14
 var slip := {}               # what lies on the page to be done: {name, price, off, tip, cb}
 var leaf: TableLeaf = null
 var covered := false         # the album lies open on the Codex
+var tucked := false          # its tongues are out of the way
 var carried := false         # it is on its way there or back
 var _was_at := ""            # part, list page and leaf as they were drawn last
 
 ## The book lies open at the foe the company met last.
 func _ready() -> void:
+	leans = false
 	var met: Dictionary = Run.meta.get("codex", {}).get("foes", {})
 	var foes := _foes()
 	var last := ""
@@ -62,7 +64,7 @@ func goods_now() -> Array:
 	var T: Dictionary = J.tabs
 	var B: Dictionary = J.book
 	var now := _part()
-	for i in (0 if covered else PARTS.size()):
+	for i in (0 if covered or tucked else PARTS.size()):
 		var how := "on" if i == now else ("l" if i < now else "r")
 		var w: float = T.on if i == now else T.w
 		var y: float = T.y[i]
@@ -204,9 +206,15 @@ func album_gone(back := false) -> void:
 				p.hit.queue_free()
 			p.queue_free()
 
+## The Codex's own tongues go in between its leaves while the album comes to lie over them.
+func tongues_in(yes: bool) -> void:
+	tucked = yes
+	_settle(goods_now())
+
 ## The album covers the Codex: what is written there, and its tongues, wait until it is shut.
 func album_lies(open: bool) -> void:
 	covered = open
+	tucked = open
 	back_b.visible = not open
 	refresh()
 

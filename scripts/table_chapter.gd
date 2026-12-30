@@ -157,9 +157,9 @@ func _gilt(t: String, r: Rect2) -> void:
 	l.add_theme_constant_override("shadow_offset_y", -1)
 
 func _heading(p: Array, t: String, sub := "") -> void:
-	_lbl(t, Vector2(p[0], p[1] - (15 if sub != "" else 9)), Vector2(p[2], 36), 27, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl(t, Vector2(p[0], p[1] - (12 if sub != "" else 6)), Vector2(p[2], 36), 27, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	if sub != "":
-		_lbl(sub, Vector2(p[0], p[1] + 13), Vector2(p[2], 24), 17, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl(sub, Vector2(p[0], p[1] + 17), Vector2(p[2], 24), 17, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## A ring ruled in ink with the order's cross in it, waiting for its seal; `n`: the price written under it.
 func _ring(c: Vector2, n: int, lit: bool, r := 19.0) -> void:
@@ -322,7 +322,7 @@ func _paths(k: String) -> void:
 	var pl := []
 	for sk in hd.subclasses:
 		var pd := Paths.path(sk)
-		pl.append("[b]%s[/b]: [color=#%s]%s[/color]" % [hd.subclasses[sk], pd.get("ink", "5a3a2a"), UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))])
+		pl.append("[b]%s[/b]: %s" % [hd.subclasses[sk], UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))])
 	_lbl("Paths, chosen at level 4", Vector2(s[0], s[1] + 8), Vector2(s[2], 24), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	_rich("\n".join(pl), Vector2(s[0] + 22, s[1] + 30), Vector2(s[2] - 44, 76), 16)
 

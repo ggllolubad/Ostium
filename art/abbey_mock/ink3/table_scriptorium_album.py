@@ -78,23 +78,23 @@ def acurl(side):
     finally: X.TOPN, LAY['curl'] = old
 
 
-SLIP = (728, 176, 474, 668)
+SLIP = (728, 157, 474, 684)
 def slip_():
-    """Lucan's account of one card: a sheet of rag paper laid on the right-hand leaf, folded once, its corner lifting"""
+    """Lucan's account of one card: a sheet of rag paper laid on the right-hand leaf, its corner lifting"""
     b = kit.B(); x, y, w, h = SLIP; hy = LIE + .034; g = lambda a, c: at(a, c, hy); p = A([g(x, y + 3), g(x + w * .5, y), g(x + w, y + 2), g(x + w + 2, y + h * .5), g(x + w - 1, y + h), g(x + w * .5, y + h + 2), g(x + 1, y + h - 1), g(x - 1, y + h * .5)]); m = g(x, y + h * .5)[1]
     f = lambda a, c: slip_y(a, c) ; b.add(tk.sheet(tk.ragged([tuple(q) for q in p[::-1]], .010, .0010, 23), 0.0, .0009, f, .0125, 23, .0016), 'sheet', '#cfc4a4', '#ae9f78', (0, 0, 0, .5), shine=0, ink=.9)
-    b.add(tube([(a, float(slip_y(a, m)) + .0010, m + .0004 * np.sin(a * 90)) for a in np.linspace(p[0, 0] + .004, p[2, 0] - .004, 40)], .00045, 4), 'plain', '#8f8260', ink=0, shadow=False); return b
+    return b
 def slip_y(a, c):
     x, y, w, h = SLIP; p0, p1 = at(x, y + h, LIE + .034), at(x + w, y, LIE + .034); u, v = (np.asarray(a) - p0[0]) / (p1[0] - p0[0]), (np.asarray(c) - p0[1]) / (p1[1] - p0[1])
-    return LIE + .0330 + .0035 * np.abs(v - .5) + .0040 * np.clip((u + v - 1.55) / .45, 0, 1) ** 2 + .0055 * np.clip((u + 1 - v - 1.62) / .38, 0, 1) ** 2
+    return LIE + .0330 + .0010 * np.sin(v * 5) + .0040 * np.clip((u + v - 1.55) / .45, 0, 1) ** 2 + .0055 * np.clip((u + 1 - v - 1.62) / .38, 0, 1) ** 2
 
 
 def note(w, h, seed):
     """a scrap folded shut and sealed with the order's wax: what is still to be earned"""
     b = kit.B(); cx, cy = 372, 500; hy = LIE + .024; p0, p1 = at(cx - w / 2, cy + h / 2, hy), at(cx + w / 2, cy - h / 2, hy); X0_, Z0, X1_, Z1 = p0[0], p0[1], p1[0], p1[1]; W, H_ = X1_ - X0_, Z1 - Z0; k = min(1.0, W / .16)
     r = rng(seed); q = [(X0_, Z0), (X0_ + W * .5, Z0 + H_ * .012), (X1_, Z0 - H_ * .01), (X1_ - W * .008, Z0 + H_ * .5), (X1_, Z1), (X0_ + W * .5, Z1 - H_ * .010), (X0_ + W * .006, Z1), (X0_ + W * .01, Z0 + H_ * .5)]
-    f = lambda a, c: hy + .0040 * k + .0030 * k * np.abs((np.asarray(a) - X0_) / W - .52) + .0012 * k * np.sin(np.asarray(c) * 40 + seed); b.add(tk.sheet(tk.ragged(q, .008, .0009, seed), 0.0, .0016 * k, f, .008, seed, .0010), 'sheet', '#cdbf9c', '#ac9a74', (0, 0, 0, .5), shine=0, ink=.9)
-    b.add(tube([(X0_ + W * .52 + .0005 * np.sin(z * 200), float(f(X0_ + W * .52, z)) + .0020 * k, z) for z in np.linspace(Z0 + .002, Z1 - .002, 14)], .0006 * k + .0002, 4), 'plain', '#7c6a48', ink=0, shadow=False)
+    f = lambda a, c: hy + .0040 * k + .0030 * k * np.abs((np.asarray(a) - X0_) / W - (.84 if w > 200 else .5)) + .0012 * k * np.sin(np.asarray(c) * 40 + seed); b.add(tk.sheet(tk.ragged(q, .008, .0009, seed), 0.0, .0016 * k, f, .008, seed, .0010), 'sheet', '#cdbf9c', '#ac9a74', (0, 0, 0, .5), shine=0, ink=.9)
+    if w > 200: b.add(tube([(X0_ + W * .84 + .0005 * np.sin(z * 200), float(f(X0_ + W * .84, z)) + .0020 * k, z) for z in np.linspace(Z0 + .002, Z1 - .002, 14)], .0006 * k + .0002, 4), 'plain', '#7c6a48', ink=0, shadow=False)
     R_ = .0165 * k ** .6; sx, sz = X1_ - R_ * 1.7, Z0 + H_ * .50; y = float(f(sx, sz)) + .0016 * k; m = ball(R_, .0036, R_, 40); an = np.arctan2(m.V[:, 2], m.V[:, 0]); m.V *= (1 + .06 * np.sin(an * 3 + seed) + .045 * np.sin(an * 7 + 1))[:, None] * A((1, 0, 1)) + A((0, 1, 0)); b.add(m.move(sx, y, sz), 'food', '#8a1f16', '#54100c', (.1, 1.2), shine=.55, ink=.8)
     b.add(add([tube([(sx + a * R_ * .5, y + .0032, sz + c * R_ * .5) for a, c in L], .0009 * k ** .5, 4) for L in (((0, -1), (0, 1)), ((-1, .1), (1, .1)))]), 'food', '#a83a2c', None, (0, 1.2), shine=.4, ink=.3); return b
 

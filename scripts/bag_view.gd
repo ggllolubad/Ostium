@@ -157,7 +157,7 @@ func leave() -> void:
 
 # ================================================================== the words
 func _w(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZONTAL_ALIGNMENT_CENTER, w := 360.0) -> Label:
-	return say(t, at, fs, f, col, al, pane, w)
+	return _on_cloth(say(t, at, fs, f, col, al, pane, w), at)
 
 func _gloom(c: Vector2, sz: Vector2, a := 0.7) -> void:
 	super._gloom(c, sz, a)
@@ -1377,11 +1377,13 @@ func _open_leaf(i: int, now := false) -> void:
 	l.add_theme_color_override("icon_normal_color", CREAM)
 	l.add_theme_color_override("icon_hover_color", GILT)
 	if now or is_equal_approx(u, 1.0):
+		_painted(pane)
 		lean(1.0, Callable(), true)
 	else:
 		Sfx.play("hub.hero.select")
 		var s := sheet
 		s.modulate.a = 0.0
+		_painted(pane)
 		lean(1.0, func():
 			if is_instance_valid(s):
 				s.create_tween().tween_property(s, "modulate:a", 1.0, 0.16))
@@ -1410,11 +1412,11 @@ func _foot() -> void:
 		o.modulate = Color.WHITE if mine else Color(0.58, 0.56, 0.56)
 		pane.add_child(o)
 		var nq := fit(String(h.name), 144.0, 21, 17, UiStyle.font_sc)
-		var nm := _w(nq[0], Vector2(x + 112, 890 + (21 - nq[1])), nq[1], UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
+		var nm := say(nq[0], Vector2(x + 112, 890 + (21 - nq[1])), nq[1], UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, pane, 150.0)
 		nm.clip_text = true
 		ampoules(h, Vector2(x + 110, 919), pane)
 		if not h.injuries.is_empty():
-			_w(wounds(h), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
+			say(wounds(h), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, pane, 160.0).clip_text = true
 		if mine:
 			continue
 		var to: int = seat_of.keys().filter(func(q): return seat_of[q] == k)[0]

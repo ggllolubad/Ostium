@@ -190,8 +190,25 @@ func _arrive() -> void:
 	_at(1.0)
 	_room_shown(false)      # nothing of it is seen from here
 
+## What is painted on the table's own cloth and wood leans as the table does: its strokes run to the same point far off as the boards' joints.
+func _lean() -> void:
+	if LaidInk.off() or not leans:
+		return
+	for top in [words, hits]:
+		for l in top.find_children("*", "Label", true, false):
+			if not l.get_meta("painted", false) or not l.is_visible_in_tree():
+				continue
+			var c: Vector2 = body.get_global_transform().affine_inverse() * (l.get_global_transform() * (l.size / 2.0))
+			if not laid.nets.is_empty() and laid.seen(c) != c:
+				continue
+			LaidInk.leant(l, LaidInk.slant(kit.table, c, kit.top))
+
+var leans := true          # the desk that is itself a slope has its own eye
+
 func _process(dt: float) -> void:
 	super._process(dt)
+	if u >= 1.0:
+		_lean()
 	if going != 0:
 		_at(clampf(u + going * minf(dt, 0.05) / (IN_S if going > 0 else OUT_S), 0.0, 1.0))
 		if going > 0 and u >= 1.0:
@@ -291,8 +308,9 @@ func _lbl(text: String, pos: Vector2, sz: Vector2, fs := 17, font: FontFile = nu
 ## an iron has pressed, and no more. What is only spoken (`says_l`) lies on nothing and keeps a full edge.
 func _shadow(l: Label) -> void:
 	var said: bool = l == says_l
-	l.add_theme_color_override("font_outline_color", Color("140d08") if said else Color(0.055, 0.03, 0.02, 0.62))
-	l.add_theme_constant_override("outline_size", 7 if said else 5)
+	l.set_meta("painted", not said)
+	l.add_theme_color_override("font_outline_color", Color("140d08") if said else Color(0.055, 0.03, 0.02, 0.50))
+	l.add_theme_constant_override("outline_size", 7 if said else 4)
 	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55 if said else 0.0))
 	l.add_theme_constant_override("shadow_offset_x", 1)
 	l.add_theme_constant_override("shadow_offset_y", 2 if said else 1)
@@ -641,7 +659,7 @@ func _pager(r: Array, t: String, n: int, at: int, turn: Callable) -> void:
 	if n <= 1:
 		return
 	var c: float = r[0] + r[2] / 2.0
-	_shadow(_lbl("%d of %d" % [at + 1, n], Vector2(c + tw / 2.0 + 40, r[1] + 3), Vector2(64, 24), 15, UiStyle.font_it, PENCIL, HORIZONTAL_ALIGNMENT_LEFT, words))
+	_shadow(_lbl("%d of %d" % [at + 1, n], Vector2(c + tw / 2.0 + 32, r[1] + 3), Vector2(64, 24), 15, UiStyle.font_it, PENCIL, HORIZONTAL_ALIGNMENT_LEFT, words))
 	for d in [-1, 1]:
 		var b := _spot_button()
 		b.text = "‹" if d < 0 else "›"

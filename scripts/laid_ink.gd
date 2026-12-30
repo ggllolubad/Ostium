@@ -171,6 +171,50 @@ static func _mesh(list: Array) -> ArrayMesh:
 	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
 	return m
 
+# ------------------------------------------------------------------ a word painted on cloth or stone
+static var _paint: ShaderMaterial
+
+## A single label that stands straight on a flat ground (the blanket, a hero's cloth, the floor): painted there, not hung in the air before it. `eye`: gives the camera (TableSet.Cam) that
+## looks at that ground, so that the letters lean as everything drawn on it does; without one they stand upright.
+static func paint(l: Label, eye := Callable(), ground := 0.0, edge := 0.6) -> Label:
+	l.add_theme_color_override("font_outline_color", Color(0.055, 0.03, 0.02, edge))
+	l.add_theme_constant_override("outline_size", 4)
+	l.add_theme_constant_override("shadow_outline_size", 0)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	if off():
+		return l
+	if _paint == null:
+		_paint = ShaderMaterial.new()
+		_paint.shader = load("res://shaders/painted.gdshader")
+	l.material = _paint
+	if eye.is_valid():
+		var n := Lean.new()
+		n.eye = eye
+		n.ground = ground
+		l.add_child(n)
+	return l
+
+## How a letter leans that is drawn on the level ground at the stage point c: how far its foot goes aside for each px it goes down.
+static func slant(cam: TableSet.Cam, c: Vector2, ground: float) -> float:
+	var w := cam.at(c, ground)
+	var far := cam.see(w + Vector3(0, 0, 0.05)) - cam.see(w)
+	return 0.0 if far.y > -0.5 else clampf(far.x / far.y, -0.30, 0.30)       # as far as it still reads well
+
+static func leant(c: Control, k: float) -> void:
+	var h := c.size / 2.0
+	RenderingServer.canvas_item_set_transform(c.get_canvas_item(), c.get_transform() * Transform2D(Vector2.RIGHT, Vector2(k, 1.0), Vector2(-k * h.y, 0.0)))
+
+class Lean:
+	extends Node
+	var eye: Callable
+	var ground := 0.0
+	func _process(_dt: float) -> void:
+		var l := get_parent() as Label
+		var cam: TableSet.Cam = eye.call()
+		if cam == null or not l.is_visible_in_tree():
+			return
+		LaidInk.leant(l, LaidInk.slant(cam, l.get_global_transform() * (l.size / 2.0), ground))
+
 # ------------------------------------------------------------------ to and fro
 static func _through(q: Dictionary, p: Vector2) -> Vector2:
 	var nx := int(q.n[0])

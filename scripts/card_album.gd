@@ -29,7 +29,7 @@ const CARD_K := 145.0 / 186.0      # a card laid in its place on the leaf
 const CARD_AT := Vector2(3.5, 4)
 const COINS := [["S", "Starting cards and kit", "Starting"], ["C", "Common", "Common"], ["U", "Uncommon", "Uncommon"], ["R", "Rare", "Rare"], ["X", "Path cards", "Path"], ["L", "Legendary", "Legend"]]
 const SHOWS := [["all", "every card"], ["set", "set down"], ["missing", "still to find"]]
-const TAB_NAME := {"worlds": "Worlds", "neutral": "Common stock", "grim": "Afflictions"}
+const TAB_NAME := {"worlds": "Worlds", "neutral": "Stock", "grim": "Afflictions"}
 const GRAPH := Color(0.16, 0.145, 0.125, 0.95)
 const OWN := 0.985                 # LaidInk: a picture with this cover keeps its own colours instead of being printed on the ground
 const TABS_Y := 170.0
@@ -166,6 +166,9 @@ func _swing_in() -> void:
 	swing = Swing.new()
 	swing.host = self
 	add_child(swing)
+	swing.over = func():
+		if table != null:
+			table.tongues_in(true)
 	swing.done = func():
 		swing = null
 		if table != null:
@@ -221,6 +224,7 @@ class Swing:
 	var dir := 1
 	var t := 0.0
 	var done: Callable
+	var over := Callable()       # called once, when it lies over the Codex
 	var tx: Texture2D
 	var S: Dictionary
 	var O: Dictionary
@@ -243,6 +247,9 @@ class Swing:
 			f.call()
 			queue_free()
 			return
+		if over.is_valid() and t > UP:
+			over.call()
+			over = Callable()
 		queue_redraw()
 
 	static func _e(x: float) -> float:
@@ -281,11 +288,12 @@ class Swing:
 		_dark(Rect2(g, LAID_SHUT.position.y + 6, LAID_SHUT.size.x + 4, LAID_SHUT.size.y), 12.0, 0.5)
 		var right := Rect2(g, open.position.y, open.end.x - g, open.size.y)
 		_part(O, right, right)
-		var side := Rect2(LAID_SHUT) if c > 0.0 else Rect2(open.position, Vector2(g - open.position.x, open.size.y))
+		_tongues()
+		var side := Rect2(g, whole.position.y, whole.end.x - g, whole.size.y) if c > 0.0 else Rect2(open.position, Vector2(g - open.position.x, open.size.y))
 		var w := side.size.x
 		# what the cover throws on both sides
 		var x := g + c * w
-		var far := g + (LAID_SHUT.size.x if c > 0.0 else -w)
+		var far := g + (w if c > 0.0 else -w)
 		draw_polygon(PackedVector2Array([Vector2(x, side.position.y), Vector2(lerpf(x, far, 0.5), side.position.y), Vector2(lerpf(x, far, 0.5), side.end.y), Vector2(x, side.end.y)]),
 			PackedColorArray([Color(0.05, 0.03, 0.02, 0.5 * s), Color(0.05, 0.03, 0.02, 0), Color(0.05, 0.03, 0.02, 0), Color(0.05, 0.03, 0.02, 0.5 * s)]))
 		var d := S if c > 0.0 else O
@@ -308,6 +316,31 @@ class Swing:
 				var sx: float = g + v.x * w * (1.0 if c > 0.0 else -1.0)
 				U.append((u0 + (Vector2(sx, yy) - all.position) * uk) / ts)
 			draw_primitive(P, PackedColorArray([col, col, col, col]), U, tx)
+		# the board's own thickness at its free edge
+		var hh := w * s
+		var kk := 1800.0 / (1800.0 - hh)
+		var e0 := Vector2(800.0 + (g + c * w - 800.0) * kk, 500.0 + (side.position.y + 6.0 - 500.0) * kk)
+		var e1 := Vector2(e0.x, 500.0 + (side.end.y - 6.0 - 500.0) * kk)
+		var th := 3.0 + 9.0 * s
+		var ex := th / 2.0 - 2.0
+		draw_line(e0 + Vector2(ex, 0), e1 + Vector2(ex, 0), Color("17100b"), th + 3.0, true)
+		draw_line(e0 + Vector2(ex, 2), e1 + Vector2(ex, -2), Color("4a2018"), th - 1.0, true)
+		draw_line(e0 + Vector2(ex - th * 0.25, 4), e1 + Vector2(ex - th * 0.25, -4), Color("74382a"), 1.2, true)
+
+	## The names on the tongues are there from the first moment.
+	func _tongues() -> void:
+		var i0 := CardBook.sections().find(host.sec)
+		var m: Dictionary = host.kit.sheet("album").map
+		if m.has("atab_%d" % i0):
+			var r := _rect(m["atab_%d" % i0])
+			_part(m["atab_%d" % i0], r, r)
+		for l in host.tabs_c.get_children():
+			if l is Label:
+				var f: Font = l.get_theme_font("font")
+				var fs: int = l.get_theme_font_size("font_size")
+				var b: Vector2 = l.position + Vector2(0, (l.size.y + f.get_ascent(fs) - f.get_descent(fs)) / 2.0)
+				draw_string_outline(f, b, l.text, HORIZONTAL_ALIGNMENT_CENTER, l.size.x, fs, 4, Color("1c0d08"))
+				draw_string(f, b, l.text, HORIZONTAL_ALIGNMENT_CENTER, l.size.x, fs, l.get_theme_color("font_color"))
 
 # ================================================================== the list on the leaves
 func _list() -> Array:
@@ -595,8 +628,8 @@ func _slot(id: String, at: Vector2) -> Control:
 			_laid_pic("anote_%d" % (hash(id) % 2), Rect2(Vector2.ZERO, note.size), note)
 			var t: Dictionary = Unlocks.tasks().get(id, {})
 			var tier: String = {"early": "an early task", "progress": "a steady task", "hard": "a hard task"}.get(String(t.get("tier", "")), "a task")
-			_lbl("To be earned", Vector2(4, 14), Vector2(92, 22), 16, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, note)
-			_para("a mystery" if t.get("mystery", false) else tier, Vector2(8, 38), Vector2(86, 36), 15, UiStyle.font_it, INK, note)
+			_lbl("To be earned", Vector2(9, 14), Vector2(88, 22), 15, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, note)
+			_para("a mystery" if t.get("mystery", false) else tier, Vector2(11, 38), Vector2(84, 36), 15, UiStyle.font_it, INK, note)
 	# the catch over it all: hover lifts the card a little off the leaf, a click lifts it out
 	var hit := Control.new()
 	hit.size = L_POCKET
@@ -711,7 +744,7 @@ func _build_tabs() -> void:
 		var shut := CardBook.sealed(s)
 		var t := "sewn shut" if shut else String(TAB_NAME.get(s, CardBook.title(s))).trim_prefix("The ")
 		var f: FontFile = UiStyle.font_it if shut else UiStyle.font_sc
-		var l := _lbl(t, r.position + Vector2(2, 1), r.size - Vector2(10, 4), _fit(f, t, r.size.x - 12, 19, 13), f, Color("ffe9b8") if on else (Color("cbb08a") if shut else Color("f3d9a0")), HORIZONTAL_ALIGNMENT_CENTER, tabs_c)
+		var l := _lbl(t, r.position + Vector2(-2, 1), r.size - Vector2(4, 4), 16, f, Color("ffe9b8") if on else (Color("cbb08a") if shut else Color("f3d9a0")), HORIZONTAL_ALIGNMENT_CENTER, tabs_c)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		l.add_theme_color_override("font_outline_color", Color("1c0d08"))
@@ -826,7 +859,7 @@ func _lift_fill(from := Vector2(-1, -1)) -> void:
 	cv.position = LIFT_AT
 	cv.base_y = LIFT_AT.y
 	if st == "locked":
-		cv.modulate = Color(0.6, 0.55, 0.5, 0.95)   # still in Lucan's locked press
+		cv.modulate = Color(0.80, 0.75, 0.69)   # still in Lucan's locked press
 	lift_card.add_child(cv)
 	if st == "missing":
 		cv.fx_mat.set_shader_parameter("dim", 0.85)   # only Lucan's sketch of it so far: drained to graphite
