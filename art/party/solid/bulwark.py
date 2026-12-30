@@ -31,7 +31,7 @@ def body(G,path):
     def bp(U,V_):
         a=(U*2-1)*1.60;top=512-34*np.exp(-(a/.62)**2)*0-30*np.exp(-(a/.55)**2)+6*np.exp(-((np.abs(a)-.85)/.25)**2)-40*ss(1.05,1.6,np.abs(a));bot=372-7*np.cos(a);h=top+(bot-top)*V_
         t=(h-372)/140;o=5+15*np.clip(np.sin(np.pi*np.clip(t*1.02+.02,0,1)),0,1)**.8*np.cos(a*.62)+5.5*np.exp(-np.abs(a)/.13)*np.clip(t*3,0,1)
-        for (da,dh,r,d) in ((.55,452,.17,9),(-.35,410,.14,6),(1.0,430,.10,4)): o=o-d*np.exp(-((a-da)/r)**2-((h-dh)/(r*95))**2)
+        for (da,dh,r,d) in ((.62,446,.10,6),(-.35,410,.14,6),(1.05,424,.08,4)): o=o-d*np.exp(-((a-da)/r)**2-((h-dh)/(r*95))**2)
         return trunk(a,h,o)
     def bk(U,V_): a=np.pi+(U*2-1)*1.62;h=524-20*np.exp(-((a-np.pi)/.6)**2)*0+(372-524)*V_;t=(h-372)/150;return trunk(a,h,3+7*np.sin(np.pi*np.clip(t,0,1))-3*np.exp(-np.abs(a-np.pi)/.12))
     G.sheet(bk,80,40,3.4,STEEL,'torso',out=OUT,name='back',uvs=(290,150))
@@ -240,6 +240,8 @@ def door(G,path):
     for i,(x,y) in enumerate(((2,322),(11,329),(20,330),(29,325))): G.stain(D(x,y-22,10),8.5,5.5+i%2)
     G.stain(D(15,290,10),17,2.4);G.stain(D(-34,250,10),9,2.);G.stain(D(-14,170,10),7,1.5);G.stain(D(52,100,10),13,1.);G.stain(D(-20,18,10),60,.1,.8,1);G.stain(D(45,14,10),55,.1,.8,1)
 def bedroll(G):
+    for sg in (-1,1): # the strap it hangs by, from the roll over the shoulder to the breastplate
+        P=np.array([trunk(np.array(t),np.array(h),o) for t,h,o in ((np.pi+.2*sg,540.,18.),(np.pi+.75*sg,540.,14.),(np.pi+1.25*sg,520.,13.))]);G.tube(spline(P,20),4.2,LEATH,'bedroll',rb=1.6,up=OUT(spline(P,20)),exp=4,name='sling',lw=.8)
     c=trunk(np.array(np.pi+.05),np.array(548.),30.);d=nrm(r0*.80+UP*.34-f0*.25);G.tube(np.array([c+d*t for t in np.linspace(-62,62,40)]),29,QUILT,'bedroll',m=44,name='roll',lw=1.25,disp=lambda s,p:1.6*np.sin(p*3+s*4)-4.5*(np.exp(-((s-.24)/.03)**2)+np.exp(-((s-.76)/.03)**2)),tb=-.02,hatch=1.2)
     e=c+d*62.5;ax1=perp(UP,d);ax2=np.cross(d,ax1);t=np.linspace(0,4.6*np.pi,120);G.tube(e+np.outer(np.cos(t)*(3+t/14.5*24),ax1)+np.outer(np.sin(t)*(3+t/14.5*24),ax2),2.4,QUILT,'bedroll',m=7,name='turns',lw=.9,tb=.12)
     for t in (-32,32): 
