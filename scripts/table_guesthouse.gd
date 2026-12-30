@@ -3,11 +3,15 @@ extends TableView
 ## The Hosteller's board. In the middle the guest book lies open: at the left the guests, a press on a line turns to that guest; at the right that guest, whole. Over it a
 ## letter from every stranger at the gate, its price pinned to it: a press signs them in. At your left his key-board, a hook to a bed: the key while it is free, the guest's slip
 ## when it is taken. At your right, on his travelling-cloth, what the chosen guest wears, and the two slips that take them into the company or send them away.
-## Everything the panel did (ShopPanel._build_guesthouse) is done here.
+## Everything the panel did (ShopPanel._build_guesthouse) is done here. A press on what they wear, or on an empty place, turns the right page to what the
+## armoury holds for that place (Cole, 2026-12-29): a press on a line puts it on, and what was worn goes back to the armoury.
 
 const PER := 8              # beds to a key-board, lines to a page
 const LETTERS := 3
+const FIT := 6              # lines of the armoury to a page
 
+var fit_slot := ""          # the place being filled from the armoury: the right page shows what fits it ("": the guest)
+var fit_page := 0
 var seat_of := {}           # a stranger's id -> where their letter lies: it stays there when another is signed
 
 static func goods(k: TableSet, v := {}) -> Array:
@@ -63,7 +67,9 @@ func goods_now() -> Array:
 	var J := kit.J
 	var out := goods(kit, {"hero": sel_hero})
 	for w in out:
-		w.tip = _item_tip(w.ref) + "\n\nMother Hild fits gear at the anvil."
+		var place := String(w.key).trim_prefix("gear:")
+		w.tip = _item_tip(w.ref) + "\n\nClick to change it for something from the armoury, or take it off."
+		w.cb = func(): _turn_slot(place)
 	var ostia := int(Run.meta.ostia)
 	var ros: Array = Run.meta.roster
 	var beds: int = Abbey.beds()
@@ -136,7 +142,36 @@ func _red(b: Button) -> void:
 
 func _turn_to(id: int) -> void:
 	sel_hero = id
+	fit_slot = ""
 	refresh()
+
+## The right page turns to what the armoury has for this place, and back again at a second press.
+func _turn_slot(slot: String) -> void:
+	fit_slot = "" if fit_slot == slot else slot
+	fit_page = 0
+	Sfx.play("ui.tab")
+	refresh()
+
+## What of the armoury this hero could wear in this place.
+static func fitting(h: Dictionary, slot: String) -> Array:
+	var kind := "trinket" if slot.begins_with("trinket") else slot
+	return Run.meta.armoury.filter(func(it):
+		var g: Dictionary = Run.C.gear[it.id]
+		return g.slot == kind and (g.cls == null or g.cls == h.key))
+
+func _put_on(id: int, slot: String, it: Dictionary) -> void:
+	var h := Abbey.hero(id)
+	var i: int = Run.meta.armoury.find(it)      # in co-op the save may have been read anew since: the like of it
+	if h.is_empty() or i < 0:
+		refresh()
+		return
+	fit_slot = ""
+	act(Abbey.equip(h, Run.meta.armoury[i], slot))
+
+func _take_off(id: int, slot: String) -> void:
+	var h := Abbey.hero(id)
+	fit_slot = ""
+	act(Abbey.unequip(h, slot) if not h.is_empty() else "")
 
 ## Signed: the letter goes into the book, the key leaves its hook, and the book turns to the new guest.
 func _sign(i: int, s: int) -> void:
@@ -148,6 +183,7 @@ func _sign(i: int, s: int) -> void:
 	var line := Abbey.recruit(i)
 	if not Abbey.hero(id).is_empty():
 		sel_hero = id
+		fit_slot = ""
 		page = n / PER
 	act(line)
 
@@ -218,6 +254,9 @@ func _guest() -> void:
 	if h.is_empty():
 		_lbl("Choose a name in the book.", Vector2(x, y + 150), Vector2(w, 30), 19, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		return
+	if fit_slot != "":
+		_armoury(h, x, y, w)
+		return
 	_portrait(h.key, Vector2(x + 4, y + 6), Vector2(106, 127), true, null, not Abbey.can_descend(h))
 	var tx := x + 126
 	var tw := w - 126
@@ -243,6 +282,51 @@ func _guest() -> void:
 	_lbl(("Wounds: " + ", ".join(notes)) if not notes.is_empty() else "No wounds that show.", Vector2(x + 2, y + 288), Vector2(w - 4, 76), 19, UiStyle.font_it, RUBRIC if not notes.is_empty() else BROWN)
 	var worn := Run.SLOTS.filter(func(s): return not h.gear[s].is_empty()).size()
 	_lbl("%d cards in the deck%s.\nGear worn: %d of 4." % [h.deck.size(), (" · " + Run.C.subclass_text.get(h.subclass, [""])[0]) if h.subclass != "" else "", worn], Vector2(x + 2, y + 370), Vector2(w - 4, 56), 19, UiStyle.font_it, BROWN)
+
+## The right page turned to the armoury: what fits the chosen place, a line each.
+func _armoury(h: Dictionary, x: float, y: float, w: float) -> void:
+	var slot := fit_slot
+	var id := int(h.id)
+	var worn: Dictionary = h.gear[slot]
+	var hd := _lbl("From the armoury", Vector2(x, y - 6), Vector2(w, 34), 27, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	hd.set_meta("no_flair", true)
+	_lbl("%s for %s · now %s" % [String(SLOT_NAMES[slot]), String(h.name).get_slice(" ", 0), Abbey.item_name(worn) if not worn.is_empty() else "empty"], Vector2(x, y + 28), Vector2(w, 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	var list := fitting(h, slot)
+	var pages := TableSmithy.pages(list.size(), FIT)
+	fit_page = clampi(fit_page, 0, pages - 1)
+	var ry := y + 56
+	for i in range(fit_page * FIT, mini(list.size(), fit_page * FIT + FIT)):
+		var it: Dictionary = list[i]
+		_row(Vector2(x - 6, ry - 1), Vector2(w + 12, 49), func(): _put_on(id, slot, it), false, _item_tip(it) + "\n\nClick to put it on.")
+		_icon(it.id, Vector2(x + 2, ry + 3), Vector2(42, 42))
+		var nm := Abbey.item_name(it)
+		_lbl(nm, Vector2(x + 50, ry + 1), Vector2(w - 52, 26), _fit_fs(nm, w - 54, 19, 14), UiStyle.font_sc, _rar_col(it))
+		var l := _lbl(String(Run.C.gear[it.id].text), Vector2(x + 50, ry + 25), Vector2(w - 52, 22), 14, UiStyle.font_it, BROWN)
+		l.clip_text = true
+		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		ry += 51
+	if list.is_empty():
+		_lbl("Nothing in the armoury fits here. Gear found below comes home to it, and Fenn sells more at the Almonry.", Vector2(x + 10, y + 130), Vector2(w - 20, 90), 18, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+	if pages > 1:
+		for d in [-1, 1]:
+			var b := _turn(d, fit_page + d >= 0 and fit_page + d < pages, func(): fit_page += d; refresh())
+			b.position = Vector2(x + (w - 34 if d > 0 else 0), y - 14)
+	_margin("Back to %s" % String(h.name).get_slice(" ", 0), Vector2(x, y + 388), 150.0, func(): _turn_slot(slot), "The guest's own page.", true)
+	if not worn.is_empty():
+		_margin("Take it off", Vector2(x + w - 120, y + 388), 120.0, func(): _take_off(id, slot), "%s goes back to the armoury." % Abbey.item_name(worn), false)
+
+## A word written at the foot of the page.
+func _margin(t: String, at: Vector2, w: float, cb: Callable, tip: String, back: bool) -> void:
+	var b := Button.new()
+	b.text = t
+	b.position = at
+	b.size = Vector2(w, 30)
+	b.focus_mode = Control.FOCUS_NONE
+	b.add_theme_font_size_override("font_size", 18)
+	b.tooltip_text = tip
+	Ink.link(b, back)
+	b.pressed.connect(cb)
+	words.add_child(b)
 
 func _strangers() -> void:
 	var L_: Dictionary = kit.J.letters
@@ -298,7 +382,10 @@ func _wears() -> void:
 			var b := _spot_button()
 			b.position = at - Vector2(66, 40)
 			b.size = Vector2(132, 80)
-			b.tooltip_text = "%s: empty. Mother Hild fits gear at the anvil." % s
+			b.tooltip_text = "%s: empty.\nClick to see what the armoury has for it." % s
+			b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+			var place: String = Run.SLOTS[i]
+			b.pressed.connect(func(): _turn_slot(place))
 			words.add_child(b)
 		else:
 			_named(Abbey.item_name(it), at.x, at.y + G.name, G.cell - 4, 16, TableSmithy._rar(it), 13)

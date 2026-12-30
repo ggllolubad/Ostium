@@ -15,6 +15,7 @@ const ACTIONS := [
 	["log", "Open the fight's record", KEY_L],
 	["glossary", "Open the glossary", KEY_G],
 	["paths", "Open the Paths sheet", KEY_P],
+	["deck", "Open a hero's deck in a fight", KEY_D],
 	["fullscreen", "Windowed or fullscreen", KEY_F11],
 ]
 ## Keys that cannot be given to a shortcut: they already mean something everywhere.
