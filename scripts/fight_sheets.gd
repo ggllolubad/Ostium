@@ -265,7 +265,7 @@ static func course_ink(el: String) -> Color:
 ## The Conjunctions (playtest 2026-12-01): all fifteen pairs, their names and what they do.
 static func conjunctions(host: Node, close: Callable) -> Control:
 	var w := 1300.0
-	var made := _sheet(host, "Conjunctions", "[i]A [color=#a3261b]Volatile[/color] course that lands on a unit carrying a different course sets off their Conjunction at once and spends the stacks: more stacks, more power. [color=#3f4c58]Stable[/color] courses wait.[/i]", Keys.name_of("glossary"), w, close)
+	var made := _sheet(host, "Conjunctions", "[i]A [color=#a3261b]Volatile[/color] course that lands on a unit carrying a different course sets off their Conjunction at once and spends the stacks: more stacks, more power. If it meets none, it stays Volatile until the round ends. [color=#3f4c58]Stable[/color] courses wait.[/i]", Keys.name_of("glossary"), w, close)
 	var p: Panel = made[0]
 	var keys: Array = Data.REACTIONS.keys()
 	keys.sort_custom(func(a, b): return String(Data.REACTIONS[a].name) < String(Data.REACTIONS[b].name))

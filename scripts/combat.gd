@@ -3086,6 +3086,7 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 	if src.get("side", "") == "hero" and t.side == "enemy":
 		tally(s, "apply_" + e, n)
 		tally(s, "apply_any", n)
+	var live := 0
 	if attr == "volatile":
 		var reacted := false
 		for o in Data.ELEMENTS:
@@ -3093,23 +3094,56 @@ static func _apply_element(s: Dictionary, src: Dictionary, t: Dictionary, e: Str
 				continue
 			var consumed: int = min(n * 2, t.elements[o])
 			t.elements[o] -= consumed
-			s.reactions_round = s.get("reactions_round", 0) + 1
-			s.last_consumed = consumed   # read by the Brimstone Lamp
-			_reaction(s, src, t, e, o, min(MAX_REACTION_POWER + src.get("st", {}).get("cap", 0), n + consumed) + Paths.used_up_bonus(src, o, consumed))
+			_set_off(s, src, t, e, n, o, consumed)
 			reacted = true
 		if reacted:
 			return
+		live = n
 		n = Paths.lone_volatile(src, e, n)
+	elif RULES.get("volatile_lives", true):
+		n = _meets_live(s, src, t, e, n)
+		if n <= 0 or t.dead:
+			return
 	t.elements[e] += n
 	t.fresh[e] = true
 	if t.side == "enemy" and src.get("side", "") == "hero" and not t.get("rainbow", false) and elements_on(t) >= 6:
 		t.rainbow = true
 		tally(s, "spectrum6")   # starting-deck task: a foe bearing all six courses
-	# a Volatile stack that met nothing to react with settles like any other: every stack on a unit sits Stable
+	if live > 0 and RULES.get("volatile_lives", true):
+		# a Volatile stack that met nothing stays live until the round ends (Cole, 2026-12-30), so which of two cards comes
+		# first does not matter; then it settles, and every stack on the unit sits Stable (end_round)
+		t.live = t.get("live", {})
+		t.live[e] = {"n": live_of(t, e) + live, "by": int(src.get("id", -1))}
 	_ev(s, {"t": "element", "unit": t.id, "e": e, "n": n, "vol": attr == "volatile"})
 	_log(s, "%s gains %d %s." % [t.name, n, Data.ELEMENT_STATUS[e]])
 	if RULES.traits and t.side == "enemy" and src.get("side", "") == "hero" and _trigger(s, "trait_course_%d" % t.id):
 		_trait(s, t, "course", [t], e)
+
+## How many of a unit's stacks of a course are still live: Volatile, laid this round, met by nothing yet.
+static func live_of(u: Dictionary, e: String) -> int:
+	return mini(int(u.get("live", {}).get(e, {}).get("n", 0)), int(u.elements[e]))
+
+## n Volatile stacks of e meet `used` stacks of o on t: the Conjunction, credited to whoever laid the Volatile course.
+static func _set_off(s: Dictionary, src: Dictionary, t: Dictionary, e: String, n: int, o: String, used: int) -> void:
+	s.reactions_round = s.get("reactions_round", 0) + 1
+	s.last_consumed = used   # read by the Brimstone Lamp
+	_reaction(s, src, t, e, o, min(MAX_REACTION_POWER + src.get("st", {}).get("cap", 0), n + used) + Paths.used_up_bonus(src, o, used))
+
+## A Stable course lands on a unit that carries live stacks of others: each sets off its Conjunction at once, as it would
+## have done had it landed second, and is spent. Returns how many of the landing stacks are left to settle.
+static func _meets_live(s: Dictionary, src: Dictionary, t: Dictionary, e: String, n: int) -> int:
+	for o in Data.ELEMENTS:
+		var v := live_of(t, o)
+		if o == e or v <= 0 or n <= 0 or t.dead:
+			continue
+		var by := find(s, int(t.live[o].by))
+		t.live.erase(o)
+		t.elements[o] -= v
+		var used: int = min(v * 2, n)
+		n -= used
+		_ev(s, {"t": "element", "unit": t.id, "e": e, "n": used, "vol": false})
+		_set_off(s, by if not by.is_empty() else src, t, o, v, e, used)
+	return n
 
 ## The Vessel holds up to HOLD_CAP stacks of each course (Gate 2 decision 10); overflow is lost.
 const HOLD_CAP := 6
@@ -3472,6 +3506,7 @@ static func end_round(s: Dictionary) -> void:
 		if not fs.has("anchor"):
 			u.st.anchor = max(0, u.st.anchor - 1)
 		u.turned = -1
+		u.erase("live")   # what is still Volatile when the round ends settles
 		for e in Data.ELEMENTS:
 			if u.fresh[e]:
 				u.fresh[e] = false
