@@ -55,8 +55,8 @@ func _initialize() -> void:
 	var many := share(3000)
 	Run.r.erase("endless")
 	var one: float = 1.0 / Run.C.events.filter(func(e): return e.get("world", "drowned") == "drowned").size()
-	ok(few > 0.0 and few < one, "in a descent it comes less often than another event (%.3f, another %.3f)" % [few, one])
-	ok(many > one * 2.0, "in the endless descent it comes a good deal more often (%.3f)" % many)
+	ok(few > one and few < 0.25, "in a descent about one event in five or six is this one (%.3f, another %.3f)" % [few, one])
+	ok(many > few * 1.5 and many < 0.5, "in the endless descent it comes a good deal more often (%.3f)" % many)
 	Run.r.event_worlds = {"empty_sickbed": "drowned"}
 	ok(Run.event_odds(ev()) == 0.0, "once in a world")
 	Run.r.world = "rime"

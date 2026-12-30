@@ -5380,8 +5380,8 @@
    "place": "sickbed",
    "take": 2,
    "odds": {
-    "descent": 0.6,
-    "endless": 3.0
+    "descent": 2.5,
+    "endless": 6.0
    },
    "options": [
     {
