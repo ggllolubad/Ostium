@@ -246,28 +246,29 @@ static func arc(layer: Node, from: Vector2, to: Vector2, col: Color, o := {}) ->
 static func ring(layer: Node, pos: Vector2, col: Color, r0: float, r1: float, dur: float, w := 4.0, squash := 0.42, add := false) -> void:
 	if not _ok(layer):
 		return
-	var l := Line2D.new()
-	var pts := PackedVector2Array()
-	for i in 49:
-		var a := TAU * i / 48.0
-		pts.append(Vector2(cos(a), sin(a) * squash))
-	l.points = pts
-	l.closed = true
-	l.default_color = col
-	l.position = pos
-	l.scale = Vector2(r0, r0)
-	l.width = w / max(1.0, r0)
-	if add:
-		l.material = _additive()
-	layer.add_child(l)
-	var tw := l.create_tween().set_parallel(true)
+	# a brushed ring (2026-12-30), not a clean ellipse: rough, broken, thinning as it dries
+	var r := ColorRect.new()
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	r.size = Vector2(256, 256)
+	r.pivot_offset = r.size * 0.5
+	r.position = pos - r.size * 0.5
+	var m := ShaderMaterial.new()
+	m.shader = BlowFx.SH
+	m.set_shader_parameter("kind", 5)
+	m.set_shader_parameter("core", Color(col.lerp(Color.WHITE, 0.45), 1.0))
+	m.set_shader_parameter("body", Color(col, 1.0))
+	m.set_shader_parameter("ink", Color(col.darkened(0.7), 1.0))
+	m.set_shader_parameter("seed", randf() * 30.0)
+	r.material = m
+	r.modulate.a = clampf(col.a * (0.65 + w * 0.07), 0.0, 1.0)
+	layer.add_child(r)
+	var tw := r.create_tween()
 	tw.tween_method(func(t: float) -> void:
 		var e := 1.0 - pow(1.0 - t, 3.0)
-		var r: float = lerp(r0, r1, e)
-		l.scale = Vector2(r, r)
-		l.width = lerp(w, w * 0.4, t) / max(1.0, r), 0.0, 1.0, dur)
-	tw.tween_property(l, "modulate:a", 0.0, dur * 0.6).set_delay(dur * 0.4)
-	_free_after(l, dur + 0.05)
+		var k: float = lerpf(r0, r1, e) / 110.0
+		r.scale = Vector2(k, k * squash)
+		m.set_shader_parameter("t", 0.3 + 0.7 * t), 0.0, 1.0, dur)
+	_free_after(r, dur + 0.05)
 
 ## A flat pool on the floor that spreads, holds and soaks away.
 static func pool(layer: Node, pos: Vector2, col: Color, r: float, dur: float, edge := Color(0, 0, 0, 0)) -> void:

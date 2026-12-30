@@ -204,3 +204,32 @@ clip samples cleanly, hero clips only key bones the rig has, and every card reac
   `hand_f` (the fore-end). Non-Shot attacks and course cards play accuse or fling, Rites proclaim, bow Rites span.
 - Audit notes: the bill's `floor` findings (40 to 70 px) are the layer's used rectangle turned on the diagonal, not
   opaque art (the head lands at waist height); span's off hand stays at full stretch toward the fore-end at the floor.
+
+## Second generation (from 2026-12-30, branch motion-revamp)
+
+Cole: idles that only bob, attacks that all feel like one slash, effects that should be "big and powerful". Measured before: every hero idle was two or
+three keys moving the body 1 to 3 degrees; 206 of 252 foe sets borrowed the idle of their kind; each hero's three commonest clips covered 46 to 64 % of
+their cards; 468 of 945 cards landed as the same plain rings; a struck foe recoiled about a quarter of a second after the blow.
+
+**What a set can now say** (`tools/anim/revamp.py` heroes, `tools/anim/revamp_foes.py` foes, laid over the old sets):
+
+| Key | What it does |
+|---|---|
+| `"e": "flow"` | the channel passes through the key without stopping (every other ease halts at each key) |
+| `life` | `breath` (rate a minute, depth; runs chest, shoulders, head; faster when hurt), `acts` (small clips with weights, every `gap` seconds, never the same twice running, never more than two figures at once), `stance` (`attack`, `guard`, `cast`: a loop it comes into when that is what it will do next: a hero by the first card in the Ordo, a foe by its intent) |
+| `dash` | `[gone, there, leaving, home]`: the figure runs at its target and back. `stay` px left between them, `most` the furthest it goes, `hop` height, `stride` / `step` of the legs, `"to": "far"` for the last of the line |
+| `edge` | `{"bone", "from"}` what it strikes with, for the stroke in the air (`"none"`: nothing) ; a clip can name its own |
+| `feet` | `{"thigh_n": [[from, to, dx, dy]]}` a planted foot lifted and set down by the clip (a stamp) |
+| `big` | the blow is shown as a heavy one whatever it deals |
+| `robed` (heroes) | the feet go with the hem |
+
+**Flicking** (`tests/motion_jitter.gd`, 60 fps, every clip of every rig). Three causes, all in `MotionPlayer`: the floor argued with a swing each frame (now
+`_floor_need` asks once, holds, lets go slowly, through a critically damped follow; what a hand holds may pass 30 px into the floor); an elbow folded past
+180 degrees jumped to the other limit (now followed across it); a planted foot or a second hand jumped when its target did (`_settle_joints`, the feet's `lag`).
+
+**Where a blow lands** (`scripts/blow_fx.gd`, `blow_trail.gd`, `spell_fx.gd`; shaders `ink_blow`, `ink_trail`, `flame_body`, `air_shock`). The stroke is drawn along the
+weapon's real path; the mark opens the way the weapon went; blood only when it wounds, sparks when it is blocked; both figures hang for 0.05 to 0.1 s; the struck one
+recoils in that moment. Each calling has its own guard, power and mark (`BlowFx.STYLE`). No starbursts, no plain rings, no clean shapes: those were tried and looked like a comic.
+
+**Before a set is done:** `python3 tools/anim/lint.py`, `motion_jitter.gd` on the rig, `tests/motion_sheet.gd` (nine moments of each clip with the stroke) looked over
+for elbows, knees, blades through faces and feet, then a filmed fight (`tests/revamp_film.gd`), then a reviewer who did not make it.

@@ -66,26 +66,7 @@ static func burst(layer: Node, pos: Vector2, col: Color, o := {}) -> CPUParticle
 	return p
 
 static func ring(layer: Node, pos: Vector2, col: Color, r0: float, r1: float, dur := 0.4, width := 4.0) -> void:
-	var l := Line2D.new()
-	var pts := PackedVector2Array()
-	for i in 41:
-		var a := TAU * i / 40.0
-		pts.append(Vector2(cos(a), sin(a) * 0.55))
-	l.points = pts
-	l.width = width
-	l.default_color = col
-	l.position = pos
-	l.scale = Vector2(r0, r0)
-	l.width = width / max(1.0, r0)
-	layer.add_child(l)
-	# scale and width move together, so the line keeps the width asked for all the way out
-	var tw := l.create_tween().set_parallel(true)
-	tw.tween_method(func(t: float) -> void:
-		var r: float = lerp(r0, r1, 1.0 - pow(1.0 - t, 3.0))
-		l.scale = Vector2(r, r)
-		l.width = width / max(1.0, r), 0.0, 1.0, dur)
-	tw.tween_property(l, "modulate:a", 0.0, dur)
-	_free_after(l, dur + 0.05)
+	ElemFx.ring(layer, pos, col, r0, r1, dur, width, 0.55)
 
 ## Three curved strokes sweeping across the target.
 static func slash(layer: Node, pos: Vector2, col: Color, facing: float, big := false) -> void:

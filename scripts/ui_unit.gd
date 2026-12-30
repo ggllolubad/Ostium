@@ -615,10 +615,63 @@ func _process(delta: float) -> void:
 			hit_t = -1.0
 	_pose()
 
+## The stroke its weapon leaves (BlowTrail). It shows in the clips that strike, from whatever the clip strikes with ("edge").
+var trail: BlowTrail = null
+func _feed_trail(dt: float) -> void:
+	if bone == null:
+		return
+	var on := mp.striking()
+	if on and trail == null:
+		trail = BlowTrail.new()
+		trail.z_index = 1
+		add_child(trail)
+		var st := BlowFx.style_of(self)
+		trail.tint(st.core, st.body.lerp(Color("b8bcc4"), 0.55) if side == "hero" else Color("9a8f86"))
+	if trail == null or (not on and trail.pts.is_empty()):
+		return
+	var e: Array = mp.edge(bone, String((mp.act.clip.get("edge", {}) as Dictionary).get("bone", "")) if not mp.act.is_empty() else "")
+	if String(e[0]) == "":
+		return
+	var xf: Transform2D = Transform2D(0.0, sprite.position) * bone._root() * bone.bone_xform(String(e[0]), {})
+	trail.feed(xf * (e[1] as Vector2), xf * (e[2] as Vector2), dt if mp.stop <= 0.0 else 0.0, on)
+
+## Which way its weapon was going when it last went fast: the way a cut opens and blood flies.
+func blow_way(point := false) -> Vector2:
+	if point and trail != null and trail.last != Vector2.INF and trail.axis.x * facing > 0.2:
+		return trail.axis   # a thrust goes the way the blade points
+	return trail.way if trail != null and trail.peak > 0.0 else Vector2(facing, 0.0)
+
+## The floor between its feet (its own space).
+func floor_point() -> Vector2:
+	return sprite.position + Vector2(sprite.pivot_offset.x, sprite_size.y * FEET)
+
+## Runs the clip now playing at a foe that stands `far` board px away (a clip with "dash").
+func run_at(far: float) -> void:
+	if mp != null:
+		mp.reach_px = far
+
+## Struck: it recoils the moment the blow lands, not when the number comes up (2026-12-30: the two were a quarter of a second apart, and
+## every blow read as a miss). The number's own recoil is left out when this one has just played.
+var _struck := -10000
+func struck(heavy: bool) -> void:
+	_struck = Time.get_ticks_msec()
+	play_hit(heavy)
+
+func just_struck() -> bool:
+	return Time.get_ticks_msec() - _struck < 900
+
+func freeze(sec: float) -> void:
+	if mp != null and not UiStyle.reduced_motion():
+		mp.freeze(sec)
+
 func _pose() -> void:
 	if mp != null:
 		mp.dd = dd
-		mp.apply(bone, get_process_delta_time())
+		var dt := get_process_delta_time()
+		if mp.life != null:
+			mp.life.strain = move_toward(mp.life.strain, clampf(1.25 * (1.0 - float(hp) / maxf(1.0, float(max_hp))) - 0.25, 0.0, 1.0), dt)
+		mp.apply(bone, dt)
+		_feed_trail(dt)
 		return
 	if bone != null:
 		_pose_bones()

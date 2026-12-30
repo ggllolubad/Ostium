@@ -1,107 +1,242 @@
 {
  "base": "hero_duelist",
  "dagger_stab": {
-  "dur": 0.7,
+  "dur": 1.05,
   "keys": [
    {
-    "t": 0.3,
+    "t": 0.16,
     "e": "out",
     "pel": [
-     -6,
-     4
+     -10,
+     30
     ],
-    "lean": -2,
+    "off": [
+     -6,
+     0
+    ],
+    "lean": -4,
+    "sq": 0.95,
     "b": {
-     "torso": -6,
-     "head": 2,
-     "upperarm_f": -29.7,
-     "forearm_f": 18.0,
-     "hand_f": 55,
-     "upperarm_n": 10,
-     "forearm_n": 8
+     "upperarm_n": 25.7,
+     "forearm_n": -14.3,
+     "hand_n": 9.0,
+     "upperarm_f": 0.2,
+     "forearm_f": 0.1,
+     "hand_f": -0.7,
+     "torso": 6,
+     "head": 2
     }
    },
    {
-    "t": 0.41,
-    "e": "lin",
+    "t": 0.36,
+    "e": "out",
     "pel": [
-     4,
-     8
+     0,
+     -4
     ],
-    "off": [
-     10,
-     0
-    ],
-    "lean": 1,
+    "lean": -7,
+    "sq": 1.03,
     "b": {
-     "torso": 2,
-     "head": 3,
-     "upperarm_f": 63.3,
-     "forearm_f": -62.0,
-     "hand_f": 30
+     "upperarm_n": 55.7,
+     "forearm_n": -14.3,
+     "hand_n": -1.0,
+     "upperarm_f": 63.2,
+     "forearm_f": -66.9,
+     "hand_f": 38.3,
+     "torso": -14,
+     "head": 6,
+     "thigh_n": -34,
+     "shin_n": 48,
+     "thigh_f": 16,
+     "shin_f": 26
     }
    },
    {
     "t": 0.5,
-    "e": "out",
-    "pel": [
-     20,
-     12
-    ],
-    "off": [
-     24,
-     0
-    ],
-    "lean": 5,
-    "b": {
-     "torso": 10,
-     "head": 4,
-     "upperarm_f": 168.2,
-     "forearm_f": -81.9,
-     "hand_f": 88.3,
-     "upperarm_n": 4,
-     "hand_n": -15
-    }
-   },
-   {
-    "t": 0.72,
-    "e": "out",
+    "e": "snap",
     "pel": [
      16,
-     10
+     40
     ],
-    "off": [
-     20,
-     0
-    ],
-    "lean": 3,
+    "lean": 9,
+    "sq": 0.96,
     "b": {
-     "torso": 8,
-     "head": 3,
-     "upperarm_f": 178.2,
-     "forearm_f": -76.9,
-     "hand_f": 88.3,
-     "hand_n": -12
+     "upperarm_n": 85.7,
+     "forearm_n": -4.3,
+     "hand_n": -1.0,
+     "upperarm_f": 176.2,
+     "forearm_f": -77.9,
+     "hand_f": 92.3,
+     "torso": 20,
+     "head": -6,
+     "thigh_n": 0,
+     "shin_n": 0,
+     "thigh_f": 0,
+     "shin_f": 0
     }
    },
    {
-    "t": 0.9,
-    "e": "io",
+    "t": 0.62,
+    "e": "lin",
+    "pel": [
+     17,
+     42
+    ],
+    "lean": 9,
     "b": {
-     "upperarm_f": 63.3,
-     "forearm_f": -62.0,
-     "hand_f": 30
+     "upperarm_n": 85.7,
+     "forearm_n": -4.3,
+     "hand_n": -1.0,
+     "upperarm_f": 178.2,
+     "forearm_f": -75.9,
+     "hand_f": 94.3,
+     "torso": 22,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "out",
+    "pel": [
+     -4,
+     10
+    ],
+    "lean": -2,
+    "b": {
+     "upperarm_n": 5.7,
+     "forearm_n": -10.3,
+     "hand_n": -5.0,
+     "upperarm_f": 18.2,
+     "forearm_f": -21.9,
+     "hand_f": 18.3,
+     "torso": -4,
+     "head": 0
     }
    }
   ],
   "impact": 0.5,
   "plant": true,
-  "still": 0.8,
-  "fx": "melee",
+  "still": 1.0,
+  "fx": "pierce",
+  "dash": [
+   0.18,
+   0.5,
+   0.64,
+   0.86
+  ],
+  "stay": 118,
+  "hop": 104,
+  "edge": {
+   "bone": "dagger",
+   "from": 0.2
+  },
   "z": [
    [
-    0.44,
-    0.78,
+    0.36,
+    0.76,
+    {
+     "00_upperarm_f": 19.5,
+     "01_forearm_f": 19.6
+    }
+   ]
+  ]
+ },
+ "parry": {
+  "dur": 0.95,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "out",
+    "pel": [
+     -6,
+     6
+    ],
+    "b": {
+     "upperarm_n": 15.7,
+     "forearm_n": -34.3,
+     "hand_n": 19.0,
+     "torso": 4,
+     "head": -2
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "snap",
+    "pel": [
+     -16,
+     22
+    ],
+    "off": [
+     -16,
+     0
+    ],
+    "lean": -5,
+    "b": {
+     "upperarm_n": -4.3,
+     "forearm_n": -68.3,
+     "hand_n": -33.0,
+     "upperarm_f": 70.2,
+     "forearm_f": -43.9,
+     "hand_f": 68.3,
+     "torso": -9,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "back",
+    "pel": [
+     -14,
+     20
+    ],
+    "off": [
+     -14,
+     0
+    ],
+    "lean": -4,
+    "b": {
+     "upperarm_n": -10.3,
+     "forearm_n": -58.3,
+     "hand_n": -11.0,
+     "upperarm_f": 78.2,
+     "forearm_f": -43.9,
+     "hand_f": 74.3,
+     "torso": -6,
+     "head": 4
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "lin",
+    "pel": [
+     -13,
+     19
+    ],
+    "off": [
+     -13,
+     0
+    ],
+    "lean": -4,
+    "b": {
+     "upperarm_n": -8.3,
+     "forearm_n": -62.3,
+     "hand_n": -15.0,
+     "upperarm_f": 76.2,
+     "forearm_f": -43.9,
+     "hand_f": 72.3,
+     "torso": -6,
+     "head": 4
+    }
+   }
+  ],
+  "impact": 0.3,
+  "plant": true,
+  "still": 0.9,
+  "fx": "ward",
+  "z": [
+   [
+    0.12,
+    0.9,
     {
      "00_upperarm_f": 19.5,
      "01_forearm_f": 19.6

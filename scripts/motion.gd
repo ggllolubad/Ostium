@@ -184,13 +184,51 @@ static func _track_at(tr: Array, u: float, loop: bool) -> Variant:
 			var t0: float = last[0]
 			var t1: float = first[0] + 1.0
 			var uu := u if u >= last[0] else u + 1.0
+			if first[2] == "flow" and tr.size() > 2:
+				return _hermite(last, [t1, first[1]], _slope(tr, tr.size() - 1, loop), _slope(tr, 0, loop), uu)
 			return _lerp(last[1], first[1], curve(String(first[2]), (uu - t0) / max(0.0001, t1 - t0)))
 	for i in range(1, tr.size()):
 		if u <= tr[i][0]:
 			var a: Array = tr[i - 1]
 			var b: Array = tr[i]
+			if b[2] == "flow":
+				return _flow(tr, i, u, loop)
 			return _lerp(a[1], b[1], curve(String(b[2]), (u - a[0]) / max(0.0001, b[0] - a[0])))
 	return tr[-1][1]
+
+## "flow": the channel passes through its keys without stopping at each (2026-12-30). Every other ease starts and ends at rest,
+## so a pose with five keys was five little moves with a halt between them, which is what made the idles read as a machine.
+## The slope at a key is that of its two neighbours, and none where the channel turns back, so it never runs past a key.
+static func _flow(tr: Array, i: int, u: float, loop: bool) -> Variant:
+	return _hermite(tr[i - 1], tr[i], _slope(tr, i - 1, loop), _slope(tr, i, loop), u)
+
+static func _hermite(a: Array, b: Array, ma: Variant, mb: Variant, u: float) -> Variant:
+	var h: float = maxf(0.0001, float(b[0]) - float(a[0]))
+	var x: float = clampf((u - float(a[0])) / h, 0.0, 1.0)
+	var x2 := x * x
+	var x3 := x2 * x
+	return a[1] * (2.0 * x3 - 3.0 * x2 + 1.0) + ma * (h * (x3 - 2.0 * x2 + x)) + b[1] * (3.0 * x2 - 2.0 * x3) + mb * (h * (x3 - x2))
+
+static func _slope(tr: Array, i: int, loop: bool) -> Variant:
+	var n := tr.size()
+	var here: Array = tr[i]
+	var zero: Variant = Vector2.ZERO if here[1] is Vector2 else 0.0
+	if not loop and (i == 0 or i == n - 1):
+		return zero
+	var before: Array = tr[posmod(i - 1, n)]
+	var after: Array = tr[posmod(i + 1, n)]
+	var h0: float = fposmod(float(here[0]) - float(before[0]), 1.0)
+	var h1: float = fposmod(float(after[0]) - float(here[0]), 1.0)
+	if h0 < 0.0001 or h1 < 0.0001:
+		return zero
+	var s0: Variant = (here[1] - before[1]) / h0
+	var s1: Variant = (after[1] - here[1]) / h1
+	if s0 is Vector2:
+		return Vector2(_mono(s0.x, s1.x), _mono(s0.y, s1.y))
+	return _mono(s0, s1)
+
+static func _mono(a: float, b: float) -> float:
+	return 0.0 if a * b <= 0.0 else 2.0 * a * b / (a + b)
 
 static func _lerp(a: Variant, b: Variant, x: float) -> Variant:
 	return a + (b - a) * x

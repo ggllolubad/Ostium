@@ -94,6 +94,8 @@ def common(arm_scale=1.0, hit_scale=1.0, upright=False, robed=False, head_cap=No
 
 
 def save(name, d):
+    from revamp import lay_over
+    d = lay_over(name, d)   # the second generation (2026-12-30)
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, f"hero_{name}.json"), "w") as f:
         json.dump(d, f, indent=1)
