@@ -13,5 +13,18 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:247)
 
-0
-1
+/tmp/shots/film/album/1600x1000-vulkan/0_shut.png
+/tmp/shots/film/album/1600x1000-vulkan/1_way0.png
+/tmp/shots/film/album/1600x1000-vulkan/1_way1.png
+/tmp/shots/film/album/1600x1000-vulkan/1_way2.png
+/tmp/shots/film/album/1600x1000-vulkan/1_way3.png
+/tmp/shots/film/album/1600x1000-vulkan/1_way4.png
+/tmp/shots/film/album/1600x1000-vulkan/2_open.png
+/tmp/shots/film/album/1600x1000-vulkan/3_turn.png
+/tmp/shots/film/album/1600x1000-vulkan/4_next.png
+/tmp/shots/film/album/1600x1000-vulkan/5_token.png
+/tmp/shots/film/album/1600x1000-vulkan/6_set.png
+/tmp/shots/film/album/1600x1000-vulkan/6_locked.png
+/tmp/shots/film/album/1600x1000-vulkan/6_missing.png
+/tmp/shots/film/album/1600x1000-vulkan/7_sewn.png
+/tmp/shots/film/album/1600x1000-vulkan/8_shut.png
