@@ -22,13 +22,9 @@ func _initialize() -> void:
 		func(p): BlowFx.land(layer, "crush", p, Vector2(0.5, 0.85).normalized(), p + Vector2(0, 130), bw, none, true),
 		func(p): BlowFx.land(layer, "crush", p, Vector2(1, 0), p + Vector2(0, 130), bw, none, false, false),
 		func(p): SpellFx.fly(layer, p - Vector2(120, 0), p + Vector2(120, 0), "fire"),
-		func(p):
-			var f: Vector2 = p + Vector2(0, 130)
-			BlowFx.dust(layer, f, 420.0)
-			BlowFx.mark(layer, 6, f, Vector2(380, 380), 0.0, 1.2, Color("d9ccb4"), BlowFx.INK, {"flat": 0.28, "under": true})
-			BlowFx.mark(layer, 4, f + Vector2(0, -150), Vector2(330, 320), 0.0, 1.0, Color("fff2d2"), Color("d69a44")),
-		func(p): BlowFx.mark(layer, 3, p, Vector2(260, 260), 0.0, 0.95, Color("fff0d8"), Color("f08a3c")),
-		func(p): ElemFx.ring(layer, p, Color("bfe0f0"), 20, 110, 0.6, 5, 0.5),
+		func(p): ElemFx.element(layer, p, "frost"),
+		func(p): ElemFx.element(layer, p, "water"),
+		func(p): SpellFx.fly(layer, p - Vector2(170, 40), p + Vector2(130, 20), "lightning"),
 	]
 	for i in acts.size():
 		acts[i].call(Vector2(200 + (i % 4) * 400, 220 + (i / 4) * 440))

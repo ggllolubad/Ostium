@@ -314,7 +314,7 @@ func _draw() -> void:
 	var cache := {}
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
-		if lt.is_empty() or lt[0] == null or (hide_layers.has(l.name) and not l.has("file")):
+		if lt.is_empty() or lt[0] == null or ((hide_layers.has(l.name) or hide_layers.has("@" + String(l.bone))) and not l.has("file")):
 			continue
 		if l.has("when") and not showing.has(l.when):
 			continue

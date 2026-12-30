@@ -146,7 +146,7 @@ def barnacle_knight():
         K(0.48, "snap", pel=[26, 28], lean=11, b=M(n(140, 80, 0), f(-10, -30, 58), torso=16, head=-4)),
         K(0.58, "out", pel=[28, 28], off=[10, 0], lean=12, b=M(n(140, 80, 4), f(-14, -36, 50), torso=18, head=-4)),
         K(0.8, "io", pel=[4, 12], lean=1, b=M(n(110, 0, -90), f(83, 32, 84), torso=4, head=2)),
-    ], impact=0.48, plant=True, still=1.0, fx="crush", dash=[0.3, 0.47, 0.64, 0.94], stay=236, hop=8, edge={"bone": "none"}))
+    ], impact=0.48, plant=True, still=1.0, fx="crush", dash=[0.3, 0.47, 0.64, 0.94], stay=345, hop=8, edge={"bone": "none"}))
     # down on one knee behind it, sword point on the stones: nothing passes
     d["encrust"] = short(clip(1.6, [
         K(0.2, "io", pel=[-2, -2], b=M(n(66, -62, -92), torso=-4, head=-3)),

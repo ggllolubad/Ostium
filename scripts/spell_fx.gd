@@ -70,7 +70,7 @@ static func gather(layer: Node, at: Callable, e: String, dur: float, big := fals
 	g.modulate = Color(h[1], 0.0)
 	n.add_child(g)
 	if big:
-		BlowFx.mark(n, 3, Vector2.ZERO, Vector2(210, 210), 0.0, dur + 0.25, h[0], h[1])
+		BlowFx.mark(n, 3, Vector2(0, -34), Vector2(250, 250), 0.0, dur + 0.25, h[0], h[1], {"a": 0.62})   # above him: the face stays to be seen
 	var lid := "gather%d" % n.get_instance_id()
 	var tw := n.create_tween()
 	tw.tween_method(func(t: float) -> void:
@@ -95,7 +95,8 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 	var way := (to - from).normalized()
 	var L := from.distance_to(to)
 	# the hand kicks: a flash and a torn burst thrown forward
-	BlowFx.mark(layer, 1, from, Vector2(260, 190) * k, way.angle(), 0.3, h[0], h[1], {"ink": h[2], "way": 0.9})
+	if e != "lightning":
+		BlowFx.mark(layer, 1, from, Vector2(260, 190) * k, way.angle(), 0.3, h[0], h[1], {"ink": h[2], "way": 0.9})
 	BlowFx.shock(layer, from, 300.0 * k, 0.3, 0.022)
 	Vfx.glow(layer, from, h[1], 1.1 * k, 320.0, 0.16)
 	match e:
@@ -110,7 +111,8 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			for i in (3 if big else 1):
 				ElemFx.arc(layer, from.lerp(to, randf_range(0.2, 0.85)), to + Vector2(randf_range(-90, 90), randf_range(60, 130)), h[1], {"flicks": 1, "w": 1.6, "jag": 0.2, "delay": 0.05 * i, "fork": false})
 			ElemFx.glow(layer, to, h[1], 14.0, 80.0 * k, 0.22, true, 1.0, 0.6)
-			BlowFx.mark(layer, 1, to, Vector2(230, 210) * k, randf() * TAU, 0.34, h[0], h[1], {"ink": h[3]})
+			BlowFx.mark(layer, 6, to, Vector2(260, 280) * k, randf() * TAU, 0.55, h[1], h[1], {"ink": h[0]})      # it runs over him in burning veins
+			BlowFx.sparks(layer, to, Vector2(way.x * 0.4, -1), int(22 * k), h[1], 0.9)
 			BlowFx.shock(layer, to, 420.0 * k, 0.34, 0.03)
 			Vfx.glow(layer, to, h[0], 1.7 * k, 620.0, 0.2)
 			return

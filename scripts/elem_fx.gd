@@ -212,14 +212,21 @@ static func arc(layer: Node, from: Vector2, to: Vector2, col: Color, o := {}) ->
 	var jag: float = float(o.get("jag", 0.16))
 	var w: float = float(o.get("w", 3.0))
 	for f in flicks:
-		var pts := PackedVector2Array()
-		var n := int(clamp(from.distance_to(to) / 12.0, 5, 18))
 		var side := (to - from).orthogonal().normalized()
 		var L := from.distance_to(to)
-		for i in n + 1:
-			var t := float(i) / n
-			var off := 0.0 if i == 0 or i == n else randf_range(-1, 1) * L * jag * sin(PI * t)
-			pts.append(from.lerp(to, t) + side * off)
+		# broken the way lightning breaks (2026-12-30): halved and pushed aside, each half again by less, so it has long runs and small shivers
+		var line: Array = [from, to]
+		var amp := L * jag
+		while line.size() < 33 and L / (line.size() - 1) > 9.0:
+			var finer: Array = [line[0]]
+			for q in range(1, line.size()):
+				var at_mid: Vector2 = (line[q - 1] as Vector2).lerp(line[q], randf_range(0.36, 0.64))
+				finer.append(at_mid + side * randf_range(-1.0, 1.0) * amp + (to - from).normalized() * randf_range(-0.3, 0.3) * amp)
+				finer.append(line[q])
+			line = finer
+			amp *= 0.56
+		var pts := PackedVector2Array(line)
+		var n := pts.size() - 1
 		# a pale burnt glow, the stroke's own dark edge, and a thin broken core (2026-12-30: it was a clean neon line)
 		var thin := Curve.new()
 		for q in 9:
@@ -484,15 +491,15 @@ static func _fire(layer: Node, pos: Vector2, m: float) -> void:
 	await _wait(layer, 0.18)
 	spray(layer, pos + Vector2(0, -30), [Color(0.16, 0.11, 0.08, 0.0), Color(0.2, 0.14, 0.1, 0.4), Color(0, 0, 0, 0.0)], {"n": int(6 * m), "puff": true, "r": 14.0, "dir": Vector2(0, -1), "spread": 25, "vmin": 20, "vmax": 50, "grav": Vector2(0, -40), "life": 0.9, "size": 0.6 * m, "grow": 2.0, "explode": 0.5})
 
-## Frost: the target rimes white, the ice cracks and chips fly, a cold mist sinks.
+## Frost (drawn anew 2026-12-30): rime runs out over the target in veins, splinters stand up out of it and break, and cold air sinks off it.
 static func _frost(layer: Node, pos: Vector2, m: float) -> void:
-	glow(layer, pos, ICE, 10, 60 * m, 0.3, true, 1.0, 0.6)
-	ring(layer, pos, Color(ICE, 0.8), 8, 58 * m, 0.3, 2.5, 1.0)
-	crystals(layer, pos, ICE.lerp(ICE_D, 0.2), int(6 * m), Vector2(26, 40) * m, 7, 14 * m, 0.22)
-	cracks(layer, pos, Color(1, 1, 1, 0.95), int(5 * m), 40 * m, 0.5, 2.0)
-	shards(layer, pos, ICE, int(8 * m), {"vmin": 120.0, "vmax": 280.0 * m, "grav": 900.0, "smax": 8.0, "life": 0.7})
-	spray(layer, pos, [Color(1, 1, 1, 0.0), Color(1, 1, 1, 0.95), Color(ICE, 0.0)], {"n": int(16 * m), "r": 30.0 * m, "vmin": 10, "vmax": 40, "life": 0.7, "size": 0.05, "add": true, "explode": 0.6})
-	spray(layer, pos + Vector2(0, 10), [Color(ICE, 0.0), Color(ICE, 0.4), Color(ICE, 0.0)], {"n": int(6 * m), "puff": true, "r": 20.0, "dir": Vector2(0, 1), "spread": 60, "vmin": 10, "vmax": 30, "grav": Vector2(0, 30), "life": 0.8, "size": 0.7 * m, "grow": 2.0, "explode": 0.6})
+	var deep := Color("16303f")
+	glow(layer, pos, ICE_D, 14, 54 * m, 0.3, true, 1.0, 0.35)
+	for i in 2:
+		BlowFx.mark(layer, 6, pos + Vector2(0, -6 + 12 * i), Vector2(210, 250) * m, randf() * TAU, 0.95 - 0.2 * i, ICE, [Color.WHITE, ICE_D][i], {"ink": [Color("e6f4fa"), Color("8fc0d6")][i]})
+	BlowFx.mark(layer, 1, pos, Vector2(190, 190) * m, -PI / 2 + randf_range(-0.4, 0.4), 0.5, Color.WHITE, ICE_D, {"ink": deep, "way": 0.35})
+	shards(layer, pos, ICE.lerp(ICE_D, 0.35), int(11 * m), {"vmin": 130.0, "vmax": 340.0 * m, "grav": 950.0, "smin": 3.0, "smax": 9.0, "life": 0.7})
+	spray(layer, pos + Vector2(0, 26), [Color(ICE, 0.0), Color(ICE, 0.32), Color(ICE_D, 0.0)], {"n": int(9 * m), "puff": true, "r": 26.0, "dir": Vector2(0, 1), "spread": 70, "vmin": 14, "vmax": 46, "grav": Vector2(0, 40), "life": 1.0, "size": 0.85 * m, "grow": 2.0, "explode": 0.6, "spin": 30.0})
 
 ## Lightning: it strikes down out of the air, forks, and throws sparks off the target.
 static func _lightning(layer: Node, pos: Vector2, m: float) -> void:
@@ -504,31 +511,14 @@ static func _lightning(layer: Node, pos: Vector2, m: float) -> void:
 	await _wait(layer, 0.12)
 	arc(layer, pos + Vector2(-26, -24), pos + Vector2(24, 18), bolt, {"flicks": 1, "w": 1.6, "jag": 0.35, "fork": false})
 
-## Water: a splash thrown up off the target that falls back, a ripple, a little foam.
+## Water (drawn anew 2026-12-30): a weight of it breaks on the target and is flung up in torn sheets that fall back and run off.
 static func _water(layer: Node, pos: Vector2, m: float) -> void:
 	var water: Color = Vfx.EL.water
-	glow(layer, pos, water.lightened(0.2), 14, 60 * m, 0.3, false, 1.0, 0.35)
-	spray(layer, pos, [water.lightened(0.6), water.lightened(0.2), Color(water, 0.0)], {"n": int(34 * m), "dir": Vector2(0, -1), "spread": 70, "vmin": 150, "vmax": 360 * m, "grav": Vector2(0, 950), "life": 0.65, "size": 0.2})
-	for i in int(5 * m):
-		var a := -PI / 2 + randf_range(-0.9, 0.9)
-		var tip := pos + Vector2.from_angle(a) * randf_range(40, 70) * m
-		var jet := Line2D.new()
-		jet.points = PackedVector2Array([pos, pos.lerp(tip, 0.5) + Vector2(0, -8), tip])
-		jet.width = 5.0
-		var wc := Curve.new()
-		wc.add_point(Vector2(0, 1))
-		wc.add_point(Vector2(1, 0.2))
-		jet.width_curve = wc
-		jet.default_color = water.lightened(0.55)
-		jet.scale = Vector2(1, 1)
-		layer.add_child(jet)
-		var tw := jet.create_tween()
-		tw.tween_property(jet, "modulate:a", 0.0, 0.25).set_delay(0.08)
-		_free_after(jet, 0.4)
-	spray(layer, pos, [Color(1, 1, 1, 0.0), Color(water.lightened(0.7), 0.55), Color(water, 0.0)], {"n": int(6 * m), "puff": true, "r": 14.0, "vmin": 40, "vmax": 90, "damp": 120.0, "life": 0.4, "size": 0.7 * m, "grow": 2.0})
-	shards(layer, pos, water.lightened(0.3), int(6 * m), {"vmin": 140.0, "vmax": 300.0 * m, "grav": 1000.0, "smin": 3.0, "smax": 5.0, "spread": 1.0, "life": 0.6})
-	ring(layer, pos + Vector2(0, 40), water.lightened(0.35), 10, 62 * m, 0.5, 2.5)
-	bubbles(layer, pos + Vector2(0, 14), Color(1, 1, 1, 0.8), int(4 * m), 22, 30, 0.5)
+	var deep := Color("0c2233")
+	for i in 3:
+		BlowFx.mark(layer, 1, pos + Vector2(0, 18), Vector2(250 - 40 * i, 270 - 40 * i) * m, -PI / 2 + [0.0, -0.75, 0.8][i] + randf_range(-0.12, 0.12), 0.5 + 0.06 * i, Color("e8f4f8"), water.darkened(0.12), {"ink": deep, "way": 0.95, "wait": 0.035 * i})
+	spray(layer, pos, [water.lightened(0.55), water, Color(deep, 0.0)], {"n": int(26 * m), "dir": Vector2(0, -1), "spread": 62, "vmin": 170, "vmax": 430 * m, "grav": Vector2(0, 1150), "life": 0.7, "size": 0.1, "flame": true})
+	spray(layer, pos + Vector2(0, 34), [Color(water.lightened(0.6), 0.0), Color(water.lightened(0.5), 0.3), Color(water, 0.0)], {"n": int(7 * m), "puff": true, "box": Vector2(40, 8), "dir": Vector2(0, -1), "spread": 60, "vmin": 20, "vmax": 70, "damp": 60.0, "life": 0.7, "size": 0.8 * m, "grow": 2.0})
 
 ## Toxin: a puff of sickly gas, spat droplets, bubbles that burst.
 static func _toxin(layer: Node, pos: Vector2, m: float) -> void:

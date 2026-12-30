@@ -3577,9 +3577,9 @@ func _wound_at(v: UiUnit, tv: UiUnit) -> Vector2:
 	if v.trail == null or v.trail.last == Vector2.INF:
 		return mid
 	var tip: Vector2 = v.position + v.trail.last
-	if absf(tip.x - mid.x) > 150.0:   # it swept past this one on its way to another
+	if absf(tip.x - mid.x) > 90.0:   # it swept past this one on its way to another
 		return mid
-	return Vector2(clampf(tip.x, mid.x - 34.0, mid.x + 34.0), clampf(tip.y, mid.y - 90.0, mid.y + 24.0))
+	return Vector2(clampf(tip.x, mid.x - 14.0, mid.x + 14.0), clampf(tip.y, mid.y - 70.0, mid.y + 4.0))   # on the body, whatever the weapon did after
 
 ## Effects for a keyframed motion: timed to the clip's impact (or the moment a thrown thing leaves the hand), and
 ## shaped by how the clip delivers it (data/motions/*.json "fx").

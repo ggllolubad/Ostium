@@ -161,14 +161,15 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			dust(layer, feet + Vector2(70 * f, 0), 420.0, Color("9a8464"))
 			mark(layer, 6, feet + Vector2(76 * f, 0), Vector2(380, 380), 0.0, 1.2, Color("d9ccb4"), INK, {"flat": 0.28, "under": true})
 			shock(layer, feet + Vector2(76 * f, -20), 460.0, 0.4, 0.028)
-			mark(layer, 4, feet + Vector2(60 * f, -150), Vector2(330, 320), 0.0, 1.0, Color("fff2d2"), Color("d69a44"))
+			ElemFx.shards(layer, feet + Vector2(76 * f, -4), Color("8a7a64"), 14, {"dir": -PI / 2, "spread": 0.95, "vmin": 150.0, "vmax": 480.0, "smin": 3.0, "smax": 9.0})
+			ElemFx.shards(layer, at + Vector2(80 * f, 10), Color("6b4527"), 7, {"dir": -PI / 2 + 0.5 * f, "spread": 0.8, "vmin": 90.0, "vmax": 260.0, "smin": 3.0, "smax": 6.0})
 			sparks(layer, feet + Vector2(80 * f, -6), Vector2(f, -0.7), 14)
 			Vfx.glow(layer, at, Color("ffdf9e"), 0.8, 320.0, 0.35)
 		"shell":
 			# the shell closes: barnacles crust over whoever it guards and the stones take the weight
 			dust(layer, feet, 380.0, Color("8a9a94"))
 			ElemFx.crystals(layer, at + Vector2(30 * f, 10), Color("b9c4bb"), 16, Vector2(62, 96), 7.0, 17.0, 0.5)
-			mark(layer, 4, feet + Vector2(40 * f, -150), Vector2(320, 320), 0.0, 1.0, Color("eaf6ee"), Color("6fa79c"))
+			mark(layer, 6, at, Vector2(260, 330), randf() * TAU, 1.1, Color("eaf6ee"), Color("6fa79c"), {"ink": Color("c9dcd2")})
 		"steel":
 			# a blade's guard is a moment: two crossed strokes and a rain of sparks
 			mark(layer, 0, at + Vector2(66 * f, -34), Vector2(260, 84), -1.05 * f, 0.36, Color.WHITE, Color("aeb8c4"), {"bend": 0.35})
