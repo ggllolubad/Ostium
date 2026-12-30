@@ -123,7 +123,7 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
     # glove leather filling the palm
     ax=np.stack([a,w,b]);G.sdf(lambda p:smin(sd_box(p,P(0,15,q+3),ax,(25*sc,18*sc,7*sc),7*sc),sd_cap(p,P(0,26,0),lerp(P(0,26,2),np.asarray(wr,float),.9),15*sc,14*sc),6),O-60*sc,O+60*sc+0*sc,2.2,LEATH,bone,name='glove',lw=.9,tb=-.15)
     for i in range(4):
-        x=(1.5-i)*sp;k=[.97,1.05,1.,.88][i];ch=[P(x,1,q+12.5),P(x,-(q+9.)*k,q+4.5),P(x*.98,-(q+7.5)*k,-(q+2.5)),P(x*.96,-1,-(q+8)),P(x*.95,9,-(q+6))]
+        x=(1.5-i)*sp;k=[.97,1.05,1.,.88][i];ch=[P(x,1,q+12.5),P(x,-(q+7.5)*k,q+3.),P(x*.98,-(q+5.)*k,-(q+3.5)),P(x*.96,2,-(q+8)),P(x*.95,11,-(q+5))]
         G.tube(spline(np.array(ch),26),R*.86*sc*k,LEATH,bone,m=12,up=a,name='finger',lw=.7,tb=-.12)
         for j in range(3): # a plate on every joint of the finger, overlapping toward the tip
             p0,p1=ch[j],ch[j+1];m0=lerp(p0,p1,-.10);m1=lerp(p0,p1,.98);dd=nrm(p1-p0);o=perp(lerp(p0,p1,.5)-P(x,0,0),dd);n=9
@@ -160,3 +160,21 @@ def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.):
     n=len(r);k=np.arange(-smooth_*2,smooth_*2+1);w=np.exp(-(k/smooth_)**2);R=r.copy()
     for _ in range(3): R=np.maximum(r,np.array([(R[(j+k)%n]*w).sum()/w.sum() for j in range(n)]))
     return c+d*(R+lift)[...,None],R
+
+def rope(G,path,r,bone,mat=HEMP,pitch=None,strands=3,lw=.7,closed=False,**k):
+    """laid rope: strands that turn round each other. path is made even in steps first"""
+    P=np.asarray(path,float);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];pitch=pitch or r*7.;n=max(int(d[-1]/(r*.55)),12);t=np.linspace(0,d[-1],n);P=np.stack([np.interp(t,d,P[:,i]) for i in range(3)],1)
+    if closed: pitch=d[-1]/max(round(d[-1]/pitch),1)
+    T=nrm(np.gradient(P,axis=0));u=perp_rows(T);v=np.cross(T,u);k.setdefault('name','rope')
+    for i in range(strands):
+        a=2*np.pi*(t/pitch+i/strands);G.tube(P+(u*np.cos(a)[:,None]+v*np.sin(a)[:,None])*r*.50,r*.60,mat,bone,m=8,lw=lw,cap=not closed,**k)
+def perp_rows(T):
+    """for each direction a steady normal, carried along the path so that it does not jump"""
+    u=np.zeros_like(T);a=perp(V(0,1,0) if abs(T[0][1])<.9 else V(1,0,0),T[0])
+    for i,t in enumerate(T): a=nrm(a-(a@t)*t);u[i]=a
+    return u
+def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.012,skip=('knot','tail','loose end'),seed=0,**k):
+    """a bandage wound round a limb in one piece from t0 to t1: every turn lies half over the one before, its ends tucked under on the far side"""
+    n=80;r=np.random.default_rng(seed)
+    for i in range(int(np.ceil(turns))):
+        ph=np.linspace(0,2*np.pi,n);f=(i+ph/(2*np.pi))/turns;t=t0+(t1-t0)*f+wob*np.sin(ph*2+i*1.3+seed)+.35*(t1-t0)/turns*np.sin(ph+.4)*(.6+.4*(i%2));P,_=wrap(G,L,t,ph+start,bone,lift=lift,skip=skip,reach=170.);up=P-L.c(t);G.tube(P,w*.5*(1+.07*np.sin(ph*3+i*2)),mat,bone,rb=rb,up=up,exp=3,m=14,name='bandage',lw=.95,tint=.13,**k)
