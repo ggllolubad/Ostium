@@ -145,7 +145,7 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
 def cuff(G,L,s0,s1,off0,off1,bone,mat=STEEL):
     X,_=plate(G,L,s0,s1,-np.pi*.98,np.pi*.98,off0,bone,mat,prof=lambda v:(off1-off0)*v**1.6,nu=60,nv=16,roll1=2.0,name='cuff',lw=1.05);return X
 
-def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.):
+def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.,width=0.):
     """where a band tied round a limb really lies: over whatever is already worn there (plates, straps, buckles), found by looking inward from outside.
     A band drawn at a guessed distance cuts into the plate (Cole, 2026-12-30: the Last Bastion's shin). t, ph: along and round, arrays; returns points"""
     from trimesh.ray.ray_pyembree import RayMeshIntersector
@@ -155,7 +155,9 @@ def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.):
         if p['name'] in skip or p['W'][:,i].mean()<.4: continue
         V_.append(p['V']);F.append(p['F']+o);o+=len(p['V'])
     I=RayMeshIntersector(trimesh.Trimesh(np.vstack(V_),np.vstack(F),process=False));t,ph=np.broadcast_arrays(np.asarray(t,float),np.asarray(ph,float));c=L.c(t);d=nrm(L.pt(t,ph)-c);q=c+d*reach
-    loc,ray,_=I.intersects_location(q,-d,multiple_hits=False);r=np.linalg.norm(L.pt(t,ph)-c,axis=-1);r[ray]=np.linalg.norm(loc-c[ray],axis=1)
+    r=np.linalg.norm(L.pt(t,ph)-c,axis=-1)
+    for e in ((0.,) if not width else (0.,-width*.42,width*.42)): # a broad band must clear what lies under its edges too
+        c_=c+L.T*e;loc,ray,_=I.intersects_location(c_+d*reach,-d,multiple_hits=False);r[ray]=np.maximum(r[ray],np.linalg.norm(loc-c_[ray],axis=1))
     # cloth pulled tight spans the hollows between two high places: never under what is there, and smooth
     n=len(r);k=np.arange(-smooth_*2,smooth_*2+1);w=np.exp(-(k/smooth_)**2);R=r.copy()
     for _ in range(3): R=np.maximum(r,np.array([(R[(j+k)%n]*w).sum()/w.sum() for j in range(n)]))
@@ -177,4 +179,4 @@ def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.0
     """a bandage wound round a limb in one piece from t0 to t1: every turn lies half over the one before, its ends tucked under on the far side"""
     n=80;r=np.random.default_rng(seed)
     for i in range(int(np.ceil(turns))):
-        ph=np.linspace(0,2*np.pi,n);f=(i+ph/(2*np.pi))/turns;t=t0+(t1-t0)*f+wob*np.sin(ph*2+i*1.3+seed)+.35*(t1-t0)/turns*np.sin(ph+.4)*(.6+.4*(i%2));P,_=wrap(G,L,t,ph+start,bone,lift=lift,skip=skip,reach=170.);up=P-L.c(t);G.tube(P,w*.5*(1+.07*np.sin(ph*3+i*2)),mat,bone,rb=rb,up=up,exp=3,m=14,name='bandage',lw=.95,tint=.13,**k)
+        ph=np.linspace(0,2*np.pi,n);f=(i+ph/(2*np.pi))/turns;t=t0+(t1-t0)*f+wob*np.sin(ph*2+i*1.3+seed)+.35*(t1-t0)/turns*np.sin(ph+.4)*(.6+.4*(i%2));P,_=wrap(G,L,t,ph+start,bone,lift=lift,skip=skip,reach=170.,width=w);up=P-L.c(t);G.tube(P,w*.5*(1+.07*np.sin(ph*3+i*2))*(np.interp(ph,[0,1.6],[.3,1]) if i==0 else np.interp(ph,[4.4,6.28],[1,.3]) if i==int(np.ceil(turns))-1 else 1),mat,bone,rb=rb,up=up,exp=3,m=14,name='bandage',lw=.95,tint=.13,**k)

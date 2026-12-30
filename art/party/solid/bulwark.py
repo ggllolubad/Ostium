@@ -52,7 +52,7 @@ def body(G,path):
         X,_=G.sheet(hoop,150,8,2.8,STEEL,'pelvis',out=OUT,closed=True,name='fauld',uvs=(560,26),tint=.12,lw=1.05);G.tube(np.vstack([X[-1],X[-1][:1]]),1.5,STEEL,'pelvis',m=6,lw=.5,name='roll',tb=.07)
         for a in (-.75,.0,.75,1.55,2.3): h=y1-13+ar(np.array(a));G.ball(trunk(np.array(a),np.array(h),10.4+(3-i)*.9),(2.5,2.5,1.9),BRASS,'pelvis',ax=tn(np.array(a),h),lw=.5,name='rivet')
     # the belt on the hips, its buckle, pouch, keys, and the door-badge of the abbey
-    bh=lambda a:347-5*np.cos(a)-3
+    bh=lambda a:349-13*np.cos(a)-3
     P=np.array([trunk(np.array(a),np.array(bh(a)),15.-2.5*np.cos(a-2.2)) for a in np.linspace(0,2*np.pi,90)]);G.tube(P,8.5,LEATH,'pelvis',rb=2.6,up=(P-V(0,0,0))*V(1,0,1),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
     if LB: G.B.P.pop()
     a=.42;LB or buckle(G,trunk(np.array(a),np.array(bh(a)),20.),tn(np.array(a),np.array(bh(a))),'pelvis',10,11.5)
@@ -68,7 +68,7 @@ def pouch(G):
     X,_=G.sheet(flap,26,16,2.4,LEATH,'pelvis',out=R[2],name='flap',uvs=(42,36),tb=.10,lw=1.);G.tube(X[-1],1.4,LEATH,'pelvis',m=6,name='roll',lw=.5,tb=.12);G.tube(np.array([c+UP*8+R[2]*16,c-UP*13+R[2]*18.5,c-UP*21+R[2]*18]),3.6,LEATH,'pelvis',rb=1.6,up=R[2],exp=4,name='tab',lw=.8,tb=-.05);G.ball(c-UP*12+R[2]*20.5,(3.2,3.2,2.2),BRASS,'pelvis',ax=R,lw=.7,name='stud')
     for x in (-10,10): G.tube(np.array([c+R[0]*x+UP*16+R[2]*11,c+R[0]*x+UP*30+R[2]*5,c+R[0]*x+UP*32-R[2]*5]),4,LEATH,'pelvis',rb=1.8,up=R[2],exp=4,name='loop',lw=.8)
 def badge_(G,dz):
-    bh=lambda a:347-5*np.cos(a)-3
+    bh=lambda a:349-13*np.cos(a)-3
     # the badge: a small iron door on a cord
     a=1.12;R=tn(np.array(a),np.array(300.));c=trunk(np.array(a),np.array(292.),20.+dz);t=np.linspace(0,np.pi,14);o=np.vstack([[[-9,-14],[9,-14]],np.stack([9*np.cos(t),6+9*np.sin(t)],1)]);
     def badge(p): q=(p-c)@R.T;b=np.maximum(np.maximum(np.abs(q[:,0])-9.5,-q[:,1]-14),np.where(q[:,1]>5,np.hypot(q[:,0],q[:,1]-5)-9.5,-9));i=np.maximum(np.maximum(np.abs(q[:,0])-5.6,-q[:,1]-10),np.where(q[:,1]>5,np.hypot(q[:,0],q[:,1]-5)-5.6,-9));return np.minimum(np.maximum(np.maximum(b,-i),np.abs(q[:,2])-2.6),np.maximum(b,np.abs(q[:,2]+.6)-1.2))
@@ -240,8 +240,8 @@ def door(G,path):
     for i,(x,y) in enumerate(((2,322),(11,329),(20,330),(29,325))): G.stain(D(x,y-22,10),8.5,5.5+i%2)
     G.stain(D(15,290,10),17,2.4);G.stain(D(-34,250,10),9,2.);G.stain(D(-14,170,10),7,1.5);G.stain(D(52,100,10),13,1.);G.stain(D(-20,18,10),60,.1,.8,1);G.stain(D(45,14,10),55,.1,.8,1)
 def bedroll(G):
-    for sg in (-1,1): # the strap it hangs by, from the roll over the shoulder to the breastplate
-        P=np.array([trunk(np.array(t),np.array(h),o) for t,h,o in ((np.pi+.2*sg,540.,18.),(np.pi+.75*sg,540.,14.),(np.pi+1.25*sg,520.,13.))]);G.tube(spline(P,20),4.2,LEATH,'bedroll',rb=1.6,up=OUT(spline(P,20)),exp=4,name='sling',lw=.8)
+    # the strap it hangs by: from the roll over the near shoulder, across the breastplate, to the far hip
+    n_=60;a_=np.linspace(1.35,-1.15,n_);h_=np.interp(a_[::-1],[-1.15,-.3,.4,1.35],[392,428,468,530])[::-1];P=np.array([trunk(np.array(a),np.array(h),20.5+3*np.cos(a*.8)) for a,h in zip(a_,h_)]);G.tube(P,6.4,LEATH,'torso',rb=1.9,up=OUT(P),exp=4,m=14,name='sling',lw=.95,tb=.05,cap=False);k_=27;buckle(G,P[k_]+nrm(OUT(P[k_:k_+1]))[0]*2,(lambda T,o:np.stack([T,np.cross(o,T),o]))(nrm(P[k_+1]-P[k_-1]),nrm(OUT(P[k_:k_+1]))[0]),'torso',7,8)
     c=trunk(np.array(np.pi+.05),np.array(548.),30.);d=nrm(r0*.80+UP*.34-f0*.25);G.tube(np.array([c+d*t for t in np.linspace(-62,62,40)]),29,QUILT,'bedroll',m=44,name='roll',lw=1.25,disp=lambda s,p:1.6*np.sin(p*3+s*4)-4.5*(np.exp(-((s-.24)/.03)**2)+np.exp(-((s-.76)/.03)**2)),tb=-.02,hatch=1.2)
     e=c+d*62.5;ax1=perp(UP,d);ax2=np.cross(d,ax1);t=np.linspace(0,4.6*np.pi,120);G.tube(e+np.outer(np.cos(t)*(3+t/14.5*24),ax1)+np.outer(np.sin(t)*(3+t/14.5*24),ax2),2.4,QUILT,'bedroll',m=7,name='turns',lw=.9,tb=.12)
     for t in (-32,32): 

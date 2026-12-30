@@ -79,7 +79,7 @@ def tabard(G):
     t=np.linspace(0,np.pi,24);o=np.vstack([[[-19,425-12]],[[-19,440]],np.stack([-19*np.cos(t),441+27*(1-np.abs(np.cos(t))**2.3)**.8+3*np.exp(-(np.cos(t)/.12)**2)],1),[[19,440]],[[19,425-12]],[[-19,425-12]],[[-19,425-11]]]);o=np.vstack([lerp(o[i],o[i+1],np.linspace(0,1,12 if abs(o[i]-o[i+1]).sum()>9 else 3,endpoint=False)[:,None]) for i in range(len(o)-1)]);G.tube(em(o[:,0],o[:,1]),3.6,RED,'torso',rb=.7,exp=5,up=OUT(em(o[:,0],o[:,1])),m=8,name='device',lw=.6)
     for x in (-9.5,0,9.5): h=np.linspace(414,466-abs(x)*1.25,12);G.tube(em(np.full(12,x),h),2.2,RED,'torso',rb=.7,up=OUT(em(np.full(12,x),h)),m=7,name='device',lw=.4)
     # the belt goes over it again
-    bh=lambda a:350-5*np.cos(a)-3;oB=lambda a:np.interp((a+1.6)%6.2832-1.6,[-1.6,-1.15,-.9,1.35,1.62,4.6832],[17,17,33,33,18,17]);P=np.array([trunk(np.array(a),np.array(bh(a)),oB(a)) for a in np.linspace(0,2*np.pi,110)]);G.tube(P,8.2,LEATH,'pelvis',rb=2.6,up=OUT(P),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
+    bh=lambda a:352-13*np.cos(a)-3;oB=lambda a:np.interp((a+1.6)%6.2832-1.6,[-1.6,-1.15,-.9,1.35,1.62,4.6832],[17,17,33,33,18,17]);P=np.array([trunk(np.array(a),np.array(bh(a)),oB(a)) for a in np.linspace(0,2*np.pi,110)]);G.tube(P,8.2,LEATH,'pelvis',rb=2.6,up=OUT(P),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
     for a in (-.5,-.15,.95,1.25,2.1,2.4,2.7): G.ball(trunk(np.array(a),np.array(bh(a)),oB(a)+2.6),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount');buckle(G,trunk(np.array(.45),np.array(bh(.45)),36.8),tn(np.array(.45),np.array(bh(.45))),'pelvis',9.5,10.5)
     # mail patched on where a blade went through
     def pat(U,V_): a=.52+(U-.5)*.42;return trunk(a,292-34*V_+3*np.sin(U*8),36+3*np.sin(a*6.5+.4))
@@ -89,7 +89,7 @@ def bound_arm(G):
     """the near shoulder's plates are gone: linen round the arm, wet through"""
     S,E=J['upperarm_n'],J['forearm_n'];L=Limb(S+UP*34,E,nrm(f0*.9+r0*.3),r0,[16,36,42,39,35,32],[16,36,43,39,35,32])
     n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.17,.80,6,'upperarm_n',27,seed=8,wob=.008,tb=.02)
+    spiral(G,L,.22,.80,6,'upperarm_n',24,seed=8,wob=.008,tb=.02)
     H_=lambda t,p,l:wrap(G,L,np.full(n,t),ph,'upperarm_n',lift=l,skip=('knot','tail','loose end'),reach=170.)[0][int(p/(2*np.pi)*n)%n]
     k=H_(.36,1.35,3.);G.ball(k,(8,7,5.5),LINEN,'upperarm_n',ax=L.ax(.36,1.35),name='knot',lw=1.)
     for s_,l in ((1,34),(-1,24)): P=spline([k,k+V(5*s_,-9,6),k+V(8*s_,-l*.6,4),k+V(4*s_,-l,3)],16);G.tube(P,np.linspace(3,6,16),LINEN,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
@@ -114,7 +114,7 @@ def rondel(G):
 def shin_binding(G):
     """the lower strap of the near greave is gone: linen tied over it, and wet"""
     k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22]);n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.47,.84,4,'shin_n',22,seed=3,lift=2.0,rb=1.2)
+    spiral(G,L,.48,.83,4,'shin_n',21,seed=3,lift=.8,rb=1.1)
     P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),LINEN,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,LINEN,'shin_n',n=22,m=8,name='knot',lw=.75)
     for s_,l in ((1,34),(-1,25)): # its two ends hang plumb before the plate
         T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),LINEN,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)
