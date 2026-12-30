@@ -78,8 +78,12 @@ S.add(tube([(-.30, 1.24, 5.80), (-.30, 1.23, 5.42), (-.30, 1.195, 5.24)], [.050,
 S.add(tube([(-.30, 1.165, 5.235), (-.299, 1.10, 5.222), (-.302, .95, 5.21), (-.299, .72, 5.20), (-.30, .52, 5.20)], [.009, .006, .004, .005, .004], 7), 'plain', '#b8d4d8', '#6f98a0', shine=.9, gloss=30, ink=.25)
 stain = lambda pts, y, c, sd, k=.012: S.add(kit.slab(sg.Polygon(tk.ragged(pts, k * 1.6, k, sd)).buffer(0), .0015, 0, .0005, .012, sd, .001).move(0, y, 0), 'plain', c, ink=0, shadow=False, shine=.25)
 wall = lambda pts, z, c, sd: S.add(plate([tuple(p) for p in tk.ragged(pts, .02, .010, sd)], .002).move(0, 0, z), 'plain', c, ink=0, shadow=False)
-for i in range(90):      # moss, thickest in the joints under the spout
-    g = R.random(4); y = 1.12 - .62 * g[0] ** .8; x_ = -.30 + (g[1] - .5) * (.07 + .16 * g[0]) ; r_ = .006 + .012 * g[2]; S.add(ball(r_, r_ * .8, .006, 7).move(x_, y, W0 + .764), 'plain', ('#3c4630', '#4a5636', '#333c2c')[i % 3], ink=.15, shadow=False)
+JY = sorted({round(float(m.V[:, 1].max()), 2) for m in BR if wet_(m)}); ms = [[], [], []]      # moss: low cushions grown along the bed joints under the spout, thickest where the water runs
+for y in JY:
+    if not .5 < y < 1.16: continue
+    for i in range(34):
+        g = R.random(5); dx = (g[0] + g[1] - 1) * .17; f = 1 - abs(dx) / .19; ms[i % 3].append(ball(.012 + .018 * f * g[2], .004 + .010 * f * g[3], .007, 9).move(-.30 + dx, y - .004 * g[4], W0 + .772))
+for m, c in zip(ms, ('#3c4630', '#465232', '#333c2c')): S.add(add(m), 'plain', c, ink=0, shadow=False)
 # the lamp is gone from its chain
 for k in range(17): S.add(tube([(.70 + np.cos(t) * (.013 if k % 2 else .004), 2.30 - k * .046 + np.sin(t) * .026, 4.62 + np.cos(t) * (.004 if k % 2 else .013)) for t in np.linspace(0, 6.283, 13)[:-1]], .0052, 5, closed=True), 'iron', '#4a4848', '#5e3a26', (.1, 26, .2), shine=.3)
 S.add(tube([(.70, 1.54, 4.62), (.70, 1.49, 4.62), (.715, 1.455, 4.62), (.745, 1.455, 4.62), (.755, 1.49, 4.62)], .0075, 7), 'iron', '#4a4848', '#5e3a26', (.1, 26, .2), shine=.4)
@@ -137,8 +141,8 @@ path = smooth_path(A([(.64, .012, 2.36), (.74, .010, 2.25), (.90, .024, 2.20), (
 dv = np.gradient(path, axis=0); dv /= np.linalg.norm(dv, axis=1)[:, None]; sd_ = np.stack([-dv[:, 2], 0 * dv[:, 0], dv[:, 0]], 1); hw = .040
 S.add(thick(grid(lambda u, v: tuple(np.stack([np.interp(u * (n - 1), np.arange(n), path[:, k]) + np.interp(u * (n - 1), np.arange(n), sd_[:, k]) * (v - .5) * 2 * hw for k in range(3)], 0) + np.stack([0 * u, .010 * np.abs(np.sin(u * 17 + 1)) * (1 + (v - .5) * np.sin(u * 23)), 0 * u], 0)), 120, 5), .003), 'cloth', '#c4b697', '#85785e', (0, 420, 0, .12), shine=.03)
 vial(.10, .010, 2.36, [(.0001, 0), (.046, 0), (.053, .012), (.053, .150), (.042, .185), (.020, .204), (.020, .250), (.028, .258)], '#7a2a22', '#3c1512')      # a full one, stood up by whoever looked last
-px_, pz_ = .34, 2.27; S.add(lathe([(.0001, 0), (.062, 0), (.083, .034), (.086, .082), (.070, .112), (.074, .124), (.066, .124), (.060, .108), (.0001, .106)], 36, wear=.002, seed=6).move(px_, .010, pz_), 'plain', '#2f5a5c', '#16302f', shine=.9, gloss=18, ink=.9); S.add(lathe([(.0001, .106), (.052, .104), (.063, .098)], 26, cap=False).move(px_, .012, pz_), 'plain', '#b5702a', '#7a4416', shine=.8, gloss=14)      # yellow-brown salve, a finger's scoop out of it
-S.add(add([tube([(px_ - .030 + .020 * k, .1165, pz_ - .030 + .006 * k), (px_ - .012 + .016 * k, .1185, pz_ + .002), (px_ + .016 + .008 * k, .1165, pz_ + .026)], [.002, .0042, .002], 6) for k in (0, 1)]), 'plain', '#c98638', '#8a4e1a', ink=.25, shadow=False, shine=.9, gloss=14)      # two fingers have been through it
+px_, pz_ = .34, 2.27; S.add(lathe([(.0001, 0), (.062, 0), (.083, .034), (.086, .082), (.070, .112), (.074, .124), (.066, .124), (.060, .108), (.0001, .106)], 36, wear=.002, seed=6).move(px_, .010, pz_), 'plain', '#2f5a5c', '#16302f', shine=.9, gloss=18, ink=.9); S.add(lathe([(.0001, .110), (.046, .111), (.064, .116)], 26, cap=False).move(px_, .012, pz_), 'plain', '#b5702a', '#7a4416', shine=.8, gloss=14)      # yellow-brown salve, a finger's scoop out of it
+S.add(add([tube([(px_ - .030 + .020 * k, .1235, pz_ - .030 + .006 * k), (px_ - .012 + .016 * k, .1255, pz_ + .002), (px_ + .016 + .008 * k, .1235, pz_ + .026)], [.002, .0042, .002], 6) for k in (0, 1)]), 'plain', '#c98638', '#8a4e1a', ink=.25, shadow=False, shine=.9, gloss=14)      # two fingers have been through it
 S.add(tube([(px_ + np.cos(t) * .074, .108, pz_ + np.sin(t) * .074) for t in np.linspace(0, 6.283, 29)[:-1]], .0065, 7, closed=True), 'cloth', '#a83a28', '#5a1c14')
 def rag2(p): q = p - A((px_ + .135, .012, pz_ + .055)); return s_ell(q, (0, .008, 0), (.075, .016, .060)) + .007 * noise(p * 30, 5) + .004 * np.sin(q[..., 0] * 80 + q[..., 2] * 40)
 drape(rag2, (px_ + .03, .010, pz_ - .04), (px_ + .25, .05, pz_ + .15), .005, ('#a5967a', '#6f614a'))      # its cover, pulled off and dropped
