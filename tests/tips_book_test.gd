@@ -54,12 +54,12 @@ func _initialize() -> void:
 		m._toggle_glossary()
 		var b: TipsBook = m.glossary
 		for sec in b.sections():
-			for i in sec[3].size():
+			for i in sec[2].size():
 				b.show_tab(sec[0], i, false)
 				await process_frame
 				var out := []
 				for c in b.body.get_children():
-					if c is Label or c is RichTextLabel:
+					if (c is Label or c is RichTextLabel) and c.position.y < TipsBook.FOOT:
 						var h: float = c.get_content_height() if c is RichTextLabel else c.size.y
 						var left: bool = c.position.x < 700.0
 						var x1: float = c.position.x + c.size.x
@@ -76,6 +76,10 @@ func _initialize() -> void:
 				TipsBook.tried = {"on": {"toxin": 8, "water": 3}, "e": "fire", "n": 5, "vol": vol, "how": how, "armor": 4, "ward": 2}
 				b.show_tab("try", 0, false)
 		ok(JSON.stringify([m.s.heroes, m.s.enemies, m.s.log]) == before, "the fight under it is untouched")
+		# where a thing is pressed is where it is seen: the tongues and a course on the wheel
+		b.show_tab("conj", 1, false)
+		await process_frame
+		ok(b.sections().size() == 6 and b.tabs_c.get_child_count() == 6, "six tongues")
 		# keys: nothing reaches the fight, Esc closes the book and only the book
 		var ev := InputEventKey.new()
 		ev.keycode = KEY_D

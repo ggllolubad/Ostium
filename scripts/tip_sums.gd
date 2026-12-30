@@ -37,6 +37,7 @@ static func run(opts: Dictionary, steps: Array) -> Dictionary:
 	var out := []
 	for st in steps:
 		var hp0 := int(f.hp)
+		var fired := _fired(s, st, f) if st.has("card") else {}
 		var ev0: int = s.events.size()
 		if st.has("lay"):
 			Combat._apply_element(s, s.heroes[0], f, st.lay[0], int(st.lay[1]), st.lay[2])
@@ -65,13 +66,32 @@ static func run(opts: Dictionary, steps: Array) -> Dictionary:
 			if Combat.live_of(f, e) > 0:
 				live[e] = Combat.live_of(f, e)
 		out.append({"hp": int(f.hp), "lost": hp0 - int(f.hp), "plate": int(f.get("plate", 0)), "block": int(f.block), "on": f.elements.duplicate(),
-			"live": live, "words": words, "stopped": stopped})
+			"live": live, "words": words, "stopped": stopped, "fired": fired})
 	Data.ENEMIES.erase(FOE)
 	var powers := []   # each Conjunction and the power it came to, read from the fight's own Chronicle
 	for line in s.log:
 		if String(line).contains(", power "):
 			powers.append([String(line).get_slice("!", 0), int(String(line).get_slice(", power ", 1))])
 	return {"steps": out, "s": s, "foe": f, "power": powers}
+
+## Which of a card's effects have their conditions met as it is about to play, and how much each is worth: {index: n}.
+static func _fired(s: Dictionary, st: Dictionary, f: Dictionary) -> Dictionary:
+	var out := {}
+	for h in s.heroes:
+		if h.key != st.hero:
+			continue
+		var before := int(s.get("prev_actor", -1))
+		var ctx := {"handoff": before != -1 and before != int(h.id), "follow": int(s.get("last_target", -1)) == int(f.id), "main": f}
+		var fxs: Array = Data.CARDS[st.card].fx
+		for i in fxs.size():
+			var fx: Dictionary = fxs[i]
+			if fx.has("if") and not Combat.cond(s, h, f, String(fx["if"]), ctx):
+				continue
+			var n := int(fx.get("n", 0))
+			if String(fx.get("per", "")) == "handoff":
+				n = int(fx.get("max", n)) if ctx.handoff else n
+			out[i] = n
+	return out
 
 ## What `n` stacks of a course do on their own over the next `rounds` rounds, laid once in the first of them.
 ## fire: HP lost to Burn as the foes' turn opens. lightning: HP lost each time it acts. The rest: stacks left.

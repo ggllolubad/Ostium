@@ -118,7 +118,9 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 
 - `scripts/tips_book.gd`, opened in a fight with G or the word Tips (it replaced the Conjunctions sheet). Tabs and their pages are listed in `sections()`; a page is a function that writes on one leaf.
 - Its numbers are worked by `scripts/tip_sums.gd`, which plays the steps through `Combat` on a made-up foe. Never type a result into a page: change the rule and the page follows. Only the words in `TipsBook.CONJ` are by hand, and `tests/tips_book_test.gd` checks them against the rules, and that every page stays on its leaves.
-- The open book (`assets/art/ui/tips/book.webp`) is the card book's picture without its ruling marks, and stands in until the book has its own.
+- It says how things work and leaves the reader to draw from it (Cole, 2026-12-30): no page tells a player what they did wrong.
+- The book is drawn: `art/abbey_mock/ink3/table_tips.py still` (about a minute here) writes `assets/art/ui/tips/book.webp`, `open.webp` (the tongues drawn out) and `nets` writes `laid.json`. The pages are written flat and lie on the leaves through `scripts/laid_ink.gd`, as on the keepers' tables.
+- Everything on a page is pen work: marks (`assets/art/ui/tips/marks`, made by `tools/art/ui/page_marks.py`), tally strokes for amounts, ruled lines, rubrics, card pictures as miniatures, heroes in brown ink. No boxes, bars, lit rings or framed icons.
 
 ## Settings, keys and controllers (2026-12-10)
 

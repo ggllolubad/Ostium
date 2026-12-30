@@ -1,19 +1,31 @@
 class_name TipsBook
 extends Control
-## The Tips book, opened over a fight (Cole, 2026-12-30): what courses do alone and together, how a hit is counted, whole
-## turns worked card by card, what this company's own decks can set off, and a page to try a sum on. It grew out of the
-## Conjunctions sheet. The numbers come from the fight's rules through TipSums, never written in by hand.
+## The Tips book, opened over a fight (Cole, 2026-12-30): how a round, a hit, a course and a Conjunction are counted, whole
+## turns worked card by card, what this company's own decks can set off, and a page to try a sum on. It says how things
+## work and leaves the reader to draw from it. The numbers come from the fight's rules through TipSums, never by hand.
+##
+## It is a thing, not a panel: the copy of his Codex that Brother Lucan sends along, open on the lid of the company's chest
+## (assets/art/ui/tips/book.webp, drawn by art/abbey_mock/ink3/table_tips.py). The pages are written flat on `body` and
+## lie on the leaves through LaidInk. All on them is pen work: marks and small drawings (tools/art/ui/page_marks.py),
+## tally strokes for amounts, ruled lines, rubrics. No boxes, bars or lit rings.
 
-const BOOK := "res://assets/art/ui/tips/book.webp"
-const A := "res://assets/art/ui/album/"
-const DISC := preload("res://shaders/album_disc.gdshader")
-const CANVAS := Rect2(60, 70, 1336, 850)
-const COL := [150.0, 790.0]        # where each leaf's column starts, and how wide it is
+const A := "res://assets/art/ui/tips/"
+const MINIATURE := preload("res://shaders/codex_miniature.gdshader")
+const SEPIA := preload("res://shaders/codex_sepia.gdshader")
+const WIDE := Rect2(-400, -125, 2400, 1250)     # what the picture of the book shows, in stage px
+const OPEN := Rect2(1300, 120, 240, 656)        # and the picture of its tongues drawn out
+const TAB := Vector2(1326, 150)                 # the first tongue, the way to the next, and their size
+const TAB_STEP := 106.0
+const TAB_SIZE := Vector2(142, 74)
+const COL := [156.0, 776.0]                     # where each leaf's column starts, and how wide it is
 const W := 508.0
-const TOP := 170.0
-const FOOT := 806.0
-const NOTE_C := Color("5b4632")
-const VOL := Color("a3261b")
+const TOP := 206.0
+const FOOT := 836.0
+const NOTE_C := Color("48301b")
+const RUBRIC := Color("8a2015")
+const AZURE := Color("2f4f78")
+const VOL := RUBRIC
+const PEN := Color("38220f")
 const CONJ := {   # what each Conjunction does with its power p: [the rule in words, HP lost per power or 0]
 	"fire+toxin": ["3 damage per power.", 3], "fire+water": ["2 damage per power, and Vulnerable for 1 round.", 2],
 	"fire+lightning": ["2 damage per power. Half the power as Burn on each foe beside it.", 2],
@@ -28,9 +40,9 @@ const CONJ := {   # what each Conjunction does with its power p: [the rule in wo
 	"lightning+toxin": ["Its next action loses its extra effects.", 0], "frost+lightning": ["It acts last this round.", 0],
 	"void+water": ["Its next action is only a basic attack.", 0], "toxin+void": ["No healing and no Block for 2 rounds.", 0]}
 
-static var last := "why"           # the tab it was left at
+static var last := "combat"        # the tab it was left at
 static var pick := ["fire", "toxin"]
-static var tried := {"on": {"toxin": 8}, "e": "fire", "n": 3, "vol": true, "how": "", "armor": 0, "ward": 0, "first": false}
+static var tried := {"on": {"toxin": 8}, "e": "fire", "n": 3, "vol": true, "how": "", "armor": 0, "ward": 0}
 
 var host: Node                     # the fight (main.gd), for its company; may be null
 var on_close: Callable
@@ -38,9 +50,10 @@ var sec := ""
 var spread := 0
 var tabs_c: Control
 var body: Control
-var curl_l: TextureButton
-var curl_r: TextureButton
-var foot_l: Label
+var ink: LaidInk
+var drawn: TextureRect             # the tongue of the part that lies open, drawn out and dyed
+var big: UiCard = null
+var _marks := {}
 
 static func open(h: Node, close: Callable, at := "") -> TipsBook:
 	var b := TipsBook.new()
@@ -52,43 +65,56 @@ static func open(h: Node, close: Callable, at := "") -> TipsBook:
 	h.add_child(b)
 	return b
 
-## The tabs: id, name on the tongue, its mark, and its spreads as [left title, left page, right title, right page].
+## The parts: id, the name on the tongue, and its leaves as [left title, left page, right title, right page].
 func sections() -> Array:
 	return [
-		["why", "Why so little?", "s_vulnerable", [["When a big turn does little", _why.bind(0), "", _why.bind(1)]]],
-		["combat", "Combat", "s_block", [["A round, in order", _round, "What stops what", _stops], ["The sum of a hit", _hit, "Many small hits, or one", _small]]],
-		["courses", "Courses", "e_fire", [["Each course alone", _alone.bind(0), "", _alone.bind(1)], ["How many land", _land, "How long they stay", _stay]]],
-		["conj", "Conjunctions", "e_lightning", [["When two courses meet", _meet, "How strong it is", _power], ["Pick any two", _wheel, "", _pair], ["The ones that hurt", _list.bind(0), "The ones that hinder", _list.bind(1)]]],
-		["turns", "Worked turns", "s_momentum", _turn_spreads()],
-		["syn", "Synergies", "s_focus", [["What your company lays", _company, "What it can set off", _can], ["One thing, then another", _then.bind(0), "", _then.bind(1)]]],
-		["try", "Try it", "s_might", [["Set the foe and the card", _try, "What happens", _tried]]]]
+		["combat", "Combat", [["The Round", _round, "What Stops What", _stops], ["The Sum of a Hit", _hit, "One Hit or Many", _small], ["What a Foe Resists", _resists, "Foes with Their Own Rules", _own_rules]]],
+		["courses", "Courses", [["Each Course Alone", _alone.bind(0), "", _alone.bind(1)], ["How Many Land", _land, "How Long They Stay", _stay]]],
+		["conj", "Conjunctions", [["When Two Courses Meet", _meet, "Power", _power], ["The Fifteen", _wheel, "", _pair], ["Those That Harm", _list.bind(0), "Those That Hinder", _list.bind(1)]]],
+		["turns", "Worked turns", _turn_spreads()],
+		["syn", "Synergies", [["What Your Company Lays", _company, "What It Can Set Off", _can], ["One Thing, Then Another", _then.bind(0), "", _then.bind(1)]]],
+		["try", "Try it", [["Set the Foe and the Card", _try, "What Happens", _tried]]]]
 
 func _ready() -> void:
 	UiStyle.load_fonts()
 	size = Stage.SIZE
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	var dim := ColorRect.new()
-	dim.color = UiStyle.VEIL
-	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(dim)
-	Stage.bleed(dim, Stage.ALL)
+	var dark := ColorRect.new()
+	dark.color = Color("0d0a08")
+	dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(dark)
+	Stage.bleed(dark, Stage.ALL)
+	_pic("book.webp", WIDE)
+	drawn = _pic("open.webp", Rect2())
 	tabs_c = _layer(self)
-	var book := TextureRect.new()
-	book.texture = load(BOOK)
-	book.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	book.position = CANVAS.position
-	book.size = CANVAS.size
-	book.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(book)
 	body = _layer(self)
-	curl_l = _curl(false)
-	curl_r = _curl(true)
-	var t := _text(self, "Tips", Vector2(424, 14), 600, 36, UiStyle.font_bl, UiStyle.CREAM, HORIZONTAL_ALIGNMENT_CENTER)
-	t.add_theme_constant_override("outline_size", 6)
-	t.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.7))
-	foot_l = _text(self, "", Vector2(324, 934), 800, 17, UiStyle.font_it, Color("d9c49a"), HORIZONTAL_ALIGNMENT_CENTER)
-	show_tab(last if sections().any(func(s): return s[0] == last) else "why", 0, false)
+	var laid: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(A + "laid.json"))
+	ink = LaidInk.new().setup(self, [body, tabs_c], 1 << 19)
+	ink.nets = laid.c
+	add_child(ink)
+	var b := Button.new()
+	b.text = "Close the book"
+	b.add_theme_font_size_override("font_size", 24)
+	b.add_theme_font_override("font", UiStyle.font_it)
+	b.tooltip_text = "Esc or %s. A click beside the book closes it too." % Keys.name_of("glossary")
+	add_child(b)
+	Ink.link(b, true, true)
+	b.position = Vector2(300, 934)
+	b.pressed.connect(close)
+	show_tab(last if sections().any(func(s): return s[0] == last) else "combat", 0, false)
 	UiFlair.appear(self)
+	Sfx.play("ui.open")
+
+func _pic(f: String, r: Rect2) -> TextureRect:
+	var t := TextureRect.new()
+	t.texture = load(A + f)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.position = r.position
+	t.size = r.size
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(t)
+	return t
 
 func show_tab(id: String, at := 0, sound := true) -> void:
 	if sound:
@@ -101,8 +127,7 @@ func show_tab(id: String, at := 0, sound := true) -> void:
 	refresh()
 
 func turn(d: int) -> void:
-	var n: int = _spreads().size()
-	if spread + d < 0 or spread + d >= n:
+	if spread + d < 0 or spread + d >= _spreads().size():
 		return
 	UiFlair.pass_over(self, 0.2)
 	Sfx.play("ui.tab")
@@ -112,23 +137,60 @@ func turn(d: int) -> void:
 func _spreads() -> Array:
 	for s in sections():
 		if s[0] == sec:
-			return s[3]
+			return s[2]
 	return []
 
 func refresh() -> void:
+	_put_down()
 	for c in body.get_children():
 		body.remove_child(c)
 		c.queue_free()
+	var n := _spreads().size()
 	var sp: Array = _spreads()[spread]
+	_ruling()
 	for side in 2:
 		var x: float = COL[side]
 		if sp[side * 2] != "":
-			_text(body, sp[side * 2], Vector2(x, 116), W, 29, UiStyle.font_bl, UiStyle.RED_D)
+			_text(body, sp[side * 2], Vector2(x, TOP - 63), W, 33, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 		(sp[side * 2 + 1] as Callable).call(x)
-	var n := _spreads().size()
-	curl_l.visible = spread > 0
-	curl_r.visible = spread < n - 1
-	foot_l.text = "%sClick outside the book, or press %s, to close" % ["" if n < 2 else "Page %d of %d   ·   " % [spread + 1, n], Keys.name_of("glossary")]
+	if n > 1:
+		_text(body, "leaf %d of %d" % [spread + 1, n], Vector2(COL[0], FOOT + 6), W, 17, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+	if spread > 0:
+		_leaf("turn back", false)
+	if spread < n - 1:
+		_leaf("it goes on", true)
+
+## The lines ruled for the hand that writes: red, drawn past one another at the corners.
+func _ruling() -> void:
+	_ink(Rect2(Vector2.ZERO, Stage.SIZE), func(c: Control):
+		var red := Color(RUBRIC, 0.42)
+		for x in COL:
+			for v in [x - 16.0, x + W + 16.0]:
+				pen(c, Vector2(v, 124), Vector2(v, 868), 1.1, red)
+			for h in [130.0, FOOT]:
+				pen(c, Vector2(x - 34, h), Vector2(x + W + 30, h), 1.1, red)
+		var y := 118.0   # the leaves go down into the sewing: shade laid in strokes, each running out to a point
+		var i := 0
+		while y < 866.0:
+			var l := 9.0 + 16.0 * pow(absf(sin(i * 0.83 + 1.9 * sin(i * 0.29))), 1.3)
+			var t := 1.4 * sin(i * 1.7)
+			var g := 4.5 * absf(sin(i * 1.13 + 0.7))
+			c.draw_colored_polygon(PackedVector2Array([Vector2(715.8 - g, y - 0.9), Vector2(715.8 - g - l * 0.3, y + 1.2 + t * 0.3), Vector2(715.8 - g - l, y + t), Vector2(715.8 - g - l * 0.3, y - 0.9 + t * 0.3)]), Color(PEN, 0.6))   # from the very edge of each leaf: past it the net has no page. The other leaf faces the lantern
+			if i % 7 in [0, 1, 3]:
+				c.draw_colored_polygon(PackedVector2Array([Vector2(728.4 + g, y), Vector2(728.4 + g + l * 0.2, y + 0.9), Vector2(728.4 + g + l * 0.6, y + t), Vector2(728.4 + g + l * 0.2, y - 0.6)]), Color(PEN, 0.38))
+			y += 5.2 + 2.6 * absf(sin(i * 2.3))
+			i += 1)
+
+func _leaf(t: String, on: bool) -> void:
+	var b := Button.new()
+	b.text = t
+	b.add_theme_font_size_override("font_size", 19)
+	b.add_theme_font_override("font", UiStyle.font_it)
+	b.set_meta("leaf", 1 if on else -1)
+	body.add_child(b)
+	Ink.link(b, true, false, on)
+	b.position = Vector2(COL[1] + W - 150, FOOT + 1) if on else Vector2(COL[0] - 10, FOOT + 1)
+	b.pressed.connect(func(): turn(1 if on else -1))
 
 func close() -> void:
 	if on_close.is_valid():
@@ -140,7 +202,7 @@ func _gui_input(ev: InputEvent) -> void:
 			turn(1)
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			turn(-1)
-		elif not CANVAS.has_point(ev.position):
+		elif not Rect2(80, 96, 1400, 800).has_point(ev.position):
 			close()
 
 func _unhandled_key_input(ev: InputEvent) -> void:
@@ -162,52 +224,46 @@ func _layer(on: Control) -> Control:
 	on.add_child(c)
 	return c
 
-func _curl(right: bool) -> TextureButton:
-	var b := TextureButton.new()
-	b.texture_normal = load(A + ("curl_r.png" if right else "curl_l.png"))
-	b.ignore_texture_size = true
-	b.stretch_mode = TextureButton.STRETCH_SCALE
-	b.size = Vector2(96, 96)
-	b.position = Vector2(1248, 774) if right else Vector2(104, 774)
-	b.pivot_offset = Vector2(96, 96) if right else Vector2(0, 96)
-	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	b.tooltip_text = "Next page" if right else "Page before"
-	b.mouse_entered.connect(func(): b.create_tween().tween_property(b, "scale", Vector2(1.2, 1.2), 0.14))
-	b.mouse_exited.connect(func(): b.create_tween().tween_property(b, "scale", Vector2.ONE, 0.14))
-	b.pressed.connect(func(): turn(1 if right else -1))
-	add_child(b)
-	return b
-
+## The tongues: their names are lettered on the leather; the open part's is drawn out of the book and dyed red.
 func _tabs() -> void:
 	for c in tabs_c.get_children():
+		tabs_c.remove_child(c)
 		c.queue_free()
 	var all := sections()
 	for i in all.size():
 		var on: bool = all[i][0] == sec
-		var b := TextureButton.new()
-		b.texture_normal = load(A + ("tab_on.png" if on else "tab.png"))
-		b.ignore_texture_size = true
-		b.stretch_mode = TextureButton.STRETCH_SCALE
-		b.size = Vector2(108, 88)
-		b.position = Vector2(1346.0 + (10.0 if on else 0.0), 116.0 + i * 92.0)
+		var at := TAB + Vector2(0, i * TAB_STEP)
+		if on:
+			var r := Rect2(TAB.x - 8, at.y - 10, 186, 98)
+			var tx: Texture2D = load(A + "open.webp")
+			var a := AtlasTexture.new()
+			var k := tx.get_size() / OPEN.size
+			a.atlas = tx
+			a.region = Rect2((r.position - OPEN.position) * k, r.size * k)
+			drawn.texture = a
+			drawn.position = r.position
+			drawn.size = r.size
+		var b := Button.new()
+		b.flat = true
+		b.position = at
+		b.size = TAB_SIZE + Vector2(16 if on else 0, 0)
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		b.set_meta("tab", all[i][0])
+		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
 		tabs_c.add_child(b)
-		b.add_child(UiStyle.icon_rect(all[i][2], Vector2(41, 19), 42))
-		var l := _text(b, all[i][1], Vector2(108, 24), 108, 18, UiStyle.font_sc, UiStyle.CREAM if on else Color("cdb88f"))
-		l.add_theme_constant_override("outline_size", 6)
-		l.add_theme_constant_override("line_spacing", -4)
-		l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.75))
-		if l.size.y < 34.0:
-			l.position.y = 28
-		else:
-			l.position.y = 18
+		var l := _text(b, all[i][1], Vector2(12, 0), b.size.x - 34.0, 17, UiStyle.font_sc, Color("ecd3a0") if on else Color("d6b684"), HORIZONTAL_ALIGNMENT_CENTER)
+		l.add_theme_constant_override("line_spacing", -5)
+		l.size.y = l.get_minimum_size().y
+		l.position.y = (TAB_SIZE.y - l.size.y) / 2.0 - 1.0
 		if not on:
 			var id: String = all[i][0]
+			b.mouse_entered.connect(func(): l.add_theme_color_override("font_color", Color("ffe9bd")))
+			b.mouse_exited.connect(func(): l.add_theme_color_override("font_color", Color("d6b684")))
 			b.pressed.connect(func(): show_tab(id))
 
 # ------------------------------------------------------------------ writing and drawing on a leaf
-func _text(on: Control, t: String, at: Vector2, w: float, fs := 18, font: FontFile = null, col := UiStyle.INK, al := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
+func _text(on: Control, t: String, at: Vector2, w: float, fs := 18, font: FontFile = null, col := PEN, al := HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := UiStyle.label(t, fs, font, col)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.horizontal_alignment = al
@@ -218,26 +274,73 @@ func _text(on: Control, t: String, at: Vector2, w: float, fs := 18, font: FontFi
 	return l
 
 func _say(t: String, at: Vector2, w: float, fs := 18) -> float:
-	return FightSheets._rich(body, t, at, w, fs).size.y
+	var r := FightSheets._rich(body, t, at, w, fs)
+	r.add_theme_color_override("default_color", PEN)
+	return r.size.y
+
+## A page's first words, with a pen-flourished initial two lines deep. Plain words only. Returns the height.
+func _begin(t: String, at: Vector2, w: float, col := RUBRIC) -> float:
+	var f: Font = UiStyle.font_rm
+	var ini := t.left(1)
+	var l := _text(body, ini, at + Vector2(0, -13), 60, 60, UiStyle.font_bl, col)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	var iw: float = maxf(34.0, UiStyle.font_bl.get_string_size(ini, HORIZONTAL_ALIGNMENT_LEFT, -1, 60).x) + 8.0
+	var other := AZURE if col == RUBRIC else RUBRIC
+	_ink(Rect2(at + Vector2(-42, -14), Vector2(46, 190)), func(c: Control):   # a vine grows out of it and hangs down outside the rule
+		var ink := Color(other, 0.86)
+		var sw := 2.4 * sin(ini.unicode_at(0) * 1.9)   # no two alike
+		var p := smooth([Vector2(46, 33), Vector2(33, 24 + sw), Vector2(20, 27), Vector2(12, 42), Vector2(16 + sw * 0.5, 66), Vector2(11 - sw * 0.5, 92 + sw * 2.0), Vector2(15 + sw * 0.5, 118), Vector2(11, 142), Vector2(14, 160), Vector2(19, 163), Vector2(19, 157), Vector2(15, 157)])
+		for i in p.size() - 1:
+			c.draw_line(p[i], p[i + 1], ink, (0.7 + 2.1 * minf(1.0, i / 12.0)) * (1.0 - 0.62 * i / p.size()), true)
+		for f_ in [[Vector2(13, 38), -2.5, 13.0], [Vector2(15, 54), 0.35, 12.0], [Vector2(14, 78), 2.6, 12.0], [Vector2(11, 98), 0.45, 11.0], [Vector2(15, 122), 2.6, 11.0], [Vector2(11, 140), 0.5, 9.0]]:
+			leaf(c, f_[0] + Vector2(0, sw), f_[1] + sw * 0.06, f_[2] + sw * 0.7, ink)
+		for q in [Vector2(24, 17), Vector2(29, 14)]:
+			c.draw_circle(q, 2.2, ink, true, -1.0, true))
+	var lines := ["", ""]
+	var words := t.substr(1).split(" ")
+	var k := 0
+	for n in 2:
+		while k < words.size():
+			var trial: String = words[k] if lines[n] == "" else lines[n] + " " + words[k]
+			if f.get_string_size(trial, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x > w - iw:
+				break
+			lines[n] = trial
+			k += 1
+	for n in 2:
+		_text(body, lines[n], at + Vector2(iw, n * 25.0), w - iw + 6.0, 19)
+	if k < words.size():
+		return 50.0 + _say(" ".join(words.slice(k)), at + Vector2(0, 50), w, 19)
+	return 52.0
 
 func _icon(id: String, at: Vector2, px: float, note := "") -> TextureRect:
-	var t := UiStyle.icon_rect(id, at, int(px))
-	if id.begins_with("sign:"):   # the signs a foe's vial carries
-		t.texture = load("res://assets/art/ui/signs/aim/%s.png" % id.trim_prefix("sign:"))
+	var t := _mark_rect(id, at, px)
 	body.add_child(t)
 	if note != "":
 		t.mouse_filter = Control.MOUSE_FILTER_PASS
 		t.tooltip_text = note
 	return t
 
+func _mark_rect(id: String, at: Vector2, px: float) -> TextureRect:
+	if not _marks.has(id):
+		_marks[id] = load(A + "marks/%s.png" % id)
+	var t := TextureRect.new()
+	t.texture = _marks[id]
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.position = at
+	t.size = Vector2(px, px)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return t
+
 func _c(e: String, t := "") -> String:
 	return "[color=#%s]%s[/color]" % [FightSheets.course_ink(e).to_html(false), t if t != "" else e.capitalize()]
 
 func _v(t := "Volatile") -> String:
-	return "[color=#a3261b]%s[/color]" % t
+	return "[color=#%s]%s[/color]" % [RUBRIC.to_html(false), t]
 
 func _b(t) -> String:
-	return "[b][color=#7d2417]%s[/color][/b]" % str(t)
+	return "[b][color=#%s]%s[/color][/b]" % [RUBRIC.to_html(false), str(t)]
 
 ## A place drawn on with the pen: fn is called with the Control whenever it is redrawn.
 func _ink(r: Rect2, fn: Callable) -> Control:
@@ -249,290 +352,447 @@ func _ink(r: Rect2, fn: Callable) -> Control:
 	c.draw.connect(func(): fn.call(c))
 	return c
 
-## A ruled line in ink: never quite straight, heavier in its middle.
-static func pen(c: Control, a: Vector2, b: Vector2, w := 1.6, col := UiStyle.INK) -> void:
-	var n: int = maxi(2, int(a.distance_to(b) / 16.0))
+## A line ruled by hand: never quite straight, a little heavier in its middle.
+static func pen(c: Control, a: Vector2, b: Vector2, w := 1.6, col := PEN) -> void:
+	var n: int = maxi(3, int(a.distance_to(b) / 14.0))
 	var nor := (b - a).normalized().orthogonal()
 	var pts := PackedVector2Array()
 	for i in n + 1:
 		var t := float(i) / n
-		var j := sin((a.x + a.y) * 1.7 + i * 2.4) * 0.55 if i > 0 and i < n else 0.0
+		var j := (sin((a.x + a.y) * 1.7 + i * 2.4) * 0.45 + sin((a.x - b.y) + i * 0.7) * 0.5) if i > 0 and i < n else 0.0
 		pts.append(a.lerp(b, t) + nor * j)
 	c.draw_polyline(pts, col, w, true)
 
-static func arrow(c: Control, a: Vector2, b: Vector2, w := 2.0, col := UiStyle.INK) -> void:
+static func dashes(c: Control, a: Vector2, b: Vector2, w := 1.6, col := PEN, on := 9.0, off := 7.0) -> void:
+	var L := a.distance_to(b)
+	var d := (b - a) / L
+	var s := 0.0
+	while s < L:
+		var e := minf(L, s + on * (0.85 + 0.3 * absf(sin(s))))
+		c.draw_line(a + d * s, a + d * e, col, w, true)
+		s = e + off
+
+## An arrow as archers know it: head, shaft and three feathers.
+static func arrow(c: Control, a: Vector2, b: Vector2, w := 2.0, col := PEN, feathers := true, whole := true) -> void:
 	var d := (b - a).normalized()
-	pen(c, a, b - d * 7.0, w, col)
-	c.draw_colored_polygon(PackedVector2Array([b, b - d * 12.0 + d.orthogonal() * 5.5, b - d * 9.0, b - d * 12.0 - d.orthogonal() * 5.5]), col)
+	var o := d.orthogonal()
+	if whole:
+		pen(c, a, b - d * 6.0, w, col)
+	else:
+		dashes(c, a, b - d * 8.0, w * 0.8, col, 7.0, 5.0)
+	c.draw_colored_polygon(PackedVector2Array([b, b - d * 11.0 + o * 4.6, b - d * 7.5, b - d * 11.0 - o * 4.6]), col)
+	if feathers and a.distance_to(b) > 34.0:
+		for i in 4:
+			var q := a + d * (2.0 + i * 4.2)
+			for s in [-1.0, 1.0]:
+				c.draw_line(q + d * 5.0, q + o * 5.4 * s - d * 2.0, col, 1.2, true)
 
-## A bar: a wash of colour under a pen outline and hatching.
-static func bar(c: Control, r: Rect2, col: Color, hatch := true) -> void:
-	if r.size.x < 1.0 or r.size.y < 1.0:
-		return
-	c.draw_rect(r, Color(col, 0.62))
-	if hatch:
-		var y := r.position.y + 5.0
-		while y < r.end.y + r.size.x:
-			var a := Vector2(r.position.x, y)
-			var b := Vector2(r.end.x, y - r.size.x)
-			if b.y < r.position.y:
-				b = Vector2(r.end.x - (r.position.y - b.y), r.position.y)
-			if a.y > r.end.y:
-				a = Vector2(r.position.x + (a.y - r.end.y), r.end.y)
-			if b.x > a.x:
-				c.draw_line(a, b, Color(col.darkened(0.55), 0.5), 1.0, true)
-			y += 6.0
-	var p := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
-	for i in 4:
-		pen(c, p[i], p[(i + 1) % 4], 1.6)
+## An amount, told in strokes: four and one across, as on any tally. Returns how wide it came out. `parts` breaks it
+## into hits of their own.
+static func tally(c: Control, at: Vector2, n: int, col := RUBRIC, h := 22.0, room := 0.0, seed := 0) -> float:
+	var step := 5.6
+	var gap := 9.0
+	var wide := func(s: float, g: float) -> float: return float(n) * s + float(maxi(0, (n - 1) / 5)) * g
+	if room > 0.0 and wide.call(step, gap) > room:
+		var k: float = room / float(wide.call(step, gap))
+		step *= k
+		gap *= k
+	var x := at.x
+	for i in n:
+		var r := sin(i * 12.9898 + seed * 7.1 + at.y) * 1.0
+		var r2 := sin(i * 78.233 + seed * 3.3 + at.x) * 1.0
+		var in5 := i % 5
+		if in5 == 4:
+			var a := Vector2(x - step * 4.5, at.y + h * 0.78 + r)
+			var b := Vector2(x - step * 0.1, at.y + h * 0.20 + r2)
+			c.draw_line(a, b, col, 1.9, true)
+			x += step * 0.6 + gap
+			continue
+		var p := Vector2(x + r2 * 0.6, at.y + 1.5 + r)
+		var q := Vector2(x + r * 0.9, at.y + h - 1.0 + r2 * 1.4)
+		c.draw_line(p, p.lerp(q, 0.55), col, 2.3, true)
+		c.draw_line(p.lerp(q, 0.45), q, col, 1.6, true)
+		x += step
+	return x - at.x - (step if n % 5 != 0 else gap)
 
-static func word(c: Control, t: String, at: Vector2, fs := 17, col := UiStyle.INK, al := HORIZONTAL_ALIGNMENT_CENTER, font: FontFile = null) -> void:
+static func word(c: Control, t: String, at: Vector2, fs := 17, col := PEN, al := HORIZONTAL_ALIGNMENT_CENTER, font: FontFile = null) -> void:
 	var f: Font = font if font != null else UiStyle.font_sc
 	var w := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 	var x := at.x - (w / 2.0 if al == HORIZONTAL_ALIGNMENT_CENTER else (w if al == HORIZONTAL_ALIGNMENT_RIGHT else 0.0))
 	c.draw_string(f, Vector2(x, at.y), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
 
-## n stacks of a course, laid out as its mark n times; live ones carry the red glow they have in a fight.
+## Words set round a circle, their feet to its middle (or to its rim, at the foot of the wheel).
+static func round_word(c: Control, t: String, mid: Vector2, r: float, ang: float, fs := 18, col := PEN, under := false) -> void:
+	var f: Font = UiStyle.font_sc
+	var L := f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var s := -L / 2.0
+	for ch in t:
+		var w := f.get_string_size(ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var a := ang + (s + w / 2.0) / r * (-1.0 if under else 1.0)
+		c.draw_set_transform(mid + Vector2(0, -r).rotated(a), a + (PI if under else 0.0), Vector2.ONE)
+		c.draw_string(f, Vector2(-w / 2.0, 0), ch, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+		s += w
+	c.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+## n stacks of a course, its mark n times over; a live one throws sparks in red ink.
 func _stacks(e: String, n: int, at: Vector2, px := 24.0, live := false, row := 8, faint := false) -> void:
+	if live and n > 0:
+		_ink(Rect2(at, Vector2(mini(n, row) * (px + 4.0) - 4.0, px)), func(c: Control): sparks(c, c.size, n))
 	for i in n:
-		var p := at + Vector2((i % row) * (px + 3.0), (i / row) * (px + 3.0))
-		if live:
-			_ink(Rect2(p, Vector2(px, px)), func(c: Control):
-				c.draw_circle(c.size / 2.0, px * 0.66, Color(1.0, 0.4, 0.2, 0.28), true, -1.0, true)
-				c.draw_arc(c.size / 2.0, px * 0.58, 0, TAU, 28, Color("d8432d"), 2.2, true))
+		var p := at + Vector2((i % row) * (px + 4.0), (i / row) * (px + 4.0))
 		var t := _icon("e_" + e, p, px)
+		if live:
+			t.scale = Vector2(0.88, 0.88)
+			t.position += Vector2(px, px) * 0.06
 		if faint:
-			t.modulate.a = 0.25
+			t.modulate.a = 0.26
+
+## A line drawn through points without a corner.
+static func smooth(q: Array) -> PackedVector2Array:
+	var o := PackedVector2Array()
+	for i in q.size() - 1:
+		for k in 8:
+			o.append(q[i].cubic_interpolate(q[i + 1], q[maxi(i - 1, 0)], q[mini(i + 2, q.size() - 1)], k / 8.0))
+	o.append(q[q.size() - 1])
+	return o
+
+## One pointed leaf, laid in with the pen and its rib left bare.
+static func leaf(c: Control, at: Vector2, ang: float, l: float, col: Color) -> void:
+	var x := Vector2.from_angle(ang)
+	var y := x.orthogonal()
+	for side in [-1.0, 1.0]:
+		var p := PackedVector2Array([at + x * l * 0.12 + y * side * 0.5, at + x * l * 0.32 + y * side * l * 0.27, at + x * l * 0.6 + y * side * l * 0.25, at + x * l, at + x * l * 0.6 + y * side * 0.6])
+		c.draw_colored_polygon(p, col)
+	c.draw_line(at, at + x * l * 0.2, col, 1.4, true)
+
+## Sparks struck off all round a place `sz` large.
+static func sparks(c: Control, sz: Vector2, seed := 0) -> void:
+	var r := sz.y * 0.5 + 0.5
+	var flat := maxf(0.0, sz.x - sz.y)
+	var around := TAU * r + flat * 2.0
+	var n := maxi(10, int(around / 8.5))
+	for i in n:
+		var s := around * i / n
+		var p: Vector2
+		var d: Vector2
+		if s < flat:
+			p = Vector2(r + s, 0)
+			d = Vector2(0, -1)
+		elif s < flat + PI * r:
+			d = Vector2(0, -1).rotated((s - flat) / r)
+			p = Vector2(r + flat, r) + d * r
+		elif s < flat * 2.0 + PI * r:
+			p = Vector2(r + flat - (s - flat - PI * r), sz.y)
+			d = Vector2(0, 1)
+		else:
+			d = Vector2(0, 1).rotated((s - flat * 2.0 - PI * r) / r)
+			p = Vector2(r, r) + d * r
+		d = d.rotated(0.22 * sin(i * 3.0 + seed))
+		c.draw_line(p + d * 0.5, p + d * (4.6 + 2.0 * sin(i * 5.0 + seed)), RUBRIC, 1.5, true)
 
 func _rule(at: Vector2, w: float) -> void:
-	_ink(Rect2(at, Vector2(w, 2)), func(c: Control): pen(c, Vector2(0, 1), Vector2(w, 1), 1.0, Color(UiStyle.INK, 0.4)))
+	_ink(Rect2(at, Vector2(w, 2)), func(c: Control): pen(c, Vector2(0, 1), Vector2(w, 1), 1.0, Color(PEN, 0.38)))
 
-## A line of words to press that leads elsewhere in the book.
-func _go(t: String, at: Vector2, id: String, sp := 0) -> void:
-	var b := Button.new()
-	b.text = t
-	b.add_theme_font_size_override("font_size", 16)
-	b.add_theme_font_override("font", UiStyle.font_it)
-	body.add_child(b)
-	Ink.link(b, false, false)
-	for k in ["font_color", "font_focus_color"]:
-		b.add_theme_color_override(k, UiStyle.RED_D)
-	b.position = at
-	b.pressed.connect(func(): show_tab(id, sp))
+func _amount(n: int, at: Vector2, room: float, col := RUBRIC, t := "") -> void:
+	_ink(Rect2(at, Vector2(room + 70, 26)), func(c: Control):
+		var w := tally(c, Vector2(2, 2), n, col, 22.0, room)
+		word(c, t if t != "" else str(n), Vector2((w + 12.0) if n > 0 else 2.0, 21), 21, PEN, HORIZONTAL_ALIGNMENT_LEFT))
 
-# ------------------------------------------------------------------ Why so little?
-func _why(x: float, half: int) -> void:
-	var toxin := {"hp": 200, "on": {"toxin": 8}}
-	var one: int = TipSums.run(toxin, [{"lay": ["fire", 1, "volatile"]}]).steps[0].lost
-	var four: int = TipSums.run(toxin, [{"lay": ["fire", 4, "volatile"]}]).steps[0].lost
-	var res: int = TipSums.run({"hp": 200, "on": {"toxin": 8}, "resist": {"fire": "resist"}}, [{"lay": ["fire", 4, "volatile"]}]).steps[0].lost
-	var quiet := CONJ.values().filter(func(c): return c[1] == 0).size()
-	var k: int = Combat.RULES.armor_k
-	var rows := [
-		["e_toxin", "No card was Volatile", "Stable courses only pile up. A Conjunction needs one of the two to be %s." % _v(), "conj", 0],
-		["e_fire", "Too few Volatile stacks", "Each %s stack uses up to 2 of the other course. On 8 Toxin, 1 Volatile Fire does %s and 4 do %s." % [_v(), _b(one), _b(four)], "conj", 0],
-		["e_water", "It met the wrong course first", "A %s course goes off on the first different course it meets, and is spent there." % _v(), "turns", 2],
-		["sign:fire_resist", "The foe resists that course", "Half the stacks land, then the Conjunction is halved too. Those 4 Volatile Fire do %s, not %s." % [_b(res), _b(four)], "turns", 3],
-		["s_silence", "That Conjunction does no damage", "%d of the %d hinder the foe and do no damage at once." % [quiet, CONJ.size()], "conj", 2],
-		["s_armor", "Armor soaked it", "Each point soaks %d damage from hits, Burn and Conjunctions alike, and refills every round." % k, "combat", 0],
-		["s_ward", "Ward took the stacks", "Each Ward stops one stack before it lands. If it stops the Volatile ones, nothing goes off.", "courses", 1],
-		["e_frost", "Your hero is Weakened", "Each Frost on a hero takes 1 off every hit. Three small hits lose three times as much as one.", "combat", 1],
-		["s_doom", "A ruler changed phase", "No single blow or Conjunction carries a ruler past its next phase. The rest of it is lost.", "", 0],
-		["s_mark", "It was a Swarm", "A Swarm takes half from a hit on one target, and half again more from hits on every foe.", "", 0]]
-	var y := TOP + 4.0
-	for i in range(half * 5, half * 5 + 5):
-		var r: Array = rows[i]
-		_icon(r[0], Vector2(x, y + 4), 50)
-		_text(body, r[1], Vector2(x + 66, y - 2), W - 66, 22, UiStyle.font_sc, UiStyle.RED_D)
-		var h := _say(r[2], Vector2(x + 66, y + 28), W - 66, 18)
-		if r[3] != "":
-			_go("Show me", Vector2(x + 62, y + 26 + h), r[3], r[4])
-		y += 127.0
+## A figure drawn on the leaf in brown ink, as Brother Lucan draws them in his Codex: standing on `foot`, `h` high.
+func _figure(k: String, foot: Vector2, h: float) -> void:
+	var fp := "res://assets/art/rigs_li/%s/full.webp" % k
+	if not ResourceLoader.exists(fp):
+		return
+	var tx: Texture2D = load(fp)
+	var at := AtlasTexture.new()
+	at.atlas = tx
+	at.region = Rect2(Vector2.ZERO, tx.get_size())
+	var J: Dictionary = Lighting._json("res://data/rigs_li/%s.json" % k)   # how much of its sheet the drawing fills
+	if J.has("ink") and J.has("canvas"):
+		var q := tx.get_size() / Vector2(J.canvas[0], J.canvas[1])
+		at.region = Rect2(J.ink[0] * q.x, J.ink[1] * q.y, (J.ink[2] - J.ink[0]) * q.x, (J.ink[3] - J.ink[1]) * q.y).grow(4)
+	var t := TextureRect.new()
+	t.texture = at
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var w := h * at.region.size.x / at.region.size.y
+	t.position = foot - Vector2(w / 2.0, h)
+	t.size = Vector2(w, h)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = SEPIA
+	t.material = m
+	body.add_child(t)
+
+## A small picture painted on the leaf, thinned until the vellum shows.
+func _painted(on: Control, tx: Texture2D, r: Rect2, part := Rect2(0, 0, 1, 1)) -> TextureRect:
+	var at := AtlasTexture.new()
+	at.atlas = tx
+	at.region = Rect2(part.position * tx.get_size(), part.size * tx.get_size())
+	var t := TextureRect.new()
+	t.texture = at
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.position = r.position
+	t.size = r.size
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var m := ShaderMaterial.new()
+	m.shader = MINIATURE
+	m.set_shader_parameter("noise", UiFlair.NOISE)
+	m.set_shader_parameter("part", Vector4(part.position.x, part.position.y, part.size.x, part.size.y))
+	m.set_shader_parameter("size", r.size)
+	t.material = m
+	on.add_child(t)
+	return t
+
+func _put_down() -> void:
+	if big != null and is_instance_valid(big):
+		big.queue_free()
+	big = null
 
 # ------------------------------------------------------------------ Combat
+const NUM := ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
+
 func _round(x: float) -> void:
-	var steps := [["s_block", "The round opens", "Your Block is gone and all Armor refills. You draw, and the vigour comes back."],
-		["s_focus", "You set the Ordo", "Cards happen from left to right. Moving one can change all that follow it."],
-		["s_might", "Your cards play", "A hero carrying Static is hurt by it at each card they play."],
-		["e_fire", "The foes' turn opens", "Burn and Bleed hurt every foe now, before any of them acts."],
-		["s_mark", "The foes act", "Each in turn. A foe's own Block goes as it acts, and its Static hurts it."],
-		["e_water", "The round ends", "Burn and Bleed hurt heroes. Volatile courses settle. Every course falls by 1, but not one laid this round."]]
-	_ink(Rect2(x + 18, TOP + 20, 12, 545), func(c: Control): pen(c, Vector2(6, 0), Vector2(6, 535), 2.0, Color(UiStyle.INK, 0.55)))
-	var y := TOP + 2.0
-	for i in steps.size():
-		_ink(Rect2(x, y, 48, 48), func(c: Control):
-			c.draw_circle(Vector2(24, 24), 23, Color("d9c79c"), true, -1.0, true)
-			c.draw_arc(Vector2(24, 24), 23, 0, TAU, 40, UiStyle.INK, 1.8, true))
-		_icon(steps[i][0], Vector2(x + 7, y + 7), 34)
-		_text(body, steps[i][1], Vector2(x + 64, y - 5), W - 64, 21, UiStyle.font_sc, UiStyle.RED_D)
-		_say(steps[i][2], Vector2(x + 64, y + 22), W - 64, 18)
-		y += 106.0
+	var steps := [["s_block", "The round opens.", "Heroes' Block is gone, all Armor refills, cards are drawn and vigour returns."],
+		["s_focus", "The Ordo is set.", "Cards happen from left to right, and each acts on what the ones before it left."],
+		["s_might", "The cards play.", "Static hurts a hero at every card they play."],
+		["e_fire", "The foes' turn opens.", "Burn and Bleed hurt every foe before any of them acts."],
+		["blade", "The foes act in turn.", "As each acts its own Block goes, and its Static hurts it."],
+		["s_doom", "The round ends.", "Burn and Bleed hurt heroes. Volatile courses settle. Courses not laid this round fall by 1."]]
+	var mid := Vector2(x + W / 2.0, TOP + 132)
+	_ink(Rect2(Vector2.ZERO, Stage.SIZE), func(c: Control):
+		for r in [[134.0, 2.0], [129.0, 1.0], [52.0, 1.0], [48.0, 1.8]]:
+			circle(c, mid, r[0], r[1])
+		for i in 6:
+			var d := Vector2(0, -1).rotated(TAU * (i - 0.5) / 6.0)
+			pen(c, mid + d * 52.0, mid + d * 129.0, 1.4)
+			word(c, NUM[i], mid + Vector2(0, -67).rotated(TAU * i / 6.0) + Vector2(0, 6), 17, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_it)
+		for i in 26:   # the way it turns
+			var a := -2.2 + i * 0.13
+			c.draw_line(mid + Vector2(0, -38).rotated(a), mid + Vector2(0, -38).rotated(a + 0.13), RUBRIC, 1.0 + i * 0.05, true)
+		var e := mid + Vector2(0, -38).rotated(-2.2 + 26 * 0.13)
+		var t := Vector2(1, 0).rotated(-2.2 + 26 * 0.13)
+		c.draw_colored_polygon(PackedVector2Array([e + t * 11.0, e + t.orthogonal() * 5.5, e - t * 2.0, e - t.orthogonal() * 5.5]), RUBRIC)
+		word(c, "one", mid + Vector2(0, -2), 17, PEN, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_it)
+		word(c, "round", mid + Vector2(0, 15), 17, PEN, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_it))
+	for i in 6:
+		var at := mid + Vector2(0, -101).rotated(TAU * i / 6.0)
+		_icon(steps[i][0], at - Vector2(23, 23), 46)
+	var y := TOP + 284.0
+	for i in 6:
+		_text(body, NUM[i] + ".", Vector2(x - 4, y), 32, 19, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+		y += _say("%s %s" % [_b(steps[i][1]), steps[i][2]], Vector2(x + 38, y), W - 38, 18) + 6.0
+
+static func circle(c: Control, m: Vector2, r: float, w := 1.6, col := PEN) -> void:
+	var p := PackedVector2Array()
+	for i in 97:
+		var a := TAU * i / 96.0
+		p.append(m + Vector2(cos(a), sin(a)) * (r + 0.6 * sin(a * 3.0 + r) + 0.35 * sin(a * 11.0)))
+	c.draw_polyline(p, col, w, true)
 
 func _stops(x: float) -> void:
+	var gx := [228.0, 318.0, 408.0]
 	var heads := [["s_block", "Block"], ["s_armor", "Armor"], ["s_ward", "Ward"]]
-	var gx := [214.0, 304.0, 394.0]
 	for i in 3:
-		_icon(heads[i][0], Vector2(x + gx[i] - 19, TOP), 38)
-		_text(body, heads[i][1], Vector2(x + gx[i] - 45, TOP + 38), 90, 18, UiStyle.font_sc, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
+		_text(body, heads[i][1], Vector2(x + gx[i] - 45, TOP - 4), 90, 19, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	var rows := [["A physical hit", [true, true, false], "HP"], ["A magical hit", [false, true, false], "HP"],
 		["Burn, Static, Conjunctions", [false, true, false], "HP"], ["Bleed", [false, false, false], "HP"], ["Course stacks", [false, false, true], "land"]]
-	var y := TOP + 72.0
+	var y := TOP + 26.0
 	for r in rows:
-		_text(body, r[0], Vector2(x, y + (0.0 if String(r[0]).length() > 18 else 10.0)), 160, 18)
-		_ink(Rect2(x + 160, y, W - 160, 48), func(c: Control):
+		_text(body, r[0], Vector2(x, y + (2.0 if String(r[0]).length() > 18 else 14.0)), 160, 19)
+		_ink(Rect2(x + 164, y, W - 164, 56), func(c: Control):
 			var from := 0.0
+			var first := true
 			for i in 3:
-				var g: float = gx[i] - 160.0
-				if r[1][i]:   # a gate that stops it: the arrow ends on it and goes on thinner, with what is left
-					arrow(c, Vector2(from, 24), Vector2(g - 9, 24), 3.4 if from == 0.0 else 2.4, UiStyle.RED_D)
-					bar(c, Rect2(g - 7, 4, 14, 40), UiStyle.BROWN)
-					from = g + 9.0
-				else:
-					for d in 4:
-						c.draw_line(Vector2(g, 4 + d * 11), Vector2(g, 9 + d * 11), Color(UiStyle.INK, 0.28), 1.4, true)
-			arrow(c, Vector2(from, 24), Vector2(296, 24), 3.4 if from == 0.0 else 1.6, UiStyle.RED_D)
-			word(c, r[2], Vector2(322, 30), 19))
-		y += 58.0
-	_rule(Vector2(x, y + 4), W)
-	y += 18.0
+				if r[1][i]:   # it strikes the thing that stops it; what is left goes on, broken
+					arrow(c, Vector2(from, 28), Vector2(gx[i] - 164.0 - 21.0, 28), 2.4, PEN, first, first)
+					from = gx[i] - 164.0 + 25.0
+					first = false
+			arrow(c, Vector2(from, 28), Vector2(300, 28), 2.4, PEN, first, first)
+			word(c, r[2], Vector2(325, 34), 20))
+		for i in 3:
+			if r[1][i]:
+				_icon(heads[i][0], Vector2(x + gx[i] - 25, y + 3), 50)
+		y += 59.0
+	_rule(Vector2(x, y + 6), W)
+	y += 20.0
 	var k: int = Combat.RULES.armor_k
-	_text(body, "What 4 Armor means", Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-	_ink(Rect2(x, y + 32, W, 40), func(c: Control):
-		for i in 4 * k:
-			bar(c, Rect2(i * 36.0 + (i / k) * 10.0, 2, 32, 32), UiStyle.BROWN))
-	_say("%d plating: the first %d damage each round is soaked, and it is all back the next round. Spread over three rounds, 36 damage does nothing. In one round, 24 gets through. Toxin on the foe wears its Armor by 1 per stack." % [4 * k, 4 * k], Vector2(x, y + 78), W, 18)
+	for i in 4:
+		_icon("s_armor", Vector2(x + 34 + i * 116.0, y), 50)
+		_ink(Rect2(x + 86 + i * 116.0, y + 14, 40, 26), func(c: Control): tally(c, Vector2(2, 2), k, PEN, 22.0, 0.0, i))
+	y += 58.0
+	_say("Each point of Armor soaks %d, so 4 Armor soaks the first %d damage of the round. Next round it soaks %d again. Block is used up as it stops hits and is gone when the next round opens. Ward is used up a stack at a time and stops no damage. Toxin wears Armor by 1 a stack." % [k, 4 * k, 4 * k], Vector2(x, y), W, 18)
+	_figure("bulwark", Vector2(x + W / 2.0, FOOT - 8.0), 118.0)
 
 func _hit(x: float) -> void:
+	var y := TOP + 8.0
+	y += _begin("A hit is reckoned in this order, from the top line to the last. Each line works on the sum above it, and what is left at the foot is what the foe loses.", Vector2(x, y), W) + 14.0
 	var prep := func(upto: int): return func(s: Dictionary):
 		var h: Dictionary = s.heroes[s.heroes.size() - 1]
 		h.st.might = 3 if upto >= 1 else 0
 		h.elements.frost = 2 if upto >= 2 else 0
 		s.enemies[0].st.vulnerable = 1 if upto >= 3 else 0
-	var rows := [["A hit for 10", "", "s_might"], ["3 Might", "+3", "s_might"], ["2 Weaken on you", "−2", "e_frost"], ["It is Vulnerable", "+50%", "s_vulnerable"],
-		["It resists physical", "−30%", "s_armor"], ["4 Block", "−4", "s_block"], ["1 Armor", "−3", "s_armor"]]
-	_say("Counted in this order, top to bottom.", Vector2(x, TOP - 2), W, 18)
-	var y := TOP + 34.0
+	var rows := [["A hit for 10", "", ""], ["The hero has 3 Might", "+3", "s_might"], ["and carries 2 Weaken", "−2", "e_frost"], ["The foe is Vulnerable", "× 1.5", "s_vulnerable"],
+		["It resists physical", "× 0.7", "sign_physical_resist"], ["It has 4 Block", "−4", "s_block"], ["and 1 Armor", "−3", "s_armor"]]
 	for i in rows.size():
 		var o := {"hp": 200, "prep": prep.call(i), "resist": {"physical": "resist"} if i >= 4 else {}, "block": 4 if i >= 5 else 0, "armor": 1 if i >= 6 else 0}
 		var n: int = TipSums.run(o, [{"hit": 10}]).steps[0].lost
-		_icon(rows[i][2], Vector2(x, y + 6), 34)
-		_text(body, rows[i][0], Vector2(x + 44, y + 9), 160, 18)
-		_text(body, rows[i][1], Vector2(x + 200, y + 8), 54, 20, UiStyle.font_sc, UiStyle.RED_D if String(rows[i][1]).begins_with("+") else Color("3d5478"), HORIZONTAL_ALIGNMENT_RIGHT)
-		_ink(Rect2(x + 268, y, 240, 46), func(c: Control):
-			bar(c, Rect2(2, 6, n * 11.0, 32), UiStyle.RED)
-			word(c, str(n), Vector2(n * 11.0 + 20, 31), 24, UiStyle.INK))
-		y += 58.0
-	_rule(Vector2(x, y + 2), W)
-	_say("Might and Weaken are counted before the 50% and 30%, so they are raised and cut with the rest. A magical hit skips the physical resistance and Block.", Vector2(x, y + 14), W, 18)
+		if rows[i][2] != "":
+			_icon(rows[i][2], Vector2(x, y), 40)
+		_text(body, rows[i][0], Vector2(x + 48, y + 8), 200, 19)
+		_text(body, rows[i][1], Vector2(x + 232, y + 9), 104, 18, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+		_amount(n, Vector2(x + 352, y + 8), 130, RUBRIC if i == rows.size() - 1 else PEN)
+		y += 46.0
+	_rule(Vector2(x, y + 4), W)
+	_say("Might and Weaken come before the × 1.5 and the × 0.7, so they are raised and cut along with the hit. A magical hit skips the lines for physical resistance and Block. Vulnerable rounds up, resistance rounds down.", Vector2(x, y + 14), W, 18)
 
 func _small(x: float) -> void:
-	_say("15 damage in one hit, or in three hits of 5.", Vector2(x, TOP - 2), W, 18)
+	var y := TOP + 4.0
+	y += _say("15 damage, as [color=#%s]one hit[/color] or as [color=#%s]three hits of 5[/color]. What is added or taken for each hit counts once for the one and three times for the three." % [RUBRIC.to_html(false), AZURE.to_html(false)], Vector2(x, y), W, 19) + 16.0
 	var on_me := func(st: String, n: int): return func(s: Dictionary): s.heroes[s.heroes.size() - 1].st[st] = n
-	var cases := [["Nothing else", {}], ["You have 3 Might", {"prep": on_me.call("might", 3)}],
-		["You carry 3 Weaken", {"prep": func(s: Dictionary): s.heroes[s.heroes.size() - 1].elements.frost = 3}],
-		["It has 6 Block", {"block": 6}], ["It has 2 Armor", {"armor": 2}]]
-	var y := TOP + 34.0
+	var cases := [["", "Nothing else in play", {}], ["s_might", "The hero has 3 Might", {"prep": on_me.call("might", 3)}],
+		["e_frost", "The hero carries 3 Weaken", {"prep": func(s: Dictionary): s.heroes[s.heroes.size() - 1].elements.frost = 3}],
+		["s_block", "The foe has 6 Block", {"block": 6}], ["s_armor", "The foe has 2 Armor", {"armor": 2}]]
 	for cs in cases:
-		var o: Dictionary = cs[1].duplicate()
+		var o: Dictionary = cs[2].duplicate()
 		o.hp = 200
-		var one: int = TipSums.run(o, [{"hit": 15}]).foe.hp
-		var three: int = TipSums.run(o, [{"hit": 5}, {"hit": 5}, {"hit": 5}]).foe.hp
-		var got := [200 - one, 200 - three]
-		_text(body, cs[0], Vector2(x, y + 20), 170, 18)
-		_ink(Rect2(x + 180, y, 330, 78), func(c: Control):
-			for i in 2:
-				var n: int = got[i]
-				if i == 0:
-					bar(c, Rect2(2, 4, n * 10.0, 28), UiStyle.RED)
-				else:
-					for j in 3:
-						bar(c, Rect2(2 + j * n * 10.0 / 3.0, 40, n * 10.0 / 3.0 - 3.0, 28), UiStyle.GOLD_D)
-				word(c, str(n), Vector2(n * 10.0 + 18, 26 + i * 36), 21))
-		y += 88.0
-	_rule(Vector2(x, y + 4), W)
-	_say("Might helps many small hits most. Weaken hurts them most: check a hero for Frost before you play a flurry.", Vector2(x, y + 16), W, 18)
+		var one: int = 200 - int(TipSums.run(o, [{"hit": 15}]).foe.hp)
+		var r := TipSums.run(o, [{"hit": 5}, {"hit": 5}, {"hit": 5}])
+		if cs[0] != "":
+			_icon(cs[0], Vector2(x, y + 12), 46)
+		_text(body, cs[1], Vector2(x + 56, y + 22), 200, 19)
+		_ink(Rect2(x + 268, y, 250, 72), func(c: Control):
+			var w := tally(c, Vector2(2, 4), one, RUBRIC, 23.0)
+			word(c, str(one), Vector2(w + 14, 25), 22, PEN, HORIZONTAL_ALIGNMENT_LEFT)
+			var at := 2.0
+			for st in r.steps:
+				if int(st.lost) > 0:
+					at += tally(c, Vector2(at, 38), int(st.lost), AZURE, 23.0) + 17.0
+			word(c, str(200 - int(r.foe.hp)), Vector2(at - 3, 59), 22, PEN, HORIZONTAL_ALIGNMENT_LEFT))
+		y += 84.0
+		_rule(Vector2(x, y - 8), W)
+	_say("Block and Armor take the same from both, because they are used up as they stop damage.", Vector2(x, y + 2), W, 18)
+
+func _resists(x: float) -> void:
+	var y := TOP + 4.0
+	y += _say("The signs under a foe say how it takes each course, and physical hits.", Vector2(x, y), W, 19) + 14.0
+	var rows := [["weak", "Weak", "Half again as many stacks land (× 1.5, rounded up), and the power of a Conjunction with that course is × 1.5 too. Physical hits do 30% more."],
+		["resist", "Resistant", "Half the stacks land, rounded down, and the power of a Conjunction with that course is halved too. Physical hits do 30% less."],
+		["immune", "Immune", "None land. Physical hits do nothing."]]
+	for r in rows:
+		_icon("sign_fire_%s" % r[0], Vector2(x + 4, y + 6), 56)
+		_icon("sign_physical_%s" % r[0], Vector2(x + 66, y + 6), 56)
+		_text(body, r[1], Vector2(x + 140, y - 2), W - 140, 23, UiStyle.font_sc, RUBRIC)
+		var h := _say(r[2], Vector2(x + 140, y + 28), W - 140, 18)
+		y += maxf(82.0, 28.0 + h) + 16.0
+	_rule(Vector2(x, y), W)
+	y += 14.0
+	_text(body, "4 Volatile Fire on 8 Toxin", Vector2(x, y), W, 21, UiStyle.font_sc, RUBRIC)
+	y += 34.0
+	for r in [["Weak to Fire", "weak"], ["Ordinary", ""], ["Resists Fire", "resist"]]:
+		var o := {"hp": 300, "on": {"toxin": 8}}
+		if r[1] != "":
+			o.resist = {"fire": r[1]}
+		_text(body, r[0], Vector2(x, y + 2), 130, 18)
+		_amount(TipSums.run(o, [{"lay": ["fire", 4, "volatile"]}]).steps[0].lost, Vector2(x + 126, y), 330)
+		y += 36.0
+
+func _own_rules(x: float) -> void:
+	var y := TOP + 4.0
+	var rows := [["s_mark", "Swarms", "A hit on one target does half damage to a Swarm. A hit on every foe does 50% more."],
+		["s_doom", "Rulers and their phases", "No single hit or Conjunction carries a ruler past the start of its next phase. What was left over is lost, and the phase begins."],
+		["s_freeze", "Tenacity", "A foe that has just lost or put off a turn cannot be Stunned, Frozen, Drowned or Delayed until the end of its next round."],
+		["s_ward", "Warded foes", "Some elites and rulers begin with Ward. Stacks laid on them wear it away before any land."],
+		["s_might", "Long fights", "From round %d every foe gains %d Might as each round opens. Against a midpoint guardian or a ruler it starts at round %d." % [Combat.RULES.enrage_from, Combat.RULES.enrage_might, Combat.RULES.enrage_from_ruler]]]
+	for r in rows:
+		_icon(r[0], Vector2(x + 2, y + 6), 66)
+		_text(body, r[1], Vector2(x + 86, y - 2), W - 86, 23, UiStyle.font_sc, RUBRIC)
+		var h := _say(r[2], Vector2(x + 86, y + 28), W - 86, 19)
+		y += maxf(78.0, 28.0 + h) + 22.0
 
 # ------------------------------------------------------------------ Courses
 func _alone(x: float, half: int) -> void:
 	var left := TipSums.alone("frost", 4, 5)
 	var from := func(n: int): return left.map(func(v): return maxi(0, n - int(v)))
 	var k: int = Combat.RULES.armor_k
-	var es := [["fire", "Burn", "Damage as its turn opens. Goes past Block. Armor soaks it.", "Burn damage", TipSums.alone("fire", 4, 5), true],
-		["frost", "Weaken", "Takes 1 off each of its hits, for each stack.", "Its hit of 8 does", from.call(8), false],
-		["lightning", "Static", "Damage each time it acts. A hero is hurt at every card played.", "Damage per action", TipSums.alone("lightning", 4, 5), false],
-		["water", "Soak", "Takes 1 off its Burn for each stack. Alone it does nothing else.", "Burn put out", TipSums.alone("water", 4, 5), false],
-		["toxin", "Toxin", "Wears its Armor by 1 a stack, and cuts healing by 1 a stack.", "4 Armor soaks", left.map(func(v): return maxi(0, 4 - int(v)) * k), false],
-		["void", "Erode", "Cuts Block and Ward it gains by 1 a stack.", "8 Block becomes", from.call(8), false]]
+	var es := [["fire", "Burn", "Damage as its turn opens, 1 a stack. Block does not stop it. Armor does.", "Burn does", TipSums.alone("fire", 4, 5), true],
+		["frost", "Weaken", "Takes 1 off every hit it makes, for each stack.", "a hit of 8 does", from.call(8), false],
+		["lightning", "Static", "Damage each time it acts, 1 a stack. For a hero that is every card.", "each act hurts", TipSums.alone("lightning", 4, 5), false],
+		["water", "Soak", "Takes 1 off its Burn for each stack, and nothing else by itself.", "Burn put out", TipSums.alone("water", 4, 5), false],
+		["toxin", "Toxin", "Wears its Armor by 1 a stack, and healing by 1 a stack.", "4 Armor soaks", left.map(func(v): return maxi(0, 4 - int(v)) * k), false],
+		["void", "Erode", "Takes 1 a stack off any Block or Ward it gains.", "8 Block becomes", from.call(8), false]]
 	var y := TOP + 2.0
 	for i in range(half * 3, half * 3 + 3):
 		var r: Array = es[i]
-		_icon("e_" + r[0], Vector2(x, y), 58)
-		_text(body, "%s: %s" % [String(r[0]).capitalize(), r[1]], Vector2(x + 72, y - 4), W - 72, 23, UiStyle.font_sc, FightSheets.course_ink(r[0]))
-		_say(r[2], Vector2(x + 72, y + 26), W - 72, 18)
-		_text(body, "Lay 4 once.\n%s:" % r[3], Vector2(x, y + 104), 150, 18, UiStyle.font_it, NOTE_C)
-		var vals: Array = r[4]
-		var top_v: int = maxi(1, vals.max())
-		var col: Color = Data.ELEMENT_COLOR[r[0]]
-		_ink(Rect2(x + 150, y + 76, 356, 112), func(c: Control):
-			for j in 5:
-				var h: float = 58.0 * int(vals[j]) / top_v
-				bar(c, Rect2(8 + j * 56, 88 - h, 40, h), col)
-				word(c, str(vals[j]), Vector2(28 + j * 56, 82 - h), 20)
-				word(c, ["I", "II", "III", "IV", "V"][j], Vector2(28 + j * 56, 107), 15, NOTE_C)
-			pen(c, Vector2(0, 89), Vector2(284, 89), 1.6)
-			if r[5]:
-				word(c, "%d in all" % vals.reduce(func(a, b): return a + b, 0), Vector2(324, 62), 19, UiStyle.RED_D))
+		var col := FightSheets.course_ink(r[0])
+		_icon("e_" + r[0], Vector2(x - 4, y - 2), 74)
+		_text(body, String(r[0]).capitalize() if r[0] == "toxin" else "%s, called %s" % [String(r[0]).capitalize(), r[1]], Vector2(x + 82, y - 4), W - 82, 24, UiStyle.font_sc, col)
+		_say(r[2], Vector2(x + 82, y + 27), W - 82, 18)
+		var ty := y + 82.0
+		_text(body, "round", Vector2(x, ty - 6), 116, 17, UiStyle.font_it, NOTE_C)
+		_text(body, "4 laid once", Vector2(x, ty + 26), 116, 18, UiStyle.font_it, NOTE_C)
+		_text(body, r[3], Vector2(x, ty + 82), 124, 18, UiStyle.font_it, NOTE_C)
+		for j in 5:
+			var cx := x + 130.0 + j * 66.0
+			_text(body, NUM[j] + ".", Vector2(cx, ty - 6), 58, 17, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+			var n := int(left[j])
+			for q in n:   # what is left on it, two by two
+				_icon("e_" + r[0], Vector2(cx + (17.0 if n == 1 else 5.0 + (q % 2) * 24.0) + (12.0 if n == 3 and q == 2 else 0.0), ty + (40.0 if n <= 2 else 28.0 + (q / 2) * 24.0) - (0.0 if n <= 2 else 8.0)), 23)
+			_text(body, str(int(r[4][j])), Vector2(cx, ty + 78), 58, 25, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+		if r[5]:
+			_text(body, "%d in all" % r[4].reduce(func(a, b): return a + b, 0), Vector2(x + 456, ty + 82), 72, 18, UiStyle.font_it, RUBRIC)
+		_ink(Rect2(x + 128, ty + 16, 330, 4), func(c: Control): pen(c, Vector2(0, 2), Vector2(328, 2), 1.0, Color(PEN, 0.5)))
 		y += 212.0
 
 func _land(x: float) -> void:
-	_say("You lay 4 Fire. How many reach the foe:", Vector2(x, TOP - 2), W, 18)
-	var rows := [["An ordinary foe", {}], ["A foe weak to Fire", {"resist": {"fire": "weak"}}], ["A foe that resists Fire", {"resist": {"fire": "resist"}}],
-		["A foe immune to Fire", {"resist": {"fire": "immune"}}], ["A foe with 3 Ward", {"ward": 3}],
-		["Your hero has 2 Focus", {"prep": func(s: Dictionary): s.heroes[0].st.focus = 2}]]
-	var y := TOP + 38.0
+	var y := TOP + 8.0
+	y += _begin("Four Fire are laid by one card. How many of them land depends on the foe, on its Ward and on the hero who lays them.", Vector2(x, y), W) + 12.0
+	var rows := [["On most foes", {}], ["Weak to Fire", {"resist": {"fire": "weak"}}], ["Resists Fire", {"resist": {"fire": "resist"}}],
+		["Immune to Fire", {"resist": {"fire": "immune"}}], ["It has 3 Ward", {"ward": 3}],
+		["The hero has 2 Focus", {"prep": func(s: Dictionary): s.heroes[0].st.focus = 2}]]
 	for r in rows:
 		var n: int = TipSums.run(r[1], [{"lay": ["fire", 4, "stable"]}]).steps[0].on.fire
-		_text(body, r[0], Vector2(x, y + 10), 200, 18)
-		_stacks("fire", maxi(n, 4), Vector2(x + 206, y + 8), 30, false, 8, true)
-		_stacks("fire", n, Vector2(x + 206, y + 8), 30)
-		_text(body, str(n), Vector2(x + W - 50, y + 4), 50, 28, UiStyle.font_sc, UiStyle.RED_D, HORIZONTAL_ALIGNMENT_RIGHT)
-		_rule(Vector2(x, y + 56), W)
-		y += 68.0
-	_say("Resisting rounds down, so 1 stack on a foe that resists it is lost whole. Weak rounds up. Ward is used up as it works. Focus is spent on the next course laid.", Vector2(x, y + 6), W, 18)
+		_text(body, r[0], Vector2(x, y + 10), 190, 19)
+		for i in maxi(n, 4):
+			_icon("e_fire", Vector2(x + 196 + i * 40.0, y + 2), 36).modulate.a = 1.0 if i < n else 0.22
+		_text(body, str(n), Vector2(x + W - 50, y + 4), 50, 28, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+		_rule(Vector2(x, y + 48), W)
+		y += 60.0
+	_say("Resistance rounds down, so a single stack is lost whole. Weakness rounds up. Ward is spent as it works. Focus adds to the next course laid, and is then gone.", Vector2(x, y + 6), W, 18)
 
 func _stay(x: float) -> void:
-	var y := TOP - 2.0
-	y += _say("A course falls by 1 as each round ends, but not in the round it was laid. Laying more of it keeps it whole that round.", Vector2(x, y), W, 18) + 14
-	for row in [["3 Stable Fire", "stable"], ["3 Volatile Fire", "volatile"]]:
-		var steps := [{"lay": ["fire", 3, row[1]]}, {"round": true}, {"round": true}, {"round": true}]
-		var r := TipSums.run({"hp": 300}, steps)
-		_text(body, row[0], Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D if row[1] == "volatile" else UiStyle.INK)
+	var y := TOP + 4.0
+	y += _say("Each course falls by 1 as a round ends, but not in the round it was laid. Laying more of it spares all of it that round.", Vector2(x, y), W, 19) + 18
+	for row in [["Three Stable Fire", "stable"], ["Three Volatile Fire", "volatile"]]:
+		var r := TipSums.run({"hp": 300}, [{"lay": ["fire", 3, row[1]]}, {"round": true}, {"round": true}, {"round": true}])
+		_text(body, row[0], Vector2(x, y), W, 22, UiStyle.font_sc, RUBRIC if row[1] == "volatile" else PEN)
 		for i in 4:
-			var cx := x + i * 128.0
+			var cx := x + i * 127.0
 			var n: int = r.steps[i].on.fire
-			_ink(Rect2(cx, y + 34, 118, 92), func(c: Control):
-				c.draw_rect(Rect2(1, 1, 112, 88), Color("d9c79c", 0.5))
-				for q in [[Vector2(0, 0), Vector2(114, 0)], [Vector2(114, 0), Vector2(114, 90)], [Vector2(114, 90), Vector2(0, 90)], [Vector2(0, 90), Vector2(0, 0)]]:
-					pen(c, q[0], q[1], 1.4))
-			_text(body, "Round %d" % (i + 1), Vector2(cx, y + 38), 114, 17, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
-			_stacks("fire", n, Vector2(cx + 57 - (n * 33 - 3) / 2.0, y + 72), 30, not r.steps[i].live.is_empty())
-		y += 142.0
-	y += _say("%s means live. While it glows, the next different course to land sets it off. When the round ends the glow is gone, and it is Stable like any other: it still burns, but it will not go off unless a new Volatile course meets it." % _v(), Vector2(x, y), W, 18) + 16
-	_rule(Vector2(x, y), W)
-	_say("So a Volatile card and its partner belong in the [b]same round[/b]. Stable stacks can be laid rounds ahead.", Vector2(x, y + 12), W, 19)
+			_text(body, "round " + NUM[i], Vector2(cx, y + 34), 127, 17, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+			_stacks("fire", n, Vector2(cx + 63 - (n * 36 - 4) / 2.0, y + 64), 32, not r.steps[i].live.is_empty())
+			if i > 0:
+				_ink(Rect2(cx - 3, y + 38, 6, 66), func(c: Control): pen(c, Vector2(3, 0), Vector2(3, 64), 1.0, Color(PEN, 0.5)))
+		_rule(Vector2(x, y + 112), W)
+		y += 128.0
+	y += _say("%s means live, and is marked with sparks. While it is live, the next different course to land there sets it off. When the round ends it settles: it burns on like any Stable course, and goes off only if a new Volatile course meets it." % _v(), Vector2(x, y), W, 19) + 12
+	_say("Stable stacks keep from round to round, less the 1 that falls away.", Vector2(x, y), W, 19)
+	_figure("alchemist", Vector2(x + W / 2.0, FOOT - 10.0), 124.0)
 
 # ------------------------------------------------------------------ Conjunctions
 static func key_of(a: String, b: String) -> String:
 	return Combat.reaction_key(a, b)
 
 func _meet(x: float) -> void:
-	_say("One has to be %s. Stable can wait for rounds; Volatile cannot." % _v(), Vector2(x, TOP - 2), W, 18)
-	var rows := [["Stable, then Stable", [["toxin", 4, "stable"], ["fire", 2, "stable"]], "Both sit there and wait."],
+	var y := TOP + 8.0
+	y += _begin("Two courses on one foe make a Conjunction if one of them is Volatile when they meet. Each pair makes its own.", Vector2(x, y), W) + 12.0
+	var rows := [["Stable, then Stable", [["toxin", 4, "stable"], ["fire", 2, "stable"]], "Both stay where they are."],
 		["Stable, then Volatile", [["toxin", 4, "stable"], ["fire", 2, "volatile"]], "It goes off as the second lands."],
 		["Volatile, then Stable", [["fire", 2, "volatile"], ["toxin", 4, "stable"]], "The same power, either way round."],
-		["Volatile, and Stable a round later", [["fire", 2, "volatile"], [], ["toxin", 4, "stable"]], "It settled when the round ended."],
-		["Volatile onto two others", [["toxin", 2, "stable"], ["water", 2, "stable"], ["fire", 2, "volatile"]], "Each pair goes off, at full power."]]
-	var y := TOP + 32.0
+		["Volatile, then Stable a round later", [["fire", 2, "volatile"], [], ["toxin", 4, "stable"]], "The Fire had settled."],
+		["Volatile on two others", [["toxin", 2, "stable"], ["water", 2, "stable"], ["fire", 2, "volatile"]], "It goes off with each, at full power."]]
 	for r in rows:
 		var steps := []
 		for l in r[1]:
@@ -544,161 +804,146 @@ func _meet(x: float) -> void:
 			words.append_array(got.steps[i].words)
 			if steps[i].has("lay"):
 				hurt += int(got.steps[i].lost)
-		_text(body, r[0], Vector2(x, y), 330, 20, UiStyle.font_sc, UiStyle.INK)
-		var cx := x + 2.0
+		_text(body, r[0], Vector2(x, y), 350, 20, UiStyle.font_sc)
+		var cx := x + 8.0
 		for i in steps.size():
 			if steps[i].has("lay"):
 				var l: Array = steps[i].lay
-				_stacks(l[0], l[1], Vector2(cx, y + 32), 26, l[2] == "volatile", 4)
-				cx += int(l[1]) * 29.0 + 4.0
-				if i < steps.size() - 1:
-					var at := cx
-					_ink(Rect2(at, y + 32, 30, 26), func(c: Control): arrow(c, Vector2(0, 13), Vector2(24, 13), 1.8))
-					cx += 34.0
+				_stacks(l[0], l[1], Vector2(cx, y + 32), 27, l[2] == "volatile", 4)
+				cx += int(l[1]) * 31.0 + 9.0 + (6.0 if l[2] == "volatile" else 0.0)
 			else:
-				_text(body, "round\nends", Vector2(cx - 4, y + 22), 50, 15, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
-				cx += 50.0
-				var at2 := cx
-				_ink(Rect2(at2, y + 32, 30, 26), func(c: Control): arrow(c, Vector2(0, 13), Vector2(24, 13), 1.8))
-				cx += 34.0
-		_text(body, " and ".join(words) if not words.is_empty() else "Nothing", Vector2(x + 316, y + 2), W - 316, 20, UiStyle.font_sc, UiStyle.RED_D if not words.is_empty() else NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
-		_text(body, "%d damage" % hurt, Vector2(x + 316, y + 28), W - 316, 21, UiStyle.font_sc, UiStyle.RED_D if hurt > 0 else NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
-		_text(body, r[2], Vector2(x, y + 66), W, 17, UiStyle.font_it, NOTE_C)
-		_rule(Vector2(x, y + 96), W)
-		y += 109.0
-	_say("A course never goes off with itself.", Vector2(x, y - 4), W, 18)
+				_text(body, "the round\nends", Vector2(cx, y + 24), 64, 15, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+				cx += 68.0
+			if i < steps.size() - 1:
+				_ink(Rect2(cx, y + 32, 30, 28), func(c: Control): arrow(c, Vector2(0, 14), Vector2(19, 14), 1.6, PEN, false))
+				cx += 36.0
+		_text(body, " and ".join(words) if not words.is_empty() else "nothing", Vector2(x + 306, y), W - 306, 21, UiStyle.font_sc if not words.is_empty() else UiStyle.font_it, RUBRIC if not words.is_empty() else NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(body, "%d damage" % hurt if hurt > 0 else "", Vector2(x + 306, y + 28), W - 306, 20, UiStyle.font_rm, PEN, HORIZONTAL_ALIGNMENT_RIGHT)
+		_text(body, r[2], Vector2(x + 200, y + 62), W - 200, 17, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
+		_rule(Vector2(x, y + 86), W)
+		y += 98.0
+	_say("A course does not go off with itself.", Vector2(x, y - 6), W, 18)
 
 func _power(x: float) -> void:
 	var cap: int = Combat.MAX_REACTION_POWER
-	var y := TOP - 2.0
-	y += _say("[b]Power[/b] = the %s stacks + the other course, up to twice as many. %d at most. What each Conjunction does is counted from its power." % [_v(), cap], Vector2(x, y), W, 18) + 10
-	for r in [[1, 8, ""], [4, 2, ""], [4, 8, ""]]:
+	var y := TOP + 4.0
+	y += _say("Every Conjunction has a [b]power[/b], and does so much for each point of it. Power is the %s stacks and, added to them, up to twice as many of the other course. It is never more than %d." % [_v(), cap], Vector2(x, y), W, 19) + 18
+	for r in [[1, 8], [4, 2], [2, 8], [4, 8]]:
 		var v: int = r[0]
 		var o: int = r[1]
 		var used: int = mini(o, v * 2)
 		var hurt: int = TipSums.run({"hp": 300, "on": {"toxin": o}}, [{"lay": ["fire", v, "volatile"]}]).steps[0].lost
-		_stacks("fire", v, Vector2(x, y + 8), 27, true, 4)
-		_text(body, "+", Vector2(x + 122, y + 4), 20, 24, UiStyle.font_sc)
-		_stacks("toxin", used, Vector2(x + 146, y + 8), 27, false, 8)
+		_stacks("fire", v, Vector2(x + 7, y + 4), 30, true, 4)
+		_text(body, "and", Vector2(x + 146, y + 6), 34, 18, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		_stacks("toxin", used, Vector2(x + 186, y + 4), 30)
 		for i in range(used, o):
-			_icon("e_toxin", Vector2(x + 146 + i * 30.0, y + 8), 27).modulate.a = 0.28
-		_text(body, "%d + %d = power %d" % [v, used, mini(cap, v + used)], Vector2(x, y + 44), 220, 20, UiStyle.font_sc, UiStyle.INK)
-		_text(body, "Combust: %d damage" % hurt, Vector2(x + 220, y + 44), W - 220, 20, UiStyle.font_sc, UiStyle.RED_D, HORIZONTAL_ALIGNMENT_RIGHT)
+			_icon("e_toxin", Vector2(x + 186 + i * 34.0, y + 4), 30).modulate.a = 0.24
+		_say("%d and %d: power %s. Combust does 3 for each: %s damage." % [v, used, _b(mini(cap, v + used)), _b(hurt)], Vector2(x + 4, y + 44), W, 19)
 		_rule(Vector2(x, y + 76), W)
-		y += 88.0
-	y += _say("The faint ones were left over and stay on the foe. [b]More Volatile stacks[/b] is what makes it large.", Vector2(x, y - 2), W, 18) + 10
-	_text(body, "What the foe is made of", Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-	y += 32.0
-	for r in [["Weak to Fire", "weak"], ["Ordinary", ""], ["Resists Fire", "resist"]]:
-		var o := {"hp": 300, "on": {"toxin": 8}}
-		if r[1] != "":
-			o.resist = {"fire": r[1]}
-		var n: int = TipSums.run(o, [{"lay": ["fire", 4, "volatile"]}]).steps[0].lost
-		_text(body, r[0], Vector2(x, y + 4), 130, 18)
-		_ink(Rect2(x + 136, y, W - 136, 34), func(c: Control):
-			bar(c, Rect2(2, 3, n * 6.0, 26), UiStyle.RED)
-			word(c, str(n), Vector2(n * 6.0 + 20, 24), 21))
-		y += 38.0
-	_say("4 Volatile Fire on 8 Toxin. The resistance bites twice: on the stacks as they land, then on the power.", Vector2(x, y + 4), W, 18)
+		y += 90.0
+	y += _say("The faint ones are not used and stay on the foe.", Vector2(x, y), W, 18) + 14.0
+	_say("If the foe resists either course, the power is halved. If it is weak to either, it is × 1.5, and may then pass %d." % cap, Vector2(x, y), W, 19)
 
 func _wheel(x: float) -> void:
-	_say("Press two courses to see what they make. [color=#7d2417]Solid lines[/color] do damage at once. Broken lines hinder.", Vector2(x, TOP - 2), W, 18)
-	var mid := Vector2(x + W / 2.0, TOP + 332)
-	var rad := 208.0
+	_say("Press two courses. [color=#%s]Whole lines[/color] do damage at once; broken lines hinder." % RUBRIC.to_html(false), Vector2(x, TOP + 2), W, 18)
+	var mid := Vector2(x + W / 2.0, TOP + 330)
+	var rad := 172.0
 	var at := {}
 	for i in 6:
 		at[Data.ELEMENTS[i]] = mid + Vector2(0, -rad).rotated(TAU * i / 6.0)
 	_ink(Rect2(Vector2.ZERO, Stage.SIZE), func(c: Control):
+		for r in [[252.0, 2.2], [247.0, 1.0], [220.0, 1.0]]:
+			circle(c, mid, r[0], r[1])
+		for i in 72:   # the compass's own divisions
+			var d := Vector2(0, -1).rotated(TAU * i / 72.0)
+			c.draw_line(mid + d * 252.0, mid + d * (247.0 if i % 6 else 241.0), Color(PEN, 0.7), 1.0, true)
+		for i in 6:
+			var e: String = Data.ELEMENTS[i]
+			var a := TAU * i / 6.0
+			var low: bool = i in [2, 3, 4]
+			round_word(c, "%s, %s" % [e.capitalize(), Data.ELEMENT_STATUS[e]] if e != "toxin" else "Toxin", mid, 236.0 if low else 225.0, a, 19, FightSheets.course_ink(e) if not pick.has(e) else RUBRIC, low)
 		for key in CONJ:
 			var p: PackedStringArray = String(key).split("+")
 			var a: Vector2 = at[p[0]]
 			var b: Vector2 = at[p[1]]
 			var d := (b - a).normalized()
-			a += d * 48.0
-			b -= d * 48.0
+			a += d * 40.0
+			b -= d * 40.0
 			var on: bool = key == key_of(pick[0], pick[1])
 			var hurts: bool = CONJ[key][1] > 0
-			var col := UiStyle.RED_D if on else Color(UiStyle.INK, 0.75 if hurts else 0.45)
+			var col := RUBRIC if on else Color(PEN, 0.72 if hurts else 0.5)
 			if hurts:
-				pen(c, a, b, 5.0 if on else 1.9, col)
+				pen(c, a, b, 4.2 if on else 1.5, col)
 			else:
-				c.draw_dashed_line(a, b, col, 5.0 if on else 1.5, 9.0, true, true))
+				dashes(c, a, b, 4.2 if on else 1.3, col)
+		for e in at:
+			circle(c, at[e], 37.0, 3.2 if pick.has(e) else 1.4, RUBRIC if pick.has(e) else PEN))
 	for e in at:
-		var on: bool = pick.has(e)
-		var b := Button.new()
-		b.flat = true
-		b.size = Vector2(88, 88)
-		b.position = at[e] - Vector2(44, 44)
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.set_meta("course", e)
-		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		b.draw.connect(func():
-			b.draw_circle(Vector2(44, 44), 41, Color("ddcca2"), true, -1.0, true)
-			b.draw_arc(Vector2(44, 44), 41, 0, TAU, 48, UiStyle.RED_D if on else UiStyle.INK, 4.0 if on else 1.8, true))
-		body.add_child(b)
-		b.add_child(UiStyle.icon_rect("e_" + e, Vector2(16, 10), 56))
-		_text(b, String(e).capitalize(), Vector2(-20, 88 if at[e].y > mid.y else -25), 128, 18, UiStyle.font_sc, FightSheets.course_ink(e), HORIZONTAL_ALIGNMENT_CENTER)
-		b.pressed.connect(func():
+		_press(Rect2(at[e] - Vector2(38, 38), Vector2(76, 76)), e, func():
 			if not pick.has(e):
 				pick = [pick[1], e]
-				Sfx.play("ui.press")
 				refresh())
+		_icon("e_" + e, at[e] - Vector2(26, 26), 52)
+
+## A place on the page that can be pressed, with nothing of its own to see.
+func _press(r: Rect2, id: String, fn: Callable) -> Button:
+	var b := Button.new()
+	b.flat = true
+	b.position = r.position
+	b.size = r.size
+	b.set_meta("press", id)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	body.add_child(b)
+	b.pressed.connect(func():
+		Sfx.play("ui.press")
+		fn.call())
+	return b
 
 func _pair(x: float) -> void:
 	var key := key_of(pick[0], pick[1])
 	var info: Array = CONJ[key]
-	var name := String(Data.REACTIONS[key].name)
-	_icon("e_" + pick[0], Vector2(x, TOP - 58), 42)
-	_icon("e_" + pick[1], Vector2(x + 44, TOP - 58), 42)
-	_text(body, name, Vector2(x + 100, 116), W - 100, 29, UiStyle.font_bl, UiStyle.RED_D)
-	var y := TOP + 4.0
-	y += _say(info[0], Vector2(x, y), W, 20) + 14
-	var hero: String = {"void+water": "On a hero: 3 stress per power, 20 at most.", "frost+lightning": "On a hero: all their cards play last, for 2 rounds.",
-		"frost+void": "On a hero: 2 damage per power, past Block.", "frost+water": "On a hero: they lose their next turn, unless a physical hit breaks the ice first.",
-		"toxin+void": "On a hero: no healing for 2 rounds.", "lightning+toxin": "On a hero: the same, for their next card."}.get(key, "On a hero: the same.")
-	y += _say("[i]%s[/i]" % hero, Vector2(x, y), W, 18) + 16
+	_text(body, String(Data.REACTIONS[key].name), Vector2(x, TOP - 63), W, 33, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_icon("e_" + pick[0], Vector2(x + W / 2.0 - 96, TOP + 2), 82)
+	_text(body, "and", Vector2(x + W / 2.0 - 20, TOP + 30), 40, 20, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+	_icon("e_" + pick[1], Vector2(x + W / 2.0 + 14, TOP + 2), 82)
+	var y := TOP + 100.0
+	y += _say("[center]%s[/center]" % info[0], Vector2(x, y), W, 20) + 8
+	var hero: String = {"void+water": "On a hero: 3 stress for each point of power, 20 at most.", "frost+lightning": "On a hero: all their cards play last, for 2 rounds.",
+		"frost+void": "On a hero: 2 damage for each point of power.", "frost+water": "On a hero: they lose their next turn, unless a physical hit breaks the ice first.",
+		"toxin+void": "On a hero: no healing for 2 rounds.", "lightning+toxin": "On a hero: the same, for their next card."}.get(key, "On a hero it does the same.")
+	y += _say("[center][i]%s[/i][/center]" % hero, Vector2(x, y), W, 18) + 16
 	_rule(Vector2(x, y), W)
-	y += 14.0
-	if info[1] > 0:
-		_text(body, "Power, times %d, is the damage" % info[1], Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-		y += 36.0
+	y += 16.0
+	var grows: bool = info[1] > 0 or key in ["frost+water", "fire+void", "frost+toxin"]
+	if grows:
 		for r in [[1, 2], [2, 4], [3, 6], [4, 8]]:
-			var got := TipSums.run({"hp": 300, "on": {pick[1]: r[1]}}, [{"lay": [pick[0], r[0], "volatile"]}])
-			var n: int = got.steps[0].lost
-			_stacks(pick[0], r[0], Vector2(x, y + 6), 21, true, 4)
-			_stacks(pick[1], r[1], Vector2(x + 106, y + 6), 21, false, 8)
-			_ink(Rect2(x + 304, y, 206, 36), func(c: Control):
-				bar(c, Rect2(2, 4, n * 2.6, 26), Data.ELEMENT_COLOR[pick[0]])
-				word(c, "%d × %d = %d" % [got.power[0][1], info[1], n], Vector2(n * 2.6 + 12, 25), 20, UiStyle.INK, HORIZONTAL_ALIGNMENT_LEFT))
-			y += 44.0
+			var p := TipSums.power(r[0], r[1])
+			_stacks(pick[0], r[0], Vector2(x + 7, y + 6), 23, true, 4)
+			_stacks(pick[1], r[1], Vector2(x + 128, y + 6), 23, false, 8)
+			_text(body, "power %d" % p, Vector2(x + 352, y + 5), 84, 19, UiStyle.font_it, NOTE_C)
+			var got: String = str(p * int(info[1])) if info[1] > 0 else {"frost+water": "+%d" % (p * 2), "fire+void": "+%d" % p, "frost+toxin": "−%d" % p}[key]
+			_text(body, got, Vector2(x + 430, y), 78, 26, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+			y += 46.0
+		_text(body, {"frost+water": "to that hit", "fire+void": "Burn", "frost+toxin": "max HP"}.get(key, "damage"), Vector2(x + 360, y - 4), 148, 18, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
+		y += 30.0
 	else:
-		var grows: bool = key in ["frost+water", "fire+void", "frost+toxin"]
-		_text(body, "Power raises it" if grows else "Power does not change it", Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-		y += 34.0
-		if grows:
-			for r in [[1, 2], [2, 4], [4, 8]]:
-				var p := TipSums.power(r[0], r[1])
-				_stacks(pick[0], r[0], Vector2(x, y + 6), 21, true, 4)
-				_stacks(pick[1], r[1], Vector2(x + 106, y + 6), 21, false, 8)
-				_text(body, {"frost+water": "+%d on that hit" % (p * 2), "fire+void": "+%d Burn" % p, "frost+toxin": "−%d max HP" % p}[key], Vector2(x + 310, y + 3), W - 310, 21, UiStyle.font_sc, UiStyle.RED_D, HORIZONTAL_ALIGNMENT_RIGHT)
-				y += 44.0
-		else:
-			y += _say("1 Volatile stack does as much as 6. Use a small one here and keep the big ones for a Conjunction that hurts.", Vector2(x, y), W, 18) + 8
-	y += 12.0
+		y += _say("Power does not change this one. A single Volatile stack does as much as six.", Vector2(x, y), W, 19) + 14
 	_rule(Vector2(x, y), W)
-	_say("%s glow. Either course may be the Volatile one. %s" % [_v("Volatile stacks"), "Armor soaks the damage; Block does not." if info[1] > 0 else "A foe with Tenacity turns this away." if key in ["frost+water", "void+water"] else ""], Vector2(x, y + 12), W, 18)
+	_say("Either course may be the Volatile one. %s" % ("Armor soaks the damage. Block does not." if info[1] > 0 else "A foe with Tenacity turns this away." if key in ["frost+water", "void+water"] else ""), Vector2(x, y + 12), W, 18)
+	_figure("keeper_lucan", Vector2(x + W / 2.0, FOOT - 10.0), minf(168.0, FOOT - y - 78.0))
 
 func _list(x: float, half: int) -> void:
 	var keys := CONJ.keys().filter(func(k): return (CONJ[k][1] > 0) == (half == 0))
 	var y := TOP + 2.0
-	var step := 628.0 / keys.size()
+	var step := 632.0 / keys.size()
 	for key in keys:
 		var p := String(key).split("+")
-		_icon("e_" + p[0], Vector2(x, y), 34)
-		_icon("e_" + p[1], Vector2(x + 36, y), 34)
-		_text(body, String(Data.REACTIONS[key].name), Vector2(x + 84, y - 4), W - 84, 20, UiStyle.font_sc, UiStyle.RED_D)
-		_say(CONJ[key][0], Vector2(x + 84, y + 21), W - 84, 17)
+		_icon("e_" + p[0], Vector2(x - 4, y), 44)
+		_icon("e_" + p[1], Vector2(x + 38, y), 44)
+		_text(body, String(Data.REACTIONS[key].name), Vector2(x + 94, y - 5), W - 94, 22, UiStyle.font_sc, RUBRIC)
+		_say(CONJ[key][0], Vector2(x + 94, y + 22), W - 94, 18)
 		y += step
 
 # ------------------------------------------------------------------ Worked turns
@@ -712,90 +957,121 @@ func _turn_spreads() -> Array:
 	var brine := {"card": "al_brine_splash", "hero": "alchemist"}
 	var rime := {"card": "bw_hoarfrost_blow", "hero": "bulwark"}
 	var mace := {"card": "bw_mace_blow", "hero": "bulwark"}
-	var o := {"hp": 60, "party": TURN_PARTY, "attuned": "fire"}
-	var weak := o.merged({"resist": {"fire": "resist"}})
-	var plate := {"hp": 60, "party": ["bulwark", "elementalist"], "attuned": "fire", "armor": 4}
 	var flask := {"card": "al_plague_flask", "hero": "alchemist"}
 	var lime := {"card": "al_quicklime", "hero": "alchemist"}
+	var o := {"hp": 60, "party": TURN_PARTY, "attuned": "fire"}
+	var hard := o.merged({"resist": {"fire": "resist"}})
+	var plate := {"hp": 60, "party": ["bulwark", "elementalist"], "attuned": "fire", "armor": 4}
 	var eight := {"hp": 90, "party": ["elementalist", "bulwark", "alchemist", "hexweaver"], "attuned": "fire", "armor": 3}
 	return [
-		["Eight cards, badly placed", _worked.bind(eight, [palm, lime, rime, mace, salt, mace, flask, rot], "Both Volatile cards come first. They are spent on 1 Frost, and the Water and Toxin after them pile up with nothing to set them off."),
-			"The same eight, reordered", _worked.bind(eight, [rot, salt, rime, palm, flask, mace, mace, lime], "Stable courses first. The first Volatile card sets off all three, breaks the Armor and leaves the foe Vulnerable for the maces. The second waits for the Toxin.")],
-		["All Stable", _worked.bind(o, [rot, salt, pitch, pitch], "Four cards, three courses, and nothing meets. The stacks are still there, waiting for a Volatile card."),
-			"One Volatile card", _worked.bind(o, [rot, salt, pitch, palm], "Only the last card changed. Its 3 Volatile Fire meets the Water and the Toxin, and both go off.")],
-		["Volatile first", _worked.bind(o, [palm, brine, rot], "The live Fire goes off on the Water and is spent. When the Toxin lands there is nothing left to meet. Scald left the foe Vulnerable, so Rotting Word hits for 3."),
-			"Volatile last", _worked.bind(o, [brine, rot, palm], "The same three cards. The Fire lands on both courses at once and goes off with each.")],
-		["The foe resists Fire", _worked.bind(weak, [rot, rot, palm], "Only 1 of the 3 Fire lands. It uses 2 Toxin for power 3, and that is halved to 1. Bring another course to this foe."),
-			"An ordinary foe", _worked.bind(o, [rot, rot, palm], "All 3 land, and use 6 of the 8 Toxin.")],
-		["Hits, then the shock", _worked.bind(plate, [rime, mace, mace, palm], "The foe has 4 Armor, so it soaks 12. The hits are eaten before Thermal Shock breaks what is left."),
-			"The shock, then hits", _worked.bind(plate, [rime, palm, mace, mace], "Break the plating early and every hit after it goes through.")]]
+		["All Stable", _worked.bind(o, [rot, salt, pitch, pitch], "Three courses lie on the foe and none is Volatile. They stay for the next round, less what falls away.", "hexweaver"),
+			"One Volatile", _worked.bind(o, [rot, salt, pitch, palm], "The last card is changed. Its 3 Volatile Fire meets the Water and the Toxin, and goes off with each.")],
+		["Volatile First", _worked.bind(o, [palm, brine, rot], "The live Fire goes off with the Water and is spent, so the Toxin meets nothing. Scald leaves the foe Vulnerable: Rotting Word hits for 3."),
+			"Volatile Last", _worked.bind(o, [brine, rot, palm], "The same three cards. The Fire finds two courses there and goes off with both.", "hexweaver")],
+		["A Foe That Resists Fire", _worked.bind(hard, [rot, rot, palm], "1 of the 3 Fire lands and uses 2 Toxin: power 3, halved to 1.", "pyre_knight"),
+			"A Foe That Does Not", _worked.bind(o, [rot, rot, palm], "All 3 land and use 6 of the 8 Toxin.", "rat_catcher")],
+		["Hits, Then the Shock", _worked.bind(plate, [rime, mace, mace, palm], "4 Armor soaks 12. The hits have worn it away by the time Thermal Shock lands."),
+			"The Shock, Then Hits", _worked.bind(plate, [rime, palm, mace, mace], "Thermal Shock breaks the plating, and the hits after it land whole.", "anchor_brute")],
+		["Eight Cards", _worked.bind(eight, [palm, lime, rime, mace, salt, mace, flask, rot], "The 5 Volatile Fire is laid first, and all of it goes off with the first Frost; the mace's own hit was soaked. The Water and Toxin come after, and stay."),
+			"The Same Eight, Another Order", _worked.bind(eight, [rot, salt, rime, palm, flask, mace, mace, lime], "The Toxin has worn the Armor away, so the mace lands whole. Handprint finds three courses, the foe is Vulnerable for both maces, and Quicklime finds the Toxin laid since.")]]
 
-func _worked(x: float, o: Dictionary, steps: Array, why: String) -> void:
+## What a card did in this turn, in few words: `fired` holds the effects of it whose conditions were met (TipSums).
+static func gloss(id: String, attuned: String, fired: Dictionary) -> String:
+	var hit := []
+	var laid := {}
+	var fxs: Array = Data.CARDS[id].fx
+	for i in fxs.size():
+		var fx: Dictionary = fxs[i]
+		if fx.has("to") or not fired.has(i):
+			continue
+		if fx.t == "dmg":
+			hit.append(str(fired[i]))
+		elif fx.t in ["apply", "apply_attuned"]:
+			var e := ("Volatile " if String(fx.get("attr", "")) == "volatile" else "") + String(fx.get("e", attuned)).capitalize()
+			laid[e] = int(laid.get(e, 0)) + int(fired[i])
+	var out := laid.keys().map(func(e): return "%d %s" % [laid[e], e])
+	if not hit.is_empty():
+		out.push_front("hit " + " and ".join(hit))
+	return ", ".join(out)
+
+func _worked(x: float, o: Dictionary, steps: Array, why: String, who := "") -> void:
 	var got := TipSums.run(o, steps)
 	var n := steps.size()
-	var many := n > 4   # two rows, each card with less under it
-	var k := 0.5 if many else 0.62
-	var cw := UiCard.W * k
+	var many := n > 4   # two rows
 	var per := 4 if many else n
-	var gap: float = minf(24.0, (W - per * cw) / maxf(1.0, per - 1)) if not many else (W - per * cw) / (per - 1)
+	var cw := 118.0
+	var ch := 66.0
+	var gap := (W - per * cw) / maxf(1.0, per - 1) if per == 4 else 40.0
 	var x0 := x + (W - per * cw - (per - 1) * gap) / 2.0
-	var y := TOP + 2.0
-	var tall := UiCard.H * k + (92.0 if many else 158.0)
+	var y := TOP + 4.0
+	var tall := 196.0 if many else 250.0
 	for i in n:
 		var cx := x0 + (i % per) * (cw + gap)
 		var cy := y + (i / per) * tall
-		var cv := UiCard.new()
-		cv.setup(host, -1, -1, String(steps[i].card))
-		cv.scale = Vector2(k, k)
-		cv.position = Vector2(cx, cy)
-		cv.base_y = cy
-		cv.reward_cb = func(): pass
-		cv.set_meta("walk_skip", true)
-		body.add_child(cv)
-		FightSheets._beside(self, cv)
+		var id := String(steps[i].card)
 		var st: Dictionary = got.steps[i]
-		var ty := cy + UiCard.H * k + (2.0 if many else 10.0)
-		_text(body, str(int(st.lost)), Vector2(cx, ty), cw, 28 if many else 34, UiStyle.font_sc, UiStyle.RED_D if int(st.lost) > 0 else NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
-		var said: String = (", " if many else " and ").join(st.words)
+		var p := _painted(body, load("res://assets/art/cards/%s.jpg" % Data.CARDS[id].art), Rect2(cx, cy, cw, ch), Rect2(0.02, 0, 0.96, 1))
+		p.mouse_filter = Control.MOUSE_FILTER_PASS
+		p.mouse_entered.connect(func(): _show_card(id, p))
+		p.mouse_exited.connect(_put_down)
+		_text(body, Data.CARDS[id].name, Vector2(cx - 8, cy + ch + 2), cw + 16, 18, UiStyle.font_sc, PEN, HORIZONTAL_ALIGNMENT_CENTER)
+		var g := _text(body, gloss(id, String(o.get("attuned", "")), st.fired), Vector2(cx - 8, cy + ch + 24), cw + 16, 16, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		g.add_theme_constant_override("line_spacing", -3)
+		var ty := cy + ch + 60.0
+		_text(body, str(int(st.lost)), Vector2(cx, ty - 2), cw, 31, UiStyle.font_sc, RUBRIC if int(st.lost) > 0 else NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		var said: String = ", ".join(st.words)
 		if said == "" and int(st.stopped) > 0:
 			said = "%d soaked" % int(st.stopped)
-		_text(body, said, Vector2(cx - 18, ty + (32 if many else 40)), cw + 36, 15 if many else 17, UiStyle.font_it, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
+		var sl := _text(body, said, Vector2(cx - 12, ty + 32), cw + 24, 16, UiStyle.font_it, RUBRIC if not st.words.is_empty() else NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		sl.add_theme_constant_override("line_spacing", -4)
 		if many:
 			continue
-		# what lies on the foe after it
-		var held := []
+		var held := []   # what lies on the foe after it
 		for e in Data.ELEMENTS:
 			if int(st.on[e]) > 0:
 				held.append(e)
-		var hx := cx + cw / 2.0 - held.size() * 18.0 + 3.0
+		var hx := cx + cw / 2.0 - held.size() * 19.0 + 2.0
 		for e in held:
-			var at := Vector2(hx, ty + 90)
-			_stacks(e, 1, at, 30, st.live.has(e))
-			_text(body, str(int(st.on[e])), at + Vector2(0, 28), 30, 17, UiStyle.font_sc, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
-			hx += 36.0
-	y += tall * (2 if many else 1)
+			_stacks(e, 1, Vector2(hx, ty + 72), 33, st.live.has(e))
+			_text(body, str(int(st.on[e])), Vector2(hx, ty + 109), 33, 17, UiStyle.font_rm, PEN, HORIZONTAL_ALIGNMENT_CENTER)
+			hx += 38.0
+	y += tall * (2 if many else 1) + (0.0 if many else 6.0)
 	if not many:
-		_text(body, "Above: the damage of each card, and what lies on the foe after it.", Vector2(x, y), W, 16, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		_text(body, "Under each card: its damage, and what lies on the foe after it.", Vector2(x, y + 7), W, 16, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
 		y += 34.0
-	var hp := float(o.hp)
-	var total: int = int(hp) - int(got.foe.hp)
-	_ink(Rect2(x, y, W, 74), func(c: Control):
-		var wide := W - 4.0
+	_rule(Vector2(x, y), W)
+	y += 12.0
+	var total: int = int(o.hp) - int(got.foe.hp)
+	_ink(Rect2(x, y, W, 28), func(c: Control):
 		var px := 2.0
-		for i in n:
-			var w: float = wide * int(got.steps[i].lost) / hp
-			if w > 0.0:
-				bar(c, Rect2(px, 6, w, 32), UiStyle.RED if i % 2 == 0 else UiStyle.GOLD_D)
-				px += w
-		c.draw_rect(Rect2(px, 6, wide - px, 32), Color("8d2a1d", 0.16))
-		for q in [[Vector2(2, 6), Vector2(wide, 6)], [Vector2(2, 38), Vector2(wide, 38)], [Vector2(wide, 6), Vector2(wide, 38)], [Vector2(2, 6), Vector2(2, 38)]]:
-			pen(c, q[0], q[1], 1.6)
-		word(c, "%d damage" % total, Vector2(2, 68), 26, UiStyle.RED_D, HORIZONTAL_ALIGNMENT_LEFT)
-		word(c, "to a foe with %d HP%s" % [int(hp), " and %d Armor" % int(o.armor) if int(o.get("armor", 0)) > 0 else ""], Vector2(wide, 66), 18, NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.font_it))
-	y += 84.0
-	if not many and not got.power.is_empty():
-		y += _say("  ·  ".join(got.power.map(func(p): return "%s: power %d × %d = %s" % [p[0], p[1], _per(p[0]), _b(int(p[1]) * _per(p[0]))])), Vector2(x, y), W, 19) + 8
-	_say(why, Vector2(x, y), W, 19)
+		var room: float = W - 40.0
+		var k: float = minf(1.0, room / (total * 7.6 + 15.0 * n))
+		for i in n:   # each card's part of it, set apart
+			if int(got.steps[i].lost) > 0:
+				px += tally(c, Vector2(px, 2), int(got.steps[i].lost), RUBRIC, 23.0, int(got.steps[i].lost) * 7.6 * k) + 17.0)
+	_say("%s damage in all, to a foe with %d HP%s." % [_b(total), int(o.hp), " and %d Armor" % int(o.armor) if int(o.get("armor", 0)) > 0 else ""], Vector2(x, y + 32), W, 20)
+	y += 66.0
+	if not got.power.is_empty():
+		y += _say(" ".join(got.power.map(func(p): return "%s: power %d, %d for each, %s." % [p[0], p[1], _per(p[0]), _b(int(p[1]) * _per(p[0]))])), Vector2(x, y), W, 18) + 6
+	y += _say(why, Vector2(x, y), W, 19) + 14.0
+	if FOOT - 14.0 - y > 90.0:   # one of those who played it, or the kind of foe it was, stands at the foot of the page
+		_figure(who if who != "" else String(steps[1 if x < 700.0 else n - 1].hero), Vector2(x + W / 2.0, FOOT - 12.0), minf(178.0, FOOT - 14.0 - y))
+
+## The card itself, held over the page while its picture is pointed at.
+func _show_card(id: String, at: Control) -> void:
+	_put_down()
+	big = UiCard.new()
+	big.setup(host, -1, -1, id)
+	big.scale = Vector2(1.25, 1.25)
+	var p := ink.seen(at.position)
+	var x := p.x + at.size.x + 14.0
+	if x + UiCard.W * 1.25 > 1310.0:
+		x = p.x - UiCard.W * 1.25 - 14.0
+	big.position = Vector2(x, clampf(p.y - 40.0, 90.0, 560.0))
+	big.base_y = big.position.y
+	add_child(big)
+	RunUI._no_mouse(big)
+	RunUI._no_mouse.call_deferred(big)
 
 ## The damage a Conjunction does for each point of power, by its name.
 static func _per(named: String) -> int:
@@ -821,7 +1097,8 @@ static func lays(deck: Array) -> Dictionary:
 			var e: String = String(fx.get("e", "any")) if fx.t == "apply" else "any"
 			if e != "any" and not Data.ELEMENTS.has(e):
 				e = "any"
-			seen["%s:%d" % [e, 1 if String(fx.get("attr", "")) == "volatile" else 0]] = [e, 1 if String(fx.get("attr", "")) == "volatile" else 0]
+			var v := 1 if String(fx.get("attr", "")) == "volatile" else 0
+			seen["%s:%d" % [e, v]] = [e, v]
 		for v in seen.values():
 			if not got.has(v[0]):
 				got[v[0]] = [0, 0]
@@ -840,37 +1117,29 @@ func _decks() -> Array:
 	return out
 
 func _company(x: float) -> void:
-	_say("Cards in each deck that lay a course on a foe. %s ones glow." % _v(), Vector2(x, TOP - 2), W, 18)
+	_say("How many cards in each deck lay which course on a foe. Those with sparks are %s." % _v(), Vector2(x, TOP + 2), W, 18)
 	var decks := _decks()
-	var y := TOP + 38.0
-	var step: float = minf(148.0, 590.0 / decks.size())
+	var y := TOP + 62.0
+	var step: float = minf(142.0, 570.0 / decks.size())
 	for d in decks:
-		var ov := "res://assets/art/ui/portraits/%s_oval.png" % d[0]
-		if ResourceLoader.exists(ov):
-			var tr := TextureRect.new()
-			tr.texture = load(ov)
-			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-			tr.position = Vector2(x, y)
-			tr.size = Vector2(88, 106)
-			tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			body.add_child(tr)
-		_text(body, d[1], Vector2(x + 104, y), W - 104, 21, UiStyle.font_sc, UiStyle.RED_D)
+		_figure(d[0], Vector2(x + 48, y + minf(step - 12.0, 128.0)), minf(step - 12.0, 128.0))
+		_text(body, d[1], Vector2(x + 106, y), W - 106, 23, UiStyle.font_sc, RUBRIC)
 		var got := lays(d[2])
-		var cx := x + 106.0
+		var cx := x + 108.0
 		if got.is_empty():
-			_say("Lays none." if d[0] != "vessel" else "Holds courses rather than laying them. Its cards give back what it holds.", Vector2(cx, y + 34), W - 106, 18)
+			_say("None." if d[0] != "vessel" else "Holds courses rather than laying them. Its cards give back what it holds.", Vector2(cx, y + 34), W - 108, 18)
 		for e in Data.ELEMENTS + ["any"]:
 			for v in 2:
 				if not got.has(e) or int(got[e][v]) == 0:
 					continue
 				if e == "any":
-					var l := _text(body, "any course%s" % (", Volatile" if v else ""), Vector2(cx, y + 34), 96, 17, UiStyle.font_it, VOL if v else UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
-					_text(body, "×%d" % int(got[e][v]), Vector2(cx, y + 34 + l.size.y), 96, 19, UiStyle.font_sc, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
-					cx += 104.0
+					_text(body, "any course,\n%s" % ("Volatile" if v else "Stable"), Vector2(cx, y + 34), 92, 17, UiStyle.font_it, VOL if v else PEN, HORIZONTAL_ALIGNMENT_CENTER)
+					_text(body, "%d" % int(got[e][v]), Vector2(cx, y + 80), 92, 21, UiStyle.font_sc, PEN, HORIZONTAL_ALIGNMENT_CENTER)
+					cx += 100.0
 				else:
-					_stacks(e, 1, Vector2(cx + 6, y + 36), 38, v == 1)
-					_text(body, "×%d" % int(got[e][v]), Vector2(cx, y + 78), 50, 19, UiStyle.font_sc, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
-					cx += 56.0
+					_stacks(e, 1, Vector2(cx + 5, y + 36), 42, v == 1)
+					_text(body, "%d" % int(got[e][v]), Vector2(cx, y + 80), 52, 21, UiStyle.font_sc, PEN, HORIZONTAL_ALIGNMENT_CENTER)
+					cx += 58.0
 		y += step
 
 func _can(x: float) -> void:
@@ -887,36 +1156,19 @@ func _can(x: float) -> void:
 	var can := CONJ.keys().filter(func(k):
 		var p := String(k).split("+")
 		return (vo.has(p[0]) and (st.has(p[1]) or vo.has(p[1]))) or (vo.has(p[1]) and (st.has(p[0]) or vo.has(p[0]))))
-	var y := TOP - 2.0
-	if can.is_empty():
-		_say("None yet. The company has no Volatile card with a second course to meet." if vo.is_empty() else "None yet. Its Volatile courses have no second course to meet.", Vector2(x, y), W, 18)
-	else:
-		_say("%d of the %d, with the decks as they are now. Press one to read it." % [can.size(), CONJ.size()], Vector2(x, y), W, 18)
-	y += 40.0
+	_say("With the decks as they are now, %s. Press one to turn to it." % ("all of them" if can.size() == CONJ.size() else "none" if can.is_empty() else "%d of the %d" % [can.size(), CONJ.size()]), Vector2(x, TOP + 2), W, 18)
 	var i := 0
 	for key in CONJ:
 		var p := String(key).split("+")
 		var on: bool = can.has(key)
-		var b := Button.new()
-		b.flat = true
-		b.size = Vector2(162, 112)
-		b.position = Vector2(x + (i % 3) * 172.0, y + (i / 3) * 118.0)
-		for s in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			b.add_theme_stylebox_override(s, StyleBoxEmpty.new())
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		body.add_child(b)
-		b.draw.connect(func():
-			if on:
-				b.draw_rect(Rect2(2, 2, 158, 106), Color("d9b46a", 0.38))
-			for q in [[Vector2(1, 1), Vector2(161, 1)], [Vector2(161, 1), Vector2(161, 109)], [Vector2(161, 109), Vector2(1, 109)], [Vector2(1, 109), Vector2(1, 1)]]:
-				pen(b, q[0], q[1], 1.8 if on else 1.0, UiStyle.INK if on else Color(UiStyle.INK, 0.35)))
-		b.add_child(UiStyle.icon_rect("e_" + p[0], Vector2(34, 10), 44))
-		b.add_child(UiStyle.icon_rect("e_" + p[1], Vector2(84, 10), 44))
-		_text(b, String(Data.REACTIONS[key].name), Vector2(2, 58), 158, 18, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
-		_text(b, "%d a power" % int(CONJ[key][1]) if int(CONJ[key][1]) > 0 else "hinders", Vector2(2, 82), 158, 16, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
-		if not on:
-			b.modulate.a = 0.42
-		b.pressed.connect(func():
+		var at := Vector2(x + (i % 3) * 170.0, TOP + 62.0 + (i / 3) * 114.0)
+		var a := 1.0 if on else 0.30
+		_icon("e_" + p[0], at + Vector2(32, 0), 50).modulate.a = a
+		_icon("e_" + p[1], at + Vector2(86, 0), 50).modulate.a = a
+		var l := _text(body, String(Data.REACTIONS[key].name), at + Vector2(0, 52), 168, 19, UiStyle.font_sc, RUBRIC if on else NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		l.modulate.a = 1.0 if on else 0.55
+		_text(body, "%d a power" % int(CONJ[key][1]) if int(CONJ[key][1]) > 0 else "hinders", at + Vector2(0, 75), 168, 16, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER).modulate.a = 1.0 if on else 0.55
+		_press(Rect2(at, Vector2(168, 100)), key, func():
 			pick = [p[0], p[1]]
 			show_tab("conj", 1))
 		i += 1
@@ -934,37 +1186,35 @@ func _then(x: float, half: int) -> void:
 	var plate := {"hp": 300, "armor": 4}
 	var chain := {"hp": 300, "foes": 3, "prep": func(s: Dictionary):
 		for e in s.enemies: e.elements.water = 4}
+	var bare := {"hp": 300, "foes": 3, "prep": func(s: Dictionary): s.enemies[0].elements.water = 4}
 	var chained := func(o: Dictionary) -> int:
 		var r := TipSums.run(o, [{"lay": ["lightning", 2, "volatile"]}])
 		return r.s.enemies.reduce(func(a, e): return a + int(e.max_hp) - int(e.hp), 0)
-	var bare := {"hp": 300, "foes": 3, "prep": func(s: Dictionary): s.enemies[0].elements.water = 4}
 	var sum5 := func(a: Array) -> int: return a.reduce(func(p, q): return p + q, 0)
 	var hollow := TipSums.run({"hp": 300, "on": {"fire": 4}, "prep": func(s: Dictionary): s.enemies[0].hollow = true}, [{"round": true}, {"round": true}, {"round": true}, {"round": true}, {"round": true}])
 	var rows := [
-		["s_focus", "e_fire", "Focus, then a Volatile course", "2 Focus turns 2 Volatile Fire into 4. On 8 Toxin:", lost.call(tox, [v2]), lost.call(tox.merged({"prep": func(s: Dictionary): s.heroes[0].st.focus = 2}), [v2])],
-		["s_freeze", "s_might", "Freeze, then a physical hit", "The first one shatters the ice. A hit for 6, after 2 Volatile Frost on 4 Water:", lost.call({"hp": 300}, [hit]), lost.call({"hp": 300, "on": {"water": 4}}, [{"lay": ["frost", 2, "volatile"]}, hit], 1)],
-		["e_frost", "s_might", "Thermal Shock, then hits", "Three hits for 6 on a foe with 4 Armor:", lost.call(plate, [hit, hit, hit]), lost.call(plate.merged({"on": {"frost": 2}}), [{"lay": ["fire", 1, "volatile"]}, hit, hit, hit], 1)],
-		["e_toxin", "s_might", "Toxin, then hits", "The same three hits, with 3 Toxin on it first:", lost.call(plate, [hit, hit, hit]), lost.call(plate.merged({"on": {"toxin": 3}}), [hit, hit, hit])],
-		["s_vulnerable", "s_might", "Vulnerable, then hits", "Hits do half again more. Conjunctions and Burn do not. Three hits for 6:", lost.call({"hp": 300}, [hit, hit, hit]), lost.call({"hp": 300, "prep": func(s: Dictionary): s.enemies[0].st.vulnerable = 1}, [hit, hit, hit])],
-		["e_water", "e_lightning", "Soak them all, then Electrocute", "2 Volatile Lightning, with Water on one foe or on all three. Damage to the line:", chained.call(bare), chained.call(chain)],
-		["e_void", "e_fire", "Hollow Flame, then more Fire", "Burn on a Hollow foe never fades. 4 Fire over five rounds:", sum5.call(TipSums.alone("fire", 4, 5)), sum5.call(hollow.steps.map(func(q): return int(q.lost)))],
-		["e_water", "e_fire", "Water on your own Burn", "Soak puts out a hero's Burn. 5 Burn with 4 Soak, that round:", 5, _burnt()]]
-	var y := TOP + 4.0
+		["s_focus", "e_fire", "Focus, then a course", "2 Volatile Fire on 8 Toxin. 2 Focus makes it 4.", lost.call(tox, [v2]), lost.call(tox.merged({"prep": func(s: Dictionary): s.heroes[0].st.focus = 2}), [v2])],
+		["s_freeze", "s_might", "Freeze, then a physical hit", "The first one breaks the ice. A hit for 6, after 2 Volatile Frost on 4 Water.", lost.call({"hp": 300}, [hit]), lost.call({"hp": 300, "on": {"water": 4}}, [{"lay": ["frost", 2, "volatile"]}, hit], 1)],
+		["e_fire+e_frost", "s_might", "Thermal Shock, then hits", "Three hits for 6 on a foe with 4 Armor.", lost.call(plate, [hit, hit, hit]), lost.call(plate.merged({"on": {"frost": 2}}), [{"lay": ["fire", 1, "volatile"]}, hit, hit, hit], 1)],
+		["e_toxin", "s_might", "Toxin, then a hit", "One hit for 18 on a foe with 4 Armor, and the same on 3 Toxin.", lost.call(plate, [{"hit": 18}]), lost.call(plate.merged({"on": {"toxin": 3}}), [{"hit": 18}])],
+		["s_vulnerable", "s_might", "Vulnerable, then hits", "Three hits for 6. It raises hits only, not Conjunctions or Burn.", lost.call({"hp": 300}, [hit, hit, hit]), lost.call({"hp": 300, "prep": func(s: Dictionary): s.enemies[0].st.vulnerable = 1}, [hit, hit, hit])],
+		["e_water", "e_lightning", "Water on all, then Electrocute", "2 Volatile Lightning, with Water on one foe or on all three. The whole line's loss.", chained.call(bare), chained.call(chain)],
+		["e_fire+e_void", "e_fire", "Hollow Flame, then Fire", "Burn on a Hollow foe does not fade. 4 Fire over five rounds.", sum5.call(TipSums.alone("fire", 4, 5)), sum5.call(hollow.steps.map(func(q): return int(q.lost)))],
+		["e_water", "e_fire", "Water on a burning hero", "5 Burn, met by 4 Soak. What the hero loses that round.", 5, _burnt()]]
+	var y := TOP + 6.0
 	for i in range(half * 4, half * 4 + 4):
 		var r: Array = rows[i]
-		_icon(r[0], Vector2(x, y + 2), 46)
-		_ink(Rect2(x + 48, y + 14, 28, 24), func(c: Control): arrow(c, Vector2(0, 12), Vector2(26, 12), 2.0))
-		_icon(r[1], Vector2(x + 78, y + 2), 46)
-		_text(body, r[2], Vector2(x + 138, y - 3), W - 138, 21, UiStyle.font_sc, UiStyle.RED_D)
-		_say(r[3], Vector2(x + 138, y + 24), W - 138, 18)
-		var big: float = maxf(1.0, maxf(r[4], r[5]))
-		_ink(Rect2(x + 138, y + 74, W - 138, 66), func(c: Control):
-			for j in 2:
-				var n: int = r[4 + j]
-				var w: float = 270.0 * n / big
-				bar(c, Rect2(2, 2 + j * 31, w, 25), UiStyle.GOLD_D if j == 0 else UiStyle.RED)
-				word(c, "%d %s" % [n, "without" if j == 0 else "with"], Vector2(w + 12, 22 + j * 31), 19, UiStyle.INK, HORIZONTAL_ALIGNMENT_LEFT))
-		y += 158.0
+		var from: PackedStringArray = String(r[0]).split("+")
+		for q in from.size():
+			_icon(from[q], Vector2(x - 4, y) if from.size() == 1 else Vector2(x - 16 + q * 28.0, y + 2 + q * 14.0), 56 if from.size() == 1 else 36)
+		_ink(Rect2(x + 54, y + 16, 26, 24), func(c: Control): arrow(c, Vector2(0, 12), Vector2(23, 12), 1.7, PEN, false))
+		_icon(r[1], Vector2(x + 80, y), 56)
+		_text(body, r[2], Vector2(x + 150, y - 5), W - 150, 22, UiStyle.font_sc, RUBRIC)
+		_say(r[3], Vector2(x + 150, y + 23), W - 150, 18)
+		for j in 2:
+			_text(body, "without" if j == 0 else "with", Vector2(x + 74, y + 76 + j * 31), 66, 18, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
+			_amount(r[4 + j], Vector2(x + 150, y + 74 + j * 31), 290, PEN if j == 0 else RUBRIC)
+		y += 157.0
 
 ## A hero with 5 Burn and 4 Soak, by the round's own tick.
 func _burnt() -> int:
@@ -985,95 +1235,82 @@ func _step(at: Vector2, n: int, lo: int, hi: int, set_n: Callable) -> void:
 		var b := Button.new()
 		b.text = "−" if d < 0 else "+"
 		b.flat = true
-		b.size = Vector2(34, 40)
+		b.size = Vector2(36, 42)
 		b.position = at + Vector2(0 if d < 0 else 70, 0)
 		b.disabled = n + d < lo or n + d > hi
-		b.add_theme_font_override("font", UiStyle.font_sc)
-		b.add_theme_font_size_override("font_size", 30)
+		b.add_theme_font_override("font", UiStyle.font_rm)
+		b.add_theme_font_size_override("font_size", 34)
 		for st in ["normal", "hover", "pressed", "focus", "hover_pressed", "disabled"]:
 			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		b.add_theme_color_override("font_color", UiStyle.RED_D)
-		b.add_theme_color_override("font_hover_color", UiStyle.RED)
-		b.add_theme_color_override("font_pressed_color", UiStyle.INK)
-		b.add_theme_color_override("font_disabled_color", Color(UiStyle.INK, 0.2))
+		b.add_theme_color_override("font_color", RUBRIC)
+		b.add_theme_color_override("font_hover_color", Color("c2321f"))
+		b.add_theme_color_override("font_pressed_color", PEN)
+		b.add_theme_color_override("font_disabled_color", Color(PEN, 0.18))
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		body.add_child(b)
 		b.pressed.connect(func():
 			set_n.call(n + d)
 			Sfx.play("ui.press")
 			refresh())
-	_text(body, str(n), at + Vector2(34, 4), 36, 25, UiStyle.font_sc, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
+	_text(body, str(n), at + Vector2(35, 5), 36, 26, UiStyle.font_sc, PEN, HORIZONTAL_ALIGNMENT_CENTER)
 
 func _choose(at: Vector2, opts: Array, now, set_v: Callable) -> void:
 	Ink.choice_row(body, at, opts, now, func(v):
 		set_v.call(v)
 		Sfx.play("ui.press")
-		refresh(), 20)
+		refresh(), 21)
 
 func _try(x: float) -> void:
-	var y := TOP - 2.0
-	_text(body, "Already on the foe, Stable", Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-	y += 36.0
+	var y := TOP + 2.0
+	_text(body, "Lying on the foe, Stable", Vector2(x, y), W, 22, UiStyle.font_sc, RUBRIC)
+	y += 38.0
 	for i in 6:
 		var e: String = Data.ELEMENTS[i]
-		var at := Vector2(x + (i % 3) * 172.0, y + (i / 3) * 60.0)
-		_icon("e_" + e, at, 46, e.capitalize()).modulate.a = 1.0 if int(tried.on.get(e, 0)) > 0 else 0.45
+		var at := Vector2(x + (i % 3) * 172.0, y + (i / 3) * 62.0)
+		_icon("e_" + e, at - Vector2(4, 4), 54, e.capitalize()).modulate.a = 1.0 if int(tried.on.get(e, 0)) > 0 else 0.42
 		_step(at + Vector2(50, 2), int(tried.on.get(e, 0)), 0, 12, func(n): tried.on[e] = n)
 	y += 134.0
 	_rule(Vector2(x, y), W)
-	y += 12.0
-	_text(body, "You lay", Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-	y += 36.0
+	y += 14.0
+	_text(body, "You lay", Vector2(x, y), W, 22, UiStyle.font_sc, RUBRIC)
+	y += 38.0
 	for i in 6:
 		var e: String = Data.ELEMENTS[i]
 		var on: bool = tried.e == e
-		var b := Button.new()
-		b.flat = true
-		b.size = Vector2(58, 58)
-		b.position = Vector2(x + i * 64.0, y)
-		b.tooltip_text = e.capitalize()
-		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		for st in ["normal", "hover", "pressed", "focus", "hover_pressed"]:
-			b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
-		body.add_child(b)
-		b.draw.connect(func():
-			if on:
-				b.draw_arc(Vector2(29, 29), 27, 0, TAU, 40, UiStyle.RED_D, 3.0, true))
-		var ic := UiStyle.icon_rect("e_" + e, Vector2(7, 7), 44)
-		ic.modulate.a = 1.0 if on else 0.55
-		b.add_child(ic)
-		b.pressed.connect(func():
+		var r := Rect2(x + i * 65.0, y, 60, 60)
+		if on:
+			_ink(r, func(c: Control): circle(c, Vector2(30, 30), 30.0, 2.4, RUBRIC))
+		_icon("e_" + e, r.position + Vector2(6, 6), 48).modulate.a = 1.0 if on else 0.5
+		_press(r, "lay_" + e, func():
 			tried.e = e
-			Sfx.play("ui.press")
-			refresh())
-	_step(Vector2(x + 398, y + 8), int(tried.n), 1, 12, func(n): tried.n = n)
-	y += 70.0
+			refresh()).tooltip_text = e.capitalize()
+	_step(Vector2(x + 402, y + 9), int(tried.n), 1, 12, func(n): tried.n = n)
+	y += 72.0
 	_choose(Vector2(x, y), [[true, "Volatile"], [false, "Stable"]], tried.vol, func(v): tried.vol = v)
-	y += 48.0
+	y += 50.0
 	_rule(Vector2(x, y), W)
-	y += 12.0
-	_text(body, "The foe", Vector2(x, y), W, 21, UiStyle.font_sc, UiStyle.RED_D)
-	y += 34.0
-	_text(body, "To %s it is" % String(tried.e).capitalize(), Vector2(x, y + 6), 160, 18)
-	_choose(Vector2(x + 156, y), [["", "ordinary"], ["weak", "weak"], ["resist", "resistant"], ["immune", "immune"]], tried.how, func(v): tried.how = v)
-	y += 52.0
-	_icon("s_armor", Vector2(x, y), 40)
-	_text(body, "Armor", Vector2(x + 48, y + 8), 70, 19)
-	_step(Vector2(x + 112, y), int(tried.armor), 0, 9, func(n): tried.armor = n)
-	_icon("s_ward", Vector2(x + 262, y), 40)
-	_text(body, "Ward", Vector2(x + 310, y + 8), 70, 19)
-	_step(Vector2(x + 372, y), int(tried.ward), 0, 9, func(n): tried.ward = n)
+	y += 14.0
+	_text(body, "The foe", Vector2(x, y), W, 22, UiStyle.font_sc, RUBRIC)
+	y += 36.0
+	_text(body, "To %s it is" % String(tried.e).capitalize(), Vector2(x, y + 6), 160, 19)
+	_choose(Vector2(x + 152, y), [["", "ordinary"], ["weak", "weak"], ["resist", "resistant"], ["immune", "immune"]], tried.how, func(v): tried.how = v)
+	y += 54.0
+	_icon("s_armor", Vector2(x - 4, y - 4), 52)
+	_text(body, "Armor", Vector2(x + 52, y + 9), 70, 19)
+	_step(Vector2(x + 114, y), int(tried.armor), 0, 9, func(n): tried.armor = n)
+	_icon("s_ward", Vector2(x + 262, y - 4), 52)
+	_text(body, "Ward", Vector2(x + 318, y + 9), 70, 19)
+	_step(Vector2(x + 376, y), int(tried.ward), 0, 9, func(n): tried.ward = n)
 
 func _tried(x: float) -> void:
 	var on := {}
 	for e in tried.on:
 		if int(tried.on[e]) > 0:
 			on[e] = int(tried.on[e])
-	var o := {"hp": 200, "on": on, "armor": int(tried.armor), "ward": int(tried.ward)}
+	var o := {"hp": 300, "on": on, "armor": int(tried.armor), "ward": int(tried.ward)}
 	if tried.how != "":
 		o.resist = {tried.e: tried.how}
-	var lay := [{"lay": [tried.e, int(tried.n), "volatile" if tried.vol else "stable"]}]
-	var got := TipSums.run(o, lay)
+	var got := TipSums.run(o, [{"lay": [tried.e, int(tried.n), "volatile" if tried.vol else "stable"]}])
 	var st: Dictionary = got.steps[0]
 	var lines := []
 	var n := int(tried.n)
@@ -1085,20 +1322,20 @@ func _tried(x: float) -> void:
 			lines.append("It is immune. None land.")
 		"resist":
 			n = n / 2
-			lines.append("It resists %s: half, rounded down. %s land." % [El, _b(n)])
+			lines.append("It resists %s. Half land, rounded down: %s." % [El, _b(n)])
 		"weak":
 			n = int(ceil(n * 1.5))
-			lines.append("It is weak to %s: half again more. %s land." % [El, _b(n)])
+			lines.append("It is weak to %s. Half again as many land: %s." % [El, _b(n)])
 	if int(tried.ward) > 0 and n > 0:
 		var w: int = mini(n, int(tried.ward))
 		n -= w
-		lines.append("Ward stops %s. %s are left." % [_b(w), _b(n)])
+		lines.append("Ward stops %s. %s left." % [_b(w), _b(n)])
 	if n > 0 and st.words.is_empty():
 		var other := on.keys().any(func(e): return e != tried.e)
 		if tried.vol:
 			lines.append("No other course is there. It stays %s until the round ends." % _v("live"))
 		elif other:
-			lines.append("The others are Stable and so is this. Nothing goes off.")
+			lines.append("The others are Stable, and so is this. Nothing goes off.")
 		else:
 			lines.append("It lies there, Stable.")
 	var met := Data.ELEMENTS.filter(func(e): return e != tried.e and on.has(e)) if tried.vol else []
@@ -1106,39 +1343,38 @@ func _tried(x: float) -> void:
 		var e: String = met[i]
 		var used: int = mini(n * 2, on[e])
 		var raw: int = mini(Combat.MAX_REACTION_POWER, n + used)
-		var t := "%s: %d + %d of its %d %s" % ["[b]%s[/b]" % got.power[i][0], n, used, on[e], _c(e)]
-		t += " = power %d" % (n + used)
+		var t := "%s: %d %s and %d of its %d %s make power %d" % [_b(got.power[i][0]), n, _c(tried.e), used, on[e], _c(e), n + used]
 		if n + used > raw:
 			t += ", held to %d" % raw
 		if int(got.power[i][1]) != raw:
 			t += (", halved to %d" if tried.how == "resist" else ", raised to %d") % int(got.power[i][1])
 		var per := _per(got.power[i][0])
-		t += ". %d × %d = %s damage." % [got.power[i][1], per, _b(int(got.power[i][1]) * per)] if per > 0 else ". %s" % CONJ[key_of(tried.e, e)][0]
+		t += ". At %d for each, %s damage." % [per, _b(int(got.power[i][1]) * per)] if per > 0 else ". %s" % CONJ[key_of(tried.e, e)][0]
 		lines.append(t)
 	if int(st.stopped) > 0:
 		lines.append("Armor soaks %s." % _b(int(st.stopped)))
 	if int(tried.armor) > 0 and int(on.get("toxin", 0)) > 0 and not got.power.is_empty():
-		lines.append("The %s on it wears its Armor down, so less is soaked, or none." % _c("toxin"))
-	var y := TOP + 2.0
+		lines.append("The %s on it wears its Armor, so less is soaked, or none." % _c("toxin"))
+	var y := TOP + 4.0
+	var fs := 19 if lines.size() < 7 else 17
 	for i in lines.size():
-		_ink(Rect2(x, y - 1, 32, 32), func(c: Control):
-			c.draw_arc(Vector2(16, 16), 14, 0, TAU, 32, UiStyle.INK, 1.6, true)
-			word(c, str(i + 1), Vector2(16, 22), 18))
-		y += maxf(38.0, _say(lines[i], Vector2(x + 44, y + 2), W - 44, 19) + 12.0)
+		_text(body, NUM[i] + ".", Vector2(x - 4, y), 34, fs, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+		y += _say(lines[i], Vector2(x + 40, y), W - 40, fs) + (9.0 if fs == 19 else 4.0)
 	y += 6.0
 	_rule(Vector2(x, y), W)
 	y += 12.0
-	_text(body, "%d damage at once" % int(st.lost), Vector2(x, y), W, 34, UiStyle.font_sc, UiStyle.RED_D if int(st.lost) > 0 else NOTE_C)
-	y += 50.0
-	_ink(Rect2(x, y, W, 34), func(c: Control): bar(c, Rect2(2, 2, minf(W - 4, int(st.lost) * 7.0), 28), UiStyle.RED))
-	y += 44.0
-	_text(body, "Left on the foe", Vector2(x, y), W, 19, UiStyle.font_sc, UiStyle.INK)
-	y += 32.0
-	var hx := x
+	_ink(Rect2(x, y, W, 30), func(c: Control): tally(c, Vector2(2, 2), int(st.lost), RUBRIC, 25.0, W - 10.0))
+	y += 34.0 if int(st.lost) > 0 else 0.0
+	_text(body, "%d damage at once" % int(st.lost) if int(st.lost) > 0 else "No damage at once", Vector2(x, y), W, 30, UiStyle.font_sc, RUBRIC if int(st.lost) > 0 else NOTE_C)
+	y += 48.0
+	var hx := x + 150.0
+	_text(body, "Left on the foe:", Vector2(x, y + 10), 150, 19, UiStyle.font_it, NOTE_C)
 	for e in Data.ELEMENTS:
 		if int(st.on[e]) > 0:
-			_stacks(e, 1, Vector2(hx + 4, y), 38, st.live.has(e))
-			_text(body, "×%d" % int(st.on[e]), Vector2(hx, y + 42), 48, 19, UiStyle.font_sc, UiStyle.INK, HORIZONTAL_ALIGNMENT_CENTER)
-			hx += 66.0
-	if hx == x:
-		_text(body, "Nothing", Vector2(x, y + 6), W, 18, UiStyle.font_it, NOTE_C)
+			_stacks(e, 1, Vector2(hx, y), 42, st.live.has(e))
+			_text(body, "%d" % int(st.on[e]), Vector2(hx, y + 42), 42, 20, UiStyle.font_sc, PEN, HORIZONTAL_ALIGNMENT_CENTER)
+			hx += 56.0
+	if hx == x + 150.0:
+		_text(body, "nothing", Vector2(hx, y + 10), W, 19, UiStyle.font_it, PEN)
+	if FOOT - y > 200.0:
+		_figure("hexweaver", Vector2(x + W / 2.0, FOOT - 10.0), minf(190.0, FOOT - y - 84.0))

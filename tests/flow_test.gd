@@ -78,12 +78,12 @@ func _initialize() -> void:
 		if Run.meta.party.size() >= 2:
 			break
 		if Abbey.can_descend(h) and not Run.meta.party.has(int(h.id)):
-			Abbey.toggle_party(h)
+			Abbey.toggle_party(int(h.id))
 	if Run.meta.party.size() < 2:
 		for h in Run.meta.roster:
 			h.shattered = 0
 			if Run.meta.party.size() < 2 and not Run.meta.party.has(int(h.id)):
-				Abbey.toggle_party(h)
+				Abbey.toggle_party(int(h.id))
 	Abbey.save()
 	ok(Abbey.party_heroes().size() >= 2, "company of %d" % Abbey.party_heroes().size())
 	# the church, the commission, the descent
