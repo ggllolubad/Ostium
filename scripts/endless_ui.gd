@@ -44,7 +44,7 @@ static func mark(ui: RunUI) -> void:
 	var r := Run.r
 	var e := Endless.d()
 	var n := int(e.cleared)
-	ui._writ("World %d Cleared" % n, "A waystone stands past %s. The company rests, and all it holds is banked." % Run.world_name())
+	ui._writ("World %d Cleared" % n, "A waystone stands past %s. The company rests, and all it holds is banked." % Run.world_name().replace("The ", "the "))
 	var L: float = RunUI.SHEET_L
 	var R: float = RunUI.SHEET_R
 	# the company as it stands, rested, and what going home would pay
