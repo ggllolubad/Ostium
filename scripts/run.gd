@@ -64,7 +64,7 @@ static func shape_of(k: String) -> Dictionary:
 ## How many layers this descent's map has (start to the end room).
 static func layers() -> int:
 	if Endless.on():
-		return int(Endless.d().layers)   # the first world of an endless descent is longer than those after it
+		return int(Endless.d().layers)   # an endless descent's worlds are shorter than a Hunt
 	return int(shape().get("layers", LAYERS)) if not r.is_empty() else LAYERS
 
 ## The midpoint waypoint's layer: the guardian, the legendaries, the camp.
@@ -481,8 +481,6 @@ static func combat_setup() -> Dictionary:
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
 	foe_hp *= wdiff
 	foe_dmg *= wdiff
-	foe_hp *= Endless.ease()
-	foe_dmg *= Endless.ease()
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "relics": r.relics.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.0 + 0.15 * asc_n("a_boss")}
 

@@ -73,7 +73,7 @@ func _initialize() -> void:
 	ok(press("Descend"), "and it can be set out on")
 	for k in 20:
 		await process_frame
-	ok(Endless.on() and Run.layers() == 13, "an endless descent is under way")
+	ok(Endless.on() and Run.layers() == Endless.LAYERS, "an endless descent is under way")
 	Run.r.heroes[1].hp = int(Run.r.heroes[1].hp) - 14
 	Run.r.heroes[2].stress = 62
 	Run.r.gold = 240

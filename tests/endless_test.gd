@@ -57,7 +57,7 @@ func _init() -> void:
 		uniq[w] = true
 	ok(worlds.size() == Data.STORY.order.size() and uniq.size() == worlds.size(), "every world once, in shuffled order")
 	ok(Endless.shuffled(1) != Endless.shuffled(2) and Endless.shuffled(7) == Endless.shuffled(7), "each run has an order of its own, the same on a reload")
-	ok(Run.layers() == Endless.FIRST_LAYERS and Run.r.map.layers.size() == Endless.FIRST_LAYERS, "the first world is as long as a Hunt")
+	ok(Run.layers() == Endless.LAYERS and Run.r.map.layers.size() == Endless.LAYERS, "a world is eight layers long")
 	ok(int(Run.r.threat) == 0, "a level 1 company begins at the first step")
 	ok(not Run.can_press_on(), "no pressing on from an endless descent")
 	var vows0: int = Run.r.asc.size()
@@ -71,7 +71,7 @@ func _init() -> void:
 	Endless.reach_mark()
 	var e := Endless.d()
 	ok(Endless.at_mark() and int(e.cleared) == 1, "a mark is reached once, however often it is asked")
-	ok(int(e.rooms) == Endless.FIRST_LAYERS - 1, "twelve rooms cleared in the first world (%d)" % int(e.rooms))
+	ok(int(e.rooms) == Endless.LAYERS - 1, "seven rooms cleared in the first world (%d)" % int(e.rooms))
 	ok(int(Run.r.heroes[0].hp) > 1 and int(Run.r.heroes[0].stress) == 80 - Endless.REST_STRESS, "the company rests")
 	ok(int(Run.meta.wins) == wins0 + 1 and Run.meta.relics.size() == veiled0 + 1, "the win and the ruler's hoard are kept at once")
 	ok(Run.meta.cleared.is_empty() and Run.meta.doors == ["drowned"], "the story is not touched: no world cleared, no door opened")
@@ -94,9 +94,10 @@ func _init() -> void:
 	var gold0 := int(Run.r.gold)
 	var food0 := int(Run.r.supplies.food)
 	ok(Endless.go_on(0) == "", "the vow is sworn and the company goes on")
-	ok(String(Run.r.world) == next and Run.r.outcome == "" and Run.layers() == Endless.NEXT_LAYERS and Run.r.map.layers.size() == Endless.NEXT_LAYERS, "the next world is drawn, shorter")
+	ok(String(Run.r.world) == next and Run.r.outcome == "" and Run.layers() == Endless.LAYERS and Run.r.map.layers.size() == Endless.LAYERS, "the next world is drawn")
 	ok(Run.r.asc.size() == vows0 + 1 and int(Run.r.gold) == gold0 + Endless.PURSE and int(Run.r.supplies.food) == food0 + Endless.SUPPLIES.food - 3, "the vow binds, the reward is paid")
-	ok(int(Run.r.threat) == Endless.STEP and Run.r.heroes[0].deck == deck, "the foes stand higher, the decks go along")
+	ok(int(Run.r.threat) == Endless.FIRST_STEP and Run.r.heroes[0].deck == deck, "the foes stand higher, the decks go along")
+	ok(Endless.threat_after(0) == 0 and Endless.threat_after(2) == Endless.FIRST_STEP + Endless.STEP, "one step to the second world, two to each after it")
 	ok(Endless.go_on(0) != "", "no going on without a mark")
 
 	# --- turning back in the second world: the bank comes home, the rest does not, bar one thing
@@ -120,8 +121,8 @@ func _init() -> void:
 	var q: Dictionary = Run.r.endless.result
 	ok(Run.meta.armoury.size() == armoury0 + banked and Run.meta.runes.size() == runes0, "a fall brings home the bank and no more")
 	ok(Abbey.hero(int(Run.r.heroes[0].id)).shattered > 0, "the fallen come home Shattered")
-	ok(int(q.worlds) == 1 and int(q.rooms) == Endless.FIRST_LAYERS - 1, "the room it fell in is not counted (%d rooms)" % int(q.rooms))
-	ok(is_equal_approx(q.raise, 1.0 + 12 * Endless.ROOM_OSTIA + Endless.WORLD_OSTIA) and int(q.total) == int(round(base * float(q.raise) * Run.vow_mult("ostia", vows0 + 1))), "all the Ostia is paid, raised (%d from %d)" % [int(q.total), base])
+	ok(int(q.worlds) == 1 and int(q.rooms) == Endless.LAYERS - 1, "the room it fell in is not counted (%d rooms)" % int(q.rooms))
+	ok(is_equal_approx(q.raise, 1.0 + (Endless.LAYERS - 1) * Endless.ROOM_OSTIA + Endless.WORLD_OSTIA) and int(q.total) == int(round(base * float(q.raise) * Run.vow_mult("ostia", vows0 + 1))), "all the Ostia is paid, raised (%d from %d)" % [int(q.total), base])
 	ok(turned <= int(q.total) + 200, "turning back pays no more than falling")
 
 	# --- a fall before the first mark

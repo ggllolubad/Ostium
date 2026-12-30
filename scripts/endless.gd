@@ -15,15 +15,12 @@ extends RefCounted
 ## come, layers: this world's length, base: the Threat it began at, bank, at_mark, offer, result}.
 
 const SHAPE := "endless"
-## The first world is as long as a Hunt, so the company meets its first ruler with a Hunt's worth of cards; the worlds
-## after it are shorter, since the deck comes along.
-const FIRST_LAYERS := 13
-const NEXT_LAYERS := 8
-## A strange world at level 1 is harder than the Drowned Kingdom, which the story keeps gentle as its first door, and each
-## ruler after the first meets a deck that has snowballed. So foes in the first world have this share of their HP and
-## damage, and each world after it is STEP Threat higher. Bot clears of the worlds entered, vows mixed (2026-12-30, level 1,
-## 70 runs): 47, 42, 50 and 28% for worlds 1 to 4 at two steps; at one step (59 runs) 47, 64, 77 and 64%, easier as it went. (The simulators override both: rules endless_ease, endless_step.)
-const EASE := 0.88
+## Every world is this long, the first too (Cole, 2026-12-30): shorter than a Hunt's 13, with the guardian halfway, a row
+## of camps and the ruler.
+const LAYERS := 8
+## How much higher in Threat the foes stand in the second world, and in each world after it. A deck snowballs from the
+## third world on, so the climb is steeper there.
+const FIRST_STEP := 1
 const STEP := 2
 const ROOM_OSTIA := 0.01     # each room cleared, in any world, raises the whole run's Ostia by this
 const WORLD_OSTIA := 0.20    # and each world by this
@@ -108,9 +105,9 @@ static func sworn() -> Array:
 			out.append([id, 1])
 	return out
 
-## Foe HP and damage in the world walked now, as a share of what its Threat gives.
-static func ease() -> float:
-	return float(Combat.RULES.get("endless_ease", EASE)) if on() and int(d().world) == 1 else 1.0
+## The Threat of the world after `cleared` rulers.
+static func threat_after(cleared: int) -> int:
+	return int(d().base) + (0 if cleared <= 0 else FIRST_STEP + STEP * (cleared - 1))
 
 # ------------------------------------------------------------------ the road
 ## Every world once, in an order of its own for each run.
@@ -128,7 +125,7 @@ static func shuffled(seed: int, not_first := "") -> Array:
 ## Called by Run.new_run_roster as an endless descent begins, before its first map is drawn.
 static func begin(party: Array, road: Array) -> void:
 	var b := base_threat(party)
-	Run.r.endless = {"world": 1, "cleared": 0, "rooms": 0, "ostia": 0, "road": road, "layers": FIRST_LAYERS, "base": b,
+	Run.r.endless = {"world": 1, "cleared": 0, "rooms": 0, "ostia": 0, "road": road, "layers": LAYERS, "base": b,
 		"bank": {}, "at_mark": false, "offer": []}
 	Run.r.threat = b
 	Run.r.commission = _ruler()
@@ -287,10 +284,10 @@ static func go_on(i: int) -> String:
 	r.asc.append(String(o.vow))
 	r.world = String(e.road.pop_front())
 	e.world = int(e.world) + 1
-	e.layers = NEXT_LAYERS
+	e.layers = LAYERS
 	e.at_mark = false
 	e.offer = []
-	r.threat = int(e.base) + int(Combat.RULES.get("endless_step", STEP)) * int(e.cleared)
+	r.threat = threat_after(int(e.cleared))
 	r.seed = int(r.seed) * 31 + 7919
 	Run._fresh_road()
 	r.commission = _ruler()

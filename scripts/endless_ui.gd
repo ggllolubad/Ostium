@@ -18,7 +18,7 @@ static func where() -> String:
 ## The Prepare screen's left column. Returns the writ for its right one: [head, words, facts].
 static func prepare(ui: RunUI, x: float, y: float, w: float) -> Array:
 	var facts := [
-		["Worlds", "World after world, in shuffled order. The first is %d layers long, the rest %d. A ruler waits at the end of each." % [Endless.FIRST_LAYERS, Endless.NEXT_LAYERS]],
+		["Worlds", "World after world, in shuffled order. Each is %d layers long, and a ruler waits at its end." % Endless.LAYERS],
 		["Waystones", "Every ruler slain opens one: a save point. The company rests, and all it holds is banked."],
 		["Go home", "From any waystone the company may climb home with everything."],
 		["Or go on", "Swear one of three vows, take the reward beside it, and enter the next world. Vows last to the end of the run."],
@@ -70,7 +70,7 @@ static func mark(ui: RunUI) -> void:
 	var wd: Dictionary = Data.WORLDS[next]
 	var hd := ui._lbl("Swear one vow and go on", Vector2(L, 296), Vector2(R - L, 32), 25, UiStyle.font_sc, UiStyle.INK)
 	hd.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var nx := ui._lbl("Next: %s, of %s and %s. %d layers. The foes there are fiercer." % [String(wd.name), String(wd.pair[0]), String(wd.pair[1]), Endless.NEXT_LAYERS], Vector2(L, 328), Vector2(R - L, 24), 17, UiStyle.font_it, UiStyle.BROWN)
+	var nx := ui._lbl("Next: %s, of %s and %s. %d layers. The foes there are fiercer." % [String(wd.name), String(wd.pair[0]), String(wd.pair[1]), Endless.LAYERS], Vector2(L, 328), Vector2(R - L, 24), 17, UiStyle.font_it, UiStyle.BROWN)
 	nx.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	const PW := 436.0
 	const TOP := 364.0

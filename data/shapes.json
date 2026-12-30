@@ -41,7 +41,7 @@
   "endless": {
    "name": "The Endless Descent", "short": "World after world", "focus": "How far you can go",
    "text": "World after world in shuffled order. At every ruler slain, go home with everything, or swear another vow and go on.",
-   "layers": 13, "weights": {"combat": 46, "event": 20, "elite": 12, "merchant": 8, "shrine": 6, "camp": 7, "hidden": 5}, "elite_from": 3, "quiet_run": 1, "camp_row": true,
+   "layers": 8, "weights": {"combat": 46, "event": 20, "elite": 12, "merchant": 8, "shrine": 6, "camp": 7, "hidden": 5}, "elite_from": 3, "quiet_run": 1, "camp_row": true,
    "final": "ruler", "supplies": {}, "doom_every": 1, "light_every": 2, "dark_hp": 0, "reveal": 1, "scout_cost": 1, "scout_reveal": 3,
    "ostia": 0, "ostia_per_layer": 0, "card_choices": 3, "card_rarity": 0.0, "xp_mult": 1.0, "elite_upgrade": false, "relic_every_elite": true, "final_relics": 1, "relic_cap_bonus": 0, "gear_chance": 0.25, "rune_chance": 0.2, "cache_gear": false, "recruit": 0
   }
