@@ -15,10 +15,14 @@ a, b = load(sys.argv[1]), load(sys.argv[2]); ids = np.load(sys.argv[3]); M = {k:
 GOLD, PALE, INK = (240, 204, 120), (240, 230, 208), (44, 26, 16)
 
 
-def flat(lines, o, u, v, size, tall=1.0, ss=4):
+def flat(lines, o, u, v, size, tall=1.0, ss=4, mark=True):
     """lines [(words, face, relative size, colour)] centred on the world point o, along u, coming down along v; size: metres a line is high. -> rgba over the whole picture"""
-    f = [F[k](int(40 * r)) for _, k, r, _ in lines]; w = int(max(ft.getlength(t) for ft, (t, *_) in zip(f, lines))) + 40; hs = [int(56 * r) for _, _, r, _ in lines]; im = Image.new('RGBA', (w * 2, sum(hs) * 2 + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 10
-    for (t, k, r, c), h in zip(lines, hs): d.text((w, y), t, font=F[k](int(80 * r)), fill=c + (255,), anchor='ma'); y += h * 2
+    f = [F[k](int(40 * r)) for _, k, r, _ in lines]; w = int(max(ft.getlength(t) for ft, (t, *_) in zip(f, lines))) + 90; hs = [int(56 * r) for _, _, r, _ in lines]; im = Image.new('RGBA', (w * 2, sum(hs) * 2 + 40), (0, 0, 0, 0)); d = ImageDraw.Draw(im); y = 10
+    for (t, k, r, c), h in zip(lines, hs): 
+        ft = F[k](int(80 * r)); d.text((w, y), t, font=ft, fill=c + (255,), anchor='ma', stroke_width=1 if k == 'sc' else 0, stroke_fill=c + (255,)); hw = ft.getlength(t) / 2
+        if mark and k == 'sc' and t.strip():      # the same sign before everything that can be pressed: the page's red lozenge
+            x, m_ = w - hw - 34, y + int(48 * r); d.polygon([(x - 15, m_), (x, m_ - 15), (x + 15, m_), (x, m_ + 15)], fill=(255, 132, 84, 255) if c != INK else (190, 40, 24, 255))
+        y += h * 2
     m = size / 112; q = np.array([[0, 0], [im.width, 0], [im.width, im.height], [0, im.height]], np.float32); P = [cam.stage(o + u * (x - w) * m + v * y_ * m * tall) for x, y_ in q]
     X = cv2.getPerspectiveTransform(q, np.array(P, np.float32) * ss); arr = np.asarray(im).astype(np.float32) / 255; arr[..., :3] *= arr[..., 3:]
     big = cv2.warpPerspective(arr, X, (W * ss, H * ss), flags=cv2.INTER_AREA); return cv2.resize(big, (W, H), interpolation=cv2.INTER_AREA)
@@ -38,11 +42,12 @@ def glow(im, n, k):
 
 
 UP = A(1, 0, 0), A(0, 0, -1); cr = np.radians(-17); CU = A(np.cos(cr), 0, -np.sin(cr)); CV = A(-np.sin(cr), 0, -np.cos(cr)); r5 = np.radians(5); BU, BV = A(np.cos(r5), 0, -np.sin(r5)), A(-np.sin(r5), 0, -np.cos(r5)); co = A(1.18, .012, 2.84)
+turn = lambda a: (A(np.cos(np.radians(a)), 0, -np.sin(np.radians(a))), A(-np.sin(np.radians(a)), 0, -np.cos(np.radians(a))))      # a caption of the floor lies on one flag, not quite square to us
 WORDS = {      # name, what it does; where: plane point, along, down
-    'bed': ([('Sit a While', 'sc', 1, INK)], [('every hero sheds 10 stress', 'it', .86, INK)], A(-.985, .290, 3.40), BU, BV, .122, 1.35),
-    'bottle': ([('The Last Bottle', 'sc', 1, GOLD)], [('one hero heals 30%', 'it', .78, PALE)], A(.085, .014, 2.24), *UP, .080, 1.55),
-    'salve': ([('Salve and Linen', 'sc', 1, GOLD)], [('every hero heals 15%', 'it', .78, PALE)], A(.60, .014, 2.165), *UP, .080, 1.55),
-    'chest': ([('Search the Chest', 'sc', 1, GOLD)], [('find 1 Medicine', 'it', .95, PALE)], co + A(0, .318, 0) + CU * -.01 - CV * .235, CU, CV, .084, 1.35)}
+    'bed': ([('Sit a While', 'sc', 1, INK)], [('every hero sheds 10 stress', 'it', .86, INK)], A(-1.035, .290, 3.435), BU, BV, .122, 1.35),
+    'bottle': ([('The Last Bottle', 'sc', 1, GOLD)], [('one hero heals 30%', 'it', .86, PALE)], A(.125, .014, 2.075), *turn(2.5), .080, 1.5),
+    'salve': ([('Salve and Linen', 'sc', 1, GOLD)], [('every hero heals 15%', 'it', .86, PALE)], A(.625, .014, 2.075), *turn(-2.5), .080, 1.5),
+    'chest': ([('Search  the  Chest', 'sc', 1, GOLD)], [('find 1 Medicine', 'it', .92, PALE)], co + A(0, .318, 0) + CU * .022 - CV * .225, CU, CV, .079, 1.45)}
 SP = {k: (flat(n, o, u, v, s, t), flat([(' ', 'sc', 1, INK)] + d, o, u, v, s, t)) for k, (n, d, o, u, v, s, t) in WORDS.items()}
 
 
@@ -50,7 +55,7 @@ def over(im, draw):
     L = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw(ImageDraw.Draw(L), L); t = np.asarray(L).astype(np.float32) / 255; sh = cv2.GaussianBlur(t[..., 3], (0, 0), 2.5)[..., None]; im = im * (1 - .75 * sh); return im * (1 - t[..., 3:]) + t[..., :3] * t[..., 3:]
 
 
-strip = np.asarray(Image.open(sys.argv[4]).convert('RGB').crop((0, 880, 820, 1000))).astype(np.float32) / 255; BARS = ((127, 39, 48, 7), (395, 15, 31, 5), (662, 10, 34, 5))      # where a bar begins, hp, most, gain
+strip = np.asarray(Image.open(sys.argv[4]).convert('RGB').crop((0, 880, 820, 1000))).astype(np.float32) / 255; q_ = np.clip((np.arange(820) - 366) / 26., 0, 1) * (np.arange(820) < 394); strip[:, :, :] = strip * (1 - q_[None, :, None]) + cv2.GaussianBlur(strip, (0, 0), 14) * .45 * q_[None, :, None]; BARS = ((127, 39, 48, 7), (395, 15, 31, 5), (662, 10, 34, 5))      # where a bar begins, hp, most, gain
 
 
 def company(k):
@@ -64,7 +69,8 @@ def company(k):
 
 
 hand = Image.open(R + '/assets/art/ui/ink/hand_r.png').convert('RGBA'); hand = hand.resize((44, int(44 * hand.height / hand.width)), Image.LANCZOS); hand = Image.fromarray(np.dstack([np.full(np.asarray(hand).shape[:2] + (3,), 1, np.uint8) * np.array([240, 230, 208], np.uint8), np.asarray(hand)[..., 3]]))
-LINE = ['Somebody nursed the wounded here, and left in a hurry.', 'Most of it is gone. There is time to take two things.']
+WALL = lambda ls: flat([('The Empty Sickbed', 'sc', 1.25, GOLD)] + [(t, 'it', .82, PALE) for t in ls], A(.505, 1.300, 5.80), A(1, 0, 0), A(0, -1, 0), .150, 1.0, mark=False)      # written on the wall of the hollow, between the spout and the jamb
+SAY = {2: WALL(['Somebody nursed the wounded here,', 'and left in a hurry. Most of it is gone.', 'There is time to take two things.']), 1: WALL(['There is time for one thing more.'])}
 
 
 def frame(hot={}, gone=0.0, left=2, words=1.0, heal=0.0, cur=None, press=0.0, walk=0.0):
@@ -72,13 +78,13 @@ def frame(hot={}, gone=0.0, left=2, words=1.0, heal=0.0, cur=None, press=0.0, wa
     im = a * (1 - gone) + b * gone; y = np.linspace(0, 1, H)[:, None, None]
     for n, k in hot.items():
         if n in M: im = glow(im, n, k * (1 - gone if n == 'salve' else 1))
-    im = im * (1 - .45 * np.exp(-((y - 0) / .10) ** 2)) * (1 - .62 * np.clip((y - .88) / .10, 0, 1))
+    im = im * (1 - .62 * np.clip((y - .88) / .10, 0, 1))
+    im = paint(im, SAY[left], words)
     for n, (nm, de) in SP.items():
-        k = words * ((1 - gone) if n == 'salve' else 1) * (1 if left else .35); im = paint(im, nm, k * .96)
+        k = words * ((1 - gone) if n == 'salve' else 1); im = paint(im, nm, k * .96)
         if hot.get(n, 0) > 0: im = paint(im, de, k * hot[n])
     s = company(heal); h, w = int(strip.shape[0] * .86), int(strip.shape[1] * .86); s = cv2.resize(s, (w, h), interpolation=cv2.INTER_AREA); al = np.ones((h, w, 1), np.float32); al[:26] *= np.linspace(0, 1, 26)[:, None, None]; al[:, -14:] *= np.linspace(1, 0, 14)[None, :, None]; im[H - h:, :w] = im[H - h:, :w] * (1 - al) + s * al
     def ui(d, L):
-        d.text((800, 20), 'The Empty Sickbed', font=F['sc'](40), fill=GOLD + (255,), anchor='ma'); t = {2: LINE[0] + ' ' + LINE[1], 1: 'One more thing, then the company moves on.', 0: 'Nothing else here is worth the time.'}[left]; d.text((800, 68), t, font=F['it'](25), fill=PALE + (255,), anchor='ma')
         c = GOLD if walk > .5 else PALE; L.alpha_composite(hand, (1372, 938)); d.text((1424, 948), 'Walk on', font=F['it'](32), fill=c + (255,), anchor='lm')
         if 0 < heal < 1.01:
             for x, hp, mx, g in BARS: d.text((int((x + 118) * .86), H - h + 2 - int(16 * min(heal, 1))), f'+{g}', font=F['it'](26), fill=(160, 226, 136, int(255 * np.clip(2.2 - heal * 1.2, 0, 1))), anchor='mm')

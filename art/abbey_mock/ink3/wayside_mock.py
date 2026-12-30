@@ -108,7 +108,7 @@ def tick(p):
     return s_box(np.stack([x, y, z], -1), (0, .222, 0), (.84, .062, .285), .055) + .010 * noise(p * 5.0, 3) + .005 * np.sin(x * 26 + 2 * np.sin(z * 8)) * np.clip(np.abs(z) * 4, 0, 1)
 S.add(sdf(tick, (-1.46, .06, 2.74), (.70, .37, 3.82), .012), 'cloth', '#8d7c5c', '#5d5038', (0, 260, 0, .2), shine=.04)
 for i in range(46):      # straw
-    g = R.random(4); c = A((.20 + .26 * g[0], .175 + .02 * g[2], 3.00 + .20 * g[1])) if i < 20 else A((.42 + .45 * g[0], .018, 2.58 + .36 * g[1])); t = g[3] * 6.28; l = .035 + .05 * g[2]; S.add(tube([c - (np.cos(t) * l, 0, np.sin(t) * l), c + (0, .006, 0), c + (np.cos(t) * l, .004, np.sin(t) * l)], .0022, 4), 'plain', '#b89a56' if i % 3 else '#94783c', ink=.35)
+    g = R.random(4); c = A((.20 + .26 * g[0], .175 + .02 * g[2], 3.00 + .20 * g[1])) if i < 20 else A((.34 + .27 * g[0], .018, 2.62 + .24 * g[1])); t = g[3] * 6.28; l = .035 + .05 * g[2]; S.add(tube([c - (np.cos(t) * l, 0, np.sin(t) * l), c + (0, .006, 0), c + (np.cos(t) * l, .004, np.sin(t) * l)], .0022, 4), 'plain', '#b89a56' if i % 3 else '#94783c', ink=.35)
 
 # ---- the sheet, dragged by one corner off the bed and over the floor, stepped on since
 SP_ = smooth_path(A([(0, .316, 3.46), (0, .312, 3.20), (0, .312, 2.95), (0, .300, 2.88), (0, .235, 2.845), (0, .110, 2.80), (0, .034, 2.72), (0, .018, 2.62), (0, .016, 2.46), (0, .016, 2.30)]), 9); SL_ = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(SP_, axis=0), axis=1))]); SL_ /= SL_[-1]
@@ -155,12 +155,11 @@ def rag2(p): q = p - A((px_ + .135, .012, pz_ + .055)); return s_ell(q, (0, .008
 drape(rag2, (px_ + .03, .010, pz_ - .04), (px_ + .25, .05, pz_ + .15), .005, ('#a5967a', '#6f614a'))      # its cover, pulled off and dropped
 
 mark('salve', i_)
-# what cannot: a bottle broken where it fell, what was in it dried on the stone; an empty one rolled against the wall; the bowl upside down
+# what cannot: a bottle broken where it fell, what was in it dried on the stone; the bowl upside down
 def pool(cx, cz, rx, rz, y, c, sd, sh=.1, gl=8): g = rng(sd); a_ = g.random(4) * 6.28; q = [(cx + rx * np.cos(t) * k, cz + rz * np.sin(t) * k) for t in np.linspace(0, 6.283, 90)[:-1] for k in (1 + .16 * np.sin(2 * t + a_[0]) + .10 * np.sin(3 * t + a_[1]) + .05 * np.sin(7 * t + a_[2]),)]; S.add(kit.slab(sg.Polygon(q).buffer(0), .0012, 0, .0004, .012, sd, .0006).move(0, y, 0), 'plain', c, ink=0, shadow=False, shine=sh, gloss=gl)
 pool(-.79, 2.40, .235, .115, .0120, '#3f342e', 5); pool(-.79, 2.40, .218, .105, .0128, '#33271f', 5); pool(-.78, 2.39, .150, .072, .0138, '#37190f', 6, .5, 16); pool(-.78, 2.39, .105, .046, .0150, '#4a1712', 7, 1.4, 30)      # what was in it: dried at the rim, still wet in the middle
 g_ = lathe([(.0001, 0), (.055, 0), (.066, .016), (.067, .070), (.063, .075), (.060, .020), (.0001, .010)], 30, seed=3); jag = g_.V[:, 1] > .05; an = np.arctan2(g_.V[:, 2], g_.V[:, 0]); g_.V[jag, 1] += (.030 * np.sin(an * 3 + 1) + .018 * np.sin(an * 7))[jag]; S.add(g_.rot('x', 8).move(-.80, .012, 2.42), 'plain', '#2f4a38', '#16241a', shine=1.1, gloss=34, ink=.9)
 for i, (x, z, k, a) in enumerate(((-.66, 2.34, .040, 20), (-.62, 2.46, .026, 80), (-.92, 2.33, .032, 140), (-.72, 2.27, .022, 200), (-.99, 2.42, .020, 10), (-.55, 2.40, .017, 60))): S.add(plate([(-k, -k * .5), (k * .8, -k * .7), (k * .5, k * .6), (-k * .3, k * .9)], .004, .001).rot('x', 90 - 14 * (i % 3)).rot('y', a).move(x, .020, z), 'plain', '#3e5e48', '#1c2e22', shine=1.1, gloss=34)
-su.bottle(b, (-1.78, .02, 3.30), h=.21, r=.050, liquid='#3a3a30', full=.04, lie=28, own=.3, seed=4, tag=False)
 S.add(lathe([(.150, .0), (.156, .010), (.140, .070), (.090, .108), (.058, .114), (.054, .126), (.0001, .126)], 40, wear=.002, seed=4).move(-1.34, .010, 2.70), 'wood', '#8a6038', '#5a3c22', (3., 0, .1, .2), shine=.2)
 S.add(lathe([(.0001, .004), (.050, .004), (.072, .010), (.078, .022), (.073, .024), (.060, .012), (.0001, .009)], 32, wear=.002, seed=2).move(-.98, .316, 3.42), 'iron', '#6d6f76', '#5e3a26', shine=.3) if False else None
 pr.folded(S, -.86, .545, 4.80, .38, .28, 2, 4, 9, ('#a89c82', '#968a70', '#b0a488'))      # two cloths left of a pile, one slid down in front of the bench
