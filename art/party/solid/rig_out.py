@@ -57,6 +57,10 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None):
 def bone_of(M,prefer=('shin_f','shin_n','forearm_n','forearm_f')):
     """each object's bone: the one that holds most of it; a joint's plate goes with the lower bone"""
     b=list(M['bones']);n=len(M['G']);w=np.zeros((n,len(b)));vo=np.zeros(len(M['V']),int);vo[M['F'].ravel()]=np.repeat(M['obj'],3);np.add.at(w,vo,M['W']);w+=np.array([1e-3*w.sum(1).max() if q in prefer else 0 for q in b])*(w>0);return np.array(b)[w.argmax(1)]
+def over_(o,c):
+    """one more layer laid over the figure so far"""
+    if o is None: return c.copy()
+    a=c[...,3:4];b=o[...,3:4];n=a+b*(1-a);k=np.divide(a,np.maximum(n,1e-4));o=o*(1-k)+c*k;o[...,3:4]=n;return o
 def compose(layers,chs):
     H,W=chs[0].shape[:2];o=np.zeros((H,W,12),np.float32);o[...,7]=.47
     for c in chs: a=c[...,3:4];o[...,:3]=c[...,:3]*a+o[...,:3]*(1-a);o[...,4:]=c[...,4:]*a+o[...,4:]*(1-a);o[...,3:4]=a+o[...,3:4]*(1-a)
@@ -78,25 +82,26 @@ def openness(M,keep,n=36,dist=110.):
     F=M['F'][keep];u,iv=np.unique(F.ravel(),return_inverse=True);m=dict(V=M['V'][u],N=M['N'][u],F=iv.reshape(-1,3).astype(np.int32));ao(m,n,dist);o=M['ao'].copy();o[u]=np.maximum(m['ao'],o[u]);return o.astype(np.float32)
 def write(M,w,px=.9,ss=3,root=G,check=None):
     """px: picture pixels a rig unit (.6 stored units: .9 is one and a half a stored unit, as the old layers)"""
-    show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP=dict(GROUP0,**R_.get('group',{}));MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];chs=[]
+    show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP=dict(GROUP0,**R_.get('group',{}));MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
     enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
     gr=np.array([GROUP[q] for q in b]);al={}
     for q in {GROUP[k] for _,k in ORDER_}&set(MOVES): keep=np.isin(gr,MOVES[q][0]);al[q]=(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
     for z,(name,bone) in enumerate(ORDER_):
-        ch,_=bake(M,b==bone,px,box,mp,ss,under=under,alone=al.get(GROUP[bone]));chs.append(ch[...,:12]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
+        ch,_=bake(M,b==bone,px,box,mp,ss,under=under,alone=al.get(GROUP[bone]));C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
         im=np.dstack([q[...,2],q[...,1],q[...,0],q[...,3]]);n=np.dstack([q[...,6]*.5+.5,q[...,5]*.5+.5,q[...,4]*.5+.5,np.maximum(q[...,7],.03)]);v=np.dstack([q[...,10],q[...,9],q[...,8],np.maximum(q[...,11],.03)])   # never quite 0: a picture's colours are thrown away where its alpha is nothing
         if q.shape[2]>12: v=np.hstack([v,np.dstack([q[...,14],q[...,13],q[...,12],np.maximum(q[...,15],.03)])])   # beside it: without the limb that moves
         for e,i,Q in (('',im,92),('_n',n,92),('_v',v,80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')
         s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=z,pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in al else {})))
     for l in L: assert l['bone'] in J['bones'],l
-    J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));A=np.max([c[...,3] for c in chs],0);ys,xs=np.nonzero(A>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
+    J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));ys,xs=np.nonzero(Amax>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
     pv=lambda p:[round((OX+p[0])*RS,2),round((GY-p[1])*RS,2)]
     for q,p in M['J'].items():
         if q in J['bones']: J['bones'][q]['pivot']=pv(p)
     for q,p in M.get('PIV',{}).items(): J['bones'][q]['pivot']=pv(p)
     for f in old-new:
         if f.split('.')[0]!='full' and f.removesuffix('.import') not in new: os.remove(D+f)
-    c=compose(L,chs);json.dump(J,open(root+f'data/rigs_li/{key}.json','w'),indent=0);return c,chs,box
+    c=C;json.dump(J,open(root+f'data/rigs_li/{key}.json','w'),indent=0);return c,box
 if __name__=='__main__':
-    O=os.environ['OUT']+'/';w=sys.argv[1];M=pickle.load(open(O+w+'.pkl','rb'));c,_,box=write(M,w,float(sys.argv[2]) if len(sys.argv)>2 else .9);np.save(O+w+'_layers.npy',c)
+    import fcntl;lk=open('/tmp/rig_out.lock','w');fcntl.flock(lk,fcntl.LOCK_EX)   # one at a time: each needs two or three GB
+    O=os.environ['OUT']+'/';w=sys.argv[1];M=pickle.load(open(O+w+'.pkl','rb'));c,box=write(M,w,float(sys.argv[2]) if len(sys.argv)>2 else .9);np.save(O+w+'_layers.npy',c)

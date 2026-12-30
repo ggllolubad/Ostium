@@ -150,7 +150,13 @@ void fragment() {
 		float metal = step(0.5, nm.a), H = metal > 0.5 ? (nm.a - 0.53) / 0.47 : nm.a / 0.47;
 		float ink = smoothstep(H - 0.16, H + 0.10, smoothstep(0.44, 0.14, t)) * step(H, 0.97) * 0.72;
 		c = mix(c, vec3(0.075, 0.062, 0.06), ink);
-		vec3 hue = pow(max(L, vec3(0.0)) / max(l, 1e-3), vec3(mix(1.5, 0.95, smoothstep(0.1, 0.55, (max(alb.r, max(alb.g, alb.b)) - min(alb.r, min(alb.g, alb.b))) / max(max(alb.r, max(alb.g, alb.b)), 0.02)))));   // the light's colour, a little stronger than measured on grey things: steel takes the colour of the place; wood has its own
+		// the light's colour. Grey steel takes all of it, a little more than was measured; a thing with a colour of its own takes less of a light that is
+		// like it (red wood in a forge would burn), all of one that is not (the same door in a green hall)
+		vec3 hue = max(L, vec3(0.0)) / max(l, 1e-3);
+		float mx = max(alb.r, max(alb.g, alb.b)), sat = (mx - min(alb.r, min(alb.g, alb.b))) / max(mx, 0.02);
+		vec3 own_c = alb.rgb / max(dot(alb.rgb, LUMA), 0.02) - 1.0, lit_c = hue - 1.0;
+		float like = dot(own_c, lit_c) / max(length(own_c) * length(lit_c), 1e-3);
+		hue = pow(hue, vec3(mix(mix(1.5, 1.05, smoothstep(0.45, 1.1, length(lit_c))), mix(1.75, 0.9, smoothstep(-0.2, 0.7, like)), smoothstep(0.1, 0.45, sat))));
 		c *= hue / max(dot(hue, LUMA), 1e-3) * (1.18 * pow(mean / 0.62, mean < 0.62 ? 1.0 : 0.45) + 0.6 * glow);
 		// what burns by itself is not dimmed
 		float own = smoothstep(0.84, 0.95, alb.r) * smoothstep(0.35, 0.55, alb.r - alb.b);

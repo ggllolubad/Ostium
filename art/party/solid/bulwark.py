@@ -53,7 +53,7 @@ def body(G,path):
         for a in (-.75,.0,.75,1.55,2.3): h=y1-13+ar(np.array(a));G.ball(trunk(np.array(a),np.array(h),10.4+(3-i)*.9),(2.5,2.5,1.9),BRASS,'pelvis',ax=tn(np.array(a),h),lw=.5,name='rivet')
     # the belt on the hips, its buckle, pouch, keys, and the door-badge of the abbey
     bh=lambda a:347-5*np.cos(a)-3
-    P=np.array([trunk(np.array(a),np.array(bh(a)),15.-2.5*np.cos(a-2.2)) for a in np.linspace(0,2*np.pi,90)]);G.tube(P,8.5,LEATH,'pelvis',rb=2.6,up=(P-V(0,0,0))*V(1,0,1),exp=5,m=14,name='belt',lw=1.1,cap=False,tb=.03)
+    P=np.array([trunk(np.array(a),np.array(bh(a)),15.-2.5*np.cos(a-2.2)) for a in np.linspace(0,2*np.pi,90)]);G.tube(P,8.5,LEATH,'pelvis',rb=2.6,up=(P-V(0,0,0))*V(1,0,1),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
     if LB: G.B.P.pop()
     a=.42;LB or buckle(G,trunk(np.array(a),np.array(bh(a)),20.),tn(np.array(a),np.array(bh(a))),'pelvis',10,11.5)
     for a in (() if LB else (-.35,-.1,.9,1.15,2.05,2.35,2.65,2.95)): G.ball(trunk(np.array(a),np.array(bh(a)),19.),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount')
@@ -87,8 +87,8 @@ def legs(G,path):
             if near: strap(G,LT,t,1.9,3.6,3.5,bT,w=6,buck=2.25)
         LT.keel=0
         # greave: two halves shut round the calf, a ridge down the shin, flared over the foot
-        plate(G,LS,.10,.93,np.pi-1.45,np.pi+1.45,2.6,bS,prof=lambda v:5*v**7,roll1=1.8,name='greave back',tb=-.05)
-        LS.keel=4.5;LS.kw=.17;plate(G,LS,.09,.95,-1.72,1.72,4.2,bS,prof=lambda v:6*v**8+1.5*(1-v)**6,cut1=lambda u:-.05*np.exp(-((u-.5)/.12)**2),roll1=2.2,rolls=1.4,nu=70,nv=34,dents=((.68,.40,.07,4),(.36,.62,.06,3)),name='greave',lw=1.2);LS.keel=0
+        plate(G,LS,.10 if near else .20,.93,np.pi-1.45,np.pi+1.45,2.6,bS,prof=lambda v:5*v**7,roll1=1.8,name='greave back',tb=-.05)
+        LS.keel=4.5;LS.kw=.17;plate(G,LS,.09 if near else .20,.95,-1.72,1.72,4.2,bS,prof=lambda v:6*v**8+1.5*(1-v)**6,cut1=lambda u:-.05*np.exp(-((u-.5)/.12)**2),roll1=2.2,rolls=1.4,nu=70,nv=34,dents=((.68,.40,.07,4),(.36,.62,.06,3)),name='greave',lw=1.2);LS.keel=0
         for t in ((.30,.70) if not (LB and near) else (.30,)): strap(G,LS,t,*((1.15,2.75) if near else (-2.75,-1.15)),5.2,bS,w=6.5,buck=1.62 if near else -1.62,tilt=.02)
         for t in (.22,.80): rivet(G,LS,t,1.55,5.5,bS,2.2,BRASS)
         knee(G,k+f*4,h-k,a-k,f,sd,34.,(bT,bS),wing=near,sc=1.12 if near else 1.25,keel=6 if near else 9,wrap=0 if near else .62,lames=2)
@@ -100,7 +100,7 @@ def aventail(G,HC,fh,rh,pts=13,rim=(50,47),under=None):
     ph=2*np.pi
     def fn(U,V_):
         a=U*ph;q=np.abs(((U*pts)%1)*2-1);top=HC-UP*30+fh*(np.cos(a)*rim[0])[...,None]+rh*(np.sin(a)*rim[1])[...,None];al=a+np.radians(0)
-        low=trunk(al,505-4*np.cos(al)-13*q*1.,17+4*np.sin(al*3+1)+15*np.exp(-((np.abs(np.sin(al))-1)/.5)**2)*0);m=trunk(al,532+0*al,14);w=V_[...,None]
+        low=trunk(al,505-4*np.cos(al)-13*q*1.,17+4*np.sin(al*3+1)-13*np.exp(-((al-2.55)/.55)**2)+15*np.exp(-((np.abs(np.sin(al))-1)/.5)**2)*0);m=trunk(al,532+0*al,14);w=V_[...,None]
         X=(1-w)**2*top+2*w*(1-w)*(m*.62+top*.38)+w**2*low
         if under is not None: # (rim height, half width in front, at the side): within the rim it stays under the rim
             y,rf,rs=under;d=X-HC;r=np.sqrt((d@nrm(fh)/rf)**2+(d@nrm(rh)/rs)**2);lim=HC[1]+y+ (d@nrm(fh))*np.tan(np.radians(-10))-40*np.maximum(r-1.10,0)*0;X[...,1]=np.where(r<1.13,np.minimum(X[...,1],np.where(V_<.10,1e9,lim)),X[...,1])
@@ -119,7 +119,7 @@ def greathelm(G):
     # lower plate, the upper shut over it behind, the sight left between them in front
     X,_=G.sheet(lambda U,V_:(lambda a,h:sh(a,h,dent(a,h)))(A(U),(-54-12*np.exp(-(A(U)/.75)**2))*(1-V_)+(12-5*fr(A(U)))*V_),150,34,3.4,STEEL,'head',out=out,closed=True,name='lower plate',uvs=(330,72),lw=1.25);G.tube(np.vstack([X[0],X[0][:1]]),3.0,STEEL,'head',m=8,name='roll',lw=.8,tb=.05)
     G.sheet(lambda U,V_:(lambda a,h:sh(a,h,3.2+dent(a,h)))(A(U),(5+12*fr(A(U)))*(1-V_)+62*V_),150,30,3.4,STEEL,'head',out=out,closed=True,name='upper plate',uvs=(330,54),lw=1.25,tb=.02)
-    G.sheet(lambda U,V_:sh(A(U),62+7*np.sqrt(np.clip(1-V_**2,0,1)),3.2-(56)*(1-V_)),90,14,3,STEEL,'head',out=uh,closed=True,name='crown',uvs=(300,50),lw=1.1,tb=.08);
+    G.sheet(lambda U,V_:HC+uh*62+(sh(A(U),0*U+62.,3.2)-HC-uh*62)*V_[...,None]+uh*(7*np.sqrt(np.clip(1-V_**2,0,1)))[...,None],90,14,3,STEEL,'head',out=uh,closed=True,name='crown',uvs=(300,50),lw=1.1,tb=.08);
     X=np.array([sh(np.array(a),np.array(62.),4.) for a in np.linspace(0,2*np.pi,90)]);G.tube(X,2.6,STEEL,'head',m=8,name='roll',lw=.8,tb=.08)
     axs=lambda a,h:(lambda n:np.stack([np.cross(uh,n),uh,n]))(perp(out(sh(np.array([a]),np.array([h])))[0],uh))
     # lips of the sight, and the cross that holds the plates: iron, riveted
@@ -183,7 +183,7 @@ def arms(G,path):
     G.ball(P(Lm+37),(8,9,8),IRON,'mace',ax=np.stack([ux,a,uz]),name='finial',lw=.9)
     G.stain(M+V(6,10,30),13,.5);G.stain(M+V(-16,-14,20),8,1.6)
     G.tube(spline([P(-40)+V(0,-4,4),P(-52)+V(-14,-18,6),P(-52)+V(-10,-40,4),P(-46)+V(6,-22,8),P(-38)+V(4,-4,6)],24),1.7,LEATH,'mace',m=6,name='loop',lw=.7)
-    fist(G,O,a,O+V(-33,4,-27),V(-.62,.10,.78),'hand_n',9.6,sc=1.04);LC=Limb(lerp(E,Wn,.62),lerp(E,O,.93),nrm(UP*.5+r0*.85),nrm(UP*.85-r0*.5),[23,24,26],[23,24,25]);cuff(G,Limb(lerp(E,O+V(-33,4,-27),1.04),lerp(E,O+V(-33,4,-27),.50),nrm(UP*.5+r0*.85),UP,[22,24],[22,24]),0,1,1.,13,'hand_n')
+    fist(G,O,a,O+V(-33,4,-27),V(-.44,.17,.88),'hand_n',9.6,sc=.98);LC=Limb(lerp(E,Wn,.62),lerp(E,O,.93),nrm(UP*.5+r0*.85),nrm(UP*.85-r0*.5),[23,24,26],[23,24,25]);cuff(G,Limb(lerp(E,O+V(-33,4,-27),1.04),lerp(E,O+V(-33,4,-27),.50),nrm(UP*.5+r0*.85),UP,[22,24],[22,24]),0,1,1.,13,'hand_n')
     # the far arm, in the door's straps
     S,E,W=J['upperarm_f'],J['forearm_f'],J['hand_f'];L1=Limb(S,E,UP,r0,[38,34,30],[38,34,30]);L2=Limb(E,W,UP,r0,[29,27,22],[29,27,22])
     for L,b in ((L1,'upperarm_f'),(L2,'forearm_f')): G.sheet(lambda U,V_:L.pt(-.05+1.1*V_,U*2*np.pi,-2),50,20,3,QUILT,b,out=lambda P:P-L.c(((P-L.a)@L.T)/L.L),closed=True,name='sleeve',tb=-.15);plate(G,L,.15,.9,-3,3,3,b,roll0=2,roll1=2,name='far plate',tb=-.1)
@@ -273,7 +273,7 @@ def make(path='base'):
     for q in G.B.P:
         w=q['W'].sum(0);n=G.B.bn[int(w.argmax())]
         if n in ('upperarm_f','forearm_f','hand_f'): q['tb']=q['tb']+.30
-        elif n in ('thigh_f','shin_f'): q['tb']=q['tb']+.15
+        elif n in ('thigh_f','shin_f'): q['tb']=q['tb']+(.27 if q['name'] in ('cop','lame') else .16)
     M=G.B.pack();M['ST0']=G.st;M['J']={k:v.copy() for k,v in J.items()};M['PIV']={}
     if path=='last_bastion': # where his joints are once he has sunk and leaned (drop, lean below)
         for k,p in M['J'].items():
