@@ -131,8 +131,8 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
             X,_=G.sheet(fn,18,n,1.6*sc,mat,bone,out=o,name='fplate',lw=1.05,uvs=(18,16),tint=.16)
         tp=ch[2];td=nrm(ch[3]-ch[2]);G.ball(tp+td*2*sc,(6.6*sc*k,7.6*sc,7.6*sc),mat,bone,ax=np.stack([a,td,np.cross(a,td)]),name='tip',lw=.95,tb=-.04)
         kn=P(x,-1.5,q+16.5);G.ball(kn,(6.3*sc*k,5.6*sc,5.4*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
-    # thumb: along the haft over the first finger, plated
-    th=[P(23,27,q+1),P(37,15,q+7.5),P(39,-1,q+9.5),P(33,-16,q+3.5)]   # shut over the haft beside the first finger, not laid along it (reviewer, 2026-12-30);G.tube(spline(np.array(th),18),[8.8*sc,8.4*sc,7.8*sc,7.0*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
+    # thumb: shut over the haft beside the first finger, not laid along it like a pointing finger (reviewer, 2026-12-30), plated
+    th=[P(23,27,q+1),P(37,15,q+7.5),P(39,-1,q+9.5),P(33,-16,q+3.5)];G.tube(spline(np.array(th),18),[8.8*sc,8.4*sc,7.8*sc,7.0*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
     for j in (0,1,2):
         p0,p1=th[j],th[j+1];dd=nrm(p1-p0);o=perp(a*.8+b*.7,dd);sdw=np.cross(dd,o)
         G.sheet(lambda U,V_,p0=p0,p1=p1:p0+(p1-p0)*(V_*1.05-.03)[...,None]+(o*np.cos((U-.5)*3.3)[...,None]+sdw*np.sin((U-.5)*3.3)[...,None])*((11.6-1.3*j-1.0*V_)*sc)[...,None],16,8,1.6*sc,mat,bone,out=o,name='fplate',lw=.8,uvs=(18,16))
