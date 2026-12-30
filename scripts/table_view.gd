@@ -106,8 +106,10 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	_room_shown(true)
 
+var back_b: Button
 func _step_back(r: Array) -> void:
 	var b := Button.new()
+	back_b = b
 	b.text = "Step back"
 	b.add_theme_font_size_override("font_size", 24)
 	b.focus_mode = Control.FOCUS_NONE

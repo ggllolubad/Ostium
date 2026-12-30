@@ -79,6 +79,47 @@ func _initialize() -> void:
 			c = q
 	await press_at(p.get_global_transform_with_canvas() * (c.hit.position + c.hit.size / 2.0))
 	ok(p.chapter_tab == "vows", "a shut book opens")
+	# the album: taken from where it lies on Lucan's desk by a press, opened on the Codex, and worked where it is seen
+	hub.close_panel()
+	await fr(150)
+	hub.show_room("scriptorium")
+	await fr(6)
+	hub.open_panel("scriptorium")
+	var d: TableScriptorium = hub.panel
+	await fr(4)
+	while d.going != 0 or d.u < 1.0:
+		await fr(2)
+	for q in d.pieces:
+		if q.key == "album":
+			c = q
+	await press_at(d.get_global_transform_with_canvas() * (c.hit.position + c.hit.size / 2.0))
+	await fr(90)
+	var al := d.album
+	ok(al != null and al.swing == null and d.covered and al.ink.visible, "a press on the shut album opens it on the desk")
+	if al == null:
+		quit(1)
+		return
+	var g := d.get_global_transform_with_canvas()
+	var slot: Control = al.leaf_r.get_children().filter(func(x): return x.has_meta("id"))[7]
+	await press_at(g * al.ink.seen(slot.position + CardAlbum.L_POCKET / 2.0))
+	await fr(20)
+	ok(al.lift != null and al.lift_id == slot.get_meta("id"), "a card is taken out where it is seen (%s)" % al.lift_id)
+	await press_at(g * al.lift_ink.seen(CardAlbum.SLIP_AT + Vector2(220, 614)))
+	ok(al.lift_plus, "the slip's own line shows it upgraded")
+	await press_at(g * Vector2(60, 960))
+	ok(al.lift == null, "a press beside it puts it back")
+	await press_at(g * al.ink.seen(CardAlbum.L_PAGE_R.end - Vector2(40, 40)))
+	await fr(80)
+	ok(al.spread == 1 and not al.turning, "the lifted corner turns the leaf")
+	await press_at(g * (CardAlbum.L_PAGE_R.end + Vector2(60, -640)))
+	await fr(80)
+	ok(al.sec == CardBook.sections()[1], "a tongue opens its calling (%s)" % al.sec)
+	var cp: TablePiece = al.coin_p["R"]
+	await press_at(g * (cp.spot + Vector2(cp._d.o[0], cp._d.o[1]) + Vector2(cp._d.w[0], cp._d.w[1]) / 2.0))
+	ok(al.only == "R", "a token shows its metal alone")
+	await press_at(g * (Vector2(d.kit.J.back[0], d.kit.J.back[1]) + Vector2(120, 25)))
+	await fr(90)
+	ok(d.album == null and not d.covered and d.pieces.any(func(q): return q.key == "album"), "it is shut, and lies where it lay")
 	print("laid_test: ", "PASS" if bad == 0 else "%d FAILED" % bad)
 	quit(1 if bad else 0)
 

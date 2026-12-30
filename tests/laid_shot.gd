@@ -6,7 +6,7 @@ func _initialize() -> void:
 	out = a[0]
 	DirAccess.make_dir_recursive_absolute(out)
 	SaveIO.dir = "user://test_saves_laid_%d" % OS.get_process_id()
-	var sz := a[1].split("x")
+	var sz := a[2 if a[1] == "stills" else 1].split("x")     # film.sh calls it with <outdir> stills <WxH>
 	root.size = Vector2i(int(sz[0]), int(sz[1]))
 	SaveIO.remove(Run.meta_path())
 	SaveIO.remove(Run.run_path())
@@ -31,7 +31,8 @@ func _initialize() -> void:
 	Abbey.save()
 	m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
-	RenderingServer.render_loop_enabled = false      # a picture is drawn only when one is taken; waits are in frames: run with --fixed-fps 60
+	var quick: bool = a[1] != "stills"        # not under Vulkan
+	RenderingServer.render_loop_enabled = not quick      # a picture is drawn only when one is taken; waits are in frames: run with --fixed-fps 60
 	await fr(6)
 	Tutor.quiet = true
 	hub = m.hub
@@ -74,5 +75,5 @@ func take(name: String) -> void:
 	await fr(5)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png("%s/%s.png" % [out, name])
-	RenderingServer.render_loop_enabled = false
+	RenderingServer.render_loop_enabled = OS.get_cmdline_user_args()[1] == "stills"
 	print(name)

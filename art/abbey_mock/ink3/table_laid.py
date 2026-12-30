@@ -49,7 +49,9 @@ def scriptorium():
     import table_scriptorium as X
     def f(x, y): q = X.at_net(x, y); r = X.rise(q[..., 0], q[..., 2]); P = X.O + q[..., 0:1] * X.U + (r[..., None] + .0016) * X.N_ + q[..., 2:3] * X.V_; return X.T.table.stage(P)
     X.at_net = lambda x, y: X.D.table.at(x, y, .055); L = X.LAY; m = 26
-    return dict(c=[net(f, L['left'][0] - m, L['left'][1] - 14, L['left'][2] + m + 14, L['left'][3] + 40, 26, 12), net(f, L['right'][0] - 14, L['right'][1] - 14, L['right'][2] + m + 14, L['right'][3] + 40, 26, 12)])
+    import table_scriptorium_album as Q
+    g = lambda X_, Y_: Q.on_slope(np.stack([X_, Y_], -1)); al = [net(Q.net_page(-1, 20, 110, 612, 760), 20, 110, 612, 760, 22, 12), net(Q.net_page(1, 640, 110, 612, 760), 640, 110, 612, 760, 22, 12)]; sl = Q.SLIP; slip = [net(g, *sl, 12, 14)]
+    return dict(album=al, aslip=slip, c=[net(f, L['left'][0] - m, L['left'][1] - 14, L['left'][2] + m + 14, L['left'][3] + 40, 26, 12), net(f, L['right'][0] - 14, L['right'][1] - 14, L['right'][2] + m + 14, L['right'][3] + 40, 26, 12)])
 
 
 ALL = dict(chapter=chapter, guesthouse=guesthouse, scriptorium=scriptorium)

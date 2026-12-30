@@ -16,7 +16,9 @@ var pages_n := 1             # how many leaves the list runs to, and the one tha
 var page_at := 0
 var per := 14
 var slip := {}               # what lies on the page to be done: {name, price, off, tip, cb}
-var leaf: Leaf = null
+var leaf: TableLeaf = null
+var covered := false         # the album lies open on the Codex
+var carried := false         # it is on its way there or back
 var _was_at := ""            # part, list page and leaf as they were drawn last
 
 ## The book lies open at the foe the company met last.
@@ -60,7 +62,7 @@ func goods_now() -> Array:
 	var T: Dictionary = J.tabs
 	var B: Dictionary = J.book
 	var now := _part()
-	for i in PARTS.size():
+	for i in (0 if covered else PARTS.size()):
 		var how := "on" if i == now else ("l" if i < now else "r")
 		var w: float = T.on if i == now else T.w
 		var y: float = T.y[i]
@@ -72,19 +74,20 @@ func goods_now() -> Array:
 		else:
 			t.tip = "This part lies open."
 		out.append(t)
-	for q in ["a", "b", "c"]:          # each part has its own ivy and its own beast in the margins
+	for q in ([] if covered else ["a", "b", "c"]):          # each part has its own ivy and its own beast in the margins
 		out.append({"key": "limning:%d%s" % [now, q], "place": "things", "id": "limning_%d%s" % [now, q]})
 	var A: Dictionary = J.album
 	var ar: Array = A.rect
 	var at: Array = A.tag
-	out.append({"key": "album", "place": "things", "id": "album", "rect": Rect2(ar[0], ar[1], ar[2], ar[3]), "tag": Rect2(at[0], at[1], at[2], at[3]), "name": "The Album", "price": 0, "fs": 19,
+	if not covered and not carried:
+		out.append({"key": "album", "place": "things", "id": "album", "rect": Rect2(ar[0], ar[1], ar[2], ar[3]), "tag": Rect2(at[0], at[1], at[2], at[3]), "name": "The Album", "price": 0, "fs": 19,
 		"tip": "Every card of the order, set down leaf by leaf.", "cb": func(): open_album()})
 	var d: float = J.curl.d
-	if page_at > 0:
+	if page_at > 0 and not covered:
 		out.append({"key": "back", "place": "things", "id": "curl_l", "rect": Rect2(J.curl.l[0] - 4, J.curl.l[1] - d - 4, d + 12, d + 10), "tip": "Turn back.", "cb": func(): _turn_list(-1)})
-	if page_at < pages_n - 1:
+	if page_at < pages_n - 1 and not covered:
 		out.append({"key": "next", "place": "things", "id": "curl_r", "rect": Rect2(J.curl.r[0] - d - 8, J.curl.r[1] - d - 4, d + 12, d + 10), "tip": "Turn the leaf: the list goes on.", "cb": func(): _turn_list(1)})
-	if not slip.is_empty():
+	if not slip.is_empty() and not covered:
 		var s: Array = J.slip
 		var sr := Rect2(s[0], s[1], s[2], s[3])
 		out.append({"key": "slip", "place": "things", "id": "slip_%d" % (0 if slip.get("price", 0) > 0 else 1), "rect": sr.grow(3), "tag": sr, "name": slip.name, "price": slip.get("price", 0), "fs": 20, "off": slip.get("off", false), "tip": slip.tip, "cb": slip.cb})
@@ -148,14 +151,17 @@ func _turn(what: Callable, d: int) -> void:
 		what.call()
 		refresh()
 		return
-	if leaf != null:
+	if is_instance_valid(leaf):
 		leaf.queue_free()
-	var was := Leaf.taken(self, d)
+	var was := TableLeaf.taken(self, d, kit.J.book, kit.tex(kit.dir() + "table.webp"))
 	what.call()
 	refresh()
 	leaf = was
 	if leaf != null:
 		add_child(leaf)
+		leaf.tree_exited.connect(func():
+			if leaf == was:
+				leaf = null)
 
 func choose(s: Dictionary) -> void:
 	sel = s
@@ -170,11 +176,42 @@ func _gui_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_turn_list(-1)
 
+## The album is taken from where it lies shut and opened on the Codex: the same desk, the same lamp (Cole, 2026-12-30).
 func open_album(section := "") -> void:
-	if album != null:
+	if album != null or going != 0:
 		return
-	super.open_album(section)
-	album.z_index = 6         # over what is written here and what is lifted
+	album = CardAlbum.new()
+	album.hub = hub
+	album.table = self
+	album.sec = section
+	album.on_close = func():
+		album = null
+		album_gone(true)
+	album.z_index = 4
+	add_child(album)
+
+## It is being carried: it does not lie where it lay. true: it is back.
+func album_gone(back := false) -> void:
+	carried = not back
+	if back:
+		refresh()
+		return
+	for p in pieces.duplicate():
+		if p.key == "album":
+			pieces.erase(p)
+			if p.hit != null:
+				p.hit.visible = false
+				p.hit.queue_free()
+			p.queue_free()
+
+## The album covers the Codex: what is written there, and its tongues, wait until it is shut.
+func album_lies(open: bool) -> void:
+	covered = open
+	back_b.visible = not open
+	refresh()
+
+func _nets() -> Array:
+	return [] if covered else super._nets()
 
 func refresh() -> void:
 	# what is written says what lies on the page (a slip, a corner), so it is reckoned before the things are laid
@@ -194,7 +231,8 @@ func refresh() -> void:
 
 # ================================================================== the writing
 func _write() -> void:
-	call("_page_" + tab)
+	if not covered:
+		call("_page_" + tab)
 
 func _lp() -> Array: return kit.J.left
 func _rp() -> Array: return kit.J.right
@@ -609,127 +647,3 @@ class Slope:
 		var e := o + n * h
 		var p := cam.eye + d * ((e - cam.eye).dot(n) / d.dot(n))
 		return flat(p)
-
-# ================================================================== a leaf on its way over
-## The page as it was, taken by its edge: it rises, bends, and falls on the other side with its bare back up. Under it the book is already as it will be.
-class Leaf:
-	extends Node2D
-	const T := 0.46
-	const N := 26
-	var d := 1                  # 1: from right to left
-	var t := 0.0
-	var gone: Texture2D         # the window as it was
-	var win: Rect2
-	var vellum: Texture2D
-	var B: Dictionary
-	var host: TableScriptorium
-
-	static func taken(h: TableScriptorium, dir: int) -> Leaf:
-		var img := h.get_viewport().get_texture().get_image()
-		if img == null or img.is_empty():
-			return null
-		var l := Leaf.new()
-		l.host = h
-		l.d = dir
-		l.gone = ImageTexture.create_from_image(img)
-		l.win = Stage.window_in(h)
-		l.vellum = h.kit.tex(h.kit.dir() + "table.webp")
-		l.B = h.kit.J.book
-		l.z_index = 4
-		return l
-
-	func _process(dt: float) -> void:
-		t += minf(dt, 0.04) / T
-		if t >= 1.45:
-			if is_instance_valid(host) and host.leaf == self:
-				host.leaf = null
-			queue_free()
-			return
-		queue_redraw()
-
-	static func _e(x: float) -> float:
-		var q := clampf(x, 0.0, 1.0)
-		return q * q * (3.0 - 2.0 * q)
-
-	func _was(p: Vector2) -> Vector2:
-		return (p - win.position) / win.size
-
-	func _bare(p: Vector2) -> Vector2:      # the still picture is 2400 x 1250 about the stage's middle
-		return Vector2((p.x + 400.0) / 2400.0, (p.y + 125.0) / 1250.0)
-
-	func _draw() -> void:
-		var g := float(B.gutter)
-		var y0 := float(B.y0)
-		var y1 := float(B.y1)
-		var w := (float(B.x1) - g) if d > 0 else (g - float(B.x0))
-		var w2 := (g - float(B.x0)) if d > 0 else (float(B.x1) - g)
-		var far := g - d * w2       # the edge it falls toward
-		if t >= 1.0:                # it lies: bare vellum, on which the writing comes up
-			var a := 1.0 - _e((t - 1.0) / 0.45)
-			_quad(far, g, y0, y1, vellum, true, Color(1, 1, 1, a))
-			return
-		# the sheet: hinged at the gutter, its free edge a little behind
-		var a0 := PI * _e(t * 1.12)
-		var a1 := PI * _e(t * 1.30 - 0.30)
-		var X := PackedFloat32Array([0.0])
-		var H := PackedFloat32Array([0.0])
-		for i in N:
-			var a := lerpf(a0, a1, (i + 0.5) / N)
-			X.append(X[i] + cos(a) / N)
-			H.append(H[i] + sin(a) / N)
-		# what the leaf has not yet covered on the far side is still the old page
-		var reach := 0.0
-		for i in N + 1:
-			reach = maxf(reach, -X[i])
-		var cut := g - d * minf(reach, 1.0) * w2
-		if absf(cut - far) > 1.0:
-			_quad(far, cut, y0, y1, gone, false, Color.WHITE)
-		# its shadow on both sides
-		var tall: float = H[N / 2 + 6]
-		for s in [1, -1]:
-			var e := 0.0
-			for i in N + 1:
-				e = maxf(e, X[i] * s)
-			if e > 0.01:
-				var x: float = g + d * s * e * w
-				var o: float = x + d * s * (20.0 + 120.0 * tall)
-				var dark := Color(0.05, 0.03, 0.02, 0.42 * minf(1.0, tall * 2.0))
-				var none := Color(dark, 0.0)
-				var lim: float = g + d * s * (w if s > 0 else w2)
-				o = clampf(o, minf(g, lim), maxf(g, lim))
-				draw_polygon(PackedVector2Array([Vector2(g, y0), Vector2(x, y0), Vector2(x, y1), Vector2(g, y1)]), PackedColorArray([dark, dark, dark, dark]))
-				draw_polygon(PackedVector2Array([Vector2(x, y0), Vector2(o, y0), Vector2(o, y1), Vector2(x, y1)]), PackedColorArray([dark, none, none, dark]))
-		for front in [false, true]:
-			for i in N:
-				if (X[i + 1] > X[i]) != front:
-					continue
-				var q := PackedVector2Array([_up(g + d * X[i] * w, y0, H[i] * w), _up(g + d * X[i + 1] * w, y0, H[i + 1] * w), _up(g + d * X[i + 1] * w, y1, H[i + 1] * w), _up(g + d * X[i] * w, y1, H[i] * w)])
-				var s0 := float(i) / N
-				var s1 := float(i + 1) / N
-				var c := absf(X[i + 1] - X[i]) * N          # how squarely it faces the lamp
-				var lit := lerpf(0.50, 1.0, c) if front else lerpf(0.42, 0.97, c)
-				var col := Color(lit, lit * 0.985, lit * 0.96)
-				var uv := PackedVector2Array()
-				if front:
-					for p in [Vector2(g + d * s0 * w, y0), Vector2(g + d * s1 * w, y0), Vector2(g + d * s1 * w, y1), Vector2(g + d * s0 * w, y1)]:
-						uv.append(_was(p))
-				else:
-					for p in [Vector2(g - d * s0 * w2, y0), Vector2(g - d * s1 * w2, y0), Vector2(g - d * s1 * w2, y1), Vector2(g - d * s0 * w2, y1)]:
-						uv.append(_bare(p))
-				draw_primitive(q, PackedColorArray([col, col, col, col]), uv, gone if front else vellum)
-		var e0 := _up(g + d * X[N] * w, y0, H[N] * w)
-		var e1 := _up(g + d * X[N] * w, y1, H[N] * w)
-		draw_line(e0, e1, Color("2a1c10"), 1.6, true)
-		draw_line(_up(g, y0, 0), e0, Color(0.16, 0.10, 0.06, 0.0), 1.0)
-
-	## nearer the eye is larger
-	func _up(x: float, y: float, h: float) -> Vector2:
-		var k := 1800.0 / (1800.0 - h)
-		return Vector2(800.0 + (x - 800.0) * k, 500.0 + (y - 500.0) * k)
-
-	func _quad(xa: float, xb: float, y0: float, y1: float, tx: Texture2D, bare: bool, c: Color) -> void:
-		var q := PackedVector2Array([Vector2(xa, y0), Vector2(xb, y0), Vector2(xb, y1), Vector2(xa, y1)])
-		var uv := PackedVector2Array()
-		for p in q:
-			uv.append(_bare(p) if bare else _was(p))
-		draw_primitive(q, PackedColorArray([c, c, c, c]), uv, tx)

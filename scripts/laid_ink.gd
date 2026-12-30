@@ -8,11 +8,13 @@ extends Node2D
 ##     var ink := LaidInk.new().setup(self, [words, hits])      the layers must be Controls the size of the stage; add the node above the picture
 ##     ink.nets = kit_nets                                      the nets that hold now
 ##     ink.seen(p) / ink.flat(p)                                from the flat sheet to the picture and back
-const BIT := 1 << 18          # the drawing layer that only the second eye sees
+const BIT := 1 << 18          # the drawing layer that only the second eye sees; a second sheet over the first takes another (`bit`)
 const SHEET := Rect2(-160, -100, 1920, 1200)
 
 var host: Control
 var layers: Array = []
+var bit := BIT
+var deaf := false             # something lies over it: the pointer is not led through it
 var eye: SubViewport = null
 var base: MeshInstance2D
 var over: MeshInstance2D
@@ -28,7 +30,8 @@ static var _all: Array = []
 static func off() -> bool:
 	return DisplayServer.get_name() == "headless"
 
-func setup(h: Control, what: Array) -> LaidInk:
+func setup(h: Control, what: Array, b := BIT) -> LaidInk:
+	bit = b
 	host = h
 	layers = what
 	name = "LaidInk"
@@ -43,7 +46,7 @@ func _exit_tree() -> void:
 ## Where a control that is written on some sheet is seen (the keys' marks, the pointer laid on it): r is its place as it was laid out.
 static func place(c: Control, r: Rect2) -> Rect2:
 	for k in _all:
-		if k.nets.is_empty() or not k.host.is_ancestor_of(c) or not k.layers.any(func(l): return l.is_ancestor_of(c)):
+		if k.nets.is_empty() or not is_instance_valid(k.host) or not k.host.is_ancestor_of(c) or not k.layers.any(func(l): return l.is_ancestor_of(c)):
 			continue
 		var g: Transform2D = k.host.get_global_transform()
 		var b := g.affine_inverse() * r
@@ -55,6 +58,10 @@ static func place(c: Control, r: Rect2) -> Rect2:
 	return r
 
 func _ready() -> void:
+	if bit != BIT:                # it lies over things drawn since the ground was last looked at
+		var again := BackBufferCopy.new()
+		again.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+		add_child(again)
 	base = _sheet_mesh(false)
 	over = _sheet_mesh(true)
 	if off():
@@ -62,14 +69,14 @@ func _ready() -> void:
 		_weave()
 		return
 	var root := get_viewport()
-	root.canvas_cull_mask &= ~BIT
+	root.canvas_cull_mask &= ~bit
 	eye = SubViewport.new()
 	eye.transparent_bg = true
 	eye.disable_3d = true
 	eye.gui_disable_input = true
 	eye.handle_input_locally = false
 	eye.world_2d = root.find_world_2d()
-	eye.canvas_cull_mask = BIT
+	eye.canvas_cull_mask = bit
 	eye.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	eye.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	add_child(eye)
@@ -77,7 +84,7 @@ func _ready() -> void:
 		_mark(l)
 	var up: Node = (layers[0] as Node).get_parent()
 	while up is CanvasItem:          # an item is seen by an eye only if all it hangs on is
-		(up as CanvasItem).visibility_layer |= BIT
+		(up as CanvasItem).visibility_layer |= bit
 		up = up.get_parent()
 	get_tree().node_added.connect(_added)
 	_fit()
@@ -87,7 +94,7 @@ func _ready() -> void:
 
 func _mark(n: Node) -> void:
 	if n is CanvasItem:
-		(n as CanvasItem).visibility_layer = BIT
+		(n as CanvasItem).visibility_layer = bit
 	for c in n.get_children():
 		_mark(c)
 
@@ -95,7 +102,7 @@ func _added(n: Node) -> void:
 	if n is CanvasItem:
 		for l in layers:
 			if is_instance_valid(l) and (l as Node).is_ancestor_of(n):
-				(n as CanvasItem).visibility_layer = BIT
+				(n as CanvasItem).visibility_layer = bit
 				return
 
 func _sheet_mesh(net: bool) -> MeshInstance2D:
@@ -107,10 +114,13 @@ func _sheet_mesh(net: bool) -> MeshInstance2D:
 	add_child(m)
 	return m
 
+## How many pixels of the window a stage pixel takes.
+static func window_scale(c: CanvasItem) -> float:
+	return (c.get_viewport().get_screen_transform() * c.get_global_transform_with_canvas()).get_scale().x
+
 ## The clear sheet is as fine as the window, a little finer where a leaf comes toward the eye.
 func _fit() -> void:
-	var g := host.get_global_transform_with_canvas()
-	var k: float = (get_viewport().get_screen_transform() * g).get_scale().x
+	var k := window_scale(host)
 	k = clampf(k, 0.5, 3.0) * 1.15
 	if absf(k - _px) > 0.001:
 		_px = k
@@ -202,7 +212,7 @@ func flat(p: Vector2) -> Vector2:
 
 ## The pointer over a net is handed on as if it stood on the flat sheet: buttons, links and notes answer where they are seen.
 func _input(ev: InputEvent) -> void:
-	if passing or nets.is_empty() or not (ev is InputEventMouse) or not host.is_visible_in_tree():
+	if passing or deaf or nets.is_empty() or not (ev is InputEventMouse) or not host.is_visible_in_tree():
 		return
 	var g := host.get_global_transform_with_canvas()
 	var m := ev as InputEventMouse
