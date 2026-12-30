@@ -289,12 +289,17 @@ func _list(items: Array, y0: float, rows: int, pitch: float, label: Callable, pi
 		var b := _row(Vector2(p[0] - 4, y), Vector2(p[2] + 8, pitch - 1), func(): pick.call(it), is_sel.call(it))
 		b.reparent(words, false)
 		var lab: Array = label.call(it)
-		var rw := UiStyle.font_it.get_string_size(lab[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 4.0
+		var how: String = lab[3] if lab.size() > 3 else ""
+		var rw: float = UiStyle.font_it.get_string_size(lab[2], HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 4.0
+		if how != "":
+			rw = _stands(how, Rect2(p[0], y, p[2] - 8, pitch - 2), {"text": lab[2], "of": lab[4], "need": lab[5] if lab.size() > 5 else 2})
 		var nw: float = p[2] - 30.0 - rw
 		var fs := _fit_fs(lab[0], nw, 21, 17)
 		var n := _t(lab[0], Vector2(p[0] + 12, y), Vector2(nw, pitch - 2), fs, UiStyle.font_sc, lab[1])
 		n.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		var e := _t(lab[2], Vector2(p[0] + p[2] - 8 - rw, y + 1), Vector2(rw, pitch - 2), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_RIGHT)
+		if how != "":
+			continue
+		var e := _t(lab[2], Vector2(p[0] + p[2] - 8 - rw, y + 1), Vector2(rw, pitch - 2), 17, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_RIGHT)
 		e.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	if pages_n > 1:
 		_t("leaf %d of %d" % [page_at + 1, pages_n], Vector2(p[0] + p[2] / 2.0 - 90, p[1] + p[3] - 32), Vector2(180, 26), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
@@ -409,7 +414,7 @@ func _page_ledger() -> void:
 		var right := "earned"
 		if locked:
 			right = "a mystery" if t.get("mystery", false) else ("best %d / %d" if String(t.kind) == "fight" else "%d / %d") % [mini(Unlocks.progress(t), int(t.need)), int(t.need)]
-		return [Data.CARDS[id].name, Color("513c27") if locked else INK, right],
+		return [Data.CARDS[id].name, TODO_INK if locked else INK, right, "done" if not locked else ("" if t.get("mystery", false) else "todo"), Unlocks.progress(t) / float(maxi(1, int(t.need))), int(t.need)],
 		func(id): choose({"kind": "card", "id": id}), func(id): return sel.get("id", "") == id)
 	if sel.get("kind", "") != "card":
 		_quiet("Every deed of the order is written here, and what it earns. Choose a card.")
@@ -423,7 +428,7 @@ func _page_ledger() -> void:
 	_under("%s · %s%s" % [Data.HEROES[t.cls].name, (tier + " task · ") if tier != "" else "", "earned" if not locked else "not yet earned"], r)
 	# the card itself, laid on the page
 	var c := CardLie.new()
-	words.add_child(c)
+	stand.add_child(c)          # a card that lies on the page, not a drawing of one
 	var cam := Slope.new(kit)
 	var L0: Array = kit.J.light.lamps[0][0]
 	c.lay(self, id, {"cam": cam, "at": cam.on(Vector2(r[0] + r[2] / 2.0, r[1] + 272), 0.0585), "yaw": 0.012, "w": 0.345, "light": {"lamp": cam.flat(Vector3(L0[0], L0[1], L0[2])), "color": Color("ffe6bd"), "power": 1.06, "reach": 3.0, "fill": 0.42}})

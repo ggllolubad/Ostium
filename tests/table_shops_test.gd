@@ -310,8 +310,8 @@ func _do_chapter() -> void:
 		P.sel = {"kind": "calling", "key": k}
 		P.refresh()
 		ok(words().contains("Paths, chosen") or P._calling_hidden(k), "%s is written there whole" % k)
-	ok(P.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).size() >= 5, "its starting deck lies beside the book")
-	ok(await press("shut:decks") and P.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).is_empty(), "the decks; the cards are taken up again")
+	ok(P.stand.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).size() >= 5, "its starting deck lies beside the book")
+	ok(await press("shut:decks") and P.stand.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).is_empty(), "the decks; the cards are taken up again")
 	ok(await press_tip("The next page") and P.page == 1, "a second page of them")
 	P.page = 0
 	var id: String = StarterDecks.all().keys()[0]
@@ -450,7 +450,7 @@ func _do_scriptorium() -> void:
 	ok(await press_tip("plays once") and not d.tutor_off, "and on")
 	await press("tab:ledger")
 	var c: String = Unlocks.ledger("")[0]
-	ok(await _line(Data.CARDS[c].name) and P.words.find_children("*", "", true, false).any(func(x): return x is CardLie), "a deed of the Ledger shows its card lying on the page")
+	ok(await _line(Data.CARDS[c].name) and P.stand.find_children("*", "", true, false).any(func(x): return x is CardLie), "a deed of the Ledger shows its card lying on the page")
 	ok(await press_tip(String(Data.HEROES[Data.CLASS_ORDER[0]].name)) and P.ledger_cls == Data.CLASS_ORDER[0] and await press_tip("Every calling") and P.ledger_cls == "", "the Ledger is sorted by calling")
 	await press("tab:worlds")
 	ok(await _line("I · %s" % Data.WORLDS.drowned.name) and _all().contains("The road:") and _all().contains("Ruler"), "a world is read")

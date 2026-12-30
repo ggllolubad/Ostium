@@ -19,6 +19,9 @@ var marks: Node2D
 var things: Node2D
 var words: Control
 var hits: Control
+var fixed: Control             # what is written once and stays: whose table it is, your ostia, the way back
+var stand: Control             # what stands over the table and is not written on it: a card held up to be read
+var laid: LaidInk              # lays all of it on the things it is written on
 var says_l: Label
 var pieces: Array = []         # TablePiece
 var u := 1.0                   # where the camera is: 0 the room, 1 the table
@@ -64,23 +67,32 @@ func _ready() -> void:
 	body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.z_index = 2          # what is written lies over a thing that is lifted
 	add_child(body)
+	fixed = Control.new()
 	words = Control.new()
 	hits = Control.new()
-	for c in [words, hits]:
+	for c in [fixed, words, hits]:
 		c.size = size
 		c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		body.add_child(c)
 	var tt: Array = TITLES[shop]
 	var t: Array = J.title
-	_shadow(_lbl("%s  ·  %s" % [tt[0], tt[1]], Vector2(t[0], t[1]), Vector2(t[2], t[3]), 28, UiStyle.font_bl, Color("e8d4a0"), HORIZONTAL_ALIGNMENT_LEFT, body))
+	_shadow(_lbl("%s  ·  %s" % [tt[0], tt[1]], Vector2(t[0], t[1]), Vector2(t[2], t[3]), 28, UiStyle.font_bl, Color("e8d4a0"), HORIZONTAL_ALIGNMENT_LEFT, fixed))
 	var s: Array = J.says
 	says_l = _lbl("", Vector2(s[0], s[1]), Vector2(s[2], s[3]), 19, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, body)
-	_shadow(says_l)
 	line_l = says_l
+	_shadow(says_l)
 	var c: Array = J.count
-	ostia_l = _lbl("", Vector2(c[0], c[1]), Vector2(c[2], c[3]), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, body)
+	ostia_l = _lbl("", Vector2(c[0], c[1]), Vector2(c[2], c[3]), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, fixed)
 	_shadow(ostia_l)
 	_step_back(J.back)
+	laid = LaidInk.new().setup(self, [fixed, words, hits])
+	laid.z_index = 2
+	add_child(laid)
+	stand = Control.new()
+	stand.size = size
+	stand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	stand.z_index = 3
+	add_child(stand)
 	if focus >= 0:
 		sel_hero = focus
 	elif not Run.meta.roster.is_empty():
@@ -103,7 +115,7 @@ func _step_back(r: Array) -> void:
 	b.size = Vector2(r[2], r[3])
 	Ink.link(b, true, true)
 	b.pressed.connect(func(): hub.close_panel())
-	body.add_child(b)
+	fixed.add_child(b)
 
 ## The lamp that lights the table breathes a little; dust goes through its light.
 func _warmth() -> void:
@@ -205,6 +217,7 @@ func _at(v: float) -> void:
 	for p in pieces:
 		p.pose(u, c)
 	body.modulate.a = smoothstep(0.84, 1.0, u)
+	stand.modulate.a = body.modulate.a
 
 ## Any press or key on the way ends it at once.
 func _input(ev: InputEvent) -> void:
@@ -235,7 +248,14 @@ func _write() -> void:
 func _view() -> Dictionary:
 	return {"sel": sel, "page": page, "page2": page2, "me": self}
 
+## The nets that hold now: which leaves lie open, which slips lie there. Each shop's own.
+func _nets() -> Array:
+	return kit.nets(["c"])
+
 func refresh() -> void:
+	for c in stand.get_children():
+		(c as CanvasItem).visible = false
+		c.queue_free()
 	for c in words.get_children():
 		if c is BaseButton:          # it may be the one being pressed
 			c.visible = false
@@ -251,6 +271,7 @@ func refresh() -> void:
 		fs -= 1
 	says_l.add_theme_font_size_override("font_size", fs)
 	_settle(goods_now())
+	laid.nets = _nets()
 	_write()
 	if u < 1.0:
 		_at(u)
@@ -264,14 +285,16 @@ func _lbl(text: String, pos: Vector2, sz: Vector2, fs := 17, font: FontFile = nu
 	l.set_meta("no_flair", true)
 	return l
 
-## Words that lie on wood, cloth and stone have an edge of ink all round, so they read on light and dark and in a small window.
+## Words on wood, cloth and leather are painted or tooled there (LaidInk gives them the ground's light and grain): the ground is a little darker close round each letter, as where a brush or
+## an iron has pressed, and no more. What is only spoken (`says_l`) lies on nothing and keeps a full edge.
 func _shadow(l: Label) -> void:
-	l.add_theme_color_override("font_outline_color", Color("140d08"))
-	l.add_theme_constant_override("outline_size", 7)
-	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55))
+	var said: bool = l == says_l
+	l.add_theme_color_override("font_outline_color", Color("140d08") if said else Color(0.055, 0.03, 0.02, 0.62))
+	l.add_theme_constant_override("outline_size", 7 if said else 5)
+	l.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.55 if said else 0.0))
 	l.add_theme_constant_override("shadow_offset_x", 1)
-	l.add_theme_constant_override("shadow_offset_y", 2)
-	l.add_theme_constant_override("shadow_outline_size", 7)
+	l.add_theme_constant_override("shadow_offset_y", 2 if said else 1)
+	l.add_theme_constant_override("shadow_outline_size", 7 if said else 0)
 
 ## The name of a thing under it: as large as goes into two lines of width w, never smaller than `least`.
 func _named(t: String, c: float, y: float, w: float, fs: int, col: Color, least := 14) -> Label:
@@ -282,6 +305,21 @@ func _named(t: String, c: float, y: float, w: float, fs: int, col: Color, least 
 	l.add_theme_constant_override("line_spacing", -5)
 	_shadow(l)
 	return l
+
+## The largest letters, from hi down to lo, in which this text (its marks left out) stays inside w x h.
+func _fit_rich(t: String, w: float, h: float, hi: int, lo: int) -> int:
+	var plain := RegEx.create_from_string("\\[[^\\]]*\\]").sub(t, "", true)
+	var fs := hi
+	while fs > lo and UiStyle.font_rm.get_multiline_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, w - 6.0, fs).y * 1.04 > h:
+		fs -= 1
+	return fs
+
+## A painted likeness keeps its own colours on the page (the mark in its cover tells laid_ink.gdshader so).
+func _portrait(key: String, pos: Vector2, sz: Vector2, framed := true, parent: Node = null, dim := false) -> TextureRect:
+	var t := super._portrait(key, pos, sz, framed, parent, dim)
+	if t != null:
+		t.modulate.a = 0.985
+	return t
 
 func _lines(l: Label) -> int:
 	var fs := l.get_theme_font_size("font_size")
@@ -503,6 +541,96 @@ func _price(c: Vector2, n: int, lit: bool) -> void:
 	w.modulate = Color(0.95, 0.9, 0.8) if lit else Color(0.62, 0.6, 0.56)
 	w.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	words.add_child(w)
+
+## How a line of a list stands, told by its form and not only by a number (Cole, 2026-12-30: "you go from one number to another number, and it's hard to spot that difference ... this is no
+## longer needing work, this is ready to be purchased"). Written at the right end of the row r, on `words`; gives back how much of the row it takes.
+##   todo   still to be earned: how far it has come, and a ruled line that fills
+##   ready  it waits only for a press: a hand points at it, its price in red beside a wafer (o.can false: earned, but the dish does not hold so much: no hand, brown ink)
+##   done   the order's seal
+const TODO_INK := Color("4c3524")
+func _stands(how: String, r: Rect2, o := {}) -> float:
+	match how:
+		"done":
+			var d: float = minf(r.size.y - 4.0, 31.0)
+			_small_seal(Vector2(r.end.x - d / 2.0 - 2.0, r.get_center().y), d, hash(r.position) % 3)
+			return d + 8.0
+		"ready":
+			var can: bool = o.get("can", true)
+			if can:
+				_pointing(Vector2(r.position.x, r.get_center().y + 1.0))
+			var t := "%d" % int(o.cost)
+			var w: float = UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 2.0
+			var wf := TextureRect.new()
+			wf.texture = load(SHOP_UI + "wafer.png")
+			wf.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			wf.size = Vector2(21, 21)
+			wf.position = Vector2(r.end.x - 23.0, r.get_center().y - 10.5)
+			wf.modulate = Color(0.97, 0.92, 0.82)
+			wf.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			words.add_child(wf)
+			var l := _lbl(t, Vector2(r.end.x - 26.0 - w, r.position.y), Vector2(w, r.size.y), 21, UiStyle.font_sc, RUBRIC if can else TODO_INK, HORIZONTAL_ALIGNMENT_RIGHT, words)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			var e := _lbl("ready" if can else "earned", Vector2(r.end.x - 32.0 - w - 52.0, r.position.y + 1), Vector2(50, r.size.y), 17, UiStyle.font_it, RUBRIC if can else TODO_INK, HORIZONTAL_ALIGNMENT_RIGHT, words)
+			e.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			return w + 88.0
+		_:
+			var t: String = o.get("text", "")
+			if int(o.get("need", 2)) == 1:          # one deed: there is nothing to measure
+				t = "not yet"
+				o.erase("of")
+			var w: float = maxf(UiStyle.font_it.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x + 2.0, 74.0)
+			var l := _lbl(t, Vector2(r.end.x - w, r.position.y - (4.0 if o.has("of") else 0.0)), Vector2(w, r.size.y), 16, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_RIGHT, words)
+			l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			if o.has("of"):
+				_ruled(Vector2(r.end.x - 74.0, r.get_center().y + 11.0), 74.0, clampf(float(o.of), 0.0, 1.0))
+			return w + 8.0
+
+## A line ruled in brown, gone over in red as far as the deed has come.
+func _ruled(p: Vector2, w: float, f: float) -> void:
+	var g := Control.new()
+	g.position = p - Vector2(0, 4)
+	g.size = Vector2(w, 8)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.draw.connect(func():
+		g.draw_line(Vector2(0, 4), Vector2(w, 4), Color(0.30, 0.20, 0.13, 0.55), 1.3, true)
+		for x in [0.0, w]:
+			g.draw_line(Vector2(x, 1), Vector2(x, 7), Color(0.30, 0.20, 0.13, 0.7), 1.3, true)
+		if f > 0.0:
+			g.draw_line(Vector2(0, 4), Vector2(maxf(w * f, 3.0), 4), Color(0.56, 0.12, 0.09, 0.95), 3.6, true))
+	words.add_child(g)
+
+## The scribe's hand at the head of a line that waits only for a press; the line's words stand HAND_W farther in, so it is out of the row as well.
+const HAND_W := 27.0
+func _pointing(p: Vector2) -> void:
+	var h := TextureRect.new()
+	h.texture = load("res://assets/art/ui/ink/hand_r.png")
+	h.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	h.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	h.size = Vector2(29, 20)
+	h.position = p - Vector2(5, 10)
+	h.modulate = Color(0.60, 0.12, 0.09)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.add_child(h)
+
+## The Prior's seal, small, on a line that is done: the same wax that is pressed on the works.
+func _small_seal(c: Vector2, d: float, k := 0) -> void:
+	var m: Dictionary = Lighting._json(TableSet.DIR + "chapter/items/seal.json")
+	var q: Dictionary = m.get("wax_%d" % k, {})
+	if q.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	var a := AtlasTexture.new()
+	a.atlas = load(TableSet.DIR + "chapter/items/seal.webp")
+	a.region = Rect2(q.r[0], q.r[1], q.r[2], q.r[3])
+	var t := TextureRect.new()
+	t.texture = a
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	t.size = Vector2(d, d)
+	t.position = c - t.size / 2.0
+	t.modulate = Color(1.5, 1.4, 1.35)
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	words.add_child(t)
 
 ## A heading, and the way to its other pages.
 func _pager(r: Array, t: String, n: int, at: int, turn: Callable) -> void:

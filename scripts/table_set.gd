@@ -16,6 +16,7 @@ var room := Cam.new()
 var table := Cam.new()
 var mid := Cam.new()            # half way between the two: the things are drawn from there as well
 var top := 0.8
+var laid := {}                 # name -> the nets its writing goes through (LaidInk): the leaves of an open book, a slip that lies askew
 var steps := 24
 var reach: Dictionary = {}      # stage px that full colour stands for in each picture's flow: [frame] -> px
 var _sheets := {}
@@ -45,6 +46,7 @@ func _open(which: String) -> void:
 	top = float(J.top)
 	var m: Dictionary = Lighting._json(DIR + which + "/move.json")
 	reach = m.get("reach", {})
+	laid = Lighting._json(DIR + which + "/laid.json") if FileAccess.file_exists(DIR + which + "/laid.json") else {}
 	steps = int(m.get("steps", 24))
 	_want = [dir() + "table.webp"]
 	for i in range(0, steps + 1):
@@ -58,6 +60,13 @@ func _open(which: String) -> void:
 		for p in _want:
 			if ResourceLoader.exists(p):
 				ResourceLoader.load_threaded_request(p)
+
+## The nets of these names, together.
+func nets(names: Array) -> Array:
+	var out := []
+	for n in names:
+		out.append_array(laid.get(n, []))
+	return out
 
 func dir() -> String:
 	return DIR + shop + "/"
