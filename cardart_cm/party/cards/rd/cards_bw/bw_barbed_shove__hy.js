@@ -10,14 +10,14 @@ module.exports = () => {
   const rimM = { rim: lit, col: '#0c0807' }; C.raw(`<ellipse cx="830" cy="${h2[1] + 10}" rx="130" ry="12" fill="#000" opacity="0.5" filter="url(#soft)"/>`);
   BM.foeLeg(C, rimM, [806, 470], [776, 510], [h1[0] + 12, h1[1] - 18], 222, 0.8); BM.foeLeg(C, rimM, [846, 480], [842, 540], [h2[0] + 8, h2[1] - 20], 220, 0.86);
   const R = W.him(C, { torso: 32, head: -16 }, { at: [318, 300], scale: 0.86, feet: { n: [170, y(170) - 26], f: [398, y(398) - 22] }, lit: { dx: 6, dy: 4, rim: lit } }, { n: { to: [512, 352], len: 1.45, bend: 1, grip: 88 }, f: { to: [560, 200], len: 1.4, bend: 1, grip: 88 } });
-  R.shadow(560); R.draw();
+  R.shadow(560); require('../parts_fix2').noFists(C, R, () => R.draw());
   const D = X.frontDoor(C, [[590, 112], [708, 146], [648, 532], [528, 514]], { th: 24, seed: 6, col: '#8a6240' });
   G2.overEdge(C, [572, 200], 8, 1.0); G2.overEdge(C, [546, 356], 8, 1.02);
   // spikes: in quincunx, all square off the one face; the lower boards are bare
   for (const [u, v] of [[0.3, 0.13], [0.8, 0.2], [0.3, 0.29], [0.8, 0.35], [0.3, 0.45]]) { const p = D(u, v); B.line(C, [[p[0] + 8, p[1] + 14], [p[0] + 96, p[1] + 28]], 9, '#000', 0.35, 'filter="url(#soft)"'); B.taperSpike(C, p, 8, 132, 13); }
   const M = Y.foe(C, [[816, 560], [806, 474], [812, 388], [838, 306], [862, 264]], 0.9, -1, { L, lit, eyes: 'wide', seed: 6, head: -4, shadow: false, far: { sh: [806, 312], el: [782, 226], wr: [822, 146], hand: 'open' } });
-  for (const [x, yy, l] of [[754, 268, 44], [748, 330, 52]]) { C.raw(`<ellipse cx="${x}" cy="${yy}" rx="9" ry="13" fill="#8c140e" stroke="#2a0405" stroke-width="3"/>`); PV.bleed(C, [x + 2, yy + 6], l, 5.4, x); }
-  M.arm([880, 320], [958, 352], [1008, 286], 'open'); W.battleAxe(C, [1014, 226], [1050, 100], { sd: -1, W: 66 });
+  for (const [x, yy, l] of [[776, 270, 40], [764, 332, 46]]) { C.raw(`<path d="M${x - 9},${yy - 3}L${x - 2},${yy - 9}L${x + 3},${yy - 5}L${x + 10},${yy - 7}L${x + 6},${yy + 1}L${x + 9},${yy + 7}L${x},${yy + 6}L${x - 7},${yy + 9}L${x - 5},${yy + 2}Z" fill="#6a0e0a" stroke="#1c0304" stroke-width="2"/>`); PV.bleed(C, [x + 1, yy + 4], l, 3.6, x); }
+  M.arm([880, 320], [958, 352], [1008, 286], 'open'); W.battleAxe(C, [1078, 196], [1036, 82], { sd: -1, W: 66 });
   B3.rain(C, 46, -30);
   return C.svg();
 };

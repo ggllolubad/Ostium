@@ -7,7 +7,7 @@ const N22 = require('../parts_el22'), N = require('../parts_el28'); // VC, 23 De
 module.exports = (course = 'fire') => {
   const C = hy.card('el_open_palm', { land: [330, 360], course }), [c0, c1, c2, cl] = M.CC[course], L = [560, 250];
   M.chainLibrary(C, { L: [600, 200] });
-  const wr = [482, 424], HA = 178, S = 0.76, H = require('../parts_el6').hand6(C, wr, HA, S, { side: -1, course, fade: true }), pm = H.base;
+  const wr = [482, 424], HA = 178, S = 0.63, H = require('../parts_el6').hand6(C, wr, HA, S, { side: -1, course, fade: true }), pm = H.base;
   const F = { spine: [[390, 820], [376, 660], [350, 520], [306, 400], [268, 336]], w: [170, 158, 146, 132, 66], k: 1.36, face: 1, head: 4, L, lit: cl, eyes: 'wide', seed: 5, glow: 0.36 }; PV.halo(C, [300, 300], 420, 0.4, '#8a6a48'); const Q = PV.cloak(C, F);
   Z.swap21(C, v => /fill="#050201"/.test(v) || course === 'void' && /stroke="#7a34d0" stroke-width="16"|fill="#0a0610" stroke="#a874e8"/.test(v) || course === 'water' && /fill="(#4f9fc0|#f0fdff)"/.test(v) && !/filter/.test(v) ? null : v, () => M.print(C, course, H, Q)); if (course === 'water') A.clipTo(C, Q.outline, () => N22.spill22(C, course, [[330, 466], [372, 480], [430, 484], [492, 470]], [[336, 492], [380, 506], [436, 508], [490, 492]], [[0.08, 5, 34], [0.3, 9, 96], [0.5, 4.5, 28], [0.7, 7, 74], [0.93, 5, 40]], { seed: 6 }));   // without its loose black scraps
   if (course === 'void') A.clipTo(C, Q.outline, () => N.cracks28(C, [0, 1, 2, 3, 4].map(i => { const g = H.dir[i], a = g / 57.3, p = H.tips[i]; return [[p[0] + Math.cos(a) * 34, p[1] + Math.sin(a) * 34], g + [10, 6, 0, -6, -8][i], [70, 124, 92, 138, 84][i], [13, 17, 14, 17, 13][i]]; }), { seed: 7 }));

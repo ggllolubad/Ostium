@@ -61,6 +61,8 @@ Object.assign(module.exports, { overSkirt, haftEnd });
 function sleeveArm(C, M, sh, el, wr, Q) { const k = M.k, l = Math.hypot(wr[0] - el[0], wr[1] - el[1]), u = [(wr[0] - el[0]) / l, (wr[1] - el[1]) / l], n = [-u[1], u[0]], F = (t, o) => { const p = L2(el, wr, t); return [p[0] + n[0] * o, p[1] + n[1] * o]; };
   PV.foeHand(C, [wr[0] + u[0] * 5, wr[1] + u[1] * 5], u, k * 1.12, { type: 'open', col: '#0c0807', rim: M.rim, op: 0.9, lw: 2.4 });
   clothArm(C, M, sh, el, wr, [35 * k, 34 * k, 25 * k], { lw: 3.4 }); C.raw(`<path d="${smooth([[sh[0] - 44, sh[1] - 52], [sh[0] + 4, sh[1] - 40], [sh[0] + 14, sh[1] + 4], [sh[0] - 4, sh[1] + 44], [sh[0] - 40, sh[1] + 46]], true, 0.6)}" fill="#0c0807"/>`);
+  // hand and forearm are one black shape: no lit ring across the wrist, only the cuff's thin dim line
+  { const w = [wr[0] + u[0] * 11 * k, wr[1] + u[1] * 11 * k], a = Math.atan2(u[1], u[0]) * 57.2958; C.raw(`<ellipse cx="${f(w[0])}" cy="${f(w[1])}" rx="${f(20 * k)}" ry="${f(17 * k)}" transform="rotate(${f(a)} ${f(w[0])} ${f(w[1])})" fill="#0c0807"/>`); line(C, [F(0.93, -17 * k), F(0.97, 0), F(0.93, 17 * k)], 2.2, M.rim, 0.4); }
   // where the iron bites: the cloth is drawn tight from the crook's side across the arm
   for (const [a, b, o] of [[F(0.56, -23), F(0.2, 19), 0.75], [F(0.74, -20), F(0.5, 20), 0.5]]) { const q = [a, L2(L2(a, b, 0.5), F(0.3, -8), 0.12), b]; line(C, q.map(p => [p[0] - 1, p[1] + 5]), 6, '#000', 0.9); line(C, q, 2.8, M.rim, o); } }
 module.exports.sleeveArm = sleeveArm;
@@ -76,8 +78,9 @@ function stuckBarb(C, M, b, p, w, { lit = '#fff4d0' } = {}) { const l = Math.hyp
 Object.assign(module.exports, { bentArm, stuckBarb });
 // overEdge: parts_grip's gauntlet over an edge, without its own glow, which washed out the forearm running into it (use with a plain R.draw(), far arm and all)
 const riv = (C, p, R) => C.raw(`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${f(R)}" fill="#c8c4b8" stroke="#12151a" stroke-width="1.8"/>`);
-function overEdge(C, p, deg, k = 1, { n = 4, lit = '#e8e0cc', flip = false } = {}) {
-  const s = 0.4 * k; C.raw(`<g><g transform="translate(${f(p[0])},${f(p[1])}) rotate(${f(deg - 90)}) scale(${f(s * (flip ? -1 : 1))},${f(s)})">`);
+function overEdge(C, p, deg, k = 1, { n = 4, lit = '#e8e0cc', flip = false, free = false } = {}) {
+  // 2026-12-30 (Cole: added hands "oddly large"): beside a figure the gauntlet is never wider than his own fist. C._bwS = his scale (parts_bw.him); o.free: a close-up of its own
+  if (!free && C._bwS) k = Math.min(k, 1.0 * C._bwS); const s = 0.4 * k; C.raw(`<g><g transform="translate(${f(p[0])},${f(p[1])}) rotate(${f(deg - 90)}) scale(${f(s * (flip ? -1 : 1))},${f(s)})">`);
   const O = { col: '#807c74', dark: '#15130f', lite: lit, w: 9, r: 14, sh: [-8, 8], kl: 0.7 };
   body(C, smooth([[-72, 2], [-76, -36], [-34, -58], [44, -58], [80, -36], [74, 4], [0, 12]], true, 0.6), O); line(C, [[-64, -22], [0, -34], [68, -22]], 6, '#15130f', 0.7);
   for (let i = n - 1; i >= 0; i--) { const x = -54 + i * 36, L = [62, 74, 70, 56][i], d = smooth([[x - 16, -12], [x + 16, -14], [x + 18, L * 0.4], [x + 14, L * 0.86], [x, L], [x - 14, L * 0.86], [x - 18, L * 0.4]], true, 0.6);

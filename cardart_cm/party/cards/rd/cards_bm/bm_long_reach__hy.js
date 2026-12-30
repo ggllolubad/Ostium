@@ -7,5 +7,5 @@ const F = { L, lit, glow: 0.1, rimW: 3.4 }; C.raw('<ellipse cx="1040" cy="176" r
    BM.shade(C, 1010, 610, 130);
   { const M = Y.foe(C, [[566, 780], [568, 736], [572, 688], [578, 648], [582, 618]], 0.7, 1, { ...F, eyes: 'wide', seed: 8, head: 4, shadow: false }); M.axe([616, 650], [672, 652], [690, 572], -72, 48, 42, -1, 48); }
   { const M = Y.foe(C, [[1066, 760], [1070, 692], [1072, 642], [1066, 592], [1056, 558]], 0.82, -1, { ...F, eyes: 'wide', seed: 6, head: 6, shadow: false }); M.cleaver([1006, 610], [956, 634], [944, 558], -128, 1, 0.9); }
-  const b = BM.bill(C, [40, 500], [822, 424], { side: 1, k: 0.86, hk: 1.2, tw: 1.8 }), P = BM.man(C, { at: [196, 640], scale: 1.24, pose: { torso: 16, head: -6 }, bill: b, n: [112, 493], f: [450, 460], lit, dx: 5, noBill: true, el: { n: -1 } }); b.upTo(194); X1.stab(C, b.at(194, 0), b.u, 1.15); P.putWith(b, 194);
+  const b = BM.bill(C, [40, 500], [822, 424], { side: 1, k: 0.86, hk: 1.2, tw: 1.8 }), P = BM.man(C, { at: [196, 640], scale: 1.24, pose: { torso: 16, head: -6 }, bill: b, n: [112, 493], f: [450, 460], lit, dx: 5, noBill: true, el: { n: 1 } }); b.upTo(194); X1.stab(C, b.at(194, 0), b.u, 1.15); P.putWith(b, 194);
   return C.svg(); };

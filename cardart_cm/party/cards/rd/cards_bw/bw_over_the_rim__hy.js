@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('bw_over_the_rim', { land: [330, 200] }); Z.stormAbove(C, { seed: 8 }); LM.stormRuin(C);
   B2.rigged(C, () => Z.frontBulwark(C, [600, 318], 0.84, {}), { lit: '#e8f0f4' });
   // his own door stood up before him, flat top, hinge straps, ring and tally towards us; his fingers over its top edge
-  require('../parts_hxz').doorFront(C, [[374, 362], [826, 362], [896, 660], [304, 660]]); G.overEdge(C, [736, 348], 90, 1.45, {});
+  require('../parts_hxz').doorFront(C, [[374, 362], [826, 362], [896, 660], [304, 660]]); G.overEdge(C, [736, 348], 90, 1.2, {});
   Z.rainDown(C, [660, 40], 110, {});
   return C.svg();
 };

@@ -6,7 +6,7 @@ module.exports = () => {
   const C = hy.card('or_woven_mantle', { land: [680, 330] }), lit = '#e8eef0'; N.rainGate(C); W3.rain(C, 130, -26, { seed: 3, op: 0.35 });
   const CM = N.castMantle(C, [[290, 306], [364, 262], [430, 232], [500, 208], [580, 232], [640, 218], [720, 200], [800, 226], [880, 212], [940, 214], [996, 246], [1034, 310], [1056, 400], [1080, 520], [1074, 640], [360, 640], [350, 520], [330, 420]]); CM.back();
   const fig = (cls, pose, o, a) => { const R = U.fit(C, cls, pose, o, a); K.lit(C, () => R.draw(), { dx: 5, dy: 6, rim: lit, solid: 1 }); };
-  fig('elementalist', { torso: 0, head: 0 }, { at: [888, 590], scale: 1.14, hide: ['book', 'sign'] }, { n: [930, 520], f: [960, 540] });
+  fig('elementalist', { torso: 0, head: 0 }, { at: [888, 590], scale: 1.14, hide: ['book', 'sign'] }, { n: [930, 520], f: [960, 540] }); C._figS = 0;
   fig('bulwark', { torso: 0, head: 0 }, { at: [478, 606], scale: 1.1, hide: ['door', 'mace', 'bedroll'] }, { n: [540, 560] });
   fig('duelist', { torso: 0, head: 0 }, { at: [696, 596], scale: 1.18, hide: ['rapier', 'dagger', 'cape'] }, { n: [760, 540], f: [660, 560] });
   C.raw(`<ellipse cx="150" cy="610" rx="170" ry="12" fill="#000" opacity="0.5" ${SOFT}/>`);

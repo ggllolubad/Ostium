@@ -24,7 +24,7 @@ module.exports = (course = 'fire') => {
   m.top('f', ['mouth', 'fore', 'sleeve'], true); dr(); E4.onFig(C, dr, () => PV.halo(C, [p[0] + 40, p[1]], 620, 1, cl), { op: 0.95, edge: [-24, -8] });
   E6.stubCandle(C, p, 60, 158, course); if (course !== 'fire') blown(C, course, w); else E5.flow(C, course, [{ q: [[w[0], w[1] + 3], [w[0] + 5, w[1] - 26], [w[0] + 56, w[1] - 54], [w[0] + 132, w[1] - 58], [w[0] + 230, w[1] - 88]], W: [7, 20, 28, 17, 3] }], { seed: 6, up: -14, k: 0.95, lively: 1.2 }); M.light(C, course, [w[0] + 60, w[1] - 20], 140, 0.6);
   if (course === 'fire') for (let i = 0; i < 7; i++) PV.fleck(C, [w[0] + 150 + i * 17, w[1] - 74 - i * 7 + (i % 3) * 13], 2.4 - i * 0.18, [1, -0.3]); m.eye(); X.graded(C, () => X.hold14(C, hf, 0.6, { a: -62, course, curl: 0.55, m: 1 })); { const S = E6.sleeve6(C, m.el_f, hf, m.fa_f, 27, {}), q = X.lerp(m.el_f, hf, 0.2), v = X.lerp(m.el_f, hf, 0.62); X.fadeIn(C, q, v, () => S.front()); }
-  { m.top('n', ['mouth', 'fore', 'sleeve']); const h = E6.hand6(C, m.wr_n, -14, 0.66, { course, fg: { thumb: { d: -28, b: [34, 10] }, index: { d: 0, b: [22, 20] }, middle: { d: 6, b: [24, 22] }, ring: { d: 12, b: [26, 24] }, little: { d: 20, b: [26, 24] } } }); h.draw(); m.veins('n'); }
+  { m.top('n', ['mouth', 'fore', 'sleeve']); const h = E6.hand6(C, m.wr_n, -14, 0.55, { course, fg: { thumb: { d: -28, b: [34, 10] }, index: { d: 0, b: [22, 20] }, middle: { d: 6, b: [24, 22] }, ring: { d: 12, b: [26, 24] }, little: { d: 20, b: [26, 24] } } }); h.draw(); m.veins('n'); }
   return C.svg();
 };
 module.exports.courses = true;

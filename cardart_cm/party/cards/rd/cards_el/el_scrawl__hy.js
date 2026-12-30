@@ -24,8 +24,8 @@ module.exports = (course = 'fire') => {
     const w = [[446, 92], [590, 118], [708, 250], [916, 432]]; V26.rush26(C, w, 44, { seed: 5, n: 120, W: [0.3, 0.55, 0.8, 1, 1.05, 0.9], ang: 1.2 }); Z.letters21(C, course, w, { L14: X.letter14, avoid: F.eyesAt.map(e => [...e, 44]) });
     X.solid(C, Object.assign({}, F, { kl: 0.8, limbs: F.limbs || [] }), () => { T18(C, course, F, w[3], 62, () => M.take(C, course, F, { c: [952, 530], r: 60 }, { seed: 6 }), { drift: 0.5 }); V26.rimeHit26(C, w[3], 66, { seed: 7 }); });
   } else strike(C, course, F, hit, [[446, 92], [590, 118], [708, 250], hit]); { const E3 = require('../parts_el3'); E3.eyes(C, F, 0.92); } // his eyes stay lit through the fire's glow
-  const k = 0.5, g = -58, W = E4.handPoint(C, [0, 0], g, k, { course }), tip = [490, 200], wr = [tip[0] - W.tip[0], tip[1] - W.tip[1]];
-  const R = M.mage(C, { torso: 4, head: -4 }, { at: [204, 566], scale: 1.24, course, bag: true }, { n: { to: [256, 616], bend: 1, len: 1 }, f: { to: wr, open: true, bend: 1, len: 1.2, roll: 0.66 } });
+  const k = 0.43, g = -58, W = E4.handPoint(C, [0, 0], g, k, { course }), tip = [490, 200], wr = [tip[0] - W.tip[0], tip[1] - W.tip[1]];
+  const R = M.mage(C, { torso: 4, head: -4 }, { at: [204, 566], scale: 1.24, course, bag: false }, { n: { to: [226, 616], bend: 1, len: 1 }, f: { to: wr, open: true, bend: 1, len: 1.2, roll: 0.66 } });
   R.draw({ far: false }); R.top('f', ['mouth', 'fore', 'sleeve'], true); const S6 = E6.sleeve6(C, R.el_f, wr, g, 30 * k, {}); S6.back(); E4.handPoint(C, wr, g, k, { course }).draw(); S6.front(); R.top('f', ['sleeve']); R.draw({ far: false }); R.eye(); PV.halo(C, tip, 34, 0.9, vd ? cl : c1);
   return C.svg();
 };

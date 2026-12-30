@@ -28,7 +28,7 @@ const HAX = 33; function fistOn(w, fa, hv, mace, W0, s) {
 //   mace: true, wrist: extra turn for an open hand (deg) }. The far arm is the near arm's drawing on the far shoulder, behind him, darker.
 // Draw: R.draw() (all of him, lit, with halo) ; then props ; then R.top('n') / R.top('f') / R.top('n', ['hand']) again over them, no halo.
 function him(C, pose, o = {}, arms = {}) {
-  pose = Object.assign({ newRest: true }, pose); legs(pose, o); const at = o.at || [560, 340], sc = o.scale || 1, rot = (o.rot || 0) * D2, mir = o.mirror ? -1 : 1;
+  pose = Object.assign({ newRest: true }, pose); legs(pose, o); const at = o.at || [560, 340], sc = o.scale || 1; C._bwS = Math.max(C._bwS || 0, sc); const rot = (o.rot || 0) * D2, mir = o.mirror ? -1 : 1;
   const hide = ['upperarm_n', 'forearm_n', 'hand_n', 'mace', 'upperarm_f', 'forearm_f', 'hand_f', ...(o.door ? [] : ['door']), ...(o.hide || [])], h = CK.hero(MOD, KEY, pose, 'heroes', { hide }), PJ = h.joint('pelvis'), A0 = [PJ[0], PJ[1]];
   C.def(h.defs);
   const map = p => { const x = (p[0] - A0[0]) * sc * mir, y = (p[1] - A0[1]) * sc; return [at[0] + x * Math.cos(rot) - y * Math.sin(rot), at[1] + x * Math.sin(rot) + y * Math.cos(rot)]; };

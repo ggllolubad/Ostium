@@ -12,7 +12,7 @@ module.exports = () => {
   { const F = Y.foe(C, [[388, 570], [392, 484], [396, 404], [388, 340], [378, 306]], 0.68, 1, { L, lit, eyes: 'wide', seed: 6, head: 4, rimW: 3.6 }); F.sword([420, 366], [440, 440], [478, 384], -98, 210, 10); }
   const P = Q4.strapLeaf(C, Lq, { ring: [0.22, 0.31], straps: [0.215, 0.8] }); C.raw('<ellipse cx="586" cy="584" rx="110" ry="10" fill="#000" opacity="0.5" filter="url(#soft)"/>');
   // his far arm in one piece, shoulder to wrist, the rest of him, his palm flat on the boards
-  R.shadow(568); V.whole(C, { rim: '#fff0c0' }, () => { R.top('f', ['upper', 'fore']); R.draw({ far: false }); }); F7.palmOn(C, [R.wr_f[0] + 4, R.wr_f[1]], 240, 0.86, { flip: true }); F9.clipX(C, 938, 1200, () => F9.flat(C, one)); Z7.maceOn(C, R, 0.96, { lit: '#ffe8b8' });
+  R.shadow(568); V.whole(C, { rim: '#fff0c0' }, () => { R.top('f', ['upper', 'fore']); R.draw({ far: false }); }); F7.palmOn(C, [R.wr_f[0] + 4, R.wr_f[1]], 240, 0.72, { flip: true }); F9.clipX(C, 938, 1200, () => F9.flat(C, one)); Z7.maceOn(C, R, 0.96, { lit: '#ffe8b8' });
   { const F = Y.foe(C, [[150, 660], [160, 566], [172, 470], [178, 388], [176, 344]], 1.0, 1, { L, lit, seed: 5, head: 2, eyes: 'open', rimW: 4 }); F9.axeJoint(C, F.axe([128, 430], [56, 366], [92, 268], -84, 128, 72, 1, 96)); F.arm([214, 440], [250, 540], [284, 474], 'open'); }
   return C.svg();
 };
