@@ -148,7 +148,7 @@ void fragment() {
 		float t = 0.60 * l / pow(mean, 0.62) * (1.0 + 0.05 * flick * warm) + (nm.b - 0.5) * 2.0;
 		vec3 c = alb.rgb * tones(t);
 		float metal = step(0.5, nm.a), H = metal > 0.5 ? (nm.a - 0.53) / 0.47 : nm.a / 0.47;
-		float ink = smoothstep(H - 0.16, H + 0.10, smoothstep(0.50, 0.18, t)) * step(H, 0.97) * 0.72;
+		float ink = smoothstep(H - 0.16, H + 0.10, smoothstep(0.44, 0.14, t)) * step(H, 0.97) * 0.72;
 		c = mix(c, vec3(0.075, 0.062, 0.06), ink);
 		vec3 hue = pow(max(L, vec3(0.0)) / max(l, 1e-3), vec3(mix(1.5, 0.95, smoothstep(0.1, 0.55, (max(alb.r, max(alb.g, alb.b)) - min(alb.r, min(alb.g, alb.b))) / max(max(alb.r, max(alb.g, alb.b)), 0.02)))));   // the light's colour, a little stronger than measured on grey things: steel takes the colour of the place; wood has its own
 		c *= hue / max(dot(hue, LUMA), 1e-3) * (1.18 * pow(mean / 0.62, mean < 0.62 ? 1.0 : 0.45) + 0.6 * glow);

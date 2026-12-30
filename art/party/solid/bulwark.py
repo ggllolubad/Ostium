@@ -1,6 +1,9 @@
 """The Bulwark and his paths as solids. python3 bulwark.py <base|last_bastion> [px]"""
 import sys, pickle, time
 from parts import *
+from studio import ao,middle,shoot,run
+RIGS={'base':dict(key='bulwark',order=[('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('16_hand_n','hand_n')]),
+ 'last_bastion':dict(key='bulwark__last_bastion',rigbone=dict(back='bedroll'),order=[('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('00_banner','back'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')])}
 BONES=['root','pelvis','torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','door','bedroll','back']
 J=dict(pelvis=V(0,320,0),torso=V(0,346,0),head=V(52,546,10),upperarm_n=V(-20,516,62),forearm_n=V(-46,408,92),hand_n=V(36,392,120),upperarm_f=V(66,502,-48),forearm_f=V(128,420,-70),hand_f=V(176,384,-34),
  thigh_n=V(-22,322,34),shin_n=V(-58,172,50),foot_n=V(-122,50,40),thigh_f=V(30,322,-34),shin_f=V(98,178,-26),foot_f=V(106,54,-34))
@@ -280,19 +283,4 @@ def make(path='base'):
     if O_ is None: y_=386-20.-315;a_=-np.radians(7.)*ss(305,410,366.);O_=V(np.cos(a_)*66-np.sin(a_)*y_,np.sin(a_)*66+np.cos(a_)*y_+315,0)
     M['PIV']['mace']=O_
     drop(M,20.) or lean(M,7.) if path=='last_bastion' else None;M['ST']=np.array(G.st,np.float32);print(path,'tris',len(M['F']),round(time.time()-T,1),flush=True);return M
-def ao(M,n=36,dist=110.):
-    from trimesh.ray.ray_pyembree import RayMeshIntersector
-    import trimesh
-    I=RayMeshIntersector(trimesh.Trimesh(M['V'],M['F'],process=False));g=np.random.default_rng(1);Vv=M['V'];N=M['N'];h=np.zeros(len(Vv))
-    for _ in range(n): d=nrm(nrm(g.normal(size=(len(Vv),3)))+N).astype(np.float32);h+=I.intersects_any(Vv+N*.8,d)
-    a=1-h/n;F=M['F'];e=np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);e=np.vstack([e,e[:,::-1]]);d=np.bincount(e[:,0],minlength=len(a))+1
-    for _ in range(5): a=(a+np.bincount(e[:,0],a[e[:,1]],len(a)))/d   # few rays: their noise must not read as fur on plate
-    M['ao']=a.astype(np.float32)
-def middle(im):
-    """Cole, 2026-12-30: the heroes a touch down in contrast, the foes a touch up. Blacks lifted, whites held (picture premultiplied, rgb)"""
-    a=np.maximum(im[...,3:],1e-4);c=im[...,:3]/a;l=(c@np.array([.30,.55,.15],np.float32))[...,None];y=.040+.925*l;y=np.where(y>.62,.62+(y-.62)*.72,y);return np.dstack([np.clip(np.where(l>.02,c*(y/np.maximum(l,.02)),y),0,1)*a,im[...,3]]).astype(np.float32)
-def shoot(M,px=1.4,ss_=2,box=(-235,335,-26,735),**k):
-    import show; st=np.ascontiguousarray(M['ST'],np.float32); show.lib.stains(len(st),show.P(st)); k.setdefault('ink',.85);return middle(show.render(M,None,0,px,box,ss=ss_,**k))
-if __name__=='__main__':
-    import cv2; w=sys.argv[1];px=float(sys.argv[2]) if len(sys.argv)>2 else 1.4;M=make(w);t=time.time();ao(M);print('ao',round(time.time()-t,1));O=os.environ.get('OUT','/tmp');pickle.dump(M,open(f'{O}/{w}.pkl','wb'),-1)
-    im=shoot(M,px,2,smn=3000);a=np.maximum(im[...,3:],1e-4);cv2.imwrite(f'{O}/{w}.png',(np.dstack([np.clip(im[...,:3]/a,0,1)[...,::-1],np.clip(im[...,3],0,1)])*255+.5).astype(np.uint8));bg=np.array([128,126,122])/255;cv2.imwrite(f'{O}/{w}_g.png',(np.clip(im[...,:3]+bg*(1-im[...,3:]),0,1)[...,::-1]*255).astype(np.uint8));print('done',im.shape)
+if __name__=='__main__': run(make,sys.argv)

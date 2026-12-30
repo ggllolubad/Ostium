@@ -1,0 +1,44 @@
+# Building a figure as a solid (from 2026-12-30). Read this before you build one.
+Cole: "I want to do the full 3D turned in 2D space ... flawless work for the heroes. I want to be able to look through them and not pick out any issues." He loves the look of the Bulwark and the Last Bastion (`art/party/solid/bulwark.py`, `last_bastion.py`): they are the model for finish.
+Read also: `GRADING.md` section 0 (the bar: heroes A+), `HERO_DESIGN_LESSONS.md` (designs, faults that come back; what it says about shading by hand is old), `PLAN_3D.md`.
+
+## What stays and what may change
+- **The idea, role, silhouette signature, palette and gear of the hero stay**: players know them, Cole loves the designs. The old drawing (`assets/art/rigs_li/<key>/full.webp` in git: `git show hero-solids:assets/art/rigs_li/<key>/full.webp`) is the blueprint. Whatever does not make sense as a real thing is put right: equipment works, hands grip, joints bend where they bend.
+- **Bones stay: names, parents, places** (`data/rigs_li/<key>.json`; canvas px there = rig units x .6: x_unit = px/.6 - 270, y_unit = 790 - py/.6). Another chat makes the motions at the same time. Shoulders, elbows, wrists, hips, knees within some 8 units of the old pivots; which hand holds what stays. A path may stand differently from its base (it should: grading point 7) in lean, head, legs' bend and what the free arm does, as far as the base's motions still work.
+- Content: avoid only what mirrors American slavery or lynching directly.
+
+## Space and tools (all in `art/party/solid/`)
+- Units: 1 unit = 1/325 m (a man is about 600). x screen right (heroes face +x), y up from the floor, z toward us. A figure facing right shows us its RIGHT side: the near arm (`_n`) is the right one. Turn the body some 25 to 35 degrees toward us (`fwd(yaw)`, `rgt(yaw)`), never flat from the side.
+- `solid.py`: sweep, loft, distance fields (`mesh_sdf`, `sd_*`, `smin`), `ss` smoothstep, `spline`. `parts.py`: `Fig` (tube, ball, ring, sdf, sheet, stain), `Limb`, `plate`, `strap`, `buckle`, `knee`, `sabaton`, `fist` (gauntlet on a haft), `cuff`, **`wrap`** (where a band tied round something really lies: always use it for bandages, belts, cords; a guessed distance clips, Cole saw it at once). `people.py` (being made with the Duelist): heads, faces, hair, bare and gloved hands, cloth garments, boots. Add shared things there, never change what others call: new function or a new option whose default changes nothing.
+- Stuffs (material numbers, `show.py` PAL): 0 skin, 1/7/5 leathers and hide, 8 mail, 10 old wood, 14 bone, 15 black, 17 steel, 18 iron, 19 quilt, 20 linen, 21 red cloth, 22 oak, 23 brass, 24 glow, 25 hemp. New stuffs: a new number at the end of PAL (five tones, light first) and, if it needs its own surface, a line in `pen.c` where the others stand (say so in your report; rebuild: `gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC pen.c -o pen.so -lm`).
+- Every `add` takes: `name`, `lw` line weight (1.2 big plates .. .4 rivets), `tb` tone up or down, `tint` variety, `uvs` (weave and hatching run along v), `grp` (parts of one group have no line between them).
+- `<hero>.py`: a `make(name)` that returns `G.B.pack()` with `M['ST0']`, `M['ST']` (stains), `M['J']` (joints), `M['PIV']` (joints that moved after), and `RIGS={...}` (see `rig_out.py`). End it with `if __name__=='__main__': run(make,sys.argv)`. Copy the frame from `bulwark.py`.
+
+## The order that works
+1. Look at the old picture at full size, read the hero's lines in `data/heroes.json`, `data/paths.json`, the lessons. Write 6 to 10 lines: who he is, each piece of gear and the real thing behind it (period, size), what was wrong in the drawing.
+2. Body first: joints, trunk, limbs, head, hands in a real grip. `OUT=<dir> python3 <hero>.py <figure> 1.2`, **look at it** (Read the `_g.png`), fix stance and proportion before any gear. OUT must stand in the same command each time.
+3. Garments over the body with thickness and folds that start where the cloth is held; then armour, straps, gear; then wear: stains, tears, patches, blood where the work is.
+4. `python3 zoom.py <out.png> <figure>,x0,x1,y0,y1 ...`: close looks at face, hands, joins, hems, every place two things meet. Fix, look again. Most faults are seen only here.
+5. `python3 rig_out.py <figure> .9` writes the game's files (no light in them). Order of layers: `OUT=.. python3 ../../process/solid/order.py <figure>`.
+6. `art/process/solid/look.sh fight <dir> <hero:path,...> 3`, `rooms`, `motions <dir> <key>`: in the game, in several rooms, in every motion. **Judge there, at the size players see**, as much as large.
+
+## The fight is where it is seen (a man is some 250 px tall there)
+- Big shapes and few of them; fine pattern turns to noise. Hatching and mail are already coarse for this (`GH`, `GM` in pen.c). Weave, stitches, rivets are for the close look only.
+- No light is drawn: never paint a highlight or a shadow. Tone (`tb`) only for a thing's own colour, dirt, the far side (+.15 to +.3, or far limbs go black).
+- Rooms are green, orange, violet, white: the figure must read in all.
+
+## Faults already met (check your work against each)
+- Clipping: cloth through plate, band through greave, fingers through hafts, inner lining through a dented helm. A garment over plate needs a floor under its distance (see `at()` in last_bastion.py).
+- See-through holes: look into every slit and gap, line them with black set just inside.
+- Fingers as one ribbed slab, or tips hanging below the haft: a plate or a finger each, narrower than their spacing, closed round it, thumb over the fingers.
+- A wound or crack built as a raised tube reads as a cord. Cut it in: black, thinner than its lit lip.
+- Bandages as separate hoops: turns must cross and overlap, ends tucked or tied.
+- Belts that end like a plank past the body; hems like paper bunting; ropes like tubing (give them a twist); badges like piping (flat, worn paint or applique).
+- Objects that read as something else at fight size (a mace head as a crumpled bag). Turn or shape them until they read.
+- An accidental eye: any oval with a dark middle and a pale ring.
+- Things floating, or hung from nothing.
+- What a layer hides at rest shows when a limb moves: garments need to exist under the arm; skirts belong to the pelvis, not the torso (split them under the belt).
+
+## When it is done
+Pictures for Cole in $OUT: `<figure>_g.png` at 2, close-ups, a fight, the motions sheet. An independent reviewer grades it large and in fights; its list comes back to the maker. Eight attempts at most, then it goes to Cole.
+Do not commit; the director does. Never push to living-ink.
