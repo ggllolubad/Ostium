@@ -462,7 +462,7 @@ func _hero(i: int, want: Array) -> void:
 		var q := {"kind": "slot", "hero": i, "slot": slot, "it": it, "rect": rr, "ring": ring}
 		if not it.is_empty():
 			want.append(_fits(it, p, Vector2(142, 96), 1.05))
-			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 49.0), 150.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
+			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 42.0), 150.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
 		else:
 			q.name = _w({"weapon": "no weapon", "armor": "no armor"}.get(slot, "free"), Vector2(p.x, p.y - 13.0), 18, UiStyle.font_it, Color(SOFT, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 150.0)
 		q.btn = _spot(String(Abbey.item_name(it)) if not it.is_empty() else "%s, %s" % [first(h), slot], rr, func(): _press_place(q))
@@ -643,7 +643,7 @@ func _stores() -> void:
 
 func _relics() -> void:
 	var rs: Array = Run.r.relics
-	_w("relics, %d of %d" % [rs.size(), Run.relic_cap()], Vector2(1402, 716), 18, UiStyle.font_sc, SOFT)
+	_w("relics, %d of %d" % [rs.size(), Run.relic_cap()], Vector2(1402, 724), 18, UiStyle.font_sc, SOFT)
 	if rs.is_empty():
 		_w("none yet", Vector2(1402, 810), 18, UiStyle.font_it, Color(SOFT, 0.8))
 	var cols := 2 if rs.size() <= 4 else (3 if rs.size() <= 6 else (4 if rs.size() <= 8 else (5 if rs.size() <= 10 else (6 if rs.size() <= 12 else 7))))

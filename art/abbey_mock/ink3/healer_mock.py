@@ -66,10 +66,10 @@ def roll_(c, deg, r, L, seed):
     """a bandage wound tight and lying on its side: its end shows the turns, its last hand's breadth lies loose"""
     a = np.radians(deg); ax = A((np.cos(a), 0, np.sin(a))); n = A((-np.sin(a), 0, np.cos(a))); up = A((0, 1., 0)); t = np.linspace(0, 6.283 * 4.5, 90); g = rng(seed); W = []
     wind = lambda w: np.stack([c + ax * w * L / 2 + (n * np.cos(q) + up * np.sin(q)) * (r * (1 - .80 * q / t[-1])) for q in t])
-    S.add(tube([c - ax * L * .47, c - ax * L * .2, c + ax * L * .2, c + ax * L * .47], [r * .955, r * 1.0, r * .99, r * .955], 24), 'cloth', '#c4b697', '#85785e', (0, 420, 0, .14), shine=.03)
-    for w in (-1, 1): S.add(tube(wind(w * .955), .0030, 4), 'cloth', '#d2c6a8', '#8d8068', ink=.55, shine=0)
+    S.add(tube([c - ax * L * .47, c - ax * L * .2, c + ax * L * .2, c + ax * L * .47], [r * .955, r * 1.0, r * .99, r * .955], 24), 'cloth', '#d6c7a4', '#9a8964', (0, 420, 0, .10), shine=.03)
+    for w in (-1, 1): S.add(tube(wind(w * .955), .0030, 4), 'cloth', '#ded0ae', '#a39270', ink=.40, shine=0)
     for w in (-.55, -.05, .42): S.add(tube([c + ax * (w * L / 2 + .006 * np.sin(q * 2 + w * 9)) + (n * np.cos(q) + up * np.sin(q)) * r * 1.004 for q in np.linspace(.2, 3.4, 16)], .0012, 4), 'plain', '#8d8064', ink=0, shadow=False)
-    f = c + n * -r * .2 - up * (r - .004); tail = lambda u, v: tuple((f[k] + n[k] * -(r * .6 + .10 * u) + ax[k] * L * .94 * (v - .5) + up[k] * (.004 + .010 * np.sin(u * 5 + seed) * u)) for k in range(3)); S.add(thick(grid(tail, 12, 6), .003), 'cloth', '#c4b697', '#85785e', (0, 420, 0, .14), shine=.03)
+    f = c + n * -r * .2 - up * (r - .004); tail = lambda u, v: tuple((f[k] + n[k] * -(r * .6 + .10 * u) + ax[k] * L * .94 * (v - .5) + up[k] * (.004 + .010 * np.sin(u * 5 + seed) * u)) for k in range(3)); S.add(thick(grid(tail, 12, 6), .003), 'cloth', '#d6c7a4', '#9a8964', (0, 420, 0, .10), shine=.03)
 
 
 def vial(x, y, z, prof, c, c2):
@@ -111,17 +111,16 @@ def PLACE(boots=True):      # nobody: a bench, a spring, and somebody's care: wh
     for x in (-.85, .0, .85): S.add(box(x - .12, x + .12, 0, .40, 4.66, 5.02, .02, (2, 3, 2), .010, int(50 + x * 9)), 'stone', '#76716a', '#4a474e', (0, .5, .5))
     # the spring: a worn lip in the back wall, a stone basin under it, water standing
     S.add(lathe([(.0001, .50), (.15, .50), (.20, .53), (.27, .66), (.285, .74), (.25, .745), (.21, .68), (.0001, .64)], 40, wear=.006, seed=3).move(.0, 0, 4.80), 'stone', '#8f8a80', '#5a565c', (0, .5, .5), shine=.2); S.add(lathe([(.0001, .712), (.236, .712)], 40, cap=False).move(0, 0, 4.80), 'plain', '#6f98a0', '#31525c', shine=.9, gloss=30, ink=.2)
-    S.add(tube([(0, 1.18, 5.80), (0, 1.17, 5.30), (0, 1.13, 5.02)], .055, 12), 'stone', '#8f8a80', '#5a565c', (0, .5, .5)); S.add(tube([(0, 1.12, 5.00), (0, 1.07, 4.93), (0, .92, 4.88), (0, .72, 4.86)], [.018, .016, .013, .014], 9), 'plain', '#b8d4d8', '#6f98a0', shine=.9, gloss=30, ink=.35)
+    S.add(tube([(0, 1.17, 5.80), (0, 1.16, 5.30), (0, 1.115, 5.00)], [.050, .046, .040], 14), 'iron', '#5c5a5c', '#5e3a26', (.1, 26, .2), shine=.4); S.add(tube([(np.cos(t) * .043, 1.115 + np.sin(t) * .043, 5.00) for t in np.linspace(0, 6.283, 21)[:-1]], .008, 6, closed=True), 'iron', '#77757a', '#5e3a26', shine=.5); S.add(ball(.033, .033, .006, 12).move(0, 1.112, 4.992), 'plain', '#141216', ink=0, shadow=False)
+    for r_ in (.050, .095, .150): S.add(tube([(np.cos(t) * r_, .7135, 4.86 + np.sin(t) * r_ * .62) for t in np.linspace(0, 6.283, 37)[:-1] if (np.cos(t) * r_) ** 2 + (.06 + np.sin(t) * r_ * .62) ** 2 < .052], .0022, 4), 'plain', '#c4dcdc', ink=0, shadow=False)
+    S.add(tube([(0, 1.092, 5.00), (0, 1.070, 4.945), (.002, 1.00, 4.905), (-.003, .92, 4.885), (.003, .82, 4.870), (0, .715, 4.862)], [.020, .017, .012, .014, .010, .017], 9), 'plain', '#b8d4d8', '#6f98a0', shine=.9, gloss=30, ink=.35)
     pr.folded(S, -.72, .50, 4.80, .40, .30, 5, 4, 6, ('#c9bda2', '#b9ad90', '#cfc4ab')); pr.folded(S, .86, .50, 4.80, .34, .28, 3, 6, -8, ('#c9bda2', '#a99c80', '#cfc4ab')); lantern((.70, 1.14, 4.62), 2.30, 1.7)
     # the ones who were here: a row of strokes scratched by the bench, and a staff somebody no longer needed
     x = -1.04      # in fives, by many hands: some deep, some hardly there
     for i in range(23):
-        five = i % 5 == 4; h = .085 + .03 * R.random(); y = 1.12 - .17 * (i // 15) + .01 * R.random(); x = -1.04 if i == 15 else x; q = [(x, y, W0 + .751), (x + .010 * (R.random() - .3), y + h, W0 + .751)] if not five else [(x - .175, y + .015, W0 + .750), (x - .01, y + h, W0 + .750)]; x += .040 if not five else .045; S.add(tube(q, [.0050, .0022], 5), 'plain', ('#b5aa96', '#9c9180', '#c2b8a4')[i % 3], ink=0, shadow=False)
-    S.add(tube([(1.34, .0, 4.30), (1.36, .85, 4.66), (1.38, 1.62, 4.98)], [.022, .020, .024], 9), 'wood', '#7a5a38', '#4a3420', (2., 0, .3, .2)); 
-    for i, (x, z, ry) in enumerate(((-.44, 4.02, -12), (-.22, 4.06, 9)) if boots else ((-1.06, 4.16, -14), (-.84, 4.20, 7))):      # a pair of boots set side by side, toes to us, their shafts fallen over
-        t = np.radians(ry); loc = lambda p, x=x, z=z, t=t: np.stack([(p[..., 0] - x) * np.cos(t) - (p[..., 2] - z) * np.sin(t), p[..., 1], (p[..., 0] - x) * np.sin(t) + (p[..., 2] - z) * np.cos(t)], -1)
-        def boot(p, i=i): q = loc(p); y = q[..., 1]; d = smin(s_ell(q, (0, .045, -.13), (.055, .048, .10)), s_cap(q, (0, .055, .02), (0, .10, .06), .056, .058), .05); d = smin(d, s_cap(q, (0, .10, .06), ((.05, -.06)[i], .30, .07), .056, .070), .04); d = smax(d, -s_cap(q, ((.045, -.055)[i], .27, .07), ((.06, -.07)[i], .36, .07), .054, .062), .006); return smax(smax(d, -y + .012, .004), y - .315 - .02 * np.sin(q[..., 0] * 30), .008) + .004 * np.sin(y * 70) * np.clip((y - .10) * 9, 0, 1)
-        S.add(sdf(boot, (x - .16, 0, z - .28), (x + .16, .36, z + .18), .0075), 'leather', '#6b4830', '#38241a', shine=.12); S.add(sdf(lambda p: s_box(loc(p), (0, .010, -.055), (.050, .008, .155), .006), (x - .13, 0, z - .28), (x + .13, .03, z + .16), .007), 'leather', '#2e2018', '#1c130e')
+        five = i % 5 == 4; h = .065 + .02 * R.random(); y = 1.02 - .115 * (i // 10) + .01 * R.random(); x = -1.04 if i in (10, 20) else x; q = [(x, y, W0 + .751), (x + .010 * (R.random() - .3), y + h, W0 + .751)] if not five else [(x - .175, y + .015, W0 + .750), (x - .01, y + h, W0 + .750)]; x += .040 if not five else .045; S.add(tube(q, [.0050, .0022], 5), 'plain', ('#b5aa96', '#9c9180', '#c2b8a4')[i % 3], ink=0, shadow=False)
+    S.add(tube([(1.34, .0, 4.30), (1.36, .85, 4.66), (1.38, 1.62, 4.98)], [.022, .020, .024], 9), 'wood', '#7a5a38', '#4a3420', (2., 0, .3, .2));
+
 
 if KIND == 'linen':      # the one who comes with the linen: no face, no word. Every bandage it has ever wound it wears itself
     PLACE(False); fig(9, c=('#665c4c', '#3c352b'))

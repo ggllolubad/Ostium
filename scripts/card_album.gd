@@ -744,7 +744,7 @@ func _build_tabs() -> void:
 		var shut := CardBook.sealed(s)
 		var t := "sewn shut" if shut else String(TAB_NAME.get(s, CardBook.title(s))).trim_prefix("The ")
 		var f: FontFile = UiStyle.font_it if shut else UiStyle.font_sc
-		var l := _lbl(t, r.position + Vector2(-2, 1), r.size - Vector2(4, 4), 16, f, Color("ffe9b8") if on else (Color("cbb08a") if shut else Color("f3d9a0")), HORIZONTAL_ALIGNMENT_CENTER, tabs_c)
+		var l := _lbl(t, r.position + Vector2(-2, 1), r.size - Vector2(4, 4), 16, f, Color("ffe9b8") if on else (Color("e6cda4") if shut else Color("f3d9a0")), HORIZONTAL_ALIGNMENT_CENTER, tabs_c)
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		l.autowrap_mode = TextServer.AUTOWRAP_OFF
 		l.add_theme_color_override("font_outline_color", Color("1c0d08"))
@@ -761,7 +761,7 @@ func _build_tabs() -> void:
 			if key != sec:
 				if o:
 					Sfx.play("ui.hover")
-				l.add_theme_color_override("font_color", Color("fff3d0") if o else (Color("cbb08a") if shut else Color("f3d9a0"))))
+				l.add_theme_color_override("font_color", Color("fff3d0") if o else (Color("e6cda4") if shut else Color("f3d9a0"))))
 
 # ================================================================== the tokens
 func _build_coins() -> void:
@@ -1067,9 +1067,9 @@ func _tally(parent: Control, centre: Vector2, done: int, need: int) -> void:
 			var g := i / 5
 			var j := i % 5
 			var ln := Line2D.new()
-			ln.width = 2.6
+			ln.width = 3.0
 			ln.antialiased = true
-			ln.default_color = Color(0.17, 0.11, 0.07, 0.95) if i < done else Color(0.42, 0.33, 0.24, 0.42)
+			ln.default_color = Color(0.17, 0.11, 0.07, 0.95) if i < done else Color(0.36, 0.27, 0.19, 0.85)
 			var gx := x0 + g * gw
 			if j < 4:
 				var x := gx + 6 + j * 8.0

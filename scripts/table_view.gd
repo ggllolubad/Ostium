@@ -659,7 +659,7 @@ func _pager(r: Array, t: String, n: int, at: int, turn: Callable) -> void:
 	if n <= 1:
 		return
 	var c: float = r[0] + r[2] / 2.0
-	_shadow(_lbl("%d of %d" % [at + 1, n], Vector2(c + tw / 2.0 + 32, r[1] + 3), Vector2(64, 24), 15, UiStyle.font_it, PENCIL, HORIZONTAL_ALIGNMENT_LEFT, words))
+	_shadow(_lbl("%d/%d" % [at + 1, n], Vector2(c + tw / 2.0 + 36, r[1] + 3), Vector2(40, 24), 16, UiStyle.font_it, PENCIL, HORIZONTAL_ALIGNMENT_LEFT, words))
 	for d in [-1, 1]:
 		var b := _spot_button()
 		b.text = "‹" if d < 0 else "›"

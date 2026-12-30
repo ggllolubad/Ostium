@@ -198,7 +198,7 @@ static func paint(l: Label, eye := Callable(), ground := 0.0, edge := 0.6) -> La
 static func slant(cam: TableSet.Cam, c: Vector2, ground: float) -> float:
 	var w := cam.at(c, ground)
 	var far := cam.see(w + Vector3(0, 0, 0.05)) - cam.see(w)
-	return 0.0 if far.y > -0.5 else clampf(far.x / far.y, -0.30, 0.30)       # as far as it still reads well
+	return 0.0 if far.y > -0.5 else clampf(far.x / far.y, -0.17, 0.17)       # as far as it still reads well
 
 static func leant(c: Control, k: float) -> void:
 	var h := c.size / 2.0

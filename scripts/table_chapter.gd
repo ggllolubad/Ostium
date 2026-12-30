@@ -157,9 +157,9 @@ func _gilt(t: String, r: Rect2) -> void:
 	l.add_theme_constant_override("shadow_offset_y", -1)
 
 func _heading(p: Array, t: String, sub := "") -> void:
-	_lbl(t, Vector2(p[0], p[1] - (12 if sub != "" else 6)), Vector2(p[2], 36), 27, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl(t, Vector2(p[0], p[1] - (15 if sub != "" else 6)), Vector2(p[2], 36), 26, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	if sub != "":
-		_lbl(sub, Vector2(p[0], p[1] + 17), Vector2(p[2], 24), 17, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl(sub, Vector2(p[0], p[1] + 12), Vector2(p[2], 24), 16, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## A ring ruled in ink with the order's cross in it, waiting for its seal; `n`: the price written under it.
 func _ring(c: Vector2, n: int, lit: bool, r := 19.0) -> void:
@@ -292,13 +292,13 @@ func _calling(k: String, rp: Array) -> void:
 	rk.sort()
 	var rtxt := "rank %d" % rk[0] if rk.size() == 1 else "ranks %d to %d" % [rk[0], rk[-1]]
 	_rich("[b]Health[/b] %d\n[b]Armor[/b] %d   [b]Grit[/b] %d\nFights from %s." % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt], Vector2(x + 112, y + 42), Vector2(w - 112, 92), 20)
-	_rich("[i]%s[/i]" % String(hd.blurb), Vector2(x + 2, y + 152), Vector2(w - 4, 80), 17, TODO_INK)
+	_rich("[i]%s[/i]" % String(hd.blurb), Vector2(x + 10, y + 152), Vector2(w - 16, 80), 17, TODO_INK)
 	var kt := []
 	for cid in hd.get("kit", []):
 		if Data.CARDS.has(cid):
 			kt.append("[b]%s[/b]: %s" % [Data.CARDS[cid].name, UiStyle.rules_links(String(Data.CARDS[cid].text))])
 	var kits := "[b]Kit[/b], always in hand: %s" % (", ".join(kt) if not kt.is_empty() else "none")
-	_rich(kits, Vector2(x + 2, y + 230), Vector2(w - 4, 94), _fit_rich(kits, w - 4, 90, 17, 14))
+	_rich(kits, Vector2(x + 10, y + 230), Vector2(w - 16, 94), _fit_rich(kits, w - 16, 90, 17, 14))
 	if t.is_empty():
 		_lbl("One of the three callings the order began with.", Vector2(x, y + 346), Vector2(w, 50), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		return
