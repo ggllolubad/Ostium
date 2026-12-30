@@ -12,6 +12,7 @@ async function show(page, svg, tmp) {
   fs.writeFileSync(tmp, svg);
   await page.goto('file://' + tmp);
 }
+if (process.env.FIG_SURF) require('./engine').Fig.surfDir = process.env.FIG_SURF;   // the surface pass (surf/surf.py)
 async function main() {
   const [mod, key, list = 'heroes'] = process.argv.slice(2);
   const D = require('./' + mod);

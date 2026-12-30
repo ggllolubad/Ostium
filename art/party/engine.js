@@ -108,6 +108,9 @@ class Fig {
     const bb = o.bb || bbox(typeof pts === 'string' ? o.bbPts : pts);
     const w = bb[2] - bb[0], h = bb[3] - bb[1], size = Math.max(4, Math.min(w, h));
     const base = o.fill || '#888';
+    const mat = o.mat || (this.stuff && this.stuff[base]) || null, sk = mat && !this.o.flat ? this.sn = (this.sn || 0) + 1 : 0;
+    if (sk && Fig.surfCollect) Fig.surfCollect.push({ i: sk, d, bb, mat, c: base, dk: o.shadow || mix(base, this.o.shadowTint, 0.6), l: o.light || mix(base, this.o.keyTint, 0.3), ridge: o.ridge, folds: o.folds });
+    const sim = sk && Fig.surfDir && require('fs').existsSync(`${Fig.surfDir}/${sk}.png`) ? `file://${Fig.surfDir}/${sk}.png` : null;
     const sh = o.shade ?? (m === 'block' ? 0.5 : m === 'paint' ? 0.5 : 0.36);
     const s = Math.min(size * sh * (m === 'block' ? 1.35 : 1), o.maxShade || 70), PU = +process.env.FIG_PUNCH || 0, hl = Math.min(size * (o.hi ?? 0.08), 6) * (1 + 1.1 * PU);
     const L = this.L, pad = 40;
@@ -127,10 +130,12 @@ class Fig {
     // the scene's lights); `noHatch` keeps the light but leaves out the hatching, which only the shading pass carries
     if (this.o.flat) o = Object.assign({}, o, { noShade: true, cast: false });
     let g = '';
-    if (o.cast !== false && this.o.cast !== false) g += `<path d="${d}" transform="translate(${f1(-L[0] * 4)},${f1(-L[1] * 5)})" fill="#000" opacity="${o.castOp ?? 0.42}" filter="url(#cast${this.o.seed})"/>`;
+    if (o.cast !== false && this.o.cast !== false) g += `<path d="${d}" transform="translate(${f1(-L[0] * 4)},${f1(-L[1] * 5)})" fill="#000" opacity="${o.castOp ?? (sim ? 0.62 : 0.42)}" filter="url(#cast${this.o.seed})"/>`;
     g += `<g clip-path="url(#${cid})">`;
     if (o.noShade) {
       g += R(base);
+    } else if (sim) {
+      g += `<image href="${sim}" x="${Math.floor(bb[0]) - 4}" y="${Math.floor(bb[1]) - 4}" width="${Math.ceil(w) + 9}" height="${Math.ceil(h) + 9}" preserveAspectRatio="none"/>`;
     } else {
       g += R(PHI);
       g += `<path d="${d}" transform="translate(${f1(-L[0] * hl)},${f1(-L[1] * hl)})" fill="${base}"/>`;
@@ -149,7 +154,7 @@ class Fig {
     }
     if (this.o.grimeY != null && o.grime !== false && bb[3] > this.o.grimeY) g += R(`url(#grime${this.o.seed})`);
     if (o.over) g += o.over;
-    g += `<rect x="${f1(rx)}" y="${f1(ry)}" width="${f1(rw)}" height="${f1(rh)}" fill="url(#grit${this.o.seed})" opacity="${o.gritOp ?? 0.55}"/>`;
+    g += `<rect x="${f1(rx)}" y="${f1(ry)}" width="${f1(rw)}" height="${f1(rh)}" fill="url(#grit${this.o.seed})" opacity="${(o.gritOp ?? 0.55) * (sim ? 0.3 : 1)}"/>`;
     g += '</g>';
     const iw = (o.inkW ?? this.o.inkW) * (1 + 0.35 * PU), ih = (o.inkHeavy ?? this.o.inkHeavy) * (1 + 0.45 * PU);   // PU: a trial, 2026-12-30: how much more contrast (0: as always)
     if (iw > 0) {

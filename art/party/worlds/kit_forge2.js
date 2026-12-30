@@ -110,7 +110,8 @@ function fern(f, p, a, l, w = 1.7, o = {}, d = 0) {
 // a beaten plate. o: col palette, facets how many per 1000 px2, rim width (0: none), soot 0..1, patina, s pen scale, ink
 function bronze(f, pts, o = {}) {
   const c = o.col || P.bronze, s = o.s || 1, b = bb(pts), w = b[2] - b[0], h = b[3] - b[1], L = f.L;
-  const d = f.part(pts, Object.assign({ fill: c.c, shadow: c.d, light: c.l, shade: o.shade ?? 0.24, maxShade: o.maxShade ?? 16 * s, hi: 0.05, inkW: 1.7 * s, inkHeavy: 3.4 * s, hatch: o.hatch ?? true, tex: 'mottle' + f.o.seed, texOp: 0.22, gritOp: 0.3, k: o.k ?? 0.9, castOp: 0.4 }, o.look || {}));
+  const d = f.part(pts, Object.assign({ fill: c.c, shadow: c.d, light: c.l, shade: o.shade ?? 0.24, maxShade: o.maxShade ?? 16 * s, hi: 0.05, inkW: 1.7 * s, inkHeavy: 3.4 * s, hatch: o.hatch ?? true, tex: 'mottle' + f.o.seed, texOp: 0.22, gritOp: 0.3, k: o.k ?? 0.9, castOp: 0.4, mat: 'bronze' }, o.look || {}));
+  if (E.Fig.surfDir || E.Fig.surfCollect) return d;   // the surface pass has beaten and lit it
   clip(f, d, () => {
     const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2, F = o.lit || (p => (p[0] - cx) / (w / 2 || 1) * L[0] + (p[1] - cy) / (h / 2 || 1) * L[1]), g = (o.facet || 15) * s;
     // hammer facets: each blow left a shallow dish: a dark crescent on the light's side of it, a lit one on the far side

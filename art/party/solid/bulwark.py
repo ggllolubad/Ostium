@@ -91,17 +91,20 @@ def legs(G,path):
         if not near: G.ball(k-f*4,(33,40,31),MAIL,bS,nu=60,nv=44,name='voider',lw=.9)
         G.tube(np.array([k+f*3-f*np.cos(q)*37+rgt(yaw)*np.sin(q)*36 for q in np.linspace(-1.5,1.5,24)]),3.6,LEATH,bS,rb=1.8,up=UP*0+f,exp=5,name='kneestrap',lw=.85)
         sabaton(G,a,yaw,bF,bS,.97,near=near)
-def aventail(G,HC,fh,rh,pts=13,rim=(50,47),drop=(44,-40)):
+def aventail(G,HC,fh,rh,pts=13,rim=(50,47),under=None):
     """the mail that hangs from the helm over the shoulders"""
     ph=2*np.pi
     def fn(U,V_):
         a=U*ph;q=np.abs(((U*pts)%1)*2-1);top=HC-UP*30+fh*(np.cos(a)*rim[0])[...,None]+rh*(np.sin(a)*rim[1])[...,None];al=a+np.radians(0)
         low=trunk(al,505-4*np.cos(al)-13*q*1.,17+4*np.sin(al*3+1)+15*np.exp(-((np.abs(np.sin(al))-1)/.5)**2)*0);m=trunk(al,532+0*al,14);w=V_[...,None]
-        return (1-w)**2*top+2*w*(1-w)*(m*.62+top*.38)+w**2*low
+        X=(1-w)**2*top+2*w*(1-w)*(m*.62+top*.38)+w**2*low
+        if under is not None: # (rim height, half width in front, at the side): within the rim it stays under the rim
+            y,rf,rs=under;d=X-HC;r=np.sqrt((d@nrm(fh)/rf)**2+(d@nrm(rh)/rs)**2);lim=HC[1]+y+ (d@nrm(fh))*np.tan(np.radians(-10))-40*np.maximum(r-1.10,0)*0;X[...,1]=np.where(r<1.13,np.minimum(X[...,1],np.where(V_<.10,1e9,lim)),X[...,1])
+        return X
     X,_=G.sheet(fn,300,52,3,MAIL,'head',out=lambda P:P-HC*V(1,0,1)-P*V(0,1,0)+UP*20,closed=True,name='aventail',uvs=(420,104),lw=1.15,tb=.08);return X
 def greathelm(G):
-    HC=V(64,580,16);yw=18.;pt=np.radians(-10);fh=fwd(yw)*np.cos(pt)+UP*np.sin(pt);rh=rgt(yw);uh=np.cross(rh,fh);uh=uh if uh[1]>0 else -uh
-    aventail(G,HC,fwd(yw),rh)
+    HC=V(64,592,16);yw=18.;pt=np.radians(-10);fh=fwd(yw)*np.cos(pt)+UP*np.sin(pt);rh=rgt(yw);uh=np.cross(rh,fh);uh=uh if uh[1]>0 else -uh
+    aventail(G,HC-UP*8,fwd(yw),rh,rim=(41,36),under=(-50,60,52))
     def sh(a,h,o=0.):
         k=np.interp(h,[-60,-20,14,48,66],[1.06,1.02,1.0,.93,.86]);c,q=np.cos(a),np.sin(a);rf=(57+o)*k;rs=(48+o)*k;pr=6*np.exp(-np.abs(a)/.22);c2=np.sign(c)*np.abs(c)**(2/2.35);q2=np.sign(q)*np.abs(q)**(2/2.35);return HC+fh*(c2*rf+pr*(c>0))[...,None]+rh*(q2*rs)[...,None]+uh*np.asarray(h,float)[...,None]
     A=lambda U:(U*2-1)*np.pi;out=lambda P:P-HC-uh*((P-HC)@uh)[:,None]
@@ -110,19 +113,19 @@ def greathelm(G):
     dent=lambda a,h:-6*np.exp(-((a-1.7)/.28)**2-((h-34)/13)**2)-5*np.exp(-((a-.95)/.2)**2-((h+36)/11)**2)
     G.sheet(lambda U,V_:sh(A(U),-52+108*V_,-6.),80,20,2,BLACK,'head',out=out,closed=True,name='dark',lw=0,tint=0)
     # lower plate, the upper shut over it behind, the sight left between them in front
-    X,_=G.sheet(lambda U,V_:(lambda a,h:sh(a,h,dent(a,h)))(A(U),(-62-13*np.exp(-(A(U)/.75)**2))*(1-V_)+(12-5*fr(A(U)))*V_),150,34,3.4,STEEL,'head',out=out,closed=True,name='lower plate',uvs=(330,72),lw=1.25);G.tube(np.vstack([X[0],X[0][:1]]),3.0,STEEL,'head',m=8,name='roll',lw=.8,tb=.05)
+    X,_=G.sheet(lambda U,V_:(lambda a,h:sh(a,h,dent(a,h)))(A(U),(-54-12*np.exp(-(A(U)/.75)**2))*(1-V_)+(12-5*fr(A(U)))*V_),150,34,3.4,STEEL,'head',out=out,closed=True,name='lower plate',uvs=(330,72),lw=1.25);G.tube(np.vstack([X[0],X[0][:1]]),3.0,STEEL,'head',m=8,name='roll',lw=.8,tb=.05)
     G.sheet(lambda U,V_:(lambda a,h:sh(a,h,3.2+dent(a,h)))(A(U),(5+12*fr(A(U)))*(1-V_)+62*V_),150,30,3.4,STEEL,'head',out=out,closed=True,name='upper plate',uvs=(330,54),lw=1.25,tb=.02)
     G.sheet(lambda U,V_:sh(A(U),62+7*np.sqrt(np.clip(1-V_**2,0,1)),3.2-(56)*(1-V_)),90,14,3,STEEL,'head',out=uh,closed=True,name='crown',uvs=(300,50),lw=1.1,tb=.08);
     X=np.array([sh(np.array(a),np.array(62.),4.) for a in np.linspace(0,2*np.pi,90)]);G.tube(X,2.6,STEEL,'head',m=8,name='roll',lw=.8,tb=.08)
     axs=lambda a,h:(lambda n:np.stack([np.cross(uh,n),uh,n]))(perp(out(sh(np.array([a]),np.array([h])))[0],uh))
     # lips of the sight, and the cross that holds the plates: iron, riveted
     for h,o in ((17.5,5.4),(6.4,2.2)): G.tube(sh(np.linspace(-1.14,1.14,60),np.full(60,h),o),2.6,STEEL,'head',m=8,name='lip',lw=.85,tb=.08)
-    def bar(U,V_): return sh((U-.5)*.30*(1+.9*np.exp(-((V_-.0)/.05)**2)+.9*np.exp(-((V_-1)/.05)**2)),-66+128*V_,6.4+1.6*np.cos((U-.5)*3))
+    def bar(U,V_): return sh((U-.5)*.30*(1+.9*np.exp(-((V_-.0)/.05)**2)+.9*np.exp(-((V_-1)/.05)**2)),-60+122*V_,6.4+1.6*np.cos((U-.5)*3))
     G.sheet(bar,18,60,3,BRASS,'head',out=fh,name='bar',uvs=(20,130),lw=1.05,tb=.16)
     for sgn in (1,-1):
         G.sheet(lambda U,V_:sh(sgn*(.12+1.18*U),(24.5+6*(V_-.5)*2*(1+.8*np.exp(-((U-1)/.05)**2))),6.6+1.1*np.cos((V_-.5)*3)),60,8,2.6,BRASS,'head',out=out,name='bar',uvs=(60,12),lw=1.,tb=-.04)
         for a in (.38,.72,1.06): Bl(sh(np.array(sgn*a),np.array(24.5),8.6),(2.4,2.4,1.5),STEEL,'head',ax=axs(sgn*a,24.5),lw=.55,name='rivet',tb=.1)
-    for h in (-58,-40,-20,38,54): Bl(sh(np.array(0.),np.array(float(h)),8.6),(2.8,2.8,2.),STEEL,'head',ax=axs(0,h),lw=.55,name='rivet',tb=.1)
+    for h in (-52,-36,-18,38,54): Bl(sh(np.array(0.),np.array(float(h)),8.6),(2.8,2.8,2.),STEEL,'head',ax=axs(0,h),lw=.55,name='rivet',tb=.1)
     for a in np.r_[np.linspace(1.5,2*np.pi-1.5,11)]: Bl(sh(np.array(a),np.array(12.),5.),(2.7,2.7,2.),STEEL,'head',ax=axs(a,12.),lw=.55,name='rivet',tb=.05)
     for a in np.linspace(.3,2*np.pi-.3,14): Bl(sh(np.array(a),np.array(55.),4.6),(2.4,2.4,1.8),STEEL,'head',ax=axs(a,55.),lw=.5,name='rivet',tb=.05)
     # breaths on his right side: rows of punched holes, a cross among them
@@ -275,8 +278,11 @@ def ao(M,n=36,dist=110.):
     a=1-h/n;F=M['F'];e=np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);e=np.vstack([e,e[:,::-1]]);d=np.bincount(e[:,0],minlength=len(a))+1
     for _ in range(5): a=(a+np.bincount(e[:,0],a[e[:,1]],len(a)))/d   # few rays: their noise must not read as fur on plate
     M['ao']=a.astype(np.float32)
+def middle(im):
+    """Cole, 2026-12-30: the heroes a touch down in contrast, the foes a touch up. Blacks lifted, whites held (picture premultiplied, rgb)"""
+    a=np.maximum(im[...,3:],1e-4);c=im[...,:3]/a;l=(c@np.array([.30,.55,.15],np.float32))[...,None];y=.040+.925*l;y=np.where(y>.62,.62+(y-.62)*.72,y);return np.dstack([np.clip(np.where(l>.02,c*(y/np.maximum(l,.02)),y),0,1)*a,im[...,3]]).astype(np.float32)
 def shoot(M,px=1.4,ss_=2,box=(-235,335,-26,735),**k):
-    import show; st=np.ascontiguousarray(M['ST'],np.float32); show.lib.stains(len(st),show.P(st)); return show.render(M,None,0,px,box,ss=ss_,**k)
+    import show; st=np.ascontiguousarray(M['ST'],np.float32); show.lib.stains(len(st),show.P(st)); k.setdefault('ink',.85);return middle(show.render(M,None,0,px,box,ss=ss_,**k))
 if __name__=='__main__':
     import cv2; w=sys.argv[1];px=float(sys.argv[2]) if len(sys.argv)>2 else 1.4;M=make(w);t=time.time();ao(M);print('ao',round(time.time()-t,1));O=os.environ.get('OUT','/tmp');pickle.dump(M,open(f'{O}/{w}.pkl','wb'),-1)
     im=shoot(M,px,2,smn=3000);a=np.maximum(im[...,3:],1e-4);cv2.imwrite(f'{O}/{w}.png',(np.dstack([np.clip(im[...,:3]/a,0,1)[...,::-1],np.clip(im[...,3],0,1)])*255+.5).astype(np.uint8));bg=np.array([128,126,122])/255;cv2.imwrite(f'{O}/{w}_g.png',(np.clip(im[...,:3]+bg*(1-im[...,3:]),0,1)[...,::-1]*255).astype(np.uint8));print('done',im.shape)

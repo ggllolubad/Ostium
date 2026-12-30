@@ -16,6 +16,7 @@ function talosSentinel() {
   const f = G.big(new Fig(G.foeBase(502, { groundY: GY, grimeY: 1230, inkW: 2.4, inkHeavy: 5, shadowTint: '#1e130e', mud: '#1a1210' })), S);
   const FL = (p, c, op) => f.flat(p, c, { op }), H = d => G.heavy(f, S, d), fold = (l, w, c) => G.fold(f, l, w * 1.4, c), B = (p, o = {}) => G.bronze(f, p, Object.assign({ s: S, facet: 17 }, o)), rv = (l, r = 3, c = P.bronze) => G.rivets(f, l, r * S, c), al = G.alongLine;
   const st = pal('#a07a40', { d: '#5b4026', dd: '#2a1b11', l: '#d8b066' }), sf = pal('#6f5630', { d: '#3f2e1e', dd: '#1d140e', l: '#a5834c' }), cape = pal('#3f3738', { d: '#231f22', dd: '#110f12', l: '#6b5f5c' }), lea = pal('#5f3a2a', { d: '#331f19', dd: '#170f0d', l: '#92614a' }), hair = pal('#37302f', { d: '#1f1b1c', dd: '#0e0c0d', l: '#6a5c56' });
+  f.stuff = { '#a07a40': 'bronze', '#6f5630': 'bronze', '#3f3738': 'cloth', '#5f3a2a': 'leather' };   // what each colour is made of (the surface pass)
   const PV = [530, 772], TO = [540, 716], N = [646, 424], SN = [536, 480], EN = [420, 652], WN = [560, 738], CN = [592, 750], SF = [722, 484], EF = [806, 640], WF = [868, 548], HC = [682, 300], HA = 0.05;
   const HN = [496, 806], KN = [390, 1040], AN = [268, 1262], HF = [586, 796], KF = [728, 1004], AF = [752, 1262];
   f.joint('pelvis', PV).joint('torso', TO, 'pelvis').joint('head', N, 'torso').joint('upperarm_n', SN, 'torso').joint('forearm_n', EN, 'upperarm_n').joint('hand_n', WN, 'forearm_n').joint('upperarm_f', SF, 'torso').joint('forearm_f', EF, 'upperarm_f').joint('hand_f', WF, 'forearm_f');
