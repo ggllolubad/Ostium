@@ -30,7 +30,9 @@ def ashlar(x0, x1, y0, y1, z, seed, skip=lambda x, y: False, d=.34):
 W0 = 5.05; NX, NY, NR = .0, 1.45, 1.32      # the niche: middle, the arch's spring, its half width
 niche = lambda x, y: abs(x - NX) < NR and (y < NY or (x - NX) ** 2 + (y - NY) ** 2 * 1.5 < NR ** 2)
 S.add(add(ashlar(-4.6, 4.6, 0, 3.6, W0, 3, niche)), 'stone', '#6d6a66', '#45434a', (0, .5, .5), shine=.10)
-S.add(add(ashlar(-1.62, 1.62, 0, 2.9, W0 + .78, 5)), 'stone', '#5f5c5a', '#3c3a42', (0, .5, .5), shine=.10)
+def wet_(m): lo, hi = m.V.min(0), m.V.max(0); return 0 if hi[1] > 1.36 or lo[1] > 1.2 or lo[0] > -.20 or hi[0] < -.40 else (2 if lo[0] < -.30 < hi[0] else 1)      # the courses under the spout have been wet for years: the stones themselves are dark, their joints are not touched
+BR = ashlar(-1.62, 1.62, 0, 2.9, W0 + .78, 5)
+for k_, c_, d_, sh_ in ((0, '#5f5c5a', '#3c3a42', .10), (1, '#4f4d4e', '#34333a', .16), (2, '#3d3c40', '#2a2a30', .45)): S.add(add([m for m in BR if wet_(m) == k_]), 'stone', c_, d_, (0, .5, .5), shine=sh_)
 V = []      # the arch's own stones
 for i in range(13):
     a0, a1 = np.pi * i / 13 + .008, np.pi * (i + 1) / 13 - .008; k = 1 / np.sqrt(1.5)
@@ -76,9 +78,8 @@ S.add(tube([(-.30, 1.24, 5.80), (-.30, 1.23, 5.42), (-.30, 1.195, 5.24)], [.050,
 S.add(tube([(-.30, 1.165, 5.235), (-.299, 1.10, 5.222), (-.302, .95, 5.21), (-.299, .72, 5.20), (-.30, .52, 5.20)], [.009, .006, .004, .005, .004], 7), 'plain', '#b8d4d8', '#6f98a0', shine=.9, gloss=30, ink=.25)
 stain = lambda pts, y, c, sd, k=.012: S.add(kit.slab(sg.Polygon(tk.ragged(pts, k * 1.6, k, sd)).buffer(0), .0015, 0, .0005, .012, sd, .001).move(0, y, 0), 'plain', c, ink=0, shadow=False, shine=.25)
 wall = lambda pts, z, c, sd: S.add(plate([tuple(p) for p in tk.ragged(pts, .02, .010, sd)], .002).move(0, 0, z), 'plain', c, ink=0, shadow=False)
-for i, (w0_, w1_, c1_, sd) in enumerate(((.075, .150, '#4a484c', 3), (.055, .118, '#3c3b40', 4), (.036, .086, '#302f34', 5), (.018, .050, '#26282a', 6))):      # where the water has run for years, wet through the middle
-    yy = np.linspace(1.17 - .01 * i, .50, 26); f_ = lambda y: w0_ + (w1_ - w0_) * ((1.17 - y) / .67) ** .7; j_ = lambda y, s: .012 * np.sin(y * 37 + s + i) + .007 * np.sin(y * 91 + s); q = [(-.30 - f_(y) + j_(y, 0), y) for y in yy] + [(-.30 + f_(y) + j_(y, 2), y) for y in yy[::-1]]
-    S.add(plate(q[::-1], .002).move(0, 0, W0 + .757 - .0022 * i), 'stone', c1_, c1_, (0, .5, .5), ink=0, shadow=False, shine=(.05, .1, .3, .7)[i])
+for i in range(90):      # moss, thickest in the joints under the spout
+    g = R.random(4); y = 1.12 - .62 * g[0] ** .8; x_ = -.30 + (g[1] - .5) * (.07 + .16 * g[0]) ; r_ = .006 + .012 * g[2]; S.add(ball(r_, r_ * .8, .006, 7).move(x_, y, W0 + .764), 'plain', ('#3c4630', '#4a5636', '#333c2c')[i % 3], ink=.15, shadow=False)
 # the lamp is gone from its chain
 for k in range(17): S.add(tube([(.70 + np.cos(t) * (.013 if k % 2 else .004), 2.30 - k * .046 + np.sin(t) * .026, 4.62 + np.cos(t) * (.004 if k % 2 else .013)) for t in np.linspace(0, 6.283, 13)[:-1]], .0052, 5, closed=True), 'iron', '#4a4848', '#5e3a26', (.1, 26, .2), shine=.3)
 S.add(tube([(.70, 1.54, 4.62), (.70, 1.49, 4.62), (.715, 1.455, 4.62), (.745, 1.455, 4.62), (.755, 1.49, 4.62)], .0075, 7), 'iron', '#4a4848', '#5e3a26', (.1, 26, .2), shine=.4)
@@ -137,13 +138,14 @@ dv = np.gradient(path, axis=0); dv /= np.linalg.norm(dv, axis=1)[:, None]; sd_ =
 S.add(thick(grid(lambda u, v: tuple(np.stack([np.interp(u * (n - 1), np.arange(n), path[:, k]) + np.interp(u * (n - 1), np.arange(n), sd_[:, k]) * (v - .5) * 2 * hw for k in range(3)], 0) + np.stack([0 * u, .010 * np.abs(np.sin(u * 17 + 1)) * (1 + (v - .5) * np.sin(u * 23)), 0 * u], 0)), 120, 5), .003), 'cloth', '#c4b697', '#85785e', (0, 420, 0, .12), shine=.03)
 vial(.10, .010, 2.36, [(.0001, 0), (.046, 0), (.053, .012), (.053, .150), (.042, .185), (.020, .204), (.020, .250), (.028, .258)], '#7a2a22', '#3c1512')      # a full one, stood up by whoever looked last
 px_, pz_ = .34, 2.27; S.add(lathe([(.0001, 0), (.062, 0), (.083, .034), (.086, .082), (.070, .112), (.074, .124), (.066, .124), (.060, .108), (.0001, .106)], 36, wear=.002, seed=6).move(px_, .010, pz_), 'plain', '#2f5a5c', '#16302f', shine=.9, gloss=18, ink=.9); S.add(lathe([(.0001, .106), (.052, .104), (.063, .098)], 26, cap=False).move(px_, .012, pz_), 'plain', '#b5702a', '#7a4416', shine=.8, gloss=14)      # yellow-brown salve, a finger's scoop out of it
-S.add(ball(.022, .006, .014, 12).move(px_ + .012, .118, pz_ - .012), 'plain', '#7a4416', ink=.3, shadow=False)
+S.add(add([tube([(px_ - .030 + .020 * k, .1165, pz_ - .030 + .006 * k), (px_ - .012 + .016 * k, .1185, pz_ + .002), (px_ + .016 + .008 * k, .1165, pz_ + .026)], [.002, .0042, .002], 6) for k in (0, 1)]), 'plain', '#c98638', '#8a4e1a', ink=.25, shadow=False, shine=.9, gloss=14)      # two fingers have been through it
 S.add(tube([(px_ + np.cos(t) * .074, .108, pz_ + np.sin(t) * .074) for t in np.linspace(0, 6.283, 29)[:-1]], .0065, 7, closed=True), 'cloth', '#a83a28', '#5a1c14')
 def rag2(p): q = p - A((px_ + .135, .012, pz_ + .055)); return s_ell(q, (0, .008, 0), (.075, .016, .060)) + .007 * noise(p * 30, 5) + .004 * np.sin(q[..., 0] * 80 + q[..., 2] * 40)
 drape(rag2, (px_ + .03, .010, pz_ - .04), (px_ + .25, .05, pz_ + .15), .005, ('#a5967a', '#6f614a'))      # its cover, pulled off and dropped
 
 # what cannot: a bottle broken where it fell, what was in it dried on the stone; an empty one rolled against the wall; the bowl upside down
-stain([(-.98, 2.30), (-.74, 2.24), (-.56, 2.33), (-.60, 2.47), (-.80, 2.53), (-1.00, 2.46)], .0125, '#2f2119', 5, .018); stain([(-.90, 2.33), (-.74, 2.31), (-.66, 2.38), (-.72, 2.45), (-.88, 2.46)], .0145, '#3c1a14', 6, .012); S.add(kit.slab(sg.Polygon(tk.ragged([(-.86, 2.35), (-.74, 2.33), (-.69, 2.38), (-.75, 2.43), (-.86, 2.43)], .02, .008, 7)).buffer(0), .002, 0, .001, .012, 7, .001).move(0, .0155, 0), 'plain', '#5a1c16', ink=0, shadow=False, shine=1.2, gloss=26)
+def pool(cx, cz, rx, rz, y, c, sd, sh=.1, gl=8): g = rng(sd); a_ = g.random(4) * 6.28; q = [(cx + rx * np.cos(t) * k, cz + rz * np.sin(t) * k) for t in np.linspace(0, 6.283, 90)[:-1] for k in (1 + .16 * np.sin(2 * t + a_[0]) + .10 * np.sin(3 * t + a_[1]) + .05 * np.sin(7 * t + a_[2]),)]; S.add(kit.slab(sg.Polygon(q).buffer(0), .0012, 0, .0004, .012, sd, .0006).move(0, y, 0), 'plain', c, ink=0, shadow=False, shine=sh, gloss=gl)
+pool(-.79, 2.40, .235, .115, .0120, '#3f342e', 5); pool(-.79, 2.40, .218, .105, .0128, '#33271f', 5); pool(-.78, 2.39, .150, .072, .0138, '#37190f', 6, .5, 16); pool(-.78, 2.39, .105, .046, .0150, '#4a1712', 7, 1.4, 30)      # what was in it: dried at the rim, still wet in the middle
 g_ = lathe([(.0001, 0), (.055, 0), (.066, .016), (.067, .070), (.063, .075), (.060, .020), (.0001, .010)], 30, seed=3); jag = g_.V[:, 1] > .05; an = np.arctan2(g_.V[:, 2], g_.V[:, 0]); g_.V[jag, 1] += (.030 * np.sin(an * 3 + 1) + .018 * np.sin(an * 7))[jag]; S.add(g_.rot('x', 8).move(-.80, .012, 2.42), 'plain', '#2f4a38', '#16241a', shine=1.1, gloss=34, ink=.9)
 for i, (x, z, k, a) in enumerate(((-.66, 2.34, .040, 20), (-.62, 2.46, .026, 80), (-.92, 2.33, .032, 140), (-.72, 2.27, .022, 200), (-.99, 2.42, .020, 10), (-.55, 2.40, .017, 60))): S.add(plate([(-k, -k * .5), (k * .8, -k * .7), (k * .5, k * .6), (-k * .3, k * .9)], .004, .001).rot('x', 90 - 14 * (i % 3)).rot('y', a).move(x, .020, z), 'plain', '#3e5e48', '#1c2e22', shine=1.1, gloss=34)
 su.bottle(b, (-1.78, .02, 3.30), h=.21, r=.050, liquid='#3a3a30', full=.04, lie=28, own=.3, seed=4, tag=False)
