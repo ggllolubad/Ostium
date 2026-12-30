@@ -87,7 +87,7 @@ def panel(S, x, y, z, w, h, name, gilt=False, lean=14, seed=1):
 
 def portrait(S, im, name, key, dim=1.0):
     """the ruler painted on the board: their drawn head on a dark ground, in the light that falls on the board"""
-    J = json.load(open(os.path.join(ROOT, 'data/rigs_li/%s.json' % key))); t = Image.open(os.path.join(RIG, key, 'full.webp')).convert('RGBA'); fb = J['full_box']; px = t.width / fb[2]; cw, ch = J['canvas']; g = FRAMES.get(key, (.12, .08, .76, .62)); a, b = cw * g[0], ch * g[1]; w_ = cw * g[2]; P = A(SPOTS[name]['poly']); W, H_ = SPOTS[name]['size']; h_ = w_ * H_ / W
+    J = json.load(open(os.path.join(ROOT, 'data/rigs_li/%s.json' % key))); t = Image.open(os.path.join(RIG, key, 'full.webp')).convert('RGBA'); fb = J['full_box']; px = t.width / fb[2]; cw, ch = J['canvas']; g = FRAMES.get(key, (.12, .08, .76, .62)); a, b = cw * g[0], ch * g[1]; w_ = cw * g[2]; P = A(SPOTS[name]['poly']); W, H_ = SPOTS[name]['size']; h_ = w_ * H_ / W; b = min(b, fb[1] + fb[3] * .97 - h_)      # never past where the figure ends
     c = t.crop([round(v) for v in ((a - fb[0]) * px, (b - fb[1]) * px, (a + w_ - fb[0]) * px, (b + h_ - fb[1]) * px)]); bg = Image.new('RGBA', c.size, (44, 30, 22, 255)); bg.alpha_composite(c); p = np.asarray(bg.convert('RGB'), np.float32) / 255; x0, y0, sc, W0, H0 = S.view
     # the board's own outline runs (left foot, right foot, up the arch): its box gives the warp
     lo = P[np.argmax(P[:, 1] - P[:, 0] * .2)]; ys, xs = P[:, 1], P[:, 0]; q = np.float32([[(xs.min() - x0) * sc, (ys.min() - y0) * sc], [(xs.max() - x0) * sc, (ys.min() - y0) * sc], [(xs.max() - x0) * sc, (ys.max() - y0) * sc], [(xs.min() - x0) * sc, (ys.max() - y0) * sc]])
@@ -127,8 +127,8 @@ def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1,
 
 BOOT = 112.        # its sole away from us
 COM = [('hunt', 'rl_rearguard_horn', .25), ('road', 'rl_spurred_boot', .21), ('purge', 'rl_drum_of_the_charge', .23), ('delve', 'rl_canary_cage', .25), ('escort', 'rl_pilgrim_badge', .20)]
-SUP = [('food_2', .95, 10.575, .165), ('light_2', 1.15, 10.60, .16), ('fl_heal', 1.335, 10.60, .12), ('medicine', .86, 10.39, .115), ('tools', 1.12, 10.40, .18)]
-DX = (-1.42, -1.00, .92, 1.33)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
+SUP = [('food_2', .95, 10.575, .165), ('light_2', 1.15, 10.60, .16), ('fl_heal', 1.335, 10.60, .12), ('tools', .90, 10.345, .16), ('medicine', 1.085, 10.375, .115)]
+DX = (-1.42, -1.00, .97, 1.37)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
 PARTY = [('elementalist', -1.82, False, ('#3f7f98', '#1f4654')), ('duelist', -1.04, False, ('#98403c', '#541e1c')), ('bulwark', 1.10, True, ('#6478a4', '#323c56')), ('vessel', 1.92, True, ('#b3a588', '#6d6248'))]
 
 
@@ -205,14 +205,14 @@ def pillow(S, x, z, w=.32, c=('#2c4470', '#16233e')):
     put(S, b, 'pillow'); return H + .0535 * k
 
 
-def great_key(S, x, y, z, world=None, L=.30, ry=8, name='go'):
+def great_key(S, x, y, z, world=None, L=.235, ry=8, name='go'):
     """the key of a door: a fourfold bow with the door's sign in it, a collar, a long shank, a bit cut with wards; bright where hands have held it"""
     b = kit.B(); a = np.linspace(0, 6.283, 90)[:-1]; R = .036 * (1 + .22 * np.cos(a * 4)); O = np.stack([np.cos(a) * R, np.sin(a) * R], 1); br = lambda m: b.brass(m, 0, ('#e6b94e', '#8a6424'), shine=1.15)
     br(plate(O, .0090, .0026, [O * .66])); [br(ball(.0062, .0062, .0062, 12).move(np.cos(t) * .0455, np.sin(t) * .0455, .0045)) for t in (1.571, 3.1416, 4.712)]
     if world: b.brass(add([plate(A(e, float) * .0215, .0050, .0008).rot('z', 90).move(0, 0, .002) for e in RC.EMB[world]]), 0, ('#e6b94e', '#8a6424'))
     X = np.linspace(.040, L - .040, 24); br(tube(np.stack([X, 0 * X, 0 * X + .0045], 1), np.where(X < .066, .0082 - .0024 * np.abs(np.sin((X - .040) * 240)), np.where(X > L - .052, .0066, .0050)), 14)); br(ball(.0066, .0066, .0066, 12).move(L - .036, 0, .0045))
     x0 = L - .092; B_ = [(x0, -.003), (x0, -.040), (x0 + .010, -.040), (x0 + .010, -.026), (x0 + .016, -.026), (x0 + .016, -.046), (x0 + .028, -.046), (x0 + .028, -.030), (x0 + .034, -.030), (x0 + .034, -.040), (x0 + .044, -.040), (x0 + .044, -.003)]; br(plate(A(B_), .0068, .0014).move(0, 0, .0011))
-    for m, *_ in b.parts: m.V = m.V * (1, 1.25, 1.25); m.rot('x', 90).move(-L * .42, 0, 0).rot('y', ry).rot('x', KT).move(x, y + .012, z)
+    for m, *_ in b.parts: m.V = m.V * (1, 1.25, 1.25); m.rot('x', 90).move(-L * .42, 0, 0).rot('y', ry).rot('x', KT).move(x, y + .003, z)
     put(S, b, name)
 
 
@@ -258,11 +258,11 @@ def wafers(S, n, x, z, seed=4):
     stacks.sort(reverse=True); P = []                                                   # the tall ones at the back and in the middle, the rest round them
     P = [((i + .5 * (j % 2)) * .0585, j * .0535) for i in range(-9, 10) for j in range(-6, 7)]; P = sorted(P, key=lambda q: (q[0] * .80) ** 2 + (q[1] * 1.25) ** 2 + .0001 * q[0])[:len(stacks)]; order = sorted(range(len(P)), key=lambda i: -P[i][1] + .35 * abs(P[i][0])); a = np.linspace(0, 6.283, 53)[:-1]; W, C, G = [], [], []
     for k, i in zip(stacks, order):
-        px, pz = P[i][0] + r.normal() * .003, P[i][1] + r.normal() * .003; lx, lz = r.normal(size=2) * .0007
+        px, pz = P[i][0] + r.normal() * .003, P[i][1] + r.normal() * .003; lx, lz = r.normal(size=2) * .00022
         for j in range(k):
             q = R0 * (1 + .020 * np.sign(np.sin(a * 13))); m = plate(np.stack([np.cos(a) * q, np.sin(a) * q], 1), h * .94, .0011).rot('x', 90).rot('y', float(r.uniform(0, 360))); dx, dz = px + lx * j + r.normal() * .0009, pz + lz * j + r.normal() * .0009; m.move(x + dx, H + h * (j + 1), z + dz); W.append(m)
         top = H + h * k; ry = float(r.uniform(-50, 50)); e = [box(-.0028, .0028, 0, .0011, -.0165, .0165, .0003), box(-.0165, .0165, 0, .0011, -.0028, .0028, .0003)]; C.append(add(e).rot('y', ry).move(x + dx, top, z + dz)); G.append(tube([(x + dx + np.cos(t) * .0205, top + .0002, z + dz + np.sin(t) * .0205) for t in np.linspace(0, 6.283, 31)[:-1]], .0008, 4, closed=True))
-    b.add(add(W), 'food', '#f0e2ba', '#cdb17a', (.10, .3), shine=.14, ink=.34); b.add(add(C), 'food', '#a5854e', '#86683a', (.1, .3), shine=.05, ink=.5); b.add(add(G), 'food', '#b0925c', '#8a6e40', (.1, .3), shine=.05, ink=.3)
+    b.add(add(W), 'food', '#f8eecf', '#dcc796', (.06, .3), shine=.16, ink=.16); b.add(add(C), 'food', '#a5854e', '#86683a', (.1, .3), shine=.05, ink=.5); b.add(add(G), 'food', '#b0925c', '#8a6e40', (.1, .3), shine=.05, ink=.3)
     for i in range(min(9, 2 + n // 30)): t = r.uniform(3.6, 5.8); q = .031 * np.sqrt(len(stacks)) + r.uniform(.035, .075); b.add(ball(.0042, .0022, .0036, 8).move(x + np.cos(t) * q * 1.2, H + .002, z + np.sin(t) * q * .8), 'food', '#e2d2a8', '#b89c66', (.1, .3), ink=.6)
     put(S, b, 'won')
 
@@ -272,7 +272,7 @@ def press(S):
     """the first descent is won: another door stands open, its key on the cushion; what was won lies stacked on the table, and the lantern is the way home"""
     cx = 1.94; board(S, cx); folk(S, cx); commissions(S, cx); begin(S, cx, world='rime'); stub(S, cx, -1.30, 10.46, .06, .34)
     for i, p in enumerate(PARTY): deck(S, cx + DX[i], H, 11.10, p[3], (-7, 4, -3, 6)[i], name='deck_%d' % i, seed=i + 2, w=.135)
-    thing(S, 'rl_drowned_lantern', cx, H, 11.20, .26, 'gift'); keys(S, cx - .52, 10.50, ['drowned', 'mire', 'foundry'], None, .80); wafers(S, WON, cx - 1.02, 10.50); lamp_home(S, cx + 1.02, 10.44)
+    thing(S, 'rl_drowned_lantern', cx - .26, H, 11.13, .24, 'gift'); keys(S, cx - .52, 10.55, ['drowned', 'mire', 'foundry'], None, .80); wafers(S, WON, cx - .96, 10.50); lamp_home(S, cx + 1.13, 10.44)
 
 
 def lamp_home(S, x, z):
@@ -310,7 +310,7 @@ def ringy_(x, y, z, r): return add([tube([(x + np.cos(t) * r, y + o + .010 * np.
 def road(S, x0, x1, z, best=3):
     """the endless road as it is told: a strip of linen half unrolled, a small door for every world and a small waystone after it; the rest of the strip is still on its roll"""
     cloth(S, x0, x1, z - .125, z + .115, H, ('#a39472', '#6f6248'), 7, .004); b = kit.B(); r = rng(6); y = H + .0045; f = lambda t: z - .006 + .020 * np.sin((t - x0) * 5.2)
-    b.cloth(add([tube(np.stack([np.linspace(x1 - .004, x1 + .004, 2) * 0 + x1 + np.cos(t) * q, 0 * np.zeros(2) + H + .036 + np.sin(t) * q, A((z - .122, z + .112))], 1), .0042, 6) for q in (.034, .027, .020, .012) for t in np.linspace(0, 6.283, int(q * 900))]), ('#a39472', '#6f6248')); b.wood(tube([(x1, H + .036, z - .150), (x1, H + .036, z + .140)], .0085, 12), ('#6a4428', '#3e2614')); [b.wood(ball(.015, .015, .012, 14).move(x1, H + .036, q), ('#6a4428', '#3e2614')) for q in (z - .155, z + .146)]
+    q_ = np.linspace(z - .122, z + .112, 9); b.cloth(tube(np.stack([0 * q_ + x1, 0 * q_ + H + .036, q_], 1), .036, 30), ('#b9aa86', '#83745a')); b.paint(tube([(x1 + np.cos(t) * (.032 - t * .0011), H + .036 + np.sin(t) * (.032 - t * .0011), z - .1235) for t in np.linspace(0, 20, 130)], .0012, 4), '#5c4e36', ink=0); b.wood(tube([(x1, H + .036, z - .150), (x1, H + .036, z + .140)], .0085, 12), ('#6a4428', '#3e2614')); [b.wood(ball(.015, .015, .012, 14).move(x1, H + .036, q), ('#6a4428', '#3e2614')) for q in (z - .155, z + .146)]
     T = np.arange(x0 + .03, x1 - .05, .030); b.paint(add([box(t, t + .017, y, y + .0012, -.0028, .0028, .0004).rot('y', 0).move(0, 0, float(f(t))) for t in T]), '#6d2a20', ink=.0)
     n = 4; X = np.linspace(x0 + .10, x1 - .20, n * 2 - 1); a = np.linspace(0, np.pi, 14); arch = lambda w, h, k=0.: np.concatenate([[(-w / 2 - k, 0), (w / 2 + k, 0)], np.stack([np.cos(a) * (w / 2 + k), h - w / 2 + np.sin(a) * (w / 2 + k)], 1)])
     for i, x in enumerate(X):
@@ -322,14 +322,19 @@ def road(S, x0, x1, z, best=3):
         else:                                                                            # a waystone, a light on its shoulder
             O = [(-.031, 0), (.033, 0), (.029, .062), (.020, .083), (.002, .091), (-.018, .084), (-.028, .060)]; b.stone(g(roughen(plate(A(O), .024, .004), .0010, 60, i, 2)), ('#a8a9a2', '#70726e')); b.paint(g(add([plate(A([(q, .030), (q + .0028, .030), (q + .0028, .042), (q, .042)]), .001).move(0, 0, -.0022) for q in np.linspace(-.016, .012, 5)] + [plate(arch(.016, .022) + (0, .050), .001).move(0, 0, -.0022)])), '#2a2826', ink=0); b.flame(tuple(g(Mesh(A([[.012, .088, .010]]), np.zeros((0, 3), int))).V[0]), .026)
         q = S.stage(A((x, H, zz - .03))); SPOTS['road_%d' % i] = [float(q[0]), float(q[1])]
-    x = X[best * 2 - 1] + .058; zz = float(f(x)) - .012; b.iron(tube([(x, y, zz), (x + .002, y + .150, zz)], .0026, 7), 0, ('#8a6a3a', '#5a4020')); b.cloth(tk_flag(x + .002, y + .148, zz), ('#a82f26', '#5e1a16')); q = S.stage(A((x + .03, y + .15, zz))); SPOTS['best'] = [float(q[0]), float(q[1])]
+    x = X[best * 2 - 1] + .030; zz = float(f(x)) - .012; b.iron(tube([(x, y, zz), (x + .002, y + .150, zz)], .0026, 7), 0, ('#8a6a3a', '#5a4020')); b.cloth(tk_flag(x + .002, y + .148, zz), ('#a82f26', '#5e1a16')); q = S.stage(A((x + .03, y + .15, zz))); SPOTS['best'] = [float(q[0]), float(q[1])]
     put(S, b, 'road')
 def tk_flag(x, y, z): g = grid(lambda u, v: (x + u * .066, y - v * (.040 - .0 * u) - .004 * np.sin(u * 5), z + .008 * np.sin(u * 6.5)), 14, 6); g2 = g.copy(); g2.F = g2.F[:, ::-1]; g2.V = g2.V + (0, 0, .0012); return add([g, g2])
 
 
+def dusk(S, k=.12):
+    """the wall and its doors fall into the dark, so that what stands before them stands free"""
+    for l in S.lamps:
+        if l['p'][2] > RZ - 1.1: l['k'] = l['k'] * k
+    S.glows = [q for q in S.glows if not (q[0][2] > RZ - .8)]
 def endless(S):
     """the endless descent: the company stands at the door that stands in no wall; on the table the road is laid out, world and waystone and world, and the key lies on its cushion"""
-    cx = EX; board(S, cx); standing(S, cx, 13.05, ENDLESS); dress(S, cx, [(k, x + (-.06 if x < 0 else .02), f, c) for k, x, f, c in PARTY]); road(S, cx - .62, cx + .66, 10.94); begin(S, cx)
+    cx = EX; dusk(S); board(S, cx); S.lamp((cx, 1.1, 12.80), RC.GLOW[ENDLESS], 1.5, .25, 8, .45); S.lamp((cx - .5, 2.5, 11.0), '#ffd0a0', 1.5, .25, 6, .35); base.keeper_shadow(S, (cx, 0, 13.1), 2.6, .8); standing(S, cx, 12.95, ENDLESS); dress(S, cx, [(k, x + {'duelist': -.17, 'elementalist': -.10, 'bulwark': .20, 'vessel': .14}[k], f, c) for k, x, f, c in PARTY]); road(S, cx - .62, cx + .60, 10.94); begin(S, cx)
 ENDLESS = 'spire'
 
 

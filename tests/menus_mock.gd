@@ -224,7 +224,7 @@ func commissions(chosen := 0) -> void:
 
 func supplies() -> void:
 	for q in [["sup_medicine", "2 tinctures"], ["sup_light", "8 candles"], ["sup_fl", "2 flasks"], ["sup_food", "11 bread"], ["sup_tools", "2 tools"]]:
-		p(q[1], Vector2(mid(q[0]) - (26 if q[0] == "sup_food" else 0), foot(q[0]) - 2), 18, CREAM, 1, true, 160)
+		p(q[1], Vector2(0, -7 if q[0] == "sup_food" else 0) + Vector2(mid(q[0]) - (34 if q[0] == "sup_food" else (-16 if q[0] == "sup_light" else 0)), foot(q[0]) - 2), 18, CREAM, 1, true, 160)
 
 ## The key on its cushion is the way on.
 func begin(t: String, sub := "") -> void:
@@ -308,9 +308,9 @@ func _pack() -> void:
 func _press() -> void:
 	pic("press")
 	on_table()
-	title("The threshold", "The Drowned King is slain. The company may press on, or go home.")
+	title("The threshold", "The Drowned King is slain, and the Sundered Rime stands open. Press on, or go home.")
 	company([[21, 30, 50], [14, 28, 35], [33, 42, 20], [19, 31, 64]])
-	p("yours if you press on", Vector2(mid("gift"), 640), 17, GILT, 1, true)
+	p("Drowned Lantern, if you press on", Vector2(J["gift"][2] + 14, 620), 18, GILT, 0, true)
 	commissions()
 	p("%s Ostia won" % OS.get_environment("WON") if OS.get_environment("WON") != "" else "148 Ostia won", Vector2(mid("won"), foot("won") + 4), 22, CREAM)
 	p("half is lost if you fall", Vector2(mid("won"), foot("won") + 29), 17, RED, 1, true)
@@ -322,17 +322,16 @@ func _press() -> void:
 	L.scale = Vector2.ONE * 1.6
 	link("Go home", Vector2(mid("home") - 74, foot("home") + 2))
 	p("with all 148 Ostia", Vector2(mid("home"), foot("home") + 38), 17, SOFT, 1, true)
-	begin("Press on", "Door III, the Sundered Rime")
+	begin("Press on")
 
 func _endless() -> void:
 	pic("endless")
 	on_table()
-	title("The Endless Descent", "Behind this door lies any world, and behind that one another.")
+	title("The Endless Descent", "World after world. At each waystone the company rests, keeps all it holds, and goes home or on.")
 	company()
 	for q in [["road_0", "a world"], ["road_1", "a waystone"], ["road_2", "a world"], ["road_3", "a waystone"]]:
 		p(q[1], Vector2(J[q[0]][0], J["road_0"][1] + 10), 17, Color("4a2a1c"), 1, true, 160).add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
 	p("the furthest yet: 3 worlds", Vector2(J["best"][0] - 4, J["road_0"][1] + 10), 17, Color("8a221a"), 1, true, 240).add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
-	p("At every waystone: rest, keep all you hold, and go home or swear a vow and go on.", Vector2(800, 748), 18, SOFT, 1, true, 760)
 	supplies()
 	vow("Swollen Dead", "+10% Ostia")
 	begin("Descend")
@@ -430,14 +429,19 @@ func _waystone() -> void:
 		if hot:
 			shine(Vector2(800, 690), Vector2(700, 560), 0.36)
 			on.get_child(-1).reparent(c.shadows)
-		slate(c, "vow_%d" % i, Color.WHITE if hot else Color(0.84, 0.84, 0.88), false)
+		slate(c, "vow_%d" % i, Color.WHITE if hot else Color(0.66, 0.66, 0.72), false)
 		var q: Array = V[i]
 		var t: Dictionary = T["vow_%d" % i]
 		var at := Vector2(c.far.see(Vector3([-0.80, 0.0, 0.80][i], 0.02, 2.66)).x, t.at[1] + t.o[1])
 		ink(q[0], at + Vector2(0, 16), 35, Color("7c1d14") if hot else Color("33211a"))
 		ink(q[1], at + Vector2(0, 58), 22, Color("33211a"), 1, true, 320)
 	for i in 4:
-		slate(c, "gift_%d" % i)
+		thing("vow_1")
+		var gf := Node2D.new()
+		gf.position = Vector2(T["gift_%d" % i].at[0], T["gift_%d" % i].at[1])
+		for s3 in thing("gift_%d" % i):
+			gf.add_child(s3)
+		c.shadows.add_child(gf)
 	for i in 3:
 		p("for " + V[i][2], Vector2(X[i], 832), 26, GILT if i == 1 else CREAM)
 		p(V[i][3], Vector2(X[i], 864), 20, SOFT, 1, true, 360)
@@ -464,7 +468,7 @@ func _path() -> void:
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		var k := 0.635
 		s.scale = Vector2(-k if i == 2 else k, k)
-		s.position = Vector2(300 + i * 500, 496 if i != 1 else 488)
+		s.position = Vector2([375, 800, 1250][i], 496 if i != 1 else 488)
 		s.modulate = Color(1.0, 0.97, 0.92) if i == sel else Color(0.60, 0.60, 0.65)
 		var g := TextureRect.new()
 		g.texture = load("res://assets/art/ui/shop/light.png")
@@ -478,10 +482,10 @@ func _path() -> void:
 	c.fire.position = Vector2(590, 484)
 	title("Bertram reaches level 4", "Whom will he become?")
 	var N := ["Last Bastion", "Ironwarden", "Thornguard"]
-	var S := ["the more scars, the harder to move", "foes freeze where he stands", "whoever strikes him bleeds"]
+	var S := ["no step back", "foes freeze where he stands", "whoever strikes him bleeds"]
 	for i in 3:
-		var x := 300.0 + i * 500
-		p(N[i], Vector2(x, 516), 34, GILT if i == sel else CREAM)
+		var x: float = [404.0, 800.0, 1212.0][i]
+		p(N[i], Vector2(x, 516), 31, GILT if i == sel else CREAM)
 		p(S[i], Vector2(x, 556), 21, CREAM if i == sel else SOFT, 1, true, 470)
 	var W := [["1 Frost", "on the front foe"], ["4 Block", "1 Frost on every foe"], ["8 Block", "and Fortify"]]
 	thing("vow_1")
@@ -496,7 +500,7 @@ func _path() -> void:
 		p("level " + ["4", "7", "10"][i], at.call(2.44) - Vector2(0, 13), 20, SOFT, 1, true)
 		p(W[i][0], at.call(2.25) - Vector2(0, 24), 38, GILT if hot else CREAM)
 		p(W[i][1], at.call(2.07) - Vector2(0, 12), 22, CREAM if hot else SOFT, 1, true)
-	p("as every fight begins", c.far.see(Vector3(0.66, 0.02, 1.87)) - Vector2(0, 10), 19, SOFT, 1, true)
+	p("As every fight begins", Vector2(1110, 607), 21, SOFT)
 	var ids: Array = []
 	for cid in Data.CARDS:
 		if Data.CARDS[cid].get("sub", "") == P[sel] and not String(cid).ends_with("+"):

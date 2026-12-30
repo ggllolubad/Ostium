@@ -34,7 +34,7 @@ def waystone():
         x, y = (r.uniform(-.30, .30), abs(r.normal()) * .055) if i < 62 else (-.215 + r.normal() * .022, .98 + r.normal() * .06); q = r.uniform(.008, .022); b.add(f(ball(q, q * .7, q * .4, 8, .002, i).move(x, y + .01, -fr - .004)), 'plain', ('#59653e', '#4a5636', '#6b7348')[i % 3], None, (0, 0, 0), shine=.02, ink=.35)
     r = rng(4)
     yt = lambda x: float(max(q[1] for q in top if abs(q[0] - x) < .035)) - .010
-    for x, y, zz, hh in ((-.150, yt(-.150), .07, .060), (-.085, yt(-.085), .11, .038), (.165, yt(.165), .08, .046)): b.wax(f(lathe([(.0001, 0), (.021, 0), (.019, hh * .5), (.017, hh), (.0001, hh)], 16, wear=.002, seed=int(hh * 900)).move(x, y, zz)), '#cbb98e', y + hh, .6); b.flame(tuple(f(Mesh(A([[x, y + hh + .004, zz]]), np.zeros((0, 3), int))).V[0]), .045)
+    for x, y, zz, hh in ((-.150, yt(-.150), .07, .060), (-.085, yt(-.085), .11, .038)): b.wax(f(lathe([(.0001, 0), (.021, 0), (.019, hh * .5), (.017, hh), (.0001, hh)], 16, wear=.002, seed=int(hh * 900)).move(x, y, zz)), '#cbb98e', y + hh, .6); b.flame(tuple(f(Mesh(A([[x, y + hh + .004, zz]]), np.zeros((0, 3), int))).V[0]), .045)
     for i in range(9): q = r.uniform(.03, .07); x = r.uniform(-.36, .36); b.stone(roughen(ball(q, q * .6, q * .8, 14, .004, i, .3), .006, 14, i, 2).move(x, q * .3, z - .13 - r.uniform(0, .06) + abs(x) * .2), ('#6c706e', '#4a4e4e'))
     return b
 
@@ -109,7 +109,7 @@ def writ(i):
     """a vow written out, not yet sworn: a leaf of rag paper that was folded in three and will not lie flat, its lower edge torn, held by the order's wax on two ends of linen"""
     b = kit.B(); r = rng(40 + i); w, d = .70, .55; x, z = VX[i], 2.60; O = [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]; P = tk.ragged(O, .012, .0022, 50 + i)
     lo = P[:, 1] < -d / 2 + .012; P[lo, 1] += np.abs(geo.fbm(np.stack([P[lo, 0] * 26, 0 * P[lo, 0] + i, 0 * P[lo, 0]], -1), 5 + i, 3)) * .030
-    def rise(u, v): f = sum(k * np.exp(-((v - c - .012 * np.sin(u * 5 + i)) / .010) ** 2) for c, k in ((-.088, .010), (.098, .012))); e = np.maximum(np.abs(u) / (w / 2), 0) ** 6 * (.022 + .010 * np.sin(v * 9 + i)) + (np.maximum(np.abs(v) / (d / 2), 0) ** 7) * .014; return f + e + .0022 * geo.fbm(np.stack([u * 9, v * 9, 0 * u + i], -1), 8, 3)
+    def rise(u, v): f = sum(k * np.exp(-((v - c - .012 * np.sin(u * 5 + i)) / .010) ** 2) for c, k in ((-.088, .0030), (.040, .0032))); e = np.maximum(np.abs(u) / (w / 2), 0) ** 6 * (.022 + .010 * np.sin(v * 9 + i)) + (np.maximum(np.abs(v) / (d / 2), 0) ** 7) * .014; return f + e + .0022 * geo.fbm(np.stack([u * 9, v * 9, 0 * u + i], -1), 8, 3)
     b.add(tk.sheet(P, 0, .0016, rise, .009, 5 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .55), shine=.04)
     for s_, a_, l_ in ((-1, 9, .150), (1, -13, .128)):
         W_ = .0190; m = grid(lambda p, q: ((q - .5) * 2 * W_, .016 + .004 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m = m if True else m; m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0016, 0); g_ = lambda q: q.rot('y', a_).move(s_ * .014, 0, -d / 2 + .030); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 700, .1); b.cord(g_(add([tube([(q, .017, -l_ + .002), (q + r.normal() * .003, .008, -l_ - r.uniform(.006, .016))], .0009, 4) for q in np.linspace(-W_, W_, 8)])), ('#cbbb96', '#8b7a5a'))
@@ -122,12 +122,12 @@ def writ(i):
 
 def spread():
     """a hero's own cloth, spread wide, its hem sewn in pale thread, two seams dividing the three steps of the path; at its left a bedroll in straps, for the cards to lean on"""
-    b = kit.B(); x0, x1, z0, z1 = -1.24, 1.38, 1.76, 2.56; c = ('#51638f', '#2f3b5a'); P = tk.ragged([(x0 + .05, z0), (x1 + .05, z0), (x1, z1), (x0, z1)], .03, .006, 9)
+    b = kit.B(); x0, x1, z0, z1 = -1.24, 1.29, 1.76, 2.56; c = ('#51638f', '#2f3b5a'); P = tk.ragged([(x0 + .05, z0), (x1 + .05, z0), (x1, z1), (x0, z1)], .03, .006, 9)
     fo = lambda u, v: .0045 * (1 + geo.fbm(np.stack([u * 4, v * 6, 0 * u], -1), 4, 3)) + sum(k * np.exp(-((u - a - s_ * (v - 2.15)) / w_) ** 2) * (.4 + .6 * np.abs(np.sin(v * 3 + a))) for a, s_, k, w_ in ((-.52, .15, .012, .020), (.10, -.10, .010, .018), (.92, .12, .011, .022), (1.24, -.2, .010, .018)))
     b.cloth(tk.sheet(P, .014, .004, fo, .020, 3, .003), c, 560, .12); mid = P.mean(0); H_ = np.concatenate([P, P[:1]]); H_ = mid + (H_ - mid) * (1 - .034 / np.maximum(np.abs(H_ - mid).max(1), .3))[:, None]; b.cord(tk.stitches(H_, .019, .022, .012, .0020, rise=fo), ('#c9b88c', '#8c7a52'))
     for x in STEP[1:]: b.cord(tk.stitches(A([(x - .195, z0 + .12), (x - .200, z1 - .12)]), .019, .016, .012, .0017, rise=fo), ('#c9b88c', '#8c7a52'))
-    L = np.linspace(-1.20, -.06, 40); R_ = .104 + .004 * np.sin(L * 31) + .003 * np.sin(L * 13) - sum(.018 * np.exp(-((L - q) / .045) ** 2) for q in (-1.00, -.27)) - .02 * np.exp(-((L + 1.20) / .03) ** 2) - .02 * np.exp(-((L + .06) / .03) ** 2); b.cloth(roughen(tube(np.stack([L, 0 * L + .112, 0 * L + 2.325], 1), R_, 30), .0035, 16, 3, 2), ('#77736a', '#4c4a46'), 420, .0)
-    for x in (-1.205, -.055): b.cloth(tube([(x + .001 * np.cos(t), .112 + np.sin(t) * .088 * (1 - t / 26), 2.325 + np.cos(t) * .088 * (1 - t / 26)) for t in np.linspace(0, 22, 150)], .0042, 5), ('#8a867c', '#56544e'))
+    L = np.linspace(-1.20, -.06, 40); R_ = .104 + .004 * np.sin(L * 31) + .003 * np.sin(L * 13) - sum(.018 * np.exp(-((L - q) / .045) ** 2) for q in (-1.00, -.27)) - .02 * np.exp(-((L + 1.20) / .03) ** 2) - .02 * np.exp(-((L + .06) / .03) ** 2); b.cloth(roughen(tube(np.stack([L, 0 * L + .112, 0 * L + 2.325], 1), R_, 30), .0035, 16, 3, 2), ('#7a3428', '#471c16'), 420, .0); [b.cloth(tube(np.stack([np.linspace(q - .016, q + .016, 7), 0 * np.linspace(0, 1, 7) + .112, 0 * np.linspace(0, 1, 7) + 2.325], 1), .1045, 30), ('#cdbb8e', '#8d7a52'), 420, 0) for q in (-1.11, -.86, -.41, -.16)]
+    for x in (-1.205, -.055): b.cloth(tube([(x + .001 * np.cos(t), .112 + np.sin(t) * .088 * (1 - t / 26), 2.325 + np.cos(t) * .088 * (1 - t / 26)) for t in np.linspace(0, 22, 150)], .0042, 5), ('#8c4434', '#522218'))
     for x in (-1.00, -.27): b.leather(tube([(x + .004 * np.sin(t), .112 + np.sin(t) * .0925, 2.325 + np.cos(t) * .0925) for t in np.linspace(0, 6.283, 40)[:-1]], .0085, 7, closed=True), ('#6a4128', '#3c2416')); b.brass(tube([(x - .013, .197, 2.283), (x + .013, .197, 2.283), (x + .013, .180, 2.262), (x - .013, .180, 2.262)], .0030, 6, closed=True), .1)
     return b
 STEP = (.22, .66, 1.10)
@@ -139,7 +139,7 @@ def one(a):
     out, n = a; J, f = T[n]
     if isinstance(f, str):                                                                # a thing the game has, drawn for this place at its full fineness
         import spoils
-        s = tc.Cam(**J['camera']).stage(A((GX[int(n[-1])], .014, 2.02))); pl = dict(at=[float(s[0]), float(s[1])], y=.014, m=(.27, .24, .215, .235)[int(n[-1])], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, f, pl, 3.2); Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; return n, w
+        s = tc.Cam(**J['camera']).stage(A((GX[int(n[-1])], .014, 2.02))); pl = dict(at=[float(s[0]), float(s[1])], y=.014, m=(.27, .24, .215, .235)[int(n[-1])], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, f, pl, 3.2); import cv2; sh = np.clip(cv2.GaussianBlur(sh, (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8); Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; return n, w
     b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = (0.0, .0, 4.42) if n == 'waystone' else (MID[0], .012, MID[1]) if n.startswith(('knife', 'hammer')) else (float(V[:, 0].mean()), .012, float(V[:, 2].mean())); s = tc.Cam(**J['camera']).stage(A(at)); pl = dict(at=[float(s[0]), float(s[1])], y=at[1], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, 3.2 if n[:3] in ('way', 'vow', 'spr') else 2.4)
     Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; w['m'] = list(at); w['face'] = TAB.get(n); return n, w
 
