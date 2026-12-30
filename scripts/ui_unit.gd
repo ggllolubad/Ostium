@@ -438,7 +438,10 @@ func _build_effects(list: Array) -> void:
 			chip.custom_minimum_size = Vector2(0, 38)
 			chip.add_child(l)
 		chip.tooltip_text = x[3]
-		chip.mouse_filter = Control.MOUSE_FILTER_PASS
+		# the sign is pointed at by itself, not together with the figure it hangs over: one note at a time (Cole,
+		# 2026-12-28). A press on it still means the figure.
+		chip.mouse_filter = Control.MOUSE_FILTER_STOP
+		chip.gui_input.connect(_gui_input)
 		effects.add_child(chip)
 		chips.append(chip)
 	_place_effects()

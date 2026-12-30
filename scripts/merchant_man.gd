@@ -129,6 +129,13 @@ func _tap() -> void:
 			P.append(x * float(look[v].high))
 		(look[v].front.material as ShaderMaterial).set_shader_parameter("lift", P)
 
+## Someone looks at him: the first finger asks twice.
+func greet() -> void:
+	if not still and _taps.is_empty():
+		for i in 2:
+			_taps.append([clock + 0.05 + 0.26 * i, 4, 0.9])
+		_next = clock + randf_range(4.5, 9.5)
+
 ## One of his pictures: how much of it, how far from its place and how large (about `pivot`, stage px).
 func place(v: String, alpha: float, by: Vector2, k: float, pivot: Vector2) -> void:
 	if not look.has(v):

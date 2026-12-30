@@ -450,6 +450,8 @@ func _tip_on(text: String) -> void:
 	_kw_tip.top_level = true
 	_kw_tip.z_index = 100
 	add_child(_kw_tip)
+	_kw_tip.set_meta("note", "word on a card")
+	NoteWatch.hold(_kw_tip, self)
 	# the definition unrolls rather than popping in
 	_kw_tip.pivot_offset = Vector2(0, 0)
 	_kw_tip.scale = Vector2(1.0, 0.05)
