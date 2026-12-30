@@ -214,7 +214,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 },
@@ -225,7 +225,7 @@
 "attr": "stable"
 }
 ],
-"text": "4, 1 Weaken and 2 Toxin to the front hero"
+"text": "4, 2 Weaken and 2 Toxin to the front hero"
 },
 "rot": {
 "name": "The Rot Spreads",
@@ -234,12 +234,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "volatile"
 }
 ],
-"text": "1 Volatile Toxin to a random hero"
+"text": "2 Volatile Toxin to a random hero"
 }
 },
 "ai": [
@@ -324,12 +324,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Toxin to the front hero"
+"text": "7 and 2 Toxin to the front hero"
 },
 "fur": {
 "name": "Fur Over",
@@ -427,12 +427,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Toxin to the rearmost hero; heals itself"
+"text": "6 and 2 Toxin to the rearmost hero; heals itself"
 },
 "sink": {
 "name": "Sink into the Grave",
@@ -541,12 +541,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Weaken to the rearmost hero"
+"text": "5 and 2 Weaken to the rearmost hero"
 }
 },
 "ai": [
@@ -629,12 +629,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "1 Toxin to the two front heroes"
+"text": "2 Toxin to the two front heroes"
 }
 },
 "ai": [
@@ -935,12 +935,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "3 and 1 Toxin to the two front heroes"
+"text": "3 and 2 Toxin to the two front heroes"
 }
 },
 "ai": [
@@ -1187,18 +1187,18 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "7, 2 Weaken and 2 Toxin to the front hero"
+"text": "7, 3 Weaken and 3 Toxin to the front hero"
 },
 "weights": {
 "name": "Frozen Weights",
@@ -1341,12 +1341,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "volatile"
 }
 ],
-"text": "6 stress and 1 Volatile Toxin to every hero"
+"text": "6 stress and 2 Volatile Toxin to every hero"
 },
 "nail": {
 "name": "Frost Nail",
@@ -1359,12 +1359,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "9 and 2 Weaken to the front hero"
+"text": "9 and 3 Weaken to the front hero"
 },
 "embalm": {
 "name": "Embalm",
@@ -1716,7 +1716,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
@@ -1725,7 +1725,7 @@
 "n": 6
 }
 ],
-"text": "2 Weaken and 6 stress to every hero"
+"text": "3 Weaken and 6 stress to every hero"
 },
 "sweep": {
 "name": "Rotting Sweep",
@@ -1738,12 +1738,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "9 and 2 Toxin to the two front heroes"
+"text": "9 and 3 Toxin to the two front heroes"
 },
 "shield": {
 "name": "Barrow Shield",
@@ -1792,18 +1792,18 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 }
 ],
-"text": "4, 2 Toxin and 1 Volatile Weaken to every hero"
+"text": "4, 3 Toxin and 3 Volatile Weaken to every hero"
 },
 "pour": {
 "name": "The Plague Pours Out",
@@ -1812,7 +1812,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
@@ -1821,7 +1821,7 @@
 "n": 4
 }
 ],
-"text": "2 Toxin and 4 stress to every hero"
+"text": "3 Toxin and 4 stress to every hero"
 },
 "axe": {
 "name": "Royal Axe",
@@ -1945,12 +1945,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "14 and 2 Toxin to the front hero"
+"text": "14 and 3 Toxin to the front hero"
 },
 "seethe": {
 "name": "The Seethe",
@@ -1959,12 +1959,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "2 Toxin to every hero"
+"text": "3 Toxin to every hero"
 },
 "rot": {
 "name": "Cold Plague",
@@ -1973,18 +1973,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "volatile"
 }
 ],
-"text": "1 Weaken and 1 Volatile Toxin to every hero"
+"text": "3 Weaken and 3 Volatile Toxin to every hero"
 },
 "roll": {
 "name": "Roll Forward",
@@ -2188,12 +2188,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "8, Anchored and 2 Toxin to the rearmost hero; drags them forward 3"
+"text": "8, Anchored and 3 Toxin to the rearmost hero; drags them forward 3"
 },
 "hook": {
 "name": "Carter's Hook",
@@ -2241,12 +2241,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "9, Anchored and 2 Toxin to the most wounded hero; drags them forward 3"
+"text": "9, Anchored and 3 Toxin to the most wounded hero; drags them forward 3"
 },
 "spill": {
 "name": "The Heap Spills",
@@ -2259,18 +2259,18 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "volatile"
 }
 ],
-"text": "4, 2 Weaken and 1 Volatile Toxin to every hero"
+"text": "4, 3 Weaken and 3 Volatile Toxin to every hero"
 }
 },
 "ai": [
@@ -2399,12 +2399,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Soak to the rearmost hero; drags them forward 1"
+"text": "4 and 2 Soak to the rearmost hero; drags them forward 1"
 },
 "scrub": {
 "name": "Scrub",
@@ -2481,12 +2481,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "1 Volatile Burn to every hero"
+"text": "2 Volatile Burn to every hero"
 },
 "shell": {
 "name": "Hard Shell",
@@ -2848,12 +2848,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Burn to the rearmost hero; drags them forward 2"
+"text": "5 and 2 Burn to the rearmost hero; drags them forward 2"
 },
 "rake": {
 "name": "Rake",
@@ -2866,12 +2866,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Burn to the front hero"
+"text": "7 and 2 Burn to the front hero"
 },
 "bank": {
 "name": "Bank the Fire",
@@ -3062,12 +3062,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4 and 1 Volatile Burn to a random hero"
+"text": "4 and 2 Volatile Burn to a random hero"
 },
 "examine": {
 "name": "Examine",
@@ -3081,12 +3081,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "Mark and 1 Soak to the front hero"
+"text": "Mark and 2 Soak to the front hero"
 },
 "prescribe": {
 "name": "Prescribe a Soak",
@@ -3191,18 +3191,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "2, 1 Soak and 1 Volatile Burn to the two front heroes"
+"text": "2, 2 Soak and 2 Volatile Burn to the two front heroes"
 },
 "rod": {
 "name": "Aspergillum",
@@ -3389,12 +3389,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "2 three times and 1 Burn to the front hero"
+"text": "2 three times and 2 Burn to the front hero"
 },
 "scatter": {
 "name": "Scatter",
@@ -3526,18 +3526,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Soak and 1 Volatile Burn to the most burnt hero"
+"text": "4, 3 Soak and 3 Volatile Burn to the most burnt hero"
 },
 "scold": {
 "name": "Scold",
@@ -3663,13 +3663,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -3680,7 +3680,7 @@
 "to": "self"
 }
 ],
-"text": "4, 1 Soak and 2 Volatile Burn to the two front heroes; builds 1 Empty"
+"text": "4, 3 Soak and 3 Volatile Burn to the two front heroes; builds 1 Empty"
 },
 "yoke": {
 "name": "Yoke Swing",
@@ -3941,18 +3941,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Soak and 1 Volatile Burn to a random hero"
+"text": "3, 3 Soak and 3 Volatile Burn to a random hero"
 },
 "bell": {
 "name": "Ring for the Dog",
@@ -4061,12 +4061,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Soak to every hero"
+"text": "4 and 3 Soak to every hero"
 },
 "hand": {
 "name": "Hand of the Pool",
@@ -4087,13 +4087,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -4102,7 +4102,7 @@
 "s": "charge"
 }
 ],
-"text": "2 Soak and 2 Volatile Burn to every hero; spends its Heat"
+"text": "3 Soak and 3 Volatile Burn to every hero; spends its Heat"
 },
 "taste": {
 "name": "Taste the Broth",
@@ -4132,12 +4132,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "8 and 1 Burn to the two front heroes"
+"text": "8 and 3 Burn to the two front heroes"
 },
 "seethe": {
 "name": "Seethe",
@@ -4150,18 +4150,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Soak and 1 Volatile Burn to every hero"
+"text": "3, 3 Soak and 3 Volatile Burn to every hero"
 }
 },
 "ai": [
@@ -4297,12 +4297,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6, Anchored and 1 Soak to the rearmost hero; drags them forward 2"
+"text": "6, Anchored and 3 Soak to the rearmost hero; drags them forward 2"
 },
 "surge": {
 "name": "The Heap Surges",
@@ -4354,18 +4354,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "2 Soak and 1 Volatile Burn to every hero"
+"text": "3 Soak and 3 Volatile Burn to every hero"
 },
 "settle": {
 "name": "Settle",
@@ -4501,13 +4501,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -4516,7 +4516,7 @@
 "s": "charge"
 }
 ],
-"text": "5, 1 Soak and 1 Volatile Burn to every hero; spends its Pressure"
+"text": "5, 3 Soak and 3 Volatile Burn to every hero; spends its Pressure"
 },
 "split": {
 "name": "The Seams Split",
@@ -4529,13 +4529,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -4550,7 +4550,7 @@
 "to": "self"
 }
 ],
-"text": "5, 1 Soak and 1 Volatile Burn to every hero; spends its Pressure, gains 1 Vulnerable"
+"text": "5, 3 Soak and 3 Volatile Burn to every hero; spends its Pressure, gains 1 Vulnerable"
 },
 "rake": {
 "name": "Rake the Coals",
@@ -4563,12 +4563,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "10 and 2 Burn to the front hero"
+"text": "10 and 3 Burn to the front hero"
 },
 "shovel": {
 "name": "Shovel",
@@ -4581,12 +4581,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Burn to the two front heroes"
+"text": "6 and 3 Burn to the two front heroes"
 },
 "bank": {
 "name": "Bank the Firebox",
@@ -4611,12 +4611,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Soak to every hero"
+"text": "4 and 3 Soak to every hero"
 }
 },
 "ai": [
@@ -4762,12 +4762,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Soak to the hero in rank 2"
+"text": "5 and 2 Soak to the hero in rank 2"
 }
 },
 "ai": [
@@ -4965,12 +4965,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Static to the rearmost hero"
+"text": "6 and 2 Static to the rearmost hero"
 }
 },
 "ai": [
@@ -5035,12 +5035,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "1 Soak to every hero"
+"text": "2 Soak to every hero"
 },
 "shell": {
 "name": "Shell Up",
@@ -5407,12 +5407,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "2 three times and 1 Static to the rearmost hero"
+"text": "2 three times and 2 Static to the rearmost hero"
 }
 },
 "ai": [
@@ -5556,7 +5556,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 },
@@ -5566,7 +5566,7 @@
 "to": "self"
 }
 ],
-"text": "6 stress and 1 Static to every hero; gains 2 Ward"
+"text": "6 stress and 2 Static to every hero; gains 2 Ward"
 },
 "crew": {
 "name": "The Crew Still Come",
@@ -5834,7 +5834,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
@@ -5844,7 +5844,7 @@
 "to": "self"
 }
 ],
-"text": "Mark and 1 Static to the hero holding the most cards; puts Lens Glare in their hand; gains 3 Ward"
+"text": "Mark and 3 Static to the hero holding the most cards; puts Lens Glare in their hand; gains 3 Ward"
 },
 "flash": {
 "name": "The Lens Flashes",
@@ -5857,12 +5857,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "10 and 1 Volatile Static to the Marked hero"
+"text": "10 and 3 Volatile Static to the Marked hero"
 },
 "fog": {
 "name": "Sea Fog",
@@ -5980,12 +5980,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "10 and 2 Static to the rearmost hero"
+"text": "10 and 3 Static to the rearmost hero"
 },
 "screech": {
 "name": "Screech",
@@ -6220,7 +6220,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
@@ -6230,7 +6230,7 @@
 "to": "self"
 }
 ],
-"text": "7 and 2 Static to the most armoured hero; takes their Block; gains 3 Ward"
+"text": "7 and 3 Static to the most armoured hero; takes their Block; gains 3 Ward"
 },
 "hook": {
 "name": "Boat Hook",
@@ -6357,12 +6357,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6 and 2 Soak to every hero"
+"text": "6 and 3 Soak to every hero"
 },
 "spout": {
 "name": "Spout",
@@ -6371,7 +6371,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 3,
+"n": 4,
 "e": "water",
 "attr": "stable"
 },
@@ -6380,7 +6380,7 @@
 "n": 1
 }
 ],
-"text": "3 Soak to the hero in rank 3; shoves them back 1"
+"text": "4 Soak to the hero in rank 3; shoves them back 1"
 },
 "ram": {
 "name": "Ram the Cliff",
@@ -6405,12 +6405,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "4 and 1 Volatile Static to every hero"
+"text": "4 and 3 Volatile Static to every hero"
 },
 "sound": {
 "name": "Sound",
@@ -6555,12 +6555,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "4 and 2 Static to every hero"
+"text": "4 and 3 Static to every hero"
 },
 "drag": {
 "name": "Drag Aboard",
@@ -6607,12 +6607,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "4 and 2 Soak to the two front heroes"
+"text": "4 and 3 Soak to the two front heroes"
 },
 "bell": {
 "name": "The Cracked Bell",
@@ -6756,7 +6756,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
@@ -6765,7 +6765,7 @@
 "n": 2
 }
 ],
-"text": "4 and 2 Soak to the front hero; shoves them back 2"
+"text": "4 and 3 Soak to the front hero; shoves them back 2"
 },
 "pull": {
 "name": "Onshore Gust",
@@ -6778,7 +6778,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
@@ -6787,7 +6787,7 @@
 "n": 2
 }
 ],
-"text": "3 and 2 Soak to the rearmost hero; drags them forward 2"
+"text": "3 and 3 Soak to the rearmost hero; drags them forward 2"
 },
 "whistle": {
 "name": "Bird-Bone Whistle",
@@ -6830,12 +6830,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "9 and 2 Volatile Static to a random hero"
+"text": "9 and 3 Volatile Static to a random hero"
 },
 "storm": {
 "name": "The Third Knot",
@@ -6848,12 +6848,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "5 and 1 Volatile Static to every hero"
+"text": "5 and 3 Volatile Static to every hero"
 }
 },
 "ai": [
@@ -6959,12 +6959,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "volatile"
 }
 ],
-"text": "6 and 1 Volatile Soak to the two front heroes"
+"text": "6 and 3 Volatile Soak to the two front heroes"
 },
 "halberd": {
 "name": "Halberd Cut",
@@ -7084,12 +7084,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6 stress and 1 Soak to every hero"
+"text": "6 stress and 2 Soak to every hero"
 },
 "salt": {
 "name": "Salt the Wound",
@@ -7253,12 +7253,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6, Anchored and 1 Soak to the rearmost hero; drags them forward 3"
+"text": "6, Anchored and 3 Soak to the rearmost hero; drags them forward 3"
 },
 "breach": {
 "name": "Into the Breach",
@@ -7271,12 +7271,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "6 and 1 Volatile Erode to the front hero"
+"text": "6 and 3 Volatile Erode to the front hero"
 },
 "recoil": {
 "name": "Recoil",
@@ -7400,7 +7400,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
@@ -7409,7 +7409,7 @@
 "n": 1
 }
 ],
-"text": "4 and 2 Soak to the rearmost hero; drags them forward 1"
+"text": "4 and 3 Soak to the rearmost hero; drags them forward 1"
 },
 "sink": {
 "name": "Sink from Sight",
@@ -7609,12 +7609,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "4 and 1 Volatile Erode to the rearmost hero"
+"text": "4 and 2 Volatile Erode to the rearmost hero"
 },
 "spray": {
 "name": "Brine Spray",
@@ -7627,12 +7627,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "3 and 1 Soak to the two front heroes"
+"text": "3 and 2 Soak to the two front heroes"
 }
 },
 "ai": [
@@ -8292,12 +8292,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Soak to the front hero"
+"text": "6 and 2 Soak to the front hero"
 },
 "bow": {
 "name": "Bowed Head",
@@ -8561,7 +8561,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
@@ -8570,7 +8570,7 @@
 "n": 3
 }
 ],
-"text": "1 Erode and 3 stress to the rearmost hero"
+"text": "2 Erode and 3 stress to the rearmost hero"
 },
 "pray": {
 "name": "Pray",
@@ -8658,7 +8658,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
@@ -8667,7 +8667,7 @@
 "n": 4
 }
 ],
-"text": "2 Soak and 4 stress to every hero"
+"text": "3 Soak and 4 stress to every hero"
 },
 "backhand": {
 "name": "Sceptre Backhand",
@@ -8688,7 +8688,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 },
@@ -8697,7 +8697,7 @@
 "n": 3
 }
 ],
-"text": "1 Volatile Erode and 3 stress to every hero"
+"text": "3 Volatile Erode and 3 stress to every hero"
 },
 "reach": {
 "name": "Long Backhand",
@@ -8868,7 +8868,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
@@ -8877,7 +8877,7 @@
 "s": "charge"
 }
 ],
-"text": "6 stress and 1 Soak to every hero; spends its Toll"
+"text": "6 stress and 3 Soak to every hero; spends its Toll"
 },
 "reach": {
 "name": "Reaching Dead",
@@ -8931,7 +8931,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 },
@@ -8940,7 +8940,7 @@
 "n": 3
 }
 ],
-"text": "1 Volatile Erode and 3 stress to every hero"
+"text": "3 Volatile Erode and 3 stress to every hero"
 },
 "clapper": {
 "name": "The Clapper Wakes",
@@ -9109,12 +9109,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6 stress and 1 Soak to every hero"
+"text": "6 stress and 3 Soak to every hero"
 },
 "embrace": {
 "name": "Embrace",
@@ -9141,7 +9141,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 },
@@ -9150,7 +9150,7 @@
 "n": 3
 }
 ],
-"text": "1 Volatile Erode and 3 stress to every hero"
+"text": "3 Volatile Erode and 3 stress to every hero"
 },
 "devour": {
 "name": "Devour the Weak",
@@ -10440,12 +10440,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "12 and 2 Weaken to the front hero"
+"text": "12 and 3 Weaken to the front hero"
 },
 "hands": {
 "name": "All Hands",
@@ -10484,12 +10484,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "8 and 2 Soak to the rearmost hero; drags them forward 2"
+"text": "8 and 3 Soak to the rearmost hero; drags them forward 2"
 },
 "belay": {
 "name": "Belay That",
@@ -10839,12 +10839,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 }
 ],
-"text": "9, 3 Bleed and 1 Volatile Weaken to the front hero"
+"text": "9, 3 Bleed and 3 Volatile Weaken to the front hero"
 },
 "tourniquet": {
 "name": "Screw Tourniquet",
@@ -10874,12 +10874,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "2 Soak to the two front heroes"
+"text": "3 Soak to the two front heroes"
 },
 "amputate": {
 "name": "Take the Arm",
@@ -10967,18 +10967,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "2 Soak and 1 Weaken to every hero"
+"text": "3 Soak and 3 Weaken to every hero"
 },
 "jaw": {
 "name": "The Jaw Breaks Through",
@@ -10991,12 +10991,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 }
 ],
-"text": "15 and 2 Volatile Weaken to the Marked hero"
+"text": "15 and 3 Volatile Weaken to the Marked hero"
 },
 "sound": {
 "name": "Sound the Depths",
@@ -11037,12 +11037,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "7 and 2 Soak to every hero"
+"text": "7 and 3 Soak to every hero"
 },
 "swallow": {
 "name": "Swallow Whole",
@@ -11085,13 +11085,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 },
@@ -11100,7 +11100,7 @@
 "s": "charge"
 }
 ],
-"text": "5, 1 Soak and 2 Volatile Weaken to every hero; spends its Breath"
+"text": "5, 3 Soak and 3 Volatile Weaken to every hero; spends its Breath"
 }
 },
 "ai": [
@@ -11233,7 +11233,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 },
@@ -11242,7 +11242,7 @@
 "s": "charge"
 }
 ],
-"text": "5 and 2 Volatile Weaken to every hero; 3 to the two front heroes; spends its Load"
+"text": "5 and 3 Volatile Weaken to every hero; 3 to the two front heroes; spends its Load"
 },
 "reload": {
 "name": "Reload",
@@ -11275,12 +11275,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "9 and 2 Soak to the two front heroes"
+"text": "9 and 3 Soak to the two front heroes"
 },
 "swivel": {
 "name": "Swivel Gun",
@@ -11320,7 +11320,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
@@ -11329,7 +11329,7 @@
 "n": 8
 }
 ],
-"text": "4 and 1 Weaken to every hero; 2 to the two front heroes; 2 to the front hero; loses 8 HP"
+"text": "4 and 3 Weaken to every hero; 2 to the two front heroes; 2 to the front hero; loses 8 HP"
 },
 "plug": {
 "name": "Plug the Shot-Holes",
@@ -11463,12 +11463,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "3 three times and 2 Weaken to a random hero"
+"text": "3 three times and 3 Weaken to a random hero"
 },
 "sight": {
 "name": "Sail Ho",
@@ -11758,12 +11758,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "2 and 1 Static to every hero"
+"text": "2 and 2 Static to every hero"
 },
 "stop": {
 "name": "Wound Down",
@@ -11869,12 +11869,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "5 and 1 Volatile Burn to the front hero"
+"text": "5 and 2 Volatile Burn to the front hero"
 },
 "hammer": {
 "name": "Hammer",
@@ -11940,13 +11940,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable",
 "if": "t.fire>0"
 }
 ],
-"text": "1 Burn (if the target has Burn) to every hero"
+"text": "2 Burn (if the target has Burn) to every hero"
 },
 "peck": {
 "name": "Peck",
@@ -12051,7 +12051,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 },
@@ -12061,7 +12061,7 @@
 "to": "self"
 }
 ],
-"text": "2 three times and 1 Static to the front hero; gains 2 Ward"
+"text": "2 three times and 2 Static to the front hero; gains 2 Ward"
 },
 "burst": {
 "name": "Burst of Sparks",
@@ -12074,18 +12074,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "2, 1 Static and 1 Burn to a random hero"
+"text": "2, 2 Static and 2 Burn to a random hero"
 }
 },
 "ai": [
@@ -12139,12 +12139,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Burn to the front hero"
+"text": "7 and 2 Burn to the front hero"
 },
 "flare": {
 "name": "Blotches Flare",
@@ -12242,12 +12242,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "8 and 1 Burn to the front hero"
+"text": "8 and 2 Burn to the front hero"
 },
 "scream": {
 "name": "Silent Scream",
@@ -12272,12 +12272,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "3 and 1 Burn to the two front heroes"
+"text": "3 and 2 Burn to the two front heroes"
 }
 },
 "ai": [
@@ -12347,12 +12347,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Burn to the two front heroes"
+"text": "5 and 2 Burn to the two front heroes"
 },
 "swing": {
 "name": "Shovel Swing",
@@ -12821,7 +12821,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 },
@@ -12831,7 +12831,7 @@
 "s": "mark"
 }
 ],
-"text": "9, 2 Burn and Mark to the busiest hero"
+"text": "9, 3 Burn and Mark to the busiest hero"
 },
 "bar": {
 "name": "Turn the Bar",
@@ -13118,12 +13118,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "7, Anchored and 2 Static to the hero in rank 2; drags them forward 1"
+"text": "7, Anchored and 3 Static to the hero in rank 2; drags them forward 1"
 },
 "whip3": {
 "name": "Longer Wire",
@@ -13145,12 +13145,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "7, Anchored and 2 Static to the hero in rank 3; drags them forward 1"
+"text": "7, Anchored and 3 Static to the hero in rank 3; drags them forward 1"
 },
 "whip4": {
 "name": "Wire to the Back",
@@ -13172,12 +13172,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "8, Anchored and 2 Static to the rearmost hero; drags them forward 2"
+"text": "8, Anchored and 3 Static to the rearmost hero; drags them forward 2"
 },
 "haul": {
 "name": "Haul Tight",
@@ -13304,18 +13304,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "4, 1 Static and 1 Burn to the two front heroes"
+"text": "4, 3 Static and 3 Burn to the two front heroes"
 },
 "trample": {
 "name": "Trample",
@@ -13418,7 +13418,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
@@ -13428,7 +13428,7 @@
 "s": "mark"
 }
 ],
-"text": "9, 1 Static and Mark to the front hero"
+"text": "9, 3 Static and Mark to the front hero"
 },
 "blow": {
 "name": "The Full Blow",
@@ -13442,13 +13442,13 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -13457,7 +13457,7 @@
 "s": "charge"
 }
 ],
-"text": "14 through Block, 2 Static and 1 Volatile Burn to the Marked hero; spends its Rhythm"
+"text": "14 through Block, 3 Static and 3 Volatile Burn to the Marked hero; spends its Rhythm"
 },
 "anvil": {
 "name": "Become the Anvil",
@@ -13482,18 +13482,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Static and 1 Volatile Burn to every hero"
+"text": "3, 3 Static and 3 Volatile Burn to every hero"
 },
 "rivet": {
 "name": "Rivet",
@@ -13524,18 +13524,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "12 through Block, 1 Static and 1 Volatile Burn to the Marked hero"
+"text": "12 through Block, 3 Static and 3 Volatile Burn to the Marked hero"
 }
 },
 "ai": [
@@ -13645,12 +13645,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "7 and 2 Burn to the two front heroes"
+"text": "7 and 3 Burn to the two front heroes"
 },
 "skim": {
 "name": "Skimming Rod",
@@ -13692,18 +13692,18 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "5, 2 Burn and 1 Volatile Static to the two front heroes"
+"text": "5, 3 Burn and 3 Volatile Static to the two front heroes"
 },
 "chains": {
 "name": "The Fused Chains Spark",
@@ -13712,12 +13712,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "1 Static to every hero"
+"text": "3 Static to every hero"
 },
 "bell": {
 "name": "The Bell Rings",
@@ -13854,12 +13854,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "Mark and 2 Static to a random hero"
+"text": "Mark and 3 Static to a random hero"
 },
 "heave": {
 "name": "Heave on the Cables",
@@ -13877,12 +13877,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3, 6 (if Marked) and 1 Volatile Burn to every hero"
+"text": "3, 6 (if Marked) and 3 Volatile Burn to every hero"
 },
 "spark": {
 "name": "Spark Down the Cable",
@@ -13895,12 +13895,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "10 and 1 Burn to the rearmost hero"
+"text": "10 and 3 Burn to the rearmost hero"
 },
 "lean": {
 "name": "Lean Back",
@@ -13931,12 +13931,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "Mark and 2 Static to the two rear heroes"
+"text": "Mark and 3 Static to the two rear heroes"
 },
 "let_go": {
 "name": "He Lets Go",
@@ -13949,18 +13949,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Static and 1 Volatile Burn to every hero"
+"text": "6, 3 Static and 3 Volatile Burn to every hero"
 }
 },
 "ai": [
@@ -14162,18 +14162,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "3, 1 Toxin and 1 Erode to every hero"
+"text": "3, 3 Toxin and 3 Erode to every hero"
 },
 "exhale": {
 "name": "Spore Exhalation",
@@ -14182,13 +14182,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 },
@@ -14198,7 +14198,7 @@
 "to": "self"
 }
 ],
-"text": "1 Toxin and 1 Volatile Erode to every hero; gains 4 Ward"
+"text": "3 Toxin and 3 Volatile Erode to every hero; gains 4 Ward"
 },
 "renew": {
 "name": "Renewal",
@@ -14249,24 +14249,24 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "4, 1 Toxin, 1 Volatile Erode and 2 Erode to every hero"
+"text": "4, 3 Toxin, 3 Volatile Erode and 3 Erode to every hero"
 }
 },
 "ai": [
@@ -14409,18 +14409,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "3, 1 Toxin and 1 Erode to a random hero"
+"text": "3, 2 Toxin and 2 Erode to a random hero"
 },
 "skip": {
 "name": "Skip Away",
@@ -14503,13 +14503,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
@@ -14523,7 +14523,7 @@
 "to": "self"
 }
 ],
-"text": "1 Toxin, 1 Erode and 4 stress to every hero; gains 4 Ward"
+"text": "3 Toxin, 3 Erode and 4 stress to every hero; gains 4 Ward"
 },
 "sleep": {
 "name": "The Sleeping Spore",
@@ -14561,12 +14561,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Toxin to every hero"
+"text": "4 and 3 Toxin to every hero"
 },
 "strewer": {
 "name": "Call the Strewer",
@@ -14733,12 +14733,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "2 Toxin to every hero"
+"text": "3 Toxin to every hero"
 },
 "bite": {
 "name": "Stake Teeth",
@@ -14799,18 +14799,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Toxin and 1 Volatile Erode to every hero"
+"text": "3, 3 Toxin and 3 Volatile Erode to every hero"
 }
 },
 "ai": [
@@ -14939,12 +14939,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "1 Toxin to every hero"
+"text": "2 Toxin to every hero"
 },
 "cough": {
 "name": "Spore Cough",
@@ -15062,18 +15062,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "1 Toxin and 1 Erode to every hero"
+"text": "2 Toxin and 2 Erode to every hero"
 },
 "deadhead": {
 "name": "Deadhead",
@@ -15171,12 +15171,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "6, Anchored and 2 Toxin to the rearmost hero"
+"text": "6, Anchored and 3 Toxin to the rearmost hero"
 },
 "claws": {
 "name": "Bark Claws",
@@ -15202,18 +15202,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "5, 1 Toxin and 1 Volatile Erode to the most wounded hero"
+"text": "5, 3 Toxin and 3 Volatile Erode to the most wounded hero"
 },
 "root": {
 "name": "Take Root",
@@ -15326,7 +15326,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
@@ -15335,7 +15335,7 @@
 "n": 5
 }
 ],
-"text": "1 Toxin and 5 stress to every hero"
+"text": "2 Toxin and 5 stress to every hero"
 },
 "caper": {
 "name": "Cartwheel Away",
@@ -15441,12 +15441,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "12 and 2 Toxin to the front hero"
+"text": "12 and 3 Toxin to the front hero"
 },
 "plough": {
 "name": "Snout Plough",
@@ -15572,7 +15572,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
@@ -15581,7 +15581,7 @@
 "n": 4
 }
 ],
-"text": "1 Toxin and 4 stress to every hero"
+"text": "2 Toxin and 4 stress to every hero"
 },
 "bolt": {
 "name": "Bolt",
@@ -15767,12 +15767,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "1 Erode to every hero"
+"text": "2 Erode to every hero"
 },
 "flit": {
 "name": "Flit",
@@ -15930,18 +15930,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Toxin and 1 Volatile Erode to the most wounded hero"
+"text": "3, 2 Toxin and 2 Volatile Erode to the most wounded hero"
 },
 "trail": {
 "name": "Slime Trail",
@@ -15950,18 +15950,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "1 Toxin and 1 Erode to the two front heroes"
+"text": "2 Toxin and 2 Erode to the two front heroes"
 },
 "withdraw": {
 "name": "Into the Shell",
@@ -16224,12 +16224,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Toxin to the two front heroes"
+"text": "4 and 2 Toxin to the two front heroes"
 },
 "pole": {
 "name": "Picking Hook",
@@ -16317,12 +16317,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "2 Toxin and 1 Erode to a random hero"
+"text": "2 Toxin and 2 Erode to a random hero"
 },
 "smoke": {
 "name": "Smoking Torch",
@@ -16406,12 +16406,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "2 three times and 1 Toxin to the front hero"
+"text": "2 three times and 2 Toxin to the front hero"
 },
 "swarm": {
 "name": "The Swarm Rises",
@@ -16512,12 +16512,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "4 and 1 Volatile Static to the rearmost hero"
+"text": "4 and 2 Volatile Static to the rearmost hero"
 }
 },
 "ai": [
@@ -16596,7 +16596,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
@@ -16605,7 +16605,7 @@
 "n": 4
 }
 ],
-"text": "1 Toxin and 4 stress to every hero"
+"text": "2 Toxin and 4 stress to every hero"
 },
 "lurch": {
 "name": "Larval Lurch",
@@ -16725,7 +16725,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -16734,7 +16734,7 @@
 "s": "charge"
 }
 ],
-"text": "11 and 1 Volatile Static to the front hero; spends its Stored Lightning"
+"text": "11 and 2 Volatile Static to the front hero; spends its Stored Lightning"
 }
 },
 "ai": [
@@ -17080,12 +17080,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Static to a random hero"
+"text": "6 and 2 Static to a random hero"
 }
 },
 "ai": [
@@ -17543,18 +17543,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Toxin and 1 Volatile Static to the rearmost hero; drags them forward 1"
+"text": "3, 2 Toxin and 2 Volatile Static to the rearmost hero; drags them forward 1"
 },
 "jaws": {
 "name": "Sickle Jaws",
@@ -17649,12 +17649,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "9 and 2 Toxin to the rearmost hero"
+"text": "9 and 3 Toxin to the rearmost hero"
 },
 "paralyse": {
 "name": "Paralysing Strike",
@@ -17667,18 +17667,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Toxin and 1 Volatile Static to the hero who led the last Ordo"
+"text": "6, 3 Toxin and 3 Volatile Static to the hero who led the last Ordo"
 },
 "stance": {
 "name": "Praying Stance",
@@ -17773,12 +17773,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "10 and 2 Toxin to the front hero"
+"text": "10 and 3 Toxin to the front hero"
 },
 "web": {
 "name": "Web the Rear",
@@ -17924,12 +17924,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "10 and 1 Toxin to the rearmost hero"
+"text": "10 and 3 Toxin to the rearmost hero"
 },
 "seal": {
 "name": "The Broken Seal",
@@ -17955,12 +17955,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "6 and 1 Volatile Static to every hero"
+"text": "6 and 2 Volatile Static to every hero"
 }
 },
 "ai": [
@@ -18037,12 +18037,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "9 and 2 Toxin to a random hero"
+"text": "9 and 3 Toxin to a random hero"
 },
 "strike": {
 "name": "Downward Strike",
@@ -18183,12 +18183,12 @@
 },
 {
 "t": "apply",
-"n": 3,
+"n": 4,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "14 and 3 Toxin to the front hero"
+"text": "14 and 4 Toxin to the front hero"
 },
 "neuro": {
 "name": "The Colony Stings",
@@ -18201,18 +18201,18 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "5, 2 Toxin and 2 Volatile Static to every hero"
+"text": "5, 3 Toxin and 3 Volatile Static to every hero"
 },
 "eggs": {
 "name": "Eggs Hatch",
@@ -18263,12 +18263,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "4 and 2 Volatile Static to every hero"
+"text": "4 and 3 Volatile Static to every hero"
 }
 },
 "ai": [
@@ -18424,12 +18424,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "4 and 2 Static to every hero"
+"text": "4 and 3 Static to every hero"
 },
 "swing": {
 "name": "The Saint Swings",
@@ -18450,12 +18450,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "volatile"
 }
 ],
-"text": "2 Volatile Toxin to the two front heroes"
+"text": "3 Volatile Toxin to the two front heroes"
 },
 "topple": {
 "name": "The Saint Falls",
@@ -18476,7 +18476,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "volatile"
 },
@@ -18485,7 +18485,7 @@
 "n": 4
 }
 ],
-"text": "2 Volatile Toxin and 4 stress to every hero"
+"text": "3 Volatile Toxin and 4 stress to every hero"
 }
 },
 "ai": [
@@ -18615,12 +18615,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Static to the two front heroes"
+"text": "7 and 3 Static to the two front heroes"
 },
 "creak": {
 "name": "The Shell Creaks",
@@ -18654,13 +18654,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -18669,7 +18669,7 @@
 "s": "charge"
 }
 ],
-"text": "6 stress, 1 Toxin and 1 Volatile Static to every hero; spends its Hum"
+"text": "6 stress, 3 Toxin and 3 Volatile Static to every hero; spends its Hum"
 },
 "beak": {
 "name": "Venom Beak",
@@ -18682,12 +18682,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "12 and 2 Toxin to a random hero"
+"text": "12 and 3 Toxin to a random hero"
 },
 "shrill": {
 "name": "The Shrill",
@@ -18939,18 +18939,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "water",
 "attr": "volatile"
 }
 ],
-"text": "1 Toxin and 1 Volatile Soak to the front hero"
+"text": "2 Toxin and 2 Volatile Soak to the front hero"
 },
 "brew": {
 "name": "Bog Brew",
@@ -19531,12 +19531,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "9 and 1 Toxin to the two front heroes"
+"text": "9 and 2 Toxin to the two front heroes"
 }
 },
 "ai": [
@@ -19699,12 +19699,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "2 three times and 1 Toxin to a random hero"
+"text": "2 three times and 2 Toxin to a random hero"
 },
 "blister": {
 "name": "Blisters",
@@ -20017,12 +20017,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Soak to the two front heroes"
+"text": "6 and 3 Soak to the two front heroes"
 },
 "slabs": {
 "name": "Peat Slabs",
@@ -20124,18 +20124,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "volatile"
 }
 ],
-"text": "2 Toxin and 1 Volatile Soak to a random hero"
+"text": "3 Toxin and 3 Volatile Soak to a random hero"
 },
 "knot": {
 "name": "Knot the Cord",
@@ -20181,7 +20181,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
@@ -20190,7 +20190,7 @@
 "n": 3
 }
 ],
-"text": "7, 2 Toxin and 3 stress to the rearmost hero"
+"text": "7, 3 Toxin and 3 stress to the rearmost hero"
 },
 "ward_ally": {
 "name": "Warding Rite",
@@ -20410,12 +20410,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "13 and 1 Toxin to the front hero; shoves them back 2"
+"text": "13 and 3 Toxin to the front hero; shoves them back 2"
 },
 "trample": {
 "name": "Trample",
@@ -20428,12 +20428,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Toxin to the two front heroes"
+"text": "7 and 3 Toxin to the two front heroes"
 },
 "gore": {
 "name": "Gore",
@@ -20543,18 +20543,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "volatile"
 }
 ],
-"text": "5, 1 Toxin and 1 Volatile Soak to every hero"
+"text": "5, 3 Toxin and 3 Volatile Soak to every hero"
 },
 "lullaby": {
 "name": "Bog Lullaby",
@@ -20785,18 +20785,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "volatile"
 }
 ],
-"text": "8, 1 Toxin and 1 Volatile Soak to a random hero"
+"text": "8, 3 Toxin and 3 Volatile Soak to a random hero"
 },
 "reach": {
 "name": "The Household Reaches",
@@ -20887,18 +20887,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Toxin and 1 Volatile Soak to every hero"
+"text": "4, 3 Toxin and 3 Volatile Soak to every hero"
 }
 },
 "ai": [
@@ -21056,12 +21056,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "6, Anchored and 1 Toxin to the most wounded hero"
+"text": "6, Anchored and 3 Toxin to the most wounded hero"
 },
 "gulp": {
 "name": "Gulp",
@@ -21074,12 +21074,12 @@
 },
 {
 "t": "apply",
-"n": 3,
+"n": 4,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "15 and 3 Toxin to the most wounded hero"
+"text": "15 and 4 Toxin to the most wounded hero"
 },
 "spill": {
 "name": "The Crop Splits",
@@ -21088,13 +21088,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "water",
 "attr": "volatile"
 },
@@ -21104,7 +21104,7 @@
 "to": "self"
 }
 ],
-"text": "2 Toxin and 1 Volatile Soak to the two front heroes; gains 4 Ward"
+"text": "3 Toxin and 3 Volatile Soak to the two front heroes; gains 4 Ward"
 },
 "twin": {
 "name": "Two Strikes",
@@ -21224,12 +21224,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "1 Toxin to every hero"
+"text": "2 Toxin to every hero"
 },
 "heavy": {
 "name": "Wheezing Swing",
@@ -21339,7 +21339,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 },
@@ -21349,7 +21349,7 @@
 "to": "self"
 }
 ],
-"text": "3, 2 Toxin and 1 Burn to the rearmost hero; gains 2 Ward"
+"text": "3, 2 Toxin and 2 Burn to the rearmost hero; gains 2 Ward"
 },
 "flare": {
 "name": "Brimstone Sweat",
@@ -21362,12 +21362,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "2 and 1 Volatile Burn to the rearmost hero"
+"text": "2 and 2 Volatile Burn to the rearmost hero"
 },
 "tongue": {
 "name": "Tongue",
@@ -21441,12 +21441,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3 and 1 Volatile Burn to the rearmost hero"
+"text": "3 and 2 Volatile Burn to the rearmost hero"
 },
 "blow": {
 "name": "Blow Up",
@@ -21645,12 +21645,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "6 stress and 1 Volatile Burn to every hero"
+"text": "6 stress and 2 Volatile Burn to every hero"
 },
 "censer": {
 "name": "Yellow Censer",
@@ -21659,12 +21659,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "1 Toxin to every hero"
+"text": "2 Toxin to every hero"
 },
 "cage": {
 "name": "Swing the Cage",
@@ -21767,12 +21767,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4 and 1 Volatile Burn to the front hero"
+"text": "4 and 2 Volatile Burn to the front hero"
 },
 "shuffle": {
 "name": "Shuffle Forward",
@@ -22301,12 +22301,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Burn to the two front heroes"
+"text": "4 and 2 Burn to the two front heroes"
 },
 "heave": {
 "name": "Heave",
@@ -22400,12 +22400,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "6 and 2 Burn to the two front heroes"
+"text": "6 and 3 Burn to the two front heroes"
 },
 "eat": {
 "name": "Eat Powder",
@@ -22580,12 +22580,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "8 through Block and 2 Toxin to the most wounded hero"
+"text": "8 through Block and 3 Toxin to the most wounded hero"
 },
 "veil": {
 "name": "Gas Veil",
@@ -22806,7 +22806,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -22815,7 +22815,7 @@
 "s": "charge"
 }
 ],
-"text": "10 and 2 Volatile Burn to the two front heroes; spends its Votive Lamps"
+"text": "10 and 3 Volatile Burn to the two front heroes; spends its Votive Lamps"
 },
 "bless_powder": {
 "name": "Bless the Powder",
@@ -22988,13 +22988,13 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -23008,7 +23008,7 @@
 "to": "self"
 }
 ],
-"text": "6, 2 Toxin and 1 Volatile Burn to every hero; spends its Gas Sac; gains 4 Ward"
+"text": "6, 3 Toxin and 3 Volatile Burn to every hero; spends its Gas Sac; gains 4 Ward"
 },
 "crush": {
 "name": "Crushing Bulk",
@@ -23053,18 +23053,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "3, 1 Toxin and 1 Burn to every hero"
+"text": "3, 3 Toxin and 3 Burn to every hero"
 },
 "deep": {
 "name": "The Last Inhale",
@@ -23100,13 +23100,13 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -23115,7 +23115,7 @@
 "s": "charge"
 }
 ],
-"text": "10, 2 Toxin and 2 Volatile Burn to every hero; spends its Gas Sac"
+"text": "10, 3 Toxin and 3 Volatile Burn to every hero; spends its Gas Sac"
 }
 },
 "ai": [
@@ -23245,12 +23245,12 @@
 },
 {
 "t": "apply",
-"n": 3,
+"n": 4,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "8, Anchored and 3 Burn to a random hero"
+"text": "8, Anchored and 4 Burn to a random hero"
 },
 "swat": {
 "name": "Backhand",
@@ -23288,12 +23288,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "6 stress and 1 Toxin to every hero"
+"text": "6 stress and 3 Toxin to every hero"
 },
 "reach": {
 "name": "Both Hands Down",
@@ -23306,12 +23306,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "9 and 1 Burn to the two front heroes"
+"text": "9 and 3 Burn to the two front heroes"
 },
 "lamp": {
 "name": "The Lamp Drops",
@@ -23324,12 +23324,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4 and 2 Volatile Burn to every hero"
+"text": "4 and 3 Volatile Burn to every hero"
 }
 },
 "ai": [
@@ -23451,12 +23451,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "toxin",
 "attr": "stable"
 }
 ],
-"text": "2 Toxin to every hero"
+"text": "3 Toxin to every hero"
 },
 "sparks": {
 "name": "Sparks off the Tyre",
@@ -23469,12 +23469,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Burn to every hero"
+"text": "4 and 3 Burn to every hero"
 },
 "brace": {
 "name": "Lean into the Collar",
@@ -23499,7 +23499,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -23508,7 +23508,7 @@
 "s": "charge"
 }
 ],
-"text": "22 and 1 Volatile Burn to the front hero; spends its Quarter Turns"
+"text": "22 and 3 Volatile Burn to the front hero; spends its Quarter Turns"
 },
 "flash": {
 "name": "The Trough Flashes",
@@ -23521,7 +23521,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -23530,7 +23530,7 @@
 "s": "charge"
 }
 ],
-"text": "15 and 2 Volatile Burn to the two front heroes; spends its Quarter Turns"
+"text": "15 and 3 Volatile Burn to the two front heroes; spends its Quarter Turns"
 }
 },
 "ai": [
@@ -23647,12 +23647,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "4 and 1 Burn to every hero"
+"text": "4 and 3 Burn to every hero"
 },
 "gaze": {
 "name": "Martyr's Gaze",
@@ -23682,18 +23682,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "10, 1 Erode and 1 Volatile Burn to the front hero"
+"text": "10, 3 Erode and 3 Volatile Burn to the front hero"
 },
 "chains": {
 "name": "Chains of Devotion",
@@ -23745,18 +23745,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Erode and 1 Volatile Burn to every hero"
+"text": "3, 3 Erode and 3 Volatile Burn to every hero"
 }
 },
 "ai": [
@@ -23912,18 +23912,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "6 stress, 1 Erode and 1 Volatile Burn to every hero"
+"text": "6 stress, 3 Erode and 3 Volatile Burn to every hero"
 },
 "stoke": {
 "name": "Stoke the Hearth",
@@ -23952,18 +23952,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "3, 10 stress, 1 Erode and 1 Volatile Burn to every hero"
+"text": "3, 10 stress, 3 Erode and 3 Volatile Burn to every hero"
 },
 "trample": {
 "name": "Iron Weight",
@@ -24092,18 +24092,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Erode and 1 Volatile Burn to a random hero"
+"text": "4, 2 Erode and 2 Volatile Burn to a random hero"
 },
 "drip": {
 "name": "Black Wax",
@@ -24203,13 +24203,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -24219,7 +24219,7 @@
 "to": "self"
 }
 ],
-"text": "1 Erode and 1 Volatile Burn to the rearmost hero; drags them forward 3, takes their Block; gains 4 Ward"
+"text": "3 Erode and 3 Volatile Burn to the rearmost hero; drags them forward 3, takes their Block; gains 4 Ward"
 },
 "call": {
 "name": "Call a Penitent",
@@ -24282,18 +24282,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "5 stress, 1 Erode and 1 Volatile Burn to every hero"
+"text": "5 stress, 3 Erode and 3 Volatile Burn to every hero"
 },
 "whisper": {
 "name": "The Penitents Whisper",
@@ -24447,12 +24447,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "10 and 2 Burn to the Marked hero"
+"text": "10 and 3 Burn to the Marked hero"
 },
 "verdict": {
 "name": "Verdict",
@@ -24555,18 +24555,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "11, 1 Erode and 1 Volatile Burn to the front hero"
+"text": "11, 3 Erode and 3 Volatile Burn to the front hero"
 },
 "wings": {
 "name": "Ash Wings",
@@ -24579,12 +24579,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Burn to every hero"
+"text": "5 and 2 Burn to every hero"
 },
 "beat": {
 "name": "Six Wings Beat",
@@ -24705,18 +24705,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "8, 1 Erode and 1 Volatile Burn to the front hero"
+"text": "8, 3 Erode and 3 Volatile Burn to the front hero"
 },
 "irons": {
 "name": "Every Iron in the Fire",
@@ -24733,18 +24733,18 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "6, 2 Erode and 2 Volatile Burn to the two front heroes; spends its Irons"
+"text": "6, 3 Erode and 3 Volatile Burn to the two front heroes; spends its Irons"
 },
 "tongs": {
 "name": "The Tongs",
@@ -24855,18 +24855,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "5, 1 Erode and 1 Volatile Burn to the two front heroes"
+"text": "5, 3 Erode and 3 Volatile Burn to the two front heroes"
 },
 "feed": {
 "name": "Feed the Fire",
@@ -24875,7 +24875,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 },
@@ -24885,7 +24885,7 @@
 "to": "self"
 }
 ],
-"text": "1 Burn to every hero; gains 3 Ward"
+"text": "2 Burn to every hero; gains 3 Ward"
 },
 "poker": {
 "name": "Fire-Iron",
@@ -25001,12 +25001,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "8 stress and 1 Erode to the rearmost hero"
+"text": "8 stress and 2 Erode to the rearmost hero"
 },
 "scourge": {
 "name": "Scourge",
@@ -25094,12 +25094,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "8 and 1 Burn to the most wounded hero"
+"text": "8 and 2 Burn to the most wounded hero"
 },
 "ember": {
 "name": "Ember Bite",
@@ -25185,7 +25185,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
@@ -25194,7 +25194,7 @@
 "n": 4
 }
 ],
-"text": "1 Erode and 4 stress to every hero"
+"text": "2 Erode and 4 stress to every hero"
 },
 "rite": {
 "name": "Last Rite",
@@ -25219,12 +25219,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Burn to the front hero"
+"text": "6 and 2 Burn to the front hero"
 },
 "cense": {
 "name": "Cense the Faithful",
@@ -25317,18 +25317,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Erode and 1 Volatile Burn to the rearmost hero"
+"text": "4, 2 Erode and 2 Volatile Burn to the rearmost hero"
 },
 "glow": {
 "name": "Hollow Glow",
@@ -25337,7 +25337,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
@@ -25347,7 +25347,7 @@
 "to": "self"
 }
 ],
-"text": "1 Erode to every hero; gains 2 Ward"
+"text": "2 Erode to every hero; gains 2 Ward"
 },
 "gutter": {
 "name": "Gutter",
@@ -25441,18 +25441,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Erode and 1 Volatile Burn to the front hero"
+"text": "6, 2 Erode and 2 Volatile Burn to the front hero"
 },
 "bash": {
 "name": "Shield Torch",
@@ -25522,18 +25522,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "2 twice, 1 Erode and 1 Volatile Burn to the rearmost hero"
+"text": "2 twice, 2 Erode and 2 Volatile Burn to the rearmost hero"
 },
 "swirl": {
 "name": "Shrieking Swirl",
@@ -25546,12 +25546,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "2 and 1 Burn to every hero"
+"text": "2 and 2 Burn to every hero"
 }
 },
 "ai": [
@@ -25610,13 +25610,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 },
@@ -25626,7 +25626,7 @@
 "to": "self"
 }
 ],
-"text": "5, 1 Erode and 1 Volatile Burn to the front hero; shoves them back 1; gains 2 Ward"
+"text": "5, 2 Erode and 2 Volatile Burn to the front hero; shoves them back 1; gains 2 Ward"
 },
 "stamp": {
 "name": "Stamp",
@@ -25811,18 +25811,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "6 stress, 1 Erode and 1 Volatile Burn to the most stressed hero"
+"text": "6 stress, 2 Erode and 2 Volatile Burn to the most stressed hero"
 },
 "strain": {
 "name": "Strain at the Gag",
@@ -25929,18 +25929,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Erode and 1 Volatile Burn to a random hero"
+"text": "4, 2 Erode and 2 Volatile Burn to a random hero"
 },
 "indulgence": {
 "name": "Indulgence",
@@ -26423,7 +26423,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 },
@@ -26432,7 +26432,7 @@
 "n": 4
 }
 ],
-"text": "1 Weaken and 4 stress to every hero"
+"text": "2 Weaken and 4 stress to every hero"
 },
 "fade": {
 "name": "Dissipate",
@@ -27052,7 +27052,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "volatile"
 },
@@ -27061,7 +27061,7 @@
 "s": "charge"
 }
 ],
-"text": "2 Burn and 1 Volatile Weaken to a random hero; spends its Listening"
+"text": "2 Burn and 2 Volatile Weaken to a random hero; spends its Listening"
 },
 "kick": {
 "name": "Hind Kick",
@@ -27355,12 +27355,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Weaken to every hero"
+"text": "5 and 2 Weaken to every hero"
 },
 "roar": {
 "name": "Roar of the Thane",
@@ -27504,13 +27504,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "fire",
 "attr": "volatile"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "volatile"
 },
@@ -27520,7 +27520,7 @@
 "to": "self"
 }
 ],
-"text": "1 Volatile Burn and 1 Volatile Weaken to every hero; gains 3 Ward"
+"text": "2 Volatile Burn and 2 Volatile Weaken to every hero; gains 3 Ward"
 },
 "mend": {
 "name": "Two Voices",
@@ -27792,7 +27792,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 },
@@ -27801,7 +27801,7 @@
 "n": 5
 }
 ],
-"text": "1 Weaken and 5 stress to every hero"
+"text": "2 Weaken and 5 stress to every hero"
 }
 },
 "ai": [
@@ -27878,12 +27878,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Burn to the two front heroes"
+"text": "7 and 3 Burn to the two front heroes"
 },
 "hoar": {
 "name": "Hoarfrost Crown",
@@ -27892,7 +27892,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
@@ -27901,7 +27901,7 @@
 "n": 6
 }
 ],
-"text": "1 Weaken and 6 stress to every hero"
+"text": "3 Weaken and 6 stress to every hero"
 },
 "fissure": {
 "name": "Open the Fissure",
@@ -27914,12 +27914,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Burn to every hero"
+"text": "5 and 3 Burn to every hero"
 },
 "shatter": {
 "name": "Shatter",
@@ -27972,18 +27972,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Volatile Burn and 1 Volatile Weaken to every hero"
+"text": "6, 3 Volatile Burn and 3 Volatile Weaken to every hero"
 },
 "crack": {
 "name": "Burns and Freezes",
@@ -27996,13 +27996,13 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 },
@@ -28011,7 +28011,7 @@
 "n": 6
 }
 ],
-"text": "12, 2 Volatile Burn and 1 Volatile Weaken to the front hero; loses 6 HP"
+"text": "12, 3 Volatile Burn and 3 Volatile Weaken to the front hero; loses 6 HP"
 }
 },
 "ai": [
@@ -28120,18 +28120,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "1 Burn and 1 Weaken to every hero"
+"text": "3 Burn and 3 Weaken to every hero"
 },
 "adit": {
 "name": "The Adit Opens",
@@ -28174,12 +28174,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "12 and 2 Weaken to the two front heroes"
+"text": "12 and 3 Weaken to the two front heroes"
 },
 "gust": {
 "name": "Burning Gust",
@@ -28192,7 +28192,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 },
@@ -28201,7 +28201,7 @@
 "s": "charge"
 }
 ],
-"text": "6 and 2 Volatile Burn to every hero; spends its Heat"
+"text": "6 and 3 Volatile Burn to every hero; spends its Heat"
 },
 "deep": {
 "name": "Breath of the Old Ice",
@@ -28210,7 +28210,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
@@ -28219,7 +28219,7 @@
 "n": 5
 }
 ],
-"text": "2 Weaken and 5 stress to every hero"
+"text": "3 Weaken and 5 stress to every hero"
 }
 },
 "ai": [
@@ -28363,12 +28363,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "2 Burn to every hero"
+"text": "3 Burn to every hero"
 },
 "chain": {
 "name": "Hoist Chain",
@@ -28415,18 +28415,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "fire",
 "attr": "volatile"
 }
 ],
-"text": "9, 1 Weaken and 1 Volatile Burn to the two front heroes"
+"text": "9, 3 Weaken and 3 Volatile Burn to the two front heroes"
 },
 "rise": {
 "name": "Out of the Shaft",
@@ -28439,12 +28439,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "fire",
 "attr": "stable"
 }
 ],
-"text": "5 and 2 Burn to every hero"
+"text": "5 and 3 Burn to every hero"
 }
 },
 "ai": [
@@ -28744,12 +28744,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "8 stress and 1 Erode to the rearmost hero"
+"text": "8 stress and 2 Erode to the rearmost hero"
 },
 "blink": {
 "name": "Blink",
@@ -28781,12 +28781,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Weaken to a random hero"
+"text": "6 and 2 Weaken to a random hero"
 }
 },
 "ai": [
@@ -28968,7 +28968,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "volatile"
 },
@@ -28978,7 +28978,7 @@
 "to": "self"
 }
 ],
-"text": "4 and 1 Volatile Weaken to the front hero; gains 2 Ward"
+"text": "4 and 2 Volatile Weaken to the front hero; gains 2 Ward"
 },
 "reap": {
 "name": "Peel Off the Snow",
@@ -29003,12 +29003,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Weaken to the rearmost hero"
+"text": "6 and 2 Weaken to the rearmost hero"
 }
 },
 "ai": [
@@ -29275,12 +29275,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "3 and 1 Weaken to the two front heroes"
+"text": "3 and 2 Weaken to the two front heroes"
 }
 },
 "ai": [
@@ -29501,7 +29501,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
@@ -29512,7 +29512,7 @@
 "to": "self"
 }
 ],
-"text": "3 stress and 1 Erode to every hero; builds 1 Verse"
+"text": "3 stress and 2 Erode to every hero; builds 1 Verse"
 },
 "full": {
 "name": "Full Voice",
@@ -29525,7 +29525,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
@@ -29534,7 +29534,7 @@
 "s": "charge"
 }
 ],
-"text": "9 stress and 1 Erode to every hero; spends its Verse"
+"text": "9 stress and 2 Erode to every hero; spends its Verse"
 },
 "rock": {
 "name": "Rocking",
@@ -29741,12 +29741,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "9 and 1 Weaken to the rearmost hero"
+"text": "9 and 3 Weaken to the rearmost hero"
 },
 "prey": {
 "name": "Mark the Prey",
@@ -29907,12 +29907,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "8 stress and 1 Erode to every hero"
+"text": "8 stress and 2 Erode to every hero"
 },
 "trunk": {
 "name": "Trunk Swing",
@@ -30020,12 +30020,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "4 and 2 Weaken to the two front heroes"
+"text": "4 and 3 Weaken to the two front heroes"
 },
 "call": {
 "name": "Call the Herd",
@@ -30321,18 +30321,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "1 Weaken and 1 Erode to every hero"
+"text": "3 Weaken and 3 Erode to every hero"
 },
 "eye": {
 "name": "The Eye Opens",
@@ -30345,18 +30345,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Erode and 2 Volatile Weaken to the healthiest hero"
+"text": "6, 3 Erode and 3 Volatile Weaken to the healthiest hero"
 },
 "lance": {
 "name": "Star Lance",
@@ -30369,12 +30369,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "12 and 1 Erode to the rearmost hero"
+"text": "12 and 3 Erode to the rearmost hero"
 },
 "wide": {
 "name": "It Opens Wider",
@@ -30387,12 +30387,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "3 and 1 Volatile Erode to every hero"
+"text": "3 and 3 Volatile Erode to every hero"
 },
 "collapse": {
 "name": "Collapse",
@@ -30584,18 +30584,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Weaken and 2 Volatile Erode to the front hero"
+"text": "6, 3 Weaken and 3 Volatile Erode to the front hero"
 },
 "takes": {
 "name": "The Roar Takes",
@@ -30608,12 +30608,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "6 stress and 1 Erode to every hero"
+"text": "6 stress and 3 Erode to every hero"
 }
 },
 "ai": [
@@ -30789,12 +30789,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "Anchored, 5 stress and 1 Erode to the two front heroes"
+"text": "Anchored, 5 stress and 3 Erode to the two front heroes"
 },
 "hearth": {
 "name": "The Cold Hearth",
@@ -30807,18 +30807,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Weaken and 1 Volatile Erode to every hero"
+"text": "4, 3 Weaken and 3 Volatile Erode to every hero"
 }
 },
 "ai": [
@@ -30946,12 +30946,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Erode to the rearmost hero"
+"text": "6 and 2 Erode to the rearmost hero"
 },
 "maul": {
 "name": "Maul",
@@ -31030,7 +31030,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
@@ -31040,7 +31040,7 @@
 "to": "self"
 }
 ],
-"text": "2 Erode to the hero in rank 2; gains 4 Ward"
+"text": "3 Erode to the hero in rank 2; gains 4 Ward"
 },
 "burns": {
 "name": "The Burns",
@@ -31053,12 +31053,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "8 and 2 Static to the hero in rank 3"
+"text": "8 and 3 Static to the hero in rank 3"
 },
 "veil": {
 "name": "The Veil Slips",
@@ -31067,7 +31067,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
@@ -31076,7 +31076,7 @@
 "n": 10
 }
 ],
-"text": "1 Erode and 10 stress to the rearmost hero"
+"text": "3 Erode and 10 stress to the rearmost hero"
 },
 "hand": {
 "name": "An Open Hand Falls",
@@ -31097,18 +31097,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "1 Erode and 1 Volatile Static to every hero"
+"text": "3 Erode and 3 Volatile Static to every hero"
 },
 "shatter": {
 "name": "Shattered",
@@ -31121,18 +31121,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Erode and 1 Volatile Static to every hero"
+"text": "4, 3 Erode and 3 Volatile Static to every hero"
 }
 },
 "ai": [
@@ -31254,12 +31254,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "2 Static to the two front heroes"
+"text": "3 Static to the two front heroes"
 },
 "spin": {
 "name": "Spinning Up",
@@ -31294,18 +31294,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Erode and 1 Volatile Static to every hero; spends its Spin"
+"text": "4, 3 Erode and 3 Volatile Static to every hero; spends its Spin"
 },
 "tyre": {
 "name": "Sprung Tyre",
@@ -31441,13 +31441,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -31457,7 +31457,7 @@
 "s": "mark"
 }
 ],
-"text": "2 Erode, 2 Volatile Static and Mark to the hero in rank 2"
+"text": "3 Erode, 3 Volatile Static and Mark to the hero in rank 2"
 },
 "ox": {
 "name": "Where the Ox Was",
@@ -31466,13 +31466,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -31482,7 +31482,7 @@
 "s": "mark"
 }
 ],
-"text": "2 Erode, 2 Volatile Static and Mark to the hero in rank 3"
+"text": "3 Erode, 3 Volatile Static and Mark to the hero in rank 3"
 },
 "eagle": {
 "name": "Where the Eagle Was",
@@ -31491,13 +31491,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -31507,7 +31507,7 @@
 "s": "mark"
 }
 ],
-"text": "2 Erode, 2 Volatile Static and Mark to the rearmost hero"
+"text": "3 Erode, 3 Volatile Static and Mark to the rearmost hero"
 },
 "voids": {
 "name": "Three Voids",
@@ -31516,18 +31516,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "1 Erode and 1 Volatile Static to every hero"
+"text": "3 Erode and 3 Volatile Static to every hero"
 },
 "wings": {
 "name": "Wings Full of Eyes",
@@ -31685,12 +31685,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "10 and 2 Static to the rearmost hero"
+"text": "10 and 3 Static to the rearmost hero"
 },
 "judgement": {
 "name": "Judgement",
@@ -31703,18 +31703,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Erode and 1 Volatile Static to the front hero"
+"text": "6, 3 Erode and 3 Volatile Static to the front hero"
 },
 "wings": {
 "name": "Broken Wings",
@@ -31832,12 +31832,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "9 and 1 Erode to the hero in rank 2"
+"text": "9 and 3 Erode to the hero in rank 2"
 },
 "coil": {
 "name": "Coil Away",
@@ -31936,18 +31936,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "2 Blight, 1 Erode and 1 Volatile Static to the most wounded hero"
+"text": "2 Blight, 3 Erode and 3 Volatile Static to the most wounded hero"
 },
 "quill": {
 "name": "The Quill",
@@ -31968,12 +31968,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "1 Erode to every hero"
+"text": "2 Erode to every hero"
 },
 "close": {
 "name": "Close the Book",
@@ -32062,18 +32062,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "2 Erode and 2 Volatile Static to the healthiest hero"
+"text": "3 Erode and 3 Volatile Static to the healthiest hero"
 },
 "pans": {
 "name": "The Pans Swing",
@@ -32094,7 +32094,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
@@ -32108,7 +32108,7 @@
 "to": "self"
 }
 ],
-"text": "1 Erode and 4 stress to every hero; gains 3 Ward"
+"text": "2 Erode and 4 stress to every hero; gains 3 Ward"
 },
 "balance": {
 "name": "Even the Scales",
@@ -32293,7 +32293,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 },
@@ -32303,7 +32303,7 @@
 "to": "self"
 }
 ],
-"text": "1 Static to every hero; gains 2 Ward"
+"text": "2 Static to every hero; gains 2 Ward"
 },
 "arc": {
 "name": "Arc",
@@ -32316,12 +32316,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "3 and 1 Volatile Static to the rearmost hero"
+"text": "3 and 2 Volatile Static to the rearmost hero"
 },
 "fork": {
 "name": "Forked Strike",
@@ -32668,18 +32668,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "5 stress, 1 Erode and 1 Volatile Static to the two front heroes"
+"text": "5 stress, 2 Erode and 2 Volatile Static to the two front heroes"
 },
 "note": {
 "name": "The Long Note",
@@ -32705,12 +32705,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 }
 ],
-"text": "1 Erode to every hero"
+"text": "2 Erode to every hero"
 }
 },
 "ai": [
@@ -32767,18 +32767,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "3, 1 Erode and 1 Volatile Static to the rearmost hero"
+"text": "3, 2 Erode and 2 Volatile Static to the rearmost hero"
 },
 "bow": {
 "name": "Little Bow",
@@ -32863,18 +32863,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "2 twice, 1 Erode and 1 Volatile Static to a random hero"
+"text": "2 twice, 2 Erode and 2 Volatile Static to a random hero"
 },
 "messages": {
 "name": "Bad Messages",
@@ -33102,18 +33102,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "void",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "4, 1 Erode and 1 Volatile Static to a random hero"
+"text": "4, 2 Erode and 2 Volatile Static to a random hero"
 },
 "trim": {
 "name": "Trim the Wick",
@@ -33143,12 +33143,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Static to the front hero"
+"text": "6 and 2 Static to the front hero"
 }
 },
 "ai": [
@@ -33453,12 +33453,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Static to the rearmost hero"
+"text": "6 and 2 Static to the rearmost hero"
 }
 },
 "ai": [
@@ -33516,18 +33516,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "1 Weaken and 1 Static to every hero"
+"text": "2 Weaken and 2 Static to every hero"
 },
 "dazzle": {
 "name": "Dazzling Beat",
@@ -33643,12 +33643,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Weaken to the two front heroes"
+"text": "5 and 2 Weaken to the two front heroes"
 }
 },
 "ai": [
@@ -33723,12 +33723,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "6 and 1 Static to the Marked hero"
+"text": "6 and 2 Static to the Marked hero"
 },
 "sums": {
 "name": "The Long Sums",
@@ -33737,12 +33737,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "1 Weaken to every hero"
+"text": "2 Weaken to every hero"
 }
 },
 "ai": [
@@ -33799,7 +33799,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 },
@@ -33809,7 +33809,7 @@
 "s": "lockdown"
 }
 ],
-"text": "12, 1 Weaken and 1 Lockdown to the front hero"
+"text": "12, 2 Weaken and 1 Lockdown to the front hero"
 },
 "shell": {
 "name": "Into the Shell",
@@ -34137,18 +34137,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "1 Weaken and 1 Static to a random hero"
+"text": "2 Weaken and 2 Static to a random hero"
 }
 },
 "ai": [
@@ -34427,7 +34427,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
@@ -34437,7 +34437,7 @@
 "to": "self"
 }
 ],
-"text": "1 Lockdown and 1 Weaken to the hero who led the last Ordo; gains 3 Ward"
+"text": "1 Lockdown and 3 Weaken to the hero who led the last Ordo; gains 3 Ward"
 },
 "rewind": {
 "name": "Rewind",
@@ -34462,12 +34462,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 }
 ],
-"text": "9 and 2 Static to the rearmost hero"
+"text": "9 and 3 Static to the rearmost hero"
 },
 "wind": {
 "name": "Wind the Watch",
@@ -34589,12 +34589,12 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "8 and 2 Weaken to the front hero"
+"text": "8 and 3 Weaken to the front hero"
 },
 "shards": {
 "name": "Shard Storm",
@@ -34607,12 +34607,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "5 and 1 Weaken to every hero"
+"text": "5 and 2 Weaken to every hero"
 },
 "rewind": {
 "name": "Rewinding",
@@ -34851,7 +34851,7 @@
 },
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
@@ -34862,7 +34862,7 @@
 "to": "self"
 }
 ],
-"text": "6 and 2 Static to the two front heroes; builds 1 Stored Strike"
+"text": "6 and 3 Static to the two front heroes; builds 1 Stored Strike"
 },
 "strike": {
 "name": "The Strike Comes Down",
@@ -34875,7 +34875,7 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -34884,7 +34884,7 @@
 "s": "charge"
 }
 ],
-"text": "14 and 1 Volatile Static to a random hero; spends its Stored Strike"
+"text": "14 and 3 Volatile Static to a random hero; spends its Stored Strike"
 },
 "ground": {
 "name": "Frozen Ground",
@@ -34893,12 +34893,12 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 2,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "1 Weaken to every hero"
+"text": "2 Weaken to every hero"
 },
 "mend": {
 "name": "Mend the Rods",
@@ -35037,13 +35037,13 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "stable"
 },
@@ -35052,7 +35052,7 @@
 "n": 6
 }
 ],
-"text": "2 Weaken, 1 Static and 6 stress to every hero"
+"text": "3 Weaken, 3 Static and 6 stress to every hero"
 },
 "wind": {
 "name": "Wind the Spring",
@@ -35088,13 +35088,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -35103,7 +35103,7 @@
 "s": "charge"
 }
 ],
-"text": "8, 1 Weaken and 1 Volatile Static to every hero; spends its Minute Hand"
+"text": "8, 3 Weaken and 3 Volatile Static to every hero; spends its Minute Hand"
 }
 },
 "ai": [
@@ -35228,18 +35228,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Weaken and 1 Volatile Static to the hero who led the last Ordo"
+"text": "6, 3 Weaken and 3 Volatile Static to the hero who led the last Ordo"
 },
 "order": {
 "name": "Point of Order",
@@ -35248,7 +35248,7 @@
 "fx": [
 {
 "t": "apply",
-"n": 2,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
@@ -35257,7 +35257,7 @@
 "n": 6
 }
 ],
-"text": "2 Weaken and 6 stress to the rearmost hero"
+"text": "3 Weaken and 6 stress to the rearmost hero"
 },
 "arms": {
 "name": "Forest of Arms",
@@ -35299,12 +35299,12 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 }
 ],
-"text": "7 and 1 Weaken to every hero"
+"text": "7 and 3 Weaken to every hero"
 },
 "carried": {
 "name": "The Motion Carried",
@@ -35313,18 +35313,18 @@
 "fx": [
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "1 Weaken and 1 Volatile Static to every hero"
+"text": "3 Weaken and 3 Volatile Static to every hero"
 }
 },
 "ai": [
@@ -35544,18 +35544,18 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 }
 ],
-"text": "6, 1 Weaken and 1 Volatile Static to the two front heroes"
+"text": "6, 3 Weaken and 3 Volatile Static to the two front heroes"
 },
 "lensb": {
 "name": "Cracked Lens: Rear",
@@ -35568,13 +35568,13 @@
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "frost",
 "attr": "stable"
 },
 {
 "t": "apply",
-"n": 1,
+"n": 3,
 "e": "lightning",
 "attr": "volatile"
 },
@@ -35583,7 +35583,7 @@
 "s": "charge"
 }
 ],
-"text": "6, 1 Weaken and 1 Volatile Static to the two rear heroes; spends its Drive"
+"text": "6, 3 Weaken and 3 Volatile Static to the two rear heroes; spends its Drive"
 }
 },
 "ai": [

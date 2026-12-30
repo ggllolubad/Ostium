@@ -664,7 +664,7 @@
    ],
    "more": [
     "When two different courses meet on one target they form a Conjunction, a burst with its own effect.",
-    "Volatile stacks set off a Conjunction the moment they land, with every other course on the target. Stable stacks pile up and wait for a Volatile course. Fifteen pairs, fifteen effects: press {key_glossary}, or the Conjunctions button, to read them all."
+    "Volatile stacks set off a Conjunction the moment they land, with every other course on the target. If there is none, they stay Volatile until the round ends, and the next different course sets them off. Stable stacks pile up and wait. Fifteen pairs, fifteen effects: press {key_glossary}, or the Conjunctions button, to read them all."
    ]
   },
   "combat_defences": {
