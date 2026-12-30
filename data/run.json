@@ -5372,6 +5372,71 @@
     }
    ],
    "world": "garden"
+  },
+  {
+   "id": "empty_sickbed",
+   "title": "The Empty Sickbed",
+   "text": "Somebody nursed the wounded here, and left in a hurry. Most of it is gone.",
+   "place": "sickbed",
+   "take": 2,
+   "odds": {
+    "descent": 0.6,
+    "endless": 3.0
+   },
+   "options": [
+    {
+     "id": "salve",
+     "label": "Salve and Linen",
+     "does": "every hero heals 15%",
+     "outcome": [
+      {
+       "t": "heal",
+       "pct": 15,
+       "who": "all"
+      }
+     ],
+     "after": "The salve stings. The linen is clean enough."
+    },
+    {
+     "id": "bottle",
+     "label": "The Last Bottle",
+     "does": "one hero heals 30%",
+     "outcome": [
+      {
+       "t": "heal",
+       "pct": 30,
+       "who": "pick"
+      }
+     ],
+     "after": "It is bitter, and it works."
+    },
+    {
+     "id": "bed",
+     "label": "Sit a While",
+     "does": "every hero sheds 10 stress",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -10,
+       "who": "all"
+      }
+     ],
+     "after": "For a while there is only the water running."
+    },
+    {
+     "id": "chest",
+     "label": "Search the Chest",
+     "does": "find 1 Medicine",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "medicine",
+       "n": 1
+      }
+     ],
+     "after": "Under the foul cloths, a clean one, and a tincture rolled in it."
+    }
+   ]
   }
  ],
  "objectives": {

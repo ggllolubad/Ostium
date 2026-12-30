@@ -2438,6 +2438,10 @@ func show_event(n: Dictionary) -> void:
 	Sfx.play("event.open")
 	_place_music("event")
 	var e := Run.event_for(n)
+	if e.get("place", "") == "sickbed":      # an event that is a place: its things are pressed where they lie
+		SickbedView.open(self, n)
+		Tutor.offer.call_deferred("event")
+		return
 	_writ(e.title, Run.world_name(), "", "event")
 	Tutor.offer.call_deferred("event")
 	_story_art(_event_art(e), STORY_ART_POS, STORY_ART_SIZE)

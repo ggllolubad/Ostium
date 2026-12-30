@@ -1467,20 +1467,62 @@ static func event_for(n: Dictionary) -> Dictionary:
 		var cand := []
 		var here := []
 		for e in C.events:
-			if e.get("world", r.get("world", "drowned")) == r.get("world", "drowned"):
+			if e.get("world", r.get("world", "drowned")) == r.get("world", "drowned") and event_odds(e) > 0.0:
 				here.append(e)
 		for e in here:
-			if not seen.has(e.id):
+			if e.has("odds") or not seen.has(e.id):
 				cand.append(e)
-		if cand.is_empty():
+		if cand.all(func(c): return c.has("odds")):
 			cand = here
-		var e: Dictionary = pick(cand)
+		var e: Dictionary = _pick_event(cand)
 		n.event = e.id
-		seen.append(e.id)
+		if e.has("odds"):
+			var at: Dictionary = r.get("event_worlds", {})
+			at[e.id] = r.get("world", "drowned")
+			r.event_worlds = at
+		else:
+			seen.append(e.id)
 		r.events_seen = seen
 	for e in C.events:
 		if e.id == n.event:
 			return e
+	return {}
+
+## How often an event comes, next to the others (1.0). One with "odds" (The Empty Sickbed) has its own number for a descent and for the endless one, comes at most once in a world, may come again in
+## the next, and stays away while nobody is hurt or shaken (Cole, 2026-12-30: "a little bit more rare in regular descents and more frequent in endless descents").
+static func event_odds(e: Dictionary) -> float:
+	if not e.has("odds"):
+		return 1.0
+	if r.get("event_worlds", {}).get(e.id, "") == r.get("world", "drowned"):
+		return 0.0
+	if not living().any(func(h): return int(h.hp) < max_hp(h) or int(h.stress) > 0):
+		return 0.0
+	return float(e.odds.endless if not r.get("endless", {}).is_empty() else e.odds.descent)
+
+static func _pick_event(cand: Array) -> Dictionary:
+	var all := 0.0
+	for e in cand:
+		all += event_odds(e)
+	var x := rnd() * all
+	for e in cand:
+		x -= event_odds(e)
+		if x < 0.0:
+			return e
+	return cand[-1]
+
+## An event with "take" is a place with things lying in it: as many of its options may be taken as it says, each once. What was taken stays on the room, so a reload finds it so.
+static func things_left(n: Dictionary) -> int:
+	return maxi(0, int(event_for(n).get("take", 0)) - n.get("taken", []).size())
+
+static func take_thing(n: Dictionary, id: String, hero := {}) -> Dictionary:
+	var got: Array = n.get("taken", [])
+	if got.has(id) or things_left(n) <= 0:
+		return {}
+	for o in event_for(n).options:
+		if o.get("id", "") == id:
+			got.append(id)
+			n.taken = got
+			return apply_option(o, hero)
 	return {}
 
 static func option_ok(o: Dictionary) -> bool:
@@ -1503,12 +1545,12 @@ static func option_relic_lost(o: Dictionary) -> bool:
 			return not relic_left()
 	return false
 
-## Applies an event option. Returns {text, fight?, card_for?, remove?}.
-static func apply_option(o: Dictionary) -> Dictionary:
+## Applies an event option. Returns {text, fight?, card_for?, remove?}. `hero`: whom the player named, for an outcome whose "who" is "pick" (without one: whoever is worst hurt).
+static func apply_option(o: Dictionary, hero := {}) -> Dictionary:
 	var res := {"text": o.after, "notes": []}
 	gains = []
 	for x in o.outcome:
-		var who: Array = _who(x.get("who", "all"))
+		var who: Array = _who(x.get("who", "all")) if x.get("who", "all") != "pick" else ([hero] if not hero.is_empty() else [worst_hurt()])
 		match x.t:
 			"gold":
 				r.gold = max(0, r.gold + int(x.n))
@@ -1524,6 +1566,10 @@ static func apply_option(o: Dictionary) -> Dictionary:
 				for h in who:
 					h.hp = clamp(h.hp + int(x.n), 1, max_hp(h))
 				res.notes.append("%+d HP (%s)" % [x.n, _names(who)])
+			"heal":
+				for h in who:
+					h.hp = mini(max_hp(h), int(h.hp) + heal_of(h, int(x.pct)))
+				res.notes.append("+%d%% HP (%s)" % [int(x.pct), _names(who)])
 			"maxhp":
 				for h in who:
 					h.base_hp = int(h.base_hp) + int(x.n)
@@ -1574,6 +1620,17 @@ static func apply_option(o: Dictionary) -> Dictionary:
 	res.gains = gains.duplicate(true)
 	save()
 	return res
+
+static func heal_of(h: Dictionary, pct: int) -> int:
+	return int(round(max_hp(h) * pct / 100.0))
+
+static func worst_hurt() -> Dictionary:
+	var l := living()
+	var b: Dictionary = l[0]
+	for h in l:
+		if float(h.hp) / max_hp(h) < float(b.hp) / max_hp(b):
+			b = h
+	return b
 
 static func _who(w: String) -> Array:
 	var l := living()

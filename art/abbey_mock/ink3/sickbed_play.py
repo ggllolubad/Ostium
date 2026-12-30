@@ -1,6 +1,6 @@
 """How The Empty Sickbed would be played (mockup, 2026-12-30, for Cole's "How would interaction look like this?"). Not in the game.
-    WAY_HZ=372 WAY_IDS=ids.npz python3 wayside_mock.py wA.png 1.5;  WAY_HZ=372 WAY_GONE=salve python3 wayside_mock.py wB.png 1.5
-    python3 wayside_play.py wA.png wB.png ids.npz camp_tend_shot.jpg outdir
+    WAY_HZ=372 WAY_IDS=ids.npz python3 sickbed.py wA.png 1.5;  WAY_HZ=372 WAY_GONE=salve python3 sickbed.py wB.png 1.5
+    python3 sickbed_play.py wA.png wB.png ids.npz camp_tend_shot.jpg outdir
 The words lie on what they are written on: each is set flat on a plane of the scene (floor, mattress, chest) and seen through the scene's own eye. Numbers are proposals, not simulated.
 The company's strip is the camp's own, from a picture of the game."""
 import os, subprocess, sys

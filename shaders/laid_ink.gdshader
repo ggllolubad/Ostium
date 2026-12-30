@@ -5,6 +5,7 @@ uniform sampler2D ground : hint_screen_texture, repeat_disable, filter_linear_mi
 uniform vec4 holes[12];          // stage px: rectangles that a net draws instead (x, y, w, h)
 uniform int n_holes = 0;
 uniform bool in_net = false;
+uniform float grain = 1.0;
 varying vec2 at;
 
 void vertex() { at = VERTEX; }
@@ -12,7 +13,13 @@ void vertex() { at = VERTEX; }
 float lum(vec3 c) { return dot(c, vec3(0.3, 0.55, 0.15)); }
 
 void fragment() {
-	vec4 t = texture(TEXTURE, UV);
+	vec4 t;
+	if (in_net) {          // a slanting sheet is seen smaller than it is written: four looks to a pixel, or thin strokes break into steps
+		vec2 dx = dFdx(UV) * 0.25, dy = dFdy(UV) * 0.25;
+		t = 0.25 * (texture(TEXTURE, UV + dx + dy) + texture(TEXTURE, UV + dx - dy) + texture(TEXTURE, UV - dx + dy) + texture(TEXTURE, UV - dx - dy));
+	} else {
+		t = texture(TEXTURE, UV);
+	}
 	if (!in_net) {
 		for (int i = 0; i < n_holes; i++) {
 			vec2 p = at - holes[i].xy;
@@ -22,7 +29,7 @@ void fragment() {
 	vec3 c = t.rgb / max(t.a, 0.001);          // the viewport gives colour times cover
 	vec3 g = textureLod(ground, SCREEN_UV, 0.0).rgb;
 	vec3 s = textureLod(ground, SCREEN_UV, 3.5).rgb;
-	float rough = clamp(lum(g) / max(lum(s), 0.02), 0.55, 1.45);
+	float rough = mix(1.0, clamp(lum(g) / max(lum(s), 0.02), 0.55, 1.45), grain);
 	float l = lum(c);
 	vec3 ink = g * min(c * 1.32, vec3(1.0));
 	vec3 paint = c * mix(1.0, rough, 0.55) * clamp(0.80 + 0.7 * lum(s), 0.80, 1.08);

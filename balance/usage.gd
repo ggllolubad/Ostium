@@ -227,7 +227,9 @@ func descent(party: Array, door: int, seed: int) -> Dictionary:
 						h.hp = Run.max_hp(h)
 			"event":
 				var e = Run.event_for(n)
-				for o in e.options:
+				for k in int(e.get("take", 0)):      # a place with things lying in it: the first ones are taken
+					Run.take_thing(n, String(e.options[k].id))
+				for o in (e.options if not e.has("take") else []):
 					if Run.option_ok(o) and not _bad_option(o):
 						var res = Run.apply_option(o)
 						if res.get("fight", false):

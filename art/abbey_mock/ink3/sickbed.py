@@ -1,8 +1,9 @@
-"""Mockup, 2026-12-30: a place by the road where somebody once tended the wounded, and nobody has since (Cole: "make it kind of look a little bit like it's a left behind ... a little bit disorganized,
-so it reads as like you're like scavenging these healing supplies"). First view, as the merchant has one. Not in the game.
-    python3 wayside_mock.py out.png [px]
+"""The Empty Sickbed (Cole, 2026-12-30): a place by the road where somebody once tended the wounded, and nobody has since: "make it kind of look a little bit like it's a left behind ... a little bit
+disorganized, so it reads as like you're like scavenging these healing supplies".
+    python3 sickbed.py out.png [px]          one picture; sickbed_set.py makes what the game shows
 Whoever was here went in a hurry: the bedding half dragged off, a chest turned over and most of it gone, the lamp taken from its chain, the candle long out. The only light is the company's own, held
-low at the left. What can still be used lies in the lower middle: a roll of linen, a bottle, a pot of salve."""
+low at the left. What can still be used lies in the lower middle: a roll of linen, a bottle, a pot of salve.
+WAY_HZ: where the horizon lies (the game: 372). WAY_WIN: x0,y0,x1,y1 in stage px. WAY_GONE: what has been taken (bottle, salve, stuff). WAY_IDS: a file for the masks of what can be pressed."""
 import os, sys
 sys.path.insert(0, '/home/claude/ostium/tools/art/items3d')
 import numpy as np
@@ -134,12 +135,13 @@ for i, (x0, x1, y0, y1, z0, z1, l) in enumerate(((-W_, W_, 0, .022, 0, D_, 'x'),
 S.add(chest(box(-W_ - .008, W_ + .008, 0, .022, -.30, 0, .004, (8, 1, 3), .003, 97, long='x').rot('x', -3.5).move(0, .004, -.012)), 'wood', '#7c5733', '#4a331d', (2., 0, .4, .2), shine=.14)      # the lid, fallen open on the floor
 for x in (-.30, .30): S.add(chest(add([box(x - .020, x + .020, H_ - .001, H_ + .004, -.004, D_ + .004, .001), box(x - .020, x + .020, .018, H_ + .004, -.006, -.001, .001) if False else box(x - .020, x + .020, .026, .031, -.29, -.01, .001), ball(.007, .004, .007, 8).move(x, H_ + .004, .04), ball(.007, .004, .007, 8).move(x, H_ + .004, .25), ball(.007, .004, .007, 8).move(x, .032, -.24)])), 'iron', '#55555a', '#6a3e26', (.1, 26, .3), shine=.3)
 S.add(chest(box(-.36, .36, .024, .028, .06, .27, .001)), 'cloth', '#4a3a2c', '#33271d', (0, 300, 0, .1))
+mark('chest', i_); i_ = len(S.obj)
 # inside it: one roll left, an empty rack, a rag
 loc = lambda x, y, z: tuple(chest(ball(.001).move(x, y, z)).V.mean(0))
 S.add(tube([loc(-.31, .060, .13), loc(-.22, .060, .11)], .034, 18), 'cloth', '#6f6048', '#463b2c', (0, 420, 0, .2)); S.add(thick(grid(lambda u, v: tuple(np.stack([A(loc(-.26 + .42 * t_ , .030 + .030 * abs(np.sin(t_ * 9)), .06 - .20 * t_ + .06 * w_)) for t_, w_ in zip(np.ravel(u), np.ravel(v))], 0).T.reshape(3, *np.shape(u))), 26, 4), .003), 'cloth', '#75664c', '#4a3f2e', (0, 420, 0, .2));  
 pr.folded(S, *loc(.16, .024, .17), .22, .16, 2, 5, CR + 12, ('#6a6a62', '#5c5a52', '#74726a'))
 
-mark('chest', i_); i_ = len(S.obj)
+mark('chest', i_); mark('stuff', i_); i_ = len(S.obj)
 # what can still be used, nearest to us and best lit
 roll_(A((.60, .064, 2.40)), 18, .064, .19, 8)
 path = smooth_path(A([(.64, .012, 2.36), (.74, .010, 2.25), (.90, .024, 2.20), (1.04, .010, 2.25), (1.20, .030, 2.21), (1.32, .012, 2.10), (1.50, .012, 2.08)]), 12); n = len(path); w_ = np.clip(np.linspace(0, 1, n) * 9, .25, 1); tw = .5 * np.sin(np.linspace(0, 9, n)); L_ = [path + A([(0, 0, 0)])]      # its end has run off over the flags
@@ -181,6 +183,7 @@ S.lamp((-.95, 1.20, 1.15), '#ffb870', 2.15, .10, 8, .30); S.lamp((1.7, 2.6, 2.2)
 px = float(sys.argv[2]) if len(sys.argv) > 2 else 1.0
 n0 = len(S.obj)
 gone = [q for n in os.environ.get('WAY_GONE', '').split(',') if n for q in IDS[n]]; S.meshes = [m for m in S.meshes if not any(a <= m[1] < b_ for a, b_ in gone)]      # taken already
-im = S.shot(px, (0, 0, 1600, 1000), spp=1.0); Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(sys.argv[1]); print('done', im.shape)
+WIN = tuple(float(q) for q in os.environ.get('WAY_WIN', '0,0,1600,1000').split(','))
+im = S.shot(px, WIN, spp=1.0); Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(sys.argv[1]); print('done', im.shape)
 
 if os.environ.get('WAY_IDS'): np.savez_compressed(os.environ['WAY_IDS'], **{n: np.any([(S.g['oid'] >= a) & (S.g['oid'] < b_) for a, b_ in q], 0) for n, q in IDS.items()})

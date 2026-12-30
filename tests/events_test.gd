@@ -25,7 +25,9 @@ func fresh() -> void:
 func _init() -> void:
 	SaveIO.dir = "user://test_saves_events"
 	fresh()
-	var evs: Array = Run.C.events
+	var places: Array = Run.C.events.filter(func(e): return e.has("place"))      # these are walked in tests/sickbed_test.gd
+	ok(places.size() == 1, "one event is a place of its own")
+	var evs: Array = Run.C.events.filter(func(e): return not e.has("place"))
 	ok(evs.size() == 68, "68 events (40 and the 28 new ones): %d" % evs.size())
 	var ids := {}
 	var per := {}

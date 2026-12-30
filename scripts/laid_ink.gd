@@ -23,6 +23,8 @@ var nets: Array = []:          # of {flat: [x, y, w, h], n: [across, down], p: [
 		nets = v
 		if is_inside_tree():
 			_weave()
+var fine := 1.15               # how much finer than the window the clear sheet is; more where small words are seen at a slant
+var grain := 1.0                # how much light letters break on rough ground (0: not at all)
 var _px := 0.0
 static var passing := false          # the pointer's event is being handed on: not a new one
 static var _all: Array = []
@@ -110,6 +112,7 @@ func _sheet_mesh(net: bool) -> MeshInstance2D:
 	var s := ShaderMaterial.new()
 	s.shader = preload("res://shaders/laid_ink.gdshader")
 	s.set_shader_parameter("in_net", net)
+	s.set_shader_parameter("grain", grain)
 	m.material = s
 	add_child(m)
 	return m
@@ -121,7 +124,7 @@ static func window_scale(c: CanvasItem) -> float:
 ## The clear sheet is as fine as the window, a little finer where a leaf comes toward the eye.
 func _fit() -> void:
 	var k := window_scale(host)
-	k = clampf(k, 0.5, 3.0) * 1.15
+	k = minf(clampf(k, 0.5, 3.0) * fine, 3.45)
 	if absf(k - _px) > 0.001:
 		_px = k
 		eye.size = Vector2i((SHEET.size * k).round())
