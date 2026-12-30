@@ -24,7 +24,7 @@ def cone(d,n,deg,seed=3):
     for i in range(n): q=np.sqrt((i+.5)/n)*t;f=i*2.39996+r.random()*.2;o.append(nz(d+a*np.cos(f)*q+b*np.sin(f)*q))
     return o
 SIDES=[(.90,.28,.42),(-.90,.28,.42),(0,.88,.48)]
-def maps(M,n=10,deg=11,smn=2200,F=None): return [[shadow(M,d,smn,F) for d in cone(D,n,deg)] for D in SIDES]
+def maps(M,n=9,deg=11,smn=1700,F=None): return [[shadow(M,d,smn,F) for d in cone(D,n,deg)] for D in SIDES]
 def reach(pos,nr,mp,cov):
     f=np.ascontiguousarray(pos[cov],np.float32);g=np.ascontiguousarray(nr[cov],np.float32);o=np.zeros(cov.shape+(3,),np.float32)
     for k,l in enumerate(mp):
@@ -32,7 +32,7 @@ def reach(pos,nr,mp,cov):
         for q in l: lib.vis(ctypes.c_long(len(f)),P(f),P(g),P(q[5]),P(q[0]),P(q[1]),P(q[2]),P(q[3]),ctypes.c_float(q[4]),q[5].shape[0],ctypes.c_float(2.4),ctypes.c_float(1/len(l)),P(a))
         o[...,k][cov]=a
     return o
-def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None):
+def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None):
     """the faces `keep` (mask) as channels: rgb a | nx ny bias hatch | right left above open (picture not premultiplied)"""
     F=np.ascontiguousarray(M['F'][keep]);obj=np.ascontiguousarray(M['obj'][keep]);mat=np.ascontiguousarray(M['mat'][keep]);Vv=M['V'];N=M['N'];x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss
     k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32);tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
@@ -43,7 +43,7 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None):
     # what grime and dark a hollow has of its own must not come from a limb that will swing away: colour and tone from the figure without it
     A=np.ascontiguousarray(np.concatenate([Vv,N,Vv,M['uv'],(M['ao'] if alone is None else alone[1])[:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32));rgb=np.empty((H,W,3),np.float32);nr=rgb.copy();ps=rgb.copy();tn=np.empty((H,W),np.float32);bk=np.zeros((H,W,10),np.float32)
     lib.baketo(P(bk));lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A),P(obj),P(mat),P(M['OB']),P(RAMP),None,ctypes.byref(L),P(rgb),P(nr),P(ps),P(tn));lib.baketo(None)
-    cov,ob,z,ik=show.pen_line(tri,dep,obj,M,nr,np.clip(tn,0,1),S,ink,sil);al=np.maximum(cov.astype(np.float32),ik);v=reach(ps,nr,mp,cov)
+    cov,ob,z,ik=show.pen_line(tri,dep,obj,M,nr,np.clip(tn,0,1),S,ink,sil,seam);al=np.maximum(cov.astype(np.float32),ik);v=reach(ps,nr,mp,cov)
     if alone is not None: # the same without the limbs that will move away: (shadow maps, openness a vertex)
         A2=A.copy();A2[:,11]=M['ao'];bk2=np.zeros_like(bk);lib.baketo(P(bk2));t2=np.empty_like(tn);q1,q2,q3=rgb.copy(),nr.copy(),ps.copy();lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A2),P(obj),P(mat),P(M['OB']),P(RAMP),None,ctypes.byref(L),P(q1),P(q2),P(q3),P(t2));lib.baketo(None);v2=np.dstack([reach(ps,nr,alone[0],cov),bk[...,5]]);bk[...,5]=bk2[...,5]
     c=rgb*(1-ik[...,None])+INK*ik[...,None];hat=np.clip(bk[...,4],0,1)*.47;hat=np.where(bk[...,9]>.5,hat+.53,hat);hat=np.where(ik>.5,.47,hat)
@@ -65,7 +65,7 @@ def compose(layers,chs):
     H,W=chs[0].shape[:2];o=np.zeros((H,W,12),np.float32);o[...,7]=.47
     for c in chs: a=c[...,3:4];o[...,:3]=c[...,:3]*a+o[...,:3]*(1-a);o[...,4:]=c[...,4:]*a+o[...,4:]*(1-a);o[...,3:4]=a+o[...,3:4]*(1-a)
     o[...,:3]/=np.maximum(o[...,3:4],1e-4);return o
-# ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, canvas=(x of the
+# ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
 # model's 0, y of the floor) in rig units (stored / .6), group={bone: who it goes with}, moves={group: (who still shades it when it moves, the bones whose turning counts)})}.
 # Layer names stay those of the old drawing where held weapons or motions name them.
 import glob as _g,re as _r
@@ -76,6 +76,15 @@ G=os.path.abspath(os.path.dirname(__file__)+'/../../..')+'/'
 # who goes together, and which bones, turned, take a limb's shadow away from whom (scripts/bone_rig.gd _draw blends the two)
 GROUP0=dict(torso='body',pelvis='body',head='body',bedroll='body',back='body',upperarm_n='arm',forearm_n='arm',hand_n='arm',mace='arm',upperarm_f='far',forearm_f='far',hand_f='far',door='door',thigh_n='near leg',shin_n='near leg',foot_n='near leg',thigh_f='far leg',shin_f='far leg',foot_f='far leg')
 MOVES0={'body':(['body'],['upperarm_n','forearm_n']),'arm':(['arm'],['upperarm_n','forearm_n']),'far leg':(['far leg','body','near leg'],['thigh_f','shin_f','door']),'door':(['door'],['door','upperarm_n'])}
+def seams(M,b,px,box,ss):
+    """{bone: picture of the groups (sleeves, legs, a wrist) that go on from this bone's layer into another's}: no outline is drawn along such a cut"""
+    G=M['G'][M['obj']];o={};x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss;Vv=M['V'];k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32)
+    for g in np.unique(G[(G>=9700)&(G<100000)]):
+        bs=np.unique(b[G==g])
+        if len(bs)<2: continue
+        for q in bs:
+            F=np.ascontiguousarray(M['F'][(G==g)&(b!=q)]);t=np.empty((H,W),np.int32);d=np.empty((H,W),np.float32);lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(t),None,None,P(d),0);o.setdefault(q,np.zeros((H,W),np.int32))[t>=0]=g
+    return o
 def openness(M,keep,n=36,dist=110.):
     """as studio.ao, but with only the faces `keep` standing"""
     from studio import ao
@@ -85,14 +94,17 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
     show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP=dict(GROUP0,**R_.get('group',{}));MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
     enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
-    gr=np.array([GROUP[q] for q in b]);al={}
-    for q in {GROUP[k] for _,k in ORDER_}&set(MOVES): keep=np.isin(gr,MOVES[q][0]);al[q]=(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
+    gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss);ZS=R_.get('z',{})
+    def alone(q): # the shadows of one group standing by itself: made when asked for, one at a time (they are large)
+        if q not in MOVES: return None
+        if had[0]!=q: had[1]=None;keep=np.isin(gr,MOVES[q][0]);had[0],had[1]=q,(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
+        return had[1]
     for z,(name,bone) in enumerate(ORDER_):
-        ch,_=bake(M,b==bone,px,box,mp,ss,under=under,alone=al.get(GROUP[bone]));C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
+        ch,_=bake(M,b==bone,px,box,mp,ss,under=under,alone=alone(GROUP[bone]),seam=sm.get(bone));C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
         im=np.dstack([q[...,2],q[...,1],q[...,0],q[...,3]]);n=np.dstack([q[...,6]*.5+.5,q[...,5]*.5+.5,q[...,4]*.5+.5,np.maximum(q[...,7],.03)]);v=np.dstack([q[...,10],q[...,9],q[...,8],np.maximum(q[...,11],.03)])   # never quite 0: a picture's colours are thrown away where its alpha is nothing
         if q.shape[2]>12: v=np.hstack([v,np.dstack([q[...,14],q[...,13],q[...,12],np.maximum(q[...,15],.03)])])   # beside it: without the limb that moves
         for e,i,Q in (('',im,92),('_n',n,92),('_v',v,80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')
-        s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=z,pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in al else {})))
+        s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=ZS.get(name,z),pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in MOVES else {})))
     for l in L: assert l['bone'] in J['bones'],l
     J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));ys,xs=np.nonzero(Amax>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
     pv=lambda p:[round((OX+p[0])*RS,2),round((GY-p[1])*RS,2)]
