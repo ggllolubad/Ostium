@@ -1,7 +1,7 @@
 extends SceneTree
 # The whole interface, screen by screen, in one run (2026-12-23): for reviewing buttons, plates, tags, text and cards.
 # godot --path . --rendering-driver opengl3 --script res://tests/ui_tour.gd -- <outdir> [group ...]
-# groups: title settings buttons cards abbey chapter prepare run rewards end fight dialogs (all when none is named; a
+# groups: title settings buttons cards abbey chapter prepare run rewards end fight dialogs paper (all when none is named; a
 # group may name one of its shots, e.g. run:merchant). SHOT_SIZE=1920x1200 for the window (give xvfb-run a screen of
 # that size). Pictures are JPEG, <group>_<name>.jpg.
 var out := ""
@@ -28,7 +28,7 @@ func _initialize() -> void:
 	await process_frame
 	Tutor.quiet = true
 	for g in [["title", _title], ["settings", _settings], ["buttons", _buttons], ["cards", _cards], ["abbey", _abbey], ["chapter", _chapter],
-			["prepare", _prepare], ["run", _run_screens], ["rewards", _rewards], ["end", _end], ["dialogs", _dialogs], ["fight", _fight]]:
+			["prepare", _prepare], ["run", _run_screens], ["rewards", _rewards], ["end", _end], ["dialogs", _dialogs], ["paper", _paper], ["fight", _fight]]:
 		if _wants(g[0]):
 			group = g[0]
 			await (g[1] as Callable).call()
@@ -550,3 +550,48 @@ func _fight() -> void:
 	m.s.outcome = "victory"
 	m._show_result()
 	await _shot("won", 1.5)
+
+## The sheets the other groups do not reach: a card struck, the merchant's upgrade, a lost fight, a rout, the practice list,
+## the demo's end, an event without gifts (2026-12-30, the search for screens that are still parchment).
+func _paper() -> void:
+	Run.r = {}
+	await _to_run()
+	var ui = m.run_ui
+	var h: Dictionary = Run.r.heroes[0]
+	var n: Dictionary = Run.node(Run.next_nodes()[0])
+	var ch := Run.card_choices(h)
+	for kind in ["remove", "cull", "upgrade"]:
+		if _wants("paper", kind):
+			var p := {"kind": "remove" if kind != "upgrade" else "upgrade", "hero": 0}
+			if kind == "remove":
+				p.instead = ch
+			Run.r.pending = [p]
+			ui.show_reward()
+			await _shot(kind, 1.6)
+	Run.r.pending = []
+	if _wants("paper", "buyup"):
+		ui._pick_upgrade(h, ui.show_map, 60)
+		await _shot("buyup", 1.6)
+	if _wants("paper", "buyupsure"):
+		ui._confirm_upgrade(h, 0, ui.show_map, 60)
+		await _shot("buyupsure", 1.6)
+	if _wants("paper", "eventplain"):
+		ui._resolve_option(n, {"label": "Walk on", "after": "You leave it where it lies, and the water closes over the stair behind you.", "outcome": [{"t": "stress", "n": 5, "who": "all"}]})
+		await _shot("eventplain", 2.0)
+	if _wants("paper", "demoend"):
+		ui.show_map()
+		ui._demo_complete()
+		await _shot("demoend", 1.6)
+	if _wants("paper", "lost"):
+		var hs := []
+		for i in Run.r.heroes.size():
+			hs.append({"run_index": i, "hp": 0, "stress": 90, "resolve": 0, "discard": [], "draw": [], "hand": [], "exhaust": [], "deaths_door": false, "id": "h%d" % i})
+		Run.move_to(Run.next_nodes()[0])
+		ui.after_fight({"outcome": "defeat", "heroes": hs, "enemies": [], "belt": [], "round": 6, "log": []})
+		await _shot("lost", 1.6)
+	if _wants("paper", "practice"):
+		m.run_ui.visible = false
+		m._show_practice()
+		await _shot("practice", 1.2)
+		m._clear_overlay()
+	Run.r = {}
