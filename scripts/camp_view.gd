@@ -138,10 +138,14 @@ func _w(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZO
 func _on_cloth(l: Label, at: Vector2) -> Label:
 	if l.text.begins_with("×"):
 		return l
-	if at.y < 505.0 and u < 0.5:
+	if at.y < _cloth_top() and u < 0.5:
 		l.set_meta("high", true)
 		return l
 	return LaidInk.paint(l, func(): return eye)
+
+## Where the blanket begins, stage px.
+func _cloth_top() -> float:
+	return 505.0
 
 func _painted(on: Node) -> void:
 	for l in on.find_children("*", "Label", true, false):

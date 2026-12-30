@@ -76,8 +76,9 @@ S.add(tube([(-.30, 1.24, 5.80), (-.30, 1.23, 5.42), (-.30, 1.195, 5.24)], [.050,
 S.add(tube([(-.30, 1.165, 5.235), (-.299, 1.10, 5.222), (-.302, .95, 5.21), (-.299, .72, 5.20), (-.30, .52, 5.20)], [.009, .006, .004, .005, .004], 7), 'plain', '#b8d4d8', '#6f98a0', shine=.9, gloss=30, ink=.25)
 stain = lambda pts, y, c, sd, k=.012: S.add(kit.slab(sg.Polygon(tk.ragged(pts, k * 1.6, k, sd)).buffer(0), .0015, 0, .0005, .012, sd, .001).move(0, y, 0), 'plain', c, ink=0, shadow=False, shine=.25)
 wall = lambda pts, z, c, sd: S.add(plate([tuple(p) for p in tk.ragged(pts, .02, .010, sd)], .002).move(0, 0, z), 'plain', c, ink=0, shadow=False)
-wall([(-.36, 1.17), (-.25, 1.18), (-.22, .9), (-.20, .52), (-.42, .52), (-.38, .9)], W0 + .752, '#3a3a3e', 3)      # where the water has run for years
-wall([(-.33, 1.12), (-.28, 1.12), (-.26, .8), (-.24, .52), (-.36, .52), (-.34, .8)], W0 + .749, '#363e30', 4)
+for i, (w0_, w1_, c1_, sd) in enumerate(((.075, .150, '#4a484c', 3), (.055, .118, '#3c3b40', 4), (.036, .086, '#302f34', 5), (.018, .050, '#26282a', 6))):      # where the water has run for years, wet through the middle
+    yy = np.linspace(1.17 - .01 * i, .50, 26); f_ = lambda y: w0_ + (w1_ - w0_) * ((1.17 - y) / .67) ** .7; j_ = lambda y, s: .012 * np.sin(y * 37 + s + i) + .007 * np.sin(y * 91 + s); q = [(-.30 - f_(y) + j_(y, 0), y) for y in yy] + [(-.30 + f_(y) + j_(y, 2), y) for y in yy[::-1]]
+    S.add(plate(q[::-1], .002).move(0, 0, W0 + .757 - .0022 * i), 'stone', c1_, c1_, (0, .5, .5), ink=0, shadow=False, shine=(.05, .1, .3, .7)[i])
 # the lamp is gone from its chain
 for k in range(17): S.add(tube([(.70 + np.cos(t) * (.013 if k % 2 else .004), 2.30 - k * .046 + np.sin(t) * .026, 4.62 + np.cos(t) * (.004 if k % 2 else .013)) for t in np.linspace(0, 6.283, 13)[:-1]], .0052, 5, closed=True), 'iron', '#4a4848', '#5e3a26', (.1, 26, .2), shine=.3)
 S.add(tube([(.70, 1.54, 4.62), (.70, 1.49, 4.62), (.715, 1.455, 4.62), (.745, 1.455, 4.62), (.755, 1.49, 4.62)], .0075, 7), 'iron', '#4a4848', '#5e3a26', (.1, 26, .2), shine=.4)
@@ -108,11 +109,13 @@ def linen(u, v, up=0.):
     w = .62 - .20 * np.sin(np.clip(v, 0, 1) * np.pi) ** 2 * .9 - .10 * v; x = -.46 + .30 * v + (u - .5) * 2 * w * .62 + .018 * np.sin(v * 17 + 2) + .010 * np.sin(v * 41); f = (u - .5) * 13 + 2.6 * np.sin(v * 4.2 + 1) + .9 * np.sin(v * 11 + u * 5); d = np.abs(np.sin(f)) ** 1.6 * (.016 + .020 * np.sin(v * np.pi) ** 2) + .011 * np.abs(np.sin(f * .43 + v * 15)) ** 2 + .006 * np.sin(u * 31 + v * 23) ** 2; d = d * np.clip(np.minimum(u, 1 - u) * 14 + .25, 0, 1) + up
     return x, np.maximum(y + ny * d, .010 + up), z + nz * d * .6
 S.add(thick(grid(linen, 110, 150), .004), 'cloth', '#c0b394', '#7f735b', (0, 420, 0, .12), shine=.04)
+cmix = lambda a, b, k: '#%02x%02x%02x' % tuple(int(np.clip(int(a[i:i + 2], 16) * (1 - k) + int(b[i:i + 2], 16) * k, 0, 255)) for i in (1, 3, 5))
 def blot(uc, vc, ru, rv, c, sd):
     g = rng(sd); a = g.random(5) * 6.28
     def f(r, t): t2 = t * 2 * np.pi; k = 1 + .22 * np.sin(t2 * 2 + a[0]) + .14 * np.sin(t2 * 5 + a[1]) + .08 * np.sin(t2 * 9 + a[2]); return linen(uc + ru * r * k * np.cos(t2), vc + rv * r * k * np.sin(t2), .0032)
-    S.add(grid(f, 14, 50), 'cloth', c, None, (0, 420, 0, .12), ink=0, shadow=False, shine=.02)
-blot(.60, .30, .17, .075, '#6e4230', 3); blot(.60, .30, .11, .045, '#54291c', 4); blot(.33, .44, .06, .025, '#6e4230', 5); blot(.52, .80, .09, .05, '#8a7a60', 6)      # old blood, gone brown; and a boot has been on it
+    for m_, (r0, r1, k_) in enumerate(((0, 1.16, .30), (0, 1.09, .55), (0, 1.02, 1.12), (0, .95, .86), (0, .72, .72))):      # soaked in: faint outside, darkest at its rim, paler where it dried first
+        S.add(add([grid(lambda r, t: tuple(a_ + d_ for a_, d_ in zip(f(r * r1, t), (0, .0005 * m_, -.0004 * m_))), 14, 60)]), 'cloth', cmix('#c0b394', c, k_), None, (0, 420, 0, .12), ink=0, shadow=False, shine=.02)
+blot(.60, .30, .17, .075, '#6e4230', 3); blot(.33, .44, .06, .025, '#6e4230', 5); blot(.52, .80, .09, .05, '#8a7a60', 6)      # old blood, gone brown; and a boot has been on it
 
 # ---- the chest, on its side, its lid hanging: three things that nobody took, and what is no use any more
 CO, CR = A((1.17, .012, 2.84)), -17
@@ -124,9 +127,8 @@ for x in (-.30, .30): S.add(chest(add([box(x - .020, x + .020, H_ - .001, H_ + .
 S.add(chest(box(-.36, .36, .024, .028, .06, .27, .001)), 'cloth', '#4a3a2c', '#33271d', (0, 300, 0, .1))
 # inside it: one roll left, an empty rack, a rag
 loc = lambda x, y, z: tuple(chest(ball(.001).move(x, y, z)).V.mean(0))
-roll_(A(loc(-.24, .080, .10)), CR + 78, .052, .15, 31); 
-def rag(p): q = p - A(loc(.10, .03, .15)); return s_ell(q, (0, .028, 0), (.13, .042, .075)) + .016 * noise(p * 17, 5) + .010 * np.sin(q[..., 0] * 60 + 5 * np.sin(q[..., 2] * 30))
-c_ = loc(.10, .03, .15); drape(rag, (c_[0] - .19, .02, c_[2] - .16), (c_[0] + .19, .16, c_[2] + .16), .0065, ('#7d7a70', '#4c4a44'))
+S.add(tube([loc(-.31, .060, .13), loc(-.22, .060, .11)], .034, 18), 'cloth', '#6f6048', '#463b2c', (0, 420, 0, .2)); S.add(thick(grid(lambda u, v: tuple(np.stack([A(loc(-.26 + .42 * t_ , .030 + .030 * abs(np.sin(t_ * 9)), .06 - .20 * t_ + .06 * w_)) for t_, w_ in zip(np.ravel(u), np.ravel(v))], 0).T.reshape(3, *np.shape(u))), 26, 4), .003), 'cloth', '#75664c', '#4a3f2e', (0, 420, 0, .2));  
+pr.folded(S, *loc(.16, .024, .17), .22, .16, 2, 5, CR + 12, ('#6a6a62', '#5c5a52', '#74726a'))
 
 # what can still be used, nearest to us and best lit
 roll_(A((.60, .064, 2.40)), 18, .064, .19, 8)
@@ -134,19 +136,24 @@ path = smooth_path(A([(.64, .012, 2.36), (.74, .010, 2.25), (.90, .024, 2.20), (
 dv = np.gradient(path, axis=0); dv /= np.linalg.norm(dv, axis=1)[:, None]; sd_ = np.stack([-dv[:, 2], 0 * dv[:, 0], dv[:, 0]], 1); hw = .040
 S.add(thick(grid(lambda u, v: tuple(np.stack([np.interp(u * (n - 1), np.arange(n), path[:, k]) + np.interp(u * (n - 1), np.arange(n), sd_[:, k]) * (v - .5) * 2 * hw for k in range(3)], 0) + np.stack([0 * u, .010 * np.abs(np.sin(u * 17 + 1)) * (1 + (v - .5) * np.sin(u * 23)), 0 * u], 0)), 120, 5), .003), 'cloth', '#c4b697', '#85785e', (0, 420, 0, .12), shine=.03)
 vial(.10, .010, 2.36, [(.0001, 0), (.046, 0), (.053, .012), (.053, .150), (.042, .185), (.020, .204), (.020, .250), (.028, .258)], '#7a2a22', '#3c1512')      # a full one, stood up by whoever looked last
-pot = lathe([(.0001, 0), (.060, 0), (.077, .036), (.077, .082), (.060, .104), (.065, .114)], 34, wear=.002, seed=6).move(.34, .010, 2.27); S.add(pot, 'stone', '#a08a6a', '#5e4c38', (0, .8, .4), shine=.25); S.add(sdf(lambda p: s_ell(p - A((.34, .128, 2.27)), (0, 0, 0), (.080, .024, .080)) + .005 * np.sin(np.arctan2(p[..., 2] - 2.27, p[..., 0] - .34) * 11), (.23, .08, 2.16), (.45, .17, 2.38), .006), 'cloth', '#b9a883', '#7c6c50', (0, 500, 0, .1)); S.add(tube([(.34 + np.cos(t) * .071, .112, 2.27 + np.sin(t) * .071) for t in np.linspace(0, 6.283, 25)[:-1]], .005, 6, closed=True), 'cloth', '#7a3422', '#4e2016')
+px_, pz_ = .34, 2.27; S.add(lathe([(.0001, 0), (.062, 0), (.083, .034), (.086, .082), (.070, .112), (.074, .124), (.066, .124), (.060, .108), (.0001, .106)], 36, wear=.002, seed=6).move(px_, .010, pz_), 'plain', '#2f5a5c', '#16302f', shine=.9, gloss=18, ink=.9); S.add(lathe([(.0001, .106), (.052, .104), (.063, .098)], 26, cap=False).move(px_, .012, pz_), 'plain', '#b5702a', '#7a4416', shine=.8, gloss=14)      # yellow-brown salve, a finger's scoop out of it
+S.add(ball(.022, .006, .014, 12).move(px_ + .012, .118, pz_ - .012), 'plain', '#7a4416', ink=.3, shadow=False)
+S.add(tube([(px_ + np.cos(t) * .074, .108, pz_ + np.sin(t) * .074) for t in np.linspace(0, 6.283, 29)[:-1]], .0065, 7, closed=True), 'cloth', '#a83a28', '#5a1c14')
+def rag2(p): q = p - A((px_ + .135, .012, pz_ + .055)); return s_ell(q, (0, .008, 0), (.075, .016, .060)) + .007 * noise(p * 30, 5) + .004 * np.sin(q[..., 0] * 80 + q[..., 2] * 40)
+drape(rag2, (px_ + .03, .010, pz_ - .04), (px_ + .25, .05, pz_ + .15), .005, ('#a5967a', '#6f614a'))      # its cover, pulled off and dropped
+
 # what cannot: a bottle broken where it fell, what was in it dried on the stone; an empty one rolled against the wall; the bowl upside down
-stain([(-.98, 2.30), (-.74, 2.24), (-.56, 2.33), (-.60, 2.47), (-.80, 2.53), (-1.00, 2.46)], .0125, '#2f2119', 5, .018); stain([(-.90, 2.33), (-.74, 2.31), (-.66, 2.38), (-.72, 2.45), (-.88, 2.46)], .0145, '#3c1a14', 6, .012)
+stain([(-.98, 2.30), (-.74, 2.24), (-.56, 2.33), (-.60, 2.47), (-.80, 2.53), (-1.00, 2.46)], .0125, '#2f2119', 5, .018); stain([(-.90, 2.33), (-.74, 2.31), (-.66, 2.38), (-.72, 2.45), (-.88, 2.46)], .0145, '#3c1a14', 6, .012); S.add(kit.slab(sg.Polygon(tk.ragged([(-.86, 2.35), (-.74, 2.33), (-.69, 2.38), (-.75, 2.43), (-.86, 2.43)], .02, .008, 7)).buffer(0), .002, 0, .001, .012, 7, .001).move(0, .0155, 0), 'plain', '#5a1c16', ink=0, shadow=False, shine=1.2, gloss=26)
 g_ = lathe([(.0001, 0), (.055, 0), (.066, .016), (.067, .070), (.063, .075), (.060, .020), (.0001, .010)], 30, seed=3); jag = g_.V[:, 1] > .05; an = np.arctan2(g_.V[:, 2], g_.V[:, 0]); g_.V[jag, 1] += (.030 * np.sin(an * 3 + 1) + .018 * np.sin(an * 7))[jag]; S.add(g_.rot('x', 8).move(-.80, .012, 2.42), 'plain', '#2f4a38', '#16241a', shine=1.1, gloss=34, ink=.9)
 for i, (x, z, k, a) in enumerate(((-.66, 2.34, .040, 20), (-.62, 2.46, .026, 80), (-.92, 2.33, .032, 140), (-.72, 2.27, .022, 200), (-.99, 2.42, .020, 10), (-.55, 2.40, .017, 60))): S.add(plate([(-k, -k * .5), (k * .8, -k * .7), (k * .5, k * .6), (-k * .3, k * .9)], .004, .001).rot('x', 90 - 14 * (i % 3)).rot('y', a).move(x, .020, z), 'plain', '#3e5e48', '#1c2e22', shine=1.1, gloss=34)
-su.bottle(b, (-1.42, .02, 4.36), h=.21, r=.050, liquid='#3a3a30', full=.04, lie=28, own=.3, seed=4, tag=False)
+su.bottle(b, (-1.78, .02, 3.30), h=.21, r=.050, liquid='#3a3a30', full=.04, lie=28, own=.3, seed=4, tag=False)
 S.add(lathe([(.150, .0), (.156, .010), (.140, .070), (.090, .108), (.058, .114), (.054, .126), (.0001, .126)], 40, wear=.002, seed=4).move(-1.18, .010, 2.92), 'wood', '#8a6038', '#5a3c22', (3., 0, .1, .2), shine=.2)
 S.add(lathe([(.0001, .004), (.050, .004), (.072, .010), (.078, .022), (.073, .024), (.060, .012), (.0001, .009)], 32, wear=.002, seed=2).move(-.98, .316, 3.42), 'iron', '#6d6f76', '#5e3a26', shine=.3) if False else None
 pr.folded(S, -.86, .545, 4.80, .38, .28, 2, 4, 9, ('#a89c82', '#968a70', '#b0a488'))      # two cloths left of a pile, one slid down in front of the bench
 def heap(p): q = p - A((-.62, 0, 4.24)); return smin(s_ell(q, (0, .035, 0), (.27, .060, .14)), s_ell(q, (.16, .045, .05), (.13, .075, .10)), .07) + .020 * noise(p * 11, 5) + .012 * np.sin(q[..., 0] * 44 + 4 * np.sin(q[..., 2] * 21) + q[..., 1] * 20)
 drape(heap, (-.98, .0, 3.98), (-.28, .20, 4.50), .0085, ('#a0947a', '#6a5f4a'))
 # the candle is out, burnt to a stub and run down over the bench's end
-pr.candle(S, .52, .475, 4.70, h=.035, r=.024, lit=False, seed=4, k=0)
+pr.candle(S, .40, .478, 4.66, h=.075, r=.034, lit=False, seed=4, k=0)
 # leaves blown in, weeds up through the joints
 for i in range(34):
     g = R.random(6); x, z = -2.0 + 4.0 * g[0], (4.35 - 1.1 * g[1] ** 2 * 1.4) if i < 22 else 2.0 + 1.4 * g[1]; l = .024 + .020 * g[2]

@@ -159,6 +159,9 @@ func leave() -> void:
 func _w(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZONTAL_ALIGNMENT_CENTER, w := 360.0) -> Label:
 	return _on_cloth(say(t, at, fs, f, col, al, pane, w), at)
 
+func _cloth_top() -> float:
+	return 440.0
+
 func _gloom(c: Vector2, sz: Vector2, a := 0.7) -> void:
 	super._gloom(c, sz, a)
 	_onto(ui.screen.get_child(-1))
