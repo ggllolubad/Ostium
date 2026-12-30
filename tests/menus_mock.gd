@@ -17,7 +17,7 @@ func _initialize() -> void:
 	src = a[0]
 	out = a[1]
 	DirAccess.make_dir_recursive_absolute(out)
-	root.size = Vector2i(1600, 1000)
+	root.size = Vector2i(1600, 1000) * (2 if OS.get_environment("BIG") != "" else 1)
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
 	m = load("res://scenes/main.tscn").instantiate()
@@ -40,6 +40,82 @@ func _initialize() -> void:
 		on.queue_free()
 		await process_frame
 	quit()
+
+var eye: TableSet.Cam            # who looks at the ground the words are painted on
+var level := 0.0
+func on_table() -> void:
+	eye = TableSet.Cam.new()
+	eye.read(J["_cam"])
+	level = 0.8
+
+## Words painted on the wood or the cloth they stand on (LaidInk.paint).
+func p(t: String, at: Vector2, fs: int, col := CREAM, al := 1, it := false, wide := 420.0) -> Label:
+	var l := w(t, at, fs, col, al, it, wide)
+	var e := eye
+	return LaidInk.paint(l, func(): return e, level, 0.85)
+
+## Ink on paper or linen: no edge round it, it only darkens what it is written on.
+func ink(t: String, at: Vector2, fs: int, col := Color("3a2418"), al := 1, it := false, wide := 420.0) -> Label:
+	var l := p(t, at, fs, col, al, it, wide)
+	l.add_theme_constant_override("outline_size", 0)
+	return l
+
+## A sheet of words cut or written on a thing that leans: `face` is that face's corners in metres (menus_things.TAB), `fill` lays the words on a sheet of `size` px.
+func cut(face: Array, size: Vector2, cam: TableSet.Cam, fill: Callable, onto: Node = null, tint := Color.WHITE) -> void:
+	var vp := SubViewport.new()
+	vp.transparent_bg = true
+	vp.disable_3d = true
+	vp.size = Vector2i(size * 2.0)
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var c := Control.new()
+	c.theme = UiStyle.make_theme()
+	c.size = size
+	c.scale = Vector2(2, 2)
+	vp.add_child(c)
+	on.add_child(vp)
+	fill.call(c)
+	var P: Array = face.map(func(q): return Vector3(q[0], q[1], q[2]))
+	var V := PackedVector2Array()
+	var U := PackedVector2Array()
+	var I := PackedInt32Array()
+	for j in 9:
+		for i in 13:
+			var a := i / 12.0
+			var b := j / 8.0
+			V.append(cam.see((P[0] as Vector3).lerp(P[1], a).lerp((P[3] as Vector3).lerp(P[2], a), b)))
+			U.append(Vector2(a, b))
+			if i < 12 and j < 8:
+				var k := j * 13 + i
+				I.append_array([k, k + 1, k + 14, k, k + 14, k + 13])
+	var A := []
+	A.resize(Mesh.ARRAY_MAX)
+	A[Mesh.ARRAY_VERTEX] = V
+	A[Mesh.ARRAY_TEX_UV] = U
+	A[Mesh.ARRAY_INDEX] = I
+	var me := ArrayMesh.new()
+	me.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, A)
+	var mi := MeshInstance2D.new()
+	mi.mesh = me
+	mi.texture = vp.get_texture()
+	mi.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	mi.modulate = tint
+	(onto if onto != null else on).add_child(mi)
+
+## One line on such a sheet: cut into the stone, a dark upper lip and a pale lower one, or only written.
+func line(c: Control, t: String, y: float, fs: int, col := CREAM, it := false, al := 0, x := 0.0, wide := -1.0) -> Label:
+	var last: Label = null
+	for k in [[Vector2(0, -1.3), Color(0.02, 0.02, 0.03, 0.85)], [Vector2(0, 1.1), Color(0.75, 0.80, 0.86, 0.22)], [Vector2.ZERO, col]]:
+		var l := UiStyle.label(t, fs, UiStyle.font_it if it else UiStyle.font_sc, k[1])
+		l.horizontal_alignment = al
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.add_theme_constant_override("line_spacing", -4)
+		l.size = Vector2(c.size.x - x if wide < 0.0 else wide, fs + 8)
+		l.position = Vector2(x, y) + k[0]
+		l.set_meta("no_flair", true)
+		c.add_child(l)
+		last = l
+	return last
 
 func w(t: String, at: Vector2, fs: int, col := CREAM, al := 1, it := false, wide := 420.0, bl := false) -> Label:
 	var l := UiStyle.label(t, fs, UiStyle.font_bl if bl else (UiStyle.font_it if it else UiStyle.font_sc), col)
@@ -125,56 +201,61 @@ func ampoule(x: float, y: float, stress: int, hurt := "") -> void:
 
 const WHO := [["Quill", 20, ""], ["Thibault", 45, ""], ["Bertram", 64, "2 wounds"], ["Bede", 12, ""]]
 const DECKS := ["Fire first", "Standard", "Last Bastion", "Standard"]
-func company(decks := true, hp := []) -> void:
+func company(hp := []) -> void:
 	for i in 4:
-		var h: Array = J["hero_%d" % i]
-		var x: float = h[0] + [-14, -34, 20, 10][i]
-		var y := 592.0 if hp.is_empty() else 582.0
-		gloom(Vector2(x, y + 24), Vector2(230, 120), 0.86)
-		w(WHO[i][0], Vector2(x, y), 23)
+		var d := "deck_%d" % i
+		var x: float = mid(d) + [6, 4, -4, -6][i]
+		var y := foot(d) + 4.0
+		p(WHO[i][0], Vector2(x, y), 23)
 		if hp.is_empty():
 			ampoule(x - 62, y + 28, WHO[i][1])
+			p(DECKS[i], Vector2(x, y + 51), 18, SOFT, 1, true, 200)
 			if WHO[i][2] != "":
-				w(WHO[i][2], Vector2(x + 48, y + 5), 17, RED, 0, true)
+				p(WHO[i][2], Vector2(x, y + 72), 17, RED, 1, true)
 		else:
 			on.add_child(InkBar.make("hp", Vector2(x - 66, y + 27), Vector2(104, 24), float(hp[i][0]) / hp[i][1], true, false))
 			w("%d/%d" % hp[i].slice(0, 2), Vector2(x + 42, y + 26), 17, CREAM, 0)
 			ampoule(x - 66, y + 49, hp[i][2])
-		if decks:
-			var d := "deck_%d" % i
-			w(DECKS[i], Vector2(mid(d), foot(d) - 1), 18, SOFT, 1, true, 200)
 
-const COMS := [["com_hunt", "The Hunt", "Teeth, the next door"], ["com_road", "The Long Road", "relics"], ["com_purge", "The Purge", "cards, upgrades"], ["com_delve", "The Delve", "gear and runes"], ["com_escort", "The Escort", "a veteran recruit"]]
-func commissions(chosen := 0, small := false, dy := 0.0) -> void:
+const COMS := [["com_hunt", "The Hunt"], ["com_road", "The Long Road"], ["com_purge", "The Purge"], ["com_delve", "The Delve"], ["com_escort", "The Escort"]]
+func commissions(chosen := 0) -> void:
 	for i in 5:
-		var c: Array = COMS[i]
-		var y: float = maxf(foot(c[0]), 0.0) + dy
-		y = 878.0 if not small else 872.0
-		w(c[1], Vector2(mid(c[0]), y), 21 if not small else 18, GILT if i == chosen else CREAM)
-		if not small:
-			w(c[2], Vector2(mid(c[0]), y + 23), 17, GILT if i == chosen else SOFT, 1, true)
+		p(COMS[i][1], Vector2(mid(COMS[i][0]) + [-6, -4, 0, 2, 4][i], 754), 19, GILT if i == chosen else CREAM)
 
 func supplies() -> void:
-	for q in [["sup_food", "11 bread", 2, -24], ["sup_light", "8 candles", 0, 12], ["sup_fl", "2 flasks", 0], ["sup_medicine", "2 tinctures", 0, -8], ["sup_tools", "2 tools", 0]]:
-		w(q[1], Vector2(mid(q[0]) + (q[3] if q.size() > 3 else 0), foot(q[0]) - 4 + q[2]), 18, CREAM, 1, true, 160)
+	for q in [["sup_medicine", "2 tinctures"], ["sup_light", "8 candles"], ["sup_fl", "2 flasks"], ["sup_food", "11 bread"], ["sup_tools", "2 tools"]]:
+		p(q[1], Vector2(mid(q[0]) - (26 if q[0] == "sup_food" else 0), foot(q[0]) - 2), 18, CREAM, 1, true, 160)
+
+## The key on its cushion is the way on.
+func begin(t: String, sub := "") -> void:
+	var c := Vector2(mid("pillow"), foot("pillow"))
+	shine(Vector2(c.x, c.y - 74), Vector2(520, 330), 0.26)
+	p(t, Vector2(c.x, c.y - 14), 36, GILT, 1, false, 700)
+	if sub != "":
+		p(sub, Vector2(c.x, c.y + 24), 18, SOFT, 1, true, 700)
+
+func back(t: String) -> void:
+	link(t, Vector2(26, 952))
+
+func vow(t: String, sub: String) -> void:
+	p(t, Vector2(mid("vow_0"), foot("vow_0") - 2), 21)
+	p(sub, Vector2(mid("vow_0"), foot("vow_0") + 23), 17, SOFT, 1, true)
 
 func _door() -> void:
 	pic("door")
+	on_table()
 	title("The Drowned Kingdom", "Door I  ·  Void and Water, the Drown")
 	company()
 	for i in 3:
-		var p: Array = J["ruler_%d" % i].poly
 		var x := 0.0
-		for q in p:
-			x += q[0] / p.size()
-		w(["Drowned King", "Bell Below", "Mother of Brine"][i], Vector2(x, 697), 17, GILT if i == 0 else CREAM)
+		for q in J["ruler_%d" % i].poly:
+			x += q[0] / J["ruler_%d" % i].poly.size()
+		p(["Drowned King", "Bell Below", "Mother of Brine"][i], Vector2(x + (i - 1) * 16, 633), 17, GILT if i == 0 else CREAM)
 	commissions()
-	w("posted: +50% Ostia", Vector2(mid("com_hunt"), 921), 17, RED, 1, true)
 	supplies()
-	w("Swollen Dead", Vector2(mid("vow_0"), 872), 19)
-	w("+10% Ostia", Vector2(mid("vow_0"), 894), 17, SOFT, 1, true)
-	go("Descend")
-	link("Back to the doors", Vector2(700, 946))
+	vow("Swollen Dead", "+10% Ostia")
+	begin("Descend", "")
+	back("Back to the doors")
 
 func _table() -> void:
 	pic("table")
@@ -226,37 +307,36 @@ func _pack() -> void:
 
 func _press() -> void:
 	pic("press")
+	on_table()
 	title("The threshold", "The Drowned King is slain. The company may press on, or go home.")
-	company(false, [[21, 30, 50], [14, 28, 35], [33, 42, 20], [19, 31, 64]])
-	w("Almanac Page" if false else "Drowned Lantern", Vector2(mid("gift"), foot("gift") + 2), 21, GILT)
-	w("yours if you press on", Vector2(mid("gift"), foot("gift") + 25), 17, SOFT, 1, true)
-	w("The Sundered Rime", Vector2(mid("key_rime"), 882), 21, GILT)
-	w("Door III, just opened", Vector2(mid("key_rime"), 905), 17, SOFT, 1, true)
-	commissions(0, true)
-	w("148 ostia won", Vector2(mid("won"), foot("won") + 2), 21, CREAM)
-	w("half of it is lost if you fall", Vector2(mid("won"), foot("won") + 25), 17, RED, 1, true)
+	company([[21, 30, 50], [14, 28, 35], [33, 42, 20], [19, 31, 64]])
+	p("yours if you press on", Vector2(mid("gift"), 640), 17, GILT, 1, true)
+	commissions()
+	p("%s Ostia won" % OS.get_environment("WON") if OS.get_environment("WON") != "" else "148 Ostia won", Vector2(mid("won"), foot("won") + 4), 22, CREAM)
+	p("half is lost if you fall", Vector2(mid("won"), foot("won") + 29), 17, RED, 1, true)
+	p("the other doors", Vector2(mid("key_mire"), foot("key_mire") + 6), 17, SOFT, 1, true)
 	var L := CampFire.new()
 	on.add_child(L)
 	L.setup(CampScene.table(), true)
 	L.position = Vector2(mid("home"), foot("home") - 24)
-	L.scale = Vector2.ONE * 1.55
-	link("Go home", Vector2(mid("home") - 74, foot("home") + 4))
-	w("with 148 Ostia, all of it", Vector2(mid("home"), foot("home") + 38), 17, SOFT, 1, true)
-	go("Press on")
+	L.scale = Vector2.ONE * 1.6
+	link("Go home", Vector2(mid("home") - 74, foot("home") + 2))
+	p("with all 148 Ostia", Vector2(mid("home"), foot("home") + 38), 17, SOFT, 1, true)
+	begin("Press on", "Door III, the Sundered Rime")
 
 func _endless() -> void:
 	pic("endless")
-	title("The Endless Descent", "Fifteen doors, one lot each: world after world, as the lots fall. A waystone after every ruler.")
+	on_table()
+	title("The Endless Descent", "Behind this door lies any world, and behind that one another.")
 	company()
-	w("The first lot", Vector2(mid("lot"), foot("lot") + 4), 22, GILT)
-	w("face down until you descend", Vector2(mid("lot"), foot("lot") + 28), 17, SOFT, 1, true)
-	w("The furthest yet", Vector2(mid("best"), foot("best") + 2), 20)
-	w("3 worlds, 26 rooms", Vector2(mid("best"), foot("best") + 24), 17, SOFT, 1, true)
+	for q in [["road_0", "a world"], ["road_1", "a waystone"], ["road_2", "a world"], ["road_3", "a waystone"]]:
+		p(q[1], Vector2(J[q[0]][0], J["road_0"][1] + 10), 17, Color("4a2a1c"), 1, true, 160).add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	p("the furthest yet: 3 worlds", Vector2(J["best"][0] - 4, J["road_0"][1] + 10), 17, Color("8a221a"), 1, true, 240).add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+	p("At every waystone: rest, keep all you hold, and go home or swear a vow and go on.", Vector2(800, 748), 18, SOFT, 1, true, 760)
 	supplies()
-	w("Swollen Dead", Vector2(mid("vow_0"), 872), 19)
-	w("+10% Ostia", Vector2(mid("vow_0"), 894), 17, SOFT, 1, true)
-	go("Descend")
-	link("Back to the doors", Vector2(700, 946))
+	vow("Swollen Dead", "+10% Ostia")
+	begin("Descend")
+	back("Back to the church")
 
 # ---------------------------------------------------------------- in the camp's own scene and on the floor after a fight
 var T := {}
@@ -304,61 +384,74 @@ func _party(world: String) -> Array:
 		h.stress = [20, 45, 34, 12][i]
 	return Run.r.heroes
 
+func bars(c: CampScene, hs: Array) -> void:
+	for i in 4:
+		var x: float = c.middle_of(i)
+		gloom(Vector2(x + 10, 476), Vector2(380, 120), 0.9)
+		p(WHO[i][0], Vector2(x - 64, 450), 21, CREAM, 2, false, 160)
+		on.add_child(InkBar.make("hp", Vector2(x - 58, 450), Vector2(98, 22), float(hs[i].hp) / Run.max_hp(hs[i]), true, false))
+		w("%d/%d" % [hs[i].hp, Run.max_hp(hs[i])], Vector2(x + 44, 449), 16, CREAM, 0)
+		on.add_child(InkBar.make("stress", Vector2(x - 58, 473), Vector2(98, 22), hs[i].stress / 200.0, true, false))
+		w(str(hs[i].stress), Vector2(x + 44, 472), 16, Color("cdb4e4"), 0)
+
+## A slate stands there: its picture, a soft dark under it.
+func slate(c: CampScene, id: String, tint := Color.WHITE, blot := true) -> void:
+	var g := Node2D.new()
+	thing("vow_1")
+	g.position = Vector2(T[id].at[0], T[id].at[1])
+	var gl := Sprite2D.new()
+	gl.texture = load("res://assets/art/ui/shop/light.png")
+	gl.scale = Vector2(T[id].w[0] * 1.35, 96) / gl.texture.get_size()
+	gl.position = Vector2(T[id].o[0] + T[id].w[0] * 0.5 + 10, T[id].o[1] + T[id].w[1] - 8)
+	gl.modulate = Color(0.02, 0.01, 0.01, 0.9)
+	if blot:
+		g.add_child(gl)
+	g.add_child(thing(id, tint)[1])
+	c.shadows.add_child(g)
+
 func _waystone() -> void:
 	var hs: Array = await _party("rime")
 	var c := CampScene.new()
 	on.add_child(c)
 	c.pitch_lantern(String(Data.WORLDS["rime"].rooms[2]))
+	eye = c.far
+	level = 0.012
 	c.sit(hs)
-	# the stone stands behind the lantern
 	var h := Node2D.new()
 	h.position = c.far.see(Vector3(0, 0, 4.42))
-	h.add_child(thing("waystone", Color(0.92, 0.95, 1.0))[1])
+	h.add_child(thing("waystone", Color(0.96, 0.97, 1.0))[1])
 	c.ground.add_child(h)
-	for q in [["purse_open", Vector2(520, 668), 1.0], ["rl_tidestone", Vector2(930, 672), 2.5], ["rl_black_pearl", Vector2(1290, 660), 2.2], ["rl_saints_finger", Vector2(1408, 676), 2.2]]:
-		c.put(q[0], q[1] - Vector2(20, 0), false, q[2])
+	title("The third waystone", "3 worlds and 26 rooms behind you. All you hold is kept.")
+	bars(c, hs)
+	var V := [["Thin Purses", "Gold rewards are 25% smaller.", "a full purse", "120 gold"], ["Hunted", "Elites appear more often.", "the Tidestone", "every hero begins with 2 Focus"], ["Grim Tide", "Foes begin with 1 Might.", "two relics", "Black Pearl, Saint's Finger"]]
+	var X := [473.0, 800.0, 1127.0]
 	for i in 3:
-		var g := Node2D.new()
-		g.position = Vector2(330 + i * 400 - (30 if i == 2 else 0), 664)
-		g.scale = Vector2.ONE * 1.12
-		var gl := Sprite2D.new()
-		gl.texture = load("res://assets/art/ui/shop/light.png")
-		gl.scale = Vector2(190, 66) / gl.texture.get_size()
-		gl.position = Vector2(12, 4)
-		gl.modulate = Color(0.02, 0.01, 0.01, 0.85)
-		g.add_child(gl)
-		g.add_child(thing("vow_%d" % i)[1])
-		c.shadows.add_child(g)
-	title("The third waystone", "3 worlds and 26 rooms behind. The company rests, and all it holds is banked.")
+		var hot: bool = i == 1
+		if hot:
+			shine(Vector2(800, 690), Vector2(700, 560), 0.36)
+			on.get_child(-1).reparent(c.shadows)
+		slate(c, "vow_%d" % i, Color.WHITE if hot else Color(0.84, 0.84, 0.88), false)
+		var q: Array = V[i]
+		var t: Dictionary = T["vow_%d" % i]
+		var at := Vector2(c.far.see(Vector3([-0.80, 0.0, 0.80][i], 0.02, 2.66)).x, t.at[1] + t.o[1])
+		ink(q[0], at + Vector2(0, 16), 35, Color("7c1d14") if hot else Color("33211a"))
+		ink(q[1], at + Vector2(0, 58), 22, Color("33211a"), 1, true, 320)
 	for i in 4:
-		var x: float = c.middle_of(i)
-		gloom(Vector2(x + 10, 476), Vector2(380, 120), 0.9)
-		w(WHO[i][0], Vector2(x - 64, 450), 21, CREAM, 2, false, 160)
-		on.add_child(InkBar.make("hp", Vector2(x - 58, 450), Vector2(98, 22), float(hs[i].hp) / Run.max_hp(hs[i]), true, false))
-		w("%d/%d" % [hs[i].hp, Run.max_hp(hs[i])], Vector2(x + 44, 449), 16, CREAM, 0)
-		on.add_child(InkBar.make("stress", Vector2(x - 58, 473), Vector2(98, 22), hs[i].stress / 200.0, true, false))
-		w(str(hs[i].stress), Vector2(x + 44, 472), 16, Color("cdb4e4"), 0)
-	w("Swear one vow and go on.  Next: the Gilded Hive", Vector2(856, 510), 24, GILT, 1, false, 900)
-	for q in [["a light vow", "Thin Purses", "Gold rewards are 25% smaller.", "A full purse", "120 gold."], ["a hard vow", "Hunted", "Elites appear more often.", "Tidestone", "Every hero begins each fight with 2 Focus."], ["a grievous vow", "Grim Tide", "Foes begin fights with 1 Might.", "Two relics", "Black Pearl, Saint's Finger"]]:
-		var i := ["Thin Purses", "Hunted", "Grim Tide"].find(q[1])
-		var x := 400.0 + i * 400
-		gloom(Vector2(x, 775), Vector2(560, 260), 0.62)
-		if i == 1:
-			shine(Vector2(x, 640), Vector2(560, 330), 0.42)
-		w(q[0], Vector2(x, 712), 18, SOFT, 1, true)
-		w(q[1], Vector2(x, 732), 27, CREAM if i != 1 else GILT)
-		w(q[2], Vector2(x, 766), 19, CREAM, 1, true, 380)
-		w("for  " + q[3], Vector2(x, 796), 23, GILT if i == 1 else SOFT)
-		w(q[4], Vector2(x, 825), 18, SOFT, 1, true, 380)
+		slate(c, "gift_%d" % i)
+	for i in 3:
+		p("for " + V[i][2], Vector2(X[i], 832), 26, GILT if i == 1 else CREAM)
+		p(V[i][3], Vector2(X[i], 864), 20, SOFT, 1, true, 360)
 	go("Swear it and go on", Vector2(1210, 912), 344)
-	link("Climb home with 412 Ostia", Vector2(60, 926))
-	w("the descent ends here; nobody is Shattered for it", Vector2(104, 962), 17, SOFT, 0, true, 520)
+	link("Climb home with 412 Ostia", Vector2(60, 936))
 
+const NUM := ["IV", "VII", "X"]
 func _path() -> void:
 	var hs: Array = await _party("rime")
 	var c := CampScene.new()
 	on.add_child(c)
 	c.pitch_lantern("ossuary")
+	eye = c.far
+	level = 0.012
 	var P := ["last_bastion", "ironwarden", "thornguard"]
 	var sel := 1
 	for i in 3:
@@ -369,10 +462,10 @@ func _path() -> void:
 		s.centered = false
 		s.offset = Vector2(-330, -771)
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		var k := 0.625
+		var k := 0.635
 		s.scale = Vector2(-k if i == 2 else k, k)
-		s.position = Vector2(300 + i * 500, 496 if i != 1 else 486)
-		s.modulate = Color(1.0, 0.96, 0.90) if i == sel else Color(0.58, 0.58, 0.62)
+		s.position = Vector2(300 + i * 500, 496 if i != 1 else 488)
+		s.modulate = Color(1.0, 0.97, 0.92) if i == sel else Color(0.60, 0.60, 0.65)
 		var g := TextureRect.new()
 		g.texture = load("res://assets/art/ui/shop/light.png")
 		g.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -382,38 +475,48 @@ func _path() -> void:
 		g.set_meta("no_flair", true)
 		c.ground.add_child(g)
 		c.folk.add_child(s)
-	c.fire.position = Vector2(590, 486)
-	title("Bertram reaches level 4", "The road parts. Whom will he become?")
+	c.fire.position = Vector2(590, 484)
+	title("Bertram reaches level 4", "Whom will he become?")
 	var N := ["Last Bastion", "Ironwarden", "Thornguard"]
+	var S := ["the more scars, the harder to move", "foes freeze where he stands", "whoever strikes him bleeds"]
 	for i in 3:
 		var x := 300.0 + i * 500
-		gloom(Vector2(x, 575), Vector2(560, 160), 0.6)
-		w(N[i], Vector2(x, 536), 30, GILT if i == sel else CREAM)
-		w(String(Run.C.subclass_text[P[i]][0]), Vector2(x, 574), 18, CREAM if i == sel else SOFT, 1, true, 470)
-	gloom(Vector2(1180, 760), Vector2(1100, 420), 0.7)
+		p(N[i], Vector2(x, 516), 34, GILT if i == sel else CREAM)
+		p(S[i], Vector2(x, 556), 21, CREAM if i == sel else SOFT, 1, true, 470)
+	var W := [["1 Frost", "on the front foe"], ["4 Block", "1 Frost on every foe"], ["8 Block", "and Fortify"]]
+	thing("vow_1")
+	var cl := Node2D.new()
+	cl.position = Vector2(T.spread.at[0], T.spread.at[1])
+	cl.add_child(thing("spread", Color(0.92, 0.92, 0.95))[1])
+	c.shadows.add_child(cl)
+	for i in 3:
+		var sx: float = [0.22, 0.66, 1.10][i]
+		var hot := i == 0
+		var at := func(z: float) -> Vector2: return c.far.see(Vector3(sx, 0.02, z))
+		p("level " + ["4", "7", "10"][i], at.call(2.44) - Vector2(0, 13), 20, SOFT, 1, true)
+		p(W[i][0], at.call(2.25) - Vector2(0, 24), 38, GILT if hot else CREAM)
+		p(W[i][1], at.call(2.07) - Vector2(0, 12), 22, CREAM if hot else SOFT, 1, true)
+	p("as every fight begins", c.far.see(Vector3(0.66, 0.02, 1.87)) - Vector2(0, 10), 19, SOFT, 1, true)
 	var ids: Array = []
 	for cid in Data.CARDS:
 		if Data.CARDS[cid].get("sub", "") == P[sel] and not String(cid).ends_with("+"):
 			ids.append(cid)
+	var light := {"lamp": Vector3(0.1, 1.5, 2.9), "color": Color(1.0, 0.90, 0.76), "power": 1.5, "reach": 2.6, "fill": 0.42}
 	for j in 3:
+		# they lean on the edge of the mat's fold, toward us
+		var x := -0.985 + j * 0.355
 		var u := UiCard.new()
-		u.setup(m, -1, -1, ids[j])
-		u.scale = Vector2(1.2, 1.2)
-		u.rotation = [-0.03, 0.0, 0.03][j]
-		u.position = Vector2(78 + j * 232, [668, 660, 660][j])
-		u.set_meta("no_flair", true)
-		on.add_child(u)
-	var y := 636.0
-	for q in [["7", String(Run.C.subclass_text[P[sel]][1])], ["10", String(Run.C.subclass_text[P[sel]][2])]]:
-		w("At level " + q[0], Vector2(830, y), 22, GILT, 0)
-		w(q[1], Vector2(960, y + 1), 20, CREAM, 0, true, 600)
-		y += 36
-	w("His cards", Vector2(830, y), 22, GILT, 0)
-	folded(w(String(Paths.path(P[sel]).get("rider", {}).get("text", "")), Vector2(960, y + 1), 20, CREAM, 0, true, 580), 540.0)
-	y += 62
-	w("His deck", Vector2(830, y), 22, GILT, 0)
-	var md: Dictionary = Paths.path(P[sel]).get("mastery", {})
-	folded(w("Standard. A deck of the Ironwarden's own would run the passive\na tier ahead, and at level 10 bring %s." % md.get("name", ""), Vector2(960, y + 1), 20, CREAM, 0, true, 580), 540.0)
+		var a := deg_to_rad([3.0, 0.0, -3.0][j])
+		var r := Vector3(cos(a), 0, sin(a)) * 0.166
+		var up := Vector3(0.0, 0.205, 0.396)
+		var m0 := Vector3(x, 0.014, 1.90 + [0.015, 0.0, 0.015][j])
+		var gl := Vector2(c.far.see(m0).x, c.far.see(m0).y)
+		gloom(gl + Vector2(8, -30), Vector2(300, 150), 0.85)
+		cut([m0 - r + up, m0 + r + up, m0 + r, m0 - r].map(func(z): return [z.x, z.y, z.z]), Vector2(UiCard.W, UiCard.H) * 1.5, c.far, func(k: Control):
+			u.setup(m, -1, -1, ids[j])
+			u.scale = Vector2(1.5, 1.5)
+			u._halo.visible = false
+			k.add_child(u), null, Color(1.0, 0.95, 0.86))
 	go("Become Ironwarden", Vector2(1190, 912), 364)
 
 func _levelup() -> void:
@@ -423,7 +526,9 @@ func _levelup() -> void:
 	v._ground(String(Data.WORLDS["drowned"].rooms[1]))
 	v.floor_t.visible = true
 	title("Of The Drowned Kingdom  ·  The Swollen Nave", "The room is won.  +4 experience")
-	w("Bertram reaches level 5:  +4 max HP, and one of these", Vector2(800, 196), 28, GILT, 1, false, 1000)
+	eye = v.cam
+	level = v.ground
+	p("Bertram reaches level 5:  +4 max HP, and one of these", Vector2(800, 196), 28, GILT, 1, false, 1000)
 	var X := [["whet", "Killer's Eye", "+1 Might."], ["rope", "Tough as Old Rope", "+6 max HP."], ["book", "Studied", "+1 Focus at the start of each fight."]]
 	for i in 3:
 		var x := 372.0 + i * 428
@@ -449,6 +554,6 @@ func _levelup() -> void:
 			n.add_child(s)
 		on.add_child(n)
 		gloom(Vector2(x, 668), Vector2(480, 190), 0.8)
-		w(X[i][1], Vector2(x, 622), 27, GILT if i == 0 else CREAM)
-		w(X[i][2], Vector2(x, 660), 21, CREAM if i == 0 else SOFT, 1, true, 400)
+		p(X[i][1], Vector2(x, 622), 27, GILT if i == 0 else CREAM)
+		p(X[i][2], Vector2(x, 660), 21, CREAM if i == 0 else SOFT, 1, true, 400)
 	go("Take it")
