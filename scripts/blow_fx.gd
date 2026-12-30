@@ -114,7 +114,7 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		"pierce":
 			# in at the front as a needle, out at the back as a torn spray
 			mark(layer, 0, pos + way * 20.0, Vector2(300, 40) * k, way.angle(), 0.24, core, body.lerp(Color("cfc8bc"), 0.5), {"bend": 0.0})
-			mark(layer, 1, pos - way * 22.0, Vector2(330, 230) * k, way.angle(), 0.5, WET, BLOOD, {"way": 1.0, "ink": Color("1d0403")})
+			mark(layer, 1, pos - way * 18.0, Vector2(270, 220) * k, way.angle(), 0.5, WET, BLOOD, {"way": 1.0, "ink": Color("1d0403")})
 			gore(layer, pos + way * 34.0, way, int(30 * k))
 			sparks(layer, pos, -way + Vector2(0, -0.4), int(8 * k))
 		"crush":
@@ -126,7 +126,7 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 			mark(layer, 6, feet, Vector2(420, 420) * k, 0.0, 1.3, Color("d9ccb4"), INK, {"flat": 0.3, "under": true})
 		_:
 			var a := way.angle()
-			mark(layer, 0, pos, Vector2(320, 150) * k, a, 0.34, core, body, {"bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
+			mark(layer, 0, pos, Vector2(300, 120) * k, a, 0.32, core, body, {"bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
 			if big:
 				mark(layer, 0, pos + Vector2(0, 14), Vector2(300, 90) * k, a + 0.5, 0.32, core, body, {"bend": -0.3, "wait": 0.05})
 			mark(layer, 1, pos + way * 10.0, Vector2(330, 240) * k, a, 0.5, WET, BLOOD, {"way": 0.85, "ink": Color("1d0403"), "wait": 0.03})
@@ -143,7 +143,8 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 		if not is_instance_valid(v) or not is_instance_valid(layer):
 			return
 		var p: Vector2 = at.call()
-		mark(layer, 2, p, Vector2(520 + 130 * i, 420 + 90 * i), 0.0, 0.95, st.core, st.body, {"ink": Color("122833"), "a": 0.62})
+		mark(layer, 5, p, Vector2(560 + 170 * i, 380 + 110 * i), randf_range(-0.2, 0.2), 1.0, st.core, st.body, {"ink": Color("0b1a22"), "a": 0.42})
+		shock(layer, p, 560.0 + 190.0 * i, 0.95, 0.045)
 		ElemFx.spray(layer, p, [Color(st.core, 0.9), Color(st.body, 0.5), Color(st.body, 0.0)], {"n": 12, "life": 0.9, "dir": Vector2(v.facing, -0.1), "spread": 50.0, "vmin": 160.0, "vmax": 520.0,
 			"damp": 200.0, "size": 0.14, "tang": 220.0})
 		Vfx.glow(layer, p, st.body, 0.7, 420.0, 0.2)
@@ -217,7 +218,7 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 			for i in 2:
 				mark(layer, 2, at, Vector2(300 + 90 * i, 300 + 90 * i), 0.0, 0.5, Color("ffdf9e"), Color("b87a34"), {"wait": 0.1 * i, "ink": Color("4a2a10"), "a": 0.8})
 		"song":
-			mark(layer, 2, at + Vector2(0, -50), Vector2(190, 190), 0.0, 0.7, st.core, st.body, {"ink": Color("122833"), "a": 0.8})
+			shock(layer, at + Vector2(0, -60), 230.0, 0.6, 0.04)      # it is heard, not seen: the air by the ear shivers and something dark is drawn out
 			ElemFx.spray(layer, at + Vector2(0, -70), [Color(st.core, 0.0), st.body, Color("1a1026", 0.0)], {"n": 18, "life": 0.9, "r": 60.0, "tang": 320.0, "radial": -120.0, "vmin": 5.0, "vmax": 30.0, "size": 0.16, "explode": 0.3})
 		"scorn":
 			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), -0.75 * way, 0.34, Color.WHITE, st.body, {"bend": 0.1})

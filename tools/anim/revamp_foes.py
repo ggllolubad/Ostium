@@ -9,11 +9,21 @@ from revamp import K, clip, M, short
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "motions")
 
 
+def _shaft(key, side, prop, along):
+    """A point on a held shaft, `along` px from the hand toward its working end (rig px, as drawn)."""
+    import math
+    from fk import Rig, _far
+    p, t = Rig(key).B[prop]["pivot"], _far(key, prop)
+    L = math.dist(p, t)
+    return [round(p[0] + (t[0] - p[0]) * along / L, 1), round(p[1] + (t[1] - p[1]) * along / L, 1)]
+
+
 def thrall():
     """Drowned: he hangs in the air as he hung in the water, and it moves him. Nothing starts in the arm, it starts in the weight; the head comes last."""
     n = lambda u, f, p: foe_arm("thrall", "n", u, f, "boat_hook", p)
     f = lambda u, fo: foe_arm("thrall", "f", u, fo)
-    d = {"grips": [], "sway": 0.6}
+    at = _shaft("thrall", "n", "boat_hook", 58)
+    d = {"grips": [{"prop": "boat_hook", "side": "f", "at": at, "in": ["soak"], "slide": True}], "sway": 0.6}
     d["idle"] = clip(5.6, [
         K(0.0, "flow", pel=[-10, 5], lean=-2, b=M(n(118, 70, -26), torso=-5)),
         K(0.12, "flow", b={"head": -7}),
@@ -47,10 +57,10 @@ def thrall():
     d["grasp"] = short(clip(1.35, [
         K(0.2, "io", pel=[-10, 4], lean=-5, b=M(n(126, 80, -10), f(96, 30), torso=-10, head=-6)),
         K(0.36, "io", pel=[2, 18], lean=6, b=M(n(128, 90, 0), f(40, -24), torso=14, head=8)),
-        K(0.5, "snap", pel=[18, 26], lean=13, b=M(n(140, 100, 10), f(4, -10), torso=24, head=-18)),
-        K(0.56, "snap", pel=[16, 28], lean=12, b=M(n(140, 100, 10), f(16, -78), torso=20, head=-14)),
-        K(0.68, "io", pel=[6, 22], lean=3, b=M(n(134, 92, 0), f(50, -80), torso=8, head=-2)),
-    ], impact=0.52, plant=True, still=1.0, fx="melee", dash=[0.26, 0.5, 0.66, 0.95], stay=126, hop=5, edge={"bone": "none"}))
+        K(0.5, "snap", pel=[18, 26], lean=13, b=M(n(140, 100, 10), f(-30, -40), torso=22, head=-20)),
+        K(0.56, "snap", pel=[16, 28], lean=12, b=M(n(140, 100, 10), f(-6, -92), torso=16, head=-14)),
+        K(0.68, "io", pel=[6, 22], lean=3, b=M(n(134, 92, 0), f(40, -70), torso=8, head=-2)),
+    ], impact=0.52, plant=True, still=1.0, fx="melee", dash=[0.26, 0.5, 0.66, 0.95], stay=178, hop=5, edge={"bone": "none"}))
     # the hook goes out over all their heads and comes back with someone on it
     d["hook"] = short(clip(1.5, [
         K(0.24, "out", pel=[-14, 14], lean=-6, b=M(n(150, 60, -14), torso=-15, head=6)),
@@ -59,15 +69,16 @@ def thrall():
         K(0.52, "lin", pel=[21, 21], lean=9, b=M(n(6, -2, 6), torso=18, head=-14)),
         K(0.66, "in", pel=[-16, 22], off=[-16, 0], lean=-9, b=M(n(128, 20, 2), f(120, 40), torso=-18, head=10)),
         K(0.78, "out", pel=[-14, 20], off=[-16, 0], lean=-8, b=M(n(130, 24, -4), torso=-15, head=8)),
-    ], impact=0.44, plant=True, still=1.0, fx="pierce", dash=[0.26, 0.42, 0.54, 0.72], stay=330, most=240, hop=4))
+    ], impact=0.44, plant=True, still=1.0, fx="pierce", dash=[0.26, 0.42, 0.54, 0.72], stay=330, most=130, hop=4))
     # all the water in him, brought down with both arms
     d["soak"] = short(clip(1.5, [
         K(0.2, "io", pel=[0, 20], b=M(n(120, 80, -10), torso=12, head=14)),
-        K(0.42, "out", pel=[-8, -4], lean=-7, sq=1.03, b=M(n(-70, -110, -120), f(-60, -100), torso=-15, head=-16)),
-        K(0.5, "lin", pel=[-9, -5], lean=-8, sq=1.035, b=M(n(-74, -114, -128), f(-64, -104), torso=-16, head=-18)),
-        K(0.58, "in", pel=[16, 34], lean=11, sq=0.94, b=M(n(34, 20, 46), f(40, 20), torso=26, head=12)),
-        K(0.7, "out", pel=[14, 30], lean=9, sq=0.97, b=M(n(44, 26, 44), f(50, 26), torso=22, head=16)),
-    ], impact=0.58, plant=True, still=1.0, fx="crush", dash=[0.34, 0.56, 0.72, 0.96], stay=180, hop=6))
+        K(0.42, "out", pel=[-8, -4], lean=-7, sq=1.03, b=M(n(-62, -100, -122), torso=-15, head=-16)),
+        K(0.5, "lin", pel=[-9, -5], lean=-8, sq=1.035, b=M(n(-66, -104, -130), torso=-16, head=-18)),
+        K(0.58, "in", pel=[16, 34], lean=11, sq=0.94, b=M(n(8, -8, 6), torso=24, head=2)),
+        K(0.7, "out", pel=[14, 30], lean=9, sq=0.97, b=M(n(14, -2, 8), torso=21, head=6)),
+        K(0.86, "io", pel=[2, 12], lean=2, sq=1.0, b=M(n(104, 46, -6), torso=6, head=6)),
+    ], impact=0.58, plant=True, still=1.0, fx="crush", dash=[0.34, 0.56, 0.72, 0.96], stay=226, hop=6))
     d["intents"] = {"Grasp": "grasp", "Boat Hook": "hook", "Waterlogged": "soak"}
     # a blow goes into him as into a full sack: he folds round it, swings, and hangs again
     d["hit"] = clip(0.85, [
@@ -112,8 +123,8 @@ def barnacle_knight():
         K(0.7, "lin", b=M(n(62, -8, -34), torso=3, head=4)),
     ], plant=True))
     d["stance_attack"] = clip(3.2, [
-        K(0.0, "flow", pel=[-8, 16], b=M(n(150, 90, 150), f(40, 10, 82), torso=-8, head=7)),
-        K(0.5, "flow", pel=[-6, 19], b=M(n(152, 94, 156), f(42, 12, 84), torso=-6, head=6)),
+        K(0.0, "flow", pel=[-8, 16], b=M(n(138, 30, -118), f(40, 10, 82), torso=-8, head=7)),
+        K(0.5, "flow", pel=[-6, 19], b=M(n(140, 34, -126), f(42, 12, 84), torso=-6, head=6)),
     ], loop=True, plant=True)
     d["stance_guard"] = clip(3.4, [
         K(0.0, "flow", pel=[4, 24], b=M(n(100, 0, -80), f(20, -20, 80), torso=6, head=6)),
@@ -122,26 +133,26 @@ def barnacle_knight():
     d["life"] = {"breath": {"rate": 8, "deep": 0.7}, "gap": [6.0, 12.0], "acts": {"act_vigil": 2, "act_rim": 2}, "stance": {"attack": "stance_attack", "guard": "stance_guard"}}
     d["crush"] = short(clip(1.7, [
         K(0.2, "io", pel=[-6, 10], b=M(n(80, -50, -90), torso=-5, head=3)),
-        K(0.4, "io", pel=[-14, 2], lean=-5, b=M(n(-86, -128, -150), f(60, 20, 84), torso=-13, head=8)),
-        K(0.5, "lin", pel=[-15, 2], lean=-6, b=M(n(-88, -132, -156), torso=-14, head=8)),
-        K(0.57, "snap", pel=[24, 40], lean=9, sq=0.96, b=M(n(26, 12, 40), f(120, 90, 100), torso=20, head=-6)),
-        K(0.72, "lin", pel=[25, 42], lean=9, sq=0.96, b=M(n(28, 14, 42), torso=21, head=-6)),
+        K(0.4, "io", pel=[-14, 2], lean=-5, b=M(n(-116, -160, -176), f(60, 20, 84), torso=-13, head=8)),
+        K(0.5, "lin", pel=[-15, 2], lean=-6, b=M(n(-118, -164, -182), torso=-14, head=8)),
+        K(0.57, "snap", pel=[24, 40], lean=9, sq=0.96, b=M(n(0, -14, 10), f(120, 90, 100), torso=20, head=-6)),
+        K(0.72, "lin", pel=[25, 42], lean=9, sq=0.96, b=M(n(2, -12, 12), torso=21, head=-6)),
         K(0.88, "io", pel=[4, 12], lean=1, b=M(n(84, -4, -60), f(84, 34, 84), torso=4, head=2)),
-    ], impact=0.57, plant=True, still=1.0, fx="melee", dash=[0.3, 0.54, 0.74, 0.97], stay=236, hop=9, big=True))
+    ], impact=0.57, plant=True, still=1.0, fx="melee", dash=[0.3, 0.54, 0.74, 0.97], stay=262, hop=9, big=True))
     # the shield goes first and he goes behind it
     d["bash"] = short(clip(1.3, [
         K(0.24, "out", pel=[-16, 22], lean=-5, b=M(n(130, 40, -40), f(110, 60, 92), torso=-10, head=6)),
         K(0.34, "lin", pel=[-17, 23], lean=-5, b=M(n(131, 41, -40), f(112, 62, 92), torso=-11, head=6)),
-        K(0.48, "snap", pel=[26, 28], lean=11, b=M(n(140, 80, 0), f(6, -12, 74), torso=16, head=-4)),
-        K(0.58, "out", pel=[28, 28], off=[10, 0], lean=12, b=M(n(140, 80, 4), f(2, -18, 66), torso=18, head=-4)),
+        K(0.48, "snap", pel=[26, 28], lean=11, b=M(n(140, 80, 0), f(-10, -30, 58), torso=16, head=-4)),
+        K(0.58, "out", pel=[28, 28], off=[10, 0], lean=12, b=M(n(140, 80, 4), f(-14, -36, 50), torso=18, head=-4)),
         K(0.8, "io", pel=[4, 12], lean=1, b=M(n(110, 0, -90), f(83, 32, 84), torso=4, head=2)),
-    ], impact=0.48, plant=True, still=1.0, fx="crush", dash=[0.3, 0.47, 0.64, 0.94], stay=170, hop=8, edge={"bone": "none"}))
+    ], impact=0.48, plant=True, still=1.0, fx="crush", dash=[0.3, 0.47, 0.64, 0.94], stay=236, hop=8, edge={"bone": "none"}))
     # down on one knee behind it, sword point on the stones: nothing passes
     d["encrust"] = short(clip(1.6, [
         K(0.2, "io", pel=[-2, -2], b=M(n(66, -62, -92), torso=-4, head=-3)),
-        K(0.36, "in", pel=[2, 50], sq=0.965, b=M(n(66, 6, 84), f(30, 4, 84), torso=8, head=10)),
-        K(0.46, "out", pel=[2, 44], sq=0.985, b=M(n(66, 8, 86), f(32, 6, 84), torso=7, head=12)),
-        K(0.78, "lin", pel=[2, 46], sq=0.985, b=M(n(66, 8, 86), torso=7, head=13)),
+        K(0.36, "in", pel=[-6, 112], b=M(n(38, -26, 74), f(30, 4, 84), torso=8, head=10)),
+        K(0.46, "out", pel=[-6, 108], b=M(n(38, -24, 76), f(32, 6, 84), torso=7, head=12)),
+        K(0.78, "lin", pel=[-6, 110], b=M(n(38, -24, 76), torso=7, head=13)),
     ], impact=0.36, plant=True, still=1.0, fx="ward"))
     d["intents"] = {"Encrust": "encrust", "Crushing Blow": "crush", "Shield Bash": "bash"}
     # stone does not flinch: the shell takes it, he gives a hand's breadth, and the helm comes slowly back to you
@@ -202,11 +213,11 @@ def siren():
     # she rises out of the pool to the full length of her and opens her mouth
     d["song"] = short(clip(2.0, [
         K(0.14, "io", sq=0.96, b=M(f(50, 0), n(120, 80), torso=16, head=18, tail_1=5, tail_2=6)),
-        K(0.34, "out", sq=1.07, b=M(f(-34, -64), n(200, 236), torso=-19, head=-26, tail_1=-7, tail_2=-9, jaw=6), s={"tail_1": [0, -14]}),
-        K(0.42, "snap", sq=1.075, b=M(f(-40, -72), n(206, 244), torso=-22, head=-31, jaw=26), s={"tail_1": [0, -16]}),
+        K(0.34, "out", sq=1.07, b=M(f(-34, -64), n(200, 236), torso=-19, head=-26, tail_1=-7, tail_2=-9, jaw=6)),
+        K(0.42, "snap", sq=1.075, b=M(f(-40, -72), n(206, 244), torso=-22, head=-31, jaw=26)),
         K(0.52, "flow", b={"head": -26, "jaw": 20, "torso": -20}),
         K(0.62, "flow", b={"head": -32, "jaw": 27, "torso": -23}),
-        K(0.72, "flow", sq=1.07, b={"head": -26, "jaw": 21, "torso": -20}, s={"tail_1": [0, -14]}),
+        K(0.72, "flow", sq=1.07, b={"head": -26, "jaw": 21, "torso": -20}),
         K(0.8, "io", b=M(f(-20, -60), n(170, 180), torso=-10, head=-14, jaw=8)),
     ], impact=0.46, still=1.0, fx="hex_all"))
     # the hand goes out as if to be kissed, and then it closes
@@ -219,8 +230,8 @@ def siren():
     ], impact=0.5, still=1.0, fx="hex"))
     # drawn down like a snake, and the whole pool thrown with her
     d["spray"] = short(clip(1.35, [
-        K(0.3, "out", sq=0.94, b=M(f(150, 100), n(176, 196), torso=-20, head=14, tail_1=-9, tail_2=-14)),
-        K(0.38, "lin", sq=0.935, b=M(f(152, 104), n(178, 200), torso=-21, head=15, tail_1=-9, tail_2=-15)),
+        K(0.3, "out", sq=0.94, b=M(f(104, 40), n(176, 196), torso=-20, head=14, tail_1=-9, tail_2=-14)),
+        K(0.38, "lin", sq=0.935, b=M(f(106, 42), n(178, 200), torso=-21, head=15, tail_1=-9, tail_2=-15)),
         K(0.5, "snap", sq=1.03, b=M(f(2, -14), n(16, -6), torso=24, head=-22, jaw=20, tail_1=9, tail_2=13)),
         K(0.64, "out", b=M(f(-8, -30), n(4, -22), torso=26, head=-22, jaw=14, tail_1=9, tail_2=13)),
         K(0.82, "io", sq=1.0, b=M(f(20, -36), n(110, 90), torso=7, head=-3, jaw=0, tail_1=2, tail_2=3)),

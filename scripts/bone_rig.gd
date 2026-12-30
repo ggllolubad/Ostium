@@ -274,7 +274,14 @@ func _sort_layers() -> void:
 		return
 	_z_key = k
 	order = rig.layers.duplicate()
-	order.sort_custom(func(a, b): return float(z_over.get(a.name, a.z)) < float(z_over.get(b.name, b.z)))
+	order.sort_custom(func(a, b): return _z_of(a) < _z_of(b))
+
+## A motion names a layer, or every layer of a bone ("@hand_f"), so that a figure drawn anew with other layers still plays it.
+func _z_of(l: Dictionary) -> float:
+	if z_over.has(l.name):
+		return float(z_over[l.name])
+	var b := "@" + String(l.bone)
+	return float(z_over[b]) + float(l.z) * 0.0001 if z_over.has(b) else float(l.z)
 
 ## Rig-space position of a bone's pivot under the current pose (no root transform).
 func pivot_now(b: String, cache: Dictionary) -> Vector2:

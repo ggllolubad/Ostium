@@ -173,7 +173,18 @@ static func shards(layer: Node, pos: Vector2, col: Color, n: int, o := {}) -> vo
 		var poly := Polygon2D.new()
 		var s: float = randf_range(float(o.get("smin", 4.0)), float(o.get("smax", 10.0)))
 		poly.polygon = PackedVector2Array([Vector2(0, -s * 1.6), Vector2(s * 0.6, s * 0.4), Vector2(-s * 0.5, s * 0.7)])
-		poly.color = col.lerp(Color.WHITE, randf() * 0.35)
+		poly.polygon = PackedVector2Array([Vector2(randf_range(-0.2, 0.2) * s, -s * randf_range(1.2, 1.9)), Vector2(s * randf_range(0.35, 0.7), -s * 0.1), Vector2(s * randf_range(0.2, 0.5), s * 0.6), Vector2(-s * randf_range(0.3, 0.6), s * randf_range(0.4, 0.8))])
+		poly.color = col.darkened(randf_range(0.1, 0.45))
+		var lit := Polygon2D.new()      # one face catches the light, and ink holds the edge
+		lit.polygon = PackedVector2Array([poly.polygon[0], poly.polygon[1], Vector2.ZERO])
+		lit.color = col.lerp(Color.WHITE, 0.45)
+		poly.add_child(lit)
+		var edge := Line2D.new()
+		edge.points = poly.polygon
+		edge.closed = true
+		edge.width = 1.4
+		edge.default_color = Color(col.darkened(0.82), 0.9)
+		poly.add_child(edge)
 		poly.position = pos + Vector2(randf_range(-8, 8), randf_range(-8, 8))
 		poly.rotation = randf() * TAU
 		if o.get("add", false):
@@ -209,11 +220,16 @@ static func arc(layer: Node, from: Vector2, to: Vector2, col: Color, o := {}) ->
 			var t := float(i) / n
 			var off := 0.0 if i == 0 or i == n else randf_range(-1, 1) * L * jag * sin(PI * t)
 			pts.append(from.lerp(to, t) + side * off)
-		for k in 2:
+		# a pale burnt glow, the stroke's own dark edge, and a thin broken core (2026-12-30: it was a clean neon line)
+		var thin := Curve.new()
+		for q in 9:
+			thin.add_point(Vector2(q / 8.0, randf_range(0.25, 1.0)))
+		for k in 3:
 			var l := Line2D.new()
 			l.points = pts
-			l.width = w * (4.0 if k == 0 else 1.0)
-			l.default_color = Color(col, 0.35) if k == 0 else Color(1, 1, 1, 0.95).lerp(col, 0.25)
+			l.width = w * [4.5, 2.6, 1.25][k]
+			l.width_curve = thin
+			l.default_color = [Color(col, 0.2), Color("1b130a", 0.8), Color(1.0, 0.97, 0.88, 0.95).lerp(col, 0.3)][k]
 			l.joint_mode = Line2D.LINE_JOINT_ROUND
 			if k == 0:
 				l.material = _additive()
@@ -405,8 +421,8 @@ static func bubbles(layer: Node, pos: Vector2, col: Color, n: int, spread: float
 			var a := TAU * k / 12.0
 			pts.append(Vector2(cos(a), sin(a)) * r)
 		b.points = pts
-		b.width = 1.4
-		b.default_color = col
+		b.width = randf_range(1.0, 2.4)
+		b.default_color = col.darkened(randf_range(0.15, 0.5))
 		b.position = pos + Vector2(randf_range(-spread, spread), randf_range(-spread * 0.2, spread * 0.2))
 		b.modulate.a = 0.0
 		layer.add_child(b)

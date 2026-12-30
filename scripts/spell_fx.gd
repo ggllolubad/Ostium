@@ -106,11 +106,13 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			await layer.get_tree().create_timer(0.09).timeout
 			if not ElemFx._ok(layer):
 				return
-			ElemFx.arc(layer, from, to, h[1], {"flicks": 4, "w": 5.5 * k, "jag": 0.1, "gap": 0.055})
-			for i in (4 if big else 2):
-				ElemFx.arc(layer, from.lerp(to, randf_range(0.2, 0.85)), to + Vector2(randf_range(-90, 90), randf_range(60, 130)), h[1], {"flicks": 2, "w": 2.0, "jag": 0.22, "delay": 0.03 * i})
-			ElemFx.glow(layer, to, h[1], 30.0, 170.0 * k, 0.3, true)
-			Vfx.glow(layer, to, Color.WHITE, 2.0 * k, 560.0, 0.2)
+			ElemFx.arc(layer, from, to, h[1], {"flicks": 2, "w": 3.4 * k, "jag": 0.09, "gap": 0.075})
+			for i in (3 if big else 1):
+				ElemFx.arc(layer, from.lerp(to, randf_range(0.2, 0.85)), to + Vector2(randf_range(-90, 90), randf_range(60, 130)), h[1], {"flicks": 1, "w": 1.6, "jag": 0.2, "delay": 0.05 * i, "fork": false})
+			ElemFx.glow(layer, to, h[1], 14.0, 80.0 * k, 0.22, true, 1.0, 0.6)
+			BlowFx.mark(layer, 1, to, Vector2(230, 210) * k, randf() * TAU, 0.34, h[0], h[1], {"ink": h[3]})
+			BlowFx.shock(layer, to, 420.0 * k, 0.34, 0.03)
+			Vfx.glow(layer, to, h[0], 1.7 * k, 620.0, 0.2)
 			return
 		"frost":
 			var n := 9 if big else 6

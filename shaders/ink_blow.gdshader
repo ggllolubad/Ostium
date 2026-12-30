@@ -30,11 +30,11 @@ void fragment() {
 		float y = p.y + bend * (1.0 - x * x) - bend * 0.5;
 		float taper = pow(max(0.0, 1.0 - x * x), 0.8);
 		float bristle = fbm(vec2(x * 3.0 + seed, y * 26.0));
-		float w = taper * (0.27 * (1.0 - t * 0.75)) * (0.75 + 0.5 * bristle);
+		float w = taper * (0.27 * (1.0 - t * 0.75)) * (0.45 + 0.95 * fbm(vec2(x * 9.0 + seed, 2.0)));
 		float d = abs(y) / max(w, 0.0005);
 		float along = smoothstep(tail - 0.1, tail + 0.25, x + bristle * 0.2) * (1.0 - smoothstep(head - 0.08, head, x));
-		float a = (1.0 - smoothstep(0.82, 1.0, d)) * along;
-		vec3 col = mix(core.rgb, body.rgb, smoothstep(0.16, 0.55, d + bristle * 0.2));
+		float a = (1.0 - smoothstep(0.72, 1.0, d + (bristle - 0.5) * 0.5)) * along * smoothstep(0.2, 0.42, bristle + 0.5 * (1.0 - t) * (1.0 - t));
+		vec3 col = mix(core.rgb, body.rgb, smoothstep(0.04, 0.3, d + bristle * 0.3));
 		col = mix(col, ink.rgb, smoothstep(0.62, 0.82, d + bristle * 0.18));
 		c = vec4(col, a * step(0.0005, w));
 	} else if (kind == 1) {
@@ -105,12 +105,13 @@ void fragment() {
 		float r = length(p);
 		float ang = atan(p.y, p.x);
 		float drawn = smoothstep(0.0, 0.05, smoothstep(0.0, 0.35, t) * 1.06 - fract((ang + seed) / 6.28318));
-		float wob = (fbm(vec2(ang * 2.0, seed)) - 0.5) * 0.05;
-		float w = 0.035 + 0.05 * fbm(vec2(ang * 1.5 + seed, 2.0));
-		float d = abs(r - 0.86 - wob) / w;
-		float hair = fbm(vec2(ang * 7.0, r * 46.0 + seed));
-		float a = (1.0 - smoothstep(0.7, 1.0, d)) * drawn * smoothstep(t * 0.9, t * 0.9 + 0.3, hair + 0.25);
-		c = vec4(mix(mix(core.rgb, body.rgb, smoothstep(0.2, 0.8, d)), ink.rgb, smoothstep(0.8, 1.0, d) * 0.7), a * (1.0 - t * t));
+		float wob = (fbm(p * 2.3 + seed) - 0.5) * 0.2 + (fbm(p * 9.0 + seed) - 0.5) * 0.05;
+		float w = 0.02 + 0.11 * pow(fbm(p * 2.0 + seed * 1.3), 1.6);
+		float d = abs(r - 0.82 - wob) / w;
+		float hair = fbm(vec2(ang * 7.0, (r - wob) * 60.0 + seed));
+		float gap = smoothstep(0.34, 0.5, fbm(p * 3.1 + seed * 2.0) + 0.22 * (1.0 - t));     // the brush skips
+		float a = (1.0 - smoothstep(0.6, 1.0, d + (hair - 0.5) * 0.9)) * drawn * gap * smoothstep(t * 0.75, t * 0.75 + 0.3, hair + 0.3);
+		c = vec4(mix(mix(core.rgb, body.rgb, smoothstep(0.0, 0.6, d + hair * 0.4)), ink.rgb, smoothstep(0.62, 0.95, d) * 0.8), a * (1.0 - t * t));
 	} else if (kind == 6) {
 		// cracks: the thin places between lumps of noise, spreading from the middle and closing with dust
 		float r = length(p);
@@ -139,7 +140,7 @@ void fragment() {
 		float a = (stroke * side * (0.75 + sweep_) + glow) * (1.0 - away);
 		a *= smoothstep(0.0, 0.05, UV.x) * smoothstep(1.0, 0.95, UV.x);
 		vec3 col = mix(body.rgb, core.rgb, clamp(stroke * 0.7 + sweep_ + (1.0 - up) * 0.25, 0.0, 1.0));
-		c = vec4(col, clamp(a, 0.0, 0.9));
+		c = vec4(mix(ink.rgb, col, smoothstep(0.0, 0.5, a)), clamp(a * 0.72, 0.0, 0.7));
 	}
 	COLOR = vec4(c.rgb, c.a * COLOR.a);
 }

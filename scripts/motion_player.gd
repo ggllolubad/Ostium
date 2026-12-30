@@ -667,7 +667,7 @@ func _dash(c: Dictionary, u: float, ds: float) -> Vector2:
 	_ran = far * (go - back)
 	_running = (sin(PI * go) + sin(PI * back)) * clampf(far / 90.0, 0.0, 1.0)
 	_run_way = facing if back <= 0.0 else -facing
-	var hop := float(c.get("hop", 16.0)) * (sin(PI * go) + 1.2 * sin(PI * back)) * clampf(far / 120.0, 0.0, 1.0)
+	var hop := (float(c.get("hop", 16.0)) * sin(PI * go) + float(c.get("hop_back", minf(8.0, float(c.get("hop", 16.0))))) * sin(PI * back)) * clampf(far / 120.0, 0.0, 1.0)
 	return Vector2(far * (out - home) * facing, -hop)
 
 func has_clip(n: String) -> bool:
@@ -1844,7 +1844,7 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 			# it runs there and back: the legs go by turns, a stride about as long as the leg, high for a quick figure and dragged by a heavy one
 			var stride := float(act.clip.get("stride", 78.0))
 			var ph := _ran / stride * PI + (PI if String(o[0]).ends_with("_f") or String(o[0]).contains("_ff") or String(o[0]).contains("_hn") else 0.0)
-			pos += Vector2(_run_way * cos(ph) * stride * 0.42, -maxf(0.0, sin(ph)) * float(act.clip.get("step", 24.0))) * _running
+			pos += Vector2(_run_way * cos(ph) * stride * 0.42, -maxf(0.0, sin(ph)) * float(act.clip.get("step", 34.0))) * _running
 		# a clip can lift a planted foot itself and set it down again ("feet": {"thigh_n": [[from, to, dx, dy]]}): a stamp, a tapping toe
 		for src in ([act] if not act.is_empty() else []) + ([life.act] if life != null and not life.act.is_empty() else []):
 			for m in src.clip.get("feet", {}).get(o[0], []):
@@ -1890,7 +1890,7 @@ func _resolve_grips(rig: BoneRig) -> void:
 		for g in set_d.grips:
 			if B.has(g.prop) and B.has("hand_" + String(g.side)):
 				var hp: Array = g.get("at", B["hand_" + String(g.side)].pivot)   # "at": where on the prop the hand takes hold (rig px, as drawn)
-				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", false)})
+				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", false), "in": g.get("in", [])})
 		return
 	for side in ["n", "f"]:
 		var other := "f" if side == "n" else "n"
@@ -1925,8 +1925,12 @@ func _covers(rig: BoneRig, b: String, pt: Vector2) -> bool:
 	return false
 
 func _hold_grips(rig: BoneRig) -> void:
-	var w := _let_go_w()
+	var let := _let_go_w()
 	for g in grips:
+		var w := let
+		if not (g.get("in", []) as Array).is_empty():   # a hand that takes hold only for some clips ("in": the Thrall's great blow)
+			var u: float = float(act.t) / float(act.clip.dur) if not act.is_empty() and g["in"].has(String(act.name)) else 0.0
+			w = 1.0 - smoothstep(0.02, 0.2, minf(u, 1.0 - u))
 		var target: Vector2 = rig.bone_xform(String(g.prop), {}) * (g.local as Vector2)
 		var s := String(g.side)
 		var arm := ["upperarm_" + s, "forearm_" + s, "hand_" + s]

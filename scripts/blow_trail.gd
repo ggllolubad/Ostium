@@ -61,14 +61,19 @@ func _draw() -> void:
 		var b: Array = pts[i]
 		var c: Array = pts[i + 1]
 		var d: Array = pts[mini(n - 1, i + 2)]
-		var steps := 6
+		var steps := 10
+		var vb: Vector2 = (b[1] as Vector2) - (b[0] as Vector2)
+		var vc: Vector2 = (c[1] as Vector2) - (c[0] as Vector2)
+		var turn := vb.angle_to(vc)
 		for k in steps + (1 if i == n - 2 else 0):
 			var x := float(k) / steps
 			var s: float = lerpf(b[3], c[3], x)
 			any = any or s > 0.02
 			var fresh := clampf(1.0 - lerpf(b[2], c[2], x) / LIFE, 0.0, 1.0)
-			P.append((b[0] as Vector2).cubic_interpolate(c[0], a[0], d[0], x))
-			P.append((b[1] as Vector2).cubic_interpolate(c[1], a[1], d[1], x))
+			# the hand's own path, and the weapon turned about it: the tip runs on a true arc between two frames
+			var hand := (b[0] as Vector2).cubic_interpolate(c[0], a[0], d[0], x)
+			P.append(hand)
+			P.append(hand + vb.normalized().rotated(turn * x) * lerpf(vb.length(), vc.length(), x))
 			U.append(Vector2(fresh, 0.0))
 			U.append(Vector2(fresh, 1.0))
 			C.append(Color(1, 1, 1, s))

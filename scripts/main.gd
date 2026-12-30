@@ -3579,7 +3579,7 @@ func _wound_at(v: UiUnit, tv: UiUnit) -> Vector2:
 	var tip: Vector2 = v.position + v.trail.last
 	if absf(tip.x - mid.x) > 150.0:   # it swept past this one on its way to another
 		return mid
-	return Vector2(clampf(tip.x, mid.x - 34.0, mid.x + 34.0), clampf(tip.y, mid.y - 90.0, mid.y + 60.0))
+	return Vector2(clampf(tip.x, mid.x - 34.0, mid.x + 34.0), clampf(tip.y, mid.y - 90.0, mid.y + 24.0))
 
 ## Effects for a keyframed motion: timed to the clip's impact (or the moment a thrown thing leaves the hand), and
 ## shaped by how the clip delivers it (data/motions/*.json "fx").

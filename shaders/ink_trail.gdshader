@@ -16,11 +16,12 @@ float noise(vec2 p) {
 void fragment() {
 	float age = clamp(UV.x, 0.0, 1.0);
 	float y = clamp(UV.y, 0.0, 1.0);
-	float hair = noise(vec2(y * 30.0 + seed, age * 2.0)) * 0.6 + noise(vec2(y * 85.0, age * 5.0 + seed)) * 0.4;
-	float wet = smoothstep(0.0, 0.3, age * 1.35 - hair * 0.85 + (y - 0.5) * 0.4);
-	float a = wet * smoothstep(0.0, 0.45, y) * (1.0 - smoothstep(0.985, 1.0, y));
-	float lip = smoothstep(0.8, 0.93, y);
-	vec3 c = mix(body.rgb, core.rgb, clamp(lip * age + 0.25 * hair * age, 0.0, 1.0));
-	c = mix(c, ink.rgb, smoothstep(0.62, 0.95, hair) * 0.55 * (1.0 - lip));
-	COLOR = vec4(c, a * COLOR.a * mix(0.55, 1.0, lip));
+	float hair = noise(vec2(y * 26.0 + seed, age * 1.6)) * 0.5 + noise(vec2(y * 70.0, age * 4.0 + seed)) * 0.3 + noise(vec2(y * 150.0 + seed, age * 9.0)) * 0.2;
+	float wet = smoothstep(0.08, 0.4, age * 1.3 - hair * 1.1 + (y - 0.55) * 0.5);
+	float rag = 0.955 + 0.045 * noise(vec2(age * 30.0 + seed, 3.0));      // the brush's edge is not a line
+	float a = wet * smoothstep(0.05, 0.6, y) * (1.0 - smoothstep(rag - 0.02, rag, y));
+	float lip = smoothstep(rag - 0.1, rag - 0.05, y);
+	vec3 c = mix(ink.rgb, body.rgb, smoothstep(0.3, 0.62, 1.0 - hair));
+	c = mix(c, core.rgb, lip * age * smoothstep(0.35, 0.6, 1.0 - hair + 0.2 * age) * 0.8);
+	COLOR = vec4(c, a * COLOR.a * mix(0.62, 0.95, lip));
 }
