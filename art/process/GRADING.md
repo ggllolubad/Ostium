@@ -6,6 +6,20 @@ is quoted from them; everything is graded again on this scale.
 
 **Pass marks (Cole, 2026-12-22):** characters **A-** (heroes, foes, keepers), backgrounds **B+** (fight rooms, abbey, events).
 
+## 0. The bar since 2026-12-30: A for everything, A+ for heroes (replaces the pass marks above and below)
+Cole, 2026-12-30: every piece of art in the game should hit **A**; the heroes and their paths **A+**, "because you are seeing these constantly". No part of a
+hero's design is sacred: anything that does not look good or read well may be changed. All earlier hero grades are void (they were A- for work he finds flat).
+**A** means: drawn again from the same description with no time limit it would not be clearly better; at most one small optional change is left. It needs all of these:
+1. **Material depth (Cole's first point).** As deep and detailed as the best foes: several tones a stuff, real cast shadow, steel, mail, cloth, wood each behaving like themselves. A hero is always graded beside the best foes.
+2. **Equipment makes sense (Cole).** It is the real thing it is based on (a houndskull is a houndskull) and sits where it works: knee plates on the knee, looking where it bends.
+3. **Reads at once** at fight size and in silhouette.
+4. **The body is right.** Every limb can be followed under the clothes; hands are whole and really grip.
+5. **Built.** Thickness, a far side, something to hang from; nothing floats or clips.
+6. **One light**, over the whole figure and with its room.
+7. **Its own.** A path differs from its base in stance as well as dress.
+8. **Holds up close, in motion, and beside the best piece in the game.**
+**A+**: all of that, and nothing left to name. One clear failure on any point is not an A.
+
 ## 1. A grade is a comparison, never an opinion
 A picture is graded beside its **anchors**: finished pieces of the newest standard, pinned below. The question is not "is
 this good?" but "put beside the anchor, which axis falls short, and by how much?". When better work is made, the anchor
