@@ -62,7 +62,14 @@ func _initialize() -> void:
 				ok(false, "%s: over 25 words" % id)
 			if String(st.text).count("*") % 2 != 0:
 				ok(false, "%s: a star without its pair" % id)
+			if not st.has("target") and not st.has("at") and id != "ledger":   # the ledger's comes on whatever screen the way home ends on
+				ok(false, "%s: a step that points at nothing lies over the middle of the screen" % id)
 	ok(d.order.size() == d.lessons.size(), "every tip is in the Codex's order")
+	for id in d.order:
+		for st in d.lessons[id].steps:
+			var who := String(st.get("target", "")).get_slice(":", 0)
+			if who != "" and not ["card", "unit", "stacks", "foes", "ordo", "intents", "commit", "swap", "belt", "kitof", "bar", "hub", "prepare", "table", "company", "run"].has(who):
+				ok(false, "%s: nobody answers for the target %s" % [id, who])
 	for f in Data.CRYPT.fights:
 		for id in f.teach:
 			if not d.lessons.has(id):

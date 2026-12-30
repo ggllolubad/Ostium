@@ -963,6 +963,8 @@ func _start_crypt_fight() -> void:
 	var rows := []
 	for k in party:
 		rows.append({"key": k, "deck": (carry[k].deck if carry.has(k) else Data.HEROES[k].get("deck", []))})
+	if crypt_pos < Data.CRYPT.fights.size() - 1:
+		SpoilsView.want(String(f0.get("room", "nave")))   # its floor loads while the fight is fought
 	enter_fight(FightLoad.for_fight(String(f0.get("room", "nave")), foes, rows), _build_crypt_fight)
 
 func _build_crypt_fight() -> void:
@@ -3613,6 +3615,12 @@ func _shake(v: UiUnit) -> void:
 func _show_result() -> void:
 	resolving = false
 	_clear_overlay()
+	if crypt and s.outcome == "victory" and crypt_pos < Data.CRYPT.fights.size() - 1:
+		# straight down to the cards on the floor, as after any other fight (Cole, 2026-12-27): no sheet to press first
+		Sfx.play("victory")
+		_spoils_steps(_crypt_next)
+		Tutor.offer.call_deferred("rewards")
+		return
 	overlay = Control.new()
 	overlay.size = Vector2(1600, 1000)
 	overlay.z_index = 40   # above the fight's HP plates
@@ -3664,21 +3672,9 @@ func _show_result() -> void:
 	var mb := _button("To the title", Vector2(660, y), Vector2(280, 50), overlay)
 	mb.pressed.connect(_show_menu)
 
-## The crypt's end of a fight: spoils and onward, the Abbot's thanks at the bottom, or another try.
+## The crypt's last sheet: the Abbot's thanks at the bottom, or another try. (A fight won on the way there has none: its
+## cards lie on the floor at once, _show_result.)
 func _crypt_result(win: bool, y: int) -> void:
-	var n: int = Data.CRYPT.fights.size()
-	if win and crypt_pos < n - 1:
-		var nb := _button("Take the spoils", Vector2(620, y), Vector2(360, 60), overlay)
-		nb.add_theme_font_size_override("font_size", 22)
-		nb.pressed.connect(func():
-			_spoils_steps(_crypt_next)
-			Tutor.offer.call_deferred("rewards"))
-		var nl := UiStyle.label("Next: " + String(Data.CRYPT.fights[crypt_pos + 1].name), 18, UiStyle.font_it, UiStyle.BROWN)
-		nl.position = Vector2(0, y + 72)
-		nl.size = Vector2(1600, 26)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		overlay.add_child(nl)
-		return
 	if win:
 		var first: bool = not bool(Run.meta.get("crypt_done", false))
 		_crypt_finish()
@@ -3856,7 +3852,27 @@ func _tutor_targets() -> void:
 	Tutor.provide("foes", func(_x: String) -> Rect2: return _units_rect(s.get("enemies", [])))
 	Tutor.provide("heroes", func(_x: String) -> Rect2: return _units_rect(s.get("heroes", [])))
 	Tutor.provide("ordo", func(_x: String) -> Rect2: return (timeline_plan.get_parent() as Control).get_global_rect())
-	Tutor.provide("intents", func(_x: String) -> Rect2: return timeline_enemy.get_global_rect())
+	Tutor.provide("intents", func(_x: String) -> Rect2:   # the chips themselves: the strip measures nothing once it has been written anew
+		var r := Rect2()
+		for c in timeline_enemy.get_children():
+			if not c.is_queued_for_deletion():
+				r = (c as Control).get_global_rect() if r.size == Vector2.ZERO else r.merge((c as Control).get_global_rect())
+		return r)
+	Tutor.provide("stacks", func(id: String) -> Rect2:   # a fighter and what rides over their head
+		var v = unit_views.get(int(id))
+		if v == null or not is_instance_valid(v):
+			return Rect2()
+		var r: Rect2 = v.frame_rect()
+		for c in v.effects.get_children():
+			if c is Control and c.visible and not c.is_queued_for_deletion():
+				r = r.merge((c as Control).get_global_rect())
+		return r)
+	Tutor.provide("bar", func(word: String) -> Rect2:   # a word of the bar over the fight
+		for c in get_children():
+			if c is Button and c.text == word and c.is_visible_in_tree():
+				return c.get_global_rect()
+		return Rect2())
+	TutorSpots.install(self)
 	Tutor.provide("vigour", func(_x: String) -> Rect2: return energy_view.get_global_rect())
 	Tutor.provide("commit", func(_x: String) -> Rect2: return commit_btn.get_global_rect())
 	Tutor.provide("kit", func(_x: String) -> Rect2:
@@ -3872,11 +3888,17 @@ func _tutor_targets() -> void:
 				r = c.get_global_rect()
 		return r)
 	Tutor.provide("belt", func(_x) -> Rect2: return pile_belt.get_global_rect())   # the belt's pile
-	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
+	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit: the thing before their hand and the words beside it
+		var r := Rect2()
+		var of := -1
 		for c in hand_layer.get_children():
-			if c is Button and String(c.get_meta("kit", "")) == kid:
-				return c.get_global_rect()
-		return Rect2())
+			if c is HandThing and String(c.get_meta("kit", "")) == kid:
+				r = c.get_global_rect()
+				of = c.hid
+		for c in hand_layer.get_children():
+			if of >= 0 and c is HandThing and c.hid == of and c.what == "name":
+				r = r.merge(c.get_global_rect())
+		return r)
 
 func _units_rect(units: Array) -> Rect2:
 	var r := Rect2()

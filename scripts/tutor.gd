@@ -32,6 +32,12 @@ var skip_btn: Button
 var count: Label
 var hand: TextureRect   # the inked hand that points at what a step asks for
 var shown_ms := 0       # when the step came up: a click meant for the step before does not dismiss it
+var held_back := false  # what the step points at is not there yet: nothing is shown until it is (or LATE has passed)
+
+const LATE := 2600       # ms: longer than any camera's way to a table or a floor
+const SOON := Rect2(-9999, -9999, 0, 0)  # a provider's answer while the camera is on its way: wait, up to LATEST
+const LATEST := 15000
+const EDGE := Rect2(13, 13, 1574, 974)   # the ring stays whole on the stage
 
 class _Shade extends Control:
 	var hole := Rect2()
@@ -240,7 +246,7 @@ func _small(t: String, cb: Callable) -> Button:
 
 ## A click anywhere moves a step on that only asks to be read.
 func _on_click(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and next_btn.visible \
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and next_btn.visible and not held_back \
 			and Time.get_ticks_msec() - shown_ms > 350:
 		_advance()
 
@@ -330,6 +336,16 @@ func _target() -> Rect2:
 
 func _place() -> void:
 	var hole := _target()
+	var late: bool = hole.size == Vector2.ZERO and String(_cur().get("target", "")) != "" and Time.get_ticks_msec() - shown_ms < (LATEST if hole == SOON else LATE)
+	if hole == SOON:
+		hole = Rect2()
+	if held_back and not late:
+		shown_ms = Time.get_ticks_msec() if hole.size != Vector2.ZERO else shown_ms   # it can be read from now on
+	held_back = late
+	box.visible = not late
+	shade.visible = not late
+	if hole.size != Vector2.ZERO:
+		hole = hole.intersection(EDGE) if hole.intersects(EDGE) else hole
 	shade.hole = hole
 	shade.queue_redraw()
 	var vs := Vector2(1600, 1000)   # the stage (scripts/stage.gd), not the window
@@ -351,7 +367,9 @@ func _place() -> void:
 		blockers[i].position = rects[i].position
 		blockers[i].size = rects[i].size
 	box.reset_size()
-	if hole.size == Vector2.ZERO:
+	if _cur().has("at"):   # a step may name the place of its box: the middle of its upper edge
+		box.position = Vector2(float(_cur().at[0]) - box.size.x / 2.0, minf(float(_cur().at[1]), vs.y - box.size.y - 12.0))
+	elif hole.size == Vector2.ZERO:
 		box.position = Vector2((vs.x - box.size.x) / 2.0, vs.y * 0.36)
 	else:
 		# beside the hole: below it if there is room, else above, kept on screen
@@ -361,7 +379,7 @@ func _place() -> void:
 			y = hole.position.y - box.size.y - 22.0
 		if y < 12.0:   # a tall target: sit beside it instead
 			y = clamp(hole.get_center().y - box.size.y / 2.0, 12.0, vs.y - box.size.y - 12.0)
-			x = hole.end.x + 22.0 if hole.end.x + 22.0 + box.size.x < vs.x else hole.position.x - box.size.x - 22.0
+			x = hole.end.x + 22.0 if hole.end.x + 22.0 + box.size.x < vs.x else maxf(12.0, hole.position.x - box.size.x - 22.0)
 		box.position = Vector2(x, y)
 	_point(hole, waiting and bool(_cur().get("hand", true)), 0.0 if still else 6.0 + 6.0 * sin(clock * 5.0))
 

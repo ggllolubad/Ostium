@@ -103,6 +103,12 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - A resting hand's cards ignore the mouse; they answer 0.14 s after their hand opens, once they have spread.
 - The open hand is anchored under the pointer that opened it, so opening it can never slide it out from under the mouse and open a neighbour instead.
 - A lesson that points at a card (`card:<id>` in `data/tutorial.json`) holds that card's hand open.
+- **After changing a screen, look at its tip.** Every other picture tool turns the tips off, which is how the tips came to
+  describe panels that were no longer there. `tests/tips_shot.gd` pictures every tip over the screen it belongs to and says
+  FAIL when one points at something that is not there.
+- Every step of a tip names a `target`; one without lies over the middle of the screen, on the very thing it speaks of
+  (`tips_test` fails). Targets outside a fight are found in `scripts/tutor_spots.gd`. A tip waits while the camera moves.
+- A won fight in the crypt goes straight to the cards on the floor (`main._show_result`), like any other.
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
 
