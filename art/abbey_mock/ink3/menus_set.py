@@ -196,8 +196,8 @@ def home(sc, spp):
     import menus_home as MH; flat = M.slip; M.slip = M.placecard; P = {}; J = dict(top=H, box=list(W)); cx = CX
     base = home_base
     def more(S):
-        MH.packet(S, cx + .305, 10.80, 9, w=.14); b_ = SPOTS['packet']; K_ = M.KT; M.KT = 0.; great_key(S, cx - .275, H + .004, 10.70, None, .19, 112, 'key'); M.KT = K_; M.placecard(S, 'won', cx + .15, 10.565, .215, .085, -3, 52)
-        for i, x in enumerate((-.62, -.36, .36, .62)): MH.wick(S, cx + x + .085, 11.385, (.10, .13, .12, .09)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + .085 + a, H + h, 11.385] for a in (-.045, .045) for h in (0, .16)])))]; M.placecard(S, 'gone_%d' % i, cx + x - .035, 11.33, .165, .085, (3, 2, -2, -3)[i], 60 + i)
+        MH.packet(S, cx + .315, 10.875, 9, w=.14); b_ = SPOTS['packet']; K_ = M.KT; M.KT = 0.; great_key(S, cx - .275, H + .004, 10.70, None, .19, 112, 'key'); M.KT = K_; M.placecard(S, 'won', cx + .16, 10.550, .215, .085, -3, 52)
+        for i, x in enumerate((-.69, -.36, .34, .67)): MH.wick(S, cx + x + .085, 11.385, (.10, .13, .12, .09)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + .085 + a, H + h, 11.385] for a in (-.045, .045) for h in (0, .16)])))]; M.placecard(S, 'gone_%d' % i, cx + x - .045, 11.32, .195, .115, (3, 2, -2, -3)[i], 60 + i)
     for what in ('bare', 'full'):
         SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); (more(S) if what == 'full' else None); P[what] = shoot_(S, sc, spp); al = solid(S, sc)
         cs = cuts(dict(packet=['packet'], key=['key'], won=['won'], **{'gone_%d' % i: ['gone_%d' % i, 'wick_%d' % i] for i in range(4)})) if what == 'full' else {}

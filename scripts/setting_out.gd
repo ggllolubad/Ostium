@@ -44,6 +44,8 @@ static func has(w: String) -> bool:
 static func data() -> Dictionary:
 	if J.is_empty():
 		J = Lighting._json(DIR + "desk.json")
+		if ResourceLoader.exists(DIR + "desk_homes.webp"):
+			J["home"] = Lighting._json(DIR + "desk_home.json").home      # coming home: the same table, seen from the same place
 	return J
 
 static func tex(n: String) -> Texture2D:
@@ -110,7 +112,7 @@ func piece(name: String, from := "", dye := Color(0, 0, 0, 0)) -> TextureRect:
 	if not packs and not J[k].cut.has(name):
 		k = "full"
 	var c: Array = (P if packs else J)[k].cut[name]
-	var t := tex(("pack_" if packs else "desk_") + k)
+	var t := tex(("pack_" if packs else "desk_") + ("homes" if k == "home" else k))
 	var px := t.get_width() / DRAWN.x
 	var a := AtlasTexture.new()
 	a.atlas = t
@@ -371,10 +373,10 @@ static func join(a: Rect2, b: Rect2, by := 4.0) -> Rect2:
 
 # ------------------------------------------------------------------ pressing on: what was won, the way home
 ## So many Ostia, in stacks: the nearest of the drawn heaps.
-func heap(n: int) -> void:
+func heap(n: int, of := "heap") -> void:
 	if n <= 0:
 		return
-	var all: Dictionary = Lighting._json(DIR + "heaps.json")
+	var all: Dictionary = Lighting._json(DIR + of + "s.json")
 	var best := ""
 	for k in all:
 		if best == "" or absf(log(float(k)) - log(float(n))) < absf(log(float(best)) - log(float(n))):
@@ -383,12 +385,12 @@ func heap(n: int) -> void:
 		return
 	var b: Array = all[best]
 	var t := TextureRect.new()
-	t.texture = tex("heap_" + best)
+	t.texture = tex(of + "_" + best)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_SCALE
 	var full := Vector2(b[2] - b[0], b[3] - b[1])
 	t.size = full * 0.76                          # it stands clear of the names behind it
-	t.position = Vector2(b[0] + full.x * 0.12, b[3] - t.size.y - 14.0)
+	t.position = Vector2(b[0] + full.x * 0.12, b[3] - t.size.y - (14.0 if of == "heap" else 20.0))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_meta("no_flair", true)
 	table.add_child(t)

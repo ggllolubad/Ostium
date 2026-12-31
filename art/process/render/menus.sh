@@ -7,6 +7,6 @@ sudo apt-get install -y -qq xvfb ffmpeg libgl1-mesa-dri libglx-mesa0 mesa-vulkan
 $G --headless --path . --import > /tmp/import.log 2>&1 || true
 export SIZE=$2; O=/tmp/shots/menus/$1-$2; mkdir -p $O
 run() { t=$1; shift; timeout 900 xvfb-run -a -s "-screen 0 ${SIZE}x24" $G --path . --rendering-driver $D $FPS --script res://tests/$t.gd -- $O "$@" > $O/$t.log 2>&1 || true; grep -E "ERROR|FAIL|saved|PASS|clip" $O/$t.log | grep -v "leaked\|still in use\|RID" | tail -25; }
-D=$1; run setting_out_shot prepare press_big packs; run pages_shot path talent hone_floor swap; FPS="--fixed-fps 60" run endless_shot; FPS="--fixed-fps 24" run great_door_shot 24
+D=$1; run setting_out_shot prepare press_big packs; run pages_shot path talent hone_floor swap; FPS="--fixed-fps 60" run endless_shot; FPS="--fixed-fps 60" run end_shot home_loss fell cards_open; FPS="--fixed-fps 24" run great_door_shot 24
 for f in $O/*.png; do [ -f "$f" ] && ffmpeg -loglevel error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
 ls -la $O
