@@ -106,15 +106,16 @@ G=os.path.abspath(os.path.dirname(__file__)+'/../../..')+'/'
 # who goes together, and which bones, turned, take a limb's shadow away from whom (scripts/bone_rig.gd _draw blends the two)
 GROUP0=dict(torso='body',pelvis='body',head='body',bedroll='body',back='body',upperarm_n='arm',forearm_n='arm',hand_n='arm',mace='arm',upperarm_f='far',forearm_f='far',hand_f='far',door='door',thigh_n='near leg',shin_n='near leg',foot_n='near leg',thigh_f='far leg',shin_f='far leg',foot_f='far leg')
 MOVES0={'body':(['body'],['upperarm_n','forearm_n']),'arm':(['arm'],['upperarm_n','forearm_n']),'far leg':(['far leg','body','near leg'],['thigh_f','shin_f','door']),'door':(['door'],['door','upperarm_n'])}
-def seams(M,b,px,box,ss,own=False):
-    """{bone: picture of the groups (sleeves, legs, a wrist) that go on from this bone's layer into another's}: no outline is drawn along such a cut. own: only into layers of the same side (both hands may share a group's number)"""
+def seams(M,b,px,box,ss,own=None):
+    """{bone: picture of the groups (sleeves, legs, a wrist) that go on from this bone's layer into another's}: no outline is drawn along such a cut. own (the bones in the order they are drawn): only into layers of the same side (both hands may share a
+    group's number) that lie under this one. The piece on top fades out over the one below, and the one below keeps its line all round: it is seen when the joint bends"""
     G=M['G'][M['obj']];o={};x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss;Vv=M['V'];k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32)
     for g in np.unique(G[(G>=9700)&(G<100000)]):
         bs=np.unique(b[G==g])
         if len(bs)<2: continue
         for q in bs:
             ok=(G==g)&(b!=q)
-            if own and q[-2:] in ('_n','_f'): ok&=~np.char.endswith(b.astype(str),{'_n':'_f','_f':'_n'}[q[-2:]])
+            if own: ok&=np.isin(b,[e for e in own[:own.index(q)] if e[-2:]==q[-2:]] if q in own else [])
             if not ok.any(): continue
             F=np.ascontiguousarray(M['F'][ok]);t=np.empty((H,W),np.int32);d=np.empty((H,W),np.float32);lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(t),None,None,P(d),0);o.setdefault(q,np.zeros((H,W),np.int32))[t>=0]=g
     return o
@@ -127,14 +128,14 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
     show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP=dict(GROUP0,**R_.get('group',{}));MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
     enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
-    gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss,own=bool(R_.get('feather')));show.SEAM=R_.get('hair',.38);ZS=R_.get('z',{})
+    gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss,own=[e for _,e in ORDER_] if R_.get('feather') else None);show.SEAM=R_.get('hair',.38);ZS=R_.get('z',{})
     def alone(q): # the shadows of one group standing by itself: made when asked for, one at a time (they are large)
         if q not in MOVES: return None
         if had[0]!=q: had[1]=None;keep=np.isin(gr,MOVES[q][0]);had[0],had[1]=q,(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
         return had[1]
     for z,(name,bone) in enumerate(ORDER_):
         cl=bone in R_.get('clean',());st_=np.array([[0,0,-900,0,1,0,0,0]],np.float32) if cl else np.ascontiguousarray(M['ST'],np.float32);show.lib.stains(len(st_),P(st_))   # blood on an apron does not go through to the leg under it
-        ch,_=bake(M,(b==bone)&~np.isin(np.asarray(M['name']).astype(str)[M['obj']],R_.get('leave',{}).get(name,())),px,box,mp,ss,under=None if name in R_.get('whole',()) else under,alone=alone(GROUP[bone]),seam=sm.get(bone),tidy=R_.get('tidy',0.),mend=[np.array([str(q).endswith(e) for q in M['name']]) for e in (' joint',R_['mend'])] if R_.get('mend') else None,lift=R_.get('lift',{}).get(bone),floor=(lambda f:None if f is None else (np.isin(np.asarray(M['name']).astype(str),f[0]),)+tuple(f[1:]))(R_.get('floor',{}).get(bone)),feather=R_.get('feather',0.) if bone in ('shin_n','shin_f','forearm_n','forearm_f','hand_n','hand_f') else 0.);fr=R_.get('free',{}).get(GROUP[bone],0.);
+        ch,_=bake(M,(b==bone)&~np.isin(np.asarray(M['name']).astype(str)[M['obj']],R_.get('leave',{}).get(name,())),px,box,mp,ss,under=None if name in R_.get('whole',()) else under,alone=alone(GROUP[bone]),seam=sm.get(bone),tidy=R_.get('tidy',0.),mend=[np.array([str(q).endswith(e) for q in M['name']]) for e in (' joint',R_['mend'])] if R_.get('mend') else None,lift=R_.get('lift',{}).get(bone),floor=(lambda f:None if f is None else (np.isin(np.asarray(M['name']).astype(str),f[0]),)+tuple(f[1:]))(R_.get('floor',{}).get(bone)),feather=R_.get('feather',0.) if bone in ('shin_n','shin_f','upperarm_f','forearm_n','forearm_f','hand_n','hand_f') else 0.);fr=R_.get('free',{}).get(GROUP[bone],0.);
         if fr and ch.shape[2]>12: ch[...,8:12]=ch[...,8:12]*(1-fr)+ch[...,12:16]*fr   # legs under an apron: seen only when they have left its shade
         C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
         t_=np.ascontiguousarray(q[...,6],np.float32);b_=cv2.bilateralFilter(t_,0,.09,7.*px/.9);d_=t_-b_;k_=np.clip((np.abs(d_)-.02)/.03,0,1);q[...,6]=cv2.GaussianBlur(b_,(0,0),1.2)+d_*k_*k_*(3-2*k_)   # weave and grain fainter than a tone's edge push an evenly lit cloth to and fro over it: patches like camouflage. Marks that are meant to show are stronger and stay

@@ -240,15 +240,15 @@ def _chain(p,c,k=1.6,knot=1.10):
     d=np.min([sd_cap(p,a,b,ra,rb) for (a,ra),(b,rb) in zip(c[:-1],c[1:])],0)
     for a,r in c[1:-1]: d=smin(d,np.linalg.norm(p-a,axis=1)-r*knot,k)
     return d
-def _handmesh(G,chains,thumb,palmfn,wr,ax,mat,bone,sc,nails,h=.8,creases=True,tb=0.,seams=True,far=None):
-    """fingers, thumb and palm each its own solid, so that the pen runs round every finger. ax rows: toward the thumb, toward the wrist, out of the back"""
+def _handmesh(G,chains,thumb,palmfn,wr,ax,mat,bone,sc,nails,h=.8,creases=True,tb=0.,seams=True,far=None,knuckles=1.):
+    """fingers, thumb and palm each its own solid, so that the pen runs round every finger. ax rows: toward the thumb, toward the wrist, out of the back. knuckles: how pale the skin is over them"""
     r_,w,b=ax;bare=mat in (0,TAN,FAIR,BROWN)
     for i,c in enumerate([None]+chains+[thumb]):
         fn=palmfn if c is None else (lambda p,c=c:_chain(p,c));P=np.array([a for a,_ in (c or sum(chains,[])[::4]+[thumb[0],(np.asarray(wr if far is None else far,float),0),(np.asarray(wr,float),0)])]);m=(14 if c is None else 9)*sc+2;lo,hi=P.min(0)-m,P.max(0)+m
         if c is None: lo=lo-6*sc;hi=hi+6*sc
         Vv,F,N=mesh_sdf(fn,lo,hi,h*(1.35 if c is None else 1.));wb=.10+0*Vv[:,0]
         if bare:
-            for a,_ in ([q[0] for q in chains] if c is None else c[1:-1]): wb+=.32*np.exp(-np.linalg.norm(Vv-a,axis=1)**2/(5*sc)**2)
+            for a,_ in ([q[0] for q in chains] if c is None else c[1:-1]): wb+=.32*(knuckles if c is None else 1.)*np.exp(-np.linalg.norm(Vv-a,axis=1)**2/(5*sc)**2)
         else: wb=wb*0+.12*np.sum([np.exp(-np.linalg.norm(Vv-a,axis=1)**2/(5.5*sc)**2) for a,_ in ([q[0] for q in chains] if c is None else c)],0)
         G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-wr)@r_,(Vv-wr)@w],1),name=('palm' if c is None else 'thumb' if i==5 else 'finger'),lw=.85,tint=.04,rnd=.5,wr=wb,tb=tb+(-.03 if c is None else 0.),grp=9700+G.B.bn.index(bone)%2 if c is None or (i==5 and bare) else 0)
         if c is None: continue
@@ -284,10 +284,11 @@ def grip(G,O,a,wr,back,bone,rh,sc=1.,mat=TAN,ob=0.,finger='round',thumb='over',n
     elif thumb=='behind': th=[(K(x-6,26,-2),7.2),(K(x+1,15,-(q+3.5)),6.2),(P(x*ct-3,6,-(Q+3.)),5.7),(P(x*ct-13,2,-(Q+3.6)),4.8)]
     else: th=[(T0,7.6),(K(x+6,13,q*.4+1),6.4),(P(x*ct+17,3.,q+4.6),5.7),(P(x*ct+29,.5,q+4.4),4.8)]
     th=[(np.asarray(e),f*sc) for e,f in th];u=nrm(wr-K(0,30,0)) if np.linalg.norm(wr-K(0,30,0))>4 else nrm(K(0,40,0)-K(0,0,0));r_=nrm(K(1,0,0)-K(0,0,0));W=wr
+    kn_=k.get('knuckles',1.)   # under 1: soft and low under the skin (four hard ones stood there like studs)
     def palm(p):
         d=None
         for i,c in enumerate(chains):
-            e=sd_cap(p,c[0][0]-b*1.*sc,K((1.5-i)*sp*.66,30,1.5),5.4*sc,6.6*sc);d=e if d is None else smin(d,e,4.5*sc);d=smin(d,np.linalg.norm(p-c[0][0],axis=1)-5.9*sc*FING[i][2],2.*sc)
+            e=sd_cap(p,c[0][0]-b*1.*sc,K((1.5-i)*sp*.66,30,1.5),5.4*sc,6.6*sc);d=e if d is None else smin(d,e,4.5*sc);d=smin(d,np.linalg.norm(p-c[0][0],axis=1)-(5.9 if kn_==1 else 4.6)*sc*FING[i][2],(2. if kn_==1 else 6.)*sc)
         d=smin(d,sd_cap(p,K(-1.3*sp,8,-q*.2),K(-.9*sp,27,0),5.6*sc,7.*sc),5*sc);d=smin(d,sd_cap(p,T0,th[1][0],7.8*sc,6.2*sc),5*sc)
         for z in (-3.6,3.6): d=smin(d,sd_cap(p,K(z*1.3*waist,31,.8),W+r_*z*sc*waist,7.*sc*(.5+.5*waist),6.8*sc*(.5+.5*waist)),5*sc)
         if thumb=='shut': d=smin(d,sd_cap(p,K(-.2*sp,21,-(q*.7)),K(x-9,14,-(q+2.)),8.*sc,8.*sc),5*sc);d=smin(d,sd_cap(p,K(-1.2*sp,22,-(q*.6)),K(-1.1*sp,12,-(q+1.)),7.5*sc,6.5*sc),5*sc)   # the balls of thumb and hand meet the finger ends
@@ -322,16 +323,16 @@ def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,
         for z in (-3.6,3.6): q=smin(q,sd_cap(p,P(z*1.3,6,0),P(z,-5,0),7.*sc,6.8*sc),5*sc)
         return q
     _handmesh(G,chains,th,palm,P(0,-6,0),np.stack([r,-m,b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,palm=palm,chains=chains,thumb=th)
-def whole_arm(G,S,E,W,sfx,mat=TAN,k=1.,kf=1.,l=1.,tb=0.,h=1.6,out=V(0,0,1),bare=0.,elbow=17.5):
+def whole_arm(G,S,E,W,sfx,mat=TAN,k=1.,kf=1.,l=1.,tb=0.,h=1.6,out=V(0,0,1),bare=0.,elbow=17.5,slim=0.):
     """a strong bare arm as one limb with one outline, from the cap of the shoulder to the wrist (after the Thornguard's): two fields that
-    each end in the same full ball about the elbow, so that it stays round however far it bends or opens. k: how thick the upper arm is (1: a cap of 31, 21 above the elbow), kf the forearm; l: how long its muscles are, 1 for an upper arm of 95. bare: where the bare part begins (0..1 down the upper arm: nothing of it lies hidden in a sleeve and breaks through a fold). elbow: the radius of the ball both halves end in"""
+    each end in the same full ball about the elbow, so that it stays round however far it bends or opens. k: how thick the upper arm is (1: a cap of 31, 21 above the elbow), kf the forearm; l: how long its muscles are, 1 for an upper arm of 95. bare: where the bare part begins (0..1 down the upper arm: nothing of it lies hidden in a sleeve and breaks through a fold). elbow: the radius of the ball both halves end in. slim: 0..1, how flat the muscle at the back of the upper arm lies and how small the shoulder's cap is (an arm that comes out from under a cape's hem flares there else)"""
     S,E,W=(np.asarray(q,float) for q in (S,E,W));T=nrm(E-S);T2=nrm(W-E);bk=nrm(-(nrm(S-E)+nrm(W-E)));fr=perp(-bk,T);o=np.cross(T,fr);o=o if o@out>0 else -o
     ax=np.stack([fr,T,o]);L=np.linalg.norm(E-S);L2=np.linalg.norm(W-E);R=lambda *q:np.array(q)*np.array([k,l*L/95.,k]);P=lambda t,x=0.,z=0.:S+T*L*t+(fr*x+o*z)*k
     u2=perp(-bk,T2);w2=np.cross(T2,u2);w2=w2 if w2@out>0 else -w2;ax2=np.stack([u2,T2,w2]);R2=lambda *q:np.array(q)*np.array([kf,l*L2/95.,kf]);Q=lambda t,x=0.,z=0.:E+T2*L2*t+(u2*x+w2*z)*kf
     re=elbow*k
     def up(p):
-        d=sd_cap(p,P(-.02,0,-2),P(1.),22.5*k,re);d=smin(d,sd_ell(p,P(.14,-1,5),ax,R(32,46,31)),9);d=smin(d,sd_cap(p,P(.16,-2,13),P(.46,1,10),17*k,6*k),7)
-        d=smin(d,sd_ell(p,P(.52,8,2),ax,R(19.5,47,19.5)),9);d=smin(d,sd_ell(p,P(.50,-10,3),ax,R(19,46,19)),8);d=smin(d,sd_ell(p,P(.60,-8,9),ax,R(10,26,10)),7)
+        d=sd_cap(p,P(-.02,0,-2),P(1.),(22.5-4.5*slim)*k,re);d=smin(d,sd_ell(p,P(.14-.04*slim,-1+4*slim,5),ax,R(32-9*slim,46-10*slim,31-6*slim)),9);d=smin(d,sd_cap(p,P(.16,-2,13),P(.46,1,10),17*k,6*k),7)
+        d=smin(d,sd_ell(p,P(.52,8,2),ax,R(19.5,47,19.5)),9);d=smin(d,sd_ell(p,P(.50+.08*slim,-10+4*slim,3),ax,R(19-3*slim,46-10*slim,19)),8);d=smin(d,sd_ell(p,P(.60,-8,9),ax,R(10,26,10)),7)
         d=smin(d,sd_cap(p,P(.10,11,3),P(.80,5,2),16*k,13.*k),8);return d if not bare else np.maximum(d,(P(bare)-p)@T)
     def fo(p):
         d=sd_cap(p,E,Q(1.05),re,11.8*kf);d=smin(d,sd_ell(p,Q(.30,-5,3),ax2,R2(14.5,40,15.5)),9);d=smin(d,sd_ell(p,Q(.30,5.5,5),ax2,R2(14,40,14.5)),9)
@@ -577,11 +578,17 @@ def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=
 def around(T,h0,h1,off,body=None,**k):
     """fn(U,V) for Fig.sheet: a band round a Trunk from height h0 to h1 (numbers or functions of the angle)"""
     f=lambda q:(q if callable(q) else (lambda a:q));return lambda U,V_:(lambda a:T.pt(a,f(h0)(a)+(f(h1)(a)-f(h0)(a))*V_,f(off)(a)))(U*2*np.pi)
-def sash(G,T,h0,h1,bone,mat=RED,off=5.,knot=2.2,tails=((118,20,0.),(88,17,.8)),body=None,wind=(-.10,0,.0),seed=2,folds=4,tilt=0.,tb=0.,fringe=0.,tail_bone=None):
-    """a long scarf wound round the waist: bunched folds that run round it, a knot at angle `knot`, tails that hang. h0 top, h1 foot"""
+def sash(G,T,h0,h1,bone,mat=RED,off=5.,knot=2.2,tails=((118,20,0.),(88,17,.8)),body=None,wind=(-.10,0,.0),seed=2,folds=4,tilt=0.,tb=0.,fringe=0.,tail_bone=None,over=None,along=False,back=None):
+    """a long scarf wound round the waist: bunched folds that run round it, a knot at angle `knot`, tails that hang. h0 top, h1 foot. over: names of what it is tied round (a bib, an apron's edge): it lies on them all the way, whole and as broad as elsewhere. along: the pen's strokes run with its folds, not across (across they are a row of bars). back: how far it stands off behind the knot, where that is less than off"""
     ph=2*np.pi;r=np.random.default_rng(seed);tl=lambda a:tilt*np.cos(a-knot)
-    def fn(U,V_): a=U*ph;v=V_+.10*np.sin(a*2+1)+.05*np.sin(a*5+2);pin=np.exp(-((np.angle(np.exp(1j*(a-knot))))/.45)**2);h=(h0+h1)/2+tl(a)+(h0-h1)*(.5-V_)*(1-.38*pin);f=np.abs(np.sin(v*np.pi*folds+.6*np.sin(a*3)));return T.pt(a,h,off*np.sqrt(np.clip(1-(V_*2-1)**2*.86,0,1))+3.4*f**.6-1.)
-    G.sheet(fn,200,44,2.,mat,bone,out=T.out,closed=True,name='sash',uvs=(300,h0-h1),lw=1.1,tb=tb)
+    def fn(U,V_):
+        a=U*ph;v=V_+.10*np.sin(a*2+1)+.05*np.sin(a*5+2);pin=np.exp(-((np.angle(np.exp(1j*(a-knot))))/.45)**2);h=(h0+h1)/2+tl(a)+(h0-h1)*(.5-V_)*(1-.38*pin);f=np.abs(np.sin(v*np.pi*folds+.6*np.sin(a*3)));
+        off_=off if back is None else lerp(off,back,ss(.3,.9,np.angle(np.exp(1j*(a-knot))))*ss(0,-.6,np.abs(np.angle(np.exp(1j*(a-knot))))-np.pi));P=T.pt(a,h,off_*np.sqrt(np.clip(1-(V_*2-1)**2*.86,0,1))+3.4*f**.6-1.)
+        if over is None: return P
+        from scipy.ndimage import maximum_filter as mf,gaussian_filter as gf
+        Q=P.reshape(-1,3);c_=T.c(Q[:,1]);v_=(Q-c_)*V(1,0,1);l_=np.linalg.norm(v_,axis=1);r_=hug(G,('torso','pelvis'),c_,v_/l_[:,None],only=over).reshape(a.shape);k_=1.4+3.4*f**.6+3.*np.sqrt(np.clip(1-(V_*2-1)**2,0,1));md=('nearest','wrap')
+        r_=gf(mf(np.fmax(r_,l_.reshape(a.shape)-k_-9.),(9,9),mode=md),(2.5,5),mode=md)+k_;return (c_+v_/l_[:,None]*np.maximum(l_,r_.ravel())[:,None]).reshape(P.shape)
+    G.sheet(fn,200,44,2.,mat,bone,out=T.out,closed=True,name='sash',uvs=(300,h0-h1),lw=1.1,tb=tb,**(dict(hatch=1.5708) if along else {}))
     A=T.ax(np.array(knot),np.array((h0+h1)/2.));c=T.pt(np.array(knot),np.array((h0+h1)/2.+tl(knot)),off+4)
     def kn(p): q=(p-c)@A.T;d=sd_ell(p,c,A,(11.5,(h0-h1)*.42,8.5));return d+1.1*np.sin(q[:,1]*.75+q[:,0]*.35)
     G.sdf(kn,c-22,c+22,1.3,mat,bone,name='knot',lw=1.05,tb=tb);G.tube(spline(np.array([c+A[1]*(h0-h1)*.42-A[2]*2,c+A[1]*3+A[2]*9+A[0]*2,c-A[1]*(h0-h1)*.40+A[2]*2]),14),[6.,7.,5.],mat,bone,rb=3.,up=A[2],m=12,exp=3,name='knot',lw=.9,tb=tb+.05)
