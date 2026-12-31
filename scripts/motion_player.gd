@@ -2123,6 +2123,8 @@ const FLOWS := [["hair", ["hair", "beard", "mane", "plume", "plumes", "queue"], 
 	["weed", ["kelp", "weed", "tentacle", "frond", "tassel"], {"amp": 0.05, "waves": 0.8, "rate": 0.3, "split": 0.8, "drag": 0.02}]]
 func _resolve_flow(rig: BoneRig) -> void:
 	rig.flow = {}
+	if not BoneRig.BENDS:
+		return
 	var own: Dictionary = set_d.get("flow", {})
 	for b in rig.bones():
 		var spec := {}
@@ -2186,6 +2188,8 @@ const STUFF := {
 }
 func _resolve_loose(rig: BoneRig) -> void:
 	rig.loose = {}
+	if not BoneRig.BENDS:
+		return
 	var all: Dictionary = Motion.load_set("loose").get("rigs", {})
 	for p in all.get(rig.key, []):
 		if not rig.bones().has(p.bone):

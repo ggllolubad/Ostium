@@ -15,6 +15,7 @@ Applies to all new or changed art, including mockups.
 ## Animation and effects: the learning loop is the default
 Applies to every motion, idle, attack, spell, moving room and film.
 - Read first, every time: docs/ANIMATION_LESSONS.md (what goes wrong and why, the loop), docs/MOVEMENT_RULES.md, docs/ANIMATION.md. Where it stands: docs/ANIMATION_HANDOFF.md.
-- Look at the figure as a whole (tools/anim/whole.py), list everything loose on it (tools/anim/loose.py), then the limbs. What hangs is moved by physics.
+- **No drawing is ever bent, warped or stretched** (Cole, 2026-12-31). A picture may be moved and turned whole, on a bone of its own. `BoneRig.BENDS` stays false until he says otherwise.
+- Look at the figure as a whole (tools/anim/whole.py), list everything loose on it (tools/anim/loose.py), then the limbs. What is a piece of its own is swung whole by physics; what is painted on a bigger part waits for the 3D figure.
 - Before handing over: tests/anim_check.gd and tests/close_film.gd. Someone other than the maker grades.
 - After feedback: sort every fault as seen, missed, known or new in ANIMATION_LESSONS.md, find the cause, look for it on every figure the same hour. Named twice: a tool. Three times: a check.

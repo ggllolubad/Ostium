@@ -427,6 +427,12 @@ class Over extends Control:
 				continue
 			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
 
+## NO DRAWING IS BENT OR STRETCHED (Cole, 2026-12-31: "I definitely do not want just warping of things unnaturally, because you can see the textures get stretched. It's one
+## thing to just like shift it"). A picture may be moved and turned whole, on a bone of its own; nothing else. What follows (flow, loose, curl) draws a picture on a net and
+## bends it: it is off, for everyone, until he says otherwise. The lists behind it stay (tools/anim/loose.py): they say which things the 3D figures should have as pieces of
+## their own, and then the same physics can swing them whole.
+const BENDS := false
+
 ## Hair, cloth and water that move along their own length (Cole, 2026-12-31: "the hair on the brine siren. Have her hair visually flowing"). The picture of such a bone is
 ## drawn on a net, and each knot of the net is carried by waves that run from the root out to the ends, more the further out it is; the ends are left behind when the figure
 ## moves and swing on when it stops. MotionPlayer fills this and keeps its time (_flow): bone -> {"root", "len", "amp", "waves", "rate", "split", "drag", "t", "lag", "kind"}.
@@ -656,7 +662,7 @@ func _draw() -> void:
 		else:
 			draw_set_transform_matrix(floor_xf)
 		var over := float(l.get("top", -INF)) - (lt[1] as Vector2).y   # what lies above "top" belonged to a thing put away for a given weapon (hold)
-		if float((curl.get(l.bone, [0.0]) as Array)[0]) > 0.02 and over <= 0.0:
+		if BENDS and float((curl.get(l.bone, [0.0]) as Array)[0]) > 0.02 and over <= 0.0:
 			_draw_curled(l, lt)
 		elif flow.has(l.bone) and over <= 0.0:
 			_draw_flow(get_canvas_item(), l, lt)
