@@ -1,6 +1,6 @@
 // The Elementalist and the three paths at rest: no flame in any hand; the course light is only the ember of it that lives in their things. Heads, trunks, gear and boots are the standing figures' own.
 'use strict';
-const E = require('../engine'), B = require('../body'), G = require('../gear'), T2 = require('../worlds/kit_touch2'), V2 = require('../worlds/kit_vessel2'), R = require('./kit_rest'), U = require('./kit_puppet'), { hand, held } = require('./kit_hands'), GRIP = require('./kit_soldier').grip, { split, side } = require('../dirAC'), HA = require('../worlds/hero_paths_A');
+const E = require('../engine'), B = require('../body'), G = require('../gear'), T2 = require('../worlds/kit_touch2'), V2 = require('../worlds/kit_vessel2'), R = require('./kit_rest'), U = require('./kit_puppet'), { hand, held } = require('./kit_hands'), { split, side } = require('../dirAC'), HA = require('../worlds/hero_paths_A');
 const { add, sub, mul, lerp, rot, mix, ell, norm, lp, plate, limb, Fig } = E, INK = R.INK;
 const own = () => require('../dirAC').heroes.find(h => h.key === 'elementalist').build(), path = k => () => HA.heroes.find(h => h.key === 'elementalist_' + k).build();
 const wool = '#7c705d', woolD = '#5f5546', leather = '#4b3322', skin = '#c4a184', skinL = '#d2ae8e', ink6 = ['#b8341f', '#8fb2c9', '#c9a43a', '#2f4f8f', '#7d9a3a', '#4b2a5c'], EMBER = '#ff8a3a';
@@ -92,11 +92,10 @@ function catalyst() {
 function prismatic() {
   const f = base(725), st = path('prismatic'), P0 = [266, 486], body = { at: P0, to: [250, 494], turn: 7 }, H = R.from(f, st, body), BP = R.where(body), nk = BP([329, 280]), head = { at: [329, 280], to: nk, turn: 17 };
   const J = { P: [250, 494], W: BP([264.5, 449.7]), neck: nk, SN: BP([277, 293]), SF: BP([334, 319]), HN: BP([247, 487]), KN: [246, 628], AN: [322, 727], HF: BP([294, 484]), KF: [288, 630], AF: [262, 752] };
-  const X = 452, hn = [X, 354], hf = [X, 304]; J.EN = [354, 384]; J.WN = [415, 362]; J.EF = [376, 392]; const gF = Object.assign({ side: 'L', L: 74, bar: 0.05 }, GRIP('L', -56, -90, { back: 180 })), gN = Object.assign({ side: 'R', L: 74, bar: 0.05 }, GRIP('R', -24, -90, { back: 24 })), wr = (c, g) => hand(f, c, Object.assign({ dry: true }, g)).wrist;
-  J.WF = wr(hf, gF); J.WN = wr(hn, gN);
+  const X = 440, hn = [X, 352], hf = [X, 306]; J.EN = [350, 382]; J.WN = [403, 360]; J.EF = [370, 386]; J.WF = [402, 326];
   joints(f, J); f.joint('back', BP([223, 309.5]), 'torso').joint('staff', [X, 789], null).joint('skirt', J.W, 'pelvis');
   R.onGround(f, [[164, 268], [240, 322], [328, 352], [X - 7, X + 7]], 790, { reach: 60 });
-  const wF = wideArm(f, 'f', J.SF, J.EF, J.WF, woolD, [38, 38, 34, 32, 30], mix(skin, '#3a2a30', 0.1), { t: 0.6, fw: 25 }); wF();
+  const wF = wideArm(f, 'f', J.SF, J.EF, J.WF, woolD, [38, 38, 34, 32, 30], mix(skin, '#3a2a30', 0.14), { t: 0.6, fw: 22 }); wF();
   { const i0 = f.out.length; U.stamp(H, 'foot_f', [1], [356, 752], J.AF, 0); shade(f, i0, 0.24); }
   U.stamp(H, 'foot_n', [2], [214, 754], J.AN, 50);   // on its toe, beyond the other boot
   H.seat(body).put('torso', 3).put('skirt', 4).put('torso', 5, 6);
@@ -104,10 +103,10 @@ function prismatic() {
   U.stamp(H, 'staff', [10], [324.5, 786.2], [X, 789], -10.93); { const c = R.where({ at: [324.5, 786.2], to: [X, 789], turn: -10.93 })([455.4, 108.7]); f.flat(ell(c, 15, 15, 0, 20), '#1a1216', { op: 0.42 }); glow(f, c, 15, EMBER, 0.55); f.flat(ell(c, 3, 3, 0, 10), '#ffc27a'); }
   H.seat(head).put('head', 7, 8); { const hf0 = E.frame([338, 232], 0.14, 94); f.bone('head'); R.lid(f, R.where(head), hf0, [[0.055, -0.058], [0.11, -0.092], [0.176, -0.062], [0.112, -0.034]], 0.62, mix(skin, '#5a3a30', 0.4), 1.4); }
   const HD = { L: 74, bar: 0.05 };
-  hand(f, hf, Object.assign({ side: 'L' }, GRIP('L', -56, -90, { back: 180 }), { skin: mix(skin, '#3a2a30', 0.1), inks: FAR, thing: () => { f.bone('staff'); const q = [[X, 270], [X, 336]]; f.line(q, 12, INK, { straight: true }); f.line(q, 9, '#3a2c22', { straight: true }); f.line(q.map(v => add(v, [-2.4, 0])), 1.6, '#7a624a', { straight: true, op: 0.6 }); f.bone('hand_f'); } }, HD));
-  const wN = wideArm(f, 'n', J.SN, J.EN, J.WN, wool, [46, 46, 40, 38, 34], skin, { t: 0.62, fw: 25 }); wN();
+  hand(f, hf, Object.assign({ side: 'L', dir: -34, back: 172, skin: mix(skin, '#3a2a30', 0.1), inks: FAR, thing: () => { f.bone('staff'); const q = [[X, 270], [X, 336]]; f.line(q, 12, INK, { straight: true }); f.line(q, 9, '#3a2c22', { straight: true }); f.line(q.map(v => add(v, [-2.4, 0])), 1.6, '#7a624a', { straight: true, op: 0.6 }); f.bone('hand_f'); } }, HD));
+  const wN = wideArm(f, 'n', J.SN, J.EN, J.WN, wool, [46, 46, 40, 38, 34], skin, { t: 0.62, fw: 24 }); wN();
   H.seat(body).put('torso', 13); H.seat(head).put('head', 14);
-  f.bone('hand_n'); hand(f, hn, Object.assign({ side: 'R' }, GRIP('R', -24, -90, { back: 24 }), { skin, inks: NEAR }, HD));
+  f.bone('hand_n'); hand(f, hn, Object.assign({ side: 'R', dir: -16, back: 14, skin, inks: NEAR }, HD));
   return f;
 }
 

@@ -6,7 +6,6 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd scr_album python3 art/abbey_mock/ink3/table_scriptorium_album.py items
-cmd album_vk bash art/process/render/film.sh stills tests/album_shot.gd album 1600x1000:vulkan 2560x1440:opengl3
+cmd sickbed_vk CASES="rest salve:salve bed:bed:salve chest:chest drink four:bed:chest:4" bash art/process/render/film.sh stills tests/sickbed_shot.gd sickbed 1600x1000:vulkan 2560x1080:vulkan
+cmd camp_vk CASES="drowned:way drowned:tend drowned:forge drowned:hone" bash art/process/render/film.sh stills tests/camp_shot.gd camp 1600x1000:vulkan
 cmd laid_chapter_vk SHOP=chapter ACTS="shut:vows;shut:callings;shut:decks" bash art/process/render/film.sh stills tests/laid_shot.gd laid_chapter 1600x1000:vulkan
-cmd laid_scriptorium_vk SHOP=scriptorium ACTS="tab:ledger:r" bash art/process/render/film.sh stills tests/laid_shot.gd laid_scriptorium 1600x1000:vulkan
