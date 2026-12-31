@@ -241,8 +241,8 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 		var r := s.spot("packet")
 		s.hand(ui._btn("The new cards", r.position, r.size, e.cards, s.hits, "%s, still sealed. Press to open the wrapper." % SettingOutPages.plural(fresh.size(), "new card")), r, 0.42)
 	# --- the two pages
-	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.home, s.cam), _lies(SettingOut.J.home.face.home, s.cam), "Come home", brief(e.home), true, 1.12, 0.86)
-	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.opens, s.cam), _lies(SettingOut.J.home.face.opens, s.cam), "What it opens", e.opens if not e.opens.is_empty() else ["[i]Nothing new this time. Every descent is written in Lucan\u2019s Ledger.[/i]"], false, 1.12, 0.86)
+	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.home, s.cam), _lies(SettingOut.J.home.face.home, s.cam), "Come home", brief(e.home), true, 1.12, 0.79)
+	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.opens, s.cam), _lies(SettingOut.J.home.face.opens, s.cam), "What it opens", e.opens if not e.opens.is_empty() else ["[i]Nothing new this time. Every descent is written in Lucan\u2019s Ledger.[/i]"], false, 1.12, 0.79)
 	_way_on(ui, s, e)
 	s.end_words()
 
@@ -354,7 +354,7 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	for i in 2:
 		c.shadows.add_child(WrittenOn.thing("fall_%d" % i, Color(1.0, 0.98, 0.96)))
 	var came: Array = ["[b]%d Ostia[/b], %d in all." % [int(e.ostia), int(Run.meta.ostia)]] + brief(e.home, true)
-	_page(ui, words, nets, hits, WrittenOn.net(T.fall_0.face, c.far), _lies(T.fall_0.face, c.far), "What comes home", came, true, 1.12, 0.86)
+	_page(ui, words, nets, hits, WrittenOn.net(T.fall_0.face, c.far), _lies(T.fall_0.face, c.far), "What comes home", came, true, 1.12, 0.79)
 	_page(ui, words, nets, hits, WrittenOn.net(T.fall_1.face, c.far), _lies(T.fall_1.face, c.far), "What it opens", e.opens if not e.opens.is_empty() else ["[i]Nothing this time. The door still stands open.[/i]"], false, 1.12, 0.86)
 	var has_cards: bool = not e.fresh.is_empty()
 	var go := ui._go("Open the new cards" if has_cards else "Return to the abbey", Vector2(612, 932), Vector2(376, 54), e.cards if has_cards else e.back)

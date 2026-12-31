@@ -54,6 +54,21 @@ func _ready() -> void:
 	_whole(table, "pack_sealed")
 	crumbs = Node2D.new()
 	add_child(crumbs)
+	for nm in ["head", "why", "all", "begin"]:                    # wax that flies so far slips under the papers, never over what is written
+		var r := HomePage._lies(S.face[nm], cam).grow(3.0)
+		var t := tex("pack_sealed")
+		var px := t.get_width() / DRAWN.x
+		var at := AtlasTexture.new()
+		at.atlas = t
+		at.region = Rect2((r.position - AT) * px, r.size * px)
+		var q := TextureRect.new()
+		q.texture = at
+		q.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		q.position = r.position
+		q.size = r.size
+		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		q.set_meta("no_flair", true)
+		add_child(q)
 	marks = Node2D.new()
 	add_child(marks)
 	begin_words()

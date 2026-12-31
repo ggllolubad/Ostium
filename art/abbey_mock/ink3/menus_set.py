@@ -133,10 +133,11 @@ def calm(only=''):
         a = rd('hall_great'); k = a.shape[1] / (W[2] - W[0]); x0, _, x1, y1 = json.load(open(os.path.join(OUT, 'hall_great.json')))['swirl']; u = lambda v, o: int(round((v - o) * k)); X = slice(u(x0, W[0]) - 1, u(x1, W[0]) + 2); Y = slice(u(y1, W[1]) - 1, u(y1 + 26, W[1])); r = a[Y, X, :3]; t = np.linspace(0, 1, r.shape[0])[:, None, None]; g = r.mean(-1, keepdims=True); a[Y, X, :3] = g * A((.80, .74, 1.30), np.float32) * (.10 + .90 * t) * (1 - t) + r * t; save(a[..., :3], 'hall_great', a[..., 3])
     hn = 'heapc' if only == 'heapc' else 'heap'; H_ = json.load(open(os.path.join(OUT, hn + 's.json')))
     for n in H_ if only != 'hall' else ():
-        a = rd(hn + '_' + n); k = a.shape[1] / (H_[n][2] - H_[n][0]); c = a[..., :3]; light = ((c.mean(-1) > .30) & (c[..., 0] - c[..., 2] < .42)).astype(np.uint8); m = cv2.morphologyEx(light, cv2.MORPH_CLOSE, np.ones((max(3, int(4 * k)),) * 2, np.uint8)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0; h_, w_ = m.shape
+        a = rd(hn + '_' + n); k = a.shape[1] / (H_[n][2] - H_[n][0]); c = a[..., :3]; light = ((c.mean(-1) > .30) & (c[..., 0] - c[..., 2] < .42)).astype(np.uint8); m = cv2.morphologyEx(light, cv2.MORPH_CLOSE, np.ones((max(3, int(4 * k)),) * 2, np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((int(9 * k), 1), np.uint8)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0; h_, w_ = m.shape
         for q in cs:
             x, y, w, h = cv2.boundingRect(q)
-            if cv2.contourArea(q) > 14 * k * k and x > 2 and y > 2: cv2.drawContours(m, [q], -1, 1, -1)
+            if cv2.contourArea(q) > 14 * k * k and w < .97 * w_ and h < .97 * h_ or min(w, h) > 12 * k: cv2.drawContours(m, [q], -1, 1, -1)
+        m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(11 * k)),) * 2))          # the wood's own bright grain is thin: it neither stays nor ties a stack to the edge
         m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=max(1, round(1.6 * k))); al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55 * k); sh = cv2.warpAffine(m.astype(np.float32), np.float32([[1, 0, 7 * k], [0, 1, 5 * k]]), (w_, h_)); sh = cv2.GaussianBlur(sh, (0, 0), 5 * k) * .62; o = al + sh * (1 - al); save(c * al[..., None] / np.maximum(o, 1e-3)[..., None], hn + '_' + n, np.clip(o, 0, 1))
 
 
