@@ -130,7 +130,7 @@ def charter():
         s_ = 1 if i % 2 else -1; q = np.linspace(0, 1, 26); th = q * 7.2; rr = .034 * (1 - q * .82); cx = bar + .006 + s_ * .034; L.append(np.stack([cx - s_ * np.cos(th) * rr, v + np.sin(th) * rr * .95], 1))
     on(L, .0021, '#8e2a20'); on([S_([(bar + .006, .330), (bar - .012, .352), (bar + .030, .366), (bar + .110, .356), (bar + .20, .366), (bar + .30, .358)]), S_([(bar + .006, -.430), (bar - .014, -.452), (bar + .024, -.470), (bar + .10, -.458), (bar + .17, -.470)])], .0017, '#8e2a20')
     b.paint(add([ball(.0052, .0020, .0052, 8).move(bar + .006 + (1 if i % 2 else -1) * .034, float(rise(A([bar]), A([v]))[0]) + .005, v) for i, v in enumerate(np.linspace(-.39, .28, 9))]), '#8e2a20', ink=0)
-    m_ = -.142; on([S_([(X0 + .02, m_), (X0 + .16, m_ + .008), (X0 + .30, m_ - .006), (X0 + .46, m_ + .010), (X0 + .52, m_ + .024), (X0 + .57, m_), (X0 + .52, m_ - .022), (X0 + .47, m_ + .002), (X0 + .60, m_ + .006), (X0 + .80, m_ - .004), (X1 - .05, m_ + .004)], 10)], .0022, '#8e2a20')
+    m_ = -.085; on([S_([(X0 + .02, m_), (X0 + .16, m_ + .008), (X0 + .30, m_ - .006), (X0 + .46, m_ + .010), (X0 + .52, m_ + .024), (X0 + .57, m_), (X0 + .52, m_ - .022), (X0 + .47, m_ + .002), (X0 + .60, m_ + .006), (X0 + .80, m_ - .004), (X1 - .05, m_ + .004)], 10)], .0022, '#8e2a20')
     sx = w / 2 - .245
     for s_, a_, l_ in ((-1, 10, .285), (1, -12, .262)):
         W_ = .0230; m = grid(lambda p, q: ((q - .5) * 2 * W_, .018 + .004 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0016, 0); g_ = lambda q: q.rot('y', a_).move(sx + s_ * .016, 0, -d / 2 + .165); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 700, .1); b.cord(g_(add([tube([(q, .018, -l_ + .002), (q + r.normal() * .003, .012, -l_ - .012)], .0012, 4) for q in np.linspace(-W_ * .9, W_ * .9, 9)])), ('#c4b48e', '#85755a'))
@@ -138,7 +138,7 @@ def charter():
     for q in k.parts: q[0].rot('x', 90)
     up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1
     for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(sx, .010, -d / 2 + .165)
-    b.parts += k.parts; bend, to = curl(d, face=48.); turn(b, bend); f_ = lambda m: m.rot('y', -1.6).move(x, .016, z); TAB['charter'] = lines(to, f_, X0, X1, .315, -.440); return turn(b, f_)
+    b.parts += k.parts; bend, to = curl(d, face=48.); turn(b, bend); f_ = lambda m: m.rot('y', -1.6).move(x, .016, z); cam = tc.Cam(**FAR); f_ = aside(f_, square(lines(to, f_, X0, X1, .315, -.440), cam, ((880, 606), (1386, 636), (1408, 934), (872, 906)))); TAB['charter'] = even(to, f_, X0, X1, .315, -.440, cam); return turn(b, f_)
 def name(i):
     """a board that stands on its own feet before each who stands there, a sheet of paper nailed to it: a name, and what they do. Upright and turned to us, so that it is read as a page is (Cole, 2026-12-30: lying on the ground they were too hard to read)"""
     b = kit.B(); w, h, x, z = .84, .262, (-1.13, 0., 1.13)[i], 2.97; y0 = .038; r = rng(70 + i)
@@ -186,8 +186,10 @@ def writ(i):
     up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1
     for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(w * .33, .010, -d / 2 + .140)
     b.parts += k.parts; bend, to = curl(d, face=50.); turn(b, bend); f_ = lambda m: m.rot('y', (2.5, -1, -2.5)[i]).move(x, .014, z)
-    TAB['vow_%d' % i] = lines(to, f_, -w * .455, w * .455, d / 2 - .262, .042); FACE2['vow_%d' % i] = lines(to, f_, -w * .455 + .235, w * .455, -.018, -.372); return turn(b, f_)
+    cam = tc.Cam(**FAR); f_ = aside(f_, square(lines(to, f_, -w * .455, w * .455, d / 2 - .262, -.372), cam, VOWS if i == 0 else mirror(VOWS, 1) if i == 2 else ((655, 572), (945, 572), (956, 802), (644, 802))))
+    TAB['vow_%d' % i] = even(to, f_, -w * .455, w * .455, d / 2 - .262, .042, cam); FACE2['vow_%d' % i] = even(to, f_, -w * .455 + .235, w * .455, -.018, -.372, cam); return turn(b, f_)
 FACE2 = {}
+VOWS = ((286, 580), (574, 562), (592, 797), (278, 815))          # as FALL: the left vow's face, the right one its mirror
 
 
 def knife_lie():

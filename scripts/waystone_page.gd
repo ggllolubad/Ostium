@@ -22,7 +22,7 @@ static func things_of(rw: Dictionary) -> Array:
 		"larder": return [["food_3", 0.0, 6.0, 0.56]]
 		"whet": return [["whetstone", 0.0, 4.0, 0.72]]
 		"gear": return [["a_hauberk", 14.0, -8.0, 0.80], ["w_notched_rapier", -4.0, 18.0, 0.74]]
-		"hone": return [["whetstone", 4.0, 12.0, 0.66], ["cull", 0.0, -20.0, 0.66]]
+		"hone": return [["whetstone", 0.0, 14.0, 0.54], ["cull", -4.0, -14.0, 0.54]]
 		"mend": return [["medicine_3", 0.0, 6.0, 0.54]]
 		"raise": return [["rl_hour_candle", 0.0, 6.0, 1.25]]
 		"relic": return [[String(rw.relics[0]), 0.0, 6.0, 1.45]]
@@ -134,11 +134,11 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var leaf2 := WrittenOn.leaf(nets, WrittenOn.net(T["vow_%d" % i].face2, c.far), 1.12)
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
-	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), 31, UiStyle.font_sc, REDINK)
+	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), mini(31, int(31.0 * (leaf2.size.x - 6.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
 	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * 0.32, leaf2.size.x - 4, leaf2.size.y * (0.46 if Endless.reward_text(rw).length() < 70 else 0.62)), 22 if two else 26, UiStyle.font_rm, INK)
 	var laid: Array = []
-	var m: Array = T["vow_%d" % i].m
-	var at := c.far.see(Vector3(float(m[0]) - 0.245, 0.02, float(m[2]) - 0.185))
+	var m: Array = T["vow_%d" % i].face2[54]                    # beside the words, half way down
+	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-56, 12)
 	if String(rw.kind) == "legend":
 		var b := WrittenOn.thing("tome", tint)
 		b.position = at + Vector2(0, 8)

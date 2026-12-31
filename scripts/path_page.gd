@@ -143,14 +143,21 @@ static func _writ(words: Control, r: Rect2, path: String, name: String, dp: Stri
 	var low := line + 14.0
 	var room := r.end.y - low
 	var wide := r.size.x - 170.0                    # the seal hangs at the right
-	_red(words, "On every card of the path", String(pd.get("rider", {}).get("text", "")), Rect2(x + 16.0, low, r.size.x - 30.0, room * 0.44))
-	var at2 := Rect2(x + 16.0, low + room * 0.46, wide, room * 0.54)
+	var two := [["On every card of the path", String(pd.get("rider", {}).get("text", "")), r.size.x - 30.0]]
 	if dp == "" or dp == path:
 		var md: Dictionary = pd.get("mastery", {})
-		_red(words, "At the tenth, %s" % md.get("name", ""), String(md.get("text", "")) + ("  It matches your deck: every step comes a tier sooner." if dp == path else ""), at2)
+		two.append(["At the tenth, %s" % md.get("name", ""), String(md.get("text", "")) + ("  It matches your deck: every step comes a tier sooner." if dp == path else ""), wide])
 	else:
 		var hk: String = dp + ">" + path
-		_red(words, "With your %s deck" % Paths.path(dp).get("name", dp), Paths.hybrid_text(hk) if Run.meta.get("hybrids_seen", []).has(hk) else "a hybrid passive, found by walking it.", at2)
+		two.append(["With your %s deck" % Paths.path(dp).get("name", dp), Paths.hybrid_text(hk) if Run.meta.get("hybrids_seen", []).has(hk) else "a hybrid passive, found by walking it.", wide])
+	var small := 28                                 # one size for both, as large as the two of them allow
+	var tall := func(q: Array, f: int) -> float: return UiStyle.font_pen.get_multiline_string_size("%s:  %s" % [q[0], q[1]], HORIZONTAL_ALIGNMENT_LEFT, q[2], f).y * 0.92
+	while small > 15 and tall.call(two[0], small) + tall.call(two[1], small) + 5.0 > room:
+		small -= 1
+	var y4 := low
+	for q in two:
+		_red(words, q[0], q[1], Rect2(x + 16.0, y4, q[2], tall.call(q, small) + 6.0), small)
+		y4 += tall.call(q, small) + 5.0
 
 ## How far down these lines go, one under another, at this size.
 static func _deep(ts: Array, wide: float, fs: int) -> float:
@@ -159,7 +166,7 @@ static func _deep(ts: Array, wide: float, fs: int) -> float:
 		out += UiStyle.font_pen.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, wide, fs).y * 0.94
 	return out
 
-const MID := 0.605
+const MID := 0.594
 const BROWN := Color("6a4630")
 
 ## Words in the scribe's hand, as large as their place allows.
@@ -176,11 +183,7 @@ static func _hand(words: Control, t: String, r: Rect2, most: int, col: Color, fo
 	return l
 
 ## A line that begins in red, as a rubric does, and goes on in brown ink.
-static func _red(words: Control, head: String, t: String, r: Rect2) -> void:
-	var fs := 27
-	var all := head + ":  " + t
-	while fs > 15 and UiStyle.font_pen.get_multiline_string_size(all, HORIZONTAL_ALIGNMENT_LEFT, r.size.x, fs).y * 0.94 > r.size.y:
-		fs -= 1
+static func _red(words: Control, head: String, t: String, r: Rect2, fs: int) -> void:
 	var b := RichTextLabel.new()
 	b.bbcode_enabled = true
 	b.scroll_active = false

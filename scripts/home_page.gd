@@ -243,11 +243,40 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 		s.piece("packet")
 		var r := s.spot("packet")
 		s.hand(ui._btn("The new cards", r.position, r.size, e.cards, s.hits, "%s, still sealed. Press to open the wrapper." % SettingOutPages.plural(fresh.size(), "new card")), r, 0.42)
+	if e.turned:
+		_missing(s, e.get("lost", []))
 	# --- the two pages
 	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.home, s.cam), _lies(SettingOut.J.home.face.home, s.cam), "Come home", brief(e.home), true, 1.12, 0.83)
 	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.opens, s.cam), _lies(SettingOut.J.home.face.opens, s.cam), "What it opens", e.opens if not e.opens.is_empty() else ["[i]Nothing new this time. Every descent is written in Lucan\u2019s Ledger.[/i]"], false, 1.12, 0.83)
 	_way_on(ui, s, e)
 	s.end_words()
+
+## They turned back: what they had found and left there is only drawn, in chalk, round the empty cushion.
+static func _missing(s: SettingOut, lost: Array) -> void:
+	var known := lost.filter(func(q): return SpoilsThing.known(_id_of(q)) or UiStyle.icon(_id_of(q)) != null)
+	if known.is_empty():
+		return
+	var mid := s.spot("pillow").get_center()
+	var most := mini(4, known.size())
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://shaders/chalk_line.gdshader")
+	for i in most:
+		var id := _id_of(known[i])
+		var t: Texture2D = load(SpoilsThing.DIR + id + ".webp") if SpoilsThing.known(id) else UiStyle.icon(id)
+		var k := 84.0 / maxf(t.get_width(), t.get_height())
+		var p := Sprite2D.new()
+		p.texture = t
+		p.material = mat
+		p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		p.scale = Vector2(k, k * 0.84)
+		p.rotation = [-0.16, 0.12, 0.08, -0.10][i]
+		p.position = mid + (Vector2((i - (most - 1) * 0.5) * 78.0, -6.0) if most < 4 else Vector2((i - 1.5) * 64.0, -6.0))
+		s.table.add_child(p)
+	var l := s.paint("%s left below" % SettingOutPages.plural(lost.size(), "find"), mid + Vector2(0, 58), 23, Color("e6b8a2"), HORIZONTAL_ALIGNMENT_CENTER, true, 260)
+	SettingOutPages._note(s, s.spot("pillow").merge(Rect2(l.position, l.size)), "Left below: %s." % ", ".join(lost.map(func(q): return String(q.name))))
+
+static func _id_of(q: Dictionary) -> String:
+	return String(q.id) if q.has("id") else String(q.get("item", {}).get("id", ""))
 
 static func _way_on(ui: RunUI, s: SettingOut, e: Dictionary) -> void:
 	var has_cards: bool = not e.fresh.is_empty()
