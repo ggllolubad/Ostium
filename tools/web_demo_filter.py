@@ -100,6 +100,8 @@ def main():
     for e in json.load(open("data/run.json"))["events"]:
         if e.get("world") in gone_worlds:
             pats.append(f"assets/art/events/{e['id']}.*")
+            if os.path.isdir(f"assets/art/events/places/{e['id']}"):   # the event as a place (scripts/event_place.gd)
+                pats.append(f"assets/art/events/places/{e['id']}/*")
     for k in gone_foes:
         for d, q in (("assets/art/hub/tables/church/turn", k), ("assets/art/spoils/things", "rx_" + k)):
             if os.path.exists(f"{d}/{q}.webp"):
@@ -144,7 +146,7 @@ KEEP_EXACT = ("mask", "depth", "occ", "norm")   # pictures that are read as numb
 # no size limit on the abbey: the church still and the yard panorama are placed by their pixel sizes (door shadows, the
 # view). The combat rooms are stored for 4K (tools/art/rooms_render.py): the browser gets them at the size it had before,
 # and the figures, drawn at the size their data gives, may shrink the same way.
-WEB_LIMIT = {"assets/art/rooms": 2960, "assets/art/cards": 420}   # cards: stored 840 wide for 4K since 2026-12-23
+WEB_LIMIT = {"assets/art/rooms": 2960, "assets/art/events/places": 1920, "assets/art/cards": 420}   # cards: stored 840 wide for 4K since 2026-12-23
 FAR_CARD = (260, 0.6)   # a card of a calling nobody in the demo plays: seen only small, on the sheet of cards a descent unsealed
 
 
