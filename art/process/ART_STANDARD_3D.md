@@ -14,6 +14,8 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 - [ ] **The near arm lies on the body, not in it** (Cole). Only the shoulder joins. The arm's whole inner contour is drawn and it throws its shadow on what it lies on. Check: `armcheck.py`.
 - [ ] Shoulder, elbow, wrist, hip, knee and ankle can be pointed at, under clothes too.
 - [ ] **Hands make a C** (Cole). From the back or the knuckles: four fingers, no thumb. From the palm: the thumb across the fingers. The grip really closes round the thing held.
+- [ ] **Each hand is the hand of its arm** (Cole, 2026-12-31): near arm right, far arm left; thumb on the right side, and an arm that could really turn so.
+- [ ] The figure is right **turned round** too (`limbs.py`): arm growing out of the shoulder, bones inside the flesh, forearm about three quarters of the upper arm.
 - [ ] Cuff meets glove, sleeve goes into cuff. No skin showing where there should be none. A cuff belongs to the **forearm's** bone: on the hand's it swings loose whenever a wrist turns.
 - [ ] **Proportion**: stocky men, but feet, weapons and helms near their real size (Cole, 2026-12-30, shown the Bulwark both ways: "i liked your closer to real sizes example"; and of the hounskull: less forehead and height). Look up or measure the real piece and write its size in the figure's file; go more than about a tenth beyond it only for a reason, and then show Cole a picture of both.
 - [ ] He stands: weight on his feet, no stiffness, and a path stands differently from its base.

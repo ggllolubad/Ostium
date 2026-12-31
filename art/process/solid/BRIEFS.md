@@ -23,7 +23,7 @@ Fill in what stands in <angle brackets>. One maker for a calling, one grader who
 > 1. calling.png at full size, cropped, from hat to boots.
 > 2. All twelve sheets in zones_<figure>/: one joint, large, in every motion. A verdict for **every** sheet: clean, or each fault with its cell number.
 > 3. pre_<figure>.jpg (every motion whole), fights.jpg (four rooms), black.png.
-> 4. Then these on purpose, because they have slipped past everyone: follow every strap, hook, cord and sash to both ends and name what it goes round; head, hands, feet and weapons against real sizes; anything that shows its full face where the body turns away; accidental eyes, faces, letters; places that look like something else at fight size; one last look with the lists put away.
+> 4. Then these on purpose, because they have slipped past everyone: follow every strap, hook, cord and sash to both ends and name what it goes round; **of every hand, is it a right or a left one, and does it sit on that arm** (near arm right, far arm left; do the grip with your own hands in words: palm, thumb, wrist); turn_<figure>.png, is he a real man from the front too; head, hands, feet and weapons against real sizes; anything that shows its full face where the body turns away; accidental eyes, faces, letters; places that look like something else at fight size; one last look with the lists put away.
 >
 > For each fault: picture and place, what is wrong, a cure; and S (a player sees it) or C (only in a close crop). Say what is only taste. Then a letter for each. Faults of the motion itself (a hand on a forehead) go in a separate list for the animators and do not count.
 
