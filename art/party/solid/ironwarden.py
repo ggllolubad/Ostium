@@ -16,7 +16,7 @@ import bulwark as BW
 from studio import run
 FIG='ironwarden'
 ORDER=[('00_cloak','back'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(key='bulwark__ironwarden',order=ORDER,whole=('15_forearm_n','17_hand_n'),rigbone=dict(back='torso',collar='torso'),group=dict(collar='body'))}
+RIGS={FIG:dict(free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,whole=('15_forearm_n','17_hand_n'),rigbone=dict(back='torso',collar='torso'),group=dict(collar='body'))}
 GREY,TAWNY,HIDEL=33,32,29
 WIND=nrm(V(1.,.16,.30))
 # ---- the head

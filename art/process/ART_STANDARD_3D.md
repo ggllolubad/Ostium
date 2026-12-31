@@ -21,6 +21,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 ## 2. What he wears and carries
 - [ ] Every piece is the real thing it is based on, and could work: it opens, straps on, hinges, hangs from something you can see. Follow every strap, hook and loop to its end: it goes round a thing that is drawn, and that thing hides its far side.
 - [ ] **Shields and weapons face the enemies** (Cole), to the right, turned to us only so far that they still show what they are.
+- [ ] Paths of one calling stand differently, each in a way that says who he is (Cole, 2026-12-30). As black shapes without hats, capes and weapons they are still different people.
 - [ ] Nothing floats. Straps go over a shoulder and arrive somewhere, belts lie on the cloth and dip, a coil has its loop, thorns grow on a wire.
 - [ ] Nothing clips: not at rest, not in any motion.
 - [ ] Blades, scabbards and shafts are straight.

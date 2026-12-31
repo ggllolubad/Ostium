@@ -2,8 +2,8 @@
 import sys, pickle, time
 from parts import *
 from studio import ao,middle,shoot,run
-RIGS={'base':dict(key='bulwark',order=[('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('16_hand_n','hand_n')]),
- 'last_bastion':dict(key='bulwark__last_bastion',rigbone=dict(back='bedroll'),order=[('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('00_banner','back'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')])}
+RIGS={'base':dict(key='bulwark',free={'far leg':.6},order=[('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('16_hand_n','hand_n')]),
+ 'last_bastion':dict(key='bulwark__last_bastion',free={'far leg':.6},rigbone=dict(back='bedroll'),order=[('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('00_banner','back'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')])}
 BONES=['root','pelvis','torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','door','bedroll','back']
 J=dict(pelvis=V(0,320,0),torso=V(0,346,0),head=V(52,546,10),upperarm_n=V(-20,516,74),forearm_n=V(-46,408,124),hand_n=V(36,392,120),upperarm_f=V(66,502,-48),forearm_f=V(128,420,-70),hand_f=V(176,384,-34),
  thigh_n=V(-22,322,34),shin_n=V(-58,172,50),foot_n=V(-122,50,40),thigh_f=V(30,322,-34),shin_f=V(98,178,-26),foot_f=V(106,54,-34))
@@ -20,12 +20,12 @@ def body(G,path):
     LB=path=='last_bastion'
     # the quilted coat under all of it, its hem below the mail
     ph=2*np.pi
-    def coat(U,V_): a=U*ph;h=560-(560-232-5*np.sin(a*3+.6)-3.5*np.sin(a*7+2)+7*np.exp(-((a-.95)/.05)**2)-42*ss(1.55,1.95,a)*(1-ss(3.3,3.8,a)))*V_;return trunk(a,h,-7+3.0*np.abs(np.sin(a*13))**.6+4*np.sin(a*5+1)*ss(330,230,h))
+    def coat(U,V_): a=U*ph;h=560-(560-232-5*np.sin(a*3+.6)-3.5*np.sin(a*7+2)+7*np.exp(-((a-.95)/.05)**2)-42*ss(1.55,1.95,a)*(1-ss(4.6,5.1,a)))*V_;return trunk(a,h,-7+3.0*np.abs(np.sin(a*13))**.6+4*np.sin(a*5+1)*ss(330,230,h))
     G.sheet(coat,220,60,4,QUILT,'torso',out=OUT,closed=True,name='coat',uvs=(560,346),tb=-.08)
     # mail to the thigh, hanging in folds over the legs, its hem cut in points
     r_=np.random.default_rng(41 if not LB else 43);w_=np.cumsum(r_.uniform(.6,1.5,15));w_=np.r_[0,w_/w_[-1]];hx_=np.sort(np.r_[w_,(w_[1:]+w_[:-1])/2]);hy_=np.zeros(len(hx_));hy_[1::2]=r_.uniform(9,25,15);hy_[::2]=r_.uniform(0,5,16);hy_[-1]=hy_[0]   # dags of the mail, no two alike
     def mail(U,V_):
-        a=U*ph;q=np.interp(U,hx_,hy_);hem=254-q;h=346-(346-hem)*V_;w=ss(330,240,h);return trunk(a,h,3+w*(7*np.sin(a*4+.8)+3.5*np.sin(a*9+2)))-UP*(5*np.cos(a-1.4)*w)[...,None]
+        a=U*ph;q=np.interp(U,hx_,hy_);hem=254-q+34*ss(*((1.95,2.25) if LB else (2.3,2.65)),a)*(1-ss(4.6,5.1,a));h=346-(346-hem)*V_;w=ss(330,240,h);return trunk(a,h,3+w*(7*np.sin(a*4+.8)+3.5*np.sin(a*9+2)))-UP*(5*np.cos(a-1.4)*w)[...,None]
     X,_=G.sheet(mail,340,46,3,MAIL,'pelvis',out=OUT,closed=True,name='mail',uvs=(620,112),lw=1.1,tb=.10)
     # backplate and breastplate: one globe each, the breast with its ridge and a stop-rib under the throat
     def bp(U,V_):
@@ -74,7 +74,7 @@ def tongue(G,c0=.60):
     h0=346-13*np.cos(c0);R=tn(np.array(c0),np.array(h0));zf,top,bot=face(G,trunk(np.array(c0),np.array(h0),18.),R[2]);d=nrm(R[2]*V(1,0,1));e=np.cross(UP,d);e=e if e[0]>0 else -e
     from rough import caster,lie
     L=lambda x,y,z:zf*V(1,0,1)+UP*(bot+y)+d*z+e*x;I=caster(G,('pelvis','torso'),skip=('belt','loop','cord','badge','mount','buckle','tongue','chape'));Q=np.array([L(.8,-6,0.),L(1.6,-14,0.),L(2.4,-24,0.),L(3.4,-34,0.),L(5,-46,0.),L(5.4,-52,0.)]);Q=lie(I,Q,d,3.2,back=40,sm=1.2)   # down over the plates, or the coat, whatever is there
-    G.tube(spline(np.vstack([[L(0,9,-6.6),L(.3,3,-5.6)],Q[:5]]),30),6.,LEATH,'pelvis',rb=2.1,up=d,exp=5,name='tongue',lw=.9);G.ball(Q[4]-UP*1.5+d*.5,(7.2,8.6,3.4),BRASS,'pelvis',ax=np.stack([e,UP,d]),nu=28,nv=18,lw=.8,name='chape')
+    G.tube(spline(np.vstack([[L(0,9,-6.6),L(.3,3,-5.6)],Q[:5]]),30),6.,LEATH,'pelvis',rb=2.1,up=d,exp=5,name='tongue',lw=.9);T_=nrm(Q[4]-Q[3]);G.tube(np.array([Q[4]+T_*x_+d*.3 for x_ in (-6.,-5.,2.,6.5,8.)]),[6.3,6.7,6.7,4.6,2.2],BRASS,'pelvis',rb=[2.5,2.8,2.8,2.4,1.4],up=d,exp=4,m=18,lw=.8,name='chape')   # a flat cap no wider than the strap
 def pouch(G):
     R=tn(np.array(1.72),np.array(320.));c=trunk(np.array(1.72),np.array(PH),PO);
     G.sdf(lambda p:smin(sd_box(p,c+UP*2,R,(19,23,9),8),sd_ell(p,c-UP*13+R[2]*3,R,(22,17,13)),7),c-44,c+44,1.8,LEATH,'pelvis',name='pouch',lw=1.1,tb=-.08)

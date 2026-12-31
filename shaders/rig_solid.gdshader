@@ -148,7 +148,7 @@ void fragment() {
 		float t = 0.60 * l / pow(mean, 0.62) * (1.0 + 0.05 * flick * warm) + (nm.b - 0.5) * 2.0;
 		vec3 c = alb.rgb * tones(t);
 		float metal = step(0.5, nm.a), H = metal > 0.5 ? (nm.a - 0.53) / 0.47 : nm.a / 0.47;
-		float ink = smoothstep(H - 0.16, H + 0.10, smoothstep(0.44, 0.14, t)) * step(H, 0.97) * 0.72;
+		float ink = smoothstep(H - 0.16, H + 0.10, smoothstep(0.44, 0.14, t)) * step(H, 0.97) * mix(0.72, 0.30, metal);   // on metal hardly any, as in the pen (pen.c): on a dark greave they stood as black bars
 		c = mix(c, vec3(0.075, 0.062, 0.06), ink);
 		// the light's colour. Grey steel takes all of it, a little more than was measured; a thing with a colour of its own takes less of a light that is
 		// like it (red wood in a forge would burn), all of one that is not (the same door in a green hall)

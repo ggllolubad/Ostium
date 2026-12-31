@@ -89,7 +89,7 @@ def tabard(G):
     # the abbey's door and the dagger hang from it: over its face, round its edge
     BW.hang(G,True,27.);Q_,x_,R_,a_=DAG
     for s_ in (-1,1): over(G,trunk(np.array(a_+.13*s_-.02),np.array(349.),18.),R_[2],[Q_(15)+x_*8.6*s_,Q_(10)+x_*9.4*s_+R_[2]*3],3.8,'pelvis',rb=1.6,exp=4,name='hanger',lw=.85,plumb=False)
-    G.stain(trunk(np.array(.6),np.array(300.),30.),12,2.4,.9);G.stain(trunk(np.array(.3),np.array(218.),36.),60,.1,.7,1)
+    G.stain(trunk(np.array(.6),np.array(306.),30.),11,1.3,.9);G.stain(trunk(np.array(.3),np.array(218.),36.),60,.1,.7,1)
 BAND=37   # clean linen torn for it, paler than the coat, so that the arm stands off the chest
 def bound_arm(G):
     """the near shoulder's plates are gone: linen round the arm, wet through"""

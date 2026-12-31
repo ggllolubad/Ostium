@@ -17,7 +17,7 @@ import bulwark as BW
 from studio import run
 FIG='thornguard'
 ORDER=[('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n'),rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
+RIGS={FIG:dict(free={'far leg':.6},key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n'),rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
 SACK,SHIRT,TAN=QUILT,35,26
 # ---- the head
 HC=V(60,602,16);HY=20.;HP=np.radians(-13);FH=fwd(HY)*np.cos(HP)+UP*np.sin(HP);RH=rgt(HY);UH=np.cross(RH,FH);UH=UH if UH[1]>0 else -UH
