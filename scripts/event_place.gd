@@ -1,7 +1,7 @@
 class_name EventPlace
 extends SickbedView
 ## An event as a place (Cole, 2026-12-30: "clickable objects/ body parts that let you decide for events"): its picture fills the stage, and what can be done is done to the things in it. Pointed at, a thing
-## is lit and says its name and its price; pressed, the picture changes to what that left behind, and what was won lies there. A choice that is only leaving is the hand at the lower right, always there.
+## is lit; what it costs is learnt by doing it; pressed, the picture changes to what that left behind, and what was won lies there. A choice that is only leaving is the hand at the lower right, always there.
 ## The pictures, who is seen where, and where the words lie: tools/art/events/kit2/place.py -> assets/art/events/places/<id>. The rules are the old ones: Run.apply_option.
 
 const PLACES := "res://assets/art/events/places/"
@@ -11,6 +11,7 @@ var id := ""
 var P := {}
 var chosen := ""
 var _links: Array = []
+var _said := {}                          # things that were pressed and could not be paid
 
 static func ready_for(e: Dictionary) -> bool:
 	return ResourceLoader.exists(PLACES + String(e.id) + "/ground.webp") and not OS.get_cmdline_user_args().has("--old-events")
@@ -121,6 +122,12 @@ func _tell(res: Dictionary) -> void:
 	l.text = String(e.text) if res.is_empty() else String(res.text)
 	if not res.is_empty():
 		var bad := []
+		for t in res.notes:                             # first what it cost, now that it is done
+			var s := String(t)
+			if s.begins_with("-") and (s.ends_with(" gold") or Run.r.supplies.has(s.get_slice(" ", 1))):
+				var many := s.get_slice(" ", 0).substr(1)
+				var what := s.get_slice(" ", 1)
+				bad.append("It cost %s %s." % [many, what if what == "gold" else what.capitalize().trim_suffix("s") + ("s" if what == "tools" and many != "1" else "")])
 		for t in res.notes:                             # what it did to the company; what was won lies there to be seen
 			var s := String(t)
 			if s.contains("HP") or s.contains("stress") or s.contains("doom") or s.contains("curse") or s.contains("experience"):
@@ -128,21 +135,18 @@ func _tell(res: Dictionary) -> void:
 		for i in bad.size():
 			var s := String(bad[i])
 			var good := s.contains("experience") or (s.contains("HP") and s.begins_with("+")) or (s.contains("stress") and s.begins_with("-")) or s.contains("doom -")
-			_say(s, Vector2(mid, b.position.y + 150 + 32 * i), 25, UiStyle.font_it, LEAF if good else Color("e8876a"), b.size.x)
+			_say(s, Vector2(mid, b.position.y + 150 + 32 * i), 25, UiStyle.font_it, PALE if s.begins_with("It cost") else LEAF if good else Color("e8876a"), b.size.x)
 		return
 	for k in P.things:
 		var r := _box(k)
 		var o: Dictionary = e.options[int(P.things[k])]
 		var parts := _split(String(o.label))
-		var ok := Run.option_ok(o)
-		var nm := _say(parts[0], Vector2(r.get_center().x, r.position.y), 33, UiStyle.font_sc, GOLD if ok else Color(GOLD, 0.5), r.size.x)
+		var nm := _say(parts[0], Vector2(r.get_center().x, r.position.y), 33, UiStyle.font_sc, GOLD, r.size.x)      # its name only: what it costs is learnt by doing it (Cole, 2026-12-31)
 		nm.add_theme_font_override("font", wide())
 		var half := wide().get_string_size(parts[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 33).x / 2.0
-		_lozenge(nm, Vector2(r.size.x / 2.0 - half - 17.0, nm.size.y * 0.56), 7.0, RED if ok else Color(RED, 0.4))
-		if parts[1] != "":
-			_say(parts[1], Vector2(r.get_center().x, r.position.y + 38), 25, UiStyle.font_it, PALE if ok else Color("e8876a"), r.size.x)
+		_lozenge(nm, Vector2(r.size.x / 2.0 - half - 17.0, nm.size.y * 0.56), 7.0, RED)
 
-## "Chip her free (1 Tools)" -> its name and its price, with what the company has of it.
+## "Chip her free (1 Tools)" -> its name, and what is said when it is pressed and cannot be paid.
 func _split(t: String) -> Array:
 	var i := t.find(" (")
 	if i < 0 or not t.ends_with(")"):
@@ -150,9 +154,9 @@ func _split(t: String) -> Array:
 	var price := t.substr(i + 2, t.length() - i - 3)
 	for k in Run.r.supplies:
 		if price.to_lower().ends_with(" " + String(k)):
-			return [t.left(i), "takes %s of your %d" % [price, int(Run.r.supplies[k])]]
+			return [t.left(i), "You need %s, and have %d." % [price, int(Run.r.supplies[k])]]
 	if price.ends_with(" gold"):
-		return [t.left(i), "%s of your %d" % [price, int(Run.r.gold)]]
+		return [t.left(i), "You need %s, and have %d." % [price, int(Run.r.gold)]]
 	return [t.left(i), price]
 
 func _things() -> void:
@@ -174,7 +178,6 @@ func _things() -> void:
 				b.off = r.position + Vector2(160, 100)
 			else:
 				b.set_meta("walk_skip", true)
-			b.disabled = b.disabled or not Run.option_ok(o)
 			CampView._clear(b)
 			b.mouse_entered.connect(point.bind(kk, true))
 			b.mouse_exited.connect(point.bind(kk, false))
@@ -194,13 +197,24 @@ func _seen(k: String) -> Rect2:
 func _choose(k: String, j := -1) -> void:
 	if chosen != "":
 		return
-	chosen = k if k != "" else "-"
 	var o: Dictionary = e.options[int(P.things[k]) if j < 0 else j]
+	if not Run.option_ok(o):                       # it cannot be paid: that is said there, and nothing is done
+		_short(k, "The company can carry no more relics." if Run.option_relic_lost(o) else _split(String(o.label))[1])
+		return
+	chosen = k if k != "" else "-"
 	var was := Run.living().map(func(q): return [int(q.hp), int(q.stress)])
 	var res := Run.apply_option(o)
 	Sfx.play("card.pick")
 	Telemetry.event("event_place", id + ":" + chosen)
 	_stand(res, was)
+
+## Under the name of a thing: what they would need for it.
+func _short(k: String, t: String) -> void:
+	Sfx.play("ui.error")
+	if _said.has(k):
+		return
+	var r := _box(k)
+	_said[k] = _say(t, Vector2(r.get_center().x, r.position.y + 38), 25, UiStyle.font_it, Color("e8876a"), r.size.x)
 
 # ------------------------------------------------------------------ what was won lies there
 const LOOKS := {"gold": "coins_gold", "food": "food", "light": "light", "medicine": "medicine", "tools": "tools"}

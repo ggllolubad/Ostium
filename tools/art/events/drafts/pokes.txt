@@ -1,0 +1,163 @@
+== abandoned_anvil
+abandoned_anvil 1 places
+      19 px at 739,481: thing 129 (LEATHER, ball 0.1574) through thing 120 (IRON, ball 0.5600)
+== barrow_quicklime_pit
+barrow_quicklime_pit 3 places
+      21 px at 799,675: thing 50 (HAIR, ball 0.2819) through thing 52 (HAIR, ball 0.2930)
+      20 px at 913,598: thing 29 (HAIR, ball 0.2679) through thing 30 (HAIR, ball 0.2674)
+      11 px at 940,597: thing 16 (HAIR, ball 0.4649) through thing 17 (HAIR, ball 0.5196)
+== bone_scribe
+bone_scribe 2 places
+      60 px at 849,448: thing 47 (BONE, ball 0.1942) through thing 73 (CLOTH, ball 0.4400)
+      19 px at 1029,18: thing 166 (LEATHER, ball 0.2611) through thing 165 (LEATHER, ball 0.3230)
+== coast_false_light
+coast_false_light 1 places
+      31 px at 980,59: thing 866 (WOOD, ball 1.3500) through thing 867 (WOOD, ball 0.1416)
+== coast_wreckers_table
+coast_wreckers_table 1 places
+      89 px at 512,508: thing 141 (SKIN, ball 0.1760) through thing 146 (HAIR, ball 0.2042)
+== cocooned_knight
+cocooned_knight 1 places
+      22 px at 249,222: thing 103 (CLOTH, ball 0.1716) through thing 124 (CLOTH, ball 1.0000)
+== confession_fire
+confession_fire 2 places
+      88 px at 627,449: thing 143 (CLOTH, ball 0.7394) through thing 145 (CLOTH, ball 0.3803)
+      69 px at 423,969: thing 153 (CLOTH, ball 0.5600) through thing 154 (LEATHER, ball 0.2660)
+== corpse_cart
+corpse_cart 1 places
+      50 px at 1388,250: thing 2 (STONE, ball 7.4233) through thing 18 (STONE, ball 1.7000)
+== fleet_loaded_gun
+fleet_loaded_gun 1 places
+     575 px at 1237,665: thing 157 (CLOTH, ball 0.5600) through thing 149 (CLOTH, ball 0.6801)
+== fleet_paymaster
+fleet_paymaster 8 places
+     119 px at 149,192: thing 505 (CLOTH, ball 0.7032) through thing 506 (CLOTH, ball 0.3879)
+      52 px at 776,322: thing 372 (SKIN, ball 0.1600) through thing 376 (HAIR, ball 0.2864)
+      50 px at 1114,79: thing 477 (SKIN, ball 0.1760) through thing 479 (CLOTH, ball 0.1870)
+      44 px at 830,391: thing 372 (SKIN, ball 0.1600) through thing 377 (HAIR, ball 0.1422)
+      19 px at 794,311: thing 372 (SKIN, ball 0.1600) through thing 376 (HAIR, ball 0.2864)
+      12 px at 469,977: thing 300 (IRON, ball 0.0209) through thing 170 (GOLD, ball 0.0179)
+      10 px at 887,445: thing 378 (CLOTH, ball 0.5279) through thing 392 (CLOTH, ball 0.4110)
+      10 px at 350,958: thing 133 (GOLD, ball 0.0188) through thing 221 (IRON, ball 0.0187)
+== foundry_shift_bell
+foundry_shift_bell 3 places
+     168 px at 1143,222: thing 5 (WOOD, ball 2.1253) through thing 9 (WOOD, ball 2.3752)
+      12 px at 384,991: thing 176 (CLOTH, ball 0.5600) through thing 182 (LEATHER, ball 0.2660)
+      12 px at 365,625: thing 168 (SKIN, ball 0.1600) through thing 173 (HAIR, ball 0.1360)
+== frozen_campfire
+frozen_campfire 7 places
+      41 px at 472,735: thing 168 (LEATHER, ball 0.2842) through thing 167 (CLOTH, ball 0.5488)
+      37 px at 1133,737: thing 126 (LEATHER, ball 0.2900) through thing 125 (CLOTH, ball 0.5600)
+      32 px at 554,448: thing 147 (CLOTH, ball 0.4478) through thing 145 (CLOTH, ball 0.4284)
+      25 px at 1153,422: thing 110 (SKIN, ball 0.1600) through thing 115 (HAIR, ball 0.1484)
+      18 px at 584,435: thing 147 (CLOTH, ball 0.4478) through thing 145 (CLOTH, ball 0.4284)
+      14 px at 594,372: thing 143 (SKIN, ball 0.1632) through thing 146 (HAIR, ball 0.1514)
+      10 px at 1131,502: thing 116 (CLOTH, ball 0.4324) through thing 114 (CLOTH, ball 0.4200)
+== frozen_scout
+frozen_scout 2 places
+     213 px at 688,803: thing 25 (LEATHER, ball 0.3140) through thing 24 (CLOTH, ball 0.5600)
+      57 px at 760,353: thing 19 (LEATHER, ball 0.6748) through thing 17 (LEATHER, ball 0.4050)
+== garden_sleeper
+garden_sleeper 3 places
+      56 px at 1482,386: thing 14 (LEATHER, ball 0.2900) through thing 13 (CLOTH, ball 0.5600)
+      46 px at 646,569: thing 1 (SKIN, ball 0.1600) through thing 6 (HAIR, ball 0.1360)
+      31 px at 1477,438: thing 14 (LEATHER, ball 0.2900) through thing 13 (CLOTH, ball 0.5600)
+== grave_goods
+grave_goods 4 places
+      19 px at 658,967: thing 206 (CLOTH, ball 0.0655) through thing 216 (CLOTH, ball 0.0651)
+      15 px at 690,925: thing 230 (WOOD, ball 0.3070) through thing 226 (CLOTH, ball 0.0649)
+      13 px at 653,930: thing 231 (CLOTH, ball 0.0605) through thing 216 (CLOTH, ball 0.0651)
+      10 px at 634,961: thing 206 (CLOTH, ball 0.0655) through thing 216 (CLOTH, ball 0.0651)
+== hive_queens_portion
+hive_queens_portion 3 places
+      30 px at 441,398: thing 15 (PLAIN, ball 0.0936) through thing 14 (WAX, ball 0.2430)
+      26 px at 821,492: thing 13 (PLAIN, ball 0.3000) through thing 12 (WAX, ball 0.5800)
+      12 px at 505,396: thing 15 (PLAIN, ball 0.0936) through thing 14 (WAX, ball 0.2430)
+== hive_stung_man
+hive_stung_man 2 places
+      88 px at 740,941: thing 16 (CLOTH, ball 0.5600) through thing 17 (LEATHER, ball 0.3020)
+      21 px at 752,931: thing 16 (CLOTH, ball 0.5600) through thing 17 (LEATHER, ball 0.3020)
+== honey_cell
+honey_cell 3 places
+    2910 px at 326,934: thing 193 (BRASS, ball 1.3402) through thing 194 (WAX, ball 1.4000)
+     729 px at 1547,776: thing 193 (BRASS, ball 1.3402) through thing 194 (WAX, ball 1.4000)
+      95 px at 10,975: thing 193 (BRASS, ball 1.3402) through thing 194 (WAX, ball 1.4000)
+== lantern_keeper
+lantern_keeper 6 places
+     364 px at 845,668: thing 181 (CLOTH, ball 0.8187) through thing 184 (CLOTH, ball 0.4000)
+     223 px at 1042,652: thing 192 (CLOTH, ball 0.3795) through thing 184 (CLOTH, ball 0.4000)
+     181 px at 835,634: thing 181 (CLOTH, ball 0.8187) through thing 184 (CLOTH, ball 0.4000)
+     106 px at 838,693: thing 181 (CLOTH, ball 0.8187) through thing 184 (CLOTH, ball 0.4000)
+      70 px at 998,587: thing 181 (CLOTH, ball 0.8187) through thing 184 (CLOTH, ball 0.4000)
+      21 px at 955,658: thing 181 (CLOTH, ball 0.8187) through thing 184 (CLOTH, ball 0.4000)
+== pits_yellow_seam
+pits_yellow_seam 1 places
+      27 px at 1282,323: thing 10 (PLAIN, ball 0.2124) through thing 1 (PLAIN, ball 1000000.0000)
+== plague_doctor
+plague_doctor 1 places
+      26 px at 757,461: thing 26 (LEATHER, ball 0.1000) through thing 23 (CLOTH, ball 0.4546)
+== pyre_ash_reader
+pyre_ash_reader 2 places
+     158 px at 804,463: thing 1 (SKIN, ball 0.1600) through thing 6 (HAIR, ball 0.2290)
+     142 px at 805,879: thing 22 (CLOTH, ball 0.5600) through thing 23 (LEATHER, ball 0.2660)
+== rime_hanging_climber
+rime_hanging_climber 3 places
+      77 px at 958,582: thing 24 (CLOTH, ball 0.5600) through thing 25 (LEATHER, ball 0.3020)
+      51 px at 927,619: thing 20 (LEATHER, ball 0.3020) through thing 19 (CLOTH, ball 0.5600)
+      17 px at 907,631: thing 20 (LEATHER, ball 0.3020) through thing 19 (CLOTH, ball 0.5600)
+== singing_well
+singing_well 12 places
+    1600 px at 1471,205: thing 11 (STONE, ball 1.7000) through thing 0 (STONE, ball 1000000.0000)
+     264 px at 650,168: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+     146 px at 414,207: thing 11 (STONE, ball 1.7000) through thing 4 (STONE, ball 0.4200)
+     143 px at 941,205: thing 1 (STONE, ball 0.4200) through thing 2 (STONE, ball 0.4200)
+      90 px at 537,141: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+      80 px at 806,108: thing 11 (STONE, ball 1.7000) through thing 2 (STONE, ball 0.4200)
+      78 px at 1204,290: thing 11 (STONE, ball 1.7000) through thing 10 (STONE, ball 0.4200)
+      45 px at 299,296: thing 11 (STONE, ball 1.7000) through thing 4 (STONE, ball 0.4200)
+      44 px at 410,198: thing 11 (STONE, ball 1.7000) through thing 4 (STONE, ball 0.4200)
+      37 px at 805,99: thing 11 (STONE, ball 1.7000) through thing 2 (STONE, ball 0.4200)
+      30 px at 323,267: thing 11 (STONE, ball 1.7000) through thing 4 (STONE, ball 0.4200)
+      17 px at 257,375: thing 5 (STONE, ball 0.4200) through thing 11 (STONE, ball 1.7000)
+== sky_scales
+sky_scales 6 places
+      61 px at 1257,660: thing 232 (BRASS, ball 0.5930) through thing 250 (BRASS, ball 0.0900)
+      58 px at 1213,660: thing 232 (BRASS, ball 0.5930) through thing 249 (BRASS, ball 0.0900)
+      51 px at 1161,658: thing 232 (BRASS, ball 0.5930) through thing 248 (BRASS, ball 0.0900)
+      51 px at 432,665: thing 31 (BRASS, ball 0.5930) through thing 49 (BRASS, ball 0.0900)
+      51 px at 383,665: thing 31 (BRASS, ball 0.5930) through thing 48 (BRASS, ball 0.0900)
+      22 px at 315,660: thing 31 (BRASS, ball 0.5930) through thing 46 (BRASS, ball 0.0900)
+== spire_astronomers_supper
+spire_astronomers_supper 3 places
+      81 px at 1435,554: thing 104 (CLOTH, ball 0.6088) through thing 109 (CLOTH, ball 0.4475)
+      72 px at 1443,427: thing 102 (HAIR, ball 0.1500) through thing 96 (SKIN, ball 0.1600)
+      17 px at 1425,450: thing 102 (HAIR, ball 0.1500) through thing 96 (SKIN, ball 0.1600)
+== starving_survivor
+starving_survivor 11 places
+      89 px at 983,825: thing 188 (STRAW, ball 0.1177) through thing 12 (STRAW, ball 0.8500)
+      79 px at 832,793: thing 90 (STRAW, ball 0.1500) through thing 12 (STRAW, ball 0.8500)
+      67 px at 1594,173: thing 2 (STONE, ball 0.2400) through thing 0 (STONE, ball 4.1090)
+      66 px at 492,831: thing 217 (STRAW, ball 0.0993) through thing 12 (STRAW, ball 0.8500)
+      59 px at 1005,332: thing 273 (SKIN, ball 0.1600) through thing 279 (HAIR, ball 0.1329)
+      52 px at 1138,909: thing 25 (STRAW, ball 0.1046) through thing 290 (SKIN, ball 0.1796)
+      39 px at 747,849: thing 151 (STRAW, ball 0.1395) through thing 284 (SKIN, ball 0.1796)
+      37 px at 1013,791: thing 260 (STRAW, ball 0.1249) through thing 12 (STRAW, ball 0.8500)
+      35 px at 1036,830: thing 133 (STRAW, ball 0.0976) through thing 12 (STRAW, ball 0.8500)
+      26 px at 782,860: thing 180 (STRAW, ball 0.1186) through thing 284 (SKIN, ball 0.1796)
+      15 px at 359,752: thing 0 (STONE, ball 4.1090) through thing 11 (STONE, ball 1.1000)
+== stopped_clock
+stopped_clock 1 places
+      21 px at 886,61: thing 65 (IRON, ball 0.6192) through thing 67 (ICE, ball 0.6200)
+== tide_shrine
+tide_shrine 8 places
+    2612 px at 1038,424: thing 0 (STONE, ball 4.6774) through thing 1 (STONE, ball 1.9000)
+     955 px at 875,980: thing 11 (STONE, ball 1.2000) through thing 29 (PLAIN, ball 0.6000)
+     249 px at 1032,720: thing 0 (STONE, ball 4.6774) through thing 1 (STONE, ball 1.9000)
+     140 px at 1032,509: thing 0 (STONE, ball 4.6774) through thing 1 (STONE, ball 1.9000)
+     101 px at 736,935: thing 11 (STONE, ball 1.2000) through thing 29 (PLAIN, ball 0.6000)
+      44 px at 1063,113: thing 0 (STONE, ball 4.6774) through thing 1 (STONE, ball 1.9000)
+      15 px at 1033,960: thing 39 (BONE, ball 0.0825) through thing 11 (STONE, ball 1.2000)
+      13 px at 1069,122: thing 2 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+== towel_cupboard
+towel_cupboard 1 places
+      36 px at 3,888: thing 113 (WOOD, ball 0.6200) through thing 108 (WOOD, ball 1.0010)
