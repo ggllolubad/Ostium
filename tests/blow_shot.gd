@@ -20,7 +20,7 @@ func _initialize() -> void:
 		func(p): BlowFx.land(layer, "pierce", p, Vector2(1, 0.1).normalized(), p + Vector2(0, 130), st, none, false),
 		func(p): BlowFx.land(layer, "cut", p, Vector2(0.8, 0.6).normalized(), p + Vector2(0, 130), st, none, false),
 		func(p): BlowFx.land(layer, "crush", p, Vector2(0.5, 0.85).normalized(), p + Vector2(0, 130), bw, none, true),
-		func(p): BlowFx.land(layer, "crush", p, Vector2(1, 0), p + Vector2(0, 130), bw, none, false, false),
+		func(p): BlowFx.land(layer, "crush", p, Vector2(1, 0), p + Vector2(0, 130), bw, none, false, 0),
 		func(p): SpellFx.fly(layer, p - Vector2(120, 0), p + Vector2(120, 0), "fire"),
 		func(p): ElemFx.element(layer, p, "frost"),
 		func(p): ElemFx.element(layer, p, "water"),

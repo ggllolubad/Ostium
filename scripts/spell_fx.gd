@@ -2,7 +2,7 @@ class_name SpellFx
 extends RefCounted
 ## Courses thrown from the hand (2026-12-30). Each course gathers in the hand its own way while the arm winds up, and crosses to the foe its own
 ## way: before, five of the six were one glowing dot in different colours. Fire is a torn comet, frost a volley of splinters that turn in the air and
-## strike together, lightning a feeler and then the stroke, water a twisting serpent, toxin a heavy gob that drips as it falls, void a hole that is
+## strike together, lightning a feeler and then the stroke, water one winding stream (Stream), toxin a heavy gob that drips as it falls, void a hole that is
 ## in one place and then in another. Pieces from ElemFx and BlowFx; everything frees itself.
 
 const FLAME := preload("res://shaders/flame_body.gdshader")
@@ -97,7 +97,6 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 	# the hand kicks: a flash and a torn burst thrown forward
 	if e != "lightning":
 		BlowFx.mark(layer, 1, from, Vector2(260, 190) * k, way.angle(), 0.3, h[0], h[1], {"ink": h[2], "way": 0.9})
-	BlowFx.shock(layer, from, 300.0 * k, 0.3, 0.022)
 	Vfx.glow(layer, from, h[1], 1.1 * k, 320.0, 0.16)
 	match e:
 		"lightning":
@@ -113,8 +112,15 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			ElemFx.glow(layer, to, h[1], 14.0, 80.0 * k, 0.22, true, 1.0, 0.6)
 			BlowFx.mark(layer, 6, to, Vector2(260, 280) * k, randf() * TAU, 0.55, h[1], h[1], {"ink": h[0]})      # it runs over him in burning veins
 			BlowFx.sparks(layer, to, Vector2(way.x * 0.4, -1), int(22 * k), h[1], 0.9)
-			BlowFx.shock(layer, to, 420.0 * k, 0.34, 0.03)
 			Vfx.glow(layer, to, h[0], 1.7 * k, 620.0, 0.2)
+			return
+		"water":
+			var s := Stream.new()
+			s.a = from
+			s.b = to
+			s.k = k
+			layer.add_child(s)
+			await layer.get_tree().create_timer(s.reach).timeout
 			return
 		"frost":
 			var n := 9 if big else 6
@@ -236,3 +242,134 @@ static func _splinter(layer: Node, from: Vector2, to: Vector2, h: Array, i: int,
 	tw.tween_callback(func() -> void:
 		ElemFx.shards(layer, end, h[1], 3, {"dir": (to - from).angle() + PI, "spread": 1.2, "vmin": 120.0, "vmax": 360.0, "smax": 8.0})
 		s.queue_free())
+
+## Water thrown from a hand: one body of it that leaves the hand, winds through the air and breaks on whoever it meets. Its edge is ragged, foam
+## runs along its back and it rains as it goes (2026-12-30: it had been straight blades, and read as ice).
+class Stream extends Node2D:
+	var a := Vector2.ZERO
+	var b := Vector2.ZERO
+	var k := 1.0
+	var t := 0.0
+	var reach := 0.3
+	var rng := RandomNumberGenerator.new()
+	var drops: Array = []       # [place, speed, size, age]
+	var seed0 := 0.0
+	const LAST := 0.42          # how long it goes on pouring after the head of it has struck
+
+	func _ready() -> void:
+		rng.randomize()
+		seed0 = rng.randf() * 50.0
+		reach = clampf(a.distance_to(b) / 1700.0, 0.26, 0.46)
+
+	func _on(s: float) -> Vector2:
+		var mid := (a + b) * 0.5 + Vector2(0, -46.0 - a.distance_to(b) * 0.07)
+		var p := a.lerp(mid, s).lerp(mid.lerp(b, s), s)
+		var side := (b - a).orthogonal().normalized()
+		var free := sin(PI * clampf(s, 0.0, 1.0))      # held at the hand and at the body, loose between
+		return p + side * free * (sin(s * 9.0 - t * 17.0 + seed0) * 13.0 + sin(s * 17.0 - t * 27.0) * 5.0) * k
+
+	static func _n(x: float) -> float:
+		var i := floorf(x)
+		var f := x - i
+		f = f * f * (3.0 - 2.0 * f)
+		return lerpf(fposmod(sin(i * 127.1) * 43758.5453, 1.0), fposmod(sin((i + 1.0) * 127.1) * 43758.5453, 1.0), f)
+
+	func _process(delta: float) -> void:
+		t += delta
+		if t > reach + LAST + 0.6:
+			queue_free()
+			return
+		var head := clampf(t / reach, 0.0, 1.0)
+		var tail := clampf((t - LAST) / reach, 0.0, 1.0)
+		if head > tail:
+			for i in Gfx.particles(3):
+				var s := rng.randf_range(tail, head)
+				drops.append([_on(s) + Vector2(0, 6), Vector2(rng.randf_range(-40, 90) * signf(b.x - a.x), rng.randf_range(-150, 30)), rng.randf_range(1.8, 5.5) * k, 0.0])
+			if head >= 1.0:       # where it breaks on them
+				for i in Gfx.particles(4):
+					var w := rng.randf_range(-PI, 0.0) + rng.randf_range(-0.3, 0.3)
+					drops.append([b, Vector2(cos(w), sin(w)) * rng.randf_range(110.0, 390.0), rng.randf_range(2.0, 6.0) * k, 0.0])
+		for d in drops:
+			d[3] += delta
+			d[1] += Vector2(0, 1150) * delta
+			d[0] += d[1] * delta
+		drops = drops.filter(func(d): return float(d[3]) < 0.55)
+		queue_redraw()
+
+	func _draw() -> void:
+		var head := clampf(t / reach, 0.0, 1.0)
+		var tail := clampf((t - LAST) / reach, 0.0, 1.0)
+		if head - tail > 0.02:
+			var n := 44
+			var mid: Array = []
+			var up: Array = []
+			var dn: Array = []
+			for i in n + 1:
+				var s := lerpf(tail, head, float(i) / n)
+				var p := _on(s)
+				var dir := (_on(minf(1.0, s + 0.012)) - _on(maxf(0.0, s - 0.012))).normalized()
+				var side := Vector2(dir.y, -dir.x)
+				if side.y > 0.0:
+					side = -side      # "up" is the side toward the ceiling
+				var ends := smoothstep(0.0, 0.1, float(i) / n) * (1.0 - 0.75 * smoothstep(0.93, 1.0, float(i) / n))
+				var w := (4.0 + 15.0 * pow(_n(s * 8.0 - t * 12.0 + seed0), 1.6) + 9.0 * smoothstep(0.6, 0.95, float(i) / n)) * 0.72 * k * maxf(0.12, ends)
+				mid.append(p)
+				# its back stands up in crests that run along it; underneath it hangs in threads
+				up.append(side * (w + 19.0 * k * ends * pow(_n(s * 19.0 - t * 21.0 + 7.0), 3.0)) + dir * 13.0 * k * ends * pow(_n(s * 19.0 - t * 21.0 + 7.0), 3.0))
+				dn.append(-side * (w * 0.8 + 22.0 * k * ends * pow(_n(s * 23.0 - t * 15.0 + 31.0), 4.0)) - dir * 10.0 * k * ends * pow(_n(s * 23.0 - t * 15.0 + 31.0), 4.0))
+			_band(mid, up, dn, 1.0, 1.0, 2.6, Color("0a161b"))
+			_band(mid, up, dn, 1.0, 1.0, 0.0, Color("1b3d49"))
+			_band(mid, up, dn, 0.72, 0.42, 0.0, Color("2a5866"))
+			_band(mid, up, dn, 0.62, -0.02, 0.0, Color("4f8794"))
+			_band(mid, up, dn, 0.98, -0.72, 0.0, Color("c4d9d6"))      # the foam on its back
+			for q in 5:      # long threads of light and dark drawn out along it
+				var i0 := int(fposmod(q * 0.23 + t * (0.9 + 0.17 * q), 1.0) * (n - 8))
+				var line := PackedVector2Array()
+				for i in range(i0, mini(n, i0 + 7 + q * 2)):
+					var f := [-0.35, 0.25, 0.5, -0.05, 0.4][q] as float
+					line.append((mid[i] as Vector2) + ((up[i] as Vector2) * f if f >= 0.0 else (dn[i] as Vector2) * -f))
+				if line.size() > 2:
+					draw_polyline(line, [Color("122d37"), Color("93bcc0"), Color("d5e6e2"), Color("18363f"), Color("7fb0b6")][q], 1.7 * k, true)
+			# the head of it is all foam, turning over
+			var at: Vector2 = mid[n]
+			var fwd := (_on(head) - _on(maxf(0.0, head - 0.03))).normalized()
+			for pass_i in 4:
+				for q in 11:
+					var u := fposmod(q * 0.381 + t * 2.6, 1.0)
+					var ang := q * 2.4 + t * 9.0
+					var c := at - fwd * (30.0 * u - 7.0) * k + Vector2(cos(ang), sin(ang)) * (5.0 + 6.0 * u) * k
+					var rad := (4.5 + 7.5 * _n(q * 5.3 + 2.0)) * (1.0 - 0.45 * absf(u * 2.0 - 1.0)) * 0.72 * k
+					match pass_i:
+						0:
+							draw_circle(c, rad + 2.0, Color("0a161b"))
+						1:
+							draw_circle(c, rad, Color("2a5866"))
+						2:
+							draw_circle(c + Vector2(-0.12, -0.2) * rad, rad * 0.78, Color("7fb0b6"))
+						3:
+							draw_circle(c + Vector2(-0.2, -0.36) * rad, rad * 0.5, Color("dbeae6"))
+		for d in drops:
+			var fade := 1.0 - smoothstep(0.35, 0.55, float(d[3]))
+			var v: Vector2 = d[1]
+			var long := v.normalized() * minf(12.0, v.length() * 0.018)
+			draw_line((d[0] as Vector2) - long, d[0], Color("0a161b", fade), float(d[2]) + 1.8, true)
+			draw_circle(d[0], float(d[2]) * 0.5 + 0.9, Color("0a161b", fade))
+			draw_line((d[0] as Vector2) - long * 0.8, d[0], Color("6fa3ac", fade), float(d[2]), true)
+			draw_circle(d[0], float(d[2]) * 0.5, Color("a3c7c8", fade))
+
+	## A strip of it, from `hi` of the way to its upper edge down to `lo` of the way to its lower one (less than nothing: above the middle).
+	func _band(mid: Array, up: Array, dn: Array, hi: float, lo: float, grow: float, c: Color) -> void:
+		var pts := PackedVector2Array()
+		var idx := PackedInt32Array()
+		for i in mid.size():
+			var u: Vector2 = up[i]
+			var d: Vector2 = dn[i]
+			pts.append((mid[i] as Vector2) + u * hi + u.normalized() * grow)
+			pts.append((mid[i] as Vector2) + (d * lo if lo >= 0.0 else u * -lo) + d.normalized() * grow)
+			if i > 0:
+				var j := i * 2
+				idx.append_array([j - 2, j - 1, j, j - 1, j + 1, j])
+		var cols := PackedColorArray([])
+		cols.resize(pts.size())
+		cols.fill(c)
+		RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, cols)

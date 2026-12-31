@@ -142,6 +142,8 @@ static func curve(e: String, x: float) -> float:
 			return x * x * x
 		"out":
 			return 1.0 - pow(1.0 - x, 3.0)
+		"heave":   # a weight let go: slow at first, fastest as it lands, and long enough on the way to be seen
+			return pow(x, 1.75)
 		"snap":   # most of the travel early: a blow (fast, but never a one-frame jump)
 			return 1.0 - pow(1.0 - x, 4.0)
 		"back":   # overshoots a little and settles

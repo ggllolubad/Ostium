@@ -303,7 +303,7 @@ func world_angle(b: String) -> float:
 	return a
 
 # ------------------------------------------------------------------ what a blow meets (2026-12-30)
-## The parts of a figure a blow lands on: its body, and what it holds before it to be struck (a door, a shield); not its cape, its hair or its weapon.
+## The parts of a figure a blow lands on: its trunk, head and legs (not an arm held out: a blow that stopped at the wrist looked short), and what it holds before it to be struck (a door, a shield); not its cape, its hair or its weapon.
 const LOOSE := ["cape", "cloak", "hair", "queue", "plume", "rope", "chain", "banner", "sash", "veil", "tail_end", "sign", "book", "lantern"]
 const WALLS := ["shield", "door", "pavise", "buckler", "targe"]
 var _solid := []      # the layers a blow can land on, as [layer, its picture at one px per grid px]
@@ -321,7 +321,7 @@ func _solids() -> Array:
 		while cur != null and B.has(cur):
 			held = held or String(cur).begins_with("hand")
 			cur = B[cur].parent
-		if not wall and (held or LOOSE.any(func(w): return b.contains(w))):
+		if not wall and (held or b.begins_with("upperarm") or b.begins_with("forearm") or b.begins_with("hand") or LOOSE.any(func(w): return b.contains(w))):
 			continue
 		var e: Array = layer_tex.get(l.name, [])
 		var im: Image = art_image(e) if not e.is_empty() and e[0] != null else null

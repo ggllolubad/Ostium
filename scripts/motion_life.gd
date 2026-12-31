@@ -34,7 +34,7 @@ func stance_clip(mp: MotionPlayer) -> Array:
 		want = ""
 	if want != _st_now and _st_w <= 0.0:
 		_st_now = want
-	_st_w = move_toward(_st_w, 1.0 if want != "" and want == _st_now else 0.0, mp._dt / 0.45)
+	_st_w = move_toward(_st_w, 1.0 if want != "" and want == _st_now else 0.0, mp._dt / (0.32 + 0.3 * mp.mass))   # a heavy one takes his time to change how he stands
 	return [_st_now, _st_w * _st_w * (3.0 - 2.0 * _st_w)]
 
 ## Adds breath and the small act to the pose. w: how much of the idle is left under an action.

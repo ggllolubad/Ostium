@@ -6,7 +6,6 @@ extends RefCounted
 ## smoke, sparks and embers by ElemFx's kit. Everything frees itself.
 
 const SH := preload("res://shaders/ink_blow.gdshader")
-const AIR := preload("res://shaders/air_shock.gdshader")
 const BLOOD := Color("5c100c")
 const WET := Color("b8574a")
 const INK := Color("17100c")
@@ -58,24 +57,13 @@ static func mark(layer: Node, kind: int, pos: Vector2, size: Vector2, ang: float
 		r.visible = false
 		tw.tween_interval(float(o.wait))
 		tw.tween_callback(r.show)
-	tw.tween_method(func(t: float) -> void: m.set_shader_parameter("t", t), 0.0, 1.0, dur)
-	tw.tween_callback(r.queue_free)
-
-## The air bent outward by a heavy blow.
-static func shock(layer: Node, pos: Vector2, size: float, dur := 0.42, much := 0.035) -> void:
-	if not is_instance_valid(layer) or UiStyle.reduced_motion() or Gfx.value("gfx_fx") != "full":
-		return
-	var r := ColorRect.new()
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.size = Vector2(size, size)
-	r.position = pos - r.size * 0.5
-	var m := ShaderMaterial.new()
-	m.shader = AIR
-	m.set_shader_parameter("much", much)
-	r.material = m
-	layer.add_child(r)
-	var tw := r.create_tween()
-	tw.tween_method(func(t: float) -> void: m.set_shader_parameter("t", t), 0.0, 1.0, dur)
+	var on: Variant = o.get("on")      # a wound goes with the one who has it
+	var from: Vector2 = on.core_point() if on != null and is_instance_valid(on) else Vector2.ZERO
+	var home := r.position
+	tw.tween_method(func(t: float) -> void:
+		m.set_shader_parameter("t", t)
+		if on != null and is_instance_valid(on):
+			r.position = home + on.core_point() - from, 0.0, 1.0, dur)
 	tw.tween_callback(r.queue_free)
 
 static func sparks(layer: Node, pos: Vector2, way: Vector2, n: int, col := Color("ffd48a"), hard := 1.0) -> void:
@@ -104,28 +92,30 @@ static func step(layer: Node, feet: Vector2, size: float, col := Color("8f7d62")
 			"dir": Vector2(s, -0.22), "spread": 14.0, "vmin": 30.0, "vmax": size * 1.4, "damp": 260.0, "size": 0.4, "grow": 1.8, "grav": Vector2(0, -16), "spin": 60.0})
 
 ## A blow lands. way: where the weapon was going; feet: the floor under whoever it hits; big: a heavy one.
-static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Vector2, st: Dictionary, elem_col: Color, big: bool, wounds := true) -> void:
+static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Vector2, st: Dictionary, elem_col: Color, big: bool, hurt := 8, on: Variant = null) -> void:
 	var k := 1.35 if big else 1.0
+	var wounds := hurt > 0
+	# as much blood as there is wound, and a moment after: first the weapon is seen on the body (2026-12-30)
+	var bl := clampf(0.5 + hurt * 0.035, 0.55, 1.15)
+	var late := 0.085
 	var core: Color = st.core
 	var body: Color = elem_col if elem_col.a > 0.0 else st.body
 	# what flies out is blood, whatever the blow carries; the course has its own show (Vfx.element)
 	Vfx.glow(layer, pos, core, 0.9 * k, 280.0 * k, 0.18)
 	if not wounds:   # taken on a shield or a shell: iron on iron, no blood
-		shock(layer, pos, 260.0 * k, 0.3, 0.02)
 		sparks(layer, pos - way * 20.0, -way + Vector2(0, -0.5), int(20 * k), Color("ffd48a"), 1.1)
 		if kind == "crush":
 			dust(layer, feet, 300.0 * k)
 		return
 	match kind:
 		"pierce":
-			# in at the front as a needle, out at the back as a torn spray
-			mark(layer, 0, pos + way * 20.0, Vector2(300, 40) * k, way.angle(), 0.24, core, body.lerp(Color("cfc8bc"), 0.5), {"bend": 0.0})
-			mark(layer, 1, pos - way * 18.0, Vector2(270, 220) * k, way.angle(), 0.5, WET, BLOOD, {"way": 1.0, "ink": Color("1d0403")})
-			gore(layer, pos + way * 34.0, way, int(30 * k))
+			# in at the front as a needle that ends where the blade goes in, out at the back as a torn spray
+			mark(layer, 0, pos - way * 62.0, Vector2(150, 30) * k, way.angle(), 0.24, core, body.lerp(Color("cfc8bc"), 0.5), {"bend": 0.0})
+			mark(layer, 1, pos - way * 18.0, Vector2(270, 220) * bl, way.angle(), 0.5, WET, BLOOD, {"way": 1.0, "ink": Color("1d0403"), "wait": late, "on": on})
+			gore(layer, pos + way * 34.0, way, int(30 * bl))
 			sparks(layer, pos, -way + Vector2(0, -0.4), int(8 * k))
 		"crush":
-			shock(layer, pos, 520.0 * k)
-			mark(layer, 1, pos, Vector2(300, 260) * k, way.angle(), 0.45, WET, BLOOD, {"way": 0.55, "ink": Color("1d0403"), "a": 0.92})
+			mark(layer, 1, pos + way * 16.0, Vector2(250, 215) * bl, way.angle(), 0.45, WET, BLOOD, {"way": 0.55, "ink": Color("1d0403"), "a": 0.92, "wait": late, "on": on})
 			dust(layer, feet, 420.0 * k)
 			sparks(layer, pos, way + Vector2(0, -0.9), int(20 * k), Color("ffc06a"), 1.1)
 			ElemFx.shards(layer, feet + Vector2(0, -6), Color("6b5a47"), int(9 * k), {"dir": -PI / 2, "spread": 1.1, "vmin": 160.0, "vmax": 420.0, "smin": 3.0, "smax": 8.0})
@@ -135,8 +125,8 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 			mark(layer, 0, pos, Vector2(300, 120) * k, a, 0.32, core, body, {"bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
 			if big:
 				mark(layer, 0, pos + Vector2(0, 14), Vector2(300, 90) * k, a + 0.5, 0.32, core, body, {"bend": -0.3, "wait": 0.05})
-			mark(layer, 1, pos + way * 10.0, Vector2(330, 240) * k, a, 0.5, WET, BLOOD, {"way": 0.85, "ink": Color("1d0403"), "wait": 0.03})
-			gore(layer, pos, way, int(24 * k))
+			mark(layer, 1, pos + way * 10.0, Vector2(300, 215) * bl, a, 0.5, WET, BLOOD, {"way": 0.85, "ink": Color("1d0403"), "wait": late, "on": on})
+			gore(layer, pos, way, int(24 * bl))
 			sparks(layer, pos, way, int(9 * k))
 
 ## What a figure's power does from the moment it begins (the Siren's song goes out from her mouth before it reaches anyone).
@@ -150,7 +140,6 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 			return
 		var p: Vector2 = at.call()
 		mark(layer, 5, p, Vector2(560 + 170 * i, 380 + 110 * i), randf_range(-0.2, 0.2), 1.0, st.core, st.body, {"ink": Color("0b1a22"), "a": 0.42})
-		shock(layer, p, 560.0 + 190.0 * i, 0.95, 0.045)
 		ElemFx.spray(layer, p, [Color(st.core, 0.9), Color(st.body, 0.5), Color(st.body, 0.0)], {"n": 12, "life": 0.9, "dir": Vector2(v.facing, -0.1), "spread": 50.0, "vmin": 160.0, "vmax": 520.0,
 			"damp": 200.0, "size": 0.14, "tang": 220.0})
 		Vfx.glow(layer, p, st.body, 0.7, 420.0, 0.2)
@@ -166,7 +155,6 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			# the door comes down like a gate: the floor jumps, and an iron-strapped wall of light stands before whoever it covers
 			dust(layer, feet + Vector2(70 * f, 0), 420.0, Color("9a8464"))
 			mark(layer, 6, feet + Vector2(76 * f, 0), Vector2(380, 380), 0.0, 1.2, Color("d9ccb4"), INK, {"flat": 0.28, "under": true})
-			shock(layer, feet + Vector2(76 * f, -20), 460.0, 0.4, 0.028)
 			ElemFx.shards(layer, feet + Vector2(76 * f, -4), Color("8a7a64"), 14, {"dir": -PI / 2, "spread": 0.95, "vmin": 150.0, "vmax": 480.0, "smin": 3.0, "smax": 9.0})
 			ElemFx.shards(layer, at + Vector2(80 * f, 10), Color("6b4527"), 7, {"dir": -PI / 2 + 0.5 * f, "spread": 0.8, "vmin": 90.0, "vmax": 260.0, "smin": 3.0, "smax": 6.0})
 			sparks(layer, feet + Vector2(80 * f, -6), Vector2(f, -0.7), 14)
@@ -199,7 +187,6 @@ static func boon(layer: Node, tv, st: Dictionary, col: Color) -> bool:
 		"oath":
 			# struck iron: the floor answers, and heat stands off him
 			dust(layer, feet, 340.0, Color("9a8464"))
-			shock(layer, at, 460.0, 0.45, 0.026)
 			mark(layer, 4, feet + Vector2(0, -160), Vector2(280, 340), 0.0, 0.95, Color("fff0cc"), Color("d8882c"), {"under": true})
 			ElemFx.spray(layer, feet, [Color("ffe2a0"), Color("e08a2c"), Color("5a1c08", 0.0)], {"n": 26, "life": 0.95, "box": Vector2(66, 8), "dir": Vector2(0, -1), "spread": 12.0,
 				"vmin": 90.0, "vmax": 300.0, "size": 0.12, "add": true, "explode": 0.35})
@@ -225,7 +212,6 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 			for i in 2:
 				mark(layer, 2, at, Vector2(300 + 90 * i, 300 + 90 * i), 0.0, 0.5, Color("ffdf9e"), Color("b87a34"), {"wait": 0.1 * i, "ink": Color("4a2a10"), "a": 0.8})
 		"song":
-			shock(layer, at + Vector2(0, -60), 230.0, 0.6, 0.04)      # it is heard, not seen: the air by the ear shivers and something dark is drawn out
 			ElemFx.spray(layer, at + Vector2(0, -70), [Color(st.core, 0.0), st.body, Color("1a1026", 0.0)], {"n": 18, "life": 0.9, "r": 60.0, "tang": 320.0, "radial": -120.0, "vmin": 5.0, "vmax": 30.0, "size": 0.16, "explode": 0.3})
 		"scorn":
 			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), -0.75 * way, 0.34, Color.WHITE, st.body, {"bend": 0.1})

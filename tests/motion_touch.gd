@@ -92,7 +92,11 @@ func _initialize() -> void:
 				var land := int(round(float(cl.get("impact", 0.5)) * float(cl.dur) * FPS / mp.rate()))
 				for i in n:
 					mp.apply(r, 1.0 / FPS)
-					if blow and i + 1 == land and mp.act.has("strike"):
+					var hits: Array = cl.get("hits", [])
+					var on := i + 1 == land
+					for h in hits:
+						on = on or i + 1 == int(round(float(h) * float(cl.dur) * FPS / mp.rate()))
+					if blow and on and mp.act.has("fix"):
 						var p := mp.point_now(r, mp.act.strike) - at
 						var best := 999.0
 						var cache := {}
@@ -103,8 +107,8 @@ func _initialize() -> void:
 									break
 							if best < 999.0:
 								break
-						res.blow["%s>%s" % [c, foe]] = [best, roundi(p.x * f), roundi(p.y), snappedf(float(mp.act.fix.deg), 0.1), mp.act.fix.sink]
-					elif blow and i + 1 == land and not mp.act.has("strike"):
+						res.blow["%s>%s%s" % [c, foe, "" if i + 1 == land else " %d" % i]] = [best, roundi(p.x * f), roundi(p.y), snappedf(float(mp.act.fix.deg), 0.1), mp.act.fix.sink]
+					elif blow and i + 1 == land and not mp.act.has("fix") and not cl.get("through", false):
 						res.blow["%s>%s" % [c, foe]] = ["none" if mp.goes() else "stands"]
 					var lw := mp._let_go_w()
 					for g in mp.grips:

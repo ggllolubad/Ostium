@@ -90,7 +90,7 @@
   }
  ],
  "sweep_cut": {
-  "dur": 1.3,
+  "dur": 1.45,
   "keys": [
    {
     "t": 0.18,
@@ -133,13 +133,13 @@
     }
    },
    {
-    "t": 0.4,
-    "e": "snap",
+    "t": 0.34,
+    "e": "out",
     "pel": [
-     18,
-     30
+     16,
+     28
     ],
-    "lean": 6,
+    "lean": 5,
     "b": {
      "upperarm_n": -24.9,
      "forearm_n": 85.2,
@@ -147,50 +147,69 @@
      "upperarm_f": -13.8,
      "forearm_f": -29.9,
      "hand_f": 18.3,
-     "torso": 9,
-     "head": -8
-    }
-   },
-   {
-    "t": 0.5,
-    "e": "out",
-    "pel": [
-     16,
-     30
-    ],
-    "lean": 5,
-    "b": {
-     "upperarm_n": -72.3,
-     "forearm_n": -8.3,
-     "hand_n": -25.0,
-     "upperarm_f": -13.8,
-     "forearm_f": -29.9,
-     "hand_f": 18.3,
-     "torso": 5,
+     "torso": 8,
      "head": -7
     }
    },
    {
-    "t": 0.66,
+    "t": 0.52,
     "e": "lin",
     "pel": [
      16,
-     30
+     28
     ],
     "lean": 5,
     "b": {
-     "upperarm_n": -72.3,
+     "upperarm_n": -20.3,
      "forearm_n": -8.3,
      "hand_n": -25.0,
      "upperarm_f": -13.8,
      "forearm_f": -29.9,
      "hand_f": 18.3,
-     "torso": 5,
+     "torso": 8,
      "head": -7
     }
    },
    {
-    "t": 0.86,
+    "t": 0.58,
+    "e": "out",
+    "pel": [
+     8,
+     24
+    ],
+    "lean": 2,
+    "b": {
+     "upperarm_n": 25.7,
+     "forearm_n": -14.3,
+     "hand_n": 11.0,
+     "upperarm_f": -13.8,
+     "forearm_f": -29.9,
+     "hand_f": 18.3,
+     "torso": 3,
+     "head": -2
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "lin",
+    "pel": [
+     8,
+     24
+    ],
+    "lean": 2,
+    "b": {
+     "upperarm_n": 25.7,
+     "forearm_n": -14.3,
+     "hand_n": 11.0,
+     "upperarm_f": -13.8,
+     "forearm_f": -29.9,
+     "hand_f": 18.3,
+     "torso": 3,
+     "head": -2
+    }
+   },
+   {
+    "t": 0.88,
     "e": "io",
     "pel": [
      -3,
@@ -209,18 +228,19 @@
     }
    }
   ],
-  "impact": 0.4,
+  "impact": 0.38,
   "plant": true,
   "still": 1.0,
   "fx": "melee",
   "dash": [
-   0.25,
-   0.5,
-   0.66,
-   0.9
+   0.24,
+   0.54,
+   0.7,
+   0.93
   ],
-  "stay": 60,
-  "hop": 6,
-  "through": true
+  "stay": -60,
+  "hop": 4,
+  "through": true,
+  "to": "far"
  }
 }

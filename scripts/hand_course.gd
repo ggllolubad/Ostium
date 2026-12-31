@@ -68,7 +68,7 @@ func set_course(c: String) -> void:
 			_mist = _motes([Color(0.86, 0.95, 1.0, 0.0), Color(0.86, 0.95, 1.0, 0.3), Color(0.8, 0.92, 1.0, 0.0)], 9, 1.5, Vector2(0, 26), 0.32, 14.0, true)
 			_mist.position = Vector2(0, -12)
 			for i in 5:
-				_shards.append(_grow(i, rng.randf_range(-3.0, 0.0)))
+				_shards.append(_grow(i, rng.randf_range(-0.4, 1.2)))
 		"toxin":
 			_mist = _motes([Color("c8e07a", 0.0), Color("a9cc4c", 0.75), Color("6c8a2c", 0.0)], 8, 1.5, Vector2(4, -17), 0.035, 13.0)
 			_mist.position = Vector2(0, -40)
@@ -176,7 +176,7 @@ func _stroke(pts: PackedVector2Array, w: float, pass_i: int, a: float) -> void:
 func _grow(i: int, born: float) -> Dictionary:
 	var side: float = [0.0, -1.0, 1.0, -0.55, 0.6][i]
 	return {"i": i, "x": side * 9.0, "lean": side * rng.randf_range(0.42, 0.66), "h": rng.randf_range(48, 60) if i == 0 else rng.randf_range(25, 41), "w": rng.randf_range(6.5, 8.5) if i == 0 else rng.randf_range(4.0, 6.0),
-		"born": born, "life": rng.randf_range(2.4, 4.6) + (1.6 if i == 0 else 0.0), "steps": rng.randi_range(3, 5)}
+		"born": born, "life": rng.randf_range(1.3, 2.6) + (0.9 if i == 0 else 0.0), "steps": rng.randi_range(3, 5)}
 
 func _freeze(delta: float) -> void:
 	for k in _shards.size():
@@ -229,7 +229,7 @@ func _draw() -> void:
 			var by_h := _shards.duplicate()
 			by_h.sort_custom(func(a, b): return absf(float(a.lean)) > absf(float(b.lean)))
 			for s in by_h:
-				var g := clampf(float(s.born) / 0.9, 0.0, 1.0)
+				var g := clampf(float(s.born) / 0.65, 0.0, 1.0)
 				# it grows in starts: a creak, a hand's breadth, a creak
 				var n := float(s.steps)
 				var k: float = (floor(g * n) + smoothstep(0.55, 1.0, fposmod(g * n, 1.0))) / n
@@ -252,24 +252,25 @@ func _draw() -> void:
 	_beads(true)
 
 func _pod() -> void:
-	var br := 0.5 + 0.5 * sin(t * 2.6)
-	var beat := pow(maxf(0.0, sin(t * 2.6)), 4.0)
+	# it draws a long breath, splits with it, and shuts
+	var br := pow(0.5 + 0.5 * sin(t * 3.1), 1.4)
+	var beat := pow(maxf(0.0, sin(t * 3.1 + 0.5)), 4.0)
 	var c := Vector2(-wind.x * 4.0, -34.0)
-	var H := 27.0 * (0.9 + 0.1 * power) + 1.6 * br
-	var W := (15.0 + 2.2 * br) * sqrt(power)
-	var gape := (3.0 + 4.6 * br) * power
+	var H := 27.0 * (0.9 + 0.1 * power) + 2.6 * br
+	var W := (12.5 + 6.5 * br) * sqrt(power)
+	var gape := (0.9 + 8.6 * br) * power
 	var skin := PackedVector2Array()
 	var slit := PackedVector2Array()
 	var N := 26
 	for i in N:
 		var a := TAU * i / N
-		var lump := 1.0 + 0.055 * sin(a * 3.0 + t * 1.9) + 0.04 * sin(a * 5.0 - t * 2.7)
+		var lump := 1.0 + 0.085 * sin(a * 3.0 + t * 2.6) + 0.055 * sin(a * 5.0 - t * 3.9)
 		skin.append(c + Vector2(sin(a) * W * lump, -cos(a) * H * lump * (1.0 if cos(a) > 0.0 else 0.93)))
 	for i in N:
 		var a := TAU * i / N
 		slit.append(c + Vector2(sin(a) * gape * (1.0 + 0.16 * sin(a * 6.0 + t * 3.0)), -cos(a) * H * 0.72))
 	# the drip first: it hangs from under the pod, thins, and lets go
-	var u := fposmod(t * 0.42, 1.0)
+	var u := fposmod(t * 0.62, 1.0)
 	var foot := c + Vector2(1.0, H * 0.9)
 	var ln := 24.0 * smoothstep(0.0, 0.62, u)
 	if u < 0.66:

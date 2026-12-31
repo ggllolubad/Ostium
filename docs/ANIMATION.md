@@ -230,7 +230,7 @@ Counted the same way before and after over all 326 fight rigs (2026-12-30): snap
 findings together 494 to 441; jumps 564 to 342. So the worst is gone but **it is not finished**: most of what is left is small and in old foe clips, chiefly `sweep`, `strike`
 and `hit_heavy` (stilt_fowler, frozen_halberdier, highwayman, gas_burner, star_lighter first). A set is done when its own rig has none of 12 degrees or more.
 
-**Where a blow lands** (`scripts/blow_fx.gd`, `blow_trail.gd`, `spell_fx.gd`; shaders `ink_blow`, `ink_trail`, `flame_body`, `air_shock`). The stroke is drawn along the
+**Where a blow lands** (`scripts/blow_fx.gd`, `blow_trail.gd`, `spell_fx.gd`; shaders `ink_blow`, `ink_trail`, `flame_body`). The stroke is drawn along the
 weapon's real path; the mark opens the way the weapon went; blood only when it wounds, sparks when it is blocked; both figures hang for 0.05 to 0.1 s; the struck one
 recoils in that moment. Each calling has its own guard, power and mark (`BlowFx.STYLE`). No starbursts, no plain rings, no clean shapes: those were tried and looked like a comic.
 
@@ -249,6 +249,12 @@ enemies too"; the Thrall's "other hand isn't connected" to his pole. So:
 | **What the Elementalist holds is alive** (`HandCourse`), and stands still in the palm. A clip feeds it with `"power": [[when, how much], ...]`. It is anchored on the `sign` bone's pivot, so a rebuilt figure needs that bone and may leave the picture out. | `scripts/hand_course.gd` |
 
 `tests/motion_touch.gd` counts blows that miss, hands that leave what they hold and hands drawn on something no grip keeps them on.
+Over all 326 fight rigs on 2026-12-30: 15 of 1,632 blows miss (8 rigs: bath_leech, charred_destrier, gin_ox, boiled_brute, tithe_reeve, stilt_fowler, lamprey, fallen_angel); a second hand
+strays more than 12 px in 28 clips of 14 rigs (eel_catcher, hypocaust_stoker, star_lighter, turf_wife worst); 18 rigs have a hand drawn on something no grip holds. Fix these as each set is redone.
+
+**Nothing bends the air.** A lens over a heavy blow was tried and taken out: it bent the fighters and their shields with the room, and that alone made them look like rubber. Weight is shown by the
+gathering, a clean frame or two of contact, the body giving, dust and a short shake; blood comes a moment after contact, sized by the wound (`BlowFx.land`), and goes with the body it is on.
+"heave" is the ease of a heavy fall: slow first, fastest as it lands; the hips and back get a key of their own before the arm. `"through": true` is a run past the whole line, each cut as he reaches them.
 
 **Before a set is done:** `python3 tools/anim/lint.py`, `tests/motion_touch.gd`, `motion_jitter.gd` on the rig, `tests/motion_sheet.gd` (nine moments of each clip with the stroke) looked over
 for elbows, knees, blades through faces and feet, then a filmed fight (`tests/revamp_film.gd`), then a reviewer who did not make it.

@@ -689,7 +689,7 @@ func _dash(c: Dictionary, u: float, ds: float) -> Vector2:
 	var far: float = maxf(0.0, reach_px - float(c.get("stay", 120.0)) * ds) / maxf(ds, 0.001)
 	far = minf(far, float(c.get("most", 9999.0)))
 	if act.has("far"):
-		far = float(act.far) / maxf(ds, 0.001)      # just as far as brings what it strikes with onto the body (meet)
+		far = (float(_mark_now(u).far) + float(act.get("slip", 0.0)) * facing) / maxf(ds, 0.001)      # just as far as brings what it strikes with onto the body (meet)
 	var go := clampf((u - float(d[0])) / maxf(0.001, float(d[1]) - float(d[0])), 0.0, 1.0)
 	var back := clampf((u - float(d[2])) / maxf(0.001, float(d[3]) - float(d[2])), 0.0, 1.0)
 	# a light one is off the mark at once and has time to spare; a heavy one gathers, and is at its fastest when it arrives
@@ -721,7 +721,9 @@ func _dash_times(c: Dictionary) -> Array:
 		return act.dash
 	var land := float(c.get("impact", 0.5))
 	var hits: Array = c.get("hits", [])
-	var first := minf(land, float(hits[0])) if not hits.is_empty() else land
+	var first := (minf(land, float(hits[0])) if not hits.is_empty() else land) - 0.03 / float(c.dur)      # there a frame or two before it strikes
+	for h in hits:
+		land = maxf(land, float(h))      # some strike again after the blow that counts: he stays for it
 	var d: Array
 	if c.has("dash"):
 		d = (c.dash as Array).duplicate()
@@ -802,58 +804,27 @@ func meet(rig: BoneRig, p: Dictionary, by: Vector2) -> bool:
 	var sp := strike_of(rig, c)
 	if sp.is_empty() or dyn.has(sp[0]):      # what swings on a string goes where it likes
 		sp = _foremost(rig, c)
-	var best := {}
-	var arm := ""
-	for turn in 2:
-		if turn == 1:
-			if not best.is_empty() and float(best.miss) < 1.0:
-				break
+	var got := {}
+	var marks := []
+	if c.get("through", false):      # he goes past them all with the edge out: nothing to stop at
+		if not sp.is_empty():
+			act.strike = sp
+	else:
+		if not sp.is_empty():
+			got = _reach_for(rig, c, land, sp, p, by)
+		if got.is_empty() or float(got.miss) >= 1.0:
 			# its weapon goes over them however it bends: what it is built of strikes instead
 			var body := _foremost(rig, c, float(p.top) + by.y + 16.0, float(p.foot) + by.y - 30.0)
-			if body.is_empty():
-				break
-			sp = body
-			best = {}
-		if sp.is_empty():
-			continue
-		arm = ""
-		var cur: Variant = sp[0]
-		while cur != null:
-			if String(cur).begins_with("upperarm") or (arm == "" and _matches(String(cur), ["neck", "leg_f", "arm"])):
-				arm = String(cur)
-			cur = rig.bones()[cur].parent
-		if arm == "" and rig.bones().has("torso"):
-			arm = "torso"
-		var top: float = float(p.top) + by.y
-		var foot: float = float(p.foot) + by.y
-		var want: float = lerpf(top, foot, float(c.aim)) if c.has("aim") else NAN
-		for sink in [0.0, 16.0, 32.0, 52.0]:
-			for k in 17:
-				var deg := 5.0 * ((k + 1) / 2) * (1.0 if k % 2 == 1 else -1.0)
-				var cost: float = absf(deg) * 0.5 + sink * 0.35
-				if (not best.is_empty() and cost >= float(best.cost)) or (arm == "" and deg != 0.0):
-					continue
-				_still(rig, c, land, {} if arm == "" or deg == 0.0 else {arm: deg}, sink)
-				var at := point_now(rig, sp)
-				if is_nan(want):
-					cost += maxf(0.0, at.y - (foot - 60.0)) * 0.6      # a blow is not meant for the toes
-				else:
-					cost += maxf(0.0, absf(at.y - want) - 10.0) * 0.2      # as near as it can without the blow turning into another
-				var x := BoneRig.front_of(p, at.y - by.y)
-				var miss := 0.0
-				if is_nan(x):
-					var off := (top - at.y) if at.y < top else (at.y - foot if at.y > foot else 12.0)
-					miss = absf(off)
-					cost += 40.0 + miss
-					var j := clampi(int(round((clampf(at.y, top + 14.0, foot - 14.0) - by.y - float(p.y0)) / float(p.step))), 0, (p.x as Array).size() - 1)
-					for q in 12:
-						for i in [j - q, j + q]:
-							if i >= 0 and i < (p.x as Array).size() and is_nan(x):
-								x = float(p.x[i])
-				if is_nan(x):
-					continue
-				if best.is_empty() or cost < float(best.cost):
-					best = {"cost": cost, "deg": deg, "sink": sink, "at": at, "x": x + by.x, "miss": miss}
+			var other := _reach_for(rig, c, land, body, p, by) if not body.is_empty() else {}
+			if not other.is_empty():
+				got = other
+				sp = body
+		for h in c.get("hits", []):      # and each blow of a flurry finds the body for itself
+			if absf(float(h) - land) > 0.01 and not got.is_empty():
+				var m := _reach_for(rig, c, float(h), sp, p, by)
+				if not m.is_empty():
+					m.u = float(h)
+					marks.append(m)
 	rig.angles = keep[0]
 	rig.shifts = keep[1]
 	rig.offset = keep[2]
@@ -861,16 +832,79 @@ func meet(rig: BoneRig, p: Dictionary, by: Vector2) -> bool:
 	rig.squash = keep[4]
 	act.t = keep[5]
 	_bend_was = keep[6]
+	if got.is_empty():
+		return act.has("strike")
+	got.u = land
+	marks.append(got)
+	marks.sort_custom(func(x, y): return float(x.u) < float(y.u))
+	act.far = got.far
+	act.fix = got
+	act.marks = marks
+	act.strike = sp
+	act.to_x = got.to_x
+	return true
+
+## How the figure must stand for the point `sp` to be on the body `p` at moment `u`: {far, to_x, arm, deg, sink, miss}.
+func _reach_for(rig: BoneRig, c: Dictionary, u: float, sp: Array, p: Dictionary, by: Vector2) -> Dictionary:
+	var arm := ""
+	var cur: Variant = sp[0]
+	while cur != null:
+		if String(cur).begins_with("upperarm") or (arm == "" and _matches(String(cur), ["neck", "leg_f", "arm"])):
+			arm = String(cur)
+		cur = rig.bones()[cur].parent
+	if arm == "" and rig.bones().has("torso"):
+		arm = "torso"
+	var top: float = float(p.top) + by.y
+	var foot: float = float(p.foot) + by.y
+	var want: float = lerpf(top, foot, float(c.aim)) if c.has("aim") else NAN
+	var best := {}
+	for sink in [0.0, 16.0, 32.0, 52.0]:
+		for k in 17:
+			var deg := 5.0 * ((k + 1) / 2) * (1.0 if k % 2 == 1 else -1.0)
+			var cost: float = absf(deg) * 0.5 + sink * 0.35
+			if (not best.is_empty() and cost >= float(best.cost)) or (arm == "" and deg != 0.0):
+				continue
+			_still(rig, c, u, {} if arm == "" or deg == 0.0 else {arm: deg}, sink)
+			var at := point_now(rig, sp)
+			if is_nan(want):
+				cost += maxf(0.0, at.y - (foot - 60.0)) * 0.6      # a blow is not meant for the toes
+			else:
+				cost += maxf(0.0, absf(at.y - want) - 10.0) * 0.2      # as near as it can without the blow turning into another
+			var x := BoneRig.front_of(p, at.y - by.y)
+			var miss := 0.0
+			if is_nan(x) or at.y < top + 20.0:      # over their heads, or through the hair
+				var off := (top + 20.0 - at.y) if at.y < top + 20.0 else (at.y - foot if at.y > foot else 12.0)
+				miss = absf(off)
+				cost += 40.0 + miss
+				var j := clampi(int(round((clampf(at.y, top + 24.0, foot - 14.0) - by.y - float(p.y0)) / float(p.step))), 0, (p.x as Array).size() - 1)
+				for q in 12:
+					for i in [j - q, j + q]:
+						if i >= 0 and i < (p.x as Array).size() and is_nan(x):
+							x = float(p.x[i])
+			if is_nan(x):
+				continue
+			if best.is_empty() or cost < float(best.cost):
+				best = {"cost": cost, "arm": arm, "deg": deg, "sink": sink, "at": at, "x": x + by.x, "miss": miss}
 	if best.is_empty():
-		return false
+		return {}
 	var depth: float = {"pierce": 30.0, "crush": 7.0}.get(String(c.get("fx", "")), 20.0) * rig.ds
 	if c.has("depth"):
 		depth = float(c.depth) * rig.ds
-	act.far = clampf((float(best.x) - (best.at as Vector2).x) * facing + depth, -90.0, 1500.0)
-	act.fix = {"arm": arm, "deg": best.deg, "sink": best.sink}
-	act.strike = sp
-	act.to_x = float(best.x) + depth * facing
-	return true
+	best.to_x = float(best.x) + depth * facing
+	best.far = clampf((float(best.x) - (best.at as Vector2).x) * facing + depth, -90.0, 1500.0)
+	return best
+
+## The stance for the blow at hand: between two blows of a flurry he goes over from the one to the other.
+func _mark_now(u: float) -> Dictionary:
+	var M: Array = act.marks
+	for i in M.size():
+		if u <= float(M[i].u):
+			if i == 0:
+				return M[0]
+			var a: Dictionary = M[i - 1]
+			var x := smoothstep(float(a.u) + 0.4 * (float(M[i].u) - float(a.u)), float(M[i].u), u)
+			return {"arm": M[i].arm, "far": lerpf(a.far, M[i].far, x), "deg": lerpf(a.deg, M[i].deg, x), "sink": lerpf(a.sink, M[i].sink, x)}
+	return M[M.size() - 1]
 
 ## What the joints' own weight and the floor took off the reach is made up in the very frame the blow lands, when it is moving fastest.
 func _land_true(rig: BoneRig) -> void:
@@ -880,7 +914,7 @@ func _land_true(rig: BoneRig) -> void:
 	if not act.has("corr"):
 		if u + 0.5 * _dt * rate() / float(act.clip.dur) < float(act.clip.get("impact", 0.5)):
 			return
-		act.corr = clampf(float(act.to_x) - point_now(rig, act.strike).x, -45.0, 45.0)
+		act.corr = clampf(float(act.to_x) + float(act.get("slip", 0.0)) - point_now(rig, act.strike).x, -45.0, 45.0)
 	rig.offset.x += float(act.corr) * (1.0 - smoothstep(float(act.dash[2]), float(act.dash[3]), u))
 
 ## The pose of a clip at a moment, laid on the rig without any of the clocks moving: where the arm will be when the blow lands.
@@ -1034,9 +1068,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 				if act.has("fix"):
 					var dt4: Array = act.dash
 					var fw := smoothstep(float(dt4[0]), float(dt4[1]), u) * (1.0 - smoothstep(float(dt4[2]), minf(1.0, float(dt4[3])), u))
-					if String(act.fix.arm) != "":
-						pose.b[act.fix.arm] = float(pose.b.get(act.fix.arm, 0.0)) + float(act.fix.deg) * fw
-					pose.pel.y += float(act.fix.sink) * fw
+					var mk := _mark_now(u)
+					if String(mk.arm) != "":
+						pose.b[mk.arm] = float(pose.b.get(mk.arm, 0.0)) + float(mk.deg) * fw
+					pose.pel.y += float(mk.sink) * fw
 			z = Motion.z_at(c, u)
 			hide = Motion.hidden_at(c, u)
 			plant = c.get("plant", false)

@@ -163,14 +163,15 @@ def duelist(d):
         K(0.91, "snap", b=CLEAN),
     ], impact=0.6, plant=True, still=1.0, fx="pierce", hits=[0.2, 0.38, 0.6], dash=[0.08, 0.2, 0.73, 0.9], hop=6, aim=0.36))
     # he goes through the whole line with the edge laid along it, stops, and only then does it open
-    d["sweep_cut"] = short(clip(1.3, [
+    d["sweep_cut"] = short(clip(1.45, [
         K(0.18, "out", pel=[-15, 24], off=[-10, 0], lean=-3, b=M(n(142, 100, 142), torso=-10, head=9)),
         K(0.26, "lin", pel=[-15, 24], off=[-10, 0], lean=-3, b=M(n(142, 100, 142), torso=-10, head=9)),
-        K(0.4, "snap", pel=[18, 30], lean=6, b=M(n(14, 2, 0), BACK, torso=9, head=-8)),
-        K(0.5, "out", pel=[16, 30], lean=5, b=M(n(-28, -52, -66), BACK, torso=5, head=-7)),
-        K(0.66, "lin", pel=[16, 30], lean=5, b=M(n(-28, -52, -66), BACK, torso=5, head=-7)),
-        K(0.86, "io", pel=[-3, 9], lean=0, b=HOME),
-    ], impact=0.4, plant=True, still=1.0, fx="melee", dash=[0.25, 0.5, 0.66, 0.9], stay=60, hop=6, through=True))
+        K(0.34, "out", pel=[16, 28], lean=5, b=M(n(24, 0, -14), BACK, torso=8, head=-7)),      # out it comes, level, and it stays there while he runs
+        K(0.52, "lin", pel=[16, 28], lean=5, b=M(n(24, 0, -14), BACK, torso=8, head=-7)),
+        K(0.58, "out", pel=[8, 24], lean=2, b=M(n(70, 40, 62), BACK, torso=3, head=-2)),
+        K(0.7, "lin", pel=[8, 24], lean=2, b=M(n(70, 40, 62), BACK, torso=3, head=-2)),
+        K(0.88, "io", pel=[-3, 9], lean=0, b=HOME),
+    ], impact=0.38, plant=True, still=1.0, fx="melee", dash=[0.24, 0.54, 0.7, 0.93], stay=-60, hop=4, through=True, to="far"))
     d["feint"] = short(clip(1.05, [
         K(0.16, "out", pel=[-12, 18], off=[-8, 0], lean=-2, b=COIL),
         K(0.28, "snap", pel=[18, 28], lean=3, b=M(n(14, 8, 6), BACK, torso=7, head=-7)),
@@ -193,6 +194,17 @@ def duelist(d):
         K(0.58, "out", pel=[-13, 20], lean=-2, b=M(n(106, 8, 4), BACK, torso=-4, head=4)),
         K(0.84, "lin", pel=[-13, 20], lean=-2, b=M(n(106, 8, 4), BACK, torso=-4, head=4)),
     ], impact=0.58, plant=True, still=0.9, fx="buff"))
+    d["hit"] = clip(0.5, [
+        K(0.12, "snap", pel=[-6, 6], off=[-13, 0], lean=-3, b={"torso": -7, "head": 3, "upperarm_n": 7, "upperarm_f": 6}),
+        K(0.32, "lin", pel=[-6, 7], off=[-13, 0], lean=-3, b={"torso": -7, "head": 3, "upperarm_n": 7, "upperarm_f": 6}),
+        K(0.72, "io", pel=[0, 3], off=[-2, 0], b={"torso": 0, "head": 0, "upperarm_n": 0, "upperarm_f": 0}),
+    ], plant=True, still=0.8)
+    d["hit_heavy"] = clip(0.85, [
+        K(0.09, "snap", pel=[-8, 10], off=[-26, 0], lean=-6, b={"torso": -11, "head": -5, "upperarm_n": 14, "forearm_n": 8, "upperarm_f": 12}),
+        K(0.24, "lin", pel=[-8, 14], off=[-28, 0], lean=-6, b={"torso": -11, "head": -5, "upperarm_n": 14, "forearm_n": 8, "upperarm_f": 12}),
+        K(0.46, "io", pel=[2, 22], off=[-28, 0], lean=1, b={"torso": 6, "head": -3, "upperarm_n": 0, "forearm_n": 0, "upperarm_f": 0}),
+        K(0.8, "io", pel=[0, 6], off=[-5, 0], lean=0, b={"torso": 0, "head": 0}),
+    ], plant=True, still=1.0)
     d["dodge"] = clip(0.72, [
         K(0.14, "out", pel=[3, 18], b={"torso": 3, "head": -3}),
         K(0.38, "out", off=[-60, -26], lean=-6, b=M(n(20, 0, -20), torso=-5, head=6)),
@@ -250,8 +262,10 @@ def bulwark(d):
     d["overhead"] = short(clip(1.95, [
         K(0.16, "io", pel=[-5, 16], lean=-1, b=M(n(74, -36, -66), torso=1, head=0)),
         K(0.38, "io", pel=[-9, 4], lean=-4, b=M(HIGH, torso=-8, head=7, upperarm_f=4)),
-        K(0.47, "lin", pel=[-10, 4], lean=-4, b=M(n(-100, -141, -162), torso=-9, head=8, upperarm_f=4)),
-        K(0.56, "in", pel=[16, 18], lean=6, b=M(ON, torso=12, head=-7, upperarm_f=-8)),
+        K(0.43, "lin", pel=[-10, 4], lean=-4, b=M(n(-100, -141, -162), torso=-9, head=8, upperarm_f=4)),
+        K(0.5, "io", pel=[6, 9], lean=1, b=dict(torso=3, head=-2)),           # the hips go, then the back, and the arm last
+        K(0.56, "heave", b=ON),
+        K(0.56, "lin", pel=[16, 18], lean=6, b=dict(torso=12, head=-7, upperarm_f=-8)),
         K(0.62, "out", pel=[18, 27], lean=7, b=M(n(-8, -14, 12), torso=14, head=-8, upperarm_f=-8)),
         K(0.7, "lin", pel=[18, 27], lean=7, b=M(n(-8, -14, 12), torso=14, head=-8, upperarm_f=-8)),
         K(0.84, "io", pel=[2, 14], lean=0, b=M(n(82, 20, 16), torso=3, head=-2, upperarm_f=0)),
@@ -269,13 +283,13 @@ def bulwark(d):
     d["wide_swing"] = short(clip(1.85, [
         K(0.16, "io", pel=[-3, 14], b=M(n(108, 40, 20), torso=-3, head=2)),
         K(0.38, "io", pel=[-12, 18], lean=-4, b=M(n(142, 70, 160), torso=-12, head=9, upperarm_f=5)),
-        K(0.46, "lin", pel=[-12, 18], lean=-4, b=M(n(143, 71, 163), torso=-13, head=9, upperarm_f=5)),
-        K(0.515, "in", pel=[2, 18], lean=1, b=M(n(92, 10, 86), torso=-1, head=0)),
-        K(0.56, "lin", pel=[16, 19], lean=6, b=M(n(14, -18, -10), torso=11, head=-7, upperarm_f=-6)),
-        K(0.66, "out", pel=[18, 21], lean=6, b=M(n(-4, -44, -58), torso=13, head=-8)),
-        K(0.72, "lin", pel=[18, 21], lean=6, b=M(n(-4, -44, -58), torso=13, head=-8)),
+        K(0.41, "lin", pel=[-12, 18], lean=-4, b=M(n(143, 71, 163), torso=-13, head=9, upperarm_f=5)),
+        K(0.49, "heave", pel=[4, 18], lean=1, b=M(n(92, 14, 88), torso=0, head=0)),
+        K(0.56, "lin", pel=[16, 19], lean=6, b=M(n(20, -8, -4), torso=11, head=-7, upperarm_f=-6)),
+        K(0.64, "out", pel=[21, 22], lean=7, b=M(n(14, -14, -12), torso=14, head=-9)),      # through them, not up off them
+        K(0.72, "lin", pel=[21, 22], lean=7, b=M(n(14, -14, -12), torso=14, head=-9)),
         K(0.86, "io", pel=[2, 12], lean=0, b=M(n(76, -4, -36), torso=2, head=0, upperarm_f=0)),
-    ], impact=0.56, plant=True, still=1.0, fx="crush", dash=[0.26, 0.56, 0.72, 0.96], aim=0.42, stride=92, step=20))
+    ], impact=0.56, plant=True, still=1.0, fx="crush", dash=[0.26, 0.56, 0.72, 0.96], aim=0.46, stride=92, step=20))
     # the whole door a hand's breadth off the floor, and down like a gate
     SET = M(n(106, 20, -26), torso=5, head=-3, upperarm_f=-5, forearm_f=-4, door=0)
     d["brace"] = clip(1.15, [
@@ -301,6 +315,18 @@ def bulwark(d):
         K(0.84, "lin", pel=[0, 1], lean=-2, b=LIFT),
     ], impact=0.42, plant=True, still=1.0, fx="buff"))
     d["taunt"]["dur"] = 1.05
+    # struck, the door takes it and he takes the door: it jars back into his shoulder and his knees give
+    d["hit"] = clip(0.7, [
+        K(0.1, "snap", pel=[-3, 7], off=[-6, 0], lean=-1, b={"torso": -3, "head": 3, "upperarm_f": 6, "forearm_f": 5, "door": 3}),
+        K(0.3, "lin", pel=[-3, 8], off=[-6, 0], lean=-1, b={"torso": -2, "head": 2, "upperarm_f": 5, "forearm_f": 4, "door": 1}),
+        K(0.72, "io", pel=[0, 2], off=[-1, 0], b={"torso": 0, "head": 0, "upperarm_f": 0, "forearm_f": 0, "door": 0}),
+    ], plant=True, still=0.8)
+    d["hit_heavy"] = clip(1.15, [
+        K(0.07, "snap", pel=[-6, 14], off=[-17, 0], lean=-3, b={"torso": -7, "head": 6, "upperarm_f": 11, "forearm_f": 9, "upperarm_n": 8, "door": 7}),
+        K(0.24, "in", pel=[1, 34], off=[-18, 0], lean=1, b={"torso": 7, "head": -4, "upperarm_f": 3, "forearm_f": 2, "upperarm_n": 0, "door": -1}),
+        K(0.48, "lin", pel=[1, 33], off=[-18, 0], lean=1, b={"torso": 7, "head": -4, "upperarm_f": 3, "forearm_f": 2, "door": 0}),
+        K(0.82, "io", pel=[0, 6], off=[-4, 0], lean=0, b={"torso": 0, "head": 0, "upperarm_f": 0, "forearm_f": 0}),
+    ], plant=True, still=1.0)
 
 
 # ------------------------------------------------------------------ the Elementalist
@@ -388,6 +414,21 @@ def elementalist(d):
 SETS = {"duelist": duelist, "bulwark": bulwark, "elementalist": elementalist}
 
 
+def tail(c, extra):
+    """`extra` seconds more at the end of a clip to come home in; everything before keeps its time."""
+    k = c["dur"] / (c["dur"] + extra)
+    c["dur"] = round(c["dur"] + extra, 3)
+    for key in c["keys"]:
+        key["t"] = round(key["t"] * k, 4) if key["t"] < 1.0 else 1.0
+    for f in ("impact", "release"):
+        if f in c:
+            c[f] = round(c[f] * k, 4)
+    for f in ("dash", "hits", "let_go"):
+        if f in c:
+            c[f] = [round(x * k, 4) for x in c[f]]
+    return c
+
+
 def heavier(d, names, late=0.2):
     """The same moves with a heavy weapon (the Gatebreaker, data/held_weapons.json "swap"): the whole move drags, so the blow lands `late` seconds after
     the ordinary one, and he sinks further under it."""
@@ -406,6 +447,10 @@ def lay_over(name, d):
     if name in SETS:
         SETS[name](d)
     if name == "bulwark":
+        # the mace is hauled home, not flicked: the shoulder comes up under it first
+        for n, x in (("overhead", 0.45), ("wide_swing", 0.4)):
+            tail(d[n], x)
+            d[n]["keys"].append(K(0.87, "io", pel=[-2, 8], b=dict(torso=-3, head=2)))
         heavier(d, ("overhead", "wide_swing", "taunt"))
         heavier(d, ("rally",), 0.15)   # no more than 0.45 s longer over all (tests/held_weapon_test.gd)
     return d

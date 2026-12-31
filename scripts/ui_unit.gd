@@ -663,6 +663,14 @@ func strike_at(tv: UiUnit) -> void:
 	var by := (tv.position + tv.sprite.position) - (position + sprite.position)      # its own space from ours
 	if mp.meet(bone, tv.bone.profile(facing), by):
 		_foe = tv
+		_foe_at = tv.core_point().x
+
+## The middle of its body on the board as it stands now.
+var _foe_at := 0.0
+func core_point() -> Vector2:
+	if bone == null:
+		return position + body_point()
+	return position + sprite.position + bone.bone_point("torso" if bone.bones().has("torso") else "pelvis" if bone.bones().has("pelvis") else "head")
 
 ## Where the striking part is just now (the board's space): INF when it strikes with nothing.
 func strike_now() -> Vector2:
@@ -733,6 +741,8 @@ func _pose() -> void:
 		var dt := get_process_delta_time()
 		if mp.life != null:
 			mp.life.strain = move_toward(mp.life.strain, clampf(1.25 * (1.0 - float(hp) / maxf(1.0, float(max_hp))) - 0.25, 0.0, 1.0), dt)
+		if _foe != null and is_instance_valid(_foe) and not mp.act.is_empty() and mp.act.has("to_x") and not mp.act.has("corr"):
+			mp.act.slip = _foe.core_point().x - _foe_at      # they have moved since he set off
 		mp.apply(bone, dt)
 		_blade_in()
 		_steps()

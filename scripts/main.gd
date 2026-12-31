@@ -3566,6 +3566,8 @@ func _hang(v: UiUnit, targets: Array, heavy: bool) -> void:
 		worst = maxi(worst, n)
 		if n > 0:
 			tv.struck(heavy or n >= 12 or n * 3 >= maxi(1, int(tv.max_hp)), v.mp.mass)
+		elif tv.mp != null:
+			tv.mp.play_hit(false, v.mp.mass * 0.6)      # it took it on its guard: that jolts it too
 	heavy = heavy or worst >= 12
 	var sec := 0.1 if heavy else 0.055
 	v.freeze(sec)
@@ -3611,7 +3613,8 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		_strike_in_front(v, float(res.impact) * (0.5 if v.mp != null and v.mp.reach_px > 0.0 else 0.75), float(res.dur) * 0.94)
 	var own: Dictionary = BlowFx.style_of(v)
 	BlowFx.cast(fx_layer, v, own, float(res.impact))
-	var spell: bool = v.side == "hero" and String(own.get("guard", "")) == "circle" and elem != "" and fx in ["bolt", "bolt_big", "wave"]
+	# a foe's course is gathered and thrown like a hero's (2026-12-30: the Siren's spray was a few pale dots)
+	var spell: bool = (v.side != "hero" or String(own.get("guard", "")) == "circle") and elem != "" and fx in ["bolt", "bolt_big", "wave"]
 	if spell:
 		SpellFx.gather(fx_layer, func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else Vector2.ZERO, elem, float(res.release), fx == "bolt_big")
 	if thrown:
@@ -3653,12 +3656,17 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 				t0 = float(hits[i])
 				var last: bool = i == hits.size() - 1
 				for tv in targets:
-					BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), last, int(_hurt.get(tv.unit_id, 0)) > 0)
+					BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), last, int(_hurt.get(tv.unit_id, 0)), tv)
 					if not last:
 						(tv as UiUnit).play_hit(false)
 			_hang(v, targets, true)
 			_motion_impact(fx, v, targets, effect, elem, col, true)
 			await get_tree().create_timer(0.22).timeout
+			return
+		if v.mp != null and not v.mp.act.is_empty() and v.mp.act.clip.get("through", false) and v.mp.reach_px > 0.0:
+			await _cut_through(v, targets, fx, own, elem)
+			_motion_impact(fx, v, targets, effect, elem, col, true)
+			await get_tree().create_timer(0.12).timeout
 			return
 		await get_tree().create_timer(float(res.impact)).timeout
 	if fx == "quake":
@@ -3669,6 +3677,26 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		_hang(v, targets, fx == "bolt_big")
 	_motion_impact(fx, v, targets, effect, elem, col, false)
 	await get_tree().create_timer(0.1 if hostile and not on_own_side else 0.22).timeout   # the number comes up with the blow, not after it
+
+## He goes through the whole line: each of them is cut as the blade comes to them.
+func _cut_through(v: UiUnit, targets: Array, fx: String, own: Dictionary, elem: String) -> void:
+	var line := targets.filter(func(tv): return tv.side != v.side)
+	line.sort_custom(func(a, b): return absf(a.position.x - v.position.x) < absf(b.position.x - v.position.x))
+	for tv in line:
+		var mid: float = tv.position.x + tv.body_point().x
+		while is_instance_valid(v) and is_instance_valid(tv) and v.mp != null and not v.mp.act.is_empty() and float(v.mp.act.t) / float(v.mp.act.clip.dur) < float(v.mp.act.clip.dash[1]) \
+				and (v.strike_now().x - mid) * v.facing < 0.0:
+			await get_tree().process_frame
+		if not is_instance_valid(v) or not is_instance_valid(tv):
+			return
+		var at := Vector2(mid, clampf(v.strike_now().y if v.strike_now() != Vector2.INF else tv.position.y + tv.body_point().y, tv.position.y + tv.body_point().y - 60.0, tv.position.y + tv.body_point().y + 40.0))
+		BlowFx.land(fx_layer, _blow_kind(fx, v), at, Vector2(v.facing, -0.12), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), false, int(_hurt.get(tv.unit_id, 0)), tv)
+		var n := int(_hurt.get(tv.unit_id, 0))
+		if n > 0:
+			tv.struck(n >= 12, v.mp.mass)
+		elif tv.mp != null:
+			tv.mp.play_hit(false, v.mp.mass * 0.6)
+		v.freeze(0.03)
 
 func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem: String, col: Color, quiet: bool) -> void:
 	var own: Dictionary = BlowFx.style_of(v)
@@ -3686,9 +3714,9 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 			continue
 		if fx in ["melee", "pierce", "crush", "quake"] and tv.side != v.side and effect != "buff":
 			if not quiet:
-				BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), fx in ["crush", "quake"] or int(_hurt.get(tv.unit_id, 0)) >= 12, int(_hurt.get(tv.unit_id, 0)) > 0)
+				BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), fx in ["crush", "quake"] or int(_hurt.get(tv.unit_id, 0)) >= 12, int(_hurt.get(tv.unit_id, 0)), tv)
 			if elem != "" and effect in ["hit", "spell", "dread"]:
-				Vfx.element(fx_layer, to, elem, fx.ends_with("_big"))
+				Vfx.element(fx_layer, _wound_at(v, tv), elem, fx.ends_with("_big"))      # where it struck
 			continue
 		match effect:
 			"shield":

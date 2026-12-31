@@ -61,11 +61,13 @@ def thrall():
     # up it goes in both hands with all the water in him behind it; there is no stopping it, not even for him
     d["soak"] = short(clip(1.8, [
         K(0.16, "io", pel=[0, 18], b=M(n(118, 74, -20), torso=6, head=4)),
-        K(0.4, "io", pel=[-6, 3], lean=-4, b=M(n(-46, -104, -128), torso=-9, head=5)),
-        K(0.48, "lin", pel=[-7, 3], lean=-4, b=M(n(-48, -106, -132), torso=-10, head=6)),
-        K(0.57, "in", pel=[14, 26], lean=7, b=M(n(44, -40, -16), torso=12, head=-6)),
-        K(0.64, "out", pel=[16, 34], lean=8, b=M(n(56, -18, 2), torso=15, head=-6)),
-        K(0.74, "lin", pel=[16, 34], lean=8, b=M(n(56, -18, 2), torso=15, head=-6)),
+        K(0.4, "io", pel=[-6, 3], lean=-4, b=M(n(84, -28, -112), torso=-9, head=5)),
+        K(0.44, "lin", pel=[-7, 3], lean=-4, b=M(n(84, -30, -117), torso=-10, head=6)),
+        K(0.51, "io", pel=[4, 14], lean=1, b=dict(torso=1, head=0)),
+        K(0.57, "heave", b=n(68, -14, -12)),
+        K(0.57, "lin", pel=[14, 26], lean=7, b=dict(torso=12, head=-8)),
+        K(0.64, "out", pel=[16, 34], lean=8, b=M(n(74, 0, 4), torso=15, head=-8)),
+        K(0.74, "lin", pel=[16, 34], lean=8, b=M(n(74, 0, 4), torso=15, head=-8)),
         K(0.9, "io", pel=[1, 12], lean=1, b=M(n(112, 60, -20), torso=3, head=2)),
     ], impact=0.57, plant=True, still=1.0, fx="crush", dash=[0.28, 0.57, 0.74, 0.97], aim=0.14, stride=84, step=14))
     d["intents"] = {"Grasp": "grasp", "Boat Hook": "hook", "Waterlogged": "soak"}
@@ -118,10 +120,12 @@ def barnacle_knight():
     d["crush"] = short(clip(2.25, [
         K(0.14, "io", pel=[-4, 9], b=M(n(84, -46, -92), torso=-2, head=1)),
         K(0.36, "io", pel=[-10, 5], lean=-3, b=UPRIGHT),
-        K(0.48, "lin", pel=[-11, 5], lean=-3, b=UPRIGHT),
-        K(0.56, "in", pel=[18, 24], lean=5, b=M(n(-18, -22, -8), f(104, 66, 92), torso=12, head=-9)),
-        K(0.62, "out", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
-        K(0.74, "lin", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
+        K(0.45, "lin", pel=[-11, 5], lean=-3, b=UPRIGHT),
+        K(0.51, "io", pel=[6, 12], lean=1, b=dict(torso=2, head=-1)),
+        K(0.56, "heave", b=n(-18, -22, -8)),
+        K(0.56, "lin", pel=[18, 24], lean=5, b=M(f(104, 66, 92), torso=12, head=-9)),
+        K(0.61, "out", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
+        K(0.69, "lin", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
         K(0.9, "io", pel=[2, 10], lean=0, b=M(n(96, -8, -84), f(83, 32, 84), torso=1, head=0)),
     ], impact=0.56, plant=True, still=1.0, fx="melee", dash=[0.2, 0.56, 0.74, 0.97], aim=0.14, big=True, stride=112, step=16))
     # the shield goes first and he goes behind it, and stops when they do
