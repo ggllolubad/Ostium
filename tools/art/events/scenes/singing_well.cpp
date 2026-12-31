@@ -16,7 +16,7 @@ void build() {
   GOBO = [](v3 p) { float k = 3.2f - p.y; v3 q = p + V(.38f, 1, -.12f) * k; float x = q.x - 1.02f, z = q.z + .30f; return ss(.92f, .60f, len2(x, z * .9f) + .10f * ns(V(q.x * 3, 1, q.z * 3))) * ss(.0f, .05f, fabsf(x + .12f) - .02f) + .05f; };
   Mat st = mat(STONE, 0x474f4c, 0x636860, .25f, 24);
   // the nave floor, cut away for the shaft
-  { Obj &o = flags(st, .82f, .60f, .016f); auto f = o.f; o.f = [=](v3 p) { return fmaxf(f(p), R + .16f - len2(p.x, p.z - .15f)); }; }
+  { Obj &o = flags(mat(STONE, 0x2a302e, 0x3e423d, .25f, 24), .82f, .60f, .016f); auto f = o.f; o.f = [=](v3 p) { return fmaxf(f(p), R + .16f - len2(p.x, p.z - .15f)); }; }
   at({0, 0, .15f}, [&] {
     // the kerb: worn stones, a groove where the ropes ran
     int n = 10; for (int i = 0; i < n; i++) { float a0 = 2 * PI * i / n + .08f * h1(i, 3), a1 = 2 * PI * (i + 1) / n + .08f * h1((i + 1) % n, 3), am = (a0 + a1) * .5f, hw = (a1 - a0) * .5f, hh = .115f + .03f * h1(i, 4), sd = NSEED; add({cosf(am) * (R + .13f), .02f, sinf(am) * (R + .13f)}, .42f, st, [=](v3 p) { float r = len2(p.x, p.z), a = atan2f(p.z, p.x) - am; a -= 2 * PI * roundf(a / (2 * PI)); v3 q = V(r - R - .13f, p.y - hh * .5f + .10f, a * r); float d = box(q, V(.145f, hh * .5f + .10f, hw * (R + .13f) - .004f), .014f); d = smax(d, .055f - len(V((q.y - hh * .5f - .10f) * 1.0f, 0, q.z - .06f * (h1(i, 6) - .5f))) - (i % 5 == 2 ? 0 : 9), .02f); return d - .012f * ns(p * 6.f + V(sd, 0, 0)) - .004f * ns(p * 24.f); }).paint = [=](Sf &s) { mossOn(s, .25f + .35f * ss(.9f, .3f, len2(s.q.x, s.q.z) - .1f)); s.al = s.al * (.86f + .3f * h1(i, 9)); }; }
