@@ -125,7 +125,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
   if(FLESH){ // blood under it, the shadow of a shaved beard, weather
     f z=cl(.30f+tn*.95f,.25f,1.2f);if(wr>0){f k=cl(wr,0,1)*(.75f+.5f*(nf+.5f));mixc(c,c[0]*1.02f,c[1]*.74f,c[2]*.68f,k);}
     if(wr<0){f k=cl(-wr,0,1);mixc(c,c[0]*.60f,c[1]*.62f,c[2]*.68f,k*.75f);f g=1.9f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f px=(X+.5f+.6f*(h1(X,Y,Z)-.5f))*g-rx,py=(Y+.5f+.6f*(h1(X,Y,Z+91)-.5f))*g-ry;f q=1-ss(.30f,.62f,sqrtf(px*px*2.2f+py*py*.6f));mixc(c,.10f,.085f,.085f,q*k*.62f);}
-    f n1=fb(rx*.05f,ry*.05f,rz*.05f+12);mixc(c,.33f*z,.21f*z,.15f*z,ss(.60f,.70f,n1)*.22f);
+    f n1=fb(rx*.05f,ry*.05f,rz*.05f+12);mixc(c,.33f*z,.21f*z,.15f*z,ss(.60f,.70f,n1)*.22f*(1-OB[4*o+3]));   /* OB[3] (Build.add 'plain'): 1, a skin without weather's brown patches */
     f G_=2.1f;i32 X=(i32)floorf(rx/G_),Y=(i32)floorf(ry/G_),Z=(i32)floorf(rz/G_);if(h1(X,Y,Z+700)>.982f){f px=(X+.5f)*G_-rx,py=(Y+.5f)*G_-ry;mixc(c,.30f*z,.16f*z,.12f*z,(1-ss(.20f,.45f,sqrtf(px*px+py*py)))*.35f);}}
   if(LTHR){ // rubbed: the paler hide comes through where it bends and knocks (wr), never in patches of its own
     f X_=.8f*rx+.6f*ry,Y_=-.48f*rx+.64f*ry+.6f*rz,Z_=.36f*rx-.48f*ry+.8f*rz;f n=vn(X_*.10f+rnd*5,Y_*.10f,Z_*.10f)*.62f+vn(Y_*.27f+3,Z_*.27f,X_*.27f)*.38f;f k=ss(.49f,.60f,n*.55f+wr*.62f);f z=cl(.34f+tn*.95f,.28f,1.25f);mixc(c,(m==39?.66f:.50f)*z,(m==39?.50f:.40f)*z,(m==39?.35f:.31f)*z,k*.55f);

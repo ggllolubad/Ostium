@@ -48,7 +48,7 @@ class Build:
         o=0;Vs=[];Fs=[];Ns=[];uv=[];W=[];tb=[];wr=[];ob=[];mt=[];OB=[];LW=[];G=[];nm=[]
         for i,p in enumerate(s.P):
             Vs.append(p['V']);Fs.append(p['F']+o);Ns.append(p['N']);uv.append(p['uv']);W.append(p['W']);tb.append(p['tb']);wr.append(p['wr']);o+=len(p['V'])
-            ob.append(np.full(len(p['F']),i));mt.append(np.full(len(p['F']),p['mat'])); OB.append([p['rnd'],p['tint'],p['hatch'],0]);LW.append(p['lw']);G.append(p['grp'] if p['grp'] else 100000+i);nm.append(p['name'])
+            ob.append(np.full(len(p['F']),i));mt.append(np.full(len(p['F']),p['mat'])); OB.append([p['rnd'],p['tint'],p['hatch'],p.get('plain',0)]);LW.append(p['lw']);G.append(p['grp'] if p['grp'] else 100000+i);nm.append(p['name'])
         return dict(V=np.vstack(Vs).astype(np.float32),F=np.vstack(Fs).astype(np.int32),N=np.vstack(Ns).astype(np.float32),uv=np.vstack(uv).astype(np.float32),W=np.vstack(W),tb=np.concatenate(tb).astype(np.float32),wr=np.concatenate(wr).astype(np.float32),obj=np.concatenate(ob).astype(np.int32),mat=np.concatenate(mt).astype(np.int32),OB=np.array(OB,np.float32),LW=np.array(LW,np.float32),G=np.array(G,np.int32),name=np.array(nm),bones=np.array(s.bn))
 def grid_faces(n,m,wrap=True):
     F=[]

@@ -32,7 +32,7 @@ def reach(pos,nr,mp,cov):
         for q in l: lib.vis(ctypes.c_long(len(f)),P(f),P(g),P(q[5]),P(q[0]),P(q[1]),P(q[2]),P(q[3]),ctypes.c_float(q[4]),q[5].shape[0],ctypes.c_float(2.4),ctypes.c_float(1/len(l)),P(a))
         o[...,k][cov]=a
     return o
-def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,tidy=0.,mend=None,lift=None,floor=None,feather=0.,soft=None,whole_=()):
+def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,tidy=0.,mend=None,lift=None,floor=None,feather=0.,soft=None,whole_=(),spare=()):
     """the faces `keep` (mask) as channels: rgb a | nx ny bias hatch | right left above open (picture not premultiplied)"""
     F=np.ascontiguousarray(M['F'][keep]);obj=np.ascontiguousarray(M['obj'][keep]);mat=np.ascontiguousarray(M['mat'][keep]);Vv=M['V'];N=M['N'];x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss
     k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32);tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
@@ -53,7 +53,9 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,
         O_=np.where(tri>=0,obj[tri],0);jo,lg=mend;gp=M['G'][O_];jm=(tri>=0)&jo[O_];kn=lambda u:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*u*S)|1,)*2);dl=lambda m,u:cv2.dilate(m.astype(np.uint8),kn(u))>0
         gs=np.unique(np.r_[gp[jm],M['G'][lg]]);jm=dl(jm,6.) if jm.any() else jm
         if seam is not None and lg.any(): jm|=dl(np.isin(seam,np.unique(M['G'][lg])),6.)&np.isin(gp,M['G'][lg])
-        jm&=(tri>=0)&np.isin(gp,gs)&~np.isin(gp,list(whole_));src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&(mat[np.maximum(tri,0)]>=49)&(mat[np.maximum(tri,0)]<=54);jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
+        jm&=(tri>=0)&np.isin(gp,gs)&~np.isin(gp,list(whole_))
+        for (ex,ey),r_ in spare: yy,xx=np.mgrid[0:H,0:W].astype(np.float32);jm&=np.hypot((xx+.5)/S+x0-ex,y1-(yy+.5)/S-ey)>r_
+        src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&(mat[np.maximum(tri,0)]>=49)&(mat[np.maximum(tri,0)]<=54);jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
         if jm.any() and src.any():
             d,lab=cv2.distanceTransformWithLabels((~src).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(src);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;J_=ix[lab];w_=(cv2.GaussianBlur(jm.astype(np.float32),(0,0),1.5*S)*jm)[...,None]
             def go(a): e=np.where((jm|(tri<0))[...,None],a.reshape(H*W,-1)[J_],a).astype(np.float32);return (a*(1-w_)+np.dstack([cv2.GaussianBlur(e[...,i],(0,0),2.2*S) for i in range(e.shape[2])])*w_).astype(np.float32)
@@ -103,6 +105,7 @@ def exact(f):
 # crook={bone: units}: with soft, the piece on top keeps its own outline from so far past the joint on. one=(bones): with feather, a neck, a face and a bare breast in one group count as one side, as an arm's pieces do: no line where one lies over the other.
 # soft_at=[(piece on top, piece below, bone whose joint it is, length)]: the same where the names do not say it (a boot's leg over the foot). new=(layer names): they take places between the others' numbers (people.places). pick={layer: names}: only these things of its bone (leave: all but these).
 # as_is=((piece on top, piece below), ...): such joints that 'mend' leaves alone (a knee in a dark boot: mending carried the dark up over it).
+# spare={(piece on top, piece below): units}: 'mend' keeps so far away from that joint, where both pieces already have their own right tones (people.shoulder_in): it filled the shoulder with flat facets.
 # solid=(layer names): drawn entire like whole, but what comes later and lies behind them is still left out (a cape under and over an arm).
 # plain=(bones): no line at all along a cut inside one skin or cloth there (a neck before and behind a collar).
 # seams=True: zones.py leaves out the outline along a cut inside one sleeve, leg or bare arm, as the game's files do (hair).
@@ -134,7 +137,7 @@ def seams(M,b,px,box,ss,own=None,only=None,pair={},one=()):
         if len(bs)<2: continue
         for q in bs:
             ok=(G==g)&(b!=q)
-            if q in pair: ok&=np.isin(b,[e for e in own[:own.index(q)] if e in pair[q]] if q in own else [])
+            if q in pair: ok&=np.isin(b,[e for e in own[:own.index(q)] if e in pair[q] or (e in one and q in one)] if q in own else [])
             elif own and (only is None or q in only): ok&=np.isin(b,[e for e in own[:own.index(q)] if (e[-2:]==q[-2:] or (e in one and q in one)) and (only is None or e in only)] if q in own else [])
             if not ok.any(): continue
             F=np.ascontiguousarray(M['F'][ok]);t=np.empty((H,W),np.int32);d=np.empty((H,W),np.float32);lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(t),None,None,P(d),0);o.setdefault(q,np.zeros((H,W),np.int32))[t>=0]=g
@@ -176,7 +179,7 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         cl=bone in R_.get('clean',());st_=np.array([[0,0,-900,0,1,0,0,0]],np.float32) if cl else np.ascontiguousarray(M['ST'],np.float32);show.lib.stains(len(st_),P(st_))   # blood on an apron does not go through to the leg under it
         so=[t[2:] for t in SO if t[0]==bone and (t[1] is None or bone in sm)];show.SEAM=0. if so or bone in R_.get('plain',()) else R_.get('hair',.38);un=under if name not in R_.get('whole',()) else None;un=np.full((H,W),1e6,np.float32) if name in R_.get('solid',()) else un;ud=un;ud=un if name in R_.get('solid',()) else np.where(cv2.dilate((sm.get(bone,np.zeros((H,W),np.int32))>0).astype(np.uint8),np.ones((3,3),np.uint8))>0,1e6,under).astype(np.float32) if so and un is not None else un   # its round end is not cut off by the piece it lies in
         pk=R_.get('pick',{}).get(name)
-        ch,_=bake(M,(b==bone)&(True if pk is None else np.isin(np.asarray(M['name']).astype(str)[M['obj']],pk))&~np.isin(np.asarray(M['name']).astype(str)[M['obj']],R_.get('leave',{}).get(name,())),px,box,mp,ss,under=ud,soft=so,whole_={g for t in SO if bone in t[:2] and t[:2] in R_.get('as_is',()) for g in t[5]},alone=alone(GROUP[bone]),seam=sm.get(bone),tidy=R_.get('tidy',0.),mend=[np.array([str(q).endswith(e) for q in M['name']]) for e in (' joint',R_['mend'])] if R_.get('mend') else None,lift=R_.get('lift',{}).get(bone),floor=(lambda f:None if f is None else (np.isin(np.asarray(M['name']).astype(str),f[0]),)+tuple(f[1:]))(R_.get('floor',{}).get(bone)),feather=R_.get('feather',0.) if not so and bone in ('shin_n','shin_f','upperarm_f','forearm_n','forearm_f','hand_n','hand_f') else 0.)
+        ch,_=bake(M,(b==bone)&(True if pk is None else np.isin(np.asarray(M['name']).astype(str)[M['obj']],pk))&~np.isin(np.asarray(M['name']).astype(str)[M['obj']],R_.get('leave',{}).get(name,())),px,box,mp,ss,under=ud,soft=so,whole_={g for t in SO if bone in t[:2] and t[:2] in R_.get('as_is',()) for g in t[5]},spare=[(t[2],R_['spare'][t[:2]]) for t in SO if bone in t[:2] and t[:2] in R_.get('spare',{})],alone=alone(GROUP[bone]),seam=sm.get(bone),tidy=R_.get('tidy',0.),mend=[np.array([str(q).endswith(e) for q in M['name']]) for e in (' joint',R_['mend'])] if R_.get('mend') else None,lift=R_.get('lift',{}).get(bone),floor=(lambda f:None if f is None else (np.isin(np.asarray(M['name']).astype(str),f[0]),)+tuple(f[1:]))(R_.get('floor',{}).get(bone)),feather=R_.get('feather',0.) if not so and bone in ('shin_n','shin_f','upperarm_f','forearm_n','forearm_f','hand_n','hand_f') else 0.)
         if ud is not None and ud is not under: np.minimum(under,ud,out=under)
         fr=R_.get('free',{}).get(GROUP[bone],0.);
         if fr and ch.shape[2]>12: ch[...,8:12]=ch[...,8:12]*(1-fr)+ch[...,12:16]*fr   # legs under an apron: seen only when they have left its shade

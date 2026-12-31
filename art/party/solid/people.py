@@ -323,9 +323,9 @@ def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,
         for z in (-3.6,3.6): q=smin(q,sd_cap(p,P(z*1.3,6,0),P(z,-5,0),7.*sc,6.8*sc),5*sc)
         return q
     _handmesh(G,chains,th,palm,P(0,-6,0),np.stack([r,-m,b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,palm=palm,chains=chains,thumb=th)
-def whole_arm(G,S,E,W,sfx,mat=TAN,k=1.,kf=1.,l=1.,tb=0.,h=1.6,out=V(0,0,1),bare=0.,elbow=17.5,slim=0.):
+def whole_arm(G,S,E,W,sfx,mat=TAN,k=1.,kf=1.,l=1.,tb=0.,h=1.6,out=V(0,0,1),bare=0.,elbow=17.5,slim=0.,wrist=1.,nub=9.5):
     """a strong bare arm as one limb with one outline, from the cap of the shoulder to the wrist (after the Thornguard's): two fields that
-    each end in the same full ball about the elbow, so that it stays round however far it bends or opens. k: how thick the upper arm is (1: a cap of 31, 21 above the elbow), kf the forearm; l: how long its muscles are, 1 for an upper arm of 95. bare: where the bare part begins (0..1 down the upper arm: nothing of it lies hidden in a sleeve and breaks through a fold). elbow: the radius of the ball both halves end in. slim: 0..1, how flat the muscle at the back of the upper arm lies and how small the shoulder's cap is (an arm that comes out from under a cape's hem flares there else)"""
+    each end in the same full ball about the elbow, so that it stays round however far it bends or opens. k: how thick the upper arm is (1: a cap of 31, 21 above the elbow), kf the forearm; l: how long its muscles are, 1 for an upper arm of 95. bare: where the bare part begins (0..1 down the upper arm: nothing of it lies hidden in a sleeve and breaks through a fold). elbow: the radius of the ball both halves end in. slim: 0..1, how flat the muscle at the back of the upper arm lies and how small the shoulder's cap is (an arm that comes out from under a cape's hem flares there else). wrist: how thick the forearm still is at the wrist (under 1 for a hand bent back: its end stood out there like a ball). nub: how far out the elbow's point stands; 7.5 and it stays within the upper arm's round end (at 9.5 its line looks out behind that as a grey smear where the piece on top thins out)"""
     S,E,W=(np.asarray(q,float) for q in (S,E,W));T=nrm(E-S);T2=nrm(W-E);bk=nrm(-(nrm(S-E)+nrm(W-E)));fr=perp(-bk,T);o=np.cross(T,fr);o=o if o@out>0 else -o
     ax=np.stack([fr,T,o]);L=np.linalg.norm(E-S);L2=np.linalg.norm(W-E);R=lambda *q:np.array(q)*np.array([k,l*L/95.,k]);P=lambda t,x=0.,z=0.:S+T*L*t+(fr*x+o*z)*k
     u2=perp(-bk,T2);w2=np.cross(T2,u2);w2=w2 if w2@out>0 else -w2;ax2=np.stack([u2,T2,w2]);R2=lambda *q:np.array(q)*np.array([kf,l*L2/95.,kf]);Q=lambda t,x=0.,z=0.:E+T2*L2*t+(u2*x+w2*z)*kf
@@ -335,8 +335,8 @@ def whole_arm(G,S,E,W,sfx,mat=TAN,k=1.,kf=1.,l=1.,tb=0.,h=1.6,out=V(0,0,1),bare=
         d=smin(d,sd_ell(p,P(.52,8,2),ax,R(19.5,47,19.5)),9);d=smin(d,sd_ell(p,P(.50+.08*slim,-10+4*slim,3),ax,R(19-3*slim,46-10*slim,19)),8);d=smin(d,sd_ell(p,P(.60,-8,9),ax,R(10,26,10)),7)
         d=smin(d,sd_cap(p,P(.10,11,3),P(.80,5,2),16*k,13.*k),8);return d if not bare else np.maximum(d,(P(bare)-p)@T)
     def fo(p):
-        d=sd_cap(p,E,Q(1.05),re,11.8*kf);d=smin(d,sd_ell(p,Q(.30,-5,3),ax2,R2(14.5,40,15.5)),9);d=smin(d,sd_ell(p,Q(.30,5.5,5),ax2,R2(14,40,14.5)),9)
-        return smin(d,sd_cap(p,E+bk*9.5*k,Q(.8,-6,1),8.5*k,3.2*kf),7)   # the elbow's point and the ridge below it belong to the forearm and turn with it
+        d=sd_cap(p,E,Q(1.05),re,11.8*kf*wrist);d=smin(d,sd_ell(p,Q(.30,-5,3),ax2,R2(14.5,40,15.5)),9);d=smin(d,sd_ell(p,Q(.30,5.5,5),ax2,R2(14,40,14.5)),9)
+        return smin(d,sd_cap(p,E+bk*nub*k,Q(.8,-6,1),8.5*k,3.2*kf),7)   # the elbow's point and the ridge below it belong to the forearm and turn with it
     for b,fn in (('upperarm_',up),('forearm_',fo)):
         a_,b_=(S,E) if b[0]=='u' else (E,W);Vv,F,N=mesh_sdf(fn,np.minimum(a_,b_)-62,np.maximum(a_,b_)+62,h);el=np.linalg.norm(Vv-(E+bk*17*k),axis=1);G.add(Vv,F,mat,b+sfx,N=N,uv=np.stack([(Vv-a_)@o,(Vv-a_)@nrm(b_-a_)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=9700+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(el/11)**2),tb=tb)
 def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True,cut=0.,crook=False,nest=0.):
@@ -1076,8 +1076,8 @@ def parted(G,p,at,panels,out,over=.30,sink=4.,grp=9890,whole=()):
         a=float(np.angle(np.exp(1j*np.asarray(at(q),float)).mean()));i=next((i for i,(b,u0,u1,r) in enumerate(panels) if abs(rel(a,(u0+u1)/2))<=(u1-u0)/2),-1)
         if i>=0: q['W']=np.zeros_like(q['W']);q['W'][:,G.B.bn.index(panels[i][0])]=1
     return new
-def ankle_round(G,K,A,sfx,back=12.,slack=1.02):
-    """after boot(): the lower end of the shaft made round about the ankle A, as wide behind and before as it is just above it. Its corner stood out behind like a torn flap as soon as the shin leaned over the foot (use with boot(stump=45, seams=False))"""
+def ankle_round(G,K,A,sfx,back=12.,slack=1.02,within=None):
+    """after boot(): the lower end of the shaft made round about the ankle A, as wide behind and before as it is just above it. Its corner stood out behind like a torn flap as soon as the shin leaned over the foot (use with boot(stump=45, seams=False)). within: only so near the ankle (units): over a shin that leans far, the toe else counts as part of the ankle and is drawn into it"""
     i=G.B.bn.index('shin_'+sfx);K,A=np.asarray(K,float),np.asarray(A,float);d=nrm((A-K)*V(1,1,0));e=V(-d[1],d[0],0)
     for p in G.B.P:
         if p['name']!='boot' or p['W'][:,i].mean()<.5: continue
@@ -1085,7 +1085,164 @@ def ankle_round(G,K,A,sfx,back=12.,slack=1.02):
         p['V']=A*V(1,1,0)+d*np.where(s>0,s*k,s)[:,None]+e*(x*k)[:,None]+p['V']*V(0,0,1);Rb=min(R)*.88
     for p in G.B.P: # and the foot's own end within it is a ball about the same point
         if p['name']!='shoe' or p['W'][:,G.B.bn.index('foot_'+sfx)].mean()<.5: continue
-        q=(p['V']-A)*V(1,1,0);l=np.linalg.norm(q,axis=1);k=1+(np.minimum(Rb/np.maximum(l,1e-6),1.)-1)*ss(-9.,1.,-(q@d));p['V']=p['V']+q*(k-1)[:,None]
+        q=(p['V']-A)*V(1,1,0);l=np.linalg.norm(q,axis=1);k=1+(np.minimum(Rb/np.maximum(l,1e-6),1.)-1)*ss(-9.,1.,-(q@d))*(1. if within is None else ss(within,within*.72,l));p['V']=p['V']+q*(k-1)[:,None]
 def unshaded(M,bones):
     """M['nc'] also for what dangles on these bones: its shadow would stay behind on the coat, a dark patch in its shape, when it swings"""
     b=list(M['bones']);w=M['W'][M['F'][:,0]][:,[b.index(q) for q in bones]].sum(1)>.5;M['nc']=w if M.get('nc') is None else M['nc']|w
+def shoulder_in(G,S,R,bone,mat,grp,name='shoulder arm',k=(1.,1.,1.),arm=None,way=None,loose=False,**a):
+    """the round of a shoulder, on the trunk's bone: skin (or shirt) in the armhole that stays there when the arm turns. The arm's own upper end is a round about the same joint S and thins out over this one (RIGS soft_at=[('upperarm_n','torso','upperarm_n',22.)],
+    one group with the arm; its name ends in 'arm', for 'mend', and a RIGS 'floor' for it keeps the armhole's shade off it): so no end of an arm is ever seen, at any angle. R: about the arm's own half width at the joint, or a hair less. arm: the arm's pieces, way: down the arm: what of its upper end stands wider than this round is drawn in, or it would lie half clear over what is beside the armhole. loose: a wide sleeve, drawn in only close about the joint (drawn in as a bare arm is, its folds were pressed into black splinters)"""
+    S=np.asarray(S,float);G.sj=getattr(G,'sj',[])+[(S,R*1.5,grp)]
+    for p in arm or (): # behind the joint within the round; from the joint on no wider than it at first, so that the two outlines run into each other at any angle (a wide end hung over the armhole like a flap)
+        if loose: q=p['V']-S;t=q@nrm(way);l=np.linalg.norm(q,axis=1);p['V']=S+q*np.where(t<R*.8,np.minimum(1.,(R-5.+.85*np.maximum(t,0))/np.maximum(l,1e-6)),1.)[:,None];continue
+        w=nrm(way);q=p['V']-S;t=q@w;v=q-t[:,None]*w;l=np.linalg.norm(v,axis=1);lim=np.where(t>0,R-1.2+.40*np.maximum(t-7,0),np.sqrt(np.maximum((R-1.2)**2-t**2,1.)));k_=np.minimum(1.,lim/np.maximum(l,1e-6));p['V']=S+np.maximum(t,-R*.8)[:,None]*w+v*k_[:,None]
+    kw=dict(tint=.04,rnd=.5,lw=1.05,wr=.10);kw.update(a);return G.ball(S,(R*k[0],R*k[1],R*k[2]),mat,bone,nu=64,nv=44,name=name,grp=grp,**kw)
+def arm_flap(G,X,S,cols,bone,mat,out,R=34.,name='flap',lift=1.2,drop=2.5,lining=None,nu=64,nv=44,full=0.,**k):
+    """the part of a short cape that lies over the near arm, a piece of its own on a loose bone under the upper arm (RIGS loose={bone: ('upperarm_n','cloth',CAPE_ARM)}; the arm's layer after the cape's, this one after the arm's): cut round above like a sleeve's head, an arc of radius R
+    about the shoulder's joint S, so that it lies in the same place however far the arm goes up or back; below it widens to the cape's hem. The arm always comes out from under a hem, and its top end is never seen. X: the cape's grid (rows from the neck down); cols: its columns between which the flap reaches at the hem
+    (behind, in front); full: how far its front side swells out below the arc (behind, where a cape turns from us, it would fold over itself), for a sleeve that would look over them. A true seam, unlike over_again(), which fades: use it where the seam may be seen (it is one a tailor would make). returns the flap's grid, rows from the arc to the hem"""
+    from scipy.interpolate import LinearNDInterpolator,NearestNDInterpolator
+    from scipy.ndimage import gaussian_filter as gf2
+    S=np.asarray(S,float);a,b=cols;nr=X[:,min(a,b)-6 if min(a,b)>=6 else 0:max(a,b)+7].reshape(-1,3);L=LinearNDInterpolator(nr[:,:2],nr[:,2]);N_=NearestNDInterpolator(nr[:,:2],nr[:,2]);u=np.linspace(0,1,nu);v=np.linspace(0,1,nv)[:,None]
+    c=a+(b-a)*u;H=np.stack([np.interp(c,np.arange(X.shape[1]),X[-1,:,i]) for i in range(3)],1);H2=np.stack([np.interp(c,np.arange(X.shape[1]),X[-4,:,i]) for i in range(3)],1);H=H+nrm(H-H2)*drop
+    T=S[:2]+R*np.stack([-np.cos(np.pi*u),np.sin(np.pi*u)],1);T=T if H[0,0]<H[-1,0] else T[::-1];w=v**.9;P=T[None]*(1-w[...,None])+H[None,:,:2]*w[...,None];P[...,0]+=full*(np.sign(H[-1,0]-H[0,0])*(2*u-1)).clip(0)[None]*np.sin(np.pi*np.minimum(v*1.4,1));z=L(P[...,0],P[...,1]);z=np.where(np.isnan(z),N_(P[...,0],P[...,1]),z)
+    x_,y_=((P[...,k]-P[...,k].mean())/P[...,k].std() for k in (0,1));B_=np.stack([x_**p*y_**q for p in range(5) for q in range(5-p)],-1);W_=np.ones(z.shape);W_[:,:5]=W_[:,-5:]=.15;A=np.linalg.lstsq((B_*W_[...,None]).reshape(-1,B_.shape[-1]),(z*W_).ravel(),rcond=None)[0];q=B_@A;e=np.minimum(np.linspace(0,1,nu),np.linspace(1,0,nu))
+    z=q+np.clip(gf2(z-q,1.6,mode='nearest'),-5,5)*ss(0,.12,e)+3.+lift;Y=np.dstack([P,z])   # one easy swell with the cape's folds in it; toward its edges none: where a cape turns from us its own depth runs steep and the edge came out torn
+    cloth(G,Y,k.pop('th',2.4),mat,bone,out,up=2,name=name,lining=lining,**k);return Y
+CAPE_ARM=dict(g=.10,z=.85,max=14.,i=.2,f=8.,free=True)   # how it goes with the arm: nearly stiffly, hanging back a little
+def limb_light(G,M,w=1.):
+    """after pack(): the skin or cloth of a limb within reach of a soft joint (G.sj: sleeve(elbow=), whole_arm) is lit as a plain round limb about its own bone. The elbow's point, the ridge below it and the round end turn their surface down or back there; when the arm is straight that patch lies in the middle of it and stood as a dark wedge with a hard edge
+    (all four Elementalists; found by leaving out one map at a time: it was the directions of the surface, not tone, shade or openness). w: how much (cloth with folds: .8)"""
+    J=dict(M['J'],**M.get('PIV',{}));dn=dict(upperarm='forearm',forearm='hand',thigh='shin',shin='foot');names=list(M['bones']);b=M['W'].argmax(1);vo=np.zeros(len(M['V']),int);vo[M['F'].ravel()]=np.repeat(M['obj'],3);gv=M['G'][vo];N=M['N']
+    for E,r,g in getattr(G,'sj',[]):
+        for i,q in enumerate(names):
+            if q[:-2] not in dn or dn[q[:-2]]+q[-2:] not in J or q not in J: continue
+            m=np.nonzero((gv==g)&(b==i)&(np.linalg.norm((M['V']-E)*V(1,1,.6),axis=1)<r*1.5))[0]
+            if not len(m): continue
+            a,c=np.asarray(J[q],float),np.asarray(J[dn[q[:-2]]+q[-2:]],float);T=nrm(c-a);p=M['V'][m];d=p-E;s=d@T;ra=d-np.outer(s,T);l=np.linalg.norm(ra,axis=1);far=np.linalg.norm(d*V(1,1,.6),axis=1)/r;k=w*ss(1.5,.75,far)*ss(1.,4.,l)
+            front=(N[m]*(ra/np.maximum(l,1e-6)[:,None])).sum(1)>-.2;k=k*front;n=N[m]*(1-k)[:,None]+ra/np.maximum(l,1e-6)[:,None]*k[:,None];N[m]=nrm(n).astype(N.dtype)
+# ---- old ink as a drawing: lines laid on a body as the picture shows it (the Catalyst, 2026-12-31)
+class Seen:
+    """pieces (what G.add gives back) as the picture shows them: at(xy) gives the point of their nearest side under each place of the picture (units from the middle and the floor, as the game's bones are set), and which piece it is (-1: beside them).
+    A line that crosses a joint is laid out in the picture, where the joint turns, once on each of the two pieces"""
+    def __init__(s,pieces):
+        from trimesh.ray.ray_pyembree import RayMeshIntersector
+        import trimesh
+        from show import DIST,HCAM
+        s.P=pieces;o=0;Q=[];F=[];s.id=[]
+        for i,p in enumerate(pieces): Q.append(p['V']);F.append(p['F']+o);o+=len(p['V']);s.id.append(np.full(len(p['F']),i))
+        s.id=np.concatenate(s.id);s.I=RayMeshIntersector(trimesh.Trimesh(np.vstack(Q),np.vstack(F),process=False));s.c=V(0,HCAM,DIST)
+    def at(s,xy):
+        xy=np.asarray(xy,float);d=nrm(np.c_[xy,np.zeros(len(xy))]-s.c);loc,ray,tri=s.I.intersects_location(np.broadcast_to(s.c,d.shape),d,multiple_hits=False);P=np.full((len(xy),3),np.nan);k=np.full(len(xy),-1);P[ray]=loc;k[ray]=s.id[tri];return P,k
+def picture(p):
+    """a point of space as a place in the picture (Seen)"""
+    from show import DIST,HCAM
+    p=np.asarray(p,float);k=DIST/(DIST-p[...,2]);return np.stack([p[...,0]*k,HCAM+(p[...,1]-HCAM)*k],-1)
+def brushed(G,S,strokes,mat,tb=0.,lift=.35,name='ink',sub=1):
+    """strokes [(xy, r)] in ink on the pieces of a Seen: xy (n,2) in the picture, r half the breadth, a number or one a point: a brush that swells and thins. All of them one cut-out a piece. S may be (piece, fn): then xy are places on the piece itself, fn(xy) gives the points"""
+    from scipy.spatial import cKDTree
+    Q=[];R=[];K=[]
+    for xy,r in strokes:
+        xy=np.asarray(xy,float);r=np.broadcast_to(r,len(xy)).astype(float);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(xy,axis=0),axis=1))];t=np.arange(0,d[-1]+1e-6,.5);q_=np.stack([np.interp(t,d,xy[:,i]) for i in (0,1)],1);P,k=(S[1](q_),np.zeros(len(q_),int)) if isinstance(S,tuple) else S.at(q_);Q.append(P);K.append(k);R.append(np.interp(t,d,r))
+    Q,R,K=np.vstack(Q),np.concatenate(R),np.concatenate(K);o=[]
+    for i,p in enumerate(S[:1] if isinstance(S,tuple) else S.P):
+        m=K==i
+        if m.sum()<3: continue
+        T=cKDTree(Q[m]);r_=R[m];rm=float(r_.max())
+        def fn(q): d,j=T.query(q,k=min(8,int(m.sum())),distance_upper_bound=rm+14.);j=np.minimum(j,len(r_)-1);return np.where(np.isfinite(d),d-r_[j],20.).min(1)
+        o.append(inlay(G,p,fn,mat,sub=sub,near=rm+7.,tb=tb,name=name,lift=lift))
+    return [q for q in o if q is not None]
+def course_line(kind,xy,seed=0,bold=1.,scars=(),end=0.,amp=1.,start=0.,calm=()):
+    """one of the six courses drawn along the path xy (n,2) in its own hand: strokes for brushed(). fire in flicks, water in waves, lightning in angles, frost in short barbs, toxin in drops, void a plain dark band. No two repeats alike. scars: (where 0..1, how long): the line is
+    broken there; end, start: over how many units it thins out to nothing at its last and first point; calm: [(where, how wide)] in units along it: there it swings half as far (a joint, where lines run close)"""
+    g=np.random.default_rng(seed);xy=np.asarray(xy,float);d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(xy,axis=0),axis=1))];L=d[-1];n=max(int(L/.8),6);t=np.linspace(0,L,n);C=np.stack([np.interp(t,d,xy[:,i]) for i in (0,1)],1);T=np.gradient(C,axis=0);T/=np.maximum(np.linalg.norm(T,axis=1,keepdims=True),1e-9);N=np.stack([-T[:,1],T[:,0]],1);out=[]
+    am=lambda s:amp*np.prod([1-.6*np.exp(-((s-a_)/w_)**2) for a_,w_ in calm],0) if len(calm) else amp*np.ones(np.shape(s))
+    j=g.random(4)*6;I=lambda s:np.stack([np.interp(s,t,C[:,i]) for i in (0,1)],-1);In=lambda s:np.stack([np.interp(s,t,N[:,i]) for i in (0,1)],-1);It=lambda s:np.stack([np.interp(s,t,T[:,i]) for i in (0,1)],-1);pt=lambda s,o:I(s)+In(s)*np.asarray(o,float)[...,None]
+    thin=lambda s:(np.clip((L-s)/end,0,1)**.7 if end else 1.)*(np.clip(s/start,0,1)**.7 if start else 1.);hurt=lambda s:np.any([np.abs(s-q*L)<l/2 for q,l in scars],0) if len(scars) else np.zeros(np.shape(s),bool)
+    def line(o,r): # split at the scars
+        ok=~hurt(t);k=0
+        while k<n:
+            if not ok[k]: k+=1;continue
+            e=k
+            while e+1<n and ok[e+1]: e+=1
+            if e-k>2: q=np.minimum(np.arange(k,e+1)-k if k else 9,e-np.arange(k,e+1) if e<n-1 else 9);out.append((C[k:e+1]+N[k:e+1]*o[k:e+1,None],(r*thin(t))[k:e+1]*np.clip(.45+q*.25,0,1)))
+            k=e+1
+    way=lambda a:np.interp(t,np.arange(len(a))*L/(len(a)-1),a)
+    if kind=='void': line(.5*np.sin(t*.09+j[0]),bold*2.5*(1+.16*np.sin(t*.13+j[1])+.10*np.sin(t*.37+j[2])))
+    elif kind=='water':
+        f=np.cumsum(.8/(18.+4.*np.sin(t*.07+j[0]))*np.ones(n))*2*np.pi;line(am(t)*3.3*np.sin(f+j[1])*(1+.2*np.sin(t*.05+j[2])),bold*2.2*(1+.30*np.cos(f*2+2*j[1]+.6)))
+    elif kind=='lightning':
+        s=[0.];sg=1
+        while s[-1]<L: s.append(s[-1]+(8.+8.*g.random()))
+        s=np.array(s[:-1]+[L]);o=np.array([(1 if i%2 else -1)*(2.6+2.8*g.random()) for i in range(len(s))])*am(s);o[0]=o[-1]=0;ln=np.interp(t,s,o);line(ln,bold*2.4*(1+.25*np.interp(t,s,g.random(len(s))*2-1)))
+    elif kind=='frost':
+        line(0*t,bold*1.7*(1+.15*np.sin(t*.2+j[0])));s=4.
+        while s<L-3:
+            if not hurt(s):
+                for sg in (1,-1): l=(4.6+2.8*g.random())*float(am(s))*float(thin(s));a=pt(s,0.);b=a+It(s)*l*.75+In(s)*sg*l;out.append((np.array([a,(a+b)/2,b]),bold*np.array([1.5,1.3,.6])*max(float(thin(s)),.3)))
+            s+=6.5+4.5*g.random()
+    elif kind=='toxin':
+        s=2.
+        while s<L-3:
+            l=6.+4.*g.random();r_=bold*(2.3+1.*g.random())*max(float(thin(s+l/2)),.25)
+            if not hurt(s+l/2): q=np.linspace(0,1,7);out.append((pt(np.minimum(s+l*q,L),(.5*np.sin(s))+0*q),r_*np.interp(q,[0,.25,.6,1],[.75,1.,.7,.25])))
+            s+=l+2.8+2.2*g.random()
+    elif kind=='fire':
+        line(.8*np.sin(t*.11+j[0]),bold*2.1*(1+.22*np.sin(t*.17+j[1])));s=3.+4*g.random()
+        while s<L-6:
+            if not hurt(s): sd=1 if g.random()<.72 else -1;l=(7.+5.*g.random())*float(am(s))*max(float(thin(s)),.3);a=pt(s,0.);w=It(s);v=In(s)*sd;q=np.linspace(0,1,8)[:,None];out.append((a+w*l*(q-.35*q**2)*1.2+v*l*(.95*q**1.2-.25*q**3),bold*np.interp(q[:,0],[0,.35,1],[2.,1.8,.3])))
+            s+=7.5+7.*g.random()
+    return out
+def calm_face(H,n=30,name='face'):
+    """the cheek, temple, jaw and skull of a face shaded as one warm mass: the way its surface looks is eased over some n**.5 units there; eyes, nose, lips and the brow's edge keep theirs. Every small swell of a cheek else took a light or dark patch of its own (camouflage)"""
+    from scipy.sparse import coo_matrix,diags
+    p=next(q for q in reversed(H.G.B.P) if q['name']==name);F=p['F'];k=len(p['V']);i=F[:,[0,1,2]].ravel();j=F[:,[1,2,0]].ravel();A=coo_matrix((np.ones(len(i)*2),(np.r_[i,j],np.r_[j,i])),(k,k)).tocsr();A=diags(1/np.maximum(np.asarray(A.sum(1)).ravel(),1))@A
+    x,y,z=H.loc(p['V']).T;z=np.abs(z);keep=np.maximum.reduce([np.exp(-np.maximum(np.hypot((y+1)/9,(z-14.)/11)-.75,0)**2*9)*(x>18),np.exp(-np.maximum(np.hypot((y+20)/19,z/10.5)-.8,0)**2*9)*(x>24),np.exp(-np.maximum(np.hypot((y+30)/5,z/16)-.8,0)**2*9)*(x>24)]);w=(1-np.clip(keep,0,1))[:,None];N=p['N'].copy()
+    for _ in range(n): N=N+(A@N-N)*w*.8
+    p['N']=nrm(N)
+def follow(G,src,where,bone,grp,*fades):
+    """what is worn over a limb once more, on a loose bone under that limb (RIGS loose={bone: ('thigh_n','cloth',..)}): everything on the bone `src` (cloth, lining, hem, stitches, signs) where where(points)<0, drawn right after it. At rest the two are one; when the thigh goes far back the cloth goes with it and the leg does not stand
+    out behind the skirt as if it were beside it. As over_again(), for a whole panel with what is sewn to it. fades: (at, way, length) as there; they hold for the cloth and its lining"""
+    i=G.B.bn.index(src);j=G.B.bn.index(bone);gs=set()
+    for p in [p for p in G.B.P if p['W'][:,i].mean()>.5]:
+        m=where(p['V'][p['F']].mean(1))<0
+        if not m.any(): continue
+        u,iv=np.unique(p['F'][m].ravel(),return_inverse=True);W=np.zeros((len(u),p['W'].shape[1]),p['W'].dtype);W[:,j]=1;q=dict(p,F=iv.reshape(-1,3),W=W,**{z:p[z][u] for z in ('V','N','uv','tb','wr')})
+        if m.mean()<.999: p['grp']=p['grp'] or grp+len(gs);q['grp']=p['grp'];gs.add(p['grp'])
+        G.B.P.append(q)
+    if not hasattr(G,'soft'): G.soft=[]
+    G.soft+=[(bone,None,np.asarray(at,float),nrm(np.asarray(way,float)*V(1,1,0)),float(ln),sorted(gs)) for at,way,ln in fades]
+def low_shoe(G,s,P,k,cloth_=RAW,leather=DLEATH,lace=HEMP,top=(29.,21.,32.),tb=0.,band=True):
+    """after boot(fasten=None) and ankle_round(): the boot becomes a low turned shoe over a wrapped foot. What stands above the shoe's mouth (top: its height behind, at the sides, over the instep, in the foot's own units) is wound cloth, and so is the whole shaft; the mouth has a rolled edge, a lace drawn
+    through it and tied over the instep; band: one turn of the cloth crosses the instep. P: what boot() gives back; k: len(G.B.P) before it"""
+    o=P(0,0,0);ax=np.stack([P(1,0,0)-o,P(0,1,0)-o,P(0,0,1)-o]);sc=float(np.linalg.norm(ax[0]));ft='foot_'+s;Y=lambda a:np.interp(np.abs(a),[0,.5,1.2,2.2,np.pi],[top[2],top[2]-1.5,top[1]+1.5,top[1],top[0]])
+    for p in G.B.P[k:]:
+        if p['name']=='boot': p['mat']=cloth_;p['wr']=p['wr']*.3
+    i=max(i for i,p in enumerate(G.B.P) if p['name']=='shoe' and i>=k);p=G.B.P[i];v=((p['V']-o)@ax.T/sc**2);loc=v[p['F']].mean(1);a=np.arctan2(loc[:,2],loc[:,0]+3);up=(loc[:,1]>Y(a))&(loc[:,0]<26);out=[]
+    for m in (~up,up): u,iv=np.unique(p['F'][m].ravel(),return_inverse=True);out.append(dict(p,F=iv.reshape(-1,3),**{q:p[q][u] for q in ('V','N','uv','tb','wr','W')}))
+    out[0]['grp']=0;out[1].update(mat=cloth_,name='wrap');out[1]['wr']=out[1]['wr']*0;G.B.P[i]=out[0];G.B.P.append(out[1])
+    n=72;a=np.linspace(0,2*np.pi,n,endpoint=False);c=np.stack([P(-3,y,0) for y in Y(np.angle(np.exp(1j*a)))-.6]);D=nrm(np.outer(np.cos(a),ax[0])+np.outer(np.sin(a),ax[2]));r=taut(np.nan_to_num(hug(G,(ft,),c,D,70.,only=('shoe','wrap')),nan=16.),2);q=c+D*(r+.2)[:,None];G.tube(np.vstack([q,q[:1]]),1.7*sc,leather,ft,m=9,lw=.6,name='hem',tb=tb+.06,wr=.5,cap=False)
+    q2=c-ax[1]*3.6+D*(np.nan_to_num(hug(G,(ft,),c-ax[1]*3.6,D,70.,only=('shoe',)),nan=16.)+.7)[:,None] # the lace: in and out of slits below the edge
+    for j in range(0,n,6): G.tube(q2[[(j+e)%n for e in range(4)]],.95*sc,lace,ft,m=6,lw=.35,name='lace')
+    e=q[0]+D[0]*2.+ax[1]*1.;z=ax[2]*(1 if (ax[2]@V(0,0,1.))>0 else -1);G.ball(e,(3.,2.4,2.8),lace,ft,name='knot',lw=.5)
+    for g,l in ((1.,13.),(.35,10.)): G.tube(spline(np.array([e,e+z*5*g+ax[0]*4+ax[1]*2.5,e+z*9*g+ax[0]*l*.7-ax[1]*3,e+z*11*g+ax[0]*l-ax[1]*8]),12),[1.2,1.1,.8],lace,ft,m=6,lw=.4,name='loose end')
+    if band: # over the instep and round behind the heel above the shoe
+        c=P(1,34,0);w=nrm(ax[0]*.92-ax[1]*.40);D=np.outer(np.cos(a),w)+np.outer(np.sin(a),nrm(ax[2]));R=[]
+        for e_ in np.linspace(-1,1,7): c_=c+nrm(np.cross(w,ax[2]))*(-e_*7.5*sc);R.append(taut(np.nan_to_num(hug(G,(ft,),c_,D,60.,only=('wrap',)),nan=15.),2)+.8*(1-e_**4))
+        X=np.stack([c+nrm(np.cross(w,ax[2]))*(-e_*7.5*sc)+D*(R[j]+.5)[:,None] for j,e_ in enumerate(np.linspace(-1,1,7))]);G.sheet(lambda U,V_:X,n,7,1.8,cloth_,ft,out=lambda p:p-c,closed=True,name='bandage',uvs=(100,15),lw=.9,tint=.13,tb=tb)
+def end_within(G,E,W,bone,grp,k=.07,over=9.):
+    """before pack(): the round end that the piece on top (a forearm from the elbow E to the wrist W) has behind its joint is drawn in by the share k, so that it lies wholly within the end of the piece below. Where it looked out by a hair at rest it was drawn with a line, and with the arm straight that line stood as an arc in the middle of the limb"""
+    i=G.B.bn.index(bone);E=np.asarray(E,float);T=nrm(np.asarray(W,float)-E)
+    for p in G.B.P:
+        if p['grp']!=grp or p['W'][:,i].mean()<.5: continue
+        d=p['V']-E;s=d@T;p['V']=E+d*(1-k*ss(4.,-over,s))[:,None]
+def worn(G,O,out,x,y,ex,ey,bones,mat,bone,lift=2.2,th=2.,nu=56,nv=16,only=None,skip=(),ease=1.6,name='plate',belly=0.,reach=90.,**k):
+    """a cupped plate that lies on what is under it: seen from the middle O of a joint or limb it reaches ex radians along x and ey along y round the direction out. An elbow piece made so follows the elbow; a dish set beside it stood off like a saucer. belly: how much further its middle stands out. Returns its grid, rows from the middle to the rim"""
+    from scipy.ndimage import gaussian_filter as gf2,maximum_filter as mf
+    out,x,y=nrm(out),nrm(x),nrm(y);a=np.linspace(0,2*np.pi,nu,endpoint=False)[None];q=np.linspace(.03,1,nv)[:,None];D=nrm(out[None,None]+x*np.tan(q*ex*np.cos(a))[...,None]+y*np.tan(q*ey*np.sin(a))[...,None]);r=hug(G,bones,np.asarray(O,float),D.reshape(-1,3),reach,only=only,skip=skip).reshape(D.shape[:2]);r=np.where(np.isnan(r),np.nanmedian(r),r);r=gf2(mf(r,(3,5),mode=('nearest','wrap')),(ease,ease*1.6),mode=('nearest','wrap'));r[0]=r[0].mean()
+    X=np.asarray(O,float)+D*(r+lift+belly*(1-q**2))[...,None];G.sheet(smoothgrid(X,nu,nv,True),nu,nv,th,mat,bone,out=lambda p:p-np.asarray(O,float),closed=True,name=name,uvs=(110,24),**k);return X
+def round_soft(G,p,d,lead,w,bone,what='sash',lift=1.2,rb=1.2,a0=-62.,a1=128.,mat=LEATH,name='loop',n=40,**k):
+    """as parts.over(), for a sash or another soft roll: over() goes over its top at the height of its fullest place and stands up there like a hook. Here the strap lies on the roll itself all the way round its upper edge and down behind. p: about where on it, d: outward; lead: the way up to its foot from the thing carried"""
+    from scipy.ndimage import gaussian_filter1d as gf
+    d=nrm(np.asarray(d,float)*V(1,0,1));p=np.asarray(p,float);f=hug(G,(bone,),p-d*40+UP*np.linspace(-9,9,7)[:,None],np.repeat(d[None],7,0),90.,only=(what,));c=p-d*40+d*(float(np.nanmax(f))-7.);a=np.radians(np.linspace(a0,a1,24));D=np.outer(np.cos(a),d)+np.outer(np.sin(a),UP);r=hug(G,(bone,),c,D,60.,only=(what,));ok=np.isfinite(r);r=np.interp(np.arange(24),np.nonzero(ok)[0],r[ok]);r=np.maximum(gf(r,2.,mode='nearest'),r)
+    Q=np.vstack([np.asarray(lead,float),c+D*(r+lift)[:,None]]);P=spline(Q,n);T=nrm(np.gradient(P,axis=0));e=np.cross(UP,d);G.tube(P,w,mat,bone,rb=rb,up=nrm(np.cross(np.repeat(e[None],n,0),T))*np.sign((np.cross(e,T[n//2])@D[8]) or 1.),name=name,exp=4,m=12,**k)

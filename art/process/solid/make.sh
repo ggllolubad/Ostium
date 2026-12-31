@@ -4,7 +4,7 @@
 #   OUT=<dir> bash art/process/solid/make.sh full  <figure> ...    full size, export into the game's files, every check, every sheet
 #   OUT=<dir> bash art/process/solid/make.sh fights <figure> ...   each figure in a fight in four rooms: green nave, pale nave, forge, ice-blue mound
 # Figures by the names in their module's RIGS: base last_bastion thornguard ironwarden duelist bladedancer bloodletter executioner ...
-set -e
+set -e -o pipefail   # an export killed for memory must stop the run: hidden behind "| tail" it left old and new layers mixed in the game (2026-12-31)
 H=$(cd "$(dirname "$0")/../../.." && pwd); K=$H/art/party/solid; L=$H/art/process/solid; export OUT=$(mkdir -p ${OUT:?set OUT to a scratch folder}; cd $OUT && pwd); w=$1; shift; cd $K; [ -f pen.so ] || bash mk.sh
 of() { python3 $L/figs.py $1; }   # figure -> module, rig key, hero:path
 for f in "$@"; do read m key pick < <(of $f)
