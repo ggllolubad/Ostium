@@ -25,3 +25,6 @@ All twelve `game_<figure>` sheets of each man seen large, all 17 cells, the whol
 **Ironwarden, ours.** S: death (neck 3, shoulder_f 3) toggle, cord and far fur are drawn over the door while the man is behind it; the same with fur tufts in wide_swing (neck 16, shoulder_f 16). S mild: raised arm (shoulder_n 10, 11, 12, 14, 15) the shoulder's fur turns with the arm into a second pelt under it. C: two white scraps beside it (shoulder_n 11, 12, 14); thigh plate corner (knee_f 2, 10, 17).
 **Thornguard, ours.** S: overhead(_heavy), rally(_heavy), taunt(_heavy), wide_swing (shoulder_n and elbow_n 9, 10, 11, 12, 14, 15, 16) the chest chain and the padlock lie on top of the raised arm; wide_swing_heavy (17) the chain ends at the crook of the elbow. C: a black nick under the elbow (elbow_n 9 to 12, 14, 15). Far knee strap: goes round, no fault.
 **Motion:** the door goes through the floor in the leans; rally and taunt put the forearm over the eyes (all four); wide_swing_heavy lays the mace over the Last Bastion's visor; the Thornguard's stone leaves the floor in death (foot_n 4), a little in 2 and 3.
+
+## Closing grade, 2026-12-31 (rest / old motions / new motions)
+Bulwark A+/A/A, Thornguard A+/A-/A-, Ironwarden A+/A/A, Last Bastion A+/A/A. The whole list with places and cures: solid_first_eight_closing_2026-12-31.md.
