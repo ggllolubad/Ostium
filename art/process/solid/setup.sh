@@ -4,7 +4,7 @@
 # Nothing here writes to the repository.
 set -e
 cd "$(dirname "$0")/../../.."; export PLAY=${PLAY:-~/play}
-pip install -q --break-system-packages -r art/process/solid/requirements.txt 2>&1 | grep -v "notice\|WARNING" || true
+pip install -q --break-system-packages --root-user-action=ignore --disable-pip-version-check -r art/process/solid/requirements.txt
 python3 -c "import numpy,cv2,scipy,skimage,trimesh,embreex,PIL;print('python: numpy',numpy.__version__,'opencv',cv2.__version__)"
 bash art/party/solid/mk.sh; echo "pen: built"
 for q in gcc xvfb-run git; do which $q >/dev/null || echo "MISSING: $q (apt-get install gcc xvfb git)"; done

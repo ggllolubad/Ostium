@@ -1,7 +1,8 @@
-numpy>=2.5.3
-opencv-python-headless>=5.0.0.93
-scipy>=1.18.1
-scikit-image>=0.26.0
-trimesh>=5.2.6
-embreex>=4.4.0.post1
-pillow>=13.0.0.post1
+# versions the closed figures were made with (2026-12-31): numpy 2.5.3, opencv 5.0.0, scipy 1.18.1, scikit-image 0.26.0, trimesh 5.2.6, embreex 4.4.0, pillow 13.0.0
+numpy>=2.2
+opencv-python-headless>=4.10
+scipy>=1.15
+scikit-image>=0.25
+trimesh>=4.6
+embreex>=4.4
+pillow>=11
