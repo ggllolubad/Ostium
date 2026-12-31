@@ -1,0 +1,60 @@
+ok   settings: Graphics opens and the keys stay on it (Graphics)
+ok   settings graphics: 24 stops, each marked
+ok   settings: Sound opens and the keys stay on it (Sound)
+ok   settings sound: 12 stops, each marked
+ok   settings: Game opens and the keys stay on it (Game)
+ok   settings game: 17 stops, each marked
+ok   settings: Controls opens and the keys stay on it (Controls)
+ok   settings controls: 22 stops, each marked
+ok   settings: the arrows move a slider
+ok   settings: Esc closes them
+ok   yard: the keys stand on a house
+ok   yard: Enter on the church goes in
+ok   church: the keys come in on Prepare the expedition (Prepare the expedition)
+ok   church: 21 stops, each marked
+ok   church: Enter prepares
+ok   prepare: the keys stand on Descend (Descend)
+ok   prepare: 12 stops, each marked
+ok   prepare: Esc goes back to the doors
+ok   church: Esc goes back to the yard
+ok   prepare: Enter on Descend sets out
+ok   map: the keys come in on a room that can be entered
+ok   map: 6 stops, each marked
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   map: Esc opens the settings, the descent goes on
+ok   and closes them
+ok   map: Enter opens the company
+ok   company: 23 stops, each marked
+ok   company: Esc goes back to the map
+ok   event: the keys come in on the first choice
+ok   event: 3 stops, each marked
+ok   event: Enter chooses, and the keys stand on the way on (Onward)
+ok   place: the keys come in on a thing that can be taken (Sit a While)
+ok   place: 5 stops, each marked
+ok   place: Enter on the bottle, then on a hero, and he has drunk it
+ok   place: after the second thing the keys stand on the way on (Walk on)
+ok   reward card: 8 stops, each marked
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.
+          at: SpoilsView._key (res://scripts/spoils_view.gd:549)
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.
+          at: SpoilsView._loot_words (res://scripts/spoils_view.gd:959)
+ok   reward relic: 1 stops, each marked
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.
+          at: SpoilsView._key (res://scripts/spoils_view.gd:549)
+SCRIPT ERROR: Invalid access to property or key 'id' on a base object of type 'Dictionary'.
+          at: SpoilsView._loot_words (res://scripts/spoils_view.gd:959)
+ok   reward gear: 1 stops, each marked
+ok   reward talent: 3 stops, each marked
+ok   reward subclass: 3 stops, each marked
+ok   reward: the keys come in on the first card
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1448)
+ok   reward: Esc opens the settings and gives nothing up
+SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+          at: <anonymous lambda> (res://scripts/spoils_view.gd:772)
+ok   reward: Enter takes the card
+ok   fight: Tab does nothing, the fight has its own keys
+FAILS: 0
