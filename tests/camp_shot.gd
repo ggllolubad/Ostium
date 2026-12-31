@@ -2,7 +2,7 @@ extends SceneTree
 ## Pictures of the camp (scripts/camp_view.gd), out of a real run:
 ##   godot --path . --script res://tests/camp_shot.gd -- <out dir> <case> [case ...] --camp
 ## case: world:state[:party[:n]]     state: field, way, tend, forge, rune, hone, honehover, honesure, strike, rest1 (the night half spent), lean1 (the eye on its way), poor
-## party: bulwark,hexweaver/doomsayer,...   SHOT_SIZE=2560x1440 for another window
+## party: bulwark,hexweaver/doomsayer,...   SHOT_SIZE=2560x1440 for another window   STAND=5 waits five seconds first (to film the fire: --write-movie)
 var m: Node
 var out := ""
 func snap(n: String) -> void:
@@ -147,7 +147,7 @@ func shoot(c: String) -> void:
 		ui.show_field_camp()
 	else:
 		ui.show_waypoint()
-	await wait(1.6)
+	await wait(float(OS.get_environment("STAND")) if OS.get_environment("STAND") != "" else 1.6)
 	var tag := f[0] + "_" + state + ("_" + f[3] if f.size() > 3 else "")
 	match state:
 		"hone", "honehover", "honesure", "lean1":
@@ -169,10 +169,10 @@ func shoot(c: String) -> void:
 			await wait(0.95)
 		"tend":
 			press("Tend")
-			await wait(1.6)
+			await wait(float(OS.get_environment("STAND")) if OS.get_environment("STAND") != "" else 1.6)
 		"forge", "rune":
 			press("The Forge")
-			await wait(1.6)
+			await wait(float(OS.get_environment("STAND")) if OS.get_environment("STAND") != "" else 1.6)
 			if state == "rune":
 				press("Rune of Iron")
 				await wait(0.5)

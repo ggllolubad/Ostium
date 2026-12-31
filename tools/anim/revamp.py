@@ -224,8 +224,8 @@ def bulwark(d):
     d["mass"] = 1.9
     d.setdefault("dyn", {})["bedroll"] = {"g": 0.40, "z": 0.24, "max": 16.0, "i": 1.15, "f": 2.3}      # it jumps on his back with every step
     # he walks behind the door: it goes out before him at arm's length, and he steps no farther than it covers
-    d["gait"] = {"step": 0.92}
-    d["ahead"] = {"door": 30}
+    d["gait"] = {"step": 0.72}
+    d["ahead"] = {"door": 28}
     d["edge"] = {"bone": "mace", "from": 0.55}
     # he stands behind the door. now and then the weight goes from one leg to the other, and everything on him goes with it
     d["idle"] = stand(8.4,

@@ -1304,10 +1304,10 @@
  "hand": "hand_n",
  "mass": 1.9,
  "gait": {
-  "step": 0.92
+  "step": 0.72
  },
  "ahead": {
-  "door": 30
+  "door": 28
  },
  "edge": {
   "bone": "mace",
