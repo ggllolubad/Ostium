@@ -37,6 +37,7 @@ static func swirl(r: Rect2, strength := 1.0, foot := Color.BLACK) -> ColorRect:
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://shaders/door_swirl.gdshader")
 	m.set_shader_parameter("noise", UiCard.NOISE)
+	m.set_shader_parameter("worlds", load(DIR + "worlds.webp"))
 	m.set_shader_parameter("aspect", r.size.x / r.size.y)
 	m.set_shader_parameter("strength", strength)
 	m.set_shader_parameter("foot", Vector3(foot.r, foot.g, foot.b))

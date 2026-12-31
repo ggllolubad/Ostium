@@ -12,6 +12,10 @@ static var T := {}
 static func net(face: Array, cam: TableSet.Cam, move := Vector2.ZERO, about := Vector2.ZERO, k := 1.0) -> Array:
 	var P: Array = face.map(func(q): return Vector3(q[0], q[1], q[2]))
 	var out := []
+	if P.size() > 4:                                       # a curled sheet brings rows of its own, nine points in each
+		for q in P:
+			out.append(about + (cam.see(q) - about) * k + move)
+		return out
 	for j in NY + 1:
 		for i in NX + 1:
 			var a := i / float(NX)
@@ -20,17 +24,20 @@ static func net(face: Array, cam: TableSet.Cam, move := Vector2.ZERO, about := V
 
 ## A part of the clear sheet for one face, and its net: whatever is laid out in this rectangle is seen on that face. `tall`: how much longer it is drawn, to be read lying down.
 static func leaf(nets: Array, S: Array, tall := 1.25) -> Rect2:
+	var ny: int = S.size() / (NX + 1) - 1
 	var at := func(i: int, j: int) -> Vector2: return S[j * (NX + 1) + i]
-	var w: float = ((at.call(NX, 0) - at.call(0, 0)).length() + (at.call(NX, NY) - at.call(0, NY)).length()) * 0.5
-	var h: float = ((at.call(0, NY) - at.call(0, 0)).length() + (at.call(NX, NY) - at.call(NX, 0)).length()) * 0.5 * tall
-	var c: Vector2 = (at.call(0, 0) + at.call(NX, 0) + at.call(0, NY) + at.call(NX, NY)) * 0.25
+	var w: float = ((at.call(NX, 0) - at.call(0, 0)).length() + (at.call(NX, ny) - at.call(0, ny)).length()) * 0.5
+	var h := 0.0
+	for j in ny:
+		h += ((at.call(0, j + 1) - at.call(0, j)).length() + (at.call(NX, j + 1) - at.call(NX, j)).length()) * 0.5 * tall
+	var c: Vector2 = (at.call(0, 0) + at.call(NX, 0) + at.call(0, ny) + at.call(NX, ny)) * 0.25
 	var r := Rect2(c - Vector2(w, h) * 0.5, Vector2(w, h))
 	while nets.any(func(q): return Rect2(q.flat[0], q.flat[1], q.flat[2], q.flat[3]).intersects(r)):     # each is written on its own part of the clear sheet
 		r.position.y += 7.0
 	var pts := []
 	for q in S:
 		pts.append_array([q.x, q.y])
-	nets.append({"flat": [r.position.x, r.position.y, r.size.x, r.size.y], "n": [NX, NY], "p": pts})
+	nets.append({"flat": [r.position.x, r.position.y, r.size.x, r.size.y], "n": [NX, ny], "p": pts})
 	return r
 
 ## Lines: [words, stage px, colour, italic or a font of its own]. One too long for what it is written on is written smaller, then narrower.

@@ -846,7 +846,7 @@ func _talents(p: Dictionary) -> void:
 		b.mouse_exited.connect(func(): if is_instance_valid(c): c.z_index = 0; _dim(null); c.raise(Rect2(), 0.16))
 
 ## What each talent is, as a thing that lies there: [the thing, its size, how far it lies from its middle].
-const TALENT := {"tough": ["rope", 0.90, 0.0], "grit": ["helm", 0.86, 8.0], "iron_hide": ["scales", 0.78, 4.0], "steady": ["still_light", 0.98, 14.0], "sharp": ["whet", 0.78, 0.0], "studied": ["book", 0.86, 0.0], "quick": ["quick", 0.90, 0.0]}
+const TALENT := {"tough": ["rope", 1.04], "grit": ["shield", 1.0], "iron_hide": ["cuirass", 0.98], "steady": ["still_light", 0.98], "sharp": ["mark", 0.92], "studied": ["book", 1.0], "quick": ["quick", 0.96]}
 
 ## A level's three talents as things on the floor, each with a slip of paper before it (Cole, 2026-12-30). Pressed, it is taken.
 func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
@@ -864,7 +864,7 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		var t: Dictionary = Run.C.talents[k]
 		var w: Array = TALENT[k]
 		var x := 836.0 + (i - 1) * (322.0 if ruler else 404.0)
-		var at := Vector2(x, (520.0 if ruler else 430.0) + w[2])
+		var at := Vector2(x, 510.0 if ruler else 408.0)
 		var c := lit(at).lerp(Color.WHITE, 0.25)
 		var glow := Sprite2D.new()
 		glow.texture = load("res://assets/art/ui/shop/light.png")
@@ -875,8 +875,10 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		ui.screen.add_child(glow)
 		_gloom(at + Vector2(10, 40), Vector2(400, 260) * small, 0.7)
 		var g := WrittenOn.thing(w[0], c)
-		g.position = at
-		g.scale = Vector2.ONE * w[1] * small
+		var td: Dictionary = WrittenOn.things()[w[0]]                # as large as its place allows, its middle over the slip
+		var tk := minf(372.0 / float(td.w[0]), 306.0 / float(td.w[1])) * float(w[1]) * small
+		g.scale = Vector2(tk, tk)
+		g.position = at - (Vector2(td.o[0], td.o[1]) + Vector2(td.w[0], td.w[1]) * 0.5) * tk
 		ui.screen.add_child(g)
 		var na := Vector2(x + 2, (650.0 if ruler else 622.0))
 		var nk := 0.98 if ruler else 1.18
@@ -888,7 +890,7 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		s.scale = Vector2.ONE * nk
 		ui.screen.add_child(s)
 		WrittenOn.lay(words, nets, WrittenOn.net(note.face, near, na - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), nk), [[String(t.name), 31 if ruler else 38, Color("84190f")], [String(t.text).trim_suffix("."), 26 if ruler else 32, Color("2e1c14"), true]], 1.0)
-		var r := WrittenOn.box(w[0], at, g.scale.x).merge(WrittenOn.box(sl, na, nk)).grow(6.0)
+		var r := WrittenOn.box(w[0], g.position, tk).merge(WrittenOn.box(sl, na, nk)).grow(6.0)
 		var b := ui._btn(String(t.name), r.position, r.size, func():
 			UiFeel.seal(74.0, Vector2(-1, -1), 0.06)
 			Sfx.play("levelup")

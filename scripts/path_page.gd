@@ -112,7 +112,7 @@ static func _writ(words: Control, r: Rect2, path: String, name: String, dp: Stri
 	var pd: Dictionary = Paths.path(path)
 	var tx: Array = Run.C.subclass_text.get(path, ["", "", ""])
 	var x := r.position.x
-	var y := r.position.y
+	var y := r.position.y + 13.0                   # clear of the roll
 	var big := WrittenOn.pen(words, name.left(1), 88, UiStyle.font_bl, REDINK)
 	big.position = Vector2(x, y - 12)
 	var iw := UiStyle.font_bl.get_string_size(name.left(1), HORIZONTAL_ALIGNMENT_LEFT, -1, 88).x + 5.0
@@ -125,10 +125,10 @@ static func _writ(words: Control, r: Rect2, path: String, name: String, dp: Stri
 	sub.position = Vector2(x + iw + rw + 20.0, y + 38)
 	# the three steps
 	var top := y + 82.0
-	var line := y + r.size.y * MID                  # where the penwork runs across
+	var line := r.position.y + r.size.y * MID                  # where the penwork runs across
 	var all := range(3).map(func(i): return brief(String(tx[i])) + ".")
 	var wide3 := r.size.x - iw - 20.0
-	var fs := 33                                   # one size for the three, as large as all of them allow
+	var fs := 37                                   # one size for the three, as large as all of them allow
 	while fs > 15 and _deep(all, wide3, fs) > line - top - 4.0:
 		fs -= 1
 	var gap := clampf((line - top - 4.0 - _deep(all, wide3, fs)) / 3.0, 0.0, 12.0)
