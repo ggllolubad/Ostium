@@ -1,6 +1,6 @@
 # The 3D art pass (started 2026-12-30). Branch `art-3d`
 **Cole, 2026-12-30:** "I want to do the full 3D turned in 2D space ... anything else is just going to be a Band-Aid fix." Every figure is built as a solid, lit, then drawn in ink from the fight's angle. The game shows pictures and stays side-on. The designs stay; the old drawing is the blueprint. Several weeks of usage are fine. "Work from what you see the most to what you see the least."
-Status (2026-12-31, 02:50): GO. Stage 1 running. Bulwark, Last Bastion, Ironwarden, Thornguard closed at A+. The four Duelists are in their last pass in chat 1 (Cole's notes: whose hand it is, arms from every side, forearms 23 cm); that chat alone writes `duelist.py`, `assets/art/rigs_li/duelist*` and `data/rigs_li/duelist*` and pushes them when they are closed. **Chat 2 builds the Elementalist and his paths**, overnight, by the new way (three rounds). Grades in `grades/solid_*`, lessons in `LESSONS_3D.md`.
+Status (2026-12-31, 05:00): GO. Stage 1 running. Bulwarks and Duelists: all eight A+ at rest and in fights. Their motions are being looked at again, because the motion sheets were mirrored until 04:01 (joints of five men are being mended in chat 1, which alone writes `duelist.py`, `bulwark*.py`, `thornguard.py` and their assets). **Chat 2 builds the Elementalist and his paths**, overnight, by the new way (three rounds); rough bodies pushed 04:01. Grades in `grades/solid_*`, lessons in `LESSONS_3D.md`.
 
 ## Rules
 - All work on `art-3d` (made from `hero-solids`, which came from `sharp-4k`). Never push to living-ink without asking him. Bring living-ink in regularly.
@@ -30,7 +30,7 @@ Status (2026-12-31, 02:50): GO. Stage 1 running. Bulwark, Last Bastion, Ironward
 Rooms: the 70 fight rooms are already built as solids. Grade each world's rooms beside its new foes; mend the near and middle layers there (hub item `room-layer-art`).
 
 ## Open risks
-- Motions: the stab (M2) puts the Bloodletter's saw hand on his forehead and the Bladedancer's second blade behind his thigh since they have their own stances; doors and the stone sink a few pixels in leans. For the animation chat (`motion-revamp`), which must also bring its motions onto the new rest poses.
+- Motions, for the animation chat (`motion-revamp`): its new sets were tried on all eight solid men on 2026-12-31: no errors, no torn pieces beyond our own. Its places to mend: list at the end of `grades/solid_duelist_calling_2026-12-30.md`; the Bulwarks' raised arm covers the visor in rally and taunt, and their doors sink 8 to 26 pixels into the floor in the death and in leans. Cole, 2026-12-31: no drawing is bent or stretched; what should swing must be a whole piece of its own.
 - Shadows of a limb leave with it (two sets of shading a layer, `shade` in the rig, BoneRig._draw). A shoulder plate still turns with the whole arm on the highest swings.
 - Not done for the two in the game: portraits (`full.webp`), resting poses, given weapons on a solid rig, the release gate (Vulkan seen with lavapipe on 2026-12-30: the same picture), speed on a weak graphics card.
 - Size: the Windows file was 1,904 MB on 2026-12-24, the limit is 2,147 (Cole: own website or Steam are ways out). New parts replace old ones (411 MB of rigs now). No baked film frames.
