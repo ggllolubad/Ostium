@@ -8,6 +8,7 @@ extends Node2D
 const KEEP := 48.0
 var power := 1.0          # how high it burns
 var calm := false         # Interface effects: Subtle: it burns slowly
+var shine: Sprite2D = null      # its light on what is about it, if it stands in a room
 var _f: Array = []
 
 func setup(flames: Array, seed_ := 1) -> FireBed:
@@ -32,7 +33,7 @@ func setup(flames: Array, seed_ := 1) -> FireBed:
 		m.set_shader_parameter("smoke", float(q.get("smoke", 0.18)))
 		m.set_shader_parameter("gain", float(q.get("gain", 2.6)))
 		r.scale.x = 1.0 if rng.randf() < 0.5 else -1.0
-		_f.append({"r": r, "m": m, "f": rng.randf() * (KEEP * 2.0 if bed else KEEP), "bed": bed, "rate": float(q.get("rate", rng.randf_range(23.0, 29.0))), "s": rng.randf() * 9.0, "sx": r.scale.x})
+		_f.append({"r": r, "m": m, "f": fposmod(float(q.phase), 1.0) * KEEP * 2.0 if q.has("phase") else rng.randf() * (KEEP * 2.0 if bed else KEEP), "bed": bed, "rate": float(q.get("rate", rng.randf_range(23.0, 29.0))), "s": rng.randf() * 9.0, "sx": r.scale.x})
 	return self
 
 ## It stands in a painted room, `far` metres off: what is nearer hides it.
@@ -43,6 +44,8 @@ func in_room(map: Texture2D, far: float) -> void:
 		q.m.set_shader_parameter("stands", far)
 
 func tick(dt: float, t: float) -> void:
+	if shine != null:
+		shine.modulate.a = 0.80 + 0.16 * sin(t * 9.7 + position.x) * sin(t * 3.1) + 0.10 * sin(t * 21.0)
 	for q in _f:
 		q.f += dt * float(q.rate) * (0.4 if calm else 1.0)
 		var m: ShaderMaterial = q.m

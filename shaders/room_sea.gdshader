@@ -24,6 +24,9 @@ uniform vec3 air = vec3(0.42, 0.47, 0.51);
 uniform vec3 airz = vec3(14.0, 60.0, 0.55);
 uniform vec4 bright = vec4(0.27, 0.19, 1.0, 0.0);      // the bright place in the sky: where (x / z), how wide, how strong
 uniform float froth = 1.0;
+uniform vec2 melt = vec2(0.0);                         // where this sea goes over into water the room paints itself (z from, to)
+uniform vec2 under = vec2(0.0);                        // from where to where (the painting's x) a hull hangs low over it: there it lies in shadow
+uniform float far_foam = 0.25;                         // how much of the foam is still seen far out
 varying vec2 world;
 varying vec2 rp;
 varying vec4 vcol;
@@ -63,7 +66,7 @@ float roller(float x, float z, float y, float turn, out float w, out float t, ou
 	t = z + lean * pow(max(y - sea.x + 0.27, 0.0), 2.0) - c;
 	float s = t < 0.0 ? mix(1.1, 0.46, smoothstep(0.1, 0.5, u)) : mix(2.2, 1.5, u), h = w * breaker.x * exp(-t * t / (s * s));
 	float torn = fallen * (1.0 - smoothstep(0.80, 0.98, u));      // once it falls its top is torn to spray
-	if (torn > 0.0 && h > 0.02) { h *= 1.0 + torn * (0.55 * soft_noise(vec2(x * 1.6 + turn * 5.0, z * 1.5 + now * 1.6)) + 0.30 * soft_noise(vec2(x * 3.3 + 2.0, z * 3.0 + now * 2.6))); }
+	if (torn > 0.0 && h > 0.02) { h *= 1.0 + torn * (0.30 * soft_noise(vec2(x * 1.1 + turn * 5.0, z * 0.9 + now * 0.9)) + 0.13 * soft_noise(vec2(x * 2.6 + 2.0, z * 1.6 + now * 1.5))); }      // (more than this and it stands up in spikes like ice: the spray itself is thrown by room_sea.gd)
 	return h;
 }
 
@@ -91,6 +94,13 @@ float net(vec2 p, float k) {
 	float e = sqrt(b) - sqrt(a), fine = texture(ripples, p * vec2(0.9, 1.3)).a, wide = soft_noise(p * vec2(2.4, 3.1));
 	float n = smoothstep(0.24, 0.03, e) * 0.7 + (fine - 0.35) * 0.6;
 	return clamp(smoothstep(1.02 - k, 1.35 - k, n + 0.55 * k + 0.25 * wide), 0.0, 1.0);
+}
+
+// how high the wave that was struck at zs stands over the ray one line, and two lines, of the picture higher up, metres: where it does not, that is its edge
+vec2 over(vec2 ray, float zs) {
+	Wave q; vec2 best = vec2(-9.0);
+	for (int i = 0; i < 5; i++) { float z = zs * (0.99 + 0.05 * float(i)), y = 1.2 + ray.y * z, h = height(vec2(ray.x * z, z), y, z / 652.0, q) - y; best = max(best, vec2(h) - vec2(1.0, 2.3) / 652.0 * z); }
+	return best;
 }
 
 float far_at(ivec2 i, ivec2 n) { vec4 c = texelFetch(depth, clamp(i, ivec2(0), n - 1), 0); float z = 2.0 * pow(2.0, (c.r * 255.0 * 256.0 + c.g * 255.0) / 65535.0 * 6.4); return z > 158.0 ? 9000.0 : z; }      // (as far as that: open sky)
@@ -130,6 +140,7 @@ void fragment() {
 	}
 	if (zp > plain && (zs < 0.0 || zs > plain)) { zs = zp < far_z ? zp : (zs > 0.0 && zs < far_z ? zs : -1.0); }
 	else if (zs < 0.0 && zp < far_z && most > zp) { zs = zp; }
+	if (zs < 0.0 && melt.y > melt.x && zp < plain) { zs = max(zp, melt.x); }      // where it has drawn back from the room's own water it lies flat
 	if (zs < 0.0) { if (pl.a < 0.02) { discard; } COLOR = pl; }
 	else {
 		// how much of this point is water: what stands nearer hides it, asked at the four nearest points so that every edge stays smooth
@@ -139,14 +150,16 @@ void fragment() {
 		float behind = dot(min(far4, vec4(300.0)), wt) - zs;      // metres to what stands behind it
 		vec3 at = vec3(ray.x * zs, 1.2 + ray.y * zs, zs);
 		Wave a, b; float e = max(zs * px * 1.5, 0.02 * sea.y);
-		float h0 = height(at.xz, at.y, zs * px, q), hx = height(at.xz + vec2(e, 0.0), at.y, zs * px, a), hz = height(at.xz + vec2(0.0, e), at.y, zs * px, b);
-		vec3 nn = normalize(vec3((h0 - hx) / e, 1.0, (h0 - hz) / e));
+		float sp = max(zs * px, 0.45 * zs * zs / 652.0 / max(1.2 - sea.x, 0.5));
+		float h0 = height(at.xz, at.y, sp, q), hx = height(at.xz + vec2(e, 0.0), at.y, sp, a), ez = max(e, zs * zs / 652.0 / max(1.2 - sea.x, 0.5) * 1.2), hz = height(at.xz + vec2(0.0, ez), at.y, sp, b);      // (a line of the picture covers that much of the sea, looking so low over it)
+		vec3 nn = normalize(vec3((h0 - hx) / e, 1.0, (h0 - hz) / ez));
 		vec2 s = at.xz / sea.y;
-		float set = 0.45 * soft_noise(s * vec2(0.8, 1.1) - dir * now * 0.35) + 0.02, pk1 = 0.5 + 0.5 * sin(q.ph), far = mix(0.35, 1.0, q.far);
+		float foot_px = zs * zs / 652.0 / max(1.2 - sea.x, 0.5) / sea.y, see_ = smoothstep(2.6, 0.9, foot_px);
+		float set = 0.45 * soft_noise(s * vec2(0.8, 1.1) - dir * now * 0.35) * see_ + 0.02 - 0.5 * smoothstep(3.0, 6.0, foot_px), pk1 = 0.5 + 0.5 * sin(q.ph), far = mix(0.35, 1.0, q.far);
 		float br = smoothstep(0.62, 0.95, pk1 + set) * far, back = fract((q.ph - 1.5708) / 6.2832);      // where the great wave breaks; behind it the water still carries its foam
 		float after = exp(-(1.0 - back) * 5.0) * smoothstep(-0.05, 0.40, set) * far;
-		float near = clamp(18.0 / (zs / sea.y), 0.0, 1.0);
-		vec2 lean = ((texture(ripples, (s + dir * now * 0.45) / 2.1).rg - 0.5) + (texture(ripples, (s.yx - now * 0.13) / 1.27 + 0.3).rg - 0.5).yx) * near;
+		float near = pow(clamp(9.0 * sea.y / zs, 0.0, 1.0), 1.3);      // ripples finer than a line of the picture are not drawn as lines
+		vec2 lean = ((texture(ripples, (s + dir * now * 0.45) / 2.1).rg - 0.5) + (texture(ripples, (s.yx - now * 0.13) / 1.27 + 0.3).rg - 0.5).yx) * near * mix(0.25, 1.0, see_);
 		nn = normalize(nn + vec3(lean.x, 0.0, lean.y) * 0.55);
 		vec3 v = normalize(vec3(-ray.x, -ray.y, -1.0));
 		float fr = pow(1.0 - clamp(abs(dot(nn, v)), 0.0, 1.0), 3.0), high = clamp((at.y - sea.x) / (sea.y * max(sea.z, sea.w)) * 0.5 + 0.4, 0.0, 1.0);
@@ -157,12 +170,15 @@ void fragment() {
 		c += pale * glow * away * (0.10 + 0.55 * smoothstep(0.55, 0.95, fr + lean.y)) ;
 		c *= 1.0 + 0.35 * lean.y;
 		// foam: where it breaks, what that leaves on the water behind it, and round whatever stands in it
-		float foot = smoothstep(0.55 * sea.y, 0.05, behind + 0.22 * sea.y * soft_noise(s * 2.3 + now * 0.2)) * 0.95;
-		float k = clamp(max(max(0.80 * br, 0.50 * after) * froth, foot), 0.0, 1.15);
-		vec2 fp = s - dir * 0.0; float fz = zs / sea.y, fo = mix(net(fp, k), 0.62 * k * k * (0.7 + 0.6 * soft_noise(s * vec2(0.5, 0.35))), smoothstep(3.6, 1.3, 0.38 * 652.0 * sea.y * (1.2 - sea.x) / (zs * zs))) * clamp(22.0 * froth / fz, 0.25, 1.0);      // far off the net is finer than the picture: there only how much of it there is
+		float foot = smoothstep(0.50, 0.05, behind + 0.20 * soft_noise(s * 2.3 + now * 0.2)) * 0.95;
+		float k = clamp(max(max(0.80 * br, 0.50 * after) * froth, foot * (0.62 + 0.42 * soft_noise(s * vec2(0.9, 0.5) + now * 0.12))), 0.0, 1.15);
+		vec2 fp = s - dir * 0.0; float fz = zs / sea.y;
+		// near, a net that closes where there is much of it; farther off, as the painter does it: white heaped along the top of each great wave, ragged, with dark water between
+		float top_ = smoothstep(0.86, 1.12, 0.5 + 0.5 * sin(q.ph - 0.35) + 0.55 * set + 0.30 * soft_noise(s * vec2(0.55, 0.30) - dir * now * 0.12) + 0.16 * soft_noise(s * vec2(2.3, 0.9) - dir * now * 0.6)) * (0.70 + 0.45 * soft_noise(s * vec2(3.1, 1.2) + now * 0.3)) * smoothstep(5.0, 2.2, foot_px);
+		float fo = mix(net(fp, k), max(clamp(top_, 0.0, 1.0) * far, foot * net(fp, 0.55) * 0.8), smoothstep(5.0, 9.0, fz) * step(foot_px, 90.0)) * clamp(22.0 * froth / fz, max(far_foam, 0.55), 1.0);      // far off the net is finer than the picture: there only how much of it there is
 		
 		if (q.w > 0.02) {      // the wall of water: black green at its foot, sea glass where it thins, its top falling white. What it drags up runs in long streaks with the face
-			float wv = q.v, yy = (at.y - sea.x) / breaker.x, face = smoothstep(0.02, 0.30, q.w) * smoothstep(0.75, 0.15, q.t) * smoothstep(-2.4, -1.2, q.t);
+			float wv = q.v, yy = (at.y - sea.x) / breaker.x, face = smoothstep(0.14, 0.42, q.w) * smoothstep(0.75, 0.15, q.t) * smoothstep(-2.4, -1.2, q.t);
 			float u = at.x * 1.5 + 0.9 * yy * yy + 0.45 * soft_noise(vec2(at.x * 0.7, yy * 0.8));
 			float s1 = 1.0 - abs(texture(ripples, vec2(u * 0.30, yy * 0.22 - now * 0.10)).b * 2.0 - 1.0), s2 = 1.0 - abs(texture(ripples, vec2(u * 0.75 + 0.3, yy * 0.4 - now * 0.16)).b * 2.0 - 1.0);
 			float vein = 0.62 * max(smoothstep(0.93, 0.995, s1), 0.7 * smoothstep(0.95, 0.998, s2)) * smoothstep(-0.45, 0.25, soft_noise(vec2(u * 0.8, yy * 1.6 - now * 0.5)));
@@ -179,6 +195,11 @@ void fragment() {
 		}
 		vec3 fw = white * (0.62 + 0.30 * clamp(0.5 + lean.y * 2.0 + 0.4 * soft_noise(s * 2.1), 0.0, 1.0)) * mix(1.0, 0.80, smoothstep(12.0, 40.0, zs / sea.y));      // foam has its own light and shade: it is heaped, not painted flat
 		c = mix(c, fw, fo);
+		// the pen: a dark line along the top of a wave that stands before something farther off, broken where it falls white
+		vec2 ov = over(ray, zs); float ln = max(smoothstep(0.004, -0.010, ov.x), 0.55 * smoothstep(0.004, -0.012, ov.y));
+		c = mix(c, deep * 0.55, ln * (1.0 - mix(0.72, 0.25, smoothstep(9.0, 13.0, zs)) * max(fo, q.fallen)) * smoothstep(30.0 * sea.y, 12.0 * sea.y, zs) * 0.9);
+		c = mix(c, pl.rgb * 0.60, step(0.02, pl.a) * 0.55 * smoothstep(1.6 * sea.y, 0.0, behind));      // what stands in it darkens the water at its foot
+		c = mix(c, deep * vec3(0.17, 0.25, 0.26), 0.94 * smoothstep(under.x - 2.0, under.x + 8.0, rp.x) * smoothstep(under.y + 2.0, under.y - 8.0, rp.x));
 		c = mix(c, air, airz.z * smoothstep(airz.x, airz.y, zs));
 		vec2 far_edge = abs(rp.xx / 1480.0 - 0.5) * 2.0; c *= 1.0 - 0.3 * pow(far_edge.x, 2.6);
 		COLOR = vec4(mix(pl.rgb, c, cover), max(cover, pl.a));
@@ -187,5 +208,6 @@ void fragment() {
 	vec3 F = thrown_on(world, vec3(0.0, 0.3, 0.95), 0.0) * 0.76 * mix(0.06, 1.0, smoothstep(30.0, 11.0, zs > 0.0 ? zs : 99.0));
 	COLOR.rgb = COLOR.rgb * (1.0 + F * 1.2) + max(F, vec3(0.0)) * 0.03;
 	COLOR.a *= smoothstep(0.0, 0.004, UV.y);
+	if (melt.y > melt.x && ray.y < 0.0) { COLOR.a *= smoothstep(melt.x, melt.y, min(zs > 0.0 ? zs : 999.0, (sea.x - 1.2) / ray.y) + 0.2 * sin(ray.x * 40.0 + now * 0.7)) * smoothstep(far_z * 0.80, far_z * 0.50, (sea.x - 1.2) / ray.y); }
 	COLOR *= vcol;
 }

@@ -109,8 +109,9 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 	var n := HandCourse.new()
 	layer.add_child(n)
 	n.position = from
-	n.set_course(e)
-	var dur := clampf(from.distance_to(to) / 620.0, 0.42, 0.66)
+	if e != "void":      # (what he holds of the void bends the room behind it: here it goes over as a clot of dark, and nothing is bent)
+		n.set_course(e)
+	var dur := clampf(from.distance_to(to) / 480.0, 0.50, 0.80)
 	var last := [0.0, 0.0]
 	var tw := layer.create_tween()
 	tw.tween_method(func(x: float) -> void:
@@ -123,7 +124,7 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 		n.modulate.a = 1.0 - smoothstep(0.90, 1.0, x)
 		n.tick(maxf(0.0, (x - float(last[1])) * dur), n.global_position)
 		last[1] = x
-		if u - float(last[0]) > 0.09:
+		if u - float(last[0]) > (0.09 if e != "void" else 0.045):
 			last[0] = u
 			var d: Vector2 = (go.call(minf(1.0, u + 0.03)) - p).normalized()
 			match e:
@@ -131,7 +132,7 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 				"frost": Elements.smoke(layer, p, 48.0, 0.7, Elements.COLD, {"rise": Vector2(0, 16), "from": 4.0})
 				"lightning": Elements.stroke(layer, p, go.call(maxf(0.0, u - 0.12)), {"w": 1.0, "jag": 0.16, "forks": 1, "last": 0.09})
 				"water", "toxin": Elements.drip(layer, p + Vector2(0, 10), maxf(from.y, to.y) + 120.0, 0.0, Elements.CLEAR if e == "water" else Elements.VENOM)
-				"void": Elements.smoke(layer, p, 50.0, 0.6, Color(0.07, 0.04, 0.11, 0.7), {"rise": Vector2(0, 6), "from": 4.0})
+				"void": Elements.smoke(layer, p, 66.0, 0.45, Color(0.07, 0.03, 0.13, 0.95), {"rise": Vector2(0, 4), "from": 3.0, "thick": 1.3})
 		if RoomLight.active:
 			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, dur)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))

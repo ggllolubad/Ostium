@@ -783,6 +783,6 @@ static func ink_splatter(layer: Node, at: Vector2, k := 1.0, tint := Color(0, 0,
 		var tw := s.create_tween().set_parallel(true)
 		tw.tween_property(s, "position", at + Vector2(cos(a), sin(a)) * dist, 0.45).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 		tw.tween_property(s, "scale", Vector2.ONE * sz, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		tw.chain().tween_interval(0.25)
-		tw.chain().tween_property(s, "modulate:a", 0.0, 0.4)
+		tw.chain().tween_interval(0.05)
+		tw.chain().tween_property(s, "modulate:a", 0.0, 0.25)
 		tw.chain().tween_callback(s.queue_free)

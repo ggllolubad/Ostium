@@ -24,7 +24,7 @@ W, H, TOP = 1480, 624, 300; MW, MH = 370, 162
 # drips: [x, z, height it falls from, seconds between]. foam: how much the water carries. steam, mist: [x, y, z, width] in metres
 ROOMS = {
     # III, the Boiling Baths
-    "baths_cistern": dict(stream=dict(frm=[1.0, 25.0], to=2.7, speed=.62), chop=1.0, glint=.8, foam=1.0, fall=dict(speed=2.6, white=.9),
+    "baths_cistern": dict(stream=dict(frm=[1.0, 25.0], to=2.7, speed=.62), chop=1.0, glint=.8, foam=1.0, fall=dict(speed=3.4, white=.9),
                           drips=[[-.55, 7.6, 7.2, 3.1], [.1, 11.2, 9.0, 4.7], [-1.35, 5.4, 8.0, 5.9]]),
     "baths_pool": dict(chop=1.0, glint=1.0, shimmer=.55, simmer=dict(rate=1.2, box=[-8, 8, 9.0, 12.5]), drips=[[-2.2, 10.2, 5.4, 4.3], [3.4, 10.8, 5.4, 6.1]]),
     "baths_boss": dict(chop=1.6, glint=1.0, shimmer=.5, simmer=dict(rate=4.0, box=[1.5, 7.0, 10.5, 15.0])),

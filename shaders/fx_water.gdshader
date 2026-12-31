@@ -26,6 +26,11 @@ vec4 cell(vec2 uv, float f) {
 }
 void fragment() {
 	vec4 s = cell(UV, floor(frame));
+	vec2 fp = vec2(abs(dFdx(UV.x)) + abs(dFdy(UV.x)), abs(dFdx(UV.y)) + abs(dFdy(UV.y)));
+	if (max(fp.x * float(textureSize(tex, 0).x) / grid.x, fp.y * float(textureSize(tex, 0).y) / grid.y) > 1.8) {      // drawn much smaller than it is: looked at in nine places, or a small drop turns to white grit
+		s = vec4(0.0);
+		for (int i = 0; i < 9; i++) { s += cell(UV + (vec2(float(i % 3), float(i / 3)) - 1.0) * fp * 0.33, floor(frame)) / 9.0; }
+	}
 	float a = s.a * fade;
 	if (a < 0.01) { discard; }
 	vec2 n = (s.rg - 0.5) * 2.0;

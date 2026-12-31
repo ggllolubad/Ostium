@@ -7,8 +7,9 @@ extends Node2D
 
 const DIR := "res://assets/art/camp/set/"
 # the flames, stage px from the middle of the ring: the great one, those that stand about it, and the low ones along the front logs
-const BACK := [{"at": Vector2(-14, -20), "bed": 190.0, "high": 1.25, "gain": 2.6, "smoke": 0.14}, {"at": Vector2(12, -12), "bed": 142.0, "high": 1.50, "gain": 2.6, "smoke": 0.08}]
-const FRONT := [{"at": Vector2(4, -6), "bed": 132.0, "high": 0.70, "gain": 2.6, "smoke": 0.0}]
+const BACK := [{"at": Vector2(-10, -20), "bed": 190.0, "high": 1.22, "gain": 2.6, "smoke": 0.12, "phase": 0.0, "rate": 21.0}, {"at": Vector2(14, -14), "bed": 150.0, "high": 1.42, "gain": 2.6, "smoke": 0.06, "phase": 0.36, "rate": 22.0},
+	{"at": Vector2(-18, -10), "bed": 128.0, "high": 1.30, "gain": 2.6, "smoke": 0.0, "phase": 0.70, "rate": 23.0}]
+const FRONT := [{"at": Vector2(4, -6), "bed": 132.0, "high": 0.80, "gain": 2.5, "smoke": 0.0, "phase": 0.52, "rate": 22.0}]
 
 var power := 1.0
 var level := 1.0

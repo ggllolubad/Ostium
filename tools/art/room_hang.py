@@ -12,6 +12,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm
 Image.MAX_IMAGE_PIXELS = None; ART = rm.R + "assets/art/rooms/"; S = 3.5; BOOK = rm.R + "tools/art/room_hangs.json"
 # box: x0 x1 y0 y1 z0 z1, holding all of it and nothing else of its materials (ids; none: whatever is in the box). peg: what it turns about. heavy: how hard it is to stir (1 a lantern).
+# links: a chain, so many lengths of it. hook: so many units above its peg the bracket is: a wire joins them.
 # wind: how much the air of the room moves it. lamp: a light in it, whose shine goes with it. most: the furthest it goes, degrees
 def lan(name, x, y, z, k, glass, wind=1., iron="IRON", lit=True, up=None, **o):
     """a lantern (things.h) drawn at 1/k of its size, its hook at x, y, z; up: it hangs on a cord or chain from there"""
@@ -33,9 +34,9 @@ CAGES = [[1.761,4.120,6.069,5.00], [-0.677,3.800,6.929,5.34], [-0.879,4.396,8.50
 cord = lambda a, b, sag, u: [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - sag * 4 * u * (1 - u)]
 HANGS = {
     # VI, the coast: the storm is on everything
-    "coast_boss": [dict(name="chain", box=[1.55, 2.15, 1.35, 4.42, 9.6, 10.2], ids=["IRON"], peg=[1.85, 4.42, 9.88], heavy=2.2, wind=1.0, most=7),
+    "coast_boss": [dict(name="chain", box=[1.55, 2.15, 1.35, 4.42, 9.6, 10.2], ids=["IRON"], peg=[1.85, 4.42, 9.88], heavy=2.2, wind=1.0, most=7, links=6),
                    dict(name="lantern", box=[-1.45, -.985, 3.85, 4.75, 9.3, 9.9], ids=["IRON", "LAMPG"], peg=[-1.22, 4.55, 9.6], heavy=1, wind=1.0, lamp=[-1.22, 4.2, 9.6], most=9)],
-    "coast_cliffs": [lan("cliff", -4.197, 4.76, 9.6, .72, "LAMPG", 1.1), lan("post", 4.559, 2.66, 6.75, .72, "LAMPG", 1.1)],
+    "coast_cliffs": [lan("cliff", -4.197, 4.76, 9.6, .72, "LAMPG", 1.1, hook=2.8), lan("post", 4.559, 2.66, 6.75, .72, "LAMPG", 1.1, hook=4)],
     "coast_cove": [lan("lantern", -3.0, 2.2, 7.3, .62, "LAMPG", .45, up=5.4, ids=["LAMPG", "IRON", "ROPE_"], most=6)],
     "coast_light": [dict(name="bell", box=[-4.1, -3.25, .6, 2.405, 7.9, 8.8], ids=["BRONZE", "ROPE_"], peg=[-3.65, 2.41, 8.35], heavy=2.4, wind=1.4, most=9)],
     # I
@@ -55,7 +56,8 @@ HANGS = {
     "rime_crevasse": [dict(name="bucket", box=[.45, 1.45, 3.35, 12.5, 13.0, 14.0], ids=["IRON"], peg=[.95, 9.5, 13.5], heavy=1.6, wind=.6, most=3)],
     "fleet_deck": [lan("mast", 2.21, 2.47, 8.49, .62, "LAMPG", .9)],
     "silence_camp": [dict(name=f"mask{i}", box=[x - .37, x + .37, y - .80, y + .05, 14.6, 15.6], ids=["MASK", "DARK"], peg=[x, y + .05, 15.13], heavy=.9, wind=.75, most=12) for i, (x, y) in enumerate(cord((-4.75, 3.15), (1.3, 3.05), .42, (k + .5) / 8) for k in range(8))]
-        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=1, wind=.6, most=8) for i in range(11)],
+        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=1, wind=.6, most=8) for i in range(11)]
+        + [dict(name="pot", box=[0., .95, .50, 2.12, 10.15, 11.05], ids=["POT"], peg=[.47, 2.15, 10.6], heavy=2.5, wind=.7, most=5)],
     "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.9, wind=.75, most=12) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
     # others
     "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)],
@@ -124,7 +126,7 @@ def go(room, look=None):
             peg = seen(t["peg"]); e = dict(name=t["name"], at=[round((u0 + ox) / S, 2), round((v0 + oy) / S, 2)], peg=[round(peg[0], 2), round(peg[1], 2)], z=round(float(np.percentile(Z[m], 10)), 2), m=round(t["peg"][2] / 652, 5), heavy=t.get("heavy", 1), wind=t.get("wind", 1.), most=t.get("most", 12))
             ys, xs = np.nonzero(m); e["low"] = round(float(np.hypot((xs / k - peg[0]).mean(), (ys / k - peg[1]).mean())), 1)      # from the peg to the middle of its weight, in the painting's units
             if "lamp" in t: q = seen(t["lamp"]); e["lamp"] = [round(q[0], 1), round(q[1], 1)]
-            for kk in ("flat", "group"): 
+            for kk in ("links", "hook"): 
                 if kk in t: e[kk] = t[kk]
             pieces.append((e, pc))
         if look:

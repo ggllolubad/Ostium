@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The painted flames of a room taken out, with what stands behind them drawn in, so that the game can let a real fire burn there (2026-12-31).
 
-    python3 tools/art/room_plate.py <room> ...        # then room_move.py <room>
+    python3 tools/art/room_plate.py <room> ... [--small 3]       # then room_move.py <room>
 
 The room is drawn again without its flames (room3 with -DSKIP_ID), only round about them, at the picture's own fineness, and laid in where the flames were. Where each fire stands, how wide,
 how high and how far off goes to tools/art/room_fires.json; scripts/room_alive.gd lights them (scripts/fire_bed.gd). Candles and other flames under 12 units stay as painted."""
@@ -51,4 +51,6 @@ def go(room, small=12):
 
 
 if __name__ == "__main__":
-    for r in sys.argv[1:]: go(r)
+    a = sys.argv[1:]; small = 12
+    if "--small" in a: i = a.index("--small"); small = float(a[i + 1]); del a[i:i + 2]      # candles too: from so many units high
+    for r in a: go(r, small)

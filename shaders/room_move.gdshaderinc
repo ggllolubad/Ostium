@@ -72,13 +72,17 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	// stands still. Drawn like the rest of the room, in strokes with an edge, not as a gleam
 	float up = n.y + n.x * 0.25, far = smoothstep(16.0, 5.0, z);
 	if (go < 0.5) {      // farther off the ripples are finer than the picture and would show as glass: there the eye sees dashes, that open and close as two sets of them cross
-		float v = log2(max(rp.y - 292.0, 2.0)) * 1.15, a1 = texture(ripples, vec2(rp.x / 230.0 + now * 0.011, v - now * 0.050)).b, a2 = texture(ripples, vec2(rp.x / 170.0 - now * 0.014, v * 1.31 + now * 0.043 + 0.37)).b;
+		float v = log2(max(rp.y - 292.0, 2.0)) * 1.15, w_ = (rp.x - 740.0) / clamp((rp.y - 288.0) / 62.0, 0.30, 1.6), a1 = texture(ripples, vec2(w_ / 230.0 + now * 0.011, v - now * 0.050)).b, a2 = texture(ripples, vec2(w_ / 170.0 - now * 0.014, v * 1.31 + now * 0.043 + 0.37)).b;
 		up += (a1 + a2 - 1.0) * mix(1.6, 2.1, gust) * chop * blow * smoothstep(4.5, 8.0, z) * smoothstep(0.0, 0.10, f.b + 0.02);
 	}
 	float deep = smoothstep(0.16, 0.34, -up) * 0.55 + smoothstep(0.42, 0.62, -up) * 0.35;
 	float sky = smoothstep(0.14, 0.32, up) * 0.34 + smoothstep(0.40, 0.58, up) * 0.40;
 	// water that runs or is stirred holds no picture: the joints of the wall painted in it stood still under the ripples like brickwork. It keeps their light, not their lines
 	c = mix(c, calm, max(mix(0.22, 0.92, go), (1.0 - go) * clamp(0.62 * patch_ * gust + 0.55 * smoothstep(0.10, 0.45, abs(up)), 0.0, 0.85)));
+	if (go < 0.5) {      // a light mirrored in it is the first thing a ripple breaks: the drawing stays where it is, but the water shows it only between its dashes
+		float over = smoothstep(0.10, 0.34, dot(c - calm, vec3(0.30, 0.55, 0.15)));
+		c = mix(c, calm * 1.25, over * smoothstep(-0.10, 0.16, up + 0.35 * (texture(ripples, vec2(rp.x / 60.0, rp.y / 11.0 - now * 0.55)).b - 0.5)) * 0.92);
+	}
 	vec3 w = c * (1.0 + clamp(up, -0.4, 0.4) * 0.6);
 	w = mix(w, c * 0.52, deep * mix(0.75, 1.0, far));
 	w = mix(w, max(pale * 0.92, w), sky * glint);
@@ -96,41 +100,35 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	return mix(was, w, smoothstep(0.15, 0.85, cov));
 }
 
+float is_fall(vec2 rp) { return texture(move_map, rp / vec2(1480.0, 624.0)).g; }
+// Falling water. The painter drew it in torn pieces, one to a ledge; what falls here is one sheet: over the lip, down past the ledges and into the basin. How wide it is at each height
+// comes from those pieces, closed up; it hangs before the stone, so the stone shows through where it is thin.
 vec3 falling(vec3 c, vec3 calm, vec2 rp) {
 	for (int i = 0; i < falls; i++) {
 		vec4 b = fall[i];
-		if (rp.x < b.x - 4.0 || rp.x > b.y + 4.0 || rp.y < b.z - 6.0 || rp.y > b.w + 5.0) { continue; }
-		float m = fall_k[i].x, v = fall_k[i].y; vec2 p = vec2(rp.x - b.x, rp.y - b.z) * m;
-		float g = texture(move_map, rp / vec2(1480.0, 624.0)).g;
-		if (g < 0.45 && (g < 0.02 || texture(move_map, (rp + vec2(0.0, 2.0)) / vec2(1480.0, 624.0)).g > 0.45)) {
-			// over its lip: the water comes forward out of the dark and rounds over the edge; seen from here that is a narrow, uneven, shining band above it
-			float hi_ = clamp(0.13 / m, 2.0, 5.0), below = texture(move_map, (rp + vec2(0.0, hi_)) / vec2(1480.0, 624.0)).g;
-			if (below > 0.05 && rp.y < b.z + 40.0) {
-				float rise = 0.0;
-				for (int k = 1; k <= 5; k++) { float y = hi_ * float(k) / 5.0; if (texture(move_map, (rp + vec2(0.0, y)) / vec2(1480.0, 624.0)).g > 0.45) { rise = y; break; } }
-				if (rise > 0.0) {
-					float w_ = 1.5 * smoothstep(0.34, 0.66, texture(ripples, vec2(p.x / 2.6 + now * 0.03, now * 0.12)).b * 0.8 + texture(ripples, vec2(p.x / 0.8, now * 0.2 + 0.5)).b * 0.2) + 0.12, u = rise / hi_ / w_;
-					float a_ = texture(ripples, vec2(p.x / 0.8, u * 0.12 - now * 0.35)).a;
-					vec3 l = mix(white * 0.62, white * 1.05, smoothstep(0.40, 0.70, a_ + 0.18 * (1.0 - u)));
-					c = mix(c, l, smoothstep(1.0, 0.55, u) * fall_k[i].z);
-				}
-			}
-			continue;
-		}
-		// two sheets of it, one behind the other, torn into threads; faster the farther it has dropped
-		float a = texture(ripples, vec2(p.x / 1.1, p.y / 2.6 - now * v / 2.6)).a, d = texture(ripples, vec2(p.x / 0.62 + 0.4, p.y / 1.7 - now * v * 0.8 / 1.7)).a;
-		float th = smoothstep(0.40, 0.68, a * 0.6 + d * 0.4);
-		vec3 w = mix(c * 0.80, max(white, c), th * fall_k[i].z);
-		// it rounds over the edge now a little higher, now a little lower: no straight cut
-		float over = 0.0; for (int k = 1; k <= 4; k++) { if (texture(move_map, (rp - vec2(0.0, 1.3 * float(k))) / vec2(1480.0, 624.0)).g < 0.3) { over = 1.0 - float(k - 1) / 4.0; break; } }
-		if (over > 0.0) {
-			float dip = smoothstep(0.62, 0.36, texture(ripples, vec2(p.x / 2.6 + now * 0.03, now * 0.12)).b * 0.8 + texture(ripples, vec2(p.x / 0.8, now * 0.2 + 0.5)).b * 0.2);
-			w = mix(w, calm * 0.80, smoothstep(0.0, 0.35, over - (1.0 - dip) - 0.12)); w = mix(w, max(w, white * 0.98), smoothstep(0.30, 0.0, abs(over - (1.0 - dip) + 0.05)) * 0.55);
-		}
-		// where it strikes a ledge or the ground it breaks white, and never twice alike
-		float under = 1.0 - texture(move_map, (rp + vec2(0.0, 5.0)) / vec2(1480.0, 624.0)).g, boil = texture(ripples, vec2(p.x / 0.8 + now * 0.31, p.y / 0.8 - now * 0.77)).b;
-		w = mix(w, white * 1.12, smoothstep(0.35, 0.60, boil) * smoothstep(0.35, 0.95, under) * 0.9);
-		c = mix(c, w, smoothstep(0.1, 0.7, g));
+		if (rp.x < b.x - 8.0 || rp.x > b.y + 8.0 || rp.y < b.z - 6.0 || rp.y > b.w + 7.0) { continue; }
+		float m = fall_k[i].x, v = fall_k[i].y; vec2 p = vec2(rp.x - b.x, rp.y - b.z) * m;      // metres from its top corner
+		// how much of it is hereabouts: the pieces looked at from above and below at once
+		float g = 0.0, wide = 0.0;
+		for (int k = -4; k <= 4; k++) { float y = clamp(rp.y + float(k) * 4.0, b.z + 1.0, b.w - 1.0), q = 1.0 - abs(float(k)) / 6.0; g += (is_fall(vec2(rp.x - 1.4, y)) + is_fall(vec2(rp.x + 1.4, y)) + 2.0 * is_fall(vec2(rp.x, y))) * 0.25 * q; wide += q; }
+		g /= wide;
+		float drop_ = max(p.y, 0.0), t = now * v;
+		// threads: long, drawn out by the fall, faster the farther they have come; two sheets one behind the other
+		float s_ = sqrt(drop_ + 0.10) * 1.9;
+		float a = texture(ripples, vec2(p.x / 0.95, s_ * 0.55 - t * 0.42)).a, d = texture(ripples, vec2(p.x / 0.52 + 0.4, s_ * 0.80 - t * 0.55)).a, e = texture(ripples, vec2(p.x / 2.2 + 0.7, s_ * 0.30 - t * 0.22)).b;
+		float th = smoothstep(0.36, 0.72, a * 0.50 + d * 0.32 + e * 0.18);
+		float body = smoothstep(0.10, 0.42, g + 0.22 * (a - 0.5) + 0.12 * (e - 0.5));
+		// over the lip: it comes out of the dark as a rounded edge, as thick as a hand, and is never level
+		float lip = (b.z - rp.y) + 2.0 + 0.9 * sin(p.x * 3.1 + now * 1.9) + 0.6 * sin(p.x * 7.3 - now * 2.7), in_ = smoothstep(0.30, 0.65, is_fall(vec2(rp.x, b.z + 3.0)) * 0.5 + is_fall(vec2(rp.x - 3.0, b.z + 3.0)) * 0.25 + is_fall(vec2(rp.x + 3.0, b.z + 3.0)) * 0.25);
+		if (rp.y < b.z + 1.0) { body = in_ * smoothstep(4.2, 2.2, lip); }
+		if (body <= 0.01) { continue; }
+		vec3 w = mix(c * 0.62 + calm * 0.16, white, th * 0.80);
+		w = mix(w, white * 1.06, smoothstep(3.6, 1.2, abs(lip - 1.2)) * in_ * 0.55);      // the light on its rounded shoulder
+		w *= 1.0 - 0.22 * smoothstep(-2.0, -5.0, lip) * smoothstep(-13.0, -7.0, lip);            // and the shade under it
+		// where it strikes the basin it breaks up in white, soft and never twice alike
+		float foot = smoothstep(9.0, 0.0, b.w + 3.0 - rp.y - 5.0 * texture(ripples, vec2(p.x / 1.1 + now * 0.21, p.y / 0.9 - now * 0.6)).b);
+		w = mix(w, white * 1.05, foot * 0.75);
+		c = mix(c, w, body * (0.62 + 0.34 * th) * fall_k[i].z / 0.9);
 	}
 	return c;
 }
@@ -140,12 +138,13 @@ vec3 room_move(vec3 c, vec3 calm, vec2 rp) {
 	if (m.r > 0.12) { c = lying(c, calm, rp, m.r); }
 	if (falls > 0) { c = falling(c, calm, rp); }
 	else if (hot > 0.0 && m.g > 0.02) {      // the glow goes over it in slow drifts, now here now there; where it is brightest it goes toward straw. The rock itself stands still
-		vec2 q = rp - hot_way * now;
-		float a = texture(ripples, q / vec2(260.0, 200.0)).b, b = texture(ripples, (rp - hot_way * now * 0.45 + 60.0) / vec2(105.0, 90.0)).b, e = texture(ripples, (rp - hot_way * now * 1.7) / vec2(46.0, 40.0) + 0.3).b;
-		float g = smoothstep(0.30, 0.70, a * 0.50 + b * 0.36 + e * 0.14);
+		vec2 w1 = normalize(hot_way + vec2(1e-3)), q = vec2(dot(rp, vec2(-w1.y, w1.x)), dot(rp, w1) - length(hot_way) * now);      // across the way it creeps, and along it: long veins, never blots
+		float a = texture(ripples, q / vec2(95.0, 520.0)).b, b = texture(ripples, (q + vec2(40.0, 0.35 * length(hot_way) * now)) / vec2(36.0, 230.0)).b;
+		float g = 0.5 + 0.26 * sin(now * 0.9 + rp.x * 0.011) + 1.3 * (a * 0.6 + b * 0.4 - 0.5); g = clamp(g, 0.0, 1.0);
 		if (hot_beat > 0.0) { float u = fract(now / hot_beat); g = g * 0.55 + 0.45 * smoothstep(0.0, 0.38, u) * smoothstep(1.0, 0.45, u); }
-		float lit = smoothstep(0.10, 0.75, c.r) * m.g * hot;
-		vec3 up = 1.0 - (1.0 - c) * (1.0 - vec3(0.60, 0.34, 0.08) * c.r), down = c * vec3(0.66, 0.46, 0.40);
+		// the crust between stays as dark as it is painted: only what is painted glowing burns up and dims, the hottest most
+		float heat = smoothstep(0.42, 0.88, c.r) * smoothstep(0.10, 0.45, c.r - c.b), lit = heat * m.g * hot;
+		vec3 up = c * vec3(1.10, 1.16, 1.0) + vec3(0.16, 0.09, 0.01) * heat, down = c * vec3(0.84, 0.70, 0.62);
 		c = mix(c, mix(down, up, g), lit);
 	}
 	if (shimmer > 0.0 && m.b > 0.02) {      // the light the moving water throws up: a net of bright lines that opens and closes

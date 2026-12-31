@@ -72,7 +72,7 @@ func set_room(room: String, layers: Array) -> void:
 			add_child(_hang)
 			move_child(_hang, behind.get_index())      # the rain that falls behind the fighters falls before it, or is hidden by it (the map)
 	for f in d.get("fires", []):
-		_light_fire(f, map, room.begins_with("pyre"))
+		_light_fire(f, map, room.begins_with("pyre"), room.begins_with("pits"))
 	var flow: ImageTexture = StageLight._half(d.map) if d.has("map") else null
 	for l in layers:
 		var lm := (l[0] as TextureRect).material as ShaderMaterial
@@ -127,7 +127,7 @@ func set_room(room: String, layers: Array) -> void:
 	_push()
 
 ## A fire that was painted here (tools/art/room_plate.py took it out): flames side by side over its bed, the tallest toward the middle. The Pyre's burns black.
-func _light_fire(f: Dictionary, map: Texture2D, black: bool) -> void:
+func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) -> void:
 	var x0: float = f.x[0]
 	var wide := maxf(float(f.x[1]) - x0, 4.0)
 	var h: float = f.h
@@ -135,22 +135,47 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool) -> void:
 	rng.seed = int(x0 * 7.0) + 3
 	var fl := []
 	var hue := 1.0 if black else 0.0
-	if wide < h * 0.5:      # out of a narrow throat: one body of flame, and one torn up out of it
+	if h < 14.0:      # a candle
+		var c := FireBed.new().setup([{"at": Vector2(x0 + wide * 0.5, (float(f.y) + 0.5) * 470.0 / 480.0), "tall": h * 1.5, "wide": 0.62, "soft": 0.0, "crisp": 1.0, "gain": 4.0, "smoke": 0.0, "rate": 17.0}], int(x0))
+		c.calm = UiStyle.reduced_motion()
+		c.in_room(map, float(f.z))
+		add_child(c)
+		_fires.append(c)
+		return
+	if throat:      # out of a vent: one body of flame, and one torn up out of it
 		for i in 2:
-			fl.append({"at": Vector2(x0 + wide * (0.44 + 0.12 * i), (float(f.y) - 0.015 * h) * 470.0 / 480.0), "tall": h * 1.45 * [1.0, 0.86][i], "wide": 0.62, "torn": i == 1, "crisp": 1.0, "gain": 3.0, "hue": hue, "smoke": 0.35})
-	else:      # a bed of coals or wood: beds of flame side by side, two deep, each at another moment
-		var n := clampi(roundi(wide / (h * 1.05)), 1, 4)
-		for row in 2:
-			for i in n + (1 - row if n > 1 else 0):
-				var u := (float(i) + (0.5 if row == 1 or n == 1 else 0.0)) / n
-				var w := maxf(wide / n * 1.15, h * 0.62)
-				u = clampf(u, 0.5 * w / wide * 0.8, 1.0 - 0.5 * w / wide * 0.8) if w < wide else 0.5 + (0.06 if row == 1 else -0.05)
-				fl.append({"at": Vector2(x0 + wide * u, (float(f.y) - (0.05 if row == 0 else 0.0) * h) * 470.0 / 480.0), "bed": w, "high": h / w * (1.07 if row == 0 else 0.80) * rng.randf_range(0.92, 1.08), "gain": 2.4, "hue": hue, "smoke": 0.3})
+			fl.append({"at": Vector2(x0 + wide * (0.44 + 0.12 * i), (float(f.y) - 0.015 * h) * 470.0 / 480.0), "tall": h * 1.45 * [1.0, 0.86][i], "wide": 0.62, "torn": i == 1, "crisp": 0.9, "gain": 2.6, "smoke": 0.35})
+	# beds of flame side by side, two deep, each at another moment of the same fire; never drawn out in width: a long low fire is many small ones
+	var w := maxf(h * 0.95, 6.0)
+	if wide < h * 0.4:      # what is seen of it is narrow: a throat, or a hearth behind a pillar
+		w = maxf(wide * 1.3, h * 0.72)
+	var high := minf(1.45, h / w / 0.86)
+	var n := clampi(ceili(wide / (w * 0.72)), 1, 9)
+	for row in (0 if throat else 2):
+		for i in (n if row == 0 else maxi(1, n - 1)):
+			var u := (float(i) + 0.5) / (n if row == 0 else maxi(1, n - 1))
+			if n == 1:
+				u = 0.44 + 0.12 * row
+			elif wide > w:
+				u = lerpf(0.36 * w / wide, 1.0 - 0.36 * w / wide, u)
+			var k := (1.0 if row == 0 else 0.78) * rng.randf_range(0.90, 1.08)
+			fl.append({"at": Vector2(x0 + wide * u, (float(f.y) + (0.0 if row == 0 else 0.035) * h) * 470.0 / 480.0), "bed": w * k, "high": high, "gain": 2.5, "crisp": 0.9, "hue": hue, "smoke": 0.3, "phase": (float(i) + 0.5 * row) / n + 0.13 * row})
 	var b := FireBed.new().setup(fl, int(x0))
 	b.calm = UiStyle.reduced_motion()
 	b.in_room(map, float(f.z))
 	add_child(b)
 	_fires.append(b)
+	# what it throws on the floor and the wall about it
+	var gl := Sprite2D.new()
+	gl.texture = RoomHang._shine()
+	var add := CanvasItemMaterial.new()
+	add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	gl.material = add
+	gl.position = Vector2(x0 + wide * 0.5, (float(f.y) - 0.25 * h) * 470.0 / 480.0)
+	gl.scale = Vector2(wide * 1.3 + h * 2.6, h * 2.8) / 128.0
+	gl.self_modulate = Color(0.62, 0.42, 1.0) if black else Color(1.0, 0.86, 0.7)
+	b.add_child(gl)
+	b.shine = gl
 
 ## Where a place in the room (metres: across, up, into it) stands in the picture, in this node's own px.
 static func seen(x: float, y: float, z: float) -> Vector2:

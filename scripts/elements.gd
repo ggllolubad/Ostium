@@ -974,74 +974,81 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			hit(layer, pos, key.get_slice("+", 0), 1.4)
 			hit(layer, pos, key.get_slice("+", 1), 1.4)
 
-## What he holds closes round a friend (2026-12-31; a ward of fire for a friend read as an attack on him: it struck his back and burst at his foot). It comes round behind him, passes before him at the
-## height of his belt and settles in a low ring about his feet, never on him: every piece leans outward. `back` lies behind the figure, `layer` before it. dir: the side it comes from.
+## A ward for a friend (2026-12-31). It must not touch him: whatever strikes a man, climbs him or stands about his feet reads as harm done to him (a grader, twice). So it goes round him, an arm's
+## length off, one and a half times, behind him and before him, rises and is gone, and its light lies on him meanwhile. `back` lies behind the figure, `layer` before it; dir: the side it comes from.
 static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 78.0, tall := 150.0, dir := -1.0) -> void:
 	if not ok(layer) or not ok(back):
 		return
-	light(layer, feet_ + Vector2(0, -tall * 0.5), e, {"fire": 1.1, "lightning": 1.0, "void": -0.6}.get(e, 0.5), 420.0, 1.3)
-	var N := 32
-	var round_ := 0.70      # seconds for the turn about him
-	var turns := 1.35
-	var kind: Dictionary = CLEAR if e == "water" else VENOM
 	var way := 1.0 if dir < 0.0 else -1.0
-	# from the height of his shoulders down to the floor, wider as it comes down
-	var at := func(u: float) -> Vector2:
-		var a := (PI if dir < 0.0 else 0.0) + way * TAU * turns * u      # from the side it comes from, first behind him, then before him
-		var r := wide * lerpf(0.86, 1.10, u)
-		return feet_ + Vector2(cos(a) * r, sin(a) * r * 0.26 - tall * pow(1.0 - minf(u, 1.0), 1.25))
-	var hind := func(u: float) -> bool: return sin((PI if dir < 0.0 else 0.0) + way * TAU * turns * u) < 0.0
-	for i in N:
-		var u := float(i) / (N - 1)
-		var p: Vector2 = at.call(u)
-		var on: Node = back if hind.call(u) else layer
-		var t := round_ * u
-		var out := signf(p.x - feet_.x)
+	var a0 := PI if dir < 0.0 else 0.0
+	var dur := 1.25
+	var R := wide * 1.42
+	light(layer, feet_ + Vector2(0, -tall * 0.6), e, {"fire": 0.8, "lightning": 0.9, "void": -0.45}.get(e, 0.45), 380.0, dur + 0.3, true)
+	# where a thing of the ring is at the moment u (0 to 1); lag: how far round behind the first
+	var at := func(u: float, lag: float, h: float) -> Array:
+		var a := a0 + way * (TAU * 1.5 * (u * (1.6 - 0.6 * u)) - lag)
+		var r := R * (0.80 + 0.20 * smoothstep(0.0, 0.2, u))
+		return [feet_ + Vector2(cos(a) * r, sin(a) * r * 0.20 - tall * (h + 0.24 + 0.26 * smoothstep(0.62, 1.0, u))), sin(a) < 0.0, a]
+	if e == "frost":      # six splinters standing in the air round him
+		for i in 6:
+			var ln: float = tall * [0.40, 0.30, 0.44, 0.33, 0.38, 0.28][i]
+			var two := []
+			for on in [back, layer]:
+				var r := ice(on, feet_, Vector2(ln, ln) * 1.5, Vector2(ln * 0.75, ln * 1.1), [[0, 0, ln, ln * 0.13, 0.0, 0.10, float(i), 1.0]], 0.35)
+				r.visible = false
+				two.append(r)
+			var tw := layer.create_tween()
+			tw.tween_method(func(u: float) -> void:
+				var v := clampf((u - 0.02 * i) / (1.0 - 0.02 * i), 0.0, 1.0)
+				var q: Array = at.call(v, TAU * i / 6.0 * smoothstep(0.0, 0.25, v), 0.32 + 0.05 * (i % 3))
+				for k in 2:
+					var r = two[k]
+					if not is_instance_valid(r):
+						continue
+					r.visible = u > 0.02 * i and (k == 0) == bool(q[1])
+					r.position = q[0] - r.pivot_offset
+					r.rotation = 0.16 * cos(q[2])
+					r.scale = Vector2.ONE * smoothstep(0.0, 0.12, v) * (1.0 - 0.6 * smoothstep(0.86, 1.0, v))
+					r.modulate.a = 1.0 - smoothstep(0.86, 1.0, v), 0.0, 1.0, dur)
+			tw.tween_callback(func(): for r in two: if is_instance_valid(r): r.queue_free())
+	var kind: Dictionary = CLEAR if e == "water" else VENOM
+	var steps: int = {"fire": 34, "lightning": 13, "water": 22, "toxin": 22, "void": 24, "frost": 8}.get(e, 20)
+	for i in steps:
+		if not ok(layer) or not ok(back):
+			return
+		var u := float(i) / (steps - 1)
+		var gone := 1.0 - smoothstep(0.80, 1.0, u)
 		match e:
-			"fire":
-				flame(on, p + Vector2(0, 14), randf_range(50.0, 68.0) * (1.0 if on == back else 0.72), 0.50 + 0.15 * u, {"delay": t, "torn": false, "smoke": 0.06, "wind": Vector2(0.16 * out, 0.0)})
-				if i % 6 == 0:
-					embers(on, p, 3, 0.3, Vector2(out, -0.6), 40.0)
-			"frost":
-				if i % 2 == 0:
-					smoke(on, p, 92.0, 1.0, Color(COLD, 0.42), {"delay": t, "from": 4.0, "rise": Vector2(out * 10.0, 10.0)})
-				if i % 3 == 0:
-					chips(on, p, 2, 0.35, feet_.y + 6.0, 0.55, way * PI * 0.5, 0.9)
-			"lightning":
-				if i % 2 == 0:
-					stroke(on, p, at.call(u + 5.0 / N), {"w": 2.1, "jag": 0.10, "forks": 1, "last": 0.30, "delay": t})
-			"water", "toxin":
-				gout(on, p, at.call(u + 5.0 / N), 0.30, 50.0, kind, 4.0, t)
-				if i % 4 == 2:
-					drip(on, p + Vector2(0, 8), feet_.y + randf_range(-4.0, 10.0), t + 0.15, kind)
-			"void":
-				smoke(on, p, 88.0, 1.0, Color(0.06, 0.035, 0.10, 0.85), {"delay": t, "from": 3.0, "rise": Vector2(out * -10.0, -4.0)})
-	await wait(layer, round_ * 0.86)
-	if not ok(layer) or not ok(back):
-		return
-	# and stands about him a moment, low, in a ring
-	for i in 14:
-		var a := TAU * (i + 0.5) / 14.0
-		var on: Node = back if sin(a) < 0.0 else layer
-		var p := feet_ + Vector2(cos(a) * wide * 1.14, sin(a) * wide * 0.30)
-		match e:
-			"fire":
-				flame(on, p, randf_range(56.0, 78.0) * (1.45 if sin(a) < -0.2 else 0.42), randf_range(1.0, 1.35), {"delay": 0.02 * (i % 4), "torn": false, "smoke": 0.05, "wind": Vector2(0.14 * cos(a), 0.0)})
-			"frost":
-				if i % 2 == 0:
-					spikes(on, p, randf_range(44.0, 66.0) * (1.4 if sin(a) < 0.0 else 0.8), 3, {"delay": 0.02 * (i % 5), "hold": 0.9, "rime": 1.0, "wide": 0.30, "lean": 0.34 * cos(a)})
-			"lightning":
-				var q := feet_ + Vector2(cos(a + TAU / 14.0) * wide * 1.14, sin(a + TAU / 14.0) * wide * 0.30)
+			"fire":      # three tongues that run after each other, each with a tail
+				for j in 6:
+					var k := j / 2
+					var u2 := u + (0.5 / steps if j % 2 else 0.0)
+					var q: Array = at.call(u2, TAU * k / 3.0 * smoothstep(0.0, 0.3, u2), 0.36 + 0.13 * k)
+					var tail := Vector2(-sin(q[2]), 0.0) * way * -0.45
+					flame(back if q[1] else layer, q[0], randf_range(38.0, 50.0) * (0.55 + 0.45 * gone), 0.34, {"torn": false, "smoke": 0.0, "wind": tail})
+					if j % 2 == 0 and i % 6 == k:
+						embers(back if q[1] else layer, q[0], 2, 0.25, Vector2(0, -1), 40.0)
+			"lightning":      # a hoop of it that crackles; it never comes nearer than an arm's length
+				for k in 9:
+					var a := TAU * k / 9.0
+					var b_ := TAU * (k + 1) / 9.0
+					var h := tall * (0.74 + 0.26 * smoothstep(0.55, 1.0, u)) + 5.0 * sin(3.0 * a + 9.0 * u)
+					if gone > 0.05 and (u > 0.18 or absf(angle_difference(a, a0)) < TAU * (0.1 + u * 2.4)):
+						stroke(back if sin((a + b_) * 0.5) < 0.0 else layer, feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - h), feet_ + Vector2(cos(b_) * R, sin(b_) * R * 0.20 - h), {"w": 1.7 * gone + 0.3, "jag": 0.13, "forks": 1 if k % 3 == 0 else 0, "last": 0.13})
+			"water", "toxin":      # three streams after each other
 				for k in 3:
-					stroke(on, p, q + Vector2(0, -8.0 * k), {"w": 1.8, "jag": 0.12, "forks": 1, "last": 0.20, "delay": 0.16 * k + 0.03 * (i % 5)})
-			"water", "toxin":
-				gout(on, p + Vector2(0, 6), p + Vector2(cos(a) * 16.0, -46.0 * (1.3 if sin(a) < 0.0 else 0.8)), 0.26, 34.0, kind, 0.0, 0.02 * (i % 5))
-				crown(on, p, 52.0, 0.02 * (i % 5), kind)
-			"void":
-				if i % 2 == 0:
-					smoke(on, p, 110.0, 1.2, Color(0.06, 0.035, 0.10, 0.8), {"from": 5.0, "flat": 0.55, "rise": Vector2(0, -8)})
-	if e != "fire":
-		ground(layer, e, feet_, 0.5, 1.8)
+					var q: Array = at.call(u, TAU * k / 3.0 * smoothstep(0.0, 0.3, u), 0.36 + 0.13 * k)
+					var q2: Array = at.call(minf(1.0, u + 0.12), TAU * k / 3.0 * smoothstep(0.0, 0.3, u), 0.36 + 0.13 * k)
+					if gone > 0.1:
+						gout(back if q[1] else layer, q[0], q2[0], 0.20, 29.0 * (0.5 + 0.5 * gone), kind, 0.0)
+			"void":      # rags of the dark; nothing behind it is bent
+				for k in 3:
+					var q: Array = at.call(u, TAU * k / 3.0 * smoothstep(0.0, 0.3, u), 0.40 + 0.13 * k)
+					smoke(back if q[1] else layer, q[0], 62.0 * (0.5 + 0.5 * gone), 0.42, Color(0.07, 0.03, 0.13, 0.95), {"from": 3.0, "rise": Vector2(0, -8), "thick": 1.3})
+			"frost":
+				var q: Array = at.call(u, 0.2, 0.30)
+				smoke(back if q[1] else layer, q[0], 70.0, 0.7, Color(COLD, 0.22), {"from": 5.0, "rise": Vector2(0, 8)})
+		await wait(layer, dur / steps)
 
 ## What he holds stands up out of the floor before someone, between them and what is coming: a ward made of the thing itself. `f`: the way they face.
 static func wall(layer: Node, feet_: Vector2, f: float, e: String, tall := 200.0) -> void:

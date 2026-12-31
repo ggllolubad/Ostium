@@ -34,7 +34,7 @@ func set_falls(list: Array, map: Texture2D) -> void:
 		m.set_shader_parameter("speed", (4.5 if drip else 8.0) if rain else (5.0 if long > 0.3 else (0.75 if long > 0.055 else 0.07)))
 		m.set_shader_parameter("sway", 0.0 if long > 0.3 else (0.10 if long > 0.055 else 0.13))
 		if rain and float(q.box[2]) < 0.2:
-			var s := _add(maxi(8, int(n * 0.4)), map, q, 2)
+			var s := _add(maxi(8, int(n * (0.4 if float(q.box[1]) - float(q.box[0]) > 5.0 else 0.2))), map, q, 2)
 			_box(s, [q.box[0], q.box[1], 0.0, 1.0, q.box[4], minf(float(q.box[5]), 16.0)])
 
 func _box(m: ShaderMaterial, b: Array) -> void:
@@ -71,7 +71,12 @@ func _add(n: int, map: Texture2D, q: Dictionary, kind: int) -> ShaderMaterial:
 	if q.has("fall"):
 		m.set_shader_parameter("fall", Vector3(q.fall[0], q.fall[1], q.fall[2]))
 	var c := Color(String(q.col))
-	m.set_shader_parameter("col", Vector4(c.r, c.g, c.b, float(q.get("a", 0.5)) * (0.75 if kind == 2 else 1.0)))
+	var a := float(q.get("a", 0.5)) * (0.75 if kind == 2 else 1.0)
+	if q.has("fall") and float(q.box[1]) - float(q.box[0]) <= 5.0:      # it comes in through a roof: the room's own light is on it, not only the sky's
+		var in_ := RoomLight.look.ambient_col as Color
+		c = c.lerp(c * in_ / maxf(maxf(in_.r, in_.g), maxf(in_.b, 0.1)), 0.7)
+		a *= 0.78
+	m.set_shader_parameter("col", Vector4(c.r, c.g, c.b, a))
 	node.material = m
 	add_child(node)
 	RenderingServer.canvas_item_set_custom_rect(node.get_canvas_item(), true, Rect2(-200, -400, 1880, 1300))      # the drops are placed by the shader: the engine would think it stood outside the screen

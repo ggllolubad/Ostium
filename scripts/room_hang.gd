@@ -34,11 +34,34 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		s.scale = Vector2.ONE / DENSE
 		s.position = Vector2(q.at[0], q.at[1]) - n.position
+		var parts := []
 		var m := RoomLight.material(SH)
 		m.set_shader_parameter("move_map", map)
 		m.set_shader_parameter("stands", float(q.z))
 		s.material = m
 		n.add_child(s)
+		if q.has("hook"):
+			var wire := Line2D.new()
+			wire.points = PackedVector2Array([Vector2(0.0, -float(q.hook)), Vector2(0.0, 3.0)])
+			wire.width = 0.026 / float(q.m)
+			wire.default_color = Color(0.13, 0.12, 0.12)
+			wire.antialiased = true
+			n.add_child(wire)
+		if q.has("links"):      # a chain: so many lengths of it, each a whole piece hung from the one above
+			var k := int(q.links)
+			var hi := float(q.cut[3]) / k
+			var on: Node2D = n
+			for i in k:
+				var pt := s if i == 0 else s.duplicate() as Sprite2D
+				pt.region_rect = Rect2(float(q.cut[0]), float(q.cut[1]) + hi * i, float(q.cut[2]), hi + (2.0 if i < k - 1 else 0.0))
+				if i > 0:
+					var j := Node2D.new()
+					j.position = Vector2(0.0, (float(q.at[1]) - n.position.y if i == 1 else 0.0) + hi / DENSE)
+					on.add_child(j)
+					on = j
+					pt.position = Vector2(float(q.at[0]) - n.position.x, 0.0)
+					j.add_child(pt)
+					parts.append(j)
 		var shine: Sprite2D = null
 		if q.has("lamp"):      # its light goes with it
 			shine = Sprite2D.new()
@@ -50,7 +73,7 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 			shine.scale = Vector2.ONE * (1.5 / float(q.m)) / 128.0
 			n.add_child(shine)
 		h._p.append({"n": n, "shine": shine, "a": 0.0, "v": 0.0, "l": maxf(float(q.low) * float(q.m) * 1.08, 0.12), "heavy": float(q.heavy), "wind": float(q.wind), "most": deg_to_rad(float(q.most)),
-			"x": (float(q.peg[0]) - 740.0) * float(q.m), "z": float(q.z), "s": rng.randf() * 40.0, "lead": 0.0})
+			"x": (float(q.peg[0]) - 740.0) * float(q.m), "z": float(q.z), "s": rng.randf() * 40.0, "next": rng.randf() * 2.0, "parts": parts, "past": []})
 	here = h
 	for i in 240:      # it has been hanging there a while
 		h._swing(1.0 / 30.0)
@@ -113,12 +136,26 @@ func _swing(dt: float) -> void:
 		_t += dt
 	for q in _p:
 		var w2: float = 9.8 / float(q.l)
-		var lean: float = wind(q.x, _t + float(q.s) * 0.02) * 0.17 * float(q.wind) / float(q.heavy)
+		var lean: float = wind(q.x, _t + float(q.s) * 0.02) * 0.30 * float(q.wind) / float(q.heavy)
+		q.next -= dt
+		if q.next <= 0.0:      # and a stray breath of its own now and then: no two swing together
+			q.next = randf_range(0.9, 3.2)
+			q.v += randf_range(-1.0, 1.0) * sqrt(w2) * minf(0.25 * sqrt(float(q.wind)) / float(q.heavy), float(q.most) * 0.6)
 		q.v += (-w2 * (sin(q.a) + lean) - 2.0 * 0.055 * sqrt(w2) * float(q.v)) * dt
 		q.a += float(q.v) * dt
 		var most: float = q.most
 		if absf(q.a) > most * 0.7:      # what holds it gives no farther: it is eased back, never stopped against a wall
 			q.v -= signf(q.a) * w2 * (absf(q.a) - most * 0.7) * 2.5 * dt
-		(q.n as Node2D).rotation = clampf(q.a, -most, most)
+		var now := clampf(q.a, -most, most)
+		(q.n as Node2D).rotation = now
+		if not q.parts.is_empty():      # each length follows the one above a little later
+			q.past.push_front(now)
+			if q.past.size() > 64:
+				q.past.pop_back()
+			var above := now
+			for i in q.parts.size():
+				var a: float = q.past[mini(q.past.size() - 1, 5 * (i + 1))] * (1.0 + 0.10 * (i + 1))
+				(q.parts[i] as Node2D).rotation = a - above
+				above = a
 		if q.shine != null:
 			(q.shine as Sprite2D).modulate.a = 0.85 + 0.10 * sin(_t * 9.1 + float(q.s)) + 0.07 * sin(_t * 23.0 + float(q.s) * 3.0)
