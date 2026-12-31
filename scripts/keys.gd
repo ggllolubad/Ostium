@@ -13,7 +13,7 @@ const ACTIONS := [
 	["hero_3", "Choose the hero in rank III", KEY_3],
 	["hero_4", "Choose the hero in rank IV", KEY_4],
 	["log", "Open the fight's record", KEY_L],
-	["glossary", "Open the glossary", KEY_G],
+	["glossary", "Open the Tips", KEY_G],
 	["paths", "Open the Paths sheet", KEY_P],
 	["deck", "Open a hero's deck in a fight", KEY_D],
 	["fullscreen", "Windowed or fullscreen", KEY_F11],

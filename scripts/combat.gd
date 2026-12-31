@@ -257,7 +257,7 @@ static func _ev(s: Dictionary, e: Dictionary) -> void:
 	s.events.append(e)
 
 static func _log(s: Dictionary, text: String) -> void:
-	if not s.sim:
+	if not s.sim or s.get("keep_log", false):   # the Tips book reads the Chronicle of its own sums
 		s.log.append(text)
 
 static func elements_on(u: Dictionary) -> int:
@@ -1959,7 +1959,7 @@ static func _fx1(s: Dictionary, actor: Dictionary, c: Dictionary, fx: Dictionary
 					amount = int(ceil(amount * 1.5)) if wide else int(floor(amount * 0.5))
 				if not ctx.has("behind") and tt.get("side", "") == "enemy":
 					ctx.behind = behind_of(s, tt)   # the line a Pierce on this card follows, taken before the hit
-				var room0: int = int(tt.hp) + int(tt.block) + int(tt.get("plate", 0))
+				var room0: int = int(tt.hp) + int(tt.block) + plating(tt)
 				var dealt := _attack(s, actor, tt, amount, physical, fx)
 				ctx.dealt += dealt
 				if tt.dead:
@@ -2749,6 +2749,11 @@ static func _trigger(s: Dictionary, key: String) -> bool:
 static func armor_cap(u: Dictionary) -> int:
 	return max(0, int(u.get("armor", 0))) * int(RULES.armor_k)
 
+## What the plating can still soak this round. Toxin holds back 1 Armor's worth a stack, once for the whole round and
+## not from each hit (Cole, 2026-12-30): 4 Armor under 3 Toxin soaks 3 in all, from one hit or from many.
+static func plating(u: Dictionary) -> int:
+	return maxi(0, int(u.get("plate", 0)) - maxi(0, int(u.elements.toxin)) * int(RULES.armor_k))
+
 ## The three defences (playtest 2026-12-01): Block stops physical harm only; Armor plating soaks everything, physical,
 ## magical and course damage alike; Ward stops course stacks as they land (in _apply_element), nothing else.
 ## opts: true / magic (magical: past Block, into Armor), pierce (past Block), pure (past everything: Bleed, self-harm)
@@ -2764,8 +2769,7 @@ static func _hurt(s: Dictionary, src, t: Dictionary, amount: int, opts: Dictiona
 			t.block -= blocked
 			d -= blocked
 		# Armor plating soaks what gets past Block; Toxin eats into the plating it can use
-		var usable: int = max(0, min(int(t.get("plate", 0)), (t.armor - t.elements.toxin) * int(RULES.armor_k)))
-		soaked = min(usable, d)
+		soaked = min(plating(t), d)
 		t.plate = int(t.get("plate", 0)) - soaked
 		d -= soaked
 		blocked += soaked

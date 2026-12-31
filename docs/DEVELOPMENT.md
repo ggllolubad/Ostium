@@ -45,6 +45,8 @@ It is the "Web demo" export preset (Web, single-threaded, custom feature `demo`)
 
 To try demo mode in the editor or a desktop build, pass `-- --demo`.
 
+Its Hunt is 8 layers (`Demo.LAYERS`; the full game's is 13), and with tips it opens straight on the crypt's first fight, from the title: the yard and the church are met on the way back up. The first Hunt is also gentler (`Demo.ease_at`, 2026-12-30): foe health and damage start at 55% and rise to 80% at the King; once he has fallen (`meta.demo_done`) it plays as the full game does. The Barnacle Gate, a long fight against two armoured foes, is kept out of the first two layers there, and in the full game until a world is won (`Demo.NOT_FIRST`, `r.first_world`). To measure it, run the balance bots with the switch: `balance/descent.gd -- --demo door=1 party=bulwark,duelist,elementalist:lightning planner=casual ruler=drowned_king`. `tests/demo_test.gd` keeps the rules. A lost descent offers the full game too, since most demo players never reach the last sheet.
+
 ## Play data
 
 Exported builds record anonymous play data (`scripts/telemetry.gd`, Cole 2026-12-08): one record per descent (cards offered and taken, cards drawn, played, left unplayed, kept and played by Sly in each fight, upgrades, removals, decks and outcome) and one per launch (time per place, active and idle, the path between places, where the session ended, lessons left early). Only the solo player or co-op host records descents; the editor, tests and sims never record; players can turn it off in Settings ("Share anonymous play data").
@@ -68,7 +70,7 @@ The locked card pool (Cole, 2026-12-09): `data/card_unlocks.json` lists every ca
 
 ## The endless descent
 
-World after world in shuffled order until the company falls or goes home (Cole, 2026-12-30). Rules in `scripts/endless.gd` (state in `Run.r.endless`), pages in `scripts/endless_ui.gd`, called from `run.gd` and `run_ui.gd`; its shape is `endless` in `data/shapes.json`, left out of `order` because it is entered from the church and not from the Prior's list. It opens once a world is cleared (the homecoming says so once, `meta.endless_told`, and the tip `endless` shows where), never in the demo or co-op. The figures to tune are the constants at the top of `endless.gd`: the worlds' length, the raise on Ostia per room and per world, the rest at a mark, the weight of each vow and the rewards for each weight. The foes begin at the Threat that suits the company's level (`LEVEL_THREAT`, from the simulator's reference companies) and climb by `FIRST_STEP` into the second world and `STEP` into each after it, past the end of the Threat tables if need be (`Run.threat_hp`, `Run.threat_dmg`). It clears no world and opens no door. Test: `tests/endless_test.gd`. Simulator: `balance/descent.gd -- shape=endless worlds=5 vow=mix` (see the comment above `endless()` there).
+World after world in shuffled order until the company falls or goes home (Cole, 2026-12-30). Rules in `scripts/endless.gd` (state in `Run.r.endless`), pages in `scripts/endless_ui.gd`, called from `run.gd` and `run_ui.gd`; its shape is `endless` in `data/shapes.json`, left out of `order` because it is entered from the church and not from the Prior's list. Players do not see it until `Endless.LIVE` is true: the rules, the door and the waystone go out together (the playtest switch in Settings shows it before then). It opens once a world is cleared (the homecoming says so once, `meta.endless_told`, and the tip `endless` shows where), never in the demo or co-op. The figures to tune are the constants at the top of `endless.gd`: the worlds' length, the raise on Ostia per room and per world, the rest at a mark, the weight of each vow and the rewards for each weight. The foes begin at the Threat that suits the company's level (`LEVEL_THREAT`, from the simulator's reference companies) and climb by `FIRST_STEP` into the second world and `STEP` into each after it, past the end of the Threat tables if need be (`Run.threat_hp`, `Run.threat_dmg`). It clears no world and opens no door. Test: `tests/endless_test.gd`. Simulator: `balance/descent.gd -- shape=endless worlds=5 vow=mix` (see the comment above `endless()` there).
 
 ## Release gate
 
@@ -107,6 +109,13 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - A resting hand's cards ignore the mouse; they answer 0.14 s after their hand opens, once they have spread.
 - The open hand is anchored under the pointer that opened it, so opening it can never slide it out from under the mouse and open a neighbour instead.
 - A lesson that points at a card (`card:<id>` in `data/tutorial.json`) holds that card's hand open.
+- **After changing a screen, look at its tip.** Every other picture tool turns the tips off, which is how the tips came to
+  describe panels that were no longer there. `tests/tips_shot.gd` pictures every tip over the screen it belongs to and says
+  FAIL when one points at something that is not there.
+- Every step of a tip names a `target`; one without lies over the middle of the screen, on the very thing it speaks of
+  (`tips_test` fails). Targets outside a fight are found in `scripts/tutor_spots.gd`. A tip waits while the camera moves.
+- **The crypt teaches all of combat, one hero at a time** (Cole, 2026-12-30). `data/crypt.json`: `heroes` (1, 2, 3, 3), `lessons` (round → lesson), `hands` (round → the four cards each hero is dealt, so what the lesson speaks of is there; only with tips on), and `dmg`, so that every fight has a blow worth stopping. The lessons are the `crypt` block of `data/tutorial.json`: like tips, but one a round, holding the screen until each thing is done; `covers` names the ordinary tips a finished one stands for. They play again each time the crypt is entered. Extra targets for them: `foe:<key>`, `hero:<key>`, `course:<name>`, `bar:<word>`. Its foes take a card's full damage (no Swarm). `tests/crypt_walk_test.gd` plays the whole of it by its own instructions; give it a display and a folder for a picture of every step. `balance/crypt_sim.gd` plays the fights with the balance bots.
+- A won fight in the crypt goes straight to the cards on the floor (`main._show_result`), like any other.
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
 
@@ -117,6 +126,14 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - Release tests: `tests/stuck_notes_test.gd` (a fight under a wandering pointer; any note left on the screen fails the gate) and `tests/screens_test.gd` (nothing of a fight under the abbey, church or chart; Esc does one thing).
 
 - The merchant is met like a keeper of the abbey: `MerchantTable.before` is true while one stands before him, `sit_down()` / `step_back()` move the eye, and the ways on (Leave, Back to the camp) are only there before him. Tests that want the table call `ui.stall.sit_down(true)`. His ring of light is made by `tools/art/merchant/ring.py`.
+
+## The Tips book (2026-12-30)
+
+- `scripts/tips_book.gd`, opened in a fight with G or the word Tips (it replaced the Conjunctions sheet). Tabs and their pages are listed in `sections()`; a page is a function that writes on one leaf.
+- Its numbers are worked by `scripts/tip_sums.gd`, which plays the steps through `Combat` on a made-up foe. Never type a result into a page: change the rule and the page follows. Only the words in `TipsBook.CONJ` are by hand, and `tests/tips_book_test.gd` checks them against the rules, and that every page stays on its leaves.
+- It says how things work and leaves the reader to draw from it (Cole, 2026-12-30): no page tells a player what they did wrong.
+- The book is drawn: `art/abbey_mock/ink3/table_tips.py still` (about a minute here) writes `assets/art/ui/tips/book.webp`, `open.webp` (the tongues drawn out) and `nets` writes `laid.json`. The pages are written flat and lie on the leaves through `scripts/laid_ink.gd`, as on the keepers' tables.
+- Everything on a page is pen work: marks (`assets/art/ui/tips/marks`, made by `tools/art/ui/page_marks.py`), tally strokes for amounts, ruled lines, rubrics, card pictures as miniatures, heroes in brown ink. No boxes, bars, lit rings or framed icons.
 
 ## Settings, keys and controllers (2026-12-10)
 

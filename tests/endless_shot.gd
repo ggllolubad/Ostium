@@ -51,6 +51,7 @@ func _initialize() -> void:
 	root.add_child(m)
 	await process_frame
 	Tutor.quiet = true
+	Endless.rehearse = true
 	Run.meta_load()
 	Run.meta.runs = 1
 	Run.meta.cleared = ["drowned"]

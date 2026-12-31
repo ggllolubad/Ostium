@@ -45,6 +45,7 @@ func _init() -> void:
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
 	Run.meta.runs = 3
+	Endless.rehearse = true
 	ok(not Endless.open(), "shut until the first world is cleared, however many descents were lost")
 	Run.meta.cleared = ["drowned"]
 	ok(Endless.open(), "open once it is")

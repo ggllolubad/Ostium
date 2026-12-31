@@ -1,5 +1,5 @@
 {
- "_doc": "Tips (scripts/tutor.gd; shortened 2026-12-23). Each plays once, the first time its moment comes. steps: what the tip says on screen, 25 words at most, one idea each; a step with a wait holds until the player does that thing (an event the game reports), a step without one moves on at a click. target names a thing on screen to light up; free leaves the whole screen playable while the step waits; hand false leaves out the pointing hand, where it would cover something; demo is what the browser demo says instead; *stars* mark the words to pick out in red; {placeholders} are filled from the moment that offered the tip. more: the same subject at length, read in the Codex's Tips tab.",
+ "_doc": "Tips (scripts/tutor.gd; shortened 2026-12-23). Each plays once, the first time its moment comes. steps: what the tip says on screen, 25 words at most, one idea each; a step with a wait holds until the player does that thing (an event the game reports), a step without one moves on at a click. target names a thing on screen to light up (main.gd _tutor_targets for a fight, hub.gd for the yard, tutor_spots.gd for the rest): give every step one, or its box lies over the middle of the screen; the step waits up to 2.6 seconds for it to be there; at [x, y] places the box itself; free leaves the whole screen playable while the step waits; hand false leaves out the pointing hand, where it would cover something; demo is what the browser demo says instead; *stars* mark the words to pick out in red; {placeholders} are filled from the moment that offered the tip. more: the same subject at length, read in the Codex's Tips tab.",
  "speakers": {
   "hosteller": "The Hosteller",
   "abbot": "The Abbot",
@@ -26,6 +26,7 @@
   "prepare",
   "map",
   "combat_basics",
+  "combat_answer",
   "combat_order",
   "combat_ranks",
   "combat_swap",
@@ -70,7 +71,7 @@
      "target": "hub:church",
      "wait": "place:church",
      "free": true,
-     "demo": "This demo opens the church, the crypt beneath it and one Hunt. The other buildings are in the full game. *Click the church*."
+     "demo": "The doors to other worlds stand inside the church, and the crypt lies under it. *Click the church*."
     }
    ],
    "more": [
@@ -87,7 +88,8 @@
      "text": "Every door is a world, and winning a Hunt opens the next. The Drowned Kingdom comes first: *prepare the expedition*.",
      "target": "prepare",
      "wait": "place:prepare",
-     "free": true
+     "free": true,
+     "demo": "Every door is a world. This demo opens the first, the Drowned Kingdom. *Prepare the expedition*."
     }
    ],
    "more": [
@@ -107,13 +109,14 @@
      "wait": "panel:guesthouse"
     },
     {
-     "text": "Recruits wait at the gate, paid in *Ostia*. Heroes keep their level, gear and injuries between descents. Their decks start over."
+     "text": "Each *letter* is a recruit at the gate: press one to sign them for *Ostia*. Heroes keep level and gear between descents, never their deck.",
+     "target": "table:letter,price"
     }
    ],
    "more": [
     "Heroes who are not in the company rest here.",
-    "Everyone who serves the order is written in this book: level, gear, injuries, stress and the reason they came. A reason shapes a hero: some learn faster, some start tougher.",
-    "Up to three recruits wait at the gate, never two of the same calling. Signing one costs Ostia, the order's lasting coin, earned at the end of every descent. A veteran arrives at level 2 and costs more.",
+    "Everyone who serves the order is written in the guest book: press a name to turn to them. There you see their level, gear, injuries, stress and the reason they came, and can take them into the company or send them away. A reason shapes a hero: some learn faster, some start tougher.",
+    "Up to three recruits wait at the gate, never two of the same calling. Each has sent in a letter with a price pinned to it; press it to sign them. It costs Ostia, the order's lasting coin, earned at the end of every descent. A veteran arrives at level 2 and costs more.",
     "Beds are limited; the Chapter House can add more. No one dies for good: a hero who falls on a descent comes home Shattered and must sit out two descents, or be mended by Sister Wenna.",
     "Heroes keep their level, gear, injuries and stress between descents. Their decks do not: every descent starts from the calling's own deck, and the cards taken on the road are lost when it ends."
    ]
@@ -124,12 +127,13 @@
    "speaker": "hosteller",
    "steps": [
     {
-     "text": "*Click a hero* to add or rest them. *Drag* to reorder: the first stands in rank 1, where most blows land."
+     "text": "*Click a hero*, then take them along or leave them behind. *Drag a portrait* to change ranks: rank I takes most blows.",
+     "target": "company:places"
     }
    ],
    "more": [
-    "The company is chosen here: two to four heroes. Click a hero to add them or send them back to rest. A Shattered hero cannot go.",
-    "Order is rank. The first hero stands in rank 1, where most blows land; the last stands at the back. Every card says which ranks it can be played from, so a hero in the wrong rank may find half their hand unplayable. Put your sturdiest in front and drag to reorder."
+    "The company is chosen here: two to four heroes. Click a hero to open their page; the button on it takes them along or leaves them behind. A Shattered hero cannot go.",
+    "Order is rank. The first hero stands in rank 1, where most blows land; the last stands at the back. Every card says which ranks it can be played from, so a hero in the wrong rank may find half their hand unplayable. Put your sturdiest in front: drag a portrait onto another place to change ranks."
    ]
   },
   "room_smithy": {
@@ -143,13 +147,14 @@
      "wait": "panel:smithy"
     },
     {
-     "text": "Fit weapons, armor and trinkets here. *Tempering* makes a piece stronger; *sockets* hold runes."
+     "text": "*Click gear* to lay it on the anvil. Then give it to a hero, *temper* it, or cut *sockets* for runes.",
+     "target": "table:tool"
     }
    ],
    "more": [
-    "Every hero wears a weapon, armour and two trinkets. Fit them here from the armoury: gear you bought from Fenn or brought home from the worlds. Weapons add Might, armour adds Armor, trinkets do the rest.",
+    "Every hero wears a weapon, armour and two trinkets. The company's gear lies on the apron at the left, a row to a hero; the armoury lies on the blanket at the right. Click a piece to lay it on the anvil, then give it to a hero. The armoury holds gear you bought from Fenn or brought home from the worlds. Weapons add Might, armour adds Armor, trinkets do the rest.",
     "Tempering raises a piece toward Masterwork: more Might on a weapon, more Armor on armour, more health on a trinket. Two tempers at most.",
-    "I can cut up to two sockets in a piece and set runes in them; each rune carries its own effect. I sell three at a time, and the rack changes after every descent."
+    "I can cut up to two sockets in a piece and set runes in them; each rune carries its own effect. I sell three at a time, and they change after every descent. A rune can be taken out again and kept."
    ]
   },
   "room_almonry": {
@@ -163,12 +168,17 @@
      "wait": "panel:almonry"
     },
     {
-     "text": "Buy gear and flasks, or sell what you have outgrown. My stock changes after every descent."
+     "text": "*Click* a thing to buy it: gear goes to your armoury, *flasks* to your belt. Click a piece in your armoury to sell it.",
+     "target": "table:good,price,flask",
+     "at": [
+      800,
+      815
+     ]
     }
    ],
    "more": [
-    "I sell gear for the armoury and flasks for the belt. A flask costs no vigour in a fight; the belt holds two to begin with, and I can widen it to four.",
-    "Gear you have outgrown, I buy back for less than you paid. My stock changes after every descent, so look in when you come home."
+    "The gear on the green cloth goes to the armoury, the flasks in the straw to the belt. A flask costs no vigour in a fight; the belt holds two to begin with, and I can widen it to four.",
+    "Your armoury lies at the right: click a piece and I buy it back, for less than you paid. My stock changes after every descent, so look in when you come home."
    ]
   },
   "room_infirmarium": {
@@ -182,12 +192,13 @@
      "wait": "panel:infirmarium"
     },
     {
-     "text": "I ease *stress*, treat *injuries*, lift *Dread* and mend the *Shattered*."
+     "text": "*Choose a patient*, then a remedy: ease *stress*, lift *Dread*, mend the *Shattered*. Injuries are marked on the sheet: click one to treat it.",
+     "target": "table:remedy"
     }
    ],
    "more": [
-    "A hero who reaches Death's Door takes an injury when that fight ends: a lasting penalty that stays, descent after descent, until it is treated. I treat it here.",
-    "Stress stays with a hero between descents. At 100 their resolve is tested, and a failed test puts Dread in their deck: a dead card that costs the company 1 vigour whenever it is drawn. I ease stress a draught at a time, and I lift Dread.",
+    "A hero who reaches Death's Door takes an injury when that fight ends: a lasting penalty that stays, descent after descent, until it is treated. It is marked in red on their sheet: click it and I treat it.",
+    "Stress stays with a hero between descents. At 100 their resolve is tested, and a failed test leaves an affliction in their deck: a dead card that harms them whenever it is drawn. I ease stress a draught at a time, and I lift Dread and afflictions alike.",
     "I also mend the Shattered, so they can go back down at once instead of resting two descents."
    ]
   },
@@ -202,12 +213,13 @@
      "wait": "panel:cellarium"
     },
     {
-     "text": "The order issues every company some supplies. What you buy here is added on top, for the next descent only."
+     "text": "The order issues some supplies. *Click the stores* to add more, for the next descent only. Click a bought piece to send it back.",
+     "target": "table:buy"
     }
    ],
    "more": [
     "Every company goes down with the order's issue: 8 food, 6 candles, 2 tinctures and 2 tools. What you buy here is added on top, for the next descent only.",
-    "Food: every step on the map eats one, and a camp eats two. With none left, every hero gains 12 stress a step. A Hunt is thirteen steps, so the issue alone will not see you to the ruler and back to a camp.",
+    "Food: every step on the map eats one, and a camp eats two. With none left, every hero gains 12 stress a step. A Hunt is thirteen steps, so the issue alone runs out before the ruler.",
     "Candles: light burns one every second step and buys scouting. In the dark every hero gains 4 stress a step and foes hit harder. Tinctures treat an injury on the road; tools open hidden caches."
    ]
   },
@@ -222,7 +234,12 @@
      "wait": "panel:sacristy"
     },
     {
-     "text": "I name veiled *relics*, for a price. Lay one on the cloth and the next company carries it down."
+     "text": "*Click a veiled relic* and I name it, for a price. Click a named one to lay it on the cloth for the next company.",
+     "target": "table:cells",
+     "at": [
+      800,
+      74
+     ]
     }
    ],
    "more": [
@@ -241,13 +258,14 @@
      "wait": "panel:scriptorium"
     },
     {
-     "text": "Foes you have met, cards still to earn, and every tip again, at more length."
+     "text": "The *tabs* open the Codex: foes you have met, cards still to earn, every tip at more length. The *Album* shows every card.",
+     "target": "table:tab,album"
     }
    ],
    "more": [
     "The Bestiary: every foe you have met. Meet one and I have its name and moves; slay one and I write what each move does; slay three, or pay for a study, and I know its courses and phases.",
     "The Ledger: cards the order has not yet earned, each with the deed that earns it and how far along you are. A few are mysteries, with only a rumour.",
-    "The Worlds, The Truth and the Chronicle: what lies behind each door, the story as the Teeth reveal it, and what your companies have done. Lessons: every lesson you have heard, to read again, including the crypt."
+    "The Worlds, The Truth and the Chronicle: what lies behind each door, the story as the Teeth reveal it, and what your companies have done. Tips: every tip, to read at length or play again. The Album beside the Codex holds every card of the order, with a gap for each one still locked."
    ]
   },
   "room_chapter": {
@@ -261,11 +279,12 @@
      "wait": "panel:chapter"
     },
     {
-     "text": "Spend Ostia on *works* that help every descent, see how *callings* are earned, or swear *vows*: harder descents, better pay."
+     "text": "*Click a book* to open it: *works* to buy, *vows* for harder, better paid descents, *callings* to earn, and the starting *decks*.",
+     "target": "table:shut"
     }
    ],
    "more": [
-    "The Works: spend Ostia on works that help every descent, such as more food, more gold, more beds or veteran recruits. The Callings: every calling of the order, what it brings and the deed that brings it to the abbey. Callings are earned, not bought.",
+    "The Works: spend Ostia on works that help every descent, such as more food, more gold, more beds or veteran recruits. The Callings: every calling of the order, what it brings and the deed that brings it to the abbey. Callings are earned, not bought. The Decks: the starting decks of every calling, one for each path.",
     "The Vows: each one sworn makes every descent harder until you unswear it, and pays for it: 10% more Ostia and 6% more experience per vow. Some cards are earned only by winning under vows."
    ]
   },
@@ -276,14 +295,15 @@
    "steps": [
     {
      "text": "Choose the shape of the descent. A *Hunt* ends at a ruler and opens the next door. Hover the others to see what they pay.",
-     "demo": "A *Hunt* ends at a ruler. Look over the company and its supplies, then *descend*."
+     "demo": "A *Hunt* ends at a ruler. Look over the company and its supplies, then *descend*.",
+     "target": "run:shapes"
     }
    ],
    "more": [
     "Every descent has a shape. The Hunt climbs thirteen layers to one of the world's rulers. Only a Hunt clears a world, opens the next door and brings home a Tooth.",
     "The other shapes end elsewhere and pay in their own coin: the Long Road in relics, the Purge in cards, the Delve in gear and runes, the Escort in a recruit and Ostia. Hover a shape to read its rules.",
     "After every descent I post three shapes on my board, each with a bonus, paid when that shape is won in any world. Look for “Posted” beside a shape.",
-    "The company and its supplies are listed here as they will go down. An Elementalist chooses a starting course here too: pick the one this world is weak to."
+    "The company and its supplies are listed here as they will go down. For a Hunt you also choose which ruler to face, and a hero with more than one starting deck chooses it under their portrait. An Elementalist chooses a starting course here too: pick the one this world is weak to."
    ]
   },
   "map": {
@@ -292,14 +312,16 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "*Click a joined room* in the next column to step to it. Hover an icon to see what it is."
+     "text": "*Click a room ringed in red* to go there. You may also turn back along a road to a room you have not entered.",
+     "target": "run:rooms"
     },
     {
-     "text": "Every step eats food, burns light and raises the *doom*, which makes foes tougher. A short road is a safe road."
+     "text": "Every step eats food, burns light and raises the *doom*, which makes foes tougher. A short road is a safe road.",
+     "target": "run:stores"
     }
    ],
    "more": [
-    "Click a joined room in the next column to step to it. The icons: fight, elite, event, merchant, shrine, field camp, hidden cache; midway, the waypoint; at the end, what the shape is for. Only the next column is clear; scouting shows three more for a candle.",
+    "Click a room ringed in red to step to it: the next ones along the road, or one behind you that a road joins and you have not entered. The icons: fight, elite, event, merchant, shrine, field camp, hidden cache; midway, the waypoint; at the end, what the shape is for. The Company, above the map, shows everyone's gear, deck and wounds. Only the next column is clear; scouting shows three more for a candle.",
     "Every step eats 1 food, and light burns a candle every second step. No food: every hero gains 12 stress a step. No light: every hero gains 4 stress a step, and foes hit harder.",
     "Every step also raises the doom by 1. Every 4 doom is a doom level: foes grow tougher, and from level 2 unvisited events start turning into fights. A short road is a safe road.",
     "Midway waits the waypoint and its guardian: beat it and each hero may take a Legendary. Gold buys from merchants on the way; what is left comes home as Ostia, ten gold to one."
@@ -336,6 +358,30 @@
     "Your company stands on the left, the foes on the right. Rank I is the front of each line, where most blows land.",
     "This is the Ordo. The foes' moves for the round are already written at its end: what each will do, how hard, and to whom. Hover a foe to read its move and its traits.",
     "Each hero draws 4 cards a round. Cards cost vigour, the company's shared energy: 2 for every hero, fresh each round. Vigour you do not spend is lost, and cards you do not play are discarded at the end of the round."
+   ]
+  },
+  "combat_answer": {
+   "title": "What It Will Cost",
+   "group": "Combat",
+   "speaker": "abbot",
+   "steps": [
+    {
+     "text": "*{hp}→{left}*: if nothing changes, this round takes {hero} from {hp} health to {left}.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "*Click {card}*. Its Block stops physical blows.",
+     "target": "card:{card_id}",
+     "wait": "queued"
+    },
+    {
+     "text": "Now {hero} loses less. Look here each round, then choose: strike, or guard.",
+     "target": "unit:{hero_id}"
+    }
+   ],
+   "more": [
+    "The number under each fighter shows what the round will do to them: 48→38 means ten health lost if the Ordo is played as it stands. It is written anew with every card you lay, for the foes too.",
+    "Block stops physical blows and clears at the start of the next round, so raise it in the round the blow is coming. When nothing much is coming, spend the vigour on striking."
    ]
   },
   "combat_order": {
@@ -386,12 +432,12 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "Under a foe: what it *resists* and what it is *weak* to. Hover it to read its move and its traits.",
+     "text": "Under a foe: a *red ring* marks a weakness, a *shield* a resistance, a *lock* an immunity. Hover the foe for its move and traits.",
      "target": "unit:{foe_id}"
     }
    ],
    "more": [
-    "Under {foe}: what it resists, what it is weak to, and its Armor. Res halves the stacks of that course and cuts physical hits by 30%; weak adds half again; imm means that course does nothing.",
+    "Under {foe}: its health, its Armor beside it, and a row of signs, each with a course in it. A red ring: weak, so that course lays half again as many stacks. A shield: resistant, half the stacks. A lock: immune, that course does nothing. The sword stands for physical hits: 30% more against a weakness, 30% less against a resistance.",
     "Hover a foe for its move this round and its traits, the rules it always plays by. Most foes have one thing that punishes the obvious play and one way around it. Read it before you commit, and look it up in the Codex at home."
    ]
   },
@@ -445,7 +491,7 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "{hero}'s *Attuned* cards lay whichever course is shown under the hero. Match it to what a foe is weak to.",
+     "text": "{hero}'s *Attuned* cards lay whichever course glows in {hero}'s hand. Match it to what a foe is weak to.",
      "target": "unit:{hero_id}"
     },
     {
@@ -456,7 +502,7 @@
     }
    ],
    "more": [
-    "{hero}, the Elementalist, works in courses from the back ranks. Attuned cards lay whichever course {hero} is attuned to, shown under the hero; you chose the first one on the Prepare screen.",
+    "{hero}, the Elementalist, works in courses from the back ranks. Attuned cards lay whichever course {hero} is attuned to, the one that glows in the hero's hand; you chose the first while preparing the expedition.",
     "The Signet (1 vigour) attunes to any course you choose, adds 1 Focus to the next course laid, and lets 1 unspent vigour carry into next round. Turn to what a foe is weak to, never what it resists, or to the course that completes a Conjunction.",
     "Lay one course, then strike with a different Volatile one, and the two meet in a Conjunction. The Elementalist is frail; keep them out of rank I."
    ]
@@ -478,7 +524,7 @@
    "more": [
     "{hero}, the Alchemist, sets the table for others: Stable Fire and Water that sit on a foe until someone's Volatile course sets them off, and flasks for the whole company.",
     "Brew (1 vigour) puts a Fire Pot on the belt for next round: 3 damage and 2 Fire, free to throw. Brewed flasks are Fresh and spoil when the fight ends, so use them.",
-    "Belt flasks lie in the pile called Belt, on the right. They cost no vigour; the hero in rank I uses them, one flask a round. Dosed cards are stronger if a flask was used earlier in the round."
+    "Flasks lie in the pile called Belt, on the right. They cost no vigour; the hero in rank I uses them, one flask a round. Dosed cards are stronger if a flask was used earlier in the round."
    ]
   },
   "calling_oracle": {
@@ -588,13 +634,13 @@
    "steps": [
     {
      "text": "{foe} carries *{elem}*, one of six courses. Each does its own harm. Hover the stack to read it.",
-     "target": "unit:{foe_id}"
+     "target": "stacks:{foe_id}"
     }
    ],
    "more": [
     "{foe} now carries {elem}. The six courses are the elements, each with its own harm. Fire: Burn hurts its bearer once a round (a foe at the start of the foes' turn, before it acts). Frost: each Weaken stack takes 1 off its hits. Lightning: Static hurts it each time it acts.",
     "Water: Soak damps Burn by its stacks and feeds Conjunctions. Toxin: cuts healing and Armor by its stacks. Void: Erode cuts the Block and Ward it gains.",
-    "Stacks fade by 1 at the end of each round, except those laid that round. Burn and Static go past Block, but Armor soaks them. Hover a stack above any unit to read it."
+    "Stacks fade by 1 at the end of each round, except those laid that round. Burn and Static go past Block, but Armor soaks them. Hover a stack above anyone's head to read it."
    ]
   },
   "combat_conj": {
@@ -613,7 +659,8 @@
      "wait": "queued"
     },
     {
-     "text": "Every pair bursts in its own way. Press *{key_glossary}* to see all fifteen."
+     "text": "Every pair bursts in its own way. Press *{key_glossary}*, or *Tips* up here: all fifteen, and how each is counted.",
+     "target": "bar:Tips"
     }
    ],
    "more": [
@@ -657,14 +704,14 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "{hero} is fraying. At 100 *stress* their *resolve* is tested: enough of it earns a virtue, too little puts a Dread card in their deck.",
+     "text": "{hero} is fraying. At 100 *stress* their *resolve* is tested: enough of it earns a virtue, too little puts an *affliction* in their deck.",
      "target": "unit:{hero_id}"
     }
    ],
    "more": [
     "{hero} is fraying. Stress comes from foes' fearful moves (the intent says so), from reaching Death's Door, and on the road from hunger and the dark. It stays between fights and between descents.",
     "At 100, at the end of a round, a hero's resolve is tested. Resolve is earned by blocking a blow (3), landing a killing blow (12) and setting off a Conjunction (8), at most 30 a fight, and it is kept.",
-    "With 50 resolve or more the test raises a virtue, a lasting strength, and stress drops to 40. With less, Dread takes hold: stress drops to 60 and a Dread card joins the deck, costing 1 vigour whenever it is drawn. Camps, shrines and Sister Wenna ease stress; Wenna lifts Dread."
+    "With 50 resolve or more the test raises a virtue, a lasting strength, and stress drops to 40. With less, an affliction takes hold: stress drops to 60 and a dead card joins the deck, a different one in every world, and harms the hero whenever it is drawn. Camps, shrines and Sister Wenna ease stress; Wenna lifts afflictions."
    ]
   },
   "combat_dd": {
@@ -718,12 +765,13 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "Each hero may take one card, or none. A small deck draws its best cards more often."
+     "text": "Each hero may take one card, or none. A small deck draws its best cards more often.",
+     "target": "run:cards"
     }
    ],
    "more": [
-    "After a won fight each hero may take one of the cards offered, or none. A lean deck draws its best cards more often, so take only what you will play.",
-    "Elites and luck add gear, relics and runes: gear goes to a hero at once or later from the company screen, a relic works at once for the whole descent, a rune is set at a forge. Gold buys from merchants; what is left comes home as Ostia, ten to one.",
+    "After a won fight each hero may take one of the cards offered, or none. On a descent you may also put a new card in the place of a Basic one, or take no card and strike one from the deck. A lean deck draws its best cards more often, so take only what you will play.",
+    "Elites and luck add gear, relics and runes: gear goes to a hero at once, or into the pack to be given out later from The Company, above the map. A relic works at once for the whole descent; a rune is set at a forge. Gold buys from merchants; what is left comes home as Ostia, ten to one.",
     "Every fight gives experience. Each new level brings 4 max HP and a talent, one of three; at level 4 the hero chooses a path instead of a talent."
    ]
   },
@@ -733,7 +781,8 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "{hero} has gained a level: 4 more max HP and one *talent*, kept for good."
+     "text": "{hero} has gained a level: 4 more max HP and one of these *talents*, kept for good.",
+     "target": "run:cards"
     }
    ],
    "more": [
@@ -746,7 +795,11 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "Choose a *path*. It brings its own passive and its own cards, and the choice is for good."
+     "text": "Choose a *path*. It brings its own passive and its own cards, and the choice is for good.",
+     "at": [
+      800,
+      826
+     ]
     }
    ],
    "more": [
@@ -759,11 +812,12 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "A camp costs 2 food and gives the company one thing: *healing*, *less stress*, or *an upgraded card* each."
+     "text": "A camp costs 2 food. *Rest* heals, *Talk* eases stress, *Hone* upgrades a card for each hero, *Mend the Kit* strikes one.",
+     "target": "run:blanket"
     }
    ],
    "more": [
-    "A camp costs 2 food and gives one choice for the whole company: Rest (heal 30% of max HP and shed 10 stress), Talk through the night (shed 25 stress), or Hone (each hero upgrades one card). Choose by what will kill you first."
+    "A camp costs 2 food and gives one choice for the whole company: Rest (heal 30% of max HP and shed 10 stress), Talk (shed 25 stress), Hone (each hero upgrades one card), or Mend the Kit (each hero strikes one card from their deck; it costs 1 tool as well). Choose by what will kill you first."
    ]
   },
   "merchant": {
@@ -772,7 +826,8 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "Merchants take *gold*. Cards last for this descent; gold you keep comes home as Ostia, ten to one."
+     "text": "Merchants take *gold*. Cards last for this descent; gold you keep comes home as Ostia, ten to one.",
+     "target": "run:purse"
     }
    ],
    "more": [
@@ -785,7 +840,8 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "A shrine is a bargain. Each choice names its price first."
+     "text": "A shrine is a bargain. Each choice names its price first.",
+     "target": "run:choices"
     }
    ],
    "more": [
@@ -798,11 +854,12 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "Each option says what it costs and what it might give. You can always leave."
+     "text": "A set price is written under the choice. The rest you learn by choosing, and not every event lets you walk away.",
+     "target": "run:choices"
     }
    ],
    "more": [
-    "Events are choices. Each option says what it costs and what it might give; some are gambles. Leaving is always an option. As the doom rises, unvisited events turn into fights."
+    "Events are choices. A set price in gold or supplies is written under the choice; what else comes of it you learn by choosing, and some are gambles. Most let you walk on untouched, but not all. As the doom rises, unvisited events turn into fights."
    ]
   },
   "cache": {
@@ -811,7 +868,8 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "Prying it open spends one *tool*. With none, walk on."
+     "text": "Prying it open spends one *tool*. With none, walk on.",
+     "target": "run:choices"
     }
    ],
    "more": [
@@ -824,11 +882,12 @@
    "speaker": "abbot",
    "steps": [
     {
-     "text": "A safe room, midway. *Gold* buys healing, calm, treatment, runes, goods, or a card struck from a deck."
+     "text": "A safe room, midway. *Gold* buys healing, calm, goods, or a card struck from a deck. The *forge* sets runes for nothing.",
+     "target": "run:blanket"
     }
    ],
    "more": [
-    "The waypoint is guarded: beat its guardian, take a Legendary, and the chapter house beyond is the one safe room midway. For gold: a full heal, a respite from stress that also lifts Dread, an injury treated, runes set at the forge, the market, or a card struck from a hero's deck."
+    "The waypoint is guarded: beat its guardian, take a Legendary, and the chapter house beyond is the one safe room midway. For gold: a full heal, a respite from stress that also lifts Dread, an injury treated, the market, or a card struck from a hero's deck. The forge sets the runes you have found into gear with a socket, free of charge."
    ]
   },
   "endless": {
@@ -859,6 +918,353 @@
    ],
    "more": [
     "You have earned a card the order had locked away. From now on it can be offered in rewards. Every locked card and the deed that earns it is in the Ledger, in my Codex."
+   ]
+  }
+ },
+ "crypt": {
+  "_doc": "The crypt's own lessons (Cole, 2026-12-30: it should fully teach combat, hand held). One a round, named by data/crypt.json (lessons), over hands it lays out so that the card spoken of is there. They hold the screen until each thing is done. covers: the ordinary tips a finished lesson stands for, so they are not told again below. Taught afresh each time the crypt is entered.",
+  "crypt_strike": {
+   "title": "Strike and Guard",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_basics",
+    "combat_answer"
+   ],
+   "steps": [
+    {
+     "text": "This is the *Ordo*, the plan for the round. Foes write their part first: here is everything they will do.",
+     "target": "intents"
+    },
+    {
+     "text": "*{hp}→{left}*: what this round will do to {hero} if you do nothing. Let us do something.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "First, strike. *Click Mace Blow*.",
+     "target": "card:bw_mace_blow",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the rats*.",
+     "target": "foe:crypt_rats",
+     "wait": "queued"
+    },
+    {
+     "text": "Cards cost *vigour*, the coin in their corner. You had 2 and have 1 left. It does not keep, so spend it.",
+     "target": "vigour"
+    },
+    {
+     "text": "Now guard. *Click Brace*. It gives 6 *Block*, and Block stops physical blows this round.",
+     "target": "card:bw_brace",
+     "wait": "queued"
+    },
+    {
+     "text": "*{hp}*, and no arrow: the blow is stopped. Look at this number every round before you play.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "*Play the Ordo*. Your cards go first, from left to right. Then the foes.",
+     "target": "commit",
+     "wait": "ordo_played"
+    }
+   ]
+  },
+  "crypt_read": {
+   "title": "Reading a Card",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_order"
+   ],
+   "steps": [
+    {
+     "text": "Do not know a word? *Underlined words* explain themselves. Rest the pointer on one.",
+     "target": "card:bw_brace"
+    },
+    {
+     "text": "The breastplate is *Armor*. It soaks 6 damage of any kind, and is whole again every round.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "Two vigour: two cards. Strike twice, or strike and guard? *Right-click* a card in the Ordo to take it back. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_momentum": {
+   "title": "The Duelist",
+   "group": "Callings",
+   "speaker": "abbot",
+   "covers": [
+    "calling_duelist"
+   ],
+   "steps": [
+    {
+     "text": "The *Duelist* joins you. Each hero brings 2 vigour, so now you have 4 to share.",
+     "target": "vigour"
+    },
+    {
+     "text": "The Duelist wins by *Momentum*: small cards first, all in a row, then one big one. *Click First Touch*.",
+     "target": "card:du_first_touch",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Grub*. This card is free and gives 1 Momentum.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "*Click Sighting Cut*. Acting twice in a row gives 1 more Momentum, and the cut *Marks* the foe.",
+     "target": "card:du_sighting_cut",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*The Grub again*.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "Now the big one. *Click Close the Measure*. A *Finisher* spends all Momentum, and this one strikes a Marked foe twice.",
+     "target": "card:du_close_the_measure",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Finish it on the Grub*.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "Three cards, one hero, in a row. Another hero’s card between them would break the chain. *Drag* cards here to reorder them.",
+     "target": "ordo"
+    },
+    {
+     "text": "One vigour left: strike the rats. The Grub will hurt the Duelist this round, and next round you will stop it. *Play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_guard": {
+   "title": "The Bulwark",
+   "group": "Callings",
+   "speaker": "abbot",
+   "covers": [
+    "calling_bulwark"
+   ],
+   "steps": [
+    {
+     "text": "The Grub comes up under whoever stands *last*. That is the Duelist, who has no Armor.",
+     "target": "intents"
+    },
+    {
+     "text": "The thing before each hand is that hero’s own *skill*. The Bulwark’s costs nothing. *Click Bar the Door*.",
+     "target": "kitof:bw_k_bar_the_door",
+     "wait": "kit_clicked"
+    },
+    {
+     "text": "*Click the Duelist*. The Bulwark now takes every blow meant for them.",
+     "target": "hero:duelist",
+     "wait": "queued"
+    },
+    {
+     "text": "That blow needs stopping too. *Click Brace*.",
+     "target": "card:bw_brace",
+     "wait": "queued"
+    },
+    {
+     "text": "*Click Overhand*. It adds half the Bulwark’s Block to the blow, so Brace had to come first.",
+     "target": "card:bw_over_the_rim",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Grub*.",
+     "target": "foe:ossuary_grub",
+     "wait": "queued"
+    },
+    {
+     "text": "Guard, then strike with what the guard gave you: that is the Bulwark. Spend what is left, and *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_ranks": {
+   "title": "Where They Stand",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_ranks",
+    "combat_swap"
+   ],
+   "steps": [
+    {
+     "text": "The numbers under the art are *ranks*. Left of the arrow, where this hero must stand. Right of it, which foes it reaches.",
+     "target": "card:du_lunge"
+    },
+    {
+     "text": "Rank 1 is the front, where most blows land. Lunge *Advances*: it steps the Duelist forward one rank as it strikes.",
+     "target": "heroes"
+    },
+    {
+     "text": "*Swap* trades two neighbours. If a hero cannot play a card, or stands where a blow will land, move them.",
+     "target": "swap"
+    },
+    {
+     "text": "*Parry* is the Duelist’s guard: it dodges the next hit and strikes back. The rest is yours. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_course": {
+   "title": "The Elementalist",
+   "group": "Callings",
+   "speaker": "abbot",
+   "covers": [
+    "calling_elementalist",
+    "combat_foes"
+   ],
+   "steps": [
+    {
+     "text": "The *Elementalist* joins, and lays *courses*: fire, frost, lightning, water, toxin and void. They stay on a foe and harm it.",
+     "target": "unit:{hero_id}"
+    },
+    {
+     "text": "Signs under a foe: a *red ring* is a weakness, a *lock* an immunity. Fire does nothing to the Skull. Water does more.",
+     "target": "foe:votive_lamp"
+    },
+    {
+     "text": "The Elementalist holds Fire now. *Click the Signet* to change it.",
+     "target": "kitof:el_turn_the_ring",
+     "wait": "course_asked"
+    },
+    {
+     "text": "*Choose Water*.",
+     "target": "course:water",
+     "wait": "kit:el_turn_the_ring"
+    },
+    {
+     "text": "*Click Ink Bolt*. *Attuned* means it lays the course the Elementalist holds: 2 Water, and more on a foe weak to it.",
+     "target": "card:el_ink_bolt",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Skull*.",
+     "target": "foe:votive_lamp",
+     "wait": "queued"
+    },
+    {
+     "text": "Four vigour left. The bats hit everyone, softly. Build Momentum, guard, or strike. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_conj": {
+   "title": "Conjunctions",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_courses",
+    "combat_conj"
+   ],
+   "steps": [
+    {
+     "text": "The Water stayed: it is *Soaked*, and its flame cannot light again. Stacks fade by 1 each round. Rest the pointer on them.",
+     "target": "stacks:{foe_id}"
+    },
+    {
+     "text": "Two different courses on one foe burst: a *Conjunction*. Water and Frost make *Freeze*. *Click the Signet*.",
+     "target": "kitof:el_turn_the_ring",
+     "wait": "course_asked"
+    },
+    {
+     "text": "*Choose Frost*.",
+     "target": "course:frost",
+     "wait": "kit:el_turn_the_ring"
+    },
+    {
+     "text": "One of the two must be *Volatile*. This card’s is. *Click Sigil Flick*.",
+     "target": "card:el_sigil_flick",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Skull*.",
+     "target": "foe:votive_lamp",
+     "wait": "queued"
+    },
+    {
+     "text": "*Freeze*: the Skull loses its turn, and its line here says so. There are fifteen pairs, each with its own effect.",
+     "target": "intents"
+    },
+    {
+     "text": "Spend the rest as you like. Then *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_ward": {
+   "title": "Ward",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [
+    "combat_defences"
+   ],
+   "steps": [
+    {
+     "text": "Foes lay courses too. The Skull will spit *Fire* on the Elementalist, and Block does not stop a course.",
+     "target": "intents"
+    },
+    {
+     "text": "*Ward* does: each Ward cancels one stack. *Click Ward Sigil*.",
+     "target": "card:el_ward_sigil",
+     "wait": "card_clicked"
+    },
+    {
+     "text": "*Click the Elementalist*.",
+     "target": "hero:elementalist",
+     "wait": "queued"
+    },
+    {
+     "text": "Blows: *Block*. Courses: *Ward*. Any damage: *Armor*. Now finish them, and *play*.",
+     "target": "commit",
+     "wait": "ordo_played",
+     "free": true,
+     "hand": false
+    }
+   ]
+  },
+  "crypt_alone": {
+   "title": "Your Own Fight",
+   "group": "Combat",
+   "speaker": "abbot",
+   "covers": [],
+   "steps": [
+    {
+     "text": "This last fight is yours. Read their plan, look at the numbers, spend your vigour.",
+     "target": "intents"
+    },
+    {
+     "text": "Lost, now or later? *Click {tips}*, or press {key_glossary}, in any fight. {tips_say}",
+     "target": "bar:{tips}",
+     "wait": "tips_open",
+     "free": true
+    }
    ]
   }
  }

@@ -576,6 +576,8 @@ func claim(p: Vector2) -> float:
 
 ## Only the figure and its plate answer the mouse, not the empty box round them; where two figures share a place, the closer fit wins.
 func _has_point(p: Vector2) -> bool:
+	if main != null and main.has_method("tip_asks_for") and main.tip_asks_for(unit_id):
+		return frame_rect().has_point(get_global_transform() * p)
 	var c := claim(p)
 	if c == INF:
 		return false

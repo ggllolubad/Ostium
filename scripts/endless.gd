@@ -15,6 +15,10 @@ extends RefCounted
 ## come, layers: this world's length, base: the Threat it began at, bank, at_mark, offer, result}.
 
 const SHAPE := "endless"
+## The rules, the door in the church and the waystone's scene go out to players together (Cole, 2026-12-30). Until all are
+## in, LIVE stays false and only the playtest switch in Settings shows the mode. Set it to true in the commit that adds the last.
+const LIVE := false
+static var rehearse := false   # tests: as if LIVE
 ## Every world is this long, the first too (Cole, 2026-12-30): shorter than a Hunt's 13, with the guardian halfway, a row
 ## of camps and the ruler.
 const LAYERS := 8
@@ -62,12 +66,12 @@ static func on() -> bool:
 static func d() -> Dictionary:
 	return Run.r.get("endless", {})
 
-## Open once the first world is cleared (Cole, 2026-12-30): the Drowned Kingdom teaches the game first. Not in the browser
+## Open once the first world is cleared, its ruler beaten (Cole, 2026-12-30): the Drowned Kingdom teaches the game first. Not in the browser
 ## demo (one world), nor for a guest.
 static func open() -> bool:
 	if Demo.active() or Run.guest:
 		return false
-	return Run.playtest_all() or not Run.meta.get("cleared", []).is_empty()
+	return Run.playtest_all() or ((LIVE or rehearse) and not Run.meta.get("cleared", []).is_empty())
 
 static func at_mark() -> bool:
 	return on() and bool(d().get("at_mark", false))

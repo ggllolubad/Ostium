@@ -274,6 +274,23 @@ func hall() -> void:
 	hall_cards(v)[0].reward_cb.call()
 	ok(ends.size() == 1 and ends[0].size() == 2, "after the last hero the way goes on, once")
 	m._clear_overlay()
+	m.s.outcome = "victory"                    # won: the cards lie there at once, with no sheet to press first (Cole, 2026-12-27)
+	m._show_result()
+	for k in 5:
+		await process_frame
+	ok(m.overlay is SpoilsHall and hall_cards(m.overlay).size() == 3, "a won crypt fight goes straight to the cards on the floor")
+	m._clear_overlay()
+	m.crypt_pos = Data.CRYPT.fights.size() - 1
+	m._show_result()
+	await process_frame
+	ok(not m.overlay is SpoilsHall and m.overlay.get_children().any(func(x): return x is Button and x.text == "Up to the church"), "the last one ends with the Abbot's thanks")
+	m._clear_overlay()
+	m.crypt_pos = 0
+	m.s.outcome = "defeat"
+	m._show_result()
+	await process_frame
+	ok(m.overlay.get_children().any(func(x): return x is Button and x.text == "Try again"), "a lost one may be tried again")
+	m._clear_overlay()
 	m.crypt = false
 	m.encounter_idx = Data.GAUNTLET[0]         # the Gauntlet asks at the same place
 	var on_ := []
