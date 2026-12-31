@@ -173,13 +173,17 @@ static func buff(layer: Node, pos: Vector2, col: Color) -> void:
 static func shake(node: Control, strength := 6.0, dur := 0.25) -> void:
 	if UiStyle.reduced_motion():   # Settings: the screen holds still
 		return
-	var base := node.position
+	# one shake over another (a heavy step, then the blow) starts from where the thing stands, not from where the first had thrown it
+	var base: Vector2 = node.get_meta("shake_home") if int(node.get_meta("shakes", 0)) > 0 else node.position
+	node.set_meta("shake_home", base)
+	node.set_meta("shakes", int(node.get_meta("shakes", 0)) + 1)
 	var tw := node.create_tween()
 	var steps := int(dur / 0.03)
 	for i in steps:
 		var k := 1.0 - float(i) / steps
 		tw.tween_property(node, "position", base + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * strength * k, 0.03)
 	tw.tween_property(node, "position", base, 0.03)
+	tw.tween_callback(func() -> void: node.set_meta("shakes", maxi(0, int(node.get_meta("shakes", 1)) - 1)))
 
 
 

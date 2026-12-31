@@ -234,5 +234,21 @@ and `hit_heavy` (stilt_fowler, frozen_halberdier, highwayman, gas_burner, star_l
 weapon's real path; the mark opens the way the weapon went; blood only when it wounds, sparks when it is blocked; both figures hang for 0.05 to 0.1 s; the struck one
 recoils in that moment. Each calling has its own guard, power and mark (`BlowFx.STYLE`). No starbursts, no plain rings, no clean shapes: those were tried and looked like a comic.
 
-**Before a set is done:** `python3 tools/anim/lint.py`, `motion_jitter.gd` on the rig, `tests/motion_sheet.gd` (nine moments of each clip with the stroke) looked over
+**After Cole saw the first film (2026-12-30).** His words: "don't make people move like fluid, liquidy noodles [...] flair to their movement, but [not] flopping around aimlessly"; "every
+person is a different weight and they move according to that weight"; "the head of the mace is what is hitting an enemy, the duelist is stabbing things [...] same logic goes for
+enemies too"; the Thrall's "other hand isn't connected" to his pole. So:
+
+| Rule | Where |
+|---|---|
+| **Poses are reached and held.** An idle is two to four ways of standing with a decisive change between them (`revamp.stand()`), not a drift. "flow" is for a tail or a wave, never for a man. The head takes back what the chest turns, so the eyes stay on the foe. Chest at most 3 degrees in an idle, about 14 in a blow. | `tools/anim/revamp.py` |
+| **Bodies are not rubber.** `sq` is played at a quarter of what a clip asks (`SQUASH`); `sway` moves only what is loose on a man, not his own limbs; breath no longer runs up him late. | `motion_player.gd`, `motion_life.gd` |
+| **Everyone has a weight** (`mass`; the Duelist 0.85, the Bulwark 1.9, the Barnacle Knight 2.8), in the set or from `data/motions/mass.json` (`tools/anim/mass.py`). It sets how fast unhanded clips run, how a run starts and stops, whether steps shake the floor, how far a blow throws whoever is hit. A heavy blow uses the "in" ease: it is fastest when it lands. | `_weigh`, `_dash`, `play_hit(heavy, by)` |
+| **What strikes touches what is struck.** Before a blow the target's outline is read (`BoneRig.profile`) and the run, the shoulder and the knees are set so that the striking point lands on it (`meet`). Say what strikes with `"strike": {"bone", "at"}`, how high with `"aim"` (0 crown, 1 feet), how deep with `"depth"`. Clips written before runs existed go to their target too, unless the figure is rooted or the clip says `"stand": true`. | `meet`, `strike_of`, `_land_true` |
+| **A blade that goes in is not drawn inside.** | `UiUnit._blade_in`, `BoneRig.sunk` |
+| **Two hands on it means two hands.** The carrying arm gives way and the hand slides so both stay on the haft; worked out for each clip beforehand and smoothed. **Run `tests/bake_holds.gd` after changing a clip, a pivot or a grip of a two-handed figure.** | `bake_holds`, `data/motions/holds.json` |
+| **What the Elementalist holds is alive** (`HandCourse`), and stands still in the palm. A clip feeds it with `"power": [[when, how much], ...]`. It is anchored on the `sign` bone's pivot, so a rebuilt figure needs that bone and may leave the picture out. | `scripts/hand_course.gd` |
+
+`tests/motion_touch.gd` counts blows that miss, hands that leave what they hold and hands drawn on something no grip keeps them on.
+
+**Before a set is done:** `python3 tools/anim/lint.py`, `tests/motion_touch.gd`, `motion_jitter.gd` on the rig, `tests/motion_sheet.gd` (nine moments of each clip with the stroke) looked over
 for elbows, knees, blades through faces and feet, then a filmed fight (`tests/revamp_film.gd`), then a reviewer who did not make it.

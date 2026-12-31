@@ -38,16 +38,39 @@ func set_phase(n: int) -> void:
 			for b in pr[k]:
 				rest_target[b] = Vector2(float(pr[k][b][0]), float(pr[k][b][1]))
 
+## How heavy the figure is (the Duelist is about 0.85, the Bulwark 1.9, a stone knight 2.8): a set's own "mass", else data/motions/mass.json, which
+## tools/anim/mass.py weighs from the size of the figure and what it is made of. A heavy one gathers itself, arrives at full speed and stops
+## dead, shakes the floor with each step and hardly moves when struck; a light one is off at once and is thrown (Cole, 2026-12-30: "every person
+## is a different weight and they move according to that weight").
+var mass := 1.0
+var pace := 1.0        # how fast its clips run for its weight; 1 for a set timed by hand ("mass" in the set)
+var _idle_pace := 1.0
+var _runs := false     # it can go to the one it strikes
+func _weigh(rig: BoneRig) -> void:
+	var own: bool = set_d.has("mass")
+	mass = float(set_d.mass) if own else float(Motion.load_set("mass").get("rigs", {}).get(rig.key, Motion.load_set("mass").get("rigs", {}).get(rig.key.split("__")[0], 1.0)))
+	pace = 1.0 if own else clampf(pow(mass, -0.16), 0.84, 1.12)
+	_idle_pace = 1.0 if own else clampf(pow(mass, -0.3), 0.68, 1.25)
+	_runs = not set_d.get("still_base", false) and not set_d.get("kneels", false) and set_d.get("runs", true) and not Motion.body_plan(rig.bones()).ends_with("_rooted") \
+		and (set_d.get("hauls", {}) as Dictionary).is_empty()
+
+## Clip seconds in a second.
+func rate() -> float:
+	return speed * pace
+
 func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -> bool:
 	set_d = Motion.load_set(set_name) if set_name != "" else {}
 	facing = f
 	phase = seed_phase
 	if rig != null and not set_d.is_empty():
+		_weigh(rig)
 		_resolve_groups(rig)
 		_resolve_aims(rig)
 		_resolve_legs_and_crew(rig)
 		_resolve_dynamics(rig)
 		_resolve_grips(rig)
+		if not grips.is_empty() and not rig.rig.layers.any(func(l): return l.has("file")):      # (a given weapon is held by another place)
+			_holds = Motion.load_set("holds").get("rigs", {}).get(rig.key, {})
 		if not grips.is_empty():
 			for bw in groups.get("reach", []):
 				bw[1] = float(bw[1]) * 0.6   # a two-handed swing is a shorter arc: the other hand must keep up
@@ -254,6 +277,9 @@ func _resolve_groups(rig: BoneRig) -> void:
 			if B[b].parent == null:
 				continue
 			var a := amp * (1.8 if _matches(String(b), REACH + ["tail", "wing", "tentacle"]) else 1.0)
+			# a man's own limbs do not drift each on its own (2026-12-30: "liquidy noodles"): only what grows or hangs loose on him does
+			if B.has("torso") and not _matches(String(b), ["tail", "wing", "tentacle", "seg", "stinger", "tongue", "coil"]):
+				continue
 			sway.append([b, a, 0.9 + 0.13 * (i % 5), i * 0.7])
 
 var _sides := {"w": "n", "o": "f"}
@@ -656,19 +682,231 @@ var reach_px := 0.0
 var _ran := 0.0        # how far it has run (rig px), for the legs' stride
 var _running := 0.0    # 0 standing to 1 at full run
 var _run_way := 1.0
+var footfall := 0      # goes up by one as each foot comes down in a run
+var _fell := 0
 func _dash(c: Dictionary, u: float, ds: float) -> Vector2:
-	var d: Array = c.dash
+	var d := _dash_times(c)
 	var far: float = maxf(0.0, reach_px - float(c.get("stay", 120.0)) * ds) / maxf(ds, 0.001)
 	far = minf(far, float(c.get("most", 9999.0)))
+	if act.has("far"):
+		far = float(act.far) / maxf(ds, 0.001)      # just as far as brings what it strikes with onto the body (meet)
 	var go := clampf((u - float(d[0])) / maxf(0.001, float(d[1]) - float(d[0])), 0.0, 1.0)
 	var back := clampf((u - float(d[2])) / maxf(0.001, float(d[3]) - float(d[2])), 0.0, 1.0)
-	var out := go * go * (3.0 - 2.0 * go)
+	# a light one is off the mark at once and has time to spare; a heavy one gathers, and is at its fastest when it arrives
+	var smooth := go * go * (3.0 - 2.0 * go)
+	var out := lerpf(smooth, pow(go, 1.9), clampf((mass - 1.0) * 0.75, 0.0, 0.85)) if mass >= 1.0 else lerpf(smooth, 1.0 - pow(1.0 - go, 2.6), clampf((1.0 - mass) * 2.2, 0.0, 0.6))
 	var home := back * back * (3.0 - 2.0 * back)
-	_ran = far * (go - back)
-	_running = (sin(PI * go) + sin(PI * back)) * clampf(far / 90.0, 0.0, 1.0)
+	_ran = far * (out - home)
+	_running = (sin(PI * go) + sin(PI * back)) * clampf(absf(far) / 90.0, 0.0, 1.0)
 	_run_way = facing if back <= 0.0 else -facing
-	var hop := (float(c.get("hop", 16.0)) * sin(PI * go) + float(c.get("hop_back", minf(8.0, float(c.get("hop", 16.0))))) * sin(PI * back)) * clampf(far / 120.0, 0.0, 1.0)
-	return Vector2(far * (out - home) * facing, -hop)
+	var hop := (float(c.get("hop", 0.0)) * sin(PI * go) + float(c.get("hop_back", minf(8.0, float(c.get("hop", 0.0))))) * sin(PI * back)) * clampf(absf(far) / 120.0, 0.0, 1.0)
+	# the weight comes down on each foot in turn
+	var ph := _ran / _stride(c) * PI
+	var down := pow(absf(cos(ph)), 3.0) * _running * clampf(mass - 0.6, 0.0, 2.0) * 4.0
+	var step_n := int(floor(ph / PI + 0.5))
+	if step_n != _fell:
+		_fell = step_n
+		if _running > 0.25 and hop < 14.0:
+			footfall += 1
+	return Vector2(far * (out - home) * facing, down - hop)
+
+func _stride(c: Dictionary) -> float:
+	return float(c.get("stride", 78.0))
+
+## When a clip leaves, arrives, turns back and is home. One written before there were runs gets its times from where it lands: every blow
+## struck hand to hand is struck where the foe stands (Cole, 2026-12-30: "things are colliding where they should be [...] enemies too").
+const BLOWS := ["melee", "pierce", "crush"]
+func _dash_times(c: Dictionary) -> Array:
+	if act.has("dash"):
+		return act.dash
+	var land := float(c.get("impact", 0.5))
+	var hits: Array = c.get("hits", [])
+	var first := minf(land, float(hits[0])) if not hits.is_empty() else land
+	var d: Array
+	if c.has("dash"):
+		d = (c.dash as Array).duplicate()
+		if not c.get("through", false):
+			d[1] = minf(float(d[1]), first)      # it is there when the blow lands
+			d[2] = maxf(float(d[2]), land + 0.02)
+	else:
+		var T := float(c.dur)
+		var g := 0.3 * pow(mass, 0.12)
+		d = [clampf(first - g / T, 0.02, first - 0.04), first, minf(0.9, land + 0.13 / T), minf(0.985, land + (0.13 + 0.42 * pow(mass, 0.12)) / T)]
+		if d[3] - d[2] < 0.1:
+			d[3] = 0.995
+			d[2] = minf(d[2], 0.88)
+	act.dash = d
+	return d
+
+## Whether the clip now playing goes to the one it strikes.
+func goes() -> bool:
+	if act.is_empty():
+		return false
+	return act.clip.has("dash") or (_runs and BLOWS.has(String(act.clip.get("fx", ""))) and not act.clip.get("stand", false))
+
+## The point of the figure that does the striking in clip `c`: [bone, point] (rig px at rest). A clip or a set can say ("strike": {"bone", "at"});
+## else a thrust strikes with the point, a weight with the middle of its head, an edge with the third nearest its tip.
+func strike_of(rig: BoneRig, c: Dictionary) -> Array:
+	var s: Dictionary = c.get("strike", set_d.get("strike", {}) if not c.has("edge") else {})
+	if s.has("bone") and rig.bones().has(s.bone):
+		var at: Array = s.get("at", rig.bones()[s.bone].pivot)
+		return [String(s.bone), Vector2(at[0], at[1])]
+	var e: Array = edge(rig, String((c.get("edge", {}) as Dictionary).get("bone", "")))
+	if String(e[0]) == "" or String(e[0]) == "none":
+		return []
+	var inner: Vector2 = e[1]
+	var tip: Vector2 = e[2]
+	match String(c.get("fx", "")):
+		"pierce":
+			return [e[0], tip]
+		"crush":
+			return [e[0], tip.move_toward(inner, minf(16.0, tip.distance_to(inner) * 0.3))]
+	return [e[0], inner.lerp(tip, 0.72)]
+
+func point_now(rig: BoneRig, sp: Array) -> Vector2:
+	return rig._root() * (rig.bone_xform(String(sp[0]), {}) * (sp[1] as Vector2))
+
+## What strikes when nothing is held: whichever of the head, the jaws, the hands or the claws is furthest forward as the blow lands; with heights
+## given, whatever part of the figure is furthest forward between them.
+func _foremost(rig: BoneRig, c: Dictionary, y0 := NAN, y1 := NAN) -> Array:
+	_still(rig, c, float(c.get("impact", 0.5)), {}, 0.0)
+	var best := []
+	var x := -INF
+	for b in rig.bones():
+		var nm := String(b)
+		if is_nan(y0):
+			if not (_matches(nm, ["head", "jaw", "hand", "claw", "pincer", "fist", "horn", "tusk", "beak", "stinger", "tentacle", "tongue", "snout"]) or nm.begins_with("leg_f") or nm.begins_with("body")):
+				continue
+			var at := _far_point(rig, nm)
+			var q := point_now(rig, [nm, at])
+			if q.x * facing > x:
+				x = q.x * facing
+				best = [nm, at]
+		elif not _matches(nm, ["thigh", "shin", "foot", "cape", "cloak", "hair", "rope", "chain"]):
+			for at in _hull(rig, nm):
+				var q := point_now(rig, [nm, at])
+				if q.y > y0 and q.y < y1 and q.x * facing > x:
+					x = q.x * facing
+					best = [nm, at]
+	return best
+
+## Sets the run so that the striking part lands on the body in front of it. `p`: that body (BoneRig.profile), `by`: where its space lies in this
+## rig's. Where the blow would pass over or under, the arm is laid lower or higher and the back bent for it; "aim" in the clip says how high it is
+## meant for (0 the crown of the head, 1 the feet). Returns false when there is nothing to strike with.
+func meet(rig: BoneRig, p: Dictionary, by: Vector2) -> bool:
+	if act.is_empty():
+		return false
+	var c: Dictionary = act.clip
+	var land := float(c.get("impact", 0.5))
+	var keep := [rig.angles, rig.shifts, rig.offset, rig.lean, rig.squash, act.t, _bend_was.duplicate()]
+	var sp := strike_of(rig, c)
+	if sp.is_empty() or dyn.has(sp[0]):      # what swings on a string goes where it likes
+		sp = _foremost(rig, c)
+	var best := {}
+	var arm := ""
+	for turn in 2:
+		if turn == 1:
+			if not best.is_empty() and float(best.miss) < 1.0:
+				break
+			# its weapon goes over them however it bends: what it is built of strikes instead
+			var body := _foremost(rig, c, float(p.top) + by.y + 16.0, float(p.foot) + by.y - 30.0)
+			if body.is_empty():
+				break
+			sp = body
+			best = {}
+		if sp.is_empty():
+			continue
+		arm = ""
+		var cur: Variant = sp[0]
+		while cur != null:
+			if String(cur).begins_with("upperarm") or (arm == "" and _matches(String(cur), ["neck", "leg_f", "arm"])):
+				arm = String(cur)
+			cur = rig.bones()[cur].parent
+		if arm == "" and rig.bones().has("torso"):
+			arm = "torso"
+		var top: float = float(p.top) + by.y
+		var foot: float = float(p.foot) + by.y
+		var want: float = lerpf(top, foot, float(c.aim)) if c.has("aim") else NAN
+		for sink in [0.0, 16.0, 32.0, 52.0]:
+			for k in 17:
+				var deg := 5.0 * ((k + 1) / 2) * (1.0 if k % 2 == 1 else -1.0)
+				var cost: float = absf(deg) * 0.5 + sink * 0.35
+				if (not best.is_empty() and cost >= float(best.cost)) or (arm == "" and deg != 0.0):
+					continue
+				_still(rig, c, land, {} if arm == "" or deg == 0.0 else {arm: deg}, sink)
+				var at := point_now(rig, sp)
+				if is_nan(want):
+					cost += maxf(0.0, at.y - (foot - 60.0)) * 0.6      # a blow is not meant for the toes
+				else:
+					cost += maxf(0.0, absf(at.y - want) - 10.0) * 0.2      # as near as it can without the blow turning into another
+				var x := BoneRig.front_of(p, at.y - by.y)
+				var miss := 0.0
+				if is_nan(x):
+					var off := (top - at.y) if at.y < top else (at.y - foot if at.y > foot else 12.0)
+					miss = absf(off)
+					cost += 40.0 + miss
+					var j := clampi(int(round((clampf(at.y, top + 14.0, foot - 14.0) - by.y - float(p.y0)) / float(p.step))), 0, (p.x as Array).size() - 1)
+					for q in 12:
+						for i in [j - q, j + q]:
+							if i >= 0 and i < (p.x as Array).size() and is_nan(x):
+								x = float(p.x[i])
+				if is_nan(x):
+					continue
+				if best.is_empty() or cost < float(best.cost):
+					best = {"cost": cost, "deg": deg, "sink": sink, "at": at, "x": x + by.x, "miss": miss}
+	rig.angles = keep[0]
+	rig.shifts = keep[1]
+	rig.offset = keep[2]
+	rig.lean = keep[3]
+	rig.squash = keep[4]
+	act.t = keep[5]
+	_bend_was = keep[6]
+	if best.is_empty():
+		return false
+	var depth: float = {"pierce": 30.0, "crush": 7.0}.get(String(c.get("fx", "")), 20.0) * rig.ds
+	if c.has("depth"):
+		depth = float(c.depth) * rig.ds
+	act.far = clampf((float(best.x) - (best.at as Vector2).x) * facing + depth, -90.0, 1500.0)
+	act.fix = {"arm": arm, "deg": best.deg, "sink": best.sink}
+	act.strike = sp
+	act.to_x = float(best.x) + depth * facing
+	return true
+
+## What the joints' own weight and the floor took off the reach is made up in the very frame the blow lands, when it is moving fastest.
+func _land_true(rig: BoneRig) -> void:
+	if act.is_empty() or not act.has("to_x"):
+		return
+	var u: float = float(act.t) / float(act.clip.dur)
+	if not act.has("corr"):
+		if u + 0.5 * _dt * rate() / float(act.clip.dur) < float(act.clip.get("impact", 0.5)):
+			return
+		act.corr = clampf(float(act.to_x) - point_now(rig, act.strike).x, -45.0, 45.0)
+	rig.offset.x += float(act.corr) * (1.0 - smoothstep(float(act.dash[2]), float(act.dash[3]), u))
+
+## The pose of a clip at a moment, laid on the rig without any of the clocks moving: where the arm will be when the blow lands.
+func _still(rig: BoneRig, c: Dictionary, u: float, extra: Dictionary, sink: float, holds := true) -> void:
+	var pose := Motion.empty_pose()
+	var w := 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
+	Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)
+	if has_clip("idle"):
+		Motion.accumulate(pose, _expand(Motion.sample(set_d.idle, (t_idle + phase + u * float(c.dur)) / float(set_d.idle.dur))), w, facing)
+	for b in extra:
+		pose.b[b] = float(pose.b.get(b, 0.0)) + float(extra[b])
+	_level(rig, pose)
+	rig.angles = pose.b
+	var sh: Dictionary = pose.s.duplicate()
+	sh["pelvis"] = (sh.get("pelvis", Vector2.ZERO) as Vector2) + pose.pel + Vector2(0.0, sink)
+	rig.shifts = sh
+	rig.offset = rig.base_offset + pose.off * rig.ds
+	rig.lean = pose.lean
+	rig.squash = 1.0 + pose.sq * SQUASH
+	act.t = u * float(c.dur)
+	_bend_was = {}
+	_limit_elbows(rig)
+	if holds:
+		_hold_grips(rig)
+
+const SQUASH := 0.25   # bodies are not made of rubber: what the clips ask of squash and stretch is mostly left out (2026-12-30)
 
 func has_clip(n: String) -> bool:
 	return set_d.has(n) and set_d[n] is Dictionary and set_d[n].has("_tracks")
@@ -679,22 +917,24 @@ func play(n: String) -> float:
 		return 0.0
 	var c: Dictionary = set_d[n]
 	act = {"clip": c, "name": n, "t": 0.0}
+	_fell = 0
 	reach_px = 0.0
-	return float(c.get("impact", 0.5)) * float(c.dur) / speed
+	return float(c.get("impact", 0.5)) * float(c.dur) / rate()
 
 func release_time(n: String) -> float:
 	if not has_clip(n):
 		return 0.0
 	var c: Dictionary = set_d[n]
-	return float(c.get("release", c.get("impact", 0.5))) * float(c.dur) / speed
+	return float(c.get("release", c.get("impact", 0.5))) * float(c.dur) / rate()
 
 func duration(n: String) -> float:
-	return float(set_d[n].dur) / speed if has_clip(n) else 0.0
+	return float(set_d[n].dur) / rate() if has_clip(n) else 0.0
 
-func play_hit(heavy := false) -> void:
+## `by`: the weight of whoever struck (0: not known). A knight's blow throws a scholar; a scholar's hardly stirs a knight.
+func play_hit(heavy := false, by := 0.0) -> void:
 	var n := "hit_heavy" if heavy and has_clip("hit_heavy") else "hit"
 	if has_clip(n):
-		hit = {"clip": set_d[n], "t": 0.0}
+		hit = {"clip": set_d[n], "name": n, "t": 0.0, "w": clampf(pow(by / maxf(mass, 0.1), 0.35), 0.6, 1.3) if by > 0.0 else 1.0}
 
 ## Whether its weapon is on its way in just now: from the top of the swing until a moment after it lands (each of a flurry's blows).
 func striking() -> bool:
@@ -763,7 +1003,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 		stop -= delta
 		delta *= 0.05
 	_dt = maxf(delta, 0.0)
-	t_idle += delta
+	t_idle += delta * _idle_pace
 	if life == null and set_d.get("life") is Dictionary:
 		life = MotionLife.new(set_d.life, int(phase * 1000.0) + 1)
 	var pose := Motion.empty_pose()
@@ -774,7 +1014,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	var idle_w := 1.0
 	if not act.is_empty():
 		var begins: bool = act.t == 0.0
-		act.t += delta * speed
+		act.t += delta * rate()
 		var c: Dictionary = act.clip
 		if not rig.bow.is_empty():
 			rig.string_at(String(act.get("name", "")), minf(1.0, act.t / float(c.dur)), float(c.get("impact", 0.5)), begins)
@@ -787,8 +1027,16 @@ func apply(rig: BoneRig, delta: float) -> void:
 			# the idle settles under a big action so it does not wobble the blow
 			idle_w = 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
 			Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)
-			if reach_px > 0.0 and c.has("dash"):
-				pose.off += _dash(c, u, rig.ds)
+			if reach_px > 0.0 and goes():
+				var run := _dash(c, u, rig.ds)
+				pose.off += Vector2(run.x, minf(run.y, 0.0))
+				pose.pel.y += maxf(run.y, 0.0)
+				if act.has("fix"):
+					var dt4: Array = act.dash
+					var fw := smoothstep(float(dt4[0]), float(dt4[1]), u) * (1.0 - smoothstep(float(dt4[2]), minf(1.0, float(dt4[3])), u))
+					if String(act.fix.arm) != "":
+						pose.b[act.fix.arm] = float(pose.b.get(act.fix.arm, 0.0)) + float(act.fix.deg) * fw
+					pose.pel.y += float(act.fix.sink) * fw
 			z = Motion.z_at(c, u)
 			hide = Motion.hidden_at(c, u)
 			plant = c.get("plant", false)
@@ -825,13 +1073,13 @@ func apply(rig: BoneRig, delta: float) -> void:
 		for b in mp_pose.s:
 			pose.s[b] = pose.s.get(b, Vector2.ZERO) + mp_pose.s[b]
 	if not hit.is_empty():
-		hit.t += delta * speed
+		hit.t += delta * rate()
 		var hc: Dictionary = hit.clip
 		var hu: float = hit.t / float(hc.dur)
 		if hu >= 1.0:
 			hit = {}
 		else:
-			Motion.accumulate(pose, _expand(Motion.sample(hc, hu)), 1.0, facing)
+			Motion.accumulate(pose, _expand(Motion.sample(hc, hu)), float(hit.get("w", 1.0)), facing)
 			plant = plant or hc.get("plant", false)
 	_level(rig, pose)
 	rig.angles = pose.b
@@ -864,7 +1112,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	rig.shifts = sh
 	rig.offset = rig.base_offset + pose.off * rig.ds
 	rig.lean = pose.lean
-	rig.squash = 1.0 + pose.sq
+	rig.squash = 1.0 + (pose.sq * SQUASH if rig.bones().has("torso") else pose.sq)
 	var keyed: Dictionary = rig.angles.duplicate()
 	var held: bool = not act.is_empty() and act.clip.get("hold", false)
 	if plant and not free and _shin_ends.is_empty():
@@ -884,15 +1132,17 @@ func apply(rig: BoneRig, delta: float) -> void:
 	if pose.drop > 0.0:
 		_splay_legs(rig)
 	_plant_staffs(rig)
-	_hold_grips(rig)
 	_limit_elbows(rig)
 	_settle_joints(rig, keyed)
+	if not grips.is_empty():
+		_hold_grips(rig, true)      # last: whatever the joints' own weight did, the second hand is where the haft is
 	_dynamics(rig, delta)
 	_drag(rig)
 	_tether(rig)
 	_floor(rig)
 	if set_d.get("floor_props", false):
 		_floor_props(rig)
+	_land_true(rig)
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
 	_tuck_hands(rig, z)
@@ -941,6 +1191,8 @@ func _plant_staffs(rig: BoneRig) -> void:
 	if not act.is_empty() and set_d.get("lift_in", LIFT_IN).has(act.name):
 		var u: float = float(act.t) / float(act.clip.dur)
 		w = 1.0 - smoothstep(0.0, 0.17, minf(u, 1.0 - u))
+	elif reach_px > 0.0 and goes():      # it goes with him when he goes to strike
+		w = 1.0 - smoothstep(0.0, 0.1, minf(float(act.t) / float(act.clip.dur), 1.0 - float(act.t) / float(act.clip.dur)))
 	if w <= 0.0:
 		return
 	var B: Dictionary = rig.bones()
@@ -1253,7 +1505,7 @@ func _settle_joints(rig: BoneRig, keyed: Dictionary) -> void:
 				_tied[b] = true
 		for g in grips:
 			for b in ["upperarm_", "forearm_", "hand_"]:
-				_tied[b + String(g.side)] = true
+				_tied[b + String(g.side)] = true     # (and _hold_grips has the last word on them)
 	var free: bool = not act.is_empty() and (act.clip.get("free", false) or act.clip.has("let_go"))
 	var seen := {}
 	for b in rig.angles:
@@ -1305,6 +1557,10 @@ func _floor_props(rig: BoneRig) -> void:
 			st = {"v": 0.0, "w": 0.0, "to": 0.0, "hold": 0.0}
 			_prop_fix[b] = st
 		var need := _floor_need(rig, String(b), a0, lim, float(st.v))
+		if act.has("strike") and String(act.strike[0]) == String(b) and reach_px > 0.0:
+			need = 0.0      # it is on its way to a body (meet): the floor does not turn it aside
+			st.hold = 0.0
+			st.to = 0.0
 		# the turn asked for only grows while the thing is at the floor, is held a moment after, and then goes slowly: a prop that
 		# touched, was thrown clear, fell back and touched again is what flicked
 		if need != 0.0 and (signf(need) == signf(float(st.to)) or absf(float(st.to)) < 2.0):
@@ -1842,7 +2098,7 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 		pos += lag
 		if _running > 0.02:
 			# it runs there and back: the legs go by turns, a stride about as long as the leg, high for a quick figure and dragged by a heavy one
-			var stride := float(act.clip.get("stride", 78.0))
+			var stride := _stride(act.clip)
 			var ph := _ran / stride * PI + (PI if String(o[0]).ends_with("_f") or String(o[0]).contains("_ff") or String(o[0]).contains("_hn") else 0.0)
 			pos += Vector2(_run_way * cos(ph) * stride * 0.42, -maxf(0.0, sin(ph)) * float(act.clip.get("step", 34.0))) * _running
 		# a clip can lift a planted foot itself and set it down again ("feet": {"thigh_n": [[from, to, dx, dy]]}): a stamp, a tapping toe
@@ -1890,7 +2146,7 @@ func _resolve_grips(rig: BoneRig) -> void:
 		for g in set_d.grips:
 			if B.has(g.prop) and B.has("hand_" + String(g.side)):
 				var hp: Array = g.get("at", B["hand_" + String(g.side)].pivot)   # "at": where on the prop the hand takes hold (rig px, as drawn)
-				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", false), "in": g.get("in", [])})
+				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", true), "in": g.get("in", [])})
 		return
 	for side in ["n", "f"]:
 		var other := "f" if side == "n" else "n"
@@ -1924,7 +2180,16 @@ func _covers(rig: BoneRig, b: String, pt: Vector2) -> bool:
 						return true
 	return false
 
-func _hold_grips(rig: BoneRig) -> void:
+## How far the second hand has let go because no arm could hold on there (bake_holds "free").
+func freed() -> float:
+	if act.is_empty() or not (_holds.get(String(act.name), {}) as Dictionary).has("free"):
+		return 0.0
+	var fr: Array = _holds[String(act.name)].free
+	var x := clampf(float(act.t) / float(act.clip.dur), 0.0, 1.0) * HOLD_N
+	var i := mini(int(x), HOLD_N - 1)
+	return lerpf(fr[i], fr[i + 1], x - i)
+
+func _hold_grips(rig: BoneRig, live := false) -> void:
 	var let := _let_go_w()
 	for g in grips:
 		var w := let
@@ -1937,15 +2202,30 @@ func _hold_grips(rig: BoneRig) -> void:
 		var keyed := {}
 		for b in arm:
 			keyed[b] = float(rig.angles.get(b, 0.0))
+		w = maxf(w, freed())
 		if w >= 1.0:
 			continue
-		if g.get("slide", false):
-			target = _slid_grip(rig, g, target)
+		var geo: Dictionary = g.get("geo", {})
+		if geo.is_empty():
+			geo = _grip_geo(rig, g)
+			g.geo = geo
+		if g.get("slide", true) and not _holds.is_empty() and g == grips[0]:
+			var h := _hold_now()
+			var full: float = (geo.root as Vector2).distance_to(g.local)
+			var at := h.y if h.y >= 0.0 else full
+			if live:       # from one clip to the next the hand goes along the haft, not through the air
+				_hold_was = at if is_nan(_hold_was) else move_toward(_hold_was, at, 900.0 * _dt)
+				at = _hold_was
+			if geo.o != "":
+				rig.angles[geo.o] = float(rig.angles.get(geo.o, 0.0)) + h.x * (1.0 - w)
+			target = rig.bone_xform(String(g.prop), {}) * (geo.root as Vector2).lerp(g.local, at / maxf(1.0, full))
+		elif g.get("slide", true):
+			target = _bring_in(rig, g, geo)
 		var prop_world := rad_to_deg(rig.world_angle(String(g.prop)))
 		Motion.solve_two_bone(rig, arm[0], arm[1], arm[2], target, prop_world)
 		if w > 0.0:
 			for b in arm:
-				rig.angles[b] = lerp(float(rig.angles.get(b, 0.0)), float(keyed[b]), w)
+				rig.angles[b] = float(keyed[b]) + wrapf(float(rig.angles.get(b, 0.0)) - float(keyed[b]), -180.0, 180.0) * (1.0 - w)
 
 ## A grip with "slide" lets the off hand slide down the haft toward the carrying hand when the prop has swung out of
 ## its reach (the Billman levelling his bill from the hip): the hand takes the furthest point along the haft it can
@@ -1957,7 +2237,7 @@ func _slid_grip(rig: BoneRig, g: Dictionary, target: Vector2) -> Vector2:
 	var up: Dictionary = B["upperarm_" + s]
 	var lo: Dictionary = B["forearm_" + s]
 	var hd: Dictionary = B["hand_" + s]
-	var reach: float = -0.5 + (Vector2(up.pivot[0], up.pivot[1]).distance_to(Vector2(lo.pivot[0], lo.pivot[1]))
+	var reach: float = -0.5 + 0.985 * (Vector2(up.pivot[0], up.pivot[1]).distance_to(Vector2(lo.pivot[0], lo.pivot[1]))
 		+ Vector2(lo.pivot[0], lo.pivot[1]).distance_to(Vector2(hd.pivot[0], hd.pivot[1])))
 	var sh: Vector2 = rig.bone_xform(String(up.parent), {}) * Vector2(up.pivot[0], up.pivot[1])
 	if sh.distance_to(target) <= reach:
@@ -1972,6 +2252,185 @@ func _slid_grip(rig: BoneRig, g: Dictionary, target: Vector2) -> Vector2:
 	var disc := bq * bq - ((base - sh).length_squared() - reach * reach)
 	var t: float = (-bq + sqrt(disc)) if disc >= 0.0 else -bq
 	return base + dir * clamp(t, full * 0.35, full)
+
+## Both hands stay on it (Cole, 2026-12-30: "his other hand isn't connected to it"). Where a swing would carry the haft out of the second hand's
+## reach, the arm that carries it gives way and brings it nearer, and the hand slides along it. How much, at every moment of every clip, is worked
+## out beforehand (bake_holds, tests/bake_holds.gd -> data/motions/holds.json) and smoothed over the whole move: worked out a frame at a time it
+## held as well, and flicked.
+var _holds := {}      # clip -> {"turn": [...], "at": [...]} for this rig's one grip
+var _hold_was := NAN
+const HOLD_N := 48
+
+func _hold_of(n: String, u: float) -> Vector2:
+	var h: Dictionary = _holds.get(n, {})
+	if h.is_empty():
+		return Vector2(0.0, -1.0)
+	var x := clampf(u, 0.0, 1.0) * HOLD_N
+	var i := mini(int(x), HOLD_N - 1)
+	return Vector2(lerpf(h.turn[i], h.turn[i + 1], x - i), lerpf(h.at[i], h.at[i + 1], x - i))
+
+## What the hold is just now: x the turn of the carrying shoulder, y how far along the haft the second hand is.
+func _hold_now() -> Vector2:
+	if not act.is_empty():
+		return _hold_of(String(act.name), float(act.t) / float(act.clip.dur))
+	var idle_n := "idle_dd" if dd and has_clip("idle_dd") else "idle"
+	var v := _hold_of(idle_n, fposmod((t_idle + phase) / float(set_d[idle_n].dur), 1.0)) if has_clip(idle_n) else Vector2(0, -1)
+	if life != null and life._st_w > 0.0 and has_clip(life._st_now):
+		v = v.lerp(_hold_of(life._st_now, fposmod((t_idle + phase) / float(set_d[life._st_now].dur), 1.0)), life._st_w)
+	if not hit.is_empty() and hit.has("name"):
+		var h := _hold_of(String(hit.name), float(hit.t) / float(hit.clip.dur))
+		var k := sin(PI * clampf(float(hit.t) / float(hit.clip.dur), 0.0, 1.0))
+		v = v.lerp(h, k)
+	return v
+
+func _grip_geo(rig: BoneRig, g: Dictionary) -> Dictionary:
+	var B: Dictionary = rig.bones()
+	var s := String(g.side)
+	var o := "f" if s == "n" else "n"
+	var v := func(b: String) -> Vector2: return Vector2(B[b].pivot[0], B[b].pivot[1])
+	return {"o": "upperarm_" + o if B.has("upperarm_" + o) and str(B[String(g.prop)].parent) == "hand_" + o else "", "root": v.call(String(g.prop)), "sh": v.call("upperarm_" + s),
+		"par": String(B["upperarm_" + s].parent), "reach": (v.call("upperarm_" + s) as Vector2).distance_to(v.call("forearm_" + s)) + (v.call("forearm_" + s) as Vector2).distance_to(v.call("hand_" + s))}
+
+## Where the second hand takes hold when nothing has been worked out for the clip (a given weapon): the least turn that brings it in reach, now.
+func _bring_in(rig: BoneRig, g: Dictionary, geo: Dictionary) -> Vector2:
+	var sh: Vector2 = rig.bone_xform(geo.par, {}) * (geo.sh as Vector2)
+	var a0 := float(rig.angles.get(geo.o, 0.0)) if geo.o != "" else 0.0
+	var need := _need_turn(rig, g, geo, sh, a0, 0.0)
+	if geo.o != "":
+		rig.angles[geo.o] = a0 + need
+	return _slid_grip(rig, g, rig.bone_xform(String(g.prop), {}) * (g.local as Vector2))
+
+## The least turn (to the side `side`, or either) of the carrying shoulder that lets the second hand close on the haft; the nearest it gets, if none does.
+func _need_turn(rig: BoneRig, g: Dictionary, geo: Dictionary, sh: Vector2, a0: float, side: float) -> float:
+	if geo.o == "":
+		return 0.0
+	var gap := func(d: float) -> float:
+		rig.angles[geo.o] = a0 + d
+		return sh.distance_to(_slid_grip(rig, g, rig.bone_xform(String(g.prop), {}) * (g.local as Vector2)))
+	var reach: float = float(geo.reach) * 0.965
+	var best := 0.0
+	var best_d: float = gap.call(0.0)
+	if best_d <= reach:
+		rig.angles[geo.o] = a0
+		return 0.0
+	for k in range(1, 27):
+		for first in ([1.0, -1.0] if side == 0.0 else [side]):
+			var d: float = first * 6.0 * k
+			var at: float = gap.call(d)
+			if at <= reach:
+				var lo: float = d - first * 6.0
+				var hi: float = d
+				for i in 5:
+					var m: float = (lo + hi) * 0.5
+					if gap.call(m) <= reach:
+						hi = m
+					else:
+						lo = m
+				rig.angles[geo.o] = a0
+				return hi
+			if at < best_d - 0.5:
+				best_d = at
+				best = d
+	rig.angles[geo.o] = a0
+	return best
+
+## Works out the holds of every clip of this rig ({} for a figure with nothing in both hands).
+func bake_holds(rig: BoneRig) -> Dictionary:
+	var out := {}
+	if grips.is_empty():
+		return out
+	var g: Dictionary = grips[0]
+	var geo := _grip_geo(rig, g)
+	_holds = {}
+	for n in set_d:
+		if not has_clip(n) or (geo.o == "" and not g.get("slide", true)):
+			continue
+		var c: Dictionary = set_d[n]
+		var loop: bool = c.get("loop", false)
+		var frames := []       # the pose at each moment, without the hold
+		var plain := {}
+		for i in HOLD_N + 1:
+			act = {"clip": c, "name": n, "t": 0.0}
+			_still(rig, c, float(i) / HOLD_N, {}, 0.0, false)
+			frames.append(rig.angles.duplicate())
+			plain[i] = rig.shifts
+		var pick := []
+		var cost := INF
+		for side in [1.0, -1.0]:
+			var turns := []
+			var sum := 0.0
+			for i in HOLD_N + 1:
+				rig.angles = (frames[i] as Dictionary).duplicate()
+				rig.shifts = plain[i]
+				var sh: Vector2 = rig.bone_xform(geo.par, {}) * (geo.sh as Vector2)
+				var a0 := float(rig.angles.get(geo.o, 0.0)) if geo.o != "" else 0.0
+				var v := _need_turn(rig, g, geo, sh, a0, side)
+				turns.append(v)
+				if geo.o != "":
+					rig.angles[geo.o] = a0 + v
+				sum += absf(v) + 6.0 * maxf(0.0, sh.distance_to(_slid_grip(rig, g, rig.bone_xform(String(g.prop), {}) * (g.local as Vector2))) - float(geo.reach))
+			if sum < cost:
+				cost = sum
+				pick = turns
+		var w := clampi(roundi(0.075 / maxf(0.1, float(c.dur)) * HOLD_N), 1, 6)
+		var turn := _ease_over(pick, w, loop)
+		var at := []
+		var free := []      # where no arm could hold it: he lets go on purpose and takes hold again
+		for i in HOLD_N + 1:
+			rig.angles = (frames[i] as Dictionary).duplicate()
+			rig.shifts = plain[i]
+			if geo.o != "":
+				rig.angles[geo.o] = float(rig.angles.get(geo.o, 0.0)) + float(turn[i])
+			var xf := rig.bone_xform(String(g.prop), {})
+			# the place on the haft it can hold: as drawn if it can, else nearer the other hand; never so near its own shoulder that the elbow
+			# has to whip round
+			var sh: Vector2 = rig.bone_xform(geo.par, {}) * (geo.sh as Vector2)
+			var full: float = (geo.root as Vector2).distance_to(g.local)
+			var best := full
+			var best_c := INF
+			for q in 17:
+				var x: float = full * (1.0 - 0.8 * q / 16.0)
+				var d := sh.distance_to(xf * (geo.root as Vector2).lerp(g.local, x / maxf(1.0, full)))
+				var c1: float = 4.0 * maxf(0.0, d - float(geo.reach) * 0.97) + 3.0 * maxf(0.0, float(geo.reach) * 0.34 - d) + 0.25 * (full - x)
+				if c1 < best_c:
+					best_c = c1
+					best = x
+			at.append(best)
+			var d1 := sh.distance_to(xf * (geo.root as Vector2).lerp(g.local, best / maxf(1.0, full)))
+			free.append(1.0 if d1 > float(geo.reach) + 7.0 or d1 < float(geo.reach) * 0.2 else 0.0)
+		at = _ease_over(at, w, loop, false)
+		free = _ease_over(free, w, loop)
+		if turn.all(func(x): return absf(x) < 0.3) and at.all(func(x): return absf(x - (geo.root as Vector2).distance_to(g.local)) < 1.0) and free.max() < 0.05:
+			continue      # it holds as drawn, all through
+		out[n] = {"turn": turn.map(func(x): return snappedf(x, 0.1)), "at": at.map(func(x): return snappedf(x, 0.1))}
+		if free.max() > 0.05:
+			out[n].free = free.map(func(x): return snappedf(clampf(x, 0.0, 1.0), 0.01))
+	act = {}
+	return out
+
+## A curve no lower anywhere than what is asked for near it, and smooth.
+static func _ease_over(v: Array, w: int, loop: bool, grow := true) -> Array:
+	var n := v.size()
+	var pick := func(a: Array, i: int) -> float: return a[posmod(i, n - 1)] if loop else a[clampi(i, 0, n - 1)]
+	var wide := v
+	if grow:
+		wide = []
+		for i in n:
+			var m: float = v[i]
+			for k in range(-w, w + 1):
+				var q: float = pick.call(v, i + k)
+				if absf(q) > absf(m):
+					m = q
+			wide.append(m)
+	for pass_i in 2:
+		var soft := []
+		for i in n:
+			var s := 0.0
+			for k in range(-w, w + 1):
+				s += pick.call(wide, i + k)
+			soft.append(s / (2 * w + 1))
+		wide = soft
+	return wide
 
 ## The fingers of a far hand are drawn over what it steadies (a rod across the body, a book) while its arm lies behind the
 ## body. Once a foe's swing has carried that hand away from both its drawn place and the other hand, its fingers go back

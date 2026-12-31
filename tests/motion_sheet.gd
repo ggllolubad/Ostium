@@ -21,12 +21,26 @@ func _initialize() -> void:
 	var j: Dictionary = Data._load_json(BoneRig.path_for(key))
 	var sc := 330.0 / 492.0
 	var gy := 420.0
-	for r in [[Rect2(0, gy, W, 2), Color(0.15, 0.12, 0.1)], [Rect2(190.0 + 300.0 if f > 0 else W - 190.0 - 300.0, gy - 250, 4, 250), Color(0.6, 0.58, 0.55, 0.5)]]:
+	for r in [[Rect2(0, gy, W, 2), Color(0.15, 0.12, 0.1)]]:
 		var c := ColorRect.new()
 		c.position = r[0].position
 		c.size = r[0].size
 		c.color = r[1]
 		vp.add_child(c)
+	# someone to strike: a hero for a foe, the Drowned Thrall for a hero
+	var fk := "thrall" if f > 0 else "duelist"
+	var fj: Dictionary = Data._load_json(BoneRig.path_for(fk))
+	var foe := BoneRig.new()
+	foe.setup(fk, Vector2(fj.canvas[0], fj.canvas[1]) * sc)
+	foe.base_offset = Vector2((190.0 + 290.0 if f > 0 else W - 190.0 - 290.0) - fj.canvas[0] * sc * 0.5, gy - float(fj.ground) * sc)
+	foe.offset = foe.base_offset
+	foe.material = null
+	foe.size = Vector2(W, H)
+	foe.modulate = Color(0.75, 0.75, 0.78)
+	vp.add_child(foe)
+	var fm := MotionPlayer.new()
+	fm.setup(Motion.set_name_for(fk, "foe" if f > 0 else "hero"), -f, 0.0, foe)
+	fm.apply(foe, 0.0)
 	var rig := BoneRig.new()
 	rig.setup(key, Vector2(j.canvas[0], j.canvas[1]) * sc)
 	rig.base_offset = Vector2((190.0 if f > 0 else W - 190.0) - j.canvas[0] * sc * 0.5, gy - float(j.ground) * sc)
@@ -65,8 +79,10 @@ func _initialize() -> void:
 				mp.play_hit(c == "hit_heavy")
 			else:
 				mp.play(c)
-				if mp.set_d[c].has("dash"):
-					mp.reach_px = 300.0
+				if mp.goes():
+					mp.reach_px = 290.0
+					if MotionPlayer.BLOWS.has(String(mp.set_d[c].get("fx", ""))):
+						mp.meet(rig, foe.profile(f), Vector2.ZERO)
 		var frames := int(ceil(dur * 60.0))
 		var land := int(round(float(mp.set_d[c].get("impact", 0.0)) * frames))
 		var shots := []

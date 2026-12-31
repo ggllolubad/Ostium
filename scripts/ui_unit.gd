@@ -218,6 +218,7 @@ func _setup_bone(u: Dictionary, key: String) -> void:
 		StageLight.mark(sunk)
 	if j.has("variants"):
 		bone.set_variant(Data.ELEMENTS[int(u.get("attuned", 0))])
+		_make_course()
 	var m := MotionPlayer.new()
 	if m.setup(Motion.set_name_for(key, String(u.side)), facing, seed_phase, bone):
 		mp = m
@@ -650,15 +651,77 @@ func run_at(far: float) -> void:
 	if mp != null:
 		mp.reach_px = far
 
+## Goes to `tv` and strikes it: the run is just as long as brings the head of the mace, the point of the sword or the claw onto its body.
+var _foe: UiUnit = null
+func strike_at(tv: UiUnit) -> void:
+	if mp == null or bone == null or mp.act.is_empty():
+		return
+	_foe = null
+	mp.reach_px = maxf(1.0, absf((tv.position.x + tv.floor_point().x) - (position.x + floor_point().x)))
+	if tv.bone == null or not MotionPlayer.BLOWS.has(String(mp.act.clip.get("fx", ""))):
+		return
+	var by := (tv.position + tv.sprite.position) - (position + sprite.position)      # its own space from ours
+	if mp.meet(bone, tv.bone.profile(facing), by):
+		_foe = tv
+
+## Where the striking part is just now (the board's space): INF when it strikes with nothing.
+func strike_now() -> Vector2:
+	if mp == null or mp.act.is_empty() or not mp.act.has("strike"):
+		return Vector2.INF
+	return position + sprite.position + mp.point_now(bone, mp.act.strike)
+
+## A thrust goes in: what is inside the body it struck is not seen.
+func _blade_in() -> void:
+	bone.sunk = {}
+	if _foe == null:
+		return
+	if not is_instance_valid(_foe) or _foe.bone == null or mp.act.is_empty():
+		_foe = null
+		return
+	var c: Dictionary = mp.act.clip
+	if String(c.get("fx", "")) != "pierce" or not mp.act.has("strike"):
+		return
+	var u: float = float(mp.act.t) / float(c.dur)
+	var hits: Array = c.get("hits", [c.get("impact", 0.5)])
+	if u < float(hits[0]) - 0.02 or u > float(mp.act.get("dash", [0, 0, 1, 1])[3]):
+		return
+	var e: Array = mp.edge(bone, String(mp.act.strike[0]))
+	if String(e[0]) == "":
+		return
+	var B: Dictionary = bone.bones()
+	var root := Vector2(B[e[0]].pivot[0], B[e[0]].pivot[1])
+	var tip: Vector2 = e[2]
+	var xf: Transform2D = bone._root() * bone.bone_xform(String(e[0]), {})
+	var by := (_foe.position + _foe.sprite.position) - (position + sprite.position)
+	var cache := {}
+	var n := 26
+	for i in n + 1:
+		var q := root.lerp(tip, 0.25 + 0.75 * float(i) / n)
+		if _foe.bone.solid_at(xf * q - by, cache):
+			bone.sunk = {e[0]: [q + (tip - root).normalized() * 4.0, (tip - root).normalized()]}
+			return
+
 ## Struck: it recoils the moment the blow lands, not when the number comes up (2026-12-30: the two were a quarter of a second apart, and
 ## every blow read as a miss). The number's own recoil is left out when this one has just played.
 var _struck := -10000
-func struck(heavy: bool) -> void:
+func struck(heavy: bool, by := 0.0) -> void:
 	_struck = Time.get_ticks_msec()
-	play_hit(heavy)
+	play_hit(heavy, by)
 
 func just_struck() -> bool:
 	return Time.get_ticks_msec() - _struck < 900
+
+## A heavy one is felt through the floor as it comes.
+var _steps_seen := 0
+func _steps() -> void:
+	if mp.footfall == _steps_seen:
+		return
+	_steps_seen = mp.footfall
+	if mp.mass < 1.35 or main == null or main.get("fx_layer") == null:
+		return
+	BlowFx.step(main.fx_layer, position + sprite.position + Vector2(sprite.pivot_offset.x, sprite_size.y * FEET) + Vector2(bone.offset.x - bone.base_offset.x, 0.0), 60.0 + 26.0 * mp.mass)
+	if mp.mass > 1.7:
+		Vfx.shake(main.field, minf(3.5, mp.mass * 1.1), 0.12)
 
 func freeze(sec: float) -> void:
 	if mp != null and not UiStyle.reduced_motion():
@@ -671,6 +734,9 @@ func _pose() -> void:
 		if mp.life != null:
 			mp.life.strain = move_toward(mp.life.strain, clampf(1.25 * (1.0 - float(hp) / maxf(1.0, float(max_hp))) - 0.25, 0.0, 1.0), dt)
 		mp.apply(bone, dt)
+		_blade_in()
+		_steps()
+		_tick_course(dt)
 		_feed_trail(dt)
 		return
 	if bone != null:
@@ -817,7 +883,7 @@ func play_clip(n: String) -> Dictionary:
 	for h in c.get("hits", []):
 		hits.append(float(h) * float(c.dur))
 	var imp := mp.play(n)
-	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits, "late": float(mp.late.get(n, 0.0)) / mp.speed}
+	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits, "late": float(mp.late.get(n, 0.0)) / mp.rate()}
 
 ## The fall when this unit dies; returns its length (0 when there is none, and the caller just fades it).
 func play_death() -> float:
@@ -841,9 +907,9 @@ func play_action(kind: String, dur := 0.62) -> float:
 func default_attack() -> String:
 	return rig.get("anim", {}).get("attack", "swing")
 
-func play_hit(heavy := false) -> void:
+func play_hit(heavy := false, by := 0.0) -> void:
 	if mp != null:
-		mp.play_hit(heavy)
+		mp.play_hit(heavy, by)
 	hit_t = 0.0
 	var tw := sprite.create_tween()
 	tw.tween_property(sprite, "modulate", Color(1.6, 1.3, 1.3), 0.05)
@@ -973,6 +1039,58 @@ func _pose_bones() -> void:
 	bone.squash = squash
 	bone.queue_redraw()
 
+## What an Elementalist holds is alive (HandCourse): it stands in the palm, behind the fingers, in place of the picture on the "sign" bone.
+var course: HandCourse = null
+var _over: CanvasGroup = null
+func _make_course() -> void:
+	var z := INF
+	for l in bone.rig.layers:
+		if String(l.bone) == "sign" and not l.has("file"):
+			z = minf(z, float(l.z))
+	if z == INF or not bone.bones().has("hand_n"):
+		return      # a given thing is in that hand
+	bone.gone_bones = ["sign"]
+	bone.split = z
+	course = HandCourse.new()
+	course.scale = Vector2.ONE * bone.ds
+	sprite.add_child(course)
+	_over = CanvasGroup.new()
+	_over.fit_margin = 32.0
+	_over.clear_margin = 32.0
+	_over.material = body.material
+	sprite.add_child(_over)
+	var o := BoneRig.Over.new(bone)
+	_over.add_child(o)
+	for n in [_over, o]:
+		StageLight.mark(n)
+
+const TIPS := [Vector2(23, -21), Vector2(29, -20), Vector2(34, -13), Vector2(9, -18)]    # the fingertips and the thumb's, from the wrist (grid px)
+func _tick_course(dt: float) -> void:
+	if course == null:
+		return
+	course.set_course(bone.variant if bone.variant != "" else "fire")
+	var B: Dictionary = bone.bones()
+	var wrist := Vector2(B.hand_n.pivot[0], B.hand_n.pivot[1])
+	var palm := Vector2(B.sign.pivot[0], B.sign.pivot[1]) + Vector2(1, 21)
+	var xf: Transform2D = bone._root() * bone.bone_xform("hand_n", {})
+	course.position = xf * palm
+	course.tips = TIPS.map(func(q): return (xf * (wrist + q) - course.position) / bone.ds)
+	var want := 1.0
+	if mp != null:
+		var life_act: Dictionary = mp.life.act if mp.life != null else {}
+		var src: Dictionary = mp.act if not mp.act.is_empty() else life_act
+		var keys: Array = src.clip.get("power", []) if not src.is_empty() else []
+		if not keys.is_empty():
+			var u: float = float(src.t) / float(src.clip.dur)
+			for i in keys.size() - 1:
+				if u >= float(keys[i][0]) and u <= float(keys[i + 1][0]):
+					want = lerpf(float(keys[i][1]), float(keys[i + 1][1]), smoothstep(float(keys[i][0]), float(keys[i + 1][0]), u))
+		elif mp.life != null and mp.life.stance != "":
+			want = 1.3
+	course.power = lerpf(course.power, want, 1.0 - exp(-dt / 0.05))
+	course.visible = hp > 0 or mp == null or not mp.busy()
+	course.tick(dt, position + sprite.position + course.position)
+
 ## The Elementalist's attuned course held in the hand lights the hand, the face and whoever stands near (Cole,
 ## 2026-12-07): a light of the course's colour that follows the hand (RoomLight fx; fire flickers).
 func _held_light() -> void:
@@ -1039,6 +1157,8 @@ func _light_tick() -> void:
 	elif not RoomLight.active and body_mat != null:
 		body.material = null
 		body_mat = null
+	if _over != null and _over.material != body.material:
+		_over.material = body.material
 	if not RoomLight.active or StageLight.on:
 		return
 	var feet_l := sprite.position + Vector2(sprite_size.x * 0.5, sprite_size.y * FEET - 6.0)

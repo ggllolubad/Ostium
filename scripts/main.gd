@@ -3431,7 +3431,7 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 		res = v.play_clip(own if own != "" else _intent_slot(it))
 	if v.side != "hero" and v.mp != null and v.mp.life != null:
 		v.mp.life.stance = ""   # it has done what it stood ready for
-	if not res.is_empty() and v.mp.act.get("clip", {}).has("dash"):
+	if not res.is_empty() and v.mp.goes():
 		_run_at(v, targets)
 	if not res.is_empty() and String(res.fx) != "":
 		if float(res.get("late", 0.0)) > 0.0:   # a heavy weapon: it is heard when it comes down
@@ -3515,18 +3515,20 @@ func _strike_in_front(v: UiUnit, t0: float, t1: float) -> void:
 			field.move_child(c, at)
 			at += 1
 
-## A clip that closes on the foe is told how far off that foe stands ("to": "far" runs at the last of the line, else the nearest).
+## A clip that closes on the foe is told which it goes to ("to": "far" runs at the last of the line, else the nearest).
 func _run_at(v: UiUnit, targets: Array) -> void:
 	var c: Dictionary = v.mp.act.clip
 	var best := -1.0
+	var who: UiUnit = null
 	for tv in targets:
 		if (tv as UiUnit).side == v.side:
 			continue
 		var d := absf((tv.position.x + tv.floor_point().x) - (v.position.x + v.floor_point().x))
 		if best < 0.0 or (d > best if String(c.get("to", "")) == "far" else d < best):
 			best = d
-	if best > 0.0:
-		v.run_at(best)
+			who = tv
+	if who != null:
+		v.strike_at(who)
 
 ## The stance each hero comes into for the first card they have in the Ordo, so the line shows what it is about to do (MotionLife).
 func _stances(list: Array) -> void:
@@ -3563,7 +3565,7 @@ func _hang(v: UiUnit, targets: Array, heavy: bool) -> void:
 		var n := int(_hurt.get(tv.unit_id, 0))
 		worst = maxi(worst, n)
 		if n > 0:
-			tv.struck(heavy or n >= 12 or n * 3 >= maxi(1, int(tv.max_hp)))
+			tv.struck(heavy or n >= 12 or n * 3 >= maxi(1, int(tv.max_hp)), v.mp.mass)
 	heavy = heavy or worst >= 12
 	var sec := 0.1 if heavy else 0.055
 	v.freeze(sec)
@@ -3576,6 +3578,9 @@ func _hang(v: UiUnit, targets: Array, heavy: bool) -> void:
 ## Where the weapon is when it lands, if that is on the body; else the middle of the body.
 func _wound_at(v: UiUnit, tv: UiUnit) -> Vector2:
 	var mid: Vector2 = tv.position + tv.body_point()
+	var met := v.strike_now()
+	if v._foe == tv and met != Vector2.INF:
+		return met
 	if v.trail == null or v.trail.last == Vector2.INF:
 		return mid
 	var tip: Vector2 = v.position + v.trail.last

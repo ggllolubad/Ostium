@@ -45,17 +45,15 @@ func apply(mp: MotionPlayer, pose: Dictionary, delta: float, w: float) -> void:
 		var rate := float(br.get("rate", 16.0)) / 60.0 * (1.0 + 0.8 * strain)
 		var deep := float(br.get("deep", 1.0)) * (1.0 + 0.7 * strain) * w
 		_ph += delta * rate * TAU
-		# in quicker than out, with a rest at the bottom; the chest leads, the shoulders come after, the head last
+		# in quicker than out, with a rest at the bottom. The chest fills and the shoulders ride up on it; the head stays where it is
+		# looking (2026-12-30: it used to follow a beat late, and the whole body swam)
 		var chest := _breath(_ph)
-		var arms := _breath(_ph - 0.45)
-		var head := _breath(_ph - 0.8)
 		var f := mp.facing
 		var add := func(b: String, d: float) -> void: pose.b[b] = float(pose.b.get(b, 0.0)) + d * f
-		add.call("torso", -1.5 * deep * chest)
-		add.call("head", 1.7 * deep * head)
-		add.call("upperarm_n", 1.3 * deep * arms)
-		add.call("upperarm_f", 1.1 * deep * arms)
-		pose.sq += 0.0075 * deep * chest
+		add.call("torso", -1.0 * deep * chest)
+		add.call("head", 1.0 * deep * chest)
+		add.call("upperarm_n", 0.8 * deep * chest)
+		add.call("upperarm_f", 0.7 * deep * chest)
 	var acts: Dictionary = spec.get("acts", {})
 	if acts.is_empty():
 		return
@@ -64,7 +62,7 @@ func apply(mp: MotionPlayer, pose: Dictionary, delta: float, w: float) -> void:
 		if wait <= 0.0 and w > 0.9 and stance == "" and _st_w <= 0.0 and mp.hit.is_empty() and not mp.dd:
 			_begin(mp, acts)
 		return
-	act.t += delta * mp.speed
+	act.t += delta * mp.rate()
 	# an action or a blow takes over: the small act is let go of quickly
 	act.w = move_toward(float(act.w), 1.0 if w > 0.75 and mp.hit.is_empty() and stance == "" else 0.0, delta / 0.16)
 	var c: Dictionary = act.clip
@@ -106,5 +104,5 @@ func _begin(mp: MotionPlayer, acts: Dictionary) -> void:
 		if pick <= 0.0:
 			last = String(n)
 			act = {"clip": mp.set_d[n], "name": last, "t": 0.0, "w": 1.0}
-			_busy[get_instance_id()] = now + int(1000.0 * float(mp.set_d[n].dur) / mp.speed) + 200
+			_busy[get_instance_id()] = now + int(1000.0 * float(mp.set_d[n].dur) / mp.rate()) + 200
 			return

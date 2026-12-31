@@ -79,6 +79,7 @@ func hold(e: Dictionary) -> void:
 			rig.layers.append(at)
 		at.merge(p, true)
 	layer_tex = {}
+	_solid = []
 	for l in rig.layers:
 		layer_tex[l.name] = _entry(String(l.get("file", l.name)), l)
 	if e.has("thrown"):
@@ -197,6 +198,7 @@ func set_variant(v: String) -> void:
 	for l in rig.layers:
 		layer_tex[l.name] = _entry(String(l.get("file", l.name)), l)
 	var vs: Dictionary = rig.variants.get(v, {})
+	_solid = []
 	for ln in vs:
 		if _given(String(ln)):
 			continue   # a given weapon is there, or the layer is put away: the course changes nothing on it
@@ -300,6 +302,126 @@ func world_angle(b: String) -> float:
 		cur = B[cur].parent
 	return a
 
+# ------------------------------------------------------------------ what a blow meets (2026-12-30)
+## The parts of a figure a blow lands on: its body, and what it holds before it to be struck (a door, a shield); not its cape, its hair or its weapon.
+const LOOSE := ["cape", "cloak", "hair", "queue", "plume", "rope", "chain", "banner", "sash", "veil", "tail_end", "sign", "book", "lantern"]
+const WALLS := ["shield", "door", "pavise", "buckler", "targe"]
+var _solid := []      # the layers a blow can land on, as [layer, its picture at one px per grid px]
+func _solids() -> Array:
+	if not _solid.is_empty() or rig.is_empty():
+		return _solid
+	var B: Dictionary = rig.bones
+	for l in rig.layers:
+		var b := String(l.bone)
+		if not B.has(b) or l.has("when"):
+			continue
+		var wall := WALLS.any(func(w): return b.contains(w))
+		var held := false
+		var cur: Variant = B[b].parent
+		while cur != null and B.has(cur):
+			held = held or String(cur).begins_with("hand")
+			cur = B[cur].parent
+		if not wall and (held or LOOSE.any(func(w): return b.contains(w))):
+			continue
+		var e: Array = layer_tex.get(l.name, [])
+		var im: Image = art_image(e) if not e.is_empty() and e[0] != null else null
+		if im != null:
+			_solid.append([l, im])
+	return _solid
+
+## Whether a point (this rig's own display space) is on the body as it stands now.
+func solid_at(p: Vector2, cache := {}) -> bool:
+	if not cache.has("_inv"):
+		cache["_inv"] = {}
+		cache["_root"] = _root()
+		cache["_bones"] = {}
+	for s in _solids():
+		var b := String(s[0].bone)
+		if not cache._inv.has(b):
+			cache._inv[b] = ((cache._root as Transform2D) * bone_xform(b, cache._bones)).affine_inverse()
+		var e: Array = layer_tex[s[0].name]
+		var q: Vector2 = (cache._inv[b] as Transform2D) * p - (e[1] as Vector2)
+		var im: Image = s[1]
+		if q.x >= 0.0 and q.y >= 0.0 and q.x < im.get_width() and q.y < im.get_height() and im.get_pixel(int(q.x), int(q.y)).a > 0.5:
+			return true
+	return false
+
+## The near side of the body as a blow along +x (way 1) or -x (-1) finds it, as it stands now: {"y0", "step", "x": [the near side every step down, NAN
+## where there is nothing], "top", "foot"} in this rig's own display space.
+func profile(way: float) -> Dictionary:
+	var cache := {}
+	var step := 10.0
+	var foot: float = offset.y + ground() * ds
+	var n := int(minf(520.0, float(rig.canvas[1]) * ds * 1.15) / step)
+	var y0 := foot - n * step
+	var w: float = float(rig.canvas[0]) * ds
+	var from := offset.x - w * 0.3 if way > 0.0 else offset.x + w * 1.3
+	var xs := []
+	var top := NAN
+	for i in n:
+		var y := y0 + i * step
+		var x := NAN
+		var run := 0
+		for k in int(w * 1.6 / 8.0):
+			if solid_at(Vector2(from + way * 8.0 * k, y), cache):
+				run += 1
+				if run >= 2:      # a finger or a strap is not the body
+					x = from + way * 8.0 * (k - 1)
+					break
+			else:
+				run = 0
+		if not is_nan(x):
+			for back in 2:        # to the pixel or so
+				if solid_at(Vector2(x - way * (4.0 / (back + 1)), y), cache):
+					x -= way * (4.0 / (back + 1))
+			if is_nan(top):
+				top = y
+		xs.append(x)
+	return {"y0": y0, "step": step, "x": xs, "top": top if not is_nan(top) else y0, "foot": foot}
+
+static func front_of(p: Dictionary, y: float) -> float:
+	var i := int(round((y - float(p.y0)) / float(p.step)))
+	return float(p.x[i]) if i >= 0 and i < (p.x as Array).size() else NAN
+
+## A blade that has gone in is not drawn past where it goes in: bone -> [point on it (grid px), the way toward its tip]: nothing beyond is drawn.
+var sunk := {}
+func _draw_cut(lt: Array, at: Vector2, way: Vector2) -> void:
+	var a: Vector2 = lt[1]
+	var s: Vector2 = lt[2]
+	var box := PackedVector2Array([a, a + Vector2(s.x, 0), a + s, a + Vector2(0, s.y)])
+	var side := way.orthogonal() * 4000.0
+	var keep := PackedVector2Array([at + side, at - side, at - side - way * 4000.0, at + side - way * 4000.0])
+	for poly in Geometry2D.intersect_polygons(box, keep):
+		var uv := PackedVector2Array()
+		for q in poly:
+			uv.append(((q as Vector2) - a) / s)
+		draw_polygon(poly, PackedColorArray([Color.WHITE]), uv, lt[0])
+
+## What is alive in a hand (HandCourse) stands between the layers under it and the fingers before it: this rig draws what is under `split`, and an
+## Over draws the rest on top. gone_bones: layers something else draws now.
+var split := INF
+var gone_bones := []
+
+class Over extends Control:
+	var of: BoneRig
+	func _init(r: BoneRig) -> void:
+		of = r
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		size = r.size
+		material = r.material
+	func _process(_d: float) -> void:
+		queue_redraw()
+	func _draw() -> void:
+		RenderingServer.canvas_item_set_custom_rect(get_canvas_item(), false)
+		var cache := {}
+		var root := of._root()
+		for l in of.order:
+			var lt: Array = of.layer_tex.get(l.name, [])
+			if of._z_of(l) < of.split or lt.is_empty() or lt[0] == null or of.gone_bones.has(l.bone) or of.hide_layers.has(l.name) or not of.rig.bones.has(l.bone):
+				continue
+			draw_set_transform_matrix(root * of.bone_xform(String(l.bone), cache))
+			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
+
 func _draw() -> void:
 	if rig.is_empty():
 		return
@@ -318,6 +440,8 @@ func _draw() -> void:
 			continue
 		if l.has("when") and not showing.has(l.when):
 			continue
+		if (split < INF and _z_of(l) >= split) or gone_bones.has(l.bone):
+			continue
 		if not skip_bones.is_empty() and _under(String(l.bone), skip_bones):
 			continue
 		if not only_bones.is_empty() and not _under(String(l.bone), only_bones):
@@ -327,7 +451,9 @@ func _draw() -> void:
 		else:
 			draw_set_transform_matrix(floor_xf)
 		var over := float(l.get("top", -INF)) - (lt[1] as Vector2).y   # what lies above "top" belonged to a thing put away for a given weapon (hold)
-		if over > 0.0:
+		if sunk.has(l.bone):
+			_draw_cut(lt, sunk[l.bone][0], sunk[l.bone][1])
+		elif over > 0.0:
 			var tw := Vector2((lt[0] as Texture2D).get_size())
 			var part := over / (lt[2] as Vector2).y
 			draw_texture_rect_region(lt[0], Rect2((lt[1] as Vector2) + Vector2(0.0, over), (lt[2] as Vector2) - Vector2(0.0, over)), Rect2(0.0, tw.y * part, tw.x, tw.y * (1.0 - part)))

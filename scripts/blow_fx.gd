@@ -97,6 +97,12 @@ static func dust(layer: Node, feet: Vector2, size: float, col := Color("a08c6c")
 		ElemFx.spray(layer, feet + Vector2(s * size * 0.12, -4), [Color(col, 0.6), Color(col.darkened(0.25), 0.35), Color(col, 0.0)], {"n": 9, "life": 0.8, "puff": true,
 			"dir": Vector2(s, -0.28), "spread": 16.0, "vmin": 40.0, "vmax": size * 0.95, "damp": 190.0, "size": 0.75, "grow": 2.0, "grav": Vector2(0, -26), "spin": 60.0})
 
+## What a heavy foot throws up as it comes down.
+static func step(layer: Node, feet: Vector2, size: float, col := Color("8f7d62")) -> void:
+	for s in [-1.0, 1.0]:
+		ElemFx.spray(layer, feet + Vector2(s * size * 0.1, -3), [Color(col, 0.5), Color(col.darkened(0.25), 0.28), Color(col, 0.0)], {"n": 5, "life": 0.55, "puff": true,
+			"dir": Vector2(s, -0.22), "spread": 14.0, "vmin": 30.0, "vmax": size * 1.4, "damp": 260.0, "size": 0.4, "grow": 1.8, "grav": Vector2(0, -16), "spin": 60.0})
+
 ## A blow lands. way: where the weapon was going; feet: the floor under whoever it hits; big: a heavy one.
 static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Vector2, st: Dictionary, elem_col: Color, big: bool, wounds := true) -> void:
 	var k := 1.35 if big else 1.0
