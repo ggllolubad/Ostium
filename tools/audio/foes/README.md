@@ -8,7 +8,11 @@ speed, fade). `build.py SRC OUT` builds them and stops if two foes use the same 
 played slower or faster only. `swells()` counts cries at 70 ms, so the flutter inside a growl is not taken for a second sound.
 `sel.json` maps keys to recordings in the library.
 
-Batches: **round 57** hounds and bears (waiting for his picks). Then cats, lions, horses, cattle, pigs, deer; vermin, birds,
-insects, sea creatures; the dead, giants, machines, spirits; human foes last (the library is thin on men's voices).
+`round.py ROUND` puts a batch in the Listening Room. `picks.json` holds what Cole kept and `install.py` puts it in the game: a foe with picks is
+named in `creatures` as itself, with its old family (`families.json`) as the fallback; the others keep the family voice.
 
-Still to do when picks come in: `creatures` in `data/audio_events.json` has to name a foe's own voice, with the family voice as its fallback.
+Batches: **57** hounds and bears (picked, in the game). **58** the other eighteen beasts (waiting for his picks). Then vermin, birds, insects and
+sea creatures; the dead, giants, machines and spirits; human foes last (the library is thin on men's voices).
+
+Read the drawing notes at the top of `art/party/worlds/<foe>.js` before casting a foe. Names mislead: the Familiar is a burnt goat, the Powder
+Monkey is a drowned ship's boy (he goes with the human foes), the Silence Stag makes no sound at all, the Iron Bull is a machine with people in it.

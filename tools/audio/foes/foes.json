@@ -1050,5 +1050,1692 @@
     ]
    ]
   }
+ },
+ "dray_horse": {
+  "name": "Dray Horse",
+  "who": "A heavy work horse. Deep snorts and nickers",
+  "sounds": {
+   "attack": [
+    [
+     "Heavy snort",
+     "h_sn3",
+     2.78,
+     0.46,
+     0.85
+    ],
+    [
+     "Snort with weight",
+     "h_sn3",
+     0.8,
+     0.4,
+     0.8
+    ],
+    [
+     "Deep nicker",
+     "h_nickh",
+     2.35,
+     0.47,
+     1.0,
+     0.2
+    ],
+    [
+     "Snort, rougher",
+     "h_sn3",
+     2.12,
+     0.36,
+     0.75
+    ],
+    [
+     "Low blow",
+     "h_nicks",
+     0.84,
+     0.25,
+     0.65
+    ]
+   ],
+   "hurt": [
+    [
+     "Grunt",
+     "h_nickh",
+     0.12,
+     0.29,
+     0.8
+    ],
+    [
+     "Grunt, two",
+     "h_nicks",
+     0.18,
+     0.21,
+     0.7
+    ],
+    [
+     "Startled snort",
+     "h_sn3",
+     1.47,
+     0.35,
+     0.95
+    ]
+   ],
+   "death": [
+    [
+     "A distant, falling whinny",
+     "h_whd",
+     0.36,
+     1.6,
+     1.0,
+     1.0
+    ],
+    [
+     "Falling whinny, bigger",
+     "h_whd",
+     2.9,
+     1.3,
+     0.8,
+     0.9
+    ],
+    [
+     "The last breath",
+     "h_sn3",
+     0.15,
+     0.5,
+     0.55,
+     0.5
+    ]
+   ]
+  }
+ },
+ "charred_destrier": {
+  "name": "Charred Destrier",
+  "who": "A war horse. It screams when it charges",
+  "sounds": {
+   "attack": [
+    [
+     "Scream",
+     "h_whin",
+     0.7,
+     0.75,
+     0.95,
+     0.35
+    ],
+    [
+     "Scream, lower",
+     "h_whin",
+     0.7,
+     0.75,
+     0.78,
+     0.4
+    ],
+    [
+     "Cut short",
+     "h_whin",
+     0.88,
+     0.46,
+     0.88,
+     0.2
+    ],
+    [
+     "Blowing hard",
+     "h_blow",
+     0.05,
+     0.58,
+     0.9,
+     0.2
+    ]
+   ],
+   "hurt": [
+    [
+     "Sharp whinny",
+     "h_whin",
+     0.62,
+     0.4,
+     1.05,
+     0.18
+    ],
+    [
+     "Blow",
+     "h_blow",
+     0.05,
+     0.42,
+     1.1,
+     0.16
+    ],
+    [
+     "Lower",
+     "h_whin",
+     0.9,
+     0.38,
+     0.72,
+     0.18
+    ]
+   ],
+   "death": [
+    [
+     "The scream falls",
+     "h_whin",
+     0.85,
+     0.9,
+     0.62,
+     0.9
+    ],
+    [
+     "Breath, and nothing",
+     "h_blow",
+     0.04,
+     0.6,
+     0.55,
+     0.6
+    ],
+    [
+     "Long scream",
+     "h_whin",
+     0.6,
+     1.17,
+     0.8,
+     0.8
+    ]
+   ]
+  }
+ },
+ "pump_mule": {
+  "name": "Pump Mule",
+  "who": "Stubborn and hoarse. Half bray, half groan",
+  "sounds": {
+   "attack": [
+    [
+     "Bray",
+     "cm_A",
+     0.9,
+     0.85,
+     1.15,
+     0.25
+    ],
+    [
+     "Bray, lower",
+     "cm_A",
+     0.9,
+     0.85,
+     0.95,
+     0.3
+    ],
+    [
+     "Building",
+     "cm_A",
+     0.35,
+     1.05,
+     1.2,
+     0.25
+    ],
+    [
+     "Short bray",
+     "cm_A",
+     1.2,
+     0.55,
+     1.0,
+     0.2
+    ]
+   ],
+   "hurt": [
+    [
+     "Grunt",
+     "cm_A",
+     0.01,
+     0.42,
+     1.0,
+     0.18
+    ],
+    [
+     "Hoarse",
+     "cm_A",
+     0.5,
+     0.45,
+     1.1,
+     0.18
+    ],
+    [
+     "Hoarse, lower",
+     "cm_A",
+     1.3,
+     0.42,
+     0.85,
+     0.18
+    ]
+   ],
+   "death": [
+    [
+     "The bray gives out",
+     "cm_A",
+     1.0,
+     0.82,
+     0.7,
+     0.8
+    ],
+    [
+     "Groaning down",
+     "cm_A",
+     0.1,
+     0.95,
+     0.72,
+     0.8
+    ]
+   ]
+  }
+ },
+ "lantern_cow": {
+  "name": "Lantern Cow",
+  "who": "An old, starved cow. The moo is the whole of her",
+  "sounds": {
+   "attack": [
+    [
+     "Lowing",
+     "cow",
+     10.05,
+     0.75,
+     1.0,
+     0.3
+    ],
+    [
+     "Lowing, higher",
+     "cow",
+     38.55,
+     0.9,
+     1.15,
+     0.3
+    ],
+    [
+     "Lowing, long",
+     "cow",
+     15.9,
+     1.1,
+     1.1,
+     0.4
+    ],
+    [
+     "A bellow",
+     "cow",
+     9.58,
+     1.18,
+     1.25,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Startled",
+     "cow",
+     38.8,
+     0.6,
+     1.2,
+     0.2
+    ],
+    [
+     "Low and short",
+     "cow",
+     10.2,
+     0.5,
+     1.0,
+     0.2
+    ],
+    [
+     "Short, lower",
+     "cow",
+     16.1,
+     0.5,
+     0.92,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "The moo runs down",
+     "cow",
+     10.1,
+     0.68,
+     0.62,
+     0.8
+    ],
+    [
+     "Long and tired",
+     "cow",
+     15.6,
+     1.4,
+     0.88,
+     1.0
+    ],
+    [
+     "Fading out",
+     "cow",
+     30.0,
+     1.45,
+     0.95,
+     1.1
+    ]
+   ]
+  }
+ },
+ "musk_ox": {
+  "name": "Musk Ox",
+  "who": "A bull's roar from under a hump of muscle",
+  "sounds": {
+   "attack": [
+    [
+     "Roar",
+     "reddeer",
+     58.45,
+     0.85,
+     0.95,
+     0.35
+    ],
+    [
+     "Roar, deeper",
+     "reddeer",
+     58.45,
+     0.85,
+     0.78,
+     0.4
+    ],
+    [
+     "Hoarser",
+     "reddeer",
+     26.15,
+     0.9,
+     0.92,
+     0.35
+    ],
+    [
+     "Shorter",
+     "reddeer",
+     19.3,
+     0.7,
+     0.88,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Grunt",
+     "reddeer",
+     58.7,
+     0.42,
+     0.95,
+     0.18
+    ],
+    [
+     "Grunt, two",
+     "reddeer",
+     26.45,
+     0.42,
+     0.92,
+     0.18
+    ],
+    [
+     "Deep grunt",
+     "reddeer",
+     19.45,
+     0.42,
+     0.75,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "It goes down",
+     "reddeer",
+     58.6,
+     0.8,
+     0.6,
+     0.9
+    ],
+    [
+     "Long groan",
+     "reddeer",
+     25.95,
+     1.2,
+     0.78,
+     1.0
+    ],
+    [
+     "Hoarse and falling",
+     "reddeer",
+     0.9,
+     1.0,
+     0.75,
+     0.9
+    ]
+   ]
+  }
+ },
+ "gin_ox": {
+  "name": "Gin Ox",
+  "who": "An old ox that never stops. A grunt with every step",
+  "sounds": {
+   "attack": [
+    [
+     "Shoved grunt",
+     "cm_C",
+     0.01,
+     0.84,
+     0.95,
+     0.35
+    ],
+    [
+     "Shoved grunt, deeper",
+     "cm_C",
+     0.01,
+     0.84,
+     0.76,
+     0.4
+    ],
+    [
+     "Gargled heave",
+     "cm_D",
+     0.01,
+     0.88,
+     0.95,
+     0.3
+    ],
+    [
+     "Gargled heave, deeper",
+     "cm_D",
+     0.01,
+     0.88,
+     0.78,
+     0.35
+    ]
+   ],
+   "hurt": [
+    [
+     "Short",
+     "cm_C",
+     0.02,
+     0.4,
+     1.05,
+     0.18
+    ],
+    [
+     "Rough",
+     "cm_D",
+     0.3,
+     0.45,
+     1.0,
+     0.2
+    ],
+    [
+     "Rough, lower",
+     "cm_D",
+     0.3,
+     0.42,
+     0.8,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "He stops at last",
+     "cm_C",
+     0.05,
+     0.8,
+     0.55,
+     0.9
+    ],
+    [
+     "Down on his knees",
+     "cm_D",
+     0.2,
+     0.7,
+     0.55,
+     0.8
+    ]
+   ]
+  }
+ },
+ "silence_stag": {
+  "name": "Silence Stag",
+  "who": "No voice at all. Only air through a frozen nose",
+  "sounds": {
+   "attack": [
+    [
+     "Air, let go hard",
+     "h_qs2",
+     0.04,
+     0.6,
+     0.8,
+     0.35
+    ],
+    [
+     "Air, let go hard, lower",
+     "h_qs2",
+     0.04,
+     0.6,
+     0.62,
+     0.4
+    ],
+    [
+     "One blast",
+     "h_qs1",
+     0.02,
+     0.45,
+     0.75,
+     0.25
+    ],
+    [
+     "Thin and cold",
+     "yt_sn",
+     3.53,
+     0.26,
+     0.5,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Knocked out of him",
+     "h_qs1",
+     0.02,
+     0.36,
+     1.0,
+     0.16
+    ],
+    [
+     "Knocked out, lower",
+     "h_qs2",
+     0.1,
+     0.36,
+     0.75,
+     0.2
+    ],
+    [
+     "A cold gasp",
+     "yt_sn",
+     2.02,
+     0.19,
+     0.5,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "The air goes out",
+     "h_qs2",
+     0.04,
+     0.8,
+     0.48,
+     1.1
+    ],
+    [
+     "Thinner and thinner",
+     "yt_sn",
+     3.5,
+     0.36,
+     0.3,
+     0.8
+    ],
+    [
+     "Quiet",
+     "h_qs1",
+     0.02,
+     0.58,
+     0.5,
+     0.8
+    ]
+   ]
+  }
+ },
+ "spore_deer": {
+  "name": "Spore Deer",
+  "who": "A roe deer's bark, coughed out by something else",
+  "sounds": {
+   "attack": [
+    [
+     "Bark",
+     "st_roe",
+     5.94,
+     0.62,
+     0.95,
+     0.3
+    ],
+    [
+     "Bark, hoarser",
+     "st_roe",
+     2.27,
+     0.6,
+     0.9,
+     0.3
+    ],
+    [
+     "Bark, clearer",
+     "st_roe",
+     3.81,
+     0.6,
+     0.9,
+     0.3
+    ],
+    [
+     "Bark, deeper",
+     "st_roe",
+     7.23,
+     0.48,
+     0.72,
+     0.3
+    ],
+    [
+     "Deepest",
+     "st_roe",
+     10.89,
+     0.62,
+     0.66,
+     0.35
+    ]
+   ],
+   "hurt": [
+    [
+     "Short bark",
+     "st_roe",
+     7.23,
+     0.34,
+     1.05,
+     0.16
+    ],
+    [
+     "Yelped",
+     "st_roe",
+     10.89,
+     0.34,
+     1.1,
+     0.16
+    ],
+    [
+     "Coughed",
+     "st_roe",
+     2.4,
+     0.34,
+     0.82,
+     0.18
+    ]
+   ],
+   "death": [
+    [
+     "The bark sinks",
+     "st_roe",
+     3.84,
+     0.6,
+     0.55,
+     0.7
+    ],
+    [
+     "Hoarse and low",
+     "st_roe",
+     2.3,
+     0.6,
+     0.52,
+     0.8
+    ],
+    [
+     "Drawn out",
+     "st_roe",
+     10.92,
+     0.62,
+     0.5,
+     0.8
+    ]
+   ]
+  }
+ },
+ "familiar": {
+  "name": "The Familiar",
+  "who": "A burnt nanny goat, furious about it",
+  "sounds": {
+   "attack": [
+    [
+     "Bleat",
+     "goat",
+     0.17,
+     0.38,
+     1.0,
+     0.12
+    ],
+    [
+     "Bleat, lower",
+     "goat",
+     0.17,
+     0.38,
+     0.8,
+     0.15
+    ],
+    [
+     "Bleat, all of it",
+     "goat",
+     0,
+     0.55,
+     0.9,
+     0.15
+    ],
+    [
+     "Harsher (a seal's bark)",
+     "seal",
+     1.13,
+     0.4,
+     0.95,
+     0.18
+    ]
+   ],
+   "hurt": [
+    [
+     "Short bleat",
+     "goat",
+     0.21,
+     0.27,
+     1.12,
+     0.1
+    ],
+    [
+     "Cough",
+     "goat",
+     0,
+     0.22,
+     0.85,
+     0.08
+    ],
+    [
+     "Cracked (a seal's bark)",
+     "seal",
+     0.46,
+     0.31,
+     1.05,
+     0.12
+    ]
+   ],
+   "death": [
+    [
+     "The bleat falls",
+     "goat",
+     0.18,
+     0.37,
+     0.52,
+     0.45
+    ],
+    [
+     "Cracked and low (a seal's bark)",
+     "seal",
+     1.15,
+     0.38,
+     0.52,
+     0.45
+    ],
+    [
+     "Slower still",
+     "goat",
+     0,
+     0.55,
+     0.55,
+     0.55
+    ]
+   ]
+  }
+ },
+ "truffle_boar": {
+  "name": "Truffle Boar",
+  "who": "Greedy, wet snorting. All nose and weight",
+  "sounds": {
+   "attack": [
+    [
+     "Snort and charge",
+     "pg_s18",
+     0.82,
+     0.68,
+     0.9,
+     0.25
+    ],
+    [
+     "Snort and charge, deeper",
+     "pg_s18",
+     0.82,
+     0.68,
+     0.74,
+     0.3
+    ],
+    [
+     "Great snort",
+     "pg_s12",
+     0.3,
+     0.85,
+     0.9,
+     0.3
+    ],
+    [
+     "Rooting up",
+     "pg_s12",
+     4.45,
+     0.8,
+     0.9,
+     0.3
+    ],
+    [
+     "From the chest",
+     "pg_s1",
+     3.75,
+     0.75,
+     0.88,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Bark",
+     "pg_mw",
+     0.18,
+     0.33,
+     0.85
+    ],
+    [
+     "Snorted",
+     "pg_gr",
+     0,
+     0.29,
+     0.8
+    ],
+    [
+     "Grunt",
+     "pg_s1",
+     15.9,
+     0.45,
+     0.95,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "The snort runs down",
+     "pg_s1",
+     12.2,
+     1.1,
+     0.75,
+     1.0
+    ],
+    [
+     "Last breath",
+     "pg_s12",
+     6.4,
+     1.1,
+     0.72,
+     1.0
+    ],
+    [
+     "Wheezing",
+     "pg_mw",
+     0.45,
+     0.6,
+     0.55,
+     0.8
+    ]
+   ]
+  }
+ },
+ "midden_sow": {
+  "name": "Midden Sow",
+  "who": "Squeals. Big, ugly ones",
+  "sounds": {
+   "attack": [
+    [
+     "Squeal",
+     "pg_q3",
+     1.2,
+     0.85,
+     0.9,
+     0.3
+    ],
+    [
+     "Squeal, lower",
+     "pg_q3",
+     1.2,
+     0.85,
+     0.74,
+     0.35
+    ],
+    [
+     "Squeal, two",
+     "pg_q3",
+     4.6,
+     0.9,
+     0.9,
+     0.3
+    ],
+    [
+     "Rough squeal",
+     "pg_q8",
+     0.8,
+     0.75,
+     0.82,
+     0.3
+    ],
+    [
+     "Grunt into a squeal",
+     "pg_g9",
+     2.34,
+     0.66,
+     0.8,
+     0.25
+    ]
+   ],
+   "hurt": [
+    [
+     "Short squeal",
+     "pg_q3",
+     0.3,
+     0.42,
+     0.95,
+     0.18
+    ],
+    [
+     "Shriek",
+     "pg_q20",
+     3.89,
+     0.44,
+     0.85,
+     0.18
+    ],
+    [
+     "Grunted",
+     "pg_g9",
+     0.53,
+     0.36,
+     0.75,
+     0.18
+    ]
+   ],
+   "death": [
+    [
+     "The squeal dies",
+     "pg_q3",
+     4.9,
+     0.7,
+     0.55,
+     0.9
+    ],
+    [
+     "Long and ugly",
+     "pg_q20",
+     4.4,
+     1.1,
+     0.74,
+     1.0
+    ],
+    [
+     "Groan",
+     "pg_g3",
+     0.02,
+     0.68,
+     0.62,
+     0.6
+    ]
+   ]
+  }
+ },
+ "hearth_cat": {
+  "name": "Hearth Cat",
+  "who": "A foundry cat. Spit, hiss and yowl",
+  "sounds": {
+   "attack": [
+    [
+     "Yowl",
+     "ct_mw",
+     1.37,
+     0.52,
+     0.95,
+     0.18
+    ],
+    [
+     "Yowl, lower",
+     "ct_mw",
+     1.37,
+     0.52,
+     0.78,
+     0.2
+    ],
+    [
+     "Spit",
+     "hiss11",
+     0.45,
+     0.5,
+     1.05,
+     0.25
+    ],
+    [
+     "Hissed",
+     "hiss4",
+     0.4,
+     0.6,
+     1.0,
+     0.3
+    ],
+    [
+     "Yowl, angrier",
+     "ct_mw",
+     2.6,
+     0.62,
+     0.9,
+     0.2
+    ]
+   ],
+   "hurt": [
+    [
+     "Shriek",
+     "ct_mw",
+     0.75,
+     0.34,
+     1.05,
+     0.12
+    ],
+    [
+     "Shriek, lower",
+     "ct_mw",
+     0.75,
+     0.34,
+     0.85,
+     0.14
+    ],
+    [
+     "Short spit",
+     "hiss11",
+     0.2,
+     0.26,
+     1.1,
+     0.1
+    ]
+   ],
+   "death": [
+    [
+     "The yowl falls",
+     "ct_mw",
+     1.5,
+     0.4,
+     0.5,
+     0.6
+    ],
+    [
+     "Let go",
+     "ct_b14",
+     0.3,
+     0.72,
+     0.8,
+     0.6
+    ],
+    [
+     "A long one",
+     "ct_mw",
+     2.27,
+     0.96,
+     0.72,
+     0.7
+    ]
+   ]
+  }
+ },
+ "green_lion": {
+  "name": "Green Lion",
+  "who": "A lion's roar with leaves and dead wood in it",
+  "sounds": {
+   "attack": [
+    [
+     "Roar",
+     "roar5",
+     0.21,
+     1.0,
+     0.9,
+     0.45
+    ],
+    [
+     "Roar, deeper",
+     "roar5",
+     0.21,
+     1.0,
+     0.72,
+     0.5
+    ],
+    [
+     "Snapping roar",
+     "lm11",
+     0.01,
+     0.69,
+     0.85,
+     0.25
+    ],
+    [
+     "Snapping roar, deeper",
+     "lm11",
+     0.01,
+     0.69,
+     0.68,
+     0.3
+    ],
+    [
+     "Lunging roar",
+     "roar5",
+     0.21,
+     0.62,
+     1.05,
+     0.25
+    ]
+   ],
+   "hurt": [
+    [
+     "Cut roar",
+     "lm11",
+     0.2,
+     0.4,
+     1.0,
+     0.16
+    ],
+    [
+     "Grunt",
+     "roar5",
+     0.21,
+     0.45,
+     0.85,
+     0.2
+    ],
+    [
+     "Rasp",
+     "grwl24",
+     1.1,
+     0.46,
+     0.9,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "The shape comes apart",
+     "roar5",
+     0.25,
+     1.2,
+     0.62,
+     1.3
+    ],
+    [
+     "Withering",
+     "lm11",
+     0.05,
+     0.64,
+     0.5,
+     0.9
+    ]
+   ]
+  }
+ },
+ "throne_lion": {
+  "name": "Throne Lion",
+  "who": "Carved stone that roars. Low and hollow",
+  "sounds": {
+   "attack": [
+    [
+     "Stone roar",
+     "trex3",
+     0.33,
+     0.6,
+     0.8,
+     0.35
+    ],
+    [
+     "Stone roar, deeper",
+     "trex3",
+     0.33,
+     0.6,
+     0.64,
+     0.4
+    ],
+    [
+     "Hollow roar",
+     "roar13",
+     0.55,
+     1.0,
+     0.85,
+     0.4
+    ],
+    [
+     "Hollow roar, deeper",
+     "roar13",
+     0.55,
+     1.0,
+     0.68,
+     0.45
+    ],
+    [
+     "Long roar",
+     "raptor8",
+     0.6,
+     0.9,
+     0.85,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Grunt",
+     "trex3",
+     0.02,
+     0.36,
+     0.85,
+     0.14
+    ],
+    [
+     "Growled",
+     "raptor8",
+     1.05,
+     0.45,
+     0.95,
+     0.2
+    ],
+    [
+     "Hollow",
+     "roar13",
+     0.7,
+     0.42,
+     0.9,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "The roar goes out of the stone",
+     "roar13",
+     0.6,
+     1.2,
+     0.62,
+     1.3
+    ],
+    [
+     "Down",
+     "trex3",
+     0.36,
+     0.62,
+     0.46,
+     0.8
+    ],
+    [
+     "Long and low",
+     "raptor8",
+     0.9,
+     0.68,
+     0.55,
+     0.9
+    ]
+   ]
+  }
+ },
+ "iron_bull": {
+  "name": "Iron Bull",
+  "who": "Pipes that turn screaming into bellowing",
+  "sounds": {
+   "attack": [
+    [
+     "Bellow",
+     "mech96",
+     0.25,
+     1.05,
+     0.9,
+     0.4
+    ],
+    [
+     "Bellow, deeper",
+     "mech96",
+     0.25,
+     1.05,
+     0.72,
+     0.45
+    ],
+    [
+     "From the boiler",
+     "mech17",
+     0.1,
+     0.75,
+     1.25,
+     0.25
+    ],
+    [
+     "Steam and voice",
+     "mech80",
+     0.01,
+     0.95,
+     0.9,
+     0.45
+    ],
+    [
+     "Screaming pipes",
+     "mech22",
+     0.1,
+     0.95,
+     0.8,
+     0.4
+    ]
+   ],
+   "hurt": [
+    [
+     "Clipped bellow",
+     "mech96",
+     0.4,
+     0.45,
+     0.95,
+     0.2
+    ],
+    [
+     "Struck",
+     "mech80",
+     0.01,
+     0.46,
+     0.85,
+     0.2
+    ],
+    [
+     "Screamed",
+     "mech22",
+     0.15,
+     0.42,
+     0.8,
+     0.18
+    ]
+   ],
+   "death": [
+    [
+     "The heat goes out",
+     "mech96",
+     0.35,
+     1.08,
+     0.52,
+     1.4
+    ],
+    [
+     "Everyone inside, at once",
+     "mech22",
+     0.1,
+     1.1,
+     0.58,
+     1.3
+    ],
+    [
+     "Boiler dying",
+     "mech80",
+     0.03,
+     1.3,
+     0.62,
+     1.4
+    ]
+   ]
+  }
+ },
+ "college_tortoise": {
+  "name": "College Tortoise",
+  "who": "Two hundred years old. A slow groan and a hiss",
+  "sounds": {
+   "attack": [
+    [
+     "Slow groan",
+     "yt_gr",
+     0.75,
+     0.95,
+     0.95,
+     0.4
+    ],
+    [
+     "Heave",
+     "yt_gr",
+     3.85,
+     0.48,
+     0.72,
+     0.25
+    ],
+    [
+     "Hiss, pulling in",
+     "hiss16",
+     2.44,
+     0.56,
+     0.6,
+     0.35
+    ],
+    [
+     "Heave, two",
+     "yt_gr",
+     2.36,
+     0.47,
+     0.72,
+     0.25
+    ]
+   ],
+   "hurt": [
+    [
+     "Short groan",
+     "yt_gr",
+     5.02,
+     0.42,
+     0.9,
+     0.18
+    ],
+    [
+     "Hissed",
+     "hiss16",
+     0.55,
+     0.4,
+     0.75,
+     0.18
+    ],
+    [
+     "Grunt",
+     "yt_gr",
+     3.0,
+     0.22,
+     0.65,
+     0.12
+    ]
+   ],
+   "death": [
+    [
+     "Two hundred years, let out",
+     "yt_gr",
+     6.55,
+     1.2,
+     0.72,
+     1.2
+    ],
+    [
+     "A long hiss, ending",
+     "hiss16",
+     1.3,
+     1.05,
+     0.65,
+     1.2
+    ]
+   ]
+  }
+ },
+ "patroness_monkey": {
+  "name": "Patroness's Monkey",
+  "who": "A small, loud thief. Shrieks and hoots",
+  "sounds": {
+   "attack": [
+    [
+     "Shriek",
+     "gibb",
+     4.56,
+     0.46,
+     1.35,
+     0.12
+    ],
+    [
+     "Shriek, two",
+     "gibb",
+     3.95,
+     0.6,
+     1.4,
+     0.14
+    ],
+    [
+     "Hoot",
+     "gibb",
+     2.54,
+     0.42,
+     1.3,
+     0.12
+    ],
+    [
+     "Hoot, sharper",
+     "gibb",
+     3.23,
+     0.42,
+     1.5,
+     0.1
+    ],
+    [
+     "Chatter",
+     "hatch",
+     0.9,
+     0.55,
+     1.1,
+     0.18
+    ]
+   ],
+   "hurt": [
+    [
+     "Yelp",
+     "gibb",
+     3.67,
+     0.22,
+     1.45,
+     0.08
+    ],
+    [
+     "Yelp, two",
+     "gibb",
+     5.1,
+     0.34,
+     1.55,
+     0.1
+    ],
+    [
+     "Squawk",
+     "hatch",
+     0.9,
+     0.2,
+     0.95,
+     0.08
+    ]
+   ],
+   "death": [
+    [
+     "It lets go of the star-glass",
+     "gibb",
+     4.6,
+     0.42,
+     0.8,
+     0.35
+    ],
+    [
+     "Whimpering",
+     "gibb",
+     1.47,
+     0.25,
+     0.8,
+     0.2
+    ],
+    [
+     "Falling hoot",
+     "gibb",
+     5.46,
+     0.31,
+     0.72,
+     0.3
+    ]
+   ]
+  }
+ },
+ "snow_hare": {
+  "name": "Snow Hare",
+  "who": "Hares are silent until they scream",
+  "sounds": {
+   "attack": [
+    [
+     "Small scream",
+     "pg_sc",
+     1.75,
+     0.45,
+     1.1,
+     0.14
+    ],
+    [
+     "Small scream, longer",
+     "pg_sc",
+     1.45,
+     0.75,
+     1.15,
+     0.16
+    ],
+    [
+     "Squeak",
+     "squeal_ice",
+     1.86,
+     0.25,
+     0.7,
+     0.12
+    ],
+    [
+     "Lower scream",
+     "pg_sc",
+     1.7,
+     0.48,
+     0.85,
+     0.16
+    ]
+   ],
+   "hurt": [
+    [
+     "Squeal",
+     "pg_sc",
+     0.1,
+     0.3,
+     1.1,
+     0.1
+    ],
+    [
+     "Squeal, two",
+     "pg_sc",
+     0.6,
+     0.3,
+     1.15,
+     0.1
+    ],
+    [
+     "Tiny squeak",
+     "squeal_ice",
+     0.76,
+     0.22,
+     0.65,
+     0.1
+    ]
+   ],
+   "death": [
+    [
+     "The scream stops",
+     "pg_sc",
+     1.8,
+     0.4,
+     0.62,
+     0.45
+    ],
+    [
+     "One long cry",
+     "pg_sc",
+     0.8,
+     0.9,
+     0.9,
+     0.7
+    ],
+    [
+     "Barely there",
+     "squeal_ice",
+     1.87,
+     0.24,
+     0.42,
+     0.3
+    ]
+   ]
+  }
  }
 }
