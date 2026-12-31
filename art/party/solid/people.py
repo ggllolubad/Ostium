@@ -491,19 +491,48 @@ def on_tube(G,X,C,u,v,wu,wv,mat,bone,lift=1.4,th=1.2,seed=1,stitch=BLACK,tb=0.,n
     def fn(U,V_): a=U*2-1;b=V_*2-1;uu=u+wu*(a*(1+.10*np.sin(b*2+j[0]))+.06*np.sin(b*3+j[1]));vv=v+wv*(b*(1+.10*np.sin(a*2+j[2]))+.06*np.sin(a*3+j[3]));P=f(uu,np.clip(vv,0,1));return P+nrm(P-mid(np.clip(vv,0,1)))*lift
     Y,N=G.sheet(fn,22,22,th,mat,bone,out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)],name=name,lw=.9,tb=tb,uvs=(30,30));e=[(i,0,0,1) for i in range(1,21,4)]+[(i,21,0,-1) for i in range(1,21,4)]+[(0,i,1,0) for i in range(3,21,4)]+[(21,i,-1,0) for i in range(3,21,4)]
     for i,k,di,dk in e: n=N[k,i];a=Y[k+2*dk,i+2*di]+n*1.;o=nrm(Y[k,i]-Y[k+2*dk,i+2*di]);G.tube(np.array([a,Y[k,i]+n*1.3,Y[k,i]+o*3.2+n*.2]),.75,stitch,bone,m=5,lw=.15,name='stitch',tint=0)
-def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,wear=0.,tuck=None,even=None,knee=None,skin=None,made=(),up2=2,joint=.985,root=0.,both=(True,True),ends=(1.,1.),over=2,wind=None,**k):
+def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,wear=0.,tuck=None,even=None,knee=None,skin=None,made=(),up2=2,joint=.985,root=0.,both=(True,True),ends=(1.,1.),over=2,wind=None,elbow=None,**k):
     """a sleeve or a trouser leg: a tube of cloth on the bent line P (shoulder, elbow, wrist), wider (ease) and longer (slack) than the limb of radii r (along it), held at both ends and let fall,
-    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between. tuck: (point, direction, radius[, rows]) of the mouth of a boot or glove it goes into: nothing of it stands wider there; rows: only so many rows before the mouth are held (a sharply bent arm). even: (from, to) along it, the cloth grows smooth: no wall where it comes off the body, no crumple in a sharp crook. knee: at the first cut the cloth stands no wider than this times the limb, so that no corner of it shows however far the joint bends (joint: the same number). skin(X, u): a last word on the grid before it is drawn, u the rows' places 0..1. joint: size of the ball put in each cut; root: size of a ball that closes the shoulder end (0 none)"""
+    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between. tuck: (point, direction, radius[, rows]) of the mouth of a boot or glove it goes into: nothing of it stands wider there; rows: only so many rows before the mouth are held (a sharply bent arm). even: (from, to) along it, the cloth grows smooth: no wall where it comes off the body, no crumple in a sharp crook. knee: at the first cut the cloth stands no wider than this times the limb, so that no corner of it shows however far the joint bends (joint: the same number). skin(X, u): a last word on the grid before it is drawn, u the rows' places 0..1. joint: size of the ball put in each cut; root: size of a ball that closes the shoulder end (0 none).
+    elbow: the joint's own point (one cut): each half then ends in a round of cloth about it (round_end), as wide on the outside of the bend as the other half's, so that however far one turns about the other the outside is one curve: no corner, no open mouth. Use it for every loose sleeve (RIGS: feather, soft)"""
     from scipy.ndimage import gaussian_filter1d as gf
     P=np.asarray(P,float);L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];t=np.linspace(0,L[-1],nv);C=np.stack([np.interp(t,L,P[:,i]) for i in range(3)],1);C=np.vstack([C[:1],gf(C,nv*round_*.22,axis=0,mode='nearest')[1:-1],C[-1:]]);u=t/L[-1];R=np.interp(u,np.linspace(0,1,len(r)),r) if len(r)<4 else smooth(r,u)
     T,S_,U=frames(C,up);ph=np.linspace(0,2*np.pi,nu,endpoint=False);D=S_[:,None]*np.cos(ph)[None,:,None]+U[:,None]*np.sin(ph)[None,:,None];e=np.interp(u,[0,.12,.88,1],[ends[0],ease,ease,ends[1]]) if np.ndim(ease)==0 else np.interp(u,np.linspace(0,1,len(ease)),ease);rg=np.random.default_rng(seed);q=u[:,None]*nv*.42+.8*np.sin(ph+rg.random()*6)[None]+rg.random()*6;X=C[:,None]+D*(R*e)[:,None,None]
     ru=(2*np.pi*R*np.maximum(e,1.)/nu)[:,None]*np.ones((1,nu));rv=np.linalg.norm(np.diff(X,axis=0),axis=2)*slack;X=X+D*(folds*np.sin(q)*np.sin(np.pi*u)[:,None]**.5)[...,None]*(both[0] or both[1]);pin=np.zeros((nv,nu),bool);pin[0]=both[0];pin[-1]=both[1]
     lim=[('cap',C[i],C[min(i+4,nv-1)],R[i]*.94,R[min(i+4,nv-1)]*.94) for i in range(0,nv-1,4)];b=body_sdf(lim+(body or []),4.);X=drape(X,pin,b,lift=.8,closed=True,ru=ru,rv=rv,steps=steps,g=g,bend=.16,seed=seed,wind=wind);X=X if knee is None else level(X,C);X=creases(X,C,L[-1],made,seed);X=lerp(X,np.stack([gf(gf(X[...,i],3.5,axis=0,mode='nearest'),4.,axis=1,mode='wrap') for i in range(3)],-1),ss(*even,u)[:,None,None]) if even else X;i0=0 if tuck is None or len(tuck)<4 else max(int(np.argmin(np.linalg.norm(C-np.asarray(tuck[0],float),axis=1)))-tuck[3],0);X=X if tuck is None else np.concatenate([X[:i0],tucked(X[i0:],*tuck[:3])]);X=X if knee is None else knuckle(X,C,R,int(round(cuts[0]*(nv-1))),knee);X=X if skin is None else skin(X,u);wg=np.clip(creases.off/3.,-.6,1.)*wear if wear else None;c=[0]+[int(round(q*(nv-1))) for q in cuts]+[nv-1];grp=grp or 9800+seed
     out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)]
-    for i,bn in enumerate(bones): a=max(c[i]-(over if i else 0),0);z=min(c[i+1]+(over if i<len(bones)-1 else 0),nv-1);cloth(G,X[a:z+1],th,mat,bn,out,closed=True,up=up2,name=name,lw=lw,grp=grp,rnd=.5,uvs=(2*np.pi*R.mean(),L[-1]*(z-a)/nv),wrg=None if wg is None else wg[a:z+1],**k)
+    if elbow is not None:
+        n_=nv-1;Es=np.asarray(elbow,float);h=[(X[:c[1]+1],C[:c[1]+1],None if wg is None else wg[:c[1]+1]),(X[:c[1]-1:-1],C[:c[1]-1:-1],None if wg is None else wg[:c[1]-1:-1])];inn=nrm(sum(nrm(q[1][int(len(q[1])*.45)]-Es) for q in h)*V(1,1,0));rb=float(np.mean([outer_reach(x_,c_,Es,-inn) for x_,c_,_ in h]));G.sj=getattr(G,'sj',[])+[(Es,max(rb*1.3,float(R[c[1]])*1.7),grp)]
+        for (x_,c_,w_),bn in zip(h,bones):
+            Y,cp,ax_,w_=round_end(x_,c_,Es,-inn,rb,w_);kk=dict(closed=True,lw=lw,grp=grp,rnd=.5,**k);cloth(G,Y,th,mat,bn,out,up=up2,name=name,uvs=(2*np.pi*R.mean(),L[-1]*len(Y)/nv),wrg=w_,**kk);cloth(G,cp,th,mat,bn,lambda p:p-Es+ax_*rb*.25,up=2,name=name+' joint',uvs=(2*np.pi*R.mean(),rb*1.6),**kk)
+        c=c[:1]
+    for i,bn in enumerate(bones if elbow is None else ()): a=max(c[i]-(over if i else 0),0);z=min(c[i+1]+(over if i<len(bones)-1 else 0),nv-1);cloth(G,X[a:z+1],th,mat,bn,out,closed=True,up=up2,name=name,lw=lw,grp=grp,rnd=.5,uvs=(2*np.pi*R.mean(),L[-1]*(z-a)/nv),wrg=None if wg is None else wg[a:z+1],**k)
     for i,q in enumerate(c[1:-1]): G.ball(C[q],R[q]*joint,mat,bones[i],nu=30,nv=20,lw=lw,name=name+' joint',grp=grp,rnd=.5,**{z:w for z,w in k.items() if z in ('tb','tint')})   # what a bent joint would leave open
     if root: G.ball(C[1],R[1]*e[1]*root,mat,bones[0],nu=30,nv=20,lw=lw,name=name+' root',grp=grp,rnd=.5,**{z:w for z,w in k.items() if z in ('tb','tint')})   # an arm that a motion brings before the chest shows its shoulder
     return X,C
+def outer_reach(X,C,E,o):
+    """how far the cloth stands out from the joint E on the side o (the outside of the bend), where it passes the joint"""
+    d=joint_way(C,E);q=(X.mean(1)-E)@d;i=int(np.argmin(np.abs(q)));return float(((X[i]-E)@nrm(o-(o@d)*d)).max())
+def joint_way(C,E,back=60.):
+    """the way a limb's middle line C comes to its joint E, in the picture's plane (there it turns)"""
+    L=np.linalg.norm(C-E,axis=1);n=len(C);j=next((i for i in range(n-1,-1,-1) if L[i]>back),0);return nrm((E-C[j])*V(1,1,0))
+def round_end(X,C,E,o,R,w=None,keep=.16,n=13):
+    """one half of a sleeve, its rows running toward the joint E, finished as a round of cloth about E: on the outside of the bend (o) it stands R from E all the way round, as the other half does. The folds are kept to within keep*R of the joint.
+    returns the half to the plane through E square to its own way, its round end (a grid of n rows), its direction, and w (numbers a row) to match"""
+    from scipy.ndimage import gaussian_filter1d as gf
+    d=joint_way(C,E);oo=nrm(o-(o@d)*d);s=(X.mean(1)-E)@d;ok=np.nonzero(s<-keep*R)[0];k=ok[-1] if len(ok) else 0
+    while k>1 and ((X[k]-E)@d).max()>-.02*R: k-=1   # a row of a sharply bent sleeve lies aslant: none of it may stand past the joint
+    q=X[k]-E;al=q@d;ro=q-al[:,None]*d;rr=np.linalg.norm(ro,axis=1);D_=ro/np.maximum(rr,1e-6)[:,None];c_=D_@oo;r0=gf(rr,len(rr)*.03,mode='wrap');r0=lerp(r0,np.full_like(r0,R),ss(.15,.85,c_));X=X.copy()
+    a_=(X[:k+1]-E)@d;v_=X[:k+1]-E-a_[...,None]*d;l_=np.linalg.norm(v_,axis=2);t_=np.maximum(l_+(r0-rr)[None]*ss(-.9*max(R,24.),0,a_),r0[None]*np.sqrt(np.clip(1-(a_/R)**2,0,1))+.6*(np.abs(a_)<R));X[:k+1]+=v_/np.maximum(l_,1e-6)[...,None]*(t_-l_)[...,None]   # and it holds the other half's round end within it: at rest nothing of that looks out
+    q=X[k]-E;al=q@d;ro=q-al[:,None]*d;rr=np.linalg.norm(ro,axis=1);D_=ro/np.maximum(rr,1e-6)[:,None]
+    nm=max(int(round(-al.mean()/max(np.linalg.norm(np.diff(X.mean(1),axis=0),axis=1).mean(),1e-6))),2);T=np.linspace(0,1,nm+1)[1:];Y=np.concatenate([X[:k+1],np.stack([E+d*(al*(1-t))[:,None]+D_*(rr+(r0-rr)*(t*t*(3-2*t)))[:,None] for t in T])])
+    cap=np.stack([E+(D_*np.cos(a)+d*np.sin(a))/np.sqrt((np.sin(a)/R)**2+(np.cos(a)/r0)**2)[:,None] for a in np.linspace(0,np.radians(88.5),n)]);return Y,cap,d,None if w is None else np.concatenate([w[:k+1],w[k:k+1]*(1-T)[:,None]])
+def shadeless(G,M):
+    """M['nc']: the faces that throw no shadow and close nothing in. At a joint built with elbow=, the ends of the two halves lie inside each other; each is lit as if the other were not there, or it is black when the joint opens"""
+    if not getattr(G,'sj',None): return
+    g=M['G'][M['obj']];m=np.zeros(len(g),bool);c=M['V'][M['F']].mean(1)
+    for E,r,k in G.sj: m|=(g==k)&(np.linalg.norm((c-E)*V(1,1,.6),axis=1)<r)
+    M['nc']=m
 def glove_cuff(G,E,W,bone,l=34.,r0=14.,r1=24.,mat=DLEATH,th=2.4,scallop=2.5,start=.0,fringe=False,up=V(0,.02,1),tb=0.,seam=True,neat=False,**k):
     """a gauntlet's flared cuff from the wrist W back over the forearm toward E. bone: the forearm, so that the hand turns inside it. neat: no stitches where it turns from us (they stood out along its edge)"""
     E,W=np.asarray(E,float),np.asarray(W,float);d=nrm(E-W);f=perp(up,d);s=np.cross(d,f);ph=2*np.pi;c=W-d*(4+start)
@@ -858,6 +887,13 @@ def part_off(G,name,where,bone,grp):
     i=max(i for i,p in enumerate(G.B.P) if p['name']==name);p=G.B.P[i];m=where(p['V'][p['F']].mean(1))<0;W=np.zeros_like(p['W']);W[:,G.B.bn.index(bone)]=1;p['grp']=grp;out=[]
     for k,w in ((~m,p['W']),(m,W)): u,iv=np.unique(p['F'][k].ravel(),return_inverse=True);out.append(dict(p,F=iv.reshape(-1,3),W=w[u],**{q:p[q][u] for q in ('V','N','uv','tb','wr')}))
     G.B.P[i]=out[0];G.B.P.append(out[1])
+def neck_apart(G,H,cut,piv,bone='neck',grp=9860,over=9.):
+    """the neck cut from the face just made (H.meshed(neck=)) into a piece of its own, below cut(local points)<0 and `over` further up under the face. It turns with the head (rigbone neck='head') but stands before the torso in the order, so it goes down BEHIND the collar,
+    and it ends in a round about the head's joint piv: a neck's cut end stood up out of the collar like a horn when he bowed (every death). RIGS: plain=('neck','head'), and a floor for the neck, whose foot stood in the collar's dark"""
+    p=next(q for q in reversed(G.B.P) if q['name']=='face');c=cut(H.loc(p['V'][p['F']].mean(1)));p['grp']=grp;W=np.zeros_like(p['W']);W[:,G.B.bn.index(bone)]=1;o=[]
+    for k,w in ((c>=0,p['W']),(c<over,W)): u,iv=np.unique(p['F'][k].ravel(),return_inverse=True);o.append(dict(p,F=iv.reshape(-1,3),W=w[u],**{q:p[q][u] for q in ('V','N','uv','tb','wr')}))
+    for q in ('V','F','W','N','uv','tb','wr'): p[q]=o[0][q]
+    p=o[1];G.B.P.append(p);p['name']='neck';piv=np.asarray(piv,float);d=nrm((piv-H.C)*V(1,1,0));q=p['V']-piv;s_=q@d;l=np.linalg.norm(q,axis=1);m=np.abs(s_)<4;R=float(np.percentile(l[m],96)) if m.any() else 26.;k=(s_>0)&(l>R);p['V']=np.where(k[:,None],piv+q*(R/np.maximum(l,1e-6))[:,None],p['V']);w=ss(0,R*.35,s_)[:,None];p['N']=nrm(p['N']*(1-w)+q/np.maximum(l,1e-6)[:,None]*w)
 def under_neck(H,base,bone,r=22.,top=-9.,h=1.6,**k):
     """a neck of its own, for a head that bows far (the Elementalists nod 40 degrees): it goes down behind the collar or the breast and up under the jaw. bone: a model's bone of its own that turns with the head (RIGS rigbone neck='head') and stands
     before the torso in the order, so that no end of it is ever seen; the face is then meshed() without neck. grp: one with the face and a bare breast, and there is no line at the joins"""

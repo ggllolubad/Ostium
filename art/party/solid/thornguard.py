@@ -16,8 +16,8 @@ from bulwark import *
 import bulwark as BW
 from studio import run
 FIG='thornguard'
-ORDER=[('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(free={'far leg':.6},key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n'),rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
+ORDER=[('00_chain','chain'),('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
+RIGS={FIG:dict(soft=dict(upperarm_n=0.,forearm_n=20.),z=dict({n:i for i,(n,_) in enumerate(ORDER[1:])},**{'00_chain':0,'00_stone':.5}),free={'far leg':.6},key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n'),rigbone=dict(collar='torso',chain='pelvis'),group=dict(stone='stone',chain='stone',collar='body'))}
 SACK,SHIRT,TAN=QUILT,35,26
 # ---- the head
 HC=V(60,602,16);HY=20.;HP=np.radians(-13);FH=fwd(HY)*np.cos(HP)+UP*np.sin(HP);RH=rgt(HY);UH=np.cross(RH,FH);UH=UH if UH[1]>0 else -UH
@@ -171,10 +171,11 @@ def stone(G):
         w=np.sin(p[:,0]*.21+p[:,1]*.13)*np.sin(p[:,1]*.27+p[:,2]*.17)*np.sin(p[:,2]*.23+p[:,0]*.1);return np.maximum(d*33+w*1.6,-(p[:,1]-1))
     r_h=r.uniform(.74,.92,14);G.sdf(f,c-62,c+62,2.2,WOLF,'stone',name='stone',lw=1.35,tb=-.06,hatch=.5,tint=.05)
     e=STONE+V(20,69,20);G.tube(spline([e+V(-11,-9,0),e+V(-9,7,0),e+V(0,13,0),e+V(9,6,0),e+V(11,-11,0)],16),3.6,IRON,'stone',m=9,name='staple',lw=1.,tb=.08);G.ball(e+V(-11,-6,0),(6.5,3,6.5),IRON,'stone',name='lead',lw=.7);G.ball(e+V(11,-9,0),(6.5,3,6.5),IRON,'stone',name='lead',lw=.7)
+    P=spline([e+V(-1,10,2),e+V(9,7,9),e+V(20,-3,8),e+V(28,-17,0),e+V(33,-34,-14)],30);chain(G,P,'stone',r=3.5,l=13.5,w=8.4,n=V(.35,.3,1.),lw=.85,tb=.10,flat=.7)   # its last links lie over the stone's shoulder: the chain itself goes with the man (he moves, the stone does not) and runs in behind the stone there, wherever he stands
     G.stain(STONE+V(0,6,40),50,.1,.7,1);G.stain(STONE+V(24,38,34),16,1.6,.35,1);return e+V(0,11,0)
 def draw_chain(G,e,to):
     """e the staple's eye, to where the ring at his back will be once he stands"""
-    t=np.linspace(0,1,40);P=e+(to-e)*t[:,None]-UP*(9*4*t*(1-t))[:,None];chain(G,P,'stone',r=3.5,l=13.5,w=8.4,n=V(.35,0,1.),lw=.85,tb=.16,flat=.7)
+    t=np.linspace(0,1,40);P=e+(to-e)*t[:,None]-UP*(9*4*t*(1-t))[:,None];chain(G,P,'chain',r=3.5,l=13.5,w=8.4,n=V(.35,0,1.),lw=.85,tb=.16,flat=.7)
 def back_ring(G,at):
     a=2.52;R=tn(np.array(a),np.array(350.));p=at(np.array(a),np.array(350.),6.);G.ring(p+R[2]*6-UP*5,nrm(R[0]*.9+R[2]*.5),13,14.5,4.0,IRON,'pelvis',n=36,m=9,name='ring',lw=1.1,ref=UP,tb=.08)
     return p+R[2]*8-UP*18
@@ -280,7 +281,7 @@ def spiked_door(G):
 SKN=27;ST_=-.17
 def make(name=FIG):
     T=time.time();J.update({k:v.copy() for k,v in J0.items()});J.update(shin_n=V(-66,176,50),foot_n=V(-132,50,42),thigh_n=V(-22,318,34),thigh_f=V(30,318,-34),shin_f=V(100,180,-26),foot_f=V(85,54,-34))
-    G=Fig(BONES+['stone','collar'],23);P=G.B.P
+    G=Fig(BONES+['stone','collar','chain'],23);P=G.B.P
     BW.body(G,'base');drop_parts(G,0,keep=('coat','mail'));G.st.clear()
     at=smock(G);BW.legs(G,'base')
     s=len(P);BW.arms(G,'base');drop_parts(G,s,bones=('upperarm_n','forearm_n'));P[s:]=[p for p in P[s:] if p['name']!='loop'];k=len(G.st)   # no wrist loop: its shadow lay on the skirt like a pattern
@@ -304,6 +305,6 @@ def make(name=FIG):
     SINK,LEAN=4.,8.
     draw_chain(G,e,rg-UP*SINK)
     M=G.B.pack();M['REST']=M['V'].copy();M['ST0']=G.st;M['J']={k:v.copy() for k,v in J.items()};M['J']['stone']=STONE.copy();M['PIV']={};M['PIV0']=dict(mace=V(66,386,0))
-    stand(M,SINK,LEAN,0.);M['PIV']['stone']=STONE;M['BOX']=(-285,350,-26,735)
+    stand(M,SINK,LEAN,0.,still=('stone','chain'));M['PIV']['stone']=STONE;M['BOX']=(-285,350,-26,735)
     M['ST']=np.array(G.st,np.float32);print(name,'parts',len(P),'tris',len(M['F']),'stains',len(G.st),round(time.time()-T,1),flush=True);return M
 if __name__=='__main__': run(make,sys.argv)

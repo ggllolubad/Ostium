@@ -71,7 +71,7 @@ def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=
     tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
     L=Lt();L.K[:]=np.array(light['K'],float).ravel();key=nz(light['key']);L.key[:]=key;L.kcol[:]=light['kcol'];L.kk=light['kk'];L.amb=light['amb'];L.gain=light['gain'];L.px=px;L.hatch=hatch;L.grade=light['grade']
     u=nz(np.cross((0,1,0),key));v=np.cross(key,u);c=np.array([(x0+x1)/2,400,0.]);r=520.;q=Vv-c.astype(np.float32);s=smn/(2*r);o=c-(u+v)*r;U=((q@u.astype(np.float32)+r)*s).astype(np.float32);VV=((q@v.astype(np.float32)+r)*s).astype(np.float32);Dp=(q@key.astype(np.float32)+2000).astype(np.float32)
-    st=np.empty((smn,smn),np.int32);sm=np.empty((smn,smn),np.float32);lib.raster(len(F),P(F),P(U),P(VV),P(Dp),smn,smn,P(st),None,None,P(sm),0);sm=np.where(st<0,-1e9,sm-2000).astype(np.float32)
+    st=np.empty((smn,smn),np.int32);sm=np.empty((smn,smn),np.float32);Fs=F if M.get('nc') is None or len(M['nc'])!=len(F) else np.ascontiguousarray(F[~M['nc']]);lib.raster(len(Fs),P(Fs),P(U),P(VV),P(Dp),smn,smn,P(st),None,None,P(sm),0);sm=np.where(st<0,-1e9,sm-2000).astype(np.float32)
     L.sm_o[:]=o;L.sm_u[:]=u;L.sm_v[:]=v;L.sm_w[:]=key;L.sm_s=s;L.sm_n=smn;L.sm_bias=2.2
     # D in the shader is measured from sm_o along key; bring both to the same zero
     sm+=float((c-o)@key);A=np.concatenate([Vv,N,M['V'],M['uv'],M['ao'][:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32);A=np.ascontiguousarray(A)

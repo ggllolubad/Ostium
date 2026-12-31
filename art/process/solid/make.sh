@@ -11,8 +11,8 @@ for f in "$@"; do read m key pick < <(of $f)
   [ -f $OUT/ang_$key.json ] || bash $L/look.sh poses $OUT $key
   case $w in
   rough) python3 $m.py $f 1.2 | tail -1; python3 limbs.py $f; python3 zones.py $f;;
-  full)  python3 $m.py $f 2 | tail -1; python3 rig_out.py $f .9 | tail -1; bash $L/look.sh poses $OUT $key; bash $L/look.sh motions $OUT $key; python3 zones.py $f; python3 preflight.py $f $OUT/$key.jpg; python3 ends.py $f; python3 limbs.py $f;;
+  full)  python3 $m.py $f 2 | tail -1; python3 rig_out.py $f .9 | tail -1; bash $L/look.sh poses $OUT $key; bash $L/look.sh motions $OUT $key; python3 zones.py $f; FINE=${FINE:-2.4} python3 gamezones.py $f; python3 preflight.py $f $OUT/$key.jpg; python3 ends.py $f; python3 limbs.py $f;;
   fights) o=bulwark; [ ${pick%%:*} = bulwark ] && o=duelist; for n in 53 162 76 3; do bash $L/look.sh fight $OUT/fights $pick,$o,hexweaver $n; done;;
   *) echo "rough, full or fights"; exit 1;; esac; done
 [ $w = fights ] && python3 $L/sheet.py fights "$@" || python3 $L/sheet.py calling "$@"
-echo "look at: $OUT/calling.png (large), black.png (outlines), zones_<figure>/*.jpg (every joint in every motion), pre_<figure>.jpg (every motion), ends_<figure>.png, turn_<figure>.png (turned round, arm bones drawn in), fights.jpg"
+echo "look at: $OUT/calling.png (large), black.png (outlines), game_<figure>/*.jpg (every joint in every motion as the GAME draws it: judge here; full only), zones_<figure>/*.jpg (the same from the bare solids, with lines at the joints that the game does not have), pre_<figure>.jpg (every motion), ends_<figure>.png, turn_<figure>.png (turned round, arm bones drawn in), fights.jpg"
