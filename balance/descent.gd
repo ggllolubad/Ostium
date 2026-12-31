@@ -105,6 +105,10 @@ func _init() -> void:
 					up.erase("up")
 					up.base = id
 					Data.CARDS[id + "+"] = up
+	if arg("odds", "") != "":      # how often an event with odds of its own comes (The Empty Sickbed), next to another's 1
+		for e in Run.C.events:
+			if e.has("odds"):
+				e.odds = {"descent": float(arg("odds", "1")), "endless": float(arg("odds", "1"))}
 	var rules = JSON.parse_string(arg("rules", "{}"))
 	if typeof(rules) == TYPE_DICTIONARY:
 		for k in rules:
@@ -278,7 +282,11 @@ func walk() -> void:
 						h.hp = Run.max_hp(h)
 			"event":
 				var e = Run.event_for(n)
-				for o in e.options:
+				for k in int(e.get("take", 0)):      # a place with things lying in it: the first ones are taken
+					Run.take_thing(n, String(e.options[k].id))
+				if e.has("take"):
+					stats["places"] = int(stats.get("places", 0)) + 1
+				for o in (e.options if not e.has("take") else []):
 					if Run.option_ok(o) and not _bad_option(o):
 						var res = Run.apply_option(o)
 						if res.get("fight", false):

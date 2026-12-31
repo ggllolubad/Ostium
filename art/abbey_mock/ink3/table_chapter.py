@@ -122,7 +122,7 @@ def note():
 
 
 def slip():
-    b = kit.B(); x, y, w, h = LAY['slip']; q = P(*ts.rect(x, y, w, h, .25)); f = lambda a, d: .0010 * (1 + geo.fbm(np.stack([a * 18, d * 18, 0 * a], -1), 31, 2)); b.add(tk.sheet(tk.ragged(q, .010, .0010, 59), TOP + .001, .0009, f, .009, 8, .004), 'hide', '#a99b7a', '#897a58', shine=.05)
+    b = kit.B(); x, y, w, h = LAY['slip']; q = P(*ts.lies(T, x, y, w, h)); f = lambda a, d: .0010 * (1 + geo.fbm(np.stack([a * 18, d * 18, 0 * a], -1), 31, 2)); b.add(tk.sheet(tk.ragged(q, .010, .0010, 59), TOP + .001, .0009, f, .009, 8, .004), 'hide', '#a99b7a', '#897a58', shine=.05)
     return b
 
 

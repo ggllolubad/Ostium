@@ -10,6 +10,12 @@ func _initialize() -> void:
 	var mode: String = args[0] if args.size() > 0 else "spread"
 	var out: String = args[1] if args.size() > 1 else "/tmp/album.png"
 	root.size = Vector2i(1600, 1000)
+	if out == "stills":           # called by art/process/render/film.sh: <outdir> stills <WxH>
+		out = mode
+		mode = "desk"
+		DirAccess.make_dir_recursive_absolute(out)
+		var z := args[2].split("x")
+		root.size = Vector2i(int(z[0]), int(z[1]))
 	UiStyle.load_fonts()
 	Tutor.quiet = true
 	SaveIO.remove(Run.meta_path())
@@ -27,6 +33,65 @@ func _initialize() -> void:
 		await create_timer(0.8).timeout
 		root.get_texture().get_image().save_png(out)
 		print("saved ", out)
+		quit()
+		return
+	if mode == "desk":            # on Lucan's desk, from the shut album: frames of the way, then the leaves, a card, and shut again
+		var m = load("res://scenes/main.tscn").instantiate()
+		root.add_child(m)
+		await create_timer(0.3).timeout
+		Tutor.quiet = true
+		var hub = m.hub
+		if hub.title_ui != null:
+			hub.title_ui.queue_free()
+			hub.title_ui = null
+		hub.enter()
+		await create_timer(0.2).timeout
+		hub.show_room("scriptorium")
+		hub.open_panel("scriptorium")
+		await create_timer(0.3).timeout
+		var p: TableScriptorium = hub.panel
+		if p.going != 0:
+			p._arrive()
+		await create_timer(0.6).timeout
+		await _snap(out + "/0_shut.png")
+		p.open_album()
+		for k in 5:
+			p.album.swing.set_process(false)
+			p.album.swing.t = [0.12, 0.3, 0.55, 0.68, 0.84][k]
+			p.album.swing.queue_redraw()
+			await process_frame
+			await _snap(out + "/1_way%d.png" % k)
+		p.album.swing.set_process(true)
+		await create_timer(0.8).timeout
+		await _snap(out + "/2_open.png")
+		p.album.turn(1)
+		await create_timer(0.16).timeout
+		await _snap(out + "/3_turn.png")
+		await create_timer(0.9).timeout
+		await _snap(out + "/4_next.png")
+		var al2 := p.album
+		al2.only = "U"
+		al2.spread = 0
+		al2._refresh()
+		await create_timer(0.3).timeout
+		await _snap(out + "/5_token.png")
+		al2.only = ""
+		al2._refresh()
+		for want in ["set", "locked", "missing"]:
+			for id in al2._list():
+				if CardBook.state(id) == want:
+					al2._lift_open(id, Vector2(300, 300))
+					break
+			await create_timer(0.7).timeout
+			await _snap(out + "/6_%s.png" % want)
+			al2._lift_close()
+			await create_timer(0.3).timeout
+		al2._open_section("vessel")
+		await create_timer(1.6).timeout
+		await _snap(out + "/7_sewn.png")
+		al2.close()
+		await create_timer(1.0).timeout
+		await _snap(out + "/8_shut.png")
 		quit()
 		return
 	var al := CardAlbum.new()
@@ -55,6 +120,11 @@ func _initialize() -> void:
 	root.get_texture().get_image().save_png(out)
 	print("saved ", out)
 	quit()
+
+func _snap(f: String) -> void:
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(f)
+	print(f)
 
 ## A plausible collection: most open Bulwark and common cards set down with made-up records, every third open one
 ## still missing; the locked pool stays locked.

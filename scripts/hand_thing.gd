@@ -254,6 +254,8 @@ func _open_note() -> void:
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			v.add_child(l)
 	main.add_child(_note)
+	_note.set_meta("note", "hand's note")
+	NoteWatch.hold(_note, self)
 	var sz := Vector2(lw + 22.0 + (rw + 16.0 if rw > 0.0 else 0.0), 22.0 + maxf(_tall(left, lw, k, true), _tall(right, rw, k, false)))
 	_note.size = Vector2.ZERO
 	_note.position = Vector2(clampf(mid - sz.x / 2.0, 6.0, 1594.0 - sz.x), foot - sz.y)

@@ -47,6 +47,9 @@ func _ready() -> void:
 			var r := ring.rect_of(key)
 			if r.size == Vector2.ZERO and ring.has_method("face"):
 				ring.face(key)   # turn to it; the next placement finds it in view
+			elif r.size != Vector2.ZERO:
+				ring.point_at(key)   # ringed along its own roofs and walls (Cole, 2026-12-30): a box never fits a church
+				Tutor.traced()
 			return get_global_transform() * r if r.size != Vector2.ZERO else Rect2()
 		for sp in spots:
 			if sp.id == want:
@@ -938,7 +941,7 @@ func _go_home(b: Button) -> void:
 ## The settings, over the abbey, while a company is together (Cole, 2026-12-26: the title, where they stand, would end it).
 func _settings() -> void:
 	if main.settings_sheet == null or not is_instance_valid(main.settings_sheet):
-		main.settings_sheet = SettingsPanel.open(main, true)
+		main.settings_sheet = SettingsPanel.open(main)   # not as in a fight: the playtest switch belongs on it here
 
 func _leave_company() -> void:
 	var co: Coop = main.coop
@@ -1017,6 +1020,7 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if not visible or not input_on or (main.settings_sheet != null and is_instance_valid(main.settings_sheet)):
 		return
 	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
+		get_viewport().set_input_as_handled()   # one press does one thing: it also opened the settings over the way back (Cole, 2026-12-29)
 		if panel != null:
 			close_panel()
 		elif place != "garth":
@@ -1025,7 +1029,6 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			back_to_title()   # Esc in the courtyard: the view rises back to the sky and the title (2026-12-03)
 		else:
 			_settings()      # in company Esc opens the settings, as in a fight; the gate is closed, or left, from the sign
-			get_viewport().set_input_as_handled()
 
 func _hover(p: Vector2) -> void:
 	var hit := ""
@@ -1471,6 +1474,22 @@ func _play() -> void:
 	var tw := create_tween()
 	tw.tween_property(tu, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(tu.queue_free)
+	if Demo.active() and Welcome.due():   # the browser demo's first visit: from the title straight down to the crypt (Cole, 2026-12-30)
+		Welcome.open(self, _demo_begin)
+		return
+	_to_yard()
+
+## With tips, the demo opens on the crypt's first fight: neither the yard nor the church has to load, and there is one
+## thing to do. They are met on the way back up. Without tips, the yard as always.
+func _demo_begin() -> void:
+	if not Tutor.enabled():
+		_to_yard()
+		return
+	Run.meta.crypt_offered = true
+	Run.meta_save()
+	main.start_crypt()
+
+func _to_yard() -> void:
 	var pan := create_tween()
 	pan.tween_method(_set_pan, TITLE_PAN, 0.0, 4.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	pan.tween_callback(arrive_in_yard)

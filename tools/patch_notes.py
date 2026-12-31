@@ -128,7 +128,7 @@ def lines_of(message):
     if trailers:
         return [] if any(t.lower() == "none" for t in trailers) else trailers
     subject = message.split("\n", 1)[0].strip().rstrip(".")
-    return [subject] if subject else []
+    return [subject] if subject and "[skip ci]" not in subject else []      # housekeeping between branches, unless it words a line of its own
 
 
 def main(out_json, out_md):

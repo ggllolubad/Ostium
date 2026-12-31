@@ -1220,11 +1220,14 @@ func show_prepare() -> void:
 	var sy := 222.0
 	if Demo.active():
 		hub_obj = "hunt"   # the demo is one Hunt
+		for rh in Run.meta.roster:   # and its King, like half of his court, is weak to lightning: nobody is told to change from fire
+			if Data.HEROES[rh.key].has("attuned") and not rh.has("attuned"):
+				rh.attuned = Data.ELEMENTS.find("lightning")
 	for k in (["hunt"] if Demo.active() else Data.SHAPES.order):
 		var sh: Dictionary = Data.SHAPES.shapes[k]
 		var on: bool = k == hub_obj
 		var kk: String = k
-		var tip: String = "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus]
+		var tip: String = "%s\n%s\nBest for: %s." % [sh.name, String(sh.text).replace("Thirteen layers", "Eight layers") if Demo.active() else sh.text, sh.focus]
 		if board.has(k):
 			tip += "\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
 		sugg_key = "shape:" + k
@@ -1233,7 +1236,7 @@ func show_prepare() -> void:
 		Ink.row(sb, on)   # a line of the Prior's list, not a plate (review 2026-12-17)
 		_lbl(sh.name, Vector2(124, sy + 5), Vector2(260, 26), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var sg := _suggested("shape:" + k)
-		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, int(sh.layers), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 16, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl(sg if sg != "" else (("%s · %s" % [sh.short, sh.focus]) if String(sh.short).to_lower().contains("layers") else "%s · %d layers · %s" % [sh.short, Run.layers_of(k), sh.focus]), Vector2(124, sy + 30), Vector2(420, 22), 16, UiStyle.font_sc if sg != "" else UiStyle.font_it, UiStyle.RED_D if sg != "" else UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if board.has(k):
 			var post := _lbl("Posted: " + String(Data.SHAPES.board.bonuses[board[k]].text), Vector2(330, sy + 6), Vector2(212, 22), 15, UiStyle.font_sc, UiStyle.RED_D)
 			post.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -2088,6 +2091,8 @@ func show_map() -> void:
 		show_end()
 		return
 	main.warm_company()   # the heroes' pictures and their cards' art start loading now, ahead of the next fight
+	if FightLoad.background and not Demo.web() and MerchantTable.on() and Run.next_nodes().any(func(q): return Run.node(q if q is String else String(q.id)).get("type", "") == "merchant"):
+		FightLoad.want(MerchantTable.pictures(String(Run.r.get("world", "drowned"))))
 	Tutor.offer.call_deferred("map")
 	var wk: String = String(Run.r.get("world", "drowned"))
 	Sfx.world(wk)
@@ -2302,7 +2307,12 @@ func _enter(n: Dictionary) -> void:
 		"event":
 			show_event(n)
 		"merchant":
-			show_merchant()
+			if MerchantTable.on():      # under ink until his pictures are in, as a fight comes up
+				main.enter_fight(MerchantTable.pictures(String(Run.r.get("world", "drowned"))), func():
+					show_merchant()
+					UiFlair.wipe(get_tree(), "merchant:%s" % Run.r.at, 0.5))
+			else:
+				show_merchant()
 		"shrine":
 			show_shrine()
 		"camp":
@@ -2431,6 +2441,10 @@ func show_event(n: Dictionary) -> void:
 	Sfx.play("event.open")
 	_place_music("event")
 	var e := Run.event_for(n)
+	if e.get("place", "") == "sickbed":      # an event that is a place: its things are pressed where they lie
+		SickbedView.open(self, n)
+		Tutor.offer.call_deferred("event")
+		return
 	_writ(e.title, Run.world_name(), "", "event")
 	Tutor.offer.call_deferred("event")
 	_story_art(_event_art(e), STORY_ART_POS, STORY_ART_SIZE)
@@ -2644,7 +2658,8 @@ func show_merchant() -> void:
 		if stall == null:
 			MerchantTable.open(self)
 		stall.step(st)
-		Tutor.offer.call_deferred("merchant")
+		if not stall.before:      # his tip waits until one sits down with him (MerchantTable.sit_down)
+			Tutor.offer.call_deferred("merchant")
 		Run.save()
 		return
 	next_who = buyer()   # co-op: anyone may buy (first click wins); a card goes to its hero's player
@@ -4163,16 +4178,11 @@ func _spoils_pick(h: Dictionary, picks: Array, legendary: bool, take: Callable, 
 	else:
 		_lbl("Click a card to take it into the deck.", Vector2(400, 852), Vector2(600, 30), 19, UiStyle.font_it, UiStyle.BROWN)
 
-## A spoils card that replaces a Basic card. With one kind of Basic left it is replaced at once; with more, the
-## player chooses which on the next screen.
+## A spoils card that replaces a Basic card: the player chooses which on the next screen. It is asked with one kind
+## left as well (it was replaced at once, and read as a choice that sometimes never came; Cole, 2026-12-29).
 func _swap_for_basic(p: Dictionary, h: Dictionary, kind: String, picks: Array, cid: String, next: Callable) -> void:
 	var bs := Run.basics(h)
 	if bs.is_empty():
-		return
-	if bs.size() == 1:
-		Telemetry.offer(h, kind, picks, cid)
-		Run.swap_basic(h, bs[0], cid)
-		next.call()
 		return
 	Run.r.pending[0] = {"kind": "swap", "hero": p.hero, "card": cid, "picks": picks, "from": kind}
 	Run.save()
@@ -4783,7 +4793,7 @@ func show_threshold() -> void:
 		var sb := _btn("", Vector2(sx, sy), Vector2(SIDE, 52), func(): thr_shape = kk; show_threshold(), null, "%s\n%s\nBest for: %s." % [sh.name, sh.text, sh.focus])
 		Ink.row(sb, on)
 		_lbl(String(sh.name), Vector2(sx + 18, sy + 3), Vector2(SIDE - 30, 24), 19, UiStyle.font_sc, UiStyle.RED_D if on else UiStyle.INK).mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_lbl("%d layers \u00b7 %s" % [int(sh.layers), sh.focus], Vector2(sx + 18, sy + 27), Vector2(SIDE - 30, 20), 16, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_lbl("%d layers \u00b7 %s" % [Run.layers_of(k), sh.focus], Vector2(sx + 18, sy + 27), Vector2(SIDE - 30, 20), 16, UiStyle.font_it, UiStyle.BROWN).mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sy += 58
 	var coms: Array = Data.COMMISSIONS.get(thr_world, [])
 	if thr_shape == "hunt" and not coms.is_empty():
@@ -4853,6 +4863,9 @@ func show_end() -> void:
 		opens.append("At the edge of the torn sky the Prismatic stops, and the six inks run up the skin and do not fuse. Something comes home that is not quite the one who left. [b]The Vessel joins the order.[/b]")
 	for ck in Run.r.get("new_callings", []):
 		# a calling earned by its deed (2026-12-17): its first recruit is already at the gate
+		if Demo.active():   # the demo has no Guesthouse gate for them to wait at
+			opens.append("[b]You have earned a new calling: %s.[/b] They can be recruited in the full game." % Data.HEROES[ck].name)
+			continue
 		opens.append("[b]A new calling comes to the abbey: %s.[/b] %s" % [Data.HEROES[ck].name, String(Data.HEROES[ck].get("arrival", "One of them waits at the Guesthouse gate."))])
 	var fresh: Array = Run.r.get("new_cards", [])
 	if not fresh.is_empty():
@@ -4907,6 +4920,8 @@ func show_end() -> void:
 			# one at a time with how each was earned, or all of them laid out at once (Cole, 2026-12-21)
 			_go("See each new card  \u203a", Vector2(580, FOOT_Y - 6), Vector2(440, 62), func(): Run.r = {}; show_unlocks(seen, why, 0))
 			_btn("Take them all", Vector2(1080, FOOT_Y - 8), Vector2(280, 52), func(): Run.r = {}; show_unlock_summary(seen, why), null, "Lay every new card out on one sheet.")
+	if Demo.active() and not won:   # most of the demo's players never see its last sheet: the way on is here too
+		_btn("Get the full game (free)", Vector2(200, FOOT_Y - 8), Vector2(320, 52), Demo.open_full_game, null, "All fifteen worlds, the rest of the abbey, nine callings and co-op. Free, for Windows and Mac.")
 	if demo_end:
 		if not bool(Run.meta.get("demo_done", false)):
 			Run.meta.demo_done = true
@@ -5112,6 +5127,7 @@ func _demo_complete() -> void:
 		+ "and the next door with the thirteen after it: rulers, foes and world cards you have not met, the rest of the story, "
 		+ "the callings you have not unlocked yet, and co-op for up to four players. It is free to download for Windows and Mac, "
 		+ "and the itch app keeps it up to date.\n\n"
+		+ "Did you enjoy it? A rating on its itch page helps other players find it.\n\n"
 		+ "[i]Your progress here stays in this browser. The download starts its own save.[/i][/center]", Vector2(350, 270), Vector2(900, 300), 20))
 	var close := func(): _sink(parts)
 	parts.append(_go("Get the full game (free)", Vector2(370, 600), Vector2(420, 70), Demo.open_full_game))

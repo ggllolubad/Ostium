@@ -29,6 +29,7 @@ Why these rules: the 2026-12-09 post got 84 views and no game page clicks or dow
 2. The post.
 3. Cover image, made and sent with the post.
 4. Post type and tags.
+5. **A comment to post under it** (Cole, 2026-12-30: the page has a comments section now). A separate text, 30 to 70 words, in Cole's own voice. It asks one question a player can answer from their last run, about something in this update, and never repeats the change list. The rating ask stays in the post itself.
 
 ### Structure, in this order
 1. **Pitch, two sentences, first thing in the post:**
@@ -60,7 +61,7 @@ Why these rules: the 2026-12-09 post got 84 views and no game page clicks or dow
 - **Tags:** the core five first, in this order: deck-building, roguelike, card-game, dark-fantasy, turn-based. Then up to five that fit the update: deckbuilder, patch-notes, update, co-op, free, browser, godot, indie, or one naming the main content (events, relics, new-cards, animation, art).
 
 ### Before publishing
-- Title, cover image, type and tags all delivered with the post?
+- Title, cover image, type, tags and the comment all delivered with the post?
 - Does the first screen say what the game is and link to it?
 - Does the end have the play link, the rating ask and the Discord?
 - Every number checked against the commits or data?

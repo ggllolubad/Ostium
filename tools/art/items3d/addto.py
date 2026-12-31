@@ -53,4 +53,4 @@ if __name__ == '__main__':
             if k in only: table(k, ids, pool)
         if 'icons' in only: print('icons', pool.map(icon, ids, 1), flush=True)
     if 'floor' in only: subprocess.run([sys.executable, R + '/tools/art/spoils_things.py', *ids], check=True)
-    if 'camp' in only: subprocess.run([sys.executable, R + '/tools/art/camp_set.py', *['far_' + i for i in ids]], check=True); subprocess.run([sys.executable, R + '/tools/art/bag_set.py', 'crumbs'], check=True)
+    if 'camp' in only: subprocess.run([sys.executable, R + '/tools/art/camp_set.py', *['far_' + i for i in ids], *ids], check=True); subprocess.run([sys.executable, R + '/tools/art/bag_set.py', 'crumbs'], check=True)

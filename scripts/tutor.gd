@@ -32,6 +32,12 @@ var skip_btn: Button
 var count: Label
 var hand: TextureRect   # the inked hand that points at what a step asks for
 var shown_ms := 0       # when the step came up: a click meant for the step before does not dismiss it
+var held_back := false  # what the step points at is not there yet: nothing is shown until it is (or LATE has passed)
+
+const LATE := 2600       # ms: longer than any camera's way to a table or a floor
+const SOON := Rect2(-9999, -9999, 0, 0)  # a provider's answer while the camera is on its way: wait, up to LATEST
+const LATEST := 15000
+const EDGE := Rect2(13, 13, 1574, 974)   # the ring stays whole on the stage
 
 class _Shade extends Control:
 	var hole := Rect2()
@@ -67,7 +73,7 @@ static func data() -> Dictionary:
 	return _data
 
 static func lesson_of(id: String) -> Dictionary:
-	return data().get("lessons", {}).get(id, {})
+	return data().get("lessons", {}).get(id, data().get("crypt", {}).get(id, {}))
 
 static func speaker(key: String) -> String:
 	return String(data().get("speakers", {}).get(key, key))
@@ -82,6 +88,10 @@ static func done_list() -> Array:
 		Run.meta.tutor_v = 2
 		if Run.meta.tutor_done.has("combat_basics"):
 			Run.meta.tutor_done.append_array(["combat_order", "combat_ranks", "combat_swap"])
+	if int(Run.meta.tutor_v) < 3:
+		Run.meta.tutor_v = 3   # what a round will cost has its own tip since 2026-12-30: not news to a save that has fought
+		if Run.meta.tutor_done.has("combat_basics"):
+			Run.meta.tutor_done.append("combat_answer")
 	return Run.meta.tutor_done
 
 static func is_done(id: String) -> bool:
@@ -154,7 +164,13 @@ static func event(name: String) -> void:
 	if w == "":
 		return
 	w = inst._fill(w)
+	if name == "aim_dropped":   # Esc or a right-click let go of the card: ask for it again
+		if inst.step > 0 and (w == "queued" or w.begins_with("kit:")) and String(inst.lesson.steps[inst.step - 1].get("wait", "")) in ["card_clicked", "kit_clicked", "course_asked"]:
+			inst.step -= 1
+			inst._show()
+		return
 	if name == w or (w.ends_with("*") and name.begins_with(w.trim_suffix("*"))):
+		inst.recent.clear()   # spent, with all that led up to it: a next step only takes what comes after (a self-aimed card is clicked, then queued)
 		inst._advance.call_deferred()
 	elif bool(inst._cur().get("free", false)) and (name == "ordo_played" or name.begins_with("room:") or name.begins_with("place:")):
 		inst._finish(true)   # the player went on without it: the tip does not follow them
@@ -240,7 +256,7 @@ func _small(t: String, cb: Callable) -> Button:
 
 ## A click anywhere moves a step on that only asks to be read.
 func _on_click(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and next_btn.visible \
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and next_btn.visible and not held_back \
 			and Time.get_ticks_msec() - shown_ms > 350:
 		_advance()
 
@@ -307,6 +323,10 @@ func _finish(_skipped: bool) -> void:
 		Telemetry.event("lesson_ended" if _skipped else "lesson_done", "%s@%d" % [lesson_id, step])   # where players give up on a lesson
 	if lesson_id != "" and not done_list().has(lesson_id):
 		done_list().append(lesson_id)
+		if not _skipped:   # a lesson of the crypt, heard out, stands for the ordinary tips it covers
+			for id in lesson.get("covers", []):
+				if not done_list().has(id):
+					done_list().append(id)
 		Run.meta_save()
 	lesson_id = ""
 	lesson = {}
@@ -328,8 +348,25 @@ func _target() -> Rect2:
 			return r
 	return Rect2()
 
+## A provider calls this when the thing it stands for is outlined where it stands: the tip then draws no box round it and
+## leaves the rest of the screen unshaded. The rect it returns still says where the tip and the hand go.
+static var _traced := -9
+static func traced() -> void:
+	_traced = Engine.get_process_frames()
+
 func _place() -> void:
 	var hole := _target()
+	var drawn: bool = _traced == Engine.get_process_frames() and bool(_cur().get("free", false))   # a step that holds the screen keeps its box
+	var late: bool = hole.size == Vector2.ZERO and String(_cur().get("target", "")) != "" and Time.get_ticks_msec() - shown_ms < (LATEST if hole == SOON else LATE)
+	if hole == SOON:
+		hole = Rect2()
+	if held_back and not late:
+		shown_ms = Time.get_ticks_msec() if hole.size != Vector2.ZERO else shown_ms   # it can be read from now on
+	held_back = late
+	box.visible = not late
+	shade.visible = not late and not drawn
+	if hole.size != Vector2.ZERO:
+		hole = hole.intersection(EDGE) if hole.intersects(EDGE) else hole
 	shade.hole = hole
 	shade.queue_redraw()
 	var vs := Vector2(1600, 1000)   # the stage (scripts/stage.gd), not the window
@@ -351,7 +388,9 @@ func _place() -> void:
 		blockers[i].position = rects[i].position
 		blockers[i].size = rects[i].size
 	box.reset_size()
-	if hole.size == Vector2.ZERO:
+	if _cur().has("at"):   # a step may name the place of its box: the middle of its upper edge
+		box.position = Vector2(float(_cur().at[0]) - box.size.x / 2.0, minf(float(_cur().at[1]), vs.y - box.size.y - 12.0))
+	elif hole.size == Vector2.ZERO:
 		box.position = Vector2((vs.x - box.size.x) / 2.0, vs.y * 0.36)
 	else:
 		# beside the hole: below it if there is room, else above, kept on screen
@@ -361,7 +400,7 @@ func _place() -> void:
 			y = hole.position.y - box.size.y - 22.0
 		if y < 12.0:   # a tall target: sit beside it instead
 			y = clamp(hole.get_center().y - box.size.y / 2.0, 12.0, vs.y - box.size.y - 12.0)
-			x = hole.end.x + 22.0 if hole.end.x + 22.0 + box.size.x < vs.x else hole.position.x - box.size.x - 22.0
+			x = hole.end.x + 22.0 if hole.end.x + 22.0 + box.size.x < vs.x else maxf(12.0, hole.position.x - box.size.x - 22.0)
 		box.position = Vector2(x, y)
 	_point(hole, waiting and bool(_cur().get("hand", true)), 0.0 if still else 6.0 + 6.0 * sin(clock * 5.0))
 

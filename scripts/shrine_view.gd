@@ -610,7 +610,7 @@ func _write_top() -> void:
 				lines = t.split(" ", false, 1)
 				fs = 15
 			for k in lines.size():
-				var l := _say(lines[k], Vector2(nm[0], nm[1] + (k - (lines.size() - 1) * 0.42) * fs * 0.92), fs, UiStyle.font_sc, GOLD if s.all else CREAM, wd + 40)
+				var l := LaidInk.paint(_say(lines[k], Vector2(nm[0], nm[1] + (k - (lines.size() - 1) * 0.42) * fs * 0.92), fs, UiStyle.font_sc, GOLD if s.all else CREAM, wd + 40))
 				l.name = "Name_%s_%d" % [w, k]
 		else:
 			_say("sealed", Vector2(nm[0], nm[1]), 17, UiStyle.font_it, Color("a89c84"), wd + 20)
@@ -666,8 +666,8 @@ func _write_near() -> void:
 			hit.mouse_exited.connect(func(): spot.visible = false)
 		else:
 			var m: Array = near.J.miss[i]
-			_say(Data.ENEMIES[r].name, Vector2(m[0], m[1] + 34), 21, UiStyle.font_sc, DUST, 320)
-			_say("not yet slain", Vector2(m[0], m[1] + 58), 18, UiStyle.font_it, DUST, 320)
+			LaidInk.paint(_say(Data.ENEMIES[r].name, Vector2(m[0], m[1] + 34), 21, UiStyle.font_sc, DUST, 320))
+			LaidInk.paint(_say("not yet slain", Vector2(m[0], m[1] + 58), 18, UiStyle.font_it, DUST, 320))
 	_say(Data.WORLDS[world].name, Vector2(40, 950), 30, UiStyle.font_bl, CREAM, 600, HORIZONTAL_ALIGNMENT_LEFT)
 	_link("Step back", Rect2(1392, 930, 180, 44), back)
 

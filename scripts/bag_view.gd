@@ -157,7 +157,10 @@ func leave() -> void:
 
 # ================================================================== the words
 func _w(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORIZONTAL_ALIGNMENT_CENTER, w := 360.0) -> Label:
-	return say(t, at, fs, f, col, al, pane, w)
+	return _on_cloth(say(t, at, fs, f, col, al, pane, w), at)
+
+func _cloth_top() -> float:
+	return 440.0
 
 func _gloom(c: Vector2, sz: Vector2, a := 0.7) -> void:
 	super._gloom(c, sz, a)
@@ -462,7 +465,7 @@ func _hero(i: int, want: Array) -> void:
 		var q := {"kind": "slot", "hero": i, "slot": slot, "it": it, "rect": rr, "ring": ring}
 		if not it.is_empty():
 			want.append(_fits(it, p, Vector2(142, 96), 1.05))
-			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 49.0), 150.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
+			q.name = _named(Abbey.item_name(it), Vector2(p.x, p.y + 42.0), 150.0, 20, 16, RARITY[Run.C.gear[it.id].rarity])
 		else:
 			q.name = _w({"weapon": "no weapon", "armor": "no armor"}.get(slot, "free"), Vector2(p.x, p.y - 13.0), 18, UiStyle.font_it, Color(SOFT, 0.85), HORIZONTAL_ALIGNMENT_CENTER, 150.0)
 		q.btn = _spot(String(Abbey.item_name(it)) if not it.is_empty() else "%s, %s" % [first(h), slot], rr, func(): _press_place(q))
@@ -643,7 +646,7 @@ func _stores() -> void:
 
 func _relics() -> void:
 	var rs: Array = Run.r.relics
-	_w("relics, %d of %d" % [rs.size(), Run.relic_cap()], Vector2(1402, 716), 18, UiStyle.font_sc, SOFT)
+	_w("relics, %d of %d" % [rs.size(), Run.relic_cap()], Vector2(1402, 724), 18, UiStyle.font_sc, SOFT)
 	if rs.is_empty():
 		_w("none yet", Vector2(1402, 810), 18, UiStyle.font_it, Color(SOFT, 0.8))
 	var cols := 2 if rs.size() <= 4 else (3 if rs.size() <= 6 else (4 if rs.size() <= 8 else (5 if rs.size() <= 10 else (6 if rs.size() <= 12 else 7))))
@@ -1377,11 +1380,13 @@ func _open_leaf(i: int, now := false) -> void:
 	l.add_theme_color_override("icon_normal_color", CREAM)
 	l.add_theme_color_override("icon_hover_color", GILT)
 	if now or is_equal_approx(u, 1.0):
+		_painted(pane)
 		lean(1.0, Callable(), true)
 	else:
 		Sfx.play("hub.hero.select")
 		var s := sheet
 		s.modulate.a = 0.0
+		_painted(pane)
 		lean(1.0, func():
 			if is_instance_valid(s):
 				s.create_tween().tween_property(s, "modulate:a", 1.0, 0.16))
@@ -1410,11 +1415,11 @@ func _foot() -> void:
 		o.modulate = Color.WHITE if mine else Color(0.58, 0.56, 0.56)
 		pane.add_child(o)
 		var nq := fit(String(h.name), 144.0, 21, 17, UiStyle.font_sc)
-		var nm := _w(nq[0], Vector2(x + 112, 890 + (21 - nq[1])), nq[1], UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
+		var nm := say(nq[0], Vector2(x + 112, 890 + (21 - nq[1])), nq[1], UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, pane, 150.0)
 		nm.clip_text = true
 		ampoules(h, Vector2(x + 110, 919), pane)
 		if not h.injuries.is_empty():
-			_w(wounds(h), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, 160.0).clip_text = true
+			say(wounds(h), Vector2(x + 112, 971), 16, UiStyle.font_it, RED, HORIZONTAL_ALIGNMENT_LEFT, pane, 160.0).clip_text = true
 		if mine:
 			continue
 		var to: int = seat_of.keys().filter(func(q): return seat_of[q] == k)[0]

@@ -13,6 +13,9 @@ func _initialize() -> void:
 	await process_frame
 	Tutor.quiet = true
 	m.party = Array(OS.get_environment("PARTY").split(",")) if OS.get_environment("PARTY") != "" else ["bulwark", "hexweaver", "vessel"]
+	if a.size() > 1 and a[1] == "stills":   # art/process/render/film.sh: the rooms come in ROOMS=a,b,c
+		DirAccess.make_dir_recursive_absolute(a[0])
+		a = PackedStringArray([a[0]]) + OS.get_environment("ROOMS").split(",")
 	for w in a.slice(1):
 		var room: String = w.get_slice(":", 0)
 		var enc := -1

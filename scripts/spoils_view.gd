@@ -16,6 +16,7 @@ const GILT := Color("f0c672")
 const RED := Color("ef8a74")
 const PAGES := ["swap", "remove", "upgrade", "subclass"]      # long reading, whole decks: a sheet over the floor
 const LOOT := ["relic", "gear", "rune"]
+const UNDER_CARDS := 756.0        # the foot of the buttons under the cards ("Replace a Basic")
 const NEARER := 1.4             # and how much nearer it goes
 const THING := Vector2(806, 170)               # where a ruler's thing lies in the floor's picture, stage px
 const LIFT := 185.0             # how far the view rises to a ruler's thing once nothing is left to choose, stage px
@@ -230,10 +231,12 @@ func _fall_in() -> void:
 	# the fight without what is written over it, as it stands at this moment
 	going = true
 	var m: Node = _main()
-	var hid := _bare(m)
-	visible = false
+	# the page from before the fight (the chart) goes for good: it was asked for after _bare had already hidden RunUI, so
+	# it never went, and lay over the whole way down to the floor (Cole, 2026-12-28: "map flashes at combat end")
 	if ui.visible and ui.screen != null and is_instance_valid(ui.screen):
 		ui.screen.visible = false
+	var hid := _bare(m)
+	visible = false
 	m.board.visible = true
 	await get_tree().process_frame
 	await RenderingServer.frame_post_draw
@@ -339,6 +342,10 @@ func _say(t: String, at: Vector2, fs: int, f: FontFile, col := CREAM, al := HORI
 	l.position = at - Vector2(w * 0.5 if al == HORIZONTAL_ALIGNMENT_CENTER else (w if al == HORIZONTAL_ALIGNMENT_RIGHT else 0.0), 0)
 	return l
 
+## Written on the floor, not hung before it.
+func _down(l: Label) -> Label:
+	return LaidInk.paint(l, func(): return cam, 0.0, 0.8)
+
 ## A soft dark on the ground under words that must read on snow as well as on slate. It lies under the cards and things, never on them, and goes with the screen it was made for (`keep`: stays).
 func _gloom(c: Vector2, sz: Vector2, a := 0.88, keep := false) -> TextureRect:
 	var g := TextureRect.new()
@@ -439,7 +446,7 @@ func _furnish() -> void:
 	var up := Vector2(0, pan - (120.0 if ruler else 0.0))
 	purse = _thing("purse_open", _purse_at(pan > 0.0), NEARER if pan > 0.0 else 1.0, 32.0)
 	gold_g = _gloom(Vector2(PILE.x, 789) + up, Vector2(300, 110), 0.88, true)
-	gold_l = _say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT)
+	gold_l = _down(_say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT))
 	if paid:
 		UiFeel.seen("gold", int(Run.r.gold))
 		UiFeel.count(gold_l, "gold", int(Run.r.gold), "%d gold")
@@ -863,7 +870,7 @@ func _loot_words() -> void:
 		var big: bool = a[1]
 		var y: float = a[0].y + ((86.0 if ruler else 118.0) if big else 48.0)
 		_gloom(Vector2(a[0].x, y + (44 if big else 30)), Vector2(430, 200) if big else Vector2(350, 150), 0.96)
-		var nm := _say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0)
+		var nm := _down(_say(f[0], Vector2(a[0].x, y), 26 if big else 20, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 300.0))
 		var w := 284.0 if big else minf(226.0, 860.0 / maxf(1, ls.size()) - 12.0)
 		var said := String(f[1])
 		if ruler and not big and UiStyle.font_it.get_string_size(said, HORIZONTAL_ALIGNMENT_CENTER, -1, 17).x > w:
@@ -904,6 +911,9 @@ func _loot_words() -> void:
 		var d := 190.0 if big else 128.0
 		hit.position = a[0] - Vector2(d * 0.62, d * 0.62)
 		hit.size = Vector2(d * 1.24, d * 1.0)
+		if not big:     # from under the buttons of the cards down over its own name: it took the presses meant for "Replace a Basic" (Cole, 2026-12-29)
+			hit.position.y = UNDER_CARDS
+			hit.size.y = y + 21.0 - UNDER_CARDS
 		hit.tooltip_text = "%s\n%s.\n%s.%s" % [f[0], f[1], f[2], "\nPress it to choose who takes it; left alone it goes into the pack." if p.kind == "gear" else ("\nPress it to leave it behind." if p.kind == "relic" else "")]
 		ui.screen.add_child(hit)
 		hit.mouse_entered.connect(func(): if is_instance_valid(t): t.raise(true))
@@ -937,6 +947,7 @@ func _lines(t: String, at: Vector2, fs: int, w: float, most: int) -> Label:
 	l.position = at - Vector2(w * 0.5, 0)
 	l.size = Vector2(w, most * (fs + 7))
 	ui.screen.add_child(l)
+	_down(l)
 	l.size = Vector2(w, most * (fs + 7))
 	return l
 

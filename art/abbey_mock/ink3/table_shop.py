@@ -42,6 +42,11 @@ def rect(x, y, w, h, rot=0.0):
     c = A((x + w / 2, y + h / 2)); r = np.radians(rot); M = A([[np.cos(r), np.sin(r)], [-np.sin(r), np.cos(r)]]); return [tuple(c + A(q) @ M) for q in ((-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2))]
 
 
+def lies(T, x, y, w, h):
+    """a sheet squared to the table's edge, as the eye sees it: its far edge is shorter, its sides run to where the boards' joints run. (x, y, w, h) is about where it is seen"""
+    k = lambda v: T.table.scale(T.table.at(800, v, T.top)); m = k(y + h / 2); X = lambda a, v: 800 + (a - 800) * k(v) / m; return [(X(x, y), y), (X(x + w, y), y), (X(x + w, y + h), y + h), (X(x, y + h), y + h)]
+
+
 def drop(S, x0, x1, y0, y1, z0, z1):
     """takes away what stands wholly inside a box of the room"""
     k = []

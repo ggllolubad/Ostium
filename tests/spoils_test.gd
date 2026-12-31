@@ -165,12 +165,31 @@ func pages() -> void:
 	ok(h.deck.size() == n - 1 and int(Run.r.pending[0].hero) == 1, "a struck card is gone and the next hero chooses")
 	h = Run.r.heroes[1]
 	n = h.deck.size()
-	var b0: int = Run.basics(h).size()
 	ok(await click("Replace a Basic"), "a Basic can give way")
-	if b0 > 1:
-		ok(Run.r.pending[0].kind == "swap" and ui.spoils == v, "which one is asked on a page over the floor")
-		await take(1)
+	ok(Run.r.pending[0].kind == "swap" and ui.spoils == v, "which one is asked on a page over the floor")
+	await take(1)
 	ok(h.deck.size() == n and int(Run.r.pending[0].hero) == 2, "the deck does not grow")
+	# with one kind of Basic left it is asked as well (Cole, 2026-12-29)
+	h = Run.r.heroes[2]
+	var bs := Run.basics(h)
+	h.deck = h.deck.filter(func(c): return not Run.is_basic(c) or c == bs[0])
+	n = h.deck.size()
+	ok(Run.basics(h).size() == 1 and await click("Replace a Basic") and Run.r.pending[0].kind == "swap", "with one kind of Basic left it is asked too")
+	ok(await click("Back to the cards") and Run.r.pending[0].kind == "card", "and can be taken back")
+	await click("Replace a Basic")
+	await take(1)
+	ok(h.deck.size() == n and Run.r.pending.is_empty(), "then the new card stands in its place")
+	# whatever was won, no part of it lies over a card or the button under it (Cole, 2026-12-29)
+	for tier in ["foe", "boss"]:
+		for won_ in [[{"kind": "gear"}], [{"kind": "gear"}, {"kind": "relic"}], [{"kind": "gear"}, {"kind": "relic"}, {"kind": "rune"}, {"kind": "gear"}]]:
+			await won(tier, three() + won_)
+			var all: Array = ui.screen.get_children()
+			var over := []
+			for b in all.filter(func(c): return c is Button and c.text == "Replace a Basic"):
+				for o in all.slice(all.find(b) + 1):
+					if o is Control and o.mouse_filter != Control.MOUSE_FILTER_IGNORE and not (o is Label) and o.get_global_rect().intersects(b.get_global_rect()):
+						over.append(o)
+			ok(over.is_empty(), "%s, %d things won: nothing lies over Replace a Basic %s" % [tier, won_.size(), over.map(func(o): return [o.get_global_rect(), all.filter(func(c): return c is Button and c.text == "Replace a Basic")[0].get_global_rect()])])
 
 func levels() -> void:
 	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "talent", "hero": 1, "level": 5}, {"kind": "subclass", "hero": 2}, {"kind": "upgrade", "hero": 0}, {"kind": "gear"}])
@@ -254,6 +273,23 @@ func hall() -> void:
 	ok(v.turn == 2 and m.spoils.size() == 1 and ends.is_empty(), "nothing may be taken")
 	hall_cards(v)[0].reward_cb.call()
 	ok(ends.size() == 1 and ends[0].size() == 2, "after the last hero the way goes on, once")
+	m._clear_overlay()
+	m.s.outcome = "victory"                    # won: the cards lie there at once, with no sheet to press first (Cole, 2026-12-27)
+	m._show_result()
+	for k in 5:
+		await process_frame
+	ok(m.overlay is SpoilsHall and hall_cards(m.overlay).size() == 3, "a won crypt fight goes straight to the cards on the floor")
+	m._clear_overlay()
+	m.crypt_pos = Data.CRYPT.fights.size() - 1
+	m._show_result()
+	await process_frame
+	ok(not m.overlay is SpoilsHall and m.overlay.get_children().any(func(x): return x is Button and x.text == "Up to the church"), "the last one ends with the Abbot's thanks")
+	m._clear_overlay()
+	m.crypt_pos = 0
+	m.s.outcome = "defeat"
+	m._show_result()
+	await process_frame
+	ok(m.overlay.get_children().any(func(x): return x is Button and x.text == "Try again"), "a lost one may be tried again")
 	m._clear_overlay()
 	m.crypt = false
 	m.encounter_idx = Data.GAUNTLET[0]         # the Gauntlet asks at the same place

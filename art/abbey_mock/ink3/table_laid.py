@@ -28,11 +28,18 @@ def turned(p, rot, lift=0.0):
     return net(f, x, y, w, h, 4, 4)
 
 
+def lying(T, p):
+    """a sheet squared to the table's edge (ts.lies)"""
+    a, b, c, d = [np.array(q, float) for q in ts.lies(T, *p)]; x, y, w, h = p
+    def f(X, Y): u, v = ((X - x) / w)[..., None], ((Y - y) / h)[..., None]; return (a * (1 - u) + b * u) * (1 - v) + (d * (1 - u) + c * u) * v
+    return net(f, x, y, w, h, 4, 4)
+
+
 def chapter():
     T = ts.Table('chapter'); L = T.lay; B = L['book']; o = {}
     for k, sd in (('c', 4), ('l', 11)):
         q = T.table.at(*B[k]['at'], L['top']); O = (q[0], L['top'] + .0012, q[2]); o[k] = [leaves(T.table, B, O, sd, B[k]['left'], -1), leaves(T.table, B, O, sd, B[k]['right'], 1)]
-    o['note'] = [turned(L['note_r'], 2.2)]; o['slip'] = [turned(L['slip'], .25)]
+    o['note'] = [turned(L['note_r'], 2.2)]; o['slip'] = [lying(T, L['slip'])]
     # the shut books' boards: their names are tooled on them, under the device
     for i, k in enumerate(('works', 'vows', 'callings', 'decks')):
         q = T.table.at(*L['shelf'][k], L['top']); w, h = L['shelf']['size']; s = T.table.scale(q); W, D, t, ry = w / s, h / s * 1.10, (.036, .030, .040, .034)[i], np.radians((2.0, -5.5, 1.4, -1.5)[i]); x0, y0 = L['shelf'][k][0] - w / 2, L['shelf'][k][1] - h / 2
@@ -49,7 +56,9 @@ def scriptorium():
     import table_scriptorium as X
     def f(x, y): q = X.at_net(x, y); r = X.rise(q[..., 0], q[..., 2]); P = X.O + q[..., 0:1] * X.U + (r[..., None] + .0016) * X.N_ + q[..., 2:3] * X.V_; return X.T.table.stage(P)
     X.at_net = lambda x, y: X.D.table.at(x, y, .055); L = X.LAY; m = 26
-    return dict(c=[net(f, L['left'][0] - m, L['left'][1] - 14, L['left'][2] + m + 14, L['left'][3] + 40, 26, 12), net(f, L['right'][0] - 14, L['right'][1] - 14, L['right'][2] + m + 14, L['right'][3] + 40, 26, 12)])
+    import table_scriptorium_album as Q
+    g = lambda X_, Y_: Q.on_slope(np.stack([X_, Y_], -1)); al = [net(Q.net_page(-1, 20, 110, 612, 760), 20, 110, 612, 760, 22, 12), net(Q.net_page(1, 640, 110, 612, 760), 640, 110, 612, 760, 22, 12)]; sl = Q.SLIP; slip = [net(g, *sl, 12, 14)]
+    return dict(album=al, aslip=slip, c=[net(f, L['left'][0] - m, L['left'][1] - 14, L['left'][2] + m + 14, L['left'][3] + 40, 26, 12), net(f, L['right'][0] - 14, L['right'][1] - 14, L['right'][2] + m + 14, L['right'][3] + 40, 26, 12)])
 
 
 ALL = dict(chapter=chapter, guesthouse=guesthouse, scriptorium=scriptorium)

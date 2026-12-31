@@ -12,6 +12,9 @@ uniform vec2 size = vec2(0.33, 0.447);
 uniform vec2 seed = vec2(0.0);
 uniform sampler2D noise : filter_linear, repeat_enable;
 uniform vec3 tint = vec3(1.0);     // the colour of the place (not the node's modulate: COLOR carries the sheet's tilt)
+// struck with the knife: it burns outward from the wound (0 whole, 1 gone)
+uniform float burn = 0.0;
+uniform vec2 wound = vec2(0.5);
 varying vec2 at;
 varying vec4 bent;
 
@@ -42,5 +45,16 @@ void fragment() {
 	c.rgb *= 1.0 - 0.20 * smoothstep(0.02, 0.0, d) * n;
 	c.a *= smoothstep(0.0, max(fwidth(d) * 1.6, 0.0008), d - 0.0010 * smoothstep(0.60, 0.72, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
 	c.rgb *= mix(L, vec3(1.0), up) * tint;
+	if (burn > 0.0) {
+		float r = length((UV - wound) * size) / length(size);
+		float m = r + 0.20 * (texture(noise, UV * vec2(1.1, 1.5) + seed).g - 0.5) + 0.05 * (texture(noise, UV * vec2(4.1, 5.5) + seed).r - 0.5) - burn * 1.02 + 0.06;
+		float brown = 1.0 - smoothstep(0.03, 0.13, m);
+		float black = 1.0 - smoothstep(0.012, 0.045, m);
+		float ember = smoothstep(-0.004, 0.002, m) * (1.0 - smoothstep(0.005, 0.017, m));
+		c.rgb = mix(c.rgb, c.rgb * vec3(0.52, 0.33, 0.18), brown);
+		c.rgb = mix(c.rgb, vec3(0.045, 0.028, 0.022), black * 0.94);
+		c.rgb = mix(c.rgb, mix(vec3(0.95, 0.24, 0.04), vec3(1.0, 0.80, 0.36), 0.5 + 0.5 * sin(TIME * 9.0 + r * 60.0)), ember);
+		c.a *= smoothstep(-0.006, 0.0, m);
+	}
 	COLOR = c;
 }

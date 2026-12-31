@@ -30,8 +30,11 @@ func setup(m: Node, i: int, player: bool, title: String, sub: String, badge: Str
 		var at := AtlasTexture.new()
 		at.atlas = tex
 		var ah := 48.0 if not compact else 33.0   # a short chip keeps its name, under a lower picture
+		# cut to the chip's own shape, never pulled to it: a chip wider than the picture takes a band across its middle
+		# (its whole height was kept, and a long Ordo drew every picture up to twice as wide; Cole, 2026-12-28)
 		var rw: float = min(tex.get_width(), tex.get_height() * aw / ah)
-		at.region = Rect2((tex.get_width() - rw) / 2.0, 0, rw, tex.get_height())
+		var rh: float = min(tex.get_height(), tex.get_width() * ah / aw)
+		at.region = Rect2((tex.get_width() - rw) / 2.0, (tex.get_height() - rh) * 0.4, rw, rh)
 		tr.texture = at
 		tr.self_modulate = Color(1.3, 1.3, 1.3)   # small, on pale paper: the pictures need more light here
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

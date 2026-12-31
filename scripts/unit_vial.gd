@@ -77,7 +77,7 @@ static func make(v: UiUnit, who: Dictionary) -> UnitVial:
 # ------------------------------------------------------------------ what it shows
 func refresh(who: Dictionary, ready: bool) -> void:
 	u = who
-	armor = int(u.get("plate", 0))
+	armor = Combat.plating(u)   # what will really soak: Toxin is already taken off
 	has_armor = u.armor > 0 or armor > 0
 	marks = []
 	if u.side != "hero":
@@ -324,7 +324,9 @@ func point(on: bool) -> void:
 			_slip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			_slip.z_index = 45      # over a lifted card
 			_slip.modulate.a = 0.0
+			_slip.set_meta("note", "fighter's slip")
 			unit.main.add_child(_slip)
+			NoteWatch.hold(_slip, unit)
 		_fill_slip()
 		_slip_tw = _slip.create_tween()
 		_slip_tw.tween_interval(0.12)   # passing over a fighter on the way to another opens nothing
@@ -348,7 +350,8 @@ func lines() -> Array:
 	for st in by:
 		out.append("[color=%s]%s %s[/color]" % [STATE_WORDS[st][1], STATE_WORDS[st][0], ", ".join(by[st])])
 	if has_armor:
-		out.append("Armor %d of %d" % [armor, Combat.armor_cap(u)])
+		var held: int = int(u.get("plate", 0)) - armor
+		out.append("Armor %d of %d" % [armor, Combat.armor_cap(u)] + (", %d held back by Toxin" % held if held > 0 else ""))
 	if u.side == "hero":
 		if unit.dd:
 			out.append("At Death's Door: %d Grit left" % unit.grit)
