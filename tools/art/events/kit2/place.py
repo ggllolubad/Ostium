@@ -24,7 +24,7 @@ def parts(n='all'):
     h_ = np.fromfile(f'{D}/{n}.p', '<i4', 3); m = np.fromfile(f'{D}/{n}.p', '<f4', offset=12).reshape(h_[1], h_[0]); L = open(f'{D}/{n}.parts').read().split('\n'); cam = np.array(L[0].split()[1:], float); return m.round().astype(int), L[1:-1], cam
 
 
-save = lambda a, n, q=92: Image.fromarray(a).save(f'{OUT}/{n}.webp', quality=q, method=6)
+save = lambda a, n, q=87: Image.fromarray(a).save(f'{OUT}/{n}.webp', quality=q, method=6)
 G = draw('', WIN); save(G, 'ground'); m, names, cam = parts(); J = dict(ground=[WIN[0], WIN[1], 1920, 1200], things={}, after={}, lit={}, said={}); im = G.astype(np.float32) / 255; HH, WW = m.shape; k = G.shape[1] / 1920.; m = cv2.resize(m.astype(np.uint8), (G.shape[1], G.shape[0]), interpolation=cv2.INTER_NEAREST)
 hit = np.zeros((1200 // 4, 1920 // 4), np.uint8); far = np.full(hit.shape, 1e9, np.float32)
 
@@ -42,7 +42,9 @@ for i, (n, opt) in enumerate(C['things'].items()):
     near = cv2.GaussianBlur(a_, (0, 0), 22 * k); e = np.clip(a_ - cv2.GaussianBlur(np.roll(a_, (int(3 * k), int(4 * k)), (0, 1)), (0, 0), 2. * k), 0, 1)[..., None]
     lit = im * (.95 * a_ + .22 * near)[..., None] * np.clip(1 - im.max(2, keepdims=True), 0, 1) ** .8 + np.array([1., .62, .28], np.float32) * e * (.14 + im) * .9; lit = np.clip(np.minimum(lit, 1 - im), 0, 1); J['lit'][n] = cut((lit * 255 + .5).astype(np.uint8), np.where(lit.max(2) > .014, 1., 0.), 'lit_' + n, .6)
     s = cv2.resize(a, hit.shape[::-1], interpolation=cv2.INTER_AREA) > .3; dt = cv2.distanceTransform((~s).astype(np.uint8), cv2.DIST_L2, 5); w = (dt < 5) & (dt < far); hit[w] = i + 1; far = np.minimum(far, dt); ys, xs = np.where(s); J.setdefault('box', {})[n] = [int(xs.min() * 4 - 160), int(ys.min() * 4 - 100), int((xs.max() - xs.min() + 1) * 4), int((ys.max() - ys.min() + 1) * 4)]
-    B = draw(n, WIN); d = np.abs(B.astype(np.int16) - G).max(2) > 7; al = soft(d, 5 * k); J['after'][n] = cut(np.dstack([B, (al * 255).astype(np.uint8)]), al, 'after_' + n)
+    B = draw(n, WIN); D = np.abs(B.astype(np.int16) - G).max(2); d = soft(D > 7, 5 * k); thin = np.clip(cv2.GaussianBlur(cv2.dilate((D > 20).astype(np.uint8), np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), .5 * k) * 1.6, 0, 1); wide = np.clip(cv2.GaussianBlur(D.astype(np.float32), (0, 0), 7 * k) - 1.1, 0, 1); al = np.maximum(np.maximum(d, thin), cv2.GaussianBlur(cv2.dilate(wide, np.ones((9, 9), np.uint8)), (0, 0), 8 * k))  # (rain that is no longer there and the last of a lamp's halo count too: rain stood in a dry sky, and where a glow ended there was a ring)
+    if (al > .5).mean() > .72: al[:] = 1;  # the light has changed all over: the whole picture
+    al = al * 1.; J['after'][n] = cut(np.dstack([B, (al * 255).astype(np.uint8)]), al, 'after_' + n)
 Image.fromarray(hit).save(OUT + '/hit.png'); J['order'] = list(C['things']); J['won'] = C.get('won', [800, 760]); J['won_name'] = C.get('won_name', 62); J['tint'] = C.get('tint', 'f0ebe6'); J['won_big'] = C.get('won_big', .82); J.update({k_: C[k_] for k_ in ('won_clip',) if k_ in C})
 # ---- where the words lie
 e, R, F = cam[:3], cam[3:12].reshape(3, 3), cam[12]
