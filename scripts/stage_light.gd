@@ -156,7 +156,7 @@ static var _stained := false
 static func stain(kind: String, at: Vector2, r: float, hold: float) -> void:
 	if not on or not STAIN.has(kind):
 		return
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := RoomLight.clock
 	var m := _metres(at)
 	for s in stains:      # what falls into what lies there already spreads it
 		if s.kind == STAIN[kind] and Vector2(s.p).distance_to(m) < (float(s.r) + r) * 0.45:
@@ -177,7 +177,7 @@ static func tick_floor(r: ColorRect) -> void:
 	if not on or r == null or not r.visible:
 		return
 	var m: ShaderMaterial = r.material
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := RoomLight.clock
 	stains = stains.filter(func(s): return now < float(s.end) + 1.6)
 	if not stains.is_empty() or _stained:
 		var a := PackedVector4Array()

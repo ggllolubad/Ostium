@@ -20,11 +20,13 @@ const SHEETS := {   # picture sheet, grid, frames, one frame's size
 	"splash": [preload("res://assets/fx/water_splash.png"), Vector2(6, 5), 30, Vector2(320, 320)],
 	"splash_b": [preload("res://assets/fx/water_splash_b.png"), Vector2(6, 5), 30, Vector2(320, 320)],
 	"gout": [preload("res://assets/fx/water_gout.png"), Vector2(4, 4), 16, Vector2(420, 150)],
+	"venom": [preload("res://assets/fx/venom_splash.png"), Vector2(6, 5), 30, Vector2(260, 260)],
+	"venom_gout": [preload("res://assets/fx/venom_gout.png"), Vector2(4, 4), 16, Vector2(420, 150)],
 	"spurt": [preload("res://assets/fx/blood_spurt.png"), Vector2(6, 4), 22, Vector2(260, 200)],
 	"crown": [preload("res://assets/fx/water_crown.png"), Vector2(6, 3), 18, Vector2(180, 96)],
 }
 const CLEAR := {"eats": Vector3(0.52, 0.22, 0.17), "milk": Color(0.74, 0.83, 0.84, 0.13)}
-const VENOM := {"eats": Vector3(1.7, 1.0, 3.6), "milk": Color(0.27, 0.33, 0.065, 0.42), "smooth_": 0.55}
+const VENOM := {"eats": Vector3(1.7, 1.0, 3.6), "milk": Color(0.27, 0.33, 0.065, 0.42), "smooth_": 0.85}
 const BLOOD := {"eats": Vector3(1.1, 6.0, 7.0), "milk": Color(0.34, 0.018, 0.012, 0.62), "smooth_": 0.6}
 const BLACK := {"eats": Vector3(3.6, 2.8, 1.9), "milk": Color(0.05, 0.10, 0.14, 0.35)}      # deep water, for what drowns
 const STEAM := Color(0.90, 0.92, 0.93, 0.8)
@@ -77,6 +79,8 @@ static func sheet(m: ShaderMaterial, name: String) -> Array:
 # ------------------------------------------------------------------ light
 static func light(layer: Node, pos: Vector2, e: String, I: float, rng: float, dur: float, close := false) -> void:
 	if layer is CanvasItem and RoomLight.active:
+		if e == "lightning":      # it must not blow a bright window out, and for whoever asked for less motion it hardly flashes
+			I = minf(I, 2.6) * (0.35 if UiStyle.reduced_motion() else 1.0)
 		RoomLight._fx_n += 1
 		RoomLight.fx_set("el%d" % RoomLight._fx_n, (layer as CanvasItem).get_global_transform() * pos, glow_of(e), I, rng, 6.0 if close else 5.0, dur)
 
@@ -90,7 +94,7 @@ static func burn_light(n: Node, id: String, at: Callable, e: String, I: float, r
 		if not RoomLight.active:
 			return
 		var k := 1.0 - t
-		var c := Time.get_ticks_msec() / 1000.0
+		var c := RoomLight.clock
 		RoomLight.fx_set(id, at.call(), glow_of(e), I * sqrt(k) * (0.82 + 0.13 * sin(c * 23.0) + 0.10 * sin(c * 37.0 + 1.0)), rng, 6.0), 0.0, 1.0, dur)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))
 	n.tree_exiting.connect(func(): RoomLight.fx_clear(id))
@@ -100,14 +104,17 @@ static func burn_light(n: Node, id: String, at: Callable, e: String, I: float, r
 static func flame(layer: Node, pos: Vector2, tall: float, dur: float, o := {}) -> ColorRect:
 	if not ok(layer):
 		return null
-	var size := Vector2(tall, tall * 2.0) * 0.86
-	var r := quad(layer, FIRE, pos, size, Vector2(0.5, 0.905))
+	var torn: bool = o.get("torn", randf() < 0.3)      # one licks up from a root, the other is torn along: no two alike
+	var foot := 0.86 if torn else 0.905
+	var size := Vector2(tall * randf_range(0.8, 1.3), tall * 2.0) * 0.86 if not torn else Vector2(tall * randf_range(0.75, 1.1), tall * 1.9)
+	var r := quad(layer, FIRE, pos, size, Vector2(0.5, foot))
 	var m: ShaderMaterial = r.material
-	sheet(m, "hold")
-	m.set_shader_parameter("root_v", 0.905)
+	sheet(m, "comet" if torn else "hold")
+	m.set_shader_parameter("root_v", foot)
 	m.set_shader_parameter("hue", float(o.get("hue", 0.0)))
 	m.set_shader_parameter("smoke", float(o.get("smoke", 0.5)))
-	m.set_shader_parameter("gain", 2.1)
+	m.set_shader_parameter("gain", 2.4)
+	m.set_shader_parameter("root_soft", 1.0)
 	r.rotation = float(o.get("turn", 0.0))
 	r.scale.x = 1.0 if randf() < 0.5 else -1.0
 	var f0 := randf() * 48.0
@@ -142,12 +149,12 @@ static func fireburst(layer: Node, pos: Vector2, wide: float, dur := 1.05, o := 
 	var tw := r.create_tween()
 	tw.tween_interval(float(o.get("delay", 0.0)))
 	tw.tween_method(func(u: float) -> void:
-		m.set_shader_parameter("frame", 35.0 * pow(u, 0.80))
+		m.set_shader_parameter("frame", lerpf(float(o.get("from", 0.0)), 35.0, pow(u, 0.80)))
 		m.set_shader_parameter("fade", 1.0 - 0.999 * smoothstep(0.62, 1.0, u)), 0.0, 1.0, dur)
 	tw.tween_callback(r.queue_free)
 
 ## Embers: they fly, are carried up by the heat, cool as they go.
-static func embers(layer: Node, pos: Vector2, n: int, hard := 1.0, way := Vector2(0, -1), spread := 70.0) -> void:
+static func embers(layer: Node, pos: Vector2, n: int, hard := 1.0, way := Vector2(0, -1), spread := 70.0, col := Color(1.0, 0.62, 0.2)) -> void:
 	if not ok(layer):
 		return
 	var p := CPUParticles2D.new()
@@ -170,7 +177,7 @@ static func embers(layer: Node, pos: Vector2, n: int, hard := 1.0, way := Vector
 	p.tangential_accel_max = 90.0
 	p.scale_amount_min = 0.10
 	p.scale_amount_max = 0.24
-	p.color_ramp = ramp([Color(1, 0.93, 0.70), Color(1, 0.62, 0.2), Color(0.85, 0.2, 0.05, 0.9), Color(0.3, 0.05, 0.02, 0.0)])
+	p.color_ramp = ramp([col.lerp(Color.WHITE, 0.65), col, col.darkened(0.35), Color(col.darkened(0.7), 0.0)])
 	p.material = ElemFx._additive()
 	layer.add_child(p)
 	p.emitting = true
@@ -231,7 +238,7 @@ static func splash(layer: Node, pos: Vector2, wide: float, way := 1.0, kind := C
 		return
 	var r := quad(layer, WATER, pos, Vector2.ONE * wide, Vector2(0.48, 0.56), true)
 	var m: ShaderMaterial = r.material
-	sheet(m, "splash" if randf() < 0.5 else "splash_b")
+	sheet(m, "venom" if kind == VENOM else ("splash" if randf() < 0.5 else "splash_b"))
 	_wet(m, kind)
 	r.scale.x = way
 	m.set_shader_parameter("flip", way)
@@ -610,10 +617,10 @@ static func hit(layer: Node, pos: Vector2, e: String, m := 1.0) -> void:
 			light(layer, pos, e, 2.6 * m, 760.0, 0.75)
 			fireburst(layer, pos + Vector2(way * 6, 0), 150.0 * m)
 			embers(layer, pos, int(34 * m), 1.0 * m, Vector2(way * 0.5, -1), 80.0)
-			var n := 3 if m < 1.3 else 5
+			var n := 6 if m < 1.3 else 9
 			for i in n:      # it catches on them and climbs
-				var off := Vector2(randf_range(-26, 26), lerpf(48.0, -34.0, float(i) / (n - 1)))
-				flame(layer, pos + off, randf_range(46.0, 74.0) * sqrt(m), randf_range(0.8, 1.15), {"delay": 0.14 + 0.05 * i, "wind": Vector2(way * 0.16, 0), "smoke": 0.8})
+				var off := Vector2(randf_range(-30, 30), lerpf(74.0, -40.0, pow(float(i) / (n - 1), 0.8)))
+				flame(layer, pos + off, randf_range(24.0, 78.0) * sqrt(m), randf_range(0.7, 1.7), {"delay": 0.10 + 0.05 * i, "turn": randf_range(-0.35, 0.35), "wind": Vector2(way * 0.16, 0), "smoke": 0.8})
 			smoke(layer, pos + Vector2(way * 8, -46), 190.0 * m, 1.5, SOOT, {"delay": 0.34, "rise": Vector2(way * 10, -58), "thick": 0.7})
 			ground(layer, e, foot, 0.42 * m, 2.4)
 			var hold := Node2D.new()
@@ -644,7 +651,7 @@ static func hit(layer: Node, pos: Vector2, e: String, m := 1.0) -> void:
 			ground(layer, e, foot + Vector2(way * 26, 2), 0.62 * m, 3.6)
 		"toxin":
 			splash(layer, pos, 310.0 * sqrt(m), way, VENOM, 1.05)
-			smoke(layer, pos, 230.0 * m, 1.8, FUME, {"rise": Vector2(way * 8, 8), "delay": 0.08})
+			smoke(layer, pos + Vector2(way * 20, 10), 250.0 * m, 1.9, FUME, {"rise": Vector2(way * 14, 6), "delay": 0.16, "from": 9.0, "thick": 0.7})
 			smoke(layer, foot + Vector2(0, -14), 250.0 * m, 2.2, FUME, {"rise": Vector2(0, 1), "delay": 0.35, "thick": 0.6})
 			_after_water(layer, pos, foot, way, m * 0.6, VENOM)
 			ground(layer, e, foot, 0.46 * m, 3.2)
@@ -691,7 +698,7 @@ static func gout(layer: Node, from: Vector2, to: Vector2, dur: float, tall: floa
 	var way := 1.0 if to.x >= from.x else -1.0
 	var r := quad(layer, WATER, from, Vector2(420, 150) * tall / 100.0, Vector2(385.0 / 420.0, 70.0 / 150.0), true)
 	var m: ShaderMaterial = r.material
-	sheet(m, "gout")
+	sheet(m, "venom_gout" if kind == VENOM else "gout")
 	_wet(m, kind)
 	m.set_shader_parameter("bend", 17.0)
 	m.set_shader_parameter("flip_y", flip)
@@ -809,7 +816,8 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			chips(layer, pos, 14, 1.25, foot.y + 6.0, 1.1, -PI / 2, 2.4)
 			embers(layer, pos, 30, 1.1)
 			mark.call("fire", 1.0)
-			smoke(layer, pos + Vector2(0, -20), 330.0, 1.7, STEAM, {"delay": 0.10, "rise": Vector2(0, -52)})
+			for i in 3:
+				smoke(layer, pos + Vector2(randf_range(-46, 46), -26 - 26 * i), randf_range(200.0, 270.0), 1.6, STEAM, {"delay": 0.26 + 0.09 * i, "from": 8.0, "rise": Vector2(randf_range(-16, 16), -74), "thick": 0.75})
 			smoke(layer, foot + Vector2(0, -20), 280.0, 1.8, STEAM, {"delay": 0.2, "rise": Vector2(0, -20), "thick": 0.6})
 		"fire+lightning":      # Plasma: strokes run through the fire
 			light(layer, pos, "lightning", 4.0, 1200.0, 0.4)
@@ -835,7 +843,7 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			await wait(layer, 0.24)
 			light(layer, pos, "fire", 4.0, 1150.0, 0.9)
 			fireburst(layer, pos, 250.0, 1.15)
-			fireburst(layer, pos + Vector2(way * 34, -50), 170.0, 1.0, {"delay": 0.09, "hue": 2.0})
+			fireburst(layer, pos + Vector2(way * 34, -50), 170.0, 1.0, {"delay": 0.16, "hue": 2.0, "from": 9.0})
 			embers(layer, pos, 60, 1.5, Vector2(0, -1), 120.0)
 			mark.call("fire", 1.8)
 			for i in 4:
@@ -844,8 +852,11 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			ground(layer, "fire", foot, 0.85, 3.0)
 		"fire+void":      # Hollow Flame: a fire that takes light
 			mark.call("void", 1.5)
-			for i in 7:
-				flame(layer, foot + Vector2(-66 + 22 * i, -4 + randf_range(-6, 6)), randf_range(110, 190) * (1.0 - 0.09 * absf(i - 3)), 1.25, {"hue": 1.0, "delay": 0.035 * absf(i - 3), "smoke": 0.9})
+			for i in 9:
+				flame(layer, foot + Vector2(-72 + 18 * i, -4 + randf_range(-6, 6)), randf_range(90, 200) * (1.0 - 0.07 * absf(i - 4)), randf_range(1.0, 1.4), {"hue": 1.0, "delay": 0.03 * absf(i - 4), "smoke": 0.9, "torn": i % 4 == 0, "turn": randf_range(-0.15, 0.15)})
+			for i in 5:
+				flame(layer, pos + Vector2(randf_range(-34, 34), 56 - 32 * i), randf_range(50, 100), randf_range(0.9, 1.2), {"hue": 1.0, "delay": 0.12 + 0.06 * i, "torn": i % 3 == 0, "turn": randf_range(-0.3, 0.3)})
+			smoke(layer, pos + Vector2(0, 20), 300.0, 1.5, Color(0.12, 0.08, 0.17, 0.7), {"delay": 0.1, "from": 6.0, "rise": Vector2(0, -60)})
 			light(layer, pos, "void", -0.8, 520.0, 1.1, true)
 			drawn_in(layer, pos, 200.0, 50, 0.9)
 			embers(layer, foot, 18, 0.8)
@@ -914,8 +925,8 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			mark.call("lightning", 1.4)
 			light(layer, pos, "toxin", 2.0, 620.0, 0.7)
 			for i in 10:
-				var a := pos + Vector2(randf_range(-40, 40), randf_range(-90, 80))
-				stroke(layer, a, a + Vector2.from_angle(randf() * TAU) * randf_range(40, 90), {"w": 1.8, "jag": 0.2, "forks": 2, "delay": 0.055 * i, "last": 0.16, "col": Color("9ee04a")})
+				var a := pos + Vector2(randf_range(-22, 22), randf_range(-80, 20))
+				stroke(layer, a, a + Vector2(randf_range(-26, 26), randf_range(50, 95)), {"w": 1.3, "jag": 0.18, "forks": 3, "delay": 0.055 * i, "last": 0.14, "col": Color("a9c98a")})
 			await wait(layer, 0.5)
 			mark.call("toxin", 1.2)
 		"lightning+void":      # Discharge: drawn in, then let go

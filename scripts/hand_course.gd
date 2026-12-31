@@ -89,7 +89,7 @@ func set_course(c: String) -> void:
 			_mat.set_shader_parameter("kind", 0 if c == "water" else 1)
 			_mat.set_shader_parameter("seed", rng.randf() * 40.0)
 		"void":
-			_mat = _put(Elements.VOID, Vector2(190, 190), Vector2(95, 133), true)
+			_mat = _put(Elements.VOID, Vector2(190, 190), Vector2(95, 119), true)
 			_mat.set_shader_parameter("box", Vector2(190, 190))
 			_mat.set_shader_parameter("root", Vector2(95, 95))
 
@@ -157,7 +157,8 @@ func tick(delta: float, at: Vector2) -> void:
 			glow = 1.0
 		"void":
 			_mat.set_shader_parameter("clock", fmod(t, 900.0))
-			_mat.set_shader_parameter("size", 11.5 * P * (1.0 + 0.04 * sin(t * 2.1)))
+			_mat.set_shader_parameter("size", 10.5 * P * (1.0 + 0.04 * sin(t * 2.1)))
+			queue_redraw()
 			glow = 1.0
 
 # ------------------------------------------------------------------ lightning
@@ -185,7 +186,21 @@ func _strike(delta: float) -> void:
 		for i in rng.randi_range(0, 2):
 			_bolts.append([Elements.Stroke.path(trunk[rng.randi_range(1, 7)], tips[rng.randi() % tips.size()], 0.2, 2.4), 0.7, 0.0, 0.13])
 
+## What it draws in: dust and threads of light off his fingers, the cuff and the book, going round as they fall.
+func _draw_in() -> void:
+	var mid := Vector2(0, -24)
+	var from := [Vector2(14, 2), Vector2(-14, 4), Vector2(2, 8), Vector2(-24, 26), Vector2(20, 34)] + tips
+	for i in 16:
+		var T := 0.9 + 0.13 * (i % 5)
+		var u := fposmod(t / T + i * 0.37, 1.0)
+		var a: Vector2 = (from[i % from.size()] as Vector2) - mid + Vector2(sin(i * 3.7) * 7.0, cos(i * 2.3) * 5.0)
+		var at := func(x: float) -> Vector2: return mid + (a * pow(1.0 - x, 0.8)).rotated(2.6 * x * x) 
+		var line := PackedVector2Array([at.call(maxf(0.0, u - 0.07)), at.call(maxf(0.0, u - 0.035)), at.call(u)])
+		draw_polyline(line, Color(0.72, 0.66, 0.80, 0.55 * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.85, 1.0, u))), 0.9, true)
+
 func _draw() -> void:
+	if course == "void":
+		_draw_in()
 	if course != "lightning":
 		return
 	var tex := ElemFx._glow()

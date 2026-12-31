@@ -759,28 +759,28 @@ func _pace_out(c: Dictionary, far: float) -> void:
 	act.lead = minf(short, most)
 	d[0] = clampf(float(d[1]) - n * beat / secs, 0.02 - float(act.lead) / secs, float(d[0]))
 	act.t = float(act.t) - float(act.lead) * rate()
-	var back := n * beat * 0.8 / secs
-	d[3] = clampf(float(d[2]) + back, float(d[3]), 0.985 + most * 0.6 / secs)
+	var back := _steps_for(far, true) * beat * 0.78 / secs
+	d[3] = clampf(float(d[2]) + back, float(d[3]), 0.985 + most * 1.1 / secs)
 	act.tail = maxf(0.0, float(d[3]) - 0.985)
 	act.dash = d
-func _steps_for(far: float) -> int:      # never longer than its legs can stand apart
-	return clampi(int(ceil(absf(far) / (_leg * float(way.get("step", 0.95)) * 1.12) - 0.05)), 2, 14)
+func _steps_for(far: float, home := false) -> int:      # never longer than its legs can stand apart; shorter going back, for it goes backward
+	return clampi(int(ceil(absf(far) / (_leg * float(way.get("step", 0.95)) * (0.80 if home else 1.08)) - 0.05)), 1, 16)
 
 func _stride_out(c: Dictionary, d: Array, far: float, go: float, back: float) -> Vector2:
 	var there := back <= 0.0
 	var x := go if there else back
-	var n := _steps_for(far)
+	var n := _steps_for(far, not there)
 	# how the way is covered: by its temper slow off the mark or quick, and in surges, one to a step, the more the heavier it is
 	var start := float(way.get("start", 1.2)) if there else 1.0
 	var q := pow(x, start)
 	q = lerpf(q, x * x * (3.0 - 2.0 * x), 0.45)
 	var surge := clampf(0.18 + 0.20 * (mass - 0.8), 0.1, 0.62)
-	q = clampf(q - surge * sin(TAU * n * q) / (TAU * n), 0.0, 1.0)
+	q = clampf(q + surge * sin(TAU * n * q) / (TAU * n), 0.0, 1.0)
 	_ran = far * (q if there else 1.0 - q)
 	_running = 1.0 if x > 0.0 and x < 1.0 else 0.0
 	_run_way = facing if there else -facing
 	_walk = {"far": far, "q": q, "n": n, "home": not there, "on": _running}
-	var land := int(floor(q * n + 0.02))
+	var land := int(floor(q * n + 0.5))
 	if land != _fell:
 		_fell = land
 		if land > 0:
@@ -794,10 +794,10 @@ func _stride_out(c: Dictionary, d: Array, far: float, go: float, back: float) ->
 		var up: float = float(g[1]) + toe(float(g[0])) * 0.19 * _leg
 		geo = maxf(geo, float(l[1]) - up - sqrt(maxf(reach * reach - dx * dx, reach * reach * 0.30)))
 	geo = minf(geo, _leg * 0.30)
-	var phase := fposmod(q * n, 1.0)
+	var phase := fposmod(q * n + 0.5, 1.0)
 	var sink := float(way.get("sink", 0.04)) * _leg * exp(-phase * 5.0) * smoothstep(0.0, 0.06, q) * (1.0 - smoothstep(0.97, 1.0, q))
 	var crouch := float(way.get("crouch", 0.0)) * _leg * sin(PI * clampf(x, 0.0, 1.0))
-	_rock = float(way.get("roll", 2.0)) * (0.5 + 0.5 * cos(phase * TAU)) * sin(PI * x) * (1.0 if there else -0.6)
+	_rock = float(way.get("roll", 2.0)) * (0.5 + 0.5 * cos(phase * TAU)) * sin(PI * x) * (1.0 if there else -0.2)
 	return Vector2(_ran * facing, geo + sink + crouch)
 var _rock := 0.0
 var _hips := []      # each leg: ankle from hip at rest (x, y), how far it reaches, its group
@@ -824,17 +824,20 @@ func gait_foot(g: int) -> Array:
 	var lame := float(way.get("limp", 0.0))
 	var at := 0.0
 	var up := 0.0
-	for i in n:
+	# a foot swings from half a step behind the body to half a step before it, so the two are never more than a step apart; one more, short, brings them together.
+	# A heavy one keeps both down a while between steps. A lame one takes one short and one long
+	var hold := clampf(0.06 + 0.10 * (mass - 0.8), 0.0, 0.26)
+	for i in n + 1:
 		if i % 2 != g:
 			continue
-		# each step swings while the body goes one n-th of the way; the last two bring both feet home. A lame one takes one short and one long
-		var w0 := (float(i) + (0.5 * lame if i % 2 == 1 else 0.0)) / n
-		var w1 := (float(i) + 1.0 + (0.5 * lame if i % 2 == 0 else 0.0)) / n
-		var to := minf(1.0, float(i + 2) / n)
-		if q >= minf(w1, 1.0):
+		var odd := lame * (0.35 if i % 2 == 1 else -0.35)
+		var w0 := clampf((float(i) - 0.5 + hold * 0.5 + odd * 0.5) / n, 0.0, 1.0)
+		var w1 := clampf((float(i) + 0.5 - hold * 0.5 + odd * 0.5) / n, 0.0, 1.0)
+		var to := minf(1.0, (float(i) + 1.0 + odd) / n) if i < n - 1 else 1.0
+		if q >= w1:
 			at = to
 		elif q > w0:
-			var k := (q - w0) / (w1 - w0)
+			var k := (q - w0) / maxf(w1 - w0, 0.001)
 			at = lerpf(at, to, k * k * (3.0 - 2.0 * k))
 			up = sin(PI * pow(k, 0.85))
 			break

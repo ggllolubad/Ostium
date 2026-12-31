@@ -77,7 +77,7 @@ static func _push(m: ShaderMaterial) -> void:
 	var pos := PackedVector4Array()
 	var col := PackedVector4Array()
 	# the effects' lights go in first (at most FX_MAX), the room's fill what is left
-	var now := Time.get_ticks_msec() / 1000.0
+	var now := clock
 	for id in fx:
 		if pos.size() >= FX_MAX:
 			break
@@ -118,7 +118,7 @@ static func fx_set(id: String, pos: Vector2, col: Color, I: float, rng: float, k
 	var e: Dictionary = fx.get(id, {})
 	var keep_t := not e.is_empty() and life < 0.0
 	fx[id] = {"pos": pos, "col": col, "I": I, "range": rng, "kind": kind, "life": life,
-		"t0": e.t0 if keep_t else Time.get_ticks_msec() / 1000.0}
+		"t0": e.t0 if keep_t else clock}
 
 ## A short flash that fades by itself (an element bursting, sparks off a blow).
 static func fx_flash(pos: Vector2, col: Color, I: float, rng: float, dur := 0.35) -> void:
@@ -136,8 +136,10 @@ static func _fx_fade(e: Dictionary, now: float) -> float:
 
 ## Every frame while a fight is on (main.gd): drops spent effects and pushes the lights if any effect is lit.
 static var _fx_was := false
-static func tick() -> void:
-	var now := Time.get_ticks_msec() / 1000.0
+static var clock := 0.0      # the fight's own seconds: they stop with the game and run at its speed
+static func tick(dt := 0.0) -> void:
+	clock += dt
+	var now := clock
 	for id in fx.keys():
 		var e: Dictionary = fx[id]
 		if float(e.life) >= 0.0 and now - float(e.t0) > float(e.life):

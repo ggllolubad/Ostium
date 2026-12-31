@@ -2,9 +2,9 @@
 "note": "made by tools/anim/character.py; the rules are in docs/MOVEMENT_RULES.md",
 "tempers": {
 "lumbering": {
-"lead": 0.75,
-"step": 1.22,
-"beat": 0.36,
+"lead": 0.9,
+"step": 1.12,
+"beat": 0.42,
 "lift": 0.13,
 "sink": 0.075,
 "roll": 5.0,

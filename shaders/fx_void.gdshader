@@ -41,10 +41,10 @@ void fragment() {
 	float disk = band * gr * beam * dust;
 	float dark = smoothstep(R + 0.7, R - 0.7, r);
 	float halo_r = abs(r - R * 1.30); float halo = exp(-halo_r * halo_r / (R * R * 0.012)) * (0.35 + 0.65 * ffbm(vec2(atan(p.y, p.x) * 2.0 - clock * 3.0, 3.0))) * smoothstep(-0.35 * R, 0.6 * R, p.y + R * 0.4) * dust;
-	c += hot * halo * 0.62;
-	c += hot * disk * 0.55 * (1.0 - front);
+	c += hot * halo * 0.40;
+	c += hot * disk * 0.36 * (1.0 - front);
 	float thin = r - R * 1.045; c += vec3(0.88, 0.76, 1.0) * exp(-thin * thin / 0.45) * (0.45 + 0.4 * dir.y);
 	c = mix(c, vec3(0.004, 0.002, 0.010), dark);
-	c += hot * disk * 0.72 * front;
+	c += hot * disk * 0.48 * front;
 	COLOR = vec4(clamp(c, 0.0, 1.0), reach * fade * COLOR.a);
 }

@@ -2377,7 +2377,7 @@ var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	NoteWatch.sweep(dt)
 	StageLight.tick_floor(stage_floor)
-	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
+	RoomLight.tick(dt)   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
 	_hand_hover_tick(dt)
 	_belt_tick(dt)
 	# the belt is drawn above the fight's plates (z 12), so above every other screen too: it shows only while a fight is

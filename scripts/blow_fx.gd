@@ -110,6 +110,14 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		if kind == "crush":
 			dust(layer, feet, 300.0 * k)
 		return
+	if on != null and is_instance_valid(on) and on.bone != null and (on.bone.bones().has("door") or on.bone.bones().has("shield")) and absf(pos.x - on.core_point().x) > 34.0:
+		# it came down on the door or the shield and what is behind it was hurt through it: wood and sparks here, the blood where he is
+		sparks(layer, pos - way * 8.0, -way + Vector2(0, -0.6), int(16 * k))
+		ElemFx.shards(layer, pos, Color("6b4527"), int(7 * k), {"dir": -PI / 2, "spread": 1.2, "vmin": 90.0, "vmax": 300.0, "smin": 3.0, "smax": 7.0})
+		if kind == "crush" or big:
+			dust(layer, feet, 320.0 * k)
+		_bleed(layer, on.core_point() + Vector2(0, -8), Vector2(signf(way.x if absf(way.x) > 0.05 else -on.facing), -0.15), int(12 * bl), late, on)
+		return
 	match kind:
 		"pierce":
 			# in at the front as a needle that ends where the blade goes in, out at the back as a torn spray
@@ -148,9 +156,10 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 		if not is_instance_valid(v) or not is_instance_valid(layer):
 			return
 		var p: Vector2 = at.call()
-		mark(layer, 5, p, Vector2(560 + 170 * i, 380 + 110 * i), randf_range(-0.2, 0.2), 1.0, st.core, st.body, {"ink": Color("0b1a22"), "a": 0.42})
-		ElemFx.spray(layer, p, [Color(st.core, 0.9), Color(st.body, 0.5), Color(st.body, 0.0)], {"n": 12, "life": 0.9, "dir": Vector2(v.facing, -0.1), "spread": 50.0, "vmin": 160.0, "vmax": 520.0,
-			"damp": 200.0, "size": 0.14, "tang": 220.0})
+		for q in 2:
+			Elements.smoke(layer, p + Vector2(v.facing * 20.0, randf_range(-14, 14)), 190.0 + 40.0 * i, 1.25, Color(st.body.lerp(Color(0.8, 0.9, 0.92), 0.55), 0.30), {"rise": Vector2(v.facing * (300.0 + 90.0 * i), randf_range(-70, 40)), "from": 3.0})
+		if i % 2 == 0:
+			Elements.crown(layer, p + Vector2(v.facing * 60.0, 10), 46.0, 0.0)
 		Vfx.glow(layer, p, st.body, 0.7, 420.0, 0.2)
 		await layer.get_tree().create_timer(0.13).timeout
 
@@ -221,7 +230,7 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 			for i in 2:
 				mark(layer, 2, at, Vector2(300 + 90 * i, 300 + 90 * i), 0.0, 0.5, Color("ffdf9e"), Color("b87a34"), {"wait": 0.1 * i, "ink": Color("4a2a10"), "a": 0.8})
 		"song":
-			ElemFx.spray(layer, at + Vector2(0, -70), [Color(st.core, 0.0), st.body, Color("1a1026", 0.0)], {"n": 18, "life": 0.9, "r": 60.0, "tang": 320.0, "radial": -120.0, "vmin": 5.0, "vmax": 30.0, "size": 0.16, "explode": 0.3})
+			Elements.smoke(layer, at + Vector2(0, -78), 120.0, 1.3, Color(0.13, 0.17, 0.21, 0.6), {"rise": Vector2(0, -8), "from": 5.0})      # it closes round their heads
 		"scorn":
 			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), -0.75 * way, 0.34, Color.WHITE, st.body, {"bend": 0.1})
 			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), 0.75 * way, 0.34, Color.WHITE, st.body, {"bend": -0.1, "wait": 0.08})

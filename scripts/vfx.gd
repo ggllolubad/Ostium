@@ -65,8 +65,10 @@ static func burst(layer: Node, pos: Vector2, col: Color, o := {}) -> CPUParticle
 	_free_after(p, p.lifetime + 0.3)
 	return p
 
-static func ring(layer: Node, pos: Vector2, col: Color, r0: float, r1: float, dur := 0.4, width := 4.0) -> void:
-	ElemFx.ring(layer, pos, col, r0, r1, dur, width, 0.55)
+## Something goes out from here: a breath of light on whoever is near and a few motes in its colour (2026-12-30: it was a drawn ring, and lay on top of the picture).
+static func ring(layer: Node, pos: Vector2, col: Color, _r0: float, r1: float, dur := 0.4, _width := 4.0) -> void:
+	glow(layer, pos, col, 0.8, r1 * 4.0, dur)
+	Elements.embers(layer, pos, int(8 + r1 * 0.12), 0.55, Vector2(0, -1), 180.0, col)
 
 ## Three curved strokes sweeping across the target.
 static func slash(layer: Node, pos: Vector2, col: Color, facing: float, big := false) -> void:

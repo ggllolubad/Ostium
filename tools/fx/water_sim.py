@@ -106,13 +106,13 @@ class Water:
 def gaussian_near(w):      # a drop by itself is small and never the size of its neighbour; what is in the body of it runs together
     k = np.clip(w.c / 26.0, 0, 1); return (0.62 + 1.25 * k ** 0.6) * (1 + (1 - k) * 0.45 * np.sin(np.arange(len(k)) * 12.9898) ** 3)
 
-def look(w, size, org, ppu, up, p=None):
+def look(w, size, org, ppu, up, p=None, soft=1.0):
     p = w.p if p is None else p; near = gaussian_near(w)
     W, HH = size[0] * up, size[1] * up; x = (org[0] + p[:, 0] * ppu) * up; z = (org[1] - p[:, 2] * ppu) * up
     d = splat(x.astype(np.float32), z.astype(np.float32), 1.0, (near * ppu * up).astype(np.float32), W, HH)      # how many deep
     e = 0.45; a = np.clip((d - e) / 0.5, 0, 1)
     h = np.sqrt(np.maximum(d - e * 0.6, 0)) * 1.5 * ppu * up
-    g1 = gaussian_filter(h, 0.62 * ppu * up); g2 = gaussian_filter(h, 1.7 * ppu * up)
+    g1 = gaussian_filter(h, 0.62 * soft * ppu * up); g2 = gaussian_filter(h, 1.7 * soft * ppu * up)
     gx = np.gradient(g1, axis=1) * 0.7 + np.gradient(g2, axis=1) * 0.7; gy = np.gradient(g1, axis=0) * 0.7 + np.gradient(g2, axis=0) * 0.7
     k = 1 / np.sqrt(1 + gx * gx + gy * gy)
     return [np.clip(0.5 - 0.5 * gx * k, 0, 1), np.clip(0.5 - 0.5 * gy * k, 0, 1), 1 - np.exp(-d * 0.055), a]
@@ -133,27 +133,27 @@ def bumps(p, cell, seed, n=24):
     return o / math.sqrt(n)
 
 PULL, THICK = 600.0, 0.20
-def splash(name='water_splash', seed=3, size=(320, 320), body=(12, 17, 36), lift=8.0, up=12.0, big=1.25):
+def splash(name='water_splash', seed=3, size=(320, 320), body=(12, 17, 36), lift=8.0, up=12.0, big=1.25, soft=1.9, pull=None, thick=None, frames=30):
     """Water thrown from the left breaks on somebody."""
     b = big; p = lattice(lambda g: (g[:, 0] / (33 * b)) ** 2 + (g[:, 1] / (11 * b)) ** 2 + (g[:, 2] / (12 * b)) ** 2 < 1 + 0.55 * bumps(g, 11.0 * b, seed + 50)[:, 0], (int(46 * b), int(17 * b), int(18 * b)), seed)
     v = bumps(p, 12.0 * b, seed) * 11.0 * b + np.array([165 * b, 0, up * b]) + np.array([1.1, 0, 0]) * p[:, :1]; w = Water(p + np.array([-47 * b, 0, lift * b]), v)
     w.solids = [(np.array([12, 0, -10], np.float32) * b, np.array(body, np.float32) * b, 0)]; w.grav = 250.0 * b; fr = []; sub = 14; F = 1 / 30
     print(name, len(p), 'drops', flush=True)
     for f in range(3):
-        for q in range(sub): w.step(F / sub, PULL, THICK)
-    for f in range(30):
-        for q in range(sub): w.step(F / sub, PULL, THICK)
-        fr.append(look(w, size, (size[0] * 0.46, size[1] * 0.58), 1.62 / b, 2))
+        for q in range(sub): w.step(F / sub, pull or PULL, thick or THICK)
+    for f in range(frames):
+        for q in range(sub): w.step(F / sub, pull or PULL, thick or THICK)
+        fr.append(look(w, size, (size[0] * 0.46, size[1] * 0.58), 1.62 / b, 2, None, soft))
     sheet(name, fr, 6, size)
 
-def gout():      # flung from a hand, flying to the right; the picture goes along with its front
-    b = 1.2; p = lattice(lambda g: (g[:, 0] / (20 * b)) ** 2 + (g[:, 1] / (12 * b)) ** 2 + (g[:, 2] / (12 * b)) ** 2 < 1 + 0.45 * bumps(g, 9.0 * b, 61)[:, 0], (int(26 * b), int(15 * b), int(15 * b)), 4)
+def gout(name='water_gout', b=1.2, pull=500.0, thick=0.22, soft=1.6):      # flung from a hand, flying to the right; the picture goes along with its front
+    p = lattice(lambda g: (g[:, 0] / (20 * b)) ** 2 + (g[:, 1] / (12 * b)) ** 2 + (g[:, 2] / (12 * b)) ** 2 < 1 + 0.45 * bumps(g, 9.0 * b, 61)[:, 0], (int(26 * b), int(15 * b), int(15 * b)), 4)
     v = bumps(p, 11.0 * b, 8) * 16.0 * b + np.stack([p[:, 0] * 6.0 - 20, p[:, 1] * -2.2, p[:, 2] * -2.2], 1); w = Water(p, v); w.grav = 60.0; fr = []; sub = 14; size = (420, 150)
     print('gout', len(p), flush=True)
     for f in range(16):
-        for q in range(sub): w.step(1 / 30 / sub, 500.0, 0.22)
-        x = np.quantile(w.p[:, 0], 0.985); fr.append(look(w, size, (385, 70), 2.0 / b, 2, w.p - np.array([x, 0, 0], np.float32)))
-    sheet('water_gout', fr, 4, size)
+        for q in range(sub): w.step(1 / 30 / sub, pull, thick)
+        x = np.quantile(w.p[:, 0], 0.985); fr.append(look(w, size, (385, 70), 2.0 / b, 2, w.p - np.array([x, 0, 0], np.float32), soft))
+    sheet(name, fr, 4, size)
 
 def crown():      # a handful of it comes down on stone
     p = lattice(lambda g: (g ** 2).sum(1) < 8.5 ** 2 * (1 + 0.3 * np.sin(g[:, 0] * 0.5)), (11, 11, 11), 2)
@@ -174,6 +174,6 @@ def spurt():      # out of a wound, the way the weapon went: a thin sheet that t
         fr.append(look(w, size, (40, 90), 1.0, 2))
     sheet('blood_spurt', fr, 6, size)
 
-JOBS = {'spurt': spurt, 'splash': splash, 'splash_b': lambda: splash('water_splash_b', 11, lift=-2.0, up=46.0), 'gout': gout, 'crown': crown}
+JOBS = {'spurt': spurt, 'venom': lambda: splash('venom_splash', 5, (260, 260), up=30.0, big=0.72, soft=1.3, pull=1500.0, thick=0.55), 'splash': lambda: splash(big=1.02, soft=1.3, pull=1450.0, thick=0.42), 'splash_b': lambda: splash('water_splash_b', 11, lift=-2.0, up=46.0, big=1.02, soft=1.3, pull=1450.0, thick=0.40), 'gout': lambda: gout('water_gout', 0.95, 1250.0, 0.42, 1.2), 'venom_gout': lambda: gout('venom_gout', 0.72, 1300.0, 0.5, 1.2), 'crown': crown}
 if __name__ == '__main__':
     for n in sys.argv[1:] or JOBS: t = time.time(); JOBS[n](); print(n, round(time.time() - t), 's')
