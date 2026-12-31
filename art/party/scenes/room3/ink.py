@@ -17,6 +17,7 @@ cv2.setNumThreads(int(os.environ.get("OMP_NUM_THREADS", "1")))
 NCH = 24
 LOOK = dict(
     ink="#0b0a0c", shadow="#101a24", air="#22343c", airz=[9, 30], airk=.5, sun="#dfeeea", sunk=1.5, lampk=1.25, fill="#6b7c88", fillk=.2, amb="#33424e", ambk=.42,
+    bounce=1., kin=.38,   # unite.h: how strongly the middle things and the near frame take the colours round them
     steps=5, soft=.24, smooth=.22, gamma=.62, shaft="#cfe4e2", shaftk=2.6, hatch=[2.3, .32], hatchat=[.42, .2], line=[.55, 1.15], edge=.5,
     water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6,
     mirrorsky="#9fb4b6", sky_id=-1, skyair=0,   # rooms1: what the water shows of open sky; the sky's own id (it takes no air)
@@ -79,17 +80,24 @@ def near(mask):
 def tone(G, L, S, x0, y0, mirror=False):
     """colour of every point, before lines"""
     sh_ = G.shape[:2]; Z = G[..., 0]; ao = G[..., 13]; al = G[..., 5:8]
+    un = G.shape[-1] > 26 and L["bounce"] > 0
+    if un:   # unite.h: a thing in the room (not the room itself) is coloured and modelled by what stands round it
+        bo = np.clip(G[..., 24:27], 0, 3); bl = bo @ np.float32([.3, .59, .11]); th = (bl > 0).astype(np.float32); hue = np.clip(bo / np.maximum(bl, 1e-3)[..., None], .45, 1.9)
+        k = (L["kin"] * th)[..., None]; g_ = (al @ np.float32([.3, .59, .11]))[..., None]; al = al * (1 - k) + (g_ + (al - g_) * .75) * hue * k
     wob = noise(sh_, x0, y0, 5 * S, 3) * .5 + noise(sh_, x0, y0, 1.7 * S, 4) * .35
     lum = L["sunk"] * G[..., 8] + L["lampk"] * G[..., 9]
+    if un: lum = lum + th * bl * L["bounce"] * .5
     lit = np.clip(lum + L["fillk"] * G[..., 19] * (.35 + .65 * ao), 0, 4) * (.45 + .55 * ao)
     t = np.clip(lit, 0, 1.25) ** L["gamma"]
     N = L["steps"]; q = t * N + wob * .3; f = q - np.floor(q)
     cel = (np.floor(q) + ss(.5 - L["soft"], .5 + L["soft"], f)) / N
     t2 = np.clip(cel * (1 - L["smooth"]) + t * L["smooth"], 0, 1.3)
     # the light's own colour: sun and lamps by their share, the weak fill for the rest
-    w = np.stack([L["sunk"] * G[..., 8], L["lampk"] * G[..., 9], np.full(sh_, .05, np.float32)], -1); w /= w.sum(-1, keepdims=True)
-    col = w[..., :1] * rgb(L["sun"]) + w[..., 1:2] * G[..., 10:13] + w[..., 2:] * rgb(L["fill"])
-    out = al * (rgb(L["amb"]) * L["ambk"] * (.35 + .65 * ao[..., None]) + col * t2[..., None] * 1.55)
+    w = np.stack([L["sunk"] * G[..., 8], L["lampk"] * G[..., 9], np.full(sh_, .05, np.float32)] + ([th * bl * L["bounce"] * .5] if un else []), -1); w /= w.sum(-1, keepdims=True)
+    col = w[..., :1] * rgb(L["sun"]) + w[..., 1:2] * G[..., 10:13] + w[..., 2:3] * rgb(L["fill"])
+    if un: col = col + w[..., 3:4] * hue
+    am = rgb(L["amb"]) * L["ambk"]; am = am * (1 - .55 * th[..., None]) + bo * (L["bounce"] * .24 * th)[..., None] if un else am   # its dark side holds the room's own colours, not one flat dark
+    out = al * (am * (.35 + .65 * ao[..., None]) + col * t2[..., None] * 1.55)
     out = out + (rgb(L["shadow"]) * .30) * (1 - np.clip(t2, 0, 1))[..., None] ** 2 * (al.mean(-1, keepdims=True) > .02)
     sp = G[..., 14] * np.maximum(G[..., 17], 0); sp = ss(.10, .22, sp + wob * .05) * .55 + ss(.35, .5, sp + wob * .06) * .6
     out = out + sp[..., None] * L["sheen"] * col
@@ -244,6 +252,8 @@ def main():
             if SG and grp < 2: c = fx.streaks(c, np.where(g[..., 4] > 0, g[..., 0], 99), SG, px, py, S)
             if grp == 0:
                 v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
+            if grp == 2 and g.shape[-1] > 26:   # the near frame lies in the same dark edges of the picture as the room behind it
+                c = c * (1 - L["vig"] * .6 * (np.abs(Xu / 1480 - .5) * 2) ** 2.6)[..., None]
             if grp == 2: c = c * np.where(g[..., 18:19] > .004, .96, L['forek'])   # the near frame is dimmed, but not a flame or a lit pane in it
             m = np.mean(c, -1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)
             sy, sx = slice(ty - y0, ty2 - y0), slice(tx - x0, tx2 - x0); img[ty:ty2, tx:tx2, :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)
