@@ -267,3 +267,30 @@ gathering, a clean frame or two of contact, the body giving, dust and a short sh
 
 **Before a set is done:** `python3 tools/anim/lint.py`, `tests/motion_touch.gd`, `motion_jitter.gd` on the rig, `tests/motion_sheet.gd` (nine moments of each clip with the stroke) looked over
 for elbows, knees, blades through faces and feet, then a filmed fight (`tests/revamp_film.gd`), then a reviewer who did not make it.
+
+## Waiting, for everyone (2026-12-31)
+
+**The Abbey's people** (`tools/anim/abbey_motions.py` -> `data/motions/abbey_<name>.json`; `abbey.json` says who is drawn looking left). `LiveKeeper` and `YardLife` play them with a `MotionPlayer`, as the fighters are played.
+Each has an idle of its trade, two or three small acts, and the keepers a stance `"guest"` for when the player points at them. Who walks the yard has a `"walk"` (a loop of two steps: the near foot passes at 0, is in front at 0.25) and a
+`"round"` (he bows under his load; the picture is turned at the bottom of it).
+
+**Every enemy without a life of its own** (`tools/anim/foe_waits.py` -> `data/motions/waits.json`, one line a figure). `Motion.waits_for(key)` is laid over any set that has no `"life"`: idle, one to three small acts, breath. A figure that gets a set
+of its own (`revamp_foes.py`) loses its line there. All 290 were looked at whole before their line was written; the comment at the end of a line says who it is.
+
+**What is coming can be read off all of them.** `MotionPlayer.ready_for(clip)` makes a stance out of the top of the swing a foe means to take (0.44 of it, held, let ease to 0.36), used when its set names no stances.
+
+| Key or tool | What it does |
+|---|---|
+| `"hands": {"n": "room" or a bone or {"on", "elbow", "one", "swing"}}`, `"h": {"n": [dx, dy]}` in a clip's key | the hand stays where it is drawn, in the room (a table) or on a bone (a sack, a book), moved by `h`; the arm is worked out to it |
+| `"knees": true` | both knees bend forward (the folk of the yard) |
+| `"gait": {"step", "lift"}` with `walk_way(far, q)` | walking of one's own accord, along a way of so many rig px |
+| `"spinning": {bone: degrees a second}` | what goes round by itself, never set back by a clip (the ring behind the Vessel's head) |
+| `"bites": u` in a blow | the edge stops in the target and stays until u: no cut mark, a little blood at first and the rest when it is pulled out; the target is held down until then (`play_pinned`), then reels |
+| `edge`: `"from"`, `"ink"` | where the stroke in the air begins on the weapon and how strong it is. Weapons longer than 200 rig px only ever draw their last 130 px |
+| eases `"flick"`, `"settle"` | "snap" and "out" for someone at rest: a frame or two to get going. The generators for waiting put them in by themselves |
+| `pel` on a beast without a pelvis | leans its weight to the fore or the hind feet, while it waits |
+| group `"wing"` | wings spread to both sides rise together (`_wing_side`) |
+| `_no_faster` | no joint turns faster than 2200 degrees a second, whatever a clip asks |
+
+**Looking, cheapest first.** `tools/anim/pose.py out.png <rig> <set> <clips>`: a sheet in a second, without the engine (no groups, grips, breath or physics). `tests/waits_sheet.gd`: many figures on one picture from the engine, four places of the idle and
+each small act, 100 figures in 40 s; `READY=1` shows how each stands before a strike, a heavy blow and a guard. Then `close_film.gd`, then `film.sh fight` or `film.sh abbey`. `fk.touch()` works out an arm so that the end of what it holds lies on a point of another bone.

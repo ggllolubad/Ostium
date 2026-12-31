@@ -71,6 +71,17 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 22 | A painted room is mended by its own model, never by hand: what a point is, how far off, what stands behind it can all be asked of `room3/<room>.cpp` | me, rooms | masks painted by eye do not fit | rooms without a model | tool: `room_move.py`, `room_weather.py`, `room_plate.py` | 1 |
 | 23 | Something painted frozen beside something that moves is worse than both standing still | me (rain), grader (masonry mirrored in the stream) | one thing was moved and its neighbour forgotten | | sentence: list everything in the picture that would move, before moving the first | 2 |
 | 24 | Water that runs holds no picture | grader, Drained Cistern: "brickwork" | the painted mirror stood still under the ripples, joints and all | still pools keep most of theirs | tool: `lying()` in `room_move.gdshaderinc` | 1 |
+| 25 | Whoever walks in the game is looked at walking IN THE GAME, large enough to see the feet | grader, the yard: "slides, legs still" | an old pose was laid over the new one after it: `set_process(false)` said before a node is in the tree is forgotten | | sentence: film the place itself, crop to the feet | 1 |
+| 26 | Quick, from rest, still has a first frame that is small | grader, Wenna, Godric: 8 px in one frame | "snap" starts at full speed; it was made for blows | blows | tool: eases `flick`, `settle`; the generators use them | 1 |
+| 27 | An edge that stops in someone holds him there; he reels when it comes out | grader, Clock Sentry: "looks sprung, not struck" | the recoil was played at once whatever the weapon did | cuts that go through, points, blunt things | tool: `bites`, `play_pinned` | 1 |
+| 28 | Wings on both sides rise together | me, King's Hawk, Harpy Matron, Moth Witch | one sign for all wings | wings folded behind | tool: `_wing_side` | 1 |
+| 29 | A long flat thing hung from a head does not turn with the head | grader, Sister Ide's veil: "a loose board" | its swing was limited to 4 degrees, so it went where the head went | caps, hoods | sentence: hang it plumb (`g` 0.94) and slow (`i` 0.2) | 1 |
+| 30 | A clip never names a layer by its number; it says "@bone" | grader, Alchemist: the flask stays in his fist after the throw | he had been drawn anew, `31_flask` was now `18_flask`, and nothing said so; it was so in the game for weeks | every hero drawn anew, every path | check NAME | 1 |
+| 31 | He waits with the point over his friends' heads, not at their backs | grader, Billman | his idle was judged alone on grey; in the game someone stands in front of him | all long weapons in the second rank | sentence: look at an idle in the fight, in rank 2 and 3 | 1 |
+| 32 | What is thrown or cast goes over a friend, never through him | grader, Vessel: "a flat yellow bar across the Alchemist" | a straight line from hand to target | sand, bolts, the crossbow's bolt | tool: `light_threads.gd`, a bow that is higher the farther it goes | 1 |
+| 33 | The square end of a forearm stays in its sleeve | grader, Vessel, "the worst fault in the set" | the forearm turned farther than its sleeve covers | wide sleeves, cuffs, boots | tool: `_in_the_sleeve`, the elbow comes in instead | 1 |
+| 34 | A stance before a blow must show at a glance | grader, five foes of six: "no readiness I could tell" | 0.44 of the swing's top is a small change | who is drawn with the axe already up: let it sink while he waits | tool: `ready_for` now 0.62 | 1 |
+| 35 | Whoever is turned round is turned about his feet, with his head exactly over them | grader, yard: the head jumps 15 to 47 px | the picture was mirrored about the middle of what he carries, and a bow throws the head out in front | anything mirrored | sentence: work out head less feet with `pose.py` (`face=-1` for who is drawn looking left) before filming; guessing the sign cost a round | 1 |
 
 ## 3. Log
 
@@ -114,6 +125,24 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Bulwark, mended: a shorter step ("gait") and the door held farther out while he walks ("ahead"). The first try (a long step) still showed the foot; the film 2 frames apart showed it, 4 apart did not.
 - 2026-12-31, ward of fire to a friend, grader, *new*, **open**: it strikes his back, slides down him and bursts at his foot, so it reads as an attack. A gift must arrive softly and close round him.
 
+- 2026-12-31, Abbey yard, grader, *missed*, the worst of the batch: the folk slid along with their legs together. My film of their walk was of the studio, not of the yard, and in the yard I had looked at the whole view. (The old yard had
+  the same fault all along: nobody had ever seen a step there.) Rule 25. Look: a crop of the feet in the place itself, frames 6 apart.
+- 2026-12-31, Clock Sentry, grader, *missed*: the target jumped clear of the blade in one frame and swung back onto it. I had looked at the blade and the blood. **Look at both figures in every frame of a blow.** Rule 27.
+- 2026-12-31, Clock Sentry, *mine*, found while mending that: in films every blow recoiled twice, because "has just been struck" was asked of the clock on the wall. Now in the game's own time (rule 18, *known*).
+- 2026-12-31, Wenna, Godric, grader, *missed*: a jump of 8 px as a small act begins. Rule 26. A measurement finds it, an eye on frames 10 apart does not.
+- 2026-12-31, Sister Ide, grader, *missed*: the veil. In her room the table hides it; large on grey it shows. Rule 29.
+- 2026-12-31, Brother Fenn, grader, *missed*: his hand turned out of its cuff. A hand on a sleeve may turn a few degrees only.
+- 2026-12-31, Hexweaver, *mine*, seen before grading: she held the doll to her ear and her arm hid her face. A near arm goes out in front, never up across the face.
+- 2026-12-31, all foes, *mine*: 38 clips with a joint that turned up to 150 degrees in a sixtieth of a second. Mending clip by clip would have taken a day; the limit in the engine took ten minutes and holds for clips not yet made. **Look for the engine's answer first** (section 1, 6).
+- 2026-12-31, six heroes, grader, *missed*, my own film hid it: in two fight films most cards fizzled (wrong rank), and I sent them to be graded. **Read `use` in cards.json and look at the film for the word "must be" before sending it.**
+- 2026-12-31, Alchemist, grader, *missed*: rule 30. I had seen the flask in his hand on my sheets and told myself the sheet does not hide things.
+- 2026-12-31, Oracle, grader, *missed*: the glass trailed behind the fist that was meant to thrust it. What hangs from a hand is told where to be at the moment of the blow, and let go again after.
+- 2026-12-31, Alchemist, *mine*: one pose used in five clips was wound round by the first of them, so another clip came home the long way round. `short()` now copies (it also mended the Barnacle Knight).
+- 2026-12-31, Barrow Draugr, Tide Crab, grader, *missed*: statues. The dead do not breathe, but their weight goes from foot to foot (`motion_life.gd`); a crab darts to the side and stops.
+- 2026-12-31, engine, *mine*, found by the tests: two new words in a set ("spin", "level") were already in use for something else, one of them as the name of a clip. **Search every script and set for a word before giving it a meaning.**
+- 2026-12-31, Vessel, *mine*, found by the tests: his new blows would have spilt what he carries. The far hand of the Vessel stays within 11 degrees of level (`_held_level`, `level_hand`).
+- 2026-12-31, folk, *mine*: long steps put the thigh out through a drawn tunic. A skirted figure takes short steps with a low knee (`gait`).
+
 ## 4. Scoreboard
 
 | Batch | First grade | Rounds | Now | Known faults when handed over |
@@ -125,6 +154,15 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Rooms: water, weather, fires, camp fire | C+ to B | 2 (still water tuned again after, not graded) | stream and fall B+, rain and snow B, fires B, camp fire B, still water C+ before the last tuning | 1 (the sea) |
 | Clock Sentry's Tock | swing B+ | 1 | blade bites, B+ | 0 |
 | Gift to a friend | C+ | 1 | no head in the way; lands like an attack, open | 0 |
+| Clock Sentry's Tock, second time | B+ | 3 | **A-** | 1 (some blood drifts along the blade) |
+| The Abbey's people, in rooms and close | C+ to A- | 4 | nine A-, the others B+ | 5 |
+| The Abbey's people in the yard, walking and turning | D | 5 | walking B+, turning B+, pilgrim's turn B | 2 |
+| Six heroes, waiting | C+ to B+ | 2 | B to B+ | 5 |
+| Six heroes, blows | C to A- | 2 | Billman A-, Hexweaver B+, Oracle, Pursuivant, Alchemist B, Vessel B- | 9 |
+| Light, sand, crossbow bolt | bar of light "worst on screen" | 2 | B+ each | 3 |
+| Foes waiting (five looked at of 284) | D+ to B+ | 2 | B- to B | 3 |
+| Foes ready to strike | not to be told, B- | 3 | Abbess, Draugr A-, crab B, wolf B-, harpy C+ | 2 |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.
+**After the batches of the same day:** not looked at as a whole 286, still 102, jaw 3, snapping joint 20, one hand 10, against its own arm 6, a clip that names a layer the drawing lacks (new question NAME) 0. STILL fell little: what is left there is mostly small hanging things and beasts drawn as one piece.

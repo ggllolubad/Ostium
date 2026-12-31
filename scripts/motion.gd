@@ -175,6 +175,10 @@ static func curve(e: String, x: float) -> float:
 			return pow(x, 1.75)
 		"snap":   # most of the travel early: a blow (fast, but never a one-frame jump)
 			return 1.0 - pow(1.0 - x, 4.0)
+		"flick":   # quick, from someone who was at rest: a frame or two to get going, then most of the way at once ("snap" out of standing still was a jump of 8 px in one frame, 2026-12-31)
+			return 1.0 - pow(1.0 - pow(x, 1.7), 3.2)
+		"settle":   # the same for "out"
+			return 1.0 - pow(1.0 - pow(x, 1.6), 2.3)
 		"back":   # overshoots a little and settles
 			var c1 := 1.9
 			return 1.0 + (c1 + 1.0) * pow(x - 1.0, 3.0) + c1 * pow(x - 1.0, 2.0)

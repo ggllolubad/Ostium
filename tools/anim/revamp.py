@@ -35,6 +35,8 @@ def short(d):
     """Keeps every bone on the near side of its key before, so nothing unwinds the long way round."""
     last = {}
     for k in d["keys"]:
+        if "b" in k:
+            k["b"] = dict(k["b"])      # its own: the same pose is used in other clips, and is wound another way there
         for b, v in k.get("b", {}).items():
             if b in last and b not in ("rapier", "dagger"):
                 while v - last[b] > 180:
@@ -474,4 +476,8 @@ def lay_over(name, d):
             d[n]["keys"].append(K(0.87, "io", pel=[-2, 8], b=dict(torso=-3, head=2)))
         heavier(d, ("overhead", "wide_swing", "taunt"))
         heavier(d, ("rally",), 0.15)   # no more than 0.45 s longer over all (tests/held_weapon_test.gd)
+    if name not in SETS:
+        import revamp_more      # the six who came after (2026-12-31)
+        if name in revamp_more.SETS:
+            revamp_more.SETS[name](d)
     return d

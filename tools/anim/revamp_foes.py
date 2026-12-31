@@ -318,20 +318,20 @@ def clock_sentry():
     UP1, UP2, UP3 = M(f(74, 34, -62), torso=3, head=-2), M(f(-20, -108, -116), torso=-6, head=4), M(f(-62, -148, -142), torso=-11, head=8)
     # the haft still stands at a slant as it lands, so the edge comes down on them and the spike goes by over their head. There it stops dead, as a wheel does on its tooth: the
     # blade stays in the wound at the same slant, his weight comes down behind it, and then it is wrenched out the way it went in, up and back, never drawn down across them
-    STRIKE = M(f(10, -12, -66), torso=15, head=-10)
-    LOWEST = M(f(15, -7, -62), torso=17, head=-12)
-    d["tock"] = short(clip(2.0, [
+    STRIKE = M(f(13, -9, -64), torso=15, head=-10)
+    LOWEST = M(f(18, -4, -60), torso=17, head=-12)
+    d["tock"] = short(clip(2.15, [
         K(0.11, "io", pel=[2, 9], b=dict(UP1, **{MIN: -60})), K(0.20, "lin", pel=[2, 9], b=UP1),      # across his body, and the other hand is on it before anything goes up
         K(0.29, "io", pel=[-8, 9], lean=-2, b=dict(UP2, **{MIN: -120})), K(0.33, "lin", pel=[-8, 9], lean=-2, b=UP2),
         K(0.39, "out", pel=[-13, 11], lean=-4, b=dict(UP3, **{MIN: -180})), K(0.47, "lin", pel=[-14, 12], lean=-4, b=dict(UP3, **{MIN: -180})),
         K(0.51, "in", pel=[2, 14], lean=1, b=M(f(-34, -78, -96), torso=2, head=-2)),      # the hips go first, and the blade is still behind him
         K(0.555, "lin", pel=[20, 28], lean=6, b=dict(STRIKE, **{MIN: -540})),
         K(0.60, "out", pel=[21, 34], lean=6, b=dict(LOWEST, **{MIN: -720})),
-        K(0.70, "lin", pel=[21, 34], lean=6, b=LOWEST),
-        K(0.75, "in", pel=[2, 22], lean=0, b=M(f(20, -26, -70), torso=4, head=-2)), K(0.79, "lin", pel=[0, 22], lean=0, b=M(f(20, -26, -70), torso=4, head=-2)),
-        K(0.84, "out", pel=[2, 10], lean=0, b=M(f(58, 20, -66), torso=2, head=-1)), K(0.88, "lin", pel=[2, 10], lean=0, b=M(f(58, 20, -66), torso=2, head=-1)),
-        K(0.94, "out", pel=[0, 0], lean=0, b=M(f(63, 54, -90), torso=0, head=0, **{MIN: -720})),
-    ], impact=0.555, plant=True, still=1.0, fx="melee", dash=[0.24, 0.55, 0.74, 0.97], aim=0.13, big=True, bites=True, z=[[0.1, 0.9, OVER]], edge={"bone": "halberd", "from": 0.55, "ink": 0.6}, strike={"bone": "halberd", "at": [96, 190]}, depth=24))
+        K(0.69, "lin", pel=[21, 34], lean=6, b=LOWEST), K(0.72, "io", pel=[13, 33], lean=4, b=M(f(17, -8, -60), torso=13, head=-8)),      # he gets his weight behind it: it does not come at once
+        K(0.80, "heave", pel=[0, 20], lean=-1, b=M(f(20, -26, -70), torso=2, head=-1)), K(0.82, "lin", pel=[0, 20], lean=-1, b=M(f(20, -26, -70), torso=2, head=-1)),
+        K(0.87, "io", pel=[2, 10], lean=0, b=M(f(58, 20, -66), torso=2, head=-1)), K(0.89, "lin", pel=[2, 10], lean=0, b=M(f(58, 20, -66), torso=2, head=-1)),
+        K(0.95, "out", pel=[0, 0], lean=0, b=M(f(63, 54, -90), torso=0, head=0, **{MIN: -720})),
+    ], impact=0.555, plant=True, still=1.0, fx="melee", dash=[0.24, 0.55, 0.78, 0.98], aim=0.19, big=True, bites=0.735, z=[[0.1, 0.9, OVER]], edge={"bone": "halberd", "from": 0.55, "ink": 0.32}, strike={"bone": "halberd", "at": [96, 190]}, depth=-16))
     # Tick. Down to the hip, level, and one short thrust with all of him behind it: out and back on two beats
     LOW = M(f(112, -14, -4), torso=-6, head=5)
     OUT = M(f(14, 2, 0), torso=12, head=-9)

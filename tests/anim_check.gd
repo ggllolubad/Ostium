@@ -7,6 +7,7 @@ extends SceneTree
 ##   HAND   a long weapon swung with one hand while the other hangs empty
 ##   JUMP   a joint that turns more than 60 degrees in a sixtieth of a second: the clip and the bone
 ##   ARM    a held weapon that lies against its own arm as it waits (less than 18 degrees from the forearm)
+##   NAME   a clip hides or re-orders a layer the drawing no longer has (its flask stayed in his fist after the throw); write "@bone" instead
 ##   CAST   a spell with no hand, thing or mouth to come from, on a figure that has hands
 const LONG := ["halberd", "polearm", "pike", "spear", "staff", "pole", "bill", "glaive", "scythe", "boat_hook", "harpoon", "trident", "lance", "crook", "greatsword", "maul", "partisan"]
 func _initialize() -> void:
@@ -52,6 +53,19 @@ func look(k: String) -> Array:
 	if not Motion.load_set("loose").get("rigs", {}).has(k):
 		out.append(["LOOSE", "not looked at as a whole yet"])
 	var B: Dictionary = r.bones()
+	var named := {}
+	for l in r.rig.layers:
+		named[l.name] = true
+		named["@" + String(l.bone)] = true
+	for n in mp.set_d:
+		var c: Variant = mp.set_d[n]
+		if not (c is Dictionary and c.has("keys")):
+			continue
+		for part in ["hide", "z"]:
+			for w in (c[part] if c.get(part) is Array else []):
+				for q in w[2]:
+					if not named.has(String(q)):
+						out.append(["NAME", "%s %s: no layer %s" % [n, part, q]])
 	# ---- waiting, twelve seconds of it
 	var lo := {}
 	var hi := {}

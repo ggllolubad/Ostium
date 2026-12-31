@@ -3,7 +3,7 @@ extends Node2D
 ## The abbey yard's people (Cole, 2026-12-06: "people moving around and doing their tasks", drawn at the same detail as
 ## the other characters). The townsfolk's Living Ink rigs (data/rigs_li/folk_*.json, the same figures as the company and
 ## the keepers) are set out in the yard in metres and drawn over the turning panorama with its own projection
-## (scripts/abbey_ring.gd): a novice carrying water round the track, a porter with a sack, a pilgrim coming up from the
+## (scripts/abbey_ring.gd): a novice carrying water round the track, a porter with a sack, a pilgrim on the track before the
 ## gate, a brother sweeping the main way, a sister at prayer by the memorial stone, a crone at the well, a beggar inside
 ## the gate. Walkers pace their stretch and turn at its ends; the rest keep at their task (FolkFigure's poses). They are
 ## lit by the moon and by the lanterns they pass (the warm lights pano.py writes into yard.json), stand on soft contact
@@ -45,7 +45,7 @@ func setup(r: AbbeyRing, meta: Dictionary) -> void:
 	# the walkers: their stretch of way, their pace (m/s)
 	_add("novice", {"path": arc(-78, -32), "speed": 0.55})
 	_add("porter", {"path": arc(100, 146), "speed": 0.7})
-	_add("pilgrim", {"path": [Vector2(-0.5, -22.0), Vector2(-0.4, -14.0), Vector2(-0.7, -6.5)], "speed": 0.5})
+	_add("pilgrim", {"path": arc(168, 205), "speed": 0.5})      # across the road from the gate, not along it: they are drawn from the side, and walked on the spot when they went away from us
 	_add("sweeper", {"path": [Vector2(0.4, 6.0), Vector2(0.5, 13.0)], "speed": 0.0})
 	# those at a task in one place, facing what they tend
 	_add("kneeler", {"at": mem + (Vector2.ZERO - mem).normalized() * 0.9, "face_to": mem})
@@ -98,7 +98,6 @@ func _add(kind: String, o: Dictionary) -> void:
 	f.kind = kind
 	f.loop = String(FolkFigure.ANIM.get(kind, ""))
 	f.t0 = randf() * 10.0
-	f.set_process(false)   # posed from here
 	var vp := SubViewport.new()
 	vp.transparent_bg = true
 	vp.size = Vector2i(ceili((float(j.canvas[0]) + PAD * 2.0) * k0), ceili((float(j.canvas[1]) + PAD * 2.0) * k0))
@@ -112,6 +111,8 @@ func _add(kind: String, o: Dictionary) -> void:
 	f.add_child(vp)
 	f.bone = b
 	var foot := Vector2((float(j.ink[0]) + float(j.ink[2])) / 2.0, float(j.ground))
+	if j.bones.has("foot_n") and j.bones.has("foot_f"):      # he stands on the place, and turns on it, by his feet and not by the middle of what he carries
+		foot.x = (float(j.bones.foot_n.pivot[0]) + float(j.bones.foot_f.pivot[0])) / 2.0
 	var spr := Sprite2D.new()
 	spr.centered = false
 	spr.texture = vp.get_texture()
@@ -124,6 +125,7 @@ func _add(kind: String, o: Dictionary) -> void:
 	holder.add_child(shadow)
 	holder.add_child(f)
 	add_child(holder)
+	f.set_process(false)   # posed from here. Said before it was in the tree it was forgotten again, and its own old pose went over this one: they slid about with their legs together (until 2026-12-31)
 	var P := {"node": holder, "fig": f, "spr": spr, "shadow": shadow, "k0": k0, "rs": float(j.get("scale", 0.45)),
 		"path": path, "s": randf() * maxf(0.01, _len(path)), "dir": 1.0 if randf() < 0.5 else -1.0, "speed": float(o.get("speed", 0.0)),
 		"pause": 0.0, "at": at, "face_to": o.get("face_to", null), "hop": {}}
@@ -398,9 +400,9 @@ func _process(delta: float) -> void:
 				if P.hop.is_empty() and fmod(t + f.t0, 5.0) < delta:
 					var ns: float = P.s + P.dir * 0.35
 					if ns < 0.0 or ns > L:
-						P.dir = -P.dir
-						ns = P.s + P.dir * 0.35
-					P.hop = {"from": P.s, "to": ns, "t": 0.0}
+						P.turning = 0.0      # and sets off the other way next time
+					else:
+						P.hop = {"from": P.s, "to": ns, "t": 0.0}
 				if not P.hop.is_empty():
 					P.hop.t += delta / 1.3
 					P.s = lerpf(P.hop.from, P.hop.to, smoothstep(0.0, 1.0, P.hop.t))
@@ -409,8 +411,8 @@ func _process(delta: float) -> void:
 						P.hop = {}
 			elif P.pause > 0.0:
 				P.pause -= delta
-				if P.get("turn", false) and P.pause < 0.4:      # he turns as he is about to set off again
-					P.dir = -P.dir
+				if P.get("turn", false) and P.pause < 0.8:      # he turns as he is about to set off again
+					P.turning = 0.0
 					P.turn = false
 			else:
 				P.s += P.dir * float(P.speed) * delta
@@ -420,6 +422,19 @@ func _process(delta: float) -> void:
 					P.pause = randf_range(3.0, 7.0)      # long enough to get his shoulders under it again, or look at the hills
 				else:
 					way = [L, P.s / L if P.dir > 0.0 else 1.0 - P.s / L]
+			if P.has("turning"):      # he bows under his load, and comes up facing the other way
+				if P.turning == 0.0 and P.has("mp") and P.mp.life != null and P.mp.has_clip("round"):
+					P.mp.life.act = {"clip": P.mp.set_d["round"], "name": "round", "t": 0.0, "w": 1.0}
+				var act: Dictionary = P.mp.life.act if P.has("mp") and P.mp.life != null else {}
+				var before: float = P.turning
+				if String(act.get("name", "")) == "round":      # by his own bow, however slow he is: turned at the bottom of it
+					P.turning = maxf(before + 0.0001, float(act.t) / float(act.clip.dur) * 0.68)
+				else:
+					P.turning += delta
+				if before < 0.34 and P.turning >= 0.34:
+					P.dir = -P.dir
+				if P.turning > 0.66:
+					P.erase("turning")
 			pos = _at(path, P.s)
 			heading_to = _at(path, clampf(P.s + P.dir * 0.3, 0.0, L)) - pos
 		elif P.face_to != null:

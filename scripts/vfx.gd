@@ -255,22 +255,14 @@ static func hex_mark(layer: Node, pos: Vector2, col: Color) -> void:
 
 ## Sand streaming from the Oracle's glass to the target; awaitable.
 static func sand(layer: Node, from: Vector2, to: Vector2, dur := 0.3) -> void:
-	await projectile(layer, from, to, Color("e8d6a0"), dur)
+	await LightThreads.send(layer, from, to, dur, true)
 
-## A beam of gold light from an open palm; awaitable.
-static func light(layer: Node, from: Vector2, to: Vector2, dur := 0.24) -> void:
-	var l := Line2D.new()
-	l.points = PackedVector2Array([from, from])
-	l.width = 10.0
-	l.default_color = Color(1.0, 0.88, 0.55, 0.85)
-	layer.add_child(l)
+const LightThreads := preload("res://scripts/light_threads.gd")
+## Threads of gold light from an open palm, over the heads of friends; awaitable.
+static func light(layer: Node, from: Vector2, to: Vector2, dur := 0.24, big := false) -> void:
 	glow(layer, from, Color(1.0, 0.88, 0.55), 1.0, 320.0, dur + 0.3)
-	glow(layer, to, Color(1.0, 0.88, 0.55), 1.2, 360.0, dur + 0.4)
-	var tw := l.create_tween()
-	tw.tween_method(func(t): l.points = PackedVector2Array([from, from.lerp(to, t)]), 0.0, 1.0, dur)
-	tw.tween_property(l, "modulate:a", 0.0, 0.25)
-	_free_after(l, dur + 0.3)
-	await l.get_tree().create_timer(dur).timeout
+	glow(layer, to, Color(1.0, 0.88, 0.55), 1.2, 360.0, dur + 0.6)
+	await LightThreads.send(layer, from, to, dur, false, big)
 
 ## A Conjunction's own effect: each of the fifteen course pairs looks like what it does (quality pass, 2026-12-04, in
 ## ElemFx). key is Combat.reaction_key ("fire+frost"); feet is where the unit stands.

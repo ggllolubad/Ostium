@@ -622,6 +622,7 @@ func _process(delta: float) -> void:
 	_held_light()
 	_touch_tick(delta)
 	t_idle += delta
+	_struck = maxf(0.0, _struck - delta)
 	if not act.is_empty():
 		act.t += delta
 		if act.t >= act.dur:
@@ -735,13 +736,19 @@ func _blade_in() -> void:
 
 ## Struck: it recoils the moment the blow lands, not when the number comes up (2026-12-30: the two were a quarter of a second apart, and
 ## every blow read as a miss). The number's own recoil is left out when this one has just played.
-var _struck := -10000
+var _struck := 0.0      # s it still has to run, in the game's own time: by the clock on the wall a film, or a machine that is slow, had every blow recoil twice
 func struck(heavy: bool, by := 0.0) -> void:
-	_struck = Time.get_ticks_msec()
+	_struck = 0.9
 	play_hit(heavy, by)
 
+## The same by a blade that stops in it and has to be pulled out (a clip that "bites"): it is held down until then.
+func pinned(secs: float) -> void:
+	struck(true)
+	if mp != null and mp.hit.get("name", "") != "":
+		mp.play_pinned(secs)
+
 func just_struck() -> bool:
-	return Time.get_ticks_msec() - _struck < 900
+	return _struck > 0.0
 
 ## What goes on about a figure by itself (its set's "habits"): water that runs off the drowned, breath that comes out of a helm or a mouth, frost shaken from a thing that
 ## jolts. {"drip": {"bones", "every" (s)}, "mist": {"bone", "at" (rig px), "every" or "when": a bone and "over": degrees it must be open, "wide"}, "frost": {"every"}}
@@ -959,13 +966,18 @@ func crown_point() -> Vector2:
 	return position + body_point() - Vector2(0, sprite_size.y * FEET * 0.5)
 
 ## Plays a clip (or a slot name) from the unit's set; same result shape as play_card.
-func play_clip(n: String) -> Dictionary:
+## The clip a slot ("strike", "guard" ...) or a name stands for in this figure's set, or "".
+func clip_named(n: String) -> String:
 	if mp == null:
-		return {}
+		return ""
 	if not mp.has_clip(n):
 		var opts: Array = mp.set_d.get("slots", {}).get(n, [])
 		n = String(opts[0]) if not opts.is_empty() else ""
-	if n == "" or not mp.has_clip(n):
+	return n if n != "" and mp.has_clip(n) else ""
+
+func play_clip(n: String) -> Dictionary:
+	n = clip_named(n)
+	if n == "":
 		return {}
 	var c: Dictionary = mp.set_d[n]
 	var hits: Array = []

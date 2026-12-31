@@ -437,6 +437,559 @@
 459
 ]
 }
+],
+"hexweaver": [
+{
+"name": "red rag in the hair",
+"bone": "head",
+"kind": "cloth",
+"line": [
+198,
+189,
+187,
+204
+],
+"w": 6
+},
+{
+"name": "string of charms at the breast",
+"bone": "torso",
+"kind": "chain",
+"line": [
+229,
+252,
+226,
+284
+],
+"w": 5
+},
+{
+"name": "skull at the belt",
+"bone": "pelvis",
+"kind": "chain",
+"line": [
+158,
+330,
+159,
+349
+],
+"w": 8
+},
+{
+"name": "vial at the belt",
+"bone": "pelvis",
+"kind": "chain",
+"line": [
+177,
+332,
+177,
+355
+],
+"w": 6
+},
+{
+"name": "pouch",
+"bone": "pelvis",
+"kind": "weight",
+"line": [
+208,
+327,
+208,
+349
+],
+"w": 8
+},
+{
+"name": "bundle of herbs",
+"bone": "pelvis",
+"kind": "strand",
+"line": [
+135,
+329,
+137,
+366
+],
+"w": 8
+},
+{
+"name": "rags of the tunic",
+"bone": "torso",
+"kind": "cloth",
+"box": [
+138,
+252,
+183,
+292
+],
+"max": 10,
+"z": 0.5
+},
+{
+"name": "fringe of the skirt",
+"bone": "skirt",
+"kind": "cloth",
+"box": [
+121,
+352,
+240,
+417
+]
+},
+{
+"name": "candle flames",
+"bone": "torso",
+"kind": "feeler",
+"line": [
+159,
+215,
+159,
+200
+],
+"w": 14
+}
+],
+"oracle": [
+{
+"name": "tablets on the girdle",
+"bone": "pelvis",
+"kind": "stiff",
+"line": [
+141,
+300,
+141,
+337
+],
+"w": 15,
+"max": 7
+},
+{
+"name": "bells on the front hem",
+"bone": "robe_front",
+"kind": "chain",
+"line": [
+222,
+300,
+221,
+332
+],
+"w": 5
+},
+{
+"name": "hem of the robe",
+"bone": "skirt",
+"kind": "cloth",
+"box": [
+93,
+395,
+227,
+466
+]
+},
+{
+"name": "lining, held up",
+"bone": "robe_front",
+"kind": "cloth",
+"box": [
+227,
+289,
+297,
+463
+],
+"max": 8
+},
+{
+"name": "edge of the cape",
+"bone": "cape",
+"kind": "cloth",
+"box": [
+126,
+218,
+243,
+249
+],
+"max": 8,
+"z": 0.5
+},
+{
+"name": "ends of the girdle",
+"bone": "pelvis",
+"kind": "cloth",
+"line": [
+216,
+281,
+224,
+299
+],
+"w": 5
+}
+],
+"alchemist": [
+{
+"name": "bottle, white",
+"bone": "torso",
+"kind": "chain",
+"line": [
+161,
+254,
+161,
+272
+],
+"w": 6
+},
+{
+"name": "bottle, blue",
+"bone": "torso",
+"kind": "chain",
+"line": [
+172,
+238,
+172,
+257
+],
+"w": 6
+},
+{
+"name": "bottle, red",
+"bone": "torso",
+"kind": "chain",
+"line": [
+183,
+223,
+183,
+241
+],
+"w": 6
+},
+{
+"name": "bottle, green",
+"bone": "torso",
+"kind": "chain",
+"line": [
+194,
+208,
+194,
+225
+],
+"w": 6
+},
+{
+"name": "hose of the still",
+"bone": "still",
+"kind": "stiff",
+"line": [
+100,
+108,
+90,
+221
+],
+"w": 7,
+"max": 6
+},
+{
+"name": "copper pipe, low",
+"bone": "still",
+"kind": "stiff",
+"line": [
+105,
+254,
+99,
+292
+],
+"w": 5,
+"max": 6
+},
+{
+"name": "gloves at the belt",
+"bone": "pelvis",
+"kind": "cloth",
+"line": [
+137,
+300,
+135,
+351
+],
+"w": 8
+},
+{
+"name": "roll of vellum",
+"bone": "pelvis",
+"kind": "stiff",
+"line": [
+235,
+289,
+235,
+326
+],
+"w": 7,
+"max": 7
+},
+{
+"name": "horseshoe",
+"bone": "pelvis",
+"kind": "chain",
+"line": [
+225,
+297,
+225,
+311
+],
+"w": 5
+},
+{
+"name": "ear flap of the cap",
+"bone": "head",
+"kind": "cloth",
+"line": [
+168,
+126,
+169,
+148
+],
+"w": 6,
+"max": 8
+},
+{
+"name": "apron below the belt",
+"bone": "apron",
+"kind": "cloth",
+"box": [
+133,
+298,
+248,
+401
+],
+"max": 10
+}
+],
+"vessel": [
+{
+"name": "door charm on the breast",
+"bone": "torso",
+"kind": "chain",
+"line": [
+185,
+186,
+185,
+211
+],
+"w": 5
+},
+{
+"name": "red thread at the wrist",
+"bone": "forearm_f",
+"kind": "strand",
+"line": [
+93,
+237,
+92,
+257
+],
+"w": 4
+},
+{
+"name": "knotted cord",
+"bone": "cord_tails",
+"kind": "strand",
+"line": [
+161,
+274,
+159,
+389
+],
+"w": 5
+},
+{
+"name": "hem of the cope",
+"bone": "torso",
+"kind": "cloth",
+"box": [
+115,
+197,
+238,
+234
+],
+"max": 6,
+"z": 0.6
+},
+{
+"name": "hem of the alb",
+"bone": "skirt",
+"kind": "cloth",
+"box": [
+116,
+397,
+239,
+476
+],
+"max": 7
+}
+],
+"pursuivant": [
+{
+"name": "quarrels at the hip",
+"bone": "pelvis",
+"kind": "stiff",
+"line": [
+155,
+265,
+135,
+370
+],
+"w": 12,
+"max": 8
+},
+{
+"name": "seals on their cord",
+"bone": "pelvis",
+"kind": "chain",
+"line": [
+228,
+296,
+227,
+344
+],
+"w": 5
+},
+{
+"name": "skirt of the coat",
+"bone": "pelvis",
+"kind": "cloth",
+"box": [
+104,
+312,
+264,
+413
+],
+"max": 11
+},
+{
+"name": "buckle of the hood",
+"bone": "torso",
+"kind": "chain",
+"line": [
+221,
+170,
+221,
+181
+],
+"w": 4
+},
+{
+"name": "laces at the breast",
+"bone": "torso",
+"kind": "strand",
+"line": [
+217,
+218,
+221,
+262
+],
+"w": 4
+},
+{
+"name": "cape of the hood",
+"bone": "torso",
+"kind": "cloth",
+"box": [
+155,
+162,
+241,
+213
+],
+"max": 7,
+"z": 0.5
+},
+{
+"name": "straps on the pavise",
+"bone": "torso",
+"kind": "stiff",
+"line": [
+147,
+142,
+164,
+170
+],
+"w": 7,
+"max": 6
+}
+],
+"billman": [
+{
+"name": "rondel dagger",
+"bone": "pelvis",
+"kind": "stiff",
+"line": [
+136,
+296,
+124,
+346
+],
+"w": 6,
+"max": 8
+},
+{
+"name": "pouch",
+"bone": "pelvis",
+"kind": "weight",
+"line": [
+209,
+303,
+209,
+327
+],
+"w": 8
+},
+{
+"name": "skirts of the jack",
+"bone": "pelvis",
+"kind": "cloth",
+"box": [
+101,
+315,
+262,
+395
+],
+"max": 11
+},
+{
+"name": "pilgrim badge",
+"bone": "torso",
+"kind": "chain",
+"line": [
+198,
+229,
+198,
+252
+],
+"w": 8,
+"max": 9
+},
+{
+"name": "elbow cop",
+"bone": "forearm_n",
+"kind": "stiff",
+"line": [
+133,
+261,
+133,
+281
+],
+"w": 11,
+"max": 5
+},
+{
+"name": "chin strap",
+"bone": "head",
+"kind": "strand",
+"line": [
+179,
+149,
+193,
+176
+],
+"w": 3,
+"max": 8
+}
 ]
 }
 }

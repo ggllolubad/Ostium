@@ -2,6 +2,7 @@ extends Control
 ## Ostium combat slice controller: UI 1 "Round Timeline + Active Hand" layout.
 
 var party: Array = ["bulwark", "duelist", "elementalist"]
+const Quarrel := preload("res://scripts/quarrel.gd")
 const FEET_Y := 466.0
 ## The board (room, units, effects) is drawn in its own 1600x600 space and scaled up to fill the screen's width and
 ## most of its height (Cole, 2026-11-25: the board is the centre of attention; titles and buttons stay small).
@@ -3232,7 +3233,7 @@ func _play_events() -> void:
 					if ev.n > 0:
 						_float(v, "-%d" % ev.n, UiStyle.RED_D, 30, 40)
 						if v.just_struck():
-							v._struck = -10000   # one recoil a blow: the next number is another blow
+							v._struck = 0.0   # one recoil a blow: the next number is another blow
 						else:
 							v.play_hit(ev.n >= 12 or ev.n * 3 >= max(1, int(v.max_hp)))
 						Vfx.blood(fx_layer, v.position + v.body_point(), clamp(8 + ev.n, 10, 40))
@@ -3627,6 +3628,9 @@ func _stances(list: Array) -> void:
 		if v.side != "hero":
 			var it: Dictionary = Combat.intent_of(Combat.find(s, id)) if s.enemy_queue.has(id) and not Combat.find(s, id).is_empty() else {}
 			v.mp.life.stance = "" if it.is_empty() else String({"attack": "attack", "defend": "guard", "guard": "guard"}.get(String(it.get("kind", "")), "cast"))
+			if not it.is_empty():
+				var own := String(v.mp.set_d.get("intents", {}).get(String(it.get("name", "")), ""))
+				v.mp.life.coming = v.clip_named(own if own != "" else _intent_slot(it))
 			continue
 		var slot := String(first.get(id, ""))
 		v.mp.life.stance = "" if slot == "" else ("attack" if slot in ["strike", "heavy", "sweep"] else ("guard" if slot in ["guard", "protect"] else "cast"))
@@ -3635,7 +3639,7 @@ func _stances(list: Array) -> void:
 func _blow_kind(fx: String, v: UiUnit) -> String:
 	if fx in ["pierce", "crush"]:
 		return fx
-	if v.mp != null and not v.mp.act.is_empty() and v.mp.act.clip.get("bites", false):
+	if v.mp != null and v.mp.bites_for() > 0.0:
 		return "cut"      # an edge, whatever else the figure is made of
 	var w := Sfx.weapon_of(String(v.bone.key) if v.bone != null else "")
 	return "crush" if w == "blunt" else ("pierce" if w == "pierce" else "cut")
@@ -3649,7 +3653,9 @@ func _hang(v: UiUnit, targets: Array, heavy: bool) -> void:
 			continue
 		var n := int(_hurt.get(tv.unit_id, 0))
 		worst = maxi(worst, n)
-		if n > 0:
+		if n > 0 and v.mp.bites_for() > 0.0:
+			tv.pinned(v.mp.bites_for())
+		elif n > 0:
 			tv.struck(heavy or n >= 12 or n * 3 >= maxi(1, int(tv.max_hp)), v.mp.mass)
 		elif tv.mp != null:
 			tv.mp.play_hit(false, v.mp.mass * 0.6)      # it took it on its guard: that jolts it too
@@ -3740,11 +3746,14 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 						if elem in Data.ELEMENTS:
 							await SpellFx.fly(fx_layer, from, to, elem, fx == "bolt_big")
 						else:
-							await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
+							if v.mp != null and v.mp.set_d.get("carries_bow", false):
+								await Quarrel.shoot(fx_layer, from, to, clampf(from.distance_to(to) / 3200.0, 0.14, 0.26), fx == "bolt_big")
+							else:
+								await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
 				"sand", "sand_big", "sand_wave":
 					await Vfx.sand(fx_layer, from, to, 0.3)
 				"light", "light_big", "light_wave":
-					await Vfx.light(fx_layer, from, to, 0.24)
+					await Vfx.light(fx_layer, from, to, 0.30, fx != "light")
 				"":
 					pass
 				_:
@@ -3864,9 +3873,9 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 			"hex", "hex_all":
 				Vfx.hex_mark(fx_layer, to, col if elem != "" else Color("9a7ab8"))
 			"sand", "sand_big", "sand_wave":
-				Vfx.ring(fx_layer, to, Color("e8d6a0"), 8, 80 if fx == "sand_big" else 60, 0.5, 4)
+				pass      # the grains scatter where they land
 			"light", "light_big", "light_wave":
-				Vfx.ring(fx_layer, to, UiStyle.GOLD, 10, 90 if fx == "light_big" else 66, 0.45, 5)
+				pass      # the threads bloom where they go in
 			"ward":
 				Vfx.shield(fx_layer, to)
 			"buff":

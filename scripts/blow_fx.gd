@@ -24,9 +24,9 @@ const STYLE := {
 static func style_of(v) -> Dictionary:
 	var k := String(v.bone.key).split("__")[0] if v != null and v.bone != null else ""
 	var st: Dictionary = STYLE.get(k, STYLE.foe)
-	if v != null and v.mp != null and not v.mp.act.is_empty() and v.mp.act.clip.get("bites", false):      # the edge stops in them and stays: see land()
+	if v != null and v.mp != null and v.mp.bites_for() > 0.0:      # the edge stops in them and stays: see land()
 		st = st.duplicate()
-		st.bites = true
+		st.bites = v.mp.bites_for()
 	return st
 
 ## One painted mark: `size` px across, turned to `ang`, living `dur` seconds.
@@ -137,14 +137,36 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		_:
 			var a := way.angle()
 			var steel := body if elem_col.a > 0.0 else Color("a9a59c")      # the stroke is the blade's, not the blood's
-			var goes_on: bool = not st.get("bites", false)
+			var stays := float(st.get("bites", 0.0))
+			var goes_on := stays <= 0.0
 			if goes_on:
 				mark(layer, 0, pos, Vector2(270, 84) * k, a, 0.24, core, steel, {"a": 0.6, "bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
 			if big and goes_on:
 				mark(layer, 0, pos + Vector2(0, 14), Vector2(270, 64) * k, a + 0.5, 0.24, core, steel, {"a": 0.5, "bend": -0.3, "wait": 0.05})
 			# a stroke that goes on takes the blood with it; out of a blade that has stopped in them it comes up round the edge, back toward whoever holds it (2026-12-31)
-			_bleed(layer, pos, Vector2(on.facing, -0.55) if st.get("bites", false) and on != null and is_instance_valid(on) else way, int(26 * bl), late, on)
+			# (a little at first; the rest when it is pulled out)
+			if stays > 0.0 and on != null and is_instance_valid(on):
+				_spill(layer, pos, 3, late, on)
+				_spill(layer, pos, int(15 * bl), stays + 0.05, on)
+			else:
+				_bleed(layer, pos, way, int(26 * bl), late, on)
 			sparks(layer, pos, way, int(9 * k))
+
+## Blood out of a wound that something was pulled from: it does not fly, it runs out and falls, drop by drop, and lies there.
+static func _spill(layer: Node, pos: Vector2, n: int, late: float, on: Variant) -> void:
+	var from: Vector2 = on.core_point()
+	await Elements.wait(layer, late)
+	if not Elements.ok(layer) or not is_instance_valid(on):
+		return
+	var at: Vector2 = pos + on.core_point() - from
+	var foot := Elements.feet(layer, at, Elements.who(layer, at))
+	for i in n:
+		Elements.drip(layer, at + Vector2(on.facing * randf_range(-6.0, 34.0), randf_range(-8.0, 26.0)), foot.y + randf_range(-2.0, 9.0), 0.45 * pow(float(i) / n, 1.4) + randf() * 0.04, Elements.BLOOD)
+	if n > 6:
+		Elements.spurt(layer, at + Vector2(0, 6), 74.0, Vector2(on.facing, 0.15).angle())
+		for i in 3:
+			Elements.crown(layer, foot + Vector2(on.facing * randf_range(0.0, 44.0), randf_range(-3, 9)), randf_range(12.0, 22.0), randf_range(0.34, 0.6), Elements.BLOOD)
+		Elements.ground(layer, "blood", foot + Vector2(on.facing * 16.0, 3), 0.22, 9.0)
 
 ## A moment after the blow, from where the wound is by then.
 static func _bleed(layer: Node, pos: Vector2, way: Vector2, n: int, late: float, on: Variant) -> void:

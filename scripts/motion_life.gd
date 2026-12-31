@@ -18,8 +18,11 @@ var last := ""
 var t := 0.0
 var strain := 0.0          # 0 fresh, 1 nearly down: breath comes quicker and heavier
 var stance := ""           # what it is about to do ("" nothing)
+var coming := ""           # and the clip it will do it with, for those whose set says nothing of stances
 var _st_now := ""
 var _st_w := 0.0
+var on_feet := false       # it has legs and a trunk of its own
+var since := 0.0          # s since it came into this stance
 
 func _init(s: Dictionary, sd: int) -> void:
 	spec = s
@@ -30,10 +33,14 @@ func _init(s: Dictionary, sd: int) -> void:
 ## The stance's clip and how far it has come in over the idle (0 to 1).
 func stance_clip(mp: MotionPlayer) -> Array:
 	var want := String((spec.get("stance", {}) as Dictionary).get(stance, ""))
+	if want == "" and stance != "" and coming != "" and not (spec.get("stance", {}) as Dictionary).has(stance):
+		want = mp.ready_for(coming)
 	if want != "" and not mp.has_clip(want):
 		want = ""
 	if want != _st_now and _st_w <= 0.0:
 		_st_now = want
+		since = 0.0      # it begins at its beginning: the nod to a guest came three seconds after he did
+	since += mp._dt
 	_st_w = move_toward(_st_w, 1.0 if want != "" and want == _st_now else 0.0, mp._dt / (0.32 + 0.3 * mp.mass))   # a heavy one takes his time to change how he stands
 	return [_st_now, _st_w * _st_w * (3.0 - 2.0 * _st_w)]
 
@@ -54,6 +61,13 @@ func apply(mp: MotionPlayer, pose: Dictionary, delta: float, w: float) -> void:
 		add.call("head", 1.0 * deep * chest)
 		add.call("upperarm_n", 0.8 * deep * chest)
 		add.call("upperarm_f", 0.7 * deep * chest)
+	elif w > 0.0 and on_feet:
+		# the dead do not breathe, and they are not statues either: the weight goes slowly from one foot to the other and is never quite caught
+		_ph += delta
+		var lean := (0.65 * sin(_ph * 1.21) + 0.35 * sin(_ph * 2.03 + 1.3)) * w * mp.facing
+		pose.b["torso"] = float(pose.b.get("torso", 0.0)) + 1.5 * lean
+		pose.b["head"] = float(pose.b.get("head", 0.0)) - 1.1 * lean
+		pose.pel = (pose.get("pel", Vector2.ZERO) as Vector2) + Vector2(2.6 * lean, 0.0)
 	var acts: Dictionary = spec.get("acts", {})
 	if acts.is_empty():
 		return

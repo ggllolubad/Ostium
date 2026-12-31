@@ -263,7 +263,7 @@ func _resolve_groups(rig: BoneRig) -> void:
 		elif nm == "head" or nm.contains("neck"):
 			head.append([nm, _sign(rig, nm, kids) * (0.6 if nm.contains("neck") else 1.0)])
 		if nm.contains("wing"):
-			wing.append([nm, pow(0.55, _depth(B, nm, ["wing"]))])
+			wing.append([nm, pow(0.55, _depth(B, nm, ["wing"])) * _wing_side(rig, nm, kids)])
 		if nm.contains("tail"):
 			tail.append([nm, pow(0.75, _depth(B, nm, ["tail"]))])
 		if nm.begins_with("leg") or nm.begins_with("thigh"):
@@ -661,6 +661,15 @@ func _sign(rig: BoneRig, b: String, kids: Dictionary) -> float:
 	d = d.normalized()
 	var v := Vector2(-d.y, d.x)   # where a clockwise turn sends the tip
 	return 1.0 if v.dot(Vector2(1.0, 0.6)) >= 0.0 else -1.0
+
+## Wings spread to both sides of a figure seen from the front rise and fall together: the one that reaches out before it is turned the other way about
+## (2026-12-31: the King's Hawk and the Harpy Matron screeched with one wing up and the other down).
+func _wing_side(rig: BoneRig, b: String, kids: Dictionary) -> float:
+	var B: Dictionary = rig.bones()
+	while B[b].parent != null and String(B[b].parent).contains("wing"):
+		b = B[b].parent
+	var d := _tip(rig, b, kids) - Vector2(B[b].pivot[0], B[b].pivot[1])
+	return -1.0 if d.x * facing > 0.45 * absf(d.y) else 1.0
 
 ## A lower jaw's weight on the "jaw" channel: positive always opens it (2026-12-23). _sign read a jaw drawn hanging open, more
 ## than about 30 degrees below the level, as one to be swung toward the foe, which is up: some thirty beasts bit, howled and
@@ -1238,6 +1247,53 @@ func play_hit(heavy := false, by := 0.0) -> void:
 	if has_clip(n):
 		hit = {"clip": set_d[n], "name": n, "t": 0.0, "w": clampf(pow(by / maxf(mass, 0.1), 0.35), 0.6, 1.3) if by > 0.0 else 1.0}
 
+## The stance of one who has none of its own (all but the heroes and a few foes): the top of the swing it means to take, a little of it, held and let ease, so that what is
+## coming can be read off the figure (2026-12-31). Makes the clip the first time it is asked for and gives its name, or "" for a clip nothing can be read off.
+func ready_for(n: String) -> String:
+	var made := "stance~" + n
+	if set_d.has(made):
+		return made
+	if not has_clip(n) or n == "idle" or set_d.get("still_base", false):
+		return ""
+	var c: Dictionary = set_d[n]
+	var land := float(c.get("impact", 0.5))
+	var top := 0.0
+	for k in c.get("keys", []):
+		if float(k.t) < land - 0.04:
+			top = maxf(top, float(k.t))
+	if top <= 0.0:
+		return ""
+	var q := Motion.sample(c, top)
+	var some := func(x: float, t: float) -> Dictionary:
+		var k := {"t": t, "e": "io", "b": {}, "g": {}, "pel": [clampf(q.pel.x * x, -13.0, 13.0), clampf(q.pel.y * x, 0.0, 15.0)], "off": [clampf(q.off.x * x, -12.0, 8.0), clampf(q.off.y * x, -14.0, 6.0)]}
+		for b in q.b:
+			k.b[b] = clampf(wrapf(float(q.b[b]), -180.0, 180.0) * x, -30.0, 30.0)
+		for g in q.g:
+			k.g[g] = clampf(float(q.g[g]) * x, -26.0, 26.0)
+		return k
+	var clip := {"dur": 3.2 + 0.4 * mass, "loop": true, "plant": true, "keys": [some.call(0.62, 0.0), some.call(0.62, 0.34), some.call(0.52, 0.52), some.call(0.52, 0.86)]}
+	set_d = set_d.duplicate()
+	set_d[made] = Motion._prepare(clip)
+	return made
+
+## How long (s) the edge of the blow being struck stays in whoever it hits: a clip's "bites" is when it is pulled out again (0 to 1); 0 for all that cut and go on.
+func bites_for() -> float:
+	if act.is_empty() or not act.clip.has("bites"):
+		return 0.0
+	return maxf(0.1, float(act.clip.bites) - float(act.clip.get("impact", 0.5))) * float(act.clip.dur) / rate()
+
+## Struck by an edge that stays in it: driven down under the blow, held there as long as the blade is, and only then does it reel back. secs: until the blade is out again.
+func play_pinned(secs: float) -> void:
+	secs = secs * rate() + 0.05      # (its own time runs at its own pace)
+	var dur := secs + 0.62
+	var at := func(x: float) -> float: return x / dur
+	var down := {"torso": 9.0, "head": -4.0, "upperarm_n": -5.0, "upperarm_f": -6.0}
+	var c := {"dur": dur, "plant": true, "still": 1.0, "keys": [
+		{"t": at.call(0.09), "e": "out", "pel": [-3, 20], "off": [-6, 0], "b": down}, {"t": at.call(secs), "e": "lin", "pel": [-4, 23], "off": [-6, 0], "b": down.merged({"torso": 11.0}, true)},
+		{"t": at.call(secs + 0.13), "e": "out", "pel": [-9, 13], "off": [-24, 0], "lean": -4, "b": {"torso": -9, "head": -5, "upperarm_n": 10, "upperarm_f": 9}},
+		{"t": at.call(secs + 0.30), "e": "lin", "pel": [-8, 16], "off": [-25, 0], "lean": -3, "b": {"torso": -7, "head": 2, "upperarm_n": 6, "upperarm_f": 5}}, {"t": 0.97, "e": "io", "pel": [0, 3], "off": [0, 0], "lean": 0, "b": {"torso": 0, "head": 0, "upperarm_n": 0, "upperarm_f": 0}}]}
+	hit = {"clip": Motion._prepare(c), "name": "pinned", "t": 0.0, "w": 1.0}
+
 ## Whether its weapon is on its way in just now: from the top of the swing until a moment after it lands (each of a flurry's blows).
 func striking() -> bool:
 	if act.is_empty() or not ["melee", "pierce", "crush", "quake"].has(String(act.clip.get("fx", ""))):
@@ -1250,6 +1306,7 @@ func striking() -> bool:
 ## The working length of what this figure strikes with, in the rig's own px at rest: [bone, inner point, tip]. The set can name it
 ## ("edge": {"bone": "rapier", "from": 0.4}); else it is the longest thing in the striking hand, or that hand itself.
 var _edge: Array = []
+var _spun := 0.0
 var _edges := {}
 func edge(rig: BoneRig, bone := "") -> Array:
 	if bone == "none":
@@ -1310,6 +1367,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	t_idle += delta * _idle_pace
 	if life == null and set_d.get("life") is Dictionary:
 		life = MotionLife.new(set_d.life, int(phase * 1000.0) + 1)
+		life.on_feet = rig.rig.bones.has("thigh_n") and rig.rig.bones.has("torso")
 	var pose := Motion.empty_pose()
 	var idle_n := "idle_dd" if dd and has_clip("idle_dd") else "idle"
 	var z := {}
@@ -1384,10 +1442,14 @@ func apply(rig: BoneRig, delta: float) -> void:
 			Motion.accumulate(pose, _expand(Motion.sample(ic, (t_idle + phase) / float(ic.dur))), idle_w * (1.0 - float(st[1])), facing)
 		if float(st[1]) > 0.0:
 			var sc: Dictionary = set_d[st[0]]
-			Motion.accumulate(pose, _expand(Motion.sample(sc, (t_idle + phase) / float(sc.dur))), idle_w * float(st[1]), facing)
+			Motion.accumulate(pose, _expand(Motion.sample(sc, life.since / float(sc.dur))), idle_w * float(st[1]), facing)
 		plant = plant or ic.get("plant", false)
 	if life != null:
 		life.apply(self, pose, delta, idle_w)
+	if set_d.has("spinning"):      # what goes round by itself (the ring of the courses behind the Vessel's head): degrees a second, never set back by a clip
+		_spun += delta
+		for b in set_d.spinning:
+			pose.b[b] = float(pose.b.get(b, 0.0)) + facing * fposmod(_spun * float(set_d.spinning[b]), 360.0)
 	for sw in sway:
 		pose.b[sw[0]] = pose.b.get(sw[0], 0.0) + float(sw[1]) * sin((t_idle + phase) * float(sw[2]) + float(sw[3])) * idle_w
 	# every figure of a crew plays the same clip, each a beat behind the last, on its own bones
@@ -1492,10 +1554,28 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_loose(rig, delta)
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
+	_no_faster(rig)
 	_tuck_hands(rig, z)
 	rig.z_over = z
 	rig.hide_layers = hide
 	rig.queue_redraw()
+
+## No joint turns faster than an eye can follow, whatever asked for it: a clip's snap, a knee that folds the other way, a second hand that takes hold as the clip begins
+## (2026-12-31: `anim_check.gd` found 38 such clips on foes, a leg turned 150 degrees in a sixtieth of a second; each is now two or three frames long).
+const FASTEST := 2200.0      # degrees a second
+var _turned := {}
+func _no_faster(rig: BoneRig) -> void:
+	var most := FASTEST * maxf(_dt, 1.0 / 240.0)
+	for b in rig.angles:
+		if dyn.has(b) or not (rig.angles[b] is float or rig.angles[b] is int):
+			continue
+		var now := float(rig.angles[b])
+		if _turned.has(b):
+			var d := wrapf(now - float(_turned[b]), -180.0, 180.0)
+			if absf(d) > most and not String(b).begins_with("hand_min"):
+				now = float(_turned[b]) + signf(d) * most
+				rig.angles[b] = now
+		_turned[b] = now
 
 ## How far a robe, a prop or a foot's art may sink below the floor before the floor does anything (rig px; Cole,
 ## 2026-12-07: a little clipping reads better than robes and weapons being shoved about to avoid it)
@@ -1915,6 +1995,8 @@ func _limit_elbows(rig: BoneRig) -> void:
 			fix = (hi - mag) * sgn
 		if fix != 0.0:
 			rig.angles[ch[1]] = float(rig.angles.get(ch[1], 0.0)) + rad_to_deg(fix)
+			if set_d.get("level_hand", false):      # he carries what must not be spilt: the hand stays as the clip has it (the Vessel)
+				rig.angles[ch[2]] = float(rig.angles.get(ch[2], 0.0)) - rad_to_deg(fix)
 
 ## What holds a body together (feet that stay put, a second hand on a haft, elbows that bend one way) turns joints away from the
 ## pose the clip asked for, and what it asks for can jump: a grip swung past the shoulder it hangs from has its elbow on the other

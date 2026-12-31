@@ -379,7 +379,7 @@ def alchemist():
         K(0.5, "snap", pel=[14, 10], off=[12, 0], lean=5, b={"torso": 12, "head": 4, "upperarm_f": 60, "forearm_f": 22, "hand_f": 15}),
         K(0.64, "out", pel=[12, 10], off=[12, 0], lean=6, b={"torso": 16, "head": 4, "upperarm_f": 100, "forearm_f": 30, "hand_f": 20}),
     ], impact=0.5, release=0.47, plant=True, still=0.9, fx="flask", z=[[0.12, 0.44, behind_head]],
-        hide=[[0.48, 0.92, ["31_flask"]]])
+        hide=[[0.48, 0.92, ["@flask"]]])
     # a two-step heave: back foot loaded, the whole body behind it
     d["heave"] = clip(0.95, [
         K(0.36, "out", pel=[-14, 12], off=[-10, 0], lean=-7, sq=0.98, b={"torso": -16, "head": -6, "upperarm_f": -60, "forearm_f": -10, "hand_f": 10}),
@@ -387,13 +387,13 @@ def alchemist():
         K(0.62, "snap", pel=[20, 14], off=[24, 0], lean=7, sq=0.98, b={"torso": 18, "head": 6, "upperarm_f": 80, "forearm_f": 28, "hand_f": 15}),
         K(0.78, "out", pel=[16, 12], off=[22, 0], lean=6, b={"torso": 16, "head": 4, "upperarm_f": 105, "forearm_f": 30, "hand_f": 20}),
     ], impact=0.62, release=0.58, plant=True, still=0.9, fx="flask", z=[[0.12, 0.56, behind_head]],
-        hide=[[0.59, 0.95, ["31_flask"]]])
+        hide=[[0.59, 0.95, ["@flask"]]])
     # underarm: the hand swings low and back, then up and forward, releasing in front at head height
     d["lob"] = clip(0.85, [
         K(0.4, "out", pel=[-6, 10], lean=-3, b={"torso": 6, "head": 4, "upperarm_f": 70, "forearm_f": 20, "hand_f": 0}),
         K(0.56, "snap", pel=[6, 0], off=[6, 0], lean=-2, b={"torso": -6, "head": -8, "upperarm_f": -10, "forearm_f": 10, "hand_f": 0}),
         K(0.76, "out", pel=[4, 0], lean=-1, b={"torso": -6, "head": -10, "upperarm_f": -40, "forearm_f": 20, "hand_f": -10}),
-    ], impact=0.56, release=0.54, plant=True, still=0.9, fx="flask_high", hide=[[0.55, 0.92, ["31_flask"]]])
+    ], impact=0.56, release=0.54, plant=True, still=0.9, fx="flask_high", hide=[[0.55, 0.92, ["@flask"]]])
     # the flask to his lips, tipped back, two gulps, a shudder
     d["drink"] = clip(1.1, [
         K(0.3, "io", pel=[0, 2], b={"upperarm_f": -35, "forearm_f": -45, "hand_f": -50, "head": -18, "torso": -4}),
@@ -408,7 +408,7 @@ def alchemist():
         K(0.3, "out", pel=[6, 6], lean=2, b={"torso": 6, "head": 2, "upperarm_f": 40, "forearm_f": 20, "hand_f": 10}),
         K(0.52, "out", pel=[-6, 2], off=[-6, 0], lean=-4, b={"torso": -12, "head": -20, "upperarm_f": -110, "forearm_f": 20, "hand_f": -60}),
         K(0.72, "out", pel=[-4, 2], off=[-4, 0], lean=-3, b={"torso": -10, "head": -16, "upperarm_f": -100, "forearm_f": 20, "hand_f": -50}),
-    ], impact=0.5, release=0.5, plant=True, still=0.9, fx="flask_ally", z=[[0.3, 1.0, behind_head]], hide=[[0.51, 0.9, ["31_flask"]]])
+    ], impact=0.5, release=0.5, plant=True, still=0.9, fx="flask_ally", z=[[0.3, 1.0, behind_head]], hide=[[0.51, 0.9, ["@flask"]]])
     # uncorks a vial before him and flicks the fumes at the foe
     d["waft"] = clip(0.85, [
         K(0.3, "io", pel=[2, 2], b={"upperarm_f": 40, "forearm_f": 30, "hand_f": -20, "head": 4, "torso": 4}),
@@ -453,7 +453,7 @@ def alchemist():
     d["heave"]["keys"].append(K(0.9, "lin", pel=[16, 12], off=[22, 0], lean=6, b={"torso": 16, "head": 4, "upperarm_f": 105, "forearm_f": 30, "hand_f": 20}))
     # the lob releases while the hand is in front and rising, and the arm stops short of his head
     d["lob"]["release"] = 0.48
-    d["lob"]["hide"] = [[0.49, 0.92, ["31_flask"]]]
+    d["lob"]["hide"] = [[0.49, 0.92, ["@flask"]]]
     d["lob"]["keys"][2]["b"].update({"upperarm_f": -40, "forearm_f": 20, "hand_f": -10})
     # the draught tossed back at shoulder height to the hero behind, drawn in front of the still
     d["pour"]["keys"][1]["b"].update(dict(arm("alchemist", "f", 190, 185, "flask", up), head=-8, torso=-10))
@@ -488,7 +488,7 @@ def alchemist():
         K(0.36, "out", pel=[-6, 10], lean=-3, b=dict(arm("alchemist", "f", 110, 95), torso=6, head=4)),
         K(0.5, "snap", pel=[6, 2], off=[6, 0], lean=-2, b=dict(arm("alchemist", "f", 25, -30), torso=-6, head=-8)),
         K(0.74, "out", pel=[4, 0], lean=-1, b=dict(arm("alchemist", "f", 0, -50), torso=-5, head=-10)),
-    ], impact=0.56, release=0.5, plant=True, still=0.9, fx="flask_high", hide=[[0.51, 0.92, ["31_flask"]]])
+    ], impact=0.56, release=0.5, plant=True, still=0.9, fx="flask_high", hide=[[0.51, 0.92, ["@flask"]]])
     d["drink"]["impact"] = 0.5
     # hugged to his chest or shaken before it: the far arm comes in front of the chest
     d["hunch"]["z"] = [[0.05, 1.0, behind_head]]
@@ -1067,13 +1067,13 @@ def _remap_layers(base_key, key):
     for c, d in base.items():
         if not isinstance(d, dict) or "dur" not in d or not (d.get("z") or d.get("hide")):
             continue
-        if all(n in pnames for w in d.get("z", []) for n in w[2]) and all(n in pnames for w in d.get("hide", []) for n in w[2]):
+        if all(n in pnames or n[0] == "@" for w in d.get("z", []) for n in w[2]) and all(n in pnames or n[0] == "@" for w in d.get("hide", []) for n in w[2]):
             continue   # the path's layers already match
         e = json.loads(json.dumps(d))
         for w in e.get("z", []):
-            w[2] = {twin(names[n])["name"]: z_at(v) for n, v in w[2].items() if n in names and twin(names[n])}
+            w[2] = {(n if n[0] == "@" else twin(names[n])["name"]): z_at(v) for n, v in w[2].items() if n[0] == "@" or (n in names and twin(names[n]))}
         for w in e.get("hide", []):
-            w[2] = [twin(names[n])["name"] for n in w[2] if n in names and twin(names[n])]
+            w[2] = [n if n[0] == "@" else twin(names[n])["name"] for n in w[2] if n[0] == "@" or (n in names and twin(names[n]))]      # "@bone": every layer of it, on any drawing
         out[c] = e
     return out
 

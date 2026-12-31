@@ -1115,7 +1115,7 @@
   }
  },
  "tock": {
-  "dur": 2.0,
+  "dur": 2.15,
   "keys": [
    {
     "t": 0.11,
@@ -1240,9 +1240,9 @@
     ],
     "lean": 6,
     "b": {
-     "upperarm_f": -53.4,
+     "upperarm_f": -50.4,
      "forearm_f": -12.3,
-     "hand_f": 89.4,
+     "hand_f": 88.4,
      "torso": 15,
      "head": -10,
      "hand_min": -180
@@ -1257,16 +1257,16 @@
     ],
     "lean": 6,
     "b": {
-     "upperarm_f": -48.4,
+     "upperarm_f": -45.4,
      "forearm_f": -12.3,
-     "hand_f": 88.4,
+     "hand_f": 87.4,
      "torso": 17,
      "head": -12,
      "hand_min": -360
     }
    },
    {
-    "t": 0.7,
+    "t": 0.69,
     "e": "lin",
     "pel": [
      21,
@@ -1274,48 +1274,64 @@
     ],
     "lean": 6,
     "b": {
-     "upperarm_f": -48.4,
+     "upperarm_f": -45.4,
      "forearm_f": -12.3,
-     "hand_f": 88.4,
+     "hand_f": 87.4,
      "torso": 17,
      "head": -12
     }
    },
    {
-    "t": 0.75,
-    "e": "in",
+    "t": 0.72,
+    "e": "io",
     "pel": [
-     2,
-     22
+     13,
+     33
     ],
-    "lean": 0,
+    "lean": 4,
+    "b": {
+     "upperarm_f": -46.4,
+     "forearm_f": -15.3,
+     "hand_f": 91.4,
+     "torso": 13,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "heave",
+    "pel": [
+     0,
+     20
+    ],
+    "lean": -1,
     "b": {
      "upperarm_f": -43.4,
      "forearm_f": -36.3,
      "hand_f": 99.4,
-     "torso": 4,
-     "head": -2
+     "torso": 2,
+     "head": -1
     }
    },
    {
-    "t": 0.79,
+    "t": 0.82,
     "e": "lin",
     "pel": [
      0,
-     22
+     20
     ],
-    "lean": 0,
+    "lean": -1,
     "b": {
      "upperarm_f": -43.4,
      "forearm_f": -36.3,
      "hand_f": 99.4,
-     "torso": 4,
-     "head": -2
+     "torso": 2,
+     "head": -1
     }
    },
    {
-    "t": 0.84,
-    "e": "out",
+    "t": 0.87,
+    "e": "io",
     "pel": [
      2,
      10
@@ -1330,7 +1346,7 @@
     }
    },
    {
-    "t": 0.88,
+    "t": 0.89,
     "e": "lin",
     "pel": [
      2,
@@ -1346,7 +1362,7 @@
     }
    },
    {
-    "t": 0.94,
+    "t": 0.95,
     "e": "out",
     "pel": [
      0,
@@ -1377,12 +1393,12 @@
   "dash": [
    0.24,
    0.55,
-   0.74,
-   0.97
+   0.78,
+   0.98
   ],
-  "aim": 0.13,
+  "aim": 0.19,
   "big": true,
-  "bites": true,
+  "bites": 0.735,
   "z": [
    [
     0.1,
@@ -1396,7 +1412,7 @@
   "edge": {
    "bone": "halberd",
    "from": 0.55,
-   "ink": 0.6
+   "ink": 0.32
   },
   "strike": {
    "bone": "halberd",
@@ -1405,7 +1421,7 @@
     190
    ]
   },
-  "depth": 24
+  "depth": -16
  },
  "tick": {
   "dur": 1.35,

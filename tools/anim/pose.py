@@ -14,7 +14,7 @@ ARM = lambda s: (f"upperarm_{s}", f"forearm_{s}", f"hand_{s}")
 
 def curve(e, x):
     x = min(max(x, 0.0), 1.0)
-    return {"lin": x, "in": x ** 3, "out": 1 - (1 - x) ** 3, "heave": x ** 1.75, "snap": 1 - (1 - x) ** 4,
+    return {"lin": x, "in": x ** 3, "out": 1 - (1 - x) ** 3, "heave": x ** 1.75, "snap": 1 - (1 - x) ** 4, "flick": 1 - (1 - x ** 1.7) ** 3.2, "settle": 1 - (1 - x ** 1.6) ** 2.3,
             "back": 1 + 2.9 * (x - 1) ** 3 + 1.9 * (x - 1) ** 2, "hold": 0.0 if x < 1 else 1.0}.get(e, x * x * (3 - 2 * x))
 
 

@@ -417,7 +417,7 @@ class Over extends Control:
 		var root := of._root()
 		for l in of.order:
 			var lt: Array = of.layer_tex.get(l.name, [])
-			if of._z_of(l) < of.split or lt.is_empty() or lt[0] == null or of.gone_bones.has(l.bone) or of.hide_layers.has(l.name) or not of.rig.bones.has(l.bone):
+			if of._z_of(l) < of.split or lt.is_empty() or lt[0] == null or of.gone_bones.has(l.bone) or of.hide_layers.has(l.name) or of.hide_layers.has("@" + String(l.bone)) or not of.rig.bones.has(l.bone):
 				continue
 			draw_set_transform_matrix(root * of.bone_xform(String(l.bone), cache))
 			if of.flow.has(l.bone):
@@ -687,7 +687,7 @@ func part_at(p: Vector2, margin := 7.0) -> float:
 	var best := INF
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])
-		if lt.is_empty() or lt[0] == null or hide_layers.has(l.name) or not rig.bones.has(l.bone):
+		if lt.is_empty() or lt[0] == null or hide_layers.has(l.name) or hide_layers.has("@" + String(l.bone)) or not rig.bones.has(l.bone):
 			continue
 		var q: Vector2 = (root * bone_xform(String(l.bone), cache)).affine_inverse() * p
 		if Rect2(lt[1], lt[2]).grow(margin / ds).has_point(q):
