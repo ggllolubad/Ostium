@@ -45,8 +45,25 @@ Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room a
 7. Below the B+ bar still (second grade): still water C+ (tuned after, not graded), rain B (no crown seen where it strikes the foundry floor; it crosses the sheltered bellows on the roof), fires B (the sulphur vent's inked cone stands still under its flame), camp fire B (three jets keep their places, a level haze behind them), the top of the cistern's fall is cut straight.
 8. Not checked: Vulkan (this machine had no driver; lavapipe has to be installed first), a real Mac or Windows machine, frame rate on a graphics card. The new shaders are plain canvas shaders and a MultiMesh.
 
+## NEXT: raise the grades and mend what is still wrong (Cole, 2026-12-31: "improve the quality of some of these effects [...] because of the somewhat low grades", "also apply fixes to the things that you identified as still wrong")
+All of this before the Abbey people. Every line needs B+ from someone other than the maker (figures A-). What is written as a way in is a guess, not tried, unless it says so.
+| What | Grade | What the grader saw | Way in |
+|---|---|---|---|
+| Still water: Mere, grotto, roof | C+, tuned after, not graded | pool looked almost frozen beside moving light on the rock; Mere barely readable as water that moves | film it first as it is now. `lying()` in `room_move.gdshaderinc`: strength of the strokes for still water, `gust`, mirrored lanterns broken by the ripples (worked out, never by bending the picture) |
+| Gift to a friend | C+ | fire strikes his back, slides down, bursts at his foot; smoke over the giver's head | `SpellFx.gift` plays `Elements.fireball` for fire, then the ward effect puts fire on the floor. Let it arrive slowly and close round him; look at all six courses |
+| Rain | B | foundry curtain ends without a visible splash; rain crosses the sheltered bellows on the roof | kind 2 in `room_weather.gdshader` was made larger after that grade; a drop under a roof needs to know it: ask the room's model for what lies above |
+| Fires in rooms | B | sulphur vent: the inked, glowing cone stands still under its flame, whose lower edge hangs beside it; left foundry hearth a soft smear against inked brick; the Pyre's purple reads as haze | glow that creeps over the cone's rock; crisper flames (the sheets are 128 px a frame: a denser simulation from `gas_sim.py`); light from the fire flickering on what is near |
+| Camp fire | B | a level orange haze behind the flames; three jets keep their places; blurred against inked logs | the level edge may be the floor slab behind, lit by the glow: switch layers off to find out. Let tongues die and spring up elsewhere on the bed |
+| Fall in the cistern | B+ | its top is a ruler-straight cut under the arch | bend the water over the lip in light and foam |
+| Clock Sentry's Tock | B+ (bar A-) | spike lies across the target's waist after the blow; grey trail veils the face; blood comes out away from the blade | `LOWEST` in `revamp_foes.py`, `BlowFx.land`, the trail's strength |
+| The sea, 4 coast rooms | none | it stands still | waves of its own: see Open 1 |
+| Hanging things: lanterns, bells, washing, banners, chains, wheel | none | they hang still | whole pieces, turned about their peg: see Open 2 |
+| Fading card | none | leaves a dark rectangle as it fades | not looked into; may be this machine only |
+| Vulkan | not checked | no driver on this machine (`VK_KHR_surface not found`) | `apt-get install mesa-vulkan-drivers`; every new shader must be looked at there |
+The full tests ran before the last tuning of still water and rain splashes: run them again.
+
 ## To do, in this order
-0. The hanging things and the sea (above): a film to Cole.
+0. The table above: a film to Cole.
 1. **Abbey people**: they do not move at all. An idle of their trade for each, by temper.
 2. **Other heroes, then enemies**, in groups by temper, rulers and heroes with the most of their own. For each: whole.py, loose.py (as a list for 3D only), a brief, its own idle, its blows, anim_check. Final elbow and grip polish waits for each figure's 3D version on
    `art-3d`. Skip the Thorn Knight for now. Do not rename joints, or tie a motion to layer names or picture sizes. `anim_check.gd -- everyone` on 2026-12-31: mostly still 113, jaw that does not move 46, a joint that snaps 42, long weapon in one hand 10, weapon against its own arm 6.
