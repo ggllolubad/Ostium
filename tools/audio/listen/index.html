@@ -23,7 +23,7 @@ h2{font:400 26px/1.1 "IM Fell English SC",serif;margin:0}
 select,button,textarea{font:inherit;color:var(--ink)}
 select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:16px}
 .tally{color:var(--dim);font-size:15px;white-space:nowrap}
-.stage{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.stage{background:var(--bg);border-bottom:1px solid var(--line)}
 .stagein{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .fig{position:relative;height:132px;background:var(--panel);border:1px solid var(--line);border-radius:4px}
 .fig canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -41,7 +41,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:4px;pa
 .desc{margin:6px 0 0}
 .note{margin:8px 0 0;color:var(--dim);font-style:italic}
 .takes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.take{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;cursor:pointer;text-align:left;position:relative}
+.take{display:flex;flex-direction:column;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:10px 12px;cursor:pointer;text-align:left;position:relative}
 .take.on{border-color:var(--ink)}
 .take.pick{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .take b{font-weight:600;display:block}
@@ -51,7 +51,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:4px;pa
 .fights{padding-bottom:22px}.fights h2{margin-bottom:4px}.fights p{margin:0 0 12px;color:var(--dim);max-width:75ch}.fights #fightnow{margin:12px 0 0;color:var(--gold);min-height:26px}
 .takes.long{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .jump{display:flex;flex-wrap:wrap;gap:4px 16px;margin:14px 0 0}.jump a{color:var(--gold);padding:8px 0;min-height:40px}.jump a.done{color:var(--good)}.jump a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.folio{scroll-margin-top:190px}
+.folio{scroll-margin-top:calc(var(--bar,190px) + 12px)}
 .edit{margin-top:14px;display:grid;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .lab{color:var(--dim);font-size:15px;margin-right:4px}
@@ -66,13 +66,20 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 .saved{font-size:14px;color:var(--dim);min-height:20px}
 .empty{color:var(--dim);padding-block:40px}
 .keys{color:var(--dim);font-size:14px}
-.mix{border-bottom:1px solid var(--line)}
-.mix p{margin:4px 0 14px;color:var(--dim);max-width:75ch}
-.parts{display:grid;gap:8px;margin-bottom:12px}
-.part{display:grid;grid-template-columns:minmax(0,190px) minmax(0,130px) 92px minmax(0,1fr) 44px 44px;gap:8px;align-items:center}
-.part select,.part input,.mix .name{width:100%;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:16px;color:var(--ink);font-family:inherit}
-.part .btn{padding:0;width:44px}
-.lane{position:relative;height:44px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.mix{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-block:12px 8px;box-shadow:0 10px 18px -12px #000}
+.mix .wrap{max-height:62vh;overflow-y:auto}
+.mix p{margin:4px 0 12px;color:var(--dim);max-width:75ch}
+.mixtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:start}
+.mixbtns{display:flex;flex-direction:column;gap:6px}
+.parts{display:grid;gap:6px}.parts .empty{padding:10px 0;margin:0}
+.part{display:grid;grid-template-columns:minmax(0,170px) minmax(0,110px) 84px minmax(0,1fr) 40px 40px;gap:6px;align-items:center}
+.part select,.part input,.mix .name{width:100%;min-height:40px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 8px;font-size:16px;color:var(--ink);font-family:inherit}
+.part .btn{padding:0;width:40px;min-height:40px}
+.tw{position:relative;display:grid}.tw .take{padding-right:52px}
+.plus{position:absolute;right:6px;top:6px;width:40px;height:40px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:22px;line-height:1;cursor:pointer}
+.plus:hover{border-color:var(--gold)}.plus.in{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.plus:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.lane{position:relative;height:40px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .block{position:absolute;top:5px;bottom:5px;background:var(--gold);border:0;border-radius:3px;cursor:grab;touch-action:none;padding:0;min-width:10px}
 .block:active{cursor:grabbing}.block:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .head{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:0;visibility:hidden;pointer-events:none}
@@ -82,12 +89,13 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 .saved-seqs li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .saved-seqs b{font-weight:600}.saved-seqs span{color:var(--dim);flex:1 1 240px}
 .part select:focus-visible,.part input:focus-visible,.mix .name:focus-visible,.mix input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:720px){.folio{grid-template-columns:minmax(0,1fr)}.stagein{grid-template-columns:minmax(0,1fr)}.part{grid-template-columns:minmax(0,1fr) 84px 44px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.part .snd{grid-column:1/-1}.part .lane{grid-column:1/-1;grid-row:3}.part .tk{grid-column:1}.transport{flex-direction:row;flex-wrap:wrap}.fig{height:96px}}
+@media(max-width:720px){.folio{grid-template-columns:minmax(0,1fr)}.stagein{grid-template-columns:minmax(0,1fr)}.mixtop{grid-template-columns:minmax(0,1fr);gap:8px}.mixbtns{flex-direction:row}.mixbtns .main{flex:1}.part{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 40px 40px}.part .lane{grid-column:1/-1;grid-row:2;height:26px;display:none}.mix.open .part .lane{display:block}.part input{display:none}.transport{flex-direction:row;flex-wrap:wrap}.fig{height:96px}}
+@media(min-width:721px) and (max-width:980px){.part{grid-template-columns:minmax(0,150px) minmax(0,96px) minmax(0,1fr) 40px 40px}.part input{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 8:35 pm</p><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 8:27 pm</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -95,20 +103,20 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
  <div class="fig" id="fig"><canvas id="wave"></canvas><span class="cap" id="cap">Pick a take to hear it</span><span class="clock" id="clock"></span></div>
  <div class="transport">
   <button class="btn main" id="play" type="button">Play take</button>
-  <button class="btn" id="mixplay2" type="button">Play my sequence</button>
   <button class="btn" id="stop" type="button">Stop</button>
   <button class="btn" id="ingame" type="button" title="Plays every take in random order with the game's pitch and volume spread, at combat or menu pace">Play as in game</button>
  </div>
 </div></section>
 
-<section class="band mix" aria-labelledby="mixh"><div class="wrap">
- <h2 id="mixh">Make your own sequence</h2>
- <p>Choose a sound and a take for each part, or press "Add to my sequence" on any take below. Drag a gold block to change when it plays. It plays exactly the takes you chose.</p>
- <div class="parts" id="parts"></div>
- <div class="row"><button class="btn main" id="mixplay" type="button">Play my sequence</button><button class="btn" id="mixadd" type="button">Add a part</button><button class="btn" id="mixtime" type="button">Use game timing</button><button class="btn" id="mixclear" type="button">Clear</button><label class="chk" for="mixloop"><input type="checkbox" id="mixloop">Repeat</label></div>
+<section class="band mix" id="mix" aria-label="Make your own sequence"><div class="wrap">
+ <div class="mixtop"><div class="parts" id="parts"></div>
+ <div class="mixbtns"><button class="btn main" id="mixplay" type="button">Play my sequence</button><button class="btn" id="mixstop" type="button">Stop</button><button class="btn" id="mixmore" type="button" aria-expanded="false" aria-controls="mixextra">More</button></div></div>
+ <div class="saved" id="mixmsg" role="status">Press + on any take to put it in your sequence.</div>
+ <div id="mixextra" hidden>
+ <p>Drag a gold block to change when it plays. Your sequence plays exactly the takes you chose.</p>
+ <div class="row"><button class="btn" id="mixadd" type="button">Add a part</button><button class="btn" id="mixtime" type="button">Use game timing</button><button class="btn" id="mixclear" type="button">Clear</button><label class="chk" for="mixloop"><input type="checkbox" id="mixloop">Repeat</label></div>
  <div class="row"><label class="lab" for="mixname">Name or note</label><input class="name" id="mixname" maxlength="200" placeholder="Such as: heavy fire bolt, my favourite so far"><button class="btn" id="mixsave" type="button">Save sequence</button><button class="btn" id="mixkeep" type="button">Keep all these takes</button></div>
- <div class="saved" id="mixmsg" role="status"></div>
- <ul class="saved-seqs" id="seqs"></ul>
+ <ul class="saved-seqs" id="seqs"></ul></div>
 </div></section>
 
 <main class="band"><div class="wrap" id="folios"></div>
@@ -120,7 +128,7 @@ const TAGS=["too thin","too boomy","too long","too short","too clean","too loud"
 const VERDICTS=[["keep","Keep"],["revise","Revise"],["redo","Redo from scratch"]];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const whole={};let rounds=[],round=null,sel={ev:null,vi:0},reviews={},db=null,ac=null,buffers={},playing=null,playStart=0,raf=0;
+const whole={};let mix=[];let rounds=[],round=null,sel={ev:null,vi:0},reviews={},db=null,ac=null,buffers={},playing=null,playStart=0,raf=0;
 const docId=(r,e)=>("r"+r+"_"+e).replace(/[^A-Za-z0-9_\-.~:@+]/g,"_");
 
 function ctx(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)()}return ac}
@@ -166,7 +174,7 @@ function inGame(evId){
 
 const cv=$("#wave");let waveImg=null;
 function drawWave(b,v){
- const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;
+ const W=cv.clientWidth,H=cv.clientHeight,dpr=devicePixelRatio||1;if(!W)return;cv.width=W*dpr;cv.height=H*dpr;
  const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
  const d=b.getChannelData(0),step=Math.max(1,Math.floor(d.length/W)),mid=H/2+8;
  const ink=getComputedStyle(document.body).color;g.fillStyle=ink;
@@ -198,19 +206,22 @@ $("#fig").addEventListener("pointercancel",()=>{scrub=null});
 function cap1(s){return s?s[0].toUpperCase()+s.slice(1):s}
 function starsTxt(n){return n?"★".repeat(n)+"☆".repeat(5-n):""}
 const slug=id=>id.replace(/[^a-z0-9]+/gi,"-"),short=e=>e.desc.split("(")[0].trim(),settled=e=>{const r=rv(e.id);return r.verdict||Object.values(r.variants).some(v=>v.pick)};
+const inMix=(e,t)=>mix.some(p=>p.r===round.id&&p.e===e&&p.t===t);
+const plus=(ev,v)=>{const on=inMix(ev.id,v.name);return `<button type="button" class="plus${on?" in":""}" data-add="${esc(v.name)}" aria-label="${esc(on?"Take out of my sequence: ":"Put in my sequence: ")+esc(short(ev)+" "+v.name)}" title="${on?"In your sequence. Press to take it out.":"Put in my sequence"}">${on?"&#10003;":"+"}</button>`};
 function render(){
  $("#brief").textContent=round.brief||"";
  const box=$("#folios");
+ document.querySelector(".stage").hidden=!!round.fights;$("#mix").hidden=!round.fights;
  if(!round.events.length){box.innerHTML='<p class="empty">This round has no sounds yet.</p>';return}
  box.innerHTML=(round.fights?`<section class="fights"><h2>Hear them together</h2><p>These buttons play the takes from the rows below back to back, timed as a fight plays them. They are not extra sounds to judge. Each press moves to the next take: only the ones you kept, or all of them if you kept none.</p><div class="row">${round.fights.map((q,i)=>`<button type="button" class="btn" data-fight="${i}">${esc(q.name)}</button>`).join("")}</div><p id="fightnow" role="status">${esc(fightNow)}</p>${round.jump?`<nav class="jump" aria-label="Sounds in this round">${round.events.map(e=>`<a href="#s-${slug(e.id)}" class="${settled(e)?"done":""}">${esc(short(e))}</a>`).join("")}</nav>`:""}</section>`:"")+round.events.map(ev=>{const r=rv(ev.id),cur=sel.ev===ev.id?sel.vi:0,vr=r.variants[ev.variants[cur]?.name]||{};
   return `<article class="folio" id="s-${slug(ev.id)}" data-ev="${esc(ev.id)}">
   <div><h2>${esc(cap1(ev.desc.split("(")[0].trim()))}</h2><div class="id">${esc(ev.id)}</div>
    ${ev.desc.includes("(")?`<p class="desc">${esc(cap1(ev.desc.slice(ev.desc.indexOf("(")+1).replace(/\)\s*$/,"")))}</p>`:""}<p class="note">${esc(ev.note)}</p></div>
   <div><div class="takes${ev.variants.some(v=>v.text)?" long":""}">${ev.variants.map((v,i)=>{const t=r.variants[v.name]||{};
-    return `<button type="button" class="take${sel.ev===ev.id&&sel.vi===i?" on":""}${t.pick?" pick":""}" data-vi="${i}"><b>${esc(v.name)}${t.pick?" · kept":""}</b>${v.text?`<em>${esc(v.text)}</em>`:""}<small>${v.dur.toFixed(2)} s · ${v.centroid} Hz</small><div class="stars">${starsTxt(t.stars||0)}</div></button>`}).join("")}</div>
+    return `<div class="tw"><button type="button" class="take${sel.ev===ev.id&&sel.vi===i?" on":""}${t.pick?" pick":""}" data-vi="${i}"><b>${esc(v.name)}${t.pick?" · kept":""}</b>${v.text?`<em>${esc(v.text)}</em>`:""}<small>${v.dur.toFixed(2)} s · ${v.centroid} Hz</small><div class="stars">${starsTxt(t.stars||0)}</div></button>${plus(ev,v)}</div>`}).join("")}</div>
    <div class="edit">
     <div class="row"><span class="lab">${esc(ev.variants[cur]?.name||"")}</span>${[1,2,3,4,5].map(n=>`<button type="button" class="star${(vr.stars||0)>=n?" lit":""}" data-star="${n}" aria-label="${n} of 5">★</button>`).join("")}
-     <button type="button" class="tag${vr.pick?" on":""}" data-pick="1">${vr.pick?"Kept in rotation":"Keep this take"}</button><button type="button" class="tag" data-add="1">Add to my sequence</button></div>
+     <button type="button" class="tag${vr.pick?" on":""}" data-pick="1">${vr.pick?"Kept in rotation":"Keep this take"}</button></div>
     <div class="row">${TAGS.map(t=>`<button type="button" class="tag${(vr.tags||[]).includes(t)?" on":""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
     <div class="row verdict"><span class="lab">Verdict</span>${VERDICTS.map(([k,l])=>`<button type="button" class="tag ${k}${r.verdict===k?" on":""}" data-verdict="${k}">${l}</button>`).join("")}</div>
     <label class="lab" for="n-${esc(ev.id)}">Notes on this sound</label>
@@ -254,10 +265,10 @@ async function fight(i){ // [event or extra id, seconds]: each part takes the ne
 $("#folios").addEventListener("click",e=>{
  const q=e.target.closest("[data-fight]");if(q){fight(+q.dataset.fight);return}
  const f=e.target.closest(".folio");if(!f)return;const evId=f.dataset.ev,ev=evById(evId),r=rv(evId);
+ const add=e.target.closest("[data-add]");if(add){const i=mix.findIndex(p=>p.r===round.id&&p.e===evId&&p.t===add.dataset.add);if(i>=0){mix.splice(i,1);mixAuto();mixDraw();mixStore()}else mixSend(round.id,evId,add.dataset.add);return}
  const t=e.target.closest(".take");if(t){sel={ev:evId,vi:+t.dataset.vi};play(evId,sel.vi);rerenderKeep(evId);return}
  const cur=ev.variants[sel.ev===evId?sel.vi:0];if(!cur)return;const vr=r.variants[cur.name]||(r.variants[cur.name]={});
  const b=e.target.closest("button");if(!b)return;if(sel.ev!==evId)sel={ev:evId,vi:0};
- if(b.dataset.add){mixSend(round.id,evId,cur.name);return}
  if(b.dataset.star){vr.stars=+b.dataset.star===vr.stars?0:+b.dataset.star}
  else if(b.dataset.pick){vr.pick=!vr.pick}
  else if(b.dataset.tag){const tg=b.dataset.tag;vr.tags=vr.tags||[];vr.tags=vr.tags.includes(tg)?vr.tags.filter(x=>x!==tg):[...vr.tags,tg]}
@@ -269,7 +280,7 @@ $("#folios").addEventListener("input",e=>{if(!e.target.dataset.note)return;const
 $("#stop").onclick=()=>{stopAll();stopFight();mixStop()};
 
 // ---- make your own sequence: parts are {r: round, e: event, t: take name, at: seconds, own: moved by hand}
-let mix=[],mixTimer=0,mixRaf=0,seqDocs=[];
+let mixTimer=0,mixRaf=0,seqDocs=[];
 const NONE={variants:[],desc:""},CROSS=/lightning$/;
 const mixEv=(r,e)=>(rounds.find(x=>x.id===r)||{events:[]}).events.find(x=>x.id===e)||NONE;
 const mixVar=p=>mixEv(p.r,p.e).variants.find(v=>v.name===p.t);
@@ -285,7 +296,7 @@ function mixStore(){try{localStorage.setItem("ostium-mix",JSON.stringify(mix))}c
 function mixSend(r,e,t){ // same kind of part: swap it; else put it in the order a spell plays
  const p=mix.find(q=>kind(q.e)===kind(e));
  if(p)Object.assign(p,{r,e,t});else{mix.push({r,e,t,at:0});mix.sort((a,b)=>(ORDER[kind(a.e)]??9)-(ORDER[kind(b.e)]??9))}
- mixAuto();mixDraw();mixStore();$("#mixmsg").textContent=mixTitle({r,e,t})+" is in your sequence.";const s=document.querySelector(`.folio[data-ev="${CSS.escape(e)}"] [data-saved]`);if(s)s.textContent="In your sequence. Press Play my sequence at the top.";
+ mixAuto();mixDraw();mixStore();$("#mixmsg").textContent=mixTitle({r,e,t})+" is in your sequence.";
 }
 const soundOptions=p=>rounds.filter(r=>r.fights||r.id===p.r).slice().reverse().sort((a,b)=>(b.open?1:0)-(a.open?1:0)).map(r=>`<optgroup label="Round ${esc(r.id)}">${r.events.map(e=>`<option value="${esc(r.id+"|"+e.id)}"${r.id===p.r&&e.id===p.e?" selected":""}>${esc(short(e))}</option>`).join("")}</optgroup>`).join("");
 const mixLen=()=>Math.max(1.6,...mix.map(p=>p.at+((mixVar(p)||{}).dur||0)))*1.04;
@@ -297,7 +308,8 @@ function mixDraw(){
   <input id="ma${i}" type="number" min="0" max="20" step="0.02" value="${p.at.toFixed(2)}" aria-label="Start of part ${i+1}, in seconds" title="Starts at (seconds)">
   <div class="lane"><button type="button" class="block" style="left:${p.at/L*100}%;width:${v.dur/L*100}%" aria-label="${esc(mixTitle(p))}, starts at ${p.at.toFixed(2)} seconds. Left and right arrows move it."></button><i class="head"></i></div>
   <button type="button" class="btn" data-one aria-label="Play part ${i+1} alone" title="Play this part alone">&#9654;</button>
-  <button type="button" class="btn" data-del aria-label="Remove part ${i+1}" title="Remove this part">&#10005;</button></div>`}).join("")||'<p class="empty">No parts yet. Add one, or send a take here from the rows below.</p>';
+  <button type="button" class="btn" data-del aria-label="Remove part ${i+1}" title="Remove this part">&#10005;</button></div>`}).join("")||'<p class="empty">No parts yet. Add one, or press + on any take below.</p>';
+ document.querySelectorAll(".tw").forEach(d=>{const f=d.closest(".folio"),ev=evById(f.dataset.ev),v=ev&&ev.variants[+d.querySelector(".take").dataset.vi],b=d.querySelector(".plus");if(v){const foc=b===document.activeElement;b.outerHTML=plus(ev,v);if(foc)d.querySelector(".plus").focus({preventScroll:true})}});
 }
 function mixStop(){clearTimeout(mixTimer);cancelAnimationFrame(mixRaf);document.querySelectorAll(".head").forEach(h=>h.style.visibility="hidden")}
 async function mixPlay(list){
@@ -324,7 +336,9 @@ let drag=null;
 $("#parts").addEventListener("pointerdown",e=>{if(!e.target.matches(".block"))return;const i=+e.target.closest(".part").dataset.i;drag={i,b:e.target,x:e.clientX,at:mix[i].at,L:mixLen(),w:e.target.parentNode.clientWidth};e.target.setPointerCapture(e.pointerId)});
 $("#parts").addEventListener("pointermove",e=>{if(!drag)return;mixMoved(drag.i,drag.at+(e.clientX-drag.x)/drag.w*drag.L);drag.b.style.left=mix[drag.i].at/drag.L*100+"%";$("#ma"+drag.i).value=mix[drag.i].at.toFixed(2)});
 const dragEnd=()=>{if(drag){drag=null;mixDraw()}};$("#parts").addEventListener("pointerup",dragEnd);$("#parts").addEventListener("pointercancel",dragEnd);
-$("#mixplay").onclick=()=>mixPlay();$("#mixplay2").onclick=()=>mixPlay();
+$("#mixplay").onclick=()=>mixPlay();$("#mixstop").onclick=()=>$("#stop").onclick();
+$("#mixmore").onclick=()=>{const o=$("#mixextra");o.hidden=!o.hidden;$("#mixmore").setAttribute("aria-expanded",!o.hidden);$("#mix").classList.toggle("open",!o.hidden);$("#mixmore").textContent=o.hidden?"More":"Less"};
+new ResizeObserver(()=>document.documentElement.style.setProperty("--bar",$("#mix").offsetHeight+"px")).observe($("#mix"));
 $("#mixadd").onclick=()=>{const have=mix.map(p=>kind(p.e)),last=mix[mix.length-1],el=last?last.e.split(".")[1]:"fire",R=rounds.find(r=>r.open)||round;
  const e=["cast","travel","hit"].filter(k=>!have.includes(k)).map(k=>R.events.find(x=>x.id===k+"."+el)).find(Boolean)||R.events.find(x=>x.id==="hit."+el)||R.events[0];
  const p={r:R.id,e:e.id,t:e.variants[0].name,at:last?+(last.at+.4).toFixed(2):0,own:have.includes(kind(e.id))};mix.push(p);mixAuto();mixDraw();mixStore()};
