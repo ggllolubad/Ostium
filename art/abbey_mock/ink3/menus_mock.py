@@ -86,8 +86,8 @@ def panel(S, x, y, z, w, h, name, gilt=False, lean=11, seed=1, ry=0.):
     S_[0] = S; o = lambda k: shell.arch(w - 2 * k, h - 2 * k, 'round', 16, 0, k); U = lambda m: m.rot('y', ry).move(x, y, z); R = lambda m: U(m.rot('x', lean).move(0, .030, .006)); fr = ('brass', '#c09238', '#6a4a20', (.02,)) if gilt else ('wood', '#7a5634', '#4c321e', (1.6, 0, .2, .5)); sh = .5 if gilt else .2
     S.add(R(plate(o(0), .030, .003)), 'wood', '#5a3c24', '#3a2616', (1.6, 0, .2, .4), shine=.15); S.add(R(plate(o(0), .022, .004, [o(.022)]).move(0, 0, -.026)), *fr, shine=sh); S.add(R(plate(o(.018), .012, .002, [o(.026)]).move(0, 0, -.020)), *fr, shine=sh)
     f = w * .70; S.add(U(add([box(-f, f, 0, .020, -.062, .060, .004, (6, 1, 3), .0008, seed), box(-f * .93, f * .93, .018, .046, -.040, .042, .005, (6, 1, 3), .0008, seed + 3)])), 'wood', '#5e4028', '#38250f', (1.6, 0, .25, .5), shine=.18)
-    pl = lambda m: U(m.rot('x', 24).move(0, .020, -.0615)); S.add(pl(plate(A([(-f * .90, 0), (f * .90, 0), (f * .90, .032), (-f * .90, .032)]), .004, .001).move(0, 0, -.002)), 'brass', '#caa04a' if gilt else '#a08450', '#6a4a20', (.05,), shine=.35)
-    k = f * .88; face('plate_' + name[-1], pl(Mesh(A([[-k, .031, -.0026], [k, .031, -.0026], [k, .001, -.0026], [-k, .001, -.0026]]), np.zeros((0, 3), int))).V)
+    pl = lambda m: U(m.rot('x', 24).move(0, .020, -.0615)); S.add(pl(plate(A([(-f * .96, 0), (f * .96, 0), (f * .96, .046), (-f * .96, .046)]), .004, .001).move(0, 0, -.002)), 'brass', '#caa04a' if gilt else '#a08450', '#6a4a20', (.05,), shine=.35)
+    k = f * .94; face('plate_' + name[-1], pl(Mesh(A([[-k, .045, -.0026], [k, .045, -.0026], [k, .001, -.0026], [-k, .001, -.0026]]), np.zeros((0, 3), int))).V)
     inner = o(.024); P = np.c_[inner, np.full(len(inner), -.0112)]; V = R(Mesh(P.copy(), np.zeros((0, 3), int))).V; SPOTS[name] = dict(poly=S.stage(V).tolist(), arch=[[round(float(a / (w - .048) + .5), 4), round(float(1 - (b - inner[:, 1].min()) / (h - .048)), 4)] for a, b in inner], size=[w - .048, h - .048]); SPOTS['_%s_z' % name] = float(S.toC(V.mean(0))[2])
 
 
@@ -97,6 +97,17 @@ def slip(S, name, x, z, w, d, ry=0., seed=1, c=('#d8c8a0', '#a28d62'), y=None):
     rise = lambda u, v: sum(k[i] * np.clip((a * u / (w / 2) + b * v / (d / 2)) - 1.25, 0, 1) ** 1.5 * 3 for i, (a, b) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1)))) + .0008 * np.sin(u * 40 + seed)
     b = kit.B(); b.add(tk.sheet(P, .0005, .0012, rise, .010, seed, .001), 'sheet', c[0], c[1], (0, 0, 0, .5), shine=.04); f = lambda m: m.rot('y', ry).move(x, y, z); [f(m) for m, *_ in b.parts]; put(S, b); a, e = w / 2 * .95, d / 2 * .92
     face(name, f(Mesh(A([[-a, .0022, e], [a, .0022, e], [a, .0022, -e], [-a, .0022, -e]]), np.zeros((0, 3), int))).V)
+
+
+def placecard(S, name, x, z, w, d, ry=0., seed=1, c=('#d8c8a0', '#a28d62'), y=None):
+    """a place card in slip()'s stead: a strip of stiff paper folded over and stood up, its face turned to the eye, so that what is on it is read as a page is and not lying down (Cole, 2026-12-30, of the paths' names; the review's first point of all these tables)"""
+    S_[0] = S; y = (H if y is None else y) + .0008; two = d > .08; h = .112 if d > .15 else .094 if two else .056 if d > .055 else .050; w = w * (1.14 if d > .15 else 1.10 if two else 1.08 if d > .055 else 1.12); an = 30; r = rng(seed + 300)
+    P = tk.ragged([(-w / 2, 0), (w / 2, 0), (w / 2, h), (-w / 2, h)], .006, .0011, 160 + seed); bow = lambda u, v: .0030 * np.sin(u / w * 3.1 + seed) * (v / h) + .0050 * np.clip(np.abs(u) / (w / 2) + np.abs(v / h - .5) * 2 - 1.55, 0, 1)
+    b = kit.B(); q = tk.sheet(P, .0005, .0014, bow, .008, seed, .001); V = q.V.copy(); q.V = np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1); b.add(q, 'sheet', c[0], c[1], (0, 0, 0, .45), shine=.04)
+    lean = lambda m: m.rot('x', an); [lean(m) for m, *_ in b.parts]; t = np.radians(an); top = (h * np.cos(t), h * np.sin(t)); k = h * .92                             # the leaf behind it, folded down from its upper edge
+    bk = grid(lambda u, v: ((u - .5) * w * .985, top[0] * (1 - v), top[1] + .004 + v * k * .62), 10, 4); bk2 = bk.copy(); bk2.F = bk2.F[:, ::-1]; bk2.V = bk2.V + (0, .0012, .0006); b.add(add([bk, bk2]), 'sheet', c[1], '#7c6a48', (0, 0, 0, .3), shine=.03)
+    f = lambda m: m.rot('y', ry * .8).move(x, y, z - d * .20); [f(m) for m, *_ in b.parts]; put(S, b); a = w / 2 * .94
+    face(name, f(lean(Mesh(A([[-a, h * .955, -.0028], [a, h * .955, -.0028], [a, h * .045, -.0028], [-a, h * .045, -.0028]]), np.zeros((0, 3), int)))).V)
 
 
 def ribbon(S, x, z, w=.50, d=.105, c=('#8e2a22', '#541512')):
@@ -156,8 +167,8 @@ def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1,
 
 BOOT = 112.        # its sole away from us
 COM = [('hunt', 'rl_rearguard_horn', .25), ('road', 'rl_spurred_boot', .21), ('purge', 'rl_drum_of_the_charge', .23), ('delve', 'rl_canary_cage', .25), ('escort', 'rl_pilgrim_badge', .20)]
-SUP = [('food_2', .97, 10.61, .155), ('light_2', 1.165, 10.625, .15), ('fl_heal', 1.325, 10.615, .115), ('tools', .92, 10.43, .15), ('medicine', 1.115, 10.43, .11)]
-SN = [(-.005, -.080), (0, -.078), (0, -.072), (-.02, -.092), (.005, -.078)]
+SUP = [('food_2', .915, 10.665, .150), ('light_2', 1.120, 10.675, .145), ('fl_heal', 1.310, 10.665, .115), ('tools', .955, 10.455, .15), ('medicine', 1.165, 10.455, .11)]
+SN = [(0, -.105), (0, -.110), (0, -.105), (-.01, -.105), (0, -.100)]
 DX = (-1.40, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
 PARTY = [('elementalist', -1.82, False, ('#3f7f98', '#1f4654')), ('duelist', -1.04, False, ('#98403c', '#541e1c')), ('bulwark', 1.10, True, ('#6478a4', '#323c56')), ('vessel', 1.92, True, ('#b3a588', '#6d6248'))]
 
@@ -253,7 +264,7 @@ def begin(S, cx, z=10.50, world=None): ribbon(S, cx, 10.318); y = pillow(S, cx, 
 def hero_place(S, cx, i, p): deck(S, cx + DX[i], H, 11.17, p[3], (-7, 4, -3, 6)[i], name='deck_%d' % i, seed=i + 2, w=.135); slip(S, 'slip_%d' % i, cx + DX[i] * .985, 10.925, .245, .180, (3, -2, 2, -3)[i], i + 1)
 def commissions(S, cx, z=10.84):
     cloth(S, cx - .67, cx + .67, z - .165, z + .14, H, ('#4a2320', '#2c1412'))
-    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030, w * dict(delve=.56, purge=.60).get(n, .82), 'com_' + n, turn=BOOT if n == 'road' else None); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .058, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)
+    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030 + (.030 if slip is placecard else 0) + (.012 if n == 'escort' and slip is placecard else 0), w * dict(delve=.56, purge=.60).get(n, .82), 'com_' + n, turn=BOOT if n == 'road' else None); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .058, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)
 
 
 def where(S, cx): hanging(S, cx - 1.29, 2.015, 11.0); S.lamp((cx - 1.1, 2.25, 10.1), '#ffcf9a', .34, .1, 5, .5)

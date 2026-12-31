@@ -142,10 +142,15 @@ def charter():
     for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(sx, .010, -d / 2 + .050)
     f_ = lambda m: m.rot('y', -1.6).move(x, .016, z); TAB['charter'] = f_(Mesh(A([[X0, .010, .405], [X1, .010, .405], [X1, .010, -.415], [X0, .010, -.415]]), np.zeros((0, 3), int))).V.tolist(); b.parts += k.parts; return turn(b, f_)
 def name(i):
-    """a strip of paper before each who stands there: a name, and what they do"""
-    b = kit.B(); w, d, x, z = .80, .34, (-1.16, 0., 1.15)[i], 3.06; P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .014, .0020, 90 + i); ris = lambda u, v: .020 * np.clip(np.abs(u) / (w / 2) - .72, 0, 1) ** 1.5 * 3 + .0020 * (1 + geo.fbm(np.stack([u * 8, v * 8, 0 * u + i], -1), 6, 3)) + .0030 * np.exp(-((u - .02) / .012) ** 2)
-    b.add(tk.sheet(P, .001, .0016, ris, .010, 20 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .6), shine=.04); f = lambda m: m.rot('y', (2.5, -1, -2.5)[i]).move(x, .012, z)
-    a, e = w * .46, d * .44; TAB['name_%d' % i] = f(Mesh(A([[-a, .005, e], [a, .005, e], [a, .005, -e], [-a, .005, -e]]), np.zeros((0, 3), int))).V.tolist(); return turn(b, f)
+    """a board that stands on its own feet before each who stands there, a sheet of paper nailed to it: a name, and what they do. Upright and turned to us, so that it is read as a page is (Cole, 2026-12-30: lying on the ground they were too hard to read)"""
+    b = kit.B(); w, h, x, z = .84, .262, (-1.13, 0., 1.13)[i], 2.97; y0 = .038; r = rng(70 + i)
+    for k in range(2): v0, v1 = (y0, y0 + h * .505) if k == 0 else (y0 + h * .515, y0 + h); b.wood(roughen(box(-w / 2 - .006 * r.random(), w / 2 + .006 * r.random(), v0, v1, 0, .022, .005, (16, 4, 1), .0010, 5 + k + 3 * i), .0012, 30, 3), ('#5c4029', '#38260f'), 2.2, .5)       # two planks
+    for s_ in (-1, 1): b.wood(box(s_ * w * .36 - .017, s_ * w * .36 + .017, 0, y0 + h * .96, .022, .044, .003, (2, 8, 1), .001, 9 + s_), ('#4a3220', '#2c1c0e'), 2.2, .4); b.wood(box(s_ * w * .36 - .021, s_ * w * .36 + .021, -.004, .030, -.070, .115, .004, (2, 3, 6), .001, 11 + s_), ('#4a3220', '#2c1c0e'), 2.2, .4)      # battens and feet
+    pw, ph = w - .075, h - .034; P = tk.ragged([(-pw / 2, 0), (pw / 2, 0), (pw / 2, ph), (-pw / 2, ph)], .011, .0018, 90 + i); ris = lambda u, v: .0016 * (1 + geo.fbm(np.stack([u * 8, v * 8, 0 * u + i], -1), 6, 3)) + .010 * np.clip(np.abs(u) / (pw / 2) + np.abs(v - ph / 2) / (ph / 2) - 1.62, 0, 1)
+    q = tk.sheet(P, .001, .0014, ris, .009, 20 + i, .001); V = q.V.copy(); q.V = np.stack([V[:, 0], V[:, 2] + y0 + .017, -V[:, 1] - .0015], 1); n_ = np.cross(q.V[q.F[:, 1]] - q.V[q.F[:, 0]], q.V[q.F[:, 2]] - q.V[q.F[:, 0]])
+    b.add(q, 'sheet', '#dccca4', '#a69064', (0, 0, 0, .5), shine=.04); b.iron(add([ball(.0068, .0068, .0040, 10).move(sx * (pw / 2 - .020), y0 + .017 + (ph - .018 if up_ else .018), -.006) for sx in (-1, 1) for up_ in (0, 1)]), .25)
+    f = lambda m: m.rot('x', -9).rot('y', (3, 0, -3)[i]).move(x, .012, z); a = pw * .47
+    TAB['name_%d' % i] = f(Mesh(A([[-a, y0 + .017 + ph - .012, -.004], [a, y0 + .017 + ph - .012, -.004], [a, y0 + .017 + .012, -.004], [-a, y0 + .017 + .012, -.004]]), np.zeros((0, 3), int))).V.tolist(); return turn(b, f)
 
 
 def vow3(i):
@@ -167,20 +172,35 @@ def wax(b, X, Y, R_, seal, z=0.):
     t = np.linspace(0, np.pi, 14); w_, h_ = R_ * .72, R_ * 1.02; P = np.concatenate([[(-w_ / 2, -h_ * .45), (w_ / 2, -h_ * .45)], np.stack([np.cos(t) * w_ / 2, h_ * .55 - w_ / 2 + np.sin(t) * w_ / 2], 1)]); put(tube(np.c_[P, np.full(16, -.0212)], .0024, 6, closed=True)); [put(tube([(v, -R_ * .40, -.0214), (v, R_ * .22, -.0214)], .0026, 6)) for v in A(((0,), (-.0085, .0085), (-.0125, 0, .0125))[seal]) * R_ / .066]
 
 
-VX = (-.80, 0.0, .80)
+VX = (-.84, 0.0, .84)
 def writ(i):
-    """a vow written out, not yet sworn: a leaf of rag paper that was folded in three and will not lie flat, its lower edge torn, held by the order's wax on two ends of linen"""
-    b = kit.B(); r = rng(40 + i); w, d = .70, .55; x, z = VX[i], 2.60; O = [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]; P = tk.ragged(O, .012, .0022, 50 + i)
+    """a vow written out, not yet sworn, and what is given for it on the same leaf: a sheet of rag paper that was folded and will not lie flat, a stroke of red penwork across its middle; above it the vow, below it the bargain, which lies there on the paper; at the foot the order's wax on two ends of linen"""
+    b = kit.B(); r = rng(40 + i); w, d = .735, .98; x, z = VX[i], 2.335; O = [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]; P = tk.ragged(O, .012, .0022, 50 + i)
     lo = P[:, 1] < -d / 2 + .012; P[lo, 1] += np.abs(geo.fbm(np.stack([P[lo, 0] * 26, 0 * P[lo, 0] + i, 0 * P[lo, 0]], -1), 5 + i, 3)) * .030
-    def rise(u, v): f = sum(k * np.exp(-((v - c - .012 * np.sin(u * 5 + i)) / .010) ** 2) for c, k in ((-.088, .0030), (.040, .0032))); e = np.maximum(np.abs(u) / (w / 2), 0) ** 6 * (.022 + .010 * np.sin(v * 9 + i)) + (np.maximum(np.abs(v) / (d / 2), 0) ** 7) * .014; return f + e + .0022 * geo.fbm(np.stack([u * 9, v * 9, 0 * u + i], -1), 8, 3)
+    def rise(u, v): f = sum(k * np.exp(-((v - c - .012 * np.sin(u * 5 + i)) / .010) ** 2) for c, k in ((-.20, .0032), (.215, .0034))) + .0028 * np.exp(-((u - .015 - .006 * np.sin(v * 8 + i)) / .010) ** 2); e = np.maximum(np.abs(u) / (w / 2), 0) ** 6 * (.020 + .010 * np.sin(v * 9 + i)) + (np.maximum(np.abs(v) / (d / 2), 0) ** 9) * .016; return f + e + .0022 * geo.fbm(np.stack([u * 9, v * 9, 0 * u + i], -1), 8, 3)
     b.add(tk.sheet(P, 0, .0016, rise, .009, 5 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .55), shine=.04)
-    for s_, a_, l_ in ((-1, 9, .150), (1, -13, .128)):
-        W_ = .0190; m = grid(lambda p, q: ((q - .5) * 2 * W_, .016 + .004 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m = m if True else m; m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0016, 0); g_ = lambda q: q.rot('y', a_).move(s_ * .014, 0, -d / 2 + .030); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 700, .1); b.cord(g_(add([tube([(q, .017, -l_ + .002), (q + r.normal() * .003, .008, -l_ - r.uniform(.006, .016))], .0009, 4) for q in np.linspace(-W_, W_, 8)])), ('#cbbb96', '#8b7a5a'))
-    k = kit.B(); wax(k, 0, 0, (.058, .062, .067)[i], i)
+    S_ = lambda Q, n=10: smooth_path([(p[0], 0, p[1]) for p in Q], n)[:, [0, 2]]; m_ = .010; Q = S_([(-.300, m_), (-.20, m_ + .006), (-.09, m_ - .004), (-.045, m_ + .016), (0, m_), (.045, m_ - .016), (.09, m_ + .004), (.20, m_ - .006), (.300, m_)]); Q2 = S_([(-.09, m_ - .004), (-.045, m_ - .018), (0, m_), (.045, m_ + .018), (.09, m_ + .004)])
+    b.paint(add([tube(np.stack([q[:, 0], rise(q[:, 0], q[:, 1]) + .0042, q[:, 1]], 1), .0026, 5) for q in (Q, Q2)]), '#8e2a20', ink=0)
+    for s_, a_, l_ in ((-1, 9, .120), (1, -13, .104)):
+        W_ = .0190; m = grid(lambda p, q: ((q - .5) * 2 * W_, .016 + .004 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0016, 0); g_ = lambda q: q.rot('y', a_).move(s_ * .014 + w * .33, 0, -d / 2 + .034); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 700, .1); b.cord(g_(add([tube([(q, .017, -l_ + .002), (q + r.normal() * .003, .008, -l_ - r.uniform(.006, .016))], .0009, 4) for q in np.linspace(-W_, W_, 8)])), ('#cbbb96', '#8b7a5a'))
+    k = kit.B(); wax(k, 0, 0, (.052, .056, .060)[i], i)
     for q in k.parts: q[0].rot('x', 90); V = q[0].V
     up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1
-    for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(0, .008, -d / 2 + .030)
-    f_ = lambda m: m.rot('y', (4, -2, -5)[i]).move(x, .014, z); TAB['vow_%d' % i] = f_(Mesh(A([[-w * .45, .012, d * .43], [w * .45, .012, d * .43], [w * .45, .012, -d * .16], [-w * .45, .012, -d * .16]]), np.zeros((0, 3), int))).V.tolist(); b.parts += k.parts; return turn(b, f_)
+    for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(w * .33, .010, -d / 2 + .034)
+    f_ = lambda m: m.rot('y', (2.5, -1, -2.5)[i]).move(x, .014, z); fc = lambda x0, x1, z0, z1: f_(Mesh(A([[x0, .010, z1], [x1, .010, z1], [x1, .010, z0], [x0, .010, z0]]), np.zeros((0, 3), int))).V.tolist(); TAB['vow_%d' % i] = fc(-w * .455, w * .455, .042, d * .455); FACE2['vow_%d' % i] = fc(-w * .455 + .235, w * .455, -d * .43, -.018); b.parts += k.parts; return turn(b, f_)
+FACE2 = {}
+
+
+def heading():
+    """a long strip of paper laid along the head of the blanket: what is done here, written large"""
+    b = kit.B(); w, d = 1.30, .150; r = rng(8); P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .010, .0016, 210); ris = lambda u, v: .012 * np.clip(np.abs(u) / (w / 2) - .86, 0, 1) * 5 + .0020 * (1 + geo.fbm(np.stack([u * 8, v * 9, 0 * u], -1), 6, 3)) + sum(.0036 * np.exp(-((u - c - .1 * v) / .008) ** 2) for c in (-.31, .02, .34)); b.add(tk.sheet(P, .002, .0014, ris, .009, 9, .001), 'sheet', '#d9caa1', '#a08a5e', (0, 0, 0, .5), shine=.04)
+    for s_ in (-1, 1): b.iron(ball(.0085, .0060, .0085, 12).move(s_ * (w / 2 - .030), .012, .046 * s_), .2)
+    f = lambda m: m.rot('y', .4).move(MID[0], .0135, MID[1]); a, e = w * .465, d * .46; TAB['heading'] = f(Mesh(A([[-a, .004, e], [a, .004, e], [a, .004, -e], [-a, .004, -e]]), np.zeros((0, 3), int))).V.tolist(); return turn(b, f)
+
+
+def tome():
+    """a legend each: the book of deeds, lying open on the blanket before the lantern"""
+    b = book(); return turn(b, lambda m: m.move(-MID[0], 0, -MID[1]).rot('y', -6).scale(1.15, 1.15, 1.15).move(0, .012, 2.02))
 
 
 def sign():
@@ -201,7 +221,7 @@ def spread():
     return b
 STEP = (.22, .66, 1.10)
 import table_kit as tk
-T = dict(waystone=(LAMP, waystone), knife=(OVER, knife), whet=(OVER, whet), rope=(OVER, rope), book=(OVER, book)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note), 'helm': (OVER, helm), 'scales': (OVER, scales), 'still_light': (OVER, still_light), 'quick': (OVER, quick)}); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
+T = dict(waystone=(LAMP, waystone), knife=(OVER, knife), whet=(OVER, whet), rope=(OVER, rope), book=(OVER, book)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note), 'helm': (OVER, helm), 'scales': (OVER, scales), 'still_light': (OVER, still_light), 'quick': (OVER, quick)}); T['tome'] = (LAMP, tome); T['heading'] = (OVER, heading); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
 
 
 def one(a):
@@ -209,17 +229,17 @@ def one(a):
     if isinstance(f, str):                                                                # a thing the game has, drawn for this place at its full fineness
         import spoils
         s = tc.Cam(**J['camera']).stage(A((GX[int(n[-1])], .014, 2.02))); pl = dict(at=[float(s[0]), float(s[1])], y=.014, m=(.27, .24, .215, .235)[int(n[-1])], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, f, pl, 3.2); import cv2; sh = np.clip(cv2.GaussianBlur(sh, (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8); Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; return n, w
-    b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = (0.0, .0, 4.42) if n == 'waystone' else (MID[0], .012, MID[1]) if n.startswith(('knife', 'hammer')) else (float(V[:, 0].mean()), .012, float(V[:, 2].mean())); s = tc.Cam(**J['camera']).stage(A(at)); pl = dict(at=[float(s[0]), float(s[1])], y=at[1], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, 3.2 if n[:3] in ('way', 'vow', 'spr', 'sig', 'cha', 'nam') else 2.4)
-    if n[:4] in ('char', 'name', 'spre', 'note', 'sign'): import cv2; sh = np.clip(cv2.GaussianBlur(cv2.medianBlur(sh, 5), (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8)      # broad flat sheets: the light under their edge is grainy
-    Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; w['m'] = list(at); w['face'] = TAB.get(n); return n, w
+    b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = (0.0, .0, 4.42) if n == 'waystone' else (MID[0], .012, MID[1]) if n.startswith(('knife', 'hammer')) else (float(V[:, 0].mean()), .012, float(V[:, 2].mean())); s = tc.Cam(**J['camera']).stage(A(at)); pl = dict(at=[float(s[0]), float(s[1])], y=at[1], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, 3.2 if n[:3] in ('way', 'vow', 'spr', 'sig', 'cha', 'nam', 'owe', 'tom') else 2.4)
+    if n[:4] in ('char', 'name', 'spre', 'note', 'sign', 'head'): import cv2; sh = np.clip(cv2.GaussianBlur(cv2.medianBlur(sh, 5), (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8)      # broad flat sheets: the light under their edge is grainy
+    Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; w['m'] = list(at); w['face'] = TAB.get(n); w['face2'] = FACE2.get(n); return n, w
 
 
 def ship(src, names):
     """into the game: assets/art/ui/page (scripts/written_on.gd)"""
     D = os.path.join(ROOT, 'assets/art/ui/page'); os.makedirs(D, exist_ok=True); T_ = json.load(open(os.path.join(src, 'things.json'))); f = os.path.join(D, 'things.json'); O = json.load(open(f)) if os.path.exists(f) else {}
-    for n in names: Image.open(os.path.join(src, n + '.png')).save(os.path.join(D, n + '.webp'), quality=92, method=6); Image.open(os.path.join(src, n + '_s.png')).convert('RGB').save(os.path.join(D, n + '_s.webp'), quality=90, method=6); O[n] = {k: T_[n][k] for k in ('o', 'w', 'so', 'sw', 'at', 'm', 'face') if T_[n].get(k) is not None}
+    for n in names: Image.open(os.path.join(src, n + '.png')).save(os.path.join(D, n + '.webp'), quality=92, method=6); Image.open(os.path.join(src, n + '_s.png')).convert('RGB').save(os.path.join(D, n + '_s.webp'), quality=90, method=6); O[n] = {k: T_[n][k] for k in ('o', 'w', 'so', 'sw', 'at', 'm', 'face', 'face2') if T_[n].get(k) is not None}
     json.dump(O, open(f, 'w'), separators=(',', ':'))
-PAGE = 'sign spread charter name_0 name_1 name_2 note whet rope book helm scales still_light quick waystone vow_0 vow_1 vow_2'.split()
+PAGE = 'sign spread charter name_0 name_1 name_2 note whet rope book helm scales still_light quick waystone vow_0 vow_1 vow_2 tome heading'.split()
 
 
 if __name__ == '__main__':
