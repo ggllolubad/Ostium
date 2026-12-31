@@ -158,6 +158,10 @@ void fragment() {
 		float like = dot(own_c, lit_c) / max(length(own_c) * length(lit_c), 1e-3);
 		hue = pow(hue, vec3(mix(mix(1.5, 1.05, smoothstep(0.45, 1.1, length(lit_c))), mix(1.75, 0.9, smoothstep(-0.2, 0.7, like)), smoothstep(0.1, 0.45, sat))));
 		c *= hue / max(dot(hue, LUMA), 1e-3) * (1.18 * pow(mean / 0.62, mean < 0.62 ? 1.0 : 0.45) + 0.6 * glow);
+		// strong light makes a thing bright, not white: cloth, skin, wood and stone keep their own colour in it (olive sackcloth stood as white linen in a
+		// pale nave). Metal may flash
+		float up = dot(c, LUMA) / max(dot(alb.rgb, LUMA), 0.02), top = mix(0.42, 1.2, metal);
+		c *= up > 1.0 ? (1.0 + top * (1.0 - exp(-(up - 1.0) / top))) / up : 1.0;
 		// what burns by itself is not dimmed
 		float own = smoothstep(0.84, 0.95, alb.r) * smoothstep(0.35, 0.55, alb.r - alb.b);
 		c = mix(c, alb.rgb, own);
