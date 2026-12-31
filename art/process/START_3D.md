@@ -5,6 +5,13 @@ Everything a person or a chat that knows nothing of the earlier ones needs to bu
 ## In one paragraph
 Each figure is a solid model written in Python (metres, real gear), drawn in ink by our own pen (`pen.c`) from the fight's side-on angle, and cut into layers that the game's skeleton moves. The figure carries no light: the game's shader lights it from the room it stands in and then draws tones and hatching. The game itself stays 2D and side-on.
 
+## Effort: check it before anything else
+Cole, 2026-12-31: the Elementalist chat ran on medium effort for its first six hours, "that's kind of a problem". A chat opened by a scheduled task starts on the model's default, which is medium for Opus 5.6, and whoever opens it cannot set more.
+1. **First command of a new chat:** `echo $CLAUDE_EFFORT`. It must say `high` or more.
+2. If it says less: tell Cole in one line (he changes it in that chat's model picker). Until then only set-up, reading and rough bodies.
+3. **Makers and graders are always started with effort `high`** (the Agent tool takes `effort`), whatever the chat itself runs on. This is a standing instruction of the project.
+4. What was made or graded on less counts as a first build: it is graded again, whole list, by a grader on `high`, before it goes to Cole as finished.
+
 ## Set up (once a machine; 10 minutes, up to 25 on two busy processors)
 ```
 git clone -b art-3d https://github.com/ggllolubad/Ostium.git && cd Ostium
