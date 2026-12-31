@@ -7,7 +7,7 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from room_look import lk
 Image.MAX_IMAGE_PIXELS = None
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')) + '/'; SC = R + 'art/party/scenes/'; room = sys.argv[1]; ms = float(sys.argv[2]) if len(sys.argv) > 2 else 2.6; S = 3.5
-DEF = os.environ.get('RK3_DEF', '').split()
+DEF = os.environ.get('RK3_DEF', '-DUNITE=1').split()   # the middle things and the near frame take the room's light (room3/unite.h)
 T = os.environ.get('FT', '/home/claude/team/tmp/rooms_fast/') ; os.makedirs(T, exist_ok=True); b = T + room; crop = sys.argv[3:7]; t0 = time.time()
 js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(SC + 'bg_' + room + '.js')})"
 open(b + '.look.json', 'w').write(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])

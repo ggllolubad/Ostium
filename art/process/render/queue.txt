@@ -1,9 +1,79 @@
 # One line, one job on GitHub (workflow "Art renders"). Pushing a change of this file to sharp-4k starts a run of ALL lines: leave only what is to be drawn now.
 #   room <room>                    a fight room, 3.5 rays per unit, all three layers and its lights
+#   whole <room>                   the same, and the strip of floor under it (low): use this whenever a room is drawn again
 #   figures [--px 1.5] <key>...    foes from their scripts (figures_dense.py --redrawn)
 #   keepers <ky_x|folk_x>...       the abbey's people        event <id>...   event pictures
 #   look strips <foe>...          the game's own poses, one sheet a foe      look rooms <room>...   a real fight in each room    look events <id>...   an event as the player sees it    (about 12 minutes: it imports the game first)
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd setting_desk bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py desk 2.0 .7'
+whole barrow_boss
+whole barrow_hall
+whole barrow_mound
+whole barrow_tomb
+whole baths_boss
+whole baths_cistern
+whole baths_furnace
+whole baths_pool
+whole belfry
+whole brine_grotto
+whole coast_boss
+whole coast_cliffs
+whole coast_cove
+whole coast_light
+whole crypt_stair
+whole crypt_vault
+whole fleet_boss
+whole fleet_deck
+whole fleet_hold
+whole fleet_ice
+whole foundry_boss
+whole foundry_floor
+whole foundry_mould
+whole foundry_roof
+whole garden_boss
+whole garden_grove
+whole garden_heart
+whole garden_hedge
+whole garden_walk
+whole hive_boss
+whole hive_brood
+whole hive_comb
+whole hive_road
+whole hive_spires
+whole mire_bog
+whole mire_boss
+whole mire_drown
+whole mire_hut
+whole nave
+whole ossuary
+whole pits_boss
+whole pits_chapel
+whole pits_shaft
+whole pits_vent
+whole pyre_boss
+whole pyre_crypt
+whole pyre_nave
+whole pyre_stake
+whole rime_boss
+whole rime_breach
+whole rime_crevasse
+whole rime_glacier
+whole rime_hall
+whole silence_boss
+whole silence_camp
+whole silence_rift
+whole silence_shrine
+whole silence_tundra
+whole sky_boss
+whole sky_choir
+whole sky_gate
+whole sky_ruins
+whole sky_throne
+whole spire_boss
+whole spire_dome
+whole spire_orrery
+whole spire_stair
+whole spire_top
+whole stair
+whole throne

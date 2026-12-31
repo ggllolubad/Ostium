@@ -19,7 +19,8 @@ LOOK = dict(
     ink="#0b0a0c", shadow="#101a24", air="#22343c", airz=[9, 30], airk=.5, sun="#dfeeea", sunk=1.5, lampk=1.25, fill="#6b7c88", fillk=.2, amb="#33424e", ambk=.42,
     bounce=1., kin=.38,   # unite.h: how strongly the middle things and the near frame take the colours round them
     steps=5, soft=.24, smooth=.22, gamma=.62, shaft="#cfe4e2", shaftk=2.6, hatch=[2.3, .32], hatchat=[.42, .2], line=[.55, 1.15], edge=.5,
-    water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6,
+    water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6, foretop=0,   # 0: measured from the far picture
+   
     mirrorsky="#9fb4b6", sky_id=-1, skyair=0,   # rooms1: what the water shows of open sky; the sky's own id (it takes no air)
     skin=0, ground=[],   # rooms1: ids that lie into one another (flags, silt, a skin of water): no outline is drawn between them
     emline=1.0, bloom=None, streaks=None,   # rooms3: how black the pen is on what glows; light in the air, rain and sparks: see fx.py
@@ -83,7 +84,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     un = G.shape[-1] > 26 and L["bounce"] > 0
     if un:   # unite.h: a thing in the room (not the room itself) is coloured and modelled by what stands round it
         bo = np.clip(G[..., 24:27], 0, 3); bl = bo @ np.float32([.3, .59, .11]); th = (bl > 0).astype(np.float32); hue = np.clip(bo / np.maximum(bl, 1e-3)[..., None], .45, 1.9)
-        k = (L["kin"] * th)[..., None]; g_ = (al @ np.float32([.3, .59, .11]))[..., None]; al = al * (1 - k) + g_ * hue * k   # pulled toward the colour of the light round it, never past it
+        g_ = (al @ np.float32([.3, .59, .11]))[..., None]; k = (L["kin"] * th)[..., None] * (1 - .7 * ss(.34, .62, g_)); al = al * (1 - k) + g_ * hue * k   # pulled toward the colour of the light round it, never past it
     wob = noise(sh_, x0, y0, 5 * S, 3) * .5 + noise(sh_, x0, y0, 1.7 * S, 4) * .35
     lum = L["sunk"] * G[..., 8] + L["lampk"] * G[..., 9]
     if un: lum = lum + th * bl * L["bounce"] * .5
@@ -95,7 +96,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     # the light's own colour: sun and lamps by their share, the weak fill for the rest
     w = np.stack([L["sunk"] * G[..., 8], L["lampk"] * G[..., 9], np.full(sh_, .05, np.float32)] + ([th * bl * L["bounce"] * .5] if un else []), -1); w /= w.sum(-1, keepdims=True)
     col = w[..., :1] * rgb(L["sun"]) + w[..., 1:2] * G[..., 10:13] + w[..., 2:3] * rgb(L["fill"])
-    if un: col = col + w[..., 3:4] * hue
+    if un: col = col + w[..., 3:4] * (.5 + .5 * hue)
     am = rgb(L["amb"]) * L["ambk"]; am = am * (1 - .55 * th[..., None]) + bo * (L["bounce"] * .24 * th)[..., None] if un else am   # its dark side holds the room's own colours, not one flat dark
     out = al * (am * (.35 + .65 * ao[..., None]) + col * t2[..., None] * 1.55)
     out = out + (rgb(L["shadow"]) * .30) * (1 - np.clip(t2, 0, 1))[..., None] ** 2 * (al.mean(-1, keepdims=True) > .02)
@@ -104,7 +105,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     if G.shape[-1] > 20 and (gv := np.clip(G[..., 20:23], 0, 4) * L["glow"]).any():
         m = gv.max(-1); q = m * 9 + wob * .3; f = q - np.floor(q); q = (np.floor(q) + ss(.5 - L["soft"], .5 + L["soft"], f)) / 9; out = out + gv * ((.55 * q + .45 * m) / np.maximum(m, 1e-4))[..., None]; t2 = np.clip(t2 + m * .8, 0, 1.3)
     out = np.where(G[..., 18:19] > 0, al * (1 + G[..., 18:19]), out)
-    return out, t2
+    return out, (t2 * (1 - .5 * w[..., 3] * th) if un else t2)   # the light thrown back does not wash the pen strokes away
 
 
 def hatch(G, t, L, S, x0, y0):
@@ -198,6 +199,9 @@ def main():
     Vl = read(pre + ".v") if grp == 0 else None
     SS = int(os.environ.get("INK_SS", "1")); RS = float(os.environ.get("INK_RS", S)); raw = G; OS = S
     if SS > 1 or RS != S: S = S * SS; G = Up(raw, RS, S, X0, Y0); R = Up(R, RS, S, X0, Y0) if R is not None else None
+    if grp == 2 and not L["foretop"]:   # how light the room behind is: the near frame's lights stay under that
+        f = os.environ.get("INK_FAR") or sys.argv[2].replace(".i2.", ".i0."); q = cv2.imread(f) if os.path.exists(f) else None
+        L["foretop"] = .2 if q is None else float(np.clip(np.percentile(cv2.resize(q, (148, 48), interpolation=cv2.INTER_AREA)[:, :, ::-1] @ np.float32([.3, .59, .11]) / 255, 72), .1, .6)); print("foretop", round(L["foretop"], 3))
     H, W = G.shape[:2]; img = np.zeros((H, W, 4 if grp else 3), np.uint8); T, M = 1100 if SS < 2 else 1400, int(24 * S); ox, oy = int(X0 * S), int(Y0 * S)
     if A is not None:
         A = cv2.GaussianBlur(np.array(A[..., 0]), (0, 0), 1.6)
@@ -254,6 +258,8 @@ def main():
                 v = 1 - L["vig"] * (np.abs(Xu / 1480 - .5) * 2) ** 2.6; c = c * v[..., None]; qa, qb, qk = L["quiet"]; c = c * (1 - qk * ss(qa - 30, qa + 30, Yu) * ss(qb + 60, qb, Yu))[..., None]
             if grp == 2 and g.shape[-1] > 26:   # the near frame lies in the same dark edges of the picture as the room behind it
                 c = c * (1 - L["vig"] * .6 * (np.abs(Xu / 1480 - .5) * 2) ** 2.6)[..., None]
+            if grp == 2 and g.shape[-1] > 26:   # it stands before the picture and must not outshine it: its lights are held under `foretop`
+                q = c * L['forek']; u = (q @ np.float32([.3, .59, .11]))[..., None]; m = L['foretop']; c = np.where(g[..., 18:19] > .004, c, c * np.where(u > m, (m + (u - m) * .35) / np.maximum(u, 1e-4), 1))
             if grp == 2: c = c * np.where(g[..., 18:19] > .004, .96, L['forek'])   # the near frame is dimmed, but not a flame or a lit pane in it
             m = np.mean(c, -1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)
             sy, sx = slice(ty - y0, ty2 - y0), slice(tx - x0, tx2 - x0); img[ty:ty2, tx:tx2, :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)

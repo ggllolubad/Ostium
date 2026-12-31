@@ -8,7 +8,7 @@
 #include <unordered_map>
 #include <mutex>
 #ifndef SETTLE
-#define SETTLE .55f        // a room may say how much of its floor clings to its things
+#define SETTLE .4f        // a room may say how much of its floor clings to its things
 #endif
 // SEE (main.h): which groups a light ray asks (0: as the layer says)
 static float LK[9] = {1.5f, .87f, .93f, .92f, 1.25f, .42f, .20f, .26f, .30f};      // the look's sun (strength, colour), lamps, dark (strength, colour): RK3_LOOK, set by draft.py and rooms_fast.py
@@ -39,5 +39,5 @@ static v3 bounce(v3 p, v3 n, v3 view) {      // view: from the point to the eye
 static void settle(Sf &s) {
   if (SETTLE <= 0 || s.em.x + s.em.y + s.em.z > 0) return; int v0 = VIS; VIS = 1; v3 q = s.p; float down = 9; for (int i = 0; i < 14; i++) { PX = .02f; float d = map(q).d; if (d < .02f) { down = s.p.y - q.y; break; } q.y -= fmaxf(d * .8f, .02f); if (s.p.y - q.y > .9f) break; }
   if (down < 9) { H h = map(q); if (h.id < 1000 && h.id != WATER_ID) { Sf g; memset(&g, 0, sizeof g); g.p = q; g.n = V(0, 1, 0); g.v = s.v; g.id = h.id; g.Z = s.Z; g.px = s.px; g.al = V(.3f, .3f, .3f); surf(g);
-      float m = ns(s.p * 7.f) * .5f + ns(s.p * 19.f) * .3f, k = ss(.34f, .0f, down + m * .16f) * .95f * (1 - ss(.45f, .85f, s.n.y)); k = sat(k) * SETTLE; s.al = s.al * (1 - k) + g.al * .86f * k; s.wet = mixf(s.wet, fmaxf(g.wet, 0), k); s.ln *= 1 - .4f * k; } }
+      float m = ns(s.p * 7.f) * .5f + ns(s.p * 19.f) * .3f, k = ss(.34f, .0f, down + m * .16f) * .95f * (1 - ss(.45f, .85f, s.n.y)); k = sat(k) * SETTLE; s.al = s.al * (1 - k) + g.al * .6f * k; s.wet = mixf(s.wet, fmaxf(g.wet, 0), k); s.ln *= 1 - .4f * k; } }
   VIS = v0; }

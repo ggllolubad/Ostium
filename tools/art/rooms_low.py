@@ -13,13 +13,13 @@ R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 T = os.environ.get('FT', '/home/claude/team/tmp/rooms_low/'); os.makedirs(T, exist_ok=True)
 S, RAYS, TOP, A, JOIN, END = 3.5, 2.5, 440, 468, 480, 624   # the pen needs some rows above what is kept; rays a unit; first row drawn, first kept, where the picture ends, last
 SOFT = 'silence_boss silence_rift silence_camp silence_tundra rime_glacier'.split()   # near snow that lies lower than the floor behind it: it melts into the ground below the join
-DEF = os.environ.get('RK3_DEF', '').split()
+DEF = os.environ.get('RK3_DEF', '-DUNITE=1').split()   # the middle things and the near frame take the room's light (room3/unite.h)
 px = lambda v: int(round(v * S)); ov = px(JOIN) - px(A)
 
 
 def ink(b, g):
     for go in range(4):   # OpenCV's remap fails now and then for no reason of ours
-        if not s.run([sys.executable, SC + 'room3/ink.py', f'{b}.g{g}', f'{b}.i{g}.png', str(S), str(g), b + '.look.json', '0', str(TOP)], stdout=s.DEVNULL, env=dict(os.environ, INK_SS='2', INK_RS=str(RAYS))).returncode: break
+        if not s.run([sys.executable, SC + 'room3/ink.py', f'{b}.g{g}', f'{b}.i{g}.png', str(S), str(g), b + '.look.json', '0', str(TOP)], stdout=s.DEVNULL, env=dict(os.environ, INK_SS='2', INK_RS=str(RAYS), INK_FAR=ART + os.path.basename(b) + '_far.webp')).returncode: break
     else: sys.exit('ink failed: ' + b)
     return np.array(Image.open(f'{b}.i{g}.png').convert('RGBA' if g else 'RGB'))[px(A - TOP):px(END - TOP)].astype(np.float32)
 

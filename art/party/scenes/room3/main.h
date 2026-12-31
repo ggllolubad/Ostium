@@ -31,7 +31,7 @@
 #ifndef SHAFT
 #define SHAFT 0
 #endif
-// UNITE: the middle things are part of the far picture and everything near takes the room's light (unite.h). 0: the old layers, and the default until Cole has seen the trial (2026-12-30); try it with RK3_DEF=-DUNITE=1 in draft.py
+// UNITE: the middle things are part of the far picture and everything near takes the room's light (unite.h). 0: the old layers. The room tools (rooms_fast.py, rooms_low.py, draft.py) ask for 1 (Cole, 2026-12-30); the camp, floor and stage-light cameras, which borrow these scenes, keep 0
 #ifndef UNITE
 #define UNITE 0
 #endif

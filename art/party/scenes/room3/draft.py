@@ -25,7 +25,7 @@ env = dict(os.environ); env.setdefault("OMP_NUM_THREADS", "1")
 src = open(os.path.join(D, "..", f"bg_{room}.js")).read()
 js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(os.path.join(D, '..', f'bg_{room}.js'))})"
 open(b + ".look.json", "w").write(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
-if not relook: subprocess.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", *([os.environ["RK3_DEF"]] if "RK3_DEF" in os.environ else []), *([f"-DGCELL={cell}f"] if cell else []), "-o", b + ".bin", os.path.join(D, room + ".cpp")], check=True)
+if not relook: subprocess.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", os.environ.get("RK3_DEF", "-DUNITE=1"), *([f"-DGCELL={cell}f"] if cell else []), "-o", b + ".bin", os.path.join(D, room + ".cpp")], check=True)
 _l = json.load(open(b + ".look.json")); _c = lambda h: [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]; env["RK3_LOOK"] = " ".join("%.4f" % v for v in [_l.get("sunk", 1.5), *_c(_l.get("sun", "#dfeeea")), _l.get("lampk", 1.25), _l.get("ambk", .42), *_c(_l.get("amb", "#33424e"))])
 if not relook: subprocess.run([b + ".bin", b, scale, groups, *crop], check=True, env=env)
 t1 = time.time()
