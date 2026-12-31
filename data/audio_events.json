@@ -496,7 +496,7 @@
  },
  "creatures": {
   "barrow_draugr": "undead",
-  "plague_wolf": "canine",
+  "plague_wolf": "plague_wolf",
   "frostbit_leper": "human_male",
   "mold_wight": "undead",
   "grave_worm": "vermin",
@@ -523,7 +523,7 @@
   "votive_pilgrim": "human_male",
   "physic_of_the_waters": "human_male",
   "lustral_priest": "human_male",
-  "lapdog": "canine",
+  "lapdog": "lapdog",
   "hypocaust_roaches": "insect",
   "pump_mule": "beast",
   "bath_mistress": "human_female",
@@ -585,7 +585,7 @@
   "ice_edge_orca": "aquatic",
   "icewed_captain": "human_male",
   "frost_selkie": "aquatic",
-  "white_bear": "beast",
+  "white_bear": "white_bear",
   "ships_surgeon": "human_male",
   "leviathan_ice": "aquatic",
   "the_broadside": "construct",
@@ -694,7 +694,7 @@
   "questioner": "human_male",
   "bellows_sister": "human_female",
   "ash_penitent": "human_male",
-  "cinder_hound": "canine",
+  "cinder_hound": "cinder_hound",
   "censer_deacon": "human_male",
   "candle_wraith": "undead",
   "pyre_knight": "human_male",
@@ -705,7 +705,7 @@
   "ash_pardoner": "human_male",
   "charred_destrier": "beast",
   "rime_thrall": "undead",
-  "magma_hound": "canine",
+  "magma_hound": "magma_hound",
   "obsidian_maiden": "human_female",
   "steam_wraith": "elemental",
   "fissure_worm": "vermin",
@@ -715,7 +715,7 @@
   "ore_hauler": "human_male",
   "snow_hare": "beast",
   "pit_adder": "vermin",
-  "glacier_wolverine": "canine",
+  "glacier_wolverine": "glacier_wolverine",
   "jotun_thane": "giant",
   "twin_seeress": "human_female",
   "berserker": "human_male",
@@ -731,7 +731,7 @@
   "ice_fisher": "human_male",
   "hush_child": "human_male",
   "lemming_drift": "vermin",
-  "lead_dog": "canine",
+  "lead_dog": "lead_dog",
   "sledge_hauler": "human_male",
   "silent_singers": "human_male",
   "snow_house_builder": "human_male",
@@ -740,9 +740,9 @@
   "drum_seer": "human_male",
   "voiceless_chief": "human_male",
   "cold_star": "celestial",
-  "unspoken_bear": "beast",
+  "unspoken_bear": "unspoken_bear",
   "hearth_grandmother": "insect",
-  "rift_hound": "canine",
+  "rift_hound": "rift_hound",
   "shattered_god": "celestial",
   "wheel_of_thrones": "construct",
   "fourfold_beast": "celestial",
@@ -772,7 +772,7 @@
   "patroness_monkey": "beast",
   "speculum_bearer": "human_male",
   "clock_jack": "construct",
-  "gate_mastiff": "canine",
+  "gate_mastiff": "gate_mastiff",
   "horologist": "human_male",
   "rime_colossus": "construct",
   "gin_ox": "beast",
@@ -31797,6 +31797,589 @@
    "fallback": "voice.hero_female.death",
    "status": "final",
    "recipe_hash": "ac1fdd0364"
+  },
+  "voice.plague_wolf.attack": {
+   "bus": "Voice",
+   "desc": "Plague Wolf strikes",
+   "tier": 2,
+   "files": [
+    "voice/plague_wolf/attack/attack_01.wav",
+    "voice/plague_wolf/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "aa0417b3f2"
+  },
+  "voice.plague_wolf.hurt": {
+   "bus": "Voice",
+   "desc": "Plague Wolf is hurt",
+   "tier": 2,
+   "files": [
+    "voice/plague_wolf/hurt/hurt_01.wav",
+    "voice/plague_wolf/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "5ed67cb7e4"
+  },
+  "voice.plague_wolf.death": {
+   "bus": "Voice",
+   "desc": "Plague Wolf dies",
+   "tier": 2,
+   "files": [
+    "voice/plague_wolf/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "deb15a417d"
+  },
+  "voice.lapdog.attack": {
+   "bus": "Voice",
+   "desc": "Lapdog strikes",
+   "tier": 2,
+   "files": [
+    "voice/lapdog/attack/attack_01.wav",
+    "voice/lapdog/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "8f0f84cc20"
+  },
+  "voice.lapdog.hurt": {
+   "bus": "Voice",
+   "desc": "Lapdog is hurt",
+   "tier": 2,
+   "files": [
+    "voice/lapdog/hurt/hurt_01.wav",
+    "voice/lapdog/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "fea59a5fae"
+  },
+  "voice.lapdog.death": {
+   "bus": "Voice",
+   "desc": "Lapdog dies",
+   "tier": 2,
+   "files": [
+    "voice/lapdog/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "b2682da711"
+  },
+  "voice.cinder_hound.attack": {
+   "bus": "Voice",
+   "desc": "Cinder Hound strikes",
+   "tier": 2,
+   "files": [
+    "voice/cinder_hound/attack/attack_01.wav",
+    "voice/cinder_hound/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "19249a12b4"
+  },
+  "voice.cinder_hound.hurt": {
+   "bus": "Voice",
+   "desc": "Cinder Hound is hurt",
+   "tier": 2,
+   "files": [
+    "voice/cinder_hound/hurt/hurt_01.wav",
+    "voice/cinder_hound/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "13b7989862"
+  },
+  "voice.cinder_hound.death": {
+   "bus": "Voice",
+   "desc": "Cinder Hound dies",
+   "tier": 2,
+   "files": [
+    "voice/cinder_hound/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "075f4258bf"
+  },
+  "voice.magma_hound.attack": {
+   "bus": "Voice",
+   "desc": "Magma Hound strikes",
+   "tier": 2,
+   "files": [
+    "voice/magma_hound/attack/attack_01.wav",
+    "voice/magma_hound/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "621aeb41b7"
+  },
+  "voice.magma_hound.hurt": {
+   "bus": "Voice",
+   "desc": "Magma Hound is hurt",
+   "tier": 2,
+   "files": [
+    "voice/magma_hound/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "63114d7c27"
+  },
+  "voice.magma_hound.death": {
+   "bus": "Voice",
+   "desc": "Magma Hound dies",
+   "tier": 2,
+   "files": [
+    "voice/magma_hound/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "1f42cd1a35"
+  },
+  "voice.glacier_wolverine.attack": {
+   "bus": "Voice",
+   "desc": "Glacier Wolverine strikes",
+   "tier": 2,
+   "files": [
+    "voice/glacier_wolverine/attack/attack_01.wav",
+    "voice/glacier_wolverine/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "3ceb264dcb"
+  },
+  "voice.glacier_wolverine.hurt": {
+   "bus": "Voice",
+   "desc": "Glacier Wolverine is hurt",
+   "tier": 2,
+   "files": [
+    "voice/glacier_wolverine/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "f94c264a4a"
+  },
+  "voice.glacier_wolverine.death": {
+   "bus": "Voice",
+   "desc": "Glacier Wolverine dies",
+   "tier": 2,
+   "files": [
+    "voice/glacier_wolverine/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "80fce70edf"
+  },
+  "voice.lead_dog.attack": {
+   "bus": "Voice",
+   "desc": "Lead Dog strikes",
+   "tier": 2,
+   "files": [
+    "voice/lead_dog/attack/attack_01.wav",
+    "voice/lead_dog/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "4c0d3f3c9d"
+  },
+  "voice.lead_dog.hurt": {
+   "bus": "Voice",
+   "desc": "Lead Dog is hurt",
+   "tier": 2,
+   "files": [
+    "voice/lead_dog/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "d1b0978b8c"
+  },
+  "voice.lead_dog.death": {
+   "bus": "Voice",
+   "desc": "Lead Dog dies",
+   "tier": 2,
+   "files": [
+    "voice/lead_dog/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "16581d82f8"
+  },
+  "voice.rift_hound.attack": {
+   "bus": "Voice",
+   "desc": "Rift Hound strikes",
+   "tier": 2,
+   "files": [
+    "voice/rift_hound/attack/attack_01.wav",
+    "voice/rift_hound/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "ea9459dca2"
+  },
+  "voice.rift_hound.hurt": {
+   "bus": "Voice",
+   "desc": "Rift Hound is hurt",
+   "tier": 2,
+   "files": [
+    "voice/rift_hound/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "100b04f28a"
+  },
+  "voice.rift_hound.death": {
+   "bus": "Voice",
+   "desc": "Rift Hound dies",
+   "tier": 2,
+   "files": [
+    "voice/rift_hound/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "14f5d92a82"
+  },
+  "voice.gate_mastiff.attack": {
+   "bus": "Voice",
+   "desc": "Gate Mastiff strikes",
+   "tier": 2,
+   "files": [
+    "voice/gate_mastiff/attack/attack_01.wav",
+    "voice/gate_mastiff/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.attack",
+   "status": "final",
+   "recipe_hash": "99b8a80d8d"
+  },
+  "voice.gate_mastiff.hurt": {
+   "bus": "Voice",
+   "desc": "Gate Mastiff is hurt",
+   "tier": 2,
+   "files": [
+    "voice/gate_mastiff/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.hurt",
+   "status": "final",
+   "recipe_hash": "c8eacb235c"
+  },
+  "voice.gate_mastiff.death": {
+   "bus": "Voice",
+   "desc": "Gate Mastiff dies",
+   "tier": 2,
+   "files": [
+    "voice/gate_mastiff/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.canine.death",
+   "status": "final",
+   "recipe_hash": "20bdbb559c"
+  },
+  "voice.white_bear.attack": {
+   "bus": "Voice",
+   "desc": "White Bear strikes",
+   "tier": 2,
+   "files": [
+    "voice/white_bear/attack/attack_01.wav",
+    "voice/white_bear/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.attack",
+   "status": "final",
+   "recipe_hash": "435e5294d1"
+  },
+  "voice.white_bear.hurt": {
+   "bus": "Voice",
+   "desc": "White Bear is hurt",
+   "tier": 2,
+   "files": [
+    "voice/white_bear/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.hurt",
+   "status": "final",
+   "recipe_hash": "803523ffb1"
+  },
+  "voice.white_bear.death": {
+   "bus": "Voice",
+   "desc": "White Bear dies",
+   "tier": 2,
+   "files": [
+    "voice/white_bear/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.death",
+   "status": "final",
+   "recipe_hash": "f76995e0e6"
+  },
+  "voice.unspoken_bear.attack": {
+   "bus": "Voice",
+   "desc": "Unspoken Bear strikes",
+   "tier": 2,
+   "files": [
+    "voice/unspoken_bear/attack/attack_01.wav",
+    "voice/unspoken_bear/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.attack",
+   "status": "final",
+   "recipe_hash": "8342f0f105"
+  },
+  "voice.unspoken_bear.hurt": {
+   "bus": "Voice",
+   "desc": "Unspoken Bear is hurt",
+   "tier": 2,
+   "files": [
+    "voice/unspoken_bear/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.hurt",
+   "status": "final",
+   "recipe_hash": "39dee1295d"
+  },
+  "voice.unspoken_bear.death": {
+   "bus": "Voice",
+   "desc": "Unspoken Bear dies",
+   "tier": 2,
+   "files": [
+    "voice/unspoken_bear/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.death",
+   "status": "final",
+   "recipe_hash": "7ac51f7109"
   }
  },
  "hero_voices": {

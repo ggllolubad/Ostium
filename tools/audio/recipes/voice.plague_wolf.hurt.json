@@ -1,0 +1,14 @@
+{
+ "event": "voice.plague_wolf.hurt",
+ "bus": "voice",
+ "variants": 2,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hurt_01",
+  "hurt_02"
+ ],
+ "by": "foes",
+ "note": "Takes A, B of tools/audio/foes (Listening Room round 57)."
+}

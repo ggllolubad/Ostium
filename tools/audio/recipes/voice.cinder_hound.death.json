@@ -1,0 +1,13 @@
+{
+ "event": "voice.cinder_hound.death",
+ "bus": "voice",
+ "variants": 1,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "death_01"
+ ],
+ "by": "foes",
+ "note": "Take A of tools/audio/foes (Listening Room round 57)."
+}

@@ -1,0 +1,14 @@
+{
+ "event": "voice.lapdog.hurt",
+ "bus": "voice",
+ "variants": 2,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hurt_01",
+  "hurt_02"
+ ],
+ "by": "foes",
+ "note": "Takes C, D of tools/audio/foes (Listening Room round 57)."
+}

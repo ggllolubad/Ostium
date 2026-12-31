@@ -1,0 +1,13 @@
+{
+ "event": "voice.lead_dog.hurt",
+ "bus": "voice",
+ "variants": 1,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hurt_01"
+ ],
+ "by": "foes",
+ "note": "Take D of tools/audio/foes (Listening Room round 57)."
+}

@@ -5564,5 +5564,189 @@
    "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Humans/Male_Shout-of-Pain_132.wav"
   ],
   "synth": []
+ },
+ "voice.plague_wolf.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Fight 01 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.plague_wolf.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Fight 01 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.plague_wolf.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Wimper 06 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.lapdog.attack": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dog_small_far_barking_echo-017.wav",
+   "Sonniss GDC 2020/Soundopolis - Dogs/Dog_Border Collie Mix_Whining and Bark_Fienup_001.wav"
+  ],
+  "synth": []
+ },
+ "voice.lapdog.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Soundopolis - Dogs/Dog_Yorkshire Terrier_Growl_Fienup_001.wav"
+  ],
+  "synth": []
+ },
+ "voice.lapdog.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Wimper 26 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.cinder_hound.attack": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dog_big_close_barking_growling.wav"
+  ],
+  "synth": []
+ },
+ "voice.cinder_hound.hurt": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dog_big_close_barking_growling.wav"
+  ],
+  "synth": []
+ },
+ "voice.cinder_hound.death": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dog_big_close_barking_growling.wav"
+  ],
+  "synth": []
+ },
+ "voice.magma_hound.attack": {
+  "sources": [
+   "Sonniss GDC 2020/SmartSoundFX - Monsters/BEAST 01 Attack 08.wav",
+   "Sonniss GDC 2020/SmartSoundFX - Monsters/BEAST 01 Threaten Short 06.wav"
+  ],
+  "synth": []
+ },
+ "voice.magma_hound.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/David Dumais Audio - Monster Sound FX Pack 2/MonsterPack2_Monster06_Attack13.wav"
+  ],
+  "synth": []
+ },
+ "voice.magma_hound.death": {
+  "sources": [
+   "Sonniss GDC 2020/Olivier Girardot - Monster Sounds & Atmospheres/Fire Monster Vocals_6.wav"
+  ],
+  "synth": []
+ },
+ "voice.glacier_wolverine.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Growl 33 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.glacier_wolverine.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Growl 33 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.glacier_wolverine.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Growl 33 A.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.lead_dog.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Epona/Epona,bark,vocalization,light,close,complaining,choppy,elongated,teeth clicks.M.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Epona/Epona,bark,light,vocalization,light,wavering.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.lead_dog.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Epona/Epona,vocalizations,medium,nasal,whiny,playful,wavering,elongated.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.lead_dog.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Epona/Epona,vocalizations,medium,nasal,whiny,playful,wavering,elongated.M.wav"
+  ],
+  "synth": []
+ },
+ "voice.rift_hound.attack": {
+  "sources": [
+   "Sonniss GDC 2020/David Dumais Audio - Monster Sound FX Pack 1/Monster4_Call2.wav"
+  ],
+  "synth": []
+ },
+ "voice.rift_hound.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/SoundMorph - Monster Within/Monster Within - Hunter - Fley_Attack02.wav"
+  ],
+  "synth": []
+ },
+ "voice.rift_hound.death": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/David Dumais Audio - Monster Sound FX Pack 2/MonsterPack2_Monster09_Death02.wav"
+  ],
+  "synth": []
+ },
+ "voice.gate_mastiff.attack": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dogs_big_close_barking.wav",
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dog_big_close_barking_3-011.wav"
+  ],
+  "synth": []
+ },
+ "voice.gate_mastiff.hurt": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dog_big_close_barking_3-011.wav"
+  ],
+  "synth": []
+ },
+ "voice.gate_mastiff.death": {
+  "sources": [
+   "Sonniss GDC 2019/Bart Kamski - Dogs - game ready/Dogs_big_close_barking.wav"
+  ],
+  "synth": []
+ },
+ "voice.white_bear.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Olivier Girardot - Monsters/Monster Growls 4.wav"
+  ],
+  "synth": []
+ },
+ "voice.white_bear.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Olivier Girardot - Monsters/Monster Growls 4.wav"
+  ],
+  "synth": []
+ },
+ "voice.white_bear.death": {
+  "sources": [
+   "Sonniss GDC 2018/Olivier Girardot - Monsters/Monster Growls 4.wav"
+  ],
+  "synth": []
+ },
+ "voice.unspoken_bear.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Hollywood Dragons/Dragon Short Huff.wav"
+  ],
+  "synth": []
+ },
+ "voice.unspoken_bear.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Hollywood Dragons/Dragon Mouth Flutter 2.wav"
+  ],
+  "synth": []
+ },
+ "voice.unspoken_bear.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Hollywood Dragons/Dragon Long Huff 2.wav"
+  ],
+  "synth": []
  }
 }

@@ -1,0 +1,14 @@
+{
+ "event": "voice.cinder_hound.attack",
+ "bus": "voice",
+ "variants": 2,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "attack_01",
+  "attack_02"
+ ],
+ "by": "foes",
+ "note": "Takes B, C of tools/audio/foes (Listening Room round 57)."
+}

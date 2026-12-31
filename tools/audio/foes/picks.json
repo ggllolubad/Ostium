@@ -1,0 +1,14 @@
+{
+ "57": {
+  "plague_wolf": {"attack": "AC", "hurt": "AB", "death": "A"},
+  "lapdog": {"attack": "BC", "hurt": "CD", "death": "A"},
+  "cinder_hound": {"attack": "BC", "hurt": "BD", "death": "A"},
+  "magma_hound": {"attack": "AD", "hurt": "A", "death": "A"},
+  "glacier_wolverine": {"attack": "AB", "hurt": "C", "death": "A"},
+  "lead_dog": {"attack": "CD", "hurt": "D", "death": "B"},
+  "rift_hound": {"attack": "CD", "hurt": "A", "death": "B"},
+  "gate_mastiff": {"attack": "DE", "hurt": "B", "death": "C"},
+  "white_bear": {"attack": "AB", "hurt": "D", "death": "B"},
+  "unspoken_bear": {"attack": "AB", "hurt": "C", "death": "A"}
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "event": "voice.unspoken_bear.hurt",
+ "bus": "voice",
+ "variants": 1,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hurt_01"
+ ],
+ "by": "foes",
+ "note": "Take C of tools/audio/foes (Listening Room round 57)."
+}

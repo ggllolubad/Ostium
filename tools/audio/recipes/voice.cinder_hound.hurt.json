@@ -1,0 +1,14 @@
+{
+ "event": "voice.cinder_hound.hurt",
+ "bus": "voice",
+ "variants": 2,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hurt_01",
+  "hurt_02"
+ ],
+ "by": "foes",
+ "note": "Takes B, D of tools/audio/foes (Listening Room round 57)."
+}
