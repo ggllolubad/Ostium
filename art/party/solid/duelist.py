@@ -49,8 +49,8 @@ HEADS=dict(duelist=dict(C=V(29,583,10),yaw=36,pitch=-4,look=(-9,-1)),bladedancer
 def head(G,path):
     a=HEADS[path];H=Head(G,a['C'],a['yaw'],pitch=a['pitch'],sc=.96,age=.40,frown=.55 if path!='bladedancer' else .3,open=.84,nose=1.05,hump=.9,jaw=1.03,mouth=.35 if path=='bladedancer' else 0.);NB=(TR.c(515. if path!='bloodletter' else 523.)-H.F*(4 if path!='bloodletter' else 1),21 if path!='bloodletter' else 18.5);H.meshed(1.15 if FINE else 1.6,neck=NB[0],r=NB[1]);H.eyes(look=a['look']);H.lines(brow=1. if path!='executioner' else 0.);H.brows(lift=1.2 if path=='bladedancer' else 0.)
     if path=='executioner': return H
-    NK=(-43.,.65) if path=='bloodletter' else (-40.,.30);neck_apart(G,H,lambda q:q[:,1]+NK[1]*q[:,0]-NK[0],J['head'],*NB,flare=2.4 if path=='bloodletter' else .7)   # it turns with the head, but goes down behind the collar and ends in a round about the joint: when he bows far, its end does not stand up out of it
-    if path=='bloodletter': H.coif(RAW,tb=-.02)
+    bl=path=='bloodletter';NK=(-30.,.65) if bl else (-40.,.30);neck_apart(G,H,lambda q:q[:,1]+NK[1]*q[:,0]-NK[0],J['head']-UP*6 if bl else J['head'],*NB,**dict(wide=38.,flare=.5) if bl else {})   # it turns with the head, but goes down behind the collar and ends in a round about the joint: when he bows far, its end does not stand up out of it
+    if path=='bloodletter': H.coif(RAW,tb=.055)
     else:
         H.ears(ring=1);T=V(-46,3,0);J['hair_queue']=H.P(-43,5,0);H.slick(HBLACK,T);q=[T,T+V(-9,-1,0),T+V(-18,-13,2),T+V(-22,-36,3),T+V(-16,-62,4),T+V(-20,-84,4)];H.queue(HBLACK,q,w=6.5)
     H.beard(HBLACK,length=5.5,point=8,n=320,grey=HGREY,cheek=-6.5,thick=2.4,lipgap=1.45);H.moustache(HBLACK,w=15.5,curl=4. if path!='bloodletter' else 0.,thick=1.6)
