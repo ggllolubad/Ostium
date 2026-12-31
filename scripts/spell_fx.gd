@@ -121,7 +121,7 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 		var p: Vector2 = go.call(u)
 		n.position = p + Vector2(0, 14)
 		n.scale = Vector2.ONE * (0.95 - 0.30 * smoothstep(0.80, 1.0, x))
-		n.modulate.a = 1.0 - smoothstep(0.90, 1.0, x)
+		n.modulate.a = 1.0 - 0.6 * smoothstep(0.94, 1.0, x)
 		n.tick(maxf(0.0, (x - float(last[1])) * dur), n.global_position)
 		last[1] = x
 		if u - float(last[0]) > (0.09 if e != "void" else 0.045):

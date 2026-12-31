@@ -82,6 +82,11 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 33 | The square end of a forearm stays in its sleeve | grader, Vessel, "the worst fault in the set" | the forearm turned farther than its sleeve covers | wide sleeves, cuffs, boots | tool: `_in_the_sleeve`, the elbow comes in instead | 1 |
 | 34 | A stance before a blow must show at a glance | grader, five foes of six: "no readiness I could tell" | 0.44 of the swing's top is a small change | who is drawn with the axe already up: let it sink while he waits | tool: `ready_for` now 0.62 | 1 |
 | 35 | Whoever is turned round is turned about his feet, with his head exactly over them | grader, yard: the head jumps 15 to 47 px | the picture was mirrored about the middle of what he carries, and a bow throws the head out in front | anything mirrored | sentence: work out head less feet with `pose.py` (`face=-1` for who is drawn looking left) before filming; guessing the sign cost a round | 1 |
+| 36 | A ward or gift keeps an arm's length off whoever it is for, and goes round him: what strikes him, climbs him or stands about his feet reads as harm | grader, twice | first thrown at his back, then a blaze round his feet | | tool: `Elements.embrace` (a band, `fx_band.gdshader`; frost six splinters; lightning a hoop) | 2 |
+| 37 | What waves, burns or swings in an inked room has a drawn edge: ink along a wave's top, a dark tip on a tongue of fire | grader, sea and fires | simulated things are soft by nature | mist, smoke, spray | tool: `crisp` in `fx_fire`, `over()` in `room_sea` | 3 |
+| 38 | A ripple finer than a line of the picture shows as torn rows. Far water is drawn in bands and heaped foam, never by its true waves | grader, coast_cliffs; me, Mere | the shader showed more than a pen could | | tool: `foot_px`, `see_` in `room_sea`, the dashes in `lying()` | 3 |
+| 39 | A thing cut off the wall is whole: what crossed it is painted in behind, or its slit swings along | grader, the pot, a cage | the mask had a hole where the tripod stood | | tool: `slit` in `room_hang.py` | 2 |
+| 40 | A list of rooms is checked against what the game shows, not against what the tool printed | grader: the cages had never been taken off (one of 38 was out of sight and the tool stopped there) | the tool ended on an error in a long run I did not read | | check: `tests/room_alive_test.gd` | 1 |
 
 ## 3. Log
 
@@ -124,6 +129,13 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Elementalist, rule 13, mended: a gift to a friend in front has its own clip ("<clip>_ahead"), and any gift whose way leads through the giver's head goes over it.
 - 2026-12-31, Bulwark, mended: a shorter step ("gait") and the door held farther out while he walks ("ahead"). The first try (a long step) still showed the foot; the film 2 frames apart showed it, 4 apart did not.
 - 2026-12-31, ward of fire to a friend, grader, *new*, **open**: it strikes his back, slides down him and bursts at his foot, so it reads as an attack. A gift must arrive softly and close round him.
+- 2026-12-31, chapel cages, grader, *missed*: they hung still, D. I had looked at small stills and thought them "timid". Look: subtract two frames far apart; black means nothing moves.
+- 2026-12-31, ward for a friend, grader, *known* (his first grade said the same): a wall of fire became a ring of fire about his feet, C-. Three rounds of nearer and lower; the fourth kept off him altogether and passed. **When it reads as harm, move it off the body before changing its looks.**
+- 2026-12-31, cistern, grader, D+: I tuned the lip of the fall for an hour and the fall itself was in pieces, one to a ledge, as painted. **Look at the whole thing before mending the part that was named.**
+- 2026-12-31, violet fire, grader, twice: purple haze, then "torn membrane". The painter's own flames were in the history of the picture: black bodies with a violet edge. **Look up how it was painted before inventing how it burns.**
+- 2026-12-31, camp fire, *mine*: three fires side by side kept their places. A new simulation in which tongues die and spring up along a bed (`gas_sim.py bed`) did in one step what tuning had not.
+- 2026-12-31, played card, found: the dark rectangle was the card's shadow, whose shader wrote over the fade (`card_halo.gdshader`). A shader that sets COLOR must multiply by the COLOR it was given.
+- 2026-12-31, a wizard's flame lit a cliff thirty metres off and the sky: rooms now know how far off each point is (`deep_on` in `room_fx.gdshader`).
 
 - 2026-12-31, Abbey yard, grader, *missed*, the worst of the batch: the folk slid along with their legs together. My film of their walk was of the studio, not of the yard, and in the yard I had looked at the whole view. (The old yard had
   the same fault all along: nobody had ever seen a step there.) Rule 25. Look: a crop of the feet in the place itself, frames 6 apart.
@@ -163,6 +175,13 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Light, sand, crossbow bolt | bar of light "worst on screen" | 2 | B+ each | 3 |
 | Foes waiting (five looked at of 284) | D+ to B+ | 2 | B- to B | 3 |
 | Foes ready to strike | not to be told, B- | 3 | Abbess, Draugr A-, crab B, wolf B-, harpy C+ | 2 |
+| Sea, four coast rooms | C+, C, C, C- | 3 | coast_boss B-, cliffs B-, cove C+, lighthouse C- | 1 |
+| Hanging things, 97 in 20 rooms | C+ overall | 3 | B+ (chains, lanterns, bells, washing, chandelier); masks B; cages B- and pot D before their last mending, not graded after | 0 |
+| Fires in rooms | B- to C | 3 | hearths and furnace B+; vent flame B-, violet B- before the last change, not graded after; glowing cone C+ | 0 |
+| Camp fire | B | 3 | B+ | 0 |
+| Still water, rain | B- | 3 | grotto B+, Mere and roof B-; foundry shaft B+, coast B, foundry roof B- | 1 |
+| Fall in the cistern | D+ | 2 | B | 1 |
+| Gift to a friend | C- to B (six courses) | 3 | fire, frost, lightning B+; void B; water, venom B- before the last change, not graded after | 0 |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

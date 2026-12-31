@@ -81,7 +81,7 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	c = mix(c, calm, max(mix(0.22, 0.92, go), (1.0 - go) * clamp(0.62 * patch_ * gust + 0.55 * smoothstep(0.10, 0.45, abs(up)), 0.0, 0.85)));
 	if (go < 0.5) {      // a light mirrored in it is the first thing a ripple breaks: the drawing stays where it is, but the water shows it only between its dashes
 		float over = smoothstep(0.10, 0.34, dot(c - calm, vec3(0.30, 0.55, 0.15)));
-		c = mix(c, calm * 1.25, over * smoothstep(-0.10, 0.16, up * 0.6 + 1.5 * (texture(ripples, vec2(rp.x / 130.0 + now * 0.02, rp.y / 26.0 - now * 0.22)).b - 0.5)) * 0.94);
+		c = mix(c, calm * 1.25, over * smoothstep(-0.10, 0.16, up * 0.6 + 3.2 * (texture(ripples, vec2(rp.x / 130.0 + now * 0.02, rp.y / 26.0 - now * 0.22)).b - 0.5)) * 0.94);
 	}
 	vec3 w = c * (1.0 + clamp(up, -0.4, 0.4) * 0.6);
 	w = mix(w, c * 0.52, deep * mix(0.75, 1.0, far));

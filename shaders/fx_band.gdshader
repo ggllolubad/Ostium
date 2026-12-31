@@ -16,9 +16,9 @@ uniform float fade = 1.0;
 varying vec2 world;
 void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
 vec2 strand(vec2 p, float a, float k) {      // how deep in it this point is (0 to 1), and how high on its round side
-	float off = sin(a * 3.0 * k + now * 5.0 * way + k * 2.0) * thick * 0.85 + sin(a * 7.0 - now * 7.0 + k) * thick * 0.18;
+	float off = sin(a * 3.0 * k + now * 5.0 * way + k * 2.0) * thick * 0.85 + sin(a * 7.0 - now * 7.0 + k) * thick * 0.18; off *= (0.25 + 0.75 * abs(sin(a))) * (kind < 2 ? 0.72 : 1.0);      // at the two ends, where it turns, the strands lie together
 	vec2 q = p - vec2(0.0, off), e = q / ab; float k0 = length(e), k1 = max(length(q / (ab * ab)), 1e-5), d = k0 * (k0 - 1.0) / k1;
-	float t = thick * (0.52 + 0.30 * sin(a * 4.0 - now * 6.0 * way + k * 4.0) + 0.16 * sin(a * 11.0 + now * 9.0)) * (0.92 + 0.20 * sin(a));
+	float t = thick * (0.60 + (kind < 2 ? 0.15 : 0.28) * sin(a * 4.0 - now * 6.0 * way + k * 4.0) + (kind < 2 ? 0.07 : 0.15) * sin(a * 11.0 + now * 9.0)) * (0.92 + 0.20 * sin(a));
 	return vec2(1.0 - abs(d) / max(t, 0.5), d / max(t, 0.5) * sign(q.y) * -1.0);
 }
 void fragment() {

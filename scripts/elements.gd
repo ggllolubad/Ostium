@@ -37,8 +37,8 @@ const COLD := Color(0.80, 0.90, 0.95, 0.24)
 const FUME := Color(0.33, 0.38, 0.13, 0.42)
 const BOLT := Color("8f86ff")      # the air round a stroke; the stroke itself is white
 
-static func ok(layer: Node) -> bool:
-	return is_instance_valid(layer) and layer.is_inside_tree()
+static func ok(layer: Variant) -> bool:      # (untyped: a layer may have been freed while an effect waited, and a freed one is refused by a typed argument)
+	return is_instance_valid(layer) and (layer as Node).is_inside_tree()
 
 static func _free(n: Node, t: float) -> void:
 	var tw := n.create_tween()
@@ -1025,7 +1025,7 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 			m.set_shader_parameter("room", box)
 			m.set_shader_parameter("from", a0)
 			m.set_shader_parameter("way", way)
-			m.set_shader_parameter("thick", {"water": 11.5, "toxin": 9.5, "void": 8.5, "fire": 5.0}[e])
+			m.set_shader_parameter("thick", {"water": 9.0, "toxin": 8.0, "void": 8.5, "fire": 5.0}[e])
 			halves.append(r)
 		var t0 := randf() * 9.0
 		var tw := layer.create_tween()
@@ -1036,7 +1036,7 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 				var m: ShaderMaterial = r.material
 				var in_ := smoothstep(0.76, 1.0, u)
 				m.set_shader_parameter("now", t0 + u * dur)
-				m.set_shader_parameter("reach", smoothstep(0.0, 0.40, u) * 1.12)
+				m.set_shader_parameter("reach", 0.10 + smoothstep(0.0, 0.40, u) * 1.02)
 				m.set_shader_parameter("ab", Vector2(R, R * 0.21) * (1.0 - 0.42 * in_))
 				m.set_shader_parameter("fade", 1.0 - smoothstep(0.84, 1.0, u))
 				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset, 0.0, 1.0, dur + 0.15)

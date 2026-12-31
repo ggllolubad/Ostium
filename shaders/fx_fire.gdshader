@@ -52,12 +52,15 @@ void fragment() {
 	vec3 c = vec3(1.25 * h + 0.10, 0.62 * pow(max(h - 0.10, 0.0), 1.55), 0.40 * pow(max(h - 0.46, 0.0), 2.2));
 	if (hue > 1.5) { c = vec3(0.52 * pow(h, 1.3), 0.60 * h, 0.07 * h * h) * 0.8; }
 	else if (hue > 0.5) { float e = 1.0 - smoothstep(0.06, 0.80, I); c = mix(vec3(0.10, 0.05, 0.20), vec3(0.50, 0.24, 0.92), e) * (0.35 + 0.65 * h);
-		if (crisp > 0.0) { c = mix(vec3(0.20, 0.06, 0.46), vec3(1.05, 0.80, 1.45), smoothstep(0.08, 0.75, I)) * (0.7 + 0.5 * h); } }      // in an inked room: a pale heart, violet, dark at the tips
+		if (crisp > 0.0) {      // in the painted rooms it stands as the painter had it: a black body, whole, with a violet edge along every tongue and a few veins in it
+			float edge = smoothstep(0.30, 0.07, I), vein = smoothstep(0.62, 0.86, s.g) * smoothstep(0.35, 0.6, fnoise(vec2(UV.x * 16.0, UV.y * 7.0 + frame * 0.10)));
+			c = (vec3(0.022, 0.012, 0.045) + vec3(0.46, 0.20, 1.05) * (edge + vein * 0.35)) / max(I * gain, 0.05);
+		} }
 	vec3 e = c * I * gain;
 	e = 1.0 - exp(-e * 1.25);
 	float sm = s.b * smoke * mix(0.4, 1.0, hold) * smoothstep(0.0, 0.25, fade);
 	vec2 suv = stage_uv(world);
 	vec3 soot = vec3(0.055, 0.050, 0.048) + 0.13 * side_of(suv, 2) + e * 0.12;
-	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, mix(0.75, 0.40, crisp), I) * mix(0.80, 0.96, crisp) : mix(I * 0.55, smoothstep(0.0, 0.22, I) * 0.97, crisp)), 0.0, 1.0);
+	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, mix(0.75, 0.16, crisp), I) * mix(0.80, 0.96, crisp) : mix(I * 0.55, smoothstep(0.0, 0.22, I) * 0.97, crisp)), 0.0, 1.0);
 	COLOR = vec4(e + soot * sm * (1.0 - I), a) * COLOR.a * clear;
 }

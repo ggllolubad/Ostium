@@ -82,6 +82,7 @@ def go(room, look=None):
         b = t["box"]; e = .02; m = (Px > b[0] - e) & (Px < b[1] + e) & (Py > b[2] - e) & (Py < b[3] + e) & (Z > b[4] - e) & (Z < b[5] + e) & (np.isin(idn, [num(I, n) for n in t["ids"]]) if "ids" in t else idn > 0); masks.append(m)
     for t, m in zip(L, masks):
         if m.sum() < 60: print(f"{room} {t['name']}: hardly seen, left out ({m.sum()} points)")
+    crumbs = [m for m in masks if 0 < m.sum() < 60]      # what is hardly seen of a thing goes off the wall as well, and is not hung again
     L, masks = [t for t, m in zip(L, masks) if m.sum() >= 60], [m for m in masks if m.sum() >= 60]
     gone = boxes(room, I)
     far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB")).astype(np.float32); was = far.copy(); pieces = []; pad = 26
@@ -104,7 +105,7 @@ def go(room, look=None):
             new = np.array(Image.open(f"{T}/{room}_far.webp").convert("RGB")).astype(np.float32)
         ox, oy = int(round(x0 * S)), int(round(y0 * S)); hh, ww = min(new.shape[0], far.shape[0] - oy, int(round((y1 - y0) * S))), min(new.shape[1], far.shape[1] - ox, int(round((x1 - x0) * S))); new = new[:hh, :ww]; old = was[oy:oy + hh, ox:ox + ww]
         allm = np.zeros((h, w), np.float32)
-        for m in masks: allm = np.maximum(allm, m)
+        for m in masks + crumbs: allm = np.maximum(allm, m)
         sub = lambda m: cv2.resize(m[int(y0 * k):int(y1 * k), int(x0 * k):int(x1 * k)].astype(np.float32), (int(round((x1 - x0) * S)), int(round((y1 - y0) * S))), interpolation=cv2.INTER_LINEAR)[:hh, :ww]
         A = sub(allm); near = cv2.dilate((A > .2).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))); out = 1. - near; bl = lambda v, sg: cv2.GaussianBlur(v, (0, 0), sg)
         d = bl((old - new) * out[..., None], 20) / np.maximum(bl(out.astype(np.float32), 20), 1e-2)[..., None]; new = np.clip(new + d, 0, 255)      # the glow and air that hung round it are still on the wall
@@ -123,6 +124,9 @@ def go(room, look=None):
             al = np.clip((al - .10) / .80, 0, 1); al = np.where(inn, 1., al * ring); al = np.where(core & ~inn, np.maximum(al, .8), al); al = bl(al.astype(np.float32), .6); col = np.where(al[..., None] > .9, old, F)
             n_, lab, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)      # crumbs of the pen on what stood beside it stay on the wall
             big = [i for i in range(1, n_) if st[i][4] > .02 * core.sum() or st[i][4] > 400]; al = al * cv2.dilate(np.isin(lab, big).astype(np.uint8), np.ones((3, 3)))
+            # where something nearer crossed it, the thing is made whole behind it: otherwise that slit swings along with it and the wall shows through
+            zt = float(np.percentile(Z[m], 50)); kn = np.ones((int(11 * S) | 1, int(11 * S) | 1), np.uint8); whole = cv2.morphologyEx(core.astype(np.uint8), cv2.MORPH_CLOSE, kn); slit = (whole > 0) & (al < .97) & (cv2.dilate((sub((Z < zt - .12).astype(np.float32)) > .2).astype(np.uint8), np.ones((9, 9))) > 0)
+            if slit.sum() > 30: col = cv2.inpaint(np.clip(np.where(al[..., None] > .03, col, 0), 0, 255).astype(np.uint8), slit.astype(np.uint8), 5, cv2.INPAINT_TELEA).astype(np.float32); al = np.where(slit, 1., al); al = np.maximum(al, bl(al.astype(np.float32), .6))
             ys, xs = np.nonzero(al > .03); u0, v0, u1, v1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; pc = np.dstack([col, al * 255])[v0:v1, u0:u1]; pc[..., :3][pc[..., 3] < 2] = 0
             peg = seen(t["peg"]); e = dict(name=t["name"], at=[round((u0 + ox) / S, 2), round((v0 + oy) / S, 2)], peg=[round(peg[0], 2), round(peg[1], 2)], z=round(float(np.percentile(Z[m], 10)), 2), m=round(t["peg"][2] / 652, 5), heavy=t.get("heavy", 1), wind=t.get("wind", 1.), most=t.get("most", 12))
             ys, xs = np.nonzero(m); e["low"] = round(float(np.hypot((xs / k - peg[0]).mean(), (ys / k - peg[1]).mean())), 1)      # from the peg to the middle of its weight, in the painting's units

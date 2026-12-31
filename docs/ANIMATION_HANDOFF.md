@@ -1,4 +1,4 @@
-# Animation revamp: where it stands and what comes next (2026-12-31)
+# Animation revamp: where it stands and what comes next (2026-12-31, third chat)
 
 Branch `motion-revamp`. Nothing of it is on `living-ink`; ask Cole before that. Hub item `nmy6ijmyb`. Read first: `docs/MOVEMENT_RULES.md`, then `docs/ANIMATION.md` (effects: "five rules for a new effect").
 
@@ -32,35 +32,34 @@ All 70 are built from models, so everything is asked of the model. For a room th
 | Water that lies, runs, falls; drops, rings, boiling, wind, rain on water, light thrown up on walls. 22 rooms, listed in `ROOMS` in the tool | `room_move.py` (`data/rooms/<room>_move.json`, `<room>_move.webp`) | `room_alive.gd`, `shaders/room_move.gdshaderinc` |
 | Rain, snow, dust, sparks. 40 rooms. They were painted in from a list; the tool takes them off exactly | `room_weather.py`; `rooms_fast.py` no longer paints them | `room_weather.gd` behind and before the fighters, hidden by what stands nearer |
 | Fires. 11 rooms: the painted flames are taken out and what stands behind them drawn in (10 s a room) | `room_plate.py`, `room_fires.json` | `fire_bed.gd`; the camp fire is one too |
+| **The sea**, four coast rooms: real waves worked out in the room's space, a breaker at the slip and at the wreckers' beach. The painted sea is covered, not bent | `room_sea.py` (`SEAS`, `room_seas.json`, `<room>_sea.webp` the room without it, `<room>_seaz.webp` how far off all else is: must stay lossless) | `room_sea.gd`, `room_sea.gdshader` |
+| **What hangs**, 97 things in 20 rooms: taken off the wall whole, turned about their peg by gravity, wind and the fight's blows (`RoomHang.jolt`, from `Vfx.shake`). A chain is `links` lengths | `room_hang.py` (`HANGS`: a box in the room's space, a peg; `room_hangs.json`) | `room_hang.gd`, `room_hang.gdshader`; `CampScene` hangs them still |
+| **What glows**: coals, molten rock, the Burning Lung (it breathes), the vents | `HOT` and `hot=` in `room_move.py` | `room_move.gdshaderinc` |
+| Rain knows what it strikes (`struck()` in `room_move.py`): none under a roof, splashes on what stands there | | `room_weather.gdshader` |
+Order for a room that is drawn again: take it out of `room_hangs.json`, `room_fires.json`, then `room_weather.py`, `room_plate.py`, `room_sea.py` (coast), `room_hang.py`, `room_move.py`, an import, `tests/room_alive_test.gd`.
+Vulkan works here: `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json film.sh room <name> 1 <rooms> "" "--rendering-driver vulkan"`.
 Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room as painted. **If the art branch draws a room again, its painted rain and flames come back: run the three tools for it.**
 
 ## Open
-1. **The sea** (coast_boss, coast_cliffs, coast_cove, coast_light) stands still. It may not be bent. Way in: `sea()` in room3/coast.h already takes a place; give it a time and either draw a loop of the sea alone with the room's own pen, or work the same waves out in a shader.
-2. **Things that hang** (Cole: "whole pieces may swing"): `room_plate.py` can leave out any material (-DSKIP_ID), so the same way gives a clean wall and the thing alone as a picture of its own, turned whole about its peg: the washing in the grotto, the lanterns
-   of the Mere, bells, chains, the wheel, throne banners. Next batch.
-3. Rime rooms: molten rock and the lung in pits_boss should glow and creep; aurora in spire_top; clouds; reeds.
-4. The Elementalist's fire ward to a friend reads as an attack (see the lessons). The played card leaves a dark rectangle as it fades (seen in films on this machine).
-5. The Siren's hair is one stiff piece again. She needs locks as separate pieces (cut in the 3D figure, or cut by hand from the drawing with what lies behind them painted in): ask Cole which.
-6. What is painted on a bigger part of a figure does not move: it waits for 3D. The Siren's jaw must be able to shut; near hands of pole-arm figures need a closed fist.
-7. Below the B+ bar still (second grade): still water C+ (tuned after, not graded), rain B (no crown seen where it strikes the foundry floor; it crosses the sheltered bellows on the roof), fires B (the sulphur vent's inked cone stands still under its flame), camp fire B (three jets keep their places, a level haze behind them), the top of the cistern's fall is cut straight.
-8. Not checked: Vulkan (this machine had no driver; lavapipe has to be installed first), a real Mac or Windows machine, frame rate on a graphics card. The new shaders are plain canvas shaders and a MultiMesh.
+1. The Siren's hair is one stiff piece again. She needs locks as separate pieces (cut in the 3D figure, or cut by hand from the drawing with what lies behind them painted in): ask Cole which.
+2. What is painted on a bigger part of a figure does not move: it waits for 3D. The Siren's jaw must be able to shut; near hands of pole-arm figures need a closed fist.
+3. Rooms, still: aurora in spire_top, clouds, reeds, throne banners (painted into the wall's own cloth), the wheel in the foundry (a treadwheel, it would have to turn).
+4. Not measured: frame rate on a graphics card (the sea is the heaviest shader, up to 38 steps a point; if it is slow, shorten the march in `room_sea.gdshader` first), a real Mac, a real Windows machine.
 
-## NEXT: raise the grades and mend what is still wrong (Cole, 2026-12-31: "improve the quality of some of these effects [...] because of the somewhat low grades", "also apply fixes to the things that you identified as still wrong")
-All of this before the Abbey people. Every line needs B+ from someone other than the maker (figures A-). What is written as a way in is a guess, not tried, unless it says so.
-| What | Grade | What the grader saw | Way in |
+## NEXT for the rooms (grades from someone other than the maker, after three rounds, 2026-12-31; the bar is B+)
+Passed at B+: chains, lanterns, bells, washing, chandelier, grotto pool, foundry rain shaft, foundry hearths, furnace, camp fire, the gift in fire, frost, lightning.
+| What | Grade | What the grader still saw | Way in (not tried) |
 |---|---|---|---|
-| Still water: Mere, grotto, roof | C+, tuned after, not graded | pool looked almost frozen beside moving light on the rock; Mere barely readable as water that moves | film it first as it is now. `lying()` in `room_move.gdshaderinc`: strength of the strokes for still water, `gust`, mirrored lanterns broken by the ripples (worked out, never by bending the picture) |
-| Gift to a friend | C+ | fire strikes his back, slides down, bursts at his foot; smoke over the giver's head | `SpellFx.gift` plays `Elements.fireball` for fire, then the ward effect puts fire on the floor. Let it arrive slowly and close round him; look at all six courses |
-| Rain | B | foundry curtain ends without a visible splash; rain crosses the sheltered bellows on the roof | kind 2 in `room_weather.gdshader` was made larger after that grade; a drop under a roof needs to know it: ask the room's model for what lies above |
-| Fires in rooms | B | sulphur vent: the inked, glowing cone stands still under its flame, whose lower edge hangs beside it; left foundry hearth a soft smear against inked brick; the Pyre's purple reads as haze | glow that creeps over the cone's rock; crisper flames (the sheets are 128 px a frame: a denser simulation from `gas_sim.py`); light from the fire flickering on what is near |
-| Camp fire | B | a level orange haze behind the flames; three jets keep their places; blurred against inked logs | the level edge may be the floor slab behind, lit by the glow: switch layers off to find out. Let tongues die and spring up elsewhere on the bed |
-| Fall in the cistern | B+ | its top is a ruler-straight cut under the arch | bend the water over the lip in light and foam |
-| Clock Sentry's Tock | B+ (bar A-) | spike lies across the target's waist after the blow; grey trail veils the face; blood comes out away from the blade | `LOWEST` in `revamp_foes.py`, `BlowFx.land`, the trail's strength |
-| The sea, 4 coast rooms | none | it stands still | waves of its own: see Open 1 |
-| Hanging things: lanterns, bells, washing, banners, chains, wheel | none | they hang still | whole pieces, turned about their peg: see Open 2 |
-| Fading card | none | leaves a dark rectangle as it fades | not looked into; may be this machine only |
-| Vulkan | not checked | no driver on this machine (`VK_KHR_surface not found`) | `apt-get install mesa-vulkan-drivers`; every new shader must be looked at there |
-The full tests ran before the last tuning of still water and rain splashes: run them again.
+| Sea at the lighthouse | C- | no movement he could find behind the railing | it is dark and the rain is before it: larger, slower crests with a pale top, or light from the lamp sweeping over them |
+| Sea in the cove | C+ | a ruler-straight seam between open sea and the cove's own water | one surface for both: let the shader's sea come in to the shore and drop the painted mirror there |
+| Sea at the slip, at the cliffs | B-, B- | crest a hard white block; left shoulder combed like a net; foam over the feet of the piles | spray that breaks the outline; foam laid by metres along the wave, not by x |
+| Glowing cone in pits_vent | C+ | one blown-out yellow mass | the painting itself is that bright: dark crust has to be painted in the room (art chat) |
+| Mere, foundry roof | B- | the lantern's mirror a rigid grid; pale square blocks | mirrors are in the painting: take them out with the model (`-DSKIP_ID` of the lanterns' glass) and let the shader mirror the light |
+| Rain on the foundry roof | B- | long strokes cross the beam and bellows | those fall before the shed, not in it: fewer near ones there |
+| Fall in the cistern | B | the arch behind the lip is dry flat grey | a dark channel with a glint of water running to the lip |
+| Masks, coast rain, played card | B | timid; a few strokes against the wind; two frames of grey glass | |
+| Mended after the last grade, not graded again | | pot (it was cut in two), cages (scraps, a slit), violet fire (now black with a violet edge, as the painter had it), vent flame, water and venom bands | grade them first |
+The figures are another chat's: see below.
 
 ## The figures (chat of 2026-12-31, from 09:00): done, and what comes next
 
