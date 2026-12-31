@@ -152,6 +152,7 @@ func _initialize() -> void:
 	# --- an event
 	var n: Dictionary = Run.node(Run.next_nodes()[0])
 	Run.r.gold = 200
+	n.event = Run.C.events.filter(func(e): return not e.has("place") and e.get("world", Run.r.world) == Run.r.world)[0].id      # one that is a page; the place comes after it
 	ui.show_event(n)
 	await _wait(1.8)
 	kw._let_go()
@@ -164,6 +165,32 @@ func _initialize() -> void:
 	await _key(KEY_ENTER)
 	await _wait(1.8)
 	ok(kw.on and _text() in ["Onward", "Fight"], "event: Enter chooses, and the keys stand on the way on (%s)" % _text())
+	# --- an event that is a place: two things are taken with the keys alone, the bottle given to a hero, and then the way on
+	for h in Run.living():
+		h.hp = 5
+	n.erase("taken")
+	n.event = "empty_sickbed"
+	ui.show_event(n)
+	await _wait(1.8)
+	kw._let_go()
+	await _tab()
+	ok(kw.at is Button and Run.event_for(n).options.any(func(o): return kw.at.text == String(o.label)), "place: the keys come in on a thing that can be taken (%s)" % _text())
+	await _pic("place")
+	await _round("place")
+	await _to("The Last Bottle")
+	await _key(KEY_ENTER)
+	await _wait(1.2)
+	var first: Dictionary = Run.living()[0]
+	await _to(String(first.name))
+	await _key(KEY_ENTER)
+	await _wait(1.2)
+	ok(int(first.hp) > 5 and Run.things_left(n) == 1, "place: Enter on the bottle, then on a hero, and he has drunk it")
+	await _to("Sit a While")
+	await _key(KEY_ENTER)
+	await _wait(1.2)
+	kw._let_go()
+	await _tab()
+	ok(Run.things_left(n) == 0 and _text() == "Walk on", "place: after the second thing the keys stand on the way on (%s)" % _text())
 	# --- rewards
 	for kind in ["card", "relic", "gear", "talent", "subclass"]:
 		Run.r.pending = [{"kind": kind, "hero": 0, "level": 5}]
