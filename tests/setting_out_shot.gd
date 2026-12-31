@@ -30,22 +30,20 @@ func snap(n: String) -> void:
 func roster(keys: Array) -> void:
 	SaveIO.remove(Run.meta_path())
 	Run.meta_load()
-	var R: Array = Run.meta.roster
+	Run.meta.roster = []
 	for i in keys.size():
-		while R.size() <= i:
-			var h: Dictionary = R[0].duplicate(true)
-			h.id = 900 + i
-			R.append(h)
-		var h: Dictionary = R[i]
-		h.key = keys[i]
+		var h := Abbey.make_hero(String(keys[i]), Abbey.A.reasons.keys()[i], [3, 6, 5, 2][i])
 		h.name = ["Quill of the Fen", "Thibault Orme", "Bertram Crowfoot", "Bede the Younger"][i]
-		h.level = [3, 6, 5, 2][i]
 		h.stress = [20, 45, 64, 12][i]
-		h.subclass = ["", "", "last_bastion", ""][i] if keys[i] == "bulwark" else ""
-		h.erase("start_deck")
-	R[2 if R.size() > 2 else 0]["injuries"] = [Run.C.injuries.keys()[0], Run.C.injuries.keys()[1]]
-	Run.meta.party = R.slice(0, keys.size()).map(func(h): return h.id)
+		if keys[i] == "bulwark":
+			h["subclass"] = "last_bastion"
+			h["start_deck"] = "bulwark:last_bastion"
+			h["injuries"] = [Run.C.injuries.keys()[0], Run.C.injuries.keys()[1]]
+		Run.meta.roster.append(h)
+	Run.meta.party = Run.meta.roster.map(func(h): return h.id)
 	Run.meta["decks_owned"] = StarterDecks.for_calling("bulwark") + StarterDecks.for_calling("duelist") + StarterDecks.for_calling("elementalist")
+	Run.meta["vows"] = [Run.C.ascension[0].id]
+	Run.meta_save()
 
 func play(what: String) -> void:
 	var ui: RunUI = m.run_ui
@@ -66,16 +64,14 @@ func play(what: String) -> void:
 		print("won ", Run.ostia_won())
 		ui.show_threshold()
 	else:
-		Run.meta["vows"] = [Run.C.ascension[0].id] if what != "few" else []
 		var hs: Array = Abbey.party_heroes()
-		for i in hs.size():
-			hs[i].name = ["Quill of the Fen", "Bertram Crowfoot", "Thibault Orme", "Bede the Younger"][i]
-			hs[i].stress = [20, 64, 45, 12][i]
-			hs[i].level = [3, 6, 5, 2][i]
-			hs[i]["injuries"] = [Run.C.injuries.keys()[0], Run.C.injuries.keys()[1]] if i == 1 else []
-			if hs[i].key == "bulwark":
-				hs[i]["subclass"] = "last_bastion"
-				hs[i]["start_deck"] = "bulwark:last_bastion"
+		if what == "worlds":
+			for w in Data.STORY.order:
+				ui.hub_world = w
+				ui.show_prepare()
+				await wait(0.7)
+				await snap("w_" + w)
+			return
 		ui.show_prepare()
 		if what in ["packs", "tuned"]:
 			await wait(0.5)
@@ -86,4 +82,9 @@ func play(what: String) -> void:
 	root.warp_mouse(Vector2(2, 500))
 	root.push_input(mo)
 	await wait(1.2)
+	if OS.get_environment("DBG") != "":
+		for l in ui.setting.words.get_children():
+			print("won ", l.text, " at ", l.position, " size ", l.size, " scale ", l.scale, " min ", l.get_minimum_size())
+		for q in ui.setting.nets:
+			print("won net ", q.flat)
 	await snap(what)

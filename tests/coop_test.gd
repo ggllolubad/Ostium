@@ -205,7 +205,7 @@ func _host() -> void:
 	m.run_ui.show_prepare()
 	ok(await _wait(func(): return String(m.coop.suggestions.get(2, "")) == "shape:road", 30.0), "the guest's suggestion reaches the host")
 	await _frames(10)
-	ok(_labels(m.run_ui.screen).any(func(t): return t == "Suggested by Bo"), "and is marked on the host's writ")
+	ok(m.run_ui.screen.find_children("*", "Label", true, false).any(func(l): return String(l.text) in ["Bo", "Suggested by Bo"]), "and is marked on the host's writ")
 	await _frames(40)
 	m.run_ui.hub_obj = "hunt"
 	m.run_ui._begin_run()
@@ -271,14 +271,14 @@ func _client() -> void:
 	ok(await _wait(func(): return String(m.coop.church.get("page", "")) == "prepare", 30.0), "sees the host's preparations in the church")
 	await _frames(20)
 	var road: Button = null
-	for b in m.run_ui.screen.get_children():
+	for b in m.run_ui.screen.find_children("*", "Button", true, false):
 		if b is Button and String(b.tooltip_text).begins_with("Suggest this") and String(b.tooltip_text).contains("The Long Road"):
 			road = b
 	ok(road != null, "the shapes are there to suggest")
 	if road != null:
 		road.pressed.emit()
 	var descend: Button = null
-	for b in m.run_ui.screen.get_children():
+	for b in m.run_ui.screen.find_children("*", "Button", true, false):
 		if b is Button and b.text == "Descend":
 			descend = b
 	ok(descend != null and String(descend.tooltip_text).begins_with("Suggest this"), "Descend only suggests setting out")

@@ -66,6 +66,8 @@ static var font_rm: FontFile
 static var font_it: FontFile
 static var font_sc: FontFile
 static var font_bl: FontFile
+static var font_pen: FontFile        # a scribe's hand, for what is written on writs (Fondamento, SIL Open Font License)
+static var font_pen_it: FontFile
 
 static func load_fonts() -> void:
 	if font_rm != null:
@@ -74,6 +76,8 @@ static func load_fonts() -> void:
 	font_it = load("res://assets/fonts/IMFeENit28P.ttf")
 	font_sc = load("res://assets/fonts/IMFeENsc28P.ttf")
 	font_bl = load("res://assets/fonts/UnifrakturMaguntia-Book.ttf")
+	font_pen = load("res://assets/fonts/Fondamento-Regular.ttf")
+	font_pen_it = load("res://assets/fonts/Fondamento-Italic.ttf")
 	if OS.has_feature("web"):
 		add_symbol_fallback()
 
@@ -83,7 +87,7 @@ static func load_fonts() -> void:
 ## subset goes on the end of every game font's fallbacks.
 static func add_symbol_fallback() -> void:
 	var sym: FontFile = load("res://assets/fonts/SymbolsFallback-DejaVuSans.ttf")
-	for f in [font_rm, font_it, font_sc, font_bl]:
+	for f in [font_rm, font_it, font_sc, font_bl, font_pen, font_pen_it]:
 		if not f.fallbacks.has(sym):
 			f.fallbacks = f.fallbacks + [sym]
 

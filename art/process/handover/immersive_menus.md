@@ -2,7 +2,7 @@
 
 Cole, 2026-12-30: everything that reads as a big rectangle of parchment with buttons becomes a place in the world. First pass: setting out, starting deck, press on, endless mode (setting out and the waystone), path choice, level-up, cards from events, strike and upgrade. Events later, as one job. Settings stays text.
 
-State: mockups shown to Cole, nothing of this is in the game yet. Build only what he picks.
+State (2026-12-30, night): the first pass is in the game on `sharp-4k`; see "In the game" below. The mockup table that follows is how it began.
 
 | Screen | How it is drawn | Mockup |
 |---|---|---|
@@ -26,6 +26,23 @@ State: mockups shown to Cole, nothing of this is in the game yet. Build only wha
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
 
+## In the game (2026-12-30, night)
+| Page | Code | Pictures |
+|---|---|---|
+| Setting out, press on, starting decks, the endless road's table | `scripts/setting_out.gd` (the place), `setting_out_pages.gd` (words and presses) | `assets/art/ui/setting_out`, by `menus_set.py hall / desk / packs / heap` |
+| Path choice | `scripts/path_page.gd`, one line for each path in `data/paths.json` (`line`) | `assets/art/ui/page`, by `menus_things.py <dir> <names> --ship` |
+| Level-up, event cards | `scripts/spoils_view.gd` (`_talent_things`, `road`) | the same |
+| Hone, strike, cull, make room, wherever they are asked for | `scripts/camp_view.gd` (`spread_out` lays the blanket on any floor) | the same, and `assets/art/ui/fate` for the blow (`card_fate.gd`) |
+| Waystone | `scripts/waystone_page.gd` | the same (`vow_0..2`: the vow above, what is given for it below) |
+| The great door, its unlocking | `scripts/great_door.gd`, `shaders/door_swirl.gdshader` | `church_great*`, `unlock/`, by `menus_set.py church`, then `rim`, and `great_door.py ship` |
+
+- **Words:** `scripts/written_on.gd` lays them on a thing's face (`net`, `leaf`, `lay`). One sheet and one ink for a screen (`WrittenOn.shared`): two inks over one another write every word twice. `tall` stays near 1: above it, letters are pressed flat and small ones cannot be read.
+- **Names stand up.** Cole on the paths' names lying on the ground: "very hard to read". So: boards on feet before the three paths, folded cards on the table (`menus_mock.placecard`). Nothing small is written on a thing that lies flat and far off.
+- **A laid table is the bare one plus pieces.** `desk.json` `cut` names them. `settle()` brings each piece's ground to the bare table's light; the door's light is drawn on the bare table and laid over everything.
+- **Changing `menus_set.py` alone starts no render:** change a line of `queue.txt` too.
+- **Look at it:** `tests/setting_out_shot.gd`, `pages_shot.gd`, `endless_shot.gd`, `great_door_shot.gd` (each says how in its head; `SIZE=2560x1080` for a wide window).
+- Still to come: things of their own for the five commissions (borrowed relics now), the homecoming, defeat, new-card sheets, then events.
+
 ## Endless mode: one release (Cole, 2026-12-30: "when we push, all of endless goes out at once")
 The rules are finished and on this branch, folded in from `endless-mode` as one commit. That branch is done with; work here.
 
@@ -36,7 +53,7 @@ The rules are finished and on this branch, folded in from `endless-mode` as one 
 - **The waystone:** `EndlessUi.mark(ui)`. Keep its first line, `Endless.reach_mark()`: it banks everything, and is safe to call again. The three vows are `Endless.d().offer`, each `{vow, again, reward}`; words from `Endless.vow()`, `vow_text()`, `reward_name()`, `reward_text()`. Swear with `Endless.go_on(i)`, go home with `ui.show_end`, what home pays is `Endless.worth_now()`.
 - **Pictures of all its pages:** `tests/endless_shot.gd` clicks through them.
 
-**To release:** set `LIVE` to true in the commit that adds the last of the art, with these lines (the commits before it say `Patch-Note: none`):
+**Released to `sharp-4k`** (`LIVE` is true there; it reaches players when Cole says yes to `living-ink`). The lines that went with it (the commits before it say `Patch-Note: none`):
 
     Patch-Note: New mode: the Endless Descent. Walk world after world in shuffled order. At every ruler slain you reach a save point: go home with everything, or swear one of three vows, take the reward beside it and go on.
     Patch-Note: Ostia from an Endless Descent grows with every room and every world cleared, and is paid even if the company falls.

@@ -29,6 +29,7 @@ var kind := "full"              # which laid table: full (setting out), press
 var cam := TableSet.Cam.new()
 var back: Node2D                # church and company: kept while only the table changes
 var table: Node2D
+var glow: Node2D                 # the door's light, over everything on the table
 var marks: Node2D               # light on what is chosen or pointed at
 var words: Control
 var hits: Control
@@ -67,8 +68,12 @@ func setup(u: RunUI, w: String, k: String) -> SettingOut:
 	back = Node2D.new()
 	table = Node2D.new()
 	marks = Node2D.new()
-	for q in [back, table, marks]:
+	glow = Node2D.new()
+	for q in [back, table, glow, marks]:
 		add_child(q)
+	if w == "great":                              # what turns behind the great door, seen through the clear doorway of the picture
+		var r: Array = Lighting._json(DIR + "hall_great.json").swirl
+		back.add_child(GreatDoor.swirl(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]).grow(4.0)))
 	_whole(back, "hall_" + w)
 	return self
 
@@ -85,7 +90,7 @@ func _whole(on: Node, n: String) -> TextureRect:
 # ------------------------------------------------------------------ the table and what lies on it
 func lay_table(bare := "desk_bare") -> void:
 	_whole(table, bare)
-	var d := _whole(table, "desk_door")           # the door's light along its far edge
+	var d := _whole(glow, "desk_door")           # the door's light along its far edge
 	d.material = _add()
 	d.self_modulate = Color(String(GLOW.get(world, "808080"))) * 0.85
 
@@ -97,6 +102,8 @@ static func _add() -> CanvasItemMaterial:
 ## A piece of a laid table, set down on the bare one.
 func piece(name: String, from := "", dye := Color(0, 0, 0, 0)) -> TextureRect:
 	var k := from if from != "" else kind
+	if not packs and not J[k].cut.has(name):
+		k = "full"
 	var c: Array = (P if packs else J)[k].cut[name]
 	var t := tex(("pack_" if packs else "desk_") + k)
 	var px := t.get_width() / DRAWN.x
@@ -157,7 +164,7 @@ func likeness(i: int, key: String, on: bool) -> void:
 	p.uv = U
 	p.texture = t
 	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	p.color = Color(1.0, 0.90, 0.76) if on else Color(0.60, 0.53, 0.46)
+	p.color = Color(1.08, 0.97, 0.82) if on else Color(0.86, 0.77, 0.67)
 	table.add_child(p)
 	var rim := Line2D.new()                       # the frame's own shadow on the picture
 	rim.points = P
@@ -223,9 +230,22 @@ func _stand(h: Dictionary, s: int) -> void:
 	back.add_child(sh)
 	if not BoneRig.has_rig(key) or DisplayServer.get_name() == "headless":
 		return
+	var left := s >= 2                             # those on the right of the door look back toward it
+	var r := figure(ui, back, key, str(h.get("id", h.get("name", key))), cam.scale_at(p) * 1.5 / 325.0, left, int(h.get("attuned", 0)))      # as tall as the drawings were laid out for (menus_mock.hero)
+	r.position += foot
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/hero_at_door.gdshader")
+	var g := Color(String(GLOW.get(world, "7ab8c0")))
+	m.set_shader_parameter("door", Vector3(g.r, g.g, g.b) * 0.95)
+	m.set_shader_parameter("side", -1.0 if left else 1.0)
+	m.set_shader_parameter("feet", float(r.get_meta("feet")))
+	r.material = m
+	back.add_child(r)
+
+## A figure at ease, alive in a picture of its own (`on` holds that): its place is where its feet are. `k`: stage px for one px of its drawing.
+static func figure(u: RunUI, on: Node, key: String, id: String, k: float, turned: bool, attuned := 0) -> Sprite2D:
 	var j: Dictionary = Data._load_json(BoneRig.path_for(key))
-	var k := cam.scale_at(p) * 1.5 / 325.0      # as tall as the drawings were laid out for (menus_mock.hero)
-	var fine := clampf(LaidInk.window_scale(ui), 1.0, 2.0)
+	var fine := clampf(LaidInk.window_scale(u), 1.0, 2.0)
 	var pad := 40.0
 	var cv := Vector2(j.canvas[0], j.canvas[1])
 	var vp := SubViewport.new()
@@ -237,31 +257,22 @@ func _stand(h: Dictionary, s: int) -> void:
 	bone.base_offset = Vector2(pad, pad) * k * fine
 	bone.offset = bone.base_offset
 	if j.has("variants"):
-		bone.set_variant(Data.ELEMENTS[clampi(int(h.get("attuned", 0)), 0, Data.ELEMENTS.size() - 1)])
+		bone.set_variant(Data.ELEMENTS[clampi(attuned, 0, Data.ELEMENTS.size() - 1)])
 	vp.add_child(bone)
 	var fig := HubFigure.new()
 	vp.add_child(fig)
-	fig.setup(bone, key, str(h.get("id", h.get("name", key))), k * fine)
-	back.add_child(vp)
-	var left := s >= 2                             # those on the right of the door look back toward it
+	fig.setup(bone, key, id, k * fine)
+	on.add_child(vp)
 	var r := Sprite2D.new()
 	r.centered = false
 	r.texture = vp.get_texture()
 	r.scale = Vector2.ONE / fine
-	r.flip_h = left
-	var bones: Array = j.get("ink", [0, 0, cv.x, cv.y])
-	var cx := (float(bones[0]) + float(bones[2])) * 0.5
-	var wide := (cv.x + pad * 2.0) * k
-	var fx := (cx + pad) * k
-	r.position = foot - Vector2(wide - fx if left else fx, (float(j.ground) + pad) * k)
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://shaders/hero_at_door.gdshader")
-	var g := Color(String(GLOW.get(world, "7ab8c0")))
-	m.set_shader_parameter("door", Vector3(g.r, g.g, g.b) * 0.95)
-	m.set_shader_parameter("side", -1.0 if left else 1.0)
-	m.set_shader_parameter("feet", (float(j.ground) + pad) / (cv.y + pad * 2.0))
-	r.material = m
-	back.add_child(r)
+	r.flip_h = turned
+	var box: Array = j.get("ink", [0, 0, cv.x, cv.y])
+	var fx := ((float(box[0]) + float(box[2])) * 0.5 + pad) * k
+	r.position = -Vector2((cv.x + pad * 2.0) * k - fx if turned else fx, (float(j.ground) + pad) * k)
+	r.set_meta("feet", (float(j.ground) + pad) / (cv.y + pad * 2.0))
+	return r
 
 # ------------------------------------------------------------------ words
 func begin_words() -> void:
@@ -278,51 +289,17 @@ func begin_words() -> void:
 func end_words() -> void:
 	ink = LaidInk.new().setup(self, [words])
 	ink.fine = 1.6
+	ink.anew = true
 	ink.nets = nets
 	add_child(ink)
 	move_child(hits, -1)
 
 ## Lines on a thing of the picture: [words, stage px, colour, italic]. A line too long for what it is written on is written smaller, then narrower. `tall`: how much longer the letters are drawn, to be read lying down.
-func write(name: String, lines: Array, tall := 1.25, al := HORIZONTAL_ALIGNMENT_CENTER) -> void:
+func write(name: String, lines: Array, tall := 1.0, al := HORIZONTAL_ALIGNMENT_CENTER) -> void:
 	var f: Array = P["tied"].face.get(name, []) if packs else J[kind].face.get(name, J["full"].face.get(name, []))
 	if f.is_empty() or lines.is_empty():
 		return
-	var P: Array = f.map(func(q): return Vector3(q[0], q[1], q[2]))
-	var S: Array = P.map(func(q): return cam.see(q))
-	var w: float = ((S[1] - S[0]).length() + (S[2] - S[3]).length()) * 0.5
-	var h: float = ((S[3] - S[0]).length() + (S[2] - S[1]).length()) * 0.5 * tall
-	var c: Vector2 = (S[0] + S[1] + S[2] + S[3]) * 0.25
-	var r := Rect2(c - Vector2(w, h) * 0.5, Vector2(w, h))
-	while nets.any(func(q): return Rect2(q.flat[0], q.flat[1], q.flat[2], q.flat[3]).intersects(r)):     # each is written on its own part of the clear sheet
-		r.position.y += 7.0
-	var pts := []
-	for j in 7:
-		for i in 9:
-			var q: Vector2 = cam.see((P[0] as Vector3).lerp(P[1], i / 8.0).lerp((P[3] as Vector3).lerp(P[2], i / 8.0), j / 6.0))
-			pts.append_array([q.x, q.y])
-	nets.append({"flat": [r.position.x, r.position.y, r.size.x, r.size.y], "n": [8, 6], "p": pts})
-	var tot := 0.0
-	for l in lines:
-		tot += float(l[1]) * 1.10
-	var y := r.position.y + (h - tot) * 0.5
-	for l in lines:
-		var font: Font = UiStyle.font_it if l.size() > 3 and l[3] else UiStyle.font_sc
-		var fs := int(l[1])
-		while fs > int(l[1] * 0.80) and font.get_string_size(l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > w * 0.90:
-			fs -= 1
-		var wide := font.get_string_size(l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 2.0
-		var b := UiStyle.label(l[0], fs, font, l[2])
-		b.name = "%s_%d" % [name, lines.find(l)]
-		b.horizontal_alignment = al
-		b.clip_text = false
-		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		b.set_meta("no_flair", true)
-		var nar := minf(1.0, w * 0.92 / wide)
-		b.scale = Vector2(nar, 1.0)
-		b.size = Vector2(w / nar, fs * 1.3)
-		b.position = Vector2(r.position.x, y - fs * 0.17 + (float(l[1]) - fs) * 0.5)
-		words.add_child(b)
-		y += float(l[1]) * 1.10
+	WrittenOn.lay(words, nets, WrittenOn.net(f, cam), lines, tall, al, name)
 
 ## Painted straight on the wood: a few words beside a thing.
 func paint(t: String, at: Vector2, fs: int, col := CREAM, al := HORIZONTAL_ALIGNMENT_LEFT, it := false, wide := 220.0) -> Label:
@@ -338,17 +315,32 @@ func paint(t: String, at: Vector2, fs: int, col := CREAM, al := HORIZONTAL_ALIGN
 
 ## A glass of blood or of black bile lying under a hero's slip, with its figure.
 func glass(k: String, at: Vector2, frac: float, t: String) -> void:
+	var g := Panel.new()                         # pale behind the glass, as at the camp: on the dark wood it could not be seen
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.74, 0.68, 0.55, 0.42)
+	sb.set_corner_radius_all(9)
+	g.add_theme_stylebox_override("panel", sb)
+	g.position = at + Vector2(4, 5)
+	g.size = Vector2(63, 13)
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.set_meta("no_flair", true)
+	hits.add_child(g)
 	hits.add_child(InkBar.make(k, at, Vector2(100, 23), frac, false, false))
-	paint(t, at + Vector2(105, -1), 17, CREAM if k == "hp" else PALE)
+	paint(t, at + Vector2(106, -4), 21, Color("fff3d8") if k == "hp" else Color("e2cdf6"))
 
 # ------------------------------------------------------------------ light and hands
-func shine(r: Rect2, a: float, on: Node = null) -> Sprite2D:
+static func glow_at(r: Rect2) -> Sprite2D:
 	var g := Sprite2D.new()
 	g.texture = load("res://assets/art/ui/shop/light.png")
 	g.material = _add()
 	g.position = r.get_center()
 	g.scale = r.size * Vector2(1.9, 2.1) / g.texture.get_size()
-	g.modulate = Color(1.0, 0.70, 0.34, a)
+	g.modulate = Color(1.0, 0.70, 0.34, 1.0)
+	return g
+
+func shine(r: Rect2, a: float, on: Node = null) -> Sprite2D:
+	var g := glow_at(r)
+	g.modulate.a = a
 	(on if on != null else marks).add_child(g)
 	return g
 
@@ -389,8 +381,14 @@ func heap(n: int) -> void:
 	t.texture = tex("heap_" + best)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_SCALE
-	t.position = Vector2(b[0], b[1])
-	t.size = Vector2(b[2] - b[0], b[3] - b[1])
+	var full := Vector2(b[2] - b[0], b[3] - b[1])
+	t.size = full * 0.76                          # it stands clear of the names behind it
+	t.position = Vector2(b[0] + full.x * 0.12, b[3] - t.size.y - 14.0)
+	var m := ShaderMaterial.new()
+	m.shader = preload("res://shaders/dyed.gdshader")
+	m.set_shader_parameter("region", Vector4(0, 0, 1, 1))
+	m.set_shader_parameter("melt", 0.07)
+	t.material = m
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_meta("no_flair", true)
 	table.add_child(t)
@@ -451,7 +449,7 @@ func cards(order: Array, count: Dictionary) -> void:
 		r.position.x = clampf(r.position.x, 330.0, 1590.0 - r.size.x)
 		r.position.y = clampf(r.position.y, 20.0, 985.0 - r.size.y)
 		if int(count[order[i]]) > 1:
-			paint("\u00d7%d" % int(count[order[i]]), at + Vector2(wide * 0.5 - 6, -wide * 0.74), 25, GILT)
+			paint("\u00d7%d" % int(count[order[i]]), at + Vector2(wide * 0.5 - 16, -wide * 0.80), 31, GILT)
 		_held_up(order[i], c, r, sc, Rect2(at - Vector2(wide, wide * 1.36) * 0.5, Vector2(wide, wide * 1.36)))
 
 ## Pointed at, a card comes up to be read; once it is there its real face stands in its place and answers for its words.

@@ -215,6 +215,14 @@ func _index(t: Array) -> int:
 
 ## Where the keys come in: the red ribbon if there is one (what the screen is for), else the first thing on it.
 func _first(t: Array) -> Dictionary:
+	var m := _main()
+	if m != null and m.run_ui != null and m.run_ui.spoils != null and is_instance_valid(m.run_ui.spoils):   # on the floor after a fight: the cards that lie there
+		for x in t:
+			if x.has("node") and x.node is UiCard:
+				return x
+	for x in t:   # a thing in a place that is the way on (the key on its cushion)
+		if x.has("node") and x.node.has_meta("key_first"):
+			return x
 	for x in t:
 		if x.has("node") and x.node.has_meta("ink") and String(x.node.get_meta("ink")).begins_with("banner"):
 			return x

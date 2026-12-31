@@ -19,7 +19,7 @@ static func _open(ui: RunUI, world: String, kind: String, hs: Array) -> SettingO
 	var sig := "%s|%s" % [world, str(hs.map(func(h): return [h.get("id", h.name), h.key, h.get("subclass", ""), h.get("attuned", 0), h.get("dead", false)]))]
 	var old: SettingOut = ui.setting if ui.setting != null and is_instance_valid(ui.setting) else null
 	var place := "setting:%s:%s" % [kind, world]
-	var bgp := "res://assets/art/rooms/%s_far.webp" % Data.WORLDS[world].rooms[1]
+	var bgp := "res://assets/art/rooms/%s_far.webp" % Data.WORLDS[world].rooms[1] if Data.WORLDS.has(world) else RunUI.CHURCH_T + "room.webp"
 	if old != null and old.get_parent() != null:
 		old.get_parent().remove_child(old)
 	ui._next_place = place
@@ -80,7 +80,17 @@ static func prepare(ui: RunUI) -> void:
 			if not coms.any(func(c): return c.ruler == ui.hub_commission):
 				ui.hub_commission = coms[0].ruler
 			_rulers(ui, s, coms, ui.hub_commission, func(r): ui.hub_commission = r; ui.show_prepare(), true)
-	# --- vows
+	_vows(s)
+	_carried(s, ui.hub_obj)
+	_descend(ui, s, party)
+	_link(ui, "Back to the doors", Vector2(24, 954), ui.show_hub)
+	_link(ui, "Back to the yard", Vector2(300, 954), func(): ui.main._show_menu())
+	s.end_words()
+	if Demo.active() and ui.hub_obj == "hunt":
+		ui.msg = ui.msg if ui.msg != "" else Demo.RULER_NOTE
+
+## The vows sworn at the Chapter House, as a sealed slip.
+static func _vows(s: SettingOut) -> void:
 	var vows: Array = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max())
 	if not vows.is_empty():
 		s.piece("vow")
@@ -91,32 +101,62 @@ static func prepare(ui: RunUI) -> void:
 				ns.append(String(a.name))
 				tip += "%s. %s\n" % [a.name, a.text]
 		var pay := int(round((Run.vow_mult("ostia", vows.size()) - 1.0) * 100))
-		s.write("slip_vow", [[ns[0] if ns.size() == 1 else "%d vows sworn" % ns.size(), 20, INK], ["+%d%% Ostia" % pay, 16, INK, true]])
+		s.write("slip_vow", [[ns[0] if ns.size() == 1 else "%d vows sworn" % ns.size(), 23, INK], ["+%d%% Ostia" % pay, 20, INK, true]])
 		_note(s, SettingOut.join(s.spot("vow_0"), s.spot("slip_vow")), tip + "\nVows pay: +%d%% Ostia, +%d%% experience." % [pay, int(round((Run.vow_mult("xp", vows.size()) - 1.0) * 100))])
-	# --- what is carried down: the order's issue and what was bought
+
+## What is carried down: the order's issue and what was bought.
+static func _carried(s: SettingOut, shape: String) -> void:
+	var vows: Array = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max())
 	var p: Dictionary = Run.meta.provisions
-	var sd: Dictionary = Run.start_supplies_detail(vows, ui.hub_obj)
+	var sd: Dictionary = Run.start_supplies_detail(vows, shape)
 	s.piece("sup")
 	for q in [["food", int(sd.total.food), "bread", "bread", "food"], ["light", int(sd.total.light), "candle", "candles", "light"], ["fl", maxi(1, p.belt.size()), "flask", "flasks", ""], ["tools", int(sd.total.tools), "tool", "tools", "tools"], ["medicine", int(sd.total.medicine), "tincture", "tinctures", "medicine"]]:
-		s.write("note_" + q[0], [[plural(q[1], q[2], q[3]), 18, INK, true]])
+		s.write("note_" + q[0], [[plural(q[1], q[2], q[3]), 22, INK]])
 		var tip := "Carried down: %s." % plural(q[1], q[2], q[3])
 		if q[4] != "":
 			tip += "\n%d issued by the order%s." % [int(sd.base[q[4]]), ", %d bought in the Cellarium" % int(sd.bought[q[4]]) if int(sd.bought[q[4]]) > 0 else ""]
 		elif Run.meta.carried.size() > 0:
 			tip += "\nAnd %s from the Sacristy." % plural(Run.meta.carried.size(), "relic")
 		_note(s, SettingOut.join(s.spot("sup_" + q[0]), s.spot("note_" + q[0]), 0.0), tip)
-	# --- the key
+
+static func _descend(ui: RunUI, s: SettingOut, party: Array) -> void:
 	var few := party.size() < int(Abbey.A.party_min)
 	ui.sugg_key = "go"
 	ui.sugg_label = "setting out now"
 	_key(ui, s, "Descend", ui._begin_run, few, "Too few" if few else "", ui._suggested("go").replace("Suggested by ", "Ready to descend: "))
 	if few:
 		s.paint("Choose the company at the cross in the garth.", Vector2(800, 872), 19, Color("ef8a74"), HORIZONTAL_ALIGNMENT_CENTER, true, 520)
-	_link(ui, "Back to the doors", Vector2(24, 912), ui.show_hub)
-	_link(ui, "Back to the yard", Vector2(24, 952), func(): ui.main._show_menu())
+
+# ================================================================== setting out on the endless road
+## The same table before the great door in the middle of the church, and what turns behind it. No ruler is chosen and no commission: a road of worlds and waystones lies there instead.
+static func endless(ui: RunUI) -> void:
+	var party := Abbey.party_heroes()
+	var s := _open(ui, "great", "road", party)
+	s.lay_table("desk_road")
+	s.begin_words()
+	s.write("sign", [[String(Data.SHAPES.shapes[Endless.SHAPE].name), 29, Color("f0dfb4")], ["every world, in shuffled order", 20, Color("d3bd8c"), true]], 1.0)
+	_note(s, s.spot("sign"), "Every world in shuffled order, for as far as the company can go.\n\nThe foes begin at a strength that suits the company's level, and grow fiercer with each world. No Tooth is won and no door opens: the story waits at the doors.")
+	for i in party.size():
+		_seat(ui, s, party[i], SettingOut.seat(i, party.size()))
+	var world := "Each world is %d layers long, and a ruler waits at its end." % Endless.LAYERS
+	var stone := "Every ruler slain opens a waystone: a save point. The company rests, and all it holds is banked.\nFrom there it may climb home with everything, or swear one of three vows, take the reward beside it and enter the next world. Vows last to the end of the run."
+	for i in 4:
+		s.write("road_%d" % i, [["world" if i % 2 == 0 else "waystone", 20, Color("4a2a1c"), true]], 1.0)
+		_note(s, s.spot("road_%d" % i).grow_individual(4, 62, 4, 6), stone if i % 2 else world)
+	var b := Endless.best()
+	var far := "no company has walked it"
+	if int(b.get("worlds", 0)) > 0:
+		far = "the furthest yet: " + plural(int(b.worlds), "world")
+	elif int(b.get("rooms", 0)) > 0:
+		far = "the furthest yet: " + plural(int(b.rooms), "room")
+	s.write("road_best", [[far, 20, REDINK, true]], 1.0)
+	_note(s, s.spot("road_best").grow_individual(4, 62, 60, 6), "No company has walked it." if int(b.get("rooms", 0)) == 0 and int(b.get("worlds", 0)) == 0 else "The furthest yet: %s and %s cleared, over %s." % [plural(int(b.worlds), "world"), plural(int(b.rooms), "room"), plural(maxi(1, int(b.get("runs", 0))), "descent")])
+	_vows(s)
+	_carried(s, Endless.SHAPE)
+	_descend(ui, s, party)
+	_link(ui, "Back to the doors", Vector2(24, 954), func(): ui.hub_endless = false; ui.show_hub())
+	_link(ui, "Back to the yard", Vector2(300, 954), func(): ui.main._show_menu())
 	s.end_words()
-	if Demo.active() and ui.hub_obj == "hunt":
-		ui.msg = ui.msg if ui.msg != "" else Demo.RULER_NOTE
 
 static func _note(s: SettingOut, r: Rect2, tip: String) -> Control:
 	var c := Control.new()
@@ -146,7 +186,7 @@ static func _seat(ui: RunUI, s: SettingOut, h: Dictionary, k: int, vials := fals
 			second = "lent by the Prior"
 			tip += "\nLent by the Prior for this descent."
 		elif ids.size() > 1:
-			second = "deck: " + StarterDecks.name_of(now)
+			second = StarterDecks.name_of(now) + " deck"
 		if tunes:
 			var el := String(Data.ELEMENTS[int(h.get("attuned", Data.HEROES[h.key].attuned))]).capitalize()
 			second = ("%s, %s first" % [StarterDecks.name_of(now), el]) if ids.size() > 1 else "%s first" % el
@@ -157,9 +197,9 @@ static func _seat(ui: RunUI, s: SettingOut, h: Dictionary, k: int, vials := fals
 	for q in inj:
 		tip += "\nWounded: %s." % String(Run.C.injuries[q].name if Run.C.get("injuries", {}) is Dictionary and Run.C.injuries.has(q) else q)
 	var dead: bool = h.get("dead", false)
-	var lines := [[first(h), 25, INK], ["fallen" if dead else second, 18, REDINK if dead else INK, true]]
+	var lines := [[first(h), 27, INK], ["fallen" if dead else second, 21, REDINK if dead else INK, true]]
 	if not inj.is_empty() and not dead:
-		lines.append([plural(inj.size(), "wound"), 15, REDINK, true])
+		lines.append([plural(inj.size(), "wound"), 18, REDINK, true])
 	s.write("slip_%d" % k, lines)
 	var r := s.spot("slip_%d" % k)
 	var at := Vector2(r.get_center().x - 64, r.end.y + 1)
@@ -191,15 +231,15 @@ static func _shapes(ui: RunUI, s: SettingOut, chosen: String, board: Dictionary,
 		var open: bool = order.has(k)
 		var r := SettingOut.join(s.spot("com_" + k), s.spot("tag_" + k), 2.0)
 		if on:
-			s.shine(r, 0.42)
+			s.shine(r, 0.62)
 		var sg := ui._suggested("shape:" + k) if asks else ""
-		s.write("tag_" + k, [[String(sh.name), 19, REDINK if on else (INK if open else Color(INK, 0.5))]])
+		s.write("tag_" + k, [[String(sh.name), 22, REDINK if on else (INK if open else Color(INK, 0.5))]])
 		var tip: String = "%s\n%s\n%d layers. Best for: %s." % [sh.name, sh.text, Run.layers_of(k) if not asks else int(sh.layers), sh.focus]
 		if not String(sh.get("final_name", "")).is_empty() and k != "hunt":
 			tip += "\nEnds at %s. No ruler waits: the world is not cleared and no door opens." % sh.final_name
 		if board.has(k):
 			tip += "\n\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
-			_seal(s, Vector2(s.spot("tag_" + k).end.x - 5, s.spot("tag_" + k).position.y + 3), String(Data.SHAPES.board.bonuses[board[k]].text))
+			_seal(s, Vector2(s.spot("tag_" + k).end.x - 2, s.spot("tag_" + k).position.y - 7), String(Data.SHAPES.board.bonuses[board[k]].text))
 		if sg != "":
 			tip += "\n" + sg
 			s.paint(sg.replace("Suggested by ", ""), Vector2(r.get_center().x, r.position.y - 14), 17, Color("ef8a74"), HORIZONTAL_ALIGNMENT_CENTER, true, 140)
@@ -231,8 +271,8 @@ static func _rulers(ui: RunUI, s: SettingOut, coms: Array, chosen: String, pick:
 		s.likeness(k, String(c.ruler), on)
 		var r := SettingOut.join(s.spot("ruler_%d" % k), s.spot("plate_%d" % k), 2.0)
 		if on:
-			s.shine(r, 0.30)
-		s.write("plate_%d" % k, [[String(c.name).trim_prefix("The "), 17, REDINK if on else Color("2a1608")]], 1.0)
+			s.shine(r, 0.46)
+		s.write("plate_%d" % k, [[String(c.name).trim_prefix("The "), 18, REDINK if on else Color("2a1608")]], 1.0)
 		var sg := ui._suggested("ruler:" + String(c.ruler)) if asks else ""
 		if asks:
 			ui.sugg_key = "ruler:" + String(c.ruler)
@@ -249,6 +289,7 @@ static func _key(ui: RunUI, s: SettingOut, t: String, cb: Callable, shut := fals
 		s.paint(over, Vector2(800, 892), 19, Color("ef8a74"), HORIZONTAL_ALIGNMENT_CENTER, false, 520)
 	var b := ui._btn(t, r.position, r.size, cb, s.hits, tip)
 	b.disabled = b.disabled or shut
+	b.set_meta("key_first", true)
 	return s.hand(b, r, 0.34)
 
 # ================================================================== pressing on
@@ -281,13 +322,13 @@ static func threshold(ui: RunUI) -> void:
 	var won := Run.ostia_won()
 	s.heap(won)
 	s.piece("won")
-	s.write("slip_won", [["%d Ostia won" % won, 21, INK], ["half is lost if you fall", 17, REDINK, true]])
+	s.write("slip_won", [["%d Ostia won" % won, 25, INK], ["half is lost if you fall", 21, REDINK, true]])
 	_note(s, s.spot("slip_won"), "Won below: %d Ostia.\nWin again, and both descents come home, the second paying half again the Ostia and a quarter more experience.\nFall, or turn back, and these are halved and nothing found below comes home.\nThis descent's Tooth and doors are kept whatever happens." % won)
 	# --- the ring of the other doors' keys
 	if worlds.size() > 1:
 		s.piece("doors")
 		var nx: String = worlds[(worlds.find(ui.thr_world) + 1) % worlds.size()]
-		s.write("slip_doors", [["another door", 18, INK, true]])
+		s.write("slip_doors", [["another door", 24, INK]])
 		var r := SettingOut.join(s.spot("key_drowned"), s.spot("key_foundry")).merge(s.spot("slip_doors"))
 		s.hand(ui._btn("Another door", r.position, r.size, func(): ui.thr_world = nx; ui.show_threshold(), s.hits, "%s stand open. The next key is %s's." % [plural(worlds.size(), "door"), String(Data.WORLDS[nx].name)]), r)
 	# --- the relic that waits
@@ -300,12 +341,12 @@ static func threshold(ui: RunUI) -> void:
 		s.table.add_child(t)
 		t.lay(gift, Vector2(g[0], g[1]), 0.80, 0.0, Color(1.0, 0.92, 0.80), s.table)
 		s.table.move_child(t, -1)
-		s.write("slip_gift", [[String(rd.name), 20, INK], ["yours if you press on", 16, INK, true]])
+		s.write("slip_gift", [[String(rd.name), 23, INK], ["yours if you press on", 20, INK, true]])
 		_note(s, Rect2(g[0] - 70, g[1] - 90, 140, 120).merge(s.spot("slip_gift")), "%s\n%s\n\nTaken up only by pressing on. It is lost if the company falls." % [rd.name, rd.text])
 	# --- the lantern: the way home
 	s.piece("home")
 	s.lantern()
-	s.write("slip_home", [["Go home", 25, INK], ["with all of it", 17, INK, true]])
+	s.write("slip_home", [["Go home", 27, INK], ["with all of it", 21, INK, true]])
 	var hr := s.spot("home").merge(s.spot("slip_home"))
 	s.hand(ui._btn("Go home", hr.position, hr.size, ui.show_end, s.hits, "End here: the company climbs home with everything it has won."), hr)
 	_key(ui, s, "Press on", func():
@@ -419,10 +460,9 @@ static func decks(ui: RunUI) -> bool:
 	Ink.link(close, true, true)
 	close.pressed.connect(func(): ui.deck_view = {}; Sfx.play("ui.press"); ui.show_prepare())
 	s.hits.add_child(close)
-	if may:
+	if may and sel != now:             # the one they bring says so on its own slip
 		var bring := Button.new()
-		bring.text = "Bring this deck" if sel != now else "Bringing this deck"
-		bring.disabled = sel == now
+		bring.text = "Bring this deck"
 		bring.position = Vector2(1246, 914)
 		bring.size = Vector2(300, 58)
 		bring.focus_mode = Control.FOCUS_NONE
@@ -431,7 +471,7 @@ static func decks(ui: RunUI) -> bool:
 		var hid := int(h.id)
 		bring.pressed.connect(func(): ui.deck_view = {}; ui._set_deck(hid, sel))
 		s.hits.add_child(bring)
-	else:
+	elif not may:
 		s.paint("%s chooses for this hero." % ui.main.coop.slot_name(ui.main.coop.owner_of_hero(h)), Vector2(1546, 930), 20, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, true, 420)
 	s.end_words()
 	return true

@@ -15,6 +15,7 @@ const HOLES := 28             # as many as shaders/laid_ink.gdshader takes
 var host: Control
 var layers: Array = []
 var bit := BIT
+var anew := false             # the things it is written on were laid down on the same page: look at the ground once more
 var deaf := false             # something lies over it: the pointer is not led through it
 var eye: SubViewport = null
 var base: MeshInstance2D
@@ -61,7 +62,7 @@ static func place(c: Control, r: Rect2) -> Rect2:
 	return r
 
 func _ready() -> void:
-	if bit != BIT:                # it lies over things drawn since the ground was last looked at
+	if bit != BIT or anew:        # it lies over things drawn since the ground was last looked at
 		var again := BackBufferCopy.new()
 		again.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
 		add_child(again)
