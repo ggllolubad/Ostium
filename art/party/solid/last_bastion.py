@@ -72,7 +72,7 @@ def tabard(G):
     an=lambda U,V_:-1.05+2.45*U+.05*np.sin(V_*9)*ss(.9,1,U)
     top=lambda a:516-18*np.exp(-(a/.5)**2);hm=lambda U:208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6;SEAM=lambda a:348-13*np.cos(a)   # it runs under the belt
     # two pieces, parted under the belt: the breast goes with the chest, the skirts with the hips
-    def up_(U,V_): a=an(U,V_*.55);h=top(a)+(SEAM(a)-5-top(a))*V_;return at(a,h,U)
+    def up_(U,V_): a=an(U,V_*.55);h=top(a)+(SEAM(a)-5-top(a))*V_;return at(a,h,U,-22*ss(SEAM(a)+20,SEAM(a)-6,h)*np.clip(np.cos(a),0,1))   # drawn in toward the belt in front, or its corner juts out when he leans back
     def lo_(U,V_): a=an(U,.55+.45*V_);h=SEAM(a)+4+(hm(U)-SEAM(a)-4)*V_;return at(a,h,U)
     G.sheet(up_,n,60,2.2,LINEN,'torso',out=OUT,name='tabard',uvs=(175,165),lw=1.25,tb=-.05);G.sheet(lo_,n,60,2.2,LINEN,'pelvis',out=OUT,name='tabard skirt',uvs=(175,140),lw=1.25,tb=-.05)
     # the door sewn on the breast

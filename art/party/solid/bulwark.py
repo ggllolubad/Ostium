@@ -35,15 +35,11 @@ def body(G,path):
         # one blow of an axe's corner: a flat three-sided dent with sharp edges (round ones read as an eye; reviewer, 2026-12-30)
         x_=(a-.60)*70;y_=h-440.;e_=np.maximum.reduce([-y_*.9-x_*.35-9,y_*.75-x_*.55-10,x_*1.0+y_*.12-11]);o=o-5.5*np.clip(-e_/9,0,1)
         return trunk(a,h,o)
-    def bk(U,V_): a=np.pi+(U*2-1)*1.62;h=524-20*np.exp(-((a-np.pi)/.6)**2)*0+(372-524)*V_;t=(h-372)/150;return trunk(a,h,3+7*np.sin(np.pi*np.clip(t,0,1))-3*np.exp(-np.abs(a-np.pi)/.12))
+    def bk(U,V_): a=np.pi+(U*2-1)*1.62;tp=514-46*ss(.85,1.5,np.abs(a-np.pi));h=tp+(372-tp)*V_;t=(h-372)/150;return trunk(a,h,3+7*np.sin(np.pi*np.clip(t,0,1))-3*np.exp(-np.abs(a-np.pi)/.12))
     G.sheet(bk,80,40,3.4,STEEL,'torso',out=OUT,name='back',uvs=(290,150))
     X,_=G.sheet(bp,130,60,3.6,STEEL,'torso',out=OUT,name='breast',uvs=(300,140),lw=1.25);
     for row in (X[0],X[:,0],X[:,-1]): G.tube(row,3.0,STEEL,'torso',m=8,name='roll',tb=.06,lw=.8)
     V1=np.array([trunk(a,494-28*np.exp(-(a/.5)**2)+5*np.exp(-((np.abs(a)-.85)/.22)**2)-34*ss(1.05,1.58,np.abs(a)),11+8*np.cos(a*.62)) for a in np.linspace(-1.56,1.56,60)]);G.tube(V1,2.7,STEEL,'torso',m=8,name='rib',tb=.05,lw=.8)
-    # a lead sheet riveted over an old hole
-    def pch(U,V_): return trunk(1.02+(U-.5)*.36+.04*(V_-.5),432-30*V_+3*np.sin(U*9),16.5+2.5*np.sin(np.pi*U)*np.sin(np.pi*V_))
-    G.sheet(pch,20,14,2,IRON,'torso',out=OUT,name='patch',uvs=(34,30),tb=.04)
-    for a,h in ((.88,428),(1.15,427),(.89,406),(1.16,404)): G.ball(trunk(np.array(a),np.array(h),20.),(2.5,2.5,1.8),STEEL,'torso',ax=tn(np.array(a),np.array(h)),lw=.5,name='rivet')
     # side straps
     for h in (404,440):
         P=np.array([trunk(np.array(a),np.array(h-2.*k),14.5) for k,a in enumerate(np.linspace(1.42,1.86,12))]);G.tube(P,5.6,LEATH,'torso',rb=2,up=P*0+r0,exp=5,name='strap',lw=.8);buckle(G,trunk(np.array(1.60),np.array(h-8.),18.),tn(np.array(1.6),np.array(h)),'torso',5.5,6.5)
