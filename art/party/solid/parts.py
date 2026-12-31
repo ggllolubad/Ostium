@@ -172,8 +172,16 @@ def perp_rows(T):
     u=np.zeros_like(T);a=perp(V(0,1,0) if abs(T[0][1])<.9 else V(1,0,0),T[0])
     for i,t in enumerate(T): a=nrm(a-(a@t)*t);u[i]=a
     return u
-def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.012,skip=('knot','tail','loose end'),seed=0,**k):
-    """a bandage wound round a limb in one piece from t0 to t1: every turn lies half over the one before, its ends tucked under on the far side"""
+def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.012,skip=('knot','tail','loose end'),seed=0,tilt=0.,cross=0,xtilt=None,**k):
+    """tilt: how much higher (share of the limb) a turn lies on the side of L.X than on the other; cross: the last so many turns run the other way over the rest.
+    a bandage wound round a limb in one piece from t0 to t1: every turn lies half over the one before, its ends tucked under on the far side"""
     n=80;r=np.random.default_rng(seed)
     for i in range(int(np.ceil(turns))):
-        ph=np.linspace(0,2*np.pi,n);f=(i+ph/(2*np.pi))/turns;t=t0+(t1-t0)*f+wob*np.sin(ph*2+i*1.3+seed)+.35*(t1-t0)/turns*np.sin(ph+.4)*(.6+.4*(i%2));P,_=wrap(G,L,t,ph+start,bone,lift=lift,skip=skip,reach=170.,width=w);up=P-L.c(t);G.tube(P,w*.5*(1+.07*np.sin(ph*3+i*2))*(np.interp(ph,[0,1.6],[.3,1]) if i==0 else np.interp(ph,[4.4,6.28],[1,.3]) if i==int(np.ceil(turns))-1 else 1),mat,bone,rb=rb,up=up,exp=3,m=14,name='bandage',lw=.95,tint=.13,**k)
+        ph=np.linspace(0,2*np.pi,n);f=(i+ph/(2*np.pi))/turns;t=t0+(t1-t0)*f+wob*np.sin(ph*2+i*1.3+seed)+.35*(t1-t0)/turns*np.sin(ph+.4)*(.6+.4*(i%2))+tilt*np.cos(ph+start);t=np.where(i>=np.ceil(turns)-cross,t0+(t1-t0)*(.28+.44*(i-np.ceil(turns)+cross+.5)/max(cross,1))-(tilt if xtilt is None else xtilt)*np.cos(ph+start),t);
+        # the cloth itself: seven lines across it, each lying on what is under that very line, so its lower edge hugs the limb instead of standing off like a hoop
+        wd=w*.5*(1+.07*np.sin(ph*3+i*2))*(np.interp(ph,[0,1.6],[.3,1]) if i==0 else np.interp(ph,[4.4,6.28],[1,.3]) if i==int(np.ceil(turns))-1 else 1)
+        E_=np.linspace(-1,1,7);R=[];C=[];D_=None
+        for e in E_:
+            te=t+e*wd/L.L;P,_=wrap(G,L,te,ph+start,bone,lift=lift,skip=skip,reach=170.);c=L.c(te);C.append(c);R.append(np.linalg.norm(P-c,axis=1));D_=nrm(P-c)
+        R=np.array(R);R=np.maximum(R,np.array([np.mean(R[max(j-1,0):j+2],0) for j in range(7)]));R+=rb*(1-np.abs(E_)**4)[:,None]*.6;X=np.array(C)+D_[None]*R[...,None]
+        G.sheet(lambda U,V_,X=X:X,n,7,rb*1.7,mat,bone,out=lambda p:p-L.c(((p-L.a)@L.T)/L.L),name='bandage',uvs=(2*np.pi*35,w),lw=.95,tint=.13,**k)

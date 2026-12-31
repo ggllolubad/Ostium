@@ -89,11 +89,11 @@ def bound_arm(G):
     """the near shoulder's plates are gone: linen round the arm, wet through"""
     S,E=J['upperarm_n'],J['forearm_n'];L=Limb(S+UP*34,E,nrm(f0*.9+r0*.3),r0,[16,36,42,39,35,32],[16,36,43,39,35,32])
     n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.22,.80,6,'upperarm_n',24,seed=8,wob=.008,tb=.02)
+    spiral(G,L,.215,.70,9,'upperarm_n',18,seed=8,wob=.006,lift=.5,rb=1.1,tb=.02,tilt=.05,cross=2,xtilt=.10)
     H_=lambda t,p,l:wrap(G,L,np.full(n,t),ph,'upperarm_n',lift=l,skip=('knot','tail','loose end'),reach=170.)[0][int(p/(2*np.pi)*n)%n]
-    k=H_(.36,1.35,3.);G.ball(k,(8,7,5.5),LINEN,'upperarm_n',ax=L.ax(.36,1.35),name='knot',lw=1.)
-    for s_,l in ((1,34),(-1,24)): P=spline([k,k+V(5*s_,-9,6),k+V(8*s_,-l*.6,4),k+V(4*s_,-l,3)],16);G.tube(P,np.linspace(3,6,16),LINEN,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
-    G.stain(H_(.22,1.5,1.),13,2.2,.9);G.stain(H_(.5,1.9,1.),12,1.5)
+    k=H_(.40,1.25,3.5);kn=L.ax(.40,1.25)[2];G.ball(k,(8,7,5.5),LINEN,'upperarm_n',ax=L.ax(.40,1.25),name='knot',lw=1.)
+    for s_,l in ((1,34),(-1,24)): P=spline([k+kn*2,k+kn*6+V(5*s_,-8,0),k+kn*7.5+V(9*s_,-l*.6,0),k+kn*7+V(6*s_,-l,0)],16);G.tube(P,np.linspace(3,6,16),LINEN,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
+    G.stain(H_(.27,1.9,1.),11,1.6,.9);G.stain(H_(.52,2.0,1.),10,1.5)
 def arrow(G,tip,d,l,bone,brk=False):
     d=nrm(d);P=np.array([tip+d*t for t in np.linspace(0,l,24)]);G.tube(P,2.7,OAK,bone,m=9,name='shaft',lw=.95,tb=.16)
     if brk: G.tube(np.array([tip+d*(l-1),tip+d*(l+7)+UP*2,tip+d*(l+13)-UP*2]),[2.6,1.7,.3],BONE,bone,m=6,name='break',lw=.7);return
@@ -114,7 +114,7 @@ def rondel(G):
 def shin_binding(G):
     """the lower strap of the near greave is gone: linen tied over it, and wet"""
     k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22]);n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.48,.83,4,'shin_n',21,seed=3,lift=.8,rb=1.1)
+    spiral(G,L,.44,.72,7,'shin_n',14.5,seed=3,lift=.5,rb=1.0,tilt=.030,cross=2,xtilt=.06)
     P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),LINEN,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,LINEN,'shin_n',n=22,m=8,name='knot',lw=.75)
     for s_,l in ((1,34),(-1,25)): # its two ends hang plumb before the plate
         T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),LINEN,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)

@@ -31,7 +31,9 @@ def body(G,path):
     def bp(U,V_):
         a=(U*2-1)*1.60;top=512-34*np.exp(-(a/.62)**2)*0-30*np.exp(-(a/.55)**2)+6*np.exp(-((np.abs(a)-.85)/.25)**2)-40*ss(1.05,1.6,np.abs(a));bot=372-7*np.cos(a);h=top+(bot-top)*V_
         t=(h-372)/140;o=5+15*np.clip(np.sin(np.pi*np.clip(t*1.02+.02,0,1)),0,1)**.8*np.cos(a*.62)+5.5*np.exp(-np.abs(a)/.13)*np.clip(t*3,0,1)
-        for (da,dh,r,d) in ((.62,446,.10,6),(-.35,410,.14,6),(1.05,424,.08,4)): o=o-d*np.exp(-((a-da)/r)**2-((h-dh)/(r*95))**2)
+        o=o-5*np.exp(-((a+.35)/.14)**2-((h-410)/13.)**2)
+        # one blow of an axe's corner: a flat three-sided dent with sharp edges (round ones read as an eye; reviewer, 2026-12-30)
+        x_=(a-.60)*70;y_=h-440.;e_=np.maximum.reduce([-y_*.9-x_*.35-9,y_*.75-x_*.55-10,x_*1.0+y_*.12-11]);o=o-5.5*np.clip(-e_/9,0,1)
         return trunk(a,h,o)
     def bk(U,V_): a=np.pi+(U*2-1)*1.62;h=524-20*np.exp(-((a-np.pi)/.6)**2)*0+(372-524)*V_;t=(h-372)/150;return trunk(a,h,3+7*np.sin(np.pi*np.clip(t,0,1))-3*np.exp(-np.abs(a-np.pi)/.12))
     G.sheet(bk,80,40,3.4,STEEL,'torso',out=OUT,name='back',uvs=(290,150))
@@ -137,8 +139,8 @@ def greathelm(G):
         for j in range(5-(i%2)):
             a=.36+.135*(j+.5*(i%2));h=-9-9.5*i; Bl(sh(np.array(a),np.array(h),.2),(2.7,3.1,.35),BLACK,'head',ax=axs(a,h),lw=.35,name='breath',tint=0,tb=-.6);G.ring(sh(np.array(a),np.array(h),.5),axs(a,h)[2],2.9,3.3,.7,STEEL,'head',n=16,m=5,lw=.2,name='burr',tb=.12)
     Bl(sh(np.array(.56),np.array(11.),-3.5),(4.0,2.4,2.),GLOW,'head',ax=axs(.56,11.),lw=0,name='eye',tint=0)
-    # the old cut across the face
-    P=np.array([sh(np.array(a),np.array(h),.35) for a,h in zip(np.linspace(1.36,.62,16),np.linspace(4,-27,16))]);w=np.sin(np.linspace(.04,1,16)*np.pi)**.8*1.7+.1;G.tube(P,w,BLACK,'head',rb=.45,up=out(P),m=6,name='cut',lw=0,tint=0);G.tube(P-uh*(w+.5)[:,None],w*.5+.1,STEEL,'head',rb=.6,m=6,name='cut',lw=0,tb=.42,tint=0,grp=901)
+    # the old cut on the cheek, clear of the sight and the breaths (through them it read as a slip of the pen)
+    P=np.array([sh(np.array(a),np.array(h),.35) for a,h in zip(np.linspace(1.62,1.16,16),np.linspace(-6,-34,16))]);w=np.sin(np.linspace(.04,1,16)*np.pi)**.8*1.7+.1;G.tube(P,w,BLACK,'head',rb=.45,up=out(P),m=6,name='cut',lw=0,tint=0);G.tube(P-uh*(w+.5)[:,None],w*.5+.1,STEEL,'head',rb=.6,m=6,name='cut',lw=0,tb=.42,tint=0,grp=901)
     G.stain(sh(np.array(.40),np.array(-42.),3.),10,1.8,.85);G.stain(sh(np.array(1.5),np.array(-50.),3.),9,1.5);G.stain(sh(np.array(.75),np.array(-4.),3.),6,2.)
 def arms(G,path):
     LB=path=='last_bastion'
@@ -193,7 +195,7 @@ def arms(G,path):
 # the door faces the enemies, turned to us only so far that its hinges and lock still show (Cole, 2026-12-30; 0 would face us, 90 them)
 DYAW=62.;DW=nrm(V(np.cos(np.radians(DYAW)),0,-np.sin(np.radians(DYAW))));DN=nrm(V(np.sin(np.radians(DYAW)),0,np.cos(np.radians(DYAW))));DC=V(197,0,2)
 def door(G,path):
-    LB=path=='last_bastion';D=lambda x,y,z=0.:DC+DW*np.asarray(x,float)[...,None]+UP*np.asarray(y,float)[...,None]+DN*np.asarray(z,float)[...,None];ax=np.stack([DW,UP,DN]);w=162;n=4;r=G.r;tops=[541,546,539,544] if not LB else [482,450,492,464]
+    LB=path=='last_bastion';D=lambda x,y,z=0.:DC+DW*np.asarray(x,float)[...,None]+UP*np.asarray(y,float)[...,None]+DN*np.asarray(z,float)[...,None];ax=np.stack([DW,UP,DN]);w=162;n=4;r=G.r;tops=[541,546,539,544] if not LB else [434,426,470,488]
     for i in range(n):
         x=-w/2+w/n*(i+.5);hw=w/n/2-.9;top=tops[i];m=56;ys=np.r_[np.linspace(2,top-10,m),top-5,top-1.5,top];sd=r.random(3)*9
         G.tube(np.array([D(x+.7*np.sin(y*.013+sd[0]),y,0) for y in ys]),np.r_[np.full(m,hw),hw-.6,hw-2,hw-5],OAK,'door',rb=np.r_[np.full(m,9.5),9,8,5.5],up=DN,m=44,exp=9,name='plank',lw=1.15,tint=.24,disp=lambda s,p:.9*np.sin(s*37+sd[1]+2*np.sin(p))*np.abs(np.sin(s*9+sd[2])),rnd=.15+.22*i)
