@@ -7,13 +7,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-# second drawing: the first had black things in six rooms (bad numbers from the sky) and near pillars a little too flat
-cmd unlock_0 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 0 7 1.5 .6'
-cmd unlock_1 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 7 15 1.5 .6'
-cmd unlock_2 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 15 22 1.5 .6'
-cmd unlock_3 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 22 29 1.5 .6'
-cmd unlock_4 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 29 37 1.5 .6'
-cmd unlock_5 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 37 44 1.5 .6'
-cmd unlock_6 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 44 51 1.5 .6'
-cmd unlock_7 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 51 59 1.5 .6'
-cmd unlock_8 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 59 66 1.5 .6'
+look gate rooms_lit
