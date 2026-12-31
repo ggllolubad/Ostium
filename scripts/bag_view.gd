@@ -115,28 +115,6 @@ static func here() -> String:
 	var all: Array = Data.WORLDS[Run.r.get("world", "drowned")].rooms.filter(func(q): return ResourceLoader.exists("res://assets/art/rooms/%s_far.webp" % q))
 	return "nave" if all.is_empty() else String(all[int(n.get("layer", 0)) % all.size()])
 
-## In a wide window the room goes on to both sides and is lost in the dark, without a seam, and so does its floor beside the mat.
-func _into_the_dark() -> void:
-	for c in ground.get_children():
-		if c is MeshInstance2D and c.modulate.r < 0.5:
-			c.modulate = Color(0.80, 0.80, 0.82)
-	for q in [[Rect2(1560, -130, 460, 1260), Vector2(0, 0), Vector2(1, 0), 0.94], [Rect2(-420, -130, 460, 1260), Vector2(1, 0), Vector2(0, 0), 0.94], [Rect2(-420, 440, 2440, 126), Vector2(0, 0), Vector2(0, 1), 1.0]]:
-		var gr := Gradient.new()
-		gr.set_color(0, Color(0.02, 0.018, 0.02, 0.0))
-		gr.set_color(1, Color(0.02, 0.018, 0.02, q[3]))
-		var gt := GradientTexture2D.new()
-		gt.gradient = gr
-		gt.fill_from = q[1]
-		gt.fill_to = q[2]
-		var t := TextureRect.new()
-		t.texture = gt
-		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		t.position = q[0].position
-		t.size = q[0].size
-		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		t.set_meta("no_flair", true)
-		ground.add_child(t)
-
 func _sit_down() -> void:
 	sit(Run.living())
 	for s in seats:

@@ -567,6 +567,7 @@ func show_hub() -> void:
 	hover_name.visible = false
 	hover_name.set_meta("over_church", true)
 	var chose := hub_world if leaf_open else ""   # the door whose leaf is up ("" when it has been put away)
+	GreatDoor.stand(self)                         # the great door in the middle, once it has been unlocked
 	for i in order.size():
 		var wk: String = order[i]
 		var sp: Dictionary = spots.get("door_" + wk, {})
@@ -670,6 +671,7 @@ func show_hub() -> void:
 			hover_name.visible = false)
 	for v in kept.values():
 		v.queue_free()
+	GreatDoor.press(self, hover_name, Run.has_save() and not Run.guest)
 	_stone_table(chose, hover_name)
 	hover_name.move_to_front()
 	var from := screen.get_child_count()
@@ -701,8 +703,6 @@ func show_hub() -> void:
 		var sc := screen
 		Tutor.provide("prepare", func(_x: String) -> Rect2:   # the church's tip points at it
 			return Rect2(screen.get_global_transform() * GO_AT.position, GO_AT.size) if is_instance_valid(sc) and sc == screen else Rect2())
-	if not underway and Endless.open() and not main.coop.session():
-		row.append(["Endless descent", func(): hub_endless = true; show_prepare(), String(Data.SHAPES.shapes[Endless.SHAPE].text)])
 	if road_open and not underway:
 		row.append(["Cast lots", _cast_lots, "Choose a random door."])
 	if OS.is_debug_build():
@@ -711,12 +711,6 @@ func show_hub() -> void:
 	for i in row.size():
 		var b := _btn(String(row[i][0]), Vector2(GO_AT.position.x + i * (rw + 10.0), 776), Vector2(rw, 46), row[i][1], null, String(row[i][2]))
 		b.add_theme_font_size_override("font_size", 16 if row.size() > 2 else (19 if row.size() > 1 else 21))
-	if not row.is_empty() and String(row[0][0]) == "Endless descent":
-		var es := screen
-		Tutor.provide("endless", func(_x: String) -> Rect2:
-			return Rect2(screen.get_global_transform() * Vector2(GO_AT.position.x, 776), Vector2(rw, 46)) if is_instance_valid(es) and es == screen else Rect2())
-		if not Run.meta.get("cleared", []).is_empty():
-			Tutor.offer.call_deferred("endless")
 	if Run.playtest_all():
 		var pt := _lbl("Playtest: every calling and door unlocked (Settings)", Vector2(GO_AT.position.x, 916), Vector2(GO_AT.size.x, 22), 15, UiStyle.font_it, UiStyle.GOLD)
 		pt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -740,6 +734,8 @@ func show_hub() -> void:
 	crypt_offer_open = false
 	if Tutor.enabled() and not Run.guest and not bool(Run.meta.get("crypt_offered", false)):
 		_crypt_offer()
+	elif GreatDoor.waits():      # the first time here since the first world was cleared
+		GreatDoor.play(self)
 
 ## The church without the stone table (Shrine.on): the screen as it was until the table is switched on. Goes when the table stays.
 func _show_hub_sheet() -> void:
@@ -1190,9 +1186,13 @@ func show_prepare() -> void:
 	Tutor.event("place:prepare")
 	Run.meta_load()
 	# the table before the open door (Cole, 2026-12-30); the sheet below is what a door without its pictures falls back to
-	if SettingOut.has(hub_world):
+	var road: bool = hub_endless and Endless.open() and not main.coop.session()
+	if SettingOut.has("great" if road else hub_world):
 		if deck_view.is_empty() or not SettingOutPages.has_packs() or not SettingOutPages.decks(self):
-			SettingOutPages.prepare(self)
+			if road:
+				SettingOutPages.endless(self)
+			else:
+				SettingOutPages.prepare(self)
 		_toast(msg)
 		msg = ""
 		_send_church("prepare")
@@ -2933,7 +2933,7 @@ func _buy_flask(f: Dictionary) -> void:
 ## chosen hero's cards fill the page in a grid at the largest size that fits, one of each name with "x3" for copies,
 ## and hovering one shows it full size.
 func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
-	if camp != null and camp.kind == "way" and not Run.living().is_empty():
+	if not Run.living().is_empty() and CampView.spread_out(self) != null:
 		camp.cull(cost, back, sel)
 		return
 	_writ("Strike a Card", "Choose a card to remove from a deck (%d gold)." % cost)
@@ -3762,7 +3762,7 @@ func _upgrade_each(hs: Array, done: Callable, back := Callable()) -> void:
 ## the one copy picked. Hovering a card shows its upgraded face beside it; picking one asks for confirmation with the
 ## card as it is and as it will be, side by side.
 func _pick_upgrade(h: Dictionary, after: Callable, cost := 0, back := Callable()) -> void:
-	if camp != null and cost == 0:
+	if CampView.spread_out(self) != null:
 		camp.hone(h, after, cost, back)
 		return
 	var can := 0
@@ -3952,8 +3952,8 @@ func _upgrade_diff(cid: String) -> String:
 	return ("Upgrade: " + ", ".join(parts) + ".") if not parts.is_empty() else ""
 
 func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back := Callable()) -> void:
-	if camp != null and cost == 0:
-		camp.hone_sure(h, idx, after, back)
+	if CampView.spread_out(self) != null:
+		camp.hone_sure(h, idx, after, back, cost)
 		return
 	var cid: String = h.deck[idx]
 	next_who = _owner(h)
@@ -4303,6 +4303,9 @@ func _path_text(h: Dictionary, sk: String, dp: String, area: Rect2) -> void:
 
 ## Which Basic card gives way to `incoming`: the new card on the left, each different Basic in the deck on the right.
 func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
+	if CampView.spread_out(self) != null:
+		camp.make_room(h, incoming, picked, back)
+		return
 	next_who = _owner(h)
 	_writ("Make Room", "%s replaces one Basic card in %s's deck." % [Data.CARDS[incoming].name, h.name])
 	_oval(h, Vector2(SHEET_L + 40, 250), 110)
@@ -4337,7 +4340,7 @@ func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callab
 ## One card struck from `h`'s deck: every card shown once, a click removes one copy and calls `picked(card id)`;
 ## the footer button (`pass_label`) calls `pass_cb` instead.
 func _strike_pick(h: Dictionary, title: String, sub: String, picked: Callable, pass_label: String, pass_cb: Callable) -> void:
-	if camp != null:
+	if CampView.spread_out(self) != null:
 		camp.strike(h, title, sub, picked, pass_label, pass_cb)
 		return
 	next_who = _owner(h)
@@ -4465,6 +4468,9 @@ func show_reward() -> void:
 			_go("Onward", Vector2(600, 700), Vector2(400, 66), next)
 		"subclass":
 			var h: Dictionary = Run.r.heroes[p.hero]
+			if PathPage.on():
+				PathPage.open(self, h, next)
+				return
 			next_who = _owner(h)
 			_writ("A Calling", "%s reaches level 4. The path upgrades its cards in the deck, prints its rider on every card of the path, and grants a passive that grows at levels 7 and 10." % h.name)
 			var subs: Dictionary = Data.HEROES[h.key].subclasses
@@ -4929,7 +4935,7 @@ func show_end() -> void:
 	home += Run.r.get("gift_lines", [])
 	home += Run.r.get("home_lines", [])
 	# the road's last words, without the cards: they are named once, above
-	var said: Array = Run.r.log.filter(func(t): return not String(t).begins_with("Lucan will want to hear of this"))
+	var said: Array = Run.r.log.filter(func(t): return not String(t).begins_with("Lucan will want to hear of this") and not String(t).begins_with("The company swears "))   # a vow sworn at a waystone opens nothing
 	opens += said.slice(max(0, said.size() - 4))
 	# one ink for all of it, red only for a loss
 	var tint := RegEx.create_from_string("\\[color=#(?!9c3d2b)[0-9a-fA-F]{6}\\]([^\\[]*)\\[/color\\]")

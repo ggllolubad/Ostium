@@ -177,7 +177,7 @@ func pages() -> void:
 	ok(Run.basics(h).size() == 1 and await click("Replace a Basic") and Run.r.pending[0].kind == "swap", "with one kind of Basic left it is asked too")
 	ok(await click("Back to the cards") and Run.r.pending[0].kind == "card", "and can be taken back")
 	await click("Replace a Basic")
-	await take(1)
+	await take(0)                    # the Basics alone lie there now; what comes is held up beside the one pointed at
 	ok(h.deck.size() == n and Run.r.pending.is_empty(), "then the new card stands in its place")
 	# whatever was won, no part of it lies over a card or the button under it (Cole, 2026-12-29)
 	for tier in ["foe", "boss"]:
@@ -202,7 +202,7 @@ func levels() -> void:
 	ok(Run.r.pending[0].kind == "subclass" and ui.spoils != null, "then the calling, on its page over the floor")
 	ok(await click("Become") and Run.r.heroes[2].subclass != "", "the calling is taken")
 	ok(Run.r.pending[0].kind == "upgrade", "then the upgrade")
-	ok(await click("Pass") and Run.r.pending[0].kind == "gear" and ui.spoils.things.visible, "and the floor again, with what is left on it")
+	ok(await click("Leave this deck") and Run.r.pending[0].kind == "gear" and ui.spoils.things.visible, "and the floor again, with what is left on it")
 	# pressing on past the cards does not skip a level
 	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "talent", "hero": 1, "level": 5}])
 	await click("Press on")

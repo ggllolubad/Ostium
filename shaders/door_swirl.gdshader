@@ -24,7 +24,10 @@ void fragment() {
 	float which = mod(floor(turn), 5.0);
 	float rag = n3 * 0.10;
 	// flat tones in an arm, each with its ink line: deep, dark cloud, cloud, a pale crest
-	float f = fwidth(turn) + 0.004;
+	// where the angle comes round from half a turn to minus half, its change is no edge: measured there with the angle begun elsewhere
+	float a2 = a < 0.0 ? a + 6.28318530718 : a;
+	float rest = l * 1.75 + n1 * 1.1 + n2 * 0.55;
+	float f = min(fwidth(turn), fwidth(a2 / 6.2832 * 5.0 + rest)) + 0.004;
 	float b0 = smoothstep(0.14, 0.14 + f, arm + rag) * (1.0 - smoothstep(0.93, 0.93 + f, arm - rag));
 	float b1 = smoothstep(0.34, 0.34 + f, arm + rag * 1.3) * (1.0 - smoothstep(0.86, 0.86 + f, arm - rag));
 	float b2 = smoothstep(0.58, 0.58 + f, arm + rag * 1.6) * (1.0 - smoothstep(0.79, 0.79 + f, arm - rag * 0.6));
@@ -51,11 +54,12 @@ void fragment() {
 	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm - rag * 0.6 - 0.79)));
 	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm - rag - 0.93)));
 	float st = turn * 9.0 + n2 * 3.0;
-	float stroke = (1.0 - smoothstep(0.07, 0.07 + fwidth(st) * 1.5, abs(fract(st) - 0.5))) * smoothstep(0.02, 0.14, n3 + n1 * 0.5) * b0;
+	float stroke = (1.0 - smoothstep(0.07, 0.07 + f * 13.0, abs(fract(st) - 0.5))) * smoothstep(0.02, 0.14, n3 + n1 * 0.5) * b0;
 	c = mix(c, vec3(0.010, 0.008, 0.018), max(line * 0.95, stroke * 0.75));
 	// it falls into the dark toward its eye, and is lost at the door's edge too
 	float hole = smoothstep(0.10, 0.44, r + n1 * 0.12);
 	c *= hole * mix(1.25, 0.70, smoothstep(0.35, 1.25, r));
 	c += vec3(0.26, 0.20, 0.46) * exp(-pow((r - 0.19 - 0.012 * sin(t * 1.7)) / 0.035, 2.0)) * (0.5 + n2);
+	c *= smoothstep(1.0, 0.90, UV.y);                     // toward the threshold it goes down into the dark
 	COLOR = vec4(c * strength, 1.0);
 }

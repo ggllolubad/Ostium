@@ -57,6 +57,7 @@ func _initialize() -> void:
 	Run.meta.cleared = ["drowned"]
 	Run.meta.doors = ["drowned", "mire"]
 	Run.meta.crypt_offered = true
+	Run.meta.endless_door = true         # the unlocking has its own test (great_door_shot.gd)
 	Run.meta_save()
 	m.hub.visible = false
 	m.run_ui.visible = true
@@ -80,7 +81,9 @@ func _initialize() -> void:
 	Run.r.gold = 240
 	mark()
 	await snap("3_mark")
-	ok(press("Swear it and go on"), "a vow can be sworn")
+	ok(press(String(Endless.vow(String(Endless.d().offer[1].vow)).name)), "a vow can be chosen")
+	await snap("3_mark_chosen")
+	ok(press("Swear it and go on"), "and sworn")
 	for k in 20:
 		await process_frame
 	Run.r.pending = []
@@ -94,6 +97,7 @@ func _initialize() -> void:
 	m.run_ui.show_map()
 	await snap("5_mark_late")
 	var at_mark: Dictionary = Run.r.duplicate(true)
+	press(String(Endless.vow(String(Endless.d().offer[2].vow)).name))
 	ok(press("Swear it and go on"), "and another")
 	for k in 10:
 		await process_frame
@@ -110,7 +114,7 @@ func _initialize() -> void:
 	await snap("7_fall")
 	Run.r = at_mark
 	m.run_ui.show_map()
-	ok(press("Go home"), "the mark offers the way home")
+	ok(press("Climb home with %d Ostia" % Endless.worth_now()), "the mark offers the way home")
 	await snap("8_home")
 	print("PASS" if fails == 0 else "%d failed" % fails)
 	quit()

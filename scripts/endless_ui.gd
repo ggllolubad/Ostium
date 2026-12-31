@@ -1,8 +1,8 @@
 class_name EndlessUi
 extends RefCounted
 ## The endless descent's own pages, laid on the run's sheets (scripts/run_ui.gd): its column on the Prepare screen, the
-## mark between two worlds, and its lines at the homecoming. Rules: scripts/endless.gd. Layout only so far: the mark is to
-## have a scene of its own, by the new-screen process.
+## mark between two worlds, and its lines at the homecoming. Rules: scripts/endless.gd. The first two are now places of their
+## own (SettingOutPages.endless, WaystonePage); the sheets here are what is shown if a picture of those is missing.
 
 const WEIGHTS := {1: "A light vow", 2: "A hard vow", 3: "A grievous vow"}
 
@@ -41,7 +41,10 @@ static func prepare(ui: RunUI, x: float, y: float, w: float) -> Array:
 static func mark(ui: RunUI) -> void:
 	Telemetry.where("descent: endless mark")
 	Endless.reach_mark()
-	var r := Run.r
+	if WaystonePage.on():
+		WaystonePage.open(ui)
+		return
+	var r := Run.r                       # the sheet it was before its place was drawn
 	var e := Endless.d()
 	var n := int(e.cleared)
 	ui._writ("World %d Cleared" % n, "A waystone stands past %s. The company rests, and all it holds is banked." % Run.world_name().replace("The ", "the "))

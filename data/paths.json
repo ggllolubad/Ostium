@@ -4,6 +4,7 @@
   "apothecary": {
    "cls": "alchemist",
    "name": "Apothecary",
+   "line": "a flask for every wound",
    "ink": "6b7a32",
    "rider": {
     "text": "Dosed: gain 2 Block.",
@@ -25,6 +26,7 @@
   "plaguewright": {
    "cls": "alchemist",
    "name": "Plaguewright",
+   "line": "the whole room sickens",
    "ink": "6b7a32",
    "rider": {
     "text": "Apply 1 Toxin to its foe.",
@@ -46,6 +48,7 @@
   "transmuter": {
    "cls": "alchemist",
    "name": "Transmuter",
+   "line": "turns one thing into another",
    "ink": "6b7a32",
    "rider": {
     "text": "If its foe carries 2 or more courses, that foe takes 2.",
@@ -66,6 +69,7 @@
   "last_bastion": {
    "cls": "bulwark",
    "name": "Last Bastion",
+   "line": "no step back",
    "ink": "4f6a74",
    "rider": {
     "text": "Gain 1 Block for every 5 Scars you carry.",
@@ -89,6 +93,7 @@
   "ironwarden": {
    "cls": "bulwark",
    "name": "Ironwarden",
+   "line": "foes freeze before the shield",
    "ink": "4f6a74",
    "rider": {
     "text": "Gain 1 Block for each foe carrying Frost, at most 3.",
@@ -113,6 +118,7 @@
   "thornguard": {
    "cls": "bulwark",
    "name": "Thornguard",
+   "line": "whoever strikes, bleeds",
    "ink": "4f6a74",
    "rider": {
     "text": "Gain 1 Thorns.",
@@ -134,6 +140,7 @@
   "bladedancer": {
    "cls": "duelist",
    "name": "Bladedancer",
+   "line": "never standing still",
    "ink": "8a3a2a",
    "rider": {
     "text": "If you have already played a card this round, gain 1 Momentum.",
@@ -156,6 +163,7 @@
   "bloodletter": {
    "cls": "duelist",
    "name": "Bloodletter",
+   "line": "opens the vein and waits",
    "ink": "8a3a2a",
    "rider": {
     "text": "Apply 1 Bleed to its foe.",
@@ -176,6 +184,7 @@
   "executioner": {
    "cls": "duelist",
    "name": "Executioner",
+   "line": "marks them, then ends them",
    "ink": "8a3a2a",
    "rider": {
     "text": "If its foe is Marked, that foe takes 2.",
@@ -196,6 +205,7 @@
   "accumulator": {
    "cls": "elementalist",
    "name": "Accumulator",
+   "line": "saves it all for one blow",
    "ink": "2f5f8a",
    "rider": {
     "text": "Apply 1 of your attuned course to its foe.",
@@ -216,6 +226,7 @@
   "catalyst": {
    "cls": "elementalist",
    "name": "Catalyst",
+   "line": "sets one course against another",
    "ink": "2f5f8a",
    "rider": {
     "text": "If a Conjunction has been set off this round, gain 1 Focus.",
@@ -238,6 +249,7 @@
   "prismatic": {
    "cls": "elementalist",
    "name": "Prismatic",
+   "line": "all six courses at once",
    "ink": "2f5f8a",
    "rider": {
     "text": "Gain 1 Ward per different course on its foe, at most 3.",
@@ -262,6 +274,7 @@
   "pactbound": {
    "cls": "hexweaver",
    "name": "Pactbound",
+   "line": "pays in blood, strikes harder",
    "ink": "5e3f78",
    "rider": {
     "text": "Its foe takes 1, plus 1 if you lost HP this round, plus 1 if you carry an ailment.",
@@ -293,6 +306,7 @@
   "doomsayer": {
    "cls": "hexweaver",
    "name": "Doomsayer",
+   "line": "names the hour of their death",
    "ink": "5e3f78",
    "rider": {
     "text": "If its foe has 4 or more Hex, that foe gains 1 Doom.",
@@ -314,6 +328,7 @@
   "mirrorhex": {
    "cls": "hexweaver",
    "name": "Mirrorhex",
+   "line": "sends it back to them",
    "ink": "5e3f78",
    "rider": {
     "text": "If its foe means to attack this round, apply 1 Hex to it.",
@@ -335,6 +350,7 @@
   "augur": {
    "cls": "oracle",
    "name": "Augur",
+   "line": "reads the blow before it falls",
    "ink": "8a6a2a",
    "rider": {
     "text": "If its foe means to attack, gain 1 Omen.",
@@ -355,6 +371,7 @@
   "chronomancer": {
    "cls": "oracle",
    "name": "Chronomancer",
+   "line": "takes the foe's next moment",
    "ink": "8a6a2a",
    "rider": {
     "text": "If its foe was Delayed this round, that foe takes 3.",
@@ -375,6 +392,7 @@
   "fatebinder": {
    "cls": "oracle",
    "name": "Fatebinder",
+   "line": "knows which card comes first",
    "ink": "8a6a2a",
    "rider": {
     "text": "Prime 1.",
@@ -394,6 +412,7 @@
   "hearth": {
    "cls": "vessel",
    "name": "Hearth",
+   "line": "warms whoever stands near",
    "ink": "7a4a5a",
    "rider": {
     "text": "Its hero gains 1 Block per course you hold, at most 4.",
@@ -417,6 +436,7 @@
   "mouth": {
    "cls": "vessel",
    "name": "Mouth",
+   "line": "holds a course, then gives it back",
    "ink": "7a4a5a",
    "rider": {
     "text": "Give 1 stack of your largest held course to its foe.",
@@ -438,6 +458,7 @@
   "whole": {
    "cls": "vessel",
    "name": "Whole",
+   "line": "carries all six and stands",
    "ink": "7a4a5a",
    "rider": {
     "text": "If you hold 4 or more courses, gain 2 Block.",
@@ -459,6 +480,7 @@
   "arbalester": {
    "cls": "pursuivant",
    "name": "Arbalester",
+   "line": "one bolt, through everything",
    "ink": "6b5a2e",
    "rider": {
     "text": "Pierce 1.",
@@ -478,6 +500,7 @@
   "inquisitor": {
    "cls": "pursuivant",
    "name": "Inquisitor",
+   "line": "strips them of every defence",
    "ink": "6b5a2e",
    "rider": {
     "text": "If its foe has Ward or has Confessed, it takes 2.",
@@ -498,6 +521,7 @@
   "pyrewarden": {
    "cls": "pursuivant",
    "name": "Pyrewarden",
+   "line": "the fire takes the next one too",
    "ink": "6b5a2e",
    "rider": {
     "text": "The foe behind its foe gains 1 stack of the largest course on its foe.",
@@ -520,6 +544,7 @@
   "hookman": {
    "cls": "billman",
    "name": "Hookman",
+   "line": "drags them out of line",
    "ink": "5a4433",
    "rider": {
     "text": "If its foe was moved this round, it takes 2.",
@@ -540,6 +565,7 @@
   "shieldmate": {
    "cls": "billman",
    "name": "Shieldmate",
+   "line": "guards whoever stands in front",
    "ink": "5a4433",
    "rider": {
     "text": "The hero in front of you gains 2 Block (you, if no hero is in front).",
@@ -560,6 +586,7 @@
   "breaker": {
    "cls": "billman",
    "name": "Breaker",
+   "line": "cracks shield and armor",
    "ink": "5a4433",
    "rider": {
     "text": "Its foe loses up to 2 Block.",
