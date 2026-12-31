@@ -158,7 +158,7 @@ def legs(G,path,mat=WOOL,tb=-.07,patch=True):
         if path!='bladedancer': k_=tube_seam(G,X,C,V(-.35,0,1.),.10,kn,b,mat,tb=tb+ti,plain=hose);tube_seam(G,X,C,None,kn-.035,.99,'shin_'+s,mat,tb=tb+ti,k=k_,plain=hose)
         else: panes(G,X,C,b,s=='n',ti)
         boot(G,K,A,yaw,s,out,tb=ti+btb,seed=4+sd,pitch=pt_,**bo)
-        if s=='n' and path=='executioner': G.ball(K+d*6-V(9,0,0),(23.,)*3,mat,'shin_n',nu=30,nv=20,lw=1.,name='breeches joint',grp=9808,rnd=.5,tb=tb+ti)   # the hollow of the knee goes on down into the boot
+        if s=='n' and path=='executioner': G.ball(K+d*9-V(13,0,0),(18.,)*3,mat,'shin_n',nu=30,nv=20,lw=1.,name='breeches joint',grp=9808,rnd=.5,tb=tb+ti)   # the hollow of the knee goes on down into the boot
         if s=='n' and patch: on_tube(G,X,C,(np.argmax(nrm(X[42]-C[42])@nrm(V(.35,0,1)))/64.)%1,.60,.062,.075,BOOTL,b,seed=4,tb=.05)
         # the road: mud on the soles and up the boots, the knees dark with it
         f=fwd(yaw)
