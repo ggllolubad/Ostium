@@ -125,6 +125,8 @@ template <class F> static void one(F f) { int o = GID; GID = NID++; f(); GID = o
 static v3 W(v3 q) { return toW(TS.back(), q); }                       // this space's point, in the world
 // add a shape: c, r a ball that holds all of it (own space). f(q): distance in own space. Returns it, to set .paint, .k (step care), .tex
 static Obj &add(v3 c, float r, Mat m, std::function<float(v3)> f) { Obj *o = new Obj; o->f = f; o->T = TS.back(); o->c = toW(o->T, c); o->r = r; o->m = m; o->id = GID ? GID : NID++; if (m.k == GLOW && r < .025f) o->pen = 0; /* motes, sparks, flakes: no line round them */ o->seed = NSEED; o->part = PART; NSEED += 1.37f; OB.push_back(o); return *o; }
+// a region of a thing (region(p) < 0, own space) can be pressed by itself: the same surface again, a hair in front of it, under another name. No line is drawn round it. c, r: a ball that holds the region
+template <class F> static void skin(const char *n, Obj &o, v3 c, float r, F region, float lift = .0020f) { auto tf = o.f; auto tp = o.paint; auto tx = o.tex; Obj *O = &o; float s0 = NSEED; part(n, [&] { Obj &k = add(c, r, O->m, [=](v3 p) { return fmaxf(tf(p) - lift, region(p)); }); k.k = fminf(O->k, .6f); k.pen = 0; k.hat = O->hat; k.seed = O->seed; k.id = O->id; k.paint = tp; k.tex = tx; k.shad = false; }); NSEED = s0; }
 // ---------------------------------------------------------------- the camera and the lights
 struct Cam { v3 e; M3 R; float f; } CAM; static int PW = 600, PH = 540;
 static void camera(v3 eye, v3 look, float fov, float tilt = 0) { v3 z = nrm(look - eye), x = nrm(cross(V(0, 1, 0), z)), y = cross(z, x); M3 R = {x, y, z}; CAM = {eye, mulM(R, roll(tilt)), PW / 2 / tanf(fov * PI / 360)}; }

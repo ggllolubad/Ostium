@@ -7,8 +7,8 @@
 static Mat PEAT() { return mat(MUD, 0x231c14, 0x43372a, .75f, 34); }
 static Mat ALDER() { return mat(WOOD, 0x3a382f, 0x646052, .25f, 20); }
 static Mat BOGWATER() { return mat(WATER, 0x090d09, 0x141a10, 1, 110); }
-static void bogwater(float y, float mirror = .85f, float clear = .35f, float rip = .0022f) { Obj &o = add({0, y, 0}, 1e6f, BOGWATER(), [=](v3 p) { return (p.y - y - rip * ns(V(p.x * 6, 0, p.z * 10)) - rip * .5f * ns(V(p.x * 17, 0, p.z * 26))) * .9f; }); o.paint = [=](Sf &s) { s.mirror *= mirror; s.clear = clear; // duckweed drifted into the corners
-    Vo c = voro(V(s.p.x * 34, 1, s.p.z * 34)); float k = ss(.15f, .45f, ns(V(s.p.x * 1.3f, 5, s.p.z * 1.8f)) + .35f * ns(V(s.p.x * 6, 6, s.p.z * 7))); if (c.a < .42f * k + .02f && k > .1f) { s.al = mix3(hex(0x303c18), hex(0x5e6c2a), c.r); s.mirror = 0; s.clear = 0; s.wet = .4f; } }; }
+static Obj &bogwater(float y, float mirror = .85f, float clear = .35f, float rip = .0022f) { Obj &o = add({0, y, 0}, 1e6f, BOGWATER(), [=](v3 p) { return (p.y - y - rip * ns(V(p.x * 6, 0, p.z * 10)) - rip * .5f * ns(V(p.x * 17, 0, p.z * 26))) * .9f; }); o.paint = [=](Sf &s) { s.mirror *= mirror; s.clear = clear; // duckweed drifted into the corners
+    Vo c = voro(V(s.p.x * 34, 1, s.p.z * 34)); float k = ss(.15f, .45f, ns(V(s.p.x * 1.3f, 5, s.p.z * 1.8f)) + .35f * ns(V(s.p.x * 6, 6, s.p.z * 7))); if (c.a < .42f * k + .02f && k > .1f) { s.al = mix3(hex(0x303c18), hex(0x5e6c2a), c.r); s.mirror = 0; s.clear = 0; s.wet = .4f; } }; return o; }
 // tussock ground: h what you want of it besides
 static Obj &fen(std::function<float(float, float)> h) { Obj &o = ground(PEAT(), [=](float x, float z) { return h(x, z) + .030f * ns(V(x * 3, 1, z * 3)) + .012f * ns(V(x * 9, 2, z * 9)) + .004f * ns(V(x * 28, 3, z * 28)); }, .7f); o.paint = [](Sf &s) { float m = ss(.0f, .4f, ns(s.p * 2.6f) + .3f * ns(s.p * 13.f)) * (s.n.y > .4f); s.al = mix3(s.al, mix3(hex(0x2c3a1a), hex(0x66702e), .5f + .5f * ns(s.p * 30.f)), .75f * m); s.wet *= 1 - .6f * m; s.ln *= 1 - .5f * m; }; return o; }
 // a stand of reeds round c: n of them, r wide, h high
