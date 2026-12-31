@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/05_thigh_n_n.webp-c406b2343b90da0c4524f07ae49
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

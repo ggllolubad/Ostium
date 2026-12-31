@@ -310,18 +310,18 @@ def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,
         for z in (-3.6,3.6): q=smin(q,sd_cap(p,P(z*1.3,6,0),P(z,-5,0),7.*sc,6.8*sc),5*sc)
         return q
     _handmesh(G,chains,th,palm,P(0,-6,0),np.stack([r,-m,b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,palm=palm,chains=chains,thumb=th)
-def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True,cut=0.,crook=False):
-    """a bare arm: shoulder cap, biceps over triceps, the elbow's point, a forearm fullest just below it. cut: ends that far before the wrist, where grip(fore=...) takes over. crook: a line where upper arm and forearm press together. out: away from the body. rs: deltoid, middle of the upper arm, elbow, forearm, wrist"""
+def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True,cut=0.,crook=False,nest=0.):
+    """a bare arm: shoulder cap, biceps over triceps, the elbow's point, a forearm fullest just below it. cut: ends that far before the wrist, where grip(fore=...) takes over. crook: a line where upper arm and forearm press together. nest: the upper arm's end at the elbow is so much smaller than the forearm's round one, which hides it at any bend. out: away from the body. rs: deltoid, middle of the upper arm, elbow, forearm, wrist"""
     S,E,W=(np.asarray(q,float) for q in (S,E,W));u=nrm(E-S);f=nrm(W-E);fl=nrm(S-E)+nrm(W-E);fl=perp(out,u) if np.linalg.norm(fl)<.12 else nrm(fl);iu=perp(fl,u);jf=perp(fl,f);o=np.asarray(out,float);Lu=np.linalg.norm(E-S);Lf=np.linalg.norm(W-E);d_,m_,e_,g_,w_=rs
     def up(p):
-        d=sd_cap(p,S+u*4,E,m_*.92,e_*.92);d=smin(d,sd_cap(p,S+perp(o,u)*3+u*2,S+u*Lu*.42+perp(o,u)*4,d_*.93,d_*.42),9);d=smin(d,sd_ell(p,S+u*Lu*.56+iu*m_*.34,np.stack([u,iu,np.cross(u,iu)]),(Lu*.30,m_*.80,m_*.80)),6);d=smin(d,sd_ell(p,S+u*Lu*.50-iu*m_*.36,np.stack([u,iu,np.cross(u,iu)]),(Lu*.36,m_*.76,m_*.84)),6);return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.30),axis=1)-e_*.72,5)
+        d=sd_cap(p,S+u*4,E,m_*.92,e_*.92);d=smin(d,sd_cap(p,S+perp(o,u)*3+u*2,S+u*Lu*.42+perp(o,u)*4,d_*.93,d_*.42),9);d=smin(d,sd_ell(p,S+u*Lu*.56+iu*m_*.34,np.stack([u,iu,np.cross(u,iu)]),(Lu*.30,m_*.80,m_*.80)),6);d=smin(d,sd_ell(p,S+u*Lu*.50-iu*m_*.36,np.stack([u,iu,np.cross(u,iu)]),(Lu*.36,m_*.76,m_*.84)),6);return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.30),axis=1)-e_*.72,5) if not nest else smin(np.maximum(d,(p-E)@u+4),np.linalg.norm(p-E,axis=1)-e_*nest,5)
     def fo(p):
         s=np.cross(f,jf);s=s if s@o>0 else -s;d=sd_cap(p,E,W-f*cut,e_*.90,w_*(.95+cut*.004));d=smin(d,sd_ell(p,E+f*Lf*.30+s*g_*.22+jf*g_*.10,np.stack([f,jf,s]),(Lf*.38,g_*.94,g_*1.0)),8);d=smin(d,sd_ell(p,E+f*Lf*.26-jf*g_*.18-s*g_*.15,np.stack([f,jf,s]),(Lf*.33,g_*.86,g_*.90)),7)
         for z in (-3.2,3.2): d=smin(d,sd_cap(p,E+f*Lf*.62+s*z,W+s*z*1.1+f*(2-cut),w_*.98,w_*(.90 if not cut else .97)),5)
-        return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.36),axis=1)-e_*.62,5)
+        return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.36),axis=1)-e_*.62,5) if not nest else smin(d,np.linalg.norm(p-E,axis=1)-e_,5)
     for go,fn,a,b,bone in ((upper,up,S,E,'upperarm_'+sfx),(fore,fo,E,W,'forearm_'+sfx)):
         if not go: continue
-        m=max(rs)+12;Vv,F,N=mesh_sdf(fn,np.minimum(a,b)-m,np.maximum(a,b)+m,h);G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-a)@np.cross(nrm(b-a),iu),(Vv-a)@nrm(b-a)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=(9704 if crook and bone[0]=='u' else 9700)+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(np.linalg.norm(Vv-(E-nrm(fl)*e_*.8),axis=1)/11)**2),tb=tb)
+        m=max(rs)+12;Vv,F,N=mesh_sdf(fn,np.minimum(a,b)-m,np.maximum(a,b)+m,h);G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-a)@np.cross(nrm(b-a),iu),(Vv-a)@nrm(b-a)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=(9704 if crook and bone[0]=='u' else 9710 if nest and bone[0]=='u' else 9712 if nest else 9700)+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(np.linalg.norm(Vv-(E-nrm(fl)*e_*.8),axis=1)/11)**2),tb=tb)
     if veins and fore:
         def lay(P): # onto the forearm
             c=E+np.outer((P-E)@f,f);d=nrm(P-c);lo=np.zeros(len(P));hi=np.full(len(P),45.)
@@ -442,7 +442,9 @@ def creases(X,C,L,made,seed=1):
     creases.off=off;return X+O*np.maximum(off,-.35*R0)[...,None]
 def knuckle(X,C,R,i,k):
     """cloth drawn in round a joint at row i of the middle line C to k times the limb's radius R[i], free again a limb's width away"""
-    a=np.linalg.norm(C-C[i],axis=1)/R[i];q=X-C[:,None];l=np.linalg.norm(q,axis=2);lim=(R[i]*(k*np.sqrt(np.clip(1-np.minimum(a,.35)**2,0,1))+.42*np.maximum(a-.35,0)))[:,None];m=np.minimum(l,lim);m=np.where(a[:,None]<2.2,m,l);return C[:,None]+q*(m/np.maximum(l,1e-6))[...,None]
+    a=np.linalg.norm(C-C[i],axis=1)/R[i];q=X-C[:,None];l=np.linalg.norm(q,axis=2);lim=(R[i]*(k*np.sqrt(np.clip(1-np.minimum(a,.35)**2,0,1))+.42*np.maximum(a-.35,0)))[:,None];m=np.minimum(l,lim);m=np.where(a[:,None]<2.2,m,l);k_=m/np.maximum(l,1e-6)
+    from scipy.ndimage import gaussian_filter as gf2
+    k_=np.minimum(gf2(k_,(5,2.5),mode=('nearest','wrap')),np.where(a[:,None]<.45,k_,1.));Y=C[:,None]+q*k_[...,None];w=ss(1.9,.6,a)[:,None,None]*ss(0,.25,a)[:,None,None];return lerp(Y,np.stack([gf2(Y[...,j],(2.5,2.),mode=('nearest','wrap')) for j in range(3)],-1),w)
 def tucked(X,o,d,r):
     """cloth held within a mouth at o, of radius r, opening against d; above the mouth it may swell out again"""
     d=nrm(d);v=X-np.asarray(o,float);s=v@d;q=v-s[...,None]*d;l=np.linalg.norm(q,axis=-1);lim=np.where(s>-3,r,r+np.maximum(-3-s,0)*.9);return np.asarray(o,float)+s[...,None]*d+q*np.minimum(1,lim/np.maximum(l,1e-6))[...,None]
@@ -551,10 +553,11 @@ def sash(G,T,h0,h1,bone,mat=RED,off=5.,knot=2.2,tails=((118,20,0.),(88,17,.8)),b
             e=smoothgrid(X,26,2)(np.linspace(0,1,15)[None],np.ones((1,15)))[0]
             for q in e: G.tube(np.array([q+UP*2,q-UP*fringe*.5+r.normal(size=3)*.8,q-UP*fringe*(.8+.4*r.random())+r.normal(size=3)*1.2]),[1.1,1.2,.5],mat,tail_bone or bone,m=6,lw=.4,name='fringe',tb=tb+.1)
     return c
-def collar(G,T,h,mat=LINEN,bone='torso',drop=20.,off=2.,flare=11.,gap=.30,point=9.,th=1.8,tb=0.,stand=8.,seed=1,edge=None,over=None):
-    """a shirt's collar standing round the neck and folded down over the coat: open in front by `gap` (radians), its corners drawn to points. over: a distance function it must lie on (a sleeve's top)"""
-    def fn(U,V_): a=gap+(2*np.pi-2*gap)*U;fr=np.exp(-(np.minimum(U,1-U)/.10)**2);b=ss(.28,.42,V_);d=np.maximum(V_-.34,0)/.66;y=h+stand*np.sin(np.minimum(V_/.34,1)*np.pi/2)-d*(drop+stand+point*fr)+1.2*np.sin(a*5+seed)*d;o=off+np.interp(V_,[0,.2,.34,.5,1],[-2.5,-.5,1.5,4.5,flare])+1.6*np.sin(a*7+seed*2)*d;P=T.pt(a,np.minimum(y,h+stand),o);return P if over is None else press_out(P,over,5.5,6)
-    X,_=G.sheet(fn,120,26,th,mat,bone,out=lambda P:T.out(P)+UP*6,name='collar',uvs=(170,38),lw=1.05,tb=tb)
+def collar(G,T,h,mat=LINEN,bone='torso',drop=20.,off=2.,flare=11.,gap=.30,point=9.,th=1.8,tb=0.,stand=8.,seed=1,edge=None,over=None,far=0.,lit=0.):
+    """a shirt's collar standing round the neck and folded down over the coat: open in front by `gap` (radians), its corners drawn to points. over: a distance function it must lie on (a sleeve's top). far: 0..1 how flat its farther half and its front lie on the breast; lit: that much lighter there, where it lies in its own shade"""
+    def fn(U,V_): a=gap+(2*np.pi-2*gap)*U;fr=np.exp(-(np.minimum(U,1-U)/.10)**2);b=ss(.28,.42,V_);d=np.maximum(V_-.34,0)/.66;y=h+stand*np.sin(np.minimum(V_/.34,1)*np.pi/2)-d*(drop+stand+point*fr)+1.2*np.sin(a*5+seed)*d;o=off+np.interp(V_,[0,.2,.34,.5,1],[-2.5,-.5,1.5,4.5,flare])+1.6*np.sin(a*7+seed*2)*d;q=np.maximum(ss(0,.6,-np.sin(a)),ss(.50,.85,np.cos(a)))*far;o=o-q*d*(flare*.95);y=y+q*d*point*fr*.7;P=T.pt(a,np.minimum(y,h+stand),o);return P if over is None else press_out(P,over,5.5,6)
+    U_,_=np.meshgrid(np.linspace(0,1,120),np.linspace(0,1,26),indexing='xy');q=tb+lit*ss(0,.5,-np.sin(gap+(2*np.pi-2*gap)*U_)).ravel();X,_=G.sheet(fn,120,26,th,mat,bone,out=lambda P:T.out(P)+UP*6,name='collar',uvs=(170,38),lw=1.05,tb=q if lit else tb)
+    if lit: t=G.B.P[-1]['tb'];t[len(t)//2:]=lit   # its under side, seen where a corner stands off, is linen in shade and no black hole
     if edge is not None: G.tube(X[-1],1.1,edge,bone,m=6,lw=.4,name='hem',tb=tb+.05)
     return X
 def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,wear=0.,calm=None,bag=None,**k):
@@ -615,12 +618,12 @@ def plume(G,P,bone,w=17.,mat=WHITE,n=70,seed=3,tb=0.,curl=1.,side=None):
             o=P[i]+Z[i]*r.normal()*.6;d=nrm(S[i]*sg*(1-.55*u)+T[i]*(.55+.5*u)+Z[i]*r.normal()*.25);g=V(0,-1,0)*curl;q=np.array([o,o+d*l*.4+g*l*.02,o+d*l*.78+g*l*.14,o+d*l*.98+g*l*.36]);G.tube(spline(q,8),np.array([.8,1.9,1.8,.25]),mat,bone,rb=np.array([.4,.8,.7,.2]),up=Z[i],m=6,lw=.26,grp=960,name='barb',tb=tb+r.normal()*.07-.10*(sg<0),tint=.08)
     G.tube(P,np.linspace(1.3,.5,n),BONE,bone,m=7,lw=.35,name='quill',tb=.1)
 def flat(G,O,ax,outline,t,mat,bone,bevel=None,name='blade',lw=1.,**k):
-    """a flat thing cut from a sheet of metal or leather: outline (n,2) in the plane of ax[0], ax[1]; t half its thickness; bevel: how far in the edge is ground (units), None square"""
+    """a flat thing cut from a sheet of metal or leather: outline (n,2) in the plane of ax[0], ax[1]; t half its thickness, a number or a function of the way along ax[0] (a blade thins to its point both ways); bevel: how far in the edge is ground (units), None square"""
     from trimesh.creation import triangulate_polygon
     import shapely.geometry as sg
     ax=np.asarray(ax,float);pg=sg.Polygon(np.asarray(outline,float)).buffer(0);pg=max(pg.geoms,key=lambda g:g.area) if hasattr(pg,'geoms') else pg;o=np.array(sg.polygon.orient(pg).exterior.coords)[:-1];inn=None
-    n=len(o);nx=np.roll(o,-1,0)-np.roll(o,1,0);nx=np.stack([-nx[:,1],nx[:,0]],1);nx/=np.maximum(np.linalg.norm(nx,axis=1,keepdims=True),1e-9);b=0. if bevel is None else bevel;b=np.broadcast_to(b,(n,));i=o+nx*b[:,None];e=.25 if bevel is not None else t
-    R=[np.c_[o,np.full(n,-e)],np.c_[o,np.full(n,e)],np.c_[i,np.full(n,t)],np.c_[i,np.full(n,-t)]];Vv=np.vstack(R);F=[]
+    n=len(o);nx=np.roll(o,-1,0)-np.roll(o,1,0);nx=np.stack([-nx[:,1],nx[:,0]],1);nx/=np.maximum(np.linalg.norm(nx,axis=1,keepdims=True),1e-9);b=0. if bevel is None else bevel;b=np.broadcast_to(b,(n,));i=o+nx*b[:,None];t=np.broadcast_to(t(o[:,0]) if callable(t) else t,(n,));e=np.minimum(.25,t) if bevel is not None else t
+    R=[np.c_[o,-e],np.c_[o,e],np.c_[i,t],np.c_[i,-t]];Vv=np.vstack(R);F=[]
     for a_,b_ in ((0,1),(1,2),(3,0)):
         for j in range(n): q=(j+1)%n;F+=[[a_*n+j,a_*n+q,b_*n+q],[a_*n+j,b_*n+q,b_*n+j]]
     import mapbox_earcut as me;tr=me.triangulate_float64(i,np.array([n],np.uint32)).reshape(-1,3);e1,e2=i[tr[:,1]]-i[tr[:,0]],i[tr[:,2]]-i[tr[:,0]];c=e1[:,0]*e2[:,1]-e1[:,1]*e2[:,0];tr=np.where((c<0)[:,None],tr[:,::-1],tr);F=np.vstack([np.array(F),tr+2*n,tr[:,::-1]+3*n]);W_=Vv@ax;v,f,N,_=autosmooth(W_,orient(W_-W_.mean(0),F),24);return G.add(np.asarray(O,float)+v,f,mat,bone,N=N,uv=np.stack([v@ax[1],v@ax[0]],1),name=name,lw=lw,**k)
@@ -638,9 +641,13 @@ def taut(r,k=5,closed=True,times=3):
     n=len(r);r=np.where(np.isnan(r),np.nanmedian(r),r);j=np.arange(-k*2,k*2+1);w=np.exp(-(j/k)**2);R=r.copy()
     for _ in range(times): R=np.maximum(r,np.array([(R[(i+j)%n if closed else np.clip(i+j,0,n-1)]*w).sum()/w.sum() for i in range(n)]))
     return R
-def belt(G,T,hh,w,bones,bone='pelvis',mat=DLEATH,lift=1.2,th=1.9,buck=1.05,metal=BRASS,size=(8,9.5),skip=(),holes=True,tb=0.,name='belt',mounts=()):
-    """a belt that lies on whatever is worn under it (bones: where to look), height hh(angle); buckle, holes, a stitched edge, the tongue through its keeper"""
-    n=140;a=np.linspace(0,2*np.pi,n,endpoint=False);h=hh(a);c=T.c(h);D=nrm(T.pt(a,h)-c);r=np.maximum(taut(hug(G,bones,c,D,skip=skip)),2.);P=c+D*(r+lift+th*.5)[:,None];G.tube(np.vstack([P,P[:1]]),w,mat,bone,rb=th,up=np.vstack([D,D[:1]]),exp=5,m=14,name=name,lw=1.05,cap=False,tb=tb,wr=.12)
+def belt(G,T,hh,w,bones,bone='pelvis',mat=DLEATH,lift=1.2,th=1.9,buck=1.05,metal=BRASS,size=(8,9.5),skip=(),holes=True,tb=0.,name='belt',mounts=(),lie=False):
+    """a belt that lies on whatever is worn under it (bones: where to look), height hh(angle); buckle, holes, a stitched edge, the tongue through its keeper. lie: it leans with the slope of the cloth under it instead of standing upright"""
+    n=140;a=np.linspace(0,2*np.pi,n,endpoint=False);h=hh(a);c=T.c(h);D=nrm(T.pt(a,h)-c);r=np.maximum(taut(hug(G,bones,c,D,skip=skip)),2.);
+    if lie:
+        e=w*.85;q=[(lambda c_:taut(hug(G,bones,c_,nrm(T.pt(a,h+s*e)-c_),skip=skip)))(T.c(h+s*e)) for s in (1,-1)];k=np.clip(np.arctan2(q[1]-q[0],2*e),0,.75);r=np.maximum((q[0]+q[1])/2,2.);P=c+D*r[:,None];D=D*np.cos(k)[:,None]+UP*np.sin(k)[:,None];P=P+D*(lift+th*.5)
+    else: P=c+D*(r+lift+th*.5)[:,None]
+    G.tube(np.vstack([P,P[:1]]),w,mat,bone,rb=th,up=np.vstack([D,D[:1]]),exp=5,m=14,name=name,lw=1.05,cap=False,tb=tb,wr=.12)
     at=lambda q,o=0.:(lambda i:(P[i]+D[i]*(th+o),np.stack([nrm(P[(i+1)%n]-P[i-1]),perp(UP,D[i]),D[i]])))(int(round((q%(2*np.pi))/(2*np.pi)*n))%n)
     for s in (1,-1): # stitched edges
         for i in range(0,n,2): u=perp(UP,D[i]);G.tube(np.array([P[i],P[(i+1)%n]])+u*s*w*.72+D[i]*(th*.93),.5,mat,bone,m=5,lw=.12,name='stitch',tb=tb+.30)

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/14_shin_n_n.webp-92558ba6f5cf2b8bdc4bec3b8b2f
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/04_foot_f_n.webp-d0b295fb72303aacf5995993d4aa
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

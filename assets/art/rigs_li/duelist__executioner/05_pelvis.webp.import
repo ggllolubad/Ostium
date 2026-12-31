@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crtsv5tjmjrvt"
-path="res://.godot/imported/01_forearm_f.webp-dd8e8defad6f1d2c57b5095fc4febc9e.ctex"
+uid="uid://bgsftegr3bof0"
+path="res://.godot/imported/05_pelvis.webp-f038b0b808947c560de4d4274ce626f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/duelist__bloodletter/01_forearm_f.webp"
-dest_files=["res://.godot/imported/01_forearm_f.webp-dd8e8defad6f1d2c57b5095fc4febc9e.ctex"]
+source_file="res://assets/art/rigs_li/duelist__executioner/05_pelvis.webp"
+dest_files=["res://.godot/imported/05_pelvis.webp-f038b0b808947c560de4d4274ce626f8.ctex"]
 
 [params]
 

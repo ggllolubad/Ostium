@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/12_door_n.webp-4a2052d9c2047e8ffa116c28e3b29b
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

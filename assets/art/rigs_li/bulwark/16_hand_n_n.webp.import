@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/16_hand_n_n.webp-e67ce6cb1eba70e9f9f4af7d11e1
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

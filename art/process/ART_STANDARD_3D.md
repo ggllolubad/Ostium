@@ -19,7 +19,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 - [ ] He stands: weight on his feet, no stiffness, and a path stands differently from its base.
 
 ## 2. What he wears and carries
-- [ ] Every piece is the real thing it is based on, and could work: it opens, straps on, hinges, hangs from something you can see.
+- [ ] Every piece is the real thing it is based on, and could work: it opens, straps on, hinges, hangs from something you can see. Follow every strap, hook and loop to its end: it goes round a thing that is drawn, and that thing hides its far side.
 - [ ] **Shields and weapons face the enemies** (Cole), to the right, turned to us only so far that they still show what they are.
 - [ ] Nothing floats. Straps go over a shoulder and arrive somewhere, belts lie on the cloth and dip, a coil has its loop, thorns grow on a wire.
 - [ ] Nothing clips: not at rest, not in any motion.

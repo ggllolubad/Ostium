@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdn58cb1naguy"
-path="res://.godot/imported/02_forearm_f_v.webp-85b31c1043515edc600df95ca8b91097.ctex"
+uid="uid://b1gswi81ebojs"
+path="res://.godot/imported/05_pelvis_n.webp-403f249883e6b2a550b2aad50d9b0728.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/duelist__bladedancer/02_forearm_f_v.webp"
-dest_files=["res://.godot/imported/02_forearm_f_v.webp-85b31c1043515edc600df95ca8b91097.ctex"]
+source_file="res://assets/art/rigs_li/duelist__executioner/05_pelvis_n.webp"
+dest_files=["res://.godot/imported/05_pelvis_n.webp-403f249883e6b2a550b2aad50d9b0728.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

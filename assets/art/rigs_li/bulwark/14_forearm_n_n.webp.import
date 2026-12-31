@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/14_forearm_n_n.webp-9172210c852d72c4195fd7cc5
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

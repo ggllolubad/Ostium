@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/03_dagger_n.webp-92455510dddf98d200c9a8ba2c28
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

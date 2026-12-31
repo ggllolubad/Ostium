@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/24_rapier_n.webp-0b6fa13f07034fd2fa557fcf1df5
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

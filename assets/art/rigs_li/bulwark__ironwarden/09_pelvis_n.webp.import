@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/09_pelvis_n.webp-daa881ca02496d4e643667c2415e
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

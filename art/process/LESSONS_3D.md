@@ -55,6 +55,7 @@ Strength: *sentence* (written only), *kit* (built in), *check* (a machine looks 
 | 18 | Nothing hides what he is known by | grader, Last Bastion's visor | another part was turned and nobody looked again | | sentence: after turning anything, look at the whole again | 1 |
 | 19 | Paths differ in stance as well as dress | grader, all | copied pose | twins, clones | sentence | 2 |
 | 20 | Cloth neighbours differ in tone | grader, Last Bastion | same linen on arm and coat | | sentence | 1 |
+| 21 | What hangs goes round something you can see, and its far side is hidden by it | Cole, Bloodletter's case | the loops were turned over at the top but there was no belt under them, so both open hooks lay in front of the apron | hooks, loops, hangers, buckles, chains | sentence | 1 |
 
 ## 3. Log
 One line a fault from now on: date, figure, who, *seen / missed / known / new*, what was done. (Before 2026-12-30 evening: `grades/solid_*`.)
@@ -62,6 +63,8 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 - 2026-12-30, Bulwark calling, grader, *missed*: asked for proportion, he measured feet, mace and the Ironwarden's cone against real pieces and called them about a quarter too large. Drawn both ways and shown to Cole. First answer "touch nothing else", a few minutes later "actually i lied i liked your closer to real sizes example": the smaller sizes are in (feet and shaft .84, mace head .78 across, cone .80). Lesson: on size, start nearer the real thing than the old drawings did, stocky all the same; show Cole a doubt about proportion as a picture of both, and leave it with him a while before building on the answer.
 - 2026-12-30, Bladedancer, `preflight.py`, *new*: the second scabbard hung free of the belt in four motions. Three looks at the small sheet had missed it. The check pays.
 - 2026-12-30, pale shirts, *seen*: patches like camouflage in even light. Cause: grain finer than a fight shows pushed an even tone to and fro over the edge between two of the pen's five. Cure in `rig_out.py` for all: the tone map is smoothed below that size.
+- 2026-12-30, Bloodletter, Cole, *missed* (three grades and every look of mine): the case at the belt hung by two open hooks on nothing, both hook ends in view. We had looked at whether the loops were there, not at what they hold. Look that would have shown it: follow each strap with a finger to its end and say aloud what it goes round. Belt put on over the apron, loops over its front and down behind.
+- 2026-12-30, all pale cloth, *mine*: the speckle came back after the first cure, because the cure was put in before the cause was measured. Each map smoothed in turn in a small copy of the pen showed it in two minutes: only the tone map made it, half of it grain and half of it saving with loss (twice: our file and the engine's import), and that map lies in blue, which such pictures keep worst. Now grain below a tone's edge is taken out and the map kept without loss end to end. Lesson: when a cure half works, stop curing and measure which part does it. Price: about 0.2 MB a figure.
 
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |

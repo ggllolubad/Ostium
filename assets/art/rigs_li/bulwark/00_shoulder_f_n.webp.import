@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/00_shoulder_f_n.webp-87c380748b1dbdf0a1cf98b9
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

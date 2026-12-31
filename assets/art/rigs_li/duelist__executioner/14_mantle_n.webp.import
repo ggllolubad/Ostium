@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/14_mantle_n.webp-03c7ad00d0e2e3ae9ba13a47e833
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

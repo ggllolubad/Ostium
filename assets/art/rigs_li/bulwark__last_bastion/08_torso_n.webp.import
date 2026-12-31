@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/08_torso_n.webp-de0d5bfe0c1db14074217dcb6b97a
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1

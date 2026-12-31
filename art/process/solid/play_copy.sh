@@ -6,6 +6,7 @@ python3 - "$KEEP" <<'P'
 import os,sys,shutil,filecmp
 S='/home/claude/ostium/';D=os.path.expanduser('~/play/');keep=set(sys.argv[1].split());n=0
 skip=('.git','.godot','art','docs','tools','builds','node_modules','addons_src')
+mode=lambda p:[l for l in open(p) if l.startswith('compress/mode')]
 for r,ds,fs in os.walk(S):
     q=os.path.relpath(r,S);q='' if q=='.' else q+'/'
     if q=='': ds[:]=[d for d in ds if d not in skip]
@@ -15,7 +16,7 @@ for r,ds,fs in os.walk(S):
     for f in fs:
         a,b=S+q+f,D+q+f
         if f.endswith('.import'):
-            if not os.path.exists(b): shutil.copy2(a,b)
+            if not os.path.exists(b) or (f.endswith('_n.webp.import') and mode(a)!=mode(b)): shutil.copy2(a,b)   # rig_out.py sets these to be kept without loss
             continue
         if not os.path.exists(b) or os.path.getmtime(a)>os.path.getmtime(b)+.01 or os.path.getsize(a)!=os.path.getsize(b): shutil.copy2(a,b);n+=1
 # what was taken away from the game goes from the copy too

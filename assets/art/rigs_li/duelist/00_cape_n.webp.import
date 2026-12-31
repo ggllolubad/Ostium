@@ -15,7 +15,7 @@ dest_files=["res://.godot/imported/00_cape_n.webp-9ad1ff1bf1c9dd30af2098f9107b3f
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
 compress/lossy_quality=0.92
 compress/hdr_compression=1
