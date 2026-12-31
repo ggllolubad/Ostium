@@ -137,9 +137,11 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
   if(m!=9&&m!=12&&m!=13&&m!=15&&m!=24&&!FLESH&&!HAIRY&&m!=34&&m!=37){ // grit: the fine dirt of the drawings, dots and short scores
     f g=3.1f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f r=h1(X,Y,Z+500);if(r>(m==4||m==0?.965f:m==17||m==18?.955f:.88f)){f px=(X+.5f)*g-rx+.8f*(h1(X,Y,Z+7)-.5f),py=(Y+.5f)*g-ry;f q=1-ss(.3f,.62f,sqrtf(px*px*((m==7||m==10)&&r>.95f?.12f:1.6f)+py*py*((m==7||m==10)?1.f:1.6f)));ink=mx(ink,q*.5f);}
     f w0=fb(rx*.06f,ry*.06f,rz*.06f+5)-.5f;f d=vn((.8f*rx+.6f*ry)*.028f+7+w0*1.3f,(-.48f*rx+.64f*ry+.6f*rz)*.028f+w0*1.3f,(.36f*rx-.48f*ry+.8f*rz)*.028f); /* turned and warped: on the axes the noise's cells showed as grey round-cornered patches */ f k=ss(.62f,.72f,d)*(LTHR||WOOLLY||m==36?.07f:.22f)*(m==4?.5f:1);for(int q=0;q<3;q++)c[q]*=1-k;}
+  f bd=9,bk=0,bs=0; // blood: all its stains are one pool with one rim, drops beside it
   for(int q_=0;q_<nST;q_++){const f*T=ST[q_];f dx=rx-T[1],dy=ry-T[2],dz=rz-T[3];f rr=T[4];if(fabsf(dx)>rr*1.7f||dy>rr*1.7f||fabsf(dz)>rr*2.2f)continue;f lane=vn(rx*.30f+q_*7,rz*.30f,4);if(dy<0)dy/=1+T[5]*lane*lane*2.2f;f d=sqrtf(dx*dx+dy*dy+dz*dz*.5f)/rr+(fb(rx*.11f+q_*3,ry*.07f,rz*.11f)-.5f)*1.5f;
-   int kd=(int)T[0];if(kd==0){f k=1-ss(.72f,.76f,d);if(k<=0){f sp_=vn(rx*.42f+q_,ry*.42f,rz*.42f);k=(1-ss(1.0f,1.5f,d))*ss(.80f,.83f,sp_);}f z=cl(.30f+tn*.95f,.22f,1.3f);f rim=ss(.60f,.70f,d);mixc(c,lp(.36f,.20f,rim)*z,lp(.050f,.030f,rim)*z,lp(.042f,.030f,rim)*z,k*T[6]*.93f);}
+   int kd=(int)T[0];if(kd==0){if(d<bd)bd=d;if(T[6]>bk)bk=T[6];if(d>.76f&&d<1.5f){f sp_=vn(rx*.42f+q_,ry*.42f,rz*.42f);bs=mx(bs,(1-ss(1.0f,1.5f,d))*ss(.80f,.83f,sp_));}}
    else{f k=(1-ss(.45f,1.05f,d))*T[6];f z=cl(.35f+tn,.25f,1.2f);if(kd==1)mixc(c,.30f*z,.225f*z,.15f*z,k);else mixc(c,.10f*z,.09f*z,.09f*z,k);}}
+  if(bk>0){f k=mx(1-ss(.72f,.76f,bd),bs);f z=cl(.30f+tn*.95f,.22f,1.3f);f rim=ss(.62f,.71f,bd);mixc(c,lp(.36f,.20f,rim)*z,lp(.050f,.030f,rim)*z,lp(.042f,.030f,rim)*z,k*bk*.93f);}
   if(METAL||m==22||m==7||LTHR){f k=ss(.66f,.30f,ao+(fb(rx*.09f,ry*.09f,rz*.09f)-.5f)*.5f)*.55f;f z=cl(.35f+tn,.25f,1.1f);mixc(c,.20f*z,.155f*z,.12f*z,k);}
   // hatching: strokes across the form, in the dark tones only, broken like a pen's
   if(BK){f hk=L->hatch*HK*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1),H=1;

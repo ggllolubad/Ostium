@@ -440,6 +440,13 @@ def creases(X,C,L,made,seed=1):
         elif m[0]=='pull':
             _,v0,v1,d,dep,turn=m;a0=where(v0,d);q=np.clip((s/L-v0)/(v1-v0),0,1);A=wrap_(an[None]-a0-turn*q-.12*np.sin(q*5+a0))*R0;off+=dep*pr(A,R0*(.075+.05*q))*np.sin(np.pi*np.clip((s/L-v0)/(v1-v0),0,1))**.6
     creases.off=off;return X+O*np.maximum(off,-.35*R0)[...,None]
+def level(X,C):
+    """cloth let fall slides along its limb: its rows brought back square to the middle line C, folds and all, so that a cut at the joint is at the joint"""
+    nv,nu=X.shape[:2];s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))];t=np.linspace(0,s[-1],nv*6);D_=np.stack([np.interp(t,s,C[:,i]) for i in range(3)],1);o=X.copy()
+    for j in range(nu):
+        d=np.linalg.norm(X[:,j][:,None]-D_[None],axis=2)+.12*np.abs(s[:,None]-t[None]);a=np.maximum.accumulate(t[d.argmin(1)]);a[0]=0;a[-1]=s[-1];a=np.minimum(a,s[-1])+np.arange(nv)*1e-4
+        for i in range(3): o[1:-1,j,i]=np.interp(s[1:-1],a,X[:,j,i])
+    return o
 def knuckle(X,C,R,i,k):
     """cloth drawn in round a joint at row i of the middle line C to k times the limb's radius R[i], free again a limb's width away"""
     a=np.linalg.norm(C-C[i],axis=1)/R[i];q=X-C[:,None];l=np.linalg.norm(q,axis=2);lim=(R[i]*(k*np.sqrt(np.clip(1-np.minimum(a,.35)**2,0,1))+.42*np.maximum(a-.35,0)))[:,None];m=np.minimum(l,lim);m=np.where(a[:,None]<2.2,m,l);k_=m/np.maximum(l,1e-6)
@@ -455,14 +462,14 @@ def on_tube(G,X,C,u,v,wu,wv,mat,bone,lift=1.4,th=1.2,seed=1,stitch=BLACK,tb=0.,n
     def fn(U,V_): a=U*2-1;b=V_*2-1;uu=u+wu*(a*(1+.10*np.sin(b*2+j[0]))+.06*np.sin(b*3+j[1]));vv=v+wv*(b*(1+.10*np.sin(a*2+j[2]))+.06*np.sin(a*3+j[3]));P=f(uu,np.clip(vv,0,1));return P+nrm(P-mid(np.clip(vv,0,1)))*lift
     Y,N=G.sheet(fn,22,22,th,mat,bone,out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)],name=name,lw=.9,tb=tb,uvs=(30,30));e=[(i,0,0,1) for i in range(1,21,4)]+[(i,21,0,-1) for i in range(1,21,4)]+[(0,i,1,0) for i in range(3,21,4)]+[(21,i,-1,0) for i in range(3,21,4)]
     for i,k,di,dk in e: n=N[k,i];a=Y[k+2*dk,i+2*di]+n*1.;o=nrm(Y[k,i]-Y[k+2*dk,i+2*di]);G.tube(np.array([a,Y[k,i]+n*1.3,Y[k,i]+o*3.2+n*.2]),.75,stitch,bone,m=5,lw=.15,name='stitch',tint=0)
-def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,wear=0.,tuck=None,even=None,knee=None,made=(),up2=2,joint=.985,root=0.,both=(True,True),ends=(1.,1.),over=2,wind=None,**k):
+def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,wear=0.,tuck=None,even=None,knee=None,skin=None,made=(),up2=2,joint=.985,root=0.,both=(True,True),ends=(1.,1.),over=2,wind=None,**k):
     """a sleeve or a trouser leg: a tube of cloth on the bent line P (shoulder, elbow, wrist), wider (ease) and longer (slack) than the limb of radii r (along it), held at both ends and let fall,
-    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between. tuck: (point, direction, radius[, rows]) of the mouth of a boot or glove it goes into: nothing of it stands wider there; rows: only so many rows before the mouth are held (a sharply bent arm). even: (from, to) along it, the cloth grows smooth: no wall where it comes off the body, no crumple in a sharp crook. knee: at the first cut the cloth stands no wider than this times the limb, so that no corner of it shows however far the joint bends (joint: the same number). joint: size of the ball put in each cut; root: size of a ball that closes the shoulder end (0 none)"""
+    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between. tuck: (point, direction, radius[, rows]) of the mouth of a boot or glove it goes into: nothing of it stands wider there; rows: only so many rows before the mouth are held (a sharply bent arm). even: (from, to) along it, the cloth grows smooth: no wall where it comes off the body, no crumple in a sharp crook. knee: at the first cut the cloth stands no wider than this times the limb, so that no corner of it shows however far the joint bends (joint: the same number). skin(X, u): a last word on the grid before it is drawn, u the rows' places 0..1. joint: size of the ball put in each cut; root: size of a ball that closes the shoulder end (0 none)"""
     from scipy.ndimage import gaussian_filter1d as gf
     P=np.asarray(P,float);L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];t=np.linspace(0,L[-1],nv);C=np.stack([np.interp(t,L,P[:,i]) for i in range(3)],1);C=np.vstack([C[:1],gf(C,nv*round_*.22,axis=0,mode='nearest')[1:-1],C[-1:]]);u=t/L[-1];R=np.interp(u,np.linspace(0,1,len(r)),r) if len(r)<4 else smooth(r,u)
     T,S_,U=frames(C,up);ph=np.linspace(0,2*np.pi,nu,endpoint=False);D=S_[:,None]*np.cos(ph)[None,:,None]+U[:,None]*np.sin(ph)[None,:,None];e=np.interp(u,[0,.12,.88,1],[ends[0],ease,ease,ends[1]]) if np.ndim(ease)==0 else np.interp(u,np.linspace(0,1,len(ease)),ease);rg=np.random.default_rng(seed);q=u[:,None]*nv*.42+.8*np.sin(ph+rg.random()*6)[None]+rg.random()*6;X=C[:,None]+D*(R*e)[:,None,None]
     ru=(2*np.pi*R*np.maximum(e,1.)/nu)[:,None]*np.ones((1,nu));rv=np.linalg.norm(np.diff(X,axis=0),axis=2)*slack;X=X+D*(folds*np.sin(q)*np.sin(np.pi*u)[:,None]**.5)[...,None]*(both[0] or both[1]);pin=np.zeros((nv,nu),bool);pin[0]=both[0];pin[-1]=both[1]
-    lim=[('cap',C[i],C[min(i+4,nv-1)],R[i]*.94,R[min(i+4,nv-1)]*.94) for i in range(0,nv-1,4)];b=body_sdf(lim+(body or []),4.);X=drape(X,pin,b,lift=.8,closed=True,ru=ru,rv=rv,steps=steps,g=g,bend=.16,seed=seed,wind=wind);X=creases(X,C,L[-1],made,seed);X=lerp(X,np.stack([gf(gf(X[...,i],3.5,axis=0,mode='nearest'),4.,axis=1,mode='wrap') for i in range(3)],-1),ss(*even,u)[:,None,None]) if even else X;i0=0 if tuck is None or len(tuck)<4 else max(int(np.argmin(np.linalg.norm(C-np.asarray(tuck[0],float),axis=1)))-tuck[3],0);X=X if tuck is None else np.concatenate([X[:i0],tucked(X[i0:],*tuck[:3])]);X=X if knee is None else knuckle(X,C,R,int(round(cuts[0]*(nv-1))),knee);wg=np.clip(creases.off/3.,-.6,1.)*wear if wear else None;c=[0]+[int(round(q*(nv-1))) for q in cuts]+[nv-1];grp=grp or 9800+seed
+    lim=[('cap',C[i],C[min(i+4,nv-1)],R[i]*.94,R[min(i+4,nv-1)]*.94) for i in range(0,nv-1,4)];b=body_sdf(lim+(body or []),4.);X=drape(X,pin,b,lift=.8,closed=True,ru=ru,rv=rv,steps=steps,g=g,bend=.16,seed=seed,wind=wind);X=X if knee is None else level(X,C);X=creases(X,C,L[-1],made,seed);X=lerp(X,np.stack([gf(gf(X[...,i],3.5,axis=0,mode='nearest'),4.,axis=1,mode='wrap') for i in range(3)],-1),ss(*even,u)[:,None,None]) if even else X;i0=0 if tuck is None or len(tuck)<4 else max(int(np.argmin(np.linalg.norm(C-np.asarray(tuck[0],float),axis=1)))-tuck[3],0);X=X if tuck is None else np.concatenate([X[:i0],tucked(X[i0:],*tuck[:3])]);X=X if knee is None else knuckle(X,C,R,int(round(cuts[0]*(nv-1))),knee);X=X if skin is None else skin(X,u);wg=np.clip(creases.off/3.,-.6,1.)*wear if wear else None;c=[0]+[int(round(q*(nv-1))) for q in cuts]+[nv-1];grp=grp or 9800+seed
     out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)]
     for i,bn in enumerate(bones): a=max(c[i]-(over if i else 0),0);z=min(c[i+1]+(over if i<len(bones)-1 else 0),nv-1);cloth(G,X[a:z+1],th,mat,bn,out,closed=True,up=up2,name=name,lw=lw,grp=grp,rnd=.5,uvs=(2*np.pi*R.mean(),L[-1]*(z-a)/nv),wrg=None if wg is None else wg[a:z+1],**k)
     for i,q in enumerate(c[1:-1]): G.ball(C[q],R[q]*joint,mat,bones[i],nu=30,nv=20,lw=lw,name=name+' joint',grp=grp,rnd=.5,**{z:w for z,w in k.items() if z in ('tb','tint')})   # what a bent joint would leave open
@@ -483,11 +490,15 @@ def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=
     butterfly of leather, 'lace' up the outside, 'buckles' round the leg, None. wear: how rubbed its creases, toe and heel are"""
     K,A=np.asarray(K,float),np.asarray(A,float);d=fwd(yaw);s=rgt(yaw);sc=foot;q=np.radians(pitch);f=d*np.cos(q)-UP*np.sin(q);u=UP*np.cos(q)+d*np.sin(q);ft='foot_'+sfx;sh='shin_'+sfx;fasten=fasten if strap_ else None
     a0=lerp(K,A,h0);B=A-u*14*sc+f*3;g=A-u*(A[1]-4) if pitch==0 else A-u*46*sc;g_=9900+G.B.bn.index(ft)%2   # g: under the ankle on the sole
-    X,C=sleeve(G,[a0,A+UP*4,B],r,(sh,),(),mat,ease=1.04,slack=slack,nu=56,nv=60,th=2.2,round_=.16,seed=seed,folds=1.,name='boot',tb=tb,steps=50,g=.4,ends=(1.02,.98),grp=g_,wear=wear,made=made or (('ring',.60,.97,2.6,6),('bend',.88,f,3.0,4),('ring',.15,.55,1.3,3)),**k)
     P=lambda x,y,z:g+f*x*sc+u*y*sc+s*z*sc;ax=np.stack([f,u,s]);low=lambda x:-5.2*ss(-6,44,x)+spring*np.maximum((x-56)/30,0)**2   # the sole falls from the heel's seat to the ball, and rises at the toe
-    def fo(p):
+    def fo(p,cap=True):
         v=(p-g)@ax.T/sc;x,y,z=v.T;y=y-low(x);v=np.stack([x,y,z],1);w=sd_ell(v,(-10,17,0),np.eye(3),(21,20,18));w=smin(w,sd_cap(v,V(-4,40,0),V(-7,56,0),16.5,14.5),10);w=smin(w,sd_cap(v,V(6,28,1),V(48,13,3),20,12.5),12);w=smin(w,sd_ell(v,(52,10,4),np.eye(3),(33,11.5,18.5)),9)
-        w=w+1.7*np.sin(x*.42+z*.10)*np.exp(-((x-45)/12)**2)*ss(6,18,y)+1.6*np.sin(y*.50+x*.35)*np.exp(-((y-40)/13)**2-((x-2)/26)**2);w=np.maximum(w,3.-y);return np.maximum(w*sc,(y-58)*sc)
+        w=w+1.7*np.sin(x*.42+z*.10)*np.exp(-((x-45)/12)**2)*ss(6,18,y)+1.6*np.sin(y*.50+x*.35)*np.exp(-((y-40)/13)**2-((x-2)/26)**2);w=np.maximum(w,3.-y);return np.maximum(w*sc,(y-58)*sc) if cap else w*sc
+    def ankle(X,u_): # the shaft lies on the foot all round, then goes into it along one even line: two skins that cross here and there showed as torn flakes
+        p=X.reshape(-1,3);U_=np.repeat(u_,X.shape[1]);s_=fo(p,False);e_=np.eye(3)*.6;n_=nrm(np.stack([fo(p+e_[i],False)-fo(p-e_[i],False) for i in range(3)],1));lo=np.interp(U_,[.50,.66,.82,.93,1],[-40,1.4,1.4,-4.5,-7]);hi=np.interp(U_,[.76,.82,.93,1],[60,1.4,-4.5,-7]);m_=np.clip(np.clip(s_,lo,hi)-s_,-16,16);Y=(p+n_*m_[:,None]).reshape(X.shape)
+        from scipy.ndimage import gaussian_filter as gf2
+        return lerp(X,np.stack([gf2(Y[...,i],(1.6,1.6),mode=('nearest','wrap')) for i in range(3)],-1),ss(.48,.62,u_)[:,None,None])
+    X,C=sleeve(G,[a0,A+UP*4,B],r,(sh,),(),mat,ease=1.04,slack=slack,nu=56,nv=60,th=2.2,round_=.16,seed=seed,folds=1.,name='boot',tb=tb,steps=50,g=.4,ends=(1.02,.98),grp=g_,wear=wear,skin=ankle,made=made or (('ring',.60,.97,2.6,6),('bend',.88,f,3.0,4),('ring',.15,.55,1.3,3)),**k)
     c=np.array([P(-40,-10,-34),P(96,-10,-34),P(-40,62,34),P(96,62,34),P(-40,62,-34),P(96,-10,34)]);Vv,F,N=mesh_sdf(fo,c.min(0),c.max(0),1.8);v=(Vv-g)@ax.T/sc;cr=np.sin(v[:,0]*.42+v[:,2]*.10)*np.exp(-((v[:,0]-45)/12)**2)*ss(6,18,v[:,1])
     G.add(Vv,F,mat,ft,N=N,uv=np.stack([v[:,2]*sc,v[:,0]*sc],1),name='shoe',lw=1.1,tb=tb-.14*ss(12,0,v[:,1]-low(v[:,0])),wr=wear*(.85*np.exp(-((v[:,0]-76)/10)**2)+.6*np.exp(-((v[:,0]+30)/6)**2)+.7*np.clip(cr,0,1)-.5*ss(9,2,v[:,1]-low(v[:,0]))),grp=g_,rnd=.5)
     t=np.linspace(0,2*np.pi,56,endpoint=False);x=np.where(np.cos(t)>0,28+60*np.cos(t),28+61*np.cos(t));zz=np.interp(x,[-33,-22,-4,14,48,72,84,88],[8,15,16.5,14.5,22,16,8,1])*np.sign(np.sin(t))*np.abs(np.sin(t))**.55
@@ -546,9 +557,12 @@ def sash(G,T,h0,h1,bone,mat=RED,off=5.,knot=2.2,tails=((118,20,0.),(88,17,.8)),b
     A=T.ax(np.array(knot),np.array((h0+h1)/2.));c=T.pt(np.array(knot),np.array((h0+h1)/2.+tl(knot)),off+4)
     def kn(p): q=(p-c)@A.T;d=sd_ell(p,c,A,(11.5,(h0-h1)*.42,8.5));return d+1.1*np.sin(q[:,1]*.75+q[:,0]*.35)
     G.sdf(kn,c-22,c+22,1.3,mat,bone,name='knot',lw=1.05,tb=tb);G.tube(spline(np.array([c+A[1]*(h0-h1)*.42-A[2]*2,c+A[1]*3+A[2]*9+A[0]*2,c-A[1]*(h0-h1)*.40+A[2]*2]),14),[6.,7.,5.],mat,bone,rb=3.,up=A[2],m=12,exp=3,name='knot',lw=.9,tb=tb+.05)
-    for i,(l,w,ph0) in enumerate(tails):
-        nu,nv=11,46;u=np.linspace(-1,1,nu);v=np.linspace(0,1,nv);sg=1 if i%2 else -1;o=c-A[1]*(h0-h1)*.22+A[2]*2.5+A[0]*sg*3.;X=np.stack([o+np.outer(u*w*.5*np.interp(t,[0,.12,.4,1],[.40,.62,1.,1.08]),A[0])-UP*l*t+A[0]*sg*t*l*.10+A[2]*(3*np.sin(t*2.)) for t in v]);X=pleat(X,A[2],2,3.2,.9,seed=seed+i);pin=np.zeros((nv,nu),bool);pin[0]=1;pin[1]=1
-        X=drape(X,pin,body or T.sd,lift=2.5,wind=wind,steps=90,g=.35,seed=seed+i,bend=.2);cloth(G,X,1.6,mat,tail_bone or bone,A[2],up=3,name='tail',lw=1.05,tb=tb,edge=None)
+    from scipy.spatial import cKDTree
+    lies=body or T.sd;before=None   # the shorter tail first, the longer over it: they never share a place
+    for i,(l,w,ph0) in sorted(enumerate(tails),key=lambda q:q[1][0]):
+        on=lies if before is None else (lambda p,t_=before:np.minimum(lies(p),t_.query(p)[0]-3.2))
+        nu,nv=11,46;u=np.linspace(-1,1,nu);v=np.linspace(0,1,nv);sg=1 if i%2 else -1;o=c-A[1]*(h0-h1)*.22+A[2]*2.5+A[0]*sg*3.;X=np.stack([o+np.outer(u*w*.5*np.interp(t,[0,.12,.4,1],[.40,.62,1.,1.08]),A[0])-UP*l*t+A[0]*sg*t*l*.10+A[2]*(3*np.sin(t*2.)+(0 if before is None else 9*ss(0,.16,t))) for t in v]);X=pleat(X,A[2],2,3.2,.9,seed=seed+i);pin=np.zeros((nv,nu),bool);pin[0]=1;pin[1]=1
+        X=drape(X,pin,on,lift=2.5,wind=wind,steps=90,g=.35,seed=seed+i,bend=.2);cloth(G,X,1.6,mat,tail_bone or bone,A[2],up=3,name='tail',lw=1.05,tb=tb,edge=None);q=smoothgrid(X,34,150)(*np.meshgrid(np.linspace(0,1,34),np.linspace(0,1,150),indexing='xy')).reshape(-1,3);before=cKDTree(np.vstack([q]+[X[-1][:,None].repeat(8,1).reshape(-1,3)-UP*np.tile(np.linspace(0,fringe+3,8),nu)[:,None]]))
         if fringe:
             e=smoothgrid(X,26,2)(np.linspace(0,1,15)[None],np.ones((1,15)))[0]
             for q in e: G.tube(np.array([q+UP*2,q-UP*fringe*.5+r.normal(size=3)*.8,q-UP*fringe*(.8+.4*r.random())+r.normal(size=3)*1.2]),[1.1,1.2,.5],mat,tail_bone or bone,m=6,lw=.4,name='fringe',tb=tb+.1)
@@ -561,14 +575,14 @@ def collar(G,T,h,mat=LINEN,bone='torso',drop=20.,off=2.,flare=11.,gap=.30,point=
     if edge is not None: G.tube(X[-1],1.1,edge,bone,m=6,lw=.4,name='hem',tb=tb+.05)
     return X
 def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,wear=0.,calm=None,bag=None,**k):
-    """a loose shirt or smock's body: cloth round a Trunk from height h0 down to h1 where a belt holds it (pin1), longer than the way there, so that it bags over the belt. calm: (angle, width) where it lies without folds; bag: (out, down, how many, how deep, angle of the belt's knot, which presses it up) how it is bloused at the waist: drawn in to the body, then a bag that hangs unevenly over the belt, gathered in small folds where it is held. open_: (angle, half width, h at the foot of the opening) a neck left open"""
+    """a loose shirt or smock's body: cloth round a Trunk from height h0 down to h1 where a belt holds it (pin1), longer than the way there, so that it bags over the belt. calm: (angle, width) where it lies without folds; bag: (out, down, how many, how deep, angle or angles of the belt's knot and of a strap, which press it down) how it is bloused at the waist: drawn in to the body, then a bag that hangs unevenly over the belt, gathered in small folds where it is held. open_: (angle, half width, h at the foot of the opening) a neck left open"""
     from scipy.ndimage import gaussian_filter as gf2
     a=np.linspace(0,2*np.pi,nu,endpoint=False);v=np.linspace(0,1,nv);X=np.stack([T.pt(a,h0(a)+(h1-h0(a))*t if callable(h0) else h0+(h1-h0)*t,off0+(off1-off0)*np.sin(t*np.pi*.5)) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1));lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2)*(1+(ease-1)*np.sin(v*np.pi*.75+.3)[:,None]);lv=np.linalg.norm(X[1:]-X[:-1],axis=2)*slack;rg=np.random.default_rng(seed+40);w_=1. if calm is None else (1-.92*np.exp(-(np.angle(np.exp(1j*(a-calm[0])))/calm[1])**2))[None,:,None]
     X=pleat(X,o*w_,n,depth,.10,seed=seed,closed=True)
     pin=np.zeros((nv,nu),bool);pin[0]=1;pin[-1]=pin1
     X=drape(X,pin,body or T.sd,lift=1.8,closed=True,ru=lu,rv=lv,steps=steps,g=.35,bend=.15,seed=seed)
     if bag:
-        out_,down,m_,dp,kn=bag;f_=sum(rg.normal()*np.sin(a*q+rg.random()*6.3)/q**.5 for q in (2,3,5,7));f_/=np.abs(f_).max();hd=1-.75*np.exp(-(np.angle(np.exp(1j*(a-kn)))/.33)**2);fd=(body or T.sd)(X.reshape(-1,3)).reshape(X.shape[:2]);w3=(ss(.30,.60,v)*ss(1.,.80,v))[:,None];X=X-o*(w3*.60*np.clip(fd-3,0,30))[...,None]
+        out_,down,m_,dp,kn=bag;f_=sum(rg.normal()*np.sin(a*q+rg.random()*6.3)/q**.5 for q in (2,3,5,7));f_/=np.abs(f_).max();hd=np.prod([1-(.75 if j==0 else .97)*np.exp(-(np.angle(np.exp(1j*(a-q)))/.33)**2) for j,q in enumerate(np.atleast_1d(kn))],0);fd=(body or T.sd)(X.reshape(-1,3)).reshape(X.shape[:2]);w3=(ss(.30,.60,v)*ss(1.,.80,v))[:,None];X=X-o*(w3*.60*np.clip(fd-3,0,30))[...,None]
         ph=np.cumsum(.55+.9*np.convolve(np.r_[(z_:=rg.random(nu)),z_[:6]],np.ones(7)/7,'valid'));ph=ph/ph[-1]*2*np.pi*m_;am=.55+.45*np.sin(a*4+1.);ga=np.abs(np.sin(ph/2))**.8*2-1   # soft swells, narrow creases between them
         B=np.interp(v,[0,.62,.74,.84,.91,.96,1],[0,0,.35,.85,1.,.72,0])[:,None];Dn=np.interp(v,[0,.62,.78,.90,.96,1],[0,0,.30,1.,.95,0])[:,None];X=X+o*(B*out_*(1+.30*f_)*hd*(1-.55*(1-w_[0,:,0]))+B*dp*ga*am)[...,None];X[...,1]-=Dn*down*(.75+.65*f_)*hd-Dn*dp*.5*ga*am
         X=np.stack([gf2(X[...,i],(1.2,.7),mode=('nearest','wrap')) for i in range(3)],-1)
@@ -624,7 +638,8 @@ def flat(G,O,ax,outline,t,mat,bone,bevel=None,name='blade',lw=1.,**k):
     ax=np.asarray(ax,float);pg=sg.Polygon(np.asarray(outline,float)).buffer(0);pg=max(pg.geoms,key=lambda g:g.area) if hasattr(pg,'geoms') else pg;o=np.array(sg.polygon.orient(pg).exterior.coords)[:-1];inn=None
     n=len(o);nx=np.roll(o,-1,0)-np.roll(o,1,0);nx=np.stack([-nx[:,1],nx[:,0]],1);nx/=np.maximum(np.linalg.norm(nx,axis=1,keepdims=True),1e-9);b=0. if bevel is None else bevel;b=np.broadcast_to(b,(n,));i=o+nx*b[:,None];t=np.broadcast_to(t(o[:,0]) if callable(t) else t,(n,));e=np.minimum(.25,t) if bevel is not None else t
     R=[np.c_[o,-e],np.c_[o,e],np.c_[i,t],np.c_[i,-t]];Vv=np.vstack(R);F=[]
-    for a_,b_ in ((0,1),(1,2),(3,0)):
+    if bevel is not None: R[0][:,2]=0;R[1][:,2]=0
+    for a_,b_ in (((0,1),(1,2),(3,0)) if bevel is None else ((0,2),(3,0))):
         for j in range(n): q=(j+1)%n;F+=[[a_*n+j,a_*n+q,b_*n+q],[a_*n+j,b_*n+q,b_*n+j]]
     import mapbox_earcut as me;tr=me.triangulate_float64(i,np.array([n],np.uint32)).reshape(-1,3);e1,e2=i[tr[:,1]]-i[tr[:,0]],i[tr[:,2]]-i[tr[:,0]];c=e1[:,0]*e2[:,1]-e1[:,1]*e2[:,0];tr=np.where((c<0)[:,None],tr[:,::-1],tr);F=np.vstack([np.array(F),tr+2*n,tr[:,::-1]+3*n]);W_=Vv@ax;v,f,N,_=autosmooth(W_,orient(W_-W_.mean(0),F),24);return G.add(np.asarray(O,float)+v,f,mat,bone,N=N,uv=np.stack([v@ax[1],v@ax[0]],1),name=name,lw=lw,**k)
 def hug(G,bones,c,D,reach=140.,skip=(),only=None):
@@ -647,21 +662,29 @@ def belt(G,T,hh,w,bones,bone='pelvis',mat=DLEATH,lift=1.2,th=1.9,buck=1.05,metal
     if lie:
         e=w*.85;q=[(lambda c_:taut(hug(G,bones,c_,nrm(T.pt(a,h+s*e)-c_),skip=skip)))(T.c(h+s*e)) for s in (1,-1)];k=np.clip(np.arctan2(q[1]-q[0],2*e),0,.75);r=np.maximum((q[0]+q[1])/2,2.);P=c+D*r[:,None];D=D*np.cos(k)[:,None]+UP*np.sin(k)[:,None];P=P+D*(lift+th*.5)
     else: P=c+D*(r+lift+th*.5)[:,None]
-    G.tube(np.vstack([P,P[:1]]),w,mat,bone,rb=th,up=np.vstack([D,D[:1]]),exp=5,m=14,name=name,lw=1.05,cap=False,tb=tb,wr=.12)
+    # it goes round him: where it turns from us it sinks to the cloth, narrows and bends down out of sight, its stitches ending before that
+    q_=P[:,0]*(4200/(4200-P[:,2]));nz=ss(0,11,np.minimum(q_-q_.min(),q_.max()-q_));tw=nz;P=P-D*((1-tw)*1.4)[:,None]-UP*((1-tw)**2*3.2)[:,None];W_=w*(.42+.58*tw**.8)
+    G.tube(np.vstack([P,P[:1]]),np.r_[W_,W_[:1]],mat,bone,rb=np.r_[th*(.6+.4*tw),th*(.6+.4*tw[0])],up=np.vstack([D,D[:1]]),exp=5,m=14,name=name,lw=1.05,cap=False,tb=tb,wr=.12)
     at=lambda q,o=0.:(lambda i:(P[i]+D[i]*(th+o),np.stack([nrm(P[(i+1)%n]-P[i-1]),perp(UP,D[i]),D[i]])))(int(round((q%(2*np.pi))/(2*np.pi)*n))%n)
     for s in (1,-1): # stitched edges
-        for i in range(0,n,2): u=perp(UP,D[i]);G.tube(np.array([P[i],P[(i+1)%n]])+u*s*w*.72+D[i]*(th*.93),.5,mat,bone,m=5,lw=.12,name='stitch',tb=tb+.30)
+        for i in range(0,n,2):
+            if min(nz[i],nz[(i+1)%n])<.8: continue   # nz: 0 at the picture's edge of it, 1 a hand's breadth in
+            u=perp(UP,D[i]);G.tube(np.array([P[i],P[(i+1)%n]])+u*s*W_[i]*.72+D[i]*(th*.93),.5,mat,bone,m=5,lw=.12,name='stitch',tb=tb+.30)
     if buck is not None:
         q,A=at(buck,1.2);buckle(G,q,A,bone,size[0],size[1],mat=metal)
         if holes:
-            for j in range(4): q,A=at(buck-.13-.075*j,.1);G.ball(q,(1.15,1.15,.35),BLACK,bone,ax=A,lw=.2,name='hole',tint=0)
+            for j in range(4):
+                q,A=at(buck-.13-.075*j,.1)
+                if abs(A[0][0])>.50: G.ball(q,(1.15,1.15,.35),BLACK,bone,ax=A,lw=.2,name='hole',tint=0)
         q,A=at(buck+.24,.8);G.tube(np.array([q+A[1]*(w+1.2),q+A[2]*1.,q-A[1]*(w+1.2)]),2.6,mat,bone,rb=1.2,up=A[2],exp=4,name='keeper',lw=.75,tb=tb+.05)
-    for m in mounts: q,A=at(m,.4);G.ball(q,(2.7,2.7,1.7),metal,bone,ax=A,lw=.5,name='mount')
+    for m in mounts:
+        q,A=at(m,.4)
+        if abs(A[0][0])>.50: G.ball(q,(2.7,2.7,1.7),metal,bone,ax=A,lw=.5,name='mount')
     return at
-def tube_seam(G,X,C,d,v0,v1,bone,mat,tb=0.,stitch=None,two=False,lift=.5,r=.9,turn=0.,name='seam',k=None):
+def tube_seam(G,X,C,d,v0,v1,bone,mat,tb=0.,stitch=None,two=False,lift=.5,r=.9,turn=0.,name='seam',k=None,plain=False):
     """a seam down a draped sleeve, trouser leg or boot, on the side that looks toward d: a raised welt with its stitches"""
     nv,nu=X.shape[:2];f=smoothgrid(X,nu,nv,True);i=int((v0+v1)/2*(nv-1));k=int(np.argmax(nrm(X[i]-C[i])@nrm(d)))/nu if k is None else k;n=max(int((v1-v0)*nv*1.6),12);v=np.linspace(v0,v1,n);u=(k+turn*(v-v0)/(v1-v0))%1.;mid=np.stack([np.interp(v*(nv-1),np.arange(nv),C[:,j]) for j in range(3)],1)
     P=f(u[None],v[None])[0];o=nrm(P-mid);G.tube(P+o*lift,r,mat,bone,rb=r*.8,up=o,m=7,lw=.45,name=name,tb=tb-.04,wr=.2);s=nrm(np.cross(np.gradient(P,axis=0),o))
-    for sg in ((1,-1) if two else (1,)):
+    for sg in (() if plain else (1,-1) if two else (1,)):
         for j in range(0,n-1,2): G.tube(P[[j,j+1]]+s[[j,j+1]]*sg*(r+1.5)+o[[j,j+1]]*(lift+.15),.42,mat if stitch is None else stitch,bone,m=5,lw=.12,name='stitch',tb=tb+.32,tint=0)
     return k
