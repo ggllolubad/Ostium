@@ -47,6 +47,7 @@ bash art/process/solid/setup.sh
 | `art/party/solid/zones.py` | **every joint, large, in every motion** |
 | `preflight.py` | loose pieces, feet under the floor, every motion large |
 | `ends.py` | straps whose end is in plain sight |
+| `limbs.py` | forearm and shin against a real man's; the figure turned round with his arm bones drawn in |
 | `noarm.py`, `armcheck.py` | what the near arm hides; whether it lies on the body or in it |
 | `pose.py`, `zoom.py` | one figure in some motions; close-ups |
 | `rig_out.py` | the model cut into the game's files |
