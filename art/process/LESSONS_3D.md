@@ -108,6 +108,8 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 
 - 2026-12-31, Duelist and Executioner, *missed* until every motion was looked at in both sets: a garment made for the pose at rest (a cape over an arm) is wrong in every other pose, and no change of the drawing order cures it: part of it has to go with the limb. And the front boot was torn at rest, through nine passes: nobody had looked at a foot large.
 
+- 2026-12-31, Bloodletter, *found by laying the new rest picture beside the old one*: the nape mended for his fall had a dent at rest, and the coif was a shade greyer, because every part takes a random tint in the order it is made and a part had been put in before it. After every mend for a motion, compare the rest pose with the committed one, at the same size.
+
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |
 |---|---|---|---|---|
