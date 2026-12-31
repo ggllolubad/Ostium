@@ -1,0 +1,14 @@
+{
+ "event": "voice.billman.cast",
+ "bus": "voice",
+ "variants": 2,
+ "lufs": -20,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "cast_01",
+  "cast_02"
+ ],
+ "by": "voices",
+ "note": "2026-12-31: takes F, H of tools/audio/voices/jumble.py (Listening Room round 55)."
+}

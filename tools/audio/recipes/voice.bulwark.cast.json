@@ -1,0 +1,15 @@
+{
+ "event": "voice.bulwark.cast",
+ "bus": "voice",
+ "variants": 3,
+ "lufs": -20,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "cast_01",
+  "cast_02",
+  "cast_03"
+ ],
+ "by": "voices",
+ "note": "2026-12-31: takes A, B, C of tools/audio/voices/jumble.py (Listening Room round 55)."
+}

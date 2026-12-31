@@ -5559,5 +5559,24 @@
    "Sonniss.com-GDC2026-GameAudioBundle2of5/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav"
   ],
   "synth": []
+ },
+ "voice.bulwark.cast": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Voice of God - Game Phrases/VOICE of God - Game Phrase - Are You Ready, DRY.wav",
+   "Sonniss GDC 2020/Articulated Sounds - Voice of God - Game Phrases/VOICE of God - Game Phrase - God allows everything for a purpose, WET.wav"
+  ],
+  "synth": []
+ },
+ "voice.billman.cast": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav"
+  ],
+  "synth": []
+ },
+ "voice.pursuivant.cast": {
+  "sources": [
+   "Sonniss GDC 2017/Eiravaein Sound - Dx/Dx,test,phase,alternating,voice,4824,8sec.wav"
+  ],
+  "synth": []
  }
 }

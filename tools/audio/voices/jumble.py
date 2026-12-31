@@ -34,7 +34,7 @@ def src(k):
     m = x.mean(1)
     m = m if np.abs(m).max() > 1e-4 else x[:, 0]
     m = m / np.abs(m).max()
-    w = np.hanning(int(0.5 * SR))                       # quiet phrases brought up to the loud ones
+    w = np.hanning(min(int(0.5 * SR), len(m) - 1))                       # quiet phrases brought up to the loud ones
     e = np.sqrt(np.convolve(m ** 2, w / w.sum(), "same") + 1e-9)
     return m * (np.maximum(e, e.max() * 0.03) / e.max()) ** -0.75
 

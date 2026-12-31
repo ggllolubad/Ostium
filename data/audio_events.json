@@ -31305,7 +31305,11 @@
    "bus": "Voice",
    "desc": "the Bulwark's own voice: a spell, mumbled",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/bulwark/cast/cast_01.wav",
+    "voice/bulwark/cast/cast_02.wav",
+    "voice/bulwark/cast/cast_03.wav"
+   ],
    "vol_db": -2.0,
    "pitch": [
     0.96,
@@ -31314,7 +31318,9 @@
    "vol_jitter_db": 1.0,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
+   "fallback": "voice.hero_male.cast",
+   "status": "final",
+   "recipe_hash": "13a9bac0ce"
   },
   "voice.bulwark.hurt": {
    "bus": "Voice",
@@ -31381,7 +31387,10 @@
    "bus": "Voice",
    "desc": "the Billman's own voice: a spell, mumbled",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/billman/cast/cast_01.wav",
+    "voice/billman/cast/cast_02.wav"
+   ],
    "vol_db": -2.0,
    "pitch": [
     0.96,
@@ -31390,7 +31399,9 @@
    "vol_jitter_db": 1.0,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
+   "fallback": "voice.hero_male.cast",
+   "status": "final",
+   "recipe_hash": "705aac6c2c"
   },
   "voice.billman.hurt": {
    "bus": "Voice",
@@ -31527,7 +31538,10 @@
    "bus": "Voice",
    "desc": "the Pursuivant's own voice: a spell, mumbled",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/pursuivant/cast/cast_01.wav",
+    "voice/pursuivant/cast/cast_02.wav"
+   ],
    "vol_db": -2.0,
    "pitch": [
     0.96,
@@ -31536,7 +31550,9 @@
    "vol_jitter_db": 1.0,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
+   "fallback": "voice.hero_male.cast",
+   "status": "final",
+   "recipe_hash": "92bf5e665c"
   },
   "voice.pursuivant.hurt": {
    "bus": "Voice",
