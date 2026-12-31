@@ -58,6 +58,7 @@ Strength: *sentence* (written only), *kit* (built in), *check* (a machine looks 
 
 ## 3. Log
 One line a fault from now on: date, figure, who, *seen / missed / known / new*, what was done. (Before 2026-12-30 evening: `grades/solid_*`.)
+- 2026-12-30, Last Bastion, Cole, *missed* (the grader had just given A+): the hounskull a little too tall, too much forehead. Skull above the brow lowered by a fifth. Look that would have shown it: the helm beside a photograph of a real one, for proportion, not only for construction. An A+ from the grader says nothing about proportion he was not asked about: ask him.
 
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |

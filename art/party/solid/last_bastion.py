@@ -12,15 +12,16 @@ def houndskull(G):
     hs=np.array([-46,-30,-8,14,36,58,76,90,100,106.]);fr=np.array([43,46,48,48,42,29,13,-4,-19,-29.]);bk=np.array([47,50,53,54,53.5,52,49,44.5,38,31.]);sd=np.array([42,44.5,46.5,46.5,43,36.5,28,18.5,9.5,1.])
     from scipy.interpolate import PchipInterpolator as PI
     Fq,Bq,Sq=PI(hs,fr),PI(hs,bk),PI(hs,sd)
+    LOW=.80;up_h=lambda h:np.where(np.asarray(h)>28,28+(np.asarray(h)-28)*LOW,h)   # the skull above the brow, a little lower than it was drawn (Cole, 2026-12-30: less forehead and height)
     def sk(a,h,o=0.):
-        a,h=np.broadcast_arrays(np.asarray(a,float),np.asarray(h,float));f_,b_=Fq(h),Bq(h);c=(f_-b_)/2;r=(f_+b_)/2+o;w=ss(20,70,h);q=np.abs(np.abs(a)-0);ridge=3.4*(np.exp(-np.abs(a)/.20)+.8*np.exp(-(np.pi-np.abs(a))/.20))*ss(20,60,h)*(1-ss(98,106,h));return HC+fh*(c+np.cos(a)*(r+ridge))[...,None]+rh*(np.sin(a)*(Sq(h)+o))[...,None]+uh*h[...,None]
+        a,h=np.broadcast_arrays(np.asarray(a,float),np.asarray(h,float));f_,b_=Fq(h),Bq(h);c=(f_-b_)/2;r=(f_+b_)/2+o;w=ss(20,70,h);q=np.abs(np.abs(a)-0);ridge=3.4*(np.exp(-np.abs(a)/.20)+.8*np.exp(-(np.pi-np.abs(a))/.20))*ss(20,60,h)*(1-ss(98,106,h));return HC+fh*(c+np.cos(a)*(r+ridge))[...,None]+rh*(np.sin(a)*(Sq(h)+o))[...,None]+uh*up_h(h)[...,None]
     A=lambda U:(U*2-1)*np.pi
     tri=lambda x,y:np.clip(-np.maximum.reduce([-y*.9-x*.35-9,y*.75-x*.55-10,x+y*.12-11])/9,0,1)   # one blow, three flat sides
     dent=lambda a,h:-6.5*np.exp(-((a-1.75)/.26)**2-((h-46)/12)**2)-5*tri((a-.9)*46,h-60.)-5*np.exp(-((a-2.4)/.2)**2-((h-2)/11)**2)
     # the face opening is cut from the skull: its front edge rises to the brow
     edge=lambda a:np.where(np.abs(a)<1.32,28.-0*a,28-(28+46)*ss(1.32,1.60,np.abs(a)))
     S_,_=G.sheet(lambda U,V_:(lambda a:(lambda h:sk(a,h,dent(a,h)))(edge(a)+(106-edge(a))*V_**.92))(A(U)),200,72,3.4,STEEL,'head',out=out,closed=True,name='skull',uvs=(300,150),lw=1.3)
-    G.ball(HC+uh*106-fh*30,(3.8,5,3.8),STEEL,'head',name='apex',lw=.9)
+    G.ball(HC+uh*up_h(106.)-fh*30,(3.8,5,3.8),STEEL,'head',name='apex',lw=.9)
     G.sheet(lambda U,V_:sk((U*2-1)*1.6,-44+80*V_,-9.),40,14,2,BLACK,'head',out=out,name='dark',lw=0,tint=0)
     axs=lambda P,n:(lambda n_:np.stack([np.cross(uh,n_),uh,n_]))(perp(n,uh))
     # leather band and staples (vervelles) along the lower edge, the cord through them
