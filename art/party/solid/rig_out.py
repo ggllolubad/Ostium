@@ -99,6 +99,7 @@ def exact(f):
 # soft={bone: how far (rig units) the piece of a sleeve or bare arm that lies on top at a joint thins out over the one below; 0 for the one below}: both bones of each joint, both pieces of one group (grp 9700..), each ending in a round about the joint (people.py sleeve(elbow=), whole_arm). No line, no corner and no hole at any bend.
 # plain=(bones): no line at all along a cut inside one skin or cloth there (a neck before and behind a collar).
 # seams=True: zones.py leaves out the outline along a cut inside one sleeve, leg or bare arm, as the game's files do (hair).
+# loose={bone: (its parent, kind)}: what dangles (Cole, 2026-12-31) gets a bone and a layer of its own; parents come before children (a chain of pieces); kind as in tools/anim/loose.py on motion-revamp: cloth, strand, chain, weight, stiff. The kinds are kept in the rig under 'loose' for the animation.
 # courses=True: the six courses are kept in the rig without pictures (Elementalists). Layer names stay those of the old drawing where held weapons or motions name them.
 import glob as _g,re as _r
 RIGS={}
@@ -133,7 +134,7 @@ def openness(M,keep,n=36,dist=110.):
     F=M['F'][keep];u,iv=np.unique(F.ravel(),return_inverse=True);m=dict(V=M['V'][u],N=M['N'][u],F=iv.reshape(-1,3).astype(np.int32));ao(m,n,dist);o=M['ao'].copy();o[u]=np.maximum(m['ao'],o[u]);return o.astype(np.float32)
 def write(M,w,px=.9,ss=3,root=G,check=None):
     """px: picture pixels a rig unit (.6 stored units: .9 is one and a half a stored unit, as the old layers)"""
-    show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP=dict(GROUP0,**R_.get('group',{}));MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
+    show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP={**GROUP0,**{q:'body' for q in R_.get('loose',{})},**R_.get('group',{})};MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
     enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
     SO=R_.get('soft',{});gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss,own=[e for _,e in ORDER_] if R_.get('feather') or SO else None,only=None if R_.get('feather') else SO or None);ZS=R_.get('z',{})
@@ -155,6 +156,10 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         for e,i,Q in (('',im,92),('_n',n,101),('_v',v,80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')   # 101: without loss. The tone lies in blue, which a lossy picture keeps worst, and five hard tones show every error
         exact(D+name+'_n.webp.import')
         s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=ZS.get(name,z),pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in MOVES else {})))
+    if R_.get('loose'): # what dangles: a bone of its own, set where the thing hangs (M['J'] or M['PIV'] has the place)
+        for q in J.get('loose',{}): J['bones'].pop(q,None)
+        for q,(par,kind) in R_['loose'].items(): p_={**M['J'],**M.get('PIV',{})}[q];J['bones'][q]=dict(pivot=[round((OX+p_[0])*RS,2),round((GY-p_[1])*RS,2)],parent=par)
+        J['loose']={q:k_ for q,(_,k_) in R_['loose'].items()}
     for l in L: assert l['bone'] in J['bones'],l
     J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));ys,xs=np.nonzero(Amax>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
     if R_.get('courses'): J['variants']={q:{} for q in ('fire','frost','lightning','toxin','water','void')}   # the Elementalists: the course stays known to the game (the light from his hand, scripts/ui_unit.gd _held_light), but no layer of the figure changes with it: what burns in his hand is drawn and moved elsewhere
