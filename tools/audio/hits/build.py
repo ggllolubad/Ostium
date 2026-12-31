@@ -197,15 +197,16 @@ ONE = {   # letter, description, layers (recording, seconds, options, dB), fall,
   ("F", "Slice: a cut that runs a little", [("d_cbx", 7.46, D(lo=1200, r=1.2), 0), ("t_dag", 4.72, D(lo=1200, low=0), -2)], .035, .02),
   ("G", "Slice: thin steel, the brightest", [("d_mr34", .06, D(lo=1800), 0), ("t_pmbb", .10, D(lo=1200, low=0), -1)], .028, .02),
   ("H", "Slice: a wet, clean opening", [("q_wmel", 7.29, D(lo=1100, r=1.35), 0), ("t_dag", 1.28, D(lo=1500, low=0), -3)], .035, .015)]),
- "hit.spear": (0.36, -16, "Spear", "One deep thrust. A dull, dry thud with a point on the front of it", [
-  ("A", "Your pick from round 51, with the wet part taken off", None, 0, 0),
-  ("B", "Driven in: the longest of these", [("t_xbow", .28, D(low=1, hi=1500), 0)], .055, .02),
-  ("C", "Your pick with a harder point", [("t_scrw", 7.91, D(low=1, hi=1500), 0), ("y_nail", 2.06, D(lo=300, hi=3500), -9)], .045, .01),
-  ("D", "Pike: the heaviest", [("b_shov", .10, D(low=1, hi=1300, r=.9), 0), ("t_arr5", .14, D(lo=300, hi=3500), -9)], .06, .012),
-  ("E", "Quick thrust", [("t_punch", .05, D(low=1, hi=1600), 0), ("t_jca2", 0.0, D(lo=700, hi=4000), -14)], .04, .008),
-  ("F", "Lance: slower and lower", [("t_scrw", 2.68, D(low=1, hi=1500, r=.8), 0), ("t_xbow", .28, D(low=1, hi=1300, r=.85), -5)], .06, .012),
-  ("G", "Boar spear: short and blunt", [("t_scrw", .74, D(low=1, hi=1600), 0)], .045, .01),
-  ("H", "Javelin: it arrives", [("t_scrw", .19, D(low=1, hi=1500), 0), ("t_arr5", .14, D(lo=300, hi=3500, r=.8, tau=.03), -8)], .05, .01)]),
+ "hit.spear": (0.32, -16, "Spear", "One hard thrust. The point is heard first, with weight behind it", [
+  ("E", "Quick thrust, your pick from round 52", [("t_punch", .05, D(low=1, hi=1600), 0), ("t_jca2", 0.0, D(lo=700, hi=4000), -14)], .04, .008),
+  ("I", "The same thrust, with a sharper point", [("t_punch", .05, D(low=.5, hi=5000), 0), ("t_jca2", 0.0, D(lo=700, hi=9000), -5)], .045, .008),
+  ("P", "Between your pick and the sharper one", [("t_punch", .05, D(low=.8, hi=3000), 0), ("t_jca2", 0.0, D(lo=700, hi=7000), -9)], .045, .008),
+  ("J", "Quicker and leaner", [("t_punch", .05, D(low=.35, lo=90, hi=6000, r=1.15), 0), ("t_arr5", .14, D(lo=400, hi=9000), -5)], .04, .01),
+  ("K", "Arrow-straight", [("t_jca1", .03, D(lo=250, hi=9000, r=.75), 0), ("t_punch", .05, D(low=.6, hi=1800), -1)], .045, .01),
+  ("L", "Into wood", [("y_kdw", 0.0, D(lo=200, hi=7000, tau=.05), 0), ("t_punch", .05, D(low=.6, hi=2500), 0)], .05, .008),
+  ("M", "Driven home: the hardest", [("y_ngun", .07, D(lo=250, hi=7000, r=.7, tau=.04), -2), ("t_punch", .05, D(low=.7, hi=2500), 0)], .05, .01),
+  ("N", "Heavy, with a clear point", [("t_xbow", .28, D(low=.4, lo=100, hi=6000), 0), ("t_arr5", .14, D(lo=500, hi=9000, r=.9), -3)], .055, .015),
+  ("O", "A crack and a thud", [("y_nail", 2.06, D(low=.5, lo=100, hi=7000), 0), ("t_scrw", .74, D(low=.6, hi=3000), -2)], .05, .01)]),
  "hit.bite": (0.45, -15.5, "Great jaws", "Jaws shut on bone: one big crunch, full of splinters", [
   ("A", "Clean, hard crunch", [("e_hard5", .12, D(r=.75), 0), ("e_mon", .81, D(low=1, hi=700), -4)], .085, .012),
   ("B", "Bone giving way", [("n_leek", .25, D(r=.75), 0), ("q_tail", 1.05, D(low=1, hi=600), -5)], .10, .01),
@@ -224,15 +225,15 @@ ONE = {   # letter, description, layers (recording, seconds, options, dB), fall,
   ("F", "Sailcloth", [("q_carp", .30, D(lo=700, r=.8), 0), ("r_craft", 4.30, D(lo=800, hi=8000, r=.7), -4)], .09, .015),
   ("G", "Bark and skin", [("r_wood", .26, D(lo=600, r=.85), 0), ("r_skin", 2.26, D(lo=700, r=.8), -2)], .09, .015),
   ("H", "Smooth: one clean pull", [("r_prp", .38, D(lo=700, hi=8000, r=.75), 0), ("r_card", .94, D(lo=700, r=.8), -4)], .10, .02)]),
- "hit.pincer": (0.16, -19.5, "Pincers", "One hard snap of shell. Tiny, dry and hollow", [
-  ("A", "Crab: hollow shell", [("h_pep", .77, D(r=.75, lo=500, low=0, hi=5000), 0)], .016, .006),
-  ("B", "Great claw: heavier", [("q_heads", .14, D(lo=500, low=0, hi=4500), 0), ("j_crab9", 0.0, D(lo=700, low=0, hi=6000), -7)], .02, .006),
-  ("C", "Knock of two shells", [("s_bil", 1.05, D(lo=600, low=0, hi=6000, r=.9), 0)], .02, .006),
-  ("D", "Lobster: loud", [("w_saw", .75, D(lo=600, low=0, hi=5000), 0), ("n_poly", 1.53, D(lo=700, low=0, hi=6000, r=.7), -3)], .018, .006),
-  ("E", "Dry snap", [("s_snap9", .35, D(lo=700, low=0, hi=6000, r=.75), 0)], .016, .006),
-  ("F", "Beetle: small and tight", [("q_bark", 0.0, D(lo=700, low=0, hi=6000, r=.8), 0)], .014, .006),
-  ("G", "Cracking shut", [("q_cab", 2.16, D(lo=600, low=0, hi=6000, r=.7), 0), ("s_umb", .25, D(lo=700, low=0, hi=6000, r=.8), -6)], .018, .006),
-  ("H", "Old shell: lowest", [("s_bil", .21, D(lo=350, low=0, hi=3500), 0), ("h_pep", .77, D(r=.6, lo=450, low=0), -3)], .022, .006)]),
+ "hit.pincer": (0.34, -15.5, "Pincers", "One hard crunch of shell closing on something, with real force behind it", [
+  ("I", "Crab: the shell shuts and something gives", [("h_crab", .09, D(low=1, lo=70, hi=7000, r=.85), 0), ("s_bil", .21, D(low=1, lo=70, hi=2500, r=.8), -4)], .06, .01),
+  ("J", "Great claw: the heaviest", [("q_heads", .14, D(low=1, lo=60, hi=5000, r=.75), 0), ("j_crab9", 0.0, D(low=.8, hi=7000, r=.8), -2)], .07, .008),
+  ("K", "Bone caught in it", [("n_snap", 0.0, D(low=.8, hi=7000, r=.8), 0), ("s_bil", .21, D(low=1, lo=70, hi=2000, r=.7), -1)], .06, .01),
+  ("L", "Lobster: loud and wooden", [("w_saw", .36, D(low=1, lo=70, hi=6000, r=.8), 0), ("n_poly", 1.53, D(lo=300, hi=7000, r=.55), -3)], .06, .008),
+  ("M", "Stone-hard shell", [("k_ham", 0.0, D(low=1, lo=70, hi=5000, r=.9), 0), ("h_pep", .77, D(lo=300, hi=7000, r=.6), -2)], .06, .008),
+  ("N", "It cracks right through", [("s_snap9", .35, D(lo=200, hi=7000, r=.6), 0), ("s_ice1", .61, D(low=.5, lo=110, hi=6000), -2)], .065, .01),
+  ("O", "Mantis: harder and quicker", [("q_cab", 1.12, D(lo=150, hi=7000, r=.65), 0), ("q_heads", .14, D(low=1, lo=70, hi=2500), -1)], .045, .008),
+  ("P", "Shut like a trap", [("s_umb", .25, D(lo=250, hi=6000, r=.6), -4), ("w_saw", .36, D(low=1, lo=60, hi=4000, r=.65), 0), ("s_snap9", .35, D(lo=400, hi=7000, r=.7), -4)], .06, .008)]),
  "hit.lash": (0.36, -16.5, "Whip", "One crack, with the air still in it", [
   ("A", "Bullwhip", [("q_whip", 0.0, D(lo=900, low=0, tau=.03), 0)], .035, .07),
   ("B", "Whip: a rounder snap", [("w_whip21", .10, D(lo=500, low=0, tau=.05), 0)], .04, .06),
@@ -252,7 +253,8 @@ ONE = {   # letter, description, layers (recording, seconds, options, dB), fall,
   ("G", "Off the water", [("x_fish", .08, D(hi=2500, r=.6), 0), ("x_wb14", .11, D(low=.8, hi=1200), -1)], .13, .02),
   ("H", "Dull and deep", [("g_mud", .06, D(low=1, hi=1300, r=.75), 0), ("g_splt", 0.0, D(hi=1800, r=.5), -8)], .14, .025)]),
 }
-SHAPE = {"hit.claw": dict(hold=.11), "hit.lash": dict(air=.3, hold=.006), "hit.pincer": dict(hold=.004), "hit.dagger": dict(hold=.02), "hit.tentacle": dict(hold=.03)}
+KEPT = {"hit.dagger": "BCDE", "hit.spear": "E", "hit.bite": "BDG", "hit.claw": "CDE", "hit.lash": "AFG", "hit.tentacle": "ACE", "hit.blocked": "ADF", "hit.zero": "CE"}   # round 52
+SHAPE = {"hit.claw": dict(hold=.11), "hit.lash": dict(air=.3, hold=.006), "hit.pincer": dict(hold=.01), "hit.dagger": dict(hold=.02), "hit.tentacle": dict(hold=.03)}
 
 
 def main():
@@ -265,12 +267,12 @@ def main():
     for ev, (n, lufs, name, desc, takes) in PICKED.items():
         for letter, text, layers in takes:
             CUR[:] = [ev, letter]
-            put(ev, n, lufs, name, desc, letter, text, [(fn(*a, **o), at, db) for fn, a, o, at, db in layers], ev not in ("hit.blocked", "hit.zero"))
+            put(ev, n, lufs, name, desc, letter, text, [(fn(*a, **o), at, db) for fn, a, o, at, db in layers], letter in KEPT.get(ev, letter))
     for ev, (n, lufs, name, desc, takes) in ONE.items():
         for letter, text, layers, tau, rise, *more in takes:
             CUR[:] = [ev, letter]
             y = one(layers, tau, rise, **SHAPE.get(ev, {})) if layers else K("t_scrw", 2, tau=.06, low=1, hi=2000)
-            put(ev, n, lufs, name, desc, letter, text, [(y, 0, 0)], False)
+            put(ev, n, lufs, name, desc, letter, text, [(y, 0, 0)], letter in KEPT.get(ev, ""))
     json.dump({"takes": meta, "sources": {k: sorted(f for f, o in OWNER.items() if o == k) for k in list(PICKED) + list(ONE)}}, open(os.path.join(OUT, "meta.json"), "w"), indent=1, ensure_ascii=False)
     print(len(meta), "takes from", len(OWNER), "recordings, none shared; fill", FILL)
 

@@ -31,7 +31,7 @@ func _initialize() -> void:
 	ok(is_equal_approx(rv.room_size, float(A.worlds.drowned.room)), "world space applied (drowned reverb)")
 	# fallbacks
 	ok(A.resolve("hit.physical").get("id", "") == "hit.fist", "generic physical hit falls back to the fist")
-	for wc in ["fist", "hammer", "staff", "crush", "sword", "axe", "swarm"]:
+	for wc in ["fist", "hammer", "staff", "crush", "sword", "axe", "swarm", "dagger", "bite", "claw", "lash", "tentacle", "blocked"]:
 		var hit: Dictionary = A.resolve("hit." + wc)
 		ok(hit.get("id", "") == "hit." + wc and hit.files.size() >= 3, "hit.%s has its own sounds, and several of them" % wc)
 	ok(A.weapons.values().all(func(w): return A.events.has("hit." + w) and A.has_sound("hit." + w)), "every fighter's kind of hit is heard")

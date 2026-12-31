@@ -1,0 +1,16 @@
+{
+ "event": "hit.dagger",
+ "bus": "sfx",
+ "variants": 4,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "dagger_01",
+  "dagger_02",
+  "dagger_03",
+  "dagger_04"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes B, C, D, E of tools/audio/hits/build.py (Listening Room round 52)."
+}

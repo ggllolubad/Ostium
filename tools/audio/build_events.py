@@ -109,11 +109,11 @@ def build():
     for wc, d, fb in [("fist", "a fist, or anything soft and close", "hit.physical"), ("hammer", "hammer, mace, bell or shovel: iron that rings", "hit.physical"),
                       ("staff", "staff, pole or club: hollow wood", "hit.physical"), ("crush", "a giant, a great beast or a falling weight", "hit.physical"),
                       ("sword", "sword: a slice that rings", "hit.physical"), ("axe", "axe or cleaver: a chop that stops dead", "hit.physical"),
-                      ("pierce", "the old stab, until dagger and spear are picked", "hit.physical"),
-                      ("dagger", "dagger, needle or rapier", "hit.pierce"), ("spear", "spear, pike, harpoon or arrow", "hit.pierce"),
+                      ("pierce", "the old stab, until spear is picked", "hit.physical"),
+                      ("dagger", "dagger, needle or rapier", "hit.physical"), ("spear", "spear, pike, harpoon or arrow", "hit.pierce"),
                       ("bite", "jaws", "hit.physical"), ("swarm", "a swarm: many tiny bites", "hit.physical"), ("claw", "claws", "hit.physical"),
                       ("pincer", "pincers, mandibles or shears", "hit.claw"), ("lash", "whip, chain or cable", "hit.physical"),
-                      ("tentacle", "tentacle, tongue or wet tail", "hit.lash")]:
+                      ("tentacle", "tentacle, tongue or wet tail", "hit.physical")]:
         E["hit." + wc] = ev("SFX", "physical hit by %s (the striker's kind; heavy hits play lower and louder)" % d, 1, fallback=fb)
     E["hit.blunt"] = ev("SFX", "a wooden thud: the spoils box being prised open", 1, fallback="hit.physical")
     E["hit.bill"] = ev("SFX", "the Billman's bill landing: a heavy polearm chop", 1, fallback="hit.axe")

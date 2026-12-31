@@ -25,6 +25,10 @@ like a 1 and 2." Daggers "sound like a switch or something, not a dagger being s
 - `steps.py` counts the separate blows in a take. Every take in round 52 counts one. This holds for all new sounds, not only hits.
 - With no rhythm to tell the kinds apart, material, brightness and length do it: nearest neighbour of the same kind 88%.
 
+**What came back from round 52.** Kept and in the game: Dagger B C D E, Great jaws B D G, Claws C D E, Whip A F G, Tentacle A C E, Blocked
+A D F, No damage C E. Pincers were "too light, not enough force to the attack" and spears "a little too bassy and dull" (he kept E):
+both are redone in round 53 and wait for his picks; until then they fall back to claws and to the old stab.
+
 Files: `sel.json` maps keys to recordings in the library, `an.py` finds each hit in them (`onsets.json`), `build.py` makes the
 takes, `steps.py` and `distinct.py` check them, `round.py` puts them in the Listening Room, `kinds.py` says which kind each
 fighter lands, `install.py` puts the picked ones in the game (kinds without a pick fall back to the old sound of their family).

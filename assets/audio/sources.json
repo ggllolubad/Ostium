@@ -1835,19 +1835,18 @@
  },
  "hit.bite": {
   "sources": [
-   "2015/Mattia Cellotto - Crunch Mode/Bread,Curst,Bite,Mouth,Close,Chew,Crunch,Various21.wav",
-   "2015/Mattia Cellotto - Crunch Mode/Leeks,Break,Bone,Crack,Body,Arm13.wav",
-   "2015/Timothy McHugh - Gorification [HD]/gore - flesh and bone crunch wet - hard - 4.wav",
-   "2015/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - soft - 4.wav",
-   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav"
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - Crunch Mode/Leeks,Break,Bone,Crack,Body,Arm13.wav",
+   "Sonniss GDC 2019/BlueZone - Organic Lifeform Textures/Bluezone_BC0249_045_organic_texture_giant_animal.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Flesh, Bones & Gore/Heavy Body Crunch 02.wav",
+   "Sonniss GDC 2018/Olivier Girardot - Monsters/Monster Bite 3.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - Crunch Mode/Celery,Bite,Crunch,Slow,Bone,Break,Stick,Creak,Various07.wav"
   ],
   "synth": []
  },
  "hit.blocked": {
   "sources": [
-   "Sonniss GDC 2026/344 Audio - Cinematic Fight Vol. 1/FGHTImpt_4 x Punch, Body 02_344 Audio_Cinematic Fight Vol 1.wav",
-   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
-   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav"
+   "Sonniss GDC 2024/Justsoundeffects - Melee Weapons/WEAPArmr_Metal Shield Block Hits_JSE_MW.wav",
+   "Sonniss GDC 2017/Double Trouble Audio - Medieval Armor and Impacts/Weapon_Impact_Parry_01.wav"
   ],
   "synth": []
  },
@@ -1871,9 +1870,12 @@
  },
  "hit.claw": {
   "sources": [
-   "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
-   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 5/GOREMisc_Cladding_NailScratch19_InMotionAudio_SinisterTextures5.wav",
-   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 5/GOREMisc_Cladding_Scratch06_InMotionAudio_SinisterTextures5.wav"
+   "Sonniss GDC 2018/3maze - Box Abuse/rip_box_002.wav",
+   "Sonniss GDC 2020/SpillAudio - Paper/magazine_tearing_006.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX007 - Rips and Tears v.2/RIPS AND TEARS Large Envelope Rips CNTCT 06.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX007 - Rips and Tears v.2/RIPS AND TEARS DESIGNED Humanoid Guts 04.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/RDGSFX007 - Rips and Tears v.2/RIPS AND TEARS Craft Paper Rip 02.wav",
+   "Sonniss GDC 2024/InMotionAudio - Torn T-Shirt/CLOTHRip_CottonRips13_InMotionAudio_TornTShirt.wav"
   ],
   "synth": []
  },
@@ -1895,9 +1897,10 @@
  },
  "hit.lash": {
   "sources": [
-   "2015/Soundopolis - Gore Toolkit HD/Punch_Spurt Blood_Fienup_001.wav",
-   "2015/Soundopolis - Gore Toolkit HD/Whoosh_Swing_Fishing Pole_Full_Fienup_CLASSIC_001.wav",
-   "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav"
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/WEAPWhip_WHIP Snap Crack 05_DDUMAIS_MWP2.wav",
+   "Sonniss GDC 2019/Rock The Speakerbox - Melee/MELEE - CK - FLOG Leather Hit Smack 01.wav",
+   "Sonniss GDC 2019/Rock The Speakerbox - Melee/MELEE - CK - ROPE WHOOSH Fast Light 01.wav",
+   "Sonniss GDC 2020/Olivier Girardot - Hand Guns Sound Effects Pack/Whip sound 21.wav"
   ],
   "synth": []
  },
@@ -1956,8 +1959,8 @@
  },
  "hit.zero": {
   "sources": [
-   "Sonniss GDC 2026/344 Audio - Cinematic Fight Vol. 1/FGHTImpt_4 x Punch, Body 02_344 Audio_Cinematic Fight Vol 1.wav",
-   "Sonniss GDC 2026/InMotionAudio - Foley T-Shirt/FOLYClth_SinglePats04_InMotionAudio_FoleyT-Shirt.wav"
+   "Sonniss GDC 2020/Shapeforms - Hit & Punch/CLOTHING_MATERIAL_MOVEMENT_08.wav",
+   "Sonniss GDC 2017/Double Trouble Audio - Medieval Armor and Impacts/LeatherArmor_Rustle_03.wav"
   ],
   "synth": []
  },
@@ -5371,6 +5374,26 @@
    "Sonniss.com-GDC2023-GameAudioBundle13of14/TheWorkRoom Audio Post - Animal Footsteps Foley - Insects/ANF036.wav",
    "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - Crunch Mode/Egg,Break,Creature,Crunch,Crack,Various02.wav",
    "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "hit.dagger": {
+  "sources": [
+   "Sonniss GDC 2018/Articulated Sounds - Bones & Blood - Gore Elements/GORE Impact stab dagger in bodyparts flesh.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Dagger_Swing_02.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Dagger_Swing_01.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Gore Toolkit HD/Slice_Crunchy_Fienup_002.wav"
+  ],
+  "synth": []
+ },
+ "hit.tentacle": {
+  "sources": [
+   "Sonniss GDC 2018/Soundrangers - Hydrology Bubbles and Splashes/mud_splat_heavy_03.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various22.wav",
+   "Sonniss GDC 2019/Sound Spark LLC – Gore/Smash_Gore_Juicy_Smash_07.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various05.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Timothy McHugh - Gorification [HD]/gore - flesh guts gore impact blood squirt wet - hard - 49.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav"
   ],
   "synth": []
  }
