@@ -46,7 +46,7 @@ static f ST[400][8];static int nST=0; void stains(int n,const f*a){nST=n>400?400
 #define FLESH ((m>=26&&m<=28)||m==38||(m>=49&&m<=54))   // 49 to 54: skin with one of the six inks in it
 #define HAIRY (m>=31&&m<=33)
 #define LTHR (m==29||m==39)
-#define WOOLLY (m==30||m==35||m==37||m==40||m==41||m==42||m==44||m==48)
+#define WOOLLY (m==30||m==35||m==37||m==40||m==41||m==42||m==44||m==48||(m>=55&&m<=59))   // 55 to 58: wools dark in themselves; 59 faded violet
 // The unlit picture for the game (rig_out.py): BK gets ten numbers a pixel: own colour (rgb, as at the second lightest tone), what the stuff adds to
 // the tone, how dark it must be for a pen stroke to be laid here (0..1, 1 never), openness, the normal with its small dents, metal or not.
 #define LT0 .62f

@@ -4,20 +4,20 @@ BRIEF. Lessons that matter here: 4 of section 1 and 21 (every strap, hose and ho
 toward us with the book on a left palm), 1 of section 1 (a load hangs from its straps: he leans only as far as it pulls him).
 New: a vessel in a pack-frame on its own bone, a hose over two joints (it ends in brass swivels that sit exactly on shoulder and elbow, so no turn can tear it), a skirt to mid shin over bent legs.
 Stance: he carries what would crush another man: wide, knees bent, leaning into the straps only as far as the load needs, his head UP under the brow.
-Will be named first: a hunched back (his bones come from a man bent double), or a hose or strap that parts when the vessel swings.
+Will be named first (by a stranger): a hunched back (his bones come from a man bent double), or a hose or strap that parts when the vessel swings.
 
 Who: fifty, bull neck, once a porter. Metal goes through the whole figure: riveted brass vessel, copper hose and coil, brass shoulder cops, coat hem weighted with brass plates, copper-strapped iron-shod boots.
 Sizes: vessel 0.66 m high, 0.32 across (a brewer's copper of some 45 litres); pack-frame 0.95 m; book 0.29 x 0.22 x 0.07."""
 import sys,time
 from people import *
 from studio import run
-COPPER,VERDI,FLEECE,VIOLET,TWOOL=45,46,47,48,41
+COPPER,VERDI,FLEECE,VIOLET,TWOOL,DWOOL=45,46,47,48,41,57
 BONES=['root','pelvis','seat','torso','neck','head','back','hose','cap','upperarm_f','forearm_f','hand_f','thumb_f','book','upperarm_n','forearm_n','hand_n','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','skirt']
 SKN=TAN
 # old pivots: head 108,466; near arm 54,481 70,377 140,437; far 90,430 94,339 140,335; near leg -23,303 -42,160 -56,36, far 24,305 56,162 86,38; back -5,489; book 157,337
-J0=dict(pelvis=V(-4,304,0),torso=V(-3,341,0),head=V(101,474,6),skirt=V(-2,347,0),back=V(-5,488,-30),
+J0=dict(pelvis=V(-4,304,0),torso=V(-3,341,0),head=V(98,484,4),skirt=V(-2,347,0),back=V(-5,488,-30),
  upperarm_n=V(47,482,50),forearm_n=V(72,382,86),hand_n=V(141,432,86),upperarm_f=V(92,445,-46),forearm_f=V(91,342,-62),hand_f=V(148,336,-10),book=V(163,340,12),
- thigh_n=V(-22,304,28),shin_n=V(-36,165,62),foot_n=V(-62,42,48),thigh_f=V(24,304,-26),shin_f=V(64,168,-42),foot_f=V(90,42,-40))
+ thigh_n=V(-22,304,28),shin_n=V(-36,165,38),foot_n=V(-62,42,37),thigh_f=V(24,304,-26),shin_f=V(64,168,-36),foot_f=V(90,42,-40))
 J={k:v.copy() for k,v in J0.items()}
 CH=24.
 TR=Trunk([280,304,325,342,372,405,435,460,478,492,506],[53,54,51,48,51,58,64,64,53,37,26],[43,44,42,40,43,48,50,46,38,30,23],x=[-6,-4,-2,0,9,24,40,54,65,75,87],z=[0,0,0,0,0,0,0,1,2,3,4],yaw=[10,10,11,13,16,19,22,CH,CH,CH,CH],ex=2.2,Db=[45,46,42,38,41,48,50,46,38,29,23])
@@ -26,25 +26,77 @@ A_=nrm(V(.30,.954,.03));F_=perp(fwd(CH),A_);R_=np.cross(F_,A_);R_=R_ if R_[2]>0 
 vp=lambda t,f=0.,r=0.:C0+A_*t+F_*f+R_*r
 def beam(G,a,b,up,w,h,bone='back',mat=OAK,**k):
     k.setdefault('name','beam');k.setdefault('lw',1.);return G.tube(np.linspace(a,b,8),w,mat,bone,rb=h,up=up,exp=9,m=20,**k)
+def vr(t,ph):
+    """the vessel's skin: three courses of sheet lapped over each other, a hammered shoulder, dents with an edge to them"""
+    r=np.interp(t,[-2,0,5,14,30,90,150,172,190,203,210,212.],np.array([.3,.80,.93,.985,1.,1.,1.,.96,.80,.52,.30,.28])*RV);r=r+1.3*((t>16)&(t<82))+.0*t+1.1*((t>150)&(t<176))+.35*np.sin(ph*9+t*.21)*np.sin(t*.33+ph*4)*(t>150)
+    for t0,p0,a,b,d in ((58,2.55,15,19,5.),(121,2.75,10,13,3.6),(44,1.25,9,8,2.6),(186,1.9,9,14,3.),(108,1.75,6,7,2.)): q=((t-t0)/a)**2+(np.angle(np.exp(1j*(ph-p0)))*RV/b)**2+.25*np.sin(ph*13+t0);r=r-d*np.clip(1-q,0,1)**.55
+    return r
+def vs(t,ph,o=0.): t,ph=np.broadcast_arrays(np.asarray(t,float),np.asarray(ph,float));r=vr(t,ph)+o;return C0+A_*t[...,None]+F_*(np.cos(ph)*r)[...,None]+R_*(np.sin(ph)*r)[...,None]
+def va(t,ph): n=nrm(F_*np.cos(ph)+R_*np.sin(ph));return np.stack([np.cross(A_,n),A_,n])
+def lash(G,c,ax,w,h,n=4,r=1.7,bone='back'):
+    """cord wound round a square beam: ax its rows along it, across, out"""
+    q=np.linspace(0,2*np.pi,41);cs=lambda u:np.sign(u)*np.abs(u)**.35
+    for i in range(n): G.tube(c+ax[0]*((i-(n-1)/2)*r*2.05)+np.outer(cs(np.cos(q))*(w+r*.7),ax[1])+np.outer(cs(np.sin(q))*(h+r*.7),ax[2])+np.outer(np.sin(q)*r*.5,ax[0]),r,HEMP,bone,m=8,name='lashing',lw=.5,cap=False,tb=.03*(i%2))
 def vessel(G):
-    t=np.array([-2,0,5,14,30,90,150,172,190,203,210,212.]);r=np.array([.3,.80,.93,.985,1.,1.,1.,.96,.80,.52,.30,.28])*RV;u=np.linspace(-2,212,60);G.tube(np.array([vp(x) for x in u]),np.interp(u,t,r),BRASS,'back',m=56,up=F_,name='vessel',lw=1.2,tb=-.10)
-    for x in (16,82,150): G.ring(vp(x),A_,RV+1.2,RV+1.2,2.2,IRON,'back',n=60,m=10,rt=6.5,name='hoop',lw=.9)
-    G.tube(np.array([vp(x) for x in (208,214,222,226)]),[20,20,18,16],COPPER,'back',m=28,up=F_,name='collar',lw=.95);G.tube(np.array([vp(x) for x in (224,228,238,241)]),[13,14.5,14.5,11],BRASS,'back',m=8,up=F_,name='cap',lw=.95)
-    d=nrm(R_*.80+F_*.60);G.tube(np.array([vp(x)+d*(RV+1) for x in np.linspace(96,140,8)]),11,BRASS,'back',rb=4.5,up=d,exp=6,m=20,name='frame',lw=.95);G.tube(np.array([vp(x)+d*(RV+4) for x in np.linspace(101,135,8)]),5.,BLACK,'back',rb=3.,up=d,m=16,name='glass',lw=.6,tb=.15,tint=0)
+    X,_=G.sheet(lambda U,V_:vs(-2+214*V_,U*2*np.pi),150,190,3.,BRASS,'back',out=lambda p:p-C0-np.outer((p-C0)@A_,A_),closed=True,name='vessel',uvs=(330,214),lw=1.2,tb=-.16);vp_=G.B.P[-1];g=np.random.default_rng(8)
+    # brass gone green: it runs down from under every hoop and from the shoulder's seam, never even
+    nz=[np.interp(np.linspace(0,1,700),np.linspace(0,1,k+1),np.r_[(z:=g.random(k)),z[0]]) for k in (26,26,26,26,95,190)];tp=lambda p:((p-C0)@A_,np.arctan2((p-C0)@R_,(p-C0)@F_)%(2*np.pi))
+    def green(p):
+        t,a=tp(p);k=(a/(2*np.pi)*699).astype(int);o=np.full(len(t),30.)
+        for i,(t0,l) in enumerate(((204,30),(144,40),(76,34),(12,8))): L=l*np.clip(nz[i][k]*1.6-.50,0,1)*nz[4][k]**1.6*1.7+4*(nz[5][k]-.35);o=np.minimum(o,np.maximum(t-t0,(t0-t)-L))
+        return o
+    inlay(G,vp_,green,VERDI,sub=2,near=9.,tb=-.10,name='patina',lift=.35)
+    riv=lambda t,a,r=2.1,m=BRASS,o=0.:G.ball(vs(np.array(float(t)),np.array(float(a)),o),(r,r,r*.62),m,'back',ax=va(t,a),nu=12,nv=7,lw=.45,name='rivet',tb=-.06)
+    for t0,t1,a in ((24,76,2.28),(90,143,1.32),(90,143,3.35),(24,76,.75)): # lapped seams, a row of rivets along each
+        t=np.linspace(t0-2,t1+2,30);G.tube(vs(t,a+0*t,.7),4.6,BRASS,'back',rb=1.1,up=va(t0,a)[2],exp=5,m=12,name='seam',lw=.7,tb=-.12)
+        for z in np.arange(t0+2,t1,8.2): riv(z+g.normal()*.5,a+g.normal()*.004,o=1.6)
+    for a in np.arange(.1,6.2,.165): riv(172,a+g.normal()*.01,1.9)
+    q=np.linspace(0,2*np.pi,90);G.tube(vs(176.+0*q,q,.6),2.,BRASS,'back',rb=1.,up=nrm(vs(176.+0*q,q)-vp(176)),m=8,name='seam',lw=.6,tb=-.10,cap=False)
+    # where it once burst: a plate of pewter soldered on, crooked, the solder run out round it
+    pt=lambda U,V_:vs(102+25*V_+4*U-2+1.2*np.sin(U*5),1.93+(U-.5)*.60+.05*V_,2.2);Y,N=G.sheet(pt,26,26,1.6,COPPER,'back',out=va(116,1.95)[2],name='patch',lw=.95,tb=-.30,wr=.3);e=np.vstack([Y[0],Y[1:,-1],Y[-1][::-1][1:],Y[1:-1,0][::-1]]);G.tube(np.vstack([e,e[:1]]),1.4*(1+.5*np.sin(np.linspace(0,60,len(e)+1))),IRON,'back',rb=1.2,up=va(116,1.95)[2],m=9,name='solder',lw=.5,tb=-.05,cap=False)
+    for U,V_ in ((.12,.14),(.88,.12),(.9,.86),(.1,.88),(.5,.08)): G.ball(pt(np.array(U),np.array(V_))+va(116,1.95)[2]*.6,(2.2,2.2,1.4),IRON,'back',ax=va(116,1.95),nu=12,nv=7,lw=.45,name='rivet')
+    for x in (16,82,150): # iron hoops, each drawn shut by a bolt through two lugs
+        G.ring(vp(x),A_,RV+2.2,RV+2.2,2.2,IRON,'back',n=70,m=10,rt=6.,name='hoop',lw=.9);a=1.72;c=vs(np.array(float(x)),np.array(a),3.);ax=va(x,a)
+        for s in (1,-1): G.sdf(lambda p:sd_box(p,c+ax[0]*s*6+ax[2]*4,ax,(2.2,6.4,6.),1.2),c-20,c+20,1.1,IRON,'back',name='lug',lw=.75)
+        G.tube(np.array([c-ax[0]*14+ax[2]*5,c+ax[0]*14+ax[2]*5]),2.,STEEL,'back',m=10,up=ax[2],name='bolt',lw=.6);G.tube(np.array([c+ax[0]*9+ax[2]*5,c+ax[0]*12.5+ax[2]*5]),4.,STEEL,'back',m=6,up=ax[2],name='nut',lw=.6)
+        for b in (.35,1.05,2.5,3.2,3.9): riv(x,b,2.3,IRON,2.6)
+    G.tube(np.array([vp(x) for x in (206,211,214,222,226)]),[21,21,19,18,15.5],COPPER,'back',m=30,up=F_,name='collar',lw=.95,tb=-.06);G.tube(np.array([vp(x) for x in (224,227,238,241)]),[13,14.5,14.5,11],BRASS,'back',m=8,up=F_,name='cap',lw=.95,tb=-.12)
+    for k in range(8): a=k*np.pi/4+.2;G.ball(vp(215)+(F_*np.cos(a)+R_*np.sin(a))*19.,2.,BRASS,'back',nu=10,nv=7,lw=.4,name='rivet')
+    G.tube(np.array([vp(240),vp(250)]),3.,BRASS,'back',m=12,up=F_,name='stem',lw=.7);G.ring(vp(250),A_,12.5,12.5,2.1,IRON,'back',n=34,m=9,name='wheel',lw=.8) # the hand wheel that opens it
+    for k in range(3): a=k*np.pi/3+.35;b=F_*np.cos(a)+R_*np.sin(a);G.tube(np.array([vp(250)-b*12.5,vp(250)+b*12.5]),1.7,IRON,'back',m=8,name='spoke',lw=.6)
+    G.ball(vp(251),(3.6,3.6,3.6),IRON,'back',lw=.6,name='nut')
+    # a cock low on its side, to let the dregs out; what dripped from it has stained the boards
+    a=2.62;ax=va(36,a);c=vs(np.array(36.),np.array(a));f=lambda x,y=0.:c+ax[2]*x+A_*y;G.tube(np.array([f(-2),f(3)]),7.5,COPPER,'back',m=20,up=A_,name='flange',lw=.8);G.tube(np.array([f(2),f(15)]),3.6,COPPER,'back',m=14,up=A_,name='spout',lw=.8);G.ball(f(16),(5.4,5.4,5.4),BRASS,'back',lw=.8,name='tap',tb=-.1);G.tube(np.array([f(16,-3),f(17,-10),f(17,-15)]),[3.2,3.,3.6],COPPER,'back',m=14,up=ax[0],name='spout',lw=.75);G.tube(np.array([f(16,4),f(16,11)]),1.8,BRASS,'back',m=9,name='stem',lw=.6);G.tube(np.array([f(16,11)-ax[0]*8,f(16,11.5),f(16,11)+ax[0]*8]),[2.6,1.8,2.6],BRASS,'back',m=10,name='key',lw=.7,tb=-.05)
+    d=nrm(R_*.80+F_*.60);u_=np.cross(A_,d);G.tube(np.array([vp(x)+d*(RV+2) for x in np.linspace(94,142,8)]),12.,BRASS,'back',rb=5.,up=d,exp=6,m=20,name='frame',lw=.95,tb=-.10);G.tube(np.array([vp(x)+d*(RV+5) for x in np.linspace(102,134,8)]),5.6,BLACK,'back',rb=3.2,up=d,m=16,name='glass',lw=.6,tb=.15,tint=0)
+    G.tube(np.array([vp(x)+d*(RV+7.6)+u_*1.6 for x in np.linspace(103,117,6)]),1.5,INKS['water'],'back',rb=.6,up=d,m=8,name='level',lw=0,tb=-.30,tint=0)
+    for x in (97,139):
+        for s in (1,-1): G.ball(vp(x)+d*(RV+7.2)+u_*s*7.6,(1.9,1.9,1.2),IRON,'back',ax=np.stack([u_,A_,d]),nu=10,nv=7,lw=.4,name='screw')
+    for t,a_,r_,k in ((60,2.2,26,.35),(25,2.7,22,.6),(18,1.6,20,.5),(130,2.9,18,.3),(195,1.5,18,.3)): G.stain(vs(np.array(float(t)),np.array(a_)),r_,.8,k,1 if t<40 else 2)
+    frame(G)
+def frame(G):
     # the pack-frame: two uprights that run up past the vessel to the head post, four rails, a shelf under it with two iron stays
     for s in (1,-1): beam(G,vp(-22,RV+9,s*33),vp(284,RV+9,s*33),F_,6.5,6.);beam(G,vp(-8,RV+14,s*33),vp(-8,-RV-8,s*33),A_,7.,6.);G.tube(np.array([vp(52,RV+9,s*40),vp(47,RV+4,s*50),vp(24,10,s*57),vp(-3,-RV+6,s*55)]),2.8,IRON,'back',name='stay',lw=.8)
     for x,h in ((-20,6.),(60,5.),(172,5.),(272,7.)): beam(G,vp(x,RV+10,-46 if x>200 else -40),vp(x,RV+10,46 if x>200 else 40),A_,5.,h)
     for f in (-44,-22,0,22,44): beam(G,vp(-1.5,f,-57),vp(-1.5,f,57),A_,9.5,2.6,name='board')
     # two iron bands hold it to the uprights
     for x in (82,150):
-        for s in (1,-1): G.tube(spline(np.array([vp(x,RV*.80,s*RV*.72),vp(x,RV+2,s*42),vp(x,RV+17,s*34)]),10),2.,IRON,'back',rb=5.5,up=A_*0+R_*s,name='band',lw=.8)
+        for s in (1,-1): G.tube(spline(np.array([vp(x,RV*.80,s*RV*.72),vp(x,RV+1,s*42.5),vp(x,RV+10,s*42.5),vp(x,RV+17.5,s*39),vp(x,RV+18,s*30),vp(x,RV+13,s*24)]),24),2.,IRON,'back',rb=5.5,up=A_*0+R_*s,name='band',lw=.8)
+    B=np.stack([A_,R_,F_])
+    for x in (60,172):
+        for s in (1,-1): lash(G,vp(x+(9 if x==60 else -9),RV+9.5,s*33),B,7.,6.8,5)
+    G.tube(np.array([vp(272,RV+10,z) for z in np.linspace(-15,15,8)]),[7.6,8.6,8.6,7.6],DLEATH,'back',rb=[9.,10.,10.,9.],up=A_,exp=3,m=18,name='pad',lw=.9,wr=.35)
+    for z in (-13,13): lash(G,vp(272,RV+10,z),np.stack([R_,A_,F_]),9.,7.8,2,1.4)
+    for s in (1,-1): # oak pegs through the joints, end grain on the beams' tops
+        for x in (272,-20): G.tube(np.array([vp(x,RV+2,s*33),vp(x,RV+18.5,s*33)]),2.4,OAK,'back',m=10,name='peg',lw=.6,tb=.10)
+    # the shelf's edge: an iron strip nailed on, and the cord's end that hangs from the lashing
+    for f in (-52,-30,-8,14,36): G.ball(vp(-1,f,58.5),(1.8,1.8,1.8),IRON,'back',nu=10,nv=7,lw=.4,name='nail')
 def swivel(G,p,bone,r=9.,h=7.):
     """a brass union that turns about the joint's own axis (z)"""
     G.tube(np.array([p,p+V(0,0,h)]),r,BRASS,bone,m=26,up=UP,name='swivel',lw=.9,tb=-.04);G.tube(np.array([p+V(0,0,h-1),p+V(0,0,h+4)]),r*.62,BRASS,bone,m=6,up=UP,name='nut',lw=.8,tb=.04)
 def hose(G):
     S=J['upperarm_n']+V(0,0,39);t=vp(234);Q=spline(np.array([t,t+F_*14+A_*5+R_*4,t+F_*34-A_*2+R_*16,V(35,560,40),V(52,530,72),S+V(5,20,2),S+V(1,6,3)]),70);G.tube(Q,5.2,DLEATH,'hose',m=14,name='hose',lw=.95,tb=.05)
     for i in range(3,68,3): d=nrm(Q[i+1]-Q[i-1]);G.ring(Q[i],d,5.5,5.5,1.0,COPPER,'hose',n=20,m=6,name='wire',lw=.4)
-THR=[42,44,40,34,30,27,24]
+THR=[37,38,35,31,28,26,24]
 def THIGHS(p):
     d=1e9
     for s,z in (('n',-5),('f',5)):
@@ -53,66 +105,196 @@ def THIGHS(p):
         d=np.minimum(d,sd_cap(p,k,lerp(k,a,.45),44,43))
     return d
 def legs(G):
-    for s,yaw,sd,ti in (('n',24,1,0.),('f',-6,-1,-.05)):
+    for s,yaw,sd,ti in (('n',24,1,0.),('f',-6,-1,.03)):
         H,K,A=J['thigh_'+s],J['shin_'+s],J['foot_'+s];d=nrm(A-K);out=V(0,0,1.)*sd;end=K+d*46;P0=H+V(0,8,-sd*5);kn=float(np.linalg.norm(P0-K));kn/=kn+46;b='thigh_'+s
-        sleeve(G,[P0,K,end],THR,(b,'shin_'+s),(kn,),WOOL,ease=1.05,slack=1.05,seed=7+sd,nu=60,nv=66,tb=ti-.22,name='breeches',folds=1.6,g=.4,steps=45,wear=.4,knee=1.07,joint=.97,ends=(.80,1.),tuck=(lerp(K,A,.30),d,27.),made=(('bend',kn-.01,V(-1,-.2,.35),2.4,4),))
-        boot(G,K,A,yaw,s,out,h0=.24,r=(28.5,28.5,24.5,19.5,18.),mat=BOOTL,tb=ti-.22,cuff=0,fasten='buckles',metal=COPPER,stump=45.,seed=4+sd);legcloth(G,s,P0,K,d,ti)
-    G.sdf(lambda p:sd_ell(p,V(-2,316,0),np.stack([fwd(10.),UP,rgt(10.)]),(40,34,48)),V(-60,270,-62),V(56,366,62),2.4,WOOL,'seat',name='seat',lw=1.,tb=-.2)
-LEGR=[34,43,44,42,40,41,43]
+        sleeve(G,[P0,K,end],THR,(b,'shin_'+s),(kn,),DWOOL,ease=1.05,slack=1.05,seed=7+sd,nu=60,nv=66,tb=ti,name='breeches',folds=1.6,g=.4,steps=45,wear=.4,knee=1.07,joint=.97,ends=(.80,1.),tuck=(lerp(K,A,.30),d,27.),grp=9841+(s=='n'),made=(('bend',kn-.01,V(-1,-.2,.35),2.4,4),))
+        k=len(G.B.P);X,C,P=boot(G,K,A,yaw,s,out,h0=.24,r=(28.5,28.5,24.5,19.5,18.),mat=BOOTL,tb=ti-.14,cuff=0,fasten='buckles',metal=BRASS,stump=45.,seed=4+sd,wear=.8)
+        for p in G.B.P[k:]: # the bands round the leg are copper, bent on cold
+            if p['name']=='strap': p['mat']=COPPER;p['tb']=p['tb']-.10;p['wr']=p['wr']*0
+        ironshod(G,s,P,k);legcloth(G,s,P0,K,d,ti);f=fwd(yaw)
+        for x,r_,k_ in ((-18,26,.6),(22,30,.6),(66,24,.5)): G.stain(A*V(1,0,1)+f*x+UP*2,r_,.3,k_,1)
+        for t_,x,r_ in ((.62,12,8),(.74,-9,10),(.86,8,13)): G.stain(lerp(K,A,t_)+V(x,0,18*sd),r_,.6,.55,1)
+    G.sdf(lambda p:sd_ell(p,V(-2,316,0),np.stack([fwd(10.),UP,rgt(10.)]),(40,34,48)),V(-60,270,-62),V(56,366,62),2.4,DWOOL,'seat',name='seat',lw=1.)
+def ironshod(G,s,P,k):
+    """a cap of iron over the toe and a plate round the heel, nailed to the sole; found on the shoe itself"""
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    import trimesh
+    sh=[p for p in G.B.P[k:] if p['name']=='shoe'][0];I=RayMeshIntersector(trimesh.Trimesh(sh['V'],sh['F'],process=False));o=P(0,0,0);ax=np.stack([P(1,0,0)-o,P(0,1,0)-o,P(0,0,1)-o])
+    def on(c,D,lift):
+        sh_=D.shape;c=np.broadcast_to(c,sh_).reshape(-1,3);D=nrm(D.reshape(-1,3));loc,ray,_=I.intersects_location(c+D*70,-D,multiple_hits=False);r=np.full(len(D),np.nan);r[ray]=((loc-c[ray])*D[ray]).sum(1);r=r.reshape(sh_[:-1])
+        from scipy.ndimage import gaussian_filter as gf2
+        r=np.where(np.isnan(r),np.nanmedian(r),r);r=np.maximum(gf2(r,1.2,mode='nearest'),r);return c.reshape(sh_)+D.reshape(sh_)*(r+lift)[...,None]
+    def toe(U,V_): x=58+V_*22;b=(U-.5)*np.pi*1.12;w=ss(.35,1.,V_)*1.15;c=np.stack([np.minimum(x,72+0*x),7+0*x,3+0*x],-1)@ax+o;D=ax[1]*(np.cos(b)*np.cos(w))[...,None]+ax[2]*(np.sin(b)*np.cos(w))[...,None]+ax[0]*np.sin(w)[...,None];return on(c,D,1.6)
+    X,_=G.sheet(toe,34,20,1.8,IRON,'foot_'+s,out=lambda p:p-P(60,2,3),name='toecap',lw=1.,uvs=(40,30),tb=-.16);G.tube(X[0],1.5,IRON,'foot_'+s,m=8,name='roll',lw=.5,tb=.08)
+    for q in (.16,.40,.62,.86): i=int(q*33);n=nrm(X[2,i]-P(55,4,3));G.ball(X[2,i]+n*.6,(1.9,1.9,1.4),IRON,'foot_'+s,nu=10,nv=7,name='rivet',lw=.4,tb=.05)
+    def heel(U,V_): b=np.pi/2+(U-.5)*np.pi*-1.25;b=np.pi+(U-.5)*2.9;D=ax[0]*np.cos(b)[...,None]+ax[2]*np.sin(b)[...,None];c=np.stack([-10+0*U,5+13*V_*(1-.25*np.abs(U*2-1)**2),0*U],-1)@ax+o;return on(c,D,1.4)
+    Y,_=G.sheet(heel,34,10,1.6,IRON,'foot_'+s,out=lambda p:p-P(-8,8,0),name='heelplate',lw=.95,uvs=(50,14),tb=.02)
+    for i in (5,13,21,29): n=nrm((Y[5,i]-P(-10,10,0)));G.ball(Y[5,i]+n*.5,(1.7,1.7,1.7),IRON,'foot_'+s,nu=10,nv=7,name='rivet',lw=.4,tb=.05)
+LEGR=[33,38,35.5,33.5,33.,34.5,35.5]
 def legcloth(G,s,P0,K,d,ti):
     """the skirt where a leg takes it along: the same wool round each thigh and shin, on the leg's own bones and hidden in the skirt at rest. When he strides the cloth goes with the leg instead of the leg coming out through it"""
-    end=K+d*43;kn=float(np.linalg.norm(P0-K));kn/=kn+43;sleeve(G,[P0,K,end],LEGR,('thigh_'+s,'shin_'+s),(kn,),WOOL,ease=1.04,slack=1.04,seed=17+(s=='n'),nu=72,nv=60,tb=-.10+ti,name='skirt',folds=1.5,g=.4,steps=40,knee=1.05,joint=1.,ends=(.8,1.),both=(True,False),grp=9750,lw=1.15,wear=.3,made=(('pull',.10,.95,V(-.7,0,.7),4.5,.3),('pull',.10,.95,V(.2,0,1),4.5,.2),('pull',.2,.98,V(.9,0,.4),4.,-.2)));G.ball(K+d*2,(39.5,)*3,WOOL,'shin_'+s,nu=34,nv=22,lw=1.15,name='skirt joint',grp=9750,rnd=.5,tb=-.10+ti)
+    end=K+d*43;kn=float(np.linalg.norm(P0-K));kn/=kn+43;X,C=sleeve(G,[P0,K,end],LEGR,('thigh_'+s,'shin_'+s),(kn,),DWOOL,ease=1.04,slack=1.04,seed=17+(s=='n'),nu=72,nv=60,tb=ti,name='skirt',folds=1.2,g=.4,steps=40,knee=1.03,joint=.95,ends=(.8,1.),both=(True,False),grp=9750+(s=='n'),lw=1.15,wear=.3,made=(('pull',.06,.98,V(-.7,0,.7),4.,.3),('pull',.06,.98,V(.2,0,1),4.,.2),('pull',.06,.98,V(.9,0,.4),4.,-.2)))
+    e=X[-1];G.tube(np.vstack([e,e[:1]]),1.6,DWOOL,'shin_'+s,m=7,name='hem',lw=.6,tb=ti+.08,cap=False)
+TS=Trunk([90,150,220,280,304,325,350],[93,92,89,78,64,55,50],[104,102,92,72,55,47,43],x=[4,2,0,-4,-4,-2,0],z=0,yaw=[8,8,9,10,10,11,13],ex=2.15,Db=[92,88,78,62,52,45,41])
+def clear_of(G,X,bones,lift):
+    """a grid round TS moved outward until it stands clear of the cloth (name 'skirt') already hung on these bones: what stood outside it threw its shadow on it in the export, a black panel"""
+    from scipy.ndimage import gaussian_filter as gf2,maximum_filter as mf
+    c=TS.c(X[...,1].ravel());v=(X.reshape(-1,3)-c)*V(1,0,1);l=np.linalg.norm(v,axis=1);R=np.nan_to_num(hug(G,bones,c,v/l[:,None],160.,only=('skirt',)),nan=0.).reshape(X.shape[:2]);R=gf2(mf(R,(7,7)),(3.,2.5),mode='nearest');return (c+v/l[:,None]*np.maximum(l.reshape(R.shape),R+lift).ravel()[:,None]).reshape(X.shape)
 def skirts(G):
-    lb=lambda p:np.minimum(TR.sd(p)-5,THIGHS(p)-3);skirt(G,TR,346,lambda a:112+6*np.sin(a*2+1),WOOL,'skirt',off0=5,flare=64,bias=V(12,0,0),n=7,depth=13.,top=.2,seed=6,body=lb,tb=-.10,soft=2.6,lw=1.2,th=2.6,steps=80,name='skirt',hang=.8,grp=9750,wrf=lambda X:-.8*ss(.78,1.,np.linspace(0,1,60))[:,None]+0*X[...,0])
-    lb2=lambda p:np.minimum(TR.sd(p)-10,THIGHS(p)-13);skirt(G,TR,350,lambda a:176+5*np.sin(a*3),BOOTL,'skirt',off0=11,flare=57,bias=V(8,0,0),n=5,depth=11.,top=.2,seed=11,body=lb2,arc=(.30,2*np.pi-.30),tb=-.10,soft=3.,lw=1.2,th=3.,steps=90,nu=170,name='coat skirt',hang=.8)
+    # the skirt of dark wool: few deep folds from the belt, heavy at the hem
+    nu,nv=170,56;a=np.linspace(0,2*np.pi,nu,endpoint=False);v=np.linspace(0,1,nv)[:,None];hem=112+6*np.sin(a*2+1)+2*np.sin(a*5);H=346+(hem-346)*v;X,o=overall(TS,a,H,3+2*v,body=lambda p:THIGHS(p)-3,lift=2.,smooth_=(2.,3.));X=X+V(10,0,2)*(v**1.3)[...,None]
+    from scipy.ndimage import gaussian_filter as gf2
+    X=heavyfolds(X,o,8,21.,.040,seed=5,closed=True,top=.10,at=(.02,.10,.19,.385,.47,.60,.74,.88),start=(0.,0.,.1));cloth(G,X,2.8,DWOOL,'skirt',TS.out,closed=True,up=2,name='skirt',lw=1.2,grp=9760,tb=np.repeat(.30*ss(.95,.45,np.linspace(0,1,2*nv-1)),2*nu),wrg=-.55*ss(.80,1.,v)+0*X[...,0]);e=X[-1]+o[-1]*.3;G.tube(np.vstack([e,e[:1]]),2.,DWOOL,'skirt',m=8,name='hem',lw=.7,tb=.08,cap=False)
+    for x,z,r_,k in ((-78,30,34,.7),(-44,52,28,.65),(-8,62,34,.7),(34,58,30,.7),(70,30,30,.65)): G.stain(V(x,108,z),r_,.2,k,1)
+    # the coat's leather below the belt, open in front, its hem weighted all round with small plates of brass so that no wind lifts it
+    a0,a1=.34,2*np.pi-.40;nu,nv=200,54;a=np.linspace(a0,a1,nu);v=np.linspace(0,1,nv)[:,None];hem=182+4*np.sin(a*3)+10*np.exp(-((a-a0)/.16)**2);H=350+(hem-350)*v;Y,o=overall(TS,a,H,8+3*v,lift=0.);Y=Y+V(7,0,3)*(v**1.3)[...,None];Y=heavyfolds(Y,o,6,10.,.05,seed=9,top=.10,at=(.10,.21,.33,.47,.64,.84),start=(0.,.05,.15));Y=clear_of(G,Y,('skirt',),4.)
+    w=.45*np.exp(-(np.minimum(np.abs(a-a0),np.abs(a-a1))/.05)**2)[None]+.5*ss(.93,1.,v)-.25*ss(.55,.8,v)*ss(1.,.9,v);cloth(G,Y,3.,BOOTL,'skirt',TS.out,up=2,name='coat skirt',lw=1.2,tb=-.02,wrg=w+0*Y[...,0]);cp=G.B.P[-1]
+    at,fr=on_grid(Y);L=np.linalg.norm(np.diff(Y[-4],axis=0),axis=1).sum();g=np.random.default_rng(5);u=.008;i=0
+    while u<.985:
+        w_=(11.5+3.5*g.random())/L;h_=12.5+2.5*g.random();gone=i in (7,16);c,x,y=fr(u+w_/2,1-8.5/170);n=np.cross(x,y);n=n if n@TS.out(c[None])[0]>0 else -n;tl=g.normal()*.07+(.34 if i==11 else 0);x,y=x*np.cos(tl)+y*np.sin(tl),y*np.cos(tl)-x*np.sin(tl);A=np.stack([x,y,n])
+        if n[2]>-.35:
+            if not gone: b=.5*w_*L-.7;G.sheet(lambda U,V_:c+n*(2.6+1.0*(1-(U*2-1)**2))[...,None]+x*((U*2-1)*b)[...,None]+y*((V_-.5)*h_)[...,None],9,9,1.3,BRASS if i%5 else COPPER,'skirt',out=n,name='plate',lw=.75,tb=-.12+g.normal()*.07,wr=.3*g.random())
+            for z in (.36,-.36): G.ball(c+n*(4.0 if not gone else 1.4)+y*h_*z,(1.5,1.5,1.) if not gone else (1.2,1.2,.4),IRON if not gone else BLACK,'skirt',ax=A,nu=10,nv=6,lw=.35,name='rivet',tb=.1)
+        u+=w_+1.1/L;i+=1
+    for e in (Y[:,0],Y[:,-1]): G.tube(e+nrm(TS.out(e))*.6,1.8,BOOTL,'skirt',m=8,name='hem',lw=.6,tb=.06,wr=.5)
+    seam_(G,at,np.stack([np.linspace(.175,.165,60),np.linspace(.03,.86,60)],1),TS.out,'skirt')
+    sq=lambda U,V_:at((.315+.050*(U-.5)+.004*np.sin(V_*6)).ravel(),(.50+.20*(V_-.5)+.012*np.sin(U*7)).ravel()).reshape(U.shape+(3,));patch(G,sq,TS.out,'skirt',DLEATH,tb=.10)
+    for a_,h_,r_,k in ((1.5,250,24,.35),(2.4,225,26,.4),(1.1,205,18,.35),(1.9,320,16,.3)): G.stain(TS.pt(np.array(a_),np.array(float(h_)),18.),r_,.9,k,1 if h_<240 else 2)
+def seam_(G,at,uv,out,bone,mat=BOOTL,tb=-.10,two=True):
+    P=at(uv[:,0],uv[:,1]);o=nrm(out(P)*V(1,.2,1));G.tube(P+o*.7,1.2,mat,bone,rb=.9,up=o,m=7,lw=.5,name='seam',tb=tb,wr=.4);s=nrm(np.cross(np.gradient(P,axis=0),o))
+    for sg in ((1,-1) if two else (1,)):
+        for i in range(0,len(P)-1,2): G.tube(P[[i,i+1]]+s[[i,i+1]]*sg*3.+o[[i,i+1]]*.8,.55,HEMP,bone,m=5,lw=.12,name='stitch',tb=-.10,tint=0)
+def patch(G,fn,out,bone,mat,tb=0.,lift=2.2):
+    """a patch sewn on: fn(U,V) on the garment"""
+    def f(U,V_): P=fn(U,V_);return P+nrm(out(P.reshape(-1,3)).reshape(P.shape)*V(1,.2,1))*lift
+    Y,N=G.sheet(f,20,20,1.5,mat,bone,out=out,name='patch',lw=.9,tb=tb,uvs=(30,30),wr=.3)
+    for i,k,di,dk in [(i,0,0,1) for i in range(1,19,3)]+[(i,19,0,-1) for i in range(2,19,3)]+[(0,i,1,0) for i in range(2,19,4)]+[(19,i,-1,0) for i in range(1,19,4)]: q=Y[k+2*dk,i+2*di];n=N[k,i];o=nrm(Y[k,i]-q);G.tube(np.array([q+n,Y[k,i]+n*1.3,Y[k,i]+o*3.4-n*.8]),.75,HEMP,bone,m=5,lw=.18,name='stitch',tint=0,tb=-.05)
 def coat(G):
-    X,_=G.sheet(lambda U,V_:(lambda a,h:TR.pt(a,h,6+2.2*np.sin(h*.10+2.2*np.sin(a*2))*ss(445,370,h)+1.2*np.sin(a*5+h*.04)))(U*2*np.pi,500+(342-500)*V_),150,60,3.,BOOTL,'torso',out=TR.out,closed=True,name='jerkin',uvs=(330,190),lw=1.2,tb=-.08)
-    G.sheet(lambda U,V_:TR.pt(U*2*np.pi,488+20*V_,4.+3*V_),90,10,3.,BOOTL,'torso',out=TR.out,closed=True,name='stand',uvs=(160,22),lw=1.,tb=-.02)
-    # the pack's two straps, out from the uprights, over the shoulder, down the breast, under the arm and back to the frame's foot; a third across the breast from one to the other
-    for s in (1,-1):
-        a=np.array([2.55,2.15,1.62,1.02,.80,.92,1.35,1.95,2.5])*s;h=np.array([474,490,498,480,448,412,386,370,362.]);t=np.linspace(0,1,70);a_,h_=smooth(a,t),smooth(h,t);c=TR.c(h_);D=nrm(TR.pt(a_,h_)-c);r=taut(hug(G,('torso',),c,D,skip=('strap',)),4,False);P=c+D*(r+2.)[:,None];G.tube(P,8.5,LEATH,'torso',rb=2.,up=D+UP*.6*np.exp(-((h_-498)/14)**2)[:,None],exp=5,m=14,name='strap',lw=.95)
-    a_=np.linspace(-.84,.84,40);h_=443-5*np.cos(a_*1.8);c=TR.c(h_);D=nrm(TR.pt(a_,h_)-c);P=c+D*(taut(hug(G,('torso',),c,D,skip=()),4,False)+1.4)[:,None];G.tube(P,6.,LEATH,'torso',rb=1.8,up=D,exp=5,m=14,name='strap',lw=.9);buckle(G,P[24]+D[24]*2,np.stack([nrm(P[25]-P[23]),UP,D[24]]),'torso',7,8)
+    cf=lambda a,h,o=0.:TR.pt(a,h,6+o+2.2*np.sin(h*.10+2.2*np.sin(a*2))*ss(445,370,h)+1.2*np.sin(a*5+h*.04));w=np.angle
+    def fn(U,V_): a=.02+U*2*np.pi;h=502+(342-502)*V_;lap=np.angle(np.exp(1j*(a-.02)));return cf(a,h,1.8*ss(-.02,.02,lap)*ss(.5,.0,lap))
+    nu,nv=180,64;wv=(.30*np.linspace(0,1,nv)[:,None]**3+.35*np.exp(-(np.abs(np.angle(np.exp(1j*np.linspace(0,2*np.pi,nu,endpoint=False))))/.05)**2)[None]+0*np.zeros((nv,nu))).ravel();G.sheet(fn,nu,nv,3.,BOOTL,'torso',out=TR.out,closed=True,name='jerkin',uvs=(330,190),lw=1.2,tb=-.02,wr=np.r_[wv,wv])
+    X,_=G.sheet(lambda U,V_:(lambda a:TR.pt(a,486+(20-7*np.exp(-(np.angle(np.exp(1j*a))/.6)**2))*V_,5.+5*V_**1.5+.8*np.sin(a*4)*V_))(.10+(2*np.pi-.20)*U),100,12,3.,BOOTL,'torso',out=TR.out,name='stand',uvs=(160,22),lw=1.,tb=-.10,wr=.1);G.tube(X[-1],1.6,BOOTL,'torso',m=8,name='hem',lw=.6,tb=.04,wr=.6)
+    for h in (459,427,409,391,373,357): A=TR.ax(np.array(.12),np.array(float(h)));G.ball(cf(np.array(.12),np.array(float(h)),3.6),(3.6,3.6,2.),BRASS,'torso',ax=A,nu=16,nv=9,lw=.6,name='button',tb=-.12)
+    at=lambda u,v:cf(np.asarray(u,float),np.asarray(v,float),.4);seam_(G,at,np.stack([np.linspace(1.92,1.66,60),np.linspace(452,352,60)],1),TR.out,'torso');seam_(G,at,np.stack([np.linspace(1.9,3.3,60),np.linspace(470,462,60)],1),TR.out,'torso',two=False)
+    pk=lambda t,a,z:vp(t,RV+16+z,a) # the frame's side toward his back
+    for s in (1,-1): # the pack's straps: each buckled round its upright under the upper rail, over the shoulder, down the breast, under the arm and round the upright's foot
+        a=np.array([2.62,2.15,1.62,1.02,.80,.92,1.35,1.95,2.45,2.75])*s;h=np.array([470,490,499,482,449,412,388,378,374,372.]);t=np.linspace(0,1,90);a_,h_=smooth(a,t),smooth(h,t);c=TR.c(h_);D=nrm(TR.pt(a_,h_)-c);r=taut(np.nan_to_num(hug(G,('torso',),c,D,skip=('strap','button','stitch')),nan=30.),4,False);P=c+D*(r+2.2)[:,None];up=D+UP*.6*np.exp(-((h_-499)/14)**2)[:,None]
+        u0,u1=pk(153,s*33,-1.),pk(27,s*33,-1.);P=np.vstack([spline(np.array([u0,lerp(u0,P[4],.5)+D[4]*2,P[4]]),10)[:-1],P[4:-4],spline(np.array([P[-4],lerp(P[-4],u1,.5)+D[-4]*2,u1]),10)[1:]]);up=np.vstack([np.repeat(up[4:5],9,0),up[4:-4],np.repeat(up[-4:-3],9,0)])
+        from scipy.ndimage import gaussian_filter1d as gf
+        P=gf(P,1.5,axis=0,mode='nearest');G.tube(P,8.5,LEATH,'torso',rb=2.,up=up,exp=5,m=14,name='strap',lw=.95,wr=.2);T=nrm(np.gradient(P,axis=0));u=nrm(up-(up*T).sum(1)[:,None]*T);x=np.cross(T,u)
+        for z in (1,-1):
+            for i in range(10,len(P)-10,2): G.tube(P[[i,i+1]]+x[[i,i+1]]*z*6.4+u[[i,i+1]]*2.,.55,HEMP,'torso',m=5,lw=.12,name='stitch',tb=-.08,tint=0)
+        i=int(.43*len(P));buckle(G,P[i]+u[i]*2.4,np.stack([T[i],x[i],u[i]]),'torso',8.5,10.5);G.tube(np.array([P[i+6]+x[i+6]*10+u[i+6],P[i+6]+u[i+6]*3.4,P[i+6]-x[i+6]*10+u[i+6]]),2.8,LEATH,'torso',rb=1.2,up=u[i+6],exp=4,name='keeper',lw=.7)
+        j=int(.66*len(P)) # mended where it wore through: a second piece laid over and sewn
+        G.tube(P[j-5:j+6]+u[j-5:j+6]*2.,9.,DLEATH,'torso',rb=1.4,up=u[j-5:j+6],exp=6,m=12,name='mend',lw=.85,wr=.3,tb=.05)
+        for z in (-5,5):
+            for q in (-6,-2,2,6): G.tube(np.array([P[j+z]+x[j+z]*q+T[j+z]*np.sign(z)*2.2+u[j+z]*2.6,P[j+z]+x[j+z]*q-T[j+z]*np.sign(z)*2.+u[j+z]*3.8]),.8,HEMP,'torso',m=5,lw=.2,name='stitch',tint=0)
+        for t0 in (150,28): q=np.linspace(0,2*np.pi,41);cs=lambda w:np.sign(w)*np.abs(w)**.35;G.tube(vp(t0,RV+9,s*33)+np.outer(cs(np.cos(q))*10.8,F_)+np.outer(cs(np.sin(q))*9.6,R_),9.5,LEATH,'back',rb=1.8,up=np.outer(np.cos(q),F_)+np.outer(np.sin(q),R_),exp=5,m=12,name='loop',lw=.9,cap=False,wr=.2)
+    a_=np.linspace(-.86,.86,44);h_=443-5*np.cos(a_*1.8);c=TR.c(h_);D=nrm(TR.pt(a_,h_)-c);P=c+D*(taut(hug(G,('torso',),c,D,skip=('buckle','stitch','button')),4,False)+1.4)[:,None];G.tube(P,6.,LEATH,'torso',rb=1.8,up=D,exp=5,m=14,name='strap',lw=.9);buckle(G,P[27]+D[27]*2,np.stack([nrm(P[28]-P[26]),UP,D[27]]),'torso',7,8)
+    for i in (1,42): G.ball(P[i]+D[i]*2.,(2.6,2.6,1.6),BRASS,'torso',ax=TR.ax(np.array(a_[i]),np.array(h_[i])),nu=12,nv=8,lw=.5,name='rivet')
+    for a_,h_,r_,k in ((1.5,420,22,.35),(1.0,395,18,.35),(2.0,365,20,.4),(.6,470,14,.4)): G.stain(TR.pt(np.array(a_),np.array(float(h_)),8.),r_,1.,k,2)
+n_len=lambda a,b:float(np.linalg.norm(b-a))
 def arms(G):
-    S,E,W=J['upperarm_n'],J['forearm_n'],J['hand_n'];d=nrm(E-S);P=np.array([S-d*7-V(0,0,14),lerp(S,E,.27)+V(0,0,12),E,lerp(E,W,.80)]);L=np.linalg.norm(np.diff(P,axis=0),axis=1);el=float((L[0]+L[1])/L.sum())
-    sleeve(G,P,[30,33,30,26,23,18,15],('upperarm_n','forearm_n'),(el,),TWOOL,body=[lambda p:TR.sd(p)-6],wear=.4,tuck=(lerp(E,W,.52),nrm(W-E),19.,6),knee=1.,joint=.80,round_=.10,ease=1.08,slack=1.07,seed=5,nv=64,tb=-.10,name='sleeve',made=(('bend',el,nrm(S-E)+nrm(W-E),3.2,5),('pull',.12,.56,V(-.3,-.6,.6),2.4,.5)))
-    S2,E2,W2=J['upperarm_f'],J['forearm_f'],J['hand_f'];sleeve(G,[S2-nrm(E2-S2)*7+r_c*6,E2,lerp(E2,W2,.80)],[30,30,27,24,22,18,15],('upperarm_f','forearm_f'),(.62,),TWOOL,wear=.4,tuck=(lerp(E2,W2,.55),nrm(W2-E2),19.,6),root=.98,knee=1.,joint=.80,round_=.10,ease=1.08,slack=1.07,seed=6,nv=60,tb=-.12,name='sleeve',made=(('bend',.62,nrm(S2-E2)+nrm(W2-E2),2.,4),))
-    for s,e,w,o,k in (('n',E,W,V(0,0,1),1),('f',E2,W2,V(0,0,-1),-1)):
-        ax=np.stack([perp(nrm(e-J['upperarm_'+s])-nrm(w-e),o),nrm(np.cross(o,perp(nrm(e-J['upperarm_'+s])-nrm(w-e),o))),o]);G.ball(e,(25.5,25.5,24.5),BOOTL,'forearm_'+s,ax=ax,nu=40,nv=26,lw=1.,name='elbow cap',tb=-.16,wr=.25)   # a leather cop over the elbow: the brass union sits on it, and it closes the joint at any bend
-        t=nrm(w-e);q=lerp(e,w,.72);G.sdf(lambda p:sd_cap(p,q,w+t*1.5,14.5,11.6),np.minimum(q,w)-20,np.maximum(q,w)+20,1.4,SKN,'forearm_'+s,name='arm',lw=1.,tint=.04,rnd=.5,grp=9700+BONES.index('hand_'+s)%2,wr=.10)   # the wrist, from under the bracer
-        n=float(np.linalg.norm(w-e));B=[lerp(e,w,q) for q in np.linspace(.42,.93,14)];G.tube(np.array(B),np.interp(np.linspace(0,1,14),[0,1],[20.5,15.5]),LEATH,'forearm_'+s,m=36,up=o,name='bracer',lw=1.,tb=-.10)
-        # copper, wound close: a pipe on the casting arm, wire on the other
-        r,m,q0,q1=(3.3,6.,.50,.86) if s=='n' else (1.8,9.,.56,.84);u=np.linspace(0,1,200);a=u*m*2*np.pi+1.;f1=perp(o,t);f2=np.cross(t,f1);R=np.interp(q0+(q1-q0)*u,[.42,.93],[20.5,15.5])+r*.8;G.tube(np.array([lerp(e,w,q0+(q1-q0)*x) for x in u])+(np.outer(np.cos(a),f1)+np.outer(np.sin(a),f2))*R[:,None],r,COPPER,'forearm_'+s,m=9,up=t,name='coil',lw=.7)
-        # the shoulder cop is buckled to the coat and stays on the shoulder: the arm turns under it, about the middle of its round; two lames under it
-        S_=J['upperarm_'+s];u_=nrm(e-S_);po=nrm(UP*.95+r_c*k*.50+f_c*.06)
-        for i,(re,R0,fl) in enumerate((((1.62,1.05,.55),36.,1.5),((1.36,1.12,.70),37.3,2.),((1.10,1.15,.72),38.6,1.5))): X=dome(G,S_,po,u_,R0,BRASS,'cap' if s=='n' else 'torso',reach=re,flare=fl,long=1.05,lw=1.05,tb=-.08,name='cop');G.tube(np.vstack([X[-1],X[-1][:1]]),1.7,BRASS,'cap' if s=='n' else 'torso',m=8,name='roll',lw=.6,cap=False)
+    S,E,W=J['upperarm_n'],J['forearm_n'],J['hand_n'];S2,E2,W2=J['upperarm_f'],J['forearm_f'],J['hand_f'];b=nrm(S-E)+nrm(W-E);b2=nrm(S2-E2)+nrm(W2-E2);d=nrm(E-S);d2=nrm(E2-S2);over=24.
+    # one sleeve from the round of the shoulder to the bracer's mouth, cut at the elbow only so that it can bend
+    P=np.array([S-d*over-V(0,0,3),S+V(0,0,2),lerp(S,E,.35)+V(0,0,8),E,lerp(E,W,.60)]);l=np.linalg.norm(np.diff(P,axis=0),axis=1);LL=l.sum();el=float(l[:3].sum()/LL);q=np.linspace(0,LL,30);RR=np.where(q<over,32*np.sqrt(np.clip(1-(1-q/over)**2,.004,1)),np.interp(q,np.array([over,over+30,over+60,l[:3].sum(),l[:3].sum()+25,LL]),[32,33,30.5,25.,24.,21.]))
+    sleeve(G,P,list(RR),('upperarm_n','forearm_n'),(el,),TWOOL,grp=9807,body=[lambda p:TR.sd(p)-7],round_=.06,joint=.98,knee=.97,ease=1.05,slack=1.05,seed=5,nv=74,tb=-.04,ends=(1.,1.),lw=1.15,g=.42,steps=70,th=2.2,over=1,wear=.4,made=(('bend',el-.01,b,.9,3),('ring',.72,.88,1.2,2),('pull',.14,.55,V(-.2,.7,.6),3.4,.5),('pull',.16,.6,V(-.3,-.5,.7),2.8,.6)))
+    sleeve(G,[S2-d2*4+r_c*6,E2,lerp(E2,W2,.60)],[30,31,29,26,24.5,23,21.5],('upperarm_f','forearm_f'),(.68,),TWOOL,grp=9806,root=.98,round_=.12,joint=1.04,knee=1.05,ease=1.07,slack=1.06,seed=6,nv=60,tb=.0,lw=1.15,g=.42,steps=60,th=2.2,over=4,ends=(1.05,1.),wear=.4,made=(('bend',.68,b2,2.,3),('pull',.15,.60,V(-.3,-.6,.6),3.,-.5)))
+    for s,s0,e,w,o,k in (('n',S,E,W,V(0,0,1),1),('f',S2,E2,W2,V(0,0,-1),-1)):
+        t=nrm(w-e);q=lerp(e,w,.72);G.sdf(lambda p:sd_cap(p,q,w+t*1.5,14.5,12.2),np.minimum(q,w)-20,np.maximum(q,w)+20,1.4,SKN,'forearm_'+s,name='arm',lw=1.,tint=.04,rnd=.5,grp=9700+BONES.index('hand_'+s)%2,wr=.10)   # the wrist, from under the bracer
+        L=Limb(e,w,o,V(0,1,0),[24,21.5,16.5],[24,21.5,16.5]);X,_=plate(G,L,.44,.93,-np.pi*.995,np.pi*.995,2.2,'forearm_'+s,LEATH,th=3.,nu=60,nv=20,prof=lambda v:1.8*(v-.45)**2*4,roll0=1.8,roll1=1.8,name='bracer',lw=1.05,tb=-.12,wr=.3)
+        # copper, wound close: a pipe on the casting arm, wire on the other; its ends are bent in under the leather's edge
+        r,m,q0,q1=(3.3,5.,.535,.845) if s=='n' else (1.7,10.,.56,.84);u=np.linspace(0,1,220);a=u*m*2*np.pi+1.;f1=perp(o,t);f2=np.cross(t,f1);R=np.interp(q0+(q1-q0)*u,[.44,.93],[21.8,17.2])+2.4+r*.9-(r*2.6)*ss(.985,1.,u)-(r*2.6)*ss(.015,0.,u);G.tube(np.array([lerp(e,w,q0+(q1-q0)*x) for x in u])+(np.outer(np.cos(a),f1)+np.outer(np.sin(a),f2))*R[:,None],r,COPPER,'forearm_'+s,m=9,up=t,name='coil',lw=.7,tb=-.06 if s=='n' else .12)
+        # a cupped piece of copper over the elbow's point, laced on over the sleeve
+        bk=nrm(-(nrm(s0-e)+nrm(w-e)));po=nrm(bk*.95+o*.42);R0=float(np.nanmax(hug(G,('forearm_'+s,'upperarm_'+s),e,np.stack([po,nrm(po+t*.35),nrm(po-t*.35)]),60.,only=('sleeve','sleeve joint'))))
+        C_=e+po*(R0-24.);Y=dome(G,C_,po,t,25.5,COPPER,'forearm_'+s,reach=(1.02,.74,.72),th=2.,flare=1.2,long=1.12,lw=1.,tb=-.16,name='elbow',wr=.2);G.tube(np.vstack([Y[-1],Y[-1][:1]]),1.4,COPPER,'forearm_'+s,m=8,name='roll',lw=.5,cap=False,tb=-.05);G.ball(C_+po*26.6,(2.4,2.4,1.5),BRASS,'forearm_'+s,ax=np.stack([t,np.cross(po,t),po]) if abs(t@po)<.2 else np.stack([perp(t,po),np.cross(po,perp(t,po)),po]),lw=.5,name='rivet')
+        for z in (.80,-.55): # two thongs hold it: riveted to its edge, down over the sleeve and in under the bracer
+            q=np.linspace(0,1,14);w0=nrm(po+np.cross(t,po)*z);c=lerp(e,w,.06)+np.outer(q,t)*n_len(e,w)*.46;D=np.repeat(w0[None],14,0);r_=taut(np.nan_to_num(hug(G,('forearm_'+s,),c,D,70.,only=('sleeve','sleeve joint','elbow')),nan=22.),2,False);Q=c+D*(r_+1.1)[:,None];Q[-3:]-=D[-3:]*np.array([1.5,4.,6.5])[:,None];G.tube(Q,2.6,DLEATH,'forearm_'+s,rb=1.,up=D,exp=5,m=12,name='thong',lw=.7,wr=.2);G.ball(Q[1]+w0*1.2,(1.9,1.9,1.2),BRASS,'forearm_'+s,nu=10,nv=7,lw=.4,name='rivet')
+        # the shoulder cop is riveted to a leather that is sewn to the coat: it stays on the shoulder and the arm turns under it; two lames under it
+        S_=J['upperarm_'+s];u_=nrm(e-S_);po=nrm(UP*.95+r_c*k*.50+f_c*.06);bn='cap' if s=='n' else 'torso'
+        for i,(re,R1,fl) in enumerate((((1.62,1.05,.55),36.5,1.5),((1.36,1.12,.70),38.,2.),((1.10,1.15,.72),39.5,1.5))):
+            X=dome(G,S_,po,u_,R1,BRASS,bn,reach=re,flare=fl,long=1.05,lw=1.05,tb=-.33+.03*i,name='cop',wr=.25);G.tube(np.vstack([X[-1],X[-1][:1]]),1.7,BRASS,bn,m=8,name='roll',lw=.6,cap=False,tb=-.14)
+            if i==2 or s=='n':
+                for j in range(3,72,9 if i==2 else 12): n=nrm(X[-3,j]-S_);G.ball(X[-3,j]+n*.9,(2.,2.,1.4),IRON if i<2 else BRASS,bn,ax=np.stack([perp(t,n),np.cross(n,perp(t,n)),n]),nu=11,nv=7,lw=.42,name='rivet')
+            if i==2: cp=G.B.P[-1];tp=[p for p in G.B.P if p['name']=='cop'][-1];g=np.random.default_rng(3+k);c0=S_+po*34+u_*10;inlay(G,tp,lambda p:np.linalg.norm((p-S_)@np.stack([u_,np.cross(u_,po)]).T-np.array([14.,6.]),axis=1)-7-4*np.sin(p[:,0]*.4)-3*np.sin(p[:,1]*.55+p[:,2]*.3),VERDI,sub=2,tb=-.22,name='patina',lift=.35)
     # the hose goes on from swivel to swivel: shoulder, elbow, coil
-    swivel(G,S+V(0,0,36),'cap',10.);Z=V(0,0,1.);Q=spline(np.array([S+Z*41,S+Z*44-UP*9+V(2,0,0),lerp(S,E,.5)+Z*42,E+Z*33+UP*12,E+Z*30]),40);G.tube(Q,4.4,DLEATH,'upperarm_n',m=14,name='hose',lw=.9,tb=.05)
+    swivel(G,S+V(0,0,37),'cap',10.);Z=V(0,0,1.);ez=float(np.nanmax(hug(G,('forearm_n',),E,V(0,0,1.)[None],80.,only=('sleeve','sleeve joint','elbow'))));Q=spline(np.array([S+Z*42,S+Z*45-UP*9+V(2,0,0),lerp(S,E,.5)+Z*44,E+Z*(ez+11)+UP*12,E+Z*(ez+8)]),40);G.tube(Q,4.4,DLEATH,'upperarm_n',m=14,name='hose',lw=.9,tb=.05)
     for i in range(6,36,3): G.ring(Q[i],nrm(Q[i+1]-Q[i-1]),4.7,4.7,.9,COPPER,'upperarm_n',n=18,m=6,name='wire',lw=.4)
-    swivel(G,E+Z*26,'forearm_n',8.5);t=nrm(W-E);G.tube(spline(np.array([E+Z*31,E+Z*32+t*9,lerp(E,W,.36)+Z*27,lerp(E,W,.50)+Z*22]),18),3.4,COPPER,'forearm_n',m=12,name='pipe',lw=.85)
+    G.tube(np.array([E+Z*(ez-1),E+Z*(ez+2.4)]),12.5,LEATH,'forearm_n',m=28,up=UP,name='seat patch',lw=.8,tb=-.05);swivel(G,E+Z*(ez+2),'forearm_n',8.5);t=nrm(W-E);G.tube(spline(np.array([E+Z*(ez+8),E+Z*(ez+9)+t*9,lerp(E,W,.36)+Z*(ez+6),lerp(E,W,.545)+Z*24.5,lerp(E,W,.575)+Z*24]),18),3.4,COPPER,'forearm_n',m=12,name='pipe',lw=.85,tb=-.05)
+    for t_,x,r_,k in ((.70,4,13,.8),(.88,0,12,.9),(.50,6,12,.5),(.93,-6,9,.8)): G.stain(lerp(E,W,t_)+V(x,4,18),r_,.3,k,2)   # scorched where he casts
+def stained(G,H,n,mats,l,seed,fade=()):
+    """the mark all four carry: only the last joint, dull, years old, some fingers nearly worn clean"""
+    k=len(G.B.P);ink_tips(G,H,n,mats=mats,l=l,seed=seed,nails=False);q=[p for p in G.B.P[k:] if p['name']=='ink']
+    for i,p in enumerate(q): p['tb']=p['tb']-.31-.05*np.sin(i*2.1+seed);p['wr']=p['wr']*0
+    for p in G.B.P[n:k]:
+        if p['name']=='nail': p['tb']=p['tb']-.22
 def hands(G):
-    n=len(G.B.P);W=J['hand_n'];H=hand(G,W,nrm(V(.95,.22,-.14)),V(.10,-1,-.10),1,'hand_n',sc=1.,mat=SKN,flex=((18,28,18),(22,30,20),(26,32,22),(30,34,24)),spread=(8,2,-5,-12),thumb=((44,-12),14,18));ink_tips(G,H,n,('fire','frost','lightning','water','toxin'),seed=5);G.PALM=H['P'](0,30,-10)
+    n=len(G.B.P);W=J['hand_n'];H=hand(G,W,nrm(V(.95,.22,-.14)),V(.10,-1,-.10),1,'hand_n',sc=1.06,mat=SKN,flex=((18,28,18),(24,34,22),(30,36,24),(34,36,26)),spread=(8,2,-5,-12),thumb=((40,24),16,18));stained(G,H,n,('lightning','fire','void','frost','water'),(7.,8.,4.,7.5,5.),5);G.PALM=H['P'](0,30,-10)
     # the far palm under the book's foot: fingers up before it, thumb up behind it
-    n=len(G.B.P);W=J['hand_f'];m=nrm(V(.62,.06,.78));H=hand(G,W,m,V(0,-1,0),-1,'hand_f',sc=1.02,mat=SKN,flex=((66,16,10),(70,14,10),(72,16,10),(76,18,12)),spread=(7,2,-4,-10),thumb=((78,58),6,6));ink_tips(G,H,n,('water','toxin','void','fire','frost'),seed=6)
+    n=len(G.B.P);W=J['hand_f'];m=nrm(V(.62,.06,.78));H=hand(G,W,m,V(0,-1,0),-1,'hand_f',sc=1.06,mat=SKN,flex=((66,16,10),(70,14,10),(72,16,10),(76,18,12)),spread=(7,2,-4,-10),thumb=((78,58),6,6));stained(G,H,n,('water','toxin','fire','void','frost'),(6.,7.5,3.6,7.,5.),6)
     i,j=BONES.index('hand_f'),BONES.index('thumb_f')
     for p in G.B.P[n:]:
         c=p['V'].mean(0)
         if p['name']=='thumb' or (p['name'] in ('ink','nail','crease') and (c-W)@m<22): p['W'][:,j]=p['W'][:,i];p['W'][:,i]=0
     book(G,H['P'],m)
-def book(G,P,m):
-    u=nrm(V(-.10,1,-.06));n=perp(m,u);x=np.cross(u,n);ax=np.stack([x,u,n]);w,h,t=35.,47.,10.;c=P(-2,23,-9)+u*h;B=lambda a,b,d=0.:c+x*a+u*b+n*d
-    for s in (1,-1): G.sdf(lambda p:sd_box(p,B(0,0,s*t),ax,(w,h,1.8),1.2),c-66,c+66,1.6,BOOTL,'book',name='board',lw=1.05,tb=-.22)
-    G.sdf(lambda p:sd_box(p,B(2.5,0),ax,(w-5,h-3,t-1),1.),c-66,c+66,1.6,BONE,'book',name='pages',lw=.7);G.tube(np.array([B(-w+1,y) for y in np.linspace(-h,h,8)]),t+1.8,BOOTL,'book',rb=5.,up=x,exp=3,m=20,name='spine',lw=1.,tb=-.28)
+def book(G,P,m,bone='book'):
+    """a ledger of charges: two boards in dark leather, brass corners and a brass bar down the spine's edge, four raised bands, a strap with a hook, a gauge scale scratched on the front"""
+    u=nrm(V(-.10,1,-.06));n=perp(m,u);a=np.cross(u,n);a=a if a[0]>0 else -a;n=np.cross(a,u);ax=np.stack([a,u,n]);wd,hg,th=70.,92.,25.;c=P(-2,23,-9)+u*hg/2;box=lambda q,h,rd=1.:(lambda p:sd_box(p,q,ax,h,rd));lo,hi=c-66,c+66
+    for z in (1,-1): G.sdf(lambda p:box(c+n*z*(th/2-1.7),(wd/2,hg/2,1.9),1.2)(p)+.35*np.sin(p@u*.5+3)*.3,lo,hi,1.3,DLEATH,bone,name='board',lw=1.1,tb=.02,wr=-.1)
+    G.sdf(box(c+a*1.5,(wd/2-4,hg/2-3.4,th/2-3.2),.6),lo,hi,1.3,RAW,bone,name='pages',lw=.8,tb=-.12)
+    for x in np.linspace(-th/2+4.4,th/2-4.4,6):
+        for y in (1,-1): G.tube(np.array([c+n*x+u*y*(hg/2-3.1)+a*q for q in np.linspace(-wd/2+8,wd/2-3,8)]),.42,RAW,bone,m=5,lw=.15,name='leaf',tb=-.35,tint=0)
+    t=np.linspace(-np.pi/2,np.pi/2,18);G.sheet(lambda U,V_:c-a*(wd/2-3+6.5*np.cos((U-.5)*np.pi))[...,None]+n*((th/2)*np.sin((U-.5)*np.pi))[...,None]+u*((V_-.5)*hg)[...,None],18,24,1.6,DLEATH,bone,out=-a,name='spine',lw=1.1,tb=.02)
+    for y in (-.34,-.12,.12,.34): G.tube(np.vstack([[c-a*(wd/2-10)-n*(th/2-4)+u*y*hg],[c-a*(wd/2-3+7.2*np.cos(q))+n*(th/2+.4)*np.sin(q)+u*y*hg for q in t],[c-a*(wd/2-10)+n*(th/2-4)+u*y*hg]]),1.7,DLEATH,bone,m=8,lw=.6,name='rib',tb=-.05)
+    for x in (1,-1):
+        for y in (1,-1):
+            q=c+a*x*wd/2+u*y*hg/2+n*th/2;Pp=np.array([[0,0],[18,0],[15,5],[7,8],[5,15],[0,18]],float);flat(G,q+n*.6,np.stack([-a*x,-u*y,n*(1 if x*y>0 else -1)]),Pp,.9,BRASS,bone,name='corner',lw=.8,tb=-.14)
+            for i,j in ((4,4),(12,2.6),(2.6,12)): G.ball(q-a*x*i-u*y*j+n*2.,(1.5,1.5,1.),IRON,bone,ax=ax,nu=10,nv=7,lw=.35,name='rivet')
+    q=np.linspace(0,2*np.pi,61);cs=lambda w:np.sign(w)*np.abs(w)**.28;o=c+u*9;Q=o+np.outer(cs(np.cos(q))*(wd/2+4.),a)+np.outer(cs(np.sin(q))*(th/2+1.6),n);G.tube(Q,4.6,LEATH,bone,rb=1.3,up=nrm(Q-o),exp=5,m=12,name='strap',lw=.9,cap=False,wr=.2)
+    G.sdf(lambda p:np.maximum(box(o+n*(th/2+3.)+a*13,(7.5,7.,1.6),1.)(p),-(np.linalg.norm(((p-o)@ax.T-np.array([15.,0,th/2+3.]))[:,:2],axis=1)-1.6)),lo,hi,.8,BRASS,bone,name='clasp',lw=.85,tb=-.10)
+    r=c-u*20-a*4+n*(th/2+.8);G.ring(r,n,11.5,11.5,1.2,BRASS,bone,n=36,m=7,rt=.8,name='roundel',lw=.55,tb=-.12) # a dial of brass let into the cover: the six courses round it as studs of their own metal
+    for k in range(6): w=k*np.pi/3+.5;G.ball(r+(a*np.cos(w)+u*np.sin(w))*7.2,(1.7,1.7,1.1),(COPPER,STEEL,BRASS,IRON,VERDI,STEEL)[k],bone,ax=ax,nu=11,nv=7,lw=.4,name='stud',tb=-.08)
 def head(G):
-    H=Head(G,V(121,526,18),yaw=30,pitch=2,sc=.97,skin=SKN,age=.62,frown=.6,open=.86,nose=1.08,nose_w=1.12,hump=.5,crook=1.2,jaw=1.14,brow=1.2,neck=1.25);H.meshed(1.5,beard=.5,grp=9702);under_neck(H,TR.c(470.)+f_c*4,'neck',grp=9702);H.eyes(look=(-4,1));H.lines();H.brows(HGREY,w=1.2);H.ears()
-    ed=lambda p:(np.interp(p[...,0],[-60,-34,-16,-4,8,20,34,60],[-10,-4,3,11,15,18,21,22])-p[...,1])*.85;H.cap(LEATH,ed,off=3.2,h=1.7,name='skullcap',tb=-.06,lw=1.05)
-    for z in (1,-1): # the loupes, pushed up
-        o=V(33,30,z*12.);d=nrm(V(.80,.62,z*.12));H.G.tube(np.array([H.P(*(o+d*q)) for q in (0,3,13,15)]),np.array([9.,8.,9.,9.6])*H.sc,BRASS,'head',m=24,up=H.R,name='loupe',lw=.9);H.G.ball(H.P(*(o+d*15)),np.array([7.6,7.6,1.4])*H.sc,BLACK,'head',ax=np.stack([np.cross(H.R,d@H.A),H.R,d@H.A]),name='lens',lw=.5,tint=0,tb=.2)
-    q=np.linspace(0,2*np.pi,70);Q=H.out(np.stack([40*np.cos(q)-7,24+9*np.cos(q)-0*q,34*np.sin(q)],1),4.6,H.skull);G.tube(H.C+(Q*H.sc)@H.A,4.*H.sc,DLEATH,'head',rb=1.6,up=H.U*.0+nrm((Q-V(-7,20,0))@H.A),exp=4,m=12,name='loupe strap',lw=.8,cap=False)
-def waist(G): belt(G,TR,lambda a:344-4*np.cos(a),7.5,('torso','skirt','pelvis'),skip=('strap',),lift=1.4,buck=.45,size=(10,11))
+    H=Head(G,V(114,536,14),yaw=30,pitch=4,sc=.97,skin=SKN,age=.80,frown=.45,open=.78,nose=1.12,nose_w=1.45,hump=-.1,crook=.4,jaw=1.24,chin=.92,brow=1.05,cheek=1.25,hollow=.15,lips=1.05,mouth=.15,neck=1.42);H.meshed(1.15,beard=.42,grp=9702);under_neck(H,TR.c(474.)+f_c*4,'neck',grp=9702,r=25.);H.eyes(look=(-5,1),iris=HBROWN);H.lines(eyes=.8);H.brows(HGREY,w=1.55,lift=.6,n=15);H.ears(tb=-.02)
+    # a heavy grey moustache that hides the upper lip; the fringe of his hair below the cap
+    r=np.random.default_rng(3)
+    for z in (1,-1):
+        for i in range(26): v=i/25;y0=-21.5-1.2*r.random();a_=V(46-5.*v-2.5*v*v,y0+1.*v-3.*v*v,z*(.6+12.5*v));l=9.5+3.5*np.sin(v*2.6)+1.5*r.random();q=spline(np.array([a_,a_+V(1.6,-l*.4,z*(1.2+1.6*v)),a_+V(.2,-l,z*(1.8+4.2*v))]),9);H.lock(H.out(q,np.interp(np.linspace(0,1,9),[0,.35,.8,1],[.6,3.4,3.6,2.4]),H.face,V(10,-24,0)),[.8,1.7,1.7,1.2,.25],[.7,1.4,1.3,.9,.2],HGREY,m=7,lw=.30,grp=940+(z>0),name='moustache',tb=.02+r.normal()*.07-.05*v,c=V(10,-24,0),tint=.10)
+        for i in range(12): v=i/11;q=np.array([(-14-10*v,3-3*v,z*(31-3*v)),(-17-10*v,-7-2*v,z*(30-3*v)),(-19-9*v,-16-3*r.random(),z*(27-3*v))]);H.lock(H.out(spline(q,8),np.linspace(1.2,2.2,8)),[1.,1.5,1.2,.3],[.7,1,.8,.3],HGREY,m=6,lw=.28,grp=921,tb=-.10+r.normal()*.07,name='lock')   # the fringe below the cap
+    # the skullcap: six gores of leather sewn together, a band round its foot
+    ed=lambda p:(np.interp(p[...,0],[-60,-34,-16,-4,8,20,34,60],[-10,-4,3,11,15,18,21,22])-p[...,1])*.85;H.cap(DLEATH,ed,off=lambda p:3.0+.7*np.abs(np.sin(np.arctan2(p[...,2],p[...,0]+8)*3))**.5*1.2,h=1.5,name='skullcap',tb=.02,lw=1.05)
+    for k in range(6):
+        w=k*np.pi/3+.52;q=np.array([(-8+np.cos(w)*rr,yy,np.sin(w)*rr*.9) for rr,yy in ((2,60),(18,55),(32,42),(40,26),(42,12))]);Q=H.out(spline(q,40),4.3,H.skull);b=(np.interp(Q[:,0],[-60,-34,-16,-4,8,20,34,60],[-10,-4,3,11,15,18,21,22])<Q[:,1]-3);Q=Q[b]
+        if len(Q)>6:
+            Pw=H.C+(Q*H.sc)@H.A;G.tube(Pw,.9,DLEATH,'head',m=6,lw=.4,name='seam',tb=-.12);o=nrm((Q-V(-7,15,0))@H.A);x=nrm(np.cross(np.gradient(Pw,axis=0),o))
+            for sg in (1,-1): [G.tube(Pw[[i,i+1]]+x[[i,i+1]]*sg*2.2+o[[i,i+1]]*.3,.45,HEMP,'head',m=5,lw=.1,name='stitch',tb=-.12,tint=0) for i in range(0,len(Pw)-1,2)]
+    G.ball(H.P(*H.out(V(-8,60,0)[None],4.8,H.skull)[0]),(4.,2.6,4.),BRASS,'head',ax=np.stack([H.F,H.U,H.R]),name='button',lw=.6,tb=-.1)
+    for z in (1,-1): # the loupes, pushed up: brass barrels with a milled ring, dark glass
+        o=V(33,29,z*12.);d=nrm(V(.80,.62,z*.12));w=lambda q:H.P(*(o+d*q));G.tube(np.array([w(q) for q in (0,3,5,12,14,16)]),np.array([9.4,8.6,7.8,7.8,9.4,9.6])*H.sc,BRASS,'head',m=26,up=H.R,name='loupe',lw=.9,tb=-.10);G.ring(w(4),d@H.A,8.8*H.sc,8.8*H.sc,1.1,COPPER,'head',n=26,m=7,name='rim',lw=.5);G.ball(w(16),np.array([7.6,7.6,1.4])*H.sc,BLACK,'head',ax=np.stack([np.cross(H.R,d@H.A),H.R,d@H.A]),name='lens',lw=.5,tint=0,tb=.2)
+    G.tube(np.array([H.P(37,31,-5),H.P(39,32.5,0),H.P(37,31,5)]),2.,BRASS,'head',m=8,name='bridge',lw=.55,tb=-.1)
+    q=np.linspace(0,2*np.pi,70);Q=H.out(np.stack([40*np.cos(q)-7,24+9*np.cos(q),34*np.sin(q)],1),5.4,H.skull);U_=nrm((Q-V(-7,20,0))@H.A);Pw=H.C+(Q*H.sc)@H.A;G.tube(Pw,4.*H.sc,LEATH,'head',rb=1.5,up=U_,exp=4,m=12,name='loupe strap',lw=.8,cap=False,wr=.2);i=26;T=nrm(Pw[i+1]-Pw[i-1]);buckle(G,Pw[i]+U_[i]*1.6,np.stack([T,np.cross(U_[i],T),U_[i]]),'head',4.2,4.8)
+    for x,y,z,r_,k in ((36,-16,22,9,.4),(24,-30,26,10,.35),(40,18,8,8,.3)): G.stain(H.P(x,y,z),r_,.4,k,2)
+def hose(G):
+    S=J['upperarm_n']+V(0,0,40);t=vp(234);Q=spline(np.array([t+F_*8,t+F_*20+A_*5+R_*4,t+F_*36-A_*2+R_*16,V(35,560,40),V(52,530,72),S+V(5,20,2),S+V(1,6,3)]),70);G.tube(Q,5.2,DLEATH,'hose',m=14,name='hose',lw=.95,tb=.05);G.tube(Q[:7],[7.,7.,6.4],BRASS,'hose',m=8,up=A_,name='union',lw=.8,tb=-.1);G.tube(Q[-7:-2],6.6,COPPER,'hose',m=16,name='ferrule',lw=.7)
+    for i in range(9,62,3): d=nrm(Q[i+1]-Q[i-1]);G.ring(Q[i],d,5.5,5.5,1.0,COPPER,'hose',n=20,m=6,name='wire',lw=.4,tb=-.06)
+    i=33;d=nrm(Q[i+4]-Q[i-4]);[G.ring(Q[i+k],nrm(Q[i+k+1]-Q[i+k-1]),6.3,6.3,1.3,HEMP,'hose',n=20,m=7,name='bind',lw=.45,tb=.04) for k in range(-3,5)]   # mended with waxed cord
+WORN=('torso','skirt','pelvis')
+def waist(G):
+    B=belt(G,TR,lambda a:344-4*np.cos(a),8.5,WORN,skip=('strap','stitch','plate','rivet','button','patch','buckle'),lift=1.6,th=2.2,buck=.45,size=(10.5,12.),mat=DLEATH,tb=.04,mounts=(.95,1.9,2.2,2.5))
+    front=lambda a,h,sk=('cord','loop'):(lambda c,n:c+n*(np.nanmax(hug(G,('skirt','pelvis'),c+UP*np.linspace(-20,14,7)[:,None]-n*30,np.repeat(n[None],7,0),skip=sk+('belt','stitch','mount')))-30))(TR.pt(np.array(a),np.array(330.),0.)*V(1,0,1)+UP*h,nrm(TR.ax(np.array(a),np.array(330.))[2]*V(1,0,1)))
+    # a small copper flask in a net of its own coil, corked and wired: a charge for the road
+    a=1.12;n=nrm(TR.ax(np.array(a),np.array(330.))[2]*V(1,0,1));e=np.cross(UP,n);c=front(a,292.)+n*15.;t=np.array([-22,-21,-15,-4,7,13,17,24,26]);r=np.array([3,9,14.6,16.5,13.5,8.6,6.2,6.,7.4]);y=np.linspace(-22,26,40);G.tube(np.array([c+UP*z for z in y]),np.interp(y,t,r),COPPER,'pelvis',m=30,up=n,name='flask',lw=1.,tb=-.14)
+    G.tube(np.array([c+UP*24,c+UP*31]),[5.,5.8],OAK,'pelvis',m=14,name='cork',lw=.7,tb=.05);u=np.linspace(0,1,150);w=u*5*2*np.pi;z=-16+30*u;R=np.interp(z,t,r)+1.3;G.tube(c+np.outer(np.cos(w)*R,n)+np.outer(np.sin(w)*R,e)+np.outer(z,UP),1.35,BRASS,'pelvis',m=7,name='coil',lw=.45,tb=-.08)
+    ring=c+UP*21;G.ring(ring,UP,7.4,7.4,1.5,IRON,'pelvis',n=26,m=8,name='ring',lw=.55)
+    for s in (1,-1): q=ring+e*s*7.6;over(G,q*V(1,0,1)+UP*342,n,[q-UP*3+n*1.,q+UP*3+n*1.6,q+UP*12+n*.5],2.8,'pelvis',mat=LEATH,name='loop',lw=.75,plumb=False);G.ball(q-UP*1+n*3.2,(1.8,1.8,1.2),BRASS,'pelvis',ax=np.stack([e,UP,n]),nu=10,nv=7,lw=.4,name='rivet')
+    # behind it the key for the vessel's nuts, in a loop of leather
+    a=1.62;n=nrm(TR.ax(np.array(a),np.array(330.))[2]*V(1,0,1));e=np.cross(UP,n);c=front(a,300.)+n*4.2;f=lambda x,y:c+e*x+UP*y;G.tube(np.array([f(0,y_) for y_ in np.linspace(-26,20,12)]),3.1,IRON,'pelvis',m=14,name='key',lw=.85,tb=.05);G.sdf(lambda p:np.maximum(sd_box(p,f(0,-32),np.stack([e,UP,n]),(6.2,8.5,6.2),1.2),-sd_box(p,f(0,-40),np.stack([e,UP,n]),(3.4,8,3.4),.3)),f(0,-32)-14,f(0,-32)+14,1.,IRON,'pelvis',name='key',lw=.85,tb=.02)
+    G.ring(f(0,31),n,11.,11.,2.7,IRON,'pelvis',n=36,m=10,name='key',lw=.8,tb=.05);G.tube(np.array([f(0,-14),f(0,-18)]),4.4,IRON,'pelvis',m=14,name='key',lw=.6,tb=.08)
+    q=f(0,8);over(G,q*V(1,0,1)+UP*342,n,[q-UP*6+n*3.,q+n*3.6,q+UP*12+n*3.4],5.6,'pelvis',mat=LEATH,name='loop',lw=.85,plumb=False);G.ball(q-UP*3+n*5.,(2.,2.,1.3),BRASS,'pelvis',ax=np.stack([e,UP,n]),nu=10,nv=7,lw=.4,name='rivet')
 def make(name='accumulator'):
     J.update({k:v.copy() for k,v in J0.items()});G=Fig(BONES,32);T=time.time()
     vessel(G);legs(G);skirts(G);coat(G);waist(G);arms(G);head(G);hose(G);hands(G)
     M=G.B.pack();M['ST0']=G.st;M['ST']=np.array(G.st or [[0,0,-900,0,1,0,0,0]],np.float32);M['J']={k:v.copy() for k,v in J.items()};M['PIV']={'sign':G.PALM+UP*32};M['BOX']=(-200,280,-20,670);print(name,'tris',len(M['F']),round(time.time()-T,1),flush=True);return M
-RIGS={'accumulator':dict(key='elementalist__accumulator',courses=True,seams=True,hair=0.,tidy=220.,whole=('00_back','01_upperarm_f','14_forearm_f','18_forearm_n'),rigbone=dict(hose='back',thumb_f='hand_f',cap='torso',seat='pelvis',neck='head'),group=dict(neck='body',skirt='body',cap='body',seat='body',hose='body',thumb_f='far',book='far'),free={'far leg':1.,'near leg':1.},
+RIGS={'accumulator':dict(key='elementalist__accumulator',courses=True,seams=True,hair=0.,tidy=220.,mend=('sleeve','skirt'),feather=6.,whole=('09_skirt','00_back','01_upperarm_f','14_forearm_f','18_forearm_n'),rigbone=dict(hose='back',thumb_f='hand_f',cap='torso',seat='pelvis',neck='head'),group=dict(neck='body',skirt='body',cap='body',seat='body',hose='body',thumb_f='far',book='far'),free={'far leg':1.,'near leg':1.,'far':.35},moves={'near leg':(['near leg'],['thigh_n','shin_n']),'far leg':(['far leg'],['thigh_f','shin_f']),'far':(['far'],['upperarm_f','forearm_f'])},
   order=[('00_back','back'),('01_upperarm_f','upperarm_f'),('01_pelvis','seat'),('02_foot_f','foot_f'),('04_thigh_f','thigh_f'),('05_shin_f','shin_f'),('03_foot_n','foot_n'),('07_thigh_n','thigh_n'),('08_shin_n','shin_n'),('09_skirt','skirt'),('10_neck','neck'),('11_torso','torso'),('12_pelvis','pelvis'),('13_head','head'),('14_forearm_f','forearm_f'),('14_thumb_f','thumb_f'),('15_book','book'),('16_hand_f','hand_f'),('17_upperarm_n','upperarm_n'),('19_torso','cap'),('18_forearm_n','forearm_n'),('20_hose','hose'),('23_hand_n','hand_n')])}
 if __name__=='__main__': run(make,sys.argv)

@@ -792,7 +792,7 @@ def ink_tips(G,H,start,mats=('void','fire','lightning','water','toxin'),l=13.,se
     """his mark: fingertips stained for good with the six inks. H what hand() gave back, start len(G.B.P) before it; mats: first finger to little, then the thumb; l how far up from the tip, no two alike, edge ragged"""
     r=np.random.default_rng(seed);P=[p for p in G.B.P[start:] if p['name'] in ('finger','thumb')];C=list(H['chains'])+[H['thumb']]
     for i,(p,c,m) in enumerate(zip(P,C,mats)):
-        (a,_),(b,R)=c[-2],c[-1];d=nrm(b-a);L=l*sc*(.75+.5*r.random());j=r.random(3)*6
+        (a,_),(b,R)=c[-2],c[-1];d=nrm(b-a);L=(l if np.ndim(l)==0 else l[i])*sc*(.75+.5*r.random());j=r.random(3)*6
         f=lambda q,a=a,b=b,d=d,R=R,L=L,j=j:np.maximum(-((q-b)@d)-(L-R)+1.3*np.sin(q[:,0]*.9+q[:,2]*.7+j[0])+.8*np.sin(q[:,1]*1.3-q[:,2]*1.1+j[1]),sd_cap(q,a,b+d*R,R*2.2)-0.);inlay(G,p,f,INKS.get(m,m),tb=.03*(r.random()-.5))
     if nails:
         N_=[p for p in G.B.P[start:] if p['name']=='nail'];
@@ -827,18 +827,18 @@ def hood(H,mat,lining=QUILT,edge=((-84,50),(-68,37),(-56,27),(-38,14),(-10,6),(1
     X=[]
     for v in np.linspace(0,1,m_): bk=np.interp(v,[0,.2,.35,1],[3.,-1.6,-1.,turn])*np.where(v>.35,1+.22*np.sin(a*3+j[0])+.12*np.sin(a*7+j[1]),1.);o=np.interp(v,[0,.2,.35,1],[-3.6,-.8,1.8,2.6]);X.append(at(a,bk,o))
     X=np.array(X);fn=smoothgrid(X,n,m_);W=lambda U,V_:H.C+(fn(U,V_)*H.sc)@H.A;G.sheet(W,n,24,1.8,lining,bone,out=lambda p:p-H.P(-14,-6,0),name='hood',uvs=(260,turn+6),lw=1.1,tb=tb+.03);return body
-def loafhat(H,mat,path=((-6,20),(-9,60),(-18,98),(-38,126),(-58,136)),r=(41.5,5.),wide=.88,brim=27.,droop=(5.,9.),seed=3,tb=0.,h0=22.,tilt=-6.,sag=2.6,bone=None):
+def loafhat(H,mat,path=((-6,20),(-9,60),(-18,98),(-38,126),(-58,136)),r=(41.5,5.),wide=.88,brim=27.,droop=(5.,9.),seed=3,tb=0.,h0=22.,tilt=-6.,sag=2.6,bone=None,top=1.,rub=0.):
     """a tall felt hat, a sugarloaf gone soft: one cone that tapers evenly along its bent middle line `path` (local x, y), dented where it bends; a brim of uneven breadth that droops (front and back, sides).
-    returns pt(angle, how far out) of the brim's upper side"""
+    top: how round its end is (1 a half ball, .3 blunt); rub: how worn its crown and the brim's edge are. returns pt(angle, how far out) of the brim's upper side"""
     G=H.G;bone=bone or H.bone;rg=np.random.default_rng(seed);j=rg.random(6)*6;C=spline(np.array([(x,y,0) for x,y in path],float),60);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))];s/=s[-1];T=nrm(np.gradient(C,axis=0));S=np.cross(V(0,0,1),T);S=np.where((S[:,:1]<0),-S,S);t_=np.radians(tilt)
     tl=lambda p:np.stack([p[...,0]*np.cos(t_)-(p[...,1]-h0)*np.sin(t_),h0+p[...,0]*np.sin(t_)+(p[...,1]-h0)*np.cos(t_),p[...,2]],-1);W=lambda p:H.C+(tl(p)*H.sc)@H.A;I=lambda A,v:np.stack([np.interp(v,s,A[:,k]) for k in range(3)],-1)
     def crown(U,V_):
         a=U*2*np.pi;v=np.minimum(V_/.93,1);cap=np.sqrt(np.clip(1-((V_-.93)/.07)**2,0,1))*(V_>.93)+(V_<=.93);R=(r[0]+(r[1]-r[0])*v)*cap;R=R*(1+.022*np.sin(a*2+j[0]+v*3)+.018*np.sin(a*3+j[1]-v*4))+sag*np.sin(v*17+1.2*np.cos(a)+j[2])*ss(.30,.55,v)*ss(1,.85,v)*(.55-.45*np.cos(a))
-        c=I(C,v)+I(T,v)*((V_>.93)*(V_-.93)/.07*r[1])[...,None];return W(c+I(S,v)*(R*np.cos(a))[...,None]+V(0,0,1)*(R*wide*np.sin(a))[...,None])
-    G.sheet(crown,110,90,2.4,mat,bone,out=lambda p:p-W(C[np.argmin(((p[:,None]-W(C)[None])**2).sum(2),1)]),closed=True,name='hat',uvs=(260,170),lw=1.2,tb=tb)
+        c=I(C,v)+I(T,v)*((V_>.93)*(V_-.93)/.07*r[1]*top)[...,None];return W(c+I(S,v)*(R*np.cos(a))[...,None]+V(0,0,1)*(R*wide*np.sin(a))[...,None])
+    G.sheet(crown,110,90,2.4,mat,bone,out=lambda p:p-W(C[np.argmin(((p[:,None]-W(C)[None])**2).sum(2),1)]),closed=True,name='hat',uvs=(260,170),lw=1.2,tb=tb,wr=0. if not rub else np.tile(np.repeat(rub*np.interp(np.linspace(0,1,90),[0,.55,.85,.95,1],[.1,.15,.6,1.,.7]),110),2))
     def pt(a,v,o=0.):
         b=brim*(1+.10*np.sin(a*2+j[3])+.07*np.sin(a*3+j[4]));y=C[0][1]-1+3.*np.exp(-(v/.12)**2)-(droop[0]*np.cos(a)**2+droop[1]*np.sin(a)**2)*v**1.7+(3.2*np.sin(a*2+j[5])+2.*np.sin(a*3+j[0]))*v**1.5+o;q=r[0]-1.+b*v;return W(np.stack([C[0][0]+q*np.cos(a),y,q*(wide+.06*v)*np.sin(a)],-1))
-    X,N=G.sheet(lambda U,V_:pt(U*2*np.pi,V_),130,26,3.6,mat,bone,out=H.U,closed=True,name='brim',uvs=(330,30),lw=1.2,tb=tb+.02);return pt
+    X,N=G.sheet(lambda U,V_:pt(U*2*np.pi,V_),130,26,3.6,mat,bone,out=H.U,closed=True,name='brim',uvs=(330,30),lw=1.2,tb=tb+.02,wr=0. if not rub else np.tile(np.repeat(rub*np.interp(np.linspace(0,1,26),[0,.7,1],[0,.1,.9]),130),2));return pt
 def longhair(H,mat,length=(-78,-96),back=16.,n=74,w=4.2,seed=5,a0=1.18,start=20.,tb=0.,onto=None,lift=5.,far=None):
     """long hair worn loose from under a hat: heavy locks from the temples round the back, over or behind the ear, down to the shoulders. a0: where it begins, round from the face (radians); length: local y of its ends,
     at the temple and behind; back: how far it hangs back there. onto: (grid, outward(points)) of a collar or mantle that they fall over: from its neck on each lock follows it down. far: the bone of the locks on the farther side (they lie behind the neck, so in a layer before it)"""
@@ -899,3 +899,80 @@ def under_neck(H,base,bone,r=22.,top=-9.,h=1.6,**k):
     before the torso in the order, so that no end of it is ever seen; the face is then meshed() without neck. grp: one with the face and a bare breast, and there is no line at the joins"""
     fn_,b=H.necked(base,r);lo=np.minimum(V(-50,-54,-36),b-V(30,30,36));hi=np.maximum(V(30,0,36),b+V(26,10,36));Vv,F,N=mesh_sdf(lambda p:np.maximum(fn_(p),p[:,1]-top),lo,hi,h);k.setdefault('lw',.95);k.setdefault('wr',.10)
     return H.G.add(H.C+(Vv*H.sc)@H.A,F,H.skin,bone,N=N@H.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+4)*36,Vv[:,1]],1)*H.sc,name='neck',tint=.03,rnd=.5,**k)
+def on_grid(X,closed=False):
+    """a garment's grid (rows, columns, 3) as a surface to draw on: at(u,v)->points; frame(u,v)->(point, along the row, up the cloth, out is their cross product)"""
+    f=smoothgrid(X,X.shape[1],X.shape[0],closed);at=lambda u,v:f(np.atleast_1d(np.asarray(u,float))[None],np.atleast_1d(np.asarray(v,float))[None])[0]
+    def frame(u,v): e=.004;p=at(u,v)[0];a=nrm(at(u+e,v)[0]-at(u-e,v)[0]);b=at(u,v-e)[0]-at(u,v+e)[0];b=nrm(b-(b@a)*a);return p,a,b
+    return at,frame
+def sewn(G,piece,P,r,mat,dash=None,tb=0.,name='thread',sub=2):
+    """thread or a burnt line IN a garment: P a list of paths (n,3) that lie on it (on_grid), r half its breadth (a number, or one a path); dash (stitch, gap): sewn in stitches. piece: what holds the cloth (G.B.P[i])"""
+    from scipy.spatial import cKDTree
+    Q=[];R=[];r=np.broadcast_to(r,len(P))
+    for p,k in zip(P,r):
+        p=np.asarray(p,float)
+        if len(p)<2: Q.append(p);R.append(np.full(len(p),k));continue
+        d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(p,axis=0),axis=1))];t=np.arange(0,d[-1]+1e-6,.45);t=t if dash is None else t[(t%(dash[0]+dash[1]))<dash[0]];Q.append(np.stack([np.interp(t,d,p[:,i]) for i in range(3)],1));R.append(np.full(len(t),k))
+    Q=np.vstack(Q);R=np.concatenate(R);T=cKDTree(Q)
+    def fn(q): d,i=T.query(q,k=min(4,len(Q)));return (d-R[i]).min(1)
+    return inlay(G,piece,fn,mat,sub=sub,near=float(R.max())+7.,tb=tb,name=name,lift=.35)
+SIGNS=dict( # the six courses as plain drawn signs inside a broken ring of radius 1: no letters, no eyes (Elementalists)
+ fire=[[(.02,-.58),(-.42,-.28),(-.34,.12),(-.06,.62),(.08,.16),(.26,.34),(.44,-.10),(.32,-.44),(.02,-.58)],[(-.10,-.34),(.02,.0),(.14,-.34)]],
+ frost=[[(0,-.6),(0,.6)],[(-.52,-.3),(.52,.3)],[(-.52,.3),(.52,-.3)],[(-.17,.50),(0,.33),(.17,.50)],[(-.17,-.50),(0,-.33),(.17,-.50)]],
+ lightning=[[(.20,.64),(-.24,.10),(.16,.04),(-.18,-.60)],[(-.24,-.26),(-.18,-.60),(.14,-.44)]],
+ water=[[(-.62,.22),(-.32,.38),(0,.20),(.32,.38),(.62,.22)],[(-.62,-.08),(-.32,.08),(0,-.10),(.32,.08),(.62,-.08)],[(-.36,-.40),(-.12,-.28),(.12,-.42),(.36,-.32)]],
+ toxin=[[(0,.62),(-.34,.0),(-.28,-.34),(0,-.46),(.28,-.34),(.34,.0),(0,.62)],[(-.52,-.62),(-.18,-.72),(.18,-.62),(.52,-.72)]],
+ void=[[(-.5,-.5),(.5,.5)],[(-.58,.06),(-.40,.40),(-.06,.58)],[(.58,-.06),(.40,-.40),(.06,-.58)]])
+def sign(name,frame,R,ring=(.35,5.6),seed=0):
+    """the paths of one of the six signs on a surface: frame = (middle, right, up); R its size; ring: where round it is drawn (None: none). Give them to sewn()"""
+    c,a,b=frame;r=np.random.default_rng(seed);w=lambda L:np.array([c+a*x*R+b*y*R for x,y in L]);O=[w(l) if name in('frost','void') else spline(w(l),24) if len(l)>3 and name!='lightning' else w(l) for l in SIGNS[name]]
+    if ring: t=np.linspace(ring[0],ring[1],50);O.append(np.array([c+(a*np.cos(q)+b*np.sin(q))*R*(1.+.03*np.sin(q*3+seed)) for q in t]))
+    return O
+class Skin:
+    """a bare limb (or breast) as a place to draw on: at(t,a) lies on the piece itself: t along the line A-B, a round it in radians from `front` toward `side`. For runes: paths go through sewn(), so they are ink in the skin"""
+    def __init__(s,G,pieces,A,B,front,side):
+        from trimesh.ray.ray_pyembree import RayMeshIntersector
+        import trimesh
+        s.G,s.P=G,pieces;V_=[];F=[];o=0
+        for p in pieces: V_.append(p['V']);F.append(p['F']+o);o+=len(p['V'])
+        s.I=RayMeshIntersector(trimesh.Trimesh(np.vstack(V_),np.vstack(F),process=False));s.A,s.B=np.asarray(A,float),np.asarray(B,float);s.L=np.linalg.norm(s.B-s.A);s.T=nrm(s.B-s.A);s.f=perp(front,s.T);q=np.cross(s.T,s.f);s.s=q if q@np.asarray(side,float)>0 else -q
+    def at(s,t,a):
+        t,a=np.broadcast_arrays(np.atleast_1d(np.asarray(t,float)),np.asarray(a,float));c=s.A+np.outer(t*s.L,s.T);d=np.outer(np.cos(a),s.f)+np.outer(np.sin(a),s.s);loc,ray,_=s.I.intersects_location(c+d*90,-d,multiple_hits=False);r=np.full(len(t),np.nan);r[ray]=((loc-c[ray])*d[ray]).sum(1);k=np.arange(len(t));ok=np.isfinite(r);r=np.interp(k,k[ok],r[ok]) if ok.any() else np.full(len(t),20.);return c+d*r[:,None]
+    def line(s,P,n=None):
+        """a path given by its corners (units along, radians round), run fine"""
+        P=np.asarray(P,float);l=np.r_[0,np.cumsum(np.hypot(np.diff(P[:,0]),np.diff(P[:,1])*20))];n=n or max(int(l[-1]*1.2),4);q=np.linspace(0,l[-1],n);return s.at(np.interp(q,l,P[:,0])/s.L,np.interp(q,l,P[:,1]))
+    def ink(s,paths,r,mat,tb=0.,dash=None,name='ink'):
+        for p in s.P if len(paths) else (): sewn(s.G,p,paths,r,mat,tb=tb,dash=dash,name=name,sub=2)
+def rune_band(S,x,w,kind,mat,seed=0,tb=0.,bold=1.,a0=-np.pi,a1=np.pi,slant=0.):
+    """a band of old ink round a limb S (a Skin) at x units along it, w half its breadth. kind: 'flame' a thick line with licks toward the hand, 'wave' two waves between lines, 'bolt' a thick zigzag, 'drops' a line with hanging drops,
+    'frost' crossed strokes between lines, 'void' a broad dark band with a gap and three notches. Hand-made: it wavers, no two spaces alike"""
+    r=np.random.default_rng(seed);j=r.random(4)*6;y=lambda a,o=0.:x+o+slant*np.cos(a)+1.1*np.sin(a*2+j[0])+.5*np.sin(a*5+j[1]);A=np.linspace(a0,a1,110);ln=lambda o,a=A:np.stack([y(a,o),a],1);thin,thick=[],[]
+    def steps(n): q=np.cumsum(.7+.6*r.random(n));return a0+(a1-a0)*(q-q[0]*.5)/q[-1]
+    if kind=='flame':
+        thick=[ln(-w*.65)];thin=[np.array([(y(a,-w*.6),a-.09),(y(a,w*(.7+.7*r.random())),a+.10),(y(a,-w*.4),a+.13)]) for a in steps(11)]
+    elif kind=='wave': thin=[ln(-w),ln(w)];q=np.linspace(a0,a1,240);thick=[np.stack([y(q,w*.42*np.sin(q*8+j[2])),q],1)]
+    elif kind=='bolt': q=steps(17);thick=[np.stack([y(q,w*.75*np.where(np.arange(17)%2,1,-1)),q],1)];thin=[ln(-w*1.5)]
+    elif kind=='drops': thin=[ln(-w)];thick=[np.array([(y(a,-w*.15),a),(y(a,w*(.5+.5*r.random())),a+.01)]) for a in steps(12)]
+    elif kind=='frost':
+        thin=[ln(-w),ln(w)]
+        for a in steps(8): thin+=[np.array([(y(a,-w*.75),a-.13),(y(a,w*.75),a+.13)]),np.array([(y(a,w*.75),a-.13),(y(a,-w*.75),a+.13)])]
+    elif kind=='void':
+        k=np.linspace(-w*.55,w*.55,3);thick=[ln(o,np.linspace(a0+.5,a1-.35,100)) for o in k];thin=[ln(w*1.35)]
+    S.ink([S.line(p) for p in thin],.85*bold,mat,tb=tb);S.ink([S.line(p) for p in thick],1.75*bold,mat,tb=tb)
+def rune_sign(S,name,x,a,R,seed=0,tb=0.,bold=1.,ring=(.35,5.6),turn_=0.,mat=None):
+    """one of the six signs on a limb, x units along and a radians round it"""
+    c=S.at(x/S.L,a)[0];n=nrm(c-(S.A+S.T*x));u=nrm(perp(S.T,n));v=np.cross(n,u);u,v=u*np.cos(turn_)+v*np.sin(turn_),v*np.cos(turn_)-u*np.sin(turn_);P=[]
+    for p in sign(name,(c,v,u),R,ring=ring,seed=seed):
+        q=p-S.A;t=q@S.T;w=q-np.outer(t,S.T);P.append(S.at(t/S.L,np.arctan2(w@S.s,w@S.f)))
+    S.ink(P,1.05*bold,INKS[name] if mat is None else mat,tb=tb)
+def fleece(G,P,bone,r=4.4,up=None,out=None,mat=47,seed=1,closed=False,tb=0.,lw=.42,curl=3.1,grp=0):
+    """the wool side of a sheepskin looking out along a cut edge: one soft roll, matted into curls of every size that lie over each other away from the hide. P the edge; up: off the surface there; out: the way the wool looks (away from the
+    hide, along the surface). One body with one outline: separate tufts read as gravel, straw or thorns (all three tried)"""
+    from scipy.spatial import cKDTree
+    P=np.asarray(P,float);Pc=np.vstack([P,P[:1]]) if closed else P;d=np.r_[0,np.cumsum(np.linalg.norm(np.diff(Pc,axis=0),axis=1))];n=max(int(d[-1]/.62),8);m=40;t=np.linspace(0,d[-1],n,endpoint=not closed);g=np.random.default_rng(seed);wr_=lambda A:np.vstack([A,A[:1]]) if closed else A;I=lambda A:np.stack([np.interp(t,d,wr_(np.broadcast_to(np.asarray(A,float),P.shape))[:,i]) for i in range(3)],1)
+    Q=I(P);U=nrm(I(up));O=I(out);O=nrm(O-(O*U).sum(1)[:,None]*U);sw=1+.16*np.sin(t*.13+g.random()*6)+.12*np.sin(t*.31+g.random()*6);sw=sw if closed else sw*np.sqrt(np.clip(np.minimum(t,t[-1]-t)/4.,.02,1));ph=np.linspace(0,2*np.pi,m,endpoint=False)
+    k=int(d[-1]*2*np.pi*r/(curl*curl*1.5));ct=g.random(k)*d[-1];ca=g.random(k)*2*np.pi;cr=curl*(.62+.75*g.random(k));ch=.55+.6*g.random(k);T=cKDTree(np.c_[ct,np.cos(ca)*r,np.sin(ca)*r]);TT,PH=np.meshgrid(t,ph,indexing='ij')
+    q=np.stack([TT.ravel(),np.cos(PH.ravel())*r,np.sin(PH.ravel())*r],1);w,j=T.query(q,k=6);b=np.max(ch[j]*cr[j]*np.sqrt(np.clip(1-(w/cr[j])**2,0,1)),1).reshape(TT.shape)
+    R=(r*.62+b*.72)*sw[:,None];X=Q[:,None]+O[:,None]*(R*np.cos(PH)*1.12+r*.22)[...,None]+U[:,None]*(R*np.sin(PH)*.86)[...,None];F=grid_faces(n,m) if not closed else np.vstack([grid_faces(n,m),[[f for f in tr] for a in range(m) for tr in (((n-1)*m+a,(n-1)*m+(a+1)%m,(a+1)%m),((n-1)*m+a,(a+1)%m,a))]]);Vv=X.reshape(-1,3)
+    f=np.cross(Vv[F[:,1]]-Vv[F[:,0]],Vv[F[:,2]]-Vv[F[:,0]]);c=np.repeat(Q,m,0)
+    if (f*(Vv[F].mean(1)-c[F[:,0]])).sum()<0: F=F[:,::-1]
+    G.add(Vv,F,mat,bone,uv=np.stack([PH.ravel()*r,TT.ravel()],1),name='fleece',lw=lw,grp=grp or 9880+seed%20,rnd=.5,tint=.03,tb=tb-.13+.20*np.clip(b.ravel()/(curl*.9),0,1))

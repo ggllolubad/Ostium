@@ -12,7 +12,11 @@ PAL={0:['#dbe1d2','#abb4a6','#7c877e','#4c5856','#272f32'],1:['#c9ad96','#8d7060
  # the Elementalists: travelling wool, midnight wool, pale thread, felt, copper, brass gone green, fleece, faded violet; then skin with old ink in it: fire, frost, lightning, water, toxin, void
  41:['#b3a68f','#857866','#5d5248','#3c3431','#1d191a'],42:['#6a7390','#3f4763','#2a304a','#1b1f32','#0f111c'],43:['#efe6c6','#d2c69c','#a3966f','#6b6149','#363026'],44:['#6d6872','#474250','#312d3a','#211e28','#121017'],
  45:['#e8b48c','#b87550','#844b34','#512d23','#22140f'],46:['#b9c6a4','#84957a','#5d6c5b','#3b4640','#1c2220'],47:['#e6dcc6','#c3b69c','#938671','#5e5449','#2d2725'],48:['#8a7899','#5f4e70','#443752','#2d2538','#17131e'],
- 49:['#c9785a','#a14f3a','#75352b','#4a2422','#241416'],50:['#a9b9bd','#7d949e','#566d79','#384952','#1d262d'],51:['#cfae5c','#a5843c','#765b2c','#4a3a22','#241c14'],52:['#7f97b4','#4f6d94','#37506f','#25374c','#141d29'],53:['#97a56c','#6b7d47','#4c5a35','#323c27','#191f16'],54:['#a386a6','#775a80','#553f5e','#382b40','#1c1722']}
+ 49:['#c9785a','#a14f3a','#75352b','#4a2422','#241416'],50:['#a9b9bd','#7d949e','#566d79','#384952','#1d262d'],51:['#cfae5c','#a5843c','#765b2c','#4a3a22','#241c14'],52:['#7f97b4','#4f6d94','#37506f','#25374c','#141d29'],53:['#97a56c','#6b7d47','#4c5a35','#323c27','#191f16'],54:['#a386a6','#775a80','#553f5e','#382b40','#1c1722'],
+ # wools dark in themselves (a tone pushed down draws the pen's hatching all over): soot-brown, black-blue, black-brown, dark red lining
+ 55:['#806d58','#56473b','#3d322b','#282120','#151213'],56:['#3a405a','#21263a','#161a29','#0f111b','#090a10'],57:['#625b4f','#3f3a33','#2c2925','#1e1c1a','#121111'],58:['#8e4b3d','#612f27','#45211d','#2b1715','#180e0e'],
+ # violet cloth washed out by sun and sweat (the Catalyst's sash)
+ 59:['#9d93a0','#766b7a','#574e5c','#3a343f','#1f1b23']}
 NM=max(PAL)+1
 RAMP=np.array([[c for h in reversed(PAL[m]) for c in hx(h)] for m in range(NM)],np.float32)
 class Lt(ctypes.Structure): _fields_=[('K',ctypes.c_float*18),('key',ctypes.c_float*3),('kcol',ctypes.c_float*3),('kk',ctypes.c_float),('amb',ctypes.c_float),('gain',ctypes.c_float),('sm_o',ctypes.c_float*3),('sm_u',ctypes.c_float*3),('sm_v',ctypes.c_float*3),('sm_w',ctypes.c_float*3),('sm_s',ctypes.c_float),('sm_n',ctypes.c_int),('sm_bias',ctypes.c_float),('px',ctypes.c_float),('hatch',ctypes.c_float),('grade',ctypes.c_float),('time',ctypes.c_float)]
