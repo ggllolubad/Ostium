@@ -943,9 +943,16 @@ def part_off(G,name,where,bone,grp):
     i=max(i for i,p in enumerate(G.B.P) if p['name']==name);p=G.B.P[i];m=where(p['V'][p['F']].mean(1))<0;W=np.zeros_like(p['W']);W[:,G.B.bn.index(bone)]=1;p['grp']=grp;out=[]
     for k,w in ((~m,p['W']),(m,W)): u,iv=np.unique(p['F'][k].ravel(),return_inverse=True);out.append(dict(p,F=iv.reshape(-1,3),W=w[u],**{q:p[q][u] for q in ('V','N','uv','tb','wr')}))
     G.B.P[i]=out[0];G.B.P.append(out[1])
-def neck_apart(G,H,cut,piv,base,r=22.,bone='neck',grp=9860,over=9.,wide=27.,flare=.7):
+def _neck_cut(G,H,cut,piv,bone,grp,over):
+    """neck_apart without base: the neck cut out of the face as it is (the Catalyst, the Accumulator)"""
+    p=next(q for q in reversed(G.B.P) if q['name']=='face');c=cut(H.loc(p['V'][p['F']].mean(1)));p['grp']=grp;W=np.zeros_like(p['W']);W[:,G.B.bn.index(bone)]=1;o=[]
+    for k,w in ((c>=0,p['W']),(c<over,W)): u,iv=np.unique(p['F'][k].ravel(),return_inverse=True);o.append(dict(p,F=iv.reshape(-1,3),W=w[u],**{q:p[q][u] for q in ('V','N','uv','tb','wr')}))
+    for q in ('V','F','W','N','uv','tb','wr'): p[q]=o[0][q]
+    p=o[1];G.B.P.append(p);p['name']='neck';piv=np.asarray(piv,float);d=nrm((piv-H.C)*V(1,1,0));q=p['V']-piv;s_=q@d;l=np.linalg.norm(q,axis=1);m=np.abs(s_)<4;R=float(np.percentile(l[m],96)) if m.any() else 26.;k=(s_>0)&(l>R);p['V']=np.where(k[:,None],piv+q*(R/np.maximum(l,1e-6))[:,None],p['V']);w=ss(0,R*.35,s_)[:,None];p['N']=nrm(p['N']*(1-w)+q/np.maximum(l,1e-6)[:,None]*w)
+def neck_apart(G,H,cut,piv,base=None,r=22.,bone='neck',grp=9860,over=9.,wide=27.,flare=.7):
     """the neck of a face made with meshed(neck=base, r=r) as a piece of its own: the face keeps what lies above cut(local points)=0, the neck reaches `over` further up under it. It turns with the head (rigbone neck='head') but stands before the torso in the order, so it goes down BEHIND the collar,
-    and it ends in a round (wide; flare: how fast it may widen upward from there) about the head's joint piv: a neck's cut end stood up out of the collar like a horn, or a slab with a corner, when he bowed (every death). RIGS: plain=('neck','head'), and a floor for the neck, whose foot stood in the collar's dark"""
+    and it ends in a round (wide; flare: how fast it may widen upward from there) about the head's joint piv: a neck's cut end stood up out of the collar like a horn, or a slab with a corner, when he bowed (every death). RIGS: plain=('neck','head'), and a floor for the neck, whose foot stood in the collar's dark. Without base: the older way, the neck cut out of the face itself"""
+    if base is None: return _neck_cut(G,H,cut,piv,bone,grp,over)
     p=next(q for q in reversed(G.B.P) if q['name']=='face');k=cut(H.loc(p['V'][p['F']].mean(1)))>=0;p['grp']=grp;u,iv=np.unique(p['F'][k].ravel(),return_inverse=True)
     for q in ('V','W','N','uv','tb','wr'): p[q]=p[q][u]
     p['F']=iv.reshape(-1,3);fn_,b=H.necked(base,r);c=H.loc(np.asarray(piv,float));up=nrm((H.C-np.asarray(piv,float))*V(1,1,0));up=nrm(H.loc(np.asarray(piv,float)+up*50)-c);smax=lambda a,d,k_:-smin(-a,-d,k_)

@@ -114,6 +114,8 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 
 - 2026-12-31, the four Bulwarks, *found by laying rest beside rest and by looking at single layers*: every spike and peg at a knee or a hem was a plate or lining on the WRONG bone (the far knee's upper lames on the thigh, their cop on the shin): ask which bone each edge is on before reshaping it. A piece moved to another bone changes what is cast on to it (the Ironwarden's fur came out smoother, because the ruff no longer lay on it): name the new bone wherever the old one was asked for.
 
+- 2026-12-31, shared kit, *own slip, found by building the other chat's figures*: a new argument of `neck_apart` had no default, and the Catalyst and the Accumulator could not be built for some hours. Every new argument of a shared function has a default that does what it did before; and before a push that touches people.py, rough.py, parts.py or rig_out.py, `make()` every figure that uses them once and compare the points with the old kit's (a minute, no baking).
+
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |
 |---|---|---|---|---|
