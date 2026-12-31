@@ -362,6 +362,18 @@
   "impact": 0.54,
   "fx": "crush",
   "big": true,
+  "z": [
+   [
+    0.2,
+    0.52,
+    {
+     "@club": 17.5,
+     "@upperarm_n": 17.53,
+     "@forearm_n": 17.56,
+     "@hand_n": 17.59
+    }
+   ]
+  ],
   "top": 0.44,
   "cues": [
    {

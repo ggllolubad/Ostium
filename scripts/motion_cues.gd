@@ -68,7 +68,11 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 			var k: Color = {"smoke": Elements.SOOT, "steam": Color(0.80, 0.82, 0.83, 0.62), "cold": Elements.COLD, "fume": Elements.FUME, "breath": Color(0.74, 0.80, 0.82, 0.30), "ash": Color(0.46, 0.43, 0.41, 0.55)}[String(c.do)]
 			if c.has("col"):
 				k = Color(String(c.col), k.a)
-			Elements.smoke(L, p, sz * randf_range(0.85, 1.15), float(c.get("for", 1.3)), k, {"rise": way * float(c.get("go", 60.0)), "thick": float(c.get("thick", 0.8)), "from": float(c.get("from", 1.0))})
+			# one after another out of the same hole they stood on each other and made a black ball of it (2026-12-31): each a little aside, its own size, its own way
+			var many := c.has("every")
+			var off := Vector2(randf_range(-0.22, 0.22), randf_range(-0.18, 0.18)) * sz if many else Vector2.ZERO
+			var thick := (0.40 if many else 0.6) if String(c.do) == "smoke" else 0.8
+			Elements.smoke(L, p + off, sz * randf_range(0.6 if many else 0.85, 1.2), float(c.get("for", 1.3)), k, {"rise": (way * float(c.get("go", 60.0))).rotated(randf_range(-0.28, 0.28) if many else 0.0), "thick": float(c.get("thick", thick)), "from": float(c.get("from", 1.0 if String(c.do) == "breath" else 5.0))})      # (it opens from a pip: a hard black star on the fire it came out of)
 		"splash":
 			Elements.splash(L, p, sz, way.x if absf(way.x) > 0.01 else v.facing, _wet(c), float(c.get("for", 0.92)))
 		"crown":      # something falls into water, or water onto the floor
@@ -79,11 +83,13 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"spurt":
 			Elements.spurt(L, p, sz, way.angle(), float(c.get("for", 0.62)), _wet(c) if c.has("wet") else Elements.BLOOD)
 		"flame":
-			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)))
+			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)), float(c.get("smoke", 0.6)))
 		"embers":
 			Elements.embers(L, p, n, hard, way.normalized(), float(c.get("spread", 50.0)))
 		"burst":
 			Elements.light(L, p, "fire", 2.2, 700.0, 0.5)
+			if String(c.get("on", "")) != "foe":      # what goes off at its own hand may not hide the one whose blow it is
+				sz = minf(sz, 180.0) + maxf(sz - 180.0, 0.0) * 0.4
 			Elements.fireburst(L, p, sz, 1.05, {"hue": 1.0 if c.get("black", false) else 0.0})
 		"chips":      # ice
 			Elements.chips(L, p, n, hard, fy + 6.0, float(c.get("big", 0.8)), way.angle(), float(c.get("spread", 1.0)))
@@ -159,8 +165,8 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
 
 ## The heretics' fire is black, with a violet edge, as the painters have it.
-static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, black: bool) -> void:
-	var r := Elements.flame(L, p, tall, dur, {"wind": wind + Vector2(randf_range(-0.1, 0.1), 0.0), "smoke": 0.6, "hue": 1.0 if black else 0.0})
+static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, black: bool, soot := 0.6) -> void:
+	var r := Elements.flame(L, p, tall, dur, {"wind": wind + Vector2(randf_range(-0.1, 0.1), 0.0), "smoke": soot, "hue": 1.0 if black else 0.0})
 	if r != null and black:
 		(r.material as ShaderMaterial).set_shader_parameter("crisp", 0.8)
 

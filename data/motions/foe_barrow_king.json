@@ -683,6 +683,7 @@
   "still": 1.0,
   "impact": 0.4,
   "fx": "ward",
+  "covers": true,
   "cues": [
    {
     "do": "shards",

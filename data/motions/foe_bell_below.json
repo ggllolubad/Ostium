@@ -505,6 +505,19 @@
     "size": 80
    },
    {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     300,
+     0
+    ],
+    "what": "along",
+    "for": 0.4,
+    "of": "water",
+    "hard": 0.7,
+    "t": 0.396
+   },
+   {
     "do": "crown",
     "on": "floor",
     "t": 0.415,
@@ -557,12 +570,12 @@
    {
     "do": "crown",
     "on": "foe",
-    "t": 0.56,
+    "t": 0.54,
     "at": [
      0,
      6
     ],
-    "size": 110
+    "size": 62
    },
    {
     "do": "crown",
@@ -573,16 +586,6 @@
      0
     ],
     "size": 56
-   },
-   {
-    "do": "crown",
-    "on": "foe",
-    "t": 0.6,
-    "at": [
-     46,
-     0
-    ],
-    "size": 70
    }
   ]
  },
@@ -849,8 +852,8 @@
     },
     "s": {
      "reacher": [
-      44,
-      -10
+      20,
+      -4
      ]
     }
    },
@@ -863,8 +866,8 @@
     },
     "s": {
      "reacher": [
-      50,
-      -10
+      23,
+      -4
      ]
     }
    },
@@ -876,8 +879,8 @@
     },
     "s": {
      "reacher": [
-      46,
-      -12
+      22,
+      -5
      ]
     }
    },
@@ -949,14 +952,21 @@
     "size": 30
    },
    {
-    "do": "crown",
-    "on": "foe",
-    "t": 0.4,
+    "do": "send",
+    "on": "reacher",
+    "t": 0.385,
     "at": [
-     -30,
-     6
+     95,
+     500
     ],
-    "size": 100
+    "what": "tether",
+    "of": "weed",
+    "last": true,
+    "high": 60.0,
+    "hold": 0.34,
+    "home": 0.42,
+    "hard": 1.2,
+    "for": 0.26
    },
    {
     "do": "splash",
@@ -1031,200 +1041,200 @@
     "t": 0.32,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.342,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.364,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.386,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.408,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.43,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.452,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.474,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.496,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.518,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.54,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.562,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.584,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.606,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.628,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.65,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.672,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.694,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.716,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.738,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.76,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.782,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.804,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
     "t": 0.826,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
     "t": 0.848,
     "e": "io",
     "b": {
-     "bell": -0.6,
-     "clapper": -1.5
+     "bell": -1.0,
+     "clapper": -2.5
     }
    },
    {
@@ -1241,8 +1251,8 @@
     "t": 0.87,
     "e": "io",
     "b": {
-     "bell": 0.6,
-     "clapper": 1.5
+     "bell": 1.0,
+     "clapper": 2.5
     }
    },
    {
@@ -1277,80 +1287,80 @@
     "on": "floor",
     "t": 0.34,
     "at": [
-     250,
+     300,
      4
     ],
-    "size": 52
+    "size": 110
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.41000000000000003,
     "at": [
-     -234,
+     -284,
      4
     ],
-    "size": 52
+    "size": 106
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.48000000000000004,
     "at": [
-     218,
+     268,
      4
     ],
-    "size": 52
+    "size": 102
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.55,
     "at": [
-     -202,
+     -252,
      4
     ],
-    "size": 52
+    "size": 98
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.6200000000000001,
     "at": [
-     186,
+     236,
      4
     ],
-    "size": 52
+    "size": 94
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.6900000000000001,
     "at": [
-     -170,
+     -220,
      4
     ],
-    "size": 52
+    "size": 90
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.76,
     "at": [
-     154,
+     204,
      4
     ],
-    "size": 52
+    "size": 86
    },
    {
     "do": "crown",
     "on": "floor",
     "t": 0.8300000000000001,
     "at": [
-     -138,
+     -188,
      4
     ],
-    "size": 52
+    "size": 82
    }
   ]
  },

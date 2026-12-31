@@ -286,6 +286,19 @@
     "col": "b8c8d4"
    },
    {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     330,
+     6
+    ],
+    "what": "along",
+    "for": 0.1,
+    "of": "ice",
+    "hard": 1.6,
+    "t": 0.5527
+   },
+   {
     "do": "spikes",
     "on": "foe",
     "t": 0.565,
@@ -1675,6 +1688,19 @@
     ],
     "size": 336.0,
     "go": 40
+   },
+   {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     340,
+     6
+    ],
+    "what": "along",
+    "for": 0.1,
+    "of": "water",
+    "hard": 1.4,
+    "t": 0.4673
    },
    {
     "do": "splash",

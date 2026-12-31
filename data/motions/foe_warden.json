@@ -677,6 +677,7 @@
   "plant": true,
   "impact": 0.4,
   "fx": "ward",
+  "covers": true,
   "top": 0.32,
   "cues": [
    {

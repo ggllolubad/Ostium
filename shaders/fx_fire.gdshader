@@ -59,6 +59,8 @@ void fragment() {
 	vec3 e = c * I * gain;
 	e = 1.0 - exp(-e * 1.25);
 	float sm = s.b * smoke * mix(0.4, 1.0, hold) * smoothstep(0.0, 0.25, fade);
+	// its smoke goes on past the picture it was filmed in, and stopped there in a straight line, a black box over what stood behind (2026-12-31): it thins before it gets there
+	sm *= smoothstep(0.0, 0.20, min(uv.x, 1.0 - uv.x)) * smoothstep(0.0, 0.34, uv.y) * smoothstep(0.0, 0.05, 1.0 - uv.y);
 	vec2 suv = stage_uv(world);
 	vec3 soot = vec3(0.055, 0.050, 0.048) + 0.13 * side_of(suv, 2) + e * 0.12;
 	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, mix(0.75, 0.16, crisp), I) * mix(0.80, 0.96, crisp) : mix(I * 0.55, smoothstep(0.0, 0.22, I) * 0.97, crisp)), 0.0, 1.0);
