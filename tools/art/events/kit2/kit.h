@@ -118,6 +118,8 @@ static std::vector<std::string> PARTS = {""}; static int PART = 0;
 template <class F> static void part(const char *n, F f) { int o = PART; size_t i = 1; while (i < PARTS.size() && PARTS[i] != n) i++; if (i == PARTS.size()) PARTS.push_back(n); PART = i; float sd = NSEED; f(); PART = o; NSEED = sd + 60.9f; /* whatever is taken from it, all that follows stays as it was */ }
 // GONE("name"): it has been taken already (EV_GONE=name,name): the picture of what is left
 static bool GONE(const char *n) { const char *e = getenv("EV_GONE"); return e && (std::string(",") + e + ",").find(std::string(",") + n + ",") != std::string::npos; }
+// what is only there before or only after a choice, or has more pieces then: inside always([&] { ... }) it may add as much or as little as it likes, and the grain, folds and weeds of all that follows stay as they were
+template <class F> static void always(F f) { float sd = NSEED; f(); NSEED = sd + 31.3f; }
 // everything added inside one(...) counts as one thing: no outline is drawn where its pieces meet
 template <class F> static void one(F f) { int o = GID; GID = NID++; f(); GID = o; }
 static v3 W(v3 q) { return toW(TS.back(), q); }                       // this space's point, in the world
