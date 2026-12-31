@@ -53,6 +53,9 @@ void fragment() {
 	// one light on all of them: deep violet in the shadow, their own colour in the light, brighter as they near the crest
 	float y = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(vec3(0.075, 0.045, 0.16) * (0.4 + y * 2.0), c, smoothstep(0.02, 0.34, y));
+	float yy = dot(c, vec3(0.3, 0.55, 0.15));
+	float st = floor(yy * 6.0 + 0.5 + n3 * 0.5) / 6.0;
+	c *= mix(1.0, (st + 0.03) / (yy + 0.03), 0.55);
 	float round_ = smoothstep(0.0, 0.30, v) * smoothstep(1.0, 0.72, v);
 	c *= 0.36 + 0.86 * round_;
 	// where one world ends the next shows through it: a ragged tear, slanted with the turn, an ink line down it and a thin lit lip
@@ -84,17 +87,17 @@ void fragment() {
 		c += mix(vec3(0.70, 0.60, 1.0), vec3(1.0, 0.78, 0.45), step(0.6, hash(cl + 11.0))) * spark * step(0.66, h) * smoothstep(0.14, 0.40, r) * 1.25;
 	}
 	// --- the eye: everything falls into the dark there; a ring burns about it, and breathes
-	float lip2 = 0.205 + n2 * 0.045 + 0.008 * sin(t * 1.3);
-	c *= mix(0.05, 1.0, smoothstep(lip2 - 0.03, 0.50, r));
+	float claw = pow(0.5 + 0.5 * cos((turn - floor(turn)) * 6.28318 - 0.5), 1.5);        // each arm reaches in, and between them it is torn open: no ring round a dark middle, that is an eye
+	float lip2 = 0.225 - 0.130 * claw + n2 * 0.10 + n3 * 0.05 + 0.008 * sin(t * 1.3);
+	c *= mix(0.10, 1.0, smoothstep(lip2 - 0.03, 0.46, r));
 	c *= mix(1.28, 0.74, smoothstep(0.45, 1.25, r));
 	float ray = 0.5 + 0.5 * sin(a * 7.0 + l * 6.0 + t * 0.9 + n1 * 6.0);
-	c += vec3(0.78, 0.56, 1.0) * exp(-pow((r - lip2) / 0.014, 2.0)) * (0.80 + 0.20 * sin(t * 1.3));
-	c += vec3(0.46, 0.22, 0.95) * exp(-max(r - lip2, 0.0) / 0.085) * smoothstep(lip2 - 0.012, lip2, r) * (0.30 + 0.45 * ray);
+	c += vec3(0.78, 0.56, 1.0) * exp(-pow((r - lip2) / 0.011, 2.0)) * claw * 0.55;
+	c += vec3(0.46, 0.22, 0.95) * exp(-max(r - lip2, 0.0) / 0.085) * smoothstep(lip2 - 0.012, lip2, r) * (0.22 + 0.40 * ray) * (0.35 + 0.65 * claw);
 	float deep = r / lip2;
 	c *= smoothstep(lip2 - 0.030, lip2 - 0.008, r);
 	float coil = 0.5 + 0.5 * sin(a * 3.0 + log(deep + 0.02) * 5.5 + t * 1.5 + n2 * 5.0);
 	c += vec3(0.20, 0.10, 0.42) * pow(coil, 3.0) * smoothstep(0.12, 0.62, deep) * (1.0 - smoothstep(0.80, 0.97, deep)) * 0.85;
-	c += vec3(0.85, 0.70, 1.0) * exp(-pow(deep / 0.055, 2.0)) * (0.35 + 0.65 * pow(0.5 + 0.5 * sin(t * 0.7), 4.0));
-	c = mix(c * strength, foot, smoothstep(0.80, 0.99, UV.y + n2 * 0.05));                     // toward the threshold it sinks into the floor's own dark, and ends in no line
+	c = mix(c * strength, foot, smoothstep(0.76, 0.97, UV.y + n2 * 0.10 + n1 * 0.05));                     // toward the threshold it sinks into the floor's own dark, and ends in no line
 	COLOR = vec4(c, 1.0);
 }
