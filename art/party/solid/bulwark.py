@@ -6,13 +6,13 @@ from people import parted,places,settle
 _BELT=('belt','mount','buckle');_FAULD=('fauld','roll','rivet');_SK=dict(g=.35,z=.5,max=7.,i=.5,f=2.2)   # _SK: heavy, mail over quilting
 _PLAIN=('pelvis','skirt_b','skirt_f','skirt_n','coat_f','coat_n')
 _LOOSE=dict(tongue=('pelvis','stiff',dict(max=12.)),badge=('pelvis','weight',dict(max=24.)),wrist=('mace','strand',dict(g=.8,max=60.)),rag=('door','cloth',dict(g=.6,max=24.)))
-def _rig(order,new,z=None,**k): return dict(plain=_PLAIN,order=order,new=new,z=places(order,new,z),free={'far leg':.6},whole=tuple(n for n in new if n not in ('09_belt','09_fauld','06_knot','13_knot')),group=dict(rag='door',wrist='arm',**k.pop('group',{})),pick=dict({'09_belt':_BELT,'09_fauld':_FAULD},**k.pop('pick',{})),leave=dict({'09_pelvis':_BELT+_FAULD},**k.pop('leave',{})),**k)
+def _rig(order,new,z=None,**k): return dict(plain=_PLAIN,order=order,new=new,z=places(order,new,z),free={'far leg':.6},whole=tuple(n for n in new if n not in ('09_belt','09_fauld')),group=dict(rag='door',wrist='arm',**k.pop('group',{})),pick=dict({'09_belt':_BELT,'09_fauld':_FAULD},**k.pop('pick',{})),leave=dict({'09_pelvis':_BELT+_FAULD},**k.pop('leave',{})),**k)
 RIGS={'base':_rig([('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),
   ('09_skirt_b','skirt_b'),('09_skirt_f','skirt_f'),('09_skirt_n','skirt_n'),('09_fauld','pelvis'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_pouch','pouch'),('11_head','head'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('15_wrist','wrist'),('16_hand_n','hand_n')],
   ('09_skirt_b','09_skirt_f','09_skirt_n','09_fauld','09_tongue','09_belt','09_badge','09_pouch','12_rag','15_wrist'),key='bulwark',loose=dict(_LOOSE,skirt_b=('pelvis','cloth',_SK),skirt_f=('pelvis','cloth',_SK),skirt_n=('pelvis','cloth',_SK),pouch=('pelvis','weight',dict(g=.7,max=12.,i=.45)))),
- 'last_bastion':_rig([('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('06_tail','shin_tail'),('06_knot','shin_n'),('00_banner','back'),('00_cloth','banner'),('08_torso','torso'),('09_pelvis','pelvis'),
-  ('09_skirt_b','skirt_b'),('09_fauld','pelvis'),('09_coat_f','coat_f'),('09_coat_n','coat_n'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_dagger','dagger'),('11_head','head'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('13_tail','arm_tail'),('13_knot','upperarm_n'),('15_forearm_n','forearm_n'),('16_mace','mace'),('16_wrist','wrist'),('17_hand_n','hand_n')],
-  ('06_tail','06_knot','00_cloth','09_skirt_b','09_fauld','09_coat_f','09_coat_n','09_tongue','09_belt','09_badge','09_dagger','12_rag','13_tail','13_knot','16_wrist'),key='bulwark__last_bastion',rigbone=dict(back='bedroll'),group=dict(arm_tail='arm',shin_tail='near leg'),pick={'06_knot':('knot',),'13_knot':('knot',)},leave={'06_shin_n':('knot',),'13_upperarm_n':('knot',)},
+ 'last_bastion':_rig([('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('06_tail','shin_tail'),('00_banner','back'),('00_cloth','banner'),('08_torso','torso'),('09_pelvis','pelvis'),
+  ('09_skirt_b','skirt_b'),('09_fauld','pelvis'),('09_coat_f','coat_f'),('09_coat_n','coat_n'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_dagger','dagger'),('11_head','head'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('13_tail','arm_tail'),('15_forearm_n','forearm_n'),('16_mace','mace'),('16_wrist','wrist'),('17_hand_n','hand_n')],
+  ('06_tail','00_cloth','09_skirt_b','09_fauld','09_coat_f','09_coat_n','09_tongue','09_belt','09_badge','09_dagger','12_rag','13_tail','16_wrist'),key='bulwark__last_bastion',rigbone=dict(back='bedroll'),group=dict(arm_tail='arm',shin_tail='near leg'),
   loose=dict(_LOOSE,skirt_b=('pelvis','cloth',_SK),coat_f=('pelvis','cloth',dict(g=.45,z=.45,max=9.)),coat_n=('pelvis','cloth',dict(g=.45,z=.45,max=9.)),dagger=('pelvis','stiff',dict(g=.5,max=10.)),banner=('bedroll','cloth',dict(g=.45,max=6.)),arm_tail=('upperarm_n','strand',dict(g=.7,max=60.)),shin_tail=('shin_n','strand',dict(g=.8,max=40.))))}
 BONES=['root','pelvis','torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','door','bedroll','back','skirt_b','skirt_f','skirt_n','coat_f','coat_n','tongue','badge','pouch','dagger','rag','wrist','banner','arm_tail','shin_tail']
 J=dict(pelvis=V(0,320,0),torso=V(0,346,0),head=V(52,546,10),upperarm_n=V(-20,516,74),forearm_n=V(-46,408,124),hand_n=V(36,392,120),upperarm_f=V(66,502,-48),forearm_f=V(128,420,-70),hand_f=V(176,384,-34),
@@ -30,7 +30,7 @@ def body(G,path):
     LB=path=='last_bastion'
     # the quilted coat under all of it, its hem below the mail
     ph=2*np.pi
-    def coat(U,V_): a=U*ph;h=560-(560-232-5*np.sin(a*3+.6)-3.5*np.sin(a*7+2)+7*np.exp(-((a-.95)/.05)**2)-42*ss(1.55,1.95,a)*(1-ss(4.6,5.1,a)))*V_;return trunk(a,h,-7+3.0*np.abs(np.sin(a*13))**.6+4*np.sin(a*5+1)*ss(330,230,h))
+    def coat(U,V_): a=U*ph;h=560-(560-232-5*np.sin(a*3+.6)-3.5*np.sin(a*7+2)+7*np.exp(-((a-.95)/.05)**2)-42*ss(1.55,1.95,a)*(1-ss(4.6,5.1,a))-22*ss(4.8,5.2,a)*(1-ss(5.9,6.26,a)))*V_;return trunk(a,h,-7+3.0*np.abs(np.sin(a*13))**.6+4*np.sin(a*5+1)*ss(330,230,h))
     G.sheet(coat,220,60,4,QUILT,'torso',out=OUT,closed=True,name='coat',uvs=(560,346),tb=-.08)
     # mail to the thigh, hanging in folds over the legs, its hem cut in points
     r_=np.random.default_rng(41 if not LB else 43);w_=np.cumsum(r_.uniform(.6,1.5,15));w_=np.r_[0,w_/w_[-1]];hx_=np.sort(np.r_[w_,(w_[1:]+w_[:-1])/2]);hy_=np.zeros(len(hx_));hy_[1::2]=r_.uniform(9,25,15);hy_[::2]=r_.uniform(0,5,16);hy_[-1]=hy_[0]   # dags of the mail, no two alike
@@ -127,7 +127,9 @@ def legs(G,path):
         LS.keel=4.5;LS.kw=.17;plate(G,LS,.09 if near else .20,.95,-1.72,1.72,4.2,bS,prof=lambda v:6*v**8+1.5*(1-v)**6,cut1=lambda u:-.05*np.exp(-((u-.5)/.12)**2),roll1=2.2,rolls=1.4,nu=70,nv=34,dents=((.68,.40,.07,4),(.36,.62,.06,3)),name='greave',lw=1.2);LS.keel=0
         for t in ((.30,.70) if not (LB and near) else (.30,)): strap(G,LS,t,*((1.15,2.75) if near else (-2.75,-1.15)),5.2,bS,w=6.5,buck=1.62 if near else -1.62,tilt=.02)
         for t in (.22,.80): rivet(G,LS,t,1.55,5.5,bS,2.2,BRASS)
-        knee(G,k+f*4,h-k,a-k,f,sd,34.,(bT,bS),wing=near,sc=1.12 if near else 1.25,keel=6 if near else 9,wrap=0 if near else .62,lames=2)
+        k0=len(G.B.P);knee(G,k+f*4,h-k,a-k,f,sd,34.,(bT,bS),wing=near,sc=1.12 if near else 1.25,keel=6 if near else 9,wrap=0 if near else .62,lames=2)
+        for q in G.B.P[k0:]: # the far knee's upper lames go with the cop: on the thigh their edge stood off it like a spike when he bent
+            if not near and q['name'] in ('lame','rivet'): q['W']=np.zeros_like(q['W']);q['W'][:,G.B.bn.index(bS)]=1
         if not near: G.ball(k-f*4,(33,40,31),MAIL,bS,nu=60,nv=44,name='voider',lw=.9)
         G.tube(np.array([k+f*3-f*np.cos(q)*37+rgt(yaw)*np.sin(q)*36 for q in np.linspace(-1.5,1.5,24)]),3.6,LEATH,bS,rb=1.8,up=UP*0+f,exp=5,name='kneestrap',lw=.85)
         sabaton(G,a,yaw,bF,bS,.84,near=near)   # near the real size, as the mace and the Ironwarden's cone (Cole, 2026-12-30, shown both)
@@ -153,10 +155,10 @@ def mail_panels(G,pn):
 def hang_on(G,b,at,shades=True):
     from people import hang as h_
     h_(G,b,at,shades)
-def loose_base(G): waist(G);mail_panels(G,[('skirt_b',1.35,2.80,1),('skirt_f',-.90,.35,2),('skirt_n',.35,1.35,3)]);belt_things(G);loosen(G,'rag','rag',G.rag_at);loosen(G,'wrist','wrist',G.wrist_at)
+def loose_base(G): waist(G);mail_panels(G,[('skirt_b',1.35,3.6,1),('skirt_f',-1.70,.35,2),('skirt_n',.35,1.35,3)]);belt_things(G);loosen(G,'rag','rag',G.rag_at);loosen(G,'wrist','wrist',G.wrist_at)
 def greathelm(G):
     HC=V(64,592,16);yw=18.;pt=np.radians(-10);fh=fwd(yw)*np.cos(pt)+UP*np.sin(pt);rh=rgt(yw);uh=np.cross(rh,fh);uh=uh if uh[1]>0 else -uh
-    aventail(G,HC-UP*8,fwd(yw),rh,rim=(41,36),under=(-50,60,52))
+    aventail(G,HC-UP*8,fwd(yw),rh,rim=(41,36),under=(-50,60,52),tuck=(2.45,.62,26.))
     def sh(a,h,o=0.):
         k=np.interp(h,[-60,-20,14,48,66],[1.06,1.02,1.0,.93,.86]);c,q=np.cos(a),np.sin(a);rf=(57+o)*k;rs=(48+o)*k;pr=6*np.exp(-np.abs(a)/.22);c2=np.sign(c)*np.abs(c)**(2/2.35);q2=np.sign(q)*np.abs(q)**(2/2.35);return HC+fh*(c2*rf+pr*(c>0))[...,None]+rh*(q2*rs)[...,None]+uh*np.asarray(h,float)[...,None]
     A=lambda U:(U*2-1)*np.pi;out=lambda P:P-HC-uh*((P-HC)@uh)[:,None]

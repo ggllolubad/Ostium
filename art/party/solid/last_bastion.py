@@ -151,7 +151,7 @@ def banner(G):
         G.tube(spline([S_[0]-n_*3,q-e*10.5-n_*2,q-e*7.6+n_*5.2,q+n_*9.,q+e*7.6+n_*5.2,q+e*10.5-n_*2,S_[1]-n_*3],34),5.6,IRON_,'back',rb=1.9,up=UP,exp=4,m=12,name='staple',lw=.95)
         for k,s_ in ((-1,S_[0]),(1,S_[1])): f_=nrm((s_-V(8,s_[1],0))*V(1,0,1));t_=np.cross(UP,f_);G.tube(np.array([s_+t_*k_*7+f_*(.4) for k_ in (-1,1)]) if 0 else np.array([s_-e*0+t_*x_+f_*.6 for x_ in (-8,8)]),5.6,IRON_,'back',rb=1.6,up=f_,exp=5,name='foot plate',lw=.9);G.ball(s_+t_*np.sign((s_-q)@t_)*4.5+f_*2.6,(2.6,2.6,1.8),STEEL,'back',lw=.5,name='rivet')
 def loose_things(G):
-    BW.waist(G);BW.mail_panels(G,[('skirt_b',1.35,2.80,1)]);BW.belt_things(G,33.)
+    BW.waist(G);BW.mail_panels(G,[('skirt_b',1.35,3.6,1)]);BW.belt_things(G,33.)
     parted(G,next(q for q in G.B.P if q['name']=='tabard skirt'),lambda q:-1.05+2.45*q['uv'][:,0]/175,[('coat_f',-1.2,.80,1),('coat_n',.80,1.6,2)],OUT,grp=9892,whole=[q for q in G.B.P if q['name']=='patch' and q['W'][:,G.B.bn.index('pelvis')].mean()>.5])
     for b,a in (('coat_f',.1),('coat_n',1.1)): BW.hang_on(G,b,trunk(np.array(a),np.array(348.),0.)*V(.7,1,.7))
     BW.loosen(G,'dagger','dagger',trunk(np.array(DAG[3]),np.array(349.),18.));BW.loosen(G,'rag','rag',G.rag_at);BW.loosen(G,'wrist','wrist',G.wrist_at);BW.loosen(G,'banner','banner',G.yard)
