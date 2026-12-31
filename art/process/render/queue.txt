@@ -7,5 +7,8 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-look gate rooms_lit
-cmd rooms_vulkan bash -c 'ROOMS=nave,crypt_stair,sky_gate,baths_furnace,coast_cliffs,silence_camp bash art/process/render/film.sh stills tests/rooms_shot.gd rooms_vk 1600x900:vulkan 1600x900:opengl3'
+cmd seal_plain bash -c 'cd art/abbey_mock/ink3 && python3 seals.py x plain --ship'
+cmd seal_copper bash -c 'cd art/abbey_mock/ink3 && python3 seals.py x copper --ship'
+cmd seal_silver bash -c 'cd art/abbey_mock/ink3 && python3 seals.py x silver --ship'
+cmd seal_gold bash -c 'cd art/abbey_mock/ink3 && python3 seals.py x gold --ship'
+cmd seal_black bash -c 'cd art/abbey_mock/ink3 && python3 seals.py x black --ship'
