@@ -845,9 +845,10 @@ def dome(G,S,pole,toward,R,mat,bone,reach=(1.35,1.2,1.2),th=2.2,flare=4.,long=1.
     def fn(U,V_): a=U*2*np.pi;c=np.cos(a);t=(np.where(c>0,reach[0]*c*c,reach[2]*c*c)+reach[1]*np.sin(a)**2)*V_;r=R+flare*V_**4+rough*(np.sin(a*3+j[0])+.6*np.sin(a*5+j[1]))*V_**2;return np.asarray(S,float)+r[...,None]*(p*np.cos(t)[...,None]+(e*(np.cos(a)*long)[...,None]+s*np.sin(a)[...,None])*np.sin(t)[...,None])
     X,_=G.sheet(fn,nu,nv,th,mat,bone,out=lambda q:q-np.asarray(S,float),closed=True,name=name,uvs=(2*np.pi*R,R*1.3),**k);return X
 # ---------------------------------------------------------------------------------------------------------------------- hoods, tall hats, long hair (made for the Elementalists, 2026-12-31)
-def hood(H,mat,lining=QUILT,edge=((-84,50),(-68,37),(-56,27),(-38,14),(-10,6),(18,8),(42,14),(66,20)),low=-72.,slack=6.,peak=((-30,30,0),(-66,14,0),30.,10.),turn=11.,nape=(40.,60.,-20.),folds=2.2,seed=1,tb=0.,h=1.6,bone=None):
+def hood(H,mat,lining=QUILT,edge=((-84,50),(-68,37),(-56,27),(-38,14),(-10,6),(18,8),(42,14),(66,20)),low=-72.,slack=6.,peak=((-30,30,0),(-66,14,0),30.,10.),turn=11.,nape=(40.,60.,-20.),folds=2.2,seed=1,tb=0.,h=1.6,bone=None,joint=None):
     """a hood worn up but pushed back: a shell over the skull with a slack peak behind, cut open round the face along `edge` ((y, x) pairs, local: how far forward its rim stands at each height), its rim
-    turned back so that the lining shows as a band `turn` broad; a sewn ridge over the crown; folds that run from the throat back over the ears. It ends at `low` (local y), inside its cape's neck"""
+    turned back so that the lining shows as a band `turn` broad; a sewn ridge over the crown; folds that run from the throat back over the ears. It ends at `low` (local y), inside its cape's neck; or, joint=(the head's joint, radius), in a cup about that joint: however far he bows, no corner of it
+    stands up out of the cape"""
     G=H.G;bone=bone or H.bone;r=np.random.default_rng(seed);j=r.random(5)*6;ey,ex=np.array(edge,float).T;f=lambda y,z=0.:np.interp(y,ey,ex)+1.5*np.sin(y*.07+j[0])*np.sign(z)
     def body(p):
         q=np.stack([p[...,0],p[...,1],np.sqrt(p[...,2]**2+1.)],-1);d=H.skull(p)-slack;d=smin(d,sd_ell(q,V(-20,14,0),np.eye(3),(42,42,40)),10);d=smin(d,sd_cap(q,V(*peak[0]),V(*peak[1]),peak[2],peak[3]),14)
@@ -855,9 +856,9 @@ def hood(H,mat,lining=QUILT,edge=((-84,50),(-68,37),(-56,27),(-38,14),(-10,6),(1
         x,y,z=p[...,0],p[...,1],p[...,2];a=np.arctan2(y+58,18-x);rr=np.hypot(y+58,18-x);k=ss(20,55,rr);e=np.exp(-((x-f(y,z))/11)**2)
         w=folds*k*np.sin(a*8.5+1.1*np.sin(rr*.045+j[1])+j[2]*np.sign(z))*ss(2.7,1.7,a)+1.5*np.sin(z*.13+x*.06+j[3])*ss(20,50,y);lo=1.8*np.sin(np.arctan2(z,x+8)*7+y*.05+j[4])*ss(-20,-45,y)
         return d-w-lo-e*(3.+1.5*np.sin(y*.09+j[3]))-1.1*np.exp(-(z/1.3)**2)*ss(-10,12,y)
-    cut=lambda p:p[...,0]-f(p[...,1],p[...,2]);lo_,hi_=V(-98,low-3,-76),V(66,72,76)
+    low=low if joint is None else -112.;Jl=None if joint is None else H.loc(joint[0]);cut=lambda p:p[...,0]-f(p[...,1],p[...,2]);lo_,hi_=V(-98,low-3,-76),V(66,72,76)
     for t0,t1,m,nm,l,t in ((0.,2.6,mat,'hood',1.2,tb),(2.7,4.4,lining,'hood lining',.6,tb-.12)):
-        def fn(p): d=body(p);return np.maximum(np.maximum(d+t0,-(d+t1)),np.maximum(cut(p)*.9,low-p[...,1]))
+        def fn(p): d=body(p);d=d if Jl is None else -smin(-d,-np.where(p[...,1]<Jl[1],np.linalg.norm(p-Jl,axis=-1),np.hypot(p[...,0]-Jl[0],p[...,2])-1.3*(p[...,1]-Jl[1]))+joint[1]/H.sc,14.);return np.maximum(np.maximum(d+t0,-(d+t1)),np.maximum(cut(p)*.9,low-p[...,1]))
         Vv,F,N=mesh_sdf(fn,lo_,hi_,h);G.add(H.C+(Vv*H.sc)@H.A,F,m,bone,N=N@H.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+14)*46,Vv[:,1]],1)*H.sc,name=nm,tb=t,lw=l)
     # the rim, turned back: found on the shell itself, column by column from the throat on his left over the crown to the throat on his right
     n,m_=120,12;a=np.linspace(-3.1,3.1,n)
@@ -1018,3 +1019,26 @@ def fleece(G,P,bone,r=4.4,up=None,out=None,mat=47,seed=1,closed=False,tb=0.,lw=.
     f=np.cross(Vv[F[:,1]]-Vv[F[:,0]],Vv[F[:,2]]-Vv[F[:,0]]);c=np.repeat(Q,m,0)
     if (f*(Vv[F].mean(1)-c[F[:,0]])).sum()<0: F=F[:,::-1]
     G.add(Vv,F,mat,bone,uv=np.stack([PH.ravel()*r,TT.ravel()],1),name='fleece',lw=lw,grp=grp or 9880+seed%20,rnd=.5,tint=.03,tb=tb-.13+.20*np.clip(b.ravel()/(curl*.9),0,1))
+def panels(G,X,out,cuts,bones,rank,th,mat,under=26,sink=6.,name='skirt',**k):
+    """a wide hem, a cape or a mantle in pieces side by side, each on a bone of its own, so that it can swing whole (Cole, 2026-12-31: what dangles is a piece of its own, nothing is bent). X the finished grid, parted at the
+    columns `cuts` (first, .., last): lay them in deep folds. rank: which lies over its neighbour; the lower one runs on under it for `under` columns, `sink` below its surface. In the order the lower comes first, and stands in `whole`"""
+    o=nrm(out(X.reshape(-1,3)).reshape(X.shape)*V(1,0,1));R=[]
+    for i,b in enumerate(bones):
+        a,z=cuts[i],cuts[i+1];c=np.arange(a,z+1);d=0.*c
+        if i and rank[i-1]>rank[i]: e=np.arange(max(a-under,0),a);c=np.r_[e,c];d=np.r_[a-e,d]
+        if i<len(bones)-1 and rank[i+1]>rank[i]: e=np.arange(z+1,min(z+under+1,X.shape[1]));c=np.r_[c,e];d=np.r_[d,e-z]
+        cloth(G,X[:,c]-o[:,c]*np.minimum(d*1.6,sink)[None,:,None],th,mat,b,out,name=name,**k);R.append(next(p for p in reversed(G.B.P) if p['name']==name))
+    return R
+def ankle_round(G,K,A,sfx,back=12.,slack=1.02):
+    """after boot(): the lower end of the shaft made round about the ankle A, as wide behind and before as it is just above it. Its corner stood out behind like a torn flap as soon as the shin leaned over the foot (use with boot(stump=45, seams=False))"""
+    i=G.B.bn.index('shin_'+sfx);K,A=np.asarray(K,float),np.asarray(A,float);d=nrm((A-K)*V(1,1,0));e=V(-d[1],d[0],0)
+    for p in G.B.P:
+        if p['name']!='boot' or p['W'][:,i].mean()<.5: continue
+        q=(p['V']-A)*V(1,1,0);s=q@d;x=q@e;m=(s>-back-6)&(s<-back+4);R=[float(np.abs(x[m&(x*z>0)]).max())*slack for z in (-1,1)];r=np.hypot(np.maximum(s,0),x);w=(x/np.maximum(r,1e-6)+1)/2;L=R[0]+(R[1]-R[0])*w*w*(3-2*w);k=np.where(s>-back,np.minimum(L/np.maximum(r,1e-6),1.),1.);k=1+(k-1)*ss(-back,-back*.3,s)
+        p['V']=A*V(1,1,0)+d*np.where(s>0,s*k,s)[:,None]+e*(x*k)[:,None]+p['V']*V(0,0,1);Rb=min(R)*.88
+    for p in G.B.P: # and the foot's own end within it is a ball about the same point
+        if p['name']!='shoe' or p['W'][:,G.B.bn.index('foot_'+sfx)].mean()<.5: continue
+        q=(p['V']-A)*V(1,1,0);l=np.linalg.norm(q,axis=1);k=1+(np.minimum(Rb/np.maximum(l,1e-6),1.)-1)*ss(-9.,1.,-(q@d));p['V']=p['V']+q*(k-1)[:,None]
+def unshaded(M,bones):
+    """M['nc'] also for what dangles on these bones: its shadow would stay behind on the coat, a dark patch in its shape, when it swings"""
+    b=list(M['bones']);w=M['W'][M['F'][:,0]][:,[b.index(q) for q in bones]].sum(1)>.5;M['nc']=w if M.get('nc') is None else M['nc']|w

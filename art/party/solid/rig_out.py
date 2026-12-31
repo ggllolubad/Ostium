@@ -100,6 +100,7 @@ def exact(f):
 # ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, hair=weight of the line where a sleeve is parted, free={group: 0..1, how much of the shade that others throw on it at rest is left out from the start}, tidy=scraps under so many square units that a cut leaves by themselves are dropped, whole={layers drawn entire, even what now lies behind an earlier one: a limb that motions bring forward}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
 # model's 0, y of the floor) in rig units (stored / .6), group={bone: who it goes with}, moves={group: (who still shades it when it moves, the bones whose turning counts)})}.
 # soft={bone: how far (rig units) the piece of a sleeve or bare arm that lies on top at a joint thins out over the one below; 0 for the one below}: both bones of each joint, both pieces of one group (grp 9700..), each ending in a round about the joint (people.py sleeve(elbow=), whole_arm). No line, no corner and no hole at any bend.
+# crook={bone: units}: with soft, the piece on top keeps its own outline from so far past the joint on. one=(bones): with feather, a neck, a face and a bare breast in one group count as one side, as an arm's pieces do: no line where one lies over the other.
 # soft_at=[(piece on top, piece below, bone whose joint it is, length)]: the same where the names do not say it (a boot's leg over the foot). new=(layer names): they take places between the others' numbers (people.places). pick={layer: names}: only these things of its bone (leave: all but these).
 # as_is=((piece on top, piece below), ...): such joints that 'mend' leaves alone (a knee in a dark boot: mending carried the dark up over it).
 # solid=(layer names): drawn entire like whole, but what comes later and lies behind them is still left out (a cape under and over an arm).
@@ -124,9 +125,9 @@ G=os.path.abspath(os.path.dirname(__file__)+'/../../..')+'/'
 # who goes together, and which bones, turned, take a limb's shadow away from whom (scripts/bone_rig.gd _draw blends the two)
 GROUP0=dict(torso='body',pelvis='body',head='body',bedroll='body',back='body',upperarm_n='arm',forearm_n='arm',hand_n='arm',mace='arm',upperarm_f='far',forearm_f='far',hand_f='far',door='door',thigh_n='near leg',shin_n='near leg',foot_n='near leg',thigh_f='far leg',shin_f='far leg',foot_f='far leg')
 MOVES0={'body':(['body'],['upperarm_n','forearm_n']),'arm':(['arm'],['upperarm_n','forearm_n']),'far leg':(['far leg','body','near leg'],['thigh_f','shin_f','door']),'door':(['door'],['door','upperarm_n'])}
-def seams(M,b,px,box,ss,own=None,only=None,pair={}):
+def seams(M,b,px,box,ss,own=None,only=None,pair={},one=()):
     """{bone: picture of the groups (sleeves, legs, a wrist) that go on from this bone's layer into another's}: no outline is drawn along such a cut. own (the bones in the order they are drawn): only into layers of the same side (both hands may share a
-    group's number) that lie under this one. The piece on top fades out over the one below, and the one below keeps its line all round: it is seen when the joint bends. only: that holds for these bones, the others as if own were not given. pair: {bone: the bones below it that it is joined to}, before all this"""
+    group's number) that lie under this one. The piece on top fades out over the one below, and the one below keeps its line all round: it is seen when the joint bends. only: that holds for these bones, the others as if own were not given. pair: {bone: the bones below it that it is joined to}, before all this. one: bones of one skin that count as the same side (RIGS 'one')"""
     G=M['G'][M['obj']];o={};x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss;Vv=M['V'];k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32)
     for g in np.unique(G[(G>=9700)&(G<100000)]):
         bs=np.unique(b[G==g])
@@ -134,7 +135,7 @@ def seams(M,b,px,box,ss,own=None,only=None,pair={}):
         for q in bs:
             ok=(G==g)&(b!=q)
             if q in pair: ok&=np.isin(b,[e for e in own[:own.index(q)] if e in pair[q]] if q in own else [])
-            elif own and (only is None or q in only): ok&=np.isin(b,[e for e in own[:own.index(q)] if e[-2:]==q[-2:] and (only is None or e in only)] if q in own else [])
+            elif own and (only is None or q in only): ok&=np.isin(b,[e for e in own[:own.index(q)] if (e[-2:]==q[-2:] or (e in one and q in one)) and (only is None or e in only)] if q in own else [])
             if not ok.any(): continue
             F=np.ascontiguousarray(M['F'][ok]);t=np.empty((H,W),np.int32);d=np.empty((H,W),np.float32);lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(t),None,None,P(d),0);o.setdefault(q,np.zeros((H,W),np.int32))[t>=0]=g
     return o
@@ -163,7 +164,10 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
     show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP={**GROUP0,**{q:'body' for q in R_.get('loose',{})},**R_.get('group',{})};MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
     enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
-    SO=joints(M,R_,b);pair={q:set() for q in list(R_.get('soft',{}))+[e for t in SO for e in t[:2] if e]};[pair[t[0]].add(t[1]) for t in SO if t[1]];gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss,own=[e for _,e in ORDER_] if R_.get('feather') or SO else None,only=None if R_.get('feather') else pair or None,pair=pair);ZS=R_.get('z',{})
+    SO=joints(M,R_,b);pair={q:set() for q in list(R_.get('soft',{}))+[e for t in SO for e in t[:2] if e]};[pair[t[0]].add(t[1]) for t in SO if t[1]];gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss,own=[e for _,e in ORDER_] if R_.get('feather') or SO else None,only=None if R_.get('feather') else pair or None,pair=pair,one=R_.get('one',()));ZS=R_.get('z',{})
+    for q_,c_ in R_.get('crook',{}).items(): # past the joint the piece on top has its line again: in the crook at rest, and along its edge when the arm opens
+        t_=next((t for t in SO if t[0]==q_),None)
+        if q_ in sm and t_: (ex_,ey_),(dx_,dy_)=t_[2],t_[3];yy,xx=np.mgrid[0:sm[q_].shape[0],0:sm[q_].shape[1]].astype(np.float32);sm[q_][((xx+.5)/(px*ss)+box[0]-ex_)*dx_+(box[3]-(yy+.5)/(px*ss)-ey_)*dy_>c_]=0
     def alone(q): # the shadows of one group standing by itself: made when asked for, one at a time (they are large)
         if q not in MOVES: return None
         if had[0]!=q: had[1]=None;keep=np.isin(gr,MOVES[q][0]);had[0],had[1]=q,(maps(M,F=np.ascontiguousarray(M['F'][keep&(True if M.get('nc') is None else ~M['nc'])])),openness(M,keep))
