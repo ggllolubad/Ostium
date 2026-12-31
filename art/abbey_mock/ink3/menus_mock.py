@@ -165,8 +165,7 @@ def lights(S, world, glow=1.5, table=1.0, x=None):
 def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1, H, .06, 4, 4, ('#5e4028', '#3a2718'), worn=worn)
 
 
-BOOT = 112.        # its sole away from us
-COM = [('hunt', 'rl_rearguard_horn', .25), ('road', 'rl_spurred_boot', .21), ('purge', 'rl_drum_of_the_charge', .23), ('delve', 'rl_canary_cage', .25), ('escort', 'rl_pilgrim_badge', .20)]
+COM = [('hunt', 'com_hunt', .235), ('road', 'com_road', .225), ('purge', 'com_purge', .225), ('delve', 'com_delve', .225), ('escort', 'com_escort', .225)]        # things of their own (commission_things.py), no relic a player can own
 SUP = [('food_2', .905, 10.665, .150), ('light_2', 1.100, 10.675, .145), ('fl_heal', 1.285, 10.665, .115), ('tools', .890, 10.455, .15), ('medicine', 1.085, 10.455, .11)]
 SN = [(0, -.105), (0, -.110), (0, -.105), (-.01, -.105), (0, -.100)]
 DX = (-1.40, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
@@ -263,8 +262,9 @@ def begin(S, cx, z=10.50, world=None): ribbon(S, cx, 10.318); y = pillow(S, cx, 
 
 def hero_place(S, cx, i, p): deck(S, cx + DX[i], H, 11.17, p[3], (-7, 4, -3, 6)[i], name='deck_%d' % i, seed=i + 2, w=.135); slip(S, 'slip_%d' % i, cx + DX[i] * .985, 10.925, .245, .180, (3, -2, 2, -3)[i], i + 1)
 def commissions(S, cx, z=10.84):
+    import commission_things
     cloth(S, cx - .67, cx + .67, z - .165, z + .14, H, ('#4a2320', '#2c1412'))
-    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030 + (.030 if slip is placecard else 0) + (.012 if n == 'escort' and slip is placecard else 0), w * dict(delve=.56, purge=.60).get(n, .82), 'com_' + n, turn=BOOT if n == 'road' else None); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .058, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)
+    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030 + (.030 if slip is placecard else 0), w, 'com_' + n); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .058, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)
 
 
 def where(S, cx): hanging(S, cx - 1.29, 2.015, 11.0); S.lamp((cx - 1.1, 2.25, 10.1), '#ffcf9a', .34, .1, 5, .5)
