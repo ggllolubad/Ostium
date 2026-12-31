@@ -1,14 +1,12 @@
-// Water that lies, runs and falls in the painted rooms (2026-12-31). The room is not covered with anything: its own painted water is looked at through a skin that moves.
+// Water that lies, runs and falls in the painted rooms (2026-12-31). NO DRAWING IS BENT (Cole, 2026-12-31): the painted picture, with what the painter mirrored in the water,
+// stays exactly where it is. What moves over it is worked out: the skin of the water, each side of a ripple showing the sky or the deep, foam, rings, threads of falling water.
 // What is water, and which way it runs, comes out of the room's own model (tools/art/room_move.py); scripts/room_alive.gd hands it over. Place: the painting's units
 // (1480 x 624), and metres on its floor (the eye 1.2 m up, horizon at row 300, 652 units to a metre at one metre off).
 uniform bool move_on = false;
 uniform sampler2D move_map : filter_linear, repeat_disable;       // r lying water, g falling water, b light off the water on the walls, a open sea
 uniform sampler2D flow_map : filter_linear, repeat_disable;       // rows 300..624: r along the stream, g across it (metres), b metres to the shore, a 1 it runs
 uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
-uniform sampler2D own_tex : filter_linear, repeat_disable;        // this picture itself (handing TEXTURE on through functions does not compile)
-uniform sampler2D next_tex : filter_linear, repeat_disable;       // the picture the painting goes on in, above or below this one
 uniform vec2 rows = vec2(0.0, 480.0);                             // which rows of the painting this picture holds
-uniform vec2 next_rows = vec2(468.0, 624.0);
 uniform float now = 0.0;
 uniform float run = 0.0;           // m/s
 uniform float chop = 1.0;
@@ -23,15 +21,7 @@ uniform int falls = 0;
 uniform float rain = 0.0;          // how thick rain falls into it
 uniform vec4 rain_at = vec4(0.0);  // x, z, how far round it, what falls elsewhere (all 0: everywhere)
 uniform float gust = 0.0;          // wind in patches over still water
-uniform vec4 sea = vec4(0.0);      // metres it lies below us, which way it runs (x, z), m/s
 uniform vec4 ring[8];              // place on the floor (metres), seconds since it was struck, how hard
-
-vec3 painted_at(vec2 rp) {
-	bool beyond = rp.y < rows.x + 0.5 || rp.y > rows.y - 0.5;
-	bool there = rp.y > next_rows.x && rp.y < next_rows.y;
-	return beyond && there ? textureLod(next_tex, vec2(rp.x / 1480.0, (rp.y - next_rows.x) / (next_rows.y - next_rows.x)), 0.0).rgb
-		: textureLod(own_tex, vec2(rp.x / 1480.0, clamp((rp.y - rows.x) / (rows.y - rows.x), 0.002, 0.998)), 0.0).rgb;
-}
 
 vec2 lean(vec2 p) { return (texture(ripples, p).rg - 0.5) * 2.0; }
 
@@ -49,27 +39,6 @@ vec2 rained(vec2 fl) {
 	return s;
 }
 
-// The open sea is too rough for a mirror: the painted waves themselves come on. The picture is carried along the way they run and let go again, twice, half a beat apart,
-// so that one is always fresh where the other fades; and all of it heaves.
-vec3 rolling(vec3 c, vec2 rp, float cov) {
-	float z = clamp((1.2 + sea.x) * 652.0 / max(rp.y - 300.0, 3.0), 2.0, 160.0), x = (rp.x - 740.0) * z / 652.0;
-	vec2 fl = vec2(x, z); float beat = 3.4;
-	vec3 w = vec3(0.0); float far = 652.0 / z;
-	float swell = sin(dot(fl, sea.yz) * 0.62 - now * 1.55 + 1.6 * sin(x * 0.21)) * 0.5 + sin(dot(fl, sea.yz) * 1.4 - now * 2.4 + x * 0.3) * 0.22;
-	vec2 rip = lean(fl / 5.0 - sea.yz * now * 0.12) * 0.5 + lean(fl / 2.1 - sea.yz * now * 0.3 + 0.3) * 0.4;
-	for (int i = 0; i < 2; i++) {
-		float u = fract(now / beat + 0.5 * float(i)), k = 1.0 - abs(2.0 * u - 1.0);
-		vec2 m = -sea.yz * sea.w * beat * (u - 0.5);                      // where this water was: metres over the sea
-		float dz = clamp(m.y, -0.4 * z, 0.4 * z);
-		vec2 o = vec2(m.x * far, (1.2 + sea.x) * 652.0 * (1.0 / (z + dz) - 1.0 / z)) + vec2(rip.x * 3.0, rip.y * 2.2 + swell * min(far * 0.09, 7.0));
-		float h = 1.0;
-		for (int j = 0; j < 3; j++) { if (texture(move_map, (rp + o * h) / vec2(1480.0, 624.0)).a > 0.85) { break; } h *= j == 2 ? 0.0 : 0.45; }
-		w += painted_at(rp + o * h) * k;
-	}
-	w *= 1.0 + 0.10 * swell + 0.16 * rip.y;
-	return mix(c, w, smoothstep(0.3, 0.95, cov));
-}
-
 vec3 lying(vec3 c, vec2 rp, float cov) {
 	float z = 1.2 * 652.0 / max(rp.y - 300.0, 4.0);
 	vec2 fl = vec2((rp.x - 740.0) * z / 652.0, z);
@@ -78,8 +47,8 @@ vec3 lying(vec3 c, vec2 rp, float cov) {
 	// along the stream (y) and across it (x). Two sheets of ripples: one carried by the water, one that runs slower over it, so their crossings come and go
 	vec2 q = go > 0.5 ? vec2(f.g, f.r) : fl, a = go > 0.5 ? vec2(0.0, -s) : vec2(now * 0.035, now * 0.05), b = go > 0.5 ? vec2(0.03 * s, -s * 0.62) : vec2(now * -0.045, now * 0.028);
 	vec2 n = lean((q + a) / 1.7) * 0.6 + lean((q.yx * vec2(1.0, -1.0) + b.yx * vec2(1.0, -1.0)) / 1.13 + 0.37).yx * vec2(-1.0, 1.0) * 0.45 + lean((q + a * 1.25) / 0.61 + 0.71) * 0.28;
-	float blow = mix(1.0, 0.25 + 2.6 * smoothstep(0.46, 0.66, texture(ripples, fl / vec2(21.0, 34.0) + vec2(now * 0.013, now * 0.006)).b), gust * (1.0 - go));
-	n *= chop * mix(0.35 * blow, 1.0, go) * smoothstep(0.0, 0.10, f.b + 0.02);
+	float blow = mix(1.0, 0.45 + 1.5 * smoothstep(0.46, 0.66, texture(ripples, fl / vec2(21.0, 34.0) + vec2(now * 0.013, now * 0.006)).b), gust * (1.0 - go));
+	n *= chop * mix(0.62 * blow, 1.0, go) * smoothstep(0.0, 0.10, f.b + 0.02);
 	// where a drop or a foot has struck: rings that go out and die
 	vec2 rg = vec2(0.0); float crest = 0.0;
 	for (int i = 0; i < 8; i++) {
@@ -90,22 +59,15 @@ vec3 lying(vec3 c, vec2 rp, float cov) {
 	}
 	if (rain > 0.0) { n += rained(fl) * 0.7 * (rain_at.z > 0.0 ? mix(rain_at.w, 1.0, smoothstep(rain_at.z, rain_at.z * 0.5, distance(fl, rain_at.xy))) : 1.0) * smoothstep(11.0, 5.0, z); }
 	n += rg * 1.6;
-	// a mirror that leans by n turns what is seen in it by twice as much: far up and down, little to the sides, as every sheet of water seen low
-	vec2 off = vec2(n.x * (1.2 / z) * 1.6, n.y) * 26.0;
-	off.y = clamp(off.y, -34.0, 34.0) * mix(1.0, 0.55, smoothstep(9.0, 20.0, z));
-	float k = 1.0;
-	for (int i = 0; i < 4; i++) {      // never out over the shore: what is seen there is mud, not water
-		vec2 t = (rp + off * k) / vec2(1480.0, 624.0);
-		if (texture(move_map, t).r > 0.9) { break; }
-		k *= i == 3 ? 0.0 : 0.5;
-	}
-	vec3 w = painted_at(rp + off * k);
-	// what leans away from us sees higher and paler sky, what leans toward us sees down into the water
-	float up = n.y;
-	w *= 1.0 + clamp(up * 0.55, -0.32, 0.30);
-	// the crest that catches the light, drawn like the rest of the room: a thin pale stroke, not a gleam
-	float cr = smoothstep(0.42, 0.72, up) + smoothstep(0.10, 0.28, crest);
-	w = mix(w, max(pale, w), clamp(cr, 0.0, 1.0) * glint * 0.75);
+	// Each side of a ripple shows something else: what leans away from us the pale sky, what leans toward us the dark under the water. Between them the painted mirror
+	// stands still. Drawn like the rest of the room, in strokes with an edge, not as a gleam
+	float up = n.y + n.x * 0.25, far = smoothstep(16.0, 5.0, z);
+	float deep = smoothstep(0.16, 0.34, -up) * 0.55 + smoothstep(0.42, 0.62, -up) * 0.35;
+	float sky = smoothstep(0.14, 0.32, up) * 0.34 + smoothstep(0.40, 0.58, up) * 0.40;
+	vec3 w = c * (1.0 + clamp(up, -0.4, 0.4) * 0.6);
+	w = mix(w, c * 0.52, deep * mix(0.6, 1.0, far));
+	w = mix(w, max(pale * 0.92, w), sky * glint);
+	w = mix(w, max(pale * 1.08, w), smoothstep(0.10, 0.26, crest) * 0.8);
 	// foam: long threads and flecks that go with the water, thickest under the fall, gathered along the shores
 	if (foam > 0.0 && go > 0.1) {
 		float th = texture(ripples, vec2(f.g / 2.6, (f.r - s) / 3.1)).a, fk = texture(ripples, (q + a) / 1.9 + 0.13).b;
@@ -124,14 +86,12 @@ vec3 falling(vec3 c, vec2 rp) {
 		vec4 b = fall[i];
 		if (rp.x < b.x - 4.0 || rp.x > b.y + 4.0 || rp.y < b.z - 3.0 || rp.y > b.w + 5.0) { continue; }
 		float m = fall_k[i].x, v = fall_k[i].y; vec2 p = vec2(rp.x - b.x, rp.y - b.z) * m;
-		float wob = (texture(ripples, vec2(p.x / 0.9, p.y / 3.4 - now * v / 3.4)).a - 0.5) * 2.0;
-		float g = texture(move_map, (rp + vec2(wob * 2.4, 0.0)) / vec2(1480.0, 624.0)).g;
+		float g = texture(move_map, rp / vec2(1480.0, 624.0)).g;
 		if (g < 0.02) { continue; }
 		// two sheets of it, one behind the other, torn into threads; faster the farther it has dropped
 		float a = texture(ripples, vec2(p.x / 1.1, p.y / 2.6 - now * v / 2.6)).a, d = texture(ripples, vec2(p.x / 0.62 + 0.4, p.y / 1.7 - now * v * 0.8 / 1.7)).a;
 		float th = smoothstep(0.40, 0.68, a * 0.6 + d * 0.4);
-		vec3 w = painted_at(rp + vec2(wob * 1.6, 0.0));
-		w = mix(w * 0.80, max(white, w), th * fall_k[i].z);
+		vec3 w = mix(c * 0.80, max(white, c), th * fall_k[i].z);
 		c = mix(c, w, smoothstep(0.1, 0.7, g));
 	}
 	return c;
@@ -140,7 +100,6 @@ vec3 falling(vec3 c, vec2 rp) {
 vec3 room_move(vec3 c, vec2 rp) {
 	vec4 m = texture(move_map, rp / vec2(1480.0, 624.0));
 	if (m.r > 0.12) { c = lying(c, rp, m.r); }
-	if (m.a > 0.25) { c = rolling(c, rp, m.a); }
 	if (falls > 0) { c = falling(c, rp); }
 	if (shimmer > 0.0 && m.b > 0.02) {      // the light the moving water throws up: a net of bright lines that opens and closes
 		vec2 q = rp / vec2(150.0, 120.0);

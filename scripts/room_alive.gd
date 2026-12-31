@@ -3,7 +3,7 @@ extends Control
 ## What moves in the painted fight rooms by itself (Cole, 2026-12-31: "areas that have, say, a water stream going through them show moving water instead of still
 ## water"). data/rooms/<room>_move.json and assets/art/rooms/<room>_move.webp say what is water in the picture, which way it runs and what else stirs; they are made from
 ## the room's own model by tools/art/room_move.py. The painted layers draw it themselves (shaders/room_move.gdshaderinc); this node keeps its time, lets drops fall
-## and tells the water where it has been struck. A room without the file stands as it is painted.
+## and tells the water where it has been struck. No drawing is bent (Cole, 2026-12-31): the painted picture stands still under all of it. A room without the file stands as it is painted.
 
 const ROOM := Vector2(1480, 480)
 const RIPPLES := preload("res://assets/fx/ripples.png")
@@ -18,7 +18,6 @@ var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: se
 var _rings: Array = []      # {at, t, k}
 var _was := false
 var _boil := 0.0
-var _floor: ShaderMaterial      # the strip the figures are mirrored in
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -26,10 +25,7 @@ func _init() -> void:
 	here = self
 
 ## `layers`: [[TextureRect, first row, last row]] of the painting that can hold water, the upper one first. Call after their materials are set.
-func set_room(room: String, layers: Array, floor_mat: ShaderMaterial = null) -> void:
-	_floor = floor_mat
-	if _floor != null:
-		_floor.set_shader_parameter("move_on", false)
+func set_room(room: String, layers: Array) -> void:
 	data = {}
 	_mats.clear()
 	_drips.clear()
@@ -52,15 +48,11 @@ func set_room(room: String, layers: Array, floor_mat: ShaderMaterial = null) -> 
 		var m := l.material as ShaderMaterial
 		if not l.visible or l.texture == null or m == null:
 			continue
-		var o: Array = layers[1 - i] if layers.size() == 2 else layers[i]
 		m.set_shader_parameter("move_on", true)
 		m.set_shader_parameter("move_map", load(pic))
 		m.set_shader_parameter("flow_map", flow)
 		m.set_shader_parameter("ripples", RIPPLES)
 		m.set_shader_parameter("rows", Vector2(layers[i][1], layers[i][2]))
-		m.set_shader_parameter("own_tex", l.texture)
-		m.set_shader_parameter("next_tex", (o[0] as TextureRect).texture)
-		m.set_shader_parameter("next_rows", Vector2(o[1], o[2]))
 		m.set_shader_parameter("run", float(d.get("stream", {}).get("speed", 0.0)))
 		for k in ["chop", "glint", "foam", "shimmer", "rain", "gust"]:
 			if d.has(k):
@@ -70,9 +62,6 @@ func set_room(room: String, layers: Array, floor_mat: ShaderMaterial = null) -> 
 				m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
 		if d.has("rain_at"):
 			m.set_shader_parameter("rain_at", Vector4(d.rain_at[0], d.rain_at[1], d.rain_at[2], d.rain_at[3]))
-		if d.has("sea"):
-			var w := Vector2(d.sea.way[0], d.sea.way[1]).normalized()
-			m.set_shader_parameter("sea", Vector4(float(d.sea.down), w.x, w.y, float(d.sea.speed)))
 		var box := PackedVector4Array()
 		var how := PackedVector4Array()
 		for f in d.get("falls", []).slice(0, 4):
@@ -84,11 +73,6 @@ func set_room(room: String, layers: Array, floor_mat: ShaderMaterial = null) -> 
 		m.set_shader_parameter("fall", box)
 		m.set_shader_parameter("fall_k", how)
 		_mats.append(m)
-	if _floor != null:
-		_floor.set_shader_parameter("move_on", true)
-		_floor.set_shader_parameter("move_map", load(pic))
-		_floor.set_shader_parameter("ripples", RIPPLES)
-		_floor.set_shader_parameter("stir", float(d.get("chop", 1.0)) * (1.0 if d.has("stream") else 0.4))
 	var n := 0
 	for p in d.get("drips", []):
 		n += 1
@@ -147,8 +131,6 @@ func _push() -> void:
 	for r in _rings:
 		v.append(Vector4(r.at.x, r.at.y, r.t, r.k))
 	v.resize(RINGS)
-	if _floor != null:
-		_floor.set_shader_parameter("water_t", _t)
 	for m in _mats:
 		m.set_shader_parameter("now", _t)
 		if not _rings.is_empty() or _was:

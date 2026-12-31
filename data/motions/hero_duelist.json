@@ -1839,13 +1839,6 @@
  },
  "hand": "hand_n",
  "mass": 0.85,
- "flow": {
-  "cape": {
-   "drag": 0.065,
-   "amp": 0.055,
-   "most": 0.52
-  }
- },
  "edge": {
   "bone": "rapier",
   "from": 0.3

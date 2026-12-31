@@ -5,7 +5,7 @@
 
 The rooms are built in space (art/party/scenes/room3/<room>.cpp), so nobody has to paint a mask: room3/move_map.h says what each point of the finished
 picture is, and this turns it into a map in the painting's own units (1480 x 624: rows 480..624 are <room>_low.webp):
-  <room>_move.webp   R  how much of this point is lying water      G  falling water      B  how much light off the water reaches this wall      A  open sea
+  <room>_move.webp   R  how much of this point is lying water      G  falling water      B  how much light off the water reaches this wall      A  open sea (marked, not moved yet: it needs waves of its own)
   "map" (half floats, 370 x 162 over rows 300..624)   r, g  where a point of the water is along its stream and across it, metres (a still pool: its place on the floor)
                                                        b  metres to the nearest shore       a  how far this water runs: 1 the stream, 0 standing
 scripts/room_alive.gd plays it, shaders/room_fx.gdshader draws it. What a room's water does (speed, where it comes in, drips) is in ROOMS below.
@@ -20,7 +20,7 @@ W, H, TOP = 1480, 624, 300; MW, MH = 370, 162
 # still: a pool, its surface stirred a little by the air. stream: "from" and "to" are places on the floor (metres x, z; "to" one number: over its whole width at that z) where it comes in and where it leaves; "speed" m/s.
 # chop: how steep the ripples are (1 plain). glint: how bright the light on them. shimmer: light thrown up on the walls. fall: how fast falling water falls, m/s, and how white it is.
 # gust: wind that goes over still water in patches. rain: how thick (0 to 1); rain_at: only there: x, z, metres round it, and what share falls elsewhere.
-# simmer: rate a second, box x0 x1 z0 z1: it breaks at the top here and there, boiling or marsh gas. sea: metres it lies below us, the way it runs (x, z), m/s.
+# simmer: rate a second, box x0 x1 z0 z1: it breaks at the top here and there, boiling or marsh gas.
 # drips: [x, z, height it falls from, seconds between]. foam: how much the water carries. steam, mist: [x, y, z, width] in metres
 ROOMS = {
     # III, the Boiling Baths
@@ -45,10 +45,10 @@ ROOMS = {
     "foundry_mould": dict(chop=.45, glint=.9, rain=.55, rain_at=[-2.7, 8.6, 3.0, .10]),
     "foundry_boss": dict(chop=.5, glint=.9, rain=.95, rain_at=[-4.3, 11.6, 1.9, .05]),
     # VI, the Stormwrack Coast
-    "coast_boss": dict(sea=dict(down=.3, way=[-.35, -1], speed=.95), chop=.8, glint=.9, rain=.7),
-    "coast_cliffs": dict(sea=dict(down=.3, way=[-.3, -1], speed=.95), chop=.8, glint=.9, rain=.7),
-    "coast_cove": dict(sea=dict(down=.3, way=[.1, -1], speed=.7), chop=.8, glint=1.0, shimmer=.3, drips=[[1.6, 8.0, 5.0, 3.0], [-.8, 6.0, 4.6, 4.4]]),
-    "coast_light": dict(sea=dict(down=30, way=[.4, -.9], speed=5.0), chop=.5, glint=.9, rain=.8),
+    "coast_boss": dict(chop=.8, glint=.9, rain=.7),
+    "coast_cliffs": dict(chop=.8, glint=.9, rain=.7),
+    "coast_cove": dict(chop=.8, glint=1.0, shimmer=.3, drips=[[1.6, 8.0, 5.0, 3.0], [-.8, 6.0, 4.6, 4.4]]),
+    "coast_light": dict(chop=.5, glint=.9, rain=.8),
     # others
     "pits_vent": dict(chop=.7, glint=1.0, shimmer=.5, simmer=dict(rate=2.2, box=[-6, 6, 8.5, 12])),
     "garden_heart": dict(chop=.45, glint=.8, simmer=dict(rate=.3, box=[-4, 2, 4, 9])),
@@ -160,7 +160,7 @@ def bake(room, look=None):
     if c.get("shimmer"):
         g = .1; gx, gz = 260, 300; occ = np.zeros((gz, gx), bool); xi, zi = ((Xp[wet] + 13) / g).astype(int), (Zp[wet] / g).astype(int); ok = (xi >= 0) & (xi < gx) & (zi >= 0) & (zi < gz); occ[zi[ok], xi[ok]] = True; occ = nd.binary_closing(occ, iterations=4); d = nd.distance_transform_edt(~occ) * g
         dd = d[np.clip((Zp / g).astype(int), 0, gz - 1), np.clip(((Xp + 13) / g).astype(int), 0, gx - 1)]; shim = np.exp(-dd / 1.1) * np.exp(-np.maximum(Yp, 0) / 2.0) * np.clip(1.1 - np.maximum(F[..., 3], 0) * 1.0, 0, 1) * ~wet * ~fall * (Zp < 34)
-    sea = small(np.isin(idn, [I[n] for n in (["SEA_"] if "sea" in c else []) if n in I]))
+    sea = small(np.isin(idn, [I[n] for n in ("SEA_",) if n in I]))
     out = np.dstack([cov, fal, small(shim), sea]); Image.fromarray((out * 255 + .5).clip(0, 255).astype(np.uint8)).save(f"{R}assets/art/rooms/{room}_move.webp", lossless=True, quality=100, method=6, exact=True)
     # where on its stream each point of the water is
     X, Z = place((MH, MW)); fine = cv2.resize(wet[int(TOP * k):].astype(np.float32), (MW * 4, MH * 4), interpolation=cv2.INTER_AREA) > .5; XF, ZF = place(fine.shape)

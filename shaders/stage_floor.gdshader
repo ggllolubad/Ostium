@@ -36,12 +36,6 @@ uniform float stain_k[8];
 uniform vec4 flash = vec4(0.0);    // the strongest light an effect throws: its place (metres), w how strong
 uniform vec3 flash_col = vec3(1.0);
 uniform float now = 0.0;
-// where the room's own water moves (scripts/room_alive.gd) whoever is mirrored in it moves with it
-uniform bool move_on = false;
-uniform sampler2D move_map : filter_linear, repeat_disable;
-uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
-uniform float water_t = 0.0;
-uniform float stir = 0.0;
 
 varying vec2 world;
 
@@ -162,13 +156,7 @@ void fragment() {
 	if (wetness > 0.05 && rp.y > feet_room_y - 1.0) {
 		float dy = rp.y - feet_room_y;
 		float wob = sin(rp.y * 2.1 + rp.x * 0.05) * 0.5 + sin(rp.y * 0.9) * 0.5;
-		vec2 at = vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2);
-		if (move_on) {
-			float wet = texture(move_map, rp / vec2(1480.0, 624.0)).r;
-			vec2 n = (texture(ripples, p.xz / 1.3 + vec2(water_t * 0.11, water_t * 0.23)).rg + texture(ripples, p.zx / 0.9 + vec2(water_t * -0.17, water_t * 0.09)).gr - 1.0) * stir * wet;
-			at += vec2(n.x * 7.0, n.y * 20.0) * smoothstep(0.0, 14.0, dy);
-		}
-		vec4 m = fig(at);
+		vec4 m = fig(vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2));
 		float w = smoothstep(0.1, 0.8, wetness) * mirror_k * exp(-dy * 0.03);
 		vec3 mc = clamp((m.rgb - 0.03 * m.a) * 1.15, 0.0, 1.0);
 		add = add * (1.0 - w * m.a * 0.6) + mc * w;

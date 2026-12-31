@@ -662,7 +662,7 @@ func _set_room(room: String) -> void:
 	StageLight.set_motes(motes)
 	flair_motes.modulate = StageLight.dust_colour()
 	_light_rooms()
-	room_alive.set_room(room, [[room_far, 0.0, 480.0], [room_low, LOW.x, LOW.y]], stage_floor.material)
+	room_alive.set_room(room, [[room_far, 0.0, 480.0], [room_low, LOW.x, LOW.y]])
 	# the near layers stand still on the painted floor (2026-12-27: their slow side-to-side drift read as props sliding)
 	for r in [room_mid, room_fore]:
 		r.position = Vector2(60, 96)

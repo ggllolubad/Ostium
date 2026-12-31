@@ -2166,7 +2166,7 @@ func _resolve_flow(rig: BoneRig) -> void:
 		if far < 24.0:
 			continue
 		rig.flow[b] = {"root": root, "len": far, "amp": float(spec.get("amp", 0.04)) * far, "waves": float(spec.get("waves", 0.8)), "rate": float(spec.get("rate", 0.4)), "split": float(spec.get("split", 0.7)),
-			"drag": float(spec.get("drag", 0.03)), "most": float(spec.get("most", 0.34)), "kind": String(spec.get("kind", "")), "t": phase * 3.0, "lag": Vector2.ZERO, "v": Vector2.ZERO, "was": Vector2.INF}
+			"drag": float(spec.get("drag", 0.03)), "kind": String(spec.get("kind", "")), "t": phase * 3.0, "lag": Vector2.ZERO, "v": Vector2.ZERO, "was": Vector2.INF}
 
 ## Its time, and what it is left behind by: the end of it follows the place it hangs from on a soft spring.
 func _flow(rig: BoneRig, dt: float) -> void:
@@ -2183,7 +2183,7 @@ func _flow(rig: BoneRig, dt: float) -> void:
 		var vel: Vector2 = ((end - (f.was as Vector2)) / dt).limit_length(1600.0)
 		f.was = end
 		var want: Vector2 = xf.affine_inverse().basis_xform(-vel * float(f.drag) * rig.ds) * 1.6      # in the thing's own axes
-		want = want.limit_length(float(f.len) * float(f.most))
+		want = want.limit_length(float(f.len) * 0.34)
 		var n := maxi(1, ceili(dt / 0.012))
 		for i in n:
 			var h := dt / n

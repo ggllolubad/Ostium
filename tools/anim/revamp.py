@@ -78,9 +78,8 @@ def duelist(d):
     F0 = f(-158, -56, -135)                     # the dagger high behind him, as drawn
     BACK = f(-172, -100, -160)                    # back for balance
     d["mass"] = 0.85
-    # light cloth on a man who crosses the floor in one bound: it streams out behind him in the lunge and comes round him as he stops (it was too stiff)
+    # light cloth on a man who crosses the floor in one bound: the whole of it swings out behind him in the lunge (it was too stiff). It is not bent
     d.setdefault("dyn", {})["cape"] = {"g": 0.45, "z": 0.34, "max": 42.0, "i": 1.1, "f": 1.3}
-    d["flow"] = {"cape": {"drag": 0.065, "amp": 0.055, "most": 0.52}}
     d["edge"] = {"bone": "rapier", "from": 0.3}
     # a fencer's guard: still, a short step in to measure them, the point under theirs and up again, a step out
     d["idle"] = stand(5.4,
