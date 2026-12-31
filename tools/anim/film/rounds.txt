@@ -1,0 +1,1 @@
+elementalist:el_ward_sigil:0:frost,elementalist:el_gall_ink:1:water,elementalist:el_ink_bolt:0:fire;elementalist:el_flung_ink:0:toxin,duelist:swap:0+foes;elementalist:el_spend_the_breath:1:lightning,elementalist:el_ward_sigil:0:water,duelist:du_lunge:0+foes

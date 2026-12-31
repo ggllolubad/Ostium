@@ -1,0 +1,21 @@
+#!/bin/bash
+# Films of the animations, one job at a time (two at once run a small machine out of memory). From the repository root; OUT=<folder> says where they go.
+#   film.sh close    <name> <cols> <how far, px> <rig=clip,clip,...> ...     large, on grey: hands, feet, faces, cloth. "idle*6" waits six seconds, "shift*-200" steps back
+#   film.sh fight    <name> <foes csv> "<rounds>" <party csv> [room] [seconds of waiting first]     a real fight; rounds.txt is one that shows every kind of cast
+#   film.sh elements <name> <six|conj|name,name> [room] [godot args, e.g. "--rendering-driver vulkan"]
+#   film.sh walk     <name> <rig,rig,...> <how far>
+#   film.sh check    <script.gd>            does it parse
+# Then look:  python3 tools/anim/film/grid.py film.mp4 out.png <cols> x0 y0 x1 y1 <scale> <frame> <frame> ...      (frames 2 apart at every blow)
+set -u
+OUT=${OUT:-/tmp/ostium_films}; mkdir -p "$OUT"; what=$1; shift
+G=${GODOT:-godot}; X='xvfb-run -a -s "-screen 0 1600x1000x24"'
+say() { grep -E "SCRIPT|gd:[0-9]" "$1" | sort | uniq -c | head -8; }
+pack() { ffmpeg -loglevel error -y -i "$1.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p -an "$1.mp4" && rm -f "$1.avi"; }
+jpgs() { ffmpeg -loglevel error -y -framerate 30 -i "$1/%04d.jpg" -c:v libx264 -crf 18 -pix_fmt yuv420p "$2.mp4"; ls "$1" | wc -l; rm -rf "$1"; }
+case $what in
+  close) n=$1; shift; D=$(mktemp -d); OUT_=$OUT; eval "OUT=$D timeout 900 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/close_film.gd -- \"\$@\"" > "$OUT_/$n.log" 2>&1; say "$OUT_/$n.log"; jpgs "$D" "$OUT_/$n";;
+  walk) n=$1; D=$(mktemp -d); eval "OUT=$D timeout 600 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/walk_film.gd -- $2 $3" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; jpgs "$D" "$OUT/$n";;
+  fight) n=$1; eval "PARTY=$4 timeout 1500 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/revamp_film.gd -- ${6:-0.2} '$3' $2 ${5:-nave}" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n";;
+  elements) n=$1; eval "timeout 1500 $X $G --path . ${4:---rendering-driver opengl3} --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/elements_film.gd -- $2 ${3:-nave}" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep -E "^[a-z+]+ [0-9]+$" "$OUT/$n.log" | tr '\n' ' ';;
+  check) timeout 90 $G --headless --path . --check-only --script "res://$1" 2>&1 | grep -E "Parse|SCRIPT ERROR|error" | head;;
+esac
