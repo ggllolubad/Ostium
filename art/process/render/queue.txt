@@ -6,11 +6,13 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd hall_a bash -c 'cd art/abbey_mock/ink3 && for w in drowned mire baths; do python3 menus_set.py hall $w 1.6 .7; done'
-cmd hall_b bash -c 'cd art/abbey_mock/ink3 && for w in pits foundry coast; do python3 menus_set.py hall $w 1.6 .7; done'
-cmd hall_c bash -c 'cd art/abbey_mock/ink3 && for w in fleet rime barrow; do python3 menus_set.py hall $w 1.6 .7; done'
-cmd hall_d bash -c 'cd art/abbey_mock/ink3 && for w in hive spire silence; do python3 menus_set.py hall $w 1.6 .7; done'
-cmd hall_e bash -c 'cd art/abbey_mock/ink3 && for w in pyre garden sky great; do python3 menus_set.py hall $w 1.6 .7; done'
-cmd setting_desk bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py desk 2.0 .7'
-cmd setting_packs bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py packs 2.0 .7'
-cmd setting_heap bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py heap 2.0 .6'
+cmd great_church bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py church 2.0 .8'
+cmd unlock_0 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 0 7 1.5 .6'
+cmd unlock_1 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 7 15 1.5 .6'
+cmd unlock_2 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 15 22 1.5 .6'
+cmd unlock_3 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 22 29 1.5 .6'
+cmd unlock_4 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 29 37 1.5 .6'
+cmd unlock_5 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 37 44 1.5 .6'
+cmd unlock_6 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 44 51 1.5 .6'
+cmd unlock_7 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 51 59 1.5 .6'
+cmd unlock_8 bash -c 'cd art/abbey_mock/ink3 && python3 great_door.py ship 59 66 1.5 .6'

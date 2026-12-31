@@ -1,6 +1,7 @@
 """The great door in the middle of the church, able to open (Cole, 2026-12-30: it is endless mode's; "the shackles falling off, then the door opening", behind it a swirl, "because it's random where you're going").
 The stone, oak, iron and frost are room_church.sealed_door's; here the lock, the chains and the two leaves can each be set.
     put(open=0..1, lock=dict(...), chains=[[points] ...])     before RC.build(): the church is built with this door
+    game: python3 great_door.py ship <first> <last> [scale] [spp]      the same as the game shows it
     film: python3 great_door.py film <dir> [first last]       the unlocking, frame by frame (12 a second); python3 great_door.py one <frame> out.jpg
 What is behind it is left clear (tag opens_great): the game lays its swirl there (shaders/door_swirl.gdshader)."""
 import json, os, sys
@@ -141,8 +142,21 @@ def frame(f, out, sc=1., win=(0, 0, 1600, 1000), spp=.5):
     S = scene(f); im = S.shot(sc, win, spp=spp); ids = {t: i for i, t in enumerate(S.tags)}; op = S.g['tag'] == ids.get('opens_great', -9); import cv2; a = 1 - cv2.GaussianBlur(op.astype(np.float32), (0, 0), .6); Image.fromarray((np.dstack([np.clip(im, 0, 1), a]) * 255 + .5).astype(np.uint8), 'RGBA').save(out)
 
 
+WINDOW = (390, 130, 1210, 960); WIDE = (-400, -125, 2000, 1125)
+def ship(f0, f1, sc=1.5, spp=.6):
+    """the film for the game (scripts/great_door.gd): the first and the last picture whole, and of every frame the part round the door, its rim melting into them; the doorway clear -> assets/art/ui/setting_out/unlock"""
+    import cv2; O = os.path.join(HERE, '../../../assets/art/ui/setting_out/unlock'); os.makedirs(O, exist_ok=True)
+    for f in range(f0, f1):
+        for nm, win in (('u_%02d' % f, WINDOW), *([('first', WIDE)] if f == 0 else []), *([('last', WIDE)] if f == N - 1 else [])):
+            S = scene(f); im = S.shot(sc, win, spp=spp); ids = {t: i for i, t in enumerate(S.tags)}; op = S.g['tag'] == ids.get('opens_great', -9); al = 1 - cv2.GaussianBlur(op.astype(np.float32), (0, 0), .6)
+            if win is WINDOW: h, w = al.shape; m = 46 * sc; y, x = np.mgrid[:h, :w]; d = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / m; e = np.clip(d, 0, 1); al = al * e * e * (3 - 2 * e)
+            Image.fromarray((np.dstack([np.clip(im, 0, 1), al]) * 255 + .5).astype(np.uint8), 'RGBA').save(os.path.join(O, nm + '.webp'), quality=86, method=6, alpha_quality=95); print(nm, os.path.getsize(os.path.join(O, nm + '.webp')), flush=True)
+    if f1 >= N: json.dump(dict(n=N, fps=FPS, box=[WINDOW[0], WINDOW[1], WINDOW[2] - WINDOW[0], WINDOW[3] - WINDOW[1]], swirl=[632, 232, 336, 572], spring=SPRING, fall=FALL, open=OPEN), open(os.path.join(O, 'unlock.json'), 'w'))
+
+
 if __name__ == '__main__':
     a = sys.argv[1:]
+    if a[0] == 'ship': ship(int(a[1]), int(a[2]), *(float(v) for v in a[3:5])); sys.exit()
     if a[0] == 'one': frame(int(a[1]), a[2], float(a[3]) if len(a) > 3 else 1.)
     else:
         os.makedirs(a[1], exist_ok=True); f0, f1 = (int(a[2]), int(a[3])) if len(a) > 3 else (0, N)
