@@ -100,7 +100,14 @@ def exact(f):
 # plain=(bones): no line at all along a cut inside one skin or cloth there (a neck before and behind a collar).
 # seams=True: zones.py leaves out the outline along a cut inside one sleeve, leg or bare arm, as the game's files do (hair).
 # loose={bone: (its parent, kind)}: what dangles (Cole, 2026-12-31) gets a bone and a layer of its own; parents come before children (a chain of pieces); kind as in tools/anim/loose.py on motion-revamp: cloth, strand, chain, weight, stiff. The kinds are kept in the rig under 'loose' for the animation.
+#   The game swings a bone only if it carries "dyn" (scripts/motion_player.gd, _resolve_dynamics): each kind writes the one that fits it (DYN below). A third word gives this piece another: (parent, kind, 'strap'), one of the game's presets, or
+#   numbers over its kind's: (parent, kind, dict(max=12.)). g how far gravity pulls it back to hanging as drawn (1 a free pendulum, 0 carried stiffly), z damping, max degrees either way, i how hard the body flings it, f stiffness. None: it does not swing by itself.
+#   Only NEW bones here, never one the rig had before the solid figures (cape, skirt, satchel): a bone taken off this list is taken out of the rig.
 # courses=True: the six courses are kept in the rig without pictures (Elementalists). Layer names stay those of the old drawing where held weapons or motions name them.
+DYN=dict(cloth=dict(g=.55,z=.38,max=30.,i=.9,f=1.6),strand=dict(g=.7,z=.36,max=32.,i=.9,f=1.5),chain=dict(g=1.,z=.32,max=70.,i=.7,f=1.1),weight=dict(g=.85,z=.42,max=32.,i=.6,f=1.4),stiff=dict(g=.35,z=.5,max=9.,i=.5,f=3.))
+def dyn_of(kind,own=0):
+    """what a loose bone of this kind carries for the game; own: a preset's name, numbers over the kind's, or None"""
+    return own if own is None or isinstance(own,str) else dict(DYN[kind],**(own or {}))
 import glob as _g,re as _r
 RIGS={}
 for _f in sorted(_g.glob(os.path.dirname(os.path.abspath(__file__))+'/*.py')):
@@ -158,8 +165,8 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=ZS.get(name,z),pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in MOVES else {})))
     if R_.get('loose'): # what dangles: a bone of its own, set where the thing hangs (M['J'] or M['PIV'] has the place)
         for q in J.get('loose',{}): J['bones'].pop(q,None)
-        for q,(par,kind) in R_['loose'].items(): p_={**M['J'],**M.get('PIV',{})}[q];J['bones'][q]=dict(pivot=[round((OX+p_[0])*RS,2),round((GY-p_[1])*RS,2)],parent=par)
-        J['loose']={q:k_ for q,(_,k_) in R_['loose'].items()}
+        for q,(par,kind,*own) in R_['loose'].items(): p_={**M['J'],**M.get('PIV',{})}[q];dy=dyn_of(kind,*own);J['bones'][q]=dict(pivot=[round((OX+p_[0])*RS,2),round((GY-p_[1])*RS,2)],parent=par,**({} if dy is None else dict(dyn=dy)))
+        J['loose']={q:v[1] for q,v in R_['loose'].items()}
     for l in L: assert l['bone'] in J['bones'],l
     J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));ys,xs=np.nonzero(Amax>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
     if R_.get('courses'): J['variants']={q:{} for q in ('fire','frost','lightning','toxin','water','void')}   # the Elementalists: the course stays known to the game (the light from his hand, scripts/ui_unit.gd _held_light), but no layer of the figure changes with it: what burns in his hand is drawn and moved elsewhere

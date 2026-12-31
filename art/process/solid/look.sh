@@ -4,6 +4,7 @@
 #   look.sh rooms <out dir> <party: hero,hero,hero> <room> ...        the same party in real fights in those rooms (base looks only)
 #   look.sh walk  <out dir> <room> <x> ...     the first hero of PARTY alone at several places of a room (stage x 100..1500)
 #   look.sh motions <out dir> <rig key> ...    every motion of a hero's set, one sheet a figure
+#   look.sh loose <out dir> <rig key> ...      what swings on a figure in the game's physics, and how far (printed)
 #   look.sh poses <out dir> <rig key> ...      where every bone is in every motion (ang_<key>.json), for zones.py and pose.py; once a figure, and again when motions change
 # One at a time: a lock keeps two callers apart. First use: `look.sh setup` (engine and first import, some ten minutes).
 R=$(cd "$(dirname "$0")/../../.." && pwd); export PLAY=${PLAY:-~/play}; G=${GODOT:-~/godot/Godot_v4.3-stable_linux.x86_64}; exec 9>/tmp/look.lock; flock 9; cd $R
@@ -20,4 +21,5 @@ rooms) p=$1; shift; PARTY=$p run rooms_shot.gd $o "$@";;
 walk) ALONE=1 r=$1; shift; ALONE=1 run solid_shot.gd $o $r 0 "$@";;
 motions) SIDE=hero run foe_strip.gd $o "$@";;
 poses) run pose_dump.gd $o "$@";;
+loose) for k in "$@"; do run loose_check.gd $k | sed 's/^saved //'; done;;
 esac
