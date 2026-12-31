@@ -10,13 +10,13 @@ RY = float(os.environ.get('RY', -16))      # the pages are turned to whoever sta
 FONT = os.path.join(ROOT, 'assets/fonts/'); GRID = {}
 
 
-def scroll(S, name, x, z, w, d, ry=0., seed=1, seal=1, y=None, sx=.33, face=44., lip=50., far=.17):
+def scroll(S, name, x, z, w, d, ry=0., seed=1, seal=1, y=None, sx=.33, face=44., lip=50., far=.17, quad=None):
     """a writ on the table, let go of and half rolled up again, the order's seal at its foot"""
     M.S_[0] = S; b = kit.B(); y = H if y is None else y; r = rng(seed); d2 = d + far; O = [(-w / 2, -d2 / 2), (w / 2, -d2 / 2), (w / 2, d2 / 2), (-w / 2, d2 / 2)]; P = tk.ragged(O, .010, .0018, 60 + seed); rise = lambda u, v: .0016 * (1 + geo.fbm(np.stack([u * 9, v * 9, 0 * u + seed], -1), 6, 3)) + .0026 * np.exp(-((v - .02 - .006 * np.sin(u * 9)) / .007) ** 2)
     b.add(tk.sheet(P, 0, .0014, rise, .0065, 5 + seed, .001), 'sheet', '#dccca2', '#a48f63', (0, 0, 0, .55), shine=.04); sx = w * sx
     for s_, a_, l_ in ((-1, 9, .135), (1, -13, .122)): W_ = .0115; m = grid(lambda p, q: ((q - .5) * 2 * W_, .009 + .002 * np.sin(p * 8 + s_) + .001 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0010, 0); g_ = lambda q: q.rot('y', a_).move(sx + s_ * .008, 0, -d2 / 2 + .078); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 900, .1)
     k = kit.B(); MT.wax(k, 0, 0, .034, seal); [q[0].rot('x', 90) for q in k.parts]; up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1; [(q[0].rot('x', 180) if s_ < 0 else 0, q[0].move(sx, .006, -d2 / 2 + .078)) for q in k.parts]; b.parts += k.parts
-    bend, to = MT.curl(d2, face=face, near=.07, lip=lip, far=far); MT.turn(b, bend); f = lambda m: m.rot('y', ry).move(x, y + .003, z); GRID[name] = MT.lines(to, f, -w * .455, w * .455, d2 / 2 - far - .004, -d2 / 2 + .045); MT.turn(b, f); put(S, b, name)
+    bend, to = MT.curl(d2, face=face, near=.07, lip=lip, far=far); MT.turn(b, bend); f = lambda m: m.rot('y', ry).move(x, y + .003, z); q = (-w * .455, w * .455, d2 / 2 - far - .004, -d2 / 2 + .045); f = f if quad is None else MT.aside(f, MT.square(MT.lines(to, f, *q), S.cam, quad)); GRID[name] = MT.lines(to, f, *q) if quad is None else MT.even(to, f, *q, S.cam); MT.turn(b, f); put(S, b, name)
 
 
 def packet(S, x, z, ry=6, n=9, w=.125, y=None):

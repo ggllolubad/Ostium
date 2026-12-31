@@ -103,6 +103,18 @@ def curl(d, face=46., near=.115, wrap=400., lip=58., far=.26):
 def lines(to, f_, x0, x1, s0, s1, up=.006, rows=12):
     """the face that words are laid on, as WrittenOn.net wants it: rows of nine points in metres, the far row first"""
     return f_(Mesh(to(A([[x0 + (x1 - x0) * i / 8, up, s0 + (s1 - s0) * j / rows] for j in range(rows + 1) for i in range(9)])), np.zeros((0, 3), int))).V.round(5).tolist()
+def square(face, cam, quad):
+    """a page that lies low and far to one side is pulled out at its near outer corner by the eye that sees it, and reads as stretched (Cole, 2026-12-30). -> f(mesh), which moves it over the table, every point at its own height, until the four corners of its face (rows of nine, as `lines` gives them) stand at `quad` on the stage: far left, far right, near right, near left"""
+    F = A(face)[[0, 8, -1, -9]]; to = A([cam.at(A(float(x)), A(float(y)), h) for (x, y), h in zip(quad, F[:, 1])]); M_ = []; b = []
+    for (x, _, z), q in zip(F, to): M_ += [[x, z, 1, 0, 0, 0, -q[0] * x, -q[0] * z], [0, 0, 0, x, z, 1, -q[2] * x, -q[2] * z]]; b += [q[0], q[2]]
+    h = np.append(np.linalg.solve(A(M_), A(b)), 1.).reshape(3, 3)
+    def f(m): p = np.stack([m.V[:, 0], m.V[:, 2], 1 + 0 * m.V[:, 0]], -1) @ h.T; m.V = np.stack([p[:, 0] / p[:, 2], m.V[:, 1], p[:, 1] / p[:, 2]], -1); return m
+    return f
+def even(to, f_, x0, x1, s0, s1, cam, k=.85, up=.006, rows=12):
+    """`lines`, but with its rows spread as the eye sees them: on a curl the foot lies flat and would squash what is written there"""
+    s = np.linspace(s0, s1, 400); y = cam.stage(f_(Mesh(to(np.stack([0 * s + (x0 + x1) / 2, 0 * s + up, s], -1)), np.zeros((0, 3), int))).V)[:, 1]; t = np.linspace(0, 1, 400); q = (1 - k) * t + k * (y - y[0]) / (y[-1] - y[0]); S_ = np.interp(np.linspace(0, 1, rows + 1), q, s)
+    return f_(Mesh(to(A([[x0 + (x1 - x0) * i / 8, up, v] for v in S_ for i in range(9)])), np.zeros((0, 3), int))).V.round(5).tolist()
+def aside(f, g): return lambda m: g(f(m))
 def charter():
     """a writ: a broad skin that was folded and will not lie flat, a bar of red penwork down its left side and a line of it across, its foot torn, the order's great seal hung from it on two ends of linen. What the path is gets written on it"""
     b = kit.B(); r = rng(77); w, d, x, z = 1.30, 1.14, .660, 2.040; O = [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]; P = tk.ragged(O, .016, .0032, 57); lo = P[:, 1] < -d / 2 + .014; P[lo, 1] += np.abs(geo.fbm(np.stack([P[lo, 0] * 19, 0 * P[lo, 0] + 3, 0 * P[lo, 0]], -1), 9, 3)) * .034
@@ -211,12 +223,14 @@ def spread():
     for x in (-1.205, -.055): b.cloth(tube([(x + .001 * np.cos(t), .112 + np.sin(t) * .088 * (1 - t / 26), 2.325 + np.cos(t) * .088 * (1 - t / 26)) for t in np.linspace(0, 22, 150)], .0042, 5), ('#8c4434', '#522218'))
     for x in (-1.00, -.27): b.leather(tube([(x + .004 * np.sin(t), .112 + np.sin(t) * .0925, 2.325 + np.cos(t) * .0925) for t in np.linspace(0, 6.283, 40)[:-1]], .0085, 7, closed=True), ('#6a4128', '#3c2416')); b.brass(tube([(x - .013, .197, 2.283), (x + .013, .197, 2.283), (x + .013, .180, 2.262), (x - .013, .180, 2.262)], .0030, 6, closed=True), .1)
     return b
+FALL = ((140, 695), (572, 642), (605, 870), (152, 929))          # where the corners of the left page's face stand on the stage; the right one is its mirror
+def mirror(q, i): return q if i == 0 else tuple((1600 - q[j][0], q[j][1]) for j in (1, 0, 3, 2))
 def page(i):
     """a page on the blanket, unrolled, turned to whoever stands before it (Cole, 2026-12-30: "rotate the pages more toward the center"): what comes home of those who fell, and what it opens"""
     b = kit.B(); r = rng(140 + i); far = .20; w, d = .92, .68; d2 = d + far; O = [(-w / 2, -d2 / 2), (w / 2, -d2 / 2), (w / 2, d2 / 2), (-w / 2, d2 / 2)]; P = tk.ragged(O, .013, .0024, 150 + i); rise = lambda u, v: .0022 * (1 + geo.fbm(np.stack([u * 8, v * 8, 0 * u + i], -1), 6, 3)) + .0034 * np.exp(-((v - .03 - .008 * np.sin(u * 7 + i)) / .010) ** 2); b.add(tk.sheet(P, 0, .0017, rise, .009, 5 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .55), shine=.04); sx = w * .36
     for s_, a_, l_ in ((-1, 9, .200), (1, -13, .182)): W_ = .0165; m = grid(lambda p, q: ((q - .5) * 2 * W_, .014 + .003 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0014, 0); g_ = lambda q: q.rot('y', a_).move(sx + s_ * .012, 0, -d2 / 2 + .112); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 800, .1)
     k = kit.B(); wax(k, 0, 0, .050, 2 if i == 0 else 1); [q[0].rot('x', 90) for q in k.parts]; up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1; [(q[0].rot('x', 180) if s_ < 0 else 0, q[0].move(sx, .008, -d2 / 2 + .112)) for q in k.parts]; b.parts += k.parts
-    bend, to = curl(d2, face=48., near=.10, lip=54., far=far); turn(b, bend); f = lambda m: m.rot('y', (-14, 14)[i]).move((-.82, .82)[i], .014, 2.005); TAB['fall_%d' % i] = lines(to, f, -w * .455, w * .455, d2 / 2 - far - .004, -d2 / 2 + .055); return turn(b, f)
+    bend, to = curl(d2, face=48., near=.10, lip=54., far=far); turn(b, bend); f = lambda m: m.rot('y', (-14, 14)[i]).move((-.82, .82)[i], .014, 2.005); q = (d2 / 2 - far - .004, -d2 / 2 + .055); f = aside(f, square(lines(to, f, -w * .455, w * .455, *q), tc.Cam(**FAR), mirror(FALL, i))); TAB['fall_%d' % i] = even(to, f, -w * .455, w * .455, *q, tc.Cam(**FAR)); return turn(b, f)
 CARRY = 'bulwark duelist elementalist_fire elementalist_frost elementalist_lightning elementalist_water elementalist_toxin elementalist_void oracle hexweaver alchemist billman pursuivant vessel'.split()
 WX = (-1.02, -.34, .34, 1.02)
 def taper(i, lit):
