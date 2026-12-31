@@ -1,0 +1,68 @@
+# What the 3D art pass has taught us, and how it keeps teaching us
+Cole, 2026-12-30: "make a list of lessons learned from my feedback and the graders feedback and extrapolate them into best practices ... continuously add to it and create a self improving loop of knowledge so you are constantly actually learning from feedback and not blindly applying it."
+Read this before a new character, together with `ART_STANDARD_3D.md` (what is graded) and `SOLID_FIGURES.md` (how to build). This file says **why**.
+
+## The loop (every calling, every group of foes)
+1. **Before building: the brief.** Read section 1 and the open rows of section 2. Write at the top of the figure's file, in 5 lines at most: which lessons matter for this character and why; what is new here that no lesson covers (a first woman, a robe to the floor, an animal); which **one** thing will most likely be named first. A lesson that does not fit this figure is left out, and the brief says so.
+2. **While building: the kit first.** If a lesson is built into the kit, use that function. If you work round it, say why.
+3. **Before handing over: grade yourself.** Run `preflight.py` and `noarm.py`, look at every picture large, then write your own letter and the three faults you expect to be named.
+4. **After grading (grader, then Cole): compare.** For every fault named, one line in section 3:
+   - **seen**: you had named it yourself. Fix it. (Then ask why it was handed over.)
+   - **missed**: you had not. What look, at what size, in what pose would have shown it? That look goes into step 3.
+   - **known**: it is in section 2 already. The rule failed as a rule: it goes into the kit or becomes a check (see 5).
+   - **new**: find the cause before the cure, then the wider rule, then where the rule does *not* hold. A row in section 2.
+5. **A written rule is the weakest form.** First time: a sentence. Second time: a kit function or a default. Third time: a machine check. A rule nobody has needed for three callings moves to the bottom; a rule that made something worse is changed or struck, with a word on why.
+6. **At the end of a calling:** fill in the scoreboard. First-pass grades should rise and "known" faults should fall. If they do not, the fault is in this loop, not in the maker: change it.
+
+**Weighing feedback.** Cole's note is about what he sees; the cause is ours to find, and his words go beside the rule. The grader is an eye, not a judge of taste: where his cure would harm the design, take the fault and find another cure. When the two disagree, Cole's word stands. A note on one figure is tested on all before it is applied to all: does it hold for a robe, a bare arm, a beast?
+
+## 1. What lies behind most of it
+Ten principles. Nearly every fault of 2026-12-30 comes from breaking one of them.
+
+1. **Ask what the real thing would do, then build that.** The thumb closes the C behind the fingers because a hand can only grip so. The shield faces the enemies because it is a shield. The sling goes over a shoulder because the roll has weight. *A thing arranged for the viewer is noticed at once; a thing arranged for its own use can then be turned a little to be seen.*
+2. **One mass first, details after.** Sausage arms, drum bandages, feather fur, boxy shirts: each was made of right parts with no whole. Get the outline right as one curve, squint, then divide it.
+3. **Things rest on each other; they do not share space.** An arm sunk in a chest, a band cut into a greave, a belt like a hoop: too deep or too far. Find the real surface (`wrap`, `lie`, `armcheck.py`); never guess a distance.
+4. **Everything starts and ends somewhere.** Straps, ropes, seams, folds, thorns, the top of a sleeve. An end in mid-air is the commonest small fault of all.
+5. **Build what is hidden.** What an arm covers at rest is seen in every second motion. Finish the back plate, the armhole, the far shoulder, the inside of a cuff.
+6. **A part belongs to the bone it is worn on, not to the one it touches.** A cuff is worn on the forearm. A shoulder strap on the trunk.
+7. **Chance is not even.** Teeth of ice, dags of mail, drops of blood, planks, stitches: equal size and spacing reads as a pattern (comb, bunting, polka dots). Vary size, spacing and angle together, in groups.
+8. **The eye finds eyes, letters and toys.** A round dent with a pale ring is an eye, a grey block a ghost, a pale chip a tooth. Look at every small high-contrast shape and ask what else it could be.
+9. **Judge at the size and in the state players see it**, and again very large. Fine pattern dies at fight size; torn edges show only when large and moving. At rest on grey shows neither.
+10. **Find the cause before naming the owner.** The swinging cuff was put down to the animation in three rounds. It was ours, and one word to mend. Before writing "not our side", make the fault go away once by hand.
+
+## 2. The rules, where they came from, how strong they are now
+Strength: *sentence* (written only), *kit* (built in), *check* (a machine looks for it).
+
+| # | Rule | Said by, about | Cause | Does not hold when | Strength | Named |
+|---|---|---|---|---|---|---|
+| 1 | From the back a hand shows four fingers and no thumb | Cole, all | thumb laid where it could be seen | palm toward us: thumb across the fingers | kit: `fist`, `grip(thumb='behind')` | 2 |
+| 2 | The near arm lies on the body | Cole, Thornguard, then all | joint depths were guessed from the old flat drawing | the shoulder itself; an arm reaching away | check: `armcheck.py` | 1 |
+| 3 | Shields and weapons face the enemies | Cole, Last Bastion | turned to us to show its face | a shield slung on a back | kit: `DYAW` for the doors; sentence for the rest | 1 |
+| 4 | No light in the drawing; the room lights | Cole, all | old habit | a lamp or flame the figure carries lights itself and others | kit: the whole export | 1 |
+| 5 | A bare arm is one limb: long masses, soft joins, elbow showing | grader, Thornguard (5 rounds), Executioner | built from separate balls of muscle; a wire pinched it | | kit: `bare_arm` in thornguard.py, to move to `people.py` | 6 |
+| 6 | Bandages slant, cross and hug, down to their lower edge | Cole and grader, Last Bastion (4 rounds) | a band was a flat hoop resting on its highest point | splints, metal bands | kit: `spiral(tilt, cross)` | 5 |
+| 7 | Belts lie on the cloth, dip, go round | grader, 5 figures | a circle at a set distance | plate skirts hold a belt off | kit: `people.belt`, `wrap` | 5 |
+| 8 | Fur is heavy, tapering, overlapping locks with tone between them | grader, Ironwarden (4 rounds) | each tuft had its own outline | stiff hide, bristle | kit: `rough.fur` | 4 |
+| 9 | Ice is thin and clear, thick only to windward, crystals in uneven groups | grader, Ironwarden (3 rounds) | drawn as an object stuck on | a frozen foe *is* ice | kit: `rough.rime` | 3 |
+| 10 | Dents have edges | grader, 3 figures | a round hollow with a lit rim | | sentence | 3 |
+| 11 | Blood soaks or runs with a ragged edge | grader, 4 figures | one round or square stain | fresh drops on a floor | sentence; use 4 or 5 stains of different size and run | 4 |
+| 12 | Blades and shafts run straight | grader, Duelists | the pen's wobble was applied to everything | bent, broken, organic weapons | kit: `steady` by name | 1 |
+| 13 | A hilt has few bars, all joined | grader, Duelists | true to the museum piece, not to its size here | a trophy seen large | kit: `rapier` | 1 |
+| 14 | Cuffs on the forearm's bone | grader, all eight | worn on one bone, hung on another | | kit: `cuff`, `glove_cuff` | 3 |
+| 15 | Nothing torn or stubby when a limb moves | grader, 5 figures | the export left out what lay behind, along a ragged line; hidden ends unfinished | | kit: smooth cull; check: `preflight.py`, `noarm.py` | 5 |
+| 16 | No square grey patches on cloth | grader, Last Bastion | the noise for dirt lay on the axes | | kit: `pen.c` | 2 |
+| 17 | Marks on a turned surface: fewer, wider apart | grader, all four doors | foreshortening pushed them into a comb | | sentence | 1 |
+| 18 | Nothing hides what he is known by | grader, Last Bastion's visor | another part was turned and nobody looked again | | sentence: after turning anything, look at the whole again | 1 |
+| 19 | Paths differ in stance as well as dress | grader, all | copied pose | twins, clones | sentence | 2 |
+| 20 | Cloth neighbours differ in tone | grader, Last Bastion | same linen on arm and coat | | sentence | 1 |
+
+## 3. Log
+One line a fault from now on: date, figure, who, *seen / missed / known / new*, what was done. (Before 2026-12-30 evening: `grades/solid_*`.)
+
+## 4. Scoreboard
+| Calling | First grades | Rounds to A | Now | Faults already known when built |
+|---|---|---|---|---|
+| Bulwark | B+, B, B+, B+ | 4 to 6 | (closing) | many, see below |
+| Duelist | B+, B, B+, B+ | (running) | (running) | many, see below |
+
+**What the first two callings say about the loop itself.** `HERO_DESIGN_LESSONS.md` (written 2026-12-16 to 22) already had rules 5, 6, 7, 8, 9, 10, 11 and 19, nearly word for word, and each was broken again and named again, some of them five times. The rules were right and did nothing: 24,000 characters read once, marked "partly old", in no order, with no moment at which anyone had to answer to them. That is why this file is short, why the brief comes before building and the self-grade before handing over, and why a rule named twice has to leave the page and go into the kit.
