@@ -1,7 +1,7 @@
 // The painted marks a blow leaves (2026-12-30, scripts/blow_fx.gd): every one is brushed ink, never a flat shape or a plain ring.
 // kind 0 a cut, drawn along x and closing behind itself; 1 a wet spatter flung out of a wound, or out of a hand (blood, water, embers);
 // 2 a wave of dust and grit running out over the floor; 3 a drawn circle of course signs; 4 a standing ward, hatched light rising from the floor;
-// 5 one brushed ring; 6 stone cracking under a weight. shaders/air_shock.gdshader is the air itself, bent by the heaviest blows.
+// 5 one brushed ring; 6 stone cracking under a weight.
 shader_type canvas_item;
 uniform int kind = 0;
 uniform float t = 0.0;            // 0 to 1, the mark's life

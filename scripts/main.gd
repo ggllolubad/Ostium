@@ -3186,8 +3186,8 @@ func _play_events() -> void:
 				if v != null:
 					Vfx.element(fx_layer, v.position + v.body_point(), ev.e)
 					if ev.get("vol", false):
-						# Volatile lands with its own look (playtest 2026-12-01): a crackling spark ring, then it settles
-						Vfx.ring(fx_layer, v.position + v.body_point(), Data.ELEMENT_COLOR[ev.e].lightened(0.35), 6, 70, 0.32, 3)
+						# Volatile lands with its own look (playtest 2026-12-01): it spits sparks of its colour as it settles
+						Elements.sparks(fx_layer, v.position + v.body_point(), 16, v.position.y + v.floor_point().y + 6.0, 0.7, Vector2(0, -1), Elements.glow_of(ev.e))
 						_float(v, "+%d %s · Volatile, settles" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
 					else:
 						_float(v, "+%d %s" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
@@ -3197,9 +3197,8 @@ func _play_events() -> void:
 				if v != null:
 					var sfx_id := String(ev.get("sfx", ""))
 					if sfx_id.begins_with("conj."):
-						# each Conjunction has its own look (Vfx.conjunction); the gold ring marks that one went off
+						# each Conjunction has its own look (Vfx.conjunction)
 						Vfx.conjunction(fx_layer, v.position + v.body_point(), sfx_id.substr(5), v.position + v.sprite.position + Vector2(v.sprite_size.x * 0.5, v.sprite_size.y * v.FEET))
-						Vfx.ring(fx_layer, v.position + v.body_point(), UiStyle.GOLD, 10, 130, 0.5, 3)
 					else:
 						Vfx.ring(fx_layer, v.position + v.body_point(), UiStyle.GOLD, 10, 110, 0.5, 6)
 						Vfx.burst(fx_layer, v.position + v.body_point(), Color("f6d27a"), {"amount": 40, "vmax": 320.0, "gravity": Vector2(0, 120)})

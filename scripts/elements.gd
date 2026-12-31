@@ -20,11 +20,12 @@ const SHEETS := {   # picture sheet, grid, frames, one frame's size
 	"splash": [preload("res://assets/fx/water_splash.png"), Vector2(6, 5), 30, Vector2(320, 320)],
 	"splash_b": [preload("res://assets/fx/water_splash_b.png"), Vector2(6, 5), 30, Vector2(320, 320)],
 	"gout": [preload("res://assets/fx/water_gout.png"), Vector2(4, 4), 16, Vector2(420, 150)],
+	"spurt": [preload("res://assets/fx/blood_spurt.png"), Vector2(6, 4), 22, Vector2(260, 200)],
 	"crown": [preload("res://assets/fx/water_crown.png"), Vector2(6, 3), 18, Vector2(180, 96)],
 }
 const CLEAR := {"eats": Vector3(0.52, 0.22, 0.17), "milk": Color(0.74, 0.83, 0.84, 0.13)}
 const VENOM := {"eats": Vector3(1.7, 1.0, 3.6), "milk": Color(0.27, 0.33, 0.065, 0.42), "smooth_": 0.55}
-const BLOOD := {"eats": Vector3(1.1, 6.0, 7.0), "milk": Color(0.34, 0.018, 0.012, 0.62), "smooth_": 0.8}
+const BLOOD := {"eats": Vector3(1.1, 6.0, 7.0), "milk": Color(0.34, 0.018, 0.012, 0.62), "smooth_": 0.6}
 const BLACK := {"eats": Vector3(3.6, 2.8, 1.9), "milk": Color(0.05, 0.10, 0.14, 0.35)}      # deep water, for what drowns
 const STEAM := Color(0.90, 0.92, 0.93, 0.8)
 const SOOT := Color(0.16, 0.145, 0.135, 0.8)
@@ -239,6 +240,27 @@ static func splash(layer: Node, pos: Vector2, wide: float, way := 1.0, kind := C
 	tw.tween_method(func(u: float) -> void:
 		m.set_shader_parameter("frame", lerpf(from, 29.0, u))
 		m.set_shader_parameter("fade", 1.0 - smoothstep(0.72, 1.0, u)), 0.0, 1.0, dur)
+	tw.tween_callback(r.queue_free)
+
+## Blood out of a wound, the way the weapon went (rad).
+static func spurt(layer: Node, pos: Vector2, wide: float, ang: float, dur := 0.62) -> void:
+	if not ok(layer):
+		return
+	var side := 1.0 if cos(ang) >= 0.0 else -1.0
+	var r := quad(layer, WATER, pos, Vector2(260, 200) * wide / 150.0, Vector2(40.0 / 260.0, 90.0 / 200.0), true)
+	var m: ShaderMaterial = r.material
+	sheet(m, "spurt")
+	_wet(m, BLOOD)
+	r.scale.x = side
+	var a := ang if side > 0.0 else wrapf(ang - PI, -PI, PI)
+	r.rotation = clampf(a, -0.7, 0.5)
+	m.set_shader_parameter("flip", side)
+	m.set_shader_parameter("turn", r.rotation)
+	m.set_shader_parameter("bend", 6.0)
+	var tw := r.create_tween()
+	tw.tween_method(func(u: float) -> void:
+		m.set_shader_parameter("frame", 1.0 + 20.0 * u)
+		m.set_shader_parameter("fade", 1.0 - smoothstep(0.7, 1.0, u)), 0.0, 1.0, dur)
 	tw.tween_callback(r.queue_free)
 
 ## Drops that come down on the floor.
@@ -462,7 +484,7 @@ static func sparks(layer: Node, pos: Vector2, n: int, floor_y: float, hard := 1.
 	s.col = col
 	for i in Gfx.particles(n):
 		var v := way.rotated(randf_range(-1.35, 1.35)) * randf_range(90.0, 520.0) * hard
-		s.bits.append([pos, v, randf_range(0.25, 0.85), 0.0, randf_range(0.7, 1.7)])
+		s.bits.append([pos, v, randf_range(0.2, 0.7), 0.0, randf_range(0.5, 1.3)])
 	layer.add_child(s)
 
 class Sparks extends Node2D:
@@ -487,8 +509,8 @@ class Sparks extends Node2D:
 		for b in bits:
 			var k: float = 1.0 - b[3] / b[2]
 			var tail: Vector2 = b[0] - (b[1] as Vector2) * 0.022
-			draw_line(tail, b[0], Color(col, 0.5 * k), b[4] * 2.6, true)
-			draw_line(tail.lerp(b[0], 0.3), b[0], Color(1, 1, 1, k), b[4], true)
+			draw_line(tail, b[0], Color(col, 0.42 * k), b[4] * 2.0, true)
+			draw_line(tail.lerp(b[0], 0.4), b[0], Color(col.lerp(Color.WHITE, 0.65), k), b[4] * 0.8, true)
 
 # ------------------------------------------------------------------ the void
 ## A hole in the air: opens, holds, shuts. `at` a Callable or a place. Returns its picture.

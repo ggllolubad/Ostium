@@ -148,27 +148,35 @@ strikes, the Old Heron draws its neck into an S before the beak falls. Multi-fig
 Shrouds, Best Families) move their figures together or in waves. Rulers move at 0.82 of normal speed, elites at 0.92.
 A ruler's blow on the whole line uses the `quake` effect: it lands on every hero at once with a shake.
 
-## Course hits and Conjunctions
+## Course hits and Conjunctions (rebuilt 2026-12-30)
 
-Both live in `scripts/elem_fx.gd` (`ElemFx`), reached through `Vfx.element`, `Vfx.bolt` and `Vfx.conjunction`. They are
-built from a small kit: soft glows (added light for flashes, plain for dark things), noise puffs for smoke and steam,
-flame tongues that point along their motion, shards thrown on real arcs, forked arcs of lightning (a soft glow under a
-bright core, re-struck a few times), floor pools and rings, cracks, ice spikes and crystals, bubbles. Every piece frees
-itself and stops quietly if the fight scene goes away mid-effect.
+Cole: the elements should look "more like a realistic thing of that rather than like a stylized version", water "like water being splashed instead of [...] blue goo", and everything should
+"have the same effects with the environment and other characters so that they feel ingrained in the world instead of pasted on top". So nothing here is drawn as a sign of an element.
 
-A course hit is short, since several can land in one action: fire licks upward in flame tongues with embers and a
-breath of smoke; frost rimes the target in crystals, cracks and throws chips; lightning strikes down and forks; water
-splashes up and falls back; toxin puffs a sick cloud with bubbles; void pulls motes into a dark point that tears.
+| What | From | Shader |
+|---|---|---|
+| Fire (held, thrown, bursting) and smoke, steam, cold, fumes | `tools/fx/gas_sim.py`: a 3D gas simulation, looked through from the side | `fx_fire`, `fx_smoke` |
+| Water, venom, blood (splash, gout, crown on the floor, spurt) | `tools/fx/water_sim.py`: a particle liquid with its own skin's pull, broken on a body | `fx_water` |
+| Ice | worked out at each pixel as solid six-sided crystals | `fx_ice` |
+| A ball of water or venom in a hand | a lens with a trembling skin | `fx_orb` |
+| The void | the room itself, bent round a weight | `fx_void` |
+| Lightning | `Elements.Stroke`: one broken path that flickers along itself, branches dying first | drawn |
 
-A Conjunction plays in beats over about a second: Drown brings a weight of water down and sucks it into a hole,
-Thermal Shock freezes, cracks and bursts into steam, Plasma throws arcs off a white-hot core, Scald boils into a
-steam cloud, Combust catches a green haze into a fireball, Hollow Flame burns with black fire that draws light in,
-Lockdown slams bars of lightning down round frozen feet, Freeze grows ice spikes from the floor that hold and shatter,
-Cryo-rot creeps pale crystals and a sour snow, Absolute Zero pulls everything to a point, waits, and flashes,
-Electrocute arcs up from the wet floor, Neurotoxin crawls with green sparks, Discharge gathers the charge and lets it
-go, Toxic Pool spreads, bubbles and fumes underfoot, Blight hangs dark spores and runs veins across the floor.
+`scripts/elements.gd` (`Elements`) plays them. The six hits are `Elements.hit`, the fifteen Conjunctions `Elements.conj` (reached as before through `Vfx.element` and `Vfx.conjunction`), what crosses
+the room is in `spell_fx.gd`, what is held in `hand_course.gd`. Dust, sparks and blood of plain blows (`blow_fx.gd`) are made of the same things.
 
-`tests/fx_shot.gd` renders all of them, every frame, over any background (check a dark and a pale one).
+**What keeps them in the room. A new effect does all five:**
+
+1. It takes the room's measured light (`shaders/fx_light.gdshaderinc`, the same six sides the figures take), or bends the room behind it. A colour of its own is only how much of that light it keeps.
+2. It throws its light on figures, walls and floor (`Elements.light`; kind 6 is a light close by, which models the face that holds it), and that light throws shadows on the floor. The void takes light (a negative one).
+3. It marks whoever it touches (`UiUnit.touched`, `shaders/fx_touch.gdshaderinc`): burnt and glowing, rimed, wet, crawled over, slimed, drained.
+4. It leaves something on the floor (`StageLight.stain`): water that mirrors them, soot, hoar, venom, blood.
+5. It has weight and an end: it falls, drips, cools, thins. Nothing just fades where it stands.
+
+Do not name a shader setting `tint`, `side`, `rim`, `soft`, `relief`, `glow` or `shadow`: `RoomLight` sets its own of those names on every material it lights (it turned the ice black).
+Lightning is white with a blue-violet edge, as on the cards; the void is black with a deep plum edge and gives no light, so the two are never mistaken.
+
+`tests/elements_film.gd` films any of them in a real fight in any room. Look at a dark cold room (`nave`), a warm one (`foundry_floor`) and a bright one, on both renderers.
 
 ## Slots
 
@@ -230,7 +238,7 @@ Counted the same way before and after over all 326 fight rigs (2026-12-30): snap
 findings together 494 to 441; jumps 564 to 342. So the worst is gone but **it is not finished**: most of what is left is small and in old foe clips, chiefly `sweep`, `strike`
 and `hit_heavy` (stilt_fowler, frozen_halberdier, highwayman, gas_burner, star_lighter first). A set is done when its own rig has none of 12 degrees or more.
 
-**Where a blow lands** (`scripts/blow_fx.gd`, `blow_trail.gd`, `spell_fx.gd`; shaders `ink_blow`, `ink_trail`, `flame_body`). The stroke is drawn along the
+**Where a blow lands** (`scripts/blow_fx.gd`, `blow_trail.gd`, `spell_fx.gd`; shaders `ink_blow`, `ink_trail`). The stroke is drawn along the
 weapon's real path; the mark opens the way the weapon went; blood only when it wounds, sparks when it is blocked; both figures hang for 0.05 to 0.1 s; the struck one
 recoils in that moment. Each calling has its own guard, power and mark (`BlowFx.STYLE`). No starbursts, no plain rings, no clean shapes: those were tried and looked like a comic.
 
@@ -246,6 +254,7 @@ enemies too"; the Thrall's "other hand isn't connected" to his pole. So:
 | **What strikes touches what is struck.** Before a blow the target's outline is read (`BoneRig.profile`) and the run, the shoulder and the knees are set so that the striking point lands on it (`meet`). Say what strikes with `"strike": {"bone", "at"}`, how high with `"aim"` (0 crown, 1 feet), how deep with `"depth"`. Clips written before runs existed go to their target too, unless the figure is rooted or the clip says `"stand": true`. | `meet`, `strike_of`, `_land_true` |
 | **A blade that goes in is not drawn inside.** | `UiUnit._blade_in`, `BoneRig.sunk` |
 | **Two hands on it means two hands.** The carrying arm gives way and the hand slides so both stay on the haft; worked out for each clip beforehand and smoothed. **Run `tests/bake_holds.gd` after changing a clip, a pivot or a grip of a two-handed figure.** | `bake_holds`, `data/motions/holds.json` |
+| **Who moves how** is written down: a temper for every figure, and the rules, in `docs/MOVEMENT_RULES.md`. Steps are as long as the legs are, and the foot stays where it was put. | `tools/anim/character.py`, `_stride_out` |
 | **What the Elementalist holds is alive** (`HandCourse`), and stands still in the palm. A clip feeds it with `"power": [[when, how much], ...]`. It is anchored on the `sign` bone's pivot, so a rebuilt figure needs that bone and may leave the picture out. | `scripts/hand_course.gd` |
 
 `tests/motion_touch.gd` counts blows that miss, hands that leave what they hold and hands drawn on something no grip keeps them on.

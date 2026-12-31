@@ -75,7 +75,8 @@ static func gore(layer: Node, pos: Vector2, way: Vector2, n: int) -> void:
 	var u := Elements.who(layer, pos)
 	var foot := Elements.feet(layer, pos, u)
 	var side := 1.0 if way.x >= 0.0 else -1.0
-	Elements.splash(layer, pos, 95.0 + n * 4.0, side, Elements.BLOOD, 0.62, 5.0)
+	for i in (1 if n < 14 else 2):
+		Elements.spurt(layer, pos + Vector2(0, 5 * i), 92.0 + n * 2.6 - 20.0 * i, way.angle() + randf_range(-0.25, 0.1) - 0.3 * i)
 	for i in maxi(2, int(n / 7.0)):
 		Elements.crown(layer, foot + Vector2(side * randf_range(0, 110), randf_range(-3, 11)), randf_range(13.0, 28.0), randf_range(0.24, 0.5), Elements.BLOOD)
 		Elements.drip(layer, pos + Vector2(randf_range(-12, 12), randf_range(0, 20)), foot.y + randf_range(-2, 7), randf_range(0.3, 1.1), Elements.BLOOD)
@@ -123,9 +124,10 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 			mark(layer, 6, feet, Vector2(420, 420) * k, 0.0, 1.3, Color("d9ccb4"), INK, {"flat": 0.3, "under": true})
 		_:
 			var a := way.angle()
-			mark(layer, 0, pos, Vector2(300, 120) * k, a, 0.32, core, body, {"bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
+			var steel := body if elem_col.a > 0.0 else Color("a9a59c")      # the stroke is the blade's, not the blood's
+			mark(layer, 0, pos, Vector2(270, 84) * k, a, 0.24, core, steel, {"a": 0.6, "bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
 			if big:
-				mark(layer, 0, pos + Vector2(0, 14), Vector2(300, 90) * k, a + 0.5, 0.32, core, body, {"bend": -0.3, "wait": 0.05})
+				mark(layer, 0, pos + Vector2(0, 14), Vector2(270, 64) * k, a + 0.5, 0.24, core, steel, {"a": 0.5, "bend": -0.3, "wait": 0.05})
 			_bleed(layer, pos, way, int(26 * bl), late, on)
 			sparks(layer, pos, way, int(9 * k))
 

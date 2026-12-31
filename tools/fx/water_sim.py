@@ -91,7 +91,7 @@ _g = np.stack(np.meshgrid(*[np.arange(-3, 4)] * 3), -1).reshape(-1, 3); RHO = fl
 class Water:
     def __init__(s, p, v): s.p, s.v = p.astype(np.float32), v.astype(np.float32); s.solids = []; s.floor = None; s.grav = 0.0
     def step(s, dt, pull=1.0, visc=0.02, it=3):
-        far = np.abs(s.p).max(1) < 160; s.p, s.v = s.p[far], s.v[far]; n = len(s.p); s.v[:, 2] -= s.grav * dt
+        far = np.abs(s.p).max(1) < 260; s.p, s.v = s.p[far], s.v[far]; n = len(s.p); s.v[:, 2] -= s.grav * dt
         x = s.p + s.v * dt; lo, dims, start, order = sort_cells(x)
         NB = np.empty((n, 90), np.int32); cnt = np.empty(n, np.int32); neighbours(x, lo, dims, start, order, 0, NB, cnt)
         lam = np.empty(n, np.float32); dp = np.empty((n, 3), np.float32)
@@ -164,6 +164,16 @@ def crown():      # a handful of it comes down on stone
         fr.append(look(w, size, (90, 78), 2.0, 2, w.p + np.stack([0 * w.p[:, 0], 0 * w.p[:, 0], -0.28 * w.p[:, 1]], 1)))
     sheet('water_crown', fr, 6, size)
 
-JOBS = {'splash': splash, 'splash_b': lambda: splash('water_splash_b', 11, lift=-2.0, up=46.0), 'gout': gout, 'crown': crown}
+def spurt():      # out of a wound, the way the weapon went: a thin sheet that tears into threads and drops
+    p = lattice(lambda g: (g[:, 0] / 22) ** 2 + (g[:, 1] / 5) ** 2 + (g[:, 2] / 7) ** 2 < 1 + 0.5 * bumps(g, 6.0, 71)[:, 0], (26, 8, 11), 6); n = len(p)
+    u = np.clip((p[:, 0] + 22) / 44, 0, 1); b = bumps(p, 7.0, 72)      # the front of it is fastest: it is drawn out long
+    v = np.stack([60 + 470 * u ** 1.2 + b[:, 0] * 50, b[:, 1] * 40 + p[:, 1] * 6, b[:, 2] * 62 + p[:, 2] * 24 * (0.3 + u) + 70], 1); w = Water(p, v); w.grav = 520.0; fr = []; sub = 14; size = (260, 200)
+    print('spurt', n, flush=True)
+    for f in range(22):
+        for q in range(sub): w.step(1 / 30 / sub, 500.0, 0.20)
+        fr.append(look(w, size, (40, 90), 1.0, 2))
+    sheet('blood_spurt', fr, 6, size)
+
+JOBS = {'spurt': spurt, 'splash': splash, 'splash_b': lambda: splash('water_splash_b', 11, lift=-2.0, up=46.0), 'gout': gout, 'crown': crown}
 if __name__ == '__main__':
     for n in sys.argv[1:] or JOBS: t = time.time(); JOBS[n](); print(n, round(time.time() - t), 's')
