@@ -1,9 +1,9 @@
 # pose.py <fig> <out.png> <motion numbers..|all> : the figure's solids put into the poses of the motions sheet, straight from the pkl (no export). S=scale
 import sys,os,json,pickle,numpy as np,cv2
-sys.path.insert(0,'/home/claude/ostium/art/party/solid')
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from studio import shoot
 import duelist as d
-D='/tmp/claude-0/s/675732575513/scratchpad/duelist/w/'
+D=os.environ.get('OUT','/tmp')+'/'
 fig,out=sys.argv[1:3];A=json.load(open(D+'ang_'+d.RIGS[fig]['key']+'.json'));ks=range(1,17) if sys.argv[3]=='all' else [int(q) for q in sys.argv[3:]]
 R=d.RIGS[fig];M=pickle.load(open(D+fig+'.pkl','rb'));bn=list(M['bones']);b=M['W'].argmax(1)
 import rig_out;fb=rig_out.bone_of(M)[M['obj']];px=float(os.environ.get('S','1.2'));box=(-300.,460.,-60.,800.);L={}
