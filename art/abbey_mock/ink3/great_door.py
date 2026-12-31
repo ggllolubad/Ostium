@@ -36,12 +36,17 @@ def padlock(turned=0., up=0.):
 
 SET = dict(open=0., lock=None, chains=None, key=None, bolts=True)
 def door(S, R, o):
+    """the stones take their tone from the number each part is given as it is made (geo._pid): the door's own parts are numbered apart, so that what is built after it keeps the same numbers whatever hangs, swings or is gone from it. Before this every frame of the film had its walls toned anew, and they flickered (Cole, 2026-12-30)"""
+    was = geo._pid[0]; geo._pid[0] = 900000
+    try: _door(S, R, o)
+    finally: geo._pid[0] = was
+def _door(S, R, o):
     F = RC.face_place(); P = lambda m: m.place(*F); th = SET['open']
     m = shell.dressing(o, .36, 77, .10, .22, .42, sill=False, joint=.012, bevel=.03); roughen(m, .008, 5, 4); S.add(P(m), 'stone', '#4a4c56', '#3a3c46', (.5, .4, .5))
     for s in (-1, 1):                                                                    # the two leaves, each on its hinge in the jamb
         B, I = [], []; hinge = lambda m, s=s: P(m.move(-s * .80, 0, .22).rot('y', -s * 97 * th).move(s * .80, 0, -.22)) if th else P(m)
         for k in range(4):
-            a, b = s * (.006 + k * .2), s * (.196 + k * .2); x0, x1 = min(a, b), max(a, b); h = 2.95 - (max(abs(a), abs(b)) / .8) ** 1.7 * 1.12 + .05; B.append(box(x0 + .003, x1 - .003, .02, h, -.30, -.22, .010, (2, 14, 1), .006, k * 7 + s + 5, long='y'))
+            a, b = s * (.006 + k * .2), s * (.196 + k * .2); x0, x1 = min(a, b), max(a, b); h = 2.95 - (max(abs(a), abs(b)) / .8) ** 1.7 * 1.12 + .05; q = box(x0 + .003, x1 - .003, .02, h, -.30, -.22, .010, (4, 14, 1), .006, k * 7 + s + 5, long='y'); up = np.clip((q.V[:, 1] - 1.2) / (h - 1.2), 0, 1); q.V[:, 1] += up * (3.00 - (np.clip(np.abs(q.V[:, 0]), 0, .8) / .8) ** 1.7 * 1.12 - h); B.append(q)      # its head cut to the arch
         for y in (.42, 1.30, 2.12):
             I.append(plate([(.02, -.045), (.60, -.045), (.70, -.09), (.77, 0), (.70, .09), (.60, .045), (.02, .045)], .016, .004).scale(s, 1, -1).move(0, y, -.20)); I += [ball(.020, .020, .014, 8).move(s * (.09 + .115 * k), y, -.198) for k in range(6)]
         S.add(hinge(add(B)), 'wood', '#2c2320', '#201c1e', (1, 0., .5, .1)); pr.iron(S, hinge(add(I)), .1, ('#42444e', '#3e3432'), .3)
@@ -99,6 +104,7 @@ def simulate():
                 for it in range(14):
                     if pin: h[0] = O[i][0] if False else A((*ENDS[i // 2][i % 2], .135)) + (0, -.04, 0)
                     d = h[1:] - h[:-1]; l = np.linalg.norm(d, axis=1); c = d * ((l - seg[i]) / np.maximum(l, 1e-6) * .5)[:, None]; h[:-1] += c; h[1:] -= c
+                    h[:, 0] = np.clip(h[:, 0], -1.30, 1.30)                     # they fall before their own door, not over its neighbours
                     h[:, 2] = np.clip(h[:, 2], .115 + .02 * (np.arange(len(h)) % 2), .75); lo = h[:, 1] < .045; h[lo, 1] = .045
                     if lo.any(): O[i][lo] = h[lo] - (h[lo] - O[i][lo]) * A((.25, 0, .25)); push = r.normal(size=(lo.sum(), 3)) * A((.0005, 0, .0005)); h[lo] += push; h[lo, 2] += np.where(h[lo, 2] < .16, .0010 * r.random(lo.sum()), 0)
     _sim = fr; return fr
@@ -133,7 +139,7 @@ def state(f):
 CAM = tc.Cam(cx=0., cz=9.75, E=1.55, HZ=520., FL=960., th=0., ph=0.)
 def scene(f):
     import menus_mock as mm
-    put(**state(f)); S = mm.church(CAM); o = SET['open']; S.moonl = None
+    geo._pid[0] = 1; put(**state(f)); S = mm.church(CAM); o = SET['open']; S.moonl = None
     S.lamps = [l for l in S.lamps if not (abs(abs(l['p'][0]) - 1.06) < .1 and 1.2 < l['p'][1] < 1.6)]; S.glows = [q for q in S.glows if not (abs(q[0][0]) < 1.6 and q[0][1] > .8 and q[0][2] < RZ - 1.2 and q[0][1] < 2)]; S.gone = [(-1.6, 1.6, -.1, 2.2, RZ - 2.0, RZ - 1.25)]
     S.lamp((-1.5, 2.3, RZ - 3.2), '#ffc48a', 1.5, .10, 8, .42); S.lamp((1.7, .5, RZ - 1.9), '#ffb060', .6, .06, 6, .7); S.amb = (.013, .016, .026); S.expo, S.vig, S.focus = 1.42, .8, (0, .04)
     if o: S.lamp((0, 1.4, RZ - .5), SWIRL, 2.3 * o, .5, 8, .30)
