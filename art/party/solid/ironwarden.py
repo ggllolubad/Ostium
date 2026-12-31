@@ -72,7 +72,7 @@ def lamellar(G):
             if 2.6<a<4.4: continue
             o=17.-(8. if i==0 else 0.)-1.2*max(i-3,0)*2+(j%2)*.9-20.*np.exp(-((a-1.5)/.66)**2);c=trunk(np.array(a),np.array(h+17.),o+2.8);R=tn(np.array(a),np.array(float(h)));w=np.linalg.norm(trunk(np.array(a+.5/n*6.283),np.array(float(h)),o)-trunk(np.array(a-.5/n*6.283),np.array(float(h)),o))*1.02;z=nrm(R[2]+UP*.13);y=perp(UP,z);x=np.cross(y,z)
             def lam(U,V_): q=(U-.5)*2;V_=V_*1.14;e=1-.30*np.clip((np.abs(q)-.35)/.65,0,1)**2*ss(.72,1.,V_);return c+x*(q*w*.5*(1-.10*ss(.80,1.,V_)))[...,None]-y*(35*V_*e)[...,None]+z*(1.6+1.9*np.cos(q*1.35)+2.2*V_**2)[...,None]
-            G.sheet(lam,7,9,1.8,STEEL,'torso',out=z,name='lamella',uvs=(w,34),lw=.85,tint=.22,tb=.32)
+            G.sheet(lam,7,9,1.8,STEEL,'torso',out=z,name='lamella',uvs=(w,34),lw=.85,tint=.06,tb=.26-.16*(i==4))
             for s in (-1,1): p=c-y*12+x*s*w*.22+z*3.6;G.tube(np.array([p+y*4-z*.8,p+z*.8,p-y*4-z*.8]),1.45,LEATH,'torso',m=6,up=z,name='lace',lw=.45,tb=.12)
 def belt(G):
     a=np.linspace(0,2*np.pi,160);h=347.-9*np.cos(a-.55)+4;P=trunk(a,h-3,10.);I=caster(G,('pelvis','torso'),skip=('lace','pouch','flap','tab','stud','loop','badge','cord','tongue','chape','buckle'));X=lie(I,P,OUT(P),2.6,back=60,sm=8,closed=True);G.tube(X,8.2,LEATH,'pelvis',rb=2.4,up=OUT(P)+UP*0,exp=3.2,m=16,name='belt',lw=1.05,cap=False,tb=np.repeat(.03-.20*ss(.2,-.6,np.r_[nrm(OUT(P))[:,2]]),16))
@@ -80,15 +80,15 @@ def belt(G):
 def coat(G):
     """hide with the hair in, a hand of it turned out at the hem"""
     r=np.random.default_rng(16);hem=lambda a:221-7*np.cos(a-2.6)+5*np.sin(a*3+1)+30*np.exp(-((a-1.25)/.42)**2)
-    def cf(U,V_): a=U*2*np.pi;h=352+(hem(a)-352)*V_;q=ss(268,215,h);return trunk(a,h,-6+17*q+(6*np.sin(a*6+.4)+3*np.sin(a*13))*q)
+    def cf(U,V_): a=U*2*np.pi;h=352+(hem(a)-352)*V_;q=ss(268,215,h);return trunk(a,h,-6+4*q+(4*np.sin(a*6+.4)+2.5*np.sin(a*13))*q)
     G.sheet(cf,240,44,3.,HIDEL,'pelvis',out=OUT,closed=True,name='coat',uvs=(560,140),lw=1.15,tb=.05)
-    fur(G,cf,44,3,47,11.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.74,.97),parts=3,by=None,curl=.10,lift=.09,down=.12,name='hem',var=.26,tooth=.5,flow=.18)
+    fur(G,cf,66,4,37,9.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.74,.97),parts=3,by=None,curl=.12,lift=.045,droop=.30,down=1.6,name='hem',var=.30,tooth=.5)
     return cf
 def cloak(G):
     """the wolf: from the shoulders to the calf, the wind drawing it back. Hide inside, hair outside, grizzled above, tawny below"""
     r=np.random.default_rng(9);cut=np.interp(np.linspace(0,1,200),np.linspace(0,1,15),r.uniform(0,1,15))
     def cl(U,V_,lift=0.):
-        a0=1.72+2.85*U;hm=196+165*ss(.33,.60,U)+16*np.interp(U,np.linspace(0,1,200),cut)+120*np.clip(.22-U,0,1)**1.1;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);a=a0+(2.38-a0)*.50*ss(.45,1.02,t)*(U<2);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
+        a0=1.72+2.85*U;hm=213+150*ss(.33,.60,U)+16*np.interp(U,np.linspace(0,1,200),cut)+120*np.clip(.22-U,0,1)**1.1;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);a=a0+(2.38-a0)*.50*ss(.45,1.02,t)*(U<2);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
         P=trunk(a,hh,o+lift);P[...,1]=h;P[...,0]-=64*t**1.7*(1+.12*np.sin(a*3+t*3));P[...,2]+=-10*t;return P
     G.sheet(cl,120,60,3.4,GREY,'back',out=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1),name='cloak',uvs=(330,440),lw=1.2,tb=-.22)
     o=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1)
@@ -160,7 +160,7 @@ def wicket(G):
     def edge(U,s_,q): # U along the edge, s_ in from it over the boards (their grain is felt), q round the rim
         px,py=np.interp(U,Lb,bd[:,0]),np.interp(U,Lb,bd[:,1]);dy=np.maximum(py-SPR,0);nx,ny=np.where(py>SPR,px/82.,1.),dy/RIS;l=np.hypot(nx,ny);nx,ny=nx/l,ny/l;o=3.3*ss(0,.12,q)-s_;x_=px+nx*o;return D(x_,py+ny*o,10.9+2.6*ss(9,0,s_)-.55*np.sin(x_*1.55+1.3*np.sin(py*.03))*(s_>.5)-24*np.clip((q-.12)/.88,0,1))
     rime_band(G,edge,lambda u:21*ss(.03,.34,u)*(1-ss(.70,.96,u))*(.72+.28*np.sin(u*19+1)),'door',nrm(DW*.8+DN*.6+UP*.1),h=5.4,seed=4,groups=9,wind=nrm(DW+UP*.30+DN*.25),face=DN,L=(5,31),r=(1.7,6.),uvs=(540,60))
-    q=np.linspace(-56,66,90);snowcap(G,D(q,archT(q)+2.6,0.),15.,3.6,'door',seed=3,tb=.02,lw=.55)
+    q=np.linspace(-42,70,90);snowcap(G,D(q,archT(q)+2.6,0.),15.,3.6,'door',seed=3,tb=-.06,lw=.5)
     for y0,x1 in ((118,58),(296,58),(462,58)):
         xs=np.linspace(-78,x1,50);tt=(xs+84)/(x1+84);crust(G,D(xs,y0+10.2-4.6*tt,13.5),None,3.6,5.2,'door',seed=y0,lw=.7)
         for x_ in g.uniform(-70,60,6): icicle(G,D(x_,y0-9+4*(x_+80)/160,13.5),g.uniform(12,34),g.uniform(2.6,4.2),'door',seed=int(x_*3))

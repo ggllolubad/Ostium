@@ -46,7 +46,7 @@ def sack(G):
     def off(a,h):
         o=5.2+1.3*np.sin(a*3+h*.05)+.9*np.sin(a*7-h*.09+1);t=np.clip((62-h)/140,0,1)
         for a0,a1,w,m in dr: c=a0+(a1-a0)*t**.8;d=np.abs((a-c+np.pi)%(2*np.pi)-np.pi);w_=w*(1.05-.35*t);o=o+1.25*m*np.exp(-(d/w_)**2)*ss(0,.16,t)*(1-.35*ss(.75,1.,t))-.9*np.exp(-((d-w_*2.1)/(w_*1.2))**2)*ss(.05,.3,t)
-        g=sum(np.exp(-(((a-q+np.pi)%(2*np.pi)-np.pi)/(.085+.03*np.sin(i*2.)))**2)*(1+.4*np.sin(i*5.1)) for i,q in enumerate(gp));o=o+ss(-14,TIE,h)*(6.8*g-1.5)+5.5*np.exp(-((h+58)/13)**2)
+        g=sum(np.exp(-(((a-q+np.pi)%(2*np.pi)-np.pi)/(.115+.03*np.sin(i*2.)))**2)*(1+.4*np.sin(i*5.1)) for i,q in enumerate(gp));o=o+ss(-14,TIE,h)*(4.8*g-1.2)+5.5*np.exp(-((h+58)/13)**2)
         o=o+2.6*np.exp(-np.abs(a)/.13)*ss(60,40,h)*ss(-62,-40,h)   # the bar down the face
         o=o+2.2*np.exp(-((h-19)/3.4)**2)*(np.cos(a)>.2)   # the brow
         cr=CROWN+2.5*np.sin(a*2+.6);o=lerp_(o,np.minimum(o,2.4),np.exp(-((h-cr)/5.)**2))+1.6*np.exp(-((h-cr-10)/5.)**2)+2.2*np.exp(-((h-cr+11)/6.)**2)*(.6+.4*np.sin(a*9+2))
@@ -66,7 +66,7 @@ def sack(G):
     nu,nv=260,130;X,_=G.sheet(lambda U,V_:fn(U,V_*.802),nu,nv,2.2,SACK,'head',out=lambda P:P-(HC-UH*10),closed=True,name='sack',uvs=(340,230),lw=1.25,tb=.03);CREASE(G);p=G.B.P[-1]
     # the slit: torn, not cut. Its faces go, front and back of the cloth
     u=np.tile(np.linspace(0,1,nu,endpoint=False),nv);v=np.repeat(np.linspace(0,1,nv),nu);a=np.tile(A(u),2);h=np.tile(62-122*(v*.802-.15)/.53,2);z=np.interp(a,np.linspace(-1.2,1.3,46),r.normal(size=46))
-    in_=(a>.16)&(a<1.10)&(np.abs(h-10.3-1.2*np.sin(a*5))<(5.6+1.6*z)*np.clip(1-np.abs((a-.63)/.47),0,1)**.42);p['F']=p['F'][in_[p['F']].sum(1)<2]
+    in_=(a>.16)&(a<1.0)&(np.abs(h-10.3-1.2*np.sin(a*5))<(5.6+1.6*z)*np.clip(1-np.abs((a-.63)/.47),0,1)**.42);p['F']=p['F'][in_[p['F']].sum(1)<2]
     # threads across it and out of it, a seam over the top with its stitches
     for q,l in ((.30,8),(.96,15)): s=sh(np.array(q),np.array(16.),6.5);G.tube(spline([s,s-UH*l*.5+FH*1.5*np.cos(q)+RH*(1.5*np.sin(q)+1),s-UH*l+RH*(r.normal()*2)],8),.75,HEMP,'head',m=5,name='thread',lw=.4,tb=.15)
     for q in np.linspace(-.9,.9,9): 
@@ -120,7 +120,7 @@ def smock(G):
         X,_=G.sheet(lambda U,V_:at(a0+(U-.5)*w*(1+.1*np.sin(V_*5)),h0+(.5-V_)*l+2*np.sin(U*7+a0),2.0),26,22,1.5,m,b,out=OUT,name='patch',uvs=(w*90,l),lw=.9,tb=t)
         for row,v in ((X[0],1),(X[-1],1),(X[:,0],0),(X[:,-1],0)):
             for k in np.linspace(.14,.86,4): c=row[int(k*(len(row)-1))];R=tn(np.array(a0),np.array(float(h0)));d=(UP if v else R[0])*3.2;G.tube(np.array([c-d+R[2]*.3,c+R[2]*1.8,c+d+R[2]*.3]),1.0,BONE,b,m=5,name='stitch',lw=.45,tb=-.1)
-    for a,h,q,run in ((.55,430,12,2.2),(1.15,392,9,3.),(.2,300,11,2.),(1.5,240,10,1.4)): G.stain(at(np.array(a),np.array(float(h)),1.),q,run,.85)
+    for a,h,q,run in ((.55,430,12,2.2),(.2,300,11,2.),(1.5,240,10,1.4)): G.stain(at(np.array(a),np.array(float(h)),1.),q,run,.85)
     for a in np.linspace(-.6,2.8,8): G.stain(at(np.array(a),hem(np.array(a))+4,1.),44,.15,.8,1)
     return at
 def girdle(G,at):
@@ -190,7 +190,7 @@ def bare_arm(G,start):
     def body(p):
         d=sd_cap(p,P(-.02,0,-2),P(.97),21.5,15.5);d=smin(d,sd_cap(p,E,Q(1.05),15.5,11.5),6)
         d=smin(d,sd_ell(p,P(.14,-1,5),ax,(31,46,31)),9);d=smin(d,sd_cap(p,P(.16,-2,13),P(.46,1,10),17,6),7)   # the cap; its middle head runs to a point half way down
-        d=smin(d,sd_ell(p,P(.62,12.5,2),ax,(19.5,33,19)),6);d=smin(d,sd_ell(p,P(.50,-12,3),ax,(19,40,19)),6);d=smin(d,sd_ell(p,P(.62,-9,9),ax,(10,26,10)),5)   # biceps, the long and the outer head of the triceps
+        d=smin(d,sd_ell(p,P(.58,10.5,2),ax,(20,54,19.5)),9);d=smin(d,sd_ell(p,P(.50,-12,3),ax,(19,40,19)),6);d=smin(d,sd_ell(p,P(.62,-9,9),ax,(10,26,10)),5)   # biceps, the long and the outer head of the triceps
         d=smin(d,sd_cap(p,P(.80,4,8),Q(.34,6,6),7.5,9.5),6)   # the muscle that crosses the bend from the upper arm to the thumb's side: it ties the two together. One limb with one outline: long masses, soft joins; short ones made a string of sausages
         d=smin(d,sd_ell(p,Q(.27,-6,3),ax2,(13,33,14)),6);d=smin(d,sd_ell(p,Q(.27,7,6),ax2,(12.5,33,12.5)),6)
         d=smin(d,np.linalg.norm(p-(E+bk*17.),axis=1)-6.,4.);d=smin(d,sd_cap(p,E+bk*15.5,Q(.8,-7,1),4.,3.),4)   # the elbow's point and the edge of the bone from it
@@ -213,7 +213,7 @@ def bare_arm(G,start):
     Cc=cKDTree(np.vstack([q for q,_,_ in sc]))
     def skin(p):
         d=body(p);n=np.abs(d)<9
-        if n.any(): e=d[n];q=p[n];e=smin(e,V_.query(q)[0]-1.5,2.2);g=2.6-K.query(q)[0];h=np.clip(.5+.5*(g-e)/1.6,0,1);e=e*(1-h)+g*h+1.6*h*(1-h);e=e+.9*np.exp(-(Cc.query(q)[0]/1.3)**2);d=d.copy();d[n]=e
+        if n.any(): e=d[n];q=p[n];e=smin(e,V_.query(q)[0]-1.5,2.2);g=1.95-K.query(q)[0];h=np.clip(.5+.5*(g-e)/1.6,0,1);e=e*(1-h)+g*h+1.6*h*(1-h);e=e+.9*np.exp(-(Cc.query(q)[0]/1.3)**2);d=d.copy();d[n]=e
         return d
     m=nrm(T-T2);cut=lambda p:(p-E)@nrm(T+T2)
     ends={'upperarm_n':lambda p:np.maximum(skin(p),np.minimum(cut(p)-7,np.linalg.norm(p-E,axis=1)-20)),'forearm_n':lambda p:np.maximum(skin(p),np.minimum(-cut(p)-7,np.linalg.norm(p-E,axis=1)-20))}
