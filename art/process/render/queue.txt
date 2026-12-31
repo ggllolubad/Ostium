@@ -7,13 +7,13 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd place1_eel_nest bash -c 'cd tools/art/events && python3 kit2/place.py eel_nest 2.4'
-cmd place1_singing_well bash -c 'cd tools/art/events && python3 kit2/place.py singing_well 2.4'
-cmd place1_flooded_armory bash -c 'cd tools/art/events && python3 kit2/place.py flooded_armory 2.4'
-cmd place1_abbess_ghost bash -c 'cd tools/art/events && python3 kit2/place.py abbess_ghost 2.4'
-cmd place1_tide_shrine bash -c 'cd tools/art/events && python3 kit2/place.py tide_shrine 2.4'
-cmd place1_corpse_cart bash -c 'cd tools/art/events && python3 kit2/place.py corpse_cart 2.4'
-cmd place1_lantern_keeper bash -c 'cd tools/art/events && python3 kit2/place.py lantern_keeper 2.4'
-cmd place1_starving_survivor bash -c 'cd tools/art/events && python3 kit2/place.py starving_survivor 2.4'
-cmd place1_collapsed_stair bash -c 'cd tools/art/events && python3 kit2/place.py collapsed_stair 2.4'
-cmd place1_bone_scribe bash -c 'cd tools/art/events && python3 kit2/place.py bone_scribe 2.4'
+cmd place2_eel_nest bash -c 'cd tools/art/events && python3 kit2/place.py eel_nest 2.4'
+cmd place2_tide_shrine bash -c 'cd tools/art/events && python3 kit2/place.py tide_shrine 2.4'
+cmd place2_frozen_scout bash -c 'cd tools/art/events && python3 kit2/place.py frozen_scout 2.4'
+cmd place2_steam_vent bash -c 'cd tools/art/events && python3 kit2/place.py steam_vent 2.4'
+cmd place2_rime_meltwater_font bash -c 'cd tools/art/events && python3 kit2/place.py rime_meltwater_font 2.4'
+cmd place2_rime_hanging_climber bash -c 'cd tools/art/events && python3 kit2/place.py rime_hanging_climber 2.4'
+cmd place2_abandoned_anvil bash -c 'cd tools/art/events && python3 kit2/place.py abandoned_anvil 2.4'
+cmd place2_storm_capacitor bash -c 'cd tools/art/events && python3 kit2/place.py storm_capacitor 2.4'
+cmd place2_foundry_shift_bell bash -c 'cd tools/art/events && python3 kit2/place.py foundry_shift_bell 2.4'
+cmd place2_foundry_cooling_rack bash -c 'cd tools/art/events && python3 kit2/place.py foundry_cooling_rack 2.4'
