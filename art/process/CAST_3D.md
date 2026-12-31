@@ -16,6 +16,7 @@ Add every new ruling here, with the date, the hour it is given.
 
 ## Done (A+ unless said; state in `PLAN_3D.md`)
 Bulwark (`bulwark`), Last Bastion (hounskull with a blunt muzzle, the lower of two versions), Ironwarden, Thornguard; Duelist, Bladedancer (upright, showy, knows he is watched), Bloodletter (hunched over his work; buckle a little off the midline is right, leave it), Executioner. Doors face the enemies.
+Cole, 2026-12-31: the surgeon's sleeves are rolled above the elbow, his saw hand is a true left hand seen from its back; the Executioner holds the great sword low, arms reaching down, right hand by the guard and left by the pommel (shown both, "yes"); forearms of 23 cm on the Duelist and the Bladedancer (shown both, "yes").
 
 ## To come, in this order
 | Hero | Key | What Cole wants |
