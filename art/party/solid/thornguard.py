@@ -17,7 +17,7 @@ import bulwark as BW
 from studio import run
 FIG='thornguard'
 ORDER=[('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(key='bulwark__thornguard',order=ORDER,whole=('15_forearm_n','17_hand_n'),rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
+RIGS={FIG:dict(key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n'),rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
 SACK,SHIRT,TAN=QUILT,35,26
 # ---- the head
 HC=V(60,602,16);HY=20.;HP=np.radians(-13);FH=fwd(HY)*np.cos(HP)+UP*np.sin(HP);RH=rgt(HY);UH=np.cross(RH,FH);UH=UH if UH[1]>0 else -UH
@@ -60,7 +60,7 @@ def sack(G):
         # below the helm it goes in to the cord
         nk=lambda al,o,h_:HC+UH*np.asarray(h_,float)[...,None]-FH*6+FH*(np.cos(al)*(NKF+o))[...,None]+RH*(np.sin(al)*(NKS+o))[...,None]
         k=(V_>=.68)&(V_<.80);t=np.clip((V_-.68)/.12,0,1);p0=sh(a,-60.,off(a,np.full(a.shape,-60.)));g_=off(a,np.full(a.shape,TIE+4.))-5.;p1=nk(a,g_*.8,np.full(a.shape,TIE));m_=sh(a,-73.,off(a,np.full(a.shape,-70.))-1.);w=t[...,None];P=(1-w)**2*p0+2*w*(1-w)*m_+w**2*p1;X[k]=P[k]
-        l=V_>=.80;t=np.clip((V_-.80)/.20,0,1);hm=np.interp(U,np.linspace(0,1,240),hem);ar_=np.exp(-((a-1.57)/.6)**2);bk_=1-ss(1.7,2.3,np.abs(a));lo=trunk(a,np.full(a.shape,496.)-30*hm-10*np.cos(a-.5)+6*np.sin(a*2+1)+46*ar_,17+12*bk_+4.5*np.sin(a*9+1)+3*np.sin(a*17+1)-30*ar_);mi=trunk(a,546.+0*a,21+11*bk_+5*np.sin(a*9+.6)-24*ar_);w=t[...,None];P=(1-w)**2*p1+2*w*(1-w)*(mi*.7+p1*.3)+w**2*lo;X[l]=P[l]
+        l=V_>=.80;t=np.clip((V_-.80)/.20,0,1);hm=np.interp(U,np.linspace(0,1,240),hem);ar_=np.exp(-((a-1.38)/.72)**2);bk_=1-ss(1.7,2.3,np.abs(a));lo=trunk(a,np.full(a.shape,496.)-30*hm-10*np.cos(a-.5)+6*np.sin(a*2+1)+46*ar_,17+12*bk_+4.5*np.sin(a*9+1)+3*np.sin(a*17+1)-30*ar_);mi=trunk(a,546.+0*a,21+11*bk_+5*np.sin(a*9+.6)-24*ar_);w=t[...,None];P=(1-w)**2*p1+2*w*(1-w)*(mi*.7+p1*.3)+w**2*lo;X[l]=P[l]
         return X
     G.sheet(lambda U,V_:fn(U,.798+.202*V_),330,44,2.4,SACK,'torso',out=lambda P:P-(HC-UH*150)-P*0+V(0,0,0),closed=True,name='sack skirt',uvs=(420,70),lw=1.2,tb=-.05)
     nu,nv=260,130;X,_=G.sheet(lambda U,V_:fn(U,V_*.802),nu,nv,2.2,SACK,'head',out=lambda P:P-(HC-UH*10),closed=True,name='sack',uvs=(340,230),lw=1.25,tb=.03);CREASE(G);p=G.B.P[-1]
@@ -120,7 +120,7 @@ def smock(G):
         X,_=G.sheet(lambda U,V_:at(a0+(U-.5)*w*(1+.1*np.sin(V_*5)),h0+(.5-V_)*l+2*np.sin(U*7+a0),2.0),26,22,1.5,m,b,out=OUT,name='patch',uvs=(w*90,l),lw=.9,tb=t)
         for row,v in ((X[0],1),(X[-1],1),(X[:,0],0),(X[:,-1],0)):
             for k in np.linspace(.14,.86,4): c=row[int(k*(len(row)-1))];R=tn(np.array(a0),np.array(float(h0)));d=(UP if v else R[0])*3.2;G.tube(np.array([c-d+R[2]*.3,c+R[2]*1.8,c+d+R[2]*.3]),1.0,BONE,b,m=5,name='stitch',lw=.45,tb=-.1)
-    for a,h,q,run in ((.50,436,7,.5),(.62,430,4.5,.2),(.40,429,4,3.),(.56,424,5,2.4),(.70,439,2.6,.1),(.34,440,2.2,.1),(.47,416,3,3.5),(.2,300,11,2.),(1.5,240,10,1.4)): G.stain(at(np.array(a),np.array(float(h)),1.),q,run,.85)
+    for a,h,q,run in ((.52,433,15,.7),(.46,430,12,1.6),(.60,428,11,2.4),(.53,424,11,1.2),(.2,300,11,2.),(1.5,240,10,1.4)): G.stain(at(np.array(a),np.array(float(h)),1.),q,run,.85)
     for a in np.linspace(-.6,2.8,8): G.stain(at(np.array(a),hem(np.array(a))+4,1.),44,.15,.8,1)
     return at
 def girdle(G,at):
@@ -233,14 +233,32 @@ def bare_arm(G,start):
         for i in g.choice(z,m,replace=False): G.stain(X_[i]-UP*3+d_[i]*5,g.uniform(3.,5.),g.uniform(4,9),.95)
     for t in tips[::3]: G.stain(t,2.6,.1,.95)
     G.stain(E+bk*16+V(0,-4,10),22,.3,.75,1);G.stain(P(.98,14,12),9,.4,.8,1);G.stain(S+V(-26,-14,20),18,.4,.5,1);G.stain(P(.34,-14,20),11,.4,.45,1)
-    # what is left of the sleeve: a rag over the cap, sunk on the skin
-    I=caster(G,'upperarm_n',skip=('briar','spike','twist','cut'));cu=r.uniform(0,1,26);cu[-1]=cu[0];up=-T;C=S+T*30
+    # a short sleeve, torn off above the wire. Its end is a round of cloth about the joint itself, so that however the arm turns it sits in the armhole the same way; one long rent shows the cuts
+    I=caster(G,'upperarm_n',skip=('briar','spike','twist','cut'));cu=r.uniform(0,1,30);cu[-1]=cu[0];C=J['upperarm_n'].copy()+V(0,0,11);RB=37.
     def slv(U,V_):
-        p=U*2*np.pi;e=.36+.46*np.interp(U,np.linspace(0,1,26),cu)**1.4-.12*np.cos(p-np.pi*.5);t=.02+(e-.02)*V_;d=nrm(up*np.cos(t*np.pi/2)[...,None]*1.15+(fr*np.cos(p)[...,None]+o*np.sin(p)[...,None])*np.sin(t*np.pi/2)[...,None]);X=lie(I,(C+d*30).reshape(-1,3),d.reshape(-1,3),0.,back=80,sm=0).reshape(d.shape)
-        return X+d*(1.9+(1.5*np.sin(p*5+1)+1.0*np.sin(p*11+V_*3))*V_*.9+1.6*np.exp(-((V_-.62-.1*np.sin(p*3))/.10)**2))[...,None]
-    G.sheet(slv,170,34,1.8,SHIRT,'upperarm_n',out=lambda p:p-C,closed=True,name='rag',uvs=(230,60),lw=1.1,tb=-.10)
-    for i in range(14): u=r.random();p=slv(np.array([[u]]),np.array([[1.]]))[0,0];l=r.uniform(5,14);n=nrm(p-C);G.tube(spline([p,p-UP*l*.5+n*1.2,p-UP*l+fr*r.normal()*2+n*.6],6),.75,SHIRT,'upperarm_n',m=5,name='thread',lw=.4,tb=.05)
-    G.stain(slv(np.array([[.25]]),np.array([[.9]]))[0,0],10,1.4,.8)
+        p=U*2*np.pi;rent=np.exp(-np.abs((p-1.62)/.40)**2.4);e=(.17+.13*np.interp(U,np.linspace(0,1,30),cu)-.24*rent)*L+RB*1.35;l=e*V_   # l: the way along the cloth from its closed end
+        q=np.clip(l/(RB*np.pi/2),0,1);th=q*np.pi/2;dn=np.maximum(l-RB*np.pi/2,0);side=fr*np.cos(p)[...,None]+o*np.sin(p)[...,None];w=ss(.15,.9,q)
+        X=C+T*(-RB*np.cos(th)+dn)[...,None]+side*(RB*np.sin(th))[...,None];a=(C@T)+(-RB*np.cos(th)+dn);ax_=S+T*((X-S)@T)[...,None];Y=lie(I,(ax_+side*10).reshape(-1,3),side.reshape(-1,3),0.,back=80,sm=0).reshape(X.shape)
+        rr=np.maximum(((X-ax_)*side).sum(-1),np.where(q>.55,((Y-ax_)*side).sum(-1)+2.2,0));return ax_+side*(rr+w*(1.7*np.sin(p*7+1+l*.05)+1.1*np.sin(p*13+2)))[...,None]
+    G.sheet(slv,200,50,2.,SHIRT,'upperarm_n',out=lambda p:p-(C+T*12),closed=True,name='rag',uvs=(230,90),lw=1.15,tb=-.10)
+    for i in range(16): u=r.random();p=slv(np.array([[u]]),np.array([[1.]]))[0,0];l=r.uniform(5,14);n=nrm(p-S-T*((p-S)@T));G.tube(spline([p,p+T*l*.5+n*1.,p+T*l+fr*r.normal()*2-n*.4],6),.75,SHIRT,'upperarm_n',m=5,name='thread',lw=.4,tb=.05)
+    G.stain(slv(np.array([[.20]]),np.array([[.93]]))[0,0],12,1.2,.8)
+def armhole(G):
+    """the hole the sleeve was torn from: the tunic's cloth goes round the joint, frayed at the edge, a seam's stitches left in it, dark inside"""
+    C=J['upperarm_n']
+    for p in G.B.P: # the sack's skirt is torn away over the joint: the hole lies on the tunic, not on the sack, and the arm clear before both
+        if p['name']=='sack skirt': m=p['V'][p['F']].mean(1);p['F']=p['F'][~((np.hypot(m[:,0]-C[0],m[:,1]-C[1])<50)&(m[:,2]>0))]
+    I=caster(G,'torso');r=np.random.default_rng(77);n1=np.interp(np.linspace(0,1,400),np.linspace(0,1,41),np.r_[(q:=r.uniform(-1,1,40)),q[0]])
+    f=lambda U,rad:C*V(1,1,0)+V(1,0,0)*(np.cos(U*2*np.pi)*rad)[...,None]+UP*(np.sin(U*2*np.pi)*rad)[...,None]
+    g=np.stack(np.meshgrid(np.linspace(0,1,40,endpoint=False),np.linspace(2,40,9)),-1).reshape(-1,2);Q=f(g[:,0],g[:,1])+V(0,0,220);loc,_,_=I.intersects_location(Q,np.broadcast_to(V(0,0,-1.),Q.shape),multiple_hits=False);A_=np.c_[loc[:,:2]-C[:2],np.ones(len(loc))];co=np.linalg.lstsq(A_,loc[:,2],rcond=None)[0];co[2]+=(loc[:,2]-A_@co).max()+1.;zp=lambda P:(P[...,:2]-C[:2])@co[:2]+co[2];print('armhole plane',co.round(2))   # it stands clear of whatever is worn under it there
+    ed=lambda U:36.+2.6*np.interp(U%1,np.linspace(0,1,400),n1)
+    def lip(U,V_): # the torn edge, turned up a little; then the tunic's own shoulder, from the hole down on to the breast, the back and up under the sack at the neck
+        c,q=np.cos(U*2*np.pi),np.sin(U*2*np.pi);A=f(U,ed(U));A[...,2]=zp(A)+2.5;M_=f(U,ed(U)+13.);M_[...,2]=zp(M_)-1.;E_=trunk(1.57-1.05*c,497+36*q,7.+3*c);w=V_[...,None];P=(1-w)**2*A+2*w*(1-w)*M_+w**2*E_
+        P[...,2]+=(1.5*np.sin(U*2*np.pi*9)*(1-V_)+2.2*np.sin(U*2*np.pi*7+1)*np.sin(V_*np.pi));return P
+    G.sheet(lip,220,30,2.2,SHIRT,'torso',out=V(0,0,1.),closed=True,name='armhole',uvs=(300,60),lw=1.05,tb=-.06)
+    def dark(U,V_): P=f(U,ed(U)*V_*1.05);P[...,2]=zp(P);return P
+    G.sheet(dark,72,8,1.,BLACK,'torso',out=V(0,0,1.),closed=True,name='armhole dark',lw=0,tint=0)
+    for u in np.linspace(0,1,15)[:-1]+.02: a=lip(np.array([[u-.006]]),np.array([[.10]]))[0,0];b=lip(np.array([[u+.006]]),np.array([[.24]]))[0,0];G.tube(np.array([a,(a+b)/2+V(0,0,1.6),b]),.9,HEMP,'torso',m=5,name='stitch',lw=.45,tb=.05)
 def gauntlet(G,s):
     """the shared gauntlet with a short cuff, so that the arm is seen, and its knuckle-studs drawn out to spikes"""
     P=G.B.P   # the shared cuff went with the forearm's plates
@@ -268,7 +286,7 @@ def make(name=FIG):
     at=smock(G);BW.legs(G,'base')
     s=len(P);BW.arms(G,'base');drop_parts(G,s,bones=('upperarm_n','forearm_n'));P[s:]=[p for p in P[s:] if p['name']!='loop'];k=len(G.st)   # no wrist loop: its shadow lay on the skirt like a pattern
     bare_arm(G,s);gauntlet(G,s)
-    helm_under(G);off=sack(G);crown(G,off);chains(G,at);girdle(G,at);scourge(G,at);rg=back_ring(G,at)
+    helm_under(G);off=sack(G);crown(G,off);armhole(G);chains(G,at);girdle(G,at);scourge(G,at);rg=back_ring(G,at)
     s=len(P);BW.door(G,'base');drop_parts(G,s,names=('bolt','stump'));[p.update(tb=p['tb']-.16) for p in P[s:] if p['name'] in ('plank','splinter')];spiked_door(G)
     e=stone(G)
     for q in P:
