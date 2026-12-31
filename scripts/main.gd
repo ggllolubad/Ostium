@@ -3429,10 +3429,10 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 					Vfx.element(fx_layer, to, elem)
 			"spell":
 				if tv == targets[0]:
+					Sfx.play(_travel_sound(elem), {"pos": from})
 					if elem == "lightning":
 						Vfx.bolt(fx_layer, from, to, Vfx.EL.lightning)
 					else:
-						Sfx.play("projectile", {"pos": from})
 						await Vfx.projectile(fx_layer, from, to, Vfx.EL.get(elem, Color("c8b8e8")))
 				Vfx.element(fx_layer, to, elem if elem != "" else "void")
 			"shield":
@@ -3489,6 +3489,10 @@ func _strike_in_front(v: UiUnit, t0: float, t1: float) -> void:
 			field.move_child(c, at)
 			at += 1
 
+## What a spell sounds like crossing the room: each course has its own; anything else keeps the plain whoosh.
+func _travel_sound(elem: String) -> String:
+	return "travel." + elem if elem in Data.ELEMENTS else "projectile"
+
 ## Effects for a keyframed motion: timed to the clip's impact (or the moment a thrown thing leaves the hand), and
 ## shaped by how the clip delivers it (data/motions/*.json "fx").
 func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem: String) -> void:
@@ -3516,7 +3520,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		var first: UiUnit = targets[0] if not targets.is_empty() else null
 		if first != null:
 			var to: Vector2 = first.position + first.body_point()
-			Sfx.play("projectile", {"pos": from})
+			Sfx.play("projectile" if fx.begins_with("flask") else _travel_sound(elem), {"pos": from})
 			match fx:
 				"flask", "flask_high", "flask_ally":
 					await Vfx.thrown(fx_layer, from, to, v.held_texture("flask"), 0.42 if fx == "flask" else 0.55, 90.0 if fx == "flask" else 190.0, v.held_density("flask"))

@@ -1473,8 +1473,8 @@
  },
  "cast.frost": {
   "sources": [
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, surface cracking, fissure, fast, hard-003.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav"
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Ice Shard Projectile_Launch_01.wav",
+   "Sonniss GDC 2018/Gregor Quendel - Designed Ice/Designed Ice - EVO23 - Melodic cracking texture 2.wav"
   ],
   "synth": []
  },
@@ -1487,22 +1487,23 @@
  },
  "cast.toxin": {
   "sources": [
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAInsc_Insectoid Creature Tremble Attack Long 1_SNDBTS_VB-SE.wav"
+   "Sonniss GDC 2020/Bluezone - Cave Creature Sound Effects/Bluezone_BC0272_creature_texture_mud_006.wav",
+   "Sonniss GDC 2020/Articulated Sounds - Bubbles Water & Aquariums/LIQUID BUBBLE Sequence, Medium Force, 04.wav",
+   "Sonniss GDC 2018/SoundMorph - ELEMENTAL/Elemental - Acid Cast_2.wav"
   ],
   "synth": []
  },
  "cast.void": {
   "sources": [
-   "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAEthr_Ethereal Entity Grim Pain Long 4_SNDBTS_VB-SE.wav"
+   "Sonniss GDC 2020/Stefano Cremona - Explosions/DeepExplosion02.wav",
+   "Sonniss GDC 2018/Gamemaster Audio - Magic and Spell Sounds/dark_portal_wind_effect_04.wav"
   ],
   "synth": []
  },
  "cast.water": {
   "sources": [
-   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+   "Sonniss GDC 2020/David Dumais Audio - Water Magic 1/Magic_Spells_CastLong_Water_General05.wav",
+   "Sonniss GDC 2020/David Dumais Audio - Water Magic 1/Magic_Spells_CastShort_Water_General07.wav"
   ],
   "synth": []
  },
@@ -1876,18 +1877,17 @@
  },
  "hit.fire": {
   "sources": [
-   "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
-   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
-   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav"
+   "Basic Spell Impacts/Fire Spell Impacts/Fire Spell Impact 5.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Impact_01.wav",
+   "Sonniss GDC 2020/InspectorJ - Party Pack/Party-Pack_Match_Ignite_02-03.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Launch_01.wav"
   ],
   "synth": []
  },
  "hit.frost": {
   "sources": [
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav"
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Ice Shard  Projectile_Impact_01.wav",
+   "Sonniss GDC 2020/David Dumais Audio - Ice & Frost Magic 1/Magic_Spells_Impact_Ice13.wav"
   ],
   "synth": []
  },
@@ -1929,23 +1929,25 @@
  },
  "hit.toxin": {
   "sources": [
-   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various16.wav",
+   "Sonniss GDC 2020/Bluezone - Cave Creature Sound Effects/Bluezone_BC0272_creature_texture_mud_006.wav",
+   "Sonniss GDC 2018/Glitchedtones - Impact/Impact - Dark Bass 05.wav"
   ],
   "synth": []
  },
  "hit.void": {
   "sources": [
-   "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
-   "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
-   "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Distortion_02_IMA_Death Whistle Samples.wav"
+   "Sonniss GDC 2018/c2caudio – Sci Fi Audio Samples/Explosion Warped.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Rogue Waves - Druid Magic/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+   "Sonniss GDC 2019/Airborne Sound - Airy Whooshes/Whoosh,Sound Design,Airy,Full,Forceful,Soft.wav"
   ],
   "synth": []
  },
  "hit.water": {
   "sources": [
-   "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+   "Sonniss GDC 2016/Mattia Cellotto - Rocks Momentum/Glacial Lake - Large Size Rock Splashes - 5 Meters. Water,Splash,Large,Rock,Impact,Various_06.wav",
+   "Sonniss GDC 2018/Soundrangers - Hydrology Bubbles and Splashes/fish_small_jump_04.wav",
+   "Sonniss GDC 2020/Wav Junction Sound Effects - Footsteps/0014_Footsteps_water_puddle_single_splashes.wav"
   ],
   "synth": []
  },
@@ -5245,6 +5247,49 @@
   "sources": [
    "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
    "Sonniss GDC 2026/Epic Stock Media - Fantasy Game 2 - Sound Kit for Enchanted Realms/MAGAngl_Magic Light Spell Enchantment Potion Effect Tonal Bright 03_ESM_FG2.wav"
+  ],
+  "synth": []
+ },
+ "travel.fire": {
+  "sources": [
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Launch_03.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/CB Sound Design - Whoosh And Push/W_a_P_Spell_Whoosh_19.wav"
+  ],
+  "synth": []
+ },
+ "travel.frost": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/CB Sound Design - Whoosh And Push/W_a_P_Spell_Whoosh_19.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Elemental Mutation Whooshes and Impacts/GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05_ESM_EMWI.wav",
+   "Sonniss GDC 2020/David Dumais Audio - Ice & Frost Magic 1/Magic_Spells_CastShort_Ice_General24.wav"
+  ],
+  "synth": []
+ },
+ "travel.lightning": {
+  "sources": [
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Electric Spell_Launch_01.wav",
+   "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_ElectricitySpells_Spell2-002.wav"
+  ],
+  "synth": []
+ },
+ "travel.water": {
+  "sources": [
+   "Sonniss GDC 2019/BlueZone - Lake Wave Sound Effects/Bluezone_BC0252_isolated_lake_wave_02_04.wav",
+   "Sonniss GDC 2019/Airborne Sound - Airy Whooshes/Whoosh,Sound Design,Airy,Full,Soft,Buffet,Medium.wav"
+  ],
+  "synth": []
+ },
+ "travel.toxin": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/CB Sound Design - Whoosh And Push/W_a_P_Spell_Whoosh_19.wav",
+   "Sonniss GDC 2020/Bluezone - Cave Creature Sound Effects/Bluezone_BC0272_creature_texture_mud_006.wav"
+  ],
+  "synth": []
+ },
+ "travel.void": {
+  "sources": [
+   "Sonniss GDC 2019/Airborne Sound - Airy Whooshes/Whoosh,Sound Design,Airy,Full,Soft,Shudder,Very Slow,Aftershock.wav",
+   "Sonniss GDC 2019/L.A. Sounds - Transition Movement Pack 002/Whoosh Vacuum Movement Medium.wav"
   ],
   "synth": []
  }

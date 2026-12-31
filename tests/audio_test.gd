@@ -46,6 +46,9 @@ func _initialize() -> void:
 		ok(load("res://scripts/main.gd").CLIP_SOUNDS[c].keys().all(func(k): return set_d.has(k)), "%s: every motion with its own sound exists" % c)
 	ok(A.weapon_of("crab") == "claw" and A.weapon_of("magma_hound") == "bite", "creatures strike with claws and jaws")
 	ok(Data.ENEMIES.keys().all(func(k): return A.weapons.has(k)), "every creature has a weapon class")
+	for el in Data.ELEMENTS:
+		for part in ["cast", "travel", "hit"]:
+			ok(A.resolve(part + "." + el).get("id", "") == part + "." + el, "%s.%s has its own sound" % [part, el])
 	ok(A.resolve("no.such.event").is_empty(), "unknown id is silent")
 	# every shop, stop, elite and ruler has its own music id, and falls back until its piece exists
 	var rulers := Data.ENEMIES.keys().filter(func(k): return String(Data.ENEMIES[k].get("tier", "")) == "boss")

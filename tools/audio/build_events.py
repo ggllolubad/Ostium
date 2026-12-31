@@ -175,6 +175,8 @@ def build():
         E["cast." + el] = ev("SFX", "casting a %s spell (charge-up)" % el, 1)
     E["cast"] = ev("SFX", "casting (no course)", 1)
     E["projectile"] = ev("SFX", "a projectile in flight", 2)
+    for el in ELEMENTS:
+        E["travel." + el] = ev("SFX", "a %s spell crossing to its target" % el, 2, fallback="projectile")
     E["intent.attack"] = ev("SFX", "foe telegraphs an attack", 3)
     E["intent.buff"] = ev("SFX", "foe buffs", 3)
     E["intent.debuff"] = ev("SFX", "foe curses", 3)

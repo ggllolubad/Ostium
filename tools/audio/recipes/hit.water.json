@@ -1,88 +1,13 @@
 {
  "event": "hit.water",
  "bus": "sfx",
- "variants": 4,
- "seed": 7,
- "note": "Water damage landing.",
+ "variants": 1,
  "lufs": -16,
- "layers": [
-  {
-   "src": "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
-   "gain_db": 0,
-   "pitch": [
-    -1,
-    1
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 90
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.04,
-     "decay": 0.2,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.0795,
-    0.4795
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/344 Audio - Elemental Palette Designed Vol. 1/WATRMisc_Water, Liquid Impact, Bubble, Sci Fi, Hit 04_344 Audio_Elemental Palette Designed Vol 1.wav",
-   "gain_db": -6,
-   "pitch": [
-    0,
-    4
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 300
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.02,
-     "decay": 0.2,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": "hit:*",
-   "len": 0.28
-  }
- ],
- "chain": [
-  {
-   "fx": "hpf",
-   "hz": 70
-  },
-  {
-   "fx": "comp",
-   "thresh": -18,
-   "ratio": 3,
-   "attack": 3,
-   "release": 80
-  },
-  {
-   "fx": "reverb",
-   "room": 0.25,
-   "damp": 0.5,
-   "wet": 0.12,
-   "dry": 1.0
-  }
- ],
- "tail": 0.2,
- "max_len": 0.5,
- "fade_out": 0.1,
+ "note": "2026-12-30: take New 3 of tools/audio/courses/water_hit.py (Listening Room round 48).",
+ "layers": [],
  "locked": true,
  "kept": [
-  "water_01"
+  "water_05"
  ],
- "by": "sfx2015"
+ "by": "courses"
 }

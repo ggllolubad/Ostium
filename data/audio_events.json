@@ -978,7 +978,8 @@
    "desc": "fire damage landing",
    "tier": 1,
    "files": [
-    "hit/fire/fire_04.wav"
+    "hit/fire/fire_05.wav",
+    "hit/fire/fire_06.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -989,14 +990,14 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "8a198e9c3d"
+   "recipe_hash": "9e80513faa"
   },
   "hit.frost": {
    "bus": "SFX",
    "desc": "frost damage landing",
    "tier": 1,
    "files": [
-    "hit/frost/frost_01.wav"
+    "hit/frost/frost_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1007,7 +1008,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "597427bf2b"
+   "recipe_hash": "31994d24be"
   },
   "hit.lightning": {
    "bus": "SFX",
@@ -1032,7 +1033,7 @@
    "desc": "water damage landing",
    "tier": 1,
    "files": [
-    "hit/water/water_01.wav"
+    "hit/water/water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1043,14 +1044,14 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "845d43352f"
+   "recipe_hash": "2605befd27"
   },
   "hit.toxin": {
    "bus": "SFX",
    "desc": "toxin damage landing",
    "tier": 1,
    "files": [
-    "hit/toxin/toxin_03.wav"
+    "hit/toxin/toxin_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1061,14 +1062,14 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "19736cb8db"
+   "recipe_hash": "c86f86cb42"
   },
   "hit.void": {
    "bus": "SFX",
    "desc": "void damage landing",
    "tier": 1,
    "files": [
-    "hit/void/void_01.wav"
+    "hit/void/void_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1079,7 +1080,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "0b0fba8c96"
+   "recipe_hash": "c1524aecdc"
   },
   "block.gain": {
    "bus": "SFX",
@@ -2712,8 +2713,7 @@
    "desc": "casting a frost spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/frost/frost_01.wav",
-    "cast/frost/frost_02.wav"
+    "cast/frost/frost_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2724,7 +2724,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "3d476222e6"
+   "recipe_hash": "70b9d9bd36"
   },
   "cast.lightning": {
    "bus": "SFX",
@@ -2749,8 +2749,7 @@
    "desc": "casting a water spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/water/water_01.wav",
-    "cast/water/water_02.wav"
+    "cast/water/water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2761,14 +2760,14 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "78dc92d7bc"
+   "recipe_hash": "642f0a83eb"
   },
   "cast.toxin": {
    "bus": "SFX",
    "desc": "casting a toxin spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/toxin/toxin_03.wav"
+    "cast/toxin/toxin_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2779,14 +2778,14 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "0d984f3b31"
+   "recipe_hash": "95ce84e5c6"
   },
   "cast.void": {
    "bus": "SFX",
    "desc": "casting a void spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/void/void_03.wav"
+    "cast/void/void_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2797,7 +2796,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "d7e29828ac"
+   "recipe_hash": "500a125f92"
   },
   "cast": {
    "bus": "SFX",
@@ -30966,6 +30965,120 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03
+  },
+  "travel.fire": {
+   "bus": "SFX",
+   "desc": "a fire spell crossing to its target",
+   "tier": 2,
+   "files": [
+    "travel/fire/fire_05.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "final",
+   "recipe_hash": "d26df9f409",
+   "fallback": "projectile"
+  },
+  "travel.frost": {
+   "bus": "SFX",
+   "desc": "a frost spell crossing to its target",
+   "tier": 2,
+   "files": [
+    "travel/frost/frost_05.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "final",
+   "recipe_hash": "38f8ba5941",
+   "fallback": "projectile"
+  },
+  "travel.lightning": {
+   "bus": "SFX",
+   "desc": "a lightning spell crossing to its target",
+   "tier": 2,
+   "files": [
+    "travel/lightning/lightning_05.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "final",
+   "recipe_hash": "8182c1d611",
+   "fallback": "projectile"
+  },
+  "travel.water": {
+   "bus": "SFX",
+   "desc": "a water spell crossing to its target",
+   "tier": 2,
+   "files": [
+    "travel/water/water_05.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "final",
+   "recipe_hash": "e5665cc2b0",
+   "fallback": "projectile"
+  },
+  "travel.toxin": {
+   "bus": "SFX",
+   "desc": "a toxin spell crossing to its target",
+   "tier": 2,
+   "files": [
+    "travel/toxin/toxin_05.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "final",
+   "recipe_hash": "be61b12af4",
+   "fallback": "projectile"
+  },
+  "travel.void": {
+   "bus": "SFX",
+   "desc": "a void spell crossing to its target",
+   "tier": 2,
+   "files": [
+    "travel/void/void_05.wav"
+   ],
+   "vol_db": 0.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.5,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "status": "final",
+   "recipe_hash": "e8195894aa",
+   "fallback": "projectile"
   }
  },
  "hero_voices": {

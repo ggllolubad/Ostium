@@ -1,0 +1,13 @@
+{
+ "event": "travel.void",
+ "bus": "sfx",
+ "variants": 1,
+ "lufs": -23,
+ "note": "2026-12-30: take New 3 of tools/audio/courses/void_hole.py (Listening Room round 48).",
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "void_05"
+ ],
+ "by": "courses"
+}

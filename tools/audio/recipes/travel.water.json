@@ -1,0 +1,13 @@
+{
+ "event": "travel.water",
+ "bus": "sfx",
+ "variants": 1,
+ "lufs": -23,
+ "note": "2026-12-30: take C of tools/audio/courses/build.py (Listening Room round 48).",
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "water_05"
+ ],
+ "by": "courses"
+}

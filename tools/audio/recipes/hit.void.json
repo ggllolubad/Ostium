@@ -1,117 +1,13 @@
 {
  "event": "hit.void",
  "bus": "sfx",
- "variants": 4,
- "seed": 7,
- "note": "Void damage landing.",
+ "variants": 1,
  "lufs": -16,
- "layers": [
-  {
-   "src": "Sonniss GDC 2026/Cinematic Sound Design - Ultra Transitions & Impacts/Transition Braam Slow Dark Creepy.wav",
-   "gain_db": 0,
-   "pitch": [
-    -2,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 90
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.04,
-     "decay": 0.2,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    2.5494,
-    2.9494
-   ]
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - Sinister Textures 4/DSGNErie_NoiseBoxHit_36_InMotionAudio_SinisterTextures4.wav",
-   "gain_db": -4,
-   "pitch": [
-    -3,
-    0
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 150
-    },
-    {
-     "fx": "env",
-     "attack": 0,
-     "hold": 0.02,
-     "decay": 0.2,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": "hit:*",
-   "len": 0.28
-  },
-  {
-   "src": "Sonniss GDC 2026/InMotionAudio - The Death Whistle/CREAEthr_Aztec Death Whistle Distortion_02_IMA_Death Whistle Samples.wav",
-   "gain_db": -12,
-   "pitch": [
-    -7,
-    -4
-   ],
-   "chain": [
-    {
-     "fx": "hpf",
-     "hz": 400
-    },
-    {
-     "fx": "reverse"
-    },
-    {
-     "fx": "env",
-     "attack": 0.01,
-     "hold": 0.0,
-     "decay": 0.05,
-     "curve": 1.5
-    }
-   ],
-   "start": 0.0,
-   "region": [
-    0.4987,
-    0.8987
-   ]
-  }
- ],
- "chain": [
-  {
-   "fx": "hpf",
-   "hz": 70
-  },
-  {
-   "fx": "comp",
-   "thresh": -18,
-   "ratio": 3,
-   "attack": 3,
-   "release": 80
-  },
-  {
-   "fx": "reverb",
-   "room": 0.25,
-   "damp": 0.5,
-   "wet": 0.12,
-   "dry": 1.0
-  }
- ],
- "tail": 0.2,
- "max_len": 0.5,
- "fade_out": 0.1,
+ "note": "2026-12-30: take New 1 of tools/audio/courses/void_hole.py (Listening Room round 48).",
+ "layers": [],
  "locked": true,
  "kept": [
-  "void_01"
+  "void_05"
  ],
- "by": "sfx2015"
+ "by": "courses"
 }
