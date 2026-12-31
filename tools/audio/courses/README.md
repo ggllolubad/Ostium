@@ -34,3 +34,7 @@ the shared `projectile` whoosh. Fire's travel and hits, frost's cast and hit and
 `conj2.py` makes two new takes for ten Conjunctions, told in the steps of the new effects (`Elements.conj`, branch
 `motion-revamp`) and built from the course picks. `conj_round.py` puts them first in round 49. Lockdown and Cryo-rot keep
 their first takes; Plasma, Electrocute and Neurotoxin keep round 47's.
+
+Round 49 shows each Conjunction's effect beside its sounds: clips filmed on branch `motion-revamp` with
+`tools/audio/listen/conj_film.gd.txt` (its `tests/elements_film.gd`, always the same foe), cut from the first frame of the
+effect so the clip and the sound start together, as in the game. Film again if the effects change.
