@@ -7,7 +7,7 @@
 // plank, two knees are in the ash of it, and there is more light in the window than there was.)
 void build() {
   const bool fed = GONE("wood"), cutd = GONE("her"), knelt = GONE("plank");
-  camera({-.56f, 1.06f, -1.62f}, {.07f, 1.24f, .30f}, 47); sun({-.75f, .70f, -.55f}, 1.15f, 10); lamp({.95f, .55f, -.45f}, 0xc4602a, 1.3f, 2.4f, 1, 6); lamp({1.6f, 2.4f, 1.8f}, 0x8a84b8, 1.6f, 4.5f, 1, 7); look("\"sun\":\"#f4dcc0\",\"sunk\":1.4,\"near\":2.0,\"amb\":\"#33303c\",\"ambk\":0.62,\"air\":\"#2a2832\",\"airz\":[2.6,9],\"airk\":0.9,\"fill\":\"#7a7694\",\"fillk\":0.22,\"bg\":\"#1c1a22\"");
+  camera({-.80f, 1.55f, -2.60f}, {.0f, .90f, .15f}, 50); lamp({-1.1f, 1.3f, -1.5f}, 0xffc890, 1.6f, 2.6f, 0); sun({-.75f, .70f, -.55f}, 1.15f, 10); lamp({.95f, .55f, -.45f}, 0xc4602a, 1.3f, 2.4f, 1, 6); lamp({1.6f, 2.4f, 1.8f}, 0x8a84b8, 1.6f, 4.5f, 1, 7); look("\"sun\":\"#f4dcc0\",\"sunk\":1.4,\"near\":2.0,\"amb\":\"#33303c\",\"ambk\":0.62,\"air\":\"#2a2832\",\"airz\":[2.6,9],\"airk\":0.9,\"fill\":\"#7a7694\",\"fillk\":0.22,\"bg\":\"#1c1a22\"");
   GOBO = [](v3 p) { float k = (3.4f - p.y) / .70f; v3 q = p + V(-.75f, .70f, -.55f) * k; float a = q.x + 2.25f, b = q.z + 1.70f; return .10f + .90f * ss(.95f, .55f, len2(a, b * .8f) + .15f * ns(V(q.x * 2, 1, q.z * 2))); };
   if (fed) { lamp({.10f, .55f, .30f}, 0xff8a34, 4.2f, 3.0f, 1, 6); } if (knelt) lamp({-.17f, .36f, -.62f}, 0xffb866, 2.2f, 1.9f, 1, 5);
   air(1.0f, 7.0f, [](v3 p) { return .03f + .07f * sat(ns(V(p.x * 1.6f, p.y * .8f, p.z * 1.6f)) + .1f) + .10f * ss(1.2f, .1f, p.y) * sat(.3f + ns(V(p.x * 2.2f, p.y * 2, p.z * 2.2f))); }, 0);
