@@ -1779,7 +1779,7 @@ func _codex_lessons() -> void:
 	var lp: Array = L.left
 	var rp: Array = L.right
 	_head("Tips", Vector2(lp[0], lp[1] - 6), lp[2], RUBRIC, 30)
-	var ids: Array = Tutor.data().get("order", [])
+	var ids: Array = Tutor.data().get("order", []).filter(func(id): return id != "endless" or Endless.open())   # not before that mode is unlocked
 	var heard := ids.filter(func(id): return Tutor.is_done(id)).size()
 	_lbl("%d of %d seen" % [heard, ids.size()], Vector2(lp[0], lp[1] + 26), Vector2(lp[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	var on := Tutor.enabled()

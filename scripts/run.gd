@@ -46,6 +46,10 @@ static func pick(arr: Array):
 static func has_asc(id: String) -> bool:
 	return r.get("asc", []).has(id)
 
+## How many times a vow is sworn: once at most, except on an endless descent, where a few may be sworn again.
+static func asc_n(id: String) -> int:
+	return r.get("asc", []).count(id)
+
 ## The current descent's shape (data/shapes.json). Saves from before shapes are Hunts.
 static func shape_id() -> String:
 	var k := String(r.get("shape", "hunt")) if not r.is_empty() else "hunt"
@@ -61,6 +65,8 @@ static func shape_of(k: String) -> Dictionary:
 static func layers() -> int:
 	if r.is_empty():
 		return LAYERS
+	if Endless.on():
+		return int(Endless.d().layers)   # an endless descent's worlds are shorter than a Hunt
 	var walked: int = r.get("map", {}).get("layers", []).size()   # the map it is on: a descent saved before a length changed keeps its own
 	return walked if walked > 0 else layers_of(shape_id())
 
@@ -266,6 +272,16 @@ const CONTENT_DMG := 1.1
 const PARTY_HP := [1.0, 0.5, 0.68, 1.0, 1.3]
 const PARTY_DMG := [1.0, 0.7, 0.82, 1.0, 1.15]
 
+## Foe HP and damage at a Threat step. An endless descent climbs past the last door: from there each step adds what the
+## last few steps of the curve add.
+static func threat_hp(t: int) -> float:
+	var top := THREAT_HP.size() - 1
+	return float(THREAT_HP[clampi(t, 0, top)]) + 0.22 * maxi(0, t - top)
+
+static func threat_dmg(t: int) -> float:
+	var top := THREAT_DMG.size() - 1
+	return float(THREAT_DMG[clampi(t, 0, top)]) + 0.65 * maxi(0, t - top)
+
 ## Threat follows the furthest world reached (Cole, 2026-12-10): the worlds cleared, which on the road is the last door
 ## opened. It used to count every won descent of any shape, so a company that walked the safe shapes (the Delve, the
 ## Long Road) raised every world's foes while its doors stood still, and outran the curve the sweeps were tuned on.
@@ -318,6 +334,10 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 	var shape_key: String = objective if Data.SHAPES.shapes.has(objective) else "hunt"   # older callers pass "boss"
 	if belt.is_empty():
 		belt = ["fl_heal"]
+	var road := []
+	if shape_key == Endless.SHAPE:
+		road = Endless.shuffled(seed)   # its worlds come in an order of their own; the caller's is not used
+		world = String(road.pop_front())
 	r = {"seed": seed, "step": 0, "objective": shape_key, "shape": shape_key, "world": world, "threat": threat(), "asc": asc, "heroes": [], "gold": 60, "relics": meta.carried.duplicate(), "runes": [],
 		"belt": belt, "belt_max": int(meta.belt_max), "stash": [],
 		"supplies": start_supplies(asc, shape_key), "doom": 0, "nodes_moved": 0,
@@ -325,6 +345,8 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false,
 		"first_world": meta.get("cleared", []).is_empty()}   # no world won yet: the first rooms are kinder (Demo.NOT_FIRST; Cole, 2026-12-30)
 	meta.last_world = world
+	if shape_key == Endless.SHAPE:
+		Endless.begin(party, road)
 	if meta.unlocked.has("quartermaster"): r.gold += 40
 	for src in party:
 		var h: Dictionary = src.duplicate(true)
@@ -451,9 +473,9 @@ static func combat_setup() -> Dictionary:
 			row.attuned = int(h.attuned)
 		hs.append(row)
 	var lvl := doom_level()
-	var tl: int = clamp(int(r.get("threat", 0)), 0, THREAT_HP.size() - 1)
-	var foe_hp: float = THREAT_HP[tl] + 0.08 * lvl * (2 if has_asc("a_scaling") else 1) + (0.1 if has_asc("a_hp") else 0.0)
-	var foe_might := (1 if has_asc("a_might") else 0) + (1 if r.supplies.light <= 0 else 0) + (lvl / 3)
+	var tl := int(r.get("threat", 0))
+	var foe_hp: float = threat_hp(tl) + 0.08 * lvl * (2 if has_asc("a_scaling") else 1) + 0.1 * asc_n("a_hp")
+	var foe_might := asc_n("a_might") + (1 if r.supplies.light <= 0 else 0) + (lvl / 3)
 	# company size (Rules v2 variants, 2026-11-25: 2 heroes cleared 2%, 3 heroes 40%, 4 heroes 93% at equal Threat)
 	var n_alive: int = clampi(r.heroes.size(), 1, 4)   # the company that set out: a death does not make foes weaker
 	foe_hp *= float(Combat.RULES.get("party_hp_%d" % n_alive, PARTY_HP[n_alive]))
@@ -461,7 +483,7 @@ static func combat_setup() -> Dictionary:
 	var tier_hp := {}
 	for t in CONTENT_HP:
 		tier_hp[t] = float(Combat.RULES.get("hp_" + t, CONTENT_HP[t])) * float(Combat.RULES.get("hp_scale", 1.0))
-	var foe_dmg: float = THREAT_DMG[tl] * float(Combat.RULES.get("party_dmg_%d" % n_alive, PARTY_DMG[n_alive])) * float(Combat.RULES.get("dmg_scale", CONTENT_DMG))
+	var foe_dmg: float = threat_dmg(tl) * float(Combat.RULES.get("party_dmg_%d" % n_alive, PARTY_DMG[n_alive])) * float(Combat.RULES.get("dmg_scale", CONTENT_DMG))
 	# a world's own difficulty (worlds.json "difficulty", default 1): evens out worlds that are easier or harder than the
 	# rest at every Threat, on foe HP and damage alike (2026-12-03, from sweep v8 averaged over doors 1, 4, 7, 10, 13)
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
@@ -469,7 +491,7 @@ static func combat_setup() -> Dictionary:
 	foe_hp *= wdiff * eased
 	foe_dmg *= wdiff * eased
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "relics": r.relics.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
-		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
+		"boss_hp": 1.0 + 0.15 * asc_n("a_boss")}
 
 ## The company's standing order, front rank first, as indices into r.heroes. Swaps and pushes in a fight carry
 ## into the next one (playtest 2026-12-01); a run saved before this falls back to the order the company set out in.
@@ -881,6 +903,8 @@ static func shop_price(base: int) -> int:
 ## (Cole, 2026-12-10), as Threat does; it used to grow with every won descent of any shape, so a company could hold 10
 ## while still at Door I.
 static func relic_cap() -> int:
+	if Endless.on():
+		return mini(Endless.RELIC_MAX, 4 + mini(6, maxi(meta.get("cleared", []).size(), int(Endless.d().base))) + Endless.RELIC_ROOM * int(Endless.d().cleared))
 	return 4 + min(6, meta.get("cleared", []).size()) + (int(shape().get("relic_cap_bonus", 0)) if not r.is_empty() else 0) \
 		+ (PRESS_ON_RELICS if pressed_on() else 0)
 
@@ -1722,6 +1746,9 @@ static func hidden_cache() -> String:
 static func abandon(keep := -1) -> bool:
 	if r.is_empty() and not load_run():
 		return false
+	if Endless.on() and String(r.get("outcome", "")) == "victory":
+		Endless.reach_mark()   # the ruler is down: this is a mark, and leaving from a mark is going home, not turning back
+		return true
 	var ab: Dictionary = Abbey.A.get("abandon", {})
 	var rout := in_fight()
 	var found := finds()
@@ -1740,6 +1767,8 @@ static func abandon(keep := -1) -> bool:
 	r.stash = [kept.item] if String(kept.get("kind", "")) == "gear" else []
 	r.runes = [kept.id] if String(kept.get("kind", "")) == "rune" else []
 	r.relics = r.get("relics", []).filter(func(id): return meta.get("carried", []).has(id) or (String(kept.get("kind", "")) == "relic" and id == kept.id))
+	if Endless.on():
+		Endless.turned_back()   # what was banked at the last mark comes home whatever happens
 	say("The company breaks and runs from the fight." if rout else "The company turns back before the descent is done.")
 	if not kept.is_empty():
 		say("It brings home %s and leaves the rest." % String(kept.name))
@@ -1776,7 +1805,7 @@ static func finds() -> Array:
 	for id in r.get("relics", []):
 		if not meta.get("carried", []).has(id):
 			out.append({"kind": "relic", "id": id, "name": String(C.relics[id].name)})
-	return out
+	return Endless.since_mark(out) if Endless.on() else out
 
 static func _gear_key(it: Dictionary) -> String:
 	return "" if it.is_empty() else "%s:%d" % [String(it.id), int(it.get("temper", 0))]
@@ -1813,7 +1842,7 @@ static func descent_underway() -> bool:
 static func end_run() -> int:
 	Telemetry.run_end()
 	var depth := current_layer()
-	var o := _close_descent()
+	var o := Endless.close() if Endless.on() else _close_descent()
 	if pressed_on():
 		# the second descent (Cole, 2026-12-16): a win raises its own Ostia and brings the first descent's home whole;
 		# a fall or a turning back halves the first descent's, and nothing found in either comes home
@@ -1840,6 +1869,35 @@ static func end_run() -> int:
 		SaveIO.remove(run_path())   # a guest's own descent in progress, if any, is not theirs to close here
 	return o
 
+## What a won descent counts for, beyond its Ostia: wins with each calling, pair and path, the feats, and the most vows
+## sworn on a cleared world (which opens the vow cards in the Ledger). An endless descent earns it at every ruler slain,
+## without the no-camp feat, since its short worlds pass few camps.
+static func _credit_win(camp_feat: bool) -> void:
+	var keys := {}
+	for h in r.heroes:
+		keys[h.key] = true
+	for k in keys:
+		Unlocks.add("wins_" + String(k))
+	var ks: Array = keys.keys()
+	ks.sort()
+	for i in ks.size():
+		for j in range(i + 1, ks.size()):
+			Unlocks.add("winpair_%s_%s" % [ks[i], ks[j]])   # two callings won together (the Billman's deed)
+	var subs := {}
+	for h in r.heroes:
+		if String(h.get("subclass", "")) != "":
+			subs[String(h.subclass)] = true
+	for sk in subs:
+		Unlocks.add("pathruns_" + sk)   # a descent won with this path in the company: its locked legendary (2026-12-09)
+	if camp_feat and not r.get("visited_camp", false):
+		Unlocks.feat("no_camp")
+	if r.heroes.all(func(h): return not h.get("dead", false)):
+		Unlocks.feat("full_company")
+	meta.wins = int(meta.get("wins", 0)) + 1
+	var st: Dictionary = meta.get("stats", {})
+	st["best_vows_clear"] = max(int(st.get("best_vows_clear", 0)), r.get("asc", []).size())
+	meta.stats = st
+
 ## One descent's close, before the company goes home or presses on: the Ostia it earned, and on a win its story (the
 ## world cleared, the door opened, the ruler's hoard), feats and unlock counts. Vows and a turning back scale the Ostia.
 static func _close_descent() -> int:
@@ -1848,29 +1906,9 @@ static func _close_descent() -> int:
 	o += 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0))   # per foe slain; elites and rulers count 12
 	o += 10 * int(r.get("bounties", 0))   # the Bounty Ribbon
 	if r.outcome == "victory":
-		var keys := {}
-		for h in r.heroes:
-			keys[h.key] = true
-		for k in keys:
-			Unlocks.add("wins_" + String(k))
-		var ks: Array = keys.keys()
-		ks.sort()
-		for i in ks.size():
-			for j in range(i + 1, ks.size()):
-				Unlocks.add("winpair_%s_%s" % [ks[i], ks[j]])   # two callings won together (the Billman's deed)
-		var subs := {}
-		for h in r.heroes:
-			if String(h.get("subclass", "")) != "":
-				subs[String(h.subclass)] = true
-		for sk in subs:
-			Unlocks.add("pathruns_" + sk)   # a descent won with this path in the company: its locked legendary (2026-12-09)
-		if not r.get("visited_camp", false):
-			Unlocks.feat("no_camp")
-		if r.heroes.all(func(h): return not h.get("dead", false)):
-			Unlocks.feat("full_company")
+		_credit_win(true)
 		var sh := shape()
 		o += int(sh.get("ostia", 50)) + int(sh.get("ostia_per_layer", 0)) * depth
-		meta.wins = int(meta.get("wins", 0)) + 1
 		Unlocks.feat("shape_" + shape_id())   # shape cards in the Ledger (Cole, 2026-12-02)
 		_shape_victory_extras()
 		o = int(round(o * _board_payout()))
@@ -1893,10 +1931,6 @@ static func _close_descent() -> int:
 					break
 		if r.road_done:
 			meta.road_announced = true
-		# vows: the most sworn on a cleared world opens the vow cards in the Ledger
-		var st: Dictionary = meta.get("stats", {})
-		st["best_vows_clear"] = max(int(st.get("best_vows_clear", 0)), r.get("asc", []).size())
-		meta.stats = st
 	# vows pay (playtest 2026-12-01): every vow sworn adds to the descent's Ostia, won or lost
 	if r.outcome != "abandoned":
 		o = int(round(o * vow_mult("ostia")))   # no vow is honoured on a descent given up (2026-12-10)
@@ -1926,7 +1960,7 @@ static func pressed_on() -> bool:
 ## True when the company stands at the threshold of a won first descent and may press on.
 static func can_press_on() -> bool:
 	return not r.is_empty() and String(r.get("outcome", "")) == "victory" and int(r.get("descent_no", 1)) < MAX_DESCENTS \
-		and not living().is_empty() and r.get("pending", []).is_empty() and not guest and not Demo.active()
+		and not living().is_empty() and r.get("pending", []).is_empty() and not guest and not Demo.active() and not Endless.on()
 
 ## The doors the company may take from the threshold: every door already open, and the one this Hunt has just opened.
 static func press_on_worlds() -> Array:
@@ -1970,18 +2004,9 @@ static func press_on(shape_key: String, world: String, commission := "") -> Stri
 	r.world = world
 	r.threat = clamp(threat() + PRESS_ON_THREAT, 0, THREAT_HP.size() - 1)
 	r.seed = int(r.seed) * 31 + 7919
-	r.map = {}
-	r.at = ""
-	r.outcome = ""
-	r.pending = []
-	r.doom = 0
-	r.nodes_moved = 0
-	r.fights_won = 0
-	r.elites_won = 0
-	r.visited_camp = false
+	_fresh_road()
 	r.pilgrim = int(shape_of(shape_key).get("pilgrim", 0))
-	r.commission = ""
-	for k in ["kills_foe", "kills_elite", "bounties", "opened", "gift_lines", "road_done", "vessel_unlocked", "hoard_relic", "resolving"]:
+	for k in ["opened", "gift_lines", "road_done", "vessel_unlocked", "hoard_relic"]:
 		r.erase(k)
 	if shape_key == "hunt":
 		var coms: Array = Data.COMMISSIONS.get(world, [])
@@ -2004,6 +2029,22 @@ static func press_on(shape_key: String, world: String, commission := "") -> Stri
 	meta_save()
 	save()
 	return ""
+
+## Everything a descent counts from its own start, set back for the next one the same company walks (pressing on, or the
+## next world of an endless descent). The map is drawn by the caller, once the world and its ruler are set.
+static func _fresh_road() -> void:
+	r.map = {}
+	r.at = ""
+	r.outcome = ""
+	r.pending = []
+	r.doom = 0
+	r.nodes_moved = 0
+	r.fights_won = 0
+	r.elites_won = 0
+	r.visited_camp = false
+	r.commission = ""
+	for k in ["kills_foe", "kills_elite", "bounties", "resolving"]:
+		r.erase(k)
 
 ## A company that falls in its second descent leaves below everything found in both: the stash, runes, relics it did
 ## not carry down, and any found gear its heroes put on.

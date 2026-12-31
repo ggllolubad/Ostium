@@ -15,13 +15,29 @@ State: mockups shown to Cole, nothing of this is in the game yet. Build only wha
 - The burning card is `burn` and `wound` in `shaders/card_lie.gdshader` and `burn` in `card_lie_shadow.gdshader`; both do nothing at 0.
 - Event cards, event level-ups, the merchant's strike and upgrade and the Purge need no new art: send them to the same scenes (`SpoilsView.PAGES` and `SpoilsView.again()` send them to paper now; the merchant goes through `ui._pick_removal` and `ui._pick_upgrade`).
 - For the finals: the five commissions are borrowed relics (horn, boot, drum, cage, badge) and need things of their own; four more talents need a thing (Hard to Kill, Iron Hide, Steady Nerves, Quick Hands); the painted rulers' boards are the game's own portraits laid in.
-- Endless mode's code is on branch `endless-mode` (`scripts/endless_ui.gd`, `mark()` is the waystone).
+- Endless mode's code is on this branch now: see "Endless mode: one release" at the end.
 
 ## Second round (Cole, 2026-12-30)
 - Setting out is 1a, before the door. The key on its cushion in the middle of the table is the "begin" (`begin()`); press on and endless use it too. The rulers' boards stand at the back edge.
 - Knife: a real point, sunk 2 cm. Hammer as it was. The timing of both is good as filmed.
 - Ostia: one wafer for each that was won, in stacks (`wafers()`); in the game a few sizes drawn ahead will do.
-- Endless: a door that stands in no wall (`standing()`, the endless chat's idea; the big sealed door stays the finale's) and the road on linen: world, waystone, world (`road()`).
+- Endless: the big middle door of the church (Cole, 2026-12-30, afternoon; it was `standing()`, a door in no wall, before that) and the road on linen: world, waystone, world (`road()`).
 - Words go on things the game already writes on: cloth, paper, wood. Slates were tried and dropped (Cole: "we haven't done that before"). Path: the hero's own cloth (`spread()`); waystone: sealed writs (`writ()`).
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
+
+## Endless mode: one release (Cole, 2026-12-30: "when we push, all of endless goes out at once")
+The rules are finished and on this branch, folded in from `endless-mode` as one commit. That branch is done with; work here.
+
+- **Hidden until it is whole.** `Endless.LIVE` in `scripts/endless.gd` is false, so players see nothing of it, even if this branch goes live first. The playtest switch in Settings shows it. Tests set `Endless.rehearse`.
+- **Unlock (settled by Cole, 16:06):** when the first world is cleared, its ruler beaten. Not the first finished descent. `Endless.open()` answers it. The unlock scene (key, shackles, door, swirl) plays on the first visit to the church after that; keep a flag of its own in `Run.meta`, as `endless_told` does for the homecoming's line.
+- **The door:** it replaces the "Endless descent" button in `run_ui.show_hub()` (search `Endless.open()`). What the button does: `hub_endless = true; show_prepare()`. The tip `endless` in `data/tutorial.json` points at whatever `Tutor.provide("endless", ...)` returns there: give it the door's outline. Not shown in co-op.
+- **Setting out:** `EndlessUi.prepare()` writes the left column and returns the writ for `show_prepare()`. `_begin_run()` starts it.
+- **The waystone:** `EndlessUi.mark(ui)`. Keep its first line, `Endless.reach_mark()`: it banks everything, and is safe to call again. The three vows are `Endless.d().offer`, each `{vow, again, reward}`; words from `Endless.vow()`, `vow_text()`, `reward_name()`, `reward_text()`. Swear with `Endless.go_on(i)`, go home with `ui.show_end`, what home pays is `Endless.worth_now()`.
+- **Pictures of all its pages:** `tests/endless_shot.gd` clicks through them.
+
+**To release:** set `LIVE` to true in the commit that adds the last of the art, with these lines (the commits before it say `Patch-Note: none`):
+
+    Patch-Note: New mode: the Endless Descent. Walk world after world in shuffled order. At every ruler slain you reach a save point: go home with everything, or swear one of three vows, take the reward beside it and go on.
+    Patch-Note: Ostia from an Endless Descent grows with every room and every world cleared, and is paid even if the company falls.
+    Patch-Note: It opens when you clear your first world, at the great door in the middle of the church.
