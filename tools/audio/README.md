@@ -82,7 +82,7 @@ The game plays events through the `Audio` autoload (`scripts/audio.gd`); this fo
 
 - `scripts/audio.gd` (autoload `Audio`) does the work; game code calls it through `scripts/sfx.gd`: `Sfx.play(id, {pos, vol_db, pitch, delay})`, `Sfx.music`, `Sfx.ambience`, `Sfx.world` (static, so scripts compile in `--script` tests, and silent if the autoload is absent).
 - Buses: Master <- Music, Ambience, UI, World <- SFX, Voice. World carries the world's reverb and tilt EQ.
-- Every Button gets `ui.hover` / `ui.press` automatically; override with node metadata `sfx_hover` / `sfx_press`, or `sfx_off`.
+- Every Button gets `ui.press` automatically; override with node metadata `sfx_press`, or `sfx_off`. Nothing plays on hover (Cole, 2026-12-30).
 - Combat model events carry an `sfx` id where the sound is specific; `main.gd` `_event_sound` and `_act_sound` map the rest.
 - An event with no files is silent and falls back (its `fallback`, then its parent id), so the game runs with any subset of sounds.
 

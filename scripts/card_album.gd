@@ -370,7 +370,6 @@ func _slot(id: String, at: Vector2) -> Control:
 	hit.mouse_entered.connect(func():
 		if turning:
 			return
-		Sfx.play("ui.hover")
 		var tw := content.create_tween()
 		tw.tween_property(content, "position:y", -8.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT))
 	hit.mouse_exited.connect(func():
@@ -614,7 +613,6 @@ func _build_tabs() -> void:
 			tab_name.position.y = rest.y + 44 * k - 20
 			tab_name.visible = true
 			if key != sec:
-				Sfx.play("ui.hover")
 				b.create_tween().tween_property(b, "position:x", rest.x + 6, 0.12))
 		b.mouse_exited.connect(func():
 			tab_name.visible = false
@@ -857,7 +855,6 @@ func _lift_step(d: int) -> void:
 		return
 	lift_id = list[(i + d + list.size()) % list.size()]
 	lift_plus = false
-	Sfx.play("ui.hover")
 	_lift_fill()
 
 func _lift_close() -> void:

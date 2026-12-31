@@ -486,20 +486,13 @@ func _crossfade(pair: Array, id: String, cur: String, fade: float, offset := 0.0
 # --- automatic UI sounds -----------------------------------------------------------------------------------------
 
 ## Every Button gets a press sound; it can be changed with metadata "sfx_press" (an event id, or "" for none), or the
-## button opts out with "sfx_off". Plain buttons are silent on hover (Cole, 2026-12-03: the general button hover was
-## abrasive and repetitive, "there are enough interactive sounds as is"); a button plays a hover sound only when it
-## names one in "sfx_hover" (map nodes do). Cards play their own; the abbey's buildings and heroes are silent too.
+## button opts out with "sfx_off". Nothing in the game makes a sound on hover (Cole, 2026-12-30): players sweep the pointer
+## over cards and nodes all the time, so any hover sound, however soft, plays over the music without end.
 func _on_node_added(n: Node) -> void:
 	if n is BaseButton and not n.has_meta("_sfx_wired"):
 		# a node re-added to the tree (reparented) arrives here again; wire it once
 		n.set_meta("_sfx_wired", true)
-		n.mouse_entered.connect(_btn_hover.bind(n))
 		n.pressed.connect(_btn_press.bind(n))
-
-func _btn_hover(b: BaseButton) -> void:
-	if b.has_meta("sfx_off") or b.disabled or not b.has_meta("sfx_hover"):
-		return
-	play(String(b.get_meta("sfx_hover")))
 
 func _btn_press(b: BaseButton) -> void:
 	if b.has_meta("sfx_off") or UiFeel.hushed():   # the act it did has a sound of its own

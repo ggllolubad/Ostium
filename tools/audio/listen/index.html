@@ -48,7 +48,7 @@ select{background:var(--panel);border:1px solid var(--line);border-radius:4px;pa
 .take small{color:var(--dim);font-size:13px;display:block;font-variant-numeric:tabular-nums}
 .take .stars{color:var(--gold);font-size:14px;min-height:18px}
 .take em{display:block;font-style:normal;font-size:15px;line-height:1.3;margin:2px 0 4px}
-.fights{padding-bottom:22px}.fights h2{margin-bottom:4px}.fights p{margin:0 0 12px;color:var(--dim)}
+.fights{padding-bottom:22px}.fights h2{margin-bottom:4px}.fights p{margin:0 0 12px;color:var(--dim);max-width:75ch}.fights #fightnow{margin:12px 0 0;color:var(--gold);min-height:26px}
 .takes.long{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .edit{margin-top:14px;display:grid;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -168,7 +168,7 @@ function render(){
  $("#brief").textContent=round.brief||"";
  const box=$("#folios");
  if(!round.events.length){box.innerHTML='<p class="empty">This round has no sounds yet.</p>';return}
- box.innerHTML=(round.fights?`<section class="fights"><h2>In a fight</h2><p>Uses the takes you kept, in rotation. With none kept, it uses all of them.</p><div class="row">${round.fights.map((q,i)=>`<button type="button" class="btn" data-fight="${i}">${esc(q.name)}</button>`).join("")}</div></section>`:"")+round.events.map(ev=>{const r=rv(ev.id),cur=sel.ev===ev.id?sel.vi:0,vr=r.variants[ev.variants[cur]?.name]||{};
+ box.innerHTML=(round.fights?`<section class="fights"><h2>Hear them together</h2><p>These buttons play the takes from the rows below back to back, timed as a fight plays them. They are not extra sounds to judge. Each press moves to the next take: only the ones you kept, or all of them if you kept none.</p><div class="row">${round.fights.map((q,i)=>`<button type="button" class="btn" data-fight="${i}">${esc(q.name)}</button>`).join("")}</div><p id="fightnow" role="status">${esc(fightNow)}</p></section>`:"")+round.events.map(ev=>{const r=rv(ev.id),cur=sel.ev===ev.id?sel.vi:0,vr=r.variants[ev.variants[cur]?.name]||{};
   return `<article class="folio" data-ev="${esc(ev.id)}">
   <div><h2>${esc(cap1(ev.desc.split("(")[0].trim()))}</h2><div class="id">${esc(ev.id)}</div>
    ${ev.desc.includes("(")?`<p class="desc">${esc(cap1(ev.desc.slice(ev.desc.indexOf("(")+1).replace(/\)\s*$/,"")))}</p>`:""}<p class="note">${esc(ev.note)}</p></div>
@@ -202,15 +202,16 @@ function save(evId){
 }
 function rerenderKeep(evId){const y=scrollY;render();scrollTo(0,y);markOn()}
 
-const lastFight={};
+const lastFight={};let fightNow="";
 async function playFile(file,rate,gainDb,at){const b=await buf(file),c=ctx(),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);s.connect(g).connect(c.destination);s.start(at);fightSrc.push(s)}
 let fightSrc=[];
 function stopFight(){fightSrc.forEach(s=>{try{s.stop()}catch(e){}});fightSrc=[]}
 async function fight(i){ // [event or extra id, seconds]: each part takes the next kept take, with the game's pitch and level spread
  stopAll();stopFight();const c=ctx();if(c.state==="suspended")await c.resume();
- const parts=round.fights[i].parts.map(([id,t])=>{const ev=evById(id);if(!ev)return [round.extras[id],t];
+ const parts=round.fights[i].parts.map(([id,t])=>{const ev=evById(id);const nm=(round.names||{})[id]||id;if(!ev)return [round.extras[id],t,nm];
   const kept=ev.variants.filter(v=>(rv(id).variants[v.name]||{}).pick),pool=kept.length?kept:ev.variants;
-  lastFight[id]=((lastFight[id]??-1)+1)%pool.length;return [pool[lastFight[id]].file,t]});
+  lastFight[id]=((lastFight[id]??-1)+1)%pool.length;return [pool[lastFight[id]].file,t,nm+" "+pool[lastFight[id]].name.replace("Take ","")]});
+ fightNow="Playing: "+parts.map(p=>p[2]).join(", then ");$("#fightnow").textContent=fightNow;
  await Promise.all(parts.map(p=>buf(p[0])));const t0=c.currentTime+.05;
  parts.forEach(([f,t])=>playFile(f,.96+Math.random()*.08,(Math.random()*2-1)*1.5,t0+t));
 }

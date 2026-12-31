@@ -1542,7 +1542,6 @@ func _album_book(at: Vector2) -> void:
 	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	b.tooltip_text = "The Album: every card of the order, set down leaf by leaf"
 	b.mouse_entered.connect(func():
-		Sfx.play("ui.hover")
 		var tw := b.create_tween().set_parallel()
 		tw.tween_property(b, "scale", Vector2(1.08, 1.08), 0.16).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.tween_property(b, "rotation_degrees", -1.0, 0.16))

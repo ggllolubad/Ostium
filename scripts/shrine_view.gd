@@ -490,7 +490,6 @@ func turn(by: float) -> void:
 		return
 	spin = 0.0
 	side = roundf(side + by)
-	Sfx.play("ui.hover", {"vol_db": -8.0})
 	_face()
 
 # ================================================================== what is written, what can be pressed

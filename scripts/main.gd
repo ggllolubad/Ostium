@@ -1975,8 +1975,6 @@ func _belt_tick(dt: float) -> void:
 			return
 	_belt_away = 0.0
 	belt_open = want
-	if want:
-		Sfx.play("card.hover")
 	for k in _belt_cards.size():
 		var cv: UiCard = _belt_cards[k]
 		if not is_instance_valid(cv):
@@ -2019,8 +2017,6 @@ func _open_hand(hid: int, at_x := -1.0) -> void:
 			cv.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if hid < 0 or not owns_hero(hid):
 		return
-	if was != hid:
-		Sfx.play("card.hover")
 	# its cards answer the mouse once they have spread, so the one under the pointer does not jump up mid-move
 	get_tree().create_timer(0.14).timeout.connect(func():
 		if hand_open != hid:
@@ -2075,7 +2071,6 @@ func card_hovered(cv: UiCard, on: bool) -> void:
 	if coop_on() and owns_hero(cv.hero_id) and cv.hand_index >= 0:
 		coop.hover(cv.hero_id, cv.hand_index, on)   # the others see this card lift in their copy of the hand
 	if on:
-		Sfx.play("card.hover")
 		if hovered_card != null and hovered_card != cv and is_instance_valid(hovered_card):
 			hovered_card.unlift()
 		hovered_card = cv

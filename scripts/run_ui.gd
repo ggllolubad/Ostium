@@ -2056,7 +2056,6 @@ func _room_button(b: TextureButton, id: String, n: Dictionary, ruler: String, li
 		_lift(b, 1.14)
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var nid: String = id
-	b.set_meta("sfx_hover", "map.node.hover")
 	b.set_meta("sfx_press", "map.node.select")
 	b.pressed.connect(_act(func(): _enter(Run.move_to(nid)), "node:" + nid))
 

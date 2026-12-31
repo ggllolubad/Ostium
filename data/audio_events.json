@@ -2891,11 +2891,9 @@
   },
   "card.hover": {
    "bus": "UI",
-   "desc": "hovering a card in hand (paper)",
+   "desc": "hovering a card in hand (paper) (removed 2026-12-30: no hover sounds)",
    "tier": 1,
-   "files": [
-    "card/hover/hover_02.wav"
-   ],
+   "files": [],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -2904,7 +2902,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 2,
    "cooldown": 0.04,
-   "status": "final",
+   "status": "removed",
    "recipe_hash": "e079e0ede9"
   },
   "card.pick": {
@@ -14909,11 +14907,9 @@
   },
   "map.node.hover": {
    "bus": "UI",
-   "desc": "hovering a map node",
+   "desc": "hovering a map node (removed 2026-12-30: no hover sounds)",
    "tier": 1,
-   "files": [
-    "map/node/hover/hover_01.wav"
-   ],
+   "files": [],
    "vol_db": -6.0,
    "pitch": [
     0.96,
@@ -14922,7 +14918,7 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.06,
-   "status": "final",
+   "status": "removed",
    "recipe_hash": "42c43faee6"
   },
   "map.node.select": {

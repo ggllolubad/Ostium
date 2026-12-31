@@ -109,7 +109,7 @@ palette.
 
 | Event | Description |
 |---|---|
-| `card.hover` | Hovering a card: the faintest paper brush, barely there. |
+| `card.hover` | Removed 2026-12-30: no hover sounds anywhere (Cole). |
 | `card.pick` | Picking up a card: a soft card lifted off felt, a small paper flex. |
 | `card.play` | A card resolves: the card laid down firmly on wood with a soft paper slap. The same for every hero (Cole, 2026-12-24); their weapons, voices and hits tell them apart. |
 | `card.invalid` | A card that can't be played: the card tapped back down twice on wood, dull and short. |
@@ -122,7 +122,7 @@ Paper, wax, wood and quills; quiet; never electronic.
 
 | Event | Description |
 |---|---|
-| `ui.hover` | Hovering a button: a very soft parchment tick. |
+| `ui.hover` | Removed: no hover sounds anywhere (Cole). |
 | `ui.press` | Pressing a button: a quill tapped on wood, a small dry click. |
 | `ui.back` | Back: a soft page turned back. |
 | `ui.close` | A panel closing: a parchment folded shut with a soft thump. |
@@ -136,7 +136,7 @@ Paper, wax, wood and quills; quiet; never electronic.
 
 | Event | Description |
 |---|---|
-| `map.node.hover` | Hovering a map node: a quill hovering, a tiny paper scratch. |
+| `map.node.hover` | Removed 2026-12-30: no hover sounds anywhere (Cole). |
 | `map.node.select` | Choosing a node: an ink mark made with a quill, a short confident scratch. |
 | `map.travel` | The company travels: four or five footsteps on a dirt road with gear jingling, under 1.5 s. |
 | `event.open` | An event page opens: a heavy book opened and a page settling. |

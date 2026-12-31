@@ -326,7 +326,6 @@ func _stand(x: Dictionary) -> void:
 		_main().hub.ring.face(String(x.key), 0.45)
 	_was = x.rect
 	_was_text = (at as Button).text if at is Button else ""
-	Sfx.play("ui.hover", {"vol_db": -4.0})
 	_point(true)
 
 func _let_go() -> void:

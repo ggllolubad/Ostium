@@ -182,8 +182,6 @@ func _begin(m: Control, id: int, kind: String) -> void:
 	lift = old[1]
 
 func _point(on: bool) -> void:
-	if on and not disabled:
-		Sfx.play("card.hover")
 	_light(_to[0], 1.0 if on and not disabled else 0.0)
 	main.light_hero(hid, on)
 	if on:
