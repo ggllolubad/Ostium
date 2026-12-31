@@ -1,5 +1,5 @@
 <title>Ostium Listening Room</title>
-<meta name="claude:search" content="A listening page for a game's sound effects, set out in rounds. Each sound has several takes to play with a waveform, star ratings, tags, a verdict and a note, and any number of takes can be kept to rotate in the game. Buttons play short fight sequences with the kept takes. It looks like a dark ledger in parchment ink.">
+<meta name="claude:search" content="A listening page with a sequence builder for a game's sound effects, set out in rounds. Each sound has several takes to play with a waveform, star ratings, tags, a verdict and a note, and any number of takes can be kept to rotate in the game. Buttons play short fight sequences with the kept takes. It looks like a dark ledger in parchment ink.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -66,12 +66,28 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 .saved{font-size:14px;color:var(--dim);min-height:20px}
 .empty{color:var(--dim);padding-block:40px}
 .keys{color:var(--dim);font-size:14px}
-@media(max-width:720px){.folio{grid-template-columns:minmax(0,1fr)}.stagein{grid-template-columns:minmax(0,1fr)}.transport{flex-direction:row;flex-wrap:wrap}.fig{height:96px}}
+.mix{border-bottom:1px solid var(--line)}
+.mix p{margin:4px 0 14px;color:var(--dim);max-width:75ch}
+.parts{display:grid;gap:8px;margin-bottom:12px}
+.part{display:grid;grid-template-columns:minmax(0,190px) minmax(0,130px) 92px minmax(0,1fr) 44px 44px;gap:8px;align-items:center}
+.part select,.part input,.mix .name{width:100%;min-height:44px;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:8px 10px;font-size:16px;color:var(--ink);font-family:inherit}
+.part .btn{padding:0;width:44px}
+.lane{position:relative;height:44px;background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.block{position:absolute;top:5px;bottom:5px;background:var(--gold);border:0;border-radius:3px;cursor:grab;touch-action:none;padding:0;min-width:10px}
+.block:active{cursor:grabbing}.block:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:0;visibility:hidden;pointer-events:none}
+.mix .row+.row{margin-top:10px}.mix .name{flex:1 1 240px;width:auto}
+.mix label.chk{display:flex;gap:8px;align-items:center;min-height:44px}.mix input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.saved-seqs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:0}
+.saved-seqs li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.saved-seqs b{font-weight:600}.saved-seqs span{color:var(--dim);flex:1 1 240px}
+.part select:focus-visible,.part input:focus-visible,.mix .name:focus-visible,.mix input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:720px){.folio{grid-template-columns:minmax(0,1fr)}.stagein{grid-template-columns:minmax(0,1fr)}.part{grid-template-columns:minmax(0,1fr) 84px 44px 44px;padding-bottom:10px;border-bottom:1px solid var(--line)}.part .snd{grid-column:1/-1}.part .lane{grid-column:1/-1;grid-row:3}.part .tk{grid-column:1}.transport{flex-direction:row;flex-wrap:wrap}.fig{height:96px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 8:25 pm</p><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 8:35 pm</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -79,13 +95,24 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
  <div class="fig" id="fig"><canvas id="wave"></canvas><span class="cap" id="cap">Pick a take to hear it</span><span class="clock" id="clock"></span></div>
  <div class="transport">
   <button class="btn main" id="play" type="button">Play take</button>
+  <button class="btn" id="mixplay2" type="button">Play my sequence</button>
   <button class="btn" id="stop" type="button">Stop</button>
   <button class="btn" id="ingame" type="button" title="Plays every take in random order with the game's pitch and volume spread, at combat or menu pace">Play as in game</button>
  </div>
 </div></section>
 
+<section class="band mix" aria-labelledby="mixh"><div class="wrap">
+ <h2 id="mixh">Make your own sequence</h2>
+ <p>Choose a sound and a take for each part, or press "Add to my sequence" on any take below. Drag a gold block to change when it plays. It plays exactly the takes you chose.</p>
+ <div class="parts" id="parts"></div>
+ <div class="row"><button class="btn main" id="mixplay" type="button">Play my sequence</button><button class="btn" id="mixadd" type="button">Add a part</button><button class="btn" id="mixtime" type="button">Use game timing</button><button class="btn" id="mixclear" type="button">Clear</button><label class="chk" for="mixloop"><input type="checkbox" id="mixloop">Repeat</label></div>
+ <div class="row"><label class="lab" for="mixname">Name or note</label><input class="name" id="mixname" maxlength="200" placeholder="Such as: heavy fire bolt, my favourite so far"><button class="btn" id="mixsave" type="button">Save sequence</button><button class="btn" id="mixkeep" type="button">Keep all these takes</button></div>
+ <div class="saved" id="mixmsg" role="status"></div>
+ <ul class="saved-seqs" id="seqs"></ul>
+</div></section>
+
 <main class="band"><div class="wrap" id="folios"></div>
-<p class="wrap keys">Click or drag along the waveform to play from that point. Space plays the selected take, G plays it as in game (ambience and music loop until you play another take or press Stop), [ and ] jump back or forward 10 seconds, left and right arrows step through takes, 1 to 5 rate it.</p></main>
+<p class="wrap keys">Click or drag along the waveform to play from that point. Space plays the selected take, M plays your own sequence, G plays the take as in game (ambience and music loop until you play another take or press Stop), [ and ] jump back or forward 10 seconds, left and right arrows step through takes, 1 to 5 rate it.</p></main>
 
 <script>
 {
@@ -183,7 +210,7 @@ function render(){
     return `<button type="button" class="take${sel.ev===ev.id&&sel.vi===i?" on":""}${t.pick?" pick":""}" data-vi="${i}"><b>${esc(v.name)}${t.pick?" · kept":""}</b>${v.text?`<em>${esc(v.text)}</em>`:""}<small>${v.dur.toFixed(2)} s · ${v.centroid} Hz</small><div class="stars">${starsTxt(t.stars||0)}</div></button>`}).join("")}</div>
    <div class="edit">
     <div class="row"><span class="lab">${esc(ev.variants[cur]?.name||"")}</span>${[1,2,3,4,5].map(n=>`<button type="button" class="star${(vr.stars||0)>=n?" lit":""}" data-star="${n}" aria-label="${n} of 5">★</button>`).join("")}
-     <button type="button" class="tag${vr.pick?" on":""}" data-pick="1">${vr.pick?"Kept in rotation":"Keep this take"}</button></div>
+     <button type="button" class="tag${vr.pick?" on":""}" data-pick="1">${vr.pick?"Kept in rotation":"Keep this take"}</button><button type="button" class="tag" data-add="1">Add to my sequence</button></div>
     <div class="row">${TAGS.map(t=>`<button type="button" class="tag${(vr.tags||[]).includes(t)?" on":""}" data-tag="${esc(t)}">${esc(t)}</button>`).join("")}</div>
     <div class="row verdict"><span class="lab">Verdict</span>${VERDICTS.map(([k,l])=>`<button type="button" class="tag ${k}${r.verdict===k?" on":""}" data-verdict="${k}">${l}</button>`).join("")}</div>
     <label class="lab" for="n-${esc(ev.id)}">Notes on this sound</label>
@@ -204,13 +231,14 @@ function save(evId){
  const f=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);
  if(!db){if(f)f.textContent="Not saving: the review store is unavailable in this view.";return}
  if(f)f.textContent="Saving...";clearTimeout(timers[evId]);
- timers[evId]=setTimeout(async()=>{const r=rv(evId);r.updated=Date.now();
-  try{await db.doc("reviews/"+docId(round.id,evId)).set(JSON.parse(JSON.stringify(r)));const g=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);if(g)g.textContent="Saved"}
+ const r=rv(evId),path="reviews/"+docId(round.id,evId);
+ timers[evId]=setTimeout(async()=>{r.updated=Date.now();delete timers[evId];
+  try{await db.doc(path).set(JSON.parse(JSON.stringify(r)));const g=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);if(g)g.textContent="Saved"}
   catch(e){const g=document.querySelector(`.folio[data-ev="${CSS.escape(evId)}"] [data-saved]`);if(g)g.textContent="Could not save ("+(e&&e.code||"error")+")"}},500);
 }
 function rerenderKeep(evId){const y=scrollY;render();scrollTo(0,y);markOn()}
 
-const lastFight={};let fightNow="Press a button and the takes it plays are named here.";
+const lastFight={},FIGHT0="Press a button and the takes it plays are named here.";let fightNow=FIGHT0;
 async function playFile(file,rate,gainDb,at){const b=await buf(file),c=ctx(),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);s.connect(g).connect(c.destination);s.start(at);fightSrc.push(s)}
 let fightSrc=[];
 function stopFight(){fightSrc.forEach(s=>{try{s.stop()}catch(e){}});fightSrc=[]}
@@ -229,6 +257,7 @@ $("#folios").addEventListener("click",e=>{
  const t=e.target.closest(".take");if(t){sel={ev:evId,vi:+t.dataset.vi};play(evId,sel.vi);rerenderKeep(evId);return}
  const cur=ev.variants[sel.ev===evId?sel.vi:0];if(!cur)return;const vr=r.variants[cur.name]||(r.variants[cur.name]={});
  const b=e.target.closest("button");if(!b)return;if(sel.ev!==evId)sel={ev:evId,vi:0};
+ if(b.dataset.add){mixSend(round.id,evId,cur.name);return}
  if(b.dataset.star){vr.stars=+b.dataset.star===vr.stars?0:+b.dataset.star}
  else if(b.dataset.pick){vr.pick=!vr.pick}
  else if(b.dataset.tag){const tg=b.dataset.tag;vr.tags=vr.tags||[];vr.tags=vr.tags.includes(tg)?vr.tags.filter(x=>x!==tg):[...vr.tags,tg]}
@@ -237,18 +266,99 @@ $("#folios").addEventListener("click",e=>{
  rerenderKeep(evId);save(evId);
 });
 $("#folios").addEventListener("input",e=>{if(!e.target.dataset.note)return;const evId=e.target.closest(".folio").dataset.ev;rv(evId).note=e.target.value;save(evId)});
-$("#stop").onclick=()=>{stopAll();stopFight()};
+$("#stop").onclick=()=>{stopAll();stopFight();mixStop()};
+
+// ---- make your own sequence: parts are {r: round, e: event, t: take name, at: seconds, own: moved by hand}
+let mix=[],mixTimer=0,mixRaf=0,seqDocs=[];
+const NONE={variants:[],desc:""},CROSS=/lightning$/;
+const mixEv=(r,e)=>(rounds.find(x=>x.id===r)||{events:[]}).events.find(x=>x.id===e)||NONE;
+const mixVar=p=>mixEv(p.r,p.e).variants.find(v=>v.name===p.t);
+const kind=e=>e.split(".")[0],ORDER={cast:0,travel:1,hit:2,conj:3};
+const mixTitle=p=>short(mixEv(p.r,p.e))+" "+p.t.replace("Take ","");
+function gameAt(p){ // when the game would start this part
+ const k=kind(p.e),fast=mix.some(q=>kind(q.e)==="travel"&&CROSS.test(q.e)),cast=mix.some(q=>kind(q.e)==="cast"),trav=mix.some(q=>kind(q.e)==="travel");
+ const go=cast?(fast?.54:.46):0,land=trav?go+(fast?.08:.22):cast?.62:0;
+ return k==="cast"?0:k==="travel"?go:k==="hit"?land:k==="conj"?land+(mix.some(q=>kind(q.e)==="hit")?.28:0):null;
+}
+function mixAuto(all){mix.forEach(p=>{if(all)p.own=false;if(!p.own){const t=gameAt(p);if(t!==null)p.at=+t.toFixed(2)}})}
+function mixStore(){try{localStorage.setItem("ostium-mix",JSON.stringify(mix))}catch(e){}}
+function mixSend(r,e,t){ // same kind of part: swap it; else put it in the order a spell plays
+ const p=mix.find(q=>kind(q.e)===kind(e));
+ if(p)Object.assign(p,{r,e,t});else{mix.push({r,e,t,at:0});mix.sort((a,b)=>(ORDER[kind(a.e)]??9)-(ORDER[kind(b.e)]??9))}
+ mixAuto();mixDraw();mixStore();$("#mixmsg").textContent=mixTitle({r,e,t})+" is in your sequence.";const s=document.querySelector(`.folio[data-ev="${CSS.escape(e)}"] [data-saved]`);if(s)s.textContent="In your sequence. Press Play my sequence at the top.";
+}
+const soundOptions=p=>rounds.filter(r=>r.fights||r.id===p.r).slice().reverse().sort((a,b)=>(b.open?1:0)-(a.open?1:0)).map(r=>`<optgroup label="Round ${esc(r.id)}">${r.events.map(e=>`<option value="${esc(r.id+"|"+e.id)}"${r.id===p.r&&e.id===p.e?" selected":""}>${esc(short(e))}</option>`).join("")}</optgroup>`).join("");
+const mixLen=()=>Math.max(1.6,...mix.map(p=>p.at+((mixVar(p)||{}).dur||0)))*1.04;
+function mixDraw(){
+ const L=mixLen();
+ $("#parts").innerHTML=mix.map((p,i)=>{const e=mixEv(p.r,p.e),v=mixVar(p)||{dur:.1};return `<div class="part" data-i="${i}">
+  <select class="snd" id="ms${i}" aria-label="Sound for part ${i+1}">${soundOptions(p)}</select>
+  <select class="tk" id="mt${i}" aria-label="Take for part ${i+1}">${e.variants.map(x=>`<option${x.name===p.t?" selected":""}>${esc(x.name)}</option>`).join("")}</select>
+  <input id="ma${i}" type="number" min="0" max="20" step="0.02" value="${p.at.toFixed(2)}" aria-label="Start of part ${i+1}, in seconds" title="Starts at (seconds)">
+  <div class="lane"><button type="button" class="block" style="left:${p.at/L*100}%;width:${v.dur/L*100}%" aria-label="${esc(mixTitle(p))}, starts at ${p.at.toFixed(2)} seconds. Left and right arrows move it."></button><i class="head"></i></div>
+  <button type="button" class="btn" data-one aria-label="Play part ${i+1} alone" title="Play this part alone">&#9654;</button>
+  <button type="button" class="btn" data-del aria-label="Remove part ${i+1}" title="Remove this part">&#10005;</button></div>`}).join("")||'<p class="empty">No parts yet. Add one, or send a take here from the rows below.</p>';
+}
+function mixStop(){clearTimeout(mixTimer);cancelAnimationFrame(mixRaf);document.querySelectorAll(".head").forEach(h=>h.style.visibility="hidden")}
+async function mixPlay(list){
+ stopAll();stopFight();mixStop();const parts=(list||mix).filter(mixVar);if(!parts.length){$("#mixmsg").textContent="Add a part first.";return}
+ const c=ctx();if(c.state==="suspended")await c.resume();
+ try{$("#mixmsg").textContent="Loading...";await Promise.all(parts.map(p=>buf(mixVar(p).file)))}catch(e){$("#mixmsg").textContent="A sound did not load. Press play again.";return}
+ $("#mixmsg").textContent="Playing: "+parts.slice().sort((a,b)=>a.at-b.at).map(mixTitle).join(", then ");
+ const t0=c.currentTime+.05;parts.forEach(p=>playFile(mixVar(p).file,1,0,t0+p.at));
+ const end=Math.max(...parts.map(p=>p.at+mixVar(p).dur));
+ if(!list){const L=mixLen(),step=()=>{const t=c.currentTime-t0,on=t<end;document.querySelectorAll(".head").forEach(h=>{h.style.visibility=on?"visible":"hidden";h.style.left=Math.max(0,t)/L*100+"%"});if(on)mixRaf=requestAnimationFrame(step)};step();
+  if($("#mixloop").checked)mixTimer=setTimeout(()=>{if($("#mixloop").checked)mixPlay()},(end+.7)*1000)}
+}
+const mixMoved=(i,at,full)=>{const p=mix[i];p.at=+Math.max(0,Math.min(20,at)).toFixed(2);p.own=true;if(full)mixDraw();mixStore()};
+$("#parts").addEventListener("change",e=>{const d=e.target.closest(".part");if(!d)return;const i=+d.dataset.i,p=mix[i],id=e.target.id;
+ if(e.target.classList.contains("snd")){const [r,ev]=e.target.value.split("|"),vs=mixEv(r,ev).variants;p.r=r;p.e=ev;if(!vs.some(v=>v.name===p.t))p.t=vs[0].name;mixAuto()}
+ else if(e.target.classList.contains("tk"))p.t=e.target.value;
+ else{mixMoved(i,+e.target.value||0,true);$("#"+id).focus();return}
+ mixDraw();mixStore();$("#"+id).focus()});
+$("#parts").addEventListener("click",e=>{const d=e.target.closest(".part");if(!d)return;const i=+d.dataset.i;
+ if(e.target.closest("[data-del]")){mix.splice(i,1);mixAuto();mixDraw();mixStore()}
+ else if(e.target.closest("[data-one]"))mixPlay([{...mix[i],at:0}])});
+$("#parts").addEventListener("keydown",e=>{if(!e.target.matches(".block")||!/^Arrow(Left|Right)$/.test(e.key))return;e.preventDefault();e.stopPropagation();const i=+e.target.closest(".part").dataset.i;mixMoved(i,mix[i].at+(e.key==="ArrowRight"?.02:-.02),true);document.querySelectorAll(".block")[i].focus()});
+let drag=null;
+$("#parts").addEventListener("pointerdown",e=>{if(!e.target.matches(".block"))return;const i=+e.target.closest(".part").dataset.i;drag={i,b:e.target,x:e.clientX,at:mix[i].at,L:mixLen(),w:e.target.parentNode.clientWidth};e.target.setPointerCapture(e.pointerId)});
+$("#parts").addEventListener("pointermove",e=>{if(!drag)return;mixMoved(drag.i,drag.at+(e.clientX-drag.x)/drag.w*drag.L);drag.b.style.left=mix[drag.i].at/drag.L*100+"%";$("#ma"+drag.i).value=mix[drag.i].at.toFixed(2)});
+const dragEnd=()=>{if(drag){drag=null;mixDraw()}};$("#parts").addEventListener("pointerup",dragEnd);$("#parts").addEventListener("pointercancel",dragEnd);
+$("#mixplay").onclick=()=>mixPlay();$("#mixplay2").onclick=()=>mixPlay();
+$("#mixadd").onclick=()=>{const have=mix.map(p=>kind(p.e)),last=mix[mix.length-1],el=last?last.e.split(".")[1]:"fire",R=rounds.find(r=>r.open)||round;
+ const e=["cast","travel","hit"].filter(k=>!have.includes(k)).map(k=>R.events.find(x=>x.id===k+"."+el)).find(Boolean)||R.events.find(x=>x.id==="hit."+el)||R.events[0];
+ const p={r:R.id,e:e.id,t:e.variants[0].name,at:last?+(last.at+.4).toFixed(2):0,own:have.includes(kind(e.id))};mix.push(p);mixAuto();mixDraw();mixStore()};
+$("#mixtime").onclick=()=>{mixAuto(true);mixDraw();mixStore();$("#mixmsg").textContent="Parts now start when the game would start them."};
+$("#mixclear").onclick=()=>{mixStop();stopFight();mix=[];mixDraw();mixStore();$("#mixmsg").textContent=""};
+$("#mixsave").onclick=async()=>{if(!mix.length){$("#mixmsg").textContent="Add a part first.";return}if(!db){$("#mixmsg").textContent="Not saving: the review store is unavailable in this view.";return}
+ const now=Date.now(),d={name:$("#mixname").value.trim()||mix.map(mixTitle).join(", "),parts:mix.map(p=>({r:p.r,e:p.e,t:p.t,at:p.at,own:!!p.own})),created:now};
+ try{await db.doc("sequences/s"+now).set(d);$("#mixname").value="";$("#mixmsg").textContent="Saved. Claude can read it too."}catch(e){$("#mixmsg").textContent="Could not save ("+(e&&e.code||"error")+")"}};
+$("#mixkeep").onclick=async()=>{if(!mix.length)return;if(!db){$("#mixmsg").textContent="Not saving: the review store is unavailable in this view.";return}
+ try{for(const p of mix.filter(mixVar)){if(p.r===round.id){const v=rv(p.e).variants;(v[p.t]||(v[p.t]={})).pick=true;save(p.e);continue}
+   const ref=db.doc("reviews/"+docId(p.r,p.e)),s=await ref.get(),x=s.exists?JSON.parse(JSON.stringify(s.data())):{round:p.r,event:p.e,verdict:"",note:"",variants:{}};x.variants=x.variants||{};(x.variants[p.t]||(x.variants[p.t]={})).pick=true;x.updated=Date.now();await ref.set(x)}
+  rerenderKeep();$("#mixmsg").textContent="Kept: "+mix.filter(mixVar).map(mixTitle).join(", ")}catch(e){$("#mixmsg").textContent="Could not save ("+(e&&e.code||"error")+")"}};
+function seqDraw(){$("#seqs").innerHTML=seqDocs.map((d,i)=>`<li><b>${esc(d.name||"Untitled")}</b><span>${esc((d.parts||[]).filter(mixVar).map(mixTitle).join(", then "))}</span><button type="button" class="btn" data-sp="${i}">Play</button><button type="button" class="btn" data-sl="${i}">Edit</button><button type="button" class="btn" data-sd="${i}">${d.sure?"Delete for good?":"Delete"}</button></li>`).join("")}
+$("#seqs").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=seqDocs[+(b.dataset.sp??b.dataset.sl??b.dataset.sd)];if(!d)return;
+ if(b.dataset.sp)mixPlay(d.parts);
+ else if(b.dataset.sl){mix=JSON.parse(JSON.stringify(d.parts));$("#mixname").value=d.name||"";mixDraw();mixStore();$("#parts").scrollIntoView({block:"center"})}
+ else if(!d.sure){d.sure=true;seqDraw()}
+ else{try{await db.doc("sequences/"+d.id).delete()}catch(x){$("#mixmsg").textContent="Could not delete ("+(x&&x.code||"error")+")"}}});
+function mixStart(){try{mix=JSON.parse(localStorage.getItem("ostium-mix")||"null")||[]}catch(e){mix=[]}
+ mix=mix.filter(p=>p&&mixVar(p)&&isFinite(p.at));
+ const R=rounds.find(r=>r.open);if(!mix.length&&R)mix=["cast.fire","travel.fire","hit.fire"].filter(e=>mixEv(R.id,e).variants.length).map(e=>({r:R.id,e,t:mixEv(R.id,e).variants[0].name,at:0}));
+ mixAuto();mixDraw()}
+function seqWatch(){db.collection("sequences").onSnapshot(s=>{seqDocs=s.docs.map(x=>({...JSON.parse(JSON.stringify(x.data())),id:x.id})).filter(d=>Array.isArray(d.parts)).sort((a,b)=>(b.created||0)-(a.created||0));seqDraw()},()=>{})}
 $("#play").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)play(sel.ev,sel.vi)};
 $("#ingame").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)inGame(sel.ev)};
 addEventListener("keydown",e=>{
- if(e.target.matches("textarea,select,input"))return;if(!sel.ev)return;const ev=evById(sel.ev);
+ if(e.target.matches("textarea,select,input,.block"))return;if((e.key==="m"||e.key==="M")&&!e.ctrlKey&&!e.metaKey){mixPlay();return}if(!sel.ev)return;const ev=evById(sel.ev);
  if(e.code==="Space"){e.preventDefault();play(sel.ev,sel.vi)}
  else if((e.key==="["||e.key==="]")&&playing){e.preventDefault();const t=pos()+(e.key==="]"?10:-10);seekTo(((t%playing.dur)+playing.dur)%playing.dur/playing.dur)}
  else if(e.key==="g"||e.key==="G")inGame(sel.ev);
  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();sel.vi=(sel.vi+(e.key==="ArrowRight"?1:-1)+ev.variants.length)%ev.variants.length;play(sel.ev,sel.vi);rerenderKeep(sel.ev)}
  else if(/^[1-5]$/.test(e.key)){const v=ev.variants[sel.vi],r=rv(sel.ev),vr=r.variants[v.name]||(r.variants[v.name]={});vr.stars=+e.key;rerenderKeep(sel.ev);save(sel.ev)}
 });
-$("#round").onchange=()=>{round=rounds.find(r=>r.id===$("#round").value);sel={ev:null,vi:0};render();subscribe()};
+$("#round").onchange=()=>{round=rounds.find(r=>r.id===$("#round").value);sel={ev:null,vi:0};reviews={};waveImg=null;fightNow=FIGHT0;render();subscribe()};
 
 let unsub=null;
 function subscribe(){
@@ -265,8 +375,8 @@ function subscribe(){
 fetch("rounds.json",{cache:"no-store"}).then(r=>r.json()).then(rs=>{
  rounds=rs;if(!rounds.length){$("#folios").innerHTML='<p class="empty">No rounds yet.</p>';return}
  $("#round").innerHTML=rounds.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.title)}</option>`).join("");
- round=rounds.find(r=>r.open)||rounds[rounds.length-1];$("#round").value=round.id;render();
- if(window.claude&&claude.use)claude.use("db").then(d=>{db=d;subscribe()}).catch(()=>{});
+ round=rounds.find(r=>r.open)||rounds[rounds.length-1];$("#round").value=round.id;render();mixStart();
+ if(window.claude&&claude.use)claude.use("db").then(d=>{db=d;if(!db)return;subscribe();seqWatch()}).catch(()=>{});
 }).catch(()=>{$("#brief").textContent="The round list could not be loaded."});
 addEventListener("resize",()=>{if(sel.ev){const ev=evById(sel.ev),v=ev&&ev.variants[sel.vi];if(v&&buffers[v.file])drawWave(buffers[v.file],v)}});
 }
