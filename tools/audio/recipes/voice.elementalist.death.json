@@ -1,0 +1,13 @@
+{
+ "event": "voice.elementalist.death",
+ "bus": "voice",
+ "variants": 1,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "death_01"
+ ],
+ "by": "voices",
+ "note": "2026-12-31: take G of tools/audio/voices/build.py (Listening Room round 56)."
+}

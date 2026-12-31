@@ -262,12 +262,11 @@ def build():
             E["voice.hero_%s.%s" % (sx, m)] = ev("Voice", "%s hero %s vocal" % (sx, m), 2, vol_db=-4.0,
                                                 pitch=[0.94, 1.06], fallback="voice.hero.%s" % m)
 
-    E["voice.hero_male.cast"] = ev("Voice", "male hero casting: a murmured incantation", 2, vol_db=-4.0, pitch=[0.94, 1.06])
     for h in heroes:   # every hero has a voice of their own (tools/audio/voices); the shared ones stand in for what is not picked yet
         sx = "hero_" + HERO_VOICES.get(h, "male")
-        for m, d in [("attack", "a blow"), ("cast", "a spell, mumbled"), ("hurt", "hurt"), ("death", "dying")]:
+        for m, d in [("attack", "a blow"), ("hurt", "hurt"), ("death", "dying")]:
             E["voice.%s.%s" % (h, m)] = ev("Voice", "the %s's own voice: %s" % (h.capitalize(), d), 2, vol_db=-2.0, pitch=[0.96, 1.04], vol_jitter_db=1.0,
-                                           fallback="voice.%s.%s" % (sx, "attack" if m == "cast" and sx == "hero_female" else m))
+                                           fallback="voice.%s.%s" % (sx, m))
 
     # --- ambience and music (looping, handled by the director's crossfading players)
     E["amb.abbey"] = ev("Ambience", "the garth: wind over stone, birds, brazier (no bell: it fell into the Drowned Kingdom)", 1, loop=True)

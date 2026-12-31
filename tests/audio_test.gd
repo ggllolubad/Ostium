@@ -40,8 +40,8 @@ func _initialize() -> void:
 	# the two later callings have the same set of sounds as the first seven, and their weapons' own on top (2026-12-25)
 	for c in ["alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel", "billman", "pursuivant"]:
 		ok(A.hero_voices.has(c) and A.weapons.has(c), "%s has a voice and a weapon" % c)
-		ok(A.hero_voice(c + "__any") == c and ["attack", "hurt"].all(func(p): return A.resolve("voice.%s.%s" % [c, p]).get("id", "") == "voice.%s.%s" % [c, p]), "%s strikes and is hurt in a voice of their own" % c)
-		ok(["cast", "death"].all(func(p): return A.has_sound("voice.%s.%s" % [c, p])), "%s is heard casting and dying" % c)
+		ok(A.hero_voice(c + "__any") == c and ["attack", "hurt", "death"].all(func(p): return A.resolve("voice.%s.%s" % [c, p]).get("id", "") == "voice.%s.%s" % [c, p]), "%s strikes, is hurt and dies in a voice of their own" % c)
+		ok(not A.has_sound("voice.%s.cast" % c), "%s casts without a voice" % c)
 	ok(Data.CARDS.keys().all(func(k): return A.resolve("card." + String(k).trim_suffix("+")).get("id", "") == "card.play"), "every card played has the one shared sound, upgraded ones too")
 	for id in ["act.bill", "act.hook", "act.bolt", "hit.bill", "hit.bolt", "armor.break", "status.spanned", "confess"]:
 		ok(A.resolve(id).get("id", "") == id, "%s has its own sound" % id)

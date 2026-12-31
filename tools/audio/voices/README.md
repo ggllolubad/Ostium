@@ -5,25 +5,20 @@ Before this, seven men shared one voice and two women another. Cole: voices are 
 
 `build.py` gives each hero a performer of their own and a short brief (who they sound like). Nothing is reversed or
 pitch-shifted: a voice is only played a little slower or faster. `steps.py` (in `../hits`) counts one breath in every take.
-Four sounds each: `attack`, `cast`, `hurt`, `death`. `sel.json` maps keys to recordings in the library, `round.py` puts them in the
+Three sounds each: `attack`, `hurt`, `death`. `sel.json` maps keys to recordings in the library, `round.py` puts them in the
 Listening Room (round 53, waiting for his picks).
 
 **Round 53.** Everything he kept is in the game (`install.py`, `PICKS`). Sent back: every spell voice ("casting should be mumbles or
 something, not a scream and not a breath"), Bulwark D ("a little longer and less cut off"), and the Duelist's and Elementalist's deaths.
 
-**Round 54, turned down.** Real speakers put through a vocoder with the mouth half closed. Cole: "it's still too clear what they're
-saying [...] not like jarbled stuff", and "this sort of electric, like old computer voice [...] buzziness". The buzz was the
-vocoder, plus sources that were robot, "AI", radio or loudspeaker voices. Never use either again.
+**Spell voices, dropped (rounds 53 to 56).** Tried: breaths and low shouts ("not a scream and not a breath"); speakers through a
+vocoder (words still clear, and an "electric, old computer" buzz); real syllables shuffled; the same from each hero's own
+performer. All turned down: "it just doesn't sound like human speech or like mumbling". A mumble has to be performed, and the library
+has almost nobody speaking quietly. Cole, 2026-12-31: "casting is dropped as an audio." The course's own cast sound carries a spell.
+Do not build voices out of cut-up grunts again.
 
-**Round 55.** `jumble.py`: only clean recordings of people and nothing synthesised. A voice is cut into single syllables and joined in
-another order (never the order of life, some backwards), each join laid on the voice's own pulse and matched by tone; or a real
-line runs backwards with its gaps taken out. A speech recogniser (pocketsphinx) finds none of the speakers' real words. Kept and in
-the game: Bulwark A B C, Billman F H, Pursuivant D F. The Duelist's were "too fast".
+**Round 56.** Bulwark D as it was, Duelist's death D, Elementalist's death G. Every hero now strikes, is hurt and dies in a voice of
+their own.
 
-**Round 56.** "Think of the voices that I chose for the rest of the hero sound effects and try to have the cast be a similar tone
-of voice [...] so they all sound similar within a hero." `own.py`: the syllables come from the performer he already picked for that
-hero (Alchemist from his laugh, Oracle from her cries), or from a speaker run backwards; tuned to the picks' pitch and equalised to
-their average colour; about four syllables a second, as in slow speech. Waiting for his picks.
-
-In the game `Audio.hero_voice` gives each calling its own voice (`voice.bulwark.attack`), with the shared `voice.hero_male` or
-`voice.hero_female` under anything not picked yet. `attack` plays on a physical blow, `cast` under a spell.
+In the game `Audio.hero_voice` gives each calling its own voice (`voice.bulwark.attack`). It plays on a physical blow, on being hurt and
+on dying, never on a spell.

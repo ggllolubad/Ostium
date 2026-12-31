@@ -5080,14 +5080,6 @@
   ],
   "synth": []
  },
- "voice.hero_male.cast": {
-  "sources": [
-   "Sonniss GDC 2026/Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Game Statement Objective Completed 04_ESM_SGAV.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Shooter Game Announcer Voice/VOXMale_Announcer Vocal Male Dry Special Kill Headshot 01_ESM_SGAV.wav"
-  ],
-  "synth": []
- },
  "voice.hero_male.death": {
   "sources": [
    "Sonniss GDC 2026/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav",
@@ -5389,7 +5381,8 @@
  "voice.bulwark.attack": {
   "sources": [
    "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Humans/Male_Grunt-Shout_317.wav",
-   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_battle_shout_short_09.wav"
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_battle_shout_short_09.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Male 2 - Grunt - Battle Cry - Long - Ehrlund M1.wav"
   ],
   "synth": []
  },
@@ -5560,22 +5553,15 @@
   ],
   "synth": []
  },
- "voice.bulwark.cast": {
+ "voice.duelist.death": {
   "sources": [
-   "Sonniss GDC 2020/Articulated Sounds - Voice of God - Game Phrases/VOICE of God - Game Phrase - Are You Ready, DRY.wav",
-   "Sonniss GDC 2020/Articulated Sounds - Voice of God - Game Phrases/VOICE of God - Game Phrase - God allows everything for a purpose, WET.wav"
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_death_low_09.wav"
   ],
   "synth": []
  },
- "voice.billman.cast": {
+ "voice.elementalist.death": {
   "sources": [
-   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character Police Officer/VOXMale_Police Officer Custom Lines Vocal Male Emergency Shots Fired Need Backup.wav"
-  ],
-  "synth": []
- },
- "voice.pursuivant.cast": {
-  "sources": [
-   "Sonniss GDC 2017/Eiravaein Sound - Dx/Dx,test,phase,alternating,voice,4824,8sec.wav"
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Humans/Male_Shout-of-Pain_132.wav"
   ],
   "synth": []
  }

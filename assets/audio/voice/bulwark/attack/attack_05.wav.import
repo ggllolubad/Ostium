@@ -2,12 +2,12 @@
 
 importer="wav"
 type="AudioStreamWAV"
-path="res://.godot/imported/attack_02.wav-5ceecdb2a1445a690b227feefbd9c09d.sample"
+path="res://.godot/imported/attack_05.wav-e844c6bcde68ad50c275d4626ec847a3.sample"
 
 [deps]
 
-source_file="res://assets/audio/voice/bulwark/attack/attack_02.wav"
-dest_files=["res://.godot/imported/attack_02.wav-5ceecdb2a1445a690b227feefbd9c09d.sample"]
+source_file="res://assets/audio/voice/bulwark/attack/attack_05.wav"
+dest_files=["res://.godot/imported/attack_05.wav-e844c6bcde68ad50c275d4626ec847a3.sample"]
 
 [params]
 

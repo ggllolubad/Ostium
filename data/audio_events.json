@@ -23703,25 +23703,6 @@
    "fallback": "voice.hero.death",
    "status": "final"
   },
-  "voice.hero_male.cast": {
-   "bus": "Voice",
-   "desc": "male hero casting: a murmured incantation",
-   "tier": 2,
-   "files": [
-    "voice/hero_male/cast/cast_01.wav",
-    "voice/hero_male/cast/cast_04.wav"
-   ],
-   "vol_db": -4.0,
-   "pitch": [
-    0.94,
-    1.06
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "status": "final",
-   "recipe_hash": "dbe22a9d94"
-  },
   "mus.combat.crypt": {
    "bus": "Music",
    "desc": "fights in the crypt beneath the church",
@@ -31286,8 +31267,9 @@
    "desc": "the Bulwark's own voice: a blow",
    "tier": 2,
    "files": [
-    "voice/bulwark/attack/attack_01.wav",
-    "voice/bulwark/attack/attack_02.wav"
+    "voice/bulwark/attack/attack_03.wav",
+    "voice/bulwark/attack/attack_04.wav",
+    "voice/bulwark/attack/attack_05.wav"
    ],
    "vol_db": -2.0,
    "pitch": [
@@ -31299,28 +31281,7 @@
    "cooldown": 0.03,
    "fallback": "voice.hero_male.attack",
    "status": "final",
-   "recipe_hash": "f671e674ea"
-  },
-  "voice.bulwark.cast": {
-   "bus": "Voice",
-   "desc": "the Bulwark's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [
-    "voice/bulwark/cast/cast_01.wav",
-    "voice/bulwark/cast/cast_02.wav",
-    "voice/bulwark/cast/cast_03.wav"
-   ],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast",
-   "status": "final",
-   "recipe_hash": "13a9bac0ce"
+   "recipe_hash": "ab89f764f9"
   },
   "voice.bulwark.hurt": {
    "bus": "Voice",
@@ -31383,26 +31344,6 @@
    "status": "final",
    "recipe_hash": "614fddc1e7"
   },
-  "voice.billman.cast": {
-   "bus": "Voice",
-   "desc": "the Billman's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [
-    "voice/billman/cast/cast_01.wav",
-    "voice/billman/cast/cast_02.wav"
-   ],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast",
-   "status": "final",
-   "recipe_hash": "705aac6c2c"
-  },
   "voice.billman.hurt": {
    "bus": "Voice",
    "desc": "the Billman's own voice: hurt",
@@ -31463,21 +31404,6 @@
    "status": "final",
    "recipe_hash": "8953b85d28"
   },
-  "voice.duelist.cast": {
-   "bus": "Voice",
-   "desc": "the Duelist's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
-  },
   "voice.duelist.hurt": {
    "bus": "Voice",
    "desc": "the Duelist's own voice: hurt",
@@ -31503,7 +31429,9 @@
    "bus": "Voice",
    "desc": "the Duelist's own voice: dying",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/duelist/death/death_01.wav"
+   ],
    "vol_db": -2.0,
    "pitch": [
     0.96,
@@ -31512,7 +31440,9 @@
    "vol_jitter_db": 1.0,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "voice.hero_male.death"
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "e66bae335c"
   },
   "voice.pursuivant.attack": {
    "bus": "Voice",
@@ -31533,26 +31463,6 @@
    "fallback": "voice.hero_male.attack",
    "status": "final",
    "recipe_hash": "ce26d6f054"
-  },
-  "voice.pursuivant.cast": {
-   "bus": "Voice",
-   "desc": "the Pursuivant's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [
-    "voice/pursuivant/cast/cast_01.wav",
-    "voice/pursuivant/cast/cast_02.wav"
-   ],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast",
-   "status": "final",
-   "recipe_hash": "92bf5e665c"
   },
   "voice.pursuivant.hurt": {
    "bus": "Voice",
@@ -31613,21 +31523,6 @@
    "status": "final",
    "recipe_hash": "e437177dcd"
   },
-  "voice.alchemist.cast": {
-   "bus": "Voice",
-   "desc": "the Alchemist's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
-  },
   "voice.alchemist.hurt": {
    "bus": "Voice",
    "desc": "the Alchemist's own voice: hurt",
@@ -31687,21 +31582,6 @@
    "status": "final",
    "recipe_hash": "aa766eb23c"
   },
-  "voice.elementalist.cast": {
-   "bus": "Voice",
-   "desc": "the Elementalist's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
-  },
   "voice.elementalist.hurt": {
    "bus": "Voice",
    "desc": "the Elementalist's own voice: hurt",
@@ -31726,7 +31606,9 @@
    "bus": "Voice",
    "desc": "the Elementalist's own voice: dying",
    "tier": 2,
-   "files": [],
+   "files": [
+    "voice/elementalist/death/death_01.wav"
+   ],
    "vol_db": -2.0,
    "pitch": [
     0.96,
@@ -31735,7 +31617,9 @@
    "vol_jitter_db": 1.0,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "voice.hero_male.death"
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "5378bae6e8"
   },
   "voice.vessel.attack": {
    "bus": "Voice",
@@ -31756,21 +31640,6 @@
    "fallback": "voice.hero_male.attack",
    "status": "final",
    "recipe_hash": "6ddad2556d"
-  },
-  "voice.vessel.cast": {
-   "bus": "Voice",
-   "desc": "the Vessel's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_male.cast"
   },
   "voice.vessel.hurt": {
    "bus": "Voice",
@@ -31831,21 +31700,6 @@
    "status": "final",
    "recipe_hash": "181446303f"
   },
-  "voice.oracle.cast": {
-   "bus": "Voice",
-   "desc": "the Oracle's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_female.attack"
-  },
   "voice.oracle.hurt": {
    "bus": "Voice",
    "desc": "the Oracle's own voice: hurt",
@@ -31904,21 +31758,6 @@
    "fallback": "voice.hero_female.attack",
    "status": "final",
    "recipe_hash": "72f599158e"
-  },
-  "voice.hexweaver.cast": {
-   "bus": "Voice",
-   "desc": "the Hexweaver's own voice: a spell, mumbled",
-   "tier": 2,
-   "files": [],
-   "vol_db": -2.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.0,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "voice.hero_female.attack"
   },
   "voice.hexweaver.hurt": {
    "bus": "Voice",

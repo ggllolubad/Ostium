@@ -2,12 +2,12 @@
 
 importer="wav"
 type="AudioStreamWAV"
-path="res://.godot/imported/cast_02.wav-ce261001bd769ffbf2366ac28cc0e52e.sample"
+path="res://.godot/imported/death_01.wav-b51eddb42f227f9715c1867eb947b3aa.sample"
 
 [deps]
 
-source_file="res://assets/audio/voice/pursuivant/cast/cast_02.wav"
-dest_files=["res://.godot/imported/cast_02.wav-ce261001bd769ffbf2366ac28cc0e52e.sample"]
+source_file="res://assets/audio/voice/elementalist/death/death_01.wav"
+dest_files=["res://.godot/imported/death_01.wav-b51eddb42f227f9715c1867eb947b3aa.sample"]
 
 [params]
 

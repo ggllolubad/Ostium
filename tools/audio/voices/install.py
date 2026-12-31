@@ -5,35 +5,30 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 A = "assets/audio/"
 out = sys.argv[1]
 PICKS = {   # round 53
- "bulwark": {"attack": "AB", "hurt": "ABC", "death": "A"}, "billman": {"attack": "ABE", "hurt": "AB", "death": "B"},
- "duelist": {"attack": "CDE", "hurt": "ABC"}, "pursuivant": {"attack": "CD", "hurt": "AB", "death": "B"},
- "alchemist": {"attack": "AC", "hurt": "AD", "death": "A"}, "elementalist": {"attack": "CD", "hurt": "AD"},
+ "bulwark": {"attack": "ABD", "hurt": "ABC", "death": "A"}, "billman": {"attack": "ABE", "hurt": "AB", "death": "B"},
+ "duelist": {"attack": "CDE", "hurt": "ABC", "death": "D"}, "pursuivant": {"attack": "CD", "hurt": "AB", "death": "B"},
+ "alchemist": {"attack": "AC", "hurt": "AD", "death": "A"}, "elementalist": {"attack": "CD", "hurt": "AD", "death": "G"},
  "vessel": {"attack": "BD", "hurt": "AC", "death": "B"}, "oracle": {"attack": "AD", "hurt": "BD", "death": "A"},
  "hexweaver": {"attack": "BC", "hurt": "AB", "death": "C"}}
-CASTS = {"bulwark": ("jumbles.json", "ABC"), "billman": ("jumbles.json", "FH"), "pursuivant": ("jumbles.json", "DF")}   # round 55
+ROUND = {("bulwark", "attack"): "53 and 56", ("duelist", "death"): "56", ("elementalist", "death"): "56"}
 WOMEN = ("oracle", "hexweaver")
-LUFS = {"attack": -17, "cast": -20, "hurt": -19, "death": -17}
+LUFS = {"attack": -17, "hurt": -19, "death": -17}
 SEL = json.load(open(os.path.join(HERE, "sel.json")))
 M = {}
 for m in json.load(open(os.path.join(out, "meta.json"))):
-    if m["sound"] != "cast":   # the first spell voices were breaths and shouts; only the jumbled ones count
+    if m["sound"] != "cast":   # no voice on spells (round 56)
         M[m["hero"], m["sound"], m["take"]] = m
-for h, (f, L) in CASTS.items():
-    PICKS[h]["cast"] = L
-    for m in json.load(open(os.path.join(out, f))):
-        if m["hero"] == h:
-            M[h, "cast", m["take"]] = m
 E = json.load(open("data/audio_events.json")); ev = E["events"]
 S = json.load(open(A + "sources.json"))
 imp = open(A + "cast/lightning/lightning_05.wav.import").read()
 for h, P in PICKS.items():
     E["hero_voices"][h] = h
-    for s in ("attack", "cast", "hurt", "death"):
+    for s in ("attack", "hurt", "death"):
         k = "voice.%s.%s" % (h, s)
         old = ev.get(k, {}).get("files", [])
-        shared = "voice.hero_female.%s" % ("attack" if s == "cast" else s) if h in WOMEN else "voice.hero_male." + s
+        shared = "voice.hero_female." + s if h in WOMEN else "voice.hero_male." + s
         e = ev.setdefault(k, dict(bus="Voice", desc="", tier=2, files=[], vol_db=-2.0, pitch=[0.96, 1.04], vol_jitter_db=1.0, max_poly=4, cooldown=0.03))
-        e.update(desc="the %s's own voice: %s" % (h.capitalize(), {"attack": "a blow", "cast": "a spell, mumbled", "hurt": "hurt", "death": "dying"}[s]), fallback=shared)
+        e.update(desc="the %s's own voice: %s" % (h.capitalize(), {"attack": "a blow", "hurt": "hurt", "death": "dying"}[s]), fallback=shared)
         T = [M[h, s, x] for x in P.get(s, "")]
         if not T or (len(old) == len(T) and all(open(A + f, "rb").read() == open(os.path.join(out, m["path"]), "rb").read() for f, m in zip(old, T))):
             continue
@@ -52,7 +47,7 @@ for h, P in PICKS.items():
             for x in (A + f, A + f + ".import"):
                 os.path.exists(x) and os.remove(x)
         R = {"event": k, "bus": "voice", "variants": len(files), "lufs": LUFS[s], "layers": [], "locked": True, "kept": [os.path.basename(f)[:-4] for f in files], "by": "voices",
-             "note": "2026-12-31: take%s %s of tools/audio/voices/%s (Listening Room round %s)." % ("s" * (len(T) > 1), ", ".join(m["take"] for m in T), {"jumbles.json": "jumble.py", "own.json": "own.py"}[CASTS[h][0]] if s == "cast" else "build.py", "55" if s == "cast" else "53")}
+             "note": "2026-12-31: take%s %s of tools/audio/voices/%s (Listening Room round %s)." % ("s" * (len(T) > 1), ", ".join(m["take"] for m in T), "build.py", ROUND.get((h, s), "53"))}
         json.dump(R, open("tools/audio/recipes/%s.json" % k, "w"), indent=1)
         e.update(files=files, status="final", recipe_hash=hashlib.sha1(json.dumps(R, sort_keys=True).encode()).hexdigest()[:10])
         S[k] = {"sources": list(dict.fromkeys(SEL[q] for m in T for q in m["src"])), "synth": []}

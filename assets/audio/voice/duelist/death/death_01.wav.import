@@ -2,12 +2,12 @@
 
 importer="wav"
 type="AudioStreamWAV"
-path="res://.godot/imported/cast_03.wav-9ebc6e12706f46934f0ffdb2c5790774.sample"
+path="res://.godot/imported/death_01.wav-87b50d9ac38d2c68e7aeb6a2cfe6d65f.sample"
 
 [deps]
 
-source_file="res://assets/audio/voice/bulwark/cast/cast_03.wav"
-dest_files=["res://.godot/imported/cast_03.wav-9ebc6e12706f46934f0ffdb2c5790774.sample"]
+source_file="res://assets/audio/voice/duelist/death/death_01.wav"
+dest_files=["res://.godot/imported/death_01.wav-87b50d9ac38d2c68e7aeb6a2cfe6d65f.sample"]
 
 [params]
 
