@@ -13,7 +13,9 @@ ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
 WARNING: All audio drivers failed, falling back to the dummy driver.
      at: initialize (servers/audio_server.cpp:247)
 
-saved drowned_way
-saved drowned_tend
-saved drowned_forge
-saved drowned_hone
+saved rest
+saved salve
+saved bed
+saved chest
+saved drink
+saved four
