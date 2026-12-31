@@ -12,7 +12,7 @@ from kit import *
 from geo import *
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')); OUT = R + '/assets/art/ui/hands/'
 TAU = 2 * np.pi
-HUE = {'fire': '#e2521f', 'frost': '#6fb4e8', 'lightning': '#f0b41e', 'water': '#2f6fc0', 'toxin': '#6cb038', 'void': '#8a5fd6'}
+HUE = {'fire': '#e2521f', 'frost': '#6fb4e8', 'lightning': '#b9b2ff', 'water': '#2f6fc0', 'toxin': '#6cb038', 'void': '#8a5fd6'}
 ORDER = ['fire', 'frost', 'lightning', 'water', 'toxin', 'void']
 rb = lambda P, w, th=.0016, up=.0016: thick(grid(lambda u, v: tuple(np.moveaxis(_strip(P, w, up)[(u * 40).round().astype(int), (v * 4).round().astype(int)], -1, 0)), 40, 4), th)
 def _strip(P, w, up):
@@ -123,7 +123,7 @@ def _(b):
     P = lambda y: np.interp(y, [.026, .034, .050, .070, .092, .112], [.014, .034, .052, .061, .064, .0665])
     b.add(lathe([(.0001, 0), (.036, 0), (.038, .004), (.018, .012), (.0125, .020), (.014, .026), (.034, .034), (.052, .050), (.061, .070), (.064, .092), (.0665, .112), (.0640, .1145), (.0605, .112), (.058, .092), (.050, .070), (.030, .052), (.0001, .046)], 48), 'stone', '#c4b9a2', '#7f7566', (0, .25, 0), shine=.35, gloss=16)
     # the six inks, laid on with a worn brush: broken, thick and thin, two of them strong, runs under them
-    q = rng(7); C6 = {'fire': '#a8321c', 'frost': '#6f8f9f', 'lightning': '#a98438', 'water': '#2f466e', 'toxin': '#56683a', 'void': '#3f3350'}; Q = lambda a, y, o=.0008: (np.cos(a) * (P(y) + o), y, np.sin(a) * (P(y) + o))
+    q = rng(7); C6 = {'fire': '#a8321c', 'frost': '#6f8f9f', 'lightning': '#6a64a0', 'water': '#2f466e', 'toxin': '#56683a', 'void': '#3f3350'}; Q = lambda a, y, o=.0008: (np.cos(a) * (P(y) + o), y, np.sin(a) * (P(y) + o))
     for i, e in enumerate(ORDER):
         y0 = .1035 - i * .0104; a = q.uniform(0, 1.2); end = a + TAU * .97
         while a < end:

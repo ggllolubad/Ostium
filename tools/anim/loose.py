@@ -2,7 +2,10 @@
 """Everything on a figure that is not fixed to it: cloth, weed, straps, charms, pouches, scabbards, flesh (Cole, 2026-12-31: "look at all like loose pieces of jewelry,
 of clothing, of cloth, of dangling armor, of hair [...] many things are drawn as like in motion, but they don't have motion [...] I want physics to be a big part of
 this. Like, I want things to dangle"). Each is a place on a bone, in the rig's own units as drawn, so it does not matter which picture or layer it is painted on.
-Written to data/motions/loose.json and moved by MotionPlayer._loose.
+Written to data/motions/loose.json.
+
+SINCE 2026-12-31 THIS IS A LIST, NOT A MOTION: Cole does not want a drawing bent or stretched, and that is all that can be done with a thing painted on a bigger part
+(BoneRig.BENDS is off). It is the order to the 3D figures: each of these should be a piece of its own, on a bone of its own, hung where the list says; then it is swung whole.
 
 How to list a figure (docs/ANIMATION_LESSONS.md): look at it whole and large (tools/anim/whole.py), go over it from the top of the head to the soles, and name every thing
 that would move if you shook the figure. Then draw it again with whole.py and check each box.

@@ -5,11 +5,16 @@ future, and have that be applied every time we work on animations." Modelled on 
 
 **Read this before touching any animation or effect.** Then `MOVEMENT_RULES.md` (who moves how) and `ANIMATION.md` (how it is built). This file says what goes wrong and why.
 
+> **Ruling above all others (Cole, 2026-12-31, of the Thrall's beard and hair and the Elementalist's cloak): no warping.** "I definitely do not want just warping of things unnaturally, because
+> you can see the textures get stretched. It's one thing to just like shift it, but it's like another thing when it's starting to just completely stretch the textures." A drawing is moved and
+> turned whole or not at all. What is painted on a bigger part does not move until the 3D figure has it as a piece of its own. `BoneRig.BENDS` is off and stays off until he says otherwise.
+
 ## The loop: every figure, every time
 
 1. **Look at the figure as a whole.** `python3 tools/anim/whole.py out.png <key>` draws it large with a grid. Go over it from the top of the head to the soles and name
    everything that would move if you took it by the shoulders and shook it: hair, cloth, weed, straps, jewellery, charms, padlocks, pouches, scabbards, loose plates, flesh.
-   List each in `tools/anim/loose.py`, draw it again and check the boxes. **A body is not a set of limbs.** Many things are drawn as if in motion; they must be in motion.
+   List each in `tools/anim/loose.py`, draw it again and check the boxes. That list now has two uses: what is already a bone of its own is swung whole ("dyn" in its set); the rest is the
+   order to the 3D figures for pieces of their own. **A body is not a set of limbs.** Many things are drawn as if in motion; they must be in motion.
 2. **Write the brief, five lines at most,** as the comment above its set: who it is and what only it would do; its weight; which rules of section 2 matter here; what is new here;
    the one fault most likely to be named first.
 3. **Use the tool, not the memory.** If a rule has become a tool (section 2, "strength") use it. If you go round it, say why.
@@ -42,15 +47,15 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 
 | # | Rule | Who said it, of whom | Cause | Does not hold when | Strength | Named |
 |---|---|---|---|---|---|---|
-| 1 | Everything loose on the figure moves, by physics | Cole, all: "many things are drawn as like in motion, but they don't have motion" | only whole bones could swing; most loose things are painted on a bigger part | frozen or stone things | tool: `loose.py`; check LOOSE | 3 |
-| 2 | Hair and cloth flow along their length, not as one stiff picture | Cole, Siren | one picture turned about one point | a stiff cope, bristles | tool: `flow`, on by name | 1 |
+| 1 | Everything loose on the figure moves, by physics | Cole, all: "many things are drawn as like in motion, but they don't have motion" | most loose things are painted on a bigger part | **what is painted on a bigger part: it waits for the 3D figure, it is not bent** | tool: `dyn` for whole pieces; `loose.py` as the list for 3D; check LOOSE | 3 |
+| 2 | Hair and cloth flow, made of several pieces that each turn whole | Cole, Siren; then Cole: no warping | one picture turned about one point; my cure bent the picture | | sentence; `flow` is switched off. Open for her: locks as separate pieces | 2 |
 | 3 | Nobody bobs. The idle is something only this figure does | Cole, all; grader, Thrall, Sentry | one shared loop | rooted things: then what is on them moves | check STILL | 4 |
 | 4 | A mouth moves: it opens and it shuts | Cole, Siren; grader | the jaw had only small keys | masks, helms. The Siren's jaw is drawn too long to shut fully (for her 3D version) | check MOUTH | 2 |
 | 5 | Feet roll: heel down, flat, heel up, off the toes, toes drawn up. Going back, toes first | Cole, all: "like they're magnetically glued to the floor" | the foot was held level by rule | paws, bare rooted feet, the cat-walk of a skulker | tool: `gait_foot`, all | 2 |
 | 6 | Few long steps for the heavy, as long as the leg makes them | Cole, Barnacle Knight | stride was a fixed number | skittering things | tool: tempers | 2 |
 | 7 | Long weapons are swung with both hands | Cole, Clock Sentry | the shared set for pole arms uses one arm | a thrown spear, a shield in the other hand | check HAND | 2 |
 | 8 | Swing it as you would: across the body and take hold, up over the shoulder, hips first, down, butt at the hip | Cole, Clock Sentry; grader | poses were set for the blade, not for the hands | | sentence; the Sentry's `tock` is the pattern | 2 |
-| 9 | A hand that holds is shut on it | grader, Clock Sentry | the hand is drawn hanging open | an open palm on purpose | tool: a grip's `curl`, `palm` | 2 |
+| 9 | A hand that holds is shut on it | grader, Clock Sentry | the hand is drawn hanging open | an open palm on purpose | tool: a grip's `palm`; the closed fist needs its own drawing (`curl` squeezed the fingers and is off) | 2 |
 | 10 | The second hand never leaves the haft, or lets go on purpose | Cole, Thrall | no one followed it | | tool: `grips`, `bake_holds.gd` | 3 |
 | 11 | A held weapon hangs clear of its own body as he waits | Cole, Barnacle Knight: "tilt back into his arm" | the drawn pose was kept | shouldered arms, on purpose | check ARM | 1 |
 | 12 | What strikes touches what is struck; the blade, not the spike beside it | Cole, all; grader, Sentry | the farthest point was taken for the edge | area blows | tool: `meet`; give `strike` | 3 |
@@ -93,6 +98,9 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Bulwark, grader, *new*: his front foot pokes out past his door in a step. **Open.** Feet of one who stands behind something stay behind it.
 - 2026-12-31, all, *mine*: figures were graded at first on the thing that had been asked for only. Ask the grader every time for the whole figure as well.
 
+- 2026-12-31, Thrall, Elementalist, Cole, *known* and handed over all the same: stretched drawings. The grader had said "beak", "spike", "smears into a flat triangle" the hour before; I lowered the
+  numbers instead of asking whether bending a flat drawing can look right at all. **When three figures fail in the same way, the method is wrong, not the number.** (The same lesson as the drawn water: change the method.)
+
 ## 4. Scoreboard
 
 | Batch | First grade | Rounds | Now | Known faults when handed over |
@@ -100,7 +108,7 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Six test fighters, motion | C+ to B | 3 | A- (elements round: steps B+) | not counted |
 | Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
 | Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2 | swing B+, sword A-, idles B+, feet B+, casts B | 1 |
-| Loose things by physics, seven figures | B- | 1, tuned after, not graded again | open | 0 |
+| Loose things by bending the drawing, seven figures | B- | 1 | struck by Cole: switched off | 3 |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.
