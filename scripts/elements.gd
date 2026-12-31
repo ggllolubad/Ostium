@@ -299,7 +299,7 @@ static func ice(layer: Node, pos: Vector2, box: Vector2, root: Vector2, crystals
 	m.set_shader_parameter("root", root)
 	m.set_shader_parameter("rime", rime)
 	m.set_shader_parameter("seed", randf() * 50.0)
-	m.set_shader_parameter("milk", 0.42)
+	m.set_shader_parameter("milk", 0.50)
 	set_ice(m, crystals)
 	return r
 
@@ -957,8 +957,8 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			mark.call("void", 1.4)
 			await wait(layer, 0.4)
 			mark.call("toxin", 1.6)
-			for i in 3:
-				smoke(layer, pos + Vector2(randf_range(-30, 30), 20 - 30 * i), 330.0, 2.3, Color(0.15, 0.16, 0.10, 0.85) if i % 2 else FUME, {"delay": 0.08 * i, "rise": Vector2(randf_range(-14, 14), 4)})
+			for i in 6:      # in rags, dark ones and pale ones, so that it has a shape
+				smoke(layer, pos + Vector2(randf_range(-64, 64), 44 - 22 * i), randf_range(150.0, 250.0), randf_range(1.7, 2.4), Color(0.13, 0.14, 0.09, 0.8) if i % 2 else Color(FUME, 0.6), {"delay": 0.06 * i, "from": 2.0 + i, "rise": Vector2(randf_range(-30, 30), randf_range(-22, 8)), "thick": 1.1})
 			ground(layer, "toxin", foot, 1.0, 3.4)
 		_:
 			hit(layer, pos, key.get_slice("+", 0), 1.4)

@@ -835,6 +835,8 @@ func gait_foot(g: int) -> Array:
 		var w0 := clampf((float(i) - 0.5 + hold * 0.5 + odd * 0.5) / n, 0.0, 1.0)
 		var w1 := clampf((float(i) + 0.5 - hold * 0.5 + odd * 0.5) / n, 0.0, 1.0)
 		var to := minf(1.0, (float(i) + 1.0 + odd) / n) if i < n - 1 else 1.0
+		if n == 2 and i == 0:
+			to += 0.09      # of two steps the first is as long as the second looks
 		if q >= w1:
 			at = to
 		elif q > w0:
@@ -1331,6 +1333,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_floor(rig)
 	if set_d.get("floor_props", false):
 		_floor_props(rig)
+	_knuckles(rig)
 	_land_true(rig)
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
@@ -1863,6 +1866,46 @@ func _low_with_jaw(rig: BoneRig, b: String) -> float:
 	if b == "head" and rig.bones().has("jaw"):
 		low = maxf(low, _low_of(rig, "jaw"))
 	return low
+
+## Arms long enough to reach the floor (a brute that stands on its knuckles): as the body sinks onto a step the elbow gives, so the fist rests on the stones and
+## does not go through them.
+var _fists := {}      # hand -> [upper arm, forearm, how low it hangs at rest], once it is known who has them
+func _knuckles(rig: BoneRig) -> void:
+	var B: Dictionary = rig.bones()
+	if not _fists.has("-"):
+		_fists["-"] = true
+		for h in B:
+			if String(h).begins_with("hand") and B[h].parent != null and B.has(B[h].parent) and B[B[h].parent].parent != null:
+				var low := -INF
+				for c in _art_corners(rig, String(h)):
+					low = maxf(low, (c as Vector2).y)
+				if low > rig.ground() - 26.0 and String(B[h].parent).begins_with("forearm"):
+					_fists[h] = [B[B[h].parent].parent, B[h].parent, low]
+	if _fists.size() < 2 or String(act.get("name", "")) == "death":
+		return
+	for h in _fists:
+		if String(h) == "-":
+			continue
+		var f: Array = _fists[h]
+		var lim := rig.offset.y + maxf(rig.ground(), float(f[2])) * rig.ds + 3.0 * rig.ds
+		if _low_of(rig, h) <= lim:
+			continue
+		var ua := float(rig.angles.get(f[0], 0.0))
+		var fa := float(rig.angles.get(f[1], 0.0))
+		var bend := wrapf((Vector2(B[h].pivot[0], B[h].pivot[1]) - Vector2(B[f[1]].pivot[0], B[f[1]].pivot[1])).angle() - (Vector2(B[f[1]].pivot[0], B[f[1]].pivot[1]) - Vector2(B[f[0]].pivot[0], B[f[0]].pivot[1])).angle() + deg_to_rad(fa), -PI, PI)
+		var way_ := 1.0 if bend >= 0.0 else -1.0
+		var lo := 0.0
+		var hi := 48.0
+		for i in 9:      # as little as will do
+			var q := (lo + hi) * 0.5
+			rig.angles[f[0]] = ua - way_ * q * 0.55
+			rig.angles[f[1]] = fa + way_ * q
+			if _low_of(rig, h) > lim:
+				lo = q
+			else:
+				hi = q
+		rig.angles[f[0]] = ua - way_ * hi * 0.55
+		rig.angles[f[1]] = fa + way_ * hi
 
 ## The lowest point of a bone's opaque art on screen, as posed now.
 func _low_of(rig: BoneRig, b: String) -> float:

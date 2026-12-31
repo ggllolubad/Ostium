@@ -85,7 +85,7 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 		c += (face * 0.7 + bk * 0.3) * F * 0.5;
 		// each face shines as one, when it is turned right; the back faces glint through
 		c += 0.7 * (up + bk * 0.5) * (smoothstep(0.90, 0.995, dot(n, normalize(vec3(-0.25, 0.62, 0.74)))) * 0.55 + smoothstep(0.93, 1.0, dot(vec3(N1.x, N1.y, -N1.z), normalize(vec3(0.35, 0.5, 0.79)))) * 0.25);
-		c += (up * 0.7 + fr * 0.3 + T * 0.6) * (smoothstep(0.9 * fat, 0.0, edge) * 0.34 + smoothstep(0.8 * fat, 0.0, edge2) * 0.10);
+		c += (up * 0.7 + fr * 0.3 + T * 0.6) * (smoothstep(0.9 * fat, 0.0, edge) * 0.20 + smoothstep(0.8 * fat, 0.0, edge2) * 0.05);
 		c *= mix(0.66, 1.0, smoothstep(0.0, 0.7, skin));      // it darkens where it turns away, as glass does
 	}
 	vec3 white = vec3(0.86, 0.92, 0.95) * (up * 0.75 + fr * 0.25 + thrown_on(world, vec3(0.0, -0.4, 0.9), 0.0)) * (0.72 + 0.4 * fnoise(p * 1.3));

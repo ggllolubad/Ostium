@@ -29,7 +29,7 @@ A new enemy: run `python3 tools/anim/mass.py` and `python3 tools/anim/character.
 
 | Temper | How it moves | Who, and what to watch | Step (leg lengths) | Seconds a step | Pace | Waits at |
 |---|---|---|---|---|---|---|
-| **lumbering** (39) | Weight first. Few, long steps, each one felt in the floor. Gathers a long time, is fastest as the blow lands, stops dead. Barely moves when struck. | The Barnacle Knight: "fewer larger steps" (Cole). Over the feet, hips lead, the weapon falls last. | 1.22 | 0.36 | 0.86 | 0.68 |
+| **lumbering** (39) | Weight first. Few, long steps, each one felt in the floor. Gathers a long time, is fastest as the blow lands, stops dead. Barely moves when struck. | The Barnacle Knight: "fewer larger steps" (Cole). Over the feet, hips lead, the weapon falls last. | 1.12 | 0.42 | 0.86 | 0.68 |
 | **stately** (29) | Upright, sure, in no hurry. Even steps, the head level, no sway. One gesture, held. | Rulers, clergy, officers, great beasts at peace. Small motion reads as rank. | 0.95 | 0.34 | 0.92 | 0.76 |
 | **steady** (33) | A trained or working body. Plain, balanced, ready. | Soldiers, labourers, smiths. The measure the others are read against. | 0.95 | 0.25 | 1.0 | 0.95 |
 | **swift** (21) | Light on the feet, off at once, there before you see it; settles quickly. | Long bounds, not many little steps. Hounds, riders, the Duelist, a berserker. | 1.35 | 0.15 | 1.1 | 1.12 |

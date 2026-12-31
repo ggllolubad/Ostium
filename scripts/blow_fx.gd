@@ -80,8 +80,8 @@ static func gore(layer: Node, pos: Vector2, way: Vector2, n: int) -> void:
 	for i in maxi(2, int(n / 7.0)):
 		Elements.crown(layer, foot + Vector2(side * randf_range(0, 110), randf_range(-3, 11)), randf_range(13.0, 28.0), randf_range(0.24, 0.5), Elements.BLOOD)
 		Elements.drip(layer, pos + Vector2(randf_range(-12, 12), randf_range(0, 20)), foot.y + randf_range(-2, 7), randf_range(0.3, 1.1), Elements.BLOOD)
-	if n >= 20:
-		Elements.ground(layer, "blood", foot + Vector2(side * 40, 3), 0.16 + n * 0.004, 3.4)
+	if n >= 6:
+		Elements.ground(layer, "blood", foot + Vector2(side * 40, 3), 0.15 + n * 0.005, 9.0)      # it lies there a good while after the blow
 
 ## Dust off the stones: it goes out low along the floor both ways, and hangs.
 static func dust(layer: Node, feet: Vector2, size: float, col := Color("a08c6c")) -> void:
@@ -116,7 +116,7 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		ElemFx.shards(layer, pos, Color("6b4527"), int(7 * k), {"dir": -PI / 2, "spread": 1.2, "vmin": 90.0, "vmax": 300.0, "smin": 3.0, "smax": 7.0})
 		if kind == "crush" or big:
 			dust(layer, feet, 320.0 * k)
-		_bleed(layer, on.core_point() + Vector2(0, -8), Vector2(signf(way.x if absf(way.x) > 0.05 else -on.facing), -0.15), int(12 * bl), late, on)
+		_bleed(layer, Vector2(on.core_point().x + on.facing * 6.0, clampf(pos.y, on.core_point().y - 62.0, on.core_point().y + 10.0)), Vector2(signf(way.x if absf(way.x) > 0.05 else -on.facing), -0.15), int(12 * bl), late, on)
 		return
 	match kind:
 		"pierce":

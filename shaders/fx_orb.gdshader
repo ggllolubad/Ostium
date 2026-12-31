@@ -19,7 +19,10 @@ void vertex() {
 	float t = clock * (kind == 0 ? 1.0 : 0.42), P = sqrt(power);
 	for (int i = 0; i < 6; i++) {
 		float fi = float(i), T = (i < 3 ? 1.15 : 0.7) + 0.17 * fi, u = fract(t / T + fi * 0.37), n = floor(t / T + fi * 0.37), h = fhash(vec2(n, fi + seed)), h2 = fhash(vec2(fi * 3.0, n + seed));
-		if (i < 3) {      // it heaves: a tongue of it climbs, leans, and sinks back
+		if (kind == 1 && i < 3) {      // venom swells slowly, still one with the pool
+			float up = sin(3.14159 * u);
+			lumps[i] = vec4((fi - 1.0) * 9.0 + (h - 0.5) * 8.0 + wind.x * 7.0 * up, 6.0 + (3.0 + 4.0 * h2) * up * P, (9.0 + 2.0 * h2) * P, 0.80);
+		} else if (i < 3) {      // it heaves: a tongue of it climbs, leans, and sinks back
 			float up = sin(3.14159 * u);
 			float over = (fi - 1.0) * 13.0 + (h - 0.5) * 12.0 + (u - 0.5) * 16.0 * (h2 > 0.5 ? 1.0 : -1.0);      // low, broad, running sideways and over the edge: never a column
 			lumps[i] = vec4(over + wind.x * 8.0 * up, 6.0 + (4.0 + 5.0 * h2) * up * P, (6.0 + 2.5 * h2) * P * (0.75 + 0.25 * up), 0.72);
@@ -43,7 +46,8 @@ float height(vec2 p) {      // how far the liquid stands toward us; less than no
 	// it lies in the hollow of the hand and laps at its edges
 	float lap = 1.8 * sin(p.x * 0.21 + t * 4.1) + 1.1 * sin(p.x * 0.37 - t * 5.7) - wind.x * p.x * 0.22;
 	vec2 q = p - vec2(wind.x * 2.0, 5.0); q.y -= lap * smoothstep(-2.0, 8.0, p.y);
-	float f = 1.25 * exp(-1.35 * pow(dot(q / vec2(17.0 * P, 9.0 * P), q / vec2(17.0 * P, 9.0 * P)), 1.4));
+	vec2 pool = (kind == 0 ? vec2(17.0, 9.0) : vec2(19.0, 10.0)) * P;      // venom is one thick body of it
+	float f = 1.25 * exp(-1.35 * pow(dot(q / pool, q / pool), 1.4));
 	for (int i = 0; i < 6; i++) { vec2 e = p - lumps[i].xy; e.y /= lumps[i].w; f += blob(e, lumps[i].z) * 1.05; }
 	for (int i = 0; i < 4; i++) {
 		float d = -(p.y + 1.0);
@@ -94,8 +98,8 @@ void fragment() {
 		c += (up * 0.6 + bk * 0.4) * vec3(0.85, 1.0, 1.0) * smoothstep(14.0, 0.0, p.y) * in_ * (0.16 + 0.85 * ca) * 0.55;
 	} else {
 		c = back * exp(-vec3(2.2, 1.35, 4.4) * d);
-		vec3 own = mix(vec3(0.17, 0.22, 0.045), vec3(0.42, 0.47, 0.13), smoothstep(0.35, 0.72, c0));
-		c = mix(c, own * soft * 1.1, 0.34 + 0.34 * smoothstep(0.4, 0.7, c0));
+		vec3 own = mix(vec3(0.20, 0.27, 0.05), vec3(0.44, 0.52, 0.14), smoothstep(0.35, 0.72, c0));
+		c = mix(c, own * soft * 1.45, 0.62 + 0.26 * smoothstep(0.4, 0.7, c0));
 		c += own * (bk * 0.5 + up * 0.25) * pow(1.0 - clamp(d, 0.0, 1.0), 2.0) * 0.7;      // light comes through its thin edge
 		for (int i = 0; i < 6; i++) {      // bubbles climb, swell at the skin and burst
 			float fi = float(i), u = fract(clock * (0.16 + 0.03 * fi) + fi * 0.37), m = floor(clock * (0.16 + 0.03 * fi) + fi * 0.37);
