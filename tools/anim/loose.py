@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Everything on a figure that is not fixed to it: cloth, weed, straps, charms, pouches, scabbards, flesh (Cole, 2026-12-31: "look at all like loose pieces of jewelry,
+of clothing, of cloth, of dangling armor, of hair [...] many things are drawn as like in motion, but they don't have motion [...] I want physics to be a big part of
+this. Like, I want things to dangle"). Each is a place on a bone, in the rig's own units as drawn, so it does not matter which picture or layer it is painted on.
+Written to data/motions/loose.json and moved by MotionPlayer._loose.
+
+How to list a figure (docs/ANIMATION_LESSONS.md): look at it whole and large (tools/anim/whole.py), go over it from the top of the head to the soles, and name every thing
+that would move if you shook the figure. Then draw it again with whole.py and check each box.
+
+  line [x0, y0, x1, y1], w     a thing with one place it hangs from (x0, y0) and an end; w: half its width
+  box [x0, y0, x1, y1]         a width of cloth hanging from its top edge; it moves in folds
+  round [x, y, rx, ry]         flesh, a full belly: it shakes and settles
+kind: cloth, mail, strand (weed, fringe, a lock of hair), chain (a charm, a padlock, a float: swings freely), weight (a pouch, an amulet), stiff (a scabbard, a plate: a
+little, and it stops), feeler (moves by itself), fin, jelly"""
+import json, os
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "motions", "loose.json")
+
+
+def L(name, bone, kind, x0, y0, x1, y1, w, **k):
+    return dict(name=name, bone=bone, kind=kind, line=[x0, y0, x1, y1], w=w, **k)
+
+
+def B(name, bone, kind, x0, y0, x1, y1, **k):
+    return dict(name=name, bone=bone, kind=kind, box=[x0, y0, x1, y1], **k)
+
+
+def R(name, bone, x, y, rx, ry, **k):
+    return dict(name=name, bone=bone, kind="jelly", round=[x, y, rx, ry], **k)
+
+
+LOOSE = {
+    "barnacle_knight": [
+        L("weed at the helm, front", "head", "strand", 226, 196, 226, 238, 9), L("weed at the helm, back", "head", "strand", 292, 196, 294, 250, 11),
+        L("coral, high", "torso", "feeler", 340, 206, 346, 176, 17), L("coral, low", "torso", "feeler", 352, 222, 377, 202, 12),
+        L("weed on the breast", "torso", "strand", 318, 253, 316, 301, 8),
+        B("tabard", "pelvis", "cloth", 202, 372, 362, 490, max=19, z=0.48, air=0.4),      # soaked through: it swings late and not far
+       
+        L("weed on the belt, front", "pelvis", "strand", 230, 368, 230, 421, 10), L("weed on the belt", "pelvis", "strand", 292, 368, 292, 419, 10),
+        L("scabbard", "pelvis", "stiff", 331, 366, 389, 512, 13, max=9),
+        L("weed on the shield 1", "shield", "strand", 151, 448, 149, 492, 9), L("weed on the shield 2", "shield", "strand", 170, 448, 168, 536, 10), L("weed on the shield 3", "shield", "strand", 189, 446, 186, 502, 9),
+        L("weed on the foot", "foot_n", "strand", 371, 602, 370, 633, 8)],
+    "thrall": [
+        L("weed, near", "head", "strand", 162, 165, 160, 217, 9), L("weed, far", "head", "strand", 117, 152, 115, 229, 9), B("beard", "head", "strand", 122, 182, 154, 202),
+        R("belly", "torso", 160, 286, 58, 44), L("rope end", "pelvis", "strand", 228, 308, 227, 352, 10), L("net and float", "boat_hook", "chain", 35, 236, 35, 293, 13),
+        B("trouser rags", "shin_f", "cloth", 124, 414, 168, 443)],
+    "siren": [
+        L("side fin", "tail_2", "fin", 215, 384, 187, 371, 15)],
+    "clock_sentry": [],
+    "duelist": [
+        L("sash, red", "pelvis", "cloth", 144, 262, 131, 374, 14), L("sash, black", "pelvis", "cloth", 140, 270, 103, 367, 11), L("padlock", "pelvis", "chain", 177, 266, 177, 291, 7)],
+    "bulwark": [
+        B("mail skirt", "pelvis", "mail", 101, 286, 240, 358), L("pouch", "torso", "weight", 129, 262, 129, 301, 14), L("padlock", "torso", "chain", 165, 279, 165, 307, 8),
+        L("red rag on the door", "door", "cloth", 303, 290, 308, 365, 12)],
+    "elementalist": [
+        B("shoulder cape", "torso", "cloth", 118, 164, 178, 207), L("red tassel", "torso", "strand", 129, 272, 127, 305, 9), L("charm", "torso", "chain", 144, 274, 144, 294, 6),
+        L("bottle", "torso", "chain", 194, 271, 194, 301, 7), L("amulet", "torso", "chain", 181, 266, 178, 381, 13), B("hem of the robe", "skirt", "cloth", 99, 372, 254, 459)],
+}
+
+if __name__ == "__main__":
+    json.dump({"note": "made by tools/anim/loose.py", "rigs": LOOSE}, open(OUT, "w"), indent=0)
+    print("loose things:", {k: len(v) for k, v in LOOSE.items()})

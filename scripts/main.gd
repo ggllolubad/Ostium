@@ -3633,7 +3633,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		# a mark on a foe, a ward on a friend: it goes to them from his hand too
 		var there := targets.filter(func(tv): return tv != v)
 		if not there.is_empty():
-			await get_tree().create_timer(float(res.release) if fx.begins_with("hex") else float(res.impact) * 0.8).timeout
+			await get_tree().create_timer(float(res.release) if fx.begins_with("hex") else float(res.impact)).timeout      # his arm is out
 			for i in range(1, there.size()):
 				_send(v, there[i], with)
 			await _send(v, there[0], with)

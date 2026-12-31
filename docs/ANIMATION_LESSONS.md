@@ -1,0 +1,96 @@
+# What the animation work has taught us, and how it keeps teaching us
+
+Cole, 2026-12-31: "I want to create a self-perpetuating learning loop where we make accurate notes about what went wrong and why it went wrong and how to correct it in the
+future, and have that be applied every time we work on animations." Modelled on the art team's `art/process/LESSONS_3D.md` (branch `art-3d`).
+
+**Read this before touching any animation or effect.** Then `MOVEMENT_RULES.md` (who moves how) and `ANIMATION.md` (how it is built). This file says what goes wrong and why.
+
+## The loop: every figure, every time
+
+1. **Look at the figure as a whole.** `python3 tools/anim/whole.py out.png <key>` draws it large with a grid. Go over it from the top of the head to the soles and name
+   everything that would move if you took it by the shoulders and shook it: hair, cloth, weed, straps, jewellery, charms, padlocks, pouches, scabbards, loose plates, flesh.
+   List each in `tools/anim/loose.py`, draw it again and check the boxes. **A body is not a set of limbs.** Many things are drawn as if in motion; they must be in motion.
+2. **Write the brief, five lines at most,** as the comment above its set: who it is and what only it would do; its weight; which rules of section 2 matter here; what is new here;
+   the one fault most likely to be named first.
+3. **Use the tool, not the memory.** If a rule has become a tool (section 2, "strength") use it. If you go round it, say why.
+4. **Check yourself before anyone else does.**
+   - `tests/anim_check.gd -- <key>`: every finding is mended or answered with a picture, never with a sentence.
+   - `tests/close_film.gd`: every clip and ten seconds of waiting, large. Look at frames 2 apart at every blow, every taking hold and every letting go.
+   - `tests/revamp_film.gd`: the same in a fight, at the size players see.
+   - Write down the grade you expect and the three faults you expect to be named.
+5. **Someone else grades** (figures A-, effects B+), from films, with frames.
+6. **Sort every fault, his and Cole's, in section 3:** **seen** (you had named it: why was it handed over?), **missed** (which look, at what size, would have shown it? that look goes into
+   step 4), **known** (it was in section 2: the rule failed as a rule, make it stronger), **new** (find the cause before the cure, then the rule, then where the rule does not hold).
+7. **A written rule is the weakest form.** First time a sentence, second time a tool or a default for everyone, third time a question in `anim_check.gd`.
+8. **One figure's fault is looked for on every figure the same hour.** `anim_check.gd -- everyone` asks them all.
+9. When a figure has no findings and has its grade, add it to `data/motions/done.json`. From then on the tests hold it to that. Fill in the scoreboard.
+
+**Weighing feedback.** Cole says what he sees; the cause is ours to find, and his words stand beside the rule. The grader is an eye, not a judge of taste. Where they disagree, Cole's word stands.
+
+## 1. What lies behind most of it
+
+1. **Everything on a figure hangs from something, weighs something and answers to how it moves.** Never move a thing by a sine wave of its own if physics can move it.
+2. **Ask what a person would do with that body and that thing in their hands,** then do that. A two-metre halberd is swung with two hands. A foot rolls.
+3. **Intent, not drift.** A pose is reached and held. What drifts is hair, water and smoke.
+4. **An effect starts somewhere, lights something, touches something and leaves something.** If any of the four is missing it looks pasted on.
+5. **Character first.** If the same idle would do for another figure it is not finished.
+6. **What is added to the engine reaches everyone;** what is made by hand reaches one. Look for the engine's answer first.
+
+## 2. The rules
+
+Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`anim_check.gd` asks). Named: how many times it has been a fault.
+
+| # | Rule | Who said it, of whom | Cause | Does not hold when | Strength | Named |
+|---|---|---|---|---|---|---|
+| 1 | Everything loose on the figure moves, by physics | Cole, all: "many things are drawn as like in motion, but they don't have motion" | only whole bones could swing; most loose things are painted on a bigger part | frozen or stone things | tool: `loose.py`; check LOOSE | 3 |
+| 2 | Hair and cloth flow along their length, not as one stiff picture | Cole, Siren | one picture turned about one point | a stiff cope, bristles | tool: `flow`, on by name | 1 |
+| 3 | Nobody bobs. The idle is something only this figure does | Cole, all; grader, Thrall, Sentry | one shared loop | rooted things: then what is on them moves | check STILL | 4 |
+| 4 | A mouth moves: it opens and it shuts | Cole, Siren; grader | the jaw had only small keys | masks, helms. The Siren's jaw is drawn too long to shut fully (for her 3D version) | check MOUTH | 2 |
+| 5 | Feet roll: heel down, flat, heel up, off the toes, toes drawn up. Going back, toes first | Cole, all: "like they're magnetically glued to the floor" | the foot was held level by rule | paws, bare rooted feet, the cat-walk of a skulker | tool: `gait_foot`, all | 2 |
+| 6 | Few long steps for the heavy, as long as the leg makes them | Cole, Barnacle Knight | stride was a fixed number | skittering things | tool: tempers | 2 |
+| 7 | Long weapons are swung with both hands | Cole, Clock Sentry | the shared set for pole arms uses one arm | a thrown spear, a shield in the other hand | check HAND | 2 |
+| 8 | Swing it as you would: across the body and take hold, up over the shoulder, hips first, down, butt at the hip | Cole, Clock Sentry; grader | poses were set for the blade, not for the hands | | sentence; the Sentry's `tock` is the pattern | 2 |
+| 9 | A hand that holds is shut on it | grader, Clock Sentry | the hand is drawn hanging open | an open palm on purpose | tool: a grip's `curl`, `palm` | 2 |
+| 10 | The second hand never leaves the haft, or lets go on purpose | Cole, Thrall | no one followed it | | tool: `grips`, `bake_holds.gd` | 3 |
+| 11 | A held weapon hangs clear of its own body as he waits | Cole, Barnacle Knight: "tilt back into his arm" | the drawn pose was kept | shouldered arms, on purpose | check ARM | 1 |
+| 12 | What strikes touches what is struck; the blade, not the spike beside it | Cole, all; grader, Sentry | the farthest point was taken for the edge | area blows | tool: `meet`; give `strike` | 3 |
+| 13 | A spell leaves from the hand, thing or mouth that casts it, and that hand is out in front when it goes | Cole, Elementalist: "come out of his hand with the course in it" | the place was a guess, and a second course was drawn beside the held one | blows out of the ground | tool: `cast_from`; check CAST | 3 |
+| 14 | Wards, gifts and marks travel too. No drawn circles | Cole; grader | drawn signs from before | | tool: `SpellFx.gift`, `Elements.wall` | 2 |
+| 15 | Elements are the real thing, lit by the room | Cole, all: "actually look like water being splashed" | they were drawn | | tool: simulated sheets | 2 |
+| 16 | No joint turns further in one frame than an eye can follow | grader, all; Cole ("flicking") | angles wrapped at half a turn; eases that jump; a hold let in at once | | check JUMP | 6 |
+| 17 | What a clip asks for is laid over the waiting still there under it: take that off, or it is done twice | me, Barnacle Knight | a new resting pose far from the drawn one | small acts near rest | tool: `over()` in `revamp_foes.py` | 2 |
+| 18 | One clock for a fight | grader (vanishing lights) | real time and film time ran apart | menus | tool: `RoomLight.clock` | 1 |
+| 19 | Wet, heavy things swing late and little | me, the Knight's tabard | one number for all cloth | | tool: `max`, `z`, `air` on a loose thing | 1 |
+| 20 | An outline is read as whatever it most looks like: check every held shape for a rude or silly one | grader, held water | a lump and two drops | | sentence | 1 |
+
+## 3. Log
+
+One line a fault: date, figure, who, *seen / missed / known / new*, what was done and which look would have shown it.
+
+- 2026-12-30, all, Cole, *new*: "liquidy noodles". Poses now reached and held; only cloth and water drift.
+- 2026-12-30, Thrall, Cole, *missed*: second hand left the pole. Look: follow the other hand through every clip, large.
+- 2026-12-30, Barnacle Knight, Cole, *missed*: many small steps. I had looked at the arrival, not at the way there.
+- 2026-12-30, elements, Cole, *new*: blue goo. Replaced by simulations. First tries were tuned drawings; three rounds were lost before the method was changed. **When a cure half works twice, change the method.**
+- 2026-12-31, all, grader, *new*: one frame of the wrong pose at the start of every walk. Only frames 1 apart show it.
+- 2026-12-31, Clock Sentry, Cole, *known* (rule 10, on another figure): one-handed halberd. I had mended the Thrall and not looked for it on the others. Now step 8 and check HAND: ten more had it.
+- 2026-12-31, Barnacle Knight, Cole, *missed*: sword against his arm. I had graded the blow and not the waiting. Waiting is what players see most.
+- 2026-12-31, all, Cole, *missed*: flat feet. My films of steps were too small to see a foot. Hence `close_film.gd`.
+- 2026-12-31, Elementalist, Cole, *missed*: a frost spell showed a second course beside the fire in his hand; my film of the elements never played the throw at all. **Film what the game does, not a stand-in for it.**
+- 2026-12-31, Siren, Cole, *new*: move the hair, the mouth, the whole creature. Her hair was one stiff picture on one joint.
+- 2026-12-31, all, Cole, *new*: look at the whole figure, not a set of limbs. The Knight alone had thirteen loose things that had never moved.
+- 2026-12-31, Barnacle Knight, *mine*, seen in a film before grading: after his new low guard every blow ended with the sword behind him (rule 17).
+- 2026-12-31, Clock Sentry, grader, *missed*: open hand on the haft, hand jumps on, butt across the shoulder, blade short of the target. All four show in frames 2 apart; I had looked at frames 3 to 4 apart and small.
+- 2026-12-31, Pursuivant, *mine*, caught by reading the change list: running the generator for all heroes undid hand work in his file. Run it for the ones you mean, and read `git diff --stat` before saving.
+- 2026-12-31, `anim_check.gd`, *mine*: after a change it found no jumps on anyone, where it had found 57 the minute before. It was reading radians as degrees. **A check that goes quiet all at once is broken until shown otherwise.**
+- 2026-12-31, Thrall and Knight, check JUMP, *missed*: joints turning 75 to 160 degrees in a frame in clips that three grades had passed. The check pays.
+
+## 4. Scoreboard
+
+| Batch | First grade | Rounds | Now | Known faults when handed over |
+|---|---|---|---|---|
+| Six test fighters, motion | C+ to B | 3 | A- (elements round: steps B+) | not counted |
+| Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
+| Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2, regrade due | | 1 |
+
+**Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
+snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

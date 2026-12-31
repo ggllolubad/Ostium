@@ -12,3 +12,9 @@ Applies to all new or changed art, including mockups.
 - Someone other than the maker grades it: characters A-, everything else B+.
 - New screens: mockups and questions first.
 - Never push to living-ink without asking Cole.
+## Animation and effects: the learning loop is the default
+Applies to every motion, idle, attack, spell, moving room and film.
+- Read first, every time: docs/ANIMATION_LESSONS.md (what goes wrong and why, the loop), docs/MOVEMENT_RULES.md, docs/ANIMATION.md. Where it stands: docs/ANIMATION_HANDOFF.md.
+- Look at the figure as a whole (tools/anim/whole.py), list everything loose on it (tools/anim/loose.py), then the limbs. What hangs is moved by physics.
+- Before handing over: tests/anim_check.gd and tests/close_film.gd. Someone other than the maker grades.
+- After feedback: sort every fault as seen, missed, known or new in ANIMATION_LESSONS.md, find the cause, look for it on every figure the same hour. Named twice: a tool. Three times: a check.

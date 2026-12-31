@@ -1,0 +1,423 @@
+{
+"note": "made by tools/anim/loose.py",
+"rigs": {
+"barnacle_knight": [
+{
+"name": "weed at the helm, front",
+"bone": "head",
+"kind": "strand",
+"line": [
+226,
+196,
+226,
+238
+],
+"w": 9
+},
+{
+"name": "weed at the helm, back",
+"bone": "head",
+"kind": "strand",
+"line": [
+292,
+196,
+294,
+250
+],
+"w": 11
+},
+{
+"name": "coral, high",
+"bone": "torso",
+"kind": "feeler",
+"line": [
+340,
+206,
+346,
+176
+],
+"w": 17
+},
+{
+"name": "coral, low",
+"bone": "torso",
+"kind": "feeler",
+"line": [
+352,
+222,
+377,
+202
+],
+"w": 12
+},
+{
+"name": "weed on the breast",
+"bone": "torso",
+"kind": "strand",
+"line": [
+318,
+253,
+316,
+301
+],
+"w": 8
+},
+{
+"name": "tabard",
+"bone": "pelvis",
+"kind": "cloth",
+"box": [
+202,
+372,
+362,
+490
+],
+"max": 19,
+"z": 0.48,
+"air": 0.4
+},
+{
+"name": "weed on the belt, front",
+"bone": "pelvis",
+"kind": "strand",
+"line": [
+230,
+368,
+230,
+421
+],
+"w": 10
+},
+{
+"name": "weed on the belt",
+"bone": "pelvis",
+"kind": "strand",
+"line": [
+292,
+368,
+292,
+419
+],
+"w": 10
+},
+{
+"name": "scabbard",
+"bone": "pelvis",
+"kind": "stiff",
+"line": [
+331,
+366,
+389,
+512
+],
+"w": 13,
+"max": 9
+},
+{
+"name": "weed on the shield 1",
+"bone": "shield",
+"kind": "strand",
+"line": [
+151,
+448,
+149,
+492
+],
+"w": 9
+},
+{
+"name": "weed on the shield 2",
+"bone": "shield",
+"kind": "strand",
+"line": [
+170,
+448,
+168,
+536
+],
+"w": 10
+},
+{
+"name": "weed on the shield 3",
+"bone": "shield",
+"kind": "strand",
+"line": [
+189,
+446,
+186,
+502
+],
+"w": 9
+},
+{
+"name": "weed on the foot",
+"bone": "foot_n",
+"kind": "strand",
+"line": [
+371,
+602,
+370,
+633
+],
+"w": 8
+}
+],
+"thrall": [
+{
+"name": "weed, near",
+"bone": "head",
+"kind": "strand",
+"line": [
+162,
+165,
+160,
+217
+],
+"w": 9
+},
+{
+"name": "weed, far",
+"bone": "head",
+"kind": "strand",
+"line": [
+117,
+152,
+115,
+229
+],
+"w": 9
+},
+{
+"name": "beard",
+"bone": "head",
+"kind": "strand",
+"box": [
+122,
+182,
+154,
+202
+]
+},
+{
+"name": "belly",
+"bone": "torso",
+"kind": "jelly",
+"round": [
+160,
+286,
+58,
+44
+]
+},
+{
+"name": "rope end",
+"bone": "pelvis",
+"kind": "strand",
+"line": [
+228,
+308,
+227,
+352
+],
+"w": 10
+},
+{
+"name": "net and float",
+"bone": "boat_hook",
+"kind": "chain",
+"line": [
+35,
+236,
+35,
+293
+],
+"w": 13
+},
+{
+"name": "trouser rags",
+"bone": "shin_f",
+"kind": "cloth",
+"box": [
+124,
+414,
+168,
+443
+]
+}
+],
+"siren": [
+{
+"name": "side fin",
+"bone": "tail_2",
+"kind": "fin",
+"line": [
+215,
+384,
+187,
+371
+],
+"w": 15
+}
+],
+"clock_sentry": [],
+"duelist": [
+{
+"name": "sash, red",
+"bone": "pelvis",
+"kind": "cloth",
+"line": [
+144,
+262,
+131,
+374
+],
+"w": 14
+},
+{
+"name": "sash, black",
+"bone": "pelvis",
+"kind": "cloth",
+"line": [
+140,
+270,
+103,
+367
+],
+"w": 11
+},
+{
+"name": "padlock",
+"bone": "pelvis",
+"kind": "chain",
+"line": [
+177,
+266,
+177,
+291
+],
+"w": 7
+}
+],
+"bulwark": [
+{
+"name": "mail skirt",
+"bone": "pelvis",
+"kind": "mail",
+"box": [
+101,
+286,
+240,
+358
+]
+},
+{
+"name": "pouch",
+"bone": "torso",
+"kind": "weight",
+"line": [
+129,
+262,
+129,
+301
+],
+"w": 14
+},
+{
+"name": "padlock",
+"bone": "torso",
+"kind": "chain",
+"line": [
+165,
+279,
+165,
+307
+],
+"w": 8
+},
+{
+"name": "red rag on the door",
+"bone": "door",
+"kind": "cloth",
+"line": [
+303,
+290,
+308,
+365
+],
+"w": 12
+}
+],
+"elementalist": [
+{
+"name": "shoulder cape",
+"bone": "torso",
+"kind": "cloth",
+"box": [
+118,
+164,
+178,
+207
+]
+},
+{
+"name": "red tassel",
+"bone": "torso",
+"kind": "strand",
+"line": [
+129,
+272,
+127,
+305
+],
+"w": 9
+},
+{
+"name": "charm",
+"bone": "torso",
+"kind": "chain",
+"line": [
+144,
+274,
+144,
+294
+],
+"w": 6
+},
+{
+"name": "bottle",
+"bone": "torso",
+"kind": "chain",
+"line": [
+194,
+271,
+194,
+301
+],
+"w": 7
+},
+{
+"name": "amulet",
+"bone": "torso",
+"kind": "chain",
+"line": [
+181,
+266,
+178,
+381
+],
+"w": 13
+},
+{
+"name": "hem of the robe",
+"bone": "skirt",
+"kind": "cloth",
+"box": [
+99,
+372,
+254,
+459
+]
+}
+]
+}
+}

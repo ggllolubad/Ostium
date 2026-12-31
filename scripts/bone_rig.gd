@@ -423,6 +423,8 @@ class Over extends Control:
 			if of.flow.has(l.bone):
 				of._draw_flow(get_canvas_item(), l, lt)
 				continue
+			if of.loose.has(l.bone) and of._draw_loose(get_canvas_item(), l, lt):
+				continue
 			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
 
 ## Hair, cloth and water that move along their own length (Cole, 2026-12-31: "the hair on the brine siren. Have her hair visually flowing"). The picture of such a bone is
@@ -475,16 +477,155 @@ func _draw_flow(ci: RID, l: Dictionary, lt: Array) -> void:
 			var dx := absf(px.x - (f.root as Vector2).x) / maxf(float(f.len), 1.0)
 			pts[i] = px + Vector2(A * 1.6 * dx * sin(t * 1.3 + px.y * 0.2), A * sin(dx * w - t * 2.6) * (0.35 + 0.65 * dx) * smoothstep(1.05, 0.8, dx))
 	else:
+		var far: PackedFloat32Array = N[1]
+		var out: PackedVector2Array = N[2]
+		var own: PackedFloat32Array = N[3]
 		for i in pts.size():
-			var s: float = N[1][i]
+			var s := far[i]
 			if s < 0.02:
 				continue
-			var d: Vector2 = N[2][i]
-			var b: float = float(N[3][i]) * split
+			var d := out[i]
+			var b := own[i] * split
 			var run := s * w - t
 			var a := A * pow(s, 1.35) * (sin(run + b) + 0.42 * sin(run * 1.83 - b * 1.7 + 1.1) + 0.22 * sin(run * 0.47 + b * 3.1))
 			pts[i] += Vector2(-d.y, d.x) * a + d * (A * 0.22 * s * s * sin(run * 0.8 + b * 2.0 + 0.6)) + lag * (s * s)
 	RenderingServer.canvas_item_add_triangle_array(ci, N[6], pts, N[5], N[4], PackedInt32Array(), PackedFloat32Array(), (lt[0] as Texture2D).get_rid())
+
+## A hand drawn hanging open closes on what it takes hold of: its fingers, all that lies beyond the knuckles, are folded back under the palm, which from here is to say they
+## get short. bone -> [how closed, the knuckles' y, how short a closed finger is] (MotionPlayer._hold_grips, a grip's "curl").
+var curl := {}
+func _draw_curled(l: Dictionary, lt: Array) -> void:
+	var c: Array = curl[l.bone]
+	var top: float = (lt[1] as Vector2).y
+	var size: Vector2 = lt[2]
+	var cut := clampf((float(c[1]) - top) / size.y, 0.0, 1.0)
+	var k := lerpf(1.0, float(c[2]), float(c[0]))
+	var tw := Vector2((lt[0] as Texture2D).get_size())
+	draw_texture_rect_region(lt[0], Rect2(lt[1], Vector2(size.x, size.y * cut)), Rect2(0.0, 0.0, tw.x, tw.y * cut))
+	draw_texture_rect_region(lt[0], Rect2((lt[1] as Vector2) + Vector2(0.0, size.y * cut - 0.5), Vector2(size.x, size.y * (1.0 - cut) * k + 0.5)), Rect2(0.0, tw.y * cut, tw.x, tw.y * (1.0 - cut)))
+
+## Loose things (tools/anim/loose.py): bone -> the things on it, each moved by MotionPlayer._loose. Such a layer is drawn on a finer net, of which only the knots under a
+## loose thing are touched: each is turned about the place its thing hangs from, the end of it more behind the beat than its root.
+var loose := {}
+const MESH := 11.0      # rig px from knot to knot
+func _loose_net(l: Dictionary, lt: Array) -> Array:
+	var id := "~" + String(l.name)
+	if _nets.has(id):
+		return _nets[id]
+	var size: Vector2 = lt[2]
+	var nx := clampi(ceili(size.x / MESH), 2, 40)
+	var ny := clampi(ceili(size.y / MESH), 2, 40)
+	var pts := PackedVector2Array()
+	var uv := PackedVector2Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+	var touched := []      # [knot, thing, how far down it (0 root, 1 end), column, share of the next column, how much]
+	for y in ny + 1:
+		for x in nx + 1:
+			var q := Vector2(float(x) / nx, float(y) / ny)
+			var p: Vector2 = (lt[1] as Vector2) + q * size
+			var i := pts.size()
+			pts.append(p)
+			uv.append(q)
+			cols.append(Color.WHITE)
+			if x < nx and y < ny:
+				idx.append_array([i, i + 1, i + nx + 1, i + 1, i + nx + 2, i + nx + 1])
+			for k in (loose[l.bone] as Array).size():
+				var th: Dictionary = loose[l.bone][k]
+				var s := 0.0
+				var side := 0.0
+				var c := 0.0
+				if th.shape == "round":
+					var e := (p - (th.root as Vector2)) / (th.r as Vector2)
+					var w0 := exp(-2.2 * e.length_squared()) if e.length() < 1.5 else 0.0
+					if w0 > 0.05:
+						touched.append([i, k, 0.0, 0, 0.0, w0])
+					continue
+				var d: Vector2 = p - (th.root as Vector2)
+				s = d.dot(th.dir) / float(th.len)
+				if s <= 0.0 or s > 1.35:
+					continue
+				var across := d.dot((th.dir as Vector2).orthogonal())
+				if th.shape == "box":
+					var u: float = (p.x - float(th.x0)) / maxf(1.0, float(th.wide))
+					side = maxf(-u, u - 1.0) * float(th.wide)
+					c = clampf(u, 0.0, 1.0) * ((th.cols as Array).size() - 1)
+				else:
+					side = absf(across) - float(th.w)
+				var w := 1.0 - smoothstep(0.0, 9.0, side)
+				if w > 0.02:
+					touched.append([i, k, minf(s, 1.0), int(c), c - int(c), w])
+	var I := PackedInt32Array()
+	var K := PackedInt32Array()      # which column of which thing, all in one row (th.first + column)
+	var S := PackedFloat32Array()
+	var F := PackedFloat32Array()
+	var W := PackedFloat32Array()
+	var D := PackedVector2Array()      # from the place it hangs from
+	var rounds := []
+	var first := []
+	var n := 0
+	for th in loose[l.bone]:
+		first.append(n)
+		n += (th.cols as Array).size() if th.has("cols") else 0
+	for q in touched:
+		var th: Dictionary = loose[l.bone][q[1]]
+		if th.shape == "round":
+			rounds.append([q[0], q[1], q[5]])
+			continue
+		I.append(q[0])
+		K.append(int(first[q[1]]) + int(q[3]))
+		S.append(q[2])
+		F.append(q[4])
+		W.append(q[5])
+		var p: Vector2 = pts[q[0]]
+		D.append(p - (Vector2(p.x, (th.root as Vector2).y) if th.shape == "box" else (th.root as Vector2)))
+	_nets[id] = [pts, uv, cols, idx, I, K, S, F, W, D, rounds]
+	return _nets[id]
+
+func _draw_loose(ci: RID, l: Dictionary, lt: Array) -> bool:
+	var N := _loose_net(l, lt)
+	var I: PackedInt32Array = N[4]
+	var rounds: Array = N[10]
+	if I.is_empty() and rounds.is_empty():
+		return false
+	var pts: PackedVector2Array = N[0].duplicate()
+	var things: Array = loose[l.bone]
+	# every column of every thing as it is now: the turn of its root, of its end, how it bends, how its end lags
+	var A := PackedFloat32Array()
+	var B := PackedFloat32Array()
+	var bend := PackedFloat32Array()
+	var whip := PackedFloat32Array()
+	for th in things:
+		if th.has("cols"):
+			for c in th.cols:
+				A.append(c[0])
+				B.append(c[2])
+				bend.append(th.bend)
+				whip.append(th.whip)
+	var K: PackedInt32Array = N[5]
+	var S: PackedFloat32Array = N[6]
+	var F: PackedFloat32Array = N[7]
+	var W: PackedFloat32Array = N[8]
+	var D: PackedVector2Array = N[9]
+	for q in I.size():
+		var k := K[q]
+		var s := S[q]
+		var g := s * whip[k]
+		var turn := A[k] + (B[k] - A[k]) * g
+		var f := F[q]
+		if f > 0.0:
+			turn += (A[k + 1] + (B[k + 1] - A[k + 1]) * g - turn) * f
+		turn *= bend[k] + (1.0 - bend[k]) * s
+		if absf(turn) < 0.0015:
+			continue
+		var d := D[q]
+		var co := cos(turn) - 1.0
+		var si := sin(turn)
+		pts[I[q]] += Vector2(d.x * co - d.y * si, d.x * si + d.y * co) * W[q]
+	for q in rounds:
+		pts[q[0]] += (things[q[1]].o as Vector2) * float(q[2])
+	RenderingServer.canvas_item_add_triangle_array(ci, N[3], pts, N[2], N[1], PackedInt32Array(), PackedFloat32Array(), (lt[0] as Texture2D).get_rid())
+	return true
 
 func _draw() -> void:
 	if rig.is_empty():
@@ -515,8 +656,12 @@ func _draw() -> void:
 		else:
 			draw_set_transform_matrix(floor_xf)
 		var over := float(l.get("top", -INF)) - (lt[1] as Vector2).y   # what lies above "top" belonged to a thing put away for a given weapon (hold)
-		if flow.has(l.bone) and over <= 0.0:
+		if float((curl.get(l.bone, [0.0]) as Array)[0]) > 0.02 and over <= 0.0:
+			_draw_curled(l, lt)
+		elif flow.has(l.bone) and over <= 0.0:
 			_draw_flow(get_canvas_item(), l, lt)
+		elif loose.has(l.bone) and over <= 0.0 and not sunk.has(l.bone) and _draw_loose(get_canvas_item(), l, lt):
+			pass
 		elif sunk.has(l.bone):
 			_draw_cut(lt, sunk[l.bone][0], sunk[l.bone][1])
 		elif over > 0.0:

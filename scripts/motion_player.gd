@@ -91,6 +91,7 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 				_hips.append([a.x - h.x, a.y - h.y, h.distance_to(k) + k.distance_to(a), 1 if other_foot(String(l[0])) else 0, _sole(rig, l)])
 		_resolve_dynamics(rig)
 		_resolve_flow(rig)
+		_resolve_loose(rig)
 		_resolve_grips(rig)
 		if not grips.is_empty() and not rig.rig.layers.any(func(l): return l.has("file")):      # (a given weapon is held by another place)
 			_holds = Motion.load_set("holds").get("rigs", {}).get(rig.key, {})
@@ -1454,6 +1455,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 		_floor_props(rig)
 	_knuckles(rig)
 	_land_true(rig)
+	_loose(rig, delta)
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
 	_tuck_hands(rig, z)
@@ -2167,6 +2169,101 @@ func _flow(rig: BoneRig, dt: float) -> void:
 			f.v = (f.v as Vector2) + ((want - (f.lag as Vector2)) * 90.0 - (f.v as Vector2) * 9.0) * h
 			f.lag = (f.lag as Vector2) + (f.v as Vector2) * h
 
+## Loose things (Cole, 2026-12-31: "I want their kit to seem real and on them and interacting with the world and reacting to their movement"). Each hangs from a place on a bone
+## and is a pendulum of its own length: gravity brings it back to hanging as it was drawn whatever the body does, the body's own movement throws it about, and what it is
+## made of says how freely and for how long. A width of cloth is several side by side, each a little different, so it moves in folds. hang: how truly it hangs (0: it goes
+## with the bone, on a spring), z: how soon it settles, max: degrees, bend: 1 turns as one piece, 0 curls from root to end, whip: how far the end lags, air: how much it
+## stirs by itself.
+const STUFF := {
+	"cloth": {"hang": 0.80, "z": 0.36, "max": 34.0, "bend": 0.35, "whip": 0.75, "air": 1.0},
+	"mail": {"hang": 0.90, "z": 0.42, "max": 22.0, "bend": 0.55, "whip": 0.45, "air": 0.15},
+	"strand": {"hang": 0.95, "z": 0.24, "max": 50.0, "bend": 0.30, "whip": 0.90, "air": 1.3},
+	"chain": {"hang": 1.0, "z": 0.12, "max": 56.0, "bend": 0.90, "whip": 0.20, "air": 0.35},
+	"weight": {"hang": 0.85, "z": 0.22, "max": 26.0, "bend": 1.0, "whip": 0.0, "air": 0.0},
+	"stiff": {"hang": 0.55, "z": 0.34, "max": 15.0, "bend": 1.0, "whip": 0.0, "air": 0.0},
+	"feeler": {"hang": 0.0, "z": 0.35, "max": 30.0, "bend": 0.25, "whip": 0.9, "air": 6.5},
+	"fin": {"hang": 0.0, "z": 0.30, "max": 24.0, "bend": 0.4, "whip": 0.7, "air": 3.5},
+}
+func _resolve_loose(rig: BoneRig) -> void:
+	rig.loose = {}
+	var all: Dictionary = Motion.load_set("loose").get("rigs", {})
+	for p in all.get(rig.key, []):
+		if not rig.bones().has(p.bone):
+			continue
+		var th := {"name": p.name, "kind": p.kind, "bone": p.bone, "v": Vector2.ZERO, "was": Vector2.INF, "a": Vector2.ZERO, "t": phase * 5.0 + rig.loose.size() * 1.7}
+		if p.has("round"):
+			th.merge({"shape": "round", "root": Vector2(p.round[0], p.round[1]), "r": Vector2(p.round[2], p.round[3]), "o": Vector2.ZERO, "ov": Vector2.ZERO, "len": 60.0})
+		else:
+			th.merge((STUFF[p.kind] as Dictionary).duplicate())
+			for w in STUFF[p.kind]:      # this one is heavier, or freer, than its kind
+				if p.has(w):
+					th[w] = float(p[w])
+			var n := 1
+			if p.has("box"):
+				th.merge({"shape": "box", "root": Vector2(p.box[0], p.box[1]), "x0": p.box[0], "wide": float(p.box[2]) - float(p.box[0]), "dir": Vector2.DOWN, "len": float(p.box[3]) - float(p.box[1])})
+				n = clampi(roundi(float(th.wide) / 26.0) + 1, 2, 7)
+				th.root.x += float(th.wide) * 0.5
+			else:
+				var a := Vector2(p.line[0], p.line[1])
+				var b := Vector2(p.line[2], p.line[3])
+				th.merge({"shape": "line", "root": a, "dir": (b - a).normalized(), "len": a.distance_to(b), "w": p.w})
+			var cols := []
+			for i in n:      # turn (rad), its speed, the end's turn, its speed, its own length, its own beat
+				cols.append([0.0, 0.0, 0.0, 0.0, 1.0 + 0.16 * sin(i * 2.4 + 1.0), i * 1.9])
+			th.cols = cols
+		if not rig.loose.has(p.bone):
+			rig.loose[p.bone] = []
+		rig.loose[p.bone].append(th)
+
+func _loose(rig: BoneRig, dt: float) -> void:
+	if rig.loose.is_empty() or dt <= 0.0:
+		return
+	var xr := rig._root()
+	var node := rig.get_global_transform().origin if rig.is_inside_tree() else Vector2.ZERO
+	var cache := {}
+	for b in rig.loose:
+		var xf: Transform2D = xr * rig.bone_xform(String(b), cache)
+		var turned := wrapf(xf.get_rotation(), -PI, PI)
+		for th in rig.loose[b]:
+			var at: Vector2 = (xf * (th.root as Vector2) + node) / maxf(rig.ds, 0.001)
+			if (th.was as Vector2) == Vector2.INF:
+				th.was = at
+			var v: Vector2 = ((at - (th.was as Vector2)) / dt).limit_length(2600.0)
+			th.was = at
+			var acc: Vector2 = ((v - (th.v as Vector2)) / dt).limit_length(26000.0)
+			th.v = v
+			th.a = (th.a as Vector2).lerp(acc, 1.0 - exp(-dt / 0.022))      # a joint can stop in one frame; what hangs from it feels it over two or three
+			th.t = float(th.t) + dt
+			var n := clampi(ceili(dt / 0.009), 1, 8)
+			var h := dt / n
+			if th.shape == "round":
+				var pull: Vector2 = xf.affine_inverse().basis_xform((th.a as Vector2)) * rig.ds
+				for i in n:
+					th.ov = (th.ov as Vector2) + (-pull * 0.55 - (th.o as Vector2) * 290.0 - (th.ov as Vector2) * 6.5) * h
+					th.o = ((th.o as Vector2) + (th.ov as Vector2) * h).limit_length(10.0)
+				continue
+			var free: bool = float(th.hang) > 0.0
+			var way: float = (th.dir as Vector2).angle() + turned
+			var most := deg_to_rad(float(th.max))
+			for i in (th.cols as Array).size():
+				var c: Array = th.cols[i]
+				var L: float = maxf(float(th.len), 26.0) * 0.72 * float(c[4])
+				var om := sqrt(GRAVITY / L) if free else 9.0
+				var want: float = -turned * float(th.hang)
+				var air: float = float(th.air) * (0.020 * sin(float(th.t) * 1.25 + float(c[5])) + 0.013 * sin(float(th.t) * 2.9 + float(c[5]) * 2.3))
+				for k in n:
+					var u: float = way + float(c[0])
+					var side := Vector2(-sin(u), cos(u))
+					var acc1: float = -om * om * sin(clampf(float(c[0]) - want - air, -1.5, 1.5)) - 2.0 * float(th.z) * om * float(c[1]) - (th.a as Vector2).dot(side) / L * (1.0 if free else 0.35)
+					c[1] = clampf(float(c[1]) + acc1 * h, -26.0, 26.0)
+					c[0] = float(c[0]) + float(c[1]) * h
+					if absf(float(c[0]) - want * 0.5) > most:      # as far as it can go: it is thrown back a little, not stopped dead
+						c[0] = want * 0.5 + signf(float(c[0]) - want * 0.5) * most
+						c[1] = -0.25 * float(c[1])
+					var o2 := om * 1.45      # and its end comes after it
+					c[3] = float(c[3]) + (-(float(c[2]) - float(c[0]) * 1.12) * o2 * o2 - 2.0 * 0.30 * o2 * float(c[3])) * h
+					c[2] = clampf(float(c[2]) + float(c[3]) * h, -2.2, 2.2)
+
 func _resolve_dynamics(rig: BoneRig) -> void:
 	var B: Dictionary = rig.bones()
 	var spec: Dictionary = set_d.get("dyn", {}).duplicate()
@@ -2586,7 +2683,7 @@ func _resolve_grips(rig: BoneRig) -> void:
 			if B.has(g.prop) and B.has("hand_" + String(g.side)):
 				var hp: Array = g.get("at", B["hand_" + String(g.side)].pivot)   # "at": where on the prop the hand takes hold (rig px, as drawn)
 				grips.append({"prop": g.prop, "side": g.side, "local": Vector2(hp[0], hp[1]), "slide": g.get("slide", true), "in": g.get("in", [])})
-				for w in ["palm", "turn", "posed"]:
+				for w in ["palm", "turn", "posed", "curl"]:
 					if g.has(w):
 						grips[-1][w] = g[w]
 		return
@@ -2645,7 +2742,11 @@ func _hold_grips(rig: BoneRig, live := false) -> void:
 		for b in arm:
 			keyed[b] = float(rig.angles.get(b, 0.0))
 		w = maxf(w, freed())
+		if g.has("curl"):
+			rig.curl[arm[2]] = [1.0 - w, float(g.curl[0]), float(g.curl[1])]
 		if w >= 1.0:
+			g.erase("off")
+			g.erase("hw")
 			continue
 		var geo: Dictionary = g.get("geo", {})
 		if geo.is_empty():
@@ -2668,14 +2769,26 @@ func _hold_grips(rig: BoneRig, live := false) -> void:
 			var palm := Vector2(g.palm[0], g.palm[1])
 			var across := prop_world + float(g.get("turn", 90.0)) * -facing
 			var hw := across
+			var last: float = float(g.get("hw", NAN))      # a wrist turns fast, never at once
 			for i in 3:
 				Motion.solve_two_bone(rig, arm[0], arm[1], arm[2], target - palm.rotated(deg_to_rad(hw)), hw)
-				hw = across + clampf(wrapf(rad_to_deg(rig.world_angle(arm[1])) - across, -180.0, 180.0), -38.0, 38.0)
+				var off := wrapf(rad_to_deg(rig.world_angle(arm[1])) - across, -180.0, 180.0)      # (as the arm comes from behind the haft there is no better side: it is let go to none, not from one to the other)
+				hw = across + clampf(off, -38.0, 38.0) * (1.0 - smoothstep(95.0, 165.0, absf(off)))
+				if live and not is_nan(last):
+					hw = last + clampf(wrapf(hw - last, -180.0, 180.0), -950.0 * _dt, 950.0 * _dt)
+			if live:
+				g.hw = hw
 		else:
 			Motion.solve_two_bone(rig, arm[0], arm[1], arm[2], target, prop_world)
 		if w > 0.0:
+			var off: Dictionary = g.get("off", {})      # (how far the hold is from what the clip asks for: followed from frame to frame, or at half a turn it jumps from one way round to the other)
 			for b in arm:
-				rig.angles[b] = float(keyed[b]) + wrapf(float(rig.angles.get(b, 0.0)) - float(keyed[b]), -180.0, 180.0) * (1.0 - w)
+				var o: float = wrapf(float(rig.angles.get(b, 0.0)) - float(keyed[b]), -180.0, 180.0)
+				if off.has(b):
+					o = float(off[b]) + wrapf(o - float(off[b]), -180.0, 180.0)
+				off[b] = o
+				rig.angles[b] = float(keyed[b]) + o * (1.0 - w)
+			g.off = off
 
 ## A grip with "slide" lets the off hand slide down the haft toward the carrying hand when the prop has swung out of
 ## its reach (the Billman levelling his bill from the hip): the hand takes the furthest point along the haft it can

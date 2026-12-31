@@ -106,7 +106,9 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String) -> void:
 			last[0] = u
 			var d: Vector2 = (go.call(minf(1.0, u + 0.03)) - p).normalized()
 			match e:
-				"fire": Elements.embers(layer, p, 7, 0.5, d, 60.0)
+				"fire":
+					Elements.flame(layer, p + Vector2(0, 16), randf_range(44.0, 62.0), 0.42, {"torn": true, "turn": d.angle() + PI * 0.5 + PI, "smoke": 0.2})
+					Elements.embers(layer, p, 5, 0.5, d, 60.0)
 				"frost":
 					Elements.smoke(layer, p, 46.0, 0.6, Elements.COLD, {"rise": d * 60.0, "from": 3.0})
 					Elements.chips(layer, p, 1, 0.3, INF, 0.4, d.angle(), 0.5)
@@ -115,5 +117,7 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String) -> void:
 				"void": Elements.smoke(layer, p, 54.0, 0.5, Color(0.07, 0.04, 0.11, 0.7), {"rise": d * 50.0, "from": 3.0})
 		if RoomLight.active:
 			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, 0.34)
+	if e == "fire":      # the flame itself goes over; what is above is what it drops
+		Elements.fireball(layer, from, to, 0.34, 34.0)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))
 	await tw.finished

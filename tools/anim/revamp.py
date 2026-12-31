@@ -183,7 +183,7 @@ def duelist(d):
     ], impact=0.58, plant=True, still=1.0, fx="hex", dash=[0.14, 0.28, 0.36, 0.52], stay=230, most=150, hop=6))
     d["parry"] = short(clip(0.95, [
         K(0.14, "out", pel=[-4, 8], b=M(n(60, 10, 40), torso=2, head=0)),
-        K(0.28, "snap", pel=[-13, 18], off=[-12, 0], lean=-3, b=M(n(40, -44, -66), f(28, 36, -66), torso=-5, head=5)),
+        K(0.28, "out", pel=[-13, 18], off=[-12, 0], lean=-3, b=M(n(40, -44, -66), f(28, 36, -66), torso=-5, head=5)),
         K(0.72, "lin", pel=[-12, 18], off=[-12, 0], lean=-3, b=M(n(40, -44, -66), f(28, 36, -66), torso=-5, head=5)),
     ], impact=0.28, plant=True, still=0.9, fx="ward", z=[[0.12, 0.9, {"@upperarm_f": 21.5, "@forearm_f": 21.6, "@dagger": 21.7, "@hand_f": 21.8}]]))
     # the salute, blade upright before his face; cut down to the side; on guard
@@ -314,7 +314,7 @@ def bulwark(d):
         K(0.67, "out", pel=[0, 1], lean=-2, b=LIFT),
         K(0.84, "lin", pel=[0, 1], lean=-2, b=LIFT),
     ], impact=0.42, plant=True, still=1.0, fx="buff"))
-    d["taunt"]["dur"] = 1.05
+    d["taunt"]["dur"] = 1.3
     # struck, the door takes it and he takes the door: it jars back into his shoulder and his knees give
     d["hit"] = clip(0.7, [
         K(0.1, "snap", pel=[-3, 7], off=[-6, 0], lean=-1, b={"torso": -3, "head": 3, "upperarm_f": 6, "forearm_f": 5, "door": 3}),
@@ -377,7 +377,7 @@ def elementalist(d):
     d["cast"] = short(clip(1.0, [
         K(0.3, "io", pel=[-12, 13], off=[-8, 0], lean=-3, b=M(n(128, -14), f(50, -18, -76), torso=-7, head=6)),
         K(0.4, "lin", pel=[-12, 13], off=[-8, 0], lean=-3, b=M(n(128, -14), f(50, -18, -76), torso=-7, head=6)),
-        K(0.5, "snap", pel=[18, 17], off=[18, 0], lean=4, b=M(n(-20, -24), f(104, 32, -50), torso=9, head=-8)),
+        K(0.5, "io", pel=[18, 17], off=[18, 0], lean=4, b=M(n(-20, -24), f(104, 32, -50), torso=9, head=-8)),
         K(0.66, "lin", pel=[18, 17], off=[18, 0], lean=4, b=M(n(-20, -24), f(104, 32, -50), torso=9, head=-8)),
         K(0.84, "io", pel=[1, 5], off=[4, 0], lean=0, b=M(n(56, -36), f(83, -9), torso=1, head=0)),
     ], impact=0.5, release=0.49, plant=True, still=1.0, fx="bolt", power=SWELL))
