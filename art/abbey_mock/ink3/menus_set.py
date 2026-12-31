@@ -120,18 +120,18 @@ def church_door(sc, spp):
     json.dump(dict(at=[u(a, x0), u(b, y0)], size=[round((e - a) / k, 1), round((f - b) / k, 1)], swirl=[u(ox.min(), x0), u(oy.min(), y0), round(float(ox.max() - ox.min()) / k, 1), round(float(oy.max() - oy.min()) / k, 1)], poly=[[u(p[0], x0), u(p[1], y0)] for p in P_]), open(os.path.join(OUT, 'church_great.json'), 'w'))
 
 
-def calm():
+def calm(only=''):
     """after desk, packs, heap and hall great: what the renderer leaves that reads as a fault. The bleached streaks in the wood below the deck cloth; the coloured light on the floor behind the great door, a smear under what turns there; the heaps cut clear of the wood they were drawn on, so that they can be set down smaller"""
     rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGBA'), np.float32) / 255
     J = json.load(open(os.path.join(OUT, 'pack.json')))
-    for w in ('bare', 'tied', 'open'):
+    for w in ('bare', 'tied', 'open') if only != 'hall' else ():
         a = rd('pack_' + w); k = a.shape[1] / (W[2] - W[0]); y0 = int((852 - W[1]) * k); r = a[y0:, :, :3]; L = r.mean(-1); lo = cv2.blur(cv2.erode(cv2.GaussianBlur(L, (0, 0), 1.2 * k), np.ones((max(3, int(26 * k)), 3), np.uint8)), (int(260 * k), int(40 * k))); f = np.minimum(1, lo * 1.42 / np.maximum(L, 1e-3)); f = np.where(r[..., 0] > r[..., 2] * 1.25, f, 1); 
         if w == 'bare': was = r.copy()
         else: thing_ = cv2.dilate((np.abs(r - was).max(-1) > .13).astype(np.uint8), np.ones((3, 3), np.uint8)); thing_ = cv2.morphologyEx(thing_, cv2.MORPH_OPEN, np.ones((int(5 * k),) * 2, np.uint8)); f = np.where(cv2.dilate(thing_, np.ones((3, 3), np.uint8)) > 0, 1, f)
         f = cv2.GaussianBlur(f, (0, 0), .8 * k); e = np.clip(np.arange(len(f)) / (14 * k), 0, 1)[:, None]; a[y0:, :, :3] = r * (1 - e * (1 - f))[..., None]; save(a[..., :3], 'pack_' + w)
     a = rd('hall_great'); k = a.shape[1] / (W[2] - W[0]); x0, _, x1, y1 = json.load(open(os.path.join(OUT, 'hall_great.json')))['swirl']; u = lambda v, o: int(round((v - o) * k)); X = slice(u(x0, W[0]) - 1, u(x1, W[0]) + 2); Y = slice(u(y1, W[1]) - 1, u(y1 + 26, W[1])); r = a[Y, X, :3]; t = np.linspace(0, 1, r.shape[0])[:, None, None]; g = r.mean(-1, keepdims=True); a[Y, X, :3] = g * A((.80, .74, 1.30), np.float32) * (.10 + .90 * t) * (1 - t) + r * t; save(a[..., :3], 'hall_great', a[..., 3])
     H_ = json.load(open(os.path.join(OUT, 'heaps.json')))
-    for n in H_:
+    for n in H_ if only != 'hall' else ():
         a = rd('heap_' + n); k = a.shape[1] / (H_[n][2] - H_[n][0]); c = a[..., :3]; light = ((c.mean(-1) > .30) & (c[..., 0] - c[..., 2] < .42)).astype(np.uint8); m = cv2.morphologyEx(light, cv2.MORPH_CLOSE, np.ones((max(3, int(4 * k)),) * 2, np.uint8)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0; h_, w_ = m.shape
         for q in cs:
             x, y, w, h = cv2.boundingRect(q)
@@ -185,4 +185,4 @@ def heap(sc, spp):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm}[a[0]]()
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm, 'calm_hall': lambda: calm('hall')}[a[0]]()

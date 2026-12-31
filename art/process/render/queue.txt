@@ -8,3 +8,4 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 look gate rooms_lit
+cmd rooms_vulkan bash -c 'ROOMS=nave,crypt_stair,sky_gate,baths_furnace,coast_cliffs,silence_camp bash art/process/render/film.sh stills tests/rooms_shot.gd rooms_vk 1600x900:vulkan 1600x900:opengl3'

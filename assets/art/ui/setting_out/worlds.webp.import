@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg2knohs5ghh5"
-path="res://.godot/imported/helm_s.webp-a5a19c15855f0fa78e26d5c8e930de28.ctex"
+uid="uid://ctktb7e8xgr1l"
+path="res://.godot/imported/worlds.webp-b31750b3627b99458c1d47fe66dd8cda.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/page/helm_s.webp"
-dest_files=["res://.godot/imported/helm_s.webp-a5a19c15855f0fa78e26d5c8e930de28.ctex"]
+source_file="res://assets/art/ui/setting_out/worlds.webp"
+dest_files=["res://.godot/imported/worlds.webp-b31750b3627b99458c1d47fe66dd8cda.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgn2iomf00f2p"
-path="res://.godot/imported/whet_s.webp-e6b261a93ef8753e8ebde749b627154a.ctex"
+uid="uid://dkwrmypv8vc1m"
+path="res://.godot/imported/cuirass.webp-050b92e8c858974cb65d94872e47e52b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/ui/page/whet_s.webp"
-dest_files=["res://.godot/imported/whet_s.webp-e6b261a93ef8753e8ebde749b627154a.ctex"]
+source_file="res://assets/art/ui/page/cuirass.webp"
+dest_files=["res://.godot/imported/cuirass.webp-050b92e8c858974cb65d94872e47e52b.ctex"]
 
 [params]
 

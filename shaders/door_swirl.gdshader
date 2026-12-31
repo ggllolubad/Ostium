@@ -1,66 +1,100 @@
 shader_type canvas_item;
-// What turns behind the great door (Cole, 2026-12-30: "a ominous sort of swirl animation as behind the door because it's random where you're going"): a slow maelstrom drawn as everything else is,
-// flat bands of colour with an ink line between them, falling inward to a black eye. Now and then one arm of it takes the colour of some world, never for long.
+// What turns behind the great door (Cole, 2026-12-30: "a ominous sort of swirl animation as behind the door because it's random where you're going"; and later that evening: black with an occasional colour was too boring,
+// "I want a little bit more going on"). A maelstrom of all fifteen worlds: three arms wind in to a black eye, and each carries one world after another down into it, their paintings bent round the turn. Between the arms runs an ink line with
+// a pale crest; light runs down the crests, sparks are drawn in, and about the eye there is a ring that burns.
 uniform float aspect = 0.55;                 // width over height of what it is drawn on
 uniform vec2 eye = vec2(0.5, 0.46);
-uniform float strength : hint_range(0.0, 1.0) = 1.0;      // how far it has woken
+uniform float strength : hint_range(0.0, 2.0) = 1.0;      // how far it has woken
 uniform float speed = 1.0;
+uniform float ahead = -1.0;                   // set by a film that lets it turn faster for a while: its own clock, seconds
 uniform vec3 foot = vec3(0.0);                // the floor it goes down into, as dark as it is there
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
-const vec3 W[8] = vec3[8](vec3(0.16, 0.50, 0.47), vec3(0.62, 0.45, 0.12), vec3(0.62, 0.20, 0.10), vec3(0.42, 0.62, 0.78), vec3(0.45, 0.28, 0.66), vec3(0.40, 0.48, 0.20), vec3(0.74, 0.60, 0.36), vec3(0.66, 0.30, 0.38));
+uniform sampler2D worlds : repeat_disable, filter_linear_mipmap;      // art/abbey_mock/ink3/door_worlds.py: three across, five down
+const float N = 3.0;                          // arms
+const float WIND = 1.02;                      // how steeply they wind in
+const float LONG = 3.1;                       // a painting's width over its height
+const float CELL = 248.0;
+
+float hash(vec2 p) {
+	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+}
 
 void fragment() {
 	vec2 p = (UV - eye) * vec2(aspect, 1.0) * 2.0;
-	float t = TIME * speed;
+	float px = max(length(dFdx(p)), 0.0001);          // one pixel, in p
+	float t = ahead < 0.0 ? TIME * speed : ahead;
 	float r = length(p) + 0.0001;
 	float a = atan(p.y, p.x);
 	float l = log(r);
-	// the drawing wavers, as if each line were drawn by hand and carried round (broad, soft noise only: fine grain read as dust)
-	vec2 q = vec2(a / 6.2832, l * 0.42);
-	float n1 = textureLod(noise, vec2(q.x * 1.0 + t * 0.012, q.y * 0.5 + t * 0.030), 5.0).r - 0.5;
-	float n2 = textureLod(noise, vec2(q.x * 3.0 - t * 0.020, q.y * 1.3 + t * 0.060), 4.0).r - 0.5;
-	float n3 = textureLod(noise, vec2(q.x * 6.0, q.y * 2.6 + t * 0.10), 2.5).r - 0.5;
-	float turn = a / 6.2832 * 5.0 + l * 1.75 + t * 0.22 + n1 * 1.1 + n2 * 0.55;      // five arms, wound in
-	float arm = fract(turn);
-	float which = mod(floor(turn), 5.0);
-	float rag = n3 * 0.10;
-	// flat tones in an arm, each with its ink line: deep, dark cloud, cloud, a pale crest
-	// where the angle comes round from half a turn to minus half, its change is no edge: measured there with the angle begun elsewhere
-	float a2 = a < 0.0 ? a + 6.28318530718 : a;
-	float rest = l * 1.75 + n1 * 1.1 + n2 * 0.55;
-	float f = min(fwidth(turn), fwidth(a2 / 6.2832 * 5.0 + rest)) + 0.004;
-	float b0 = smoothstep(0.14, 0.14 + f, arm + rag) * (1.0 - smoothstep(0.93, 0.93 + f, arm - rag));
-	float b1 = smoothstep(0.34, 0.34 + f, arm + rag * 1.3) * (1.0 - smoothstep(0.86, 0.86 + f, arm - rag));
-	float b2 = smoothstep(0.58, 0.58 + f, arm + rag * 1.6) * (1.0 - smoothstep(0.79, 0.79 + f, arm - rag * 0.6));
-	vec3 deep = vec3(0.035, 0.028, 0.070);
-	vec3 dim = vec3(0.085, 0.065, 0.165);
-	vec3 mid = vec3(0.17, 0.13, 0.31);
-	vec3 pale = vec3(0.42, 0.37, 0.66);
-	float slot = floor(t * 0.13 + which * 1.7);
-	float when = fract(t * 0.13 + which * 1.7);
-	vec3 far = W[int(mod(slot * 5.0 + which * 3.0, 8.0))];
-	float seen = smoothstep(0.05, 0.35, when) * (1.0 - smoothstep(0.60, 0.95, when));
-	dim = mix(dim, far * 0.22, seen * 0.8);
-	mid = mix(mid, far * 0.50, seen * 0.85);
-	pale = mix(pale, far * 1.15 + 0.05, seen * 0.80);
-	vec3 c = mix(deep, dim, b0);
-	c = mix(c, mid, b1);
-	c = mix(c, pale, b2);
-	// ink along every edge, and strokes that follow the arm
-	float e = 0.011 + 0.012 * smoothstep(0.2, 1.2, r) * 0.0;
-	float line = 0.0;
-	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm + rag - 0.14)));
-	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm + rag * 1.3 - 0.34)));
-	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm + rag * 1.6 - 0.58)));
-	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm - rag * 0.6 - 0.79)));
-	line = max(line, 1.0 - smoothstep(e, e + f * 1.4, abs(arm - rag - 0.93)));
-	float st = turn * 9.0 + n2 * 3.0;
-	float stroke = (1.0 - smoothstep(0.07, 0.07 + f * 13.0, abs(fract(st) - 0.5))) * smoothstep(0.02, 0.14, n3 + n1 * 0.5) * b0;
-	c = mix(c, vec3(0.010, 0.008, 0.018), max(line * 0.95, stroke * 0.75));
-	// it falls into the dark toward its eye, and is lost at the door's edge too
-	float hole = smoothstep(0.10, 0.44, r + n1 * 0.12);
-	c *= hole * mix(1.25, 0.70, smoothstep(0.35, 1.25, r));
-	c += vec3(0.26, 0.20, 0.46) * exp(-pow((r - 0.19 - 0.012 * sin(t * 1.7)) / 0.035, 2.0)) * (0.5 + n2);
+	// it is drawn in as it turns; the drawing wavers, broad and soft
+	float n1 = textureLod(noise, vec2(a / 6.28318 + t * 0.010, l * 0.21 + t * 0.026), 5.0).r - 0.5;
+	float n2 = textureLod(noise, vec2(a / 6.28318 * 3.0 - t * 0.016, l * 0.55 + t * 0.060), 4.0).r - 0.5;
+	float n3 = textureLod(noise, vec2(a / 6.28318 * 6.0, l * 1.1 + t * 0.12), 2.5).r - 0.5;
+	float th = a + t * 0.17 + n1 * 0.55 + n2 * 0.16;
+	float ll = l + t * 0.085 + n1 * 0.16;
+	vec2 g = vec2(N / 6.28318, WIND);
+	float turn = th * g.x + ll * g.y;                 // across the arms: 1 from one to the next
+	float along = th * g.y - ll * g.x;                // and along them, in the same measure
+	float n = floor(turn);
+	float v = turn - n;
+	along -= floor(n / N) * 6.28318 * g.y;            // where the angle comes round, the same arm goes on
+	float arm = mod(n, N);
+	float f = length(g) * px / r;                     // one pixel, across an arm
+	// --- the world that this stretch of the arm carries
+	float s = along / LONG + arm * 0.37 + ((v - 0.5) * 0.55 + n3 * 0.34 + n2 * 0.22) / LONG;
+	float id = floor(s);
+	float u = s - id;
+	float w = mod(id * 7.0 + arm * 4.0, 15.0);
+	w = w < 0.0 ? w + 15.0 : w;
+	float pic = u - (n3 * 0.34 + n2 * 0.22) / LONG;            // the painting itself lies smooth; only its torn edge is ragged
+	vec2 at = vec2(clamp(pic, 0.012, 0.988), clamp(0.03 + v * 0.94 + n2 * 0.03, 0.025, 0.975));
+	vec2 cell = vec2(mod(w, 3.0), floor(w / 3.0));
+	vec3 c = textureLod(worlds, (cell + at) / vec2(3.0, 5.0), clamp(log2(CELL * f), 0.0, 3.2)).rgb;
+	// one light on all of them: deep violet in the shadow, their own colour in the light, brighter as they near the crest
+	float y = dot(c, vec3(0.3, 0.55, 0.15));
+	c = mix(vec3(0.075, 0.045, 0.16) * (0.4 + y * 2.0), c, smoothstep(0.02, 0.34, y));
+	float round_ = smoothstep(0.0, 0.30, v) * smoothstep(1.0, 0.72, v);
+	c *= 0.36 + 0.86 * round_;
+	// where one world ends the next shows through it: a ragged tear, slanted with the turn, an ink line down it and a thin lit lip
+	float d0 = u * LONG;
+	float d1 = (u - 1.0) * LONG;
+	float tear = abs(d0) < abs(d1) ? d0 : d1;
+	c *= mix(0.30, 1.0, smoothstep(0.0, 0.34, abs(tear)));
+	c += vec3(0.60, 0.42, 0.90) * 0.38 * exp(-pow((tear - 0.055) / 0.030, 2.0));
+	c = mix(c, vec3(0.012, 0.007, 0.026), 1.0 - smoothstep(0.022, 0.022 + f * 1.6 + 0.006, abs(tear)));
+	// --- between the arms: ink, and the pale crest beside it, with light running down it
+	float rag = n3 * 0.050 + n2 * 0.030;
+	float e = min(v + rag, 1.0 - v - rag);
+	float crest = v + rag - 0.052;
+	float run = pow(0.5 + 0.5 * sin(along * 2.1 - t * 1.9 + arm * 2.4), 6.0);
+	float lip = exp(-pow(crest / 0.026, 2.0));
+	c = mix(c, mix(vec3(0.46, 0.34, 0.86), vec3(1.0, 0.90, 1.0), run), lip * (0.62 + 0.38 * run));
+	c += vec3(0.42, 0.24, 0.85) * exp(-max(crest, 0.0) / 0.10) * smoothstep(-0.03, 0.0, crest) * (0.16 + 0.62 * run);
+	c = mix(c, vec3(0.010, 0.006, 0.020), 1.0 - smoothstep(0.020, 0.020 + f * 1.6 + 0.004, abs(e)));
+	c = mix(c, vec3(0.010, 0.006, 0.020), (1.0 - smoothstep(0.006, 0.006 + f * 1.5, abs(crest - 0.045))) * 0.85);
+	// --- sparks drawn in, each with its tail
+	for (int k = 0; k < 2; k++) {
+		float m = float(k);
+		vec2 q = vec2((a + t * (0.42 + 0.20 * m)) / 6.28318 * (13.0 + 8.0 * m) + l * 2.4, l * (3.4 + 1.5 * m) + t * (0.95 + 0.45 * m));
+		q.x = mod(q.x, 13.0 + 8.0 * m);
+		vec2 cl = floor(q);
+		float h = hash(cl + m * 31.0);
+		vec2 d = fract(q) - vec2(0.2 + 0.6 * hash(cl + 7.0), 0.25 + 0.3 * hash(cl + 3.0));
+		float spark = exp(-pow(d.x / 0.050, 2.0)) * (d.y < 0.0 ? exp(-pow(d.y / 0.045, 2.0)) : exp(-d.y / 0.22));
+		c += mix(vec3(0.70, 0.60, 1.0), vec3(1.0, 0.78, 0.45), step(0.6, hash(cl + 11.0))) * spark * step(0.66, h) * smoothstep(0.14, 0.40, r) * 1.25;
+	}
+	// --- the eye: everything falls into the dark there; a ring burns about it, and breathes
+	float lip2 = 0.205 + n2 * 0.045 + 0.008 * sin(t * 1.3);
+	c *= mix(0.05, 1.0, smoothstep(lip2 - 0.03, 0.50, r));
+	c *= mix(1.28, 0.74, smoothstep(0.45, 1.25, r));
+	float ray = 0.5 + 0.5 * sin(a * 7.0 + l * 6.0 + t * 0.9 + n1 * 6.0);
+	c += vec3(0.78, 0.56, 1.0) * exp(-pow((r - lip2) / 0.014, 2.0)) * (0.80 + 0.20 * sin(t * 1.3));
+	c += vec3(0.46, 0.22, 0.95) * exp(-max(r - lip2, 0.0) / 0.085) * smoothstep(lip2 - 0.012, lip2, r) * (0.30 + 0.45 * ray);
+	float deep = r / lip2;
+	c *= smoothstep(lip2 - 0.030, lip2 - 0.008, r);
+	float coil = 0.5 + 0.5 * sin(a * 3.0 + log(deep + 0.02) * 5.5 + t * 1.5 + n2 * 5.0);
+	c += vec3(0.20, 0.10, 0.42) * pow(coil, 3.0) * smoothstep(0.12, 0.62, deep) * (1.0 - smoothstep(0.80, 0.97, deep)) * 0.85;
+	c += vec3(0.85, 0.70, 1.0) * exp(-pow(deep / 0.055, 2.0)) * (0.35 + 0.65 * pow(0.5 + 0.5 * sin(t * 0.7), 4.0));
 	c = mix(c * strength, foot, smoothstep(0.80, 0.99, UV.y + n2 * 0.05));                     // toward the threshold it sinks into the floor's own dark, and ends in no line
 	COLOR = vec4(c, 1.0);
 }
