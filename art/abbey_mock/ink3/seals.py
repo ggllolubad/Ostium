@@ -11,7 +11,7 @@ from menus_mock import *
 import cv2
 from kit import split
 TAU = 2 * np.pi; R0 = .052; N = 20; FPS = 24; CRACK = 5
-WAX = {'plain': ('#b83a2c', None), 'copper': ('#ab3226', ('#e8925e', '#8c4a2c')), 'silver': ('#a02c26', ('#e6ecf6', '#8a93a4')), 'gold': ('#98241f', ('#f6cc58', '#94691e')), 'black': ('#2a2028', ('#ffd45c', '#9c6c1a'))}
+WAX = {'plain': ('#b83a2c', None), 'copper': ('#8e2820', ('#f59a5c', '#9c4f28')), 'silver': ('#a02c26', ('#e6ecf6', '#8a93a4')), 'gold': ('#98241f', ('#f6cc58', '#94691e')), 'black': ('#2a2028', ('#ffd45c', '#9c6c1a'))}
 noi = lambda P, s: geo.noise(np.asarray(P, float), s)
 
 
@@ -58,13 +58,13 @@ def build(fin, f):
             p = polys[i]; e = np.asarray(p.segmentize(.0022).exterior.coords); e = e - jag(e) * 1.0; p = sg.Polygon(e).buffer(0).intersection(pg); p = p.buffer(-.00025 - .0006 * k); p = max(p.geoms, key=lambda q: q.area) if p.geom_type != 'Polygon' else p
             if p.is_empty or p.area < 2e-6: continue
         P_ = []; body = kit.slab(p, H0, dome=.0008, rough=.0007, cell=.0019, seed=3, bevel=.0034 if whole else .0016); P_.append((body, 'w'))
-        for m in raised():
+        for mi, m in enumerate(raised()):
             m = m.copy()
             if not whole:
                 m = split(m, member(i))[0]
                 if m is None or not len(m.F): continue
-            P_.append((m, 'r'))
-        c0 = A((*C[i], 0))[[0, 2, 1]] if not whole else A((0, 0, 0.)); d = c0 / max(np.linalg.norm(c0), 1e-6) if i else A((.2, 0, .1)); q_ = rng(40 + i); v = d * q_.uniform(.18, .46) + A((q_.normal() * .05, 0, q_.normal() * .05)); vy = q_.uniform(.75, 1.25); g = 7.5; T = 2 * vy / g; spin = q_.normal(size=3) * A((260, 200, 260)); s = min(t, T); u = max(0, t - T); slide = (1 - np.exp(-u * 14)) / 14; y = vy * s - .5 * g * s * s if t < T else .010 * abs(np.sin(u * 30)) * np.exp(-u * 16)
+            P_.append((m, 'r' if mi < 2 or mi > 5 else 'd'))
+        c0 = A((*C[i], 0))[[0, 2, 1]] if not whole else A((0, 0, 0.)); d = c0 / max(np.linalg.norm(c0), 1e-6) if i else A((-.62, 0, -.78)); q_ = rng(40 + i); v = d * q_.uniform(.46, .70) + A((q_.normal() * .05, 0, q_.normal() * .05)); vy = q_.uniform(.95, 1.30); g = 7.5; T = 2 * vy / g; spin = q_.normal(size=3) * A((260, 200, 260)); s = min(t, T); u = max(0, t - T); slide = (1 - np.exp(-u * 14)) / 14; y = vy * s - .5 * g * s * s if t < T else .010 * abs(np.sin(u * 30)) * np.exp(-u * 16)
         off = v * (s + slide * .7) + d * .0016 * k * (0 if whole else 1); fl = float(np.clip(t / T, 0, 1)); land = A((q_.uniform(-9, 9), 0, q_.uniform(-9, 9))) + (A((180, 0, 0)) if q_.random() < .22 else 0); rot = spin * s; rot = rot * (1 - fl ** 3) + land * fl ** 3 if t > 0 else A((0., 0, 0))
         lo = [None]
         def pose(m):
@@ -76,15 +76,18 @@ def build(fin, f):
         for (m, kd) in P_:
             if met is None: b.wax(m, wx, 9, 0, shine=.30, ink=.8); continue
             Q = Mesh(m.V.copy(), m.F); W0 = [None]
-            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = .20 if kd == 'r' else .56
+            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = .20 if kd == 'r' else .62 if kd == 'd' else .74
             hi = lambda V, K=key, MV=m.V, kd=kd, th=th: metal(V, K, MV, kd, th)
             bare_, gilt = split(m, hi)
             if bare_ is not None and len(bare_.F): b.wax(bare_, wx, 9, 0, shine=.30, ink=.8)
-            if gilt is not None and len(gilt.F): b.brass(gilt, 0, met, shine=1.5, gloss=20, ink=.35)
+            if gilt is not None and len(gilt.F):                                   # and where the brush pressed hardest it is bright
+                ref = m.V.copy(); lo_, hi_ = split(gilt, lambda V, K=key, MV=ref, kd=kd, th=th: metal(V, K, MV, kd, th + 1.05))
+                if lo_ is not None and len(lo_.F): b.brass(lo_, 0, met, shine=1.8, gloss=26, ink=.25)
+                if hi_ is not None and len(hi_.F): b.brass(hi_, 0, (kit.mix(met[0], '#ffffff', .34), met[0]), shine=2.6, gloss=34, ink=0)
     b.whole = True
     if met and f > CRACK:                                                                # flakes of it that sprang off
         q_ = rng(77)
-        for i in range(26): an = q_.uniform(0, TAU); v = A((np.cos(an), 0, np.sin(an))) * q_.uniform(.25, .95); vy = q_.uniform(.5, 1.6); T = 2 * vy / 6.; s = min(t, T); p = v * s * .8 + A((np.cos(an), 0, np.sin(an))) * R0 * .5; y = max(.0006, vy * s - 3. * s * s + .012); sz = q_.uniform(.0012, .0030); m = plate(A([(0, 0), (sz, .2 * sz), (.8 * sz, sz), (-.1 * sz, .7 * sz)]), .0004, 0).rot('x', 90 + (q_.normal() * 700 * (T - s))).rot('y', q_.uniform(0, 360)).move(*p).move(0, y, 0); b.brass(m, 0, met, shine=1.8, ink=0)
+        for i in range(26): an = q_.uniform(0, TAU); v = A((np.cos(an), 0, np.sin(an))) * q_.uniform(.35, 1.25); vy = q_.uniform(.5, 1.6); T = 2 * vy / 6.; s = min(t, T); p = v * s * .8 + A((np.cos(an), 0, np.sin(an))) * R0 * .5; y = max(.0006, vy * s - 3. * s * s + .012); sz = q_.uniform(.0012, .0030); m = plate(A([(0, 0), (sz, .2 * sz), (.8 * sz, sz), (-.1 * sz, .7 * sz)]), .0004, 0).rot('x', 90 + (q_.normal() * 700 * (T - s))).rot('y', q_.uniform(0, 360)).move(*p).move(0, y, 0); b.brass(m, 0, met, shine=1.8, ink=0)
     return b
 
 
@@ -94,7 +97,7 @@ def metal(V, K, MV, kd, th):
     """> 0 where the metal took. V may be new points on a cut edge: they take the nearest known place"""
     if len(V) != len(MV) or not np.allclose(V[:4], MV[:4]):
         from scipy.spatial import cKDTree; K = K[cKDTree(MV).query(V)[1]]
-    st = streak(K, 1); top = np.clip((K[:, 1] - (.0150 if kd == 'r' else .0128)) / .0022, -1, 1); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; return st * 1.25 + (.62 * top - th if kd == 'r' else -.62 + .30 * np.clip((r_ - .62) / .3, 0, 1) + (-9 if True else 0) * (K[:, 1] < .0118))
+    st = streak(K, 1); top = np.clip((K[:, 1] - (.0150 if kd != 'w' else .0128)) / .0022, -1, 1); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; return st * 1.25 + (.62 * top - th if kd != 'w' else -.62 + .30 * np.clip((r_ - .62) / .3, 0, 1) + (-9 if True else 0) * (K[:, 1] < .0118))
 
 
 CAM = dict(cx=0., cz=0.); LIGHT = dict(lamps=[[[-.75, 1.9, .55], '#ffc88a', 2.2, .07, .8], [[.8, 2.0, -.5], '#aebcd8', .55, .3, .5]], amb=[.085, .08, .08], expo=1.35, vig=0.0, focus=[0, 0])
@@ -107,7 +110,7 @@ UNIT = 2200. / 1.90 * R0          # stage px of the seal's radius there: the rec
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; out = a[0]; fins = [q for q in a[1:] if q in WAX] or list(WAX); fr = list(range(N)); px = 2.2
+    a = sys.argv[1:]; out = a[0]; fins = [q for q in a[1:] if q in WAX] or list(WAX); fr = list(range(N)); px = 2.0
     if '--frames' in a: i = a.index('--frames'); fr = [int(v) for v in a[i + 1].split(',')]
     if '--ship' in a: out = os.path.join(ROOT, 'assets/art/ui/seals')
     os.makedirs(out, exist_ok=True)

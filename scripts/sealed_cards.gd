@@ -122,7 +122,7 @@ func _card_at(cid: String, at: Vector2, wide: float, i: int, light: Dictionary) 
 	var c := CardLie.new()
 	add_child(c)
 	var yaw: float = [0.030, -0.045, 0.018, -0.035, 0.052, -0.022, 0.038, -0.058][i % 8]
-	c.lay(ui.main, cid, {"cam": cam, "at": p, "yaw": yaw, "w": wide / cam.scale_at(p), "light": light, "seed": hash(cid), "wear": 0.5, "late": 0 if was else 3})
+	c.lay(ui.main, cid, {"cam": cam, "at": p, "yaw": yaw, "w": wide / cam.scale_at(p), "light": light, "seed": hash(cid), "wear": 0.5, "thick": 0.014 * wide / cam.scale_at(p), "late": 0 if was else 3})
 	if not was:
 		c.turned = 0.0
 		c._side()
@@ -185,9 +185,11 @@ func break_one(i: int, wait: float) -> void:
 	UiFeel.seal(0.0, Vector2(-1, -1), 0.05)
 	Sfx.play("card.pick", {"pitch": 1.0 + 0.04 * (i % 4)})
 	var c: CardLie = q[0]
-	move_child(c, over.get_index() - 1)
-	var tw := c.go(q[6], q[5], c._w, 0.46, true, 0.10)
-	wax.fly(crumbs, 0.10)
+	wax.fly(crumbs)
+	await get_tree().create_timer(0.02 if UiStyle.reduced_motion() else 0.36).timeout        # they are off it before it turns
+	if not is_inside_tree():
+		return
+	var tw := c.go(q[6], q[5], c._w, 0.46, true)
 	await tw.finished
 	if not is_inside_tree():
 		return
@@ -223,7 +225,7 @@ func _hold(i: int, cid: String) -> void:
 	var sc := 1.95
 	var r := Rect2(q[1] - Vector2(UiCard.W, UiCard.H) * sc * 0.5, Vector2(UiCard.W, UiCard.H) * sc)
 	r.position.x = clampf(r.position.x, 30.0, 1570.0 - r.size.x)
-	r.position.y = clampf(r.position.y, 22.0, 832.0 - r.size.y)
+	r.position.y = clampf(r.position.y, 122.0, 846.0 - r.size.y)          # under the title
 	var cv: UiCard = ui._card(cid, r.position, sc)
 	cv.get_parent().remove_child(cv)
 	add_child(cv)
@@ -361,19 +363,31 @@ class Wax extends Node2D:
 			t.tween_interval(0.050 if f < n else 0.13)
 		await t.finished
 	## Its pieces spring away over the card, and once they are down they lie under everything.
-	func fly(under: Node2D, _wait := 0.0) -> void:
+	func fly(under: Node2D) -> void:
 		var n := int(SealedCards.Q.n)
 		var a := int(SealedCards.Q.crack)
 		if fin != "plain" and not UiStyle.reduced_motion():
 			get_parent().add_child(Glitter.new().burst(position, rad, fin))
+		var r := RandomNumberGenerator.new()                    # no two of them fall alike
+		r.seed = hash(seed_ * 7919 + int(position.x) * 31 + int(position.y))
+		_twist(r.randf_range(-1.25, 1.25), r.randf_range(0.92, 1.12), (n - a) / float(SealedCards.Q.fps) * 0.62)
 		var t := create_tween()
 		for f in range(a + 1, n):
 			t.tween_callback(show_frame.bind(f))
 			t.tween_interval(1.0 / float(SealedCards.Q.fps))
-			if f == a + 9:
+			if f == a + 8:
 				t.tween_callback(func(): reparent(under))
 		await t.finished
+	func _twist(by: float, k: float, dur: float) -> void:
+		var t := create_tween().set_parallel()
+		t.tween_property(self, "rotation", by, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		t.tween_property(self, "scale", Vector2(k, k), dur)
 	func gone(under: Node2D) -> void:
+		var r := RandomNumberGenerator.new()
+		r.seed = hash(seed_ * 7919 + int(position.x) * 31 + int(position.y))
+		rotation = r.randf_range(-1.25, 1.25)
+		var z := r.randf_range(0.92, 1.12)
+		scale = Vector2(z, z)
 		show_frame(int(SealedCards.Q.n) - 1)
 		going = true
 		under.add_child(self)

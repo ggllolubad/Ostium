@@ -47,10 +47,25 @@ static func brief(lines: Array, tents := false) -> Array:
 ## As it lies on the table: the news alone, where there is much of it. Held up, a page has all of it.
 static func news(lines: Array) -> Array:
 	var out := []
+	var hoard := lines.filter(func(t): return String(t).begins_with("From the ruler's hoard")).size()
+	var called := lines.filter(func(t): return String(t).begins_with("[b]A new calling comes to the abbey: ")).map(func(t): return String(t).get_slice(": ", 1).get_slice(".[/b]", 0))
 	for t in lines:
 		var s := String(t)
+		if s.contains(" ostia earned below, raised "):       # the slip by the Ostia says how much; how it was counted is on the page held up
+			continue
+		if s.begins_with("[b]A new calling comes to the abbey: "):
+			if not called.is_empty():
+				out.append("[b]%s at the gate: %s.[/b]" % ["A new calling" if called.size() == 1 else "New callings", _list(called)])
+			called = []
+			continue
+		if s.begins_with("From the ruler's hoard") and hoard > 1:
+			out.append("%d veiled relics from the rulers' hoards." % hoard)
+			hoard = -1
+			continue
+		if hoard < 0 and s.begins_with("From the ruler's hoard"):
+			continue
 		if s.contains("[/b]") and s.get_slice("[/b]", 1).length() > 26:
-			s = s.get_slice("[/b]", 0) + "[/b]"
+			s = s.get_slice("[/b]", 0).trim_suffix(":") + ("." if s.get_slice("[/b]", 0).ends_with(":") else "") + "[/b]"
 		elif s.contains("Prior lends three"):
 			s = "The Prior lends three wardens for the next descent."
 		elif s.begins_with("From the ruler's hoard"):
@@ -59,6 +74,22 @@ static func news(lines: Array) -> Array:
 			s = s.substr(0, s.find(". ") + 1)
 		out.append(s)
 	return out
+
+## What is new stands in red: of "A door unseals: the Rotmire." only the Rotmire. A number stays with what it counts.
+static func _marked(t: String) -> String:
+	var s := t.replace("9c3d2b", "84190f")
+	if s.contains("[b]"):
+		var b := s.get_slice("[b]", 1).get_slice("[/b]", 0)
+		var cut := b.find(": ")
+		var m := "[color=#84190f]%s[/color]" % b
+		if cut > 0:
+			m = b.left(cut + 2) + "[color=#84190f]%s[/color]" % b.substr(cut + 2)
+		elif b.ends_with(":") or b.ends_with("Ledger."):
+			m = b
+		s = s.replace("[b]" + b + "[/b]", m)
+	return NUM.sub(s, "$1\u00a0$2", true)
+
+static var NUM := RegEx.create_from_string("(\\d) (ostia|Ostia|gold|new|rooms|worlds|veiled|in all)")
 
 static func _list(a: Array) -> String:
 	return String(a[0]) if a.size() == 1 else ", ".join(a.slice(0, a.size() - 1)) + " and " + String(a[-1])
@@ -87,7 +118,7 @@ static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30
 			b.add_theme_font_size_override(k, fs)
 		b.add_theme_constant_override("line_separation", -int(fs * 0.16))
 		var gap := "[font_size=%d]\n\n[/font_size]" % maxi(3, int(fs * 0.24))
-		b.text = gap.join(lines.map(func(t): return String(t).replace("[b]", "[b][color=#84190f]").replace("[/b]", "[/color][/b]").replace("9c3d2b", "84190f")))
+		b.text = gap.join(lines.map(func(t): return _marked(String(t))))
 		if fs <= 15 or b.get_content_height() <= b.size.y:
 			break
 		fs -= 1
@@ -192,7 +223,7 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 	for i in mini(4, gone.size()):
 		var k: int = [1, 2, 0, 3][i]
 		s.piece("gone_%d" % k)
-		s.write("gone_%d" % k, [[first(gone[i]), 19, INK], ["fallen" if gone[i].get("lent", false) else "Shattered", 15, REDINK, true]], 1.0)
+		s.write("gone_%d" % k, [[first(gone[i]), 25, INK], ["fallen" if gone[i].get("lent", false) else "Shattered", 20, REDINK, true]], 1.0)
 		var r := SettingOut.join(s.spot("gone_%d" % k), s.spot("wick_%d" % k), 0.0)
 		SettingOutPages._note(s, r, "%s fell below.%s" % [gone[i].name, "" if gone[i].get("lent", false) else "\nCarried home Shattered: Sister Wenna mends them while others go down."])
 		var w := s.spot("wick_%d" % k)
@@ -245,7 +276,7 @@ static func _lies(face: Array, cam: TableSet.Cam) -> Rect2:
 	return r
 
 # ================================================================== they fell
-const CARRIED := [[-78.0, 664.0], [70.0, 658.0], [-34.0, 736.0], [92.0, 742.0]]
+const CARRIED := [[-84.0, 672.0], [70.0, 664.0], [-46.0, 760.0], [84.0, 762.0]]
 const FOUND := [[-52.0, 796.0], [62.0, 790.0], [2.0, 768.0], [118.0, 758.0], [-112.0, 762.0], [30.0, 704.0]]
 
 static func _fallen(ui: RunUI, e: Dictionary) -> void:
@@ -359,7 +390,7 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 			continue
 		var d0: Dictionary = WrittenOn.things()["carry_" + k]
 		var g := WrittenOn.thing("carry_" + k, Color(0.92, 0.90, 0.90))
-		var z := (1.0 if lost.is_empty() else 0.80) * minf(1.0, 132.0 / float(d0.w[1]))
+		var z := (1.24 if lost.is_empty() else 0.92) * minf(1.0, 132.0 / float(d0.w[1]))
 		g.position = Vector2(800.0 + CARRIED[n][0], CARRIED[n][1] - (0.0 if lost.is_empty() else 20.0))
 		g.scale = Vector2(z, z)
 		c.shadows.add_child(g)
