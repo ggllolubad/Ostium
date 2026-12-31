@@ -79,8 +79,15 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 	set_d = Motion.load_set(set_name) if set_name != "" else {}
 	facing = f
 	phase = seed_phase
+	if rig != null and not set_d.is_empty() and not set_d.has("life"):
+		var waits := Motion.waits_for(rig.key)
+		if not waits.is_empty():
+			set_d = set_d.duplicate()
+			set_d.merge(waits, true)
 	if rig != null and not set_d.is_empty():
 		_weigh(rig)
+		if set_d.get("knees", false):      # legs drawn straight say nothing of which way they bend: forward, both (Motion.plant_feet)
+			rig.set_meta("knee_sides", {"thigh_n": facing, "thigh_f": facing})
 		_resolve_groups(rig)
 		_resolve_aims(rig)
 		_resolve_legs_and_crew(rig)
@@ -809,6 +816,12 @@ func _hips_down() -> float:
 		geo = maxf(geo, float(l[1]) - float(g[1]) - s.y - sqrt(maxf(reach * reach - dx * dx, reach * reach * 0.30)))
 	return minf(geo, _leg * 0.30)
 
+## Someone who walks a way of his own (the people in the Abbey's yard): whoever moves him says each frame how long the whole way is (rig px), in how many steps, and how far
+## along it he is. {} : he stands.
+var going := {}
+func walk_way(far: float, q: float) -> void:
+	going = {"far": far, "q": q, "n": maxi(2, roundi(far / (float(way.get("step", 0.8)) * _leg))), "home": false, "on": 1.0}
+
 ## It changes its place in the line: steps there on its feet, in its own time. Whoever moves the figure asks shift_q every frame for how far along it is.
 var _shift := {}
 func shift(dx: float) -> bool:
@@ -1352,6 +1365,17 @@ func apply(rig: BoneRig, delta: float) -> void:
 			pose.pel.y += _hips_down() + float(way.get("sink", 0.04)) * _leg * exp(-ph2 * 5.0) * smoothstep(0.0, 0.06, float(_walk.q)) * (1.0 - smoothstep(0.9, 1.0, float(_walk.q)))
 			walking = true
 			plant = true
+	if not going.is_empty():
+		_walk = going
+		_running = 1.0
+		var ph3 := fposmod(float(going.q) * int(going.n) + 0.5, 1.0)
+		var on3 := smoothstep(0.0, 0.5 / int(going.n), float(going.q)) * (1.0 - smoothstep(1.0 - 0.5 / int(going.n), 1.0, float(going.q)))
+		pose.pel.y += _hips_down() + float(way.get("sink", 0.04)) * _leg * exp(-ph3 * 5.0) * on3
+		if has_clip("walk"):
+			Motion.accumulate(pose, _expand(Motion.sample(set_d.walk, float(going.q) * int(going.n) * 0.5)), on3, facing)
+		idle_w = 1.0 - on3
+		walking = true
+		plant = true
 	var free: bool = not act.is_empty() and act.clip.get("free", false)   # the clip moves the legs itself (a step)
 	if has_clip(idle_n):
 		var ic: Dictionary = set_d[idle_n]
@@ -1416,7 +1440,12 @@ func apply(rig: BoneRig, delta: float) -> void:
 	if pose.pel != Vector2.ZERO:
 		if pose.pel.y > 0.0 and _robed(rig):
 			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth, or the hem sink through the floor in a fall
-		sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
+		if rig.bones().has("pelvis"):
+			sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
+		elif plant and not free and act.is_empty() and not legs.is_empty():      # a beast leans its weight from the hind feet to the fore and back, on hooves that stay where they are (2026-12-31)
+			var trunk := _drop_root(rig)
+			if trunk != "":
+				sh[trunk] = sh.get(trunk, Vector2.ZERO) + Vector2(pose.pel.x, 0.0)
 	if pose.drop > 0.0:
 		var top := _drop_root(rig)
 		if top != "":
@@ -1448,6 +1477,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_plant_staffs(rig)
 	_limit_elbows(rig)
 	_settle_joints(rig, keyed)
+	_put_hands(rig, pose)
 	if not grips.is_empty():
 		_hold_grips(rig, true)      # last: whatever the joints' own weight did, the second hand is where the haft is
 	_dynamics(rig, delta)
@@ -1665,6 +1695,73 @@ func _far_of(rig: BoneRig, b: String) -> Vector2:
 ## Hanging and heavy things keep their own angle when what carries them turns: an hourglass on its chain, a sleeve,
 ## a door-sized shield. The set's "level" map gives how much of the carrier's turn each one cancels (1 = all); a
 ## clip can still turn the bone on purpose (the hourglass flipped over).
+## Hands that are on something (2026-12-31, for the Abbey: a man who leans over his desk with his hand on the page must not take the hand along). A set says where each lies:
+## "hands": {"n": "room", "f": "torso"}: on what stands in the room, or on a bone that carries it (a book held to the chest). The body then moves as it likes and the arm goes
+## after it; a clip moves the hand itself with "h" and turns it with its own bone. For arms drawn in other pieces: {"on": "room", "elbow": [x, y]} where the forearm's bone does
+## not begin at the elbow, {"on": "room", "one": "arm_n"} for a whole arm in one picture, which turns about the wrist after the shoulder it comes from, {"swing": true} for one folded so short that only the shoulder can follow the hand.
+func _put_hands(rig: BoneRig, pose: Dictionary) -> void:
+	var H: Dictionary = set_d.get("hands", {})
+	if H.is_empty():
+		return
+	var B: Dictionary = rig.bones()
+	for s in H:
+		var how: Dictionary = H[s] if H[s] is Dictionary else {"on": H[s]}
+		var up := "upperarm_" + String(s)
+		var lo := "forearm_" + String(s)
+		var ha := "hand_" + String(s)
+		if not (B.has(up) and B.has(ha)):
+			continue
+		var on := String(how.on)
+		var piv := func(b: String) -> Vector2: return Vector2(B[b].pivot[0], B[b].pivot[1])
+		var a0: Vector2 = piv.call(ha)
+		var want: Vector2 = a0 + (pose.h.get(s, Vector2.ZERO) as Vector2)
+		var turn := deg_to_rad(float(pose.b.get(ha, 0.0)))
+		if on != "room":
+			want = rig.bone_xform(on, {}) * want
+			turn += rig.world_angle(on)
+		var h0: Vector2 = piv.call(up)
+		var h: Vector2 = rig.pivot_now(up, {})
+		if how.get("swing", false):
+			rig.angles[up] = rad_to_deg(wrapf((a0 - h0).angle_to(want - h) - rig.world_angle(String(B[up].parent)), -PI, PI))
+			continue
+		if how.has("one"):
+			var one := String(how.one)
+			var by := (h0 - a0).angle_to(h - want)
+			rig.angles[one] = rad_to_deg(by)
+			rig.shifts[one] = want - (piv.call(one) as Vector2) - (a0 - (piv.call(one) as Vector2)).rotated(by)
+			if B[ha].parent == one:
+				rig.angles[ha] = rad_to_deg(turn - by)
+			else:
+				rig.angles[ha] = rad_to_deg(turn)
+				rig.shifts[ha] = want - a0
+			continue
+		if not B.has(lo):
+			continue
+		var k0: Vector2 = Vector2(how.elbow[0], how.elbow[1]) if how.has("elbow") else piv.call(lo)
+		var l1 := h0.distance_to(k0)
+		var l2 := k0.distance_to(a0)
+		var way_ := want - h
+		var d := clampf(way_.length(), absf(l1 - l2) + 0.01, l1 + l2 - 0.01)
+		var dir := way_.normalized()
+		var bend := signf((k0 - h0).cross(a0 - k0))
+		var mid := h + dir.rotated(-(bend if bend != 0.0 else 1.0) * acos(clampf((l1 * l1 + d * d - l2 * l2) / (2.0 * l1 * d), -1.0, 1.0))) * l1
+		var tip := h + dir * d
+		var up_w := (k0 - h0).angle_to(mid - h)
+		var lo_w := (a0 - k0).angle_to(tip - mid)
+		rig.angles[up] = rad_to_deg(wrapf(up_w - rig.world_angle(String(B[up].parent)), -PI, PI))
+		if B[lo].parent == up:
+			rig.angles[lo] = rad_to_deg(wrapf(lo_w - up_w, -PI, PI))
+		else:
+			rig.angles[lo] = rad_to_deg(lo_w)
+			rig.shifts[lo] = mid - (piv.call(lo) as Vector2) - (k0 - (piv.call(lo) as Vector2)).rotated(lo_w)
+		if B[ha].parent == on:      # the hand is drawn on the thing it holds and goes with it (the sweeper's upper hand, on his broom)
+			continue
+		if B[ha].parent == lo:
+			rig.angles[ha] = rad_to_deg(wrapf(turn - lo_w, -PI, PI))
+		else:
+			rig.angles[ha] = rad_to_deg(turn)
+			rig.shifts[ha] = tip - a0
+
 func _level(rig: BoneRig, pose: Dictionary) -> void:
 	for b in rig.rest:
 		pose.b[b] = float(pose.b.get(b, 0.0)) + float(rig.rest[b])

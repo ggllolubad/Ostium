@@ -5,13 +5,14 @@ extends RefCounted
 ## A motion set is data/motions/<set>.json: {"idle": clip, "hit": clip, "<action>": clip, ...}. A clip is
 ##   {"dur": seconds, "loop": bool, "impact": 0..1, "release": 0..1, "plant": bool,
 ##    "keys": [{"t": 0..1, "e": ease, "b": {bone: degrees}, "pel": [dx, dy], "off": [dx, dy], "lean": deg, "sq": scale,
-##              "s": {bone: [dx, dy]}, "drop": 0..1}],
+##              "s": {bone: [dx, dy]}, "h": {"n"|"f": [dx, dy]}, "drop": 0..1}],
 ##    "z": [[t0, t1, {layer: z}]]}
 ## Angles and x offsets are authored facing right (a hero's way) and mirrored for foes. Distances are stored rig px.
 ## Every channel is its own track: a key that leaves a bone out does not key it. One-shot clips start and end at rest
 ## unless they key t 0 or 1 themselves, so an action always blends out of and back into the idle.
 ## "drop" lets a beast's body down until its belly lies on the floor (1), its legs folding under it: a death, a crouch.
 ## "pel" moves the pelvis; with "plant" the legs bend (two-bone IK) so the feet stay where they stood.
+## "h" moves a hand that the set says stays on something ("hands", MotionPlayer._put_hands) from where it is drawn; the arm follows it.
 ## "impact" is when the blow lands (effects and damage are synced to it), "release" when a thrown thing leaves the hand.
 
 const DIR := "res://data/motions/"
@@ -38,9 +39,29 @@ static func load_set(name: String) -> Dictionary:
 	_cache[name] = d
 	return d
 
+## How a figure waits, for all who have no "life" of their own yet: its idle, its small acts, its breath (data/motions/waits.json, tools/anim/foe_waits.py, 2026-12-31).
+static var _waits: Dictionary = {}
+static func waits_for(key: String) -> Dictionary:
+	if _waits.is_empty():
+		var p := DIR + "waits.json"
+		var j: Variant = JSON.parse_string(FileAccess.get_file_as_string(p)) if FileAccess.file_exists(p) else null
+		_waits = j if j is Dictionary else {"-": {}}
+	var d: Dictionary = _waits.get(key, {})
+	if not d.is_empty() and not d.has("_ready"):
+		for k in d:
+			if d[k] is Dictionary and d[k].get("keys") is Array:
+				d[k] = _prepare(d[k])
+		d["_ready"] = true
+	return d
+
 ## Which set drives a rig: a hero (or one of its paths) uses its calling's set; a foe its own set if one was written,
 ## else the archetype assigned in data/motions/foes.json.
 static func set_name_for(key: String, side: String) -> String:
+	if key.begins_with("ky_") or key.begins_with("folk_"):      # the Abbey's people: a set for the person, or for the person at that place
+		var at := "abbey_" + key.trim_prefix("ky_").trim_prefix("folk_")
+		if not FileAccess.file_exists(DIR + at + ".json"):
+			at = "abbey_" + key.trim_prefix("ky_").trim_prefix("folk_").get_slice("_", 0)
+		return at if FileAccess.file_exists(DIR + at + ".json") else ""
 	var base := key.split("__")[0]
 	if side == "hero":
 		# a path can carry its own set ("base": "hero_<calling>" plus what it changes: a two-handed sword, a staff)
@@ -56,6 +77,12 @@ static func set_name_for(key: String, side: String) -> String:
 	if not BoneRig.has_rig(key):
 		return ""
 	return "foe_" + body_plan(Data._load_json(BoneRig.path_for(key)).get("bones", {}))
+
+## Which way a figure is drawn looking: 1 right (heroes), -1 left (foes). The Abbey's people are drawn both ways ("left" in data/motions/abbey.json).
+static func faces(key: String) -> float:
+	if key.begins_with("ky_") or key.begins_with("folk_"):
+		return -1.0 if (load_set("abbey").get("left", []) as Array).has(key) else 1.0
+	return 1.0 if Data.HEROES.has(key.split("__")[0]) else -1.0
 
 ## The body plan a foe's bones describe, which picks its archetype motion set. Bone names are read as words
 ## ("swing" is not a wing, "leg_n2" is a leg). A figure that grows from or sits on its base (a throne, a pool, a heap
@@ -105,6 +132,8 @@ static func _prepare(c: Dictionary) -> Dictionary:
 			_add(tracks, "g:" + g, t, float(k.g[g]), e)
 		for b in k.get("s", {}):
 			_add(tracks, "s:" + b, t, Vector2(k.s[b][0], k.s[b][1]), e)
+		for b in k.get("h", {}):
+			_add(tracks, "h:" + b, t, Vector2(k.h[b][0], k.h[b][1]), e)
 		if k.has("pel"):
 			_add(tracks, "pel", t, Vector2(k.pel[0], k.pel[1]), e)
 		if k.has("off"):
@@ -157,7 +186,7 @@ static func curve(e: String, x: float) -> float:
 ## The pose of a clip at a normalized time (0..1).
 static func sample(c: Dictionary, u: float) -> Dictionary:
 	var loop: bool = c.get("loop", false)
-	var res := {"b": {}, "g": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0, "drop": 0.0}
+	var res := {"b": {}, "g": {}, "s": {}, "h": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0, "drop": 0.0}
 	if loop:
 		u = fposmod(u, 1.0)
 	else:
@@ -171,6 +200,8 @@ static func sample(c: Dictionary, u: float) -> Dictionary:
 			res.g[ch.substr(2)] = v
 		elif ch.begins_with("s:"):
 			res.s[ch.substr(2)] = v
+		elif ch.begins_with("h:"):
+			res.h[ch.substr(2)] = v
 		else:
 			res[ch] = v
 	return res
@@ -259,6 +290,9 @@ static func accumulate(acc: Dictionary, p: Dictionary, w: float, f: float) -> vo
 	for b in p.s:
 		var v: Vector2 = p.s[b]
 		acc.s[b] = acc.s.get(b, Vector2.ZERO) + Vector2(v.x * f, v.y) * w
+	for b in p.h:
+		var v: Vector2 = p.h[b]
+		acc.h[b] = acc.h.get(b, Vector2.ZERO) + Vector2(v.x * f, v.y) * w
 	acc.pel += Vector2(p.pel.x * f, p.pel.y) * w
 	acc.off += Vector2(p.off.x * f, p.off.y) * w
 	acc.lean += p.lean * w * f
@@ -266,7 +300,7 @@ static func accumulate(acc: Dictionary, p: Dictionary, w: float, f: float) -> vo
 	acc.drop += p.drop * w
 
 static func empty_pose() -> Dictionary:
-	return {"b": {}, "s": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0, "drop": 0.0}
+	return {"b": {}, "s": {}, "h": {}, "pel": Vector2.ZERO, "off": Vector2.ZERO, "lean": 0.0, "sq": 0.0, "drop": 0.0}
 
 ## Two-bone IK for each leg so a foot stays planted while the pelvis moves (crouch, lunge). `targets` maps a leg's
 ## thigh bone to where its ankle should be (rig space); a leg left out stays on its rest spot. The foot is turned back

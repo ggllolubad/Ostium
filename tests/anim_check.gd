@@ -46,7 +46,7 @@ func look(k: String) -> Array:
 	var r := BoneRig.new()
 	r.setup(k, Vector2(j.canvas[0], j.canvas[1]) * 0.6)
 	var mp := MotionPlayer.new()
-	if not mp.setup(Motion.set_name_for(k, "hero" if hero else "foe"), 1.0 if hero else -1.0, 0.0, r):
+	if not mp.setup(Motion.set_name_for(k, "hero" if hero else "foe"), Motion.faces(k), 0.0, r):
 		r.free()
 		return [["SET", "no motions at all"]]
 	if not Motion.load_set("loose").get("rigs", {}).has(k):

@@ -3,9 +3,7 @@ extends Node2D
 ## A keeper drawn live in the rebuilt abbey (Cole, 2026-12-06: "can you do the keepers animations", in the yard and in
 ## their rooms). The keeper's Living Ink rig (tools/art/import_keepers.py -> data/rigs_li/ky_<name>.json, the same art
 ## the room's picture was drawn with) is drawn into its own viewport at twice its size and posed every frame: breathing,
-## the head turning now and then, and the hands at the keeper's work (Hild turning the bar in her tongs and shifting the
-## hammer on her shoulder, Lucan's quill, Fenn counting coins on his counter, Godric marking his tally, Wenna at her
-## table, the Hosteller's lantern swaying, Ide's bell, Aldric turning his ledger's pages).
+## the head turning now and then, and the hands at the keeper's work (since 2026-12-31 motion sets of their own, see _pose).
 ## In a room it stands exactly where the picture drew it, over the room without its keeper; the room's washes over it
 ## come as a multiplier (mult) and whatever stands in front of it (front) is laid back over it (room_bake.py LIVE).
 
@@ -17,7 +15,6 @@ const INK_SH := preload("res://shaders/figure_ink.gdshader")
 var key := ""
 var bone: BoneRig
 var t0 := 0.0
-var rig_bones := {}
 var ink_mat: ShaderMaterial
 var view: SubViewport
 
@@ -28,7 +25,6 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	n.key = rig_key
 	n.t0 = randf() * 20.0
 	var j: Dictionary = Data._load_json(BoneRig.path_for(rig_key))
-	n.rig_bones = j.get("bones", {})
 	var disp := box.size * SS
 	var pad := Vector2(PAD, PAD) * SS
 	var vp := SubViewport.new()
@@ -36,6 +32,7 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	vp.size = Vector2i(ceili(disp.x + pad.x * 2.0), ceili(disp.y + pad.y * 2.0))
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	var b := BoneRig.new()
+	n.put_away = hide
 	for l in hide:                    # furniture of their own that is not in this room (Ide's case at her table: room.json live.hide)
 		b.hide_layers[String(l)] = true
 	b.setup(rig_key, disp)
@@ -69,6 +66,10 @@ static func make(rig_key: String, box: Rect2, flip := false, mult: Texture2D = n
 	var d := StageLight.place(place) if place != "" and b.relit() else {}
 	if not d.is_empty():
 		StageLight.light_keeper(d, b.material, m, Rect2(pad, disp), Vector2(vp.size), float(j.ground) / float(j.canvas[1]), 820.0 / RIG_PPM, flip)
+	var set_name := Motion.set_name_for(rig_key, "")
+	if set_name != "":
+		n.mp = MotionPlayer.new()
+		n.mp.setup(set_name, Motion.faces(rig_key), n.t0, b)
 	n._pose(0.0)
 	return n
 
@@ -127,83 +128,23 @@ static func set_lights(m: ShaderMaterial, chest: Vector2, lights: Array, mirror:
 	m.set_shader_parameter("unit_ambient", ambient)
 	m.set_shader_parameter("ambient_col", ambient_col)
 
-func _process(_dt: float) -> void:
-	_pose(Time.get_ticks_msec() / 1000.0 + t0)
+## What they do is in data/motions/abbey_<name>.json (tools/anim/abbey_motions.py, 2026-12-31): their trade, small acts of their own, and "guest", how each looks up when the player
+## points at them (`attending`). Played by the same MotionPlayer as the fighters: breath, what hangs swinging by its weight, hands that stay on the page.
+var mp: MotionPlayer
+var put_away := []
+var attending := false:
+	set(v):
+		attending = v
+		if mp != null and mp.life != null:
+			mp.life.stance = "guest" if v else ""
 
-func _has(b: String) -> bool:
-	return rig_bones.has(b)
+func _process(dt: float) -> void:
+	if is_visible_in_tree():
+		_pose(minf(dt, 0.05))
 
-func _pose(t: float) -> void:
-	var a := {}
-	var add := func(b: String, d: float) -> void:
-		if rig_bones.has(b):
-			a[b] = float(a.get(b, 0.0)) + d
-	# everyone breathes and looks about a little
-	add.call("torso", 0.7 * sin(t * 1.1))
-	add.call("head", 2.2 * sin(t * 0.31) + 1.0 * sin(t * 0.83 + 1.3))
-	add.call("upperarm_n", 0.6 * sin(t * 1.1 + 0.4))
-	add.call("upperarm_f", 0.6 * sin(t * 1.1 + 0.9))
-	var name := key.trim_prefix("ky_").split("_")[0]
-	match name:
-		"hild":
-			# turning the bar in the tongs, a lift of the hammer on her shoulder now and then
-			var u := fmod(t, 6.0)
-			var turn := sin(clampf(u / 1.4, 0.0, 1.0) * PI)
-			add.call("forearm_f", -5.0 * turn)
-			add.call("hand_f", 8.0 * turn)
-			var lift := sin(clampf((u - 3.2) / 1.2, 0.0, 1.0) * PI)
-			add.call("upperarm_n", -3.0 * lift)
-			add.call("head", -2.0 * turn)
-		"lucan":
-			# the quill at the page: short bursts of writing, a pause to look up
-			var u := fmod(t, 7.0)
-			var w := (sin(t * 11.0) * 0.5 + 0.5) * (1.0 if u < 4.5 else 0.0)
-			add.call("hand_n", 4.0 * w - 2.0)
-			add.call("forearm_n", 1.5 * sin(t * 1.7) * (1.0 if u < 4.5 else 0.0))
-			add.call("hand_f", 2.0 * w)
-			add.call("head", 3.0 if u > 4.8 else -1.0)
-		"fenn":
-			# counting coins on the counter: a tap, a tap, a tap, then a look up
-			var u := fmod(t, 5.0)
-			var tap := absf(sin(u * 5.0)) * (1.0 if u < 3.0 else 0.0)
-			var at_table := key.ends_with("_table")      # there his arms lie on the board and only the hand with the quill moves
-			add.call("hand_f", -(2.2 if at_table else 6.0) * tap)
-			add.call("forearm_f", -2.0 * tap)
-			add.call("head", (2.0 * sin(t * 0.42)) if at_table else (-2.0 if u < 3.0 else 2.0))
-		"godric":
-			# marking his tally: a stroke of the hand, a glance at the stock
-			var u := fmod(t, 6.5)
-			var mk := sin(clampf(u / 0.8, 0.0, 1.0) * PI)
-			add.call("forearm_f", -5.0 * mk)
-			add.call("hand_f", 6.0 * mk)
-			add.call("head", 3.0 * sin(clampf((u - 2.0) / 3.0, 0.0, 1.0) * PI))
-		"wenna":
-			if key.ends_with("_table"):
-				# leaning on it with both hands: they stay where they are, and she shifts her weight over them
-				add.call("torso", 0.5 * sin(t * 0.45))
-			else:
-				# working at her table: the near hand grinding in small rounds
-				add.call("forearm_n", 3.0 * sin(t * 2.2))
-				add.call("hand_n", 4.0 * cos(t * 2.2))
-				add.call("forearm_f", 1.5 * sin(t * 2.2 + 1.0))
-				add.call("torso", 0.8 * sin(t * 2.2))
-		"hosteller":
-			# the lantern swaying a little from his hand, the book held to his chest
-			add.call("lantern", 3.5 * sin(t * 1.3))
-			add.call("forearm_f", 1.2 * sin(t * 1.3 + 0.5))
-		"ide":
-			# a touch at the bell now and then
-			var u := fmod(t, 8.0)
-			var ring := sin(clampf(u / 1.6, 0.0, 1.0) * PI * 3.0) * (1.0 if u < 1.6 else 0.0)
-			add.call("bell", 10.0 * ring)
-			add.call("hand_f", 3.0 * ring)
-		"aldric":
-			# reading the ledger: the head moving down the page, a page turned
-			var u := fmod(t, 9.0)
-			add.call("head", -3.0 + 4.0 * fmod(u, 3.0) / 3.0)
-			var pg := sin(clampf((u - 7.6) / 1.0, 0.0, 1.0) * PI)
-			add.call("forearm_n", -6.0 * pg)
-			add.call("hand_n", 10.0 * pg)
-	bone.angles = a
-	bone.squash = 1.0 + (0.0 if key.ends_with("_table") else 0.004) * sin(t * 1.1)      # hands on a board must not ride up and down on it
-	bone.queue_redraw()
+func _pose(dt: float) -> void:
+	if mp == null:
+		return
+	mp.apply(bone, dt)
+	for l in put_away:
+		bone.hide_layers[String(l)] = true

@@ -3635,6 +3635,8 @@ func _stances(list: Array) -> void:
 func _blow_kind(fx: String, v: UiUnit) -> String:
 	if fx in ["pierce", "crush"]:
 		return fx
+	if v.mp != null and not v.mp.act.is_empty() and v.mp.act.clip.get("bites", false):
+		return "cut"      # an edge, whatever else the figure is made of
 	var w := Sfx.weapon_of(String(v.bone.key) if v.bone != null else "")
 	return "crush" if w == "blunt" else ("pierce" if w == "pierce" else "cut")
 

@@ -646,9 +646,17 @@ func _feed_trail(dt: float) -> void:
 		trail.tint(st.core, st.body.lerp(Color("b8bcc4"), 0.55) if side == "hero" else Color("9a8f86"))
 	if trail == null or (not on and trail.pts.is_empty()):
 		return
-	var e: Array = mp.edge(bone, String((mp.act.clip.get("edge", {}) as Dictionary).get("bone", "")) if not mp.act.is_empty() else "")
+	var said: Dictionary = mp.act.clip.get("edge", {}) if not mp.act.is_empty() else {}
+	var e: Array = mp.edge(bone, String(said.get("bone", ""))).duplicate()
 	if String(e[0]) == "":
 		return
+	# only what cuts leaves a stroke: a haft as long as its owner drew one across his own face (2026-12-31). A clip can say from where ("edge": {"from"}) and how strongly ("ink")
+	var p0: Array = bone.bones()[e[0]].pivot
+	var hold := Vector2(p0[0], p0[1])
+	var long := hold.distance_to(e[2])
+	if said.has("from") or long > 200.0:
+		e[1] = hold.lerp(e[2], maxf(float(said.get("from", 0.0)), 1.0 - 130.0 / long) if not said.has("from") else float(said.from))
+	trail.strength = float(said.get("ink", 1.0))
 	var xf: Transform2D = Transform2D(0.0, sprite.position) * bone._root() * bone.bone_xform(String(e[0]), {})
 	trail.feed(xf * (e[1] as Vector2), xf * (e[2] as Vector2), dt if mp.stop <= 0.0 else 0.0, on)
 

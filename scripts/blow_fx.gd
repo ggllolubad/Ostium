@@ -23,7 +23,11 @@ const STYLE := {
 
 static func style_of(v) -> Dictionary:
 	var k := String(v.bone.key).split("__")[0] if v != null and v.bone != null else ""
-	return STYLE.get(k, STYLE.foe)
+	var st: Dictionary = STYLE.get(k, STYLE.foe)
+	if v != null and v.mp != null and not v.mp.act.is_empty() and v.mp.act.clip.get("bites", false):      # the edge stops in them and stays: see land()
+		st = st.duplicate()
+		st.bites = true
+	return st
 
 ## One painted mark: `size` px across, turned to `ang`, living `dur` seconds.
 static func mark(layer: Node, kind: int, pos: Vector2, size: Vector2, ang: float, dur: float, core: Color, body: Color, o := {}) -> void:
@@ -133,10 +137,13 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		_:
 			var a := way.angle()
 			var steel := body if elem_col.a > 0.0 else Color("a9a59c")      # the stroke is the blade's, not the blood's
-			mark(layer, 0, pos, Vector2(270, 84) * k, a, 0.24, core, steel, {"a": 0.6, "bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
-			if big:
+			var goes_on: bool = not st.get("bites", false)
+			if goes_on:
+				mark(layer, 0, pos, Vector2(270, 84) * k, a, 0.24, core, steel, {"a": 0.6, "bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
+			if big and goes_on:
 				mark(layer, 0, pos + Vector2(0, 14), Vector2(270, 64) * k, a + 0.5, 0.24, core, steel, {"a": 0.5, "bend": -0.3, "wait": 0.05})
-			_bleed(layer, pos, way, int(26 * bl), late, on)
+			# a stroke that goes on takes the blood with it; out of a blade that has stopped in them it comes up round the edge, back toward whoever holds it (2026-12-31)
+			_bleed(layer, pos, Vector2(on.facing, -0.55) if st.get("bites", false) and on != null and is_instance_valid(on) else way, int(26 * bl), late, on)
 			sparks(layer, pos, way, int(9 * k))
 
 ## A moment after the blow, from where the wound is by then.

@@ -135,8 +135,12 @@ func _add(kind: String, o: Dictionary) -> void:
 		if ground != null:
 			_stage(P, spr.material, vp.get_texture(), Rect2(b.base_offset, Vector2(j.canvas[0], j.canvas[1]) * k0), Vector2(vp.size),
 				float(j.ground) / float(j.canvas[1]), float(j.canvas[1]) / (PX_PER_M * float(j.get("scale", 0.45))))
+	var set_name := Motion.set_name_for(key, "")      # how each goes and what each does standing: tools/anim/abbey_motions.py
+	if set_name != "":
+		P.mp = MotionPlayer.new()
+		P.mp.setup(set_name, Motion.faces(key), f.t0, b)
+		P.mp.apply(b, 0.0)
 	people.append(P)
-	f._pose(0.0, 0.0)
 
 ## A figure that takes the yard's measured light, with its two shadows (the moon's, and the nearest lamp's).
 func _stage(P: Dictionary, shown: ShaderMaterial, pic: Texture2D, canvas: Rect2, vp: Vector2, foot: float, tall: float) -> void:
@@ -384,8 +388,7 @@ func _process(delta: float) -> void:
 			continue
 		var f: FolkFigure = P.fig
 		var path: Array = P.path
-		var stride := 0.0
-		var bob := 0.0
+		var way := []      # when he walks: [how long the whole way is (m), how far along it he is]
 		var pos: Vector2 = P.at
 		var heading_to := Vector2.ZERO
 		if not path.is_empty():
@@ -399,22 +402,24 @@ func _process(delta: float) -> void:
 						ns = P.s + P.dir * 0.35
 					P.hop = {"from": P.s, "to": ns, "t": 0.0}
 				if not P.hop.is_empty():
-					P.hop.t += delta / 0.7
+					P.hop.t += delta / 1.3
 					P.s = lerpf(P.hop.from, P.hop.to, smoothstep(0.0, 1.0, P.hop.t))
-					stride = sin(clampf(P.hop.t, 0.0, 1.0) * PI) * 0.6
+					way = [0.35, smoothstep(0.0, 1.0, P.hop.t)]
 					if P.hop.t >= 1.0:
 						P.hop = {}
 			elif P.pause > 0.0:
 				P.pause -= delta
+				if P.get("turn", false) and P.pause < 0.4:      # he turns as he is about to set off again
+					P.dir = -P.dir
+					P.turn = false
 			else:
 				P.s += P.dir * float(P.speed) * delta
 				if P.s < 0.0 or P.s > L:
 					P.s = clampf(P.s, 0.0, L)
-					P.dir = -P.dir
-					P.pause = randf_range(1.5, 4.0)
-				var w := (t + f.t0) * TAU * float(P.speed) / 0.7 * 0.5
-				stride = sin(w)
-				bob = absf(sin(w)) * 3.0
+					P.turn = true
+					P.pause = randf_range(3.0, 7.0)      # long enough to get his shoulders under it again, or look at the hills
+				else:
+					way = [L, P.s / L if P.dir > 0.0 else 1.0 - P.s / L]
 			pos = _at(path, P.s)
 			heading_to = _at(path, clampf(P.s + P.dir * 0.3, 0.0, L)) - pos
 		elif P.face_to != null:
@@ -446,8 +451,12 @@ func _process(delta: float) -> void:
 			LiveKeeper.set_lights(P.mat, P.chest, _lights_at(pos), f.facing > 0.0, am[0], am[1])
 		else:
 			f.modulate = NIGHT.lerp(WARM, _warmth(pos))
-		f._pose(t + f.t0, stride)
-		f.bone.offset = f.bone.base_offset + Vector2(0, -bob * float(P.k0) / SS)
+		var mp: MotionPlayer = P.get("mp")
+		if mp != null:
+			mp.going = {}
+			if not way.is_empty():
+				mp.walk_way(float(way[0]) * PX_PER_M * float(P.rs), clampf(way[1], 0.0, 1.0))
+			mp.apply(f.bone, minf(delta, 0.05))
 		order.append([zc, node])
 	# far to near
 	order.sort_custom(func(a, b): return a[0] > b[0])

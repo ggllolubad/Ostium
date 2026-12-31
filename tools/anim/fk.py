@@ -158,3 +158,33 @@ def foe_rest(key):
                 t = _tips.setdefault((key, p), _far(key, p))
                 out[s][p] = d(B[p]["pivot"], t)
     return out
+
+
+def touch(key, pose, side, prop, on, at, way):
+    """The arm of `side` set so that the far end of what it holds (`prop`) is at the point `at` of the bone `on` (rig px at rest), the thing pointing `way` on screen (degrees, 0 right,
+    90 down), with everything else as `pose` has it. For a point that has to go into a thing: say where, never guess the arm (heroes; for a foe mirror the result). Returns bone offsets."""
+    r = _rigs.setdefault(key, Rig(key))
+    B = r.B
+    tip = _tips.setdefault((key, prop), _far(key, prop))
+    U, F, H = "upperarm_" + side, "forearm_" + side, "hand_" + side
+    goal = r.apply(on, pose, at)
+    pv, hv = B[prop]["pivot"], B[H]["pivot"]
+    turn = math.radians(way - _ang((tip[0] - pv[0], tip[1] - pv[1])))      # how the held thing, and so the hand, is turned on screen
+    reach = _rot((tip[0] - hv[0], tip[1] - hv[1]), turn)
+    want = (goal[0] - reach[0], goal[1] - reach[1])
+    s0, e0 = B[U]["pivot"], B[F]["pivot"]
+    s = r.apply(B[U]["parent"], pose, s0)
+    l1, l2 = math.dist(s0, e0), math.dist(e0, hv)
+    far = math.dist(s, want)
+    d = min(max(far, abs(l1 - l2) + 0.01), l1 + l2 - 0.01)
+    if far > l1 + l2 + 2:
+        print(f"touch: {key} {prop} falls {far - l1 - l2:.0f} px short")
+    bend = math.copysign(1, (e0[0] - s0[0]) * (hv[1] - e0[1]) - (e0[1] - s0[1]) * (hv[0] - e0[0]))
+    a = math.atan2(want[1] - s[1], want[0] - s[0])
+    u = a - bend * math.acos(max(-1, min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
+    e = (s[0] + l1 * math.cos(u), s[1] + l1 * math.sin(u))
+    h = (s[0] + d * math.cos(a), s[1] + d * math.sin(a))
+    par = r.world(pose, B[U]["parent"])
+    du = _wrap(math.degrees(u) - _ang((e0[0] - s0[0], e0[1] - s0[1])) - par)
+    df = _wrap(_ang((h[0] - e[0], h[1] - e[1])) - _ang((hv[0] - e0[0], hv[1] - e0[1])) - par - du)
+    return {U: round(du, 1), F: round(df, 1), H: round(_wrap(math.degrees(turn) - par - du - df), 1)}

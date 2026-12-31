@@ -34,7 +34,7 @@ func _initialize() -> void:
 			m.color = Color(0.1, 0.1, 0.1)
 			box.add_child(m)
 		var j: Dictionary = Data._load_json(BoneRig.path_for(key))
-		var f := 1.0 if Data.HEROES.has(key.get_slice("__", 0)) else -1.0
+		var f := Motion.faces(key)
 		var sc := 540.0 / maxf(float(j.ground), 560.0)
 		var rig := BoneRig.new()
 		rig.setup(key, Vector2(j.canvas[0], j.canvas[1]) * sc)
@@ -45,11 +45,11 @@ func _initialize() -> void:
 		rig.size = C
 		box.add_child(rig)
 		var mp := MotionPlayer.new()
-		mp.setup(Motion.set_name_for(key, "hero" if f > 0.0 else "foe"), f, 0.0, rig)
+		mp.setup(Motion.set_name_for(key, "hero" if Data.HEROES.has(key.get_slice("__", 0)) else "foe"), f, 0.0, rig)
 		if not mp._runs:      # one that stays where it is stands in the middle
 			rig.base_offset.x += C.x * 0.55 - x
 			rig.offset = rig.base_offset
-		rows.append({"mp": mp, "rig": rig, "list": Array(String(what[i]).get_slice("=", 1).split(",")), "wait": 0.0, "far": far, "done": false})
+		rows.append({"mp": mp, "rig": rig, "list": Array(String(what[i]).get_slice("=", 1).split(",")), "wait": 0.0, "way": [], "far": far, "done": false})
 
 var n := 0
 func _process(_d: float) -> bool:
@@ -58,11 +58,21 @@ func _process(_d: float) -> bool:
 	for r in rows:
 		var mp: MotionPlayer = r.mp
 		r.wait -= 1.0 / 30.0
-		if mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
+		if not r.way.is_empty():
+			r.way[1] = float(r.way[1]) + 0.62 * mp._leg / 30.0 / float(r.way[0])
+			mp.going = {}
+			if r.way[1] < 1.0:
+				mp.walk_way(r.way[0], r.way[1])
+				r.rig.base_offset.x += 0.62 * mp._leg / 30.0 * r.rig.ds * mp.facing
+			else:
+				r.way = []
+		if r.way.is_empty() and mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
 			if r.list.is_empty():
 				r.done = true
 			else:
 				var c := String(r.list.pop_front())
+				if mp.life != null:
+					mp.life.stance = ""
 				if c.begins_with("idle"):
 					r.wait = float(c.get_slice("*", 1))
 				elif c.begins_with("act_"):
@@ -70,6 +80,11 @@ func _process(_d: float) -> bool:
 					r.wait = float(mp.set_d[c].dur) / mp.rate()
 				elif c.begins_with("hit"):
 					mp.play_hit(c == "hit_heavy")
+				elif c.begins_with("stance"):      # "stance:guest*3"
+					mp.life.stance = c.get_slice(":", 1).get_slice("*", 0)
+					r.wait = float(c.get_slice("*", 1))
+				elif c.begins_with("walk"):      # "walk*500": so far (rig px), at a stroll; the Abbey's people
+					r.way = [float(c.get_slice("*", 1)), 0.0]
 				elif c.begins_with("shift"):
 					mp.shift(float(c.get_slice("*", 1)))
 				elif mp.has_clip(c):
