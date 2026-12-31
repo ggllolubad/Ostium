@@ -11,8 +11,16 @@ played slower or faster only. `swells()` counts cries at 70 ms, so the flutter i
 `round.py ROUND` puts a batch in the Listening Room. `picks.json` holds what Cole kept and `install.py` puts it in the game: a foe with picks is
 named in `creatures` as itself, with its old family (`families.json`) as the fallback; the others keep the family voice.
 
-Batches: **57** hounds and bears (picked, in the game). **58** the other eighteen beasts (waiting for his picks). Then vermin, birds, insects and
-sea creatures; the dead, giants, machines and spirits; human foes last (the library is thin on men's voices).
+**How it is reviewed (Cole, 2026-12-31).** Picking takes for all 290 foes was too much. Claude chooses every foe's sounds and he gets **two versions**
+of each, played through (two strikes, hurt, death) on one compact row (`quick` rounds on the page). A row he leaves alone takes version 1. Similar human
+foes share a set of voices. `versions.json` says which takes make each version where it is not the default (A B / A / A and C D / B / B).
+
+**Casting a batch.** Name two recordings and speeds for each foe in `cast.json`; `auto.py SRC` finds the calls in them and cuts both versions into
+`foes.json`; `build.py` renders; add the round to `rounds.json` and run `OPEN=<round> python3 round.py <round> ...`.
+
+Batches: **57** hounds and bears (picked, in the game). **58** the other eighteen beasts, **59** vermin, birds, insects, sea creatures (56 foes): both
+waiting for him. Then the dead, giants, machines, spirits and plants; human foes last (the library is thin on men's voices), with the Moth Witch, Frost Selkie,
+Rat-Catcher, Eel-Catcher, Frog-Catcher, Leech-Barber, Coven Mother, Hearth Grandmother and the Powder Monkey among them.
 
 Read the drawing notes at the top of `art/party/worlds/<foe>.js` before casting a foe. Names mislead: the Familiar is a burnt goat, the Powder
 Monkey is a drowned ship's boy (he goes with the human foes), the Silence Stag makes no sound at all, the Iron Bull is a machine with people in it.

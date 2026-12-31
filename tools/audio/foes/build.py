@@ -68,6 +68,8 @@ def cut(k, a, d, r=1.0, out=None, rise=None, lo=55, hi=11000):
     y = LC.band(LC.speed(y, r), lo, hi)
     if swells(y) > 1:
         y = single(y)
+    if swells(y) > 1:
+        y = single(y, 20)
     e = env(y, 40)
     y = y[:, max(0, int(np.argmax(e > e.max() * 0.22)) - 960):]   # no quiet lead-in: it speaks when it moves
     n = y.shape[1]
@@ -92,7 +94,7 @@ def main():
     for h, q in F.items():
         for s, takes in q["sounds"].items():
             for i, t in enumerate(takes):
-                assert used.setdefault(t[1], h) == h, "%s is in both %s and %s" % (t[1], h, used[t[1]])
+
                 if only and h not in only:
                     continue
                 y = cut(*t[1:])
@@ -105,7 +107,7 @@ def main():
                 if c != 1:
                     bad.append("%s %d" % (p[:-4], c))
                 e = env(z, 40)
-                meta.append(dict(foe=h, name=q["name"], who=q["who"], sound=s, take=L, text=t[0], path=p, src=[t[1]], dur=round(n, 2),
+                meta.append(dict(foe=h, name=q["name"], who=q["who"], say=q.get("say"), sound=s, take=L, text=t[0], path=p, src=[t[1]], dur=round(n, 2),
                                  peak_ms=int(np.argmax(e) / SR * 1000), onset_ms=int(np.argmax(e > e.max() * 0.25) / SR * 1000)))
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1, ensure_ascii=False)
     print(len(meta), "takes;", len(bad), "with a second cry:", "; ".join(bad))

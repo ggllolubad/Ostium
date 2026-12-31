@@ -1,0 +1,20 @@
+{
+ "hearth_cat": [["AE","A","A"],["CD","C","B"]],
+ "green_lion": [["AE","B","A"],["CD","A","B"]],
+ "throne_lion": [["AB","A","B"],["CD","C","A"]],
+ "dray_horse": [["AB","C","C"],["CE","A","A"]],
+ "charred_destrier": [["AC","A","A"],["BD","C","C"]],
+ "pump_mule": [["AD","A","A"],["BC","C","B"]],
+ "lantern_cow": [["AC","A","B"],["BD","B","A"]],
+ "musk_ox": [["AD","A","B"],["BC","C","A"]],
+ "gin_ox": [["AB","A","A"],["CD","C","B"]],
+ "iron_bull": [["AB","A","A"],["DE","B","C"]],
+ "truffle_boar": [["AC","A","A"],["BD","C","B"]],
+ "midden_sow": [["AC","A","A"],["DE","C","B"]],
+ "spore_deer": [["AC","A","A"],["DE","C","B"]],
+ "silence_stag": [["AC","A","A"],["BD","C","B"]],
+ "familiar": [["AC","A","A"],["BD","B","C"]],
+ "patroness_monkey": [["AC","A","A"],["BE","C","B"]],
+ "snow_hare": [["AB","A","A"],["CD","C","C"]],
+ "college_tortoise": [["AB","A","A"],["CD","B","B"]]
+}

@@ -93,13 +93,21 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 .saved-seqs li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .saved-seqs b{font-weight:600}.saved-seqs span{color:var(--dim);flex:1 1 240px}
 .part select:focus-visible,.part input:focus-visible,.mix .name:focus-visible,.mix input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.folio.q{grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,1fr) minmax(0,220px);gap:8px 14px;padding-block:12px;align-items:center}
+.q h2{font-size:20px;margin:0}.q .desc{margin:2px 0 0;font-size:14px;line-height:1.35}
+.q .qv{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line)}.q .qv.pick{border-color:var(--gold)}
+.q .take{border:0;padding:9px 12px;min-height:58px;width:100%}.q .keep{border:0;border-left:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:0 14px;min-width:64px;cursor:pointer}
+.q .qv.pick .keep{background:var(--gold);color:var(--bg,#15110c)}.q .keep:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.q .qn{display:grid;gap:6px}.q .qn textarea{min-height:40px;height:40px;margin:0;font-size:14px;padding:8px 10px}.q .qn .tag{justify-self:start}
+.qtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:14px 6px}
+@media(max-width:900px){.folio.q{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.folio.q>:first-child,.folio.q>:last-child{grid-column:1/-1}}
 @media(max-width:720px){.folio{grid-template-columns:minmax(0,1fr)}.stagein{grid-template-columns:minmax(0,1fr)}.mixtop{grid-template-columns:minmax(0,1fr);gap:8px}.mixbtns{flex-direction:row}.mixbtns .main{flex:1}.part{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 40px 40px}.part .lane{grid-column:1/-1;grid-row:2;height:26px;display:none}.mix.open .part .lane{display:block}.part input{display:none}.transport{flex-direction:row;flex-wrap:wrap}.fig{height:96px}}
 @media(min-width:721px) and (max-width:980px){.part{grid-template-columns:minmax(0,150px) minmax(0,96px) minmax(0,1fr) 40px 40px}.part input{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 31, 2:23 am</p><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 31, 2:55 am</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -217,6 +225,11 @@ function render(){
  const box=$("#folios");
  document.querySelector(".stage").hidden=!!round.fights;$("#mix").hidden=!round.fights;
  if(!round.events.length){box.innerHTML='<p class="empty">This round has no sounds yet.</p>';return}
+ if(round.quick){box.innerHTML=`<div class="qtop"><button type="button" class="btn main" data-run="1">${run?"Stop the run":"Play them all in order"}</button><span class="lab">Plays version 1 then version 2 of each foe, from the last one you played.</span></div>`+round.events.map(ev=>{const r=rv(ev.id);
+  return `<article class="folio q" id="s-${slug(ev.id)}" data-ev="${esc(ev.id)}"><div><h2>${esc(short(ev))}</h2><p class="desc">${esc(ev.desc.slice(ev.desc.indexOf("(")+1).replace(/\)\s*$/,""))}</p></div>${ev.variants.map((v,i)=>{const t=r.variants[v.name]||{};
+   return `<div class="qv${t.pick?" pick":""}"><button type="button" class="take${sel.ev===ev.id&&sel.vi===i?" on":""}" data-vi="${i}"><b>${esc(v.name)}</b><em>${esc(v.text)}</em></button><button type="button" class="keep" data-keep="${i}" aria-pressed="${!!t.pick}" aria-label="${esc("Keep "+short(ev)+" "+v.name)}">${t.pick?"Kept":"Keep"}</button></div>`}).join("")}
+   <div class="qn"><textarea id="n-${esc(ev.id)}" data-note="1" rows="1" aria-label="${esc("Note on "+short(ev))}" placeholder="Note">${esc(r.note||"")}</textarea><div class="row"><button type="button" class="tag${r.verdict==="redo"?" on":""}" data-verdict="redo">Neither is right</button><span class="saved" data-saved></span></div></div></article>`}).join("");
+  tally();return}
  box.innerHTML=(round.fights?`<section class="fights"><h2>Hear them together</h2><p>These buttons play the takes from the rows below back to back, timed as a fight plays them. They are not extra sounds to judge. Each press moves to the next take: only the ones you kept, or all of them if you kept none.</p><div class="row">${round.fights.map((q,i)=>`<button type="button" class="btn" data-fight="${i}">${esc(q.name)}</button>`).join("")}</div><p id="fightnow" role="status">${esc(fightNow)}</p>${round.jump?`<nav class="jump" aria-label="Sounds in this round">${round.events.map(e=>`<a href="#s-${slug(e.id)}" class="${settled(e)?"done":""}">${esc(short(e))}</a>`).join("")}</nav>`:""}</section>`:"")+round.events.map(ev=>{const r=rv(ev.id),cur=sel.ev===ev.id?sel.vi:0,vr=r.variants[ev.variants[cur]?.name]||{};
   return `<article class="folio" id="s-${slug(ev.id)}" data-ev="${esc(ev.id)}">
   <div><h2>${esc(cap1(ev.desc.split("(")[0].trim()))}</h2><div class="id">${esc(ev.id)}</div>
@@ -242,10 +255,17 @@ function clipsIn(){document.querySelectorAll("[data-clip]").forEach(d=>{const ev
 function clipPlay(evId,wait=0){clearTimeout(clipPlay[evId]);clipPlay[evId]=setTimeout(()=>{const v=clips[evId];if(!v||!v.isConnected)return;v.going=true;if(v.currentTime>0)v.currentTime=0;v.play().catch(()=>{v.going=false})},wait*1000)}
 function clipsStop(){for(const k in clips){clearTimeout(clipPlay[k]);if(clips[k].going){clips[k].going=false;clips[k].load()}}}
 function markOn(){document.querySelectorAll(".folio").forEach(f=>{f.querySelectorAll(".take").forEach(t=>t.classList.toggle("on",f.dataset.ev===sel.ev&&+t.dataset.vi===sel.vi))})}
+let run=null;
+function runStop(){if(run){clearTimeout(run.t);run=null;const b=document.querySelector("[data-run]");if(b)b.textContent="Play them all in order"}}
+async function runStep(i,vi){ // each version in turn, down the page
+ const me=run,ev=round.events[i];if(!me||!ev){runStop();return}
+ await play(ev.id,vi);if(run!==me)return;const el=document.getElementById("s-"+slug(ev.id));if(el)el.scrollIntoView({block:"nearest"});
+ me.t=setTimeout(()=>{if(run===me)vi+1<ev.variants.length?runStep(i,vi+1):runStep(i+1,0)},ev.variants[vi].dur*1000+550);
+}
 function tally(){
  const evs=round.events,done=evs.filter(settled).length,takes=evs.reduce((a,e)=>a+e.variants.length,0),rated=evs.reduce((a,e)=>a+e.variants.filter(v=>(rv(e.id).variants[v.name]||{}).stars).length,0);
  if(whole.warm!==round.id){whole.warm=round.id;const f=evs[0]&&evs[0].variants[0]&&evs[0].variants[0].file;if(f&&f.includes("#"))buf(f).catch(()=>{})}
- $("#tally").textContent=`${done} of ${evs.length} sounds picked or judged · ${rated} of ${takes} takes rated`;
+ $("#tally").textContent=round.quick?`${done} of ${evs.length} foes judged`:`${done} of ${evs.length} sounds picked or judged · ${rated} of ${takes} takes rated`;
 }
 
 const timers={};
@@ -275,10 +295,12 @@ async function fight(i){ // [event or extra id, seconds]: each part takes the ne
 }
 $("#folios").addEventListener("click",e=>{
  const q=e.target.closest("[data-fight]");if(q){fight(+q.dataset.fight);return}
+ if(e.target.closest("[data-run]")){if(run){runStop();stopAll()}else{const at=round.events.findIndex(x=>x.id===sel.ev);run={t:0};runStep(Math.max(0,at),0);e.target.closest("[data-run]").textContent="Stop the run"}return}
+ const kp=e.target.closest("[data-keep]");if(kp){const id=kp.closest(".folio").dataset.ev,n=evById(id).variants[+kp.dataset.keep].name,q=rv(id),w=q.variants[n]||(q.variants[n]={});w.pick=!w.pick;if(w.pick&&q.verdict==="redo")q.verdict="";rerenderKeep(id);save(id);return}
  const cl=e.target.closest("[data-clip]");if(cl){clipPlay(cl.dataset.clip);return}
  const f=e.target.closest(".folio");if(!f)return;const evId=f.dataset.ev,ev=evById(evId),r=rv(evId);
  const add=e.target.closest("[data-add]");if(add){const i=mix.findIndex(p=>p.r===round.id&&p.e===evId&&p.t===add.dataset.add);if(i>=0){mix.splice(i,1);mixAuto();mixDraw();mixStore()}else mixSend(round.id,evId,add.dataset.add);return}
- const t=e.target.closest(".take");if(t){sel={ev:evId,vi:+t.dataset.vi};play(evId,sel.vi);rerenderKeep(evId);return}
+ const t=e.target.closest(".take");if(t){runStop();if(round.quick){stopAll();play(evId,+t.dataset.vi);return}sel={ev:evId,vi:+t.dataset.vi};play(evId,sel.vi);rerenderKeep(evId);return}
  const cur=ev.variants[sel.ev===evId?sel.vi:0];if(!cur)return;const vr=r.variants[cur.name]||(r.variants[cur.name]={});
  const b=e.target.closest("button");if(!b)return;if(sel.ev!==evId)sel={ev:evId,vi:0};
  if(b.dataset.star){vr.stars=+b.dataset.star===vr.stars?0:+b.dataset.star}
@@ -289,7 +311,7 @@ $("#folios").addEventListener("click",e=>{
  rerenderKeep(evId);save(evId);
 });
 $("#folios").addEventListener("input",e=>{if(!e.target.dataset.note)return;const evId=e.target.closest(".folio").dataset.ev;rv(evId).note=e.target.value;save(evId)});
-$("#stop").onclick=()=>{clipsStop();stopAll();stopFight();mixStop()};
+$("#stop").onclick=()=>{runStop();clipsStop();stopAll();stopFight();mixStop()};
 
 // ---- make your own sequence: parts are {r: round, e: event, t: take name, at: seconds, own: moved by hand}
 let mixTimer=0,mixRaf=0,seqDocs=[];
@@ -385,7 +407,7 @@ addEventListener("keydown",e=>{
  else if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();sel.vi=(sel.vi+(e.key==="ArrowRight"?1:-1)+ev.variants.length)%ev.variants.length;play(sel.ev,sel.vi);rerenderKeep(sel.ev)}
  else if(/^[1-5]$/.test(e.key)){const v=ev.variants[sel.vi],r=rv(sel.ev),vr=r.variants[v.name]||(r.variants[v.name]={});vr.stars=+e.key;rerenderKeep(sel.ev);save(sel.ev)}
 });
-$("#round").onchange=()=>{round=rounds.find(r=>r.id===$("#round").value);sel={ev:null,vi:0};reviews={};waveImg=null;fightNow=FIGHT0;render();subscribe()};
+$("#round").onchange=()=>{runStop();stopAll();round=rounds.find(r=>r.id===$("#round").value);sel={ev:null,vi:0};reviews={};waveImg=null;fightNow=FIGHT0;render();subscribe()};
 
 let unsub=null;
 function subscribe(){

@@ -1,0 +1,898 @@
+{
+ "grave_worm": {
+  "name": "Grave Worm",
+  "who": "Wet and fat, and it moans like what it ate",
+  "versions": [
+   [
+    "s6beast",
+    0.8,
+    "A muffled moan"
+   ],
+   [
+    "slime_l",
+    0.8,
+    "Only wet slithering"
+   ]
+  ]
+ },
+ "rat_king": {
+  "name": "The Rat King",
+  "who": "Every rat in the barrow at once",
+  "versions": [
+   [
+    "polysq",
+    0.9,
+    "A knot of squealing"
+   ],
+   [
+    "sb_s240",
+    0.85,
+    "Rough, struggling shrieks"
+   ]
+  ]
+ },
+ "crypt_rats": {
+  "name": "Crypt Rats",
+  "who": "Small and quick",
+  "versions": [
+   [
+    "agap",
+    0.9,
+    "Sharp little squeaks"
+   ],
+   [
+    "corm2",
+    1.45,
+    "Fast, thin chatter"
+   ]
+  ]
+ },
+ "gallery_rats": {
+  "name": "Gallery Rats",
+  "who": "Rats with fire in their bellies",
+  "versions": [
+   [
+    "corm2",
+    1.2,
+    "Rough chattering"
+   ],
+   [
+    "lori",
+    1.05,
+    "Harsh squeals"
+   ]
+  ]
+ },
+ "lemming_drift": {
+  "name": "Lemming Drift",
+  "who": "Too many of them",
+  "versions": [
+   [
+    "chick",
+    1.3,
+    "Peeping, all together"
+   ],
+   [
+    "cheeky",
+    1.3,
+    "Busy little chatter"
+   ]
+  ]
+ },
+ "bath_leech": {
+  "name": "Bath Leech",
+  "who": "Fat and wet",
+  "versions": [
+   [
+    "slime_s",
+    0.75,
+    "Wet squeeze"
+   ],
+   [
+    "aqg",
+    1.0,
+    "Gurgling"
+   ]
+  ]
+ },
+ "leech_swarm": {
+  "name": "Leech Swarm",
+  "who": "A wet knot of them",
+  "versions": [
+   [
+    "feed",
+    0.6,
+    "Scratching and sucking"
+   ],
+   [
+    "slime_s",
+    1.0,
+    "Quick wet slaps"
+   ]
+  ]
+ },
+ "lamprey": {
+  "name": "Lamprey Swarm",
+  "who": "A knot of mouths",
+  "versions": [
+   [
+    "monbite",
+    1.0,
+    "Biting mouths"
+   ],
+   [
+    "tent",
+    1.1,
+    "Writhing"
+   ]
+  ]
+ },
+ "shock_eel": {
+  "name": "Shock Eel",
+  "who": "Snapping and electric, close to the water",
+  "versions": [
+   [
+    "swamp",
+    1.05,
+    "A gargled snap"
+   ],
+   [
+    "bbG",
+    1.0,
+    "Choked and quick"
+   ]
+  ]
+ },
+ "eelkin": {
+  "name": "Eel-kin Biter",
+  "who": "It latches on",
+  "versions": [
+   [
+    "swamp",
+    0.8,
+    "A gargled snap, bigger"
+   ],
+   [
+    "bbG",
+    0.75,
+    "Choked and low"
+   ]
+  ]
+ },
+ "ice_eel": {
+  "name": "Ice Eel",
+  "who": "Thin and cold",
+  "versions": [
+   [
+    "bbC",
+    1.0,
+    "A thin rasp"
+   ],
+   [
+    "scrs12",
+    1.1,
+    "A cold screech"
+   ]
+  ]
+ },
+ "fissure_worm": {
+  "name": "Fissure Worm",
+  "who": "Huge, under the ice",
+  "versions": [
+   [
+    "growlr",
+    0.9,
+    "A rumble from below"
+   ],
+   [
+    "dino3",
+    0.8,
+    "A long gravel growl"
+   ]
+  ]
+ },
+ "rift_crawler": {
+  "name": "Rift Crawler",
+  "who": "Not from here",
+  "versions": [
+   [
+    "al_death",
+    0.95,
+    "An alien shriek"
+   ],
+   [
+    "combo13",
+    0.95,
+    "Clicking growl"
+   ]
+  ]
+ },
+ "pit_crawler": {
+  "name": "Pit Crawler",
+  "who": "A centipede as long as a cart",
+  "versions": [
+   [
+    "ins_att",
+    0.85,
+    "An insect shriek"
+   ],
+   [
+    "corpse_ins",
+    1.0,
+    "Dry chittering"
+   ]
+  ]
+ },
+ "blight_snails": {
+  "name": "Blight Snails",
+  "who": "Very slow and very wet",
+  "versions": [
+   [
+    "bz_mud",
+    0.85,
+    "Sucking mud"
+   ],
+   [
+    "slime_s",
+    0.6,
+    "Slow wet squeeze"
+   ]
+  ]
+ },
+ "mire_toad": {
+  "name": "Mire Toad",
+  "who": "A fat, deep croak",
+  "versions": [
+   [
+    "frogesm",
+    0.75,
+    "A croak"
+   ],
+   [
+    "throaty",
+    0.9,
+    "A throat full of water"
+   ]
+  ]
+ },
+ "brimstone_toad": {
+  "name": "Brimstone Toad",
+  "who": "A bigger toad with fire in it",
+  "versions": [
+   [
+    "tongue",
+    0.75,
+    "A rolling, rattling croak"
+   ],
+   [
+    "throaty",
+    0.68,
+    "Deep and throaty"
+   ]
+  ]
+ },
+ "pit_adder": {
+  "name": "Pit Adder",
+  "who": "A snake, and nothing else",
+  "versions": [
+   [
+    "snake",
+    1.0,
+    "A real snake's hiss"
+   ],
+   [
+    "snarl2",
+    1.05,
+    "A hiss with a snarl in it"
+   ]
+  ]
+ },
+ "kings_hawk": {
+  "name": "The King's Hawk",
+  "who": "A trained hawk",
+  "versions": [
+   [
+    "hawk",
+    1.0,
+    "A Harris hawk"
+   ],
+   [
+    "falcon",
+    1.0,
+    "A saker falcon"
+   ]
+  ]
+ },
+ "storm_harpy": {
+  "name": "Storm Harpy",
+  "who": "A bird's scream from a woman's chest",
+  "versions": [
+   [
+    "ptero1",
+    0.95,
+    "A huge, tearing screech"
+   ],
+   [
+    "gosh",
+    0.85,
+    "A goshawk, bigger"
+   ]
+  ]
+ },
+ "harpy_matron": {
+  "name": "Harpy Matron",
+  "who": "The mother of them. Bigger and older",
+  "versions": [
+   [
+    "eagle",
+    0.75,
+    "Eagles, much bigger"
+   ],
+   [
+    "banshee",
+    0.9,
+    "A shriek"
+   ]
+  ]
+ },
+ "storm_petrels": {
+  "name": "Storm Petrels",
+  "who": "Small sea birds, many of them",
+  "versions": [
+   [
+    "nighth",
+    1.0,
+    "Quick night calls"
+   ],
+   [
+    "corm2",
+    0.95,
+    "Nestling chatter"
+   ]
+  ]
+ },
+ "rime_gulls": {
+  "name": "Rime Gulls",
+  "who": "Loud, greedy sea birds",
+  "versions": [
+   [
+    "corm1",
+    1.05,
+    "Real sea birds, hoarse"
+   ],
+   [
+    "flam",
+    1.1,
+    "Honking"
+   ]
+  ]
+ },
+ "pond_swan": {
+  "name": "Pond Swan",
+  "who": "It honks and bites",
+  "versions": [
+   [
+    "goose_ex",
+    0.88,
+    "Geese, a little bigger"
+   ],
+   [
+    "goose_ab",
+    0.88,
+    "Goose and hiss"
+   ]
+  ]
+ },
+ "old_heron": {
+  "name": "The Old Heron",
+  "who": "An old, hoarse, enormous bird",
+  "versions": [
+   [
+    "raven",
+    0.6,
+    "A raven, twice the size"
+   ],
+   [
+    "ptero7",
+    0.85,
+    "A deep, creaking roar"
+   ]
+  ]
+ },
+ "belfry_bats": {
+  "name": "Belfry Bats",
+  "who": "Shrill and many",
+  "versions": [
+   [
+    "owlsc",
+    1.3,
+    "Screeches"
+   ],
+   [
+    "psit",
+    1.4,
+    "Sharp squeals"
+   ]
+  ]
+ },
+ "undercroft_bats": {
+  "name": "Undercroft Bats",
+  "who": "Small and frightened",
+  "versions": [
+   [
+    "smallcr",
+    1.3,
+    "Little shrieks"
+   ],
+   [
+    "macaw_v",
+    1.5,
+    "Little squawks"
+   ]
+  ]
+ },
+ "scorched_doves": {
+  "name": "Scorched Doves",
+  "who": "Messengers with burnt throats",
+  "versions": [
+   [
+    "crow",
+    1.05,
+    "A crow's caw"
+   ],
+   [
+    "raven3",
+    1.05,
+    "Hoarse calls"
+   ]
+  ]
+ },
+ "sexton_beetles": {
+  "name": "Sexton Beetles",
+  "who": "Shells and legs",
+  "versions": [
+   [
+    "ants",
+    0.85,
+    "Crawling"
+   ],
+   [
+    "bz_crabcr",
+    1.2,
+    "Shells cracking"
+   ]
+  ]
+ },
+ "hypocaust_roaches": {
+  "name": "Hypocaust Roaches",
+  "who": "Quick, dry legs",
+  "versions": [
+   [
+    "ants",
+    1.3,
+    "Fast crawling"
+   ],
+   [
+    "polybug",
+    1.5,
+    "Clicking wings"
+   ]
+  ]
+ },
+ "sea_lice": {
+  "name": "Sea Lice",
+  "who": "Crawling, from the sea",
+  "versions": [
+   [
+    "feed",
+    0.8,
+    "Slow scratching"
+   ],
+   [
+    "polybug",
+    1.2,
+    "Clicking wings"
+   ]
+  ]
+ },
+ "aurora_moth": {
+  "name": "Aurora Moth",
+  "who": "Big soft wings",
+  "versions": [
+   [
+    "wingsE",
+    0.9,
+    "Wingbeats"
+   ],
+   [
+    "polybug",
+    0.8,
+    "A flutter with a squeak"
+   ]
+  ]
+ },
+ "spire_wasps": {
+  "name": "Spire Wasps",
+  "who": "A cloud of stings",
+  "versions": [
+   [
+    "hornet",
+    1.0,
+    "Hornets, close"
+   ],
+   [
+    "bees",
+    1.15,
+    "Real bees at the hive"
+   ]
+  ]
+ },
+ "hive_drone": {
+  "name": "Hive Drone",
+  "who": "One big insect",
+  "versions": [
+   [
+    "buzzD",
+    0.9,
+    "A heavy buzz"
+   ],
+   [
+    "fly31",
+    0.6,
+    "A fly, much bigger"
+   ]
+  ]
+ },
+ "hive_queen": {
+  "name": "The Hive Queen",
+  "who": "The biggest of them. Deep and droning",
+  "versions": [
+   [
+    "hornet",
+    0.55,
+    "Hornets, slowed to a roar"
+   ],
+   [
+    "beetle_ev",
+    0.6,
+    "Huge beetle wings"
+   ]
+  ]
+ },
+ "venom_spider": {
+  "name": "Venom Spider",
+  "who": "Dry and sharp",
+  "versions": [
+   [
+    "insct",
+    1.1,
+    "A trembling hiss"
+   ],
+   [
+    "zb_hiss",
+    1.1,
+    "A sharp hiss"
+   ]
+  ]
+ },
+ "brood_mother": {
+  "name": "Brood Mother",
+  "who": "A much bigger spider",
+  "versions": [
+   [
+    "insct",
+    0.65,
+    "A trembling hiss, bigger"
+   ],
+   [
+    "scrs12",
+    0.7,
+    "A low screech"
+   ]
+  ]
+ },
+ "galvanic_beetle": {
+  "name": "Galvanic Beetle",
+  "who": "Heavy wings",
+  "versions": [
+   [
+    "beetle_ev",
+    1.0,
+    "Beetle wings"
+   ],
+   [
+    "crick17",
+    0.4,
+    "A cricket, slowed to a rattle"
+   ]
+  ]
+ },
+ "spire_termites": {
+  "name": "Spire Termites",
+  "who": "Thousands of small jaws",
+  "versions": [
+   [
+    "crick3",
+    0.6,
+    "A dry trill"
+   ],
+   [
+    "ants",
+    1.0,
+    "Crawling"
+   ]
+  ]
+ },
+ "antlion": {
+  "name": "Antlion",
+  "who": "Jaws in a pit",
+  "versions": [
+   [
+    "ins_att",
+    1.05,
+    "An insect shriek"
+   ],
+   [
+    "rapt",
+    0.8,
+    "A rough bark"
+   ]
+  ]
+ },
+ "mantis_duelist": {
+  "name": "Mantis Duelist",
+  "who": "Quick, sharp and proud",
+  "versions": [
+   [
+    "scrs12",
+    0.95,
+    "A clean screech"
+   ],
+   [
+    "rapt",
+    1.1,
+    "A sharp bark"
+   ]
+  ]
+ },
+ "road_centipede": {
+  "name": "Road Centipede",
+  "who": "Long and heavy",
+  "versions": [
+   [
+    "corpse_ins",
+    0.72,
+    "Dry chittering, bigger"
+   ],
+   [
+    "insct",
+    0.82,
+    "A trembling hiss"
+   ]
+  ]
+ },
+ "cicada_under_the_road": {
+  "name": "The Cicada Under the Road",
+  "who": "It came up to sing",
+  "versions": [
+   [
+    "cicada",
+    0.5,
+    "A real cicada, slowed"
+   ],
+   [
+    "cricket",
+    0.4,
+    "A cricket, slowed"
+   ]
+  ]
+ },
+ "lantern_gnats": {
+  "name": "Lantern Gnats",
+  "who": "Tiny and everywhere",
+  "versions": [
+   [
+    "fly38",
+    1.2,
+    "Flies"
+   ],
+   [
+    "fly31",
+    1.25,
+    "Flies, two"
+   ]
+  ]
+ },
+ "ossuary_grub": {
+  "name": "Ossuary Grub",
+  "who": "Soft, blind and hungry",
+  "versions": [
+   [
+    "tiny",
+    0.8,
+    "A small, sad groan"
+   ],
+   [
+    "slime_l",
+    1.1,
+    "Quick slithering"
+   ]
+  ]
+ },
+ "void_mammoth": {
+  "name": "Void Mammoth",
+  "who": "The last of a huge herd",
+  "versions": [
+   [
+    "herb",
+    0.9,
+    "A great beast's roar"
+   ],
+   [
+    "trex",
+    0.9,
+    "Deeper and rougher"
+   ]
+  ]
+ },
+ "kettle_crab": {
+  "name": "Kettle Crab",
+  "who": "Shell, and boiling water",
+  "versions": [
+   [
+    "bz_crabat",
+    1.0,
+    "A shell slamming"
+   ],
+   [
+    "subm",
+    1.0,
+    "A sizzle in water"
+   ]
+  ]
+ },
+ "tide_crab": {
+  "name": "Tide Crab",
+  "who": "Shell and claws",
+  "versions": [
+   [
+    "bz_crabcr",
+    0.95,
+    "Shell cracking"
+   ],
+   [
+    "bz_crabat",
+    1.15,
+    "A shell slamming, small"
+   ]
+  ]
+ },
+ "crab": {
+  "name": "Wreck Crab",
+  "who": "A bigger crab in borrowed armor",
+  "versions": [
+   [
+    "bz_crabat",
+    0.78,
+    "A shell slamming, bigger"
+   ],
+   [
+    "sb_g164",
+    0.8,
+    "Slow, deep clicking"
+   ]
+  ]
+ },
+ "rock_octopus": {
+  "name": "Rock Octopus",
+  "who": "Soft and strong",
+  "versions": [
+   [
+    "tent",
+    0.85,
+    "Writhing"
+   ],
+   [
+    "slime_l",
+    0.95,
+    "Slithering"
+   ]
+  ]
+ },
+ "kraken_arm": {
+  "name": "The Grasping Deep",
+  "who": "One arm of something enormous",
+  "versions": [
+   [
+    "bz_water",
+    0.85,
+    "Something huge moving in water"
+   ],
+   [
+    "tent",
+    0.55,
+    "Writhing, enormous"
+   ]
+  ]
+ },
+ "thunder_whale": {
+  "name": "The Thunder Whale",
+  "who": "Its song is the storm",
+  "versions": [
+   [
+    "whale_l",
+    1.0,
+    "A real whale, low"
+   ],
+   [
+    "whale_c",
+    0.8,
+    "Two whales calling"
+   ]
+  ]
+ },
+ "ice_edge_orca": {
+  "name": "Ice-Edge Orca",
+  "who": "A hunter's call",
+  "versions": [
+   [
+    "whale_h",
+    1.25,
+    "A high whale call"
+   ],
+   [
+    "whale_m",
+    1.35,
+    "A middle whale call"
+   ]
+  ]
+ },
+ "leviathan_ice": {
+  "name": "The Leviathan in the Ice",
+  "who": "It is under all of them",
+  "versions": [
+   [
+    "whale_m",
+    0.65,
+    "A whale, enormous"
+   ],
+   [
+    "whale_c",
+    0.55,
+    "Two whales, enormous"
+   ]
+  ]
+ },
+ "rift_leviathan": {
+  "name": "Rift Leviathan",
+  "who": "It swims between the stars",
+  "versions": [
+   [
+    "whale_h",
+    0.6,
+    "A high call, slowed until it aches"
+   ],
+   [
+    "groanm",
+    0.7,
+    "A long groan"
+   ]
+  ]
+ },
+ "walrus_brute": {
+  "name": "Walrus Brute",
+  "who": "A fat, bad-tempered bellow",
+  "versions": [
+   [
+    "piggybest",
+    0.8,
+    "A sad, bestial groan"
+   ],
+   [
+    "sb_g009",
+    0.9,
+    "A belching roar"
+   ]
+  ]
+ }
+}
