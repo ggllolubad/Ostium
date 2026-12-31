@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bg2bh3dkejwe4"
+path="res://.godot/imported/rime_breach_move.webp-f7a937e21b9ccb6afe15b0a0696c2edd.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/rime_breach_move.webp"
+dest_files=["res://.godot/imported/rime_breach_move.webp-f7a937e21b9ccb6afe15b0a0696c2edd.ctex"]
 
 [params]
 

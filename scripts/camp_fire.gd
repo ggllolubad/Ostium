@@ -1,19 +1,21 @@
 class_name CampFire
 extends Node2D
-## The camp fire: a ring of stones, logs and embers (tools/art/camp_set.py), flames that move (shaders/camp_flame), sparks, and the light it gives. `power` is how high it burns this moment (about 1);
+## The camp fire: a ring of stones, logs and embers (tools/art/camp_set.py), flames out of the fire simulation (scripts/fire_bed.gd; Cole: the drawn ones looked "like slices of fire moving side to side"), sparks, and the light it gives. `power` is how high it burns this moment (about 1);
 ## everything it lights reads it: the ground, the blanket, the company (scripts/camp_scene.gd). `level` is what it is told to burn at: 1 fed, .3 burnt low.
 ## Its place is the middle of the ring on the ground.
 ## `lamp`: no fire but the company's lantern, set down in the middle: where they only stop between two rooms and look through their things (Cole, 2026-12-24). A steadier, smaller light.
 
 const DIR := "res://assets/art/camp/set/"
-const FLAME := preload("res://shaders/camp_flame.gdshader")
-const TALL := Vector2(376, 408)       # the flames' sheet, stage px
+# the flames, stage px from the middle of the ring: the great one, those that stand about it, and the low ones along the front logs
+const BACK := [{"at": Vector2(-58, -16), "tall": 118.0, "wide": 0.9}, {"at": Vector2(62, -18), "tall": 132.0, "wide": 0.9}, {"at": Vector2(2, -14), "tall": 236.0, "wide": 0.95, "gain": 3.4, "smoke": 0.3},
+	{"at": Vector2(-24, -12), "tall": 156.0, "wide": 0.9, "torn": true}, {"at": Vector2(34, -12), "tall": 168.0, "wide": 0.86, "torn": true}]
+const FRONT := [{"at": Vector2(-44, -10), "tall": 62.0, "wide": 0.95}, {"at": Vector2(16, -8), "tall": 78.0, "wide": 0.95}, {"at": Vector2(66, -12), "tall": 54.0, "wide": 0.95}]
 
 var power := 1.0
 var level := 1.0
 var lamp := false
 var still := false                     # Interface effects: Subtle. It burns, but hardly moves
-var _mats: Array = []
+var _beds: Array = []
 var _t := 0.0
 var _glow: Sprite2D
 var _halo: Sprite2D
@@ -34,9 +36,9 @@ func setup(J: Dictionary, lantern := false) -> CampFire:
 	_ring(J, "hearth_back", "_s")
 	_ring(J, "hearth_front", "_s")
 	_ring(J, "hearth_back")
-	_sheet(0.0, Vector2(0, -8))
+	_bed(BACK, 3)
 	_ring(J, "hearth_front")
-	_sheet(1.0, Vector2(2, -16))              # small ones along the great logs
+	_bed(FRONT, 8)              # small ones along the great logs
 	_glow = _light(Vector2(0, -70), 330.0, Color(1.0, 0.56, 0.20, 0.34))
 	if not still and DisplayServer.get_name() != "headless":
 		_sparks = CPUParticles2D.new()
@@ -78,20 +80,11 @@ func _ring(J: Dictionary, id: String, what := "") -> void:
 			p.material = m
 		add_child(p)
 
-func _sheet(front: float, at: Vector2) -> void:
-	var r := ColorRect.new()
-	r.size = TALL
-	r.position = at - Vector2(TALL.x * 0.5, TALL.y)
-	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	r.set_meta("no_flair", true)
-	var m := ShaderMaterial.new()
-	m.shader = FLAME
-	m.set_shader_parameter("front", front)
-	m.set_shader_parameter("seed", 11.0 * front)
-	m.set_shader_parameter("calm", 1.0 if still else 0.0)
-	r.material = m
-	_mats.append(m)
-	add_child(r)
+func _bed(flames: Array, n: int) -> void:
+	var b := FireBed.new().setup(flames, n)
+	b.calm = still
+	_beds.append(b)
+	add_child(b)
 
 func _light(at: Vector2, w: float, col: Color) -> Sprite2D:
 	var s := Sprite2D.new()
@@ -107,6 +100,8 @@ func _light(at: Vector2, w: float, col: Color) -> Sprite2D:
 
 func _process(dt: float) -> void:
 	_t += minf(dt, 0.05)
+	for b in _beds:
+		b.tick(minf(dt, 0.05), _t)
 	burn()
 
 ## The fire at this moment. A slow swell, a quicker unrest, now and then a dip as a log settles.
@@ -118,9 +113,8 @@ func burn() -> void:
 		if lamp:
 			f *= 0.4
 	power = level * (1.0 + f)
-	for m in _mats:
-		m.set_shader_parameter("clock", _t)
-		m.set_shader_parameter("power", clampf(power, 0.0, 1.15))
+	for b in _beds:
+		b.power = clampf(power, 0.0, 1.15)
 	_glow.modulate.a = clampf(power, 0.0, 1.2)
 	_halo.modulate.a = clampf(power, 0.0, 1.2)
 	if _sparks != null:

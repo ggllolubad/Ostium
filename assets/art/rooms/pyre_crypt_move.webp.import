@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://gjt8c3qrp1jh"
+path="res://.godot/imported/pyre_crypt_move.webp-d47942a488945c389b5c52bb4e229d1e.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/pyre_crypt_move.webp"
+dest_files=["res://.godot/imported/pyre_crypt_move.webp-d47942a488945c389b5c52bb4e229d1e.ctex"]
 
 [params]
 

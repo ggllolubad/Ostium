@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://bcq2dcep8e4gl"
+path="res://.godot/imported/pits_boss_move.webp-054c02e7fffc5536864eef2ccba392dd.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/pits_boss_move.webp"
+dest_files=["res://.godot/imported/pits_boss_move.webp-054c02e7fffc5536864eef2ccba392dd.ctex"]
 
 [params]
 

@@ -18,6 +18,7 @@ var _mats: Array[ShaderMaterial] = []
 var _t := 0.0
 var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: seconds it has been falling (< 0: not yet)}
 var _rings: Array = []      # {at, t, k}
+var _fires: Array[FireBed] = []
 var _was := false
 var _boil := 0.0
 
@@ -34,6 +35,9 @@ func set_room(room: String, layers: Array) -> void:
 	_drips.clear()
 	_rings.clear()
 	visible = false
+	for b in _fires:
+		b.queue_free()
+	_fires.clear()
 	behind.set_falls([], null)
 	before.set_falls([], null)
 	var path := "res://data/rooms/%s_move.json" % room
@@ -48,6 +52,8 @@ func set_room(room: String, layers: Array) -> void:
 	var map: Texture2D = load(pic)
 	behind.set_falls(d.get("falling", []), map)
 	before.set_falls(d.get("falling", []), map)
+	for f in d.get("fires", []):
+		_light_fire(f, map, room.begins_with("pyre"))
 	var flow: ImageTexture = StageLight._half(d.map) if d.has("map") else null
 	if flow == null:      # no water here
 		_push()
@@ -87,6 +93,25 @@ func set_room(room: String, layers: Array) -> void:
 		n += 1
 		_drips.append({"at": Vector2(p[0], p[1]), "from": float(p[2]), "every": float(p[3]), "next": 0.6 + 0.37 * float(n) * float(p[3]), "fall": -1.0})
 	_push()
+
+## A fire that was painted here (tools/art/room_plate.py took it out): flames side by side over its bed, the tallest toward the middle. The Pyre's burns black.
+func _light_fire(f: Dictionary, map: Texture2D, black: bool) -> void:
+	var x0: float = f.x[0]
+	var wide := maxf(float(f.x[1]) - x0, 4.0)
+	var h: float = f.h
+	var n := clampi(ceili(wide / (h * 0.34)), 2, 7)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(x0 * 7.0) + 3
+	var fl := []
+	for i in n:
+		var u := (float(i) + 0.5) / n
+		var k := (0.62 + 0.38 * sin(PI * u)) * rng.randf_range(0.86, 1.08)
+		fl.append({"at": Vector2(x0 + wide * u, (float(f.y) - rng.randf_range(0.0, 0.03) * h) * 470.0 / 480.0), "tall": h * 1.5 * k, "wide": 0.95, "torn": i % 3 == 1, "gain": 3.0, "hue": 1.0 if black else 0.0, "smoke": 0.35})
+	var b := FireBed.new().setup(fl, int(x0))
+	b.calm = UiStyle.reduced_motion()
+	b.in_room(map, float(f.z))
+	add_child(b)
+	_fires.append(b)
 
 ## Where a place in the room (metres: across, up, into it) stands in the picture, in this node's own px.
 static func seen(x: float, y: float, z: float) -> Vector2:
@@ -133,14 +158,16 @@ func _process(dt: float) -> void:
 			_ring(Vector2(randf_range(b[0], b[1]), randf_range(b[2], b[3])), randf_range(0.35, 0.8))
 	if not _drips.is_empty():
 		queue_redraw()
-	_push()
+	_push(dt)
 
-func _push() -> void:
+func _push(dt := 0.0) -> void:
 	var v := PackedVector4Array()
 	for r in _rings:
 		v.append(Vector4(r.at.x, r.at.y, r.t, r.k))
 	v.resize(RINGS)
 	behind.tick(_t)
+	for b in _fires:
+		b.tick(dt, _t)
 	before.tick(_t)
 	for m in _mats:
 		m.set_shader_parameter("now", _t)

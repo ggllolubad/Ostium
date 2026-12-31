@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://04hyxp1nw1kf"
+path="res://.godot/imported/hive_boss_move.webp-235087a196bb55c2c28fc4232a79abc3.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/hive_boss_move.webp"
+dest_files=["res://.godot/imported/hive_boss_move.webp-235087a196bb55c2c28fc4232a79abc3.ctex"]
 
 [params]
 

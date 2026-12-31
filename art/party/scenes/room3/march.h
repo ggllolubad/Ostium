@@ -85,7 +85,11 @@ IN float cylZ(v3 p, float r, float h, float e = 0) { return cylY(V(p.x, p.z, p.y
 IN float cone(v3 p, v3 a, v3 b, float ra, float rb) { v3 pa = p - a, ba = b - a; float h = sat(dot(pa, ba) / dot(ba, ba)); return len(pa - ba * h) - mixf(ra, rb, h); }
 // ---------------------------------------------------------------- what a ray finds
 struct H { float d; int id; };
-IN void put_(H &h, float d, int id) { if (d < h.d) { h.d = d; h.id = id; } }
+// SKIP_ID: that material is left out of the room (tools/art/room_plate.py: what stands behind a flame that the game lets burn itself)
+#ifndef SKIP_ID
+#define SKIP_ID -1
+#endif
+IN void put_(H &h, float d, int id) { if (SKIP_ID >= 0 && id % 1000 == SKIP_ID) return; if (d < h.d) { h.d = d; h.id = id; } }
 // put(h, distance, id) as a macro so that the distance is worked out BEFORE the id: many shapes say by `part` which piece was hit, and
 // put(h, cask(q, .., part), part ? IRON : WOOD) as a plain call read `part` too early (stale colours: rooms2, 06:00)
 #define put(h, d, id) do { float put_d = (d); put_(h, put_d, (id)); } while (0)

@@ -40,7 +40,7 @@ static float hearth(v3 q, bool cold, int seed, int &id, float &gl) {   // q: x i
   // the hood: four leaning brick faces into a square flue
   float t = sat((q.y - LIP - .2f) / 1.75f), hx = mixf(D + .02f, .95f, t), hz = mixf(HHL + .06f, .42f, t); float hd = fmaxf(fmaxf(q.x - hx, fabsf(q.z) - hz) * .82f, LIP + .22f - q.y); if (hd < .3f && hd > -.2f) { bool fr0 = q.x - hx > fabsf(q.z) - hz; Rel b = brick(fr0 ? q.z : q.x, q.y * 1.12f, .65f, seed + 5); hd -= b.out; } float in = fmaxf(fmaxf(q.x - hx + .16f, fabsf(q.z) - hz + .16f) * .82f, -.0f - q.x); if (q.y < 5) hd = smax(hd, -in, .02f); if (hd < d) { d = hd; id = HOOD; }
   if (t > .05f && t < .98f) for (float y : {LIP + .75f, LIP + 1.45f}) { float tt = sat((y - LIP - .2f) / 1.75f), X = mixf(D + .02f, .95f, tt), Z = mixf(HHL + .06f, .42f, tt); float st = fmaxf(fabsf(fmaxf(q.x - X, fabsf(q.z) - Z)) - .018f, fabsf(q.y - y) - .03f); if (st < d) { d = st * .85f; id = IRON; } }   // iron straps round it
-  if (!cold) { float ht, f = fire(q - V(D * .60f, HTOP + .04f, 0), .66f, .52f, 1.45f + .25f * h1(seed), 9, seed * 1.7f, ht); if (f < d) { d = f; id = FLAME; gl = ht; } }
+  if (!cold && SKIP_ID != FLAME) { float ht, f = fire(q - V(D * .60f, HTOP + .04f, 0), .66f, .52f, 1.45f + .25f * h1(seed), 9, seed * 1.7f, ht); if (f < d) { d = f; id = FLAME; gl = ht; } }
   return d; }
 static bool atHearth(v3 p, v3 &q, bool &cold, int &seed) { bool R = p.x > 0; const float *Z = R ? HZR : HZL; int b = 0; for (int i = 1; i < 3; i++) if (fabsf(p.z - Z[i]) < fabsf(p.z - Z[b])) b = i; q = V(XW - fabsf(p.x), p.y, p.z - Z[b]); cold = R && b == 0; seed = 3 + b * 2 + R; return true; }
 // a trip hammer. q: x toward the aisle from the cam shaft (at x 0), the head at x 2.75

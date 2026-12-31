@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://cqhhsy2rl38ti"
+path="res://.godot/imported/foundry_floor_move.webp-07076afabd36cb5844a5458592ad3b1a.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/foundry_floor_move.webp"
+dest_files=["res://.godot/imported/foundry_floor_move.webp-07076afabd36cb5844a5458592ad3b1a.ctex"]
 
 [params]
 

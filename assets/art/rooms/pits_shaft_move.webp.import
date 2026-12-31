@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://dbtqwjskmhyet"
+path="res://.godot/imported/pits_shaft_move.webp-26a9001254b5030a7781e1da7c1c0acd.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/pits_shaft_move.webp"
+dest_files=["res://.godot/imported/pits_shaft_move.webp-26a9001254b5030a7781e1da7c1c0acd.ctex"]
 
 [params]
 

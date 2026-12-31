@@ -1,0 +1,1 @@
+{"room":"rime_glacier","made_by":"tools/art/room_move.py","falling":[{"n":150,"box":[-12,14,0.1,8,4,26],"fall":[0.05,-0.07,0],"w":0.018,"col":"#dbe4ec","a":0.55,"seed":3},{"n":26,"box":[1,9,0.3,5,9,24],"fall":[0.05,0.09,0],"w":0.014,"col":"#ff9a40","a":0.8,"seed":5,"up":1}]}

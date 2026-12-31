@@ -14,6 +14,10 @@ uniform vec2 wind = vec2(0.0);     // bends it: how far its end is carried off, 
 uniform float root_v = 0.92;       // where its root is (V)
 uniform float root_soft = 0.0;     // 1: no body to it at the root (a fire that stands on cloth, on a floor), only the tongues
 uniform float hue = 0.0;           // 0 fire; 1 the void's flame, that burns black at the heart and violet at the edge; 2 green, foul
+// a fire that belongs to the room stands at its own place in it: what is nearer hides it (scripts/room_alive.gd)
+uniform bool in_room = false;
+uniform sampler2D move_map : filter_linear, repeat_disable;
+uniform float stands = 0.0;        // metres off
 varying vec2 world;
 void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
 vec3 cell(vec2 uv, float f) {
@@ -23,6 +27,10 @@ vec3 cell(vec2 uv, float f) {
 	return textureLod(tex, (vec2(mod(f, grid.x), floor(f / grid.x)) + uv) / grid, 0.0).rgb;
 }
 void fragment() {
+	if (in_room) {
+		vec2 rp = stage_xf.xy + world * stage_xf.zw;
+		if (2.0 * pow(2.0, texture(move_map, rp / vec2(1480.0, 624.0)).a * 5.3) < stands - 0.12) { discard; }
+	}
 	float up = max((root_v - UV.y) / root_v, 0.0);
 	vec2 uv = UV - vec2(wind.x * up * up, wind.y * up * (1.0 - up) * 0.5);
 	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { discard; }

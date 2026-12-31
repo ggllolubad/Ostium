@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://clkfq2d6ww3n0"
+path="res://.godot/imported/sky_choir_move.webp-a3ca775286bddc238e8e16a602c24972.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/sky_choir_move.webp"
+dest_files=["res://.godot/imported/sky_choir_move.webp-a3ca775286bddc238e8e16a602c24972.ctex"]
 
 [params]
 

@@ -69,14 +69,14 @@ def look_of(room):
     return json.loads(s.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
 
 
-def walk(room, rays=1.5):
+def walk(room, rays=1.5, skip=-1):
     """what every point is: distance, id, normal"""
     keep = os.environ.get("MOVE_KEEP", "")      # a folder: the walk is kept there while a room is being tuned
-    if keep and os.path.exists(f"{keep}/{room}.npy"): return np.load(f"{keep}/{room}.npy")
+    if keep and os.path.exists(f"{keep}/{room}{'_s%d' % skip if skip >= 0 else ''}.npy"): return np.load(f"{keep}/{room}{'_s%d' % skip if skip >= 0 else ''}.npy")
     with tempfile.TemporaryDirectory() as T:
-        b = T + "/" + room; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", "-o", b + ".bin", SC + room + ".cpp"], check=True); s.run([b + ".bin", b, str(rays), "m"], check=True)
+        b = T + "/" + room; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", f"-DSKIP_ID={skip}", "-o", b + ".bin", SC + room + ".cpp"], check=True); s.run([b + ".bin", b, str(rays), "m"], check=True)
         h = np.fromfile(b + ".move", "<i4", 3); a = np.fromfile(b + ".move", "<f4", offset=12).reshape(h[1], h[0], h[2])
-    if keep: np.save(f"{keep}/{room}.npy", a)
+    if keep: np.save(f"{keep}/{room}{'_s%d' % skip if skip >= 0 else ''}.npy", a)
     return a
 
 
@@ -157,7 +157,8 @@ def stream(wet, XF, ZF, X, Z, frm, to):
 
 
 def bake(room, look=None):
-    c = ROOMS.get(room, {}); F = walk(room); I = ids(room); idn = F[..., 1].astype(int) % 1000; k = F.shape[0] / H; small = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+    fires = json.load(open(R + "tools/art/room_fires.json")) if os.path.exists(R + "tools/art/room_fires.json") else {}      # rooms whose painted flames were taken out (room_plate.py)
+    c = ROOMS.get(room, {}); F = walk(room, skip=ids(room)["FLAME"]) if room in fires else walk(room); I = ids(room); idn = F[..., 1].astype(int) % 1000; k = F.shape[0] / H; small = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
     wet = idn == I.get(c.get("water", "WATER"), -99); fall = np.isin(idn, [I[n] for n in c.get("falls", ["FALLW"]) if n in I])
     cov, fal = small(wet), small(fall)
     # light off the water on what stands round it
@@ -191,6 +192,7 @@ def bake(room, look=None):
             q = (lab == i) & (fal > .3)
             if q.sum() < 40: continue
             yy, xx = np.nonzero(q); zf = float(np.median(cv2.resize(Zp.astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)[q])); d["falls"].append({"x": [int(xx.min()), int(xx.max())], "y": [int(yy.min()), int(yy.max())], "z": round(zf, 2)})
+    if room in fires: d["fires"] = fires[room]
     ip = f"{R}assets/art/rooms/{room}_move.webp.import"
     if not os.path.exists(ip): open(ip, "w").write(IMPORT % room)
     d.update({k_: v for k_, v in c.items() if k_ not in ("water", "falls")}); json.dump(d, open(f"{R}data/rooms/{room}_move.json", "w"), separators=(",", ":"))

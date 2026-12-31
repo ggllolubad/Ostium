@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://chfp68ma8cvpu"
+path="res://.godot/imported/barrow_tomb_move.webp-e2fa149f6e6e988c0ec1d0bf381a0d49.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/barrow_tomb_move.webp"
+dest_files=["res://.godot/imported/barrow_tomb_move.webp-e2fa149f6e6e988c0ec1d0bf381a0d49.ctex"]
 
 [params]
 

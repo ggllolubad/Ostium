@@ -2,10 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
+uid="uid://c7d1867efyw4h"
+path="res://.godot/imported/pyre_boss_move.webp-f957a7a881b70501015f5fc60ce8d6e8.ctex"
+metadata={
+"vram_texture": false
+}
 
 [deps]
 
 source_file="res://assets/art/rooms/pyre_boss_move.webp"
+dest_files=["res://.godot/imported/pyre_boss_move.webp-f957a7a881b70501015f5fc60ce8d6e8.ctex"]
 
 [params]
 
