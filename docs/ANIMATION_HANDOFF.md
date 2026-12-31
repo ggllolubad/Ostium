@@ -43,9 +43,10 @@ The six fighters were only the test of the look. He asked whether that is unders
    2026-12-31: not looked at whole 292, mostly still 113, jaw that does not move 46, a joint that snaps 42, long weapon in one hand 10, weapon against its own arm 6. Final elbow and grip polish waits for each figure's 3D version on
    `art-3d`. Skip the Thorn Knight for now. Do not rename joints, or tie a motion to layer names or picture sizes.
 
-## Decisions waiting on Cole
-- Lightning's colour: the effects are white-hot with a blue-violet edge like the card art. The icon, the Static badge, the word on the cards and the bead in the Elementalist's hand picture are still yellow
-  (`assets/art/icons/e_lightning.png`, `Data.ELEMENT_COLOR.lightning`, `assets/art/ui/hands/elementalist_*.webp`, `assets/art/ui/signs/aim/lightning_*.png`).
+## Decided
+- **Lightning is one colour everywhere** (Cole, 2026-12-31): white-hot with a blue-violet edge, as on the card art. Done on the icon, the Static badge, the Neurotoxin icon, the aim signs, the word on cards (`Data.ELEMENT_COLOR.lightning`),
+  the bead in the hand pictures, the Vessel's cup and mark, and the light on the Elementalist. Never yellow again: in effects use `Vfx.EL.lightning`, on parchment `Data.ELEMENT_COLOR.lightning`. The Elementalist's inked middle
+  finger and arm band are still ochre; his 3D version sets those.
 
 ## How to look and check
 - Films: `tests/elements_film.gd`, `tests/revamp_film.gd`, `tests/walk_film.gd`. About half a second a frame here, so film only what changed, and never run a film and the tests together (memory).

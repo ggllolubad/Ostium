@@ -5,7 +5,7 @@ extends RefCounted
 const ELEMENTS := ["fire", "frost", "lightning", "water", "toxin", "void"]
 const ELEMENT_STATUS := {"fire": "Burn", "frost": "Weaken", "lightning": "Static", "water": "Soak", "toxin": "Toxin", "void": "Erode"}
 const ELEMENT_COLOR := {
-	"fire": Color("c4573f"), "frost": Color("5a78a6"), "lightning": Color("a9822f"),
+	"fire": Color("c4573f"), "frost": Color("5a78a6"), "lightning": Color("5546c0"),
 	"water": Color("3f6fa0"), "toxin": Color("62804f"), "void": Color("6d5a8a"), "physical": Color("6f5036"),
 }
 

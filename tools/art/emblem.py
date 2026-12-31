@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "build", "emblem")
 INK, WASH, RUB, PAPER = "#2b1d12", "#6f5036", "#9c3d2b", "#efe3c6"
-COURSE = {"fire": "#c4573f", "frost": "#5a78a6", "lightning": "#a9822f", "water": "#3f6fa0", "toxin": "#62804f",
+COURSE = {"fire": "#c4573f", "frost": "#5a78a6", "lightning": "#5546c0", "water": "#3f6fa0", "toxin": "#62804f",
           "void": "#6d5a8a", "physical": "#8a6a46", "blood": "#8a1a12"}
 Wd, Ht = 1120, 612
 

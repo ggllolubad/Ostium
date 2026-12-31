@@ -131,7 +131,7 @@ static func paths(host: Node, heroes: Array, close: Callable) -> Control:
 static func _upper(t: String) -> String:
 	return t if t == "" else t.substr(0, 1).to_upper() + t.substr(1)
 
-## A course's colour as ink on parchment: the same hue, dark enough to read (lightning's yellow was not).
+## A course's colour as ink on parchment: the same hue, dark enough to read.
 static func course_ink(el: String) -> Color:
 	var c: Color = Data.ELEMENT_COLOR[el]
 	while c.get_luminance() > 0.13:
