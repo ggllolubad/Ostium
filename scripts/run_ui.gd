@@ -513,6 +513,7 @@ var hub_obj := "hunt"
 var hub_commission := ""
 var hub_asc: Array = []
 var hub_world := "drowned"
+var hub_endless := false   # the Prepare screen is for an endless descent (scripts/endless.gd), not for a door
 
 const ROMAN := ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII", "XIV", "XV"]
 
@@ -566,6 +567,7 @@ func show_hub() -> void:
 	hover_name.visible = false
 	hover_name.set_meta("over_church", true)
 	var chose := hub_world if leaf_open else ""   # the door whose leaf is up ("" when it has been put away)
+	GreatDoor.stand(self)                         # the great door in the middle, once it has been unlocked
 	for i in order.size():
 		var wk: String = order[i]
 		var sp: Dictionary = spots.get("door_" + wk, {})
@@ -669,6 +671,7 @@ func show_hub() -> void:
 			hover_name.visible = false)
 	for v in kept.values():
 		v.queue_free()
+	GreatDoor.press(self, hover_name, Run.has_save() and not Run.guest)
 	_stone_table(chose, hover_name)
 	hover_name.move_to_front()
 	var from := screen.get_child_count()
@@ -696,7 +699,7 @@ func show_hub() -> void:
 		_go("Continue the descent", GO_AT.position, GO_AT.size, _continue_run)
 		row.append(["Abandon the descent", _abandon_ask, "Turn back for good. The company comes home more stressed, the descent pays only half its Ostia, and all but one of its finds are left behind. From a fight it is a rout, and costs more."])
 	else:
-		_go("Prepare the expedition", GO_AT.position, GO_AT.size, show_prepare)
+		_go("Prepare the expedition", GO_AT.position, GO_AT.size, func(): hub_endless = false; show_prepare())
 		var sc := screen
 		Tutor.provide("prepare", func(_x: String) -> Rect2:   # the church's tip points at it
 			return Rect2(screen.get_global_transform() * GO_AT.position, GO_AT.size) if is_instance_valid(sc) and sc == screen else Rect2())
@@ -731,6 +734,8 @@ func show_hub() -> void:
 	crypt_offer_open = false
 	if Tutor.enabled() and not Run.guest and not bool(Run.meta.get("crypt_offered", false)):
 		_crypt_offer()
+	elif GreatDoor.waits():      # the first time here since the first world was cleared
+		GreatDoor.play(self)
 
 ## The church without the stone table (Shrine.on): the screen as it was until the table is switched on. Goes when the table stays.
 func _show_hub_sheet() -> void:
@@ -1170,18 +1175,37 @@ func _cast_lots() -> void:
 	if not Run.all_cleared():
 		return
 	hub_world = Run.cast_lots()
+	hub_endless = false
 	msg = "The lots fall on %s." % Data.WORLDS[hub_world].name
 	show_prepare()
+
+var setting: SettingOut            # the table before the door, while it is shown (show_prepare, show_threshold)
 
 func show_prepare() -> void:
 	Telemetry.where("church: prepare")
 	Tutor.event("place:prepare")
 	Run.meta_load()
+	# the table before the open door (Cole, 2026-12-30); the sheet below is what a door without its pictures falls back to
+	var road: bool = hub_endless and Endless.open() and not main.coop.session()
+	if SettingOut.has("great" if road else hub_world):
+		if deck_view.is_empty() or not SettingOutPages.has_packs() or not SettingOutPages.decks(self):
+			if road:
+				SettingOutPages.endless(self)
+			else:
+				SettingOutPages.prepare(self)
+		_toast(msg)
+		msg = ""
+		_send_church("prepare")
+		Tutor.offer.call_deferred("prepare")
+		return
 	var w: Dictionary = Data.WORLDS[hub_world]
 	var room: String = w.rooms[1]
 	var bgp := "res://assets/art/rooms/%s_far.webp" % room
 	if not ResourceLoader.exists(bgp):
 		bgp = "res://assets/art/rooms/%s_far.png" % room
+	var endless: bool = hub_endless and Endless.open() and not main.coop.session()
+	if endless:
+		bgp = CHURCH_T + "room.webp"   # no one world waits behind this sheet
 	_next_place = "prepare:" + bgp
 	_screen("", "", bgp, true)
 	UiFlair.wipe(get_tree(), "prepare:" + bgp)
@@ -1194,15 +1218,15 @@ func show_prepare() -> void:
 	_tex("res://assets/art/map/sheet.png", Vector2(46, 22), Vector2(1508, 940))
 	# header cartouche: the world, its door and its two courses
 	_tex("res://assets/art/map/cartouche.png", Vector2(470, 40), Vector2(660, 94))
-	var t := _lbl(w.name, Vector2(470, 50), Vector2(660, 70), 40, UiStyle.font_bl, UiStyle.RED_D)
+	var t := _lbl(String(Data.SHAPES.shapes[Endless.SHAPE].name) if endless else String(w.name), Vector2(470, 50), Vector2(660, 70), 40, UiStyle.font_bl, UiStyle.RED_D)
 	if _same:
 		t.set_meta("no_flair", true)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var sub := _lbl("Door %s  ·  %s  ·  %s and %s, the %s" % [ROMAN[int(w.story)], w.act_name, String(w.pair[0]).capitalize(), String(w.pair[1]).capitalize(), w.conjunction],
+	var sub := _lbl("Every world in shuffled order, for as far as the company can go" if endless else "Door %s  ·  %s  ·  %s and %s, the %s" % [ROMAN[int(w.story)], w.act_name, String(w.pair[0]).capitalize(), String(w.pair[1]).capitalize(), w.conjunction],
 		Vector2(300, 136), Vector2(1000, 26), 17, UiStyle.font_it, UiStyle.BROWN)
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var cols := [[110, 440, "The Prior's Commission"], [596, 452, "The Company"], [1094, 400, "Vows and Provisions"]]
+	var cols := [[110, 440, "The Endless Road" if endless else "The Prior's Commission"], [596, 452, "The Company"], [1094, 400, "Vows and Provisions"]]
 	if not Data.SHAPES.shapes.has(hub_obj):
 		hub_obj = "hunt"
 	for c in cols:
@@ -1223,7 +1247,7 @@ func show_prepare() -> void:
 		for rh in Run.meta.roster:   # and its King, like half of his court, is weak to lightning: nobody is told to change from fire
 			if Data.HEROES[rh.key].has("attuned") and not rh.has("attuned"):
 				rh.attuned = Data.ELEMENTS.find("lightning")
-	for k in (["hunt"] if Demo.active() else Data.SHAPES.order):
+	for k in ([] if endless else (["hunt"] if Demo.active() else Data.SHAPES.order)):
 		var sh: Dictionary = Data.SHAPES.shapes[k]
 		var on: bool = k == hub_obj
 		var kk: String = k
@@ -1248,7 +1272,9 @@ func show_prepare() -> void:
 		coms = coms.filter(func(c): return String(c.ruler) == Demo.RULER)
 	var qy := sy + 40
 	var writ := []   # [head, words, facts], set in the right column
-	if hub_obj == "hunt" and not coms.is_empty():
+	if endless:
+		writ = EndlessUi.prepare(self, 110, 226, 440)
+	elif hub_obj == "hunt" and not coms.is_empty():
 		_lbl("Which ruler", Vector2(110, sy + 8), Vector2(440, 26), 18, UiStyle.font_sc, UiStyle.BROWN)
 		var known := false
 		for c in coms:
@@ -1340,7 +1366,7 @@ func show_prepare() -> void:
 	var py: int = max(vy + 14, 350)
 	_lbl("Carried down", Vector2(1094, py), Vector2(400, 26), 17, UiStyle.font_sc, UiStyle.BROWN)
 	# what the company actually goes down with: the order's issue plus anything bought, less what vows take
-	var sd: Dictionary = Run.start_supplies_detail(vows, hub_obj)
+	var sd: Dictionary = Run.start_supplies_detail(vows, Endless.SHAPE if endless else hub_obj)
 	var tot: Dictionary = sd.total
 	var items := [["fl_heal", max(1, p.belt.size()), "flask", ""], ["rl_reliquary", Run.meta.carried.size(), "relic", ""],
 		["food", tot.food, "bread", "food"], ["light", tot.light, "candles", "light"], ["medicine", tot.medicine, "tinctures", "medicine"], ["tools", tot.tools, "tools", "tools"]]
@@ -1390,7 +1416,8 @@ func show_prepare() -> void:
 	_toast(msg)
 	msg = ""
 	_send_church("prepare")
-	Tutor.offer.call_deferred("prepare")
+	if not endless:   # its words are about the Prior's list, which an endless descent has not
+		Tutor.offer.call_deferred("prepare")
 
 ## A writ that follows another of the same kind (the next unsealed card, Cole 2026-12-21: the ink wipe, the whole sheet
 ## settling and the title written out again, every card, was a burst of things at once and grated when clicked
@@ -1824,11 +1851,12 @@ func _begin_run() -> void:
 		if not missing.is_empty():
 			_toast("%s has no hero yet. Give every player one at the company cross." % " and ".join(missing))
 			return
-	var err := Abbey.start_descent(hub_obj, hub_world, int(Time.get_unix_time_from_system()) % 1000000)
+	var endless: bool = hub_endless and Endless.open() and not co.session()
+	var err := Abbey.start_descent(Endless.SHAPE if endless else hub_obj, hub_world, int(Time.get_unix_time_from_system()) % 1000000)
 	if err != "":
 		_toast(err)
 		return
-	if hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
+	if not endless and hub_obj == "hunt" and not Data.COMMISSIONS.get(hub_world, []).is_empty():
 		Run.r.commission = hub_commission   # only a Hunt is sent after a ruler
 		Run.save()
 	WorldMap.warm(String(Run.r.get("world", "drowned")))
@@ -1860,6 +1888,9 @@ func _abandon_ask() -> void:
 	if loaded_here and not Run.load_run():
 		_toast("The save could not be read.")
 		return
+	if Endless.on() and String(Run.r.get("outcome", "")) == "victory":
+		show_map()   # at a mark there is nothing to give up: it offers the way home itself
+		return
 	var rout := Run.in_fight()
 	var found: Array = [] if rout else Run.finds()
 	var keep := [0 if not found.is_empty() else -1]   # which find comes home (boxed, so the buttons below share it)
@@ -1877,9 +1908,12 @@ func _abandon_ask() -> void:
 		body = "The company is in a fight, and leaving it is a rout. The foes strike as it flees: every blow they are about to deal lands first. Any hero left at Death's Door comes home Shattered, and one who falls stays fallen. Every hero who lives comes home with %d more stress, and everything found below is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them." % [int(ab.get("rout_stress", 35)), pct]
 	else:
 		body = "The company turns back and climbs home. The descent ends as a loss: nothing more is won below, and every hero who went comes home with %d more stress. Of everything found below, one thing comes home and the rest is left behind.\n\nThe order pays %d%% of the Ostia the descent would have paid and Fenn gives half for its gold. No vow is honoured. What the heroes learned stays with them, and those who fell stay fallen." % [int(ab.get("stress", 20)), pct]
-	if Run.pressed_on():
+	if Endless.on():
+		body = body.replace("everything found below", "everything found since the last waystone").replace("The descent ends as a loss: nothing", "Nothing").replace("the Ostia the descent would have paid", "what this world has earned")
+		body += "\n\n[color=#9c3d2b]What was banked at the last waystone comes home whole.[/color]"
+	elif Run.pressed_on():
 		body += "\n\n[color=#9c3d2b]This is the second descent: the first one's Ostia are halved too. Its Tooth and doors are kept.[/color]"
-	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 17 if Run.pressed_on() else 19))
+	parts.append(_rich("[center]%s[/center]" % body, Vector2(410, 340), Vector2(780, 230), 17 if Run.pressed_on() or Endless.on() else 19))
 	var close := func(): _sink(parts)
 	if not found.is_empty():
 		# one find comes home: the button names it, and each press moves on to the next
@@ -1924,11 +1958,13 @@ func _header(parent: Control, at := Vector2(60, 20)) -> void:
 	var extra := ""
 	if obj.has("pilgrim"):
 		extra = " · pilgrim heart %d of %d" % [int(r.pilgrim), int(obj.pilgrim)]
+	if Endless.on():
+		extra = " · " + EndlessUi.where()
 	if Run.pressed_on():
 		extra += " · [color=#9c3d2b]second descent[/color]"
 	var I := func(k: String) -> String: return UiStyle.icon_tag(k, 26)
 	var line := _rich("[b]%s[/b] · %s%s\n%s gold [b]%d[/b]   %s food [b]%d[/b]   %s light [b]%d[/b]   %s medicine [b]%d[/b]   %s tools [b]%d[/b]   ·   doom [b]%d[/b] (level %d)%s" %
-		[(obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name, Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
+		[Data.ENEMIES[r.commission].name if Endless.on() else ((obj.name + ": " + Data.ENEMIES[r.commission].name) if Run.shape_id() == "hunt" and String(r.get("commission", "")) != "" and Data.ENEMIES.has(r.commission) else obj.name), Run.world_name(), extra, I.call("gold"), r.gold, I.call("food"), sup.food, I.call("light"), sup.light, I.call("medicine"), sup.medicine, I.call("tools"), sup.tools, r.doom, Run.doom_level(), "   ·   [color=#9c3d2b]darkness: foes +1 Might[/color]" if sup.light <= 0 else ""],
 		at, Vector2(1100, 60), 17, parent)
 	UiFeel.count_in(line, {"gold": ["gold [b]%d[/b]", r.gold], "food": ["food [b]%d[/b]", sup.food], "light": ["light [b]%d[/b]", sup.light],
 		"medicine": ["medicine [b]%d[/b]", sup.medicine], "tools": ["tools [b]%d[/b]", sup.tools]}, 0.35)
@@ -2084,6 +2120,9 @@ func show_map() -> void:
 		# the end screen; they used to be queued and then skipped
 		if Run.r.outcome == "victory" and not Run.r.pending.is_empty():
 			show_reward()
+			return
+		if Endless.on() and Run.r.outcome == "victory":
+			EndlessUi.mark(self)   # a ruler down on the endless road: home, or a vow and the next world
 			return
 		if Run.can_press_on() and not main.coop.session():
 			show_threshold()   # a won first descent: home, or press on (co-op goes home for now)
@@ -2894,7 +2933,7 @@ func _buy_flask(f: Dictionary) -> void:
 ## chosen hero's cards fill the page in a grid at the largest size that fits, one of each name with "x3" for copies,
 ## and hovering one shows it full size.
 func _pick_removal(cost: int, back: Callable, sel := -1) -> void:
-	if camp != null and camp.kind == "way" and not Run.living().is_empty():
+	if not Run.living().is_empty() and CampView.spread_out(self) != null:
 		camp.cull(cost, back, sel)
 		return
 	_writ("Strike a Card", "Choose a card to remove from a deck (%d gold)." % cost)
@@ -3723,7 +3762,7 @@ func _upgrade_each(hs: Array, done: Callable, back := Callable()) -> void:
 ## the one copy picked. Hovering a card shows its upgraded face beside it; picking one asks for confirmation with the
 ## card as it is and as it will be, side by side.
 func _pick_upgrade(h: Dictionary, after: Callable, cost := 0, back := Callable()) -> void:
-	if camp != null and cost == 0:
+	if CampView.spread_out(self) != null:
 		camp.hone(h, after, cost, back)
 		return
 	var can := 0
@@ -3913,8 +3952,8 @@ func _upgrade_diff(cid: String) -> String:
 	return ("Upgrade: " + ", ".join(parts) + ".") if not parts.is_empty() else ""
 
 func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back := Callable()) -> void:
-	if camp != null and cost == 0:
-		camp.hone_sure(h, idx, after, back)
+	if CampView.spread_out(self) != null:
+		camp.hone_sure(h, idx, after, back, cost)
 		return
 	var cid: String = h.deck[idx]
 	next_who = _owner(h)
@@ -3938,7 +3977,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back 
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:
 			h.deck[idx] = cid + "+"
 			Telemetry.upgrade(h, cid)
-			UiFeel.honed(cid + "+", Rect2(Vector2(890, 196), Vector2(UiCard.W, UiCard.H) * sc))
+			UiFeel.honed(cid + "+", Rect2(Vector2(890, 196), Vector2(UiCard.W, UiCard.H) * sc), Vector2(-1, -1), Rect2(Vector2(800 - cw - 90, 196), Vector2(UiCard.W, UiCard.H) * sc))
 		Run.save()
 		after.call())
 	_btn("Back", FOOT_L, Vector2(160, 52), func(): _pick_upgrade(h, after, cost, back))
@@ -4264,6 +4303,9 @@ func _path_text(h: Dictionary, sk: String, dp: String, area: Rect2) -> void:
 
 ## Which Basic card gives way to `incoming`: the new card on the left, each different Basic in the deck on the right.
 func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
+	if CampView.spread_out(self) != null:
+		camp.make_room(h, incoming, picked, back)
+		return
 	next_who = _owner(h)
 	_writ("Make Room", "%s replaces one Basic card in %s's deck." % [Data.CARDS[incoming].name, h.name])
 	_oval(h, Vector2(SHEET_L + 40, 250), 110)
@@ -4298,7 +4340,7 @@ func _basic_pick(h: Dictionary, incoming: String, picked: Callable, back: Callab
 ## One card struck from `h`'s deck: every card shown once, a click removes one copy and calls `picked(card id)`;
 ## the footer button (`pass_label`) calls `pass_cb` instead.
 func _strike_pick(h: Dictionary, title: String, sub: String, picked: Callable, pass_label: String, pass_cb: Callable) -> void:
-	if camp != null:
+	if CampView.spread_out(self) != null:
 		camp.strike(h, title, sub, picked, pass_label, pass_cb)
 		return
 	next_who = _owner(h)
@@ -4426,6 +4468,9 @@ func show_reward() -> void:
 			_go("Onward", Vector2(600, 700), Vector2(400, 66), next)
 		"subclass":
 			var h: Dictionary = Run.r.heroes[p.hero]
+			if PathPage.on():
+				PathPage.open(self, h, next)
+				return
 			next_who = _owner(h)
 			_writ("A Calling", "%s reaches level 4. The path upgrades its cards in the deck, prints its rider on every card of the path, and grants a passive that grows at levels 7 and 10." % h.name)
 			var subs: Dictionary = Data.HEROES[h.key].subclasses
@@ -4590,7 +4635,7 @@ func show_roster() -> void:
 	var what: String = Run.shape().name
 	if Run.shape_id() == "hunt" and Data.ENEMIES.has(String(Run.r.get("commission", ""))):
 		what += ": " + Data.ENEMIES[Run.r.commission].name
-	_writ("The Company", what + "  \u00b7  " + Run.world_name() + ("  \u00b7  second descent" if Run.pressed_on() else ""))
+	_writ("The Company", what + "  \u00b7  " + Run.world_name() + ("  \u00b7  " + EndlessUi.where() if Endless.on() else ("  \u00b7  second descent" if Run.pressed_on() else "")))
 	_stores(Vector2(SHEET_L, 180))
 	var back := func(): (show_waypoint() if Run.node(Run.r.at).type == "waypoint" and Run.r.get("resolving", "") != "" else show_map())
 	_btn("Back", FOOT_L, Vector2(160, 52), back)
@@ -4693,6 +4738,9 @@ var thr_ruler := ""
 
 func show_threshold() -> void:
 	Telemetry.where("descent: threshold")
+	if SettingOut.has(thr_world if thr_world != "" else String(Run.r.get("world", "drowned"))):
+		SettingOutPages.threshold(self)
+		return
 	var worlds := Run.press_on_worlds()
 	if not worlds.has(thr_world):
 		thr_world = String(Run.r.get("world", "drowned"))
@@ -4833,13 +4881,20 @@ func show_end() -> void:
 	var demo_end := Demo.active() and won and Run.shape_id() == "hunt" and String(Run.r.get("world", "drowned")) == Demo.WORLD
 	Sfx.music("mus.victory" if won else "mus.defeat", 1.0)   # a short cue that ends
 	var depth := Run.current_layer()
+	var lost := Run.left_below()        # what was found and does not come home, asked before it is let go
 	var o := Run.end_run()
 	var turned := String(Run.r.outcome) == "abandoned"
-	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d %s won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won, "fight" if int(Run.r.fights_won) == 1 else "fights"])
+	var laid := HomePage.on()
+	if not laid:
+		_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d %s won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won, "fight" if int(Run.r.fights_won) == 1 else "fights"])
+	if Endless.on() and not laid:
+		_screen(EndlessUi.end_title(won, turned), EndlessUi.end_sub())
 	# Two lists (review 2026-12-23: one centred column of a dozen lines in four colours). `home`: what came back and what
 	# became of the heroes; `opens`: what the descent has unlocked, and the last words of the road.
 	var home := []
 	var opens := []
+	if Endless.on():
+		home += EndlessUi.end_lines()
 	var first: Dictionary = Run.r.get("first", {})
 	if not first.is_empty():
 		# pressed on (2026-12-16): the first descent's part of the homecoming
@@ -4857,6 +4912,10 @@ func show_end() -> void:
 		if not Demo.world_in_demo(wk):
 			continue   # the demo's next door stays shut; the end-of-demo sheet says why
 		opens.append("[b]A door unseals: %s.[/b]\n[i]%s[/i]" % [Data.WORLDS[wk].name, UiFlair.initial(Data.WORLDS[wk].lead, 38)])
+	if Endless.open() and not bool(Run.meta.get("endless_told", false)):
+		Run.meta.endless_told = true   # said once, at the homecoming that opens it; the church's tip then shows where it is
+		Run.meta_save()
+		opens.append("[b]A new mode opens: the Endless Descent.[/b] Choose it in the church.")
 	if Run.r.get("road_done", false):
 		opens.append("[b]The road is walked. Every door now stands open, and you may cast lots.[/b]\n[i]%s[/i]" % UiFlair.initial(Data.STORY.finale, 38))
 	if Run.r.get("vessel_unlocked", false):
@@ -4879,12 +4938,32 @@ func show_end() -> void:
 	home += Run.r.get("gift_lines", [])
 	home += Run.r.get("home_lines", [])
 	# the road's last words, without the cards: they are named once, above
-	var said: Array = Run.r.log.filter(func(t): return not String(t).begins_with("Lucan will want to hear of this"))
+	var said: Array = Run.r.log.filter(func(t): return not String(t).begins_with("Lucan will want to hear of this") and not String(t).begins_with("The company swears "))   # a vow sworn at a waystone opens nothing
 	opens += said.slice(max(0, said.size() - 4))
 	# one ink for all of it, red only for a loss
 	var tint := RegEx.create_from_string("\\[color=#(?!9c3d2b)[0-9a-fA-F]{6}\\]([^\\[]*)\\[/color\\]")
 	home = home.map(func(t): return tint.sub(String(t), "$1", true))
 	opens = opens.map(func(t): return tint.sub(String(t), "$1", true))
+	if laid:       # the end of a descent is a place, not a sheet (Cole, 2026-12-30)
+		var seen0 := fresh.duplicate()
+		var why0: Dictionary = Run.r.get("new_card_why", {})
+		var e := {"won": won, "turned": turned, "ostia": o, "home": home, "opens": opens, "fresh": fresh, "why": why0, "lost": lost,
+			"title": "The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"),
+			"sub": ("%s, cleared" % Run.world_name()) if won and Run.shape_id() == "hunt" else "%s, layer %d of %d" % [Run.world_name(), depth, Run.layers()],
+			"said": "%s, depth %d of %d. %s won." % [Run.shape().name, depth, Run.layers(), SettingOutPages.plural(int(Run.r.elites_won), "elite")],
+			"back": func(): Run.r = {}; main._show_menu(), "cards": func(): Run.r = {}; show_unlocks(seen0, why0, 0)}
+		if Endless.on():
+			e.title = EndlessUi.end_title(won, turned)
+			e.sub = EndlessUi.end_sub().get_slice("  \u00b7  ", 1)
+			e.said = EndlessUi.end_sub()
+		if Demo.active() and not won:
+			e["more"] = ["Get the full game (free)", Demo.open_full_game, "All fifteen worlds, the rest of the abbey, nine callings and co-op. Free, for Windows and Mac."]
+		HomePage.open(self, e)
+		if demo_end and not bool(Run.meta.get("demo_done", false)):
+			Run.meta.demo_done = true
+			Run.meta_save()
+			_demo_complete()
+		return
 	var hs: Array = Run.r.heroes
 	var x := 800 - hs.size() * 110
 	if not Run.r.get("opened", []).filter(func(w): return Demo.world_in_demo(w)).is_empty():
@@ -4970,6 +5049,9 @@ func show_unlocks(cards: Array, why: Dictionary, i: int, calm := false, back := 
 		main._show_menu()
 		return
 	Telemetry.where("descent: unlocks")
+	if SealedCards.ready_for(cards):
+		SealedCards.open(self, cards, why, int(i / SealedCards.PER))
+		return
 	var cid: String = cards[i]
 	var c: Dictionary = Data.CARDS[cid]
 	_calm = calm
@@ -5073,6 +5155,9 @@ func show_unlock_summary(cards: Array, why: Dictionary, pg := 0, calm := false) 
 		main._show_menu()
 		return
 	Telemetry.where("descent: unlocks")
+	if SealedCards.ready_for(cards):
+		SealedCards.open(self, cards, why, pg)
+		return
 	var n := cards.size()
 	var pages := int(ceil(n / float(SUMMARY_PER)))
 	pg = clampi(pg, 0, pages - 1)

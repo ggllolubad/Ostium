@@ -17,11 +17,14 @@ const WAY := [
 	["strike", "cull", 1082.0, "Strike a Card"], ["market", "lamp", 1352.0, "The Market"]]
 const CARD_TOP := 178.0
 const CARD_FOOT := 846.0
+const AREA := Rect2(120, CARD_TOP, 1360, CARD_FOOT - CARD_TOP)
 const SLOT_NAMES := {"weapon": "weapon", "armor": "armor", "trinket1": "trinket", "trinket2": "trinket"}
 
 var ui: RunUI
 var kind := ""                           # "field" or "way"
 var building := false
+var beside_words := ["as it is", "as it will be"]
+var loose := false                       # no camp: the company only spreads its blanket here, to lay a deck out (spread_out)
 var sel := 0                             # whom the eye is on: a place in Run.living()
 var rune := ""                           # the rune taken up at the forge
 var over := {}                           # what lies there leaned over: key -> CampThing
@@ -42,7 +45,7 @@ static func on(which: String) -> bool:
 
 ## The view for this camp: the one that stands there already, or a new one.
 static func at(run_ui: RunUI, which: String) -> CampView:
-	if run_ui.camp != null and is_instance_valid(run_ui.camp) and run_ui.camp.kind == which and not run_ui.camp.is_queued_for_deletion():
+	if run_ui.camp != null and is_instance_valid(run_ui.camp) and run_ui.camp.kind == which and not run_ui.camp.loose and not run_ui.camp.is_queued_for_deletion():
 		return run_ui.camp
 	if run_ui.camp != null and is_instance_valid(run_ui.camp):
 		run_ui.camp.leave()
@@ -59,6 +62,22 @@ static func at(run_ui: RunUI, which: String) -> CampView:
 	if DisplayServer.get_name() != "headless":
 		v.modulate.a = 0.0
 		v.create_tween().tween_property(v, "modulate:a", 1.0, 0.15 if TableView.still_eye() else 0.45)
+	return v
+
+## Where a deck is to be laid out and no camp stands (the floor after a fight, the merchant's, an event, the Purge): the company spreads its blanket, and the eye is over it already. Null where no camp is drawn.
+static func spread_out(run_ui: RunUI) -> CampView:
+	if run_ui.camp != null and is_instance_valid(run_ui.camp) and not run_ui.camp.is_queued_for_deletion():
+		return run_ui.camp
+	if Run.r.is_empty() or Run.living().is_empty():
+		return null
+	var which := "field" if on("field") else ("way" if on("way") else "")
+	if which == "":
+		return null
+	var v := at(run_ui, which)
+	v.loose = true
+	v.lean(1.0, Callable(), true)
+	if run_ui.spoils != null and is_instance_valid(run_ui.spoils):       # over the floor, which waits under it
+		run_ui.move_child(v, run_ui.spoils.get_index() + 1)
 	return v
 
 ## Toward the picture's foot the light falls off, so that what is written there reads on any ground.
@@ -95,6 +114,7 @@ func _step(who := 1) -> void:
 	ui.next_who = who
 	ui._screen("", "", "res://assets/art/paper.png", true)
 	building = false
+	beside_words = ["as it is", "as it will be"]
 	ui.screen.theme = _note_theme()
 	for c in cards:
 		if is_instance_valid(c):
@@ -459,6 +479,15 @@ static func _open(it: Dictionary) -> int:
 
 # ------------------------------------------------------------------ leaning over
 ## The company at the picture's foot while the eye is over the blanket: press one to turn to them. `pick`: what a press does (none: only shown).
+var area := AREA                          # where the cards are dealt
+
+## A slip of paper with a few words, on the blanket.
+func _slip(t: String, at: Vector2, k := 0.82) -> void:
+	var note: Dictionary = WrittenOn.things().note
+	WrittenOn.set_down(ui.screen, "note", at, k)
+	var q := WrittenOn.shared(ui.screen)
+	WrittenOn.lay(q[0], q[1], WrittenOn.net(note.face, near, at - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), k), [[t, 28, Color("2e1c14")]], 1.0)
+
 func _company_foot(pick := Callable(), tip := "") -> void:
 	vials = []
 	var hs := Run.living()
@@ -480,7 +509,7 @@ func _company_foot(pick := Callable(), tip := "") -> void:
 		o.set_meta("no_flair", true)
 		o.modulate = Color.WHITE if mine else Color(0.58, 0.56, 0.56)
 		ui.screen.add_child(o)
-		var nm := _w(String(h.name), Vector2(x + 112, 890), 21, UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
+		var nm := _w(SpoilsView.said(String(h.name), 21, 150.0), Vector2(x + 112, 890), 21, UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
 		nm.clip_text = true
 		vials.append(ampoules(h, Vector2(x + 110, 919), ui.screen))
 		if not h.injuries.is_empty():
@@ -495,7 +524,12 @@ func _company_foot(pick := Callable(), tip := "") -> void:
 			b.mouse_entered.connect(func(): if is_instance_valid(o): o.modulate = Color(0.86, 0.84, 0.82); nm.add_theme_color_override("font_color", GILT))
 			b.mouse_exited.connect(func(): if is_instance_valid(o): o.modulate = Color(0.58, 0.56, 0.56); nm.add_theme_color_override("font_color", CREAM))
 
-func _head(t: String, sub: String, y := 58.0) -> void:
+func _head(t: String, sub: String, y := 58.0, tool := "") -> void:
+	if y < 50.0 and WrittenOn.known("heading"):       # over the blanket: a strip of paper along its head, and the tool of this work beside it
+		WrittenOn.heading(ui.screen, t, sub.strip_edges(), Vector2(800 if tool == "" else 730, 92))
+		if tool != "":
+			WrittenOn.set_down(ui.screen, tool, Vector2(1398 if tool == "knife_lie" else 1352, 92), 0.80 if tool == "knife_lie" else 0.42, 0.0)
+		return
 	_gloom(Vector2(800, y + 40), Vector2(1700, 260), 0.30)
 	_w(t, Vector2(800, y), 34, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 900.0)
 	_w(sub, Vector2(800, y + 44), 21, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, 1200.0)
@@ -503,7 +537,7 @@ func _head(t: String, sub: String, y := 58.0) -> void:
 func _to_fire(cb: Callable = Callable()) -> void:
 	var was: int = ui.who
 	ui.who = 0
-	_link("Back to the fire", Vector2(1310, 924), cb if cb.is_valid() else ui.show_waypoint)
+	_link("Back" if loose else "Back to the fire", Vector2(1310, 924), cb if cb.is_valid() else ui.show_waypoint)
 	ui.who = was
 
 func _purse_near() -> void:
@@ -733,7 +767,7 @@ static func grid(n: int, area: Rect2) -> Array:
 
 ## Lays a hero's cards out. `ids`: what they are; `take`: called with the place in `ids` of the one pressed; `can`: which may be; `beside`: the card shown next to the one pointed at ("" none); `n`: how many of each.
 func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count := {}, why := Callable()) -> void:
-	var g := grid(ids.size(), Rect2(120, CARD_TOP, 1360, CARD_FOOT - CARD_TOP))
+	var g := grid(ids.size(), area)
 	var ps: Array = g[0]
 	var w: float = g[1]
 	var up := 1.56
@@ -769,8 +803,7 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 			cv.tooltip_text = why.call(cid)
 		_lift_card(cv, c, rr, next, at.x > 800.0)
 		if int(count.get(cid, 1)) > 1:
-			var l := _w("×%d" % int(count[cid]), at + Vector2(w * 0.5 - 14.0, -w * UiCard.H / UiCard.W * 0.5 - 6.0), 23, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 60.0)
-			l.z_index = 1
+			WrittenOn.count(ui.screen, int(count[cid]), at + Vector2(w * 0.5 - 12.0, -w * UiCard.H / UiCard.W * 0.5 + 6.0), 0.95)
 
 ## Pointed at, the card that lies there comes up to the eye, and beside it what it would become.
 func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) -> void:
@@ -809,8 +842,8 @@ func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) 
 		if next != "":
 			var x := up.position.x - up.size.x - 26.0 if to_left else up.end.x + 26.0
 			put_card.call(next, x)
-			say("as it will be", Vector2(x + up.size.x * 0.5, up.position.y - 32.0), 20, UiStyle.font_it, GILT, HORIZONTAL_ALIGNMENT_CENTER, box)
-			say("as it is", Vector2(up.get_center().x, up.position.y - 32.0), 20, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, box)
+			say(beside_words[1], Vector2(x + up.size.x * 0.5, up.position.y - 32.0), 20, UiStyle.font_it, GILT, HORIZONTAL_ALIGNMENT_CENTER, box)
+			say(beside_words[0], Vector2(up.get_center().x, up.position.y - 32.0), 20, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, box)
 		box.create_tween().tween_property(box, "modulate:a", 1.0, 0.10).set_delay(0.07))
 	cv.mouse_exited.connect(func():
 		if is_instance_valid(c):
@@ -838,22 +871,25 @@ func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 			return ua
 		return String(Data.CARDS[h.deck[a]].name) < String(Data.CARDS[h.deck[b]].name) if String(Data.CARDS[h.deck[a]].name) != String(Data.CARDS[h.deck[b]].name) else a < b)
 	var can: int = h.deck.filter(func(c): return ui._upgradable(String(c))).size()
-	_head("Hone", "%s: one card is made better. Point at a card to see how.  %d of %d can be." % [h.name, can, h.deck.size()], 40.0)
+	_head("Hone", "%s: one card is made better. Point at a card to see how.  %s" % [h.name, "%d of %d can be." % [can, h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_0")
 	_company_foot()
 	_deal(order.map(func(i): return String(h.deck[i])), func(k): ui._confirm_upgrade(h, order[k], after, cost, back), func(c): return ui._upgradable(c), func(c): return c + "+" if ui._upgradable(c) else "",
 		{}, func(c): return "Already honed." if String(c).ends_with("+") else "This card has no better form.")
-	_link("Leave this deck as it is", Vector2(1240, 874), after, "%s leaves their cards as they are." % h.name)
+	if cost > 0:
+		_link("Back", Vector2(1240, 924), after)
+	else:
+		_link("Leave this deck as it is", Vector2(1240, 874), after, "%s leaves their cards as they are." % h.name)
 	if back.is_valid():
-		_link("Back to the fire", Vector2(1240, 924), back, "Nothing has been honed yet: the food goes back in the pack.")
+		_link("Back" if loose else "Back to the fire", Vector2(1240, 924), back, "" if loose else "Nothing has been honed yet: the food goes back in the pack.")
 	_go(1.0)
 
 ## The card as it is and as it will be, side by side: say yes or go back (RunUI._confirm_upgrade).
-func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable) -> void:
+func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable, cost := 0) -> void:
 	var cid: String = h.deck[idx]
 	_turn_to(h)
 	_step(ui._owner(h))
 	take_all(true)
-	_head("Hone %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name, 40.0)
+	_head("Hone %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name, 40.0, "hammer_0")
 	_company_foot()
 	var sc := 2.05
 	var w: float = UiCard.W * sc
@@ -865,15 +901,20 @@ func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable) -> void
 	var diff := ui._upgrade_diff(cid)
 	if diff != "":
 		_w(diff, Vector2(800, y + UiCard.H * sc + 12.0), 19, UiStyle.font_it, GILT, HORIZONTAL_ALIGNMENT_CENTER, 800.0)
-	var go := ui._go("Hone it", Vector2(641, 796), Vector2(318, 56), func():
+	var go := ui._go("Hone it" if cost <= 0 else "Hone it for %d gold" % cost, Vector2(641 if cost <= 0 else 601, 796), Vector2(318 if cost <= 0 else 398, 56), func():
+		if cost > 0:
+			if Run.r.gold < cost:
+				ui._no_gold()
+				return
+			Run.r.gold -= cost         # paid only when it is confirmed
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:
 			h.deck[idx] = cid + "+"
 			Telemetry.upgrade(h, cid)
-			UiFeel.honed(cid + "+", Rect2(Vector2(878.0, y), Vector2(UiCard.W, UiCard.H) * sc))
+			UiFeel.honed(cid + "+", Rect2(Vector2(878.0, y), Vector2(UiCard.W, UiCard.H) * sc), Vector2(-1, -1), Rect2(Vector2(800.0 - w - 78.0, y), Vector2(UiCard.W, UiCard.H) * sc))
 		Run.save()
 		after.call())
 	go.add_theme_font_size_override("font_size", 26)
-	_link("Another card", Vector2(1310, 924), func(): ui._pick_upgrade(h, after, 0, back))
+	_link("Another card", Vector2(1310, 924), func(): ui._pick_upgrade(h, after, cost, back))
 	_go(1.0)
 
 ## Mend the Kit (RunUI._strike_pick): one of each card; the one pressed goes into the fire.
@@ -883,7 +924,7 @@ func strike(h: Dictionary, title: String, sub: String, picked: Callable, pass_la
 	take_all(true)
 	clear_cloth("cloth_near")
 	var c := _copies(h)
-	_head(title, "%s  %d cards in the deck." % [sub, h.deck.size()], 40.0)
+	_head(title, "%s  %d cards in the deck." % [sub, h.deck.size()], 40.0, "knife_lie")
 	_company_foot()
 	var ids: Array = c[0]
 	_deal(ids, func(k):
@@ -893,6 +934,42 @@ func strike(h: Dictionary, title: String, sub: String, picked: Callable, pass_la
 		Run.save()
 		picked.call(cc), func(_c): return true, Callable(), c[1])
 	_link("Leave this deck as it is" if pass_label == "Pass" else pass_label, Vector2(1240, 924), pass_cb)
+	_go(1.0)
+
+## A new card takes the place of a Basic one (RunUI._basic_pick): the Basics lie there; pointed at, each shows beside it the card that would take its place.
+func make_room(h: Dictionary, incoming: String, picked: Callable, back: Callable) -> void:
+	_turn_to(h)
+	_step(ui._owner(h))
+	take_all(true)
+	clear_cloth("cloth_near")
+	_head("Make Room", "%s takes the place of one Basic card. %s's deck stays at %d." % [Data.CARDS[incoming].name, h.name, h.deck.size()], 40.0)
+	_company_foot()
+	beside_words = ["this one goes", "this one comes"]
+	var ids: Array = Run.basics(h)
+	var n := {}
+	for cid in ids:
+		n[cid] = h.deck.count(cid)
+	# the one that comes lies at the right, whole, with a slip under it; the Basics that may go lie at the left
+	area = Rect2(150, CARD_TOP + 20.0, 820, CARD_FOOT - CARD_TOP - 20.0)
+	_deal(ids, func(k):
+		UiFeel.burn(ids[k])
+		picked.call(ids[k]), func(_c): return true, func(_c): return incoming, n)
+	area = AREA
+	if WrittenOn.known("note"):
+		var at := Vector2(1262, 500)
+		var spot := near.at(at, 0.016)
+		var c := CardLie.new()
+		above.add_child(c)
+		c.lay(ui.main, incoming, {"cam": near, "at": spot, "yaw": -0.035, "w": 262.0 / near.scale_at(spot), "light": _light, "seed": hash(incoming), "wear": 0.4})
+		cards.append(c)
+		var cv := ui._card(incoming, at - Vector2(UiCard.W, UiCard.H) * (262.0 / UiCard.W) * 0.5, 262.0 / UiCard.W)      # only to be read
+		cv.modulate.a = 0.0
+		cv.set_meta("no_flair", true)
+		var up := Vector2(UiCard.W, UiCard.H) * 1.9
+		_lift_card(cv, c, Rect2(at - up * 0.5, up), "", true)
+		_slip("comes into the deck", Vector2(1262, 764))
+		_slip("one of these goes" if ids.size() > 1 else "this one goes", Vector2(560, 764))
+	_link("Back to the cards", Vector2(1240, 924), back)
 	_go(1.0)
 
 func _copies(h: Dictionary) -> Array:
@@ -916,7 +993,7 @@ func cull(cost: int, back: Callable, who_i: int) -> void:
 	take_all(true)
 	clear_cloth("cloth_near")
 	var gold := int(Run.r.gold)
-	_head("Strike a Card", "One card out of %s's deck, for %d gold.  %s" % [h.name, cost, "You have %d." % gold if gold >= cost else "You have only %d." % gold], 40.0)
+	_head("Strike a Card", "One card out of %s's deck, for %d gold.  %s" % [h.name, cost, "You have %d." % gold if gold >= cost else "You have only %d." % gold], 40.0, "knife_lie")
 	_company_foot(func(i): ui._pick_removal(cost, back, i), "Their deck")
 	var c := _copies(h)
 	var ids: Array = c[0]

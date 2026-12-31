@@ -68,7 +68,7 @@ func _initialize() -> void:
 	for id in d.order:
 		for st in d.lessons[id].steps:
 			var who := String(st.get("target", "")).get_slice(":", 0)
-			if who != "" and not ["card", "unit", "stacks", "foes", "ordo", "intents", "commit", "swap", "belt", "kitof", "bar", "foe", "hero", "course", "heroes", "vigour", "hub", "prepare", "table", "company", "run"].has(who):
+			if who != "" and not ["card", "unit", "stacks", "foes", "ordo", "intents", "commit", "swap", "belt", "kitof", "bar", "foe", "hero", "course", "heroes", "vigour", "hub", "prepare", "table", "company", "run", "endless"].has(who):
 				ok(false, "%s: nobody answers for the target %s" % [id, who])
 	for f in Data.CRYPT.fights:
 		for id in f.teach:

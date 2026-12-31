@@ -130,3 +130,13 @@ right, left, above, below, in front and behind, from the sun and lamps with thei
 - So a lamp you put in for the walls also falls on people. A lamp on our side of the stage without shadows lights all faces alike and flattens them; one strong light from the side or from behind seats them best.
 - The measure of brightness is a white card stood on the stage and drawn by the pen. If figures look wrong, change the room's lamps, not the shader.
 - Snow or rain in `streaks` that falls over the whole stage near the eye (a box wider than 10 m that begins nearer than 6.5) also falls in front of the fighters.
+
+## Props and the near frame take the room's light (since 2026-12-30, `room3/unite.h`)
+
+Cole: the props and pillars "do not read as in the same environment or same lighting". They were drawn as separate pictures and laid on top. Now:
+
+- The middle things (ids 1000+) are drawn in the far picture: floor shadow, reflection, haze, one weight of line. `<room>_mid.webp` stays as an empty file. The near frame (ids 2000+) is still its own picture, but the whole room shades it and throws its colours on it.
+- `rooms_fast.py`, `rooms_low.py` and `draft.py` ask for this themselves (`-DUNITE=1`). The camp, floor and stage-light cameras keep the old way. In `queue.txt` use `whole <room>`: the room and the strip below it belong together, or a cut shows at row 480.
+- Settings in the look: `bounce` (light thrown back, 1), `kin` (how far a thing's colour is pulled to the light round it, .38), `foretop` (how light the near frame may get; 0 = measured from the room), `thin` (takes mist away from before the props where they drown in it).
+- What stands near us must end at the ground in the scene itself (`fmaxf(d, gy(x, z) - p.y)`) and have something at its foot (stones, a shadow). `RAGFOOT` in `rooms_low.py` is for chains and thin ends only.
+- After a run over many rooms, look for things that turned black: a sky that gives no number in one direction once blackened six rooms. `gather()` leaves such samples out; `RK3_NAN=1` prints them.

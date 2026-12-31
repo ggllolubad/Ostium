@@ -2,7 +2,7 @@
 
 Cole, 2026-12-30: everything that reads as a big rectangle of parchment with buttons becomes a place in the world. First pass: setting out, starting deck, press on, endless mode (setting out and the waystone), path choice, level-up, cards from events, strike and upgrade. Events later, as one job. Settings stays text.
 
-State: mockups shown to Cole, nothing of this is in the game yet. Build only what he picks.
+State (2026-12-30, night): the first pass is in the game on `sharp-4k`; see "In the game" below. The mockup table that follows is how it began.
 
 | Screen | How it is drawn | Mockup |
 |---|---|---|
@@ -15,13 +15,65 @@ State: mockups shown to Cole, nothing of this is in the game yet. Build only wha
 - The burning card is `burn` and `wound` in `shaders/card_lie.gdshader` and `burn` in `card_lie_shadow.gdshader`; both do nothing at 0.
 - Event cards, event level-ups, the merchant's strike and upgrade and the Purge need no new art: send them to the same scenes (`SpoilsView.PAGES` and `SpoilsView.again()` send them to paper now; the merchant goes through `ui._pick_removal` and `ui._pick_upgrade`).
 - For the finals: the five commissions are borrowed relics (horn, boot, drum, cage, badge) and need things of their own; four more talents need a thing (Hard to Kill, Iron Hide, Steady Nerves, Quick Hands); the painted rulers' boards are the game's own portraits laid in.
-- Endless mode's code is on branch `endless-mode` (`scripts/endless_ui.gd`, `mark()` is the waystone).
+- Endless mode's code is on this branch now: see "Endless mode: one release" at the end.
 
 ## Second round (Cole, 2026-12-30)
 - Setting out is 1a, before the door. The key on its cushion in the middle of the table is the "begin" (`begin()`); press on and endless use it too. The rulers' boards stand at the back edge.
 - Knife: a real point, sunk 2 cm. Hammer as it was. The timing of both is good as filmed.
 - Ostia: one wafer for each that was won, in stacks (`wafers()`); in the game a few sizes drawn ahead will do.
-- Endless: a door that stands in no wall (`standing()`, the endless chat's idea; the big sealed door stays the finale's) and the road on linen: world, waystone, world (`road()`).
+- Endless: the big middle door of the church (Cole, 2026-12-30, afternoon; it was `standing()`, a door in no wall, before that) and the road on linen: world, waystone, world (`road()`).
 - Words go on things the game already writes on: cloth, paper, wood. Slates were tried and dropped (Cole: "we haven't done that before"). Path: the hero's own cloth (`spread()`); waystone: sealed writs (`writ()`).
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
+
+## In the game (2026-12-30, night)
+| Page | Code | Pictures |
+|---|---|---|
+| Setting out, press on, starting decks, the endless road's table | `scripts/setting_out.gd` (the place), `setting_out_pages.gd` (words and presses) | `assets/art/ui/setting_out`, by `menus_set.py hall / desk / packs / heap` |
+| Path choice | `scripts/path_page.gd`, one line for each path in `data/paths.json` (`line`) | `assets/art/ui/page`, by `menus_things.py <dir> <names> --ship` |
+| Level-up, event cards | `scripts/spoils_view.gd` (`_talent_things`, `road`) | the same |
+| Hone, strike, cull, make room, wherever they are asked for | `scripts/camp_view.gd` (`spread_out` lays the blanket on any floor) | the same, and `assets/art/ui/fate` for the blow (`card_fate.gd`) |
+| Waystone | `scripts/waystone_page.gd` | the same (`vow_0..2`: the vow above, what is given for it below) |
+| The great door, its unlocking | `scripts/great_door.gd`, `shaders/door_swirl.gdshader` | `church_great*`, `unlock/`, by `menus_set.py church`, then `rim`, and `great_door.py ship` |
+
+- **Words:** `scripts/written_on.gd` lays them on a thing's face (`net`, `leaf`, `lay`). One sheet and one ink for a screen (`WrittenOn.shared`): two inks over one another write every word twice. `tall` stays near 1: above it, letters are pressed flat and small ones cannot be read.
+- **Names stand up.** Cole on the paths' names lying on the ground: "very hard to read". So: boards on feet before the three paths, folded cards on the table (`menus_mock.placecard`). Nothing small is written on a thing that lies flat and far off.
+- **A laid table is the bare one plus pieces.** `desk.json` `cut` names them. `settle()` brings each piece's ground to the bare table's light; the door's light is drawn on the bare table and laid over everything.
+- **Changing `menus_set.py` alone starts no render:** change a line of `queue.txt` too.
+- **Look at it:** `tests/setting_out_shot.gd`, `pages_shot.gd`, `endless_shot.gd`, `great_door_shot.gd` (each says how in its head; `SIZE=2560x1080` for a wide window).
+- Still to come: things of their own for the five commissions (borrowed relics now), the homecoming, defeat, new-card sheets, then events.
+
+## Endless mode: one release (Cole, 2026-12-30: "when we push, all of endless goes out at once")
+The rules are finished and on this branch, folded in from `endless-mode` as one commit. That branch is done with; work here.
+
+- **Hidden until it is whole.** `Endless.LIVE` in `scripts/endless.gd` is false, so players see nothing of it, even if this branch goes live first. The playtest switch in Settings shows it. Tests set `Endless.rehearse`.
+- **Unlock (settled by Cole, 16:06):** when the first world is cleared, its ruler beaten. Not the first finished descent. `Endless.open()` answers it. The unlock scene (key, shackles, door, swirl) plays on the first visit to the church after that; keep a flag of its own in `Run.meta`, as `endless_told` does for the homecoming's line.
+- **The door:** it replaces the "Endless descent" button in `run_ui.show_hub()` (search `Endless.open()`). What the button does: `hub_endless = true; show_prepare()`. The tip `endless` in `data/tutorial.json` points at whatever `Tutor.provide("endless", ...)` returns there: give it the door's outline. Not shown in co-op.
+- **Setting out:** `EndlessUi.prepare()` writes the left column and returns the writ for `show_prepare()`. `_begin_run()` starts it.
+- **The waystone:** `EndlessUi.mark(ui)`. Keep its first line, `Endless.reach_mark()`: it banks everything, and is safe to call again. The three vows are `Endless.d().offer`, each `{vow, again, reward}`; words from `Endless.vow()`, `vow_text()`, `reward_name()`, `reward_text()`. Swear with `Endless.go_on(i)`, go home with `ui.show_end`, what home pays is `Endless.worth_now()`.
+- **Pictures of all its pages:** `tests/endless_shot.gd` clicks through them.
+
+**All of it is in (2026-12-30, night); only the switch is left.** `LIVE` stays false until Cole has played it and says yes, so that no other release carries it out by accident. Then: set it to true in a commit of its own, with these lines (the commits before it say `Patch-Note: none`):
+
+    Patch-Note: New mode: the Endless Descent. Walk world after world in shuffled order. At every ruler slain you reach a save point: go home with everything, or swear one of three vows, take the reward beside it and go on.
+    Patch-Note: Ostia from an Endless Descent grows with every room and every world cleared, and is paid even if the company falls.
+    Patch-Note: It opens when you clear your first world, at the great door in the middle of the church.
+
+## Evening of 2026-12-30: Cole's second look
+- **Writs are unrolled scrolls.** `menus_things.curl(d, face, near, wrap, lip, far)` bends a flat sheet and everything laid on it (penwork, wax, linen) along one curve; `lines()` gives the face as rows of nine points in metres. `WrittenOn.net` takes either four corners or such rows.
+- **What a level gives** is in `talent_things.py` (rope, shield, cuirass, still_light, mark, book, quick). `split(m, f)` returns first where f < 0. On the floor they are sized by their own box, not by a number each.
+- **The swirl** is made of the fifteen worlds: `door_worlds.py` lays one view of each into `worlds.webp`, `door_swirl.gdshader` winds them in. No ring round its dark middle: that read as an eye. `ahead` lets a film set its clock.
+- **The unlocking** has 88 frames; from PULL (49) the vortex draws in the lock, the chains and splinters of ice (`pulled()`, `way()`, `splinters()`). Open doors everywhere stand without the heap now.
+- **Flicker:** a stone's tone comes from its part number (`geo._pid`). Anything built before the walls whose number of parts changes from frame to frame gives every stone a new tone. `scene()` calls `state()` first, then sets the count to 1. Measure a strip of bare wall from frame to frame before calling a film done: steady is under 10 thousandths.
+- **Next pages, mockups only:** `menus_home.py home|fallen|cards`. Defeat way B (the world's own floor) was put together in the game from CampScene, `charter` and `sign`. Waiting for Cole's answers. In the game the door behind them should swing shut as they come home.
+- Still open from the reviewer: the smallest print on the waystone's vows, card rules on the path's cards.
+
+## The end of a descent and the new cards (night of 2026-12-30)
+Cole's words, 21:13: homecoming good but turn the pages toward the viewer, the same on defeat; defeat joins the snuffed candles with what was lost; new cards lovely, rarity as glitter dry-brushed on the wax.
+- **Homecoming** (`scripts/home_page.gd` `_table`): the church table again (SettingOut kind `home`). The two scrolls are turned to the middle; pointing at one or pressing it holds it up large (`_hold_up`). Trophy on the pillow, Ostia as stacks (`heapc_<n>`), a name card and a snuffed candle for whoever comes home Shattered.
+- **Defeat** (`_fallen`): the floor of the world they fell in. Candles go out one after another. In the middle lies what each one carried (`carry_<calling>`).
+- **What is really lost** (`Run.left_below()`): an ordinary fall brings the finds home. Finds stay below only after a fall on a pressed-on second descent, an endless fall since the last waystone, or turning back. Only then do lost finds lie in the pile and the slip counts them. Do not show a loss the rules do not make.
+- **New cards** (`scripts/sealed_cards.gd`): eight to a cloth, the game's own card back under a wax seal. Common plain red, uncommon copper, rare silver, path card gold, legendary gold on black. Press breaks the wax, the pieces fly clear, the card turns.
+- **Seals** are drawn by `ink3/seals.py` (20 frames for each finish, one `seals.json` for all). Drawn finish by finish on GitHub each writes `seals_<finish>.json`: merge their `rect` into `seals.json` and delete the parts.
+- **Ostia stacks**: `menus_set.py homeheap`, fetch, then `menus_set.py calm_heapc` exactly once on the fresh files (it cuts the stacks from the table; run twice it eats them). Look at all ten afterwards.
+- Pictures and film: `tests/end_shot.gd` (home, home_loss, turned, fell, fell_second, cards, cards_open, cards_one, film). Rules: `tests/end_test.gd`.

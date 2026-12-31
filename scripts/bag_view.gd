@@ -115,28 +115,6 @@ static func here() -> String:
 	var all: Array = Data.WORLDS[Run.r.get("world", "drowned")].rooms.filter(func(q): return ResourceLoader.exists("res://assets/art/rooms/%s_far.webp" % q))
 	return "nave" if all.is_empty() else String(all[int(n.get("layer", 0)) % all.size()])
 
-## In a wide window the room goes on to both sides and is lost in the dark, without a seam, and so does its floor beside the mat.
-func _into_the_dark() -> void:
-	for c in ground.get_children():
-		if c is MeshInstance2D and c.modulate.r < 0.5:
-			c.modulate = Color(0.80, 0.80, 0.82)
-	for q in [[Rect2(1560, -130, 460, 1260), Vector2(0, 0), Vector2(1, 0), 0.94], [Rect2(-420, -130, 460, 1260), Vector2(1, 0), Vector2(0, 0), 0.94], [Rect2(-420, 440, 2440, 126), Vector2(0, 0), Vector2(0, 1), 1.0]]:
-		var gr := Gradient.new()
-		gr.set_color(0, Color(0.02, 0.018, 0.02, 0.0))
-		gr.set_color(1, Color(0.02, 0.018, 0.02, q[3]))
-		var gt := GradientTexture2D.new()
-		gt.gradient = gr
-		gt.fill_from = q[1]
-		gt.fill_to = q[2]
-		var t := TextureRect.new()
-		t.texture = gt
-		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		t.position = q[0].position
-		t.size = q[0].size
-		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		t.set_meta("no_flair", true)
-		ground.add_child(t)
-
 func _sit_down() -> void:
 	sit(Run.living())
 	for s in seats:
@@ -405,7 +383,7 @@ func _top() -> void:
 		what += ": " + Data.ENEMIES[Run.r.commission].name
 	_gloom(Vector2(800, 36), Vector2(1100, 190), 0.55)
 	_w(what, Vector2(800, 8), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, 700.0)
-	_w(Run.world_name() + ("  ·  second descent" if Run.pressed_on() else "") + "  ·  doom %d (level %d)" % [int(Run.r.doom), Run.doom_level()], Vector2(800, 38), 18, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, 800.0)
+	_w(Run.world_name() + ("  ·  " + EndlessUi.where() if Endless.on() else ("  ·  second descent" if Run.pressed_on() else "")) + "  ·  doom %d (level %d)" % [int(Run.r.doom), Run.doom_level()], Vector2(800, 38), 18, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_CENTER, 800.0)
 	var more := []
 	if int(Run.r.supplies.light) <= 0:
 		more.append("darkness: foes +1 Might")

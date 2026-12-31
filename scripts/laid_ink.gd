@@ -10,10 +10,12 @@ extends Node2D
 ##     ink.seen(p) / ink.flat(p)                                from the flat sheet to the picture and back
 const BIT := 1 << 18          # the drawing layer that only the second eye sees; a second sheet over the first takes another (`bit`)
 const SHEET := Rect2(-160, -100, 1920, 1200)
+const HOLES := 28             # as many as shaders/laid_ink.gdshader takes
 
 var host: Control
 var layers: Array = []
 var bit := BIT
+var anew := false             # the things it is written on were laid down on the same page: look at the ground once more
 var deaf := false             # something lies over it: the pointer is not led through it
 var eye: SubViewport = null
 var base: MeshInstance2D
@@ -60,7 +62,7 @@ static func place(c: Control, r: Rect2) -> Rect2:
 	return r
 
 func _ready() -> void:
-	if bit != BIT:                # it lies over things drawn since the ground was last looked at
+	if bit != BIT or anew:        # it lies over things drawn since the ground was last looked at
 		var again := BackBufferCopy.new()
 		again.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
 		add_child(again)
@@ -139,10 +141,10 @@ func _weave() -> void:
 	var holes := PackedVector4Array()
 	for q in nets:
 		holes.append(Vector4(q.flat[0], q.flat[1], q.flat[2], q.flat[3]))
-	while holes.size() < 12:
+	while holes.size() < HOLES:
 		holes.append(Vector4.ZERO)
 	(base.material as ShaderMaterial).set_shader_parameter("holes", holes)
-	(base.material as ShaderMaterial).set_shader_parameter("n_holes", mini(nets.size(), 12))
+	(base.material as ShaderMaterial).set_shader_parameter("n_holes", mini(nets.size(), HOLES))
 	if base.mesh == null:
 		var b := {"flat": [SHEET.position.x, SHEET.position.y, SHEET.size.x, SHEET.size.y], "n": [1, 1], "p": [SHEET.position.x, SHEET.position.y, SHEET.end.x, SHEET.position.y, SHEET.position.x, SHEET.end.y, SHEET.end.x, SHEET.end.y]}
 		base.mesh = _mesh([b])

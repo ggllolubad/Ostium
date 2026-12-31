@@ -2,7 +2,7 @@ shader_type canvas_item;
 // Writing that lies on a thing (scripts/laid_ink.gd). TEXTURE holds the words as they were written flat; this puts them INTO what is under them: dark ink darkens the skin and keeps its light,
 // its stains and its grain; light letters (chalk, gilding, thread) take the light of the place and break where the ground is rough.
 uniform sampler2D ground : hint_screen_texture, repeat_disable, filter_linear_mipmap;
-uniform vec4 holes[12];          // stage px: rectangles that a net draws instead (x, y, w, h)
+uniform vec4 holes[28];          // stage px: rectangles that a net draws instead (x, y, w, h)
 uniform int n_holes = 0;
 uniform bool in_net = false;
 uniform float grain = 1.0;

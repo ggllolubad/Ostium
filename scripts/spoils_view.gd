@@ -46,6 +46,7 @@ var building := false
 var sure := false              # "Press on" was pressed once with cards still unchosen
 var held := -1                 # the piece of loot picked up to be given
 var paid := false
+var road := false              # nobody was fought here: an event gave it
 var floor_t: TextureRect
 var fall: SpoilsFall
 var u := 0.0
@@ -82,6 +83,11 @@ static func on(r: String) -> bool:
 static func room_of(n: Dictionary) -> String:
 	return String(Data.ENCOUNTERS[Run.room_for(n)].get("room", "nave"))
 
+## What an event or a shrine gave is laid out on the ground too: a floor of this world, always the same one for the same stop.
+static func road_floor(n: Dictionary) -> String:
+	var all: Array = Data.WORLDS[String(Run.r.get("world", "drowned"))].rooms.filter(func(q): return on(String(q)) and not String(q).ends_with("_boss"))
+	return "" if all.is_empty() else String(all[int(n.get("layer", 0)) % all.size()])
+
 ## The thing a ruler leaves where they fell (tools/art/items3d/rulers.py), "" when none did or it is not drawn yet.
 static func thing_of(n: Dictionary) -> String:
 	var e: Dictionary = Data.ENCOUNTERS[Run.room_for(n)]
@@ -109,11 +115,17 @@ static func again(run_ui: RunUI) -> SpoilsView:
 	if Run.r.pending.is_empty() or not Run.r.pending.any(func(p): return p.kind != "waypoint"):
 		return null
 	var n: Dictionary = Run.node(Run.r.at)
-	if not ["combat", "elite", "boss", "waypoint"].has(String(n.get("type", ""))) or not on(room_of(n)):
+	var fought := ["combat", "elite", "boss", "waypoint"].has(String(n.get("type", "")))
+	var r := room_of(n) if fought else road_floor(n)
+	if not on(r):
 		return null
 	var v := SpoilsView.new()
 	v.paid = true
-	v._stand(run_ui, room_of(n), thing_of(n))
+	v.road = not fought
+	v._stand(run_ui, r, thing_of(n) if fought else "")
+	if v.road and not TableView.still_eye():
+		v.modulate.a = 0.0
+		v.create_tween().tween_property(v, "modulate:a", 1.0, 0.25)
 	v.floor_t.visible = true
 	v._furnish()
 	return v
@@ -439,6 +451,8 @@ func _furnish() -> void:
 	var line := "The ruler is slain." if String(n.get("tier", "")) == "boss" else ("The guardian falls." if String(n.get("tier", "")) == "guardian" else "The room is won.")
 	if int(sum.get("xp", 0)) > 0:
 		line += "   +%d experience" % int(sum.xp)
+	if road:
+		line = "What the road has given."
 	_say(line, Vector2(24, 46), 20, UiStyle.font_it, SOFT, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
 	if rx != "":
 		_lay_rx()
@@ -599,7 +613,7 @@ func _company() -> void:
 		foot.add_child(o)
 		busts[i] = Vector2(x + 55, 930)
 		o.name = "bust%d" % i
-		var nm := _say(String(h.name), Vector2(x + 112, 892), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, foot, 158.0)
+		var nm := _say(said(String(h.name), 20, 152.0), Vector2(x + 112, 892), 20, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, foot, 158.0)
 		nm.clip_text = true
 		nm.name = "name%d" % i
 		if h.dead:
@@ -736,11 +750,13 @@ func _offer(p: Dictionary) -> void:
 			_gloom(Vector2(at.x, 711), Vector2(320, 92))
 			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 698), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
 				"Take %s and replace %s with it. The deck stays at %d cards." % [Data.CARDS[cid].name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
-			_word_button(b, 19, true)
+			_word_button(b, 20, true)
+			WrittenOn.order(b)
 
 ## The card that lies there and the one that is read are two: this ties them together.
 func _ready_card(cv: UiCard, c: CardLie, up: Rect2) -> void:
 	cv.modulate.a = 0.0
+	cv.set_meta("keys_reach", true)
 	cv.set_meta("no_flair", true)
 	var show := func(yes: bool):
 		if not is_instance_valid(c) or not is_instance_valid(cv):
@@ -800,6 +816,9 @@ func _talents(p: Dictionary) -> void:
 		p.picks = picks
 		Run.save()
 	_turn_of(int(p.hero))
+	if picks.all(func(k): return TALENT.has(k) and WrittenOn.known(TALENT[k][0])) and WrittenOn.known("note"):
+		_talent_things(p, h, picks)
+		return
 	_gloom(Vector2(806, 364 if ruler else 256), Vector2(820, 110))
 	_say("%s reaches level %d:  +4 max HP, and one of these" % [h.name, int(p.level)], Vector2(806, 346 if ruler else 238), 26, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 1000.0)
 	for i in 3:
@@ -825,6 +844,80 @@ func _talents(p: Dictionary) -> void:
 		_clear_button(b)
 		b.mouse_entered.connect(func(): if is_instance_valid(c): c.z_index = 6; _dim(c); c.raise(r, 0.13))
 		b.mouse_exited.connect(func(): if is_instance_valid(c): c.z_index = 0; _dim(null); c.raise(Rect2(), 0.16))
+
+## What each talent is, as a thing that lies there: [the thing, its size, how far it lies from its middle].
+const TALENT := {"tough": ["rope", 1.04], "grit": ["shield", 1.0], "iron_hide": ["cuirass", 0.98], "steady": ["still_light", 0.98], "sharp": ["mark", 0.92], "studied": ["book", 1.0], "quick": ["quick", 0.96]}
+
+## A level's three talents as things on the floor, each with a slip of paper before it (Cole, 2026-12-30). Pressed, it is taken.
+func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
+	var small := 0.72 if ruler else 1.0
+	var top := 366.0 if ruler else 214.0
+	WrittenOn.heading(ui.screen, "%s reaches level %d" % [h.name, int(p.level)], "+4 max HP, and one of these", Vector2(836, top), 0.56 if ruler else 0.72)
+	var sheet := WrittenOn.shared(ui.screen)
+	var words: Control = sheet[0]
+	var nets: Array = sheet[1]
+	var note: Dictionary = WrittenOn.things().note
+	var near := TableSet.Cam.new()
+	near.read(CampScene.table().near)            # the eye those things were drawn for: it looks down as this floor's does
+	for i in 3:
+		var k: String = picks[i]
+		var t: Dictionary = Run.C.talents[k]
+		var w: Array = TALENT[k]
+		var x := 836.0 + (i - 1) * (322.0 if ruler else 404.0)
+		var at := Vector2(x, 496.0 if ruler else 404.0)
+		var c := lit(at).lerp(Color.WHITE, 0.25)
+		var glow := Sprite2D.new()
+		glow.texture = load("res://assets/art/ui/shop/light.png")
+		glow.material = SettingOut._add()
+		glow.position = at
+		glow.scale = Vector2(560, 420) * small / glow.texture.get_size()
+		glow.modulate = Color(1.0, 0.70, 0.34, 0.0)
+		ui.screen.add_child(glow)
+		_gloom(at + Vector2(10, 40), Vector2(400, 260) * small, 0.7)
+		var g := WrittenOn.thing(w[0], c)
+		var td: Dictionary = WrittenOn.things()[w[0]]                # as large as its place allows, its middle over the slip
+		var tk := minf(372.0 / float(td.w[0]), (268.0 if ruler else 300.0) / float(td.w[1])) * float(w[1]) * small
+		g.scale = Vector2(tk, tk)
+		g.position = at - (Vector2(td.o[0], td.o[1]) + Vector2(td.w[0], td.w[1]) * 0.5) * tk
+		ui.screen.add_child(g)
+		var na := Vector2(x + 2, (664.0 if ruler else 626.0))
+		var nk := 0.98 if ruler else 1.18
+		_gloom(na + Vector2(8, 12), Vector2(470, 210) * nk * 0.9, 0.62)
+		var sl := "slip_%d" % i if WrittenOn.known("slip_%d" % i) else "note"
+		note = WrittenOn.things()[sl]
+		var s := WrittenOn.thing(sl, c * Color(0.98, 1.0, 1.04))
+		s.position = na
+		s.scale = Vector2.ONE * nk
+		ui.screen.add_child(s)
+		WrittenOn.lay(words, nets, WrittenOn.net(note.face, near, na - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), nk), [[String(t.name), 31 if ruler else 38, Color("84190f")], [String(t.text).trim_suffix("."), 26 if ruler else 32, Color("2e1c14"), true]], 1.0)
+		var r := WrittenOn.box(w[0], g.position, tk).merge(WrittenOn.box(sl, na, nk)).grow(6.0)
+		var b := ui._btn(String(t.name), r.position, r.size, func():
+			UiFeel.seal(74.0, Vector2(-1, -1), 0.06)
+			Sfx.play("levelup")
+			h.talents.append(k)
+			if t.has("remove"):
+				Run.r.pending.insert(1, {"kind": "remove", "hero": p.hero})
+			_next(), null, "%s\n%s\nIt lasts for good." % [t.name, t.text])
+		_clear_button(b)
+		var pic: Sprite2D = g.get_node("pic")
+		var sh: Sprite2D = g.get_node("shade")
+		var rest := pic.position
+		b.mouse_entered.connect(func():
+			var tw := g.create_tween().set_parallel()
+			tw.tween_property(pic, "position", rest + Vector2(-2, -12), 0.12)
+			tw.tween_property(pic, "modulate", Color(1.06, 1.02, 0.96), 0.12)
+			tw.tween_property(glow, "modulate:a", 0.34, 0.12)
+			(sh.material as ShaderMaterial).set_shader_parameter("lift", 1.0))
+		b.mouse_exited.connect(func():
+			var tw := g.create_tween().set_parallel()
+			tw.tween_property(pic, "position", rest, 0.16)
+			tw.tween_property(pic, "modulate", c, 0.16)
+			tw.tween_property(glow, "modulate:a", 0.0, 0.2)
+			(sh.material as ShaderMaterial).set_shader_parameter("lift", 0.0))
+
+## A name as long as there is room for it: the whole of it, or the first.
+static func said(n: String, fs: int, wide: float) -> String:
+	return n if UiStyle.font_sc.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= wide else n.get_slice(" ", 0)
 
 func _talent_face(k: String, t: Dictionary) -> Control:
 	var f := Panel.new()
@@ -963,21 +1056,24 @@ func _foot_buttons(p: Dictionary) -> void:
 	if ["card", "legendary"].has(String(p.kind)):
 		var h: Dictionary = Run.r.heroes[p.hero]
 		var picks: Array = p.picks
-		var nb := ui._btn("Take nothing", Vector2(1230, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
-		_word_button(nb, 21, true)
-		_gloom(Vector2(1306, 868), Vector2(260, 84), 0.8)
+		var nb := ui._btn("Take nothing", Vector2(1180, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
+		_word_button(nb, 22, true)
+		WrittenOn.order(nb)
 		if p.kind == "card":
 			var ok := Run.can_strike(h)
-			var sb := ui._btn("Strike one instead", Vector2(1396, 850), Vector2(196, 34), func():
+			var sb := ui._btn("Strike one instead", Vector2(1372, 850), Vector2(190, 34), func():
 				Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
 				Run.save()
 				ui.show_map(), null,
 				"Take no card; remove one card from %s's deck instead." % h.name if ok else "%s's deck is down to %d cards: nothing more can be struck." % [h.name, Run.MIN_DECK])
-			_word_button(sb, 21, true)
-			_gloom(Vector2(1494, 868), Vector2(320, 84), 0.8)
+			_word_button(sb, 22, true)
+			WrittenOn.order(sb)
 			sb.disabled = sb.disabled or not ok
 	elif p.kind == "talent":
 		return                       # a level is chosen before the company goes on
+	if road and Run.r.pending.size() == 1 and ["card", "legendary"].has(String(p.kind)):
+		ui.who = was                 # an event's one card: to take nothing is to go on, and it is said once
+		return
 	ui.who = 1
 	var go := ui._go("Press on", Vector2(1246, 926), Vector2(318, 56), _press_on)
 	go.add_theme_font_size_override("font_size", 26)

@@ -592,7 +592,7 @@ func _page_chronicle() -> void:
 func _page_lessons() -> void:
 	var l := _lp()
 	var r := _rp()
-	var ids: Array = Tutor.data().get("order", [])
+	var ids: Array = Tutor.data().get("order", []).filter(func(id): return id != "endless" or Endless.open())   # not before that mode is unlocked
 	_title("Tips", l)
 	_under("%d of %d seen" % [ids.filter(func(id): return Tutor.is_done(id)).size(), ids.size()], l)
 	var on := Tutor.enabled()
