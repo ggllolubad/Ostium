@@ -123,11 +123,23 @@ H = {
   "hurt": [("Stung", [("gf3_jump", 12.07, .24, .92)]), ("Angry", [("gf3_jump", 22.06, .26, .92)]), ("Caught", [("gf3_jump", 39.49, .26, .90)]), ("Short", [("gf3_jump", 30.88, .26, .90)])],
   "death": [("It turns on her", [("gf3_jump", 43.41, .38, .62, .25)]), ("Spent", [("gf3_jump", 49.08, .42, .62, .25)]), ("A falling cry", [("emma_p", .02, .52, .75, .3)])]}),
 }
+# round 53, sent back: a longer Bulwark D ("a little longer and less cut off"), and two deaths he picked nothing from
+AGAIN = {
+ "bulwark": {"attack": [("Your D, longer", [("gm2_cry", 5.66, .62, .85, .34)]), ("Your D, longer still", [("gm2_cry", 5.64, .80, .85, .48)]), ("Your D, with more breath before it", [("gm2_cry", 5.50, .78, .85, .40)]),
+                        ("Its neighbor, the same length", [("gm2_cry", 54.28, .72, .92, .42)])]},
+ "duelist": {"death": [("A cry that falls away", [("mb_death", .02, .50, 1.08, .22)]), ("Winded, then nothing", [("brit", 0, .32, .70, .2)]), ("He gives out", [("gm2_cry", 33.70, .62, 1.12, .35)]),
+                       ("Struck down", [("sb_pain", .06, .62, 1.15, .35)]), ("The last of his breath", [("gm1_gasp", 37.38, .85, 1.06, .4)]), ("Caught mid-step", [("lf_cr10", 0, .30, .66, .2)]), ("A low groan", [("orc_pain", 1.70, .75, 1.18, .4)])]},
+ "elementalist": {"death": [("The power leaves him", [("ca_pow", 1.02, .74, .85, .45)]), ("A deep groan", [("orc_pain", 1.62, .85, .95, .45)]), ("It breaks him", [("mb_death", .02, .50, .78, .25)]),
+                            ("Struck down", [("sb_pain", .06, .66, .92, .38)]), ("Sinking", [("gm2_cry", 33.70, .80, .88, .45)]), ("One last push", [("mw_m2", .78, .42, .72, .3)]), ("Held, then gone", [("david", .10, .55, .68, .4)])]},
+}
 H["oracle"][2]["attack"][3] = ("Certain", [("gf1_hit", 1.99, .30, .80)])
 
 
 def main():
     meta, bad = [], []
+    for h, snd in AGAIN.items():   # lettered on from the first ones
+        for q, t in snd.items():
+            H[h][2][q] = H[h][2][q] + t
     for h, (name, who, snd) in H.items():
         for s, takes in snd.items():
             for i, (text, cuts) in enumerate(takes):
@@ -137,7 +149,7 @@ def main():
                 if len(steps(y.T, SR, 4, 16)) > 1:
                     y = single(y)
                 n = y.shape[1] / SR
-                L = "ABCDEFGH"[i]
+                L = "ABCDEFGHIJKL"[i]
                 p = "%s_%s_%s.wav" % (h, s, L)
                 z = LC.build(n, [(y, 0, 0)], LUFS[s], fade=0.02, top=11000, low=70)
                 LC.dsp.save(os.path.join(OUT, p), z)

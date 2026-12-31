@@ -196,10 +196,10 @@ func has_sound(id: String) -> bool:
 func voice_of(enemy_key: String) -> String:
 	return String(creatures.get(enemy_key, "human_male"))
 
-## A hero's voice family by calling: "hero_female" or "hero_male" (data/audio_events.json "hero_voices"). A subclass
+## A hero's voice by calling: each has their own ("voice.bulwark.attack"; data/audio_events.json "hero_voices"). A subclass
 ## rig ("oracle__augur") speaks as its calling.
 func hero_voice(key: String) -> String:
-	return "hero_" + String(hero_voices.get(key.get_slice("__", 0), "male"))
+	return String(hero_voices.get(key.get_slice("__", 0), "hero_male"))
 
 ## Which kind of hit a character lands, by rig key (fist, hammer, staff, crush, sword, axe, dagger, spear, bite, swarm, claw,
 ## pincer, lash, tentacle; tools/audio/hits/kinds.py). A subclass rig ("bulwark__x") falls back to its calling's.

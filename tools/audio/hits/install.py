@@ -9,13 +9,14 @@ M = json.load(open(os.path.join(out, "meta.json")))["takes"]
 SEL = json.load(open(os.path.join(HERE, "sel.json")))
 CODE = open(os.path.join(HERE, "build.py")).read()
 ROUND = {k: "52" for k in ("dagger", "bite", "claw", "lash", "tentacle", "blocked", "zero")}   # the others: 51
-WAIT = ("spear", "pincer")   # still being picked
-LUFS = {"fist": -18, "hammer": -14.5, "staff": -17, "crush": -14, "sword": -17, "axe": -16.5, "swarm": -17, "dagger": -19, "bite": -15.5, "claw": -16, "lash": -16.5, "tentacle": -16, "blocked": -17, "zero": -23}
+WAIT = ()   # kinds still being picked
+ROUND.update(spear="53", pincer="53")
+LUFS = {"fist": -18, "hammer": -14.5, "staff": -17, "crush": -14, "sword": -17, "axe": -16.5, "swarm": -17, "dagger": -19, "bite": -15.5, "claw": -16, "lash": -16.5, "tentacle": -16, "blocked": -17, "zero": -23, "spear": -16, "pincer": -15.5}
 DESC = {"fist": "fist, or anything soft and close", "hammer": "hammer, mace, bell or shovel: iron that rings", "staff": "staff, pole or club: hollow wood",
         "crush": "a giant, a great beast or a falling weight", "sword": "sword: a slice that rings", "axe": "axe or cleaver: a chop that stops dead",
         "dagger": "dagger, needle or rapier", "spear": "spear, pike, harpoon or arrow", "bite": "jaws", "swarm": "a swarm: many tiny bites", "claw": "claws",
         "pincer": "pincers, mandibles or shears", "lash": "whip, chain or cable", "tentacle": "tentacle, tongue or wet tail", "blocked": "", "zero": ""}
-UNTIL = {"spear": "hit.pierce", "pincer": "hit.claw"}
+UNTIL = {}
 E = json.load(open("data/audio_events.json")); ev = E["events"]
 S = json.load(open(A + "sources.json"))
 imp = open(A + "cast/lightning/lightning_05.wav.import").read()
@@ -58,6 +59,11 @@ for kind, d in DESC.items():
     print(k, len(files), "takes,", len(S[k]["sources"]), "recordings")
 ev["hit.physical"]["fallback"] = "hit.fist"
 ev["hit.bill"]["fallback"], ev["hit.bolt"]["fallback"] = "hit.axe", "hit.spear"
+for f in ev.pop("hit.pierce", {}).get("files", []):   # dagger and spear took its place
+    for x in (A + f, A + f + ".import"):
+        os.path.exists(x) and os.remove(x)
+    S.pop("hit.pierce", None)
+    os.path.exists("tools/audio/recipes/hit.pierce.json") and os.remove("tools/audio/recipes/hit.pierce.json")
 ev["hit.blunt"]["desc"] = "a wooden thud: the spoils box being prised open"
 if "hit.blade" in ev:
     for f in ev.pop("hit.blade")["files"]:

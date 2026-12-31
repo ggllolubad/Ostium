@@ -1,0 +1,14 @@
+{
+ "event": "hit.spear",
+ "bus": "sfx",
+ "variants": 2,
+ "lufs": -16,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "spear_01",
+  "spear_02"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes L, M of tools/audio/hits/build.py (Listening Room round 53)."
+}

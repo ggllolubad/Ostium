@@ -3323,13 +3323,12 @@ func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: S
 			Sfx.play("intent." + ik, at)
 			return
 	else:
-		# a hero's voice: men grunt on a physical blow (not when casting); the Oracle and Hexweaver are casters, so their
-		# voice is an incantation, heard on every attack they make (Cole, 2026-12-03)
+		# a hero's own voice: an effort on a physical blow, a mumble under a spell (Cole, 2026-12-31: never a scream or a breath)
 		var hv := Sfx.hero_voice(String(u.get("key", "")))
-		if (hv == "hero_female" and effect in ["hit", "spell"]) or (effect == "hit" and kind != "cast") or (not own.is_empty() and own[1] != ""):   # a hook that only pulls is still a man's effort
+		if (effect == "hit" and kind != "cast") or (not own.is_empty() and own[1] != ""):   # a hook that only pulls is still a man's effort
 			Sfx.play("voice.%s.attack" % hv, at)
 		elif effect == "spell" or (effect == "hit" and kind == "cast"):
-			Sfx.play("voice.%s.cast" % hv, at)   # a man casting murmurs his own incantation
+			Sfx.play("voice.%s.cast" % hv, at)
 	if not own.is_empty():
 		Sfx.play(String(own[0]), at)
 	elif effect == "spell" or (effect != "hit" and elem != ""):

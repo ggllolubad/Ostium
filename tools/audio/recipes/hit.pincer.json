@@ -1,0 +1,14 @@
+{
+ "event": "hit.pincer",
+ "bus": "sfx",
+ "variants": 2,
+ "lufs": -15.5,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "pincer_01",
+  "pincer_02"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes K, N of tools/audio/hits/build.py (Listening Room round 53)."
+}

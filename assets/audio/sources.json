@@ -1921,17 +1921,6 @@
   ],
   "synth": []
  },
- "hit.pierce": {
-  "sources": [
-   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPArmr_Metal Shield Spin On Floor, Buckler MKH_344 Audio_Medieval Weapons Vol 2.wav",
-   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLFric_SWING SCRAPE Swift Melee Weapon Swing With A Long Blade 14_DDUMAIS_MWP2.wav",
-   "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/DSGNStngr_Action Deploy Units Sword Slice Special Move Layered Swish 04_ESM_TDG.wav"
-  ],
-  "synth": []
- },
  "hit.toxin": {
   "sources": [
    "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various16.wav",
@@ -5394,6 +5383,180 @@
    "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various05.wav",
    "Sonniss.com - GDC - Game Audio Bundle 5of5/Timothy McHugh - Gorification [HD]/gore - flesh guts gore impact blood squirt wet - hard - 49.wav",
    "Sonniss.com - GDC - Game Audio Bundle 5of5/Timothy McHugh - Gorification [HD]/gore - wood beating flesh wet blood splat - medium - 11.wav"
+  ],
+  "synth": []
+ },
+ "voice.bulwark.attack": {
+  "sources": [
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Humans/Male_Grunt-Shout_317.wav",
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_battle_shout_short_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.bulwark.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Humans/Male_Shout-of-Pain_132.wav",
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_battle_shout_short_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.bulwark.death": {
+  "sources": [
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Humans/Male_Shout-of-Pain_132.wav"
+  ],
+  "synth": []
+ },
+ "voice.billman.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Male 2 - Grunt - Battle Cry - Long - Ehrlund M1.wav",
+   "Sonniss GDC 2020/344 Audio - Medieval Battle/Male Warrior 2 Scream, Battle, War, Cry, Fight, Shout 3.wav"
+  ],
+  "synth": []
+ },
+ "voice.billman.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Male 2 - Grunt - Battle Cry - Long - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.billman.death": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Male 2 - Grunt - Battle Cry - Long - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.duelist.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Anime Fight Voices Vol. 1/VOXMale_Male Adventurer, Active Yell 19_344 Audio_Anime Fight Voices.wav",
+   "Sonniss GDC 2020/344 Audio - British Soldier Voices/Grunts 16.wav"
+  ],
+  "synth": []
+ },
+ "voice.duelist.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/The Chris Alan - Little Fighter Guy - Vocalizations/Little Fighter Guy - Vocalizations - Crash Bump Fall_01.wav",
+   "Sonniss GDC 2018/The Chris Alan - Little Fighter Guy - Vocalizations/Little Fighter Guy - Vocalizations - Crash Bump Fall_10.wav",
+   "Sonniss GDC 2019/Articulated Sounds - Fight Vocalizations/EMOTE Joshua, Man, Pain Hurt Grunt Big 03.wav"
+  ],
+  "synth": []
+ },
+ "voice.pursuivant.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Male 1 - Breathing - Gasping - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.pursuivant.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Male 1 - Breathing - Gasping - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.pursuivant.death": {
+  "sources": [
+   "Sonniss GDC 2024/UberDuo - Inhale – Owen – Character Playset/HMNBrth_Human, Adult, Male, Exhale, Mouth, Dying_UberDuo_INHL_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.alchemist.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character Police Officer/VOXLaff_Police Officer Laugh Vocal Male 1.wav"
+  ],
+  "synth": []
+ },
+ "voice.alchemist.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character Police Officer/HMNCough_Police Officer Cough Vocal Male 11.wav"
+  ],
+  "synth": []
+ },
+ "voice.alchemist.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character Police Officer/HMNCough_Police Officer Cough Vocal Male 11.wav"
+  ],
+  "synth": []
+ },
+ "voice.elementalist.attack": {
+  "sources": [
+   "Sonniss GDC 2018/The Chris Alan - Hand-to-Hand Combat - Body Hits & Vocal Excursions/Hand-to-Hand Combat - Vocal Excursion - Male - Powering Up 14.wav"
+  ],
+  "synth": []
+ },
+ "voice.elementalist.hurt": {
+  "sources": [
+   "Sonniss GDC 2019/Articulated Sounds - Fight Vocalizations/EMOTE Joshua, Man, Pain Hurt Grunt Big 03.wav"
+  ],
+  "synth": []
+ },
+ "voice.vessel.attack": {
+  "sources": [
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_death_low_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.vessel.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_death_low_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.vessel.death": {
+  "sources": [
+   "Sonniss GDC 2017/Gamemaster Audio -  Human Vocalizations/voice_male_b_death_low_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.oracle.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character British Female Detective/HMNBrth_British Detective Breathing Vocal Female Idle Annoyed Breath Grunt_ESM_AAAGCBFD.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Female 1 - Grunt - Getting Hit - Medium Intensity - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.oracle.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Female 1 - Grunt - Getting Hit - Medium Intensity - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.oracle.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - AAA Game Character British Female Detective/VOXReac_British Detective Pain Vocal Female Dying High Grunt Breath_ESM_AAAGCBFD.wav"
+  ],
+  "synth": []
+ },
+ "voice.hexweaver.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Female 3 - Grunt - Jumping and Landing - Long - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.hexweaver.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle7of14/Pole Position Production - The Grunts Library/Female 3 - Grunt - Jumping and Landing - Long - Ehrlund M1.wav"
+  ],
+  "synth": []
+ },
+ "voice.hexweaver.death": {
+  "sources": [
+   "Sonniss GDC 2019/AudioDesire - Voice Pack One - Emma/VO_001_Female_Pain_20.wav"
+  ],
+  "synth": []
+ },
+ "hit.spear": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Drop_Wood_Fienup_001.wav",
+   "Sonniss GDC 2016/SoundBits -  Just Gore _ Add On/Stab_Punch_Hit_136.wav",
+   "Sonniss GDC 2017/Fascinated Sound - Scene Shop Tool Box/Impact Nail Gun 01 Single Shot Compressed Air and Action.wav"
+  ],
+  "synth": []
+ },
+ "hit.pincer": {
+  "sources": [
+   "Coll Anderson - Gore/EFX SD GORE Snap 05 C.M.wav",
+   "Sonniss GDC 2019/Matt Script - Billiards/Billiards_Pool_Sports_sport_strike_hit_ball_shot_rail_collide_09.wav",
+   "Sonniss GDC 2024/InMotionAudio - Wood/WOODBrk_Snap09_InMotionAudio_Wood.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav"
   ],
   "synth": []
  }

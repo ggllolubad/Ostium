@@ -1,0 +1,14 @@
+{
+ "event": "voice.oracle.attack",
+ "bus": "voice",
+ "variants": 2,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "attack_01",
+  "attack_02"
+ ],
+ "by": "voices",
+ "note": "2026-12-31: takes A, D of tools/audio/voices/build.py (Listening Room round 53)."
+}

@@ -109,10 +109,9 @@ def build():
     for wc, d, fb in [("fist", "a fist, or anything soft and close", "hit.physical"), ("hammer", "hammer, mace, bell or shovel: iron that rings", "hit.physical"),
                       ("staff", "staff, pole or club: hollow wood", "hit.physical"), ("crush", "a giant, a great beast or a falling weight", "hit.physical"),
                       ("sword", "sword: a slice that rings", "hit.physical"), ("axe", "axe or cleaver: a chop that stops dead", "hit.physical"),
-                      ("pierce", "the old stab, until spear is picked", "hit.physical"),
-                      ("dagger", "dagger, needle or rapier", "hit.physical"), ("spear", "spear, pike, harpoon or arrow", "hit.pierce"),
+                      ("dagger", "dagger, needle or rapier", "hit.physical"), ("spear", "spear, pike, harpoon or arrow", "hit.physical"),
                       ("bite", "jaws", "hit.physical"), ("swarm", "a swarm: many tiny bites", "hit.physical"), ("claw", "claws", "hit.physical"),
-                      ("pincer", "pincers, mandibles or shears", "hit.claw"), ("lash", "whip, chain or cable", "hit.physical"),
+                      ("pincer", "pincers, mandibles or shears", "hit.physical"), ("lash", "whip, chain or cable", "hit.physical"),
                       ("tentacle", "tentacle, tongue or wet tail", "hit.physical")]:
         E["hit." + wc] = ev("SFX", "physical hit by %s (the striker's kind; heavy hits play lower and louder)" % d, 1, fallback=fb)
     E["hit.blunt"] = ev("SFX", "a wooden thud: the spoils box being prised open", 1, fallback="hit.physical")
@@ -264,6 +263,11 @@ def build():
                                                 pitch=[0.94, 1.06], fallback="voice.hero.%s" % m)
 
     E["voice.hero_male.cast"] = ev("Voice", "male hero casting: a murmured incantation", 2, vol_db=-4.0, pitch=[0.94, 1.06])
+    for h in heroes:   # every hero has a voice of their own (tools/audio/voices); the shared ones stand in for what is not picked yet
+        sx = "hero_" + HERO_VOICES.get(h, "male")
+        for m, d in [("attack", "a blow"), ("cast", "a spell, mumbled"), ("hurt", "hurt"), ("death", "dying")]:
+            E["voice.%s.%s" % (h, m)] = ev("Voice", "the %s's own voice: %s" % (h.capitalize(), d), 2, vol_db=-2.0, pitch=[0.96, 1.04], vol_jitter_db=1.0,
+                                           fallback="voice.%s.%s" % (sx, "attack" if m == "cast" and sx == "hero_female" else m))
 
     # --- ambience and music (looping, handled by the director's crossfading players)
     E["amb.abbey"] = ev("Ambience", "the garth: wind over stone, birds, brazier (no bell: it fell into the Drowned Kingdom)", 1, loop=True)
@@ -328,7 +332,7 @@ def build():
         "lufs": config.TARGET_LUFS,
         "worlds": WORLD_SPACE,
         "creatures": creatures,
-        "hero_voices": {k: HERO_VOICES.get(k, "male") for k in heroes},
+        "hero_voices": {k: k for k in heroes},
         "events": E,
     }
     ov_path = os.path.join(HERE, "events_overrides.json")

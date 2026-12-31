@@ -1,0 +1,15 @@
+{
+ "event": "voice.bulwark.hurt",
+ "bus": "voice",
+ "variants": 3,
+ "lufs": -19,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hurt_01",
+  "hurt_02",
+  "hurt_03"
+ ],
+ "by": "voices",
+ "note": "2026-12-31: takes A, B, C of tools/audio/voices/build.py (Listening Room round 53)."
+}

@@ -31,15 +31,17 @@ func _initialize() -> void:
 	ok(is_equal_approx(rv.room_size, float(A.worlds.drowned.room)), "world space applied (drowned reverb)")
 	# fallbacks
 	ok(A.resolve("hit.physical").get("id", "") == "hit.fist", "generic physical hit falls back to the fist")
-	for wc in ["fist", "hammer", "staff", "crush", "sword", "axe", "swarm", "dagger", "bite", "claw", "lash", "tentacle", "blocked"]:
+	for wc in ["fist", "hammer", "staff", "crush", "sword", "axe", "swarm", "dagger", "bite", "claw", "lash", "tentacle", "blocked", "spear", "pincer"]:
 		var hit: Dictionary = A.resolve("hit." + wc)
-		ok(hit.get("id", "") == "hit." + wc and hit.files.size() >= 3, "hit.%s has its own sounds, and several of them" % wc)
+		ok(hit.get("id", "") == "hit." + wc and hit.files.size() >= 2, "hit.%s has its own sounds, and several of them" % wc)
 	ok(A.weapons.values().all(func(w): return A.events.has("hit." + w) and A.has_sound("hit." + w)), "every fighter's kind of hit is heard")
 	ok(A.weapon_of("bulwark") == "hammer" and A.weapon_of("duelist") == "dagger" and A.weapon_of("billman") == "axe", "heroes strike with what they carry")
 	ok(A.weapon_of("duelist__no_such_sub") == "dagger", "a subclass rig falls back to its calling's weapon")
 	# the two later callings have the same set of sounds as the first seven, and their weapons' own on top (2026-12-25)
 	for c in ["alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel", "billman", "pursuivant"]:
 		ok(A.hero_voices.has(c) and A.weapons.has(c), "%s has a voice and a weapon" % c)
+		ok(A.hero_voice(c + "__any") == c and ["attack", "hurt"].all(func(p): return A.resolve("voice.%s.%s" % [c, p]).get("id", "") == "voice.%s.%s" % [c, p]), "%s strikes and is hurt in a voice of their own" % c)
+		ok(["cast", "death"].all(func(p): return A.has_sound("voice.%s.%s" % [c, p])), "%s is heard casting and dying" % c)
 	ok(Data.CARDS.keys().all(func(k): return A.resolve("card." + String(k).trim_suffix("+")).get("id", "") == "card.play"), "every card played has the one shared sound, upgraded ones too")
 	for id in ["act.bill", "act.hook", "act.bolt", "hit.bill", "hit.bolt", "armor.break", "status.spanned", "confess"]:
 		ok(A.resolve(id).get("id", "") == id, "%s has its own sound" % id)

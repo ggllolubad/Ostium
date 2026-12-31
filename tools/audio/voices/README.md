@@ -8,6 +8,11 @@ pitch-shifted: a voice is only played a little slower or faster. `steps.py` (in 
 Four sounds each: `attack`, `cast`, `hurt`, `death`. `sel.json` maps keys to recordings in the library, `round.py` puts them in the
 Listening Room (round 53, waiting for his picks).
 
-To install after the picks: events `voice.<calling>.<sound>` with the shared `voice.hero_male` / `voice.hero_female` as fallback, and
-`Audio.hero_voice` / `main.gd` `_act_sound` asking for the calling's own (today they ask for hero_male or hero_female, and the
-women's `attack` plays on spells too).
+**Round 53.** Everything he kept is in the game (`install.py`, `PICKS`). Sent back: every spell voice ("casting should be mumbles or
+something, not a scream and not a breath"), Bulwark D ("a little longer and less cut off"), and the Duelist's and Elementalist's deaths.
+
+**Round 54.** `mumble.py` takes a real speaker for each hero and half closes the mouth: consonants become voice, vowels move less,
+the top rolls off, and the voice never stops between syllables. The Vessel is several people at once. Waiting for his picks.
+
+In the game `Audio.hero_voice` gives each calling its own voice (`voice.bulwark.attack`), with the shared `voice.hero_male` or
+`voice.hero_female` under anything not picked yet. `attack` plays on a physical blow, `cast` under a spell.

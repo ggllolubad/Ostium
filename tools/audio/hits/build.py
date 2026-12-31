@@ -253,7 +253,7 @@ ONE = {   # letter, description, layers (recording, seconds, options, dB), fall,
   ("G", "Off the water", [("x_fish", .08, D(hi=2500, r=.6), 0), ("x_wb14", .11, D(low=.8, hi=1200), -1)], .13, .02),
   ("H", "Dull and deep", [("g_mud", .06, D(low=1, hi=1300, r=.75), 0), ("g_splt", 0.0, D(hi=1800, r=.5), -8)], .14, .025)]),
 }
-KEPT = {"hit.dagger": "BCDE", "hit.spear": "E", "hit.bite": "BDG", "hit.claw": "CDE", "hit.lash": "AFG", "hit.tentacle": "ACE", "hit.blocked": "ADF", "hit.zero": "CE"}   # round 52
+KEPT = {"hit.dagger": "BCDE", "hit.spear": "LM", "hit.pincer": "KN", "hit.bite": "BDG", "hit.claw": "CDE", "hit.lash": "AFG", "hit.tentacle": "ACE", "hit.blocked": "ADF", "hit.zero": "CE"}   # round 52; spear and pincer, round 53
 SHAPE = {"hit.claw": dict(hold=.11), "hit.lash": dict(air=.3, hold=.006), "hit.pincer": dict(hold=.01), "hit.dagger": dict(hold=.02), "hit.tentacle": dict(hold=.03)}
 
 

@@ -839,26 +839,6 @@
    "status": "final",
    "recipe_hash": "f795a7d6d4"
   },
-  "hit.pierce": {
-   "bus": "SFX",
-   "desc": "physical hit by rapier, spear, dagger or arrow: a sharp stab (the striker's weapon class; heavy hits play lower and louder)",
-   "tier": 1,
-   "files": [
-    "hit/pierce/pierce_01.wav",
-    "hit/pierce/pierce_04.wav"
-   ],
-   "vol_db": 0.0,
-   "pitch": [
-    0.96,
-    1.04
-   ],
-   "vol_jitter_db": 1.5,
-   "max_poly": 4,
-   "cooldown": 0.03,
-   "fallback": "hit.physical",
-   "status": "final",
-   "recipe_hash": "0802215c67"
-  },
   "hit.claw": {
    "bus": "SFX",
    "desc": "physical hit by claws (the striker's kind; heavy hits play lower and louder)",
@@ -31231,8 +31211,13 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "hit.pierce",
-   "files": []
+   "fallback": "hit.physical",
+   "files": [
+    "hit/spear/spear_01.wav",
+    "hit/spear/spear_02.wav"
+   ],
+   "status": "final",
+   "recipe_hash": "8cf05aff46"
   },
   "hit.swarm": {
    "bus": "SFX",
@@ -31267,8 +31252,13 @@
    "vol_jitter_db": 1.5,
    "max_poly": 4,
    "cooldown": 0.03,
-   "fallback": "hit.claw",
-   "files": []
+   "fallback": "hit.physical",
+   "files": [
+    "hit/pincer/pincer_01.wav",
+    "hit/pincer/pincer_02.wav"
+   ],
+   "status": "final",
+   "recipe_hash": "19ccd92eff"
   },
   "hit.tentacle": {
    "bus": "SFX",
@@ -31290,17 +31280,679 @@
    ],
    "status": "final",
    "recipe_hash": "c3b6b2fffa"
+  },
+  "voice.bulwark.attack": {
+   "bus": "Voice",
+   "desc": "the Bulwark's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/bulwark/attack/attack_01.wav",
+    "voice/bulwark/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "f671e674ea"
+  },
+  "voice.bulwark.cast": {
+   "bus": "Voice",
+   "desc": "the Bulwark's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.bulwark.hurt": {
+   "bus": "Voice",
+   "desc": "the Bulwark's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/bulwark/hurt/hurt_01.wav",
+    "voice/bulwark/hurt/hurt_02.wav",
+    "voice/bulwark/hurt/hurt_03.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "3d356d783f"
+  },
+  "voice.bulwark.death": {
+   "bus": "Voice",
+   "desc": "the Bulwark's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/bulwark/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "de875425ab"
+  },
+  "voice.billman.attack": {
+   "bus": "Voice",
+   "desc": "the Billman's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/billman/attack/attack_01.wav",
+    "voice/billman/attack/attack_02.wav",
+    "voice/billman/attack/attack_03.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "614fddc1e7"
+  },
+  "voice.billman.cast": {
+   "bus": "Voice",
+   "desc": "the Billman's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.billman.hurt": {
+   "bus": "Voice",
+   "desc": "the Billman's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/billman/hurt/hurt_01.wav",
+    "voice/billman/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "fe5d4c9c09"
+  },
+  "voice.billman.death": {
+   "bus": "Voice",
+   "desc": "the Billman's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/billman/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "4019e541e2"
+  },
+  "voice.duelist.attack": {
+   "bus": "Voice",
+   "desc": "the Duelist's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/duelist/attack/attack_01.wav",
+    "voice/duelist/attack/attack_02.wav",
+    "voice/duelist/attack/attack_03.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "8953b85d28"
+  },
+  "voice.duelist.cast": {
+   "bus": "Voice",
+   "desc": "the Duelist's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.duelist.hurt": {
+   "bus": "Voice",
+   "desc": "the Duelist's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/duelist/hurt/hurt_01.wav",
+    "voice/duelist/hurt/hurt_02.wav",
+    "voice/duelist/hurt/hurt_03.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "499a44466c"
+  },
+  "voice.duelist.death": {
+   "bus": "Voice",
+   "desc": "the Duelist's own voice: dying",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death"
+  },
+  "voice.pursuivant.attack": {
+   "bus": "Voice",
+   "desc": "the Pursuivant's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/pursuivant/attack/attack_01.wav",
+    "voice/pursuivant/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "ce26d6f054"
+  },
+  "voice.pursuivant.cast": {
+   "bus": "Voice",
+   "desc": "the Pursuivant's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.pursuivant.hurt": {
+   "bus": "Voice",
+   "desc": "the Pursuivant's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/pursuivant/hurt/hurt_01.wav",
+    "voice/pursuivant/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "4c86bb9b54"
+  },
+  "voice.pursuivant.death": {
+   "bus": "Voice",
+   "desc": "the Pursuivant's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/pursuivant/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "f9418b3cc5"
+  },
+  "voice.alchemist.attack": {
+   "bus": "Voice",
+   "desc": "the Alchemist's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/alchemist/attack/attack_01.wav",
+    "voice/alchemist/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "e437177dcd"
+  },
+  "voice.alchemist.cast": {
+   "bus": "Voice",
+   "desc": "the Alchemist's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.alchemist.hurt": {
+   "bus": "Voice",
+   "desc": "the Alchemist's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/alchemist/hurt/hurt_01.wav",
+    "voice/alchemist/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "a48ae78d6d"
+  },
+  "voice.alchemist.death": {
+   "bus": "Voice",
+   "desc": "the Alchemist's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/alchemist/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "c3bfad515d"
+  },
+  "voice.elementalist.attack": {
+   "bus": "Voice",
+   "desc": "the Elementalist's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/elementalist/attack/attack_01.wav",
+    "voice/elementalist/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "aa766eb23c"
+  },
+  "voice.elementalist.cast": {
+   "bus": "Voice",
+   "desc": "the Elementalist's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.elementalist.hurt": {
+   "bus": "Voice",
+   "desc": "the Elementalist's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/elementalist/hurt/hurt_01.wav",
+    "voice/elementalist/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "cd91305e48"
+  },
+  "voice.elementalist.death": {
+   "bus": "Voice",
+   "desc": "the Elementalist's own voice: dying",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death"
+  },
+  "voice.vessel.attack": {
+   "bus": "Voice",
+   "desc": "the Vessel's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/vessel/attack/attack_01.wav",
+    "voice/vessel/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.attack",
+   "status": "final",
+   "recipe_hash": "6ddad2556d"
+  },
+  "voice.vessel.cast": {
+   "bus": "Voice",
+   "desc": "the Vessel's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.cast"
+  },
+  "voice.vessel.hurt": {
+   "bus": "Voice",
+   "desc": "the Vessel's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/vessel/hurt/hurt_01.wav",
+    "voice/vessel/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.hurt",
+   "status": "final",
+   "recipe_hash": "ce287b6861"
+  },
+  "voice.vessel.death": {
+   "bus": "Voice",
+   "desc": "the Vessel's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/vessel/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_male.death",
+   "status": "final",
+   "recipe_hash": "e5e59eb14f"
+  },
+  "voice.oracle.attack": {
+   "bus": "Voice",
+   "desc": "the Oracle's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/oracle/attack/attack_01.wav",
+    "voice/oracle/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.attack",
+   "status": "final",
+   "recipe_hash": "181446303f"
+  },
+  "voice.oracle.cast": {
+   "bus": "Voice",
+   "desc": "the Oracle's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.attack"
+  },
+  "voice.oracle.hurt": {
+   "bus": "Voice",
+   "desc": "the Oracle's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/oracle/hurt/hurt_01.wav",
+    "voice/oracle/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.hurt",
+   "status": "final",
+   "recipe_hash": "d58cb37f3d"
+  },
+  "voice.oracle.death": {
+   "bus": "Voice",
+   "desc": "the Oracle's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/oracle/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.death",
+   "status": "final",
+   "recipe_hash": "b6b0a9f0d3"
+  },
+  "voice.hexweaver.attack": {
+   "bus": "Voice",
+   "desc": "the Hexweaver's own voice: a blow",
+   "tier": 2,
+   "files": [
+    "voice/hexweaver/attack/attack_01.wav",
+    "voice/hexweaver/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.attack",
+   "status": "final",
+   "recipe_hash": "72f599158e"
+  },
+  "voice.hexweaver.cast": {
+   "bus": "Voice",
+   "desc": "the Hexweaver's own voice: a spell, mumbled",
+   "tier": 2,
+   "files": [],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.attack"
+  },
+  "voice.hexweaver.hurt": {
+   "bus": "Voice",
+   "desc": "the Hexweaver's own voice: hurt",
+   "tier": 2,
+   "files": [
+    "voice/hexweaver/hurt/hurt_01.wav",
+    "voice/hexweaver/hurt/hurt_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.hurt",
+   "status": "final",
+   "recipe_hash": "d45fb78b2a"
+  },
+  "voice.hexweaver.death": {
+   "bus": "Voice",
+   "desc": "the Hexweaver's own voice: dying",
+   "tier": 2,
+   "files": [
+    "voice/hexweaver/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.hero_female.death",
+   "status": "final",
+   "recipe_hash": "ac1fdd0364"
   }
  },
  "hero_voices": {
-  "alchemist": "male",
-  "bulwark": "male",
-  "duelist": "male",
-  "elementalist": "male",
-  "hexweaver": "female",
-  "oracle": "female",
-  "vessel": "male",
-  "billman": "male",
-  "pursuivant": "male"
+  "alchemist": "alchemist",
+  "bulwark": "bulwark",
+  "duelist": "duelist",
+  "elementalist": "elementalist",
+  "hexweaver": "hexweaver",
+  "oracle": "oracle",
+  "vessel": "vessel",
+  "billman": "billman",
+  "pursuivant": "pursuivant"
  }
 }
