@@ -1527,134 +1527,145 @@
  },
  "conj.fire+frost": {
   "sources": [
-   "2015/Coll Anderson - Car Destruction/EFX EXT Shattered Glass Impact 10 A.wav",
-   "2015/Coll Anderson - Metal Plate/EFX SD Metal plate bang 01 B.M.wav",
-   "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hotiron,water,squelch,sizzle,rough,popping.M.wav",
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav"
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Ice Shard Projectile_Launch_01.wav",
+   "Sonniss GDC 2020/David Dumais Audio - Ice & Frost Magic 1/Magic_Spells_Impact_Ice13.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Impact_01.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Launch_01.wav",
+   "Basic Spell Impacts/Ice Spell Impacts/Ice Spell Impact 4.wav",
+   "Sonniss GDC 2024/Justsoundeffects - Water in Motion/WATRFizz_Fizzing Effervescent Tablets 03_JSE_WIM_Mono.wav"
   ],
   "synth": []
  },
  "conj.fire+lightning": {
   "sources": [
-   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")",
-   "asset:hit/fire/fire_04.wav",
-   "asset:cast/fire/fire_01.wav"
+   "Sonniss GDC 2023/InspectorJ - Essentials 01 Thunder/THUN_InsJ_Thunder_Extremely-Close_03.wav",
+   "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav",
+   "Sonniss GDC 2026/Federico Soler - Effective Trailer Booms Vol. 2/EffectiveTrailer_Booms_Vol2_214.wav",
+   "Sonniss GDC 2026/Ivo Vicic - Campfire - Bonfire FX/24 Campfire, Dropping Fresh Pine Branches in Fire, Crackling, Sizzling Strong, Close 02.wav",
+   "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_ElectricitySpells_Spell2-002.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
   ],
   "synth": []
  },
  "conj.fire+toxin": {
   "sources": [
-   "2015/Coll Anderson - Guns/EFX EXT Mortar Explosion 08.wav",
-   "2015/Timothy McHugh - Gorification [HD]/gore - flesh guts gore impact blood squirt wet - medium - 104.wav",
-   "Sonniss GDC 2026/Cinematic Sound Design - Colossal Impacts/Woosh Debris.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Anime Game/EXPLDsgn_Explosion Small Blast Enemy Death Crunchy Boom Cartoon Noisy Crash Impact Delay 03_ESM_AG.wav"
+   "Basic Spell Impacts/Fire Spell Impacts/Fire Spell Impact 1.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Impact_02.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various05.wav"
   ],
   "synth": []
  },
  "conj.fire+void": {
   "sources": [
-   "2015/Soundopolis - Foley Plus_Full/Lighter_Blue Flame_E_Light_Fienup_001.wav",
-   "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/FIRECrkl_Fire Crackling, Popping, Witch's Cauldron_344 Audio_Haunting Ambiences Vol 5.wav",
-   "Sonniss GDC 2026/344 Audio - Haunting Ambiences Vol. 5/HMNBrth_Respirator, Specimen Breathing, Mad Scientist Lab_344 Audio_Haunting Ambiences Vol 5.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/FIREWhsh_Whoosh Fire Deep Growl Monster Saturated Crisp 03_ESM_EMWI.wav"
+   "Sonniss GDC 2020/Stefano Cremona - Explosions/DeepExplosion02.wav",
+   "Sonniss GDC 2020/Bluezone - Mountain Dweller - Orc Sound Effects/Bluezone_BC0261_mountain_dweller_texture_fire_whoosh_003.wav",
+   "Sonniss GDC 2018/Soundrangers - Whooshes And Transitions/torch_whoosh_20.wav",
+   "Sonniss GDC 2019/344 Audio - Low Frequency Elements/Explosive Hit 10 Filtered, Low End.wav",
+   "Sonniss GDC 2019/Airborne Sound - Airy Whooshes/Whoosh,Sound Design,Airy,Full,Forceful,Soft.wav"
   ],
   "synth": []
  },
  "conj.fire+water": {
   "sources": [
-   "2015/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hotiron,water,squelch,sizzle,rough,popping.M.wav",
-   "2015/Sound Ex Machina - Kitchen Sounds 1.2/Boiling Water in a Coffee Pot.wav",
-   "2015/Soundopolis - Foley Plus_Full/Sizzle_Frying Pan_Fienup_001.wav",
-   "2015/Soundopolis - Water 01/Splash_Dive_Fienup_002.wav"
+   "Sonniss GDC 2016/Mattia Cellotto - Rocks Momentum/Glacial Lake - Large Size Rock Splashes - 5 Meters. Water,Splash,Large,Rock,Impact,Various_06.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Fireball Launch_01.wav",
+   "Sonniss GDC 2024/Justsoundeffects - Water in Motion/WATRFizz_Fizzing Effervescent Tablets 03_JSE_WIM_Mono.wav"
   ],
   "synth": []
  },
  "conj.frost+lightning": {
   "sources": [
-   "2015/Mechanical Wave - Foley Session 01/Chain Metal Drop On Floor_VS 02.wav",
-   "Sonniss GDC 2026/344 Audio - Antique Luggage/OBJLug_Suitcase Being Locked, Antique Suitcase 1_344 Audio_Antiques - Luggage.wav",
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, crack, ice block snapping-001.wav",
-   "Sonniss GDC 2026/Epic Stock Media - HD Lock And Mechanism Sound Design Kit/MECHLtch_Click Deep Mechanism Latch Button Nearfield Thunk 02_ESM_HDLM.wav",
-   "Sonniss GDC 2026/InMotionAudio - Arc/ELECBuzz_Buzz27_InMotionAudio_Arc.wav"
+   "Basic Spell Impacts/Ice Spell Impacts/Ice Spell Impact 3.wav",
+   "Basic Spell Impacts/Lightning Spell Impacts/Lightning Spell Impact 1.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/InspectorJ - Essentials 04 Chains/CHAINImpt_InsJ_Chains_Metal_Dropping_Close_01-03.wav"
   ],
   "synth": []
  },
  "conj.frost+toxin": {
   "sources": [
-   "2015/Eiravaein Works - Vaeyan II/AeroratedIce,crackle,three,pulses,gurgling,dynamic,harsh,medium.M.wav",
-   "2015/Mattia Cellotto - Crunch Mode/Frozen,Celery,Crunch,Break,Ice,Sheet,Various01.wav",
-   "2015/Mattia Cellotto - Crunch Mode/Leeks,Break,Bone,Crack,Body,Arm13.wav",
-   "2015/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Medium,Movement,Various09.wav",
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+   "Basic Spell Impacts/Ice Spell Impacts/Ice Spell Impact 3.wav",
+   "Sonniss GDC 2020/Bluezone - Cave Creature Sound Effects/Bluezone_BC0272_creature_texture_mud_006.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/BluezoneCorp - Ice Cracking/Bluezone_BC0278_ice_crack_break_002.wav"
   ],
   "synth": []
  },
  "conj.frost+void": {
   "sources": [
-   "2015/SoundMorph - Sinematic/Sinematic - Risers_02.wav",
-   "2015/Timothy McHugh - Gorification [HD]/gore - large metal knife ring - 8.wav",
-   "Sonniss GDC 2026/Alexander Kopeikin - 100 kHz Designed Ice/ice, block of ice crushed, heavy-015.wav",
-   "Sonniss GDC 2026/Jake Fielding - Cinematic Horn Braams/DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32.wav"
+   "Sonniss GDC 2019/L.A. Sounds - Transition Movement Pack 002/Whoosh Vacuum Movement Medium.wav",
+   "Sonniss GDC 2018/c2caudio – Sci Fi Audio Samples/Explosion Warped.wav",
+   "Sonniss GDC 2020/David Dumais Audio - Ice & Frost Magic 1/Magic_Spells_Impact_Ice13.wav",
+   "Fantasy SFX Pack Vol 1/Single_Fantasy SFX Pack Vol 1_Ice Shard  Projectile_Impact_01.wav",
+   "Sonniss GDC 2018/Gregor Quendel - Designed Ice/Designed Ice - EVO23 - Melodic cracking texture 2.wav",
+   "Sonniss GDC 2020/Stefano Cremona - Explosions/DeepExplosion02.wav"
   ],
   "synth": []
  },
  "conj.frost+water": {
   "sources": [
-   "2015/Eiravaein Works - Vaeyan I/IceBlocks,impact,cracked,tinypieces,scatter,slide,concrete,chunky,ambiance.M.wav",
-   "2015/Membrans - Ice Cold Sound Pack 01/Ice Cube In The Glass 09.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Tower Defense Game/ICEBrk_Skill Freeze Whoosh Break Impact Layered Movement Shatter 03_ESM_TDG.wav"
+   "Basic Spell Impacts/Water Spell Impacts/Water Spell Impact 5.wav",
+   "Basic Spell Impacts/Ice Spell Impacts/Ice Spell Impact 4.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/BluezoneCorp - Ice Cracking/Bluezone_BC0278_ice_crack_break_002.wav"
   ],
   "synth": []
  },
  "conj.lightning+toxin": {
   "sources": [
-   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")",
-   "asset:hit/toxin/toxin_03.wav"
+   "Sonniss GDC 2026/Epic Stock Media - Halloween Game - Haunted House and Horror Audio Scare Kit/GORESplt_Gore Designed Transient Heavy Impact Smash 01_ESM_HALG.wav",
+   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav",
+   "Sonniss GDC 2023/LukasTvrdon - Design Source 192/Bubbles in Glass Bottle Small, Gurgles, Higher Pitched.wav",
+   "Sonniss GDC 2023/InspectorJ - Essentials 01 Thunder/THUN_InsJ_Thunder_Extremely-Close_03.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
   ],
   "synth": []
  },
  "conj.lightning+void": {
   "sources": [
-   "2015/Mechanical Wave - Sci-Fi-Invaders/Heavy Magical Explosion_SI 03.wav",
-   "2015/Soundopolis - Natures Fury_Thunder/Thunder_Crack_Fienup_016.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
-   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
+   "Sonniss GDC 2019/L.A. Sounds - Transition Movement Pack 002/Whoosh Vacuum Movement Medium.wav",
+   "Sonniss GDC 2018/c2caudio – Sci Fi Audio Samples/Explosion Warped.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Rogue Waves - Druid Magic/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+   "Sonniss GDC 2020/Stefano Cremona - Explosions/DeepExplosion02.wav",
+   "Sonniss GDC 2023/InspectorJ - Essentials 01 Thunder/THUN_InsJ_Thunder_Extremely-Close_03.wav",
+   "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_ElectricitySpells_Spell2-002.wav"
   ],
   "synth": []
  },
  "conj.lightning+water": {
   "sources": [
-   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")",
-   "asset:hit/water/water_01.wav",
-   "asset:cast/water/water_01.wav"
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_WaterExplosions_Explosion2-004.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcPowerUpDesign04_InMotionAudio_Arc.wav"
   ],
   "synth": []
  },
  "conj.toxin+void": {
   "sources": [
-   "2015/Coll Anderson - Gore/EFX SD Flesh Pry Gristle 05.wav",
-   "2015/RDGSFX002 - Creatures/Creature Hiss 4.M.wav",
-   "Sonniss GDC 2026/Alexander Kopeikin - Emotion and Magic/magic, drone, tension, spellbound, evanescence-002.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Anime Game/DSGNMisc_Misc Monster Tentacle Modulated Creature Shadow Abstract Swept Wobble Lfo 02_ESM_AG.wav"
+   "Sonniss GDC 2018/c2caudio – Sci Fi Audio Samples/Explosion Warped.wav",
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Rogue Waves - Druid Magic/MAGEvil_Dark Spell Dark Energy Attack_RogueWaves_DruidMagic.wav",
+   "Sonniss GDC 2020/Fox Audio Post-Production - Ghost Whoosh – Male&Female/SFX_Ghost_Whoosh_Male_10.wav",
+   "Sonniss GDC 2020/Bluezone - Cave Creature Sound Effects/Bluezone_BC0272_creature_texture_mud_006.wav",
+   "Sonniss GDC 2020/Stefano Cremona - Explosions/DeepExplosion02.wav",
+   "Sonniss GDC 2020/Articulated Sounds - Magic Elements vol.2/CHEMICAL ACID Sizzle, Burn, Short 02.wav"
   ],
   "synth": []
  },
  "conj.toxin+water": {
   "sources": [
-   "2015/Eiravaein Works - Vaeyan II/Liquids,gingerbeer,pour,plop,gurgling,fizzy,effervescent,close.M.wav",
-   "2015/Mattia Cellotto - The Borax Experiment/Borax,Impact,Slime,Gore,Various22.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav",
-   "Sonniss GDC 2026/SoundBits - Vox Bestiae - Source Elements/CREAAqua_Aquatic Creature Gurgling 2_SNDBTS_VB-SE.wav"
+   "Sonniss GDC 2019/BlueZone - Lake Wave Sound Effects/Bluezone_BC0252_isolated_lake_wave_short_06.wav",
+   "Sonniss GDC 2020/Bluezone - Cave Creature Sound Effects/Bluezone_BC0272_creature_texture_mud_006.wav",
+   "Sonniss GDC 2020/Articulated Sounds - Magic Elements vol.2/CHEMICAL ACID Sizzle, Burn, Short 02.wav",
+   "Sonniss GDC 2020/Articulated Sounds - Bubbles Water & Aquariums/LIQUID BUBBLE Sequence, Medium Force, 04.wav"
   ],
   "synth": []
  },
  "conj.void+water": {
   "sources": [
-   "2015/Soundopolis - Underwater/Underwater_Breathing_Fienup_002.wav",
-   "2015/Soundopolis - Underwater/Underwater_Bubbles_Deep_Fienup_016.wav",
-   "2015/Varazuvi - Underwater Whale/Whale Call Low (echo) 9.wav",
-   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05_ESM_EMWI.wav"
+   "Sonniss GDC 2019/BlueZone - Lake Wave Sound Effects/Bluezone_BC0252_isolated_lake_wave_02_04.wav",
+   "Sonniss GDC 2019/BlueZone - Lake Wave Sound Effects/Bluezone_BC0252_isolated_lake_wave_short_06.wav",
+   "Sonniss GDC 2024/InMotionAudio - Submerge/WATRImpt_Impact20_InMotionAudio_Submerge.wav",
+   "Sonniss GDC 2018/SoundMorph - ELEMENTAL/Elemental - Water Bubbles Big_4.wav",
+   "Sonniss GDC 2020/Stefano Cremona - Explosions/DeepExplosion02.wav",
+   "Sonniss GDC 2019/344 Audio - Low Frequency Elements/Explosive Hit 10 Filtered, Low End.wav"
   ],
   "synth": []
  },

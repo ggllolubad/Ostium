@@ -38,3 +38,7 @@ their first takes; Plasma, Electrocute and Neurotoxin keep round 47's.
 Round 49 shows each Conjunction's effect beside its sounds: clips filmed on branch `motion-revamp` with
 `tools/audio/listen/conj_film.gd.txt` (its `tests/elements_film.gd`, always the same foe), cut from the first frame of the
 effect so the clip and the sound start together, as in the game. Film again if the effects change.
+
+The fifteen Conjunctions went in with `install_conj.py` (Cole's picks, round 49): Thermal Shock New 2, Plasma A, Scald New 1,
+Combust A, Hollow Flame Deep 2, Lockdown D, Freeze A, Cryo-rot C, Absolute Zero Deep 1, Electrocute C, Neurotoxin B,
+Discharge Deep 1, Toxic Pool New 2, Drown Deep 2, Blight Deep 2. Thermal Shock, Scald, Combust and Absolute Zero use JC Sounds too.

@@ -1,4 +1,4 @@
-"""Lightning, rebuilt from licensed recordings only (2026-12-30). Replaces the five sounds in lightning_redo that were
+"""Lightning, rebuilt from licensed recordings only (2026-12-30). Replaces the five sounds that were
 cut from a video. Nothing here reads those files.
 
 Rules carried over from Cole's December rounds: no shrill top (roll off above about 9 kHz), some static flair on the cast,

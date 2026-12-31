@@ -1592,7 +1592,7 @@
    "desc": "Conjunction: Thermal Shock (fire + frost)",
    "tier": 1,
    "files": [
-    "conj/fire_frost/fire_frost_03.wav"
+    "conj/fire_frost/fire_frost_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1603,14 +1603,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "648c5b9be8"
+   "recipe_hash": "4daab7d67e"
   },
   "conj.fire+lightning": {
    "bus": "SFX",
    "desc": "Conjunction: Plasma (fire + lightning)",
    "tier": 1,
    "files": [
-    "conj/fire_lightning/fire_lightning_03.wav"
+    "conj/fire_lightning/fire_lightning_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1621,14 +1621,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "54bb2ea8d4"
+   "recipe_hash": "58d30fc209"
   },
   "conj.fire+water": {
    "bus": "SFX",
    "desc": "Conjunction: Scald (fire + water)",
    "tier": 1,
    "files": [
-    "conj/fire_water/fire_water_04.wav"
+    "conj/fire_water/fire_water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1639,14 +1639,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "9bc50c6d0d"
+   "recipe_hash": "4bdcbf6ebc"
   },
   "conj.fire+toxin": {
    "bus": "SFX",
    "desc": "Conjunction: Combust (fire + toxin)",
    "tier": 1,
    "files": [
-    "conj/fire_toxin/fire_toxin_03.wav"
+    "conj/fire_toxin/fire_toxin_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1657,14 +1657,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "bb999a7ac4"
+   "recipe_hash": "afc28bde00"
   },
   "conj.fire+void": {
    "bus": "SFX",
    "desc": "Conjunction: Hollow Flame (fire + void)",
    "tier": 1,
    "files": [
-    "conj/fire_void/fire_void_03.wav"
+    "conj/fire_void/fire_void_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1675,14 +1675,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "d09e4edc50"
+   "recipe_hash": "6f7e8743d6"
   },
   "conj.frost+lightning": {
    "bus": "SFX",
    "desc": "Conjunction: Lockdown (frost + lightning)",
    "tier": 1,
    "files": [
-    "conj/frost_lightning/frost_lightning_04.wav"
+    "conj/frost_lightning/frost_lightning_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1693,14 +1693,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "35d8432987"
+   "recipe_hash": "591bfd4f4d"
   },
   "conj.frost+water": {
    "bus": "SFX",
    "desc": "Conjunction: Freeze (frost + water)",
    "tier": 1,
    "files": [
-    "conj/frost_water/frost_water_04.wav"
+    "conj/frost_water/frost_water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1711,14 +1711,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "9007772196"
+   "recipe_hash": "8b52eb4d89"
   },
   "conj.frost+toxin": {
    "bus": "SFX",
    "desc": "Conjunction: Cryo-rot (frost + toxin)",
    "tier": 1,
    "files": [
-    "conj/frost_toxin/frost_toxin_02.wav"
+    "conj/frost_toxin/frost_toxin_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1729,14 +1729,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "1bef25073b"
+   "recipe_hash": "14f583b04f"
   },
   "conj.frost+void": {
    "bus": "SFX",
    "desc": "Conjunction: Absolute Zero (frost + void)",
    "tier": 1,
    "files": [
-    "conj/frost_void/frost_void_03.wav"
+    "conj/frost_void/frost_void_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1747,14 +1747,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "cfc041a527"
+   "recipe_hash": "aa7b30b79a"
   },
   "conj.lightning+water": {
    "bus": "SFX",
    "desc": "Conjunction: Electrocute (lightning + water)",
    "tier": 1,
    "files": [
-    "conj/lightning_water/lightning_water_01.wav"
+    "conj/lightning_water/lightning_water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1765,14 +1765,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "2b3ffc6a0e"
+   "recipe_hash": "95d09388a5"
   },
   "conj.lightning+toxin": {
    "bus": "SFX",
    "desc": "Conjunction: Neurotoxin (lightning + toxin)",
    "tier": 1,
    "files": [
-    "conj/lightning_toxin/lightning_toxin_04.wav"
+    "conj/lightning_toxin/lightning_toxin_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1783,14 +1783,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "a428bd4924"
+   "recipe_hash": "9fc32f30f0"
   },
   "conj.lightning+void": {
    "bus": "SFX",
    "desc": "Conjunction: Discharge (lightning + void)",
    "tier": 1,
    "files": [
-    "conj/lightning_void/lightning_void_01.wav"
+    "conj/lightning_void/lightning_void_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1801,14 +1801,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "f408711a38"
+   "recipe_hash": "ede4e6731c"
   },
   "conj.toxin+water": {
    "bus": "SFX",
    "desc": "Conjunction: Toxic Pool (toxin + water)",
    "tier": 1,
    "files": [
-    "conj/toxin_water/toxin_water_04.wav"
+    "conj/toxin_water/toxin_water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1819,14 +1819,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "680db4705d"
+   "recipe_hash": "7b45504bcb"
   },
   "conj.void+water": {
    "bus": "SFX",
    "desc": "Conjunction: Drown (void + water)",
    "tier": 1,
    "files": [
-    "conj/void_water/void_water_02.wav"
+    "conj/void_water/void_water_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1837,14 +1837,14 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "ea3261ec00"
+   "recipe_hash": "d75135634f"
   },
   "conj.toxin+void": {
    "bus": "SFX",
    "desc": "Conjunction: Blight (toxin + void)",
    "tier": 1,
    "files": [
-    "conj/toxin_void/toxin_void_02.wav"
+    "conj/toxin_void/toxin_void_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -1855,7 +1855,7 @@
    "max_poly": 2,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "245241cc6c"
+   "recipe_hash": "4f657abf03"
   },
   "status": {
    "bus": "SFX",

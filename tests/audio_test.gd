@@ -49,6 +49,8 @@ func _initialize() -> void:
 	for el in Data.ELEMENTS:
 		for part in ["cast", "travel", "hit"]:
 			ok(A.resolve(part + "." + el).get("id", "") == part + "." + el, "%s.%s has its own sound" % [part, el])
+	for k in Data.REACTIONS:
+		ok(A.resolve("conj." + k).get("id", "") == "conj." + k, "%s has its own sound" % Data.REACTIONS[k].name)
 	ok(A.resolve("no.such.event").is_empty(), "unknown id is silent")
 	# every shop, stop, elite and ruler has its own music id, and falls back until its piece exists
 	var rulers := Data.ENEMIES.keys().filter(func(k): return String(Data.ENEMIES[k].get("tier", "")) == "boss")
