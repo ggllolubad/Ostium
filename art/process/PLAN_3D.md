@@ -1,6 +1,6 @@
 # The 3D art pass (started 2026-12-30). Branch `art-3d`
 **Cole, 2026-12-30:** "I want to do the full 3D turned in 2D space ... anything else is just going to be a Band-Aid fix." Every figure is built as a solid, lit, then drawn in ink from the fight's angle. The game shows pictures and stays side-on. The designs stay; the old drawing is the blueprint. Several weeks of usage are fine. "Work from what you see the most to what you see the least."
-Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling (4) and the Duelist are A+ and closed; Bladedancer, Bloodletter and Executioner in their sixth pass. 5 of 36 closed, 8 built. Grades in `grades/solid_*`, lessons in `LESSONS_3D.md`.
+Status (2026-12-31, 02:50): GO. Stage 1 running. Bulwark, Last Bastion, Ironwarden, Thornguard closed at A+. The four Duelists are in their last pass in chat 1 (Cole's notes: whose hand it is, arms from every side, forearms 23 cm); that chat alone writes `duelist.py`, `assets/art/rigs_li/duelist*` and `data/rigs_li/duelist*` and pushes them when they are closed. **Chat 2 builds the Elementalist and his paths**, overnight, by the new way (three rounds). Grades in `grades/solid_*`, lessons in `LESSONS_3D.md`.
 
 ## Rules
 - All work on `art-3d` (made from `hero-solids`, which came from `sharp-4k`). Never push to living-ink without asking him. Bring living-ink in regularly.
@@ -37,5 +37,7 @@ Rooms: the 70 fight rooms are already built as solids. Grade each world's rooms 
 - Fur, skin, plants and ghosts are not in the pen's materials yet.
 
 ## Moving to a new chat
-At a group's end, or when the chat gets heavy: push everything, bring this file and the Hub up to date, then give Cole the message below with X one higher. **This chat is number 1.**
+At a group's end, or when the chat gets heavy: push everything, bring this file and the Hub up to date, then give Cole the message below with X one higher. **Chat 1: Bulwarks and Duelists. Chat 2: Elementalist.**
+Cole, 2026-12-31: chats may open the next one themselves, if it works: a one-time scheduled task with the message below, written out in full, starts a fresh chat. One at a time, and never more than one hero ahead of what he has seen: the next hero is built only as a rough until he has looked at the last one.
+Two chats at once: `git pull --rebase` before every push, commit only your own hero's files and new functions in the kit; never change what an existing kit function does.
 > Continue the Ostium 3D art pass. First name this chat "3D character art X" (rename_conversation). Clone ggllolubad/Ostium, branch `art-3d`, and read art/process/START_3D.md, then the files it names in that order. Run its set-up. Never push to living-ink without asking me. Next: <the next job>.

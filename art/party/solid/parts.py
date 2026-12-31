@@ -118,9 +118,14 @@ def sabaton(G,A,yaw,bone,shin,sc=1.,seed=0,near=True):
         G.tube(X_[-1],1.25,STEEL,bone,m=6,lw=.45,name='roll',tb=.08)
         q=X_[4,3 if near else 40];G.ball(q,2.,BRASS,bone,lw=.45,name='rivet')
     G.ball(g+d*(xs[-1]-7*sc)+UP*8,(13*sc,7*sc,9*sc),STEEL,bone,ax=np.stack([d,UP,s]),name='toe',lw=1.)
+def whose(bone,a,w,b):
+    """is it the hand of its arm? a: along the haft toward the thumb, w: from the haft to the wrist, b: out of the back of the hand. (a x w).b is above 0 for a right hand, below for a left; `_n` is always
+    his right, `_f` his left (Cole, 2026-12-31: "He has 2 right hands")"""
+    s={'_n':1,'_f':-1}.get(bone[-2:],0);q=float(np.cross(a,w)@b)
+    if s*q<0: raise ValueError(f"{bone}: this is a {'right' if q>0 else 'left'} hand on his {'right' if s>0 else 'left'} arm. With the thumb that way along the haft and the back of the hand where you want it, the wrist lies on the wrong side of the haft: move the wrist across, turn the back round, or point the thumb the other way")
 def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
-    """a gauntlet shut on a haft. a: along the haft toward the thumb and first finger; wr: the wrist; back: out of the hand's back"""
-    O=np.asarray(O,float);a=nrm(a);w=perp(np.asarray(wr,float)-O,a);b=perp(perp(back,a),w);P=lambda x,y,z:O+(a*x+w*y+b*z)*sc;R=7.4;q=rh/sc;sp=14.2
+    """a gauntlet shut on a haft. a: along the haft toward the thumb and first finger; wr: the wrist; back: out of the hand's back (a wish: which of the two it can be follows from the arm, see whose())"""
+    O=np.asarray(O,float);a=nrm(a);w=perp(np.asarray(wr,float)-O,a);b=perp(perp(back,a),w);whose(bone,a,w,b);P=lambda x,y,z:O+(a*x+w*y+b*z)*sc;R=7.4;q=rh/sc;sp=14.2
     # glove leather filling the palm
     ax=np.stack([a,w,b]);G.sdf(lambda p:smin(sd_box(p,P(0,15,q+3),ax,(25*sc,18*sc,7*sc),7*sc),sd_cap(p,P(0,26,0),lerp(P(0,26,2),np.asarray(wr,float),.9),15*sc,14*sc),6),O-60*sc,O+60*sc+0*sc,2.2,LEATH,bone,name='glove',lw=.9,tb=-.15)
     for i in range(4):
