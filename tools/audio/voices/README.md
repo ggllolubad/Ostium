@@ -11,8 +11,13 @@ Listening Room (round 53, waiting for his picks).
 **Round 53.** Everything he kept is in the game (`install.py`, `PICKS`). Sent back: every spell voice ("casting should be mumbles or
 something, not a scream and not a breath"), Bulwark D ("a little longer and less cut off"), and the Duelist's and Elementalist's deaths.
 
-**Round 54.** `mumble.py` takes a real speaker for each hero and half closes the mouth: consonants become voice, vowels move less,
-the top rolls off, and the voice never stops between syllables. The Vessel is several people at once. Waiting for his picks.
+**Round 54, turned down.** Real speakers put through a vocoder with the mouth half closed. Cole: "it's still too clear what they're
+saying [...] not like jarbled stuff", and "this sort of electric, like old computer voice [...] buzziness". The buzz was the
+vocoder, plus sources that were robot, "AI", radio or loudspeaker voices. Never use either again.
+
+**Round 55.** `jumble.py`: only clean recordings of people and nothing synthesised. A voice is cut into single syllables and joined in
+another order (never the order of life, some backwards), each join laid on the voice's own pulse and matched by tone; or a real
+line runs backwards with its gaps taken out. A speech recogniser (pocketsphinx) finds none of the speakers' real words. Waiting for picks.
 
 In the game `Audio.hero_voice` gives each calling its own voice (`voice.bulwark.attack`), with the shared `voice.hero_male` or
 `voice.hero_female` under anything not picked yet. `attack` plays on a physical blow, `cast` under a spell.

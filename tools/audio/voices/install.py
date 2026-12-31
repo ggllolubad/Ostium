@@ -14,9 +14,9 @@ WOMEN = ("oracle", "hexweaver")
 LUFS = {"attack": -17, "cast": -20, "hurt": -19, "death": -17}
 SEL = json.load(open(os.path.join(HERE, "sel.json")))
 M = {}
-for f in ("meta.json", "mumbles.json"):
+for f in ("meta.json", "jumbles.json"):
     for m in json.load(open(os.path.join(out, f))):
-        if f == "mumbles.json" or m["sound"] != "cast":   # the first spell voices were breaths and shouts; only mumbles count
+        if f == "jumbles.json" or m["sound"] != "cast":   # the first spell voices were breaths and shouts; only the jumbled ones count
             M[m["hero"], m["sound"], m["take"]] = m
 E = json.load(open("data/audio_events.json")); ev = E["events"]
 S = json.load(open(A + "sources.json"))
@@ -47,7 +47,7 @@ for h, P in PICKS.items():
             for x in (A + f, A + f + ".import"):
                 os.path.exists(x) and os.remove(x)
         R = {"event": k, "bus": "voice", "variants": len(files), "lufs": LUFS[s], "layers": [], "locked": True, "kept": [os.path.basename(f)[:-4] for f in files], "by": "voices",
-             "note": "2026-12-31: take%s %s of tools/audio/voices/%s (Listening Room round %s)." % ("s" * (len(T) > 1), ", ".join(m["take"] for m in T), "mumble.py" if s == "cast" else "build.py", "54" if s == "cast" else "53")}
+             "note": "2026-12-31: take%s %s of tools/audio/voices/%s (Listening Room round %s)." % ("s" * (len(T) > 1), ", ".join(m["take"] for m in T), "jumble.py" if s == "cast" else "build.py", "55" if s == "cast" else "53")}
         json.dump(R, open("tools/audio/recipes/%s.json" % k, "w"), indent=1)
         e.update(files=files, status="final", recipe_hash=hashlib.sha1(json.dumps(R, sort_keys=True).encode()).hexdigest()[:10])
         S[k] = {"sources": list(dict.fromkeys(SEL[q] for m in T for q in m["src"])), "synth": []}
