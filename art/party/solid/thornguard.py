@@ -17,7 +17,7 @@ import bulwark as BW
 from studio import run
 FIG='thornguard'
 ORDER=[('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(key='bulwark__thornguard',order=ORDER,rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
+RIGS={FIG:dict(key='bulwark__thornguard',order=ORDER,whole=('15_forearm_n','17_hand_n'),rigbone=dict(collar='torso'),group=dict(stone='stone',collar='body'))}
 SACK,SHIRT,TAN=QUILT,35,26
 # ---- the head
 HC=V(60,602,16);HY=20.;HP=np.radians(-13);FH=fwd(HY)*np.cos(HP)+UP*np.sin(HP);RH=rgt(HY);UH=np.cross(RH,FH);UH=UH if UH[1]>0 else -UH
@@ -29,7 +29,7 @@ def helm_under(G):
     G.sheet(lambda U,V_:sh(A(U),-54+(61-3)*V_,0.),90,10,3,IRON,'head',out=hout,closed=True,name='lower plate',uvs=(330,60),tb=.05)
     G.sheet(lambda U,V_:sh(A(U),17+45*V_,.5),90,8,3,IRON,'head',out=hout,closed=True,name='upper plate',uvs=(330,45),tb=.05)
     G.sheet(lambda U,V_:sh(A(U),-50+108*V_,-4.),60,8,1,BLACK,'head',out=hout,closed=True,name='dark',lw=0,tint=0)
-    for h,o in ((17.5,2.4),(3.8,1.6)): G.tube(sh(np.linspace(-1.25,1.25,60),np.full(60,h),o),2.2,IRON,'head',m=8,name='lip',lw=.8,tb=-.12)
+    for h,o in ((17.5,2.4),(3.8,1.6)): G.tube(sh(np.linspace(-1.02,1.02,60),np.full(60,h),o),2.2,IRON,'head',m=8,name='lip',lw=.8,tb=-.12)
     G.ball(sh(np.array(.56),np.array(10.5),-1.5),(4.6,2.8,2.),GLOW,'head',ax=np.stack([np.cross(UH,FH),UH,FH]),lw=0,name='eye',tint=0)
 TIE=-76.;CROWN=33.;NKF,NKS=37.,34.
 def CREASE(G):
@@ -120,7 +120,7 @@ def smock(G):
         X,_=G.sheet(lambda U,V_:at(a0+(U-.5)*w*(1+.1*np.sin(V_*5)),h0+(.5-V_)*l+2*np.sin(U*7+a0),2.0),26,22,1.5,m,b,out=OUT,name='patch',uvs=(w*90,l),lw=.9,tb=t)
         for row,v in ((X[0],1),(X[-1],1),(X[:,0],0),(X[:,-1],0)):
             for k in np.linspace(.14,.86,4): c=row[int(k*(len(row)-1))];R=tn(np.array(a0),np.array(float(h0)));d=(UP if v else R[0])*3.2;G.tube(np.array([c-d+R[2]*.3,c+R[2]*1.8,c+d+R[2]*.3]),1.0,BONE,b,m=5,name='stitch',lw=.45,tb=-.1)
-    for a,h,q,run in ((.55,430,12,2.2),(.2,300,11,2.),(1.5,240,10,1.4)): G.stain(at(np.array(a),np.array(float(h)),1.),q,run,.85)
+    for a,h,q,run in ((.50,436,7,.5),(.62,430,4.5,.2),(.40,429,4,3.),(.56,424,5,2.4),(.70,439,2.6,.1),(.34,440,2.2,.1),(.47,416,3,3.5),(.2,300,11,2.),(1.5,240,10,1.4)): G.stain(at(np.array(a),np.array(float(h)),1.),q,run,.85)
     for a in np.linspace(-.6,2.8,8): G.stain(at(np.array(a),hem(np.array(a))+4,1.),44,.15,.8,1)
     return at
 def girdle(G,at):
@@ -191,9 +191,10 @@ def bare_arm(G,start):
         d=sd_cap(p,P(-.02,0,-2),P(.97),21.5,15.5);d=smin(d,sd_cap(p,E,Q(1.05),15.5,11.5),6)
         d=smin(d,sd_ell(p,P(.14,-1,5),ax,(31,46,31)),9);d=smin(d,sd_cap(p,P(.16,-2,13),P(.46,1,10),17,6),7)   # the cap; its middle head runs to a point half way down
         d=smin(d,sd_ell(p,P(.58,10.5,2),ax,(20,54,19.5)),9);d=smin(d,sd_ell(p,P(.50,-12,3),ax,(19,40,19)),6);d=smin(d,sd_ell(p,P(.62,-9,9),ax,(10,26,10)),5)   # biceps, the long and the outer head of the triceps
+        d=smin(d,sd_cap(p,P(.10,13,3),P(.90,7.5,3),16.5,13.),8)   # the front edge in one line from the cap to the bend, through both wires
         d=smin(d,sd_cap(p,P(.80,4,8),Q(.34,6,6),7.5,9.5),6)   # the muscle that crosses the bend from the upper arm to the thumb's side: it ties the two together. One limb with one outline: long masses, soft joins; short ones made a string of sausages
         d=smin(d,sd_ell(p,Q(.27,-6,3),ax2,(13,33,14)),6);d=smin(d,sd_ell(p,Q(.27,7,6),ax2,(12.5,33,12.5)),6)
-        d=smin(d,np.linalg.norm(p-(E+bk*17.),axis=1)-6.,4.);d=smin(d,sd_cap(p,E+bk*15.5,Q(.8,-7,1),4.,3.),4)   # the elbow's point and the edge of the bone from it
+        d=smin(d,np.linalg.norm(p-(E+bk*12.5),axis=1)-8.5,6.);d=smin(d,sd_cap(p,E+bk*12,Q(.8,-7,1),5.5,3.),5)   # the elbow's point and the edge of the bone from it
         for z in (-3.,3.5): d=smin(d,sd_cap(p,Q(.60,6,z),Q(1.1,8,z*1.3),5.5,5),3.)   # two cords of the wrist
         return d
     lo,hi=np.minimum(np.minimum(S,E),W)-64,np.maximum(np.maximum(S,E),W)+64
@@ -216,19 +217,21 @@ def bare_arm(G,start):
         if n.any(): e=d[n];q=p[n];e=smin(e,V_.query(q)[0]-1.5,2.2);g=1.95-K.query(q)[0];h=np.clip(.5+.5*(g-e)/1.6,0,1);e=e*(1-h)+g*h+1.6*h*(1-h);e=e+.9*np.exp(-(Cc.query(q)[0]/1.3)**2);d=d.copy();d[n]=e
         return d
     m=nrm(T-T2);cut=lambda p:(p-E)@nrm(T+T2)
-    ends={'upperarm_n':lambda p:np.maximum(skin(p),np.minimum(cut(p)-7,np.linalg.norm(p-E,axis=1)-20)),'forearm_n':lambda p:np.maximum(skin(p),np.minimum(-cut(p)-7,np.linalg.norm(p-E,axis=1)-20))}
+    smax=lambda a,b,k:-smin(-a,-b,k)   # each half ends in a round of its own at the elbow; the web of the crook belongs to neither, or it stands off as a spur when the arm opens
+    ends={'upperarm_n':lambda p:smax(np.maximum(skin(p),np.minimum(cut(p)-7,np.linalg.norm(p-E,axis=1)-27)),sd_cap(p,P(-.3),E,70,23.5),4.),'forearm_n':lambda p:smax(np.maximum(skin(p),np.minimum(-cut(p)-7,np.linalg.norm(p-E,axis=1)-27)),sd_cap(p,E,W,21.5,17.5),6.)}
     for b,fn in ends.items():
         a_,b_=(S,E) if b=='upperarm_n' else (E,W);Vv,Fc,N=mesh_sdf(fn,np.minimum(a_,b_)-58,np.maximum(a_,b_)+58,1.6);w=K.query(Vv)[0];cu=Cc.query(Vv)[0];el=np.linalg.norm(Vv-(E+bk*17),axis=1);n1=np.sin(Vv[:,0]*.083+Vv[:,1]*.061+1)*np.sin(Vv[:,1]*.11-Vv[:,2]*.07)
         red=.02+.55*np.exp(-(w/5.5)**2)+.45*np.exp(-(cu/3.)**2)+.38*np.exp(-(el/12)**2)+.10*n1;low=np.clip(-(N@UP),0,1);tb=ST_+.10*n1-.10*low-.16*np.exp(-(w/3.)**2)-.06*np.exp(-(el/14)**2)+.05*np.clip(N@UP,0,1)
         G.add(Vv,Fc,SKN,b,N=N,uv=(lambda ax_,q_:(lambda al,an:np.stack([al*.62+11*np.cos(an-.5)+3.2*np.sin(al*.13+an*1.7)+2.*np.sin(al*.047+4),an*24],1))(q_@ax_,np.arctan2(q_@o,q_@nrm(np.cross(ax_,o)))))(nrm(b_-a_),Vv-a_),name='arm',lw=1.15,grp=9750,tint=.0,rnd=.5,tb=tb,wr=np.clip(red,0,.85),hatch=1.2)
     for q,d,w0 in sc: G.tube(q-d*.1,np.sin(np.linspace(.03,.97,30)**(.7+.3*w0)*np.pi)**.7*w0+.08,38,'upperarm_n',rb=.5,up=d,m=6,name='cut',lw=0,tb=-.42,tint=0)
-    for Z,d,st,sd_,b,rr in ((X,d1,21,2,'upperarm_n',2.1),(X0,d0,27,7,'upperarm_n',2.1)): briar(G,Z,rr,b,d,step=st,l=13.5,seed=sd_,lw=.62,tb=.16,tr=2.6)
+    tips=np.vstack([briar(G,Z,rr,b,d,step=st,l=13.5,seed=sd_,lw=.62,tb=.16,tr=2.6) for Z,d,st,sd_,b,rr in ((X,d1,21,2,'upperarm_n',2.1),(X0,d0,27,7,'upperarm_n',2.1))])
     j=30;t_=nrm(X0[j+1]-X0[j-1])
     for k in range(4): G.ring(X0[j]+d0[j]*1.+t_*(k*3.4-5),t_,4.4,4.4,1.4,IRON,'upperarm_n',n=16,m=6,name='twist',lw=.5,tb=.14)
     g=np.random.default_rng(6)
     for X_,d_,m in ((X,d1,5),(X0,d0,3)):
-        z=np.nonzero(d_@V(.1,.25,1.)>.45)[0]
+        z=np.nonzero((d_@V(.1,.25,1.)>.45)&(cKDTree(tips).query(X_-UP*4+d_*5)[0]>9.5))[0]   # the skin bleeds; the thorn stays steel
         for i in g.choice(z,m,replace=False): G.stain(X_[i]-UP*3+d_[i]*5,g.uniform(3.,5.),g.uniform(4,9),.95)
+    for t in tips[::3]: G.stain(t,2.6,.1,.95)
     G.stain(E+bk*16+V(0,-4,10),22,.3,.75,1);G.stain(P(.98,14,12),9,.4,.8,1);G.stain(S+V(-26,-14,20),18,.4,.5,1);G.stain(P(.34,-14,20),11,.4,.45,1)
     # what is left of the sleeve: a rag over the cap, sunk on the skin
     I=caster(G,'upperarm_n',skip=('briar','spike','twist','cut'));cu=r.uniform(0,1,26);cu[-1]=cu[0];up=-T;C=S+T*30
@@ -240,8 +243,8 @@ def bare_arm(G,start):
     G.stain(slv(np.array([[.25]]),np.array([[.9]]))[0,0],10,1.4,.8)
 def gauntlet(G,s):
     """the shared gauntlet with a short cuff, so that the arm is seen, and its knuckle-studs drawn out to spikes"""
-    P=G.B.P;i=next(i for i in range(s,len(P)) if P[i]['name']=='cuff');del P[i:i+2]
-    E,O=J['forearm_n'],V(66,386,146);w=O+V(-33,4,-27);cuff(G,Limb(lerp(E,w,1.04),lerp(E,w,.68),nrm(UP*.5+r0*.85),UP,[17,20],[17,20]),0,1,1.,6,'hand_n')
+    P=G.B.P   # the shared cuff went with the forearm's plates
+    E,O=J['forearm_n'],V(66,386,146);w=O+V(-33,4,-27);cuff(G,Limb(lerp(E,w,1.04),lerp(E,w,.68),nrm(UP*.5+r0*.85),UP,[17,20],[17,20]),0,1,1.,6,'forearm_n')   # the cuff goes with the forearm: on the hand it swung off it
     g=np.vstack([p['V'] for p in P[s:] if p['name']=='glove']).mean(0);k=[p['V'].mean(0) for p in P[s:] if p['name']=='gadling'];n=nrm(np.mean(k,0)-(g+V(12,0,0)))
     for c in k: spike(G,c+n*3,nrm(n+V(.25,-.1,.1)),15,3.7,'hand_n',collar=False,lw=.85,tb=.12)
 def spiked_door(G):

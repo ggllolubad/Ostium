@@ -16,7 +16,7 @@ import bulwark as BW
 from studio import run
 FIG='ironwarden'
 ORDER=[('00_cloak','back'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(key='bulwark__ironwarden',order=ORDER,rigbone=dict(back='torso',collar='torso'),group=dict(collar='body'))}
+RIGS={FIG:dict(key='bulwark__ironwarden',order=ORDER,whole=('15_forearm_n','17_hand_n'),rigbone=dict(back='torso',collar='torso'),group=dict(collar='body'))}
 GREY,TAWNY,HIDEL=33,32,29
 WIND=nrm(V(1.,.16,.30))
 # ---- the head
@@ -79,7 +79,7 @@ def belt(G):
     for i in (12,46,54,62,70,78): d=OUT(P)[i];n=nrm(d);G.ball(X[i]+n*2.6,(3.4,3.4,2.),BRASS,'pelvis',ax=np.stack([np.cross(UP,n),UP,n]),lw=.6,name='mount')
 def coat(G):
     """hide with the hair in, a hand of it turned out at the hem"""
-    r=np.random.default_rng(16);hem=lambda a:221-7*np.cos(a-2.6)+5*np.sin(a*3+1)+30*np.exp(-((a-1.25)/.42)**2)
+    r=np.random.default_rng(16);hem=lambda a:221-7*np.cos(a-2.6)+5*np.sin(a*3+1)+50*np.exp(-((a-1.25)/.46)**2)
     def cf(U,V_): a=U*2*np.pi;h=352+(hem(a)-352)*V_;q=ss(268,215,h);return trunk(a,h,-6+4*q+(4*np.sin(a*6+.4)+2.5*np.sin(a*13))*q)
     G.sheet(cf,240,44,3.,HIDEL,'pelvis',out=OUT,closed=True,name='coat',uvs=(560,140),lw=1.15,tb=.05)
     fur(G,cf,66,4,37,9.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.74,.97),parts=3,by=None,curl=.12,lift=.045,droop=.30,down=1.6,name='hem',var=.30,tooth=.5)
@@ -110,9 +110,9 @@ def toggle(G,rf):
     c=lie(I,trunk(np.array([a0]),np.array([h0]),30.),OUT(trunk(np.array([a0]),np.array([h0]),0.)),11.,back=70,sm=0)[0];R=tn(np.array(a0),np.array(h0));x=nrm(R[1]*.93+R[0]*.36);x=x if x[1]>0 else -x;z=R[2];y=np.cross(z,x);y=y if y[0]>0 else -y
     t=np.linspace(-1,1,26);P=c+np.outer(t*29,x)+np.outer(-3.5*t**2,y)+np.outer(-2*t**2,z);G.tube(P,np.interp(t,[-1,-.93,-.5,-.12,0,.12,.55,.9,1],[4.,6.4,7.8,7.2,6.,7.,6.6,4.4,1.6]),BONE,'collar',m=16,up=z,name='toggle',lw=1.15,tb=.20,disp=lambda s,p:.45*np.sin(p*4+s*7))
     for sg in (-1,1): # a loop from each edge of the hide, doubled, that goes round its waist
-        a1=a0+(.46 if sg>0 else -.50);e=lie(I,trunk(np.array([a1]),np.array([h0+18]),30.),OUT(trunk(np.array([a1]),np.array([h0]),0.)),1.,back=70,sm=0)[0]
+        a1=a0+(.46 if sg>0 else -1.30);e=lie(I,trunk(np.array([a1]),np.array([h0+18]),30.),OUT(trunk(np.array([a1]),np.array([h0]),0.)),1.,back=70,sm=0)[0]
         for k in (-1,1):
-            Q=spline([e+x*k*3,lerp(e,c,.55)+z*3+x*k*4,c+y*sg*9+x*k*3.6+z*2,c+x*k*2.6+z*8.6,c-y*sg*8.5+x*k*2.6+z*1],26);laid(G,Q,3.1,'collar',mat=LEATH,name='loop',lw=.75,tb=.16)
+            Q=spline([e+x*k*3,(lerp(e,c,.55)+z*3+x*k*4) if sg>0 else lie(I,trunk(np.array([.02]),np.array([h0+7.]),30.),OUT(trunk(np.array([.02]),np.array([h0]),0.)),4.,back=70,sm=0)[0]+x*k*3.6,c+y*sg*9+x*k*3.6+z*2,c+x*k*2.6+z*8.6,c-y*sg*8.5+x*k*2.6+z*1],26);laid(G,Q,3.1,'collar',mat=LEATH,name='loop',lw=.75,tb=.16)
 def shoulder(G):
     """the hide over the near shoulder: it goes with the arm"""
     S,E=J['upperarm_n'],J['forearm_n'];up=nrm(E-S);ax=-up;fr=perp(f0,ax);sd=np.cross(ax,fr);sd=sd if sd@r0>0 else -sd;r=np.random.default_rng(3)
@@ -181,6 +181,8 @@ def make(name=FIG):
     P[:]=[p for p in P if not (p['name'] in ('roll','rivet','buckle') and (G.B.bn[int(p['W'].sum(0).argmax())]=='torso' or p['name'] in ('roll','rivet') and p['mat'] in (STEEL,BRASS)))]
     P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);coat(G);belt(G);cl=cloak(G);
     s=len(P);BW.legs(G,'base');leg_wraps(G,s)
+    for q in P[s:]:
+        if q['name'] in ('wing','boss') and q['mat']==STEEL: q['mat']=IRON;q['tb']=q['tb']+.04   # quiet: bright, it was an eye in the fight
     s=len(P);k=len(G.st);BW.arms(G,'base');P[s:]=[p for p in P[s:] if not (p['name'] in ('pauldron','rib'))];del G.st[k:];cap=shoulder(G);rf=ruff(G)
     turn=turn_about(G,s,('mace','hand_n'),V(66,386,146),9.)
     helm(G);curtain(G);beard(G);toggle(G,rf);wicket(G);frost(G,rf,cap)
