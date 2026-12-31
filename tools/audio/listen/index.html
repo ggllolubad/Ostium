@@ -69,7 +69,7 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 8:00 pm</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -202,7 +202,7 @@ function save(evId){
 }
 function rerenderKeep(evId){const y=scrollY;render();scrollTo(0,y);markOn()}
 
-const lastFight={};let fightNow="";
+const lastFight={};let fightNow="Press a button and the takes it plays are named here.";
 async function playFile(file,rate,gainDb,at){const b=await buf(file),c=ctx(),s=c.createBufferSource(),g=c.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.value=10**(gainDb/20);s.connect(g).connect(c.destination);s.start(at);fightSrc.push(s)}
 let fightSrc=[];
 function stopFight(){fightSrc.forEach(s=>{try{s.stop()}catch(e){}});fightSrc=[]}
@@ -254,7 +254,7 @@ function subscribe(){
  },()=>{clearTimeout(timer)});
 }
 
-fetch("rounds.json").then(r=>r.json()).then(rs=>{
+fetch("rounds.json",{cache:"no-store"}).then(r=>r.json()).then(rs=>{
  rounds=rs;if(!rounds.length){$("#folios").innerHTML='<p class="empty">No rounds yet.</p>';return}
  $("#round").innerHTML=rounds.map(r=>`<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.title)}</option>`).join("");
  round=rounds[rounds.length-1];$("#round").value=round.id;render();
