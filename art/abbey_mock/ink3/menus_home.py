@@ -6,6 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 import menus_mock as M, menus_things as MT
 from menus_mock import *
 import rulers
+RY = float(os.environ.get('RY', -16))      # the pages are turned to whoever stands at the table (Cole, 2026-12-30)
 FONT = os.path.join(ROOT, 'assets/fonts/'); GRID = {}
 
 
@@ -38,10 +39,10 @@ def smoke(S, x, y, z, h=.34, seed=1):
         for i in range(59): cv2.line(m, tuple(int(round(v)) for v in (q[i] - (x0, y0)) * sc), tuple(int(round(v)) for v in (q[i + 1] - (x0, y0)) * sc), float(.55 * (1 - t[i]) ** .8), max(1, int((1.6 + 7 * t[i]) * sc)), cv2.LINE_AA)
         m = cv2.GaussianBlur(m, (0, 0), 2.2 * sc)[..., None]; out *= 1 - m * .5; out += m * A((.17, .18, .22), np.float32)
     S.sprites.append(f)
-def wick(S, x, z, h, lit=False, k=.34):
+def wick(S, x, z, h, lit=False, k=.34, smokes=True):
     b = kit.B(); ts.candle(b, (x, z), H, h, .021)
     if not lit: b.parts = [p for p in b.parts if p[1] != 'emit']
-    put(S, b); (S.lamp((x, H + h + .09, z - .02), '#ffb45c', k, .02, 5, 1.2), S.glows.append(((x, H + h + .05, z), .22, '#ffae58', .45))) if lit else smoke(S, x, H + h + .012, z, .30, int(x * 100) % 17)
+    put(S, b); (S.lamp((x, H + h + .09, z - .02), '#ffb45c', k, .02, 5, 1.2), S.glows.append(((x, H + h + .05, z), .22, '#ffae58', .45))) if lit else (smokes and smoke(S, x, H + h + .012, z, .30, int(x * 100) % 17))
 
 
 def home(S, over_=False):
@@ -49,7 +50,7 @@ def home(S, over_=False):
     cx = CX; board(S, cx, *((1.62, 11.62, 0.) if over_ else ()))
     if not over_: folk(S, cx, [PARTY[0], PARTY[2], PARTY[3]]); where(S, cx); stub(S, cx, -1.42, 11.20, .11, .26); stub(S, cx, 1.40, 11.18, .16, .26)
     z = 10.98 if not over_ else 11.06; y = pillow(S, cx, z, .40, ('#5a1d22', '#2c0c10')); thing(S, 'rx_drowned_king', cx, y - .018, z, .36, 'trophy')
-    scroll(S, 'home', cx - .80, 10.72, .70, .52, 3, 3, 1); scroll(S, 'opens', cx + .80, 10.72, .70, .52, -3, 4, 1)
+    scroll(S, 'home', cx - .80, 10.76, .70, .54, RY, 3, 1); scroll(S, 'opens', cx + .80, 10.76, .70, .54, -RY, 4, 1)
     wafers(S, 118, cx - .08, 10.60); slip(S, 'won', cx + .13, 10.565, .20, .085, -3, 52); packet(S, cx + .30, 10.80, 9, w=.14); keys(S, cx - .27, 10.76, ['mire'], None, .72); ribbon(S, cx, 10.40, .62, .115)
 
 
