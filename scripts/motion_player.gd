@@ -715,6 +715,7 @@ func _dash(c: Dictionary, u: float, ds: float) -> Vector2:
 	if walks(c, far) and not act.has("paced"):
 		_pace_out(c, far)
 		d = act.dash
+		u = float(act.t) / float(c.dur)      # (it has just been set back: this frame is the start of the walk, not the middle)
 	var go := clampf((u - float(d[0])) / maxf(0.001, float(d[1]) - float(d[0])), 0.0, 1.0)
 	var back := clampf((u - float(d[2])) / maxf(0.001, float(d[3]) - float(d[2])), 0.0, 1.0)
 	# a light one is off the mark at once and has time to spare; a heavy one gathers, and is at its fastest when it arrives
@@ -1202,6 +1203,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 		else:
 			# the idle settles under a big action so it does not wobble the blow
 			var was := u      # before the clip begins and after it ends it may still be on its way (_pace_out)
+			if reach_px > 0.0 and goes() and not act.has("paced"):
+				_dash(c, was, rig.ds)      # it finds out here how early it must set off, before anything is read from the clip
+				was = act.t / float(c.dur)
+				u = was
 			u = clampf(u, 0.0, 1.0)
 			idle_w = 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
 			Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)

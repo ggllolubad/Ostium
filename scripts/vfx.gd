@@ -161,7 +161,8 @@ static func shield(layer: Node, pos: Vector2, col := Color("93b3da")) -> void:
 	ring(layer, pos, Color(1, 1, 1, 0.8), 30, 75, 0.35, 3)
 
 static func stress(layer: Node, pos: Vector2) -> void:
-	burst(layer, pos + Vector2(0, -60), Color("3a2a4a", 0.9), {"amount": 24, "gravity": Vector2(0, -50), "vmin": 5, "vmax": 40, "emit_r": 40.0, "explode": 0.3, "life": 1.3, "smin": 0.6, "smax": 1.2})
+	for i in 3:      # something dark closes about the head
+		Elements.smoke(layer, pos + Vector2(randf_range(-22, 22), -56 + randf_range(-14, 14)), randf_range(64.0, 104.0), randf_range(0.9, 1.3), Color(0.13, 0.10, 0.17, 0.5), {"delay": 0.05 * i, "rise": Vector2(randf_range(-10, 10), -26), "from": 4.0})
 
 static func buff(layer: Node, pos: Vector2, col: Color) -> void:
 	ring(layer, pos, col, 60, 12, 0.4, 4)

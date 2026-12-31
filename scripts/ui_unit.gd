@@ -1121,7 +1121,7 @@ func _held_light() -> void:
 	RoomLight.fx_set(id, get_global_transform() * at, Elements.glow_of(e), I, 330.0 if e in ["fire", "lightning"] else 210.0, 6.0)
 
 ## An element has touched them (Elements.hit): it spreads over them from there, holds, and goes (shaders/fx_touch.gdshaderinc).
-const TOUCH := {"fire": [1, 1.25, 120.0], "frost": [2, 1.5, 125.0], "lightning": [3, 0.55, 230.0], "water": [4, 2.6, 150.0], "toxin": [5, 1.8, 115.0], "void": [6, 0.85, 135.0]}   # kind, seconds, how far
+const TOUCH := {"fire": [1, 3.0, 120.0], "frost": [2, 2.6, 125.0], "lightning": [3, 0.55, 230.0], "water": [4, 4.0, 150.0], "toxin": [5, 3.2, 115.0], "void": [6, 0.85, 135.0]}   # kind, seconds, how far
 var _touch := {}
 func touched(e: String, at: Vector2, m := 1.0) -> void:
 	if TOUCH.has(e):

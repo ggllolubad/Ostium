@@ -51,6 +51,8 @@ void fragment() {
 		}
 	}
 	add *= depth_k * fx_gain;
+	float day = dot(a.rgb, vec3(0.30, 0.55, 0.15));
+	add *= 1.0 - 0.82 * smoothstep(0.42, 0.85, day);      // daylight far off is brighter than any fire in here: it does not change
 	// lit like the painted surface would be: the effect's colour times the paint, plus a little of it in the air
 	vec3 o = lin * (1.0 + fire_flicker * fl) * (1.0 + min(add, vec3(0.0)) * 1.4) + lin * max(add, vec3(0.0)) * 2.6 + max(add, vec3(0.0)) * 0.03;
 	if (fade.x != fade.y) {

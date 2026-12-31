@@ -12,7 +12,7 @@ RIGS = os.path.join(ROOT, "data", "rigs_li")
 # lengths); roll: how far the trunk rocks over the standing foot (degrees); start: how the run builds (1 even, more: slow away and fastest at the blow; less: off at
 # once); pace, idle: how fast its clips and its waiting run; give: how far a blow moves it; limp: one step short and one long; crouch: how low it goes (leg lengths)
 TEMPER = {
-    "lumbering": dict(lead=0.9, step=1.12, beat=0.42, lift=0.13, sink=0.075, roll=5.0, start=1.7, pace=0.86, idle=0.68, give=0.55),
+    "lumbering": dict(lead=0.9, step=1.12, beat=0.42, lift=0.13, sink=0.05, roll=5.0, start=1.7, pace=0.86, idle=0.68, give=0.55),
     "stately":   dict(lead=0.5, step=0.95, beat=0.34, lift=0.09, sink=0.030, roll=1.5, start=1.15, pace=0.92, idle=0.76, give=0.7),
     "steady":    dict(lead=0.32, step=0.95, beat=0.25, lift=0.14, sink=0.045, roll=3.0, start=1.2, pace=1.0, idle=0.95, give=1.0),
     "swift":     dict(lead=0.12, step=1.35, beat=0.15, lift=0.22, sink=0.040, roll=3.0, start=0.75, pace=1.1, idle=1.12, give=1.15),

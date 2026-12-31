@@ -110,7 +110,7 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		if kind == "crush":
 			dust(layer, feet, 300.0 * k)
 		return
-	if on != null and is_instance_valid(on) and on.bone != null and (on.bone.bones().has("door") or on.bone.bones().has("shield")) and absf(pos.x - on.core_point().x) > 34.0:
+	if on != null and is_instance_valid(on) and on.bone != null and (on.bone.bones().has("door") or on.bone.bones().has("shield")) and (pos.x - on.core_point().x) * on.facing > 16.0:
 		# it came down on the door or the shield and what is behind it was hurt through it: wood and sparks here, the blood where he is
 		sparks(layer, pos - way * 8.0, -way + Vector2(0, -0.6), int(16 * k))
 		ElemFx.shards(layer, pos, Color("6b4527"), int(7 * k), {"dir": -PI / 2, "spread": 1.2, "vmin": 90.0, "vmax": 300.0, "smin": 3.0, "smax": 7.0})
@@ -152,16 +152,18 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 		return
 	var at := func() -> Vector2: return v.position + v.sprite.position + v.bone.bone_point("jaw")
 	await layer.get_tree().create_timer(till * 0.82).timeout
-	for i in 5:
+	# a cold breath that comes out thin, thickens, sinks and rolls along the floor to them: sea fog, grey, lit by the room and not by itself
+	for i in 11:
 		if not is_instance_valid(v) or not is_instance_valid(layer):
 			return
 		var p: Vector2 = at.call()
-		for q in 2:
-			Elements.smoke(layer, p + Vector2(v.facing * 20.0, randf_range(-14, 14)), 190.0 + 40.0 * i, 1.25, Color(st.body.lerp(Color(0.8, 0.9, 0.92), 0.55), 0.30), {"rise": Vector2(v.facing * (300.0 + 90.0 * i), randf_range(-70, 40)), "from": 3.0})
-		if i % 2 == 0:
-			Elements.crown(layer, p + Vector2(v.facing * 60.0, 10), 46.0, 0.0)
-		Vfx.glow(layer, p, st.body, 0.7, 420.0, 0.2)
-		await layer.get_tree().create_timer(0.13).timeout
+		var u := i / 10.0
+		var fall := randf_range(-10.0, 90.0) * (0.4 + u)
+		Elements.smoke(layer, p + Vector2(v.facing * randf_range(10.0, 34.0), randf_range(-8, 10)), randf_range(70.0, 130.0) + 90.0 * u, randf_range(1.2, 1.7),
+			Color(0.70, 0.77, 0.79, randf_range(0.16, 0.30)), {"rise": Vector2(v.facing * randf_range(420.0, 760.0), fall), "from": 2.0 + 5.0 * randf(), "thick": 0.7})
+		if i % 3 == 0:
+			Elements.crown(layer, p + Vector2(v.facing * randf_range(40.0, 90.0), 14), randf_range(22.0, 36.0), 0.0)
+		await layer.get_tree().create_timer(0.06).timeout
 
 ## A hero raises a guard.
 static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:

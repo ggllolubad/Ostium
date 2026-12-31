@@ -61,7 +61,7 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			var kind: Dictionary = Elements.CLEAR if e == "water" else Elements.VENOM
 			var high := 34.0 if e == "water" else 110.0
 			for i in (4 if e == "water" else 3):      # it is flung in one long throw: the head of it, then what follows, thinner
-				Elements.gout(layer, from, to + Vector2(0, randf_range(-14, 14) * minf(i, 1.0)), dur, [78.0, 66.0, 54.0, 42.0][i] * k, kind, high + [0.0, 10.0, -8.0, 14.0][i], 0.042 * i)
+				Elements.gout(layer, from, to + Vector2(0, randf_range(-14, 14) * minf(i, 1.0)), dur, ([78.0, 66.0, 54.0, 42.0] if e == "water" else [56.0, 74.0, 42.0])[i] * k, kind, high + [0.0, 16.0, -14.0, 14.0][i], (0.042 if e == "water" else 0.05) * i)
 			if big:
 				Elements.gout(layer, from + Vector2(0, 8), to + Vector2(0, 26), dur * 1.08, 80.0, kind, 74.0)
 			for i in 5:      # it rains as it goes

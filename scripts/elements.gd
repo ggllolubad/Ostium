@@ -693,7 +693,8 @@ static func drip(layer: Node, from: Vector2, floor_y: float, delay: float, kind 
 static func gout(layer: Node, from: Vector2, to: Vector2, dur: float, tall: float, kind := CLEAR, high := 34.0, wait_ := 0.0) -> void:
 	if not ok(layer):
 		return
-	var late := randf_range(0.0, 3.0)
+	var late := randf_range(0.0, 3.0) + (5.0 if kind == BLACK else 0.0)
+	var thin := Vector2(1.7, 0.62) if kind == BLACK else Vector2.ONE      # poured, not thrown
 	var flip := 1.0 if randf() < 0.5 else -1.0
 	var way := 1.0 if to.x >= from.x else -1.0
 	var r := quad(layer, WATER, from, Vector2(420, 150) * tall / 100.0, Vector2(385.0 / 420.0, 70.0 / 150.0), true)
@@ -717,8 +718,8 @@ static func gout(layer: Node, from: Vector2, to: Vector2, dur: float, tall: floa
 		r.rotation = d.angle()
 		r.position = p - r.pivot_offset
 		m.set_shader_parameter("turn", d.angle())
-		m.set_shader_parameter("frame", floorf(late + u * (8.0 if kind == CLEAR else 6.0)))
-		r.scale = Vector2(1.0 + 0.10 * u, flip) * lerpf(0.45, 1.0, smoothstep(0.0, 0.5, u)), 0.0, 1.0, dur)
+		m.set_shader_parameter("frame", floorf((late if kind != VENOM else 4.0 + late) + u * (8.0 if kind != VENOM else 7.0)))
+		r.scale = Vector2(1.0 + 0.10 * u, flip) * thin * lerpf(0.45, 1.0, smoothstep(0.0, 0.5, u)), 0.0, 1.0, dur)
 	tw.tween_callback(r.queue_free)
 
 ## A burning body flung across.
@@ -796,7 +797,9 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			u.touched(e, pos, m)
 	match key:
 		"void+water":      # Drown: a weight of black water comes down, stands about them, and goes into a hole
-			gout(layer, pos + Vector2(-way * 40, -330), pos + Vector2(0, -30), 0.22, 120.0, BLACK, 0.0)
+			for i in 6:      # in broken streams, from here and there
+				var x := [-52.0, 30.0, -10.0, 60.0, -34.0, 14.0][i] as float
+				gout(layer, pos + Vector2(x * 1.5 - way * 50, -340 - 30 * (i % 3)), pos + Vector2(x, -40 + 16 * (i % 3)), 0.20 + 0.02 * (i % 4), [34.0, 46.0, 40.0, 30.0, 44.0, 36.0][i], BLACK, 0.0, 0.03 * i)
 			await wait(layer, 0.18)
 			splash(layer, pos + Vector2(0, -20), 380.0, way, BLACK, 0.9)
 			splash(layer, pos + Vector2(0, 30), 330.0, -way, BLACK, 0.95, 2.0)
@@ -848,7 +851,8 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 			mark.call("fire", 1.8)
 			for i in 4:
 				flame(layer, pos + Vector2(randf_range(-40, 40), 60 - 30 * i), randf_range(60, 95), 1.1, {"delay": 0.2 + 0.05 * i, "hue": 2.0 if i == 1 else 0.0})
-			smoke(layer, pos + Vector2(0, -60), 360.0, 2.1, Color(0.15, 0.16, 0.09, 0.85), {"delay": 0.38, "rise": Vector2(way * 8, -72)})
+			for i in 4:
+				smoke(layer, pos + Vector2(randf_range(-60, 60), -20 - 34 * i), randf_range(190.0, 290.0), randf_range(1.6, 2.2), Color(0.17, 0.165, 0.12, 0.62), {"delay": 0.34 + 0.08 * i, "from": 5.0, "rise": Vector2(randf_range(-26, 26), -80), "thick": 0.8})
 			ground(layer, "fire", foot, 0.85, 3.0)
 		"fire+void":      # Hollow Flame: a fire that takes light
 			mark.call("void", 1.5)

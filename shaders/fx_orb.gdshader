@@ -21,7 +21,8 @@ void vertex() {
 		float fi = float(i), T = (i < 3 ? 1.15 : 0.7) + 0.17 * fi, u = fract(t / T + fi * 0.37), n = floor(t / T + fi * 0.37), h = fhash(vec2(n, fi + seed)), h2 = fhash(vec2(fi * 3.0, n + seed));
 		if (i < 3) {      // it heaves: a tongue of it climbs, leans, and sinks back
 			float up = sin(3.14159 * u);
-			lumps[i] = vec4((h - 0.5) * 24.0 + wind.x * 8.0 * up, 7.0 + (15.0 + 15.0 * h2) * up * P, (6.5 + 4.0 * h2) * P * (1.0 - 0.35 * up), 1.0 + 0.45 * up);
+			float over = (fi - 1.0) * 13.0 + (h - 0.5) * 12.0 + (u - 0.5) * 16.0 * (h2 > 0.5 ? 1.0 : -1.0);      // low, broad, running sideways and over the edge: never a column
+			lumps[i] = vec4(over + wind.x * 8.0 * up, 6.0 + (4.0 + 5.0 * h2) * up * P, (6.0 + 2.5 * h2) * P * (0.75 + 0.25 * up), 0.72);
 		} else {          // drops off the top of it
 			vec2 v = vec2((h - 0.5) * 46.0 + wind.x * 20.0, 62.0 + 36.0 * h2) * P;
 			lumps[i] = vec4(vec2((h2 - 0.5) * 20.0, 14.0) + v * u * T - vec2(0.0, 150.0) * u * u * T * T, kind == 0 ? (1.0 + 1.5 * h) * smoothstep(0.0, 0.12, u) * smoothstep(1.0, 0.92, u) : 0.0, 1.0);
@@ -42,7 +43,7 @@ float height(vec2 p) {      // how far the liquid stands toward us; less than no
 	// it lies in the hollow of the hand and laps at its edges
 	float lap = 1.8 * sin(p.x * 0.21 + t * 4.1) + 1.1 * sin(p.x * 0.37 - t * 5.7) - wind.x * p.x * 0.22;
 	vec2 q = p - vec2(wind.x * 2.0, 5.0); q.y -= lap * smoothstep(-2.0, 8.0, p.y);
-	float f = 1.25 * exp(-1.35 * pow(dot(q / vec2(21.0 * P, 10.5 * P), q / vec2(21.0 * P, 10.5 * P)), 1.4));
+	float f = 1.25 * exp(-1.35 * pow(dot(q / vec2(17.0 * P, 9.0 * P), q / vec2(17.0 * P, 9.0 * P)), 1.4));
 	for (int i = 0; i < 6; i++) { vec2 e = p - lumps[i].xy; e.y /= lumps[i].w; f += blob(e, lumps[i].z) * 1.05; }
 	for (int i = 0; i < 4; i++) {
 		float d = -(p.y + 1.0);

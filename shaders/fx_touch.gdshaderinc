@@ -16,9 +16,10 @@ vec3 touched(vec3 o, vec2 w, float open, vec3 light) {      // open: how near th
 	if (touch_kind == 1) {
 		float burnt = smoothstep(0.34, 0.62, in_ * 0.9 + f * 0.35);
 		float rim_ = burnt * (1.0 - burnt) * 4.0;
-		o = mix(o, vec3(l) * 0.34, burnt * 0.82);
+		o = mix(o, vec3(pow(l, 1.25) * 0.62) * vec3(1.0, 0.94, 0.90), burnt * 0.86);      // charred, but every line of them still there
+		float heat = exp(-max(touch_t - 0.25, 0.0) * 2.6);      // embers die in about a second; the soot stays
 		float breath = 0.6 + 0.4 * sin(touch_t * 9.0 + n * 20.0);
-		o += vec3(1.0, 0.34, 0.06) * rim_ * touch_k * breath * 0.85 + vec3(1.0, 0.22, 0.03) * burnt * pow(max(f * 1.6 - 0.45, 0.0), 2.0) * touch_k * breath * 1.6;
+		o += vec3(1.0, 0.34, 0.06) * rim_ * touch_k * breath * 0.85 * heat + vec3(1.0, 0.22, 0.03) * burnt * pow(max(f * 1.6 - 0.45, 0.0), 2.0) * touch_k * breath * 1.6 * heat;
 	} else if (touch_kind == 2) {
 		float fern = 1.0 - abs(tf_(w * 0.075 + 3.0 * n) * 2.0 - 1.0);
 		float ice = smoothstep(0.28, 0.80, in_ * 1.05 + pow(fern, 5.0) * 0.55 * in_ + open * 0.5 * touch_k);
