@@ -12,9 +12,9 @@ uniform vec4 set_[6];      // lean (rad, right), tilt toward us (rad), turn abou
 uniform float seed = 0.0;
 uniform float rime = 1.0;          // hoar about the roots
 uniform float fade = 1.0;
-uniform vec4 tint : source_color = vec4(0.80, 0.92, 0.96, 1.0);
+uniform vec4 ice_col : source_color = vec4(0.80, 0.92, 0.96, 1.0);      // (not "tint": RoomLight sets one of its own on every material)
 uniform float bend = 15.0;
-uniform float milk = 0.5;          // how clouded: 0 like glass
+uniform float milk = 0.45;          // how clouded: 0 like glass
 varying vec2 world;
 void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
 void plane(vec3 n, float d, vec3 o, inout float t0, inout float t1, inout vec3 n0, inout vec3 n1, inout float t0b, inout float t1b) {
@@ -70,18 +70,21 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 	if (body > 0.0) {
 		vec2 off = vec2(N0.x, -N0.y) * 0.8 - vec2(N1.x, -N1.y) * 0.9;
 		vec3 back = textureLod(screen_texture, scr - off * cpx * bend, 0.0).rgb;
-		c = back * exp(-vec3(0.034, 0.016, 0.011) * min(hid, 60.0));
+		c = back * exp(-vec3(0.020, 0.009, 0.006) * min(hid, 60.0));
 		vec3 n = N0;
-		vec3 face = up * max(n.y, 0.0) * 1.15 + (n.x > 0.0 ? rt : lt) * abs(n.x) * 0.9 + fr * max(n.z, 0.0) * 0.72 + side_of(suv, 3) * max(-n.y, 0.0) * 0.4;
+		vec3 face = up * max(n.y, 0.0) * 1.15 + (n.x > 0.0 ? rt : lt) * abs(n.x) * 0.9 + fr * max(n.z, 0.0) * 0.72 + side_of(suv, 3) * max(-n.y, 0.0) * 0.4 + bk * 0.2;
+		vec3 all = max(max(up, bk), max(rt, lt));
+		face = face * 0.62 + (up + rt + lt + fr + bk) * 0.075 + all * 0.10;      // light that enters by any face wanders about in it: ice glows with whatever is brightest near it
+		face = mix(face, vec3(dot(face, vec3(0.30, 0.55, 0.15))), 0.4);      // it keeps some of its own cold colour in a warm room
 		vec3 T = thrown_on(world, vec3(n.x, -n.y, n.z), 0.0);
 		// what is caught inside it: veils of small bubbles, a healed crack
 		float veil = smoothstep(0.50, 0.78, ffbm(lp * vec2(0.16, 0.055) + seed)) * 0.55 + smoothstep(0.045, 0.0, abs(ffbm(lp * vec2(0.09, 0.05) + 7.0 + seed) - 0.5)) * 0.45;
-		float cloud = clamp(milk + veil * 0.50 + smoothstep(0.42, 0.0, along) * 0.42, 0.0, 0.92);
-		c = mix(c, tint.rgb * (face * 1.45 + 0.10 + T), cloud);
+		float cloud = clamp(milk + (veil - 0.35) * 0.55 + smoothstep(0.42, 0.0, along) * 0.42, 0.0, 0.92);
+		c = mix(c, ice_col.rgb * (face * 0.78 + T * 0.22), cloud);
 		float F = 0.04 + 0.96 * pow(1.0 - clamp(n.z, 0.0, 1.0), 4.0);
 		c += (face * 0.7 + bk * 0.3) * F * 0.5;
 		// each face shines as one, when it is turned right; the back faces glint through
-		c += (up + bk * 0.5) * (smoothstep(0.90, 0.995, dot(n, normalize(vec3(-0.25, 0.62, 0.74)))) * 0.55 + smoothstep(0.93, 1.0, dot(vec3(N1.x, N1.y, -N1.z), normalize(vec3(0.35, 0.5, 0.79)))) * 0.25);
+		c += 0.7 * (up + bk * 0.5) * (smoothstep(0.90, 0.995, dot(n, normalize(vec3(-0.25, 0.62, 0.74)))) * 0.55 + smoothstep(0.93, 1.0, dot(vec3(N1.x, N1.y, -N1.z), normalize(vec3(0.35, 0.5, 0.79)))) * 0.25);
 		c += (up * 0.7 + fr * 0.3 + T * 0.6) * (smoothstep(0.9 * fat, 0.0, edge) * 0.34 + smoothstep(0.8 * fat, 0.0, edge2) * 0.10);
 		c *= mix(0.66, 1.0, smoothstep(0.0, 0.7, skin));      // it darkens where it turns away, as glass does
 	}

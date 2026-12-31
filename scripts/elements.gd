@@ -270,7 +270,7 @@ static func ice(layer: Node, pos: Vector2, box: Vector2, root: Vector2, crystals
 	m.set_shader_parameter("root", root)
 	m.set_shader_parameter("rime", rime)
 	m.set_shader_parameter("seed", randf() * 50.0)
-	m.set_shader_parameter("milk", 0.62)
+	m.set_shader_parameter("milk", 0.42)
 	set_ice(m, crystals)
 	return r
 
@@ -331,7 +331,7 @@ static func spikes(layer: Node, foot: Vector2, tall: float, n := 5, o := {}) -> 
 		set0.append([u * tall * float(o.get("wide", 0.36)), randf_range(-3, 3), tall * k, tall * randf_range(0.075, 0.125), u * randf_range(0.42, 0.72) + randf_range(-0.12, 0.12), randf_range(-0.3, 0.5), randf() * TAU, 0.0])
 	set0.sort_custom(func(a, b): return absf(a[4]) > absf(b[4]))
 	var r := ice(layer, foot, box, Vector2(box.x * 0.5, box.y * 0.88), set0, float(o.get("rime", 1.0)))
-	(r.material as ShaderMaterial).set_shader_parameter("milk", 0.72)
+	(r.material as ShaderMaterial).set_shader_parameter("milk", 0.46)
 	r.rotation = float(o.get("lean", 0.0))
 	var m: ShaderMaterial = r.material
 	var hold := float(o.get("hold", 0.45))

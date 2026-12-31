@@ -66,7 +66,7 @@ func _weigh(rig: BoneRig) -> void:
 			_leg = maxf(30.0, rig.ground() - float(B[q].pivot[1]))
 			break
 	_runs = not set_d.get("still_base", false) and not set_d.get("kneels", false) and set_d.get("runs", true) and not Motion.body_plan(rig.bones()).ends_with("_rooted") \
-		and (set_d.get("hauls", {}) as Dictionary).is_empty()
+		and (set_d.get("hauls", {}) as Dictionary).is_empty() and temper != "rooted"
 
 ## Clip seconds in a second.
 func rate() -> float:

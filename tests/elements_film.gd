@@ -45,6 +45,10 @@ func _initialize() -> void:
 	var me = units[hero.id]
 	var n := 0
 	for w in what:
+		if String(w).begins_with("still"):      # nothing but the fight standing there, to weigh the effects against
+			for k in 60:
+				await process_frame
+			continue
 		var tv = units[m.s.enemies[n % 2].id]
 		n += 1
 		var to: Vector2 = tv.position + tv.body_point()

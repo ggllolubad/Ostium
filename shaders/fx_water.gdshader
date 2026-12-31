@@ -41,13 +41,13 @@ void fragment() {
 	vec3 T = thrown_on(world, vec3(n, nz), 0.0);
 	vec3 c = back * exp(-eats * s.b * 1.6);
 	float torn = (1.0 - s.b) * (1.0 - nz) ;                       // small and steep: it scatters
-	c = mix(c, milk.rgb * (round_ + T), clamp(milk.a * (0.5 + s.b * 1.6) + torn * 0.42, 0.0, 0.97));
+	c = mix(c, milk.rgb * (round_ + T), clamp(milk.a * (0.5 + s.b * 1.6) + torn * 0.42 * smooth_, 0.0, 0.97));
 	float F = 0.03 + 0.97 * pow(1.0 - nz, 4.0);
 	c += (round_ * 0.8 + bk * 0.35) * F * 0.6;
 	// the glint of whatever is brightest: overhead, on the side the light comes from, and each thing that flashes
 	vec3 lean = vec3(stage_on ? tile(suv, 6.0).rg : vec2(-0.3, -0.5), 0.0);
 	vec3 h1 = normalize(normalize(vec3(lean.x * 0.8 + 0.12, -0.85, 0.45)) + vec3(0.0, 0.0, 1.0));
-	c += (up * 0.9 + bk * 0.4) * pow(max(dot(vec3(n, nz), h1), 0.0), 60.0) * 1.1;
+	c += (up * 0.9 + bk * 0.4) * pow(max(dot(vec3(n, nz), h1), 0.0), 60.0) * 1.1 * smooth_ * smooth_ * smooth_;
 	c += T * pow(1.0 - nz, 2.0) * 0.5;
 	COLOR = vec4(clamp(c, 0.0, 1.0), a * COLOR.a);
 }
