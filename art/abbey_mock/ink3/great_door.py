@@ -191,7 +191,7 @@ def state(f):
 CAM = tc.Cam(cx=0., cz=9.75, E=1.55, HZ=520., FL=960., th=0., ph=0.)
 def scene(f):
     import menus_mock as mm
-    geo._pid[0] = 1; put(**state(f)); S = mm.church(CAM); o = SET['open']; S.moonl = None
+    q_ = state(f); geo._pid[0] = 1; put(**q_); S = mm.church(CAM); o = SET['open']; S.moonl = None                    # whatever state() makes of its own is made before the count begins
     S.lamps = [l for l in S.lamps if not (abs(abs(l['p'][0]) - 1.06) < .1 and 1.2 < l['p'][1] < 1.6)]; S.glows = [q for q in S.glows if not (abs(q[0][0]) < 1.6 and q[0][1] > .8 and q[0][2] < RZ - 1.2 and q[0][1] < 2)]; S.gone = [(-1.6, 1.6, -.1, 2.2, RZ - 2.0, RZ - 1.25)]
     S.lamp((-1.5, 2.3, RZ - 3.2), '#ffc48a', 1.5, .10, 8, .42); S.lamp((1.7, .5, RZ - 1.9), '#ffb060', .6, .06, 6, .7); S.amb = (.013, .016, .026); S.expo, S.vig, S.focus = 1.42, .8, (0, .04)
     if o: S.lamp((0, 1.4, RZ - .5), SWIRL, 2.3 * o, .5, 8, .30); S.lamp((0, 2.1, RZ - .05), '#c9b8ff', 1.3 * o, .3, 9, .8); S.lamp((.4, 1.3, RZ + 2.6), '#b9a4ff', 2.0 * o, .3, 8, .8)

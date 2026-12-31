@@ -127,7 +127,8 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var f := WrittenOn.frame(words, leaf)
 	var w := leaf.size.x
 	var h := leaf.size.y
-	_line(f, String(v.name) + ("" if int(o.again) == 0 else ", again"), Rect2(0, 0, w, h * 0.42), 39, UiStyle.font_sc, REDINK)
+	var nm := String(v.name) + ("" if int(o.again) == 0 else ", again")        # on one line, however long
+	_line(f, nm, Rect2(0, 0, w, h * 0.42), mini(39, int(39.0 * (w - 8.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
 	_line(f, Endless.vow_text(String(o.vow)), Rect2(4, h * 0.40, w - 8, h * 0.60), 28, UiStyle.font_rm, INK)
 	# and under the penwork what is given for it, which lies there on the paper
 	var leaf2 := WrittenOn.leaf(nets, WrittenOn.net(T["vow_%d" % i].face2, c.far), 1.12)
