@@ -60,7 +60,7 @@ def sack(G):
         # below the helm it goes in to the cord
         nk=lambda al,o,h_:HC+UH*np.asarray(h_,float)[...,None]-FH*6+FH*(np.cos(al)*(NKF+o))[...,None]+RH*(np.sin(al)*(NKS+o))[...,None]
         k=(V_>=.68)&(V_<.80);t=np.clip((V_-.68)/.12,0,1);p0=sh(a,-60.,off(a,np.full(a.shape,-60.)));g_=off(a,np.full(a.shape,TIE+4.))-5.;p1=nk(a,g_*.8,np.full(a.shape,TIE));m_=sh(a,-73.,off(a,np.full(a.shape,-70.))-1.);w=t[...,None];P=(1-w)**2*p0+2*w*(1-w)*m_+w**2*p1;X[k]=P[k]
-        l=V_>=.80;t=np.clip((V_-.80)/.20,0,1);hm=np.interp(U,np.linspace(0,1,240),hem);ar_=np.exp(-((a-1.38)/.72)**2);bk_=1-ss(1.7,2.3,np.abs(a));lo=trunk(a,np.full(a.shape,496.)-30*hm-10*np.cos(a-.5)+6*np.sin(a*2+1)+46*ar_,17+12*bk_+4.5*np.sin(a*9+1)+3*np.sin(a*17+1)-30*ar_);mi=trunk(a,546.+0*a,21+11*bk_+5*np.sin(a*9+.6)-24*ar_);w=t[...,None];P=(1-w)**2*p1+2*w*(1-w)*(mi*.7+p1*.3)+w**2*lo;X[l]=P[l]
+        l=V_>=.80;t=np.clip((V_-.80)/.20,0,1);hm=np.interp(U,np.linspace(0,1,240),hem);ar_=np.exp(-((a-1.38)/.72)**2);bk_=1-ss(1.7,2.3,np.abs(a));far_=(1-ss(-.62,-.16,a))*ss(-3.0,-2.3,a);lo=trunk(a,np.full(a.shape,496.)-30*hm-10*np.cos(a-.5)+6*np.sin(a*2+1)+46*ar_+44*far_,17+12*bk_-15*far_+4.5*np.sin(a*9+1)+3*np.sin(a*17+1)-30*ar_);mi=trunk(a,546.+0*a,21+11*bk_+5*np.sin(a*9+.6)-24*ar_);w=t[...,None];P=(1-w)**2*p1+2*w*(1-w)*(mi*.7+p1*.3)+w**2*lo;X[l]=P[l]
         return X
     G.sheet(lambda U,V_:fn(U,.798+.202*V_),330,44,2.4,SACK,'torso',out=lambda P:P-(HC-UH*150)-P*0+V(0,0,0),closed=True,name='sack skirt',uvs=(420,70),lw=1.2,tb=-.05)
     nu,nv=260,130;X,_=G.sheet(lambda U,V_:fn(U,V_*.802),nu,nv,2.2,SACK,'head',out=lambda P:P-(HC-UH*10),closed=True,name='sack',uvs=(340,230),lw=1.25,tb=.03);CREASE(G);p=G.B.P[-1]
@@ -258,7 +258,8 @@ def armhole(G):
     G.sheet(lip,220,30,2.2,SHIRT,'torso',out=V(0,0,1.),closed=True,name='armhole',uvs=(300,60),lw=1.05,tb=-.06)
     def dark(U,V_): P=f(U,ed(U)*V_*1.05);P[...,2]=zp(P);return P
     G.sheet(dark,72,8,1.,BLACK,'torso',out=V(0,0,1.),closed=True,name='armhole dark',lw=0,tint=0)
-    for u in np.linspace(0,1,15)[:-1]+.02: a=lip(np.array([[u-.006]]),np.array([[.10]]))[0,0];b=lip(np.array([[u+.006]]),np.array([[.24]]))[0,0];G.tube(np.array([a,(a+b)/2+V(0,0,1.6),b]),.9,HEMP,'torso',m=5,name='stitch',lw=.45,tb=.05)
+    for u in np.linspace(0,1,13)[:-1]+r.uniform(0,.05,12): # broken threads of the seam: out of the cloth, over the torn edge, into the hole
+        a,b=(lip(np.array([[u]]),np.array([[v]]))[0,0] for v in (.10,.0));n=nrm((C-b)*V(1,1,0));l=r.uniform(3,7);G.tube(spline([a+V(0,0,.4),b+V(0,0,1.2),b+n*l-UP*l*.4+V(r.normal()*1.5,0,.6)],8),[.95,.9,.7,.35],HEMP,'torso',m=5,name='thread',lw=.4,tb=.05)
 def gauntlet(G,s):
     """the shared gauntlet with a short cuff, so that the arm is seen, and its knuckle-studs drawn out to spikes"""
     P=G.B.P   # the shared cuff went with the forearm's plates
