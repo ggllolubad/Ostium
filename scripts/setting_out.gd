@@ -29,6 +29,7 @@ var kind := "full"              # which laid table: full (setting out), press
 var cam := TableSet.Cam.new()
 var back: Node2D                # church and company: kept while only the table changes
 var table: Node2D
+var faces: Node2D                # the rulers' pictures, over the door's light
 var glow: Node2D                 # the door's light, over everything on the table
 var marks: Node2D               # light on what is chosen or pointed at
 var words: Control
@@ -69,7 +70,8 @@ func setup(u: RunUI, w: String, k: String) -> SettingOut:
 	table = Node2D.new()
 	marks = Node2D.new()
 	glow = Node2D.new()
-	for q in [back, table, glow, marks]:
+	faces = Node2D.new()
+	for q in [back, table, glow, faces, marks]:
 		add_child(q)
 	if w == "great":                              # what turns behind the great door, seen through the clear doorway of the picture
 		var r: Array = Lighting._json(DIR + "hall_great.json").swirl
@@ -158,25 +160,25 @@ func likeness(i: int, key: String, on: bool) -> void:
 	var ground := Polygon2D.new()
 	ground.polygon = P
 	ground.color = Color(0.115, 0.075, 0.055)
-	table.add_child(ground)
+	faces.add_child(ground)
 	var p := Polygon2D.new()
 	p.polygon = P
 	p.uv = U
 	p.texture = t
 	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	p.color = Color(1.08, 0.97, 0.82) if on else Color(0.86, 0.77, 0.67)
-	table.add_child(p)
+	faces.add_child(p)
 	var rim := Line2D.new()                       # the frame's own shadow on the picture
 	rim.points = P
 	rim.closed = true
 	rim.width = 9.0
 	rim.default_color = Color(0.03, 0.015, 0.01, 0.45)
 	rim.joint_mode = Line2D.LINE_JOINT_ROUND
-	table.add_child(rim)
+	faces.add_child(rim)
 	var edge := rim.duplicate()
 	edge.width = 3.0
 	edge.default_color = Color(0.03, 0.015, 0.01, 0.9)
-	table.add_child(edge)
+	faces.add_child(edge)
 
 ## Which part of a figure's whole picture shows its head and shoulders, `wide` times as wide as high: picture px.
 const FRAMES := {"drowned_king": [0.22, -0.17, 0.56], "bell_below": [0.05, -0.05, 0.9], "mother_of_brine": [0.12, 0.0, 0.76]}
@@ -384,11 +386,6 @@ func heap(n: int) -> void:
 	var full := Vector2(b[2] - b[0], b[3] - b[1])
 	t.size = full * 0.76                          # it stands clear of the names behind it
 	t.position = Vector2(b[0] + full.x * 0.12, b[3] - t.size.y - 14.0)
-	var m := ShaderMaterial.new()
-	m.shader = preload("res://shaders/dyed.gdshader")
-	m.set_shader_parameter("region", Vector4(0, 0, 1, 1))
-	m.set_shader_parameter("melt", 0.07)
-	t.material = m
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_meta("no_flair", true)
 	table.add_child(t)
@@ -400,7 +397,7 @@ func lantern() -> void:
 	table.add_child(l)
 	l.setup(CampScene.table(), true)
 	l.position = Vector2(h.get_center().x, h.end.y - 24)
-	l.scale = Vector2.ONE * 1.35
+	l.scale = Vector2.ONE * 1.08
 
 # ------------------------------------------------------------------ the decks, seen from over the table
 static var P := {}
@@ -449,7 +446,7 @@ func cards(order: Array, count: Dictionary) -> void:
 		r.position.x = clampf(r.position.x, 330.0, 1590.0 - r.size.x)
 		r.position.y = clampf(r.position.y, 20.0, 985.0 - r.size.y)
 		if int(count[order[i]]) > 1:
-			paint("\u00d7%d" % int(count[order[i]]), at + Vector2(wide * 0.5 - 16, -wide * 0.80), 31, GILT)
+			WrittenOn.count(self, int(count[order[i]]), at + Vector2(wide * 0.5 - 8, -wide * 0.68), 0.95)
 		_held_up(order[i], c, r, sc, Rect2(at - Vector2(wide, wide * 1.36) * 0.5, Vector2(wide, wide * 1.36)))
 
 ## Pointed at, a card comes up to be read; once it is there its real face stands in its place and answers for its words.

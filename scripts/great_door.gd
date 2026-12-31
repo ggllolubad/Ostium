@@ -53,6 +53,10 @@ static func stand(ui: RunUI) -> void:
 	var s := swirl(Rect2(r[0], r[1], r[2], r[3]).grow(2.0), 1.15)
 	var p := _laid(ui, "church_great", d)
 	ui.screen.add_child(s)
+	var f := SettingOut.glow_at(Rect2(r[0] - 18.0, r[1] + float(r[3]) - 6.0, float(r[2]) + 36.0, 30.0))      # and it lights the floor before it
+	f.modulate = Color(0.50, 0.42, 1.0, 0.42)
+	ui.screen.add_child(f)
+	ui.screen.move_child(f, 1)
 	ui.screen.move_child(p, 1)                    # on the church's own picture, under the shade that lies over all of it
 	ui.screen.move_child(s, 1)
 
@@ -239,13 +243,13 @@ func _process(dt: float) -> void:
 	last.modulate.a = smoothstep(float(J.open), float(n) - 2.0, at * fps)
 	(turns.material as ShaderMaterial).set_shader_parameter("strength", woken * 1.1)
 	if not UiStyle.reduced_motion():
-		var u := smoothstep(float(J.open) - 8.0, float(n) + 46.0, at * fps)        # a step nearer as it opens
+		var u := smoothstep(float(J.open) - 8.0, float(n) + 34.0, at * fps)        # a step nearer as it opens
 		stage.scale = Vector2.ONE * lerpf(1.0, 1.34, u)
 		var shake := 0.0
 		if s in [int(J.fall) + 9, int(J.fall) + 10, int(J.fall) + 14, int(J.fall) + 15]:
 			shake = 3.0 if Engine.get_process_frames() % 2 else -2.0
 		stage.position = Vector2(800, 520) * (1.0 - stage.scale.x) + Vector2(0, shake)
-	if at * fps > n + 36.0:
+	if at * fps > n + 24.0:
 		_leave(0.9)
 
 func _gui_input(ev: InputEvent) -> void:

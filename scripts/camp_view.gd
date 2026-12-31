@@ -803,8 +803,7 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 			cv.tooltip_text = why.call(cid)
 		_lift_card(cv, c, rr, next, at.x > 800.0)
 		if int(count.get(cid, 1)) > 1:
-			var l := _w("×%d" % int(count[cid]), at + Vector2(w * 0.5 - 14.0, -w * UiCard.H / UiCard.W * 0.5 - 14.0), 32, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 60.0)
-			l.z_index = 1
+			WrittenOn.count(ui.screen, int(count[cid]), at + Vector2(w * 0.5 - 12.0, -w * UiCard.H / UiCard.W * 0.5 + 6.0), 0.95)
 
 ## Pointed at, the card that lies there comes up to the eye, and beside it what it would become.
 func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) -> void:
@@ -957,12 +956,19 @@ func make_room(h: Dictionary, incoming: String, picked: Callable, back: Callable
 		picked.call(ids[k]), func(_c): return true, func(_c): return incoming, n)
 	area = AREA
 	if WrittenOn.known("note"):
-		var sc := 1.95
-		var at := Vector2(1262, 446)
-		_gloom(at + Vector2(14, 20), Vector2(UiCard.W, UiCard.H) * sc * 1.4, 0.72)
-		ui._card(incoming, at - Vector2(UiCard.W, UiCard.H) * sc * 0.5, sc)
-		_slip("comes into the deck", Vector2(1262, 742))
-		_slip("one of these goes" if ids.size() > 1 else "this one goes", Vector2(560, 742))
+		var at := Vector2(1262, 500)
+		var spot := near.at(at, 0.016)
+		var c := CardLie.new()
+		above.add_child(c)
+		c.lay(ui.main, incoming, {"cam": near, "at": spot, "yaw": -0.035, "w": 262.0 / near.scale_at(spot), "light": _light, "seed": hash(incoming), "wear": 0.4})
+		cards.append(c)
+		var cv := ui._card(incoming, at - Vector2(UiCard.W, UiCard.H) * (262.0 / UiCard.W) * 0.5, 262.0 / UiCard.W)      # only to be read
+		cv.modulate.a = 0.0
+		cv.set_meta("no_flair", true)
+		var up := Vector2(UiCard.W, UiCard.H) * 1.9
+		_lift_card(cv, c, Rect2(at - up * 0.5, up), "", true)
+		_slip("comes into the deck", Vector2(1262, 764))
+		_slip("one of these goes" if ids.size() > 1 else "this one goes", Vector2(560, 764))
 	_link("Back to the cards", Vector2(1240, 924), back)
 	_go(1.0)
 

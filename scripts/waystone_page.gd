@@ -62,8 +62,9 @@ static func open(ui: RunUI) -> void:
 	var nets := []
 	var next := String(e.road[0])
 	var wd: Dictionary = Data.WORLDS[next]
+	var gone: Array = r.heroes.filter(func(h): return h.get("dead", false)).map(func(h): return String(h.name).get_slice(" ", 0))
 	WrittenOn.lay(words, nets, WrittenOn.net(T.sign.face, c.far, high, Vector2(T.sign.at[0], T.sign.at[1]), 0.84),
-		[["The %s Waystone" % NTH[n - 1] if n <= NTH.size() else "Waystone %d" % n, 25, Color("f0dfb4")], ["next: %s" % String(wd.name), 18, Color("d3bd8c"), true]], 1.0)
+		[["The %s Waystone" % NTH[n - 1] if n <= NTH.size() else "Waystone %d" % n, 25, Color("f0dfb4")], ["next: %s" % String(wd.name), 18, Color("d3bd8c"), true]] + ([] if gone.is_empty() else [["%s %s fallen" % [" and ".join(gone), "has" if gone.size() == 1 else "have"], 18, Color("ef8a74"), true]]), 1.0)
 	_note(hits, WrittenOn.box("sign", g.position, 0.84), "All the company holds is banked here, and nothing banked can be lost by going on.\n\nNext: %s, of %s and %s. %d layers. The foes there are fiercer." % [String(wd.name), String(wd.pair[0]), String(wd.pair[1]), Endless.LAYERS])
 	var sworn := Endless.sworn().map(func(o): return "%s%s: %s" % [String(Endless.vow(o[0]).name), "" if o[1] == 1 else " \u00d7%d" % o[1], Endless.vow_text(o[0])])
 	_note(hits, WrittenOn.box("waystone", stone.position).grow(-10.0), "%s and %s behind the company.\n\n%s" % [SettingOutPages.plural(n, "world"), SettingOutPages.plural(int(e.rooms), "room"), "No vows sworn yet." if sworn.is_empty() else "Sworn so far\n" + "\n".join(sworn)])
@@ -132,8 +133,8 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var leaf2 := WrittenOn.leaf(nets, WrittenOn.net(T["vow_%d" % i].face2, c.far), 1.12)
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
-	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.36), 29, UiStyle.font_sc, REDINK)
-	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * 0.32, leaf2.size.x - 4, leaf2.size.y * 0.50), 25, UiStyle.font_rm, INK)
+	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), 31, UiStyle.font_sc, REDINK)
+	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * 0.32, leaf2.size.x - 4, leaf2.size.y * 0.54), 30, UiStyle.font_rm, INK)
 	var laid: Array = []
 	var m: Array = T["vow_%d" % i].m
 	var at := c.far.see(Vector3(float(m[0]) - 0.245, 0.02, float(m[2]) - 0.185))
@@ -173,7 +174,7 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 static func _for(rw: Dictionary) -> String:
 	var n := Endless.reward_name(rw)
 	match String(rw.kind):
-		"relic": return "for the " + n.trim_prefix("The ")
+		"relic": return n
 		"raise": return n
 		"hone": return "to strike and to hone"
 		"mend": return "to be made whole"
@@ -185,7 +186,7 @@ static func _line(on: Control, t: String, r: Rect2, most: int, font: Font, col: 
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 
-## Names and ampoules under those who sit there; the fallen are named beside the way home.
+## Names and ampoules under those who sit there. The fallen are named on the board.
 static func _under_them(ui: RunUI, c: CampScene, hs: Array) -> void:
 	for i in hs.size():
 		var h: Dictionary = hs[i]
@@ -203,6 +204,3 @@ static func _under_them(ui: RunUI, c: CampScene, hs: Array) -> void:
 		ui.screen.add_child(g)
 		c.say(said, Vector2(x + w, 447), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, ui.screen, w).clip_text = true
 		c.ampoules(h, Vector2(x + w + 8.0, 444), ui.screen)
-	var gone: Array = Run.r.heroes.filter(func(h): return h.get("dead", false))
-	if not gone.is_empty():
-		c.say("%s %s fallen" % [" and ".join(gone.map(func(h): return String(h.name).get_slice(" ", 0))), "has" if gone.size() == 1 else "have"], Vector2(60, 902), 22, UiStyle.font_it, Color("ef8a74"), HORIZONTAL_ALIGNMENT_LEFT, ui.screen, 420.0)

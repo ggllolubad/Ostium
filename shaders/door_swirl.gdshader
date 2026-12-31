@@ -60,6 +60,6 @@ void fragment() {
 	float hole = smoothstep(0.10, 0.44, r + n1 * 0.12);
 	c *= hole * mix(1.25, 0.70, smoothstep(0.35, 1.25, r));
 	c += vec3(0.26, 0.20, 0.46) * exp(-pow((r - 0.19 - 0.012 * sin(t * 1.7)) / 0.035, 2.0)) * (0.5 + n2);
-	c *= smoothstep(1.0, 0.90, UV.y);                     // toward the threshold it goes down into the dark
+	c *= smoothstep(1.0, 0.82, UV.y);                     // toward the threshold it goes down into the dark
 	COLOR = vec4(c * strength, 1.0);
 }

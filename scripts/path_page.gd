@@ -58,7 +58,7 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 	var hits := WrittenOn.sheet(ui.screen)
 	var nets := []
 	var T := WrittenOn.things()
-	WrittenOn.lay(words, nets, WrittenOn.net(T.sign.face, c.far, high, Vector2(T.sign.at[0], T.sign.at[1]), 0.84), [["%s reaches level 4" % String(h.name).get_slice(" ", 0), 25, Color("f0dfb4")], ["whom will they become?", 18, Color("d3bd8c"), true]], 1.0)
+	WrittenOn.lay(words, nets, WrittenOn.net(T.sign.face, c.far, high, Vector2(T.sign.at[0], T.sign.at[1]), 0.84), [["%s reaches level 4" % String(h.name).get_slice(" ", 0), 25, Color("f0dfb4")], ["who will they become?", 18, Color("d3bd8c"), true]], 1.0)
 	var leaf := WrittenOn.leaf(nets, WrittenOn.net(T.charter.face, c.far), 1.24)
 	_writ(WrittenOn.frame(words, leaf), Rect2(Vector2.ZERO, leaf.size), sel, String(subs[sel]), dp)
 	# --- three of its cards, leaning on the bedroll
@@ -82,7 +82,7 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 		var k := String(keys[i])
 		var pp: Dictionary = Paths.path(k)
 		c.shadows.add_child(WrittenOn.thing("name_%d" % i, Color(1.14, 1.12, 1.08) if k == sel else Color(0.80, 0.79, 0.81)))
-		WrittenOn.lay(words, nets, WrittenOn.net(T["name_%d" % i].face, c.far), [[String(subs[k]), 37, REDINK if k == sel else INK], [String(pp.get("line", "")), 23, INK, true]], 1.0)
+		WrittenOn.lay(words, nets, WrittenOn.net(T["name_%d" % i].face, c.far), [[String(subs[k]), 37, REDINK if k == sel else INK], ["matches your deck", 24, Color("2c5a24"), true] if k == dp else [String(pp.get("line", "")), 23, INK, true]], 1.0)
 		var tip := "%s\n%s" % [subs[k], "\n".join(range(3).map(func(n): return "Level %s: %s" % [["4", "7", "10"][n], String(Run.C.subclass_text.get(k, ["", "", ""])[n])]))]
 		if k != sel:
 			var b := ui._btn(String(subs[k]), Vector2(X[i] - 170, 90), Vector2(340, 496), func(): _sel[id] = k; Sfx.play("hub.hero.select"); ui.show_reward(), hits, tip)
@@ -135,7 +135,7 @@ static func _writ(words: Control, r: Rect2, path: String, name: String, dp: Stri
 	var y3 := top
 	for i in 3:
 		var n := WrittenOn.pen(words, ["iv", "vii", "x"][i], 36, UiStyle.font_bl, REDINK)
-		n.position = Vector2(x + iw - 2.0 - UiStyle.font_bl.get_string_size(n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x, y3 - 2.0 - (36 - fs) * 0.55)
+		n.position = Vector2(x + iw - 2.0 - UiStyle.font_bl.get_string_size(n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x, y3 + 3.0 - (36 - fs) * 0.55)
 		var hi := _deep([all[i]], wide3, fs)
 		_hand(words, all[i], Rect2(x + iw + 12.0, y3, wide3, hi + 2.0), fs, INK)
 		y3 += hi + gap
