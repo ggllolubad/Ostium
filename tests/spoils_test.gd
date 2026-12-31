@@ -23,6 +23,7 @@ func _initialize() -> void:
 	await cards()
 	await loot()
 	await late()
+	await no_twins()
 	await endless_gear()
 	await pages()
 	await levels()
@@ -163,6 +164,27 @@ func late() -> void:
 	ok(ui.spoils == v and Run.r.pending.size() == 3 and Run.r.pending.all(func(p): return String(p.get("id", "")) != ""), "a relic and gear owed since the floor was laid out are told what they are")
 	ok(v.loot.size() == 3 and v._loot().all(func(p): return v.loot.has(v._key(p))), "and lie there beside what lay there before")
 	ok(await click("Press on") and Run.r.relics.size() == 1 and Run.r.stash.size() == 1 and Run.r.runes.size() == 1 and ui.spoils == null, "and all of it is packed")
+
+## One haul never holds the same gear or the same rune twice (Cole, 2026-12-31): the end of a Delve pays the most of both.
+func no_twins() -> void:
+	await won("foe", [])
+	var twins := 0
+	var short := 0
+	var bare := 0
+	for t in 300:
+		Run.r.pending = [{"kind": "gear"}, {"kind": "rune"}, {"kind": "gear", "tier": "boss"}, {"kind": "gear", "tier": "boss"}, {"kind": "gear", "tier": "boss"}, {"kind": "rune"}]
+		var v := SpoilsView.new()
+		v._order()
+		var seen := {}
+		for p in Run.r.pending:
+			seen[v._key(p)] = true
+			if p.kind == "gear" and String(p.it.id) != String(p.id):
+				bare += 1
+		twins += 0 if seen.size() == Run.r.pending.size() else 1
+		short += 0 if Run.r.pending.size() == 6 else 1
+		v.free()
+	ok(twins == 0 and short == 0 and bare == 0, "300 hauls of four gear and two runes: never the same thing twice, and nothing missing (%d, %d, %d)" % [twins, short, bare])
+	Run.r.pending = []
 
 ## An endless vow's gear is queued at the waystone: the ruler's floor has gone by then, and a floor of the new world is laid out for it.
 func endless_gear() -> void:

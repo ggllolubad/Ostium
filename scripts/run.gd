@@ -833,14 +833,16 @@ static func legendary_choices(h: Dictionary) -> Array:
 			out.append(id)
 	return out
 
-static func gear_drop(tier := "foe") -> Dictionary:
+## `but`: pieces not to give, those that already lie in the same haul.
+static func gear_drop(tier := "foe", but: Array = []) -> Dictionary:
 	var ids: Array = C.gear.keys()
 	var want := "R" if (tier == "boss" or rnd() < 0.12) else ("U" if rnd() < 0.4 else "C")
 	var cand := []
 	for id in ids:
 		if C.gear[id].rarity == want and calling_known(C.gear[id].get("cls")):
 			cand.append(id)
-	return {"id": pick(cand), "runes": []}
+	var other := cand.filter(func(id): return not but.has(id))
+	return {"id": pick(cand if other.is_empty() else other), "runes": []}
 
 ## Relics the company can be offered (2026-12-16): not held, not a hoard relic (those come only from a ruler's hoard),
 ## and a calling relic only when that calling is in the company.

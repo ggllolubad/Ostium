@@ -213,6 +213,8 @@ func _order() -> void:
 			c.append(p)
 		elif LOOT.has(p.kind):
 			if not p.has("id"):
+				# no two of the same in one haul (Cole, 2026-12-31): a thing on the floor is known by what it is
+				var but: Array = Run.r.pending.filter(func(q): return q.kind == p.kind and q.has("id")).map(func(q): return String(q.id))
 				match String(p.kind):
 					"relic":
 						p.id = ""
@@ -222,10 +224,10 @@ func _order() -> void:
 								if p.id == "" or not b.any(func(q): return q.get("id", "") == p.id):
 									break
 					"gear":
-						p.it = Run.gear_drop(String(p.get("tier", "foe")))
+						p.it = Run.gear_drop(String(p.get("tier", "foe")), but)
 						p.id = String(p.it.id)
 					"rune":
-						p.id = Run.pick(Run.C.runes.keys())
+						p.id = Run.pick(Run.C.runes.keys().filter(func(id): return not but.has(id)))
 			if String(p.id) != "":
 				b.append(p)
 		else:
