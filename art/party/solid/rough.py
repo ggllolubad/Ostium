@@ -58,7 +58,7 @@ def locks(G,p,d,n,L,W,bone,mat=WOLF,tb=0.,parts=24,k=7,m=6,curl=.25,lift=.30,see
             v=Vv[i].reshape(-1,3);F=(F0[None]+(np.arange(len(i))*k*m)[:,None,None]).reshape(-1,3);w=bone if isinstance(bone,str) else {b:np.repeat(x[i],k*m) for b,x in bone.items()}
             tt=(np.repeat(tb[i],k*m)+np.tile(np.repeat(np.interp(t,[0,.3,1],[-.17,-.02,.04]),m),len(i)))   # dark at the root, where the next lies over it
             G.add(v,F,int(mm),w,uv=uv[i].reshape(-1,2),tb=tt,lw=lw,name=name,tint=tint,grp=grp)
-def clumps(G,p,d,n,L,W,bone,mat=WOLF,tb=0.,parts=6,k=15,m=17,curl=.10,lift=.12,seed=0,lw=.30,name='fur',tint=.05,grp=9001,droop=0.,by=None,teeth=(3,6),tooth=.46,dome=.34,strand=.50,narrow=.42):
+def clumps(G,p,d,n,L,W,bone,mat=WOLF,tb=0.,parts=6,k=12,m=13,curl=.10,lift=.12,seed=0,lw=.30,name='fur',tint=.05,grp=9001,droop=0.,by=None,teeth=(3,6),tooth=.46,dome=.34,strand=.50,narrow=.42):
     """hair as it lies on a hide: broad flat clumps, one sheet each, ribbed along by its hairs, domed across, its sides sunk under its neighbours, parted into points only at
     the end. p d n L W as `locks` (W half width). tooth: how deep the end is parted, in lengths; narrow: how much of its width it keeps at the end"""
     r=np.random.default_rng(seed);N_=len(p);p=np.asarray(p,float);n=nrm(n);d=nrm(np.asarray(d,float));d=nrm(d-n*(d*n).sum(1)[:,None]);s=np.cross(d,n);L=np.broadcast_to(L,N_)*1.;W=np.broadcast_to(W,N_)*1.;tb=np.broadcast_to(tb,N_)+r.normal(size=N_)*.055;mt=np.broadcast_to(mat,N_)   # tone, not line, tells one from the next

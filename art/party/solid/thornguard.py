@@ -181,10 +181,10 @@ def bare_arm(G,start):
     ax=np.stack([fr,T,o]);L=np.linalg.norm(E-S);P=lambda t,x=0.,z=0.:S+T*L*t+fr*x+o*z
     u2=perp(UP*.8+o*.35,T2);w2=np.cross(T2,u2);w2=w2 if w2[2]>0 else -w2;ax2=np.stack([u2,T2,w2]);L2=np.linalg.norm(W-E);Q=lambda t,x=0.,z=0.:E+T2*L2*t+u2*x+w2*z
     def body(p):
-        d=sd_cap(p,P(-.02,0,-2),P(.95),24,16.5);d=smin(d,sd_cap(p,E,Q(1.05),18.5,12.5),7)
-        d=smin(d,sd_ell(p,P(.13,-1,5),ax,(31,43,32)),7);d=smin(d,sd_cap(p,P(.16,-2,15),P(.50,2,13),18,6),6)   # the cap; its middle head runs to a point half way down
-        d=smin(d,sd_ell(p,P(.60,13,2),ax,(21,34,20)),4);d=smin(d,sd_ell(p,P(.52,-13,3),ax,(21,42,21)),4);d=smin(d,sd_ell(p,P(.66,-9,12),ax,(11,28,11)),4.5)   # biceps, the long and the outer head of the triceps
-        d=smin(d,sd_cap(p,P(.76,5,12),Q(.42,7,8),9,10.5),7)   # the muscle that crosses the bend from the upper arm to the thumb's side: it ties the two together
+        d=sd_cap(p,P(-.02,0,-2),P(.95),27,22.5);d=smin(d,sd_cap(p,E,Q(1.05),18.5,12.5),7)
+        d=smin(d,sd_ell(p,P(.15,-1,5),ax,(32,56,32)),10);d=smin(d,sd_cap(p,P(.16,-2,15),P(.50,2,13),18,6),6)   # the cap; its middle head runs to a point half way down
+        d=smin(d,sd_ell(p,P(.58,11,2),ax,(22,52,21)),9);d=smin(d,sd_ell(p,P(.52,-11,3),ax,(22,58,22)),9);d=smin(d,sd_ell(p,P(.66,-9,12),ax,(11,28,11)),4.5)   # biceps, the long and the outer head of the triceps
+        d=smin(d,sd_cap(p,P(.76,5,12),Q(.42,7,8),9,10.5),7)   # the muscle that crosses the bend from the upper arm to the thumb's side: it ties the two together. One limb with one outline: long masses, soft joins; short ones made a string of sausages
         d=smin(d,sd_ell(p,Q(.30,-9,4),ax2,(18,34,18)),6);d=smin(d,sd_ell(p,Q(.30,9,8),ax2,(16.5,31,16)),5)
         d=smin(d,np.linalg.norm(p-(E+bk*18.),axis=1)-6.5,4.5);d=smin(d,sd_cap(p,E+bk*17,Q(.7,-9,1),4.5,3.5),5)   # the elbow's point and the edge of the bone from it
         for z in (-3.,3.5): d=smin(d,sd_cap(p,Q(.60,6,z),Q(1.1,8,z*1.3),5.5,5),3.)   # two cords of the wrist
