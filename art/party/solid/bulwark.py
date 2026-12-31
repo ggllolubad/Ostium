@@ -20,7 +20,7 @@ def body(G,path):
     LB=path=='last_bastion'
     # the quilted coat under all of it, its hem below the mail
     ph=2*np.pi
-    def coat(U,V_): a=U*ph;h=560-(560-232-5*np.sin(a*3+.6)-3.5*np.sin(a*7+2)+7*np.exp(-((a-.95)/.05)**2))*V_;return trunk(a,h,-7+3.0*np.abs(np.sin(a*13))**.6+4*np.sin(a*5+1)*ss(330,230,h))
+    def coat(U,V_): a=U*ph;h=560-(560-232-5*np.sin(a*3+.6)-3.5*np.sin(a*7+2)+7*np.exp(-((a-.95)/.05)**2)-42*ss(1.55,1.95,a)*(1-ss(3.3,3.8,a)))*V_;return trunk(a,h,-7+3.0*np.abs(np.sin(a*13))**.6+4*np.sin(a*5+1)*ss(330,230,h))
     G.sheet(coat,220,60,4,QUILT,'torso',out=OUT,closed=True,name='coat',uvs=(560,346),tb=-.08)
     # mail to the thigh, hanging in folds over the legs, its hem cut in points
     r_=np.random.default_rng(41 if not LB else 43);w_=np.cumsum(r_.uniform(.6,1.5,15));w_=np.r_[0,w_/w_[-1]];hx_=np.sort(np.r_[w_,(w_[1:]+w_[:-1])/2]);hy_=np.zeros(len(hx_));hy_[1::2]=r_.uniform(9,25,15);hy_[::2]=r_.uniform(0,5,16);hy_[-1]=hy_[0]   # dags of the mail, no two alike
@@ -42,7 +42,7 @@ def body(G,path):
     V1=np.array([trunk(a,494-28*np.exp(-(a/.5)**2)+5*np.exp(-((np.abs(a)-.85)/.22)**2)-34*ss(1.05,1.58,np.abs(a)),11+8*np.cos(a*.62)) for a in np.linspace(-1.56,1.56,60)]);G.tube(V1,2.7,STEEL,'torso',m=8,name='rib',tb=.05,lw=.8)
     # side straps
     for h in (404,440):
-        P=np.array([trunk(np.array(a),np.array(h-2.*k),14.5) for k,a in enumerate(np.linspace(1.42,1.86,12))]);G.tube(P,5.6,LEATH,'torso',rb=2,up=P*0+r0,exp=5,name='strap',lw=.8);buckle(G,trunk(np.array(1.60),np.array(h-8.),18.),tn(np.array(1.6),np.array(h)),'torso',5.5,6.5)
+        P=np.array([trunk(np.array(a),np.array(h-2.*k),14.5) for k,a in enumerate(np.linspace(1.42,1.86,12))]);[G.ball(P[i]+tn(np.array(1.6),np.array(h))[2]*2.2,(2.3,2.3,1.5),BRASS,'torso',ax=tn(np.array(1.6),np.array(h)),lw=.5,name='rivet') for i in (1,10)];G.tube(P,5.6,LEATH,'torso',rb=2,up=P*0+r0,exp=5,name='strap',lw=.8);buckle(G,trunk(np.array(1.60),np.array(h-8.),18.),tn(np.array(1.6),np.array(h)),'torso',5.5,6.5)
     # the fauld: four hoops, each over the next, riveted to leathers
     for i in range(3,-1,-1):
         y1=378-i*21;y0=y1-26;ar=lambda a,i=i:-(3+2.4*i)*np.cos(a)+(5*i*.35)*np.cos(2*a)
@@ -55,7 +55,7 @@ def body(G,path):
     if LB: G.B.P.pop()
     a=.42;LB or buckle(G,trunk(np.array(a),np.array(bh(a)),20.),tn(np.array(a),np.array(bh(a))),'pelvis',10,11.5)
     for a in (() if LB else (-.35,-.1,.9,1.36,2.35,2.65,2.95)): G.ball(trunk(np.array(a),np.array(bh(a)),18.2-2.5*np.cos(a-2.2)),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount')
-    c0=.62;L=lambda x,y,z:trunk(np.array(c0+x/100),np.array(bh(c0)+y),18.+z+(17 if LB else 0));G.tube(spline([L(-10,-2,2),L(-4,-14,5),L(1,-34,4),L(4,-58,2)],14),6.,LEATH,'pelvis',rb=2.1,up=tn(np.array(c0),np.array(330.))[2],exp=5,name='tongue',lw=.9);G.ball(L(4.5,-61,2),(6.4,7,2.6),BRASS,'pelvis',ax=tn(np.array(c0),np.array(300.)),lw=.8,name='chape')
+    # (the belt's hanging end is made in hang(), when the belt is on)
     if LB: import last_bastion as LBm;LBm.rondel(G)
     else: pouch(G)
     badge_(G,27. if LB else 0.)
@@ -66,8 +66,15 @@ def hang(G,LB=False,dz=0.):
     if not LB:
         a=1.72;R=tn(np.array(a),np.array(320.));c=trunk(np.array(a),np.array(PH),PO)
         for x in (-10.5,10.5): over(G,c+R[0]*x+UP*36-R[2]*8,R[2],[c+R[0]*x+UP*13+R[2]*8,c+R[0]*x+UP*22+R[2]*6],4.7,'pelvis',rb=1.6,exp=4,lw=.8,tb=.04)
+    tongue(G)
     a=1.12;R=tn(np.array(a),np.array(300.));c=trunk(np.array(a),np.array(292.),20.+dz)
     for x in (-3.4,3.4): over(G,trunk(np.array(a+.01*x),np.array(346.),18.+dz),R[2],[c+UP*13.5+R[2]*1.6+R[0]*x*.12,c+UP*17+R[2]*2.4+R[0]*x*.35,c+UP*30+R[2]*3+R[0]*x*.8],1.35,'pelvis',rb=1.35,m=7,lw=.6,name='cord')
+def tongue(G,c0=.60):
+    """the long end of the belt, once through the buckle: tucked in behind the belt, it hangs out from under it (its cut end lay on the belt's face)"""
+    h0=346-13*np.cos(c0);R=tn(np.array(c0),np.array(h0));zf,top,bot=face(G,trunk(np.array(c0),np.array(h0),18.),R[2]);d=nrm(R[2]*V(1,0,1));e=np.cross(UP,d);e=e if e[0]>0 else -e
+    from rough import caster,lie
+    L=lambda x,y,z:zf*V(1,0,1)+UP*(bot+y)+d*z+e*x;I=caster(G,('pelvis','torso'),skip=('belt','loop','cord','badge','mount','buckle','tongue','chape'));Q=np.array([L(.8,-6,0.),L(1.6,-14,0.),L(2.4,-24,0.),L(3.4,-34,0.),L(5,-46,0.),L(5.4,-52,0.)]);Q=lie(I,Q,d,3.2,back=40,sm=1.2)   # down over the plates, or the coat, whatever is there
+    G.tube(spline(np.vstack([[L(0,9,-6.6),L(.3,3,-5.6)],Q[:5]]),30),6.,LEATH,'pelvis',rb=2.1,up=d,exp=5,name='tongue',lw=.9);G.ball(Q[4]-UP*1.5+d*.5,(7.2,8.6,3.4),BRASS,'pelvis',ax=np.stack([e,UP,d]),nu=28,nv=18,lw=.8,name='chape')
 def pouch(G):
     R=tn(np.array(1.72),np.array(320.));c=trunk(np.array(1.72),np.array(PH),PO);
     G.sdf(lambda p:smin(sd_box(p,c+UP*2,R,(19,23,9),8),sd_ell(p,c-UP*13+R[2]*3,R,(22,17,13)),7),c-44,c+44,1.8,LEATH,'pelvis',name='pouch',lw=1.1,tb=-.08)
@@ -89,7 +96,7 @@ def legs(G,path):
         LT.keel=3.;LT.kw=.16;X,_=plate(G,LT,.30,.90,*((-1.75,2.0) if near else (-2.75,1.6)),3.5,bT,prof=lambda v:3.5*np.sin(np.pi*v),cut0=lambda u:-.10*np.exp(-((u-.62)/.25)**2),roll0=2.4,rolls=1.6,dents=((.62,.55,.09,5),),name='cuisse',lw=1.2)
         G.tube(np.array([LT.pt(np.array(.45),np.array(q),7.6) for q in np.linspace(-1.5 if near else -2.5,1.75,34)]),1.9,STEEL,bT,m=8,name='rib',lw=.6,tb=.05);
         for t in (.52,.74):
-            if near: strap(G,LT,t,1.9,3.6,3.5,bT,w=6,buck=2.25)
+            if near: strap(G,LT,t,1.86,3.6,np.interp(np.linspace(1.86,3.6,40),[1.86,2.06,2.5],[3.5,3.2,-2.4]),bT,w=6)   # its buckle is behind the thigh, out of sight
         LT.keel=0
         # greave: two halves shut round the calf, a ridge down the shin, flared over the foot
         plate(G,LS,.10 if near else .20,.93,np.pi-1.45,np.pi+1.45,2.6,bS,prof=lambda v:5*v**7,roll1=1.8,name='greave back',tb=-.05)
@@ -119,7 +126,7 @@ def greathelm(G):
     A=lambda U:(U*2-1)*np.pi;out=lambda P:P-HC-uh*((P-HC)@uh)[:,None]
     _b=G.ball;Bl=lambda c,r,m,b,ax=None,**k:_b(c,r,m,b,ax=ax,**k) if ax is None or k.get('name')!='rivet' or ax[2][2]>.40 else None
     fr=lambda a:1-ss(1.12,1.34,np.abs(a))
-    dent=lambda a,h:-6*np.exp(-((a-1.7)/.28)**2-((h-34)/13)**2)-5*np.exp(-((a-.95)/.2)**2-((h+36)/11)**2)
+    dent=lambda a,h:-6.5*np.clip(-np.maximum.reduce([-(h-36)*.9-(a-1.62)*18-8,(h-36)*.75-(a-1.62)*28-9,(a-1.62)*50+(h-36)*.12-10])/7,0,1)-5*np.exp(-((a-.95)/.2)**2-((h+36)/11)**2)
     G.sheet(lambda U,V_:sh(A(U),-52+108*V_,-3.8+1.15*dent(A(U),-52+108*V_)),200,60,1.,BLACK,'head',out=out,closed=True,name='dark',lw=0,tint=0)
     # lower plate, the upper shut over it behind, the sight left between them in front
     X,_=G.sheet(lambda U,V_:(lambda a,h:sh(a,h,dent(a,h)))(A(U),(-54-12*np.exp(-(A(U)/.75)**2))*(1-V_)+(12-5*fr(A(U)))*V_),150,34,3.4,STEEL,'head',out=out,closed=True,name='lower plate',uvs=(330,72),lw=1.25);G.tube(np.vstack([X[0],X[0][:1]]),3.0,STEEL,'head',m=8,name='roll',lw=.8,tb=.05)

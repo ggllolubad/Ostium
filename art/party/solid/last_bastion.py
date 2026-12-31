@@ -83,12 +83,12 @@ def tabard(G):
     # the belt goes over it again
     bh=lambda a:352-13*np.cos(a)-3;oB=lambda a:np.interp((a+1.6)%6.2832-1.6,[-1.6,-1.15,-.9,1.35,1.62,4.6832],[17,17,33,33,18,17]);P=np.array([trunk(np.array(a),np.array(bh(a)),oB(a)) for a in np.linspace(0,2*np.pi,110)]);G.tube(P,8.2,LEATH,'pelvis',rb=2.6,up=OUT(P),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
     for a in (-.5,-.15,.95,1.36,2.4,2.7): G.ball(trunk(np.array(a),np.array(bh(a)),oB(a)+2.6),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount');buckle(G,trunk(np.array(.45),np.array(bh(.45)),36.8),tn(np.array(.45),np.array(bh(.45))),'pelvis',9.5,10.5)
-    # the abbey's door and the dagger hang from it: over its face, round its edge
-    BW.hang(G,True,27.);Q_,x_,R_,a_=DAG
-    for s_ in (-1,1): over(G,trunk(np.array(a_+.13*s_-.02),np.array(349.),18.),R_[2],[Q_(15)+x_*8.6*s_,Q_(10)+x_*9.4*s_+R_[2]*3],3.8,'pelvis',rb=1.6,exp=4,name='hanger',lw=.85,plumb=False)
     # mail patched on where a blade went through
     def pat(U,V_): a=.52+(U-.5)*.42;return trunk(a,292-34*V_+3*np.sin(U*8),36+3*np.sin(a*6.5+.4))
     G.sheet(pat,24,20,1.8,MAIL,'pelvis',out=OUT,name='patch',uvs=(44,36),lw=1.)
+    # the abbey's door and the dagger hang from it: over its face, round its edge
+    BW.hang(G,True,27.);Q_,x_,R_,a_=DAG
+    for s_ in (-1,1): over(G,trunk(np.array(a_+.13*s_-.02),np.array(349.),18.),R_[2],[Q_(15)+x_*8.6*s_,Q_(10)+x_*9.4*s_+R_[2]*3],3.8,'pelvis',rb=1.6,exp=4,name='hanger',lw=.85,plumb=False)
     G.stain(trunk(np.array(.6),np.array(300.),30.),12,2.4,.9);G.stain(trunk(np.array(.3),np.array(218.),36.),60,.1,.7,1)
 BAND=37   # clean linen torn for it, paler than the coat, so that the arm stands off the chest
 def bound_arm(G):
@@ -120,11 +120,12 @@ def rondel(G):
 def shin_binding(G):
     """the lower strap of the near greave is gone: linen tied over it, and wet"""
     k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22]);n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.44,.72,7,'shin_n',14.5,mat=BAND,seed=3,lift=.5,rb=1.0,tilt=.030,cross=2,xtilt=.06)
+    spiral(G,L,.45,.72,7,'shin_n',14.5,skip=('knot','tail','loose end','strap','rivet','buckle'),mat=BAND,seed=3,lift=.5,rb=1.0,tilt=.030,cross=2,xtilt=.026,tight=2.6)
     P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),BAND,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,BAND,'shin_n',n=22,m=8,name='knot',lw=.75)
     for s_,l in ((1,34),(-1,25)): # its two ends hang plumb before the plate
         T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),BAND,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)
     for dq,dy,rr,run,k_ in ((1.75,0,8.5,.4,.9),(1.62,5,5.5,.2,.8),(1.86,-4,6,2.6,.85),(1.55,-3,3.5,1.6,.7),(1.98,6,3.,.1,.6)): G.stain(P[int(dq/(2*np.pi)*n)]+UP*dy,rr,run,k_)   # soaked through, not a square
+IRON_=STEEL
 def banner(G):
     """the company's banner, its pole snapped, lashed to his back"""
     b=trunk(np.array(np.pi+.10),np.array(400.),16.);t=b+V(-26,296,0)+r0*4;d=nrm(t-b);L=np.linalg.norm(t-b);G.tube(np.array([b+d*q for q in np.linspace(-20,L,40)]),6.2,OAK,'back',m=12,name='pole',lw=1.15,tb=.06)
@@ -138,7 +139,12 @@ def banner(G):
     t_=np.linspace(0,np.pi,22);o=np.vstack([[[-17,84]],np.stack([-17*np.cos(t_),42-23*(1-np.abs(np.cos(t_))**2.3)**.8-3*np.exp(-(np.cos(t_)/.12)**2)],1),[[17,84]],[[-17,84]]]);o=np.vstack([lerp(o[i],o[i+1],np.linspace(0,1,6,endpoint=False)[:,None]) for i in range(len(o)-1)]);G.tube(f(o[:,0],o[:,1]),2.5,RED,'back',rb=1.1,up=np.broadcast_to(nn,(len(o),3)),m=8,name='device',lw=.55)
     for u in (-8.5,0,8.5): y=np.linspace(20+abs(u)*1.4,82,12);G.tube(f(np.full(12,float(u)),y),1.4,RED,'back',rb=.9,up=np.broadcast_to(nn,(12,3)),m=7,name='device',lw=.4)
     G.stain(c-UP*104+nn*4-x*14,9,2.2,.85)
-    for h in (420,500): P=np.array([trunk(np.array(a),np.array(h+12*np.cos(a)),13.) for a in np.linspace(np.pi-1.5,np.pi+1.9,60)]);rope(G,P,4,'back',lw=.6,name='cord')
+    # two iron staples riveted to the back plate hold the pole: rope that went behind the arm was tied to nothing (reviewer, seen when the arm lifts)
+    ab=np.pi+.10
+    for h in (408,486):
+        q=b+d*((h-b[1])/d[1]);n_=nrm((q-trunk(np.array(ab),np.array(float(h)),0.))*V(1,0,1));e=np.cross(UP,n_);S_=[trunk(np.array(ab+k*.17),np.array(float(h)),8.5) for k in (-1,1)];S_=S_ if (S_[0]-S_[1])@e<0 else S_[::-1]
+        G.tube(spline([S_[0]-n_*3,q-e*10.5-n_*2,q-e*7.6+n_*5.2,q+n_*9.,q+e*7.6+n_*5.2,q+e*10.5-n_*2,S_[1]-n_*3],34),5.6,IRON_,'back',rb=1.9,up=UP,exp=4,m=12,name='staple',lw=.95)
+        for k,s_ in ((-1,S_[0]),(1,S_[1])): f_=nrm((s_-V(8,s_[1],0))*V(1,0,1));t_=np.cross(UP,f_);G.tube(np.array([s_+t_*k_*7+f_*(.4) for k_ in (-1,1)]) if 0 else np.array([s_-e*0+t_*x_+f_*.6 for x_ in (-8,8)]),5.6,IRON_,'back',rb=1.6,up=f_,exp=5,name='foot plate',lw=.9);G.ball(s_+t_*np.sign((s_-q)@t_)*4.5+f_*2.6,(2.6,2.6,1.8),STEEL,'back',lw=.5,name='rivet')
 def dress(G):
     houndskull(G);shin_binding(G);tabard(G);bound_arm(G);banner(G)
     for a,h,d,l in ((2.15,470.,V(-.86,.30,.40),128),(2.16,424.,V(-.90,-.04,.44),140)): # each goes in through the back plate where we can see it

@@ -69,8 +69,8 @@ def buckle(G,c,ax,bone,w=8,h=9,mat=BRASS):
     """ax rows: along the strap, across it, out"""
     x,y,z=ax;P=[c+x*a*w+y*b*h+z*2 for a,b in ((-1,-1),(1,-1),(1,1),(-1,1),(-1,-1))];Q=np.vstack([lerp(P[i],P[i+1],np.linspace(0,1,6,endpoint=False)[:,None]) for i in range(4)]+[P[0][None]]);G.tube(Q,1.7,mat,bone,m=6,up=z,lw=.7,name='buckle');G.tube(np.array([c-x*w+z*2.6,c+x*w*.9+z*3.4]),1.2,mat,bone,m=6,up=z,lw=.5,name='buckle')
 def strap(G,L,t,p0,p1,off,bone,w=6.,tilt=0.,buck=None,mat=LEATH,th=2.):
-    n=40;ph=np.linspace(p0,p1,n);tt=t+tilt*np.linspace(-.5,.5,n);P=L.pt(tt,ph,off+1.2);G.tube(P,w*.5+1,mat,bone,rb=th,m=12,up=L.pt(tt,ph,off+5)-P,exp=5,lw=.85,name='strap',tb=.02)
-    for q in (.075,.925): i=q*(n-1);j=int(i);G.ball(P[j]+L.ax(tt[j],ph[j],off)[2]*(th+.5),(2.2,2.2,1.4),BRASS,bone,ax=L.ax(tt[j],ph[j],off),lw=.5,name='rivet',tb=.04)   # riveted to the plate, or it ends on nothing (ends.py)
+    n=40;ph=np.linspace(p0,p1,n);tt=t+tilt*np.linspace(-.5,.5,n);oa=np.broadcast_to(np.asarray(off,float),n);P=L.pt(tt,ph,oa+1.2);G.tube(P,w*.5+1,mat,bone,rb=th,m=12,up=L.pt(tt,ph,oa+5)-P,exp=5,lw=.85,name='strap',tb=.02)
+    for q in (.075,.925): i=q*(n-1);j=int(i);G.ball(P[j]+L.ax(tt[j],ph[j],oa[j])[2]*(th+.5),(2.2,2.2,1.4),BRASS,bone,ax=L.ax(tt[j],ph[j],oa[j]),lw=.5,name='rivet',tb=.04)   # riveted to the plate, or it ends on nothing (ends.py)
     if buck is not None: a=L.ax(t,buck,off);buckle(G,L.pt(np.array(t+tilt*((buck-p0)/(p1-p0)-.5)),buck,off+3.),a,bone,w*.75,w*.85)
 def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL,wrap=0.):
     """a joint's plate: a cop that sits on the bend and looks where the joint points, lames over and under it, a wing on the outside.
@@ -143,6 +143,11 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
 def cuff(G,L,s0,s1,off0,off1,bone,mat=STEEL): # bone: the forearm's, never the hand's, or it swings off the arm when a wrist turns
     X,_=plate(G,L,s0,s1,-np.pi*.98,np.pi*.98,off0,bone,mat,prof=lambda v:(off1-off0)*v**1.6,nu=60,nv=16,roll1=2.0,name='cuff',lw=1.05);return X
 
+def face(G,p,d,what='belt'):
+    """where the outer face of the last piece so named lies at p, looked at along -d: the point of its middle, its upper and its lower edge"""
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    import trimesh
+    q=[q for q in G.B.P if q['name']==what][-1];I=RayMeshIntersector(trimesh.Trimesh(q['V'],q['F'],process=False));d=nrm(np.asarray(d,float)*V(1,0,1));o=V(*p)+UP*np.linspace(-30,30,241)[:,None]+d*60;loc,ray,_=I.intersects_location(o,np.broadcast_to(-d,o.shape),multiple_hits=False);z=(loc-V(*p))@d;ok=z>z.max()-14;m=loc[ok];return m[np.argmin(np.abs(m[:,1]-(m[:,1].max()+m[:,1].min())/2))],m[:,1].max(),m[:,1].min()
 def over(G,p,d,lead,w,bone,rb=1.3,what='belt',mat=LEATH,name='loop',plumb=True,n=30,**k):
     """what hangs from a belt goes round it: lead is the way up from the thing carried; from there on over the belt's face, round its top edge and down behind, where the belt hides it. p: about where on the belt, d: outward there. The belt (the last piece named so) must be built already, and is looked for, not guessed. Cole and the reviewer, 2026-12-30: three straps on nothing, hook ends showing"""
     from trimesh.ray.ray_pyembree import RayMeshIntersector
@@ -186,7 +191,7 @@ def perp_rows(T):
     u=np.zeros_like(T);a=perp(V(0,1,0) if abs(T[0][1])<.9 else V(1,0,0),T[0])
     for i,t in enumerate(T): a=nrm(a-(a@t)*t);u[i]=a
     return u
-def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.012,skip=('knot','tail','loose end'),seed=0,tilt=0.,cross=0,xtilt=None,**k):
+def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.012,skip=('knot','tail','loose end'),seed=0,tilt=0.,cross=0,xtilt=None,tight=1.,**k):
     """tilt: how much higher (share of the limb) a turn lies on the side of L.X than on the other; cross: the last so many turns run the other way over the rest.
     a bandage wound round a limb in one piece from t0 to t1: every turn lies half over the one before, its ends tucked under on the far side"""
     n=80;r=np.random.default_rng(seed)
@@ -197,5 +202,6 @@ def spiral(G,L,t0,t1,turns,bone,w,mat=LINEN,start=-np.pi/2,lift=.9,rb=1.3,wob=.0
         E_=np.linspace(-1,1,7);R=[];C=[];D_=None
         for e in E_:
             te=t+e*wd/L.L;P,_=wrap(G,L,te,ph+start,bone,lift=lift,skip=skip,reach=170.);c=L.c(te);C.append(c);R.append(np.linalg.norm(P-c,axis=1));D_=nrm(P-c)
-        R=np.array(R);R=np.maximum(R,np.array([np.mean(R[max(j-1,0):j+2],0) for j in range(7)]));R+=rb*(1-np.abs(E_)**4)[:,None]*.6;X=np.array(C)+D_[None]*R[...,None]
+        R=np.array(R);R=np.maximum(R,np.array([np.mean(R[max(j-1,0):j+2],0) for j in range(7)]));R+=rb*(1-np.abs(E_)**4)[:,None]*.6;R[:2]-=np.array([4.,1.4])[:,None]*tight*(1. if i==0 else .6 if i>=np.ceil(turns)-cross else 0.);   # the topmost edges are drawn in tight: standing off they open like a collar
+        X=np.array(C)+D_[None]*R[...,None]
         G.sheet(lambda U,V_,X=X:X,n,7,rb*1.7,mat,bone,out=lambda p:p-L.c(((p-L.a)@L.T)/L.L),name='bandage',uvs=(2*np.pi*35,w),lw=.95,tint=.13,**k)

@@ -67,10 +67,8 @@ def sack(G):
     # the slit: torn, not cut. Its faces go, front and back of the cloth
     u=np.tile(np.linspace(0,1,nu,endpoint=False),nv);v=np.repeat(np.linspace(0,1,nv),nu);a=np.tile(A(u),2);h=np.tile(62-122*(v*.802-.15)/.53,2);z=np.interp(a,np.linspace(-1.2,1.3,46),r.normal(size=46))
     in_=(a>.16)&(a<1.0)&(np.abs(h-10.3-1.2*np.sin(a*5))<(5.6+1.6*z)*np.clip(1-np.abs((a-.63)/.47),0,1)**.42);p['F']=p['F'][in_[p['F']].sum(1)<2]
-    # threads across it and out of it, a seam over the top with its stitches
+    # threads across it and out of it, (no stitches over the top: edge on, they read as a piece of rope)
     for q,l in ((.30,8),(.96,15)): s=sh(np.array(q),np.array(16.),6.5);G.tube(spline([s,s-UH*l*.5+FH*1.5*np.cos(q)+RH*(1.5*np.sin(q)+1),s-UH*l+RH*(r.normal()*2)],8),.75,HEMP,'head',m=5,name='thread',lw=.4,tb=.15)
-    for q in np.linspace(-.9,.9,9): 
-        y=q*46;P=HC+RH*y+UH*(70.5-9*abs(q)**5)+FH*np.array([-3.2,0,3.2])[:,None]-UH*np.array([.6,-1.2,.6])[:,None];G.tube(P,1.2,HEMP,'head',m=6,name='stitch',lw=.55,tb=.10)
     # a patch on the cheek with great stitches
     def pat(U,V_): a=1.62+(U-.5)*.50+.03*np.sin(V_*7);h=-6-34*V_+2*np.sin(U*8);return sh(a,h,off(a,h)+2.0+.5*np.sin(U*9)*np.sin(V_*8))
     X,_=G.sheet(pat,30,26,1.6,LINEN,'head',out=hout,name='patch',uvs=(26,34),lw=.95,tb=-.16)

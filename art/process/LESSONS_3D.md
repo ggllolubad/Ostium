@@ -5,7 +5,7 @@ Read this before a new character, together with `ART_STANDARD_3D.md` (what is gr
 ## The loop (every calling, every group of foes)
 1. **Before building: the brief.** Read section 1 and the open rows of section 2. Write at the top of the figure's file, in 5 lines at most: which lessons matter for this character and why; what is new here that no lesson covers (a first woman, a robe to the floor, an animal); which **one** thing will most likely be named first. A lesson that does not fit this figure is left out, and the brief says so.
 2. **While building: the kit first.** If a lesson is built into the kit, use that function. If you work round it, say why.
-3. **Before handing over: grade yourself.** Run `preflight.py` and `noarm.py`, look at every picture large, then write your own letter and the three faults you expect to be named.
+3. **Before handing over: grade yourself.** Run `preflight.py`, `noarm.py` and `ends.py` (straps that end in plain sight), look at every picture large, then write your own letter and the three faults you expect to be named.
 4. **After grading (grader, then Cole): compare.** For every fault named, one line in section 3:
    - **seen**: you had named it yourself. Fix it. (Then ask why it was handed over.)
    - **missed**: you had not. What look, at what size, in what pose would have shown it? That look goes into step 3.

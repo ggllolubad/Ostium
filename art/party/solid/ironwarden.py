@@ -111,8 +111,9 @@ def toggle(G,rf):
     t=np.linspace(-1,1,26);P=c+np.outer(t*29,x)+np.outer(-3.5*t**2,y)+np.outer(-2*t**2,z);G.tube(P,np.interp(t,[-1,-.93,-.5,-.12,0,.12,.55,.9,1],[4.,6.4,7.8,7.2,6.,7.,6.6,4.4,1.6]),BONE,'collar',m=16,up=z,name='toggle',lw=1.15,tb=.20,disp=lambda s,p:.45*np.sin(p*4+s*7))
     for sg in (-1,1): # a loop from each edge of the hide, doubled, that goes round its waist
         a1=a0+(.46 if sg>0 else -1.30);e=lie(I,trunk(np.array([a1]),np.array([h0+18]),30.),OUT(trunk(np.array([a1]),np.array([h0]),0.)),1.,back=70,sm=0)[0]
+        far=[] if sg>0 else [lie(I,trunk(np.array([q_]),np.array([h_]),30.),OUT(trunk(np.array([q_]),np.array([h0]),0.)),l_,back=80,sm=0)[0] for q_,h_,l_ in ((-1.95,h0+44,-6.),(-1.55,h0+38,-2.),(-1.15,h0+28,2.))]   # on round the far shoulder, into the fur: leaning back shows it
         for k in (-1,1):
-            Q=spline([e+x*k*3,(lerp(e,c,.55)+z*3+x*k*4) if sg>0 else lie(I,trunk(np.array([.02]),np.array([h0+7.]),30.),OUT(trunk(np.array([.02]),np.array([h0]),0.)),4.,back=70,sm=0)[0]+x*k*3.6,c+y*sg*9+x*k*3.6+z*2,c+x*k*2.6+z*8.6,c-y*sg*8.5+x*k*2.6+z*1],26);laid(G,Q,3.1,'collar',mat=LEATH,name='loop',lw=.75,tb=.16)
+            Q=spline([q_+x*k*3 for q_ in far]+[e+x*k*3,(lerp(e,c,.55)+z*3+x*k*4) if sg>0 else lie(I,trunk(np.array([.02]),np.array([h0+7.]),30.),OUT(trunk(np.array([.02]),np.array([h0]),0.)),4.,back=70,sm=0)[0]+x*k*3.6,c+y*sg*9+x*k*3.6+z*2,c+x*k*2.6+z*8.6,c-y*sg*8.5+x*k*2.6+z*1],26);laid(G,Q,3.1,'collar',mat=LEATH,name='loop',lw=.75,tb=.16)
 def shoulder(G):
     """the hide over the near shoulder: it goes with the arm"""
     S,E=J['upperarm_n'],J['forearm_n'];up=nrm(E-S);ax=-up;fr=perp(f0,ax);sd=np.cross(ax,fr);sd=sd if sd@r0>0 else -sd;r=np.random.default_rng(3)
@@ -179,7 +180,7 @@ def make(name=FIG):
     G.st.clear()
     # what of the shared body belonged to those plates
     P[:]=[p for p in P if not (p['name'] in ('roll','rivet','buckle') and (G.B.bn[int(p['W'].sum(0).argmax())]=='torso' or p['name'] in ('roll','rivet') and p['mat'] in (STEEL,BRASS)))]
-    P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);coat(G);belt(G);P[:]=[p for p in P if p['name'] not in ('loop','cord')];BW.hang(G);cl=cloak(G);
+    P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);coat(G);belt(G);P[:]=[p for p in P if p['name'] not in ('loop','cord','tongue','chape')];BW.hang(G);cl=cloak(G);
     s=len(P);BW.legs(G,'base');leg_wraps(G,s)
     for q in P[s:]:
         if q['name'] in ('wing','boss') and q['mat']==STEEL: q['mat']=IRON;q['tb']=q['tb']+.04   # quiet: bright, it was an eye in the fight
