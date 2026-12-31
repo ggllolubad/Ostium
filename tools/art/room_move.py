@@ -36,12 +36,12 @@ ROOMS = {
     "ossuary": dict(chop=.45, glint=.9, shimmer=.2, drips=[[-.9, 4.5, 4.4, 3.7], [.3, 9.8, 5.0, 5.2]]),
     "nave": dict(chop=.45, glint=.9, drips=[[.0, 4.0, 7.5, 4.4]]),
     # II, the Rotmire: water that hardly moves, and then a breath of wind goes over it
-    "mire_boss": dict(chop=.5, glint=.7, gust=1.0, simmer=dict(rate=.5, box=[-4, 4, 3.6, 14])),
-    "mire_drown": dict(chop=.5, glint=.6, gust=1.0, simmer=dict(rate=.45, box=[-3, 3, 3.0, 12])),
-    "mire_hut": dict(chop=.7, glint=.6, gust=1.0),
-    "mire_bog": dict(chop=.5, glint=.6, gust=.8, simmer=dict(rate=.5, box=[-2.5, 3.5, 3.5, 11])),
+    "mire_boss": dict(chop=.95, glint=.7, gust=1.0, simmer=dict(rate=.5, box=[-4, 4, 3.6, 14])),
+    "mire_drown": dict(chop=.9, glint=.6, gust=1.0, simmer=dict(rate=.45, box=[-3, 3, 3.0, 12])),
+    "mire_hut": dict(chop=1.0, glint=.6, gust=1.0),
+    "mire_bog": dict(chop=.8, glint=.6, gust=.8, simmer=dict(rate=.5, box=[-2.5, 3.5, 3.5, 11])),
     # V, the Storm Foundry: rain
-    "foundry_roof": dict(chop=.8, glint=.9, gust=.8, rain=.75),
+    "foundry_roof": dict(chop=1.1, glint=.9, gust=.8, rain=.75),
     "foundry_mould": dict(chop=.45, glint=.9, rain=.55, rain_at=[-2.7, 8.6, 3.0, .10]),
     "foundry_boss": dict(chop=.5, glint=.9, rain=.95, rain_at=[-4.3, 11.6, 1.9, .05]),
     # VI, the Stormwrack Coast

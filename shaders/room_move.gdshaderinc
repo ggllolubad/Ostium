@@ -39,7 +39,8 @@ vec2 rained(vec2 fl) {
 	return s;
 }
 
-vec3 lying(vec3 c, vec2 rp, float cov) {
+vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
+	vec3 was = c;
 	float z = 1.2 * 652.0 / max(rp.y - 300.0, 4.0);
 	vec2 fl = vec2((rp.x - 740.0) * z / 652.0, z);
 	vec4 f = textureLod(flow_map, vec2(rp.x / 1480.0, (rp.y - 300.0) / 324.0), 0.0);
@@ -57,13 +58,15 @@ vec3 lying(vec3 c, vec2 rp, float cov) {
 		float h = cos(x * 3.6) * exp(-x * x) * ring[i].w * exp(-t * 1.5) / (0.5 + 1.6 * r);
 		rg += d / r * h; crest += max(h, 0.0) * smoothstep(0.0, 0.15, t);
 	}
-	if (rain > 0.0) { n += rained(fl) * 0.7 * (rain_at.z > 0.0 ? mix(rain_at.w, 1.0, smoothstep(rain_at.z, rain_at.z * 0.5, distance(fl, rain_at.xy))) : 1.0) * smoothstep(11.0, 5.0, z); }
+	if (rain > 0.0) { n += rained(fl) * 1.3 * (rain_at.z > 0.0 ? mix(rain_at.w, 1.0, smoothstep(rain_at.z, rain_at.z * 0.5, distance(fl, rain_at.xy))) : 1.0) * smoothstep(11.0, 5.0, z); }
 	n += rg * 1.6;
 	// Each side of a ripple shows something else: what leans away from us the pale sky, what leans toward us the dark under the water. Between them the painted mirror
 	// stands still. Drawn like the rest of the room, in strokes with an edge, not as a gleam
 	float up = n.y + n.x * 0.25, far = smoothstep(16.0, 5.0, z);
 	float deep = smoothstep(0.16, 0.34, -up) * 0.55 + smoothstep(0.42, 0.62, -up) * 0.35;
 	float sky = smoothstep(0.14, 0.32, up) * 0.34 + smoothstep(0.40, 0.58, up) * 0.40;
+	// water that runs or is stirred holds no picture: the joints of the wall painted in it stood still under the ripples like brickwork. It keeps their light, not their lines
+	c = mix(c, calm, mix(0.45, 0.92, go));
 	vec3 w = c * (1.0 + clamp(up, -0.4, 0.4) * 0.6);
 	w = mix(w, c * 0.52, deep * mix(0.6, 1.0, far));
 	w = mix(w, max(pale * 0.92, w), sky * glint);
@@ -78,7 +81,7 @@ vec3 lying(vec3 c, vec2 rp, float cov) {
 	// the water draws back from the mud and comes over it again: a wet dark line along the shore
 	float lap = smoothstep(0.075 + 0.03 * sin(q.y * 2.3 + q.x * 3.0 + now * 1.4), 0.0, f.b);
 	w *= 1.0 - 0.20 * lap;
-	return mix(c, w, smoothstep(0.15, 0.85, cov));
+	return mix(was, w, smoothstep(0.15, 0.85, cov));
 }
 
 vec3 falling(vec3 c, vec2 rp) {
@@ -92,14 +95,17 @@ vec3 falling(vec3 c, vec2 rp) {
 		float a = texture(ripples, vec2(p.x / 1.1, p.y / 2.6 - now * v / 2.6)).a, d = texture(ripples, vec2(p.x / 0.62 + 0.4, p.y / 1.7 - now * v * 0.8 / 1.7)).a;
 		float th = smoothstep(0.40, 0.68, a * 0.6 + d * 0.4);
 		vec3 w = mix(c * 0.80, max(white, c), th * fall_k[i].z);
+		// where it strikes a ledge or the ground it breaks white, and never twice alike
+		float under = 1.0 - texture(move_map, (rp + vec2(0.0, 5.0)) / vec2(1480.0, 624.0)).g, boil = texture(ripples, vec2(p.x / 0.8 + now * 0.31, p.y / 0.8 - now * 0.77)).b;
+		w = mix(w, white * 1.12, smoothstep(0.35, 0.60, boil) * smoothstep(0.35, 0.95, under) * 0.9);
 		c = mix(c, w, smoothstep(0.1, 0.7, g));
 	}
 	return c;
 }
 
-vec3 room_move(vec3 c, vec2 rp) {
+vec3 room_move(vec3 c, vec3 calm, vec2 rp) {
 	vec4 m = texture(move_map, rp / vec2(1480.0, 624.0));
-	if (m.r > 0.12) { c = lying(c, rp, m.r); }
+	if (m.r > 0.12) { c = lying(c, calm, rp, m.r); }
 	if (falls > 0) { c = falling(c, rp); }
 	if (shimmer > 0.0 && m.b > 0.02) {      // the light the moving water throws up: a net of bright lines that opens and closes
 		vec2 q = rp / vec2(150.0, 120.0);

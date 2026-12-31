@@ -135,7 +135,8 @@ void fragment() {
 	if (flash.w > 0.01) {
 		vec3 fd = flash.xyz - p; float near = flash.w / (1.0 + dot(fd, fd) * 0.55);
 		float sf = shadow(p, vec4(flash.xyz, 1.0), 0.10, vec3(0.5));
-		keep *= mix(vec3(1.0), 1.0 / (1.0 + flash_col * near * 2.6), sf);
+		vec3 less = 1.0 / (1.0 + mix(vec3(dot(flash_col, vec3(0.30, 0.55, 0.15))), flash_col, 0.25) * near * 1.5);      // hardly coloured: with the fire's own orange taken off it, dry mud turned to teal water
+		keep *= mix(vec3(1.0), max(less, vec3(0.55)), sf);
 	}
 	float wetness = f0.a; vec3 laid = vec3(0.0); vec2 rough = vec2(0.0);
 	for (int i = 0; i < 8; i++) {

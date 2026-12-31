@@ -23,15 +23,18 @@ func set_falls(list: Array, map: Texture2D) -> void:
 			continue
 		var f := Vector3(q.fall[0], q.fall[1], q.fall[2])
 		var long := f.length()
+		if long > 0.1 and long <= 0.3 and f.x == 0.0:
+			n = maxi(4, n / 6)
 		var m := _add(n, map, q, 0)
 		_box(m, q.box)
 		m.set_shader_parameter("fall", f)
 		# what it is, by how long the painter drew it: rain, snow before the wind, snow, and what only hangs in the light
-		var rain := long > 0.3 and absf(f.y) > absf(f.x)
-		m.set_shader_parameter("speed", 8.0 if rain else (5.0 if long > 0.3 else (0.75 if long > 0.055 else 0.07)))
+		var drip := long > 0.1 and long <= 0.3 and f.x == 0.0      # water that drips from a vault: few, and as fast as water falls
+		var rain := (long > 0.3 and absf(f.y) > absf(f.x)) or drip
+		m.set_shader_parameter("speed", (4.5 if drip else 8.0) if rain else (5.0 if long > 0.3 else (0.75 if long > 0.055 else 0.07)))
 		m.set_shader_parameter("sway", 0.0 if long > 0.3 else (0.10 if long > 0.055 else 0.13))
 		if rain and float(q.box[2]) < 0.2:
-			var s := _add(maxi(8, int(n * 0.22)), map, q, 2)
+			var s := _add(maxi(8, int(n * 0.4)), map, q, 2)
 			_box(s, [q.box[0], q.box[1], 0.0, 1.0, q.box[4], minf(float(q.box[5]), 16.0)])
 
 func _box(m: ShaderMaterial, b: Array) -> void:

@@ -7,9 +7,9 @@ extends Node2D
 
 const DIR := "res://assets/art/camp/set/"
 # the flames, stage px from the middle of the ring: the great one, those that stand about it, and the low ones along the front logs
-const BACK := [{"at": Vector2(-58, -16), "tall": 118.0, "wide": 0.9}, {"at": Vector2(62, -18), "tall": 132.0, "wide": 0.9}, {"at": Vector2(2, -14), "tall": 236.0, "wide": 0.95, "gain": 3.4, "smoke": 0.3},
-	{"at": Vector2(-24, -12), "tall": 156.0, "wide": 0.9, "torn": true}, {"at": Vector2(34, -12), "tall": 168.0, "wide": 0.86, "torn": true}]
-const FRONT := [{"at": Vector2(-44, -10), "tall": 62.0, "wide": 0.95}, {"at": Vector2(16, -8), "tall": 78.0, "wide": 0.95}, {"at": Vector2(66, -12), "tall": 54.0, "wide": 0.95}]
+const BACK := [{"at": Vector2(-58, -16), "tall": 118.0, "wide": 0.9}, {"at": Vector2(62, -18), "tall": 132.0, "wide": 0.9}, {"at": Vector2(2, -14), "tall": 236.0, "wide": 0.95, "gain": 3.4, "smoke": 0.12},
+	{"at": Vector2(-24, -12), "tall": 156.0, "wide": 0.9, "torn": true, "smoke": 0.0}, {"at": Vector2(34, -12), "tall": 168.0, "wide": 0.86, "torn": true, "smoke": 0.0}]
+const FRONT := [{"at": Vector2(-44, -10), "tall": 62.0, "wide": 0.95}, {"at": Vector2(16, -8), "tall": 78.0, "wide": 0.95}, {"at": Vector2(48, -18), "tall": 54.0, "wide": 0.95}]
 
 var power := 1.0
 var level := 1.0

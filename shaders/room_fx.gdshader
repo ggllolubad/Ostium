@@ -41,7 +41,7 @@ float reach(int i, vec2 p) {
 void fragment() {
 	vec4 a = texture(TEXTURE, UV);
 	if (move_on) {
-		a.rgb = room_move(a.rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));
+		a.rgb = room_move(a.rgb, textureLod(TEXTURE, UV, 5.0).rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));
 	}
 	a *= vcol;
 	vec3 lin = to_lin(a.rgb);

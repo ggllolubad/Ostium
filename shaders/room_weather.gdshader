@@ -38,7 +38,7 @@ void vertex() {
 		float t0 = now * 5.2 + r.w * 7.0, u = fract(t0), n = floor(t0) + r.x * 50.0;
 		float z = mix(1.0 / max(lo.z, 2.4), 1.0 / hi.z, chance(vec2(n * 0.113, r.y))); z = 1.0 / z;      // as many near as far, on the picture
 		a = vec3(mix(lo.x, hi.x, chance(vec2(r.z, n * 0.171))), 0.0, z); b = a;
-		strong *= (1.0 - u); at.z = u; thick = 0.05 + 0.05 * u;
+		strong *= (1.0 - u); at.z = u; thick = 0.09 + 0.09 * u;
 	} else {
 		float h = hi.y - lo.y, k = 0.5 + r.w, vy = speed * abs(fall.y) / max(length(fall), 1e-4);
 		float t0 = r.y + now * vy * (0.85 + 0.3 * r.x) / h, u = fract(t0), n = floor(t0);

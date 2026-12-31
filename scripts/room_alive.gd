@@ -21,6 +21,7 @@ var _rings: Array = []      # {at, t, k}
 var _fires: Array[FireBed] = []
 var _was := false
 var _boil := 0.0
+var _mist := 0.0
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -106,7 +107,9 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool) -> void:
 	for i in n:
 		var u := (float(i) + 0.5) / n
 		var k := (0.62 + 0.38 * sin(PI * u)) * rng.randf_range(0.86, 1.08)
-		fl.append({"at": Vector2(x0 + wide * u, (float(f.y) - rng.randf_range(0.0, 0.03) * h) * 470.0 / 480.0), "tall": h * 1.5 * k, "wide": 0.95, "torn": i % 3 == 1, "gain": 3.0, "hue": 1.0 if black else 0.0, "smoke": 0.35})
+		if wide < h * 0.5:      # out of a narrow throat: one body of flame, not a row of them
+			u = lerpf(0.5, u, 0.45)
+		fl.append({"at": Vector2(x0 + wide * u, (float(f.y) - rng.randf_range(0.0, 0.03) * h) * 470.0 / 480.0), "tall": h * 1.5 * k, "wide": 0.62 if wide < h * 0.5 else 0.95, "torn": i % 3 == 1, "gain": 3.0, "hue": 1.0 if black else 0.0, "smoke": 0.35})
 	var b := FireBed.new().setup(fl, int(x0))
 	b.calm = UiStyle.reduced_motion()
 	b.in_room(map, float(f.z))
@@ -156,6 +159,13 @@ func _process(dt: float) -> void:
 			_boil = randf_range(0.4, 1.6) / float(hot.rate)
 			var b: Array = hot.box
 			_ring(Vector2(randf_range(b[0], b[1]), randf_range(b[2], b[3])), randf_range(0.35, 0.8))
+	if data.has("fall"):      # spray hangs where falling water strikes
+		_mist -= dt
+		if _mist <= 0.0:
+			_mist = randf_range(0.35, 0.7)
+			for f in data.get("falls", []):
+				var k := 652.0 / float(f.z)
+				Elements.smoke(self, Vector2(randf_range(f.x[0], f.x[1]), (float(f.y[1]) + 1.0) * 470.0 / 480.0), 1.5 * k, 2.4, Color(0.86, 0.90, 0.88, 0.30), {"rise": Vector2(randf_range(-3.0, 3.0), -4.0), "from": 5.0})
 	if not _drips.is_empty():
 		queue_redraw()
 	_push(dt)
