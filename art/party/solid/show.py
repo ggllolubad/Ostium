@@ -5,10 +5,10 @@ hx=lambda s:[int(s[i:i+2],16)/255 for i in (1,3,5)]
 PAL={0:['#dbe1d2','#abb4a6','#7c877e','#4c5856','#272f32'],1:['#c9ad96','#8d7060','#5c4840','#382d2b','#1b1818'],2:['#bdb8ae','#87837d','#5a5756','#373538','#1b1a1e'],3:['#d8d6cb','#93908a','#62605f','#3a393b','#19191c'],4:['#e2e2d4','#aaa89a','#74736a','#444541','#232526'],5:['#8f9a8c','#626d62','#424b45','#282f2d','#151a1a'],6:['#a9a28e','#777162','#504d45','#302f2c','#191a1a'],7:['#b59a7a','#7e664f','#544436','#332a24','#1a1614'],8:['#b8b6ac','#7c7b78','#4e4e4f','#2c2d30','#141518'],9:['#f4fafb','#cfe0ea','#9bb6ca','#5f7f9b','#2e465f'],10:['#d3bb98','#9a8062','#6b5641','#40322a','#1f1713'],11:['#f2f4ea','#c3c8bd','#8b908a','#4b5152','#22262a'],12:['#ffffff','#eaf3f5','#c3d6de','#8faab8','#56707f'],13:['#dfe3c8','#b3bd9c','#7f8c6e','#4c5a45','#263026'],14:['#d9cda8','#a99a76','#77694d','#463c2c','#221c16'],15:['#4a4448','#2a2628','#171416','#0e0c0e','#080708'],16:['#c3cba8','#8f9b7a','#626e57','#3b463c','#1d2524'],
  17:['#d0d4d6','#9da2a8','#70757d','#484b53','#22242a'],18:['#a6a9ad','#70737a','#50525a','#35363d','#1a1a1f'],19:['#c2a983','#937a57','#69553b','#443628','#1f1813'],20:['#e6dcc4','#bfb296','#8d816b','#5a5146','#2b2624'],
  21:['#c4483a','#96271f','#6b1a17','#431213','#1e0a0c'],22:['#b8916a','#8a6442','#64452d','#3f2a1d','#1c120d'],23:['#ecd79a','#b8985a','#836638','#4f3b23','#211810'],24:['#ffe9a8','#ffd277','#f2b45a','#c0772f','#6a3a18'],25:['#a9a493','#7f7862','#5b5443','#3a342b','#1a1714'],
- # people: living skin tan, fair, brown; black leather, black wool; hair black, brown, grey; the white of an eye; grey-green wool; velvet; white linen and feather; lips; brown boot leather
+ # people: living skin tan, fair, brown; black leather, black wool; hair black, brown, grey; the white of an eye; grey-green wool; velvet; white linen and feather; lips; brown boot leather; raw linen
  26:['#e6bd97','#c89570','#9a6a50','#643f35','#30201f'],27:['#efd3bd','#d5ab93','#a97b69','#6f4a43','#372427'],28:['#b88a66','#8c6147','#654334','#422b26','#201619'],29:['#8c7c6e','#5b4f48','#3f3633','#292323','#151214'],30:['#5f5b66','#3a3741','#28262f','#1b1a21','#0f0e13'],
  31:['#6f6866','#3f3a3b','#282425','#1a1719','#0e0c0e'],32:['#a58366','#6e4f3a','#4a3528','#30231d','#191314'],33:['#dcd8cf','#aba69c','#7b7670','#4d4a4a','#262527'],34:['#f4eee0','#dcd4c4','#a89f94','#6e6663','#3a3335'],35:['#a39c86','#787261','#575247','#393632','#1d1b1c'],
- 36:['#6f6884','#423c56','#2d293d','#1e1b2a','#110f18'],37:['#f0eadb','#cfc7b6','#9d968a','#66615d','#343134'],38:['#c98f78','#a4654f','#7a4438','#4f2b29','#27181a'],39:['#a98764','#785a42','#54402f','#362922','#1b1513']}
+ 36:['#6f6884','#423c56','#2d293d','#1e1b2a','#110f18'],37:['#f0eadb','#cfc7b6','#9d968a','#66615d','#343134'],38:['#c98f78','#a4654f','#7a4438','#4f2b29','#27181a'],39:['#a98764','#785a42','#54402f','#362922','#1b1513'],40:['#e4dac2','#beb196','#8e836d','#5b5247','#2b2623']}
 NM=max(PAL)+1
 RAMP=np.array([[c for h in reversed(PAL[m]) for c in hx(h)] for m in range(NM)],np.float32)
 class Lt(ctypes.Structure): _fields_=[('K',ctypes.c_float*18),('key',ctypes.c_float*3),('kcol',ctypes.c_float*3),('kk',ctypes.c_float),('amb',ctypes.c_float),('gain',ctypes.c_float),('sm_o',ctypes.c_float*3),('sm_u',ctypes.c_float*3),('sm_v',ctypes.c_float*3),('sm_w',ctypes.c_float*3),('sm_s',ctypes.c_float),('sm_n',ctypes.c_int),('sm_bias',ctypes.c_float),('px',ctypes.c_float),('hatch',ctypes.c_float),('grade',ctypes.c_float),('time',ctypes.c_float)]
@@ -27,13 +27,14 @@ def nz2(W,H,s,seed):
     k=(W,H,round(s,2),seed)
     if k not in _n: _n[k]=noise2(W,H,s,seed)
     return _n[k]
+SOFT={'shirt','smock','hood','cape','mantle','skirt','breeches','seat','apron','bib','sleeve','boot','tail','jerkin','sash','shoe','boot top','cap','cuff'}
 def pen_line(tri,dep,obj,M,nr,tn,S,ink=1.,sil_k=1.5,seam=None):
     """how strongly the ink line covers each pixel: by the gap in depth, at the outline and at creases. seam: for a cut-out layer, the group
     whose cloth or skin goes on past its edge in another layer (0 none): a cut there is a hair line, no outline (a sleeve parted at the elbow)"""
     H,W=tri.shape
     # ---- the line
     cov=tri>=0;ob=np.where(cov,obj[tri],-1);z=np.where(cov,1/np.maximum(dep,1e-9),1e6).astype(np.float32);lw=np.where(cov,M['LW'][ob],0.);gr=np.where(cov,M['G'][ob],-1)
-    wid=np.zeros((H,W),np.float32)
+    wid=np.zeros((H,W),np.float32);cr=np.zeros((H,W),bool);so=np.where(cov,np.array([str(n) in SOFT for n in M['name']])[ob],False)
     for ax in (0,1):
         a=(slice(None),slice(None,-1)) if ax else (slice(None,-1),slice(None));b=(slice(None),slice(1,None)) if ax else (slice(1,None),slice(None))
         gap=np.abs(z[a]-z[b]);near=np.where(z[a]<z[b],lw[a],lw[b]);sil=cov[a]!=cov[b];do=ob[a]!=ob[b];dg=gr[a]!=gr[b]
@@ -41,13 +42,20 @@ def pen_line(tri,dep,obj,M,nr,tn,S,ink=1.,sil_k=1.5,seam=None):
         nd=(nr[a]*nr[b]).sum(-1);slope=np.minimum(np.abs(nr[a][...,2]),np.abs(nr[b][...,2]));jump=~do&cov[a]&cov[b]&(gap>5+4/np.maximum(slope,.12)/S);w=np.where(jump,np.interp(gap,[5,20,60],[.8,1.3,2.0]),w);w=np.where(~do&(nd<.62)&~jump,np.maximum(w,.6),w)
         w=w*near;w=np.where(sil,np.where(near<.01,0,np.maximum(near,.45)*sil_k),w)
         if seam is not None: w=np.where(sil&(np.where(cov[a],gr[a],gr[b])==np.where(cov[a],seam[b],seam[a])),w*.38,w)
-        wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w)
+        wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w);f=~do&~sil&(w>0);cr[a]|=f&so[a];cr[b]|=f&so[b]
+    if cr.any(): # a fold's line that breaks up into dashes is no line: scraps of it shorter than a fold go
+        n_,lab,st,_=cv2.connectedComponentsWithStats(cr.astype(np.uint8),connectivity=8);bad=np.maximum(st[:,2],st[:,3])<11*S;bad[0]=False;wid[bad[lab]&cr]=0
     # weight: heavier under and away from the light, thinner where it falls; the hand's own unevenness
     nv=nz2(W,H,38*S,3)*.75+nz2(W,H,11*S,4)*.5;wid*=np.clip(1.0+nv-.42*np.clip(cv2.blur(tn,(5,5))-.55,-.5,.6),.45,1.7)
     e=(wid>.05);dist,lab=cv2.distanceTransformWithLabels((~e).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)
     wl=np.zeros(lab.max()+1,np.float32);wl[lab[e]]=wid[e];ww=wl[lab]*ink*S*.60;ik=np.clip(ww-dist+.5,0,1)*np.clip(ww*1.6,0,1);ik[~cov&(dist>S*4)]=0
     return cov,ob,z,ik
 DIST=4200.;HCAM=330.
+def steady(M,ob,S):
+    """how much of the hand's wobble each pixel gets: none along a ground blade, which must run dead straight"""
+    t=np.array([n in ('blade','fuller','scabbard','chape','locket','saw blade') for n in M['name']]);m=np.where(ob>=0,t[np.maximum(ob,0)],False)
+    if not m.any(): return 1.
+    k=2*int(3*S)+1;m=cv2.dilate(m.astype(np.uint8),np.ones((k,k),np.uint8)).astype(np.float32);return 1-.94*cv2.GaussianBlur(m,(0,0),2.*S)
 def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=1.,hatch=1.,smn=1600,info=False,raw=False,only=None):
     """box x0 x1 y0 y1 in units at the figure's plane; px: picture pixels a unit"""
     Vv,N=skin(M,T)
@@ -66,7 +74,7 @@ def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=
     cov,ob,z,ik=pen_line(tri,dep,M['obj'],M,nr,tn,S,ink)
     al=np.maximum(cov.astype(np.float32),ik);inkc=np.array([.062,.052,.052],np.float32)*(1 if light['grade']==0 else .8);out=rgb*(1-ik[...,None])+inkc*ik[...,None];out=np.dstack([out*al[...,None],al])
     # the hand is never quite steady
-    amp=.55*S;mx=np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5;my=np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5;out=cv2.remap(out.astype(np.float32),np.broadcast_to(mx,(H,W)).astype(np.float32),np.broadcast_to(my,(H,W)).astype(np.float32),cv2.INTER_LINEAR)
+    amp=.55*S*steady(M,ob,S);mx=np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5;my=np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5;out=cv2.remap(out.astype(np.float32),np.broadcast_to(mx,(H,W)).astype(np.float32),np.broadcast_to(my,(H,W)).astype(np.float32),cv2.INTER_LINEAR)
     if ss>1: out=cv2.resize(out,(W//ss,H//ss),interpolation=cv2.INTER_AREA)
     if raw: return out,dict(z=z,ob=ob,ps=ps,nr=nr,tn=tn,V=Vv)
     return out

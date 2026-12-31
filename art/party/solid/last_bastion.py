@@ -69,10 +69,10 @@ def tabard(G):
     r=np.random.default_rng(5);n=120;cut=np.interp(np.linspace(0,1,n),np.linspace(0,1,17),r.random(17))
     def at(a,h,U,lift=0.): f_=ss(372,300,h);o=23+(8.5*np.sin(a*8+1+h*.012)+3.2*np.sin(a*15+h*.03))*ss(512,440,h)*(1-.6*ss(400,370,h))+9.5*np.sin(a*4.6+(h-430)*.016+.4)*ss(508,455,h)*ss(350,385,h)+3.5*np.sin(a*10+h*.02)*ss(500,450,h)*ss(350,380,h)+3.4*np.sin(a*21+1.3*np.sin(h*.03))*np.exp(-((h-349)/30)**2)+f_*(7*np.sin(a*6.5+.4)+3*np.sin(a*13+h*.02))+6*ss(330,230,h);lo=np.interp(h,[340,372,392,440,480,520],[14,18,20.,20.,18.5,16]);o=lo+np.logaddexp(0,(o-lo)/2.2)*2.2;return trunk(a,h,o+lift)   # never into the breastplate
     an=lambda U,V_:-1.05+2.45*U+.05*np.sin(V_*9)*ss(.9,1,U)
-    top=lambda a:516-18*np.exp(-(a/.5)**2);hm=lambda U:208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6;SEAM=349.
+    top=lambda a:516-18*np.exp(-(a/.5)**2);hm=lambda U:208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6;SEAM=lambda a:348-13*np.cos(a)   # it runs under the belt
     # two pieces, parted under the belt: the breast goes with the chest, the skirts with the hips
-    def up_(U,V_): a=an(U,V_*.55);h=top(a)+(SEAM-6-top(a))*V_;return at(a,h,U)
-    def lo_(U,V_): a=an(U,.55+.45*V_);h=SEAM+4+(hm(U)-SEAM-4)*V_;return at(a,h,U)
+    def up_(U,V_): a=an(U,V_*.55);h=top(a)+(SEAM(a)-5-top(a))*V_;return at(a,h,U)
+    def lo_(U,V_): a=an(U,.55+.45*V_);h=SEAM(a)+4+(hm(U)-SEAM(a)-4)*V_;return at(a,h,U)
     G.sheet(up_,n,60,2.2,LINEN,'torso',out=OUT,name='tabard',uvs=(175,165),lw=1.25,tb=-.05);G.sheet(lo_,n,60,2.2,LINEN,'pelvis',out=OUT,name='tabard skirt',uvs=(175,140),lw=1.25,tb=-.05)
     # the door sewn on the breast
     def em(u,h): a=np.asarray(u)/98.*.82+.60;return at(a,np.asarray(h,float)+26,0,1.1)

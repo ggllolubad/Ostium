@@ -5,7 +5,7 @@ from studio import ao,middle,shoot,run
 RIGS={'base':dict(key='bulwark',order=[('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('16_hand_n','hand_n')]),
  'last_bastion':dict(key='bulwark__last_bastion',rigbone=dict(back='bedroll'),order=[('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('00_banner','back'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')])}
 BONES=['root','pelvis','torso','head','upperarm_f','forearm_f','hand_f','upperarm_n','forearm_n','hand_n','mace','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','door','bedroll','back']
-J=dict(pelvis=V(0,320,0),torso=V(0,346,0),head=V(52,546,10),upperarm_n=V(-20,516,62),forearm_n=V(-46,408,92),hand_n=V(36,392,120),upperarm_f=V(66,502,-48),forearm_f=V(128,420,-70),hand_f=V(176,384,-34),
+J=dict(pelvis=V(0,320,0),torso=V(0,346,0),head=V(52,546,10),upperarm_n=V(-20,516,74),forearm_n=V(-46,408,124),hand_n=V(36,392,120),upperarm_f=V(66,502,-48),forearm_f=V(128,420,-70),hand_f=V(176,384,-34),
  thigh_n=V(-22,322,34),shin_n=V(-58,172,50),foot_n=V(-122,50,40),thigh_f=V(30,322,-34),shin_f=V(98,178,-26),foot_f=V(106,54,-34))
 J0={k:v.copy() for k,v in J.items()}
 YAW=32.; f0,r0=fwd(YAW),rgt(YAW)
@@ -190,7 +190,8 @@ def arms(G,path):
     knee(G,E,S-E,W-E,-nrm(nrm(S-E)+nrm(W-E)),r0,26.,('upperarm_f','forearm_f'),wing=False,lames=1,keel=5)
     en=DC-DN*13-DW*52+UP*(402 if not LB else 384);G.tube(spline([en+UP*30,en+UP*14-DN*17,en-UP*14-DN*19,en-UP*34],24),9,LEATH,'door',rb=2.4,up=DN,exp=5,name='enarme',lw=1.)
     for i in range(3): G.sheet(lambda U,V_:L1.pt(-.12+i*.16+.24*V_,(U-.5)*5,9-2*i+2*V_),40,8,2.6,STEEL,'upperarm_f',out=lambda P:P-L1.c(((P-L1.a)@L1.T)/L1.L),name='lame',tb=-.05)
-DYAW=38.;DW=nrm(V(np.cos(np.radians(DYAW)),0,-np.sin(np.radians(DYAW))));DN=nrm(V(np.sin(np.radians(DYAW)),0,np.cos(np.radians(DYAW))));DC=V(197,0,2)
+# the door faces the enemies, turned to us only so far that its hinges and lock still show (Cole, 2026-12-30; 0 would face us, 90 them)
+DYAW=62.;DW=nrm(V(np.cos(np.radians(DYAW)),0,-np.sin(np.radians(DYAW))));DN=nrm(V(np.sin(np.radians(DYAW)),0,np.cos(np.radians(DYAW))));DC=V(197,0,2)
 def door(G,path):
     LB=path=='last_bastion';D=lambda x,y,z=0.:DC+DW*np.asarray(x,float)[...,None]+UP*np.asarray(y,float)[...,None]+DN*np.asarray(z,float)[...,None];ax=np.stack([DW,UP,DN]);w=162;n=4;r=G.r;tops=[541,546,539,544] if not LB else [482,450,492,464]
     for i in range(n):

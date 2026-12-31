@@ -57,25 +57,22 @@ def curtain(G):
     X,_=G.sheet(fn,260,60,3,MAIL,'head',out=hout,closed=True,name='curtain',uvs=(400,84),lw=1.2,tb=.06)
     a=np.linspace(0,ph,220);return fn
 def beard(G):
-    """a man's beard, not the pelt: near white, broad under the mail and drawn to one point on the breast, bound once with a thong; the point is frozen"""
-    r=np.random.default_rng(14);n=64;a=np.clip(r.normal(size=n)*.40+.32,-.6,1.2);lay=r.random(n);mid=nrm(FH*np.cos(.42)+RH*np.sin(.42));rt=np.cross(UH,mid);root=sh(a,-60-10*lay,4+13*lay);end=sh(np.array(.42),np.array(-88.),20.)-UP*72+mid*14
-    aim=end+rt*((a-.42)*9)[:,None]+UP*(26*np.abs(a-.42)**1.5+10*r.random(n))[:,None];d=aim-root;L=np.linalg.norm(d,axis=1);nn=nrm(FH*np.cos(a)[:,None]+RH*np.sin(a)[:,None]+UP*.25)
-    clumps(G,root,d,nn,L*1.02,8.5,'head',mat=GREY,tb=.17+.06*lay,parts=5,by=a+r.normal(size=n)*.2,curl=.05,lift=.10,seed=5,name='beard',teeth=(2,3),tooth=.22,narrow=.34,grp=9002)
-    t=.66;c=lerp(root.mean(0),end,t)+mid*7;G.ring(c,nrm(end-root.mean(0)),13.5,10.,2.5,LEATH,'head',n=30,m=8,name='thong',lw=.8,ref=rt);G.ring(c-UP*4.6,nrm(end-root.mean(0)),12.5,9.5,2.4,LEATH,'head',n=30,m=8,name='thong',lw=.8,ref=rt)
-    for x,l in ((-5,17),(1,25),(6,13)): icicle(G,end+rt*x+mid*7+UP*8,l,2.9,'head',seed=x+20)
+    """a man's beard, paler than the pelt and of the same hand: full under the mail, its clumps falling to a blunt point on the breast"""
+    r=np.random.default_rng(14);n=70;a=np.clip(r.normal(size=n)*.46+.34,-.55,1.35);lay=r.random(n);root=sh(a,-62-14*lay,3+12*lay);nn=nrm(FH*np.cos(a)[:,None]+RH*np.sin(a)[:,None]+UP*.25);d=nrm(-UP+nn*.42-(RH*(a-.38)[:,None]+0)*.34+RH*(.16*np.sin(a*5+1))[:,None]);L=(62-26*np.abs(a-.38)**1.3)*(.72+.34*r.random(n))
+    clumps(G,root,d,nn,L,10.5,'head',mat=GREY,tb=.09+.05*lay,parts=3,by=lay,curl=.15,lift=.13,seed=5,name='beard',grp=9002,droop=.10)
 # ---- the body
 def lamellar(G):
     """rows of plates, each row hung over the next, laced through"""
     r=np.random.default_rng(6);rows=[504,473,442,411,380]
-    G.sheet(lambda U,V_:trunk(U*2*np.pi,520-236*V_,4.-9*ss(365,350,520-236*V_)),90,30,2.5,HIDEL,'torso',out=OUT,closed=True,name='jack',uvs=(540,160),tb=-.1)
+    G.sheet(lambda U,V_:trunk(U*2*np.pi,520-236*V_,4.-9*ss(365,350,520-236*V_)-16*np.exp(-((U*2*np.pi-1.5)/.66)**2)),90,30,2.5,HIDEL,'torso',out=OUT,closed=True,name='jack',uvs=(540,160),tb=-.1)
     for i,h in enumerate(rows):
         n=23;q=(i%2)*.5
         for j in range(n):
             a=(j+q)/n*2*np.pi
             if 2.6<a<4.4: continue
-            o=17.-(8. if i==0 else 0.)-1.2*max(i-3,0)*2+(j%2)*.9;c=trunk(np.array(a),np.array(h+17.),o+2.8);R=tn(np.array(a),np.array(float(h)));w=np.linalg.norm(trunk(np.array(a+.5/n*6.283),np.array(float(h)),o)-trunk(np.array(a-.5/n*6.283),np.array(float(h)),o))*1.02;z=nrm(R[2]+UP*.13);y=perp(UP,z);x=np.cross(y,z)
+            o=17.-(8. if i==0 else 0.)-1.2*max(i-3,0)*2+(j%2)*.9-20.*np.exp(-((a-1.5)/.66)**2);c=trunk(np.array(a),np.array(h+17.),o+2.8);R=tn(np.array(a),np.array(float(h)));w=np.linalg.norm(trunk(np.array(a+.5/n*6.283),np.array(float(h)),o)-trunk(np.array(a-.5/n*6.283),np.array(float(h)),o))*1.02;z=nrm(R[2]+UP*.13);y=perp(UP,z);x=np.cross(y,z)
             def lam(U,V_): q=(U-.5)*2;V_=V_*1.14;e=1-.30*np.clip((np.abs(q)-.35)/.65,0,1)**2*ss(.72,1.,V_);return c+x*(q*w*.5*(1-.10*ss(.80,1.,V_)))[...,None]-y*(35*V_*e)[...,None]+z*(1.6+1.9*np.cos(q*1.35)+2.2*V_**2)[...,None]
-            G.sheet(lam,7,9,1.8,STEEL,'torso',out=z,name='lamella',uvs=(w,34),lw=.85,tint=.22,tb=.20)
+            G.sheet(lam,7,9,1.8,STEEL,'torso',out=z,name='lamella',uvs=(w,34),lw=.85,tint=.22,tb=.32)
             for s in (-1,1): p=c-y*12+x*s*w*.22+z*3.6;G.tube(np.array([p+y*4-z*.8,p+z*.8,p-y*4-z*.8]),1.45,LEATH,'torso',m=6,up=z,name='lace',lw=.45,tb=.12)
 def belt(G):
     a=np.linspace(0,2*np.pi,160);h=347.-9*np.cos(a-.55)+4;P=trunk(a,h-3,10.);I=caster(G,('pelvis','torso'),skip=('lace','pouch','flap','tab','stud','loop','badge','cord','tongue','chape','buckle'));X=lie(I,P,OUT(P),2.6,back=60,sm=8,closed=True);G.tube(X,8.2,LEATH,'pelvis',rb=2.4,up=OUT(P)+UP*0,exp=3.2,m=16,name='belt',lw=1.05,cap=False,tb=np.repeat(.03-.20*ss(.2,-.6,np.r_[nrm(OUT(P))[:,2]]),16))
@@ -85,27 +82,27 @@ def coat(G):
     r=np.random.default_rng(16);hem=lambda a:212-7*np.cos(a-2.6)+5*np.sin(a*3+1)+30*np.exp(-((a-1.25)/.42)**2)
     def cf(U,V_): a=U*2*np.pi;h=352+(hem(a)-352)*V_;q=ss(268,215,h);return trunk(a,h,-6+17*q+(6*np.sin(a*6+.4)+3*np.sin(a*13))*q)
     G.sheet(cf,240,44,3.,HIDEL,'pelvis',out=OUT,closed=True,name='coat',uvs=(560,140),lw=1.15,tb=.05)
-    fur(G,cf,46,3,29,11.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.86,1.),parts=5,by=None,curl=.10,lift=.14,down=.2,name='hem',tooth=.36)
+    fur(G,cf,56,4,29,9.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.84,1.),parts=3,by=None,curl=.13,lift=.12,down=.2,name='hem')
     return cf
 def cloak(G):
     """the wolf: from the shoulders to the calf, the wind drawing it back. Hide inside, hair outside, grizzled above, tawny below"""
     r=np.random.default_rng(9);cut=np.interp(np.linspace(0,1,200),np.linspace(0,1,15),r.uniform(0,1,15))
     def cl(U,V_,lift=0.):
-        a=1.72+2.85*U;hm=130+150*ss(.50,.66,U)+32*np.interp(U,np.linspace(0,1,200),cut)+46*np.abs(U-.42)**1.5;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
+        a0=1.72+2.85*U;hm=116+190*ss(.40,.68,U)+16*np.interp(U,np.linspace(0,1,200),cut)+120*np.clip(.22-U,0,1)**1.1;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);a=a0+(2.45-a0)*.36*ss(.5,1.05,t)*(U<2);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
         P=trunk(a,hh,o+lift);P[...,1]=h;P[...,0]-=64*t**1.7*(1+.12*np.sin(a*3+t*3));P[...,2]+=-10*t;return P
     G.sheet(cl,120,60,3.4,GREY,'back',out=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1),name='cloak',uvs=(330,440),lw=1.2,tb=-.22)
     o=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1)
     mt=lambda u,v,g:np.where(v+g.normal(size=len(v))*.17+.06*np.sin(u*15)<.60,GREY,TAWNY)
-    fur(G,cl,21,15,lambda u,v:74+10*v,lambda u,v:16.+2*v,'back',o,mat=mt,tb=lambda u,v:-.10-.05*np.sin(u*17+v*3)+.07*(v>.6),seed=11,parts=7,by=None,curl=.10,lift=.13,down=.05,name='cloak fur',var=.22,jit=.36)
+    fur(G,cl,27,19,lambda u,v:76-6*v,lambda u,v:14.5-4.5*v**2,'back',o,mat=mt,tb=lambda u,v:-.07-.05*np.sin(u*17+v*3)+.05*(v>.6)-.10*ss(.75,1.,v),seed=11,parts=3,by=None,curl=.11,lift=.10,down=.05,name='cloak fur',var=.24,jit=.42)
     return cl
 def ruff(G):
     """the shoulders of the hide, doubled over: long hair, and the clasp before it. It lies on the hide of the near arm, and is drawn after it"""
     I=caster(G,('torso','upperarm_n'),skip=('mantle',))
     def rf(U,V_):
         a=.62+(2*np.pi-1.35)*U;t=V_;h=554-14*np.cos(a)-(40+10*np.sin(a)**2)*t**1.3;P=trunk(a,np.minimum(h,552.),2+30*np.sin(np.clip(t*1.15+.12,0,1)*np.pi/2)+2*np.sin(a*7))+UP*np.maximum(h-552,0)[...,None]
-        d=nrm(OUT(P)*np.array([1.,1,1])+UP*60.);sh_=P.shape;Q=lie(I,P.reshape(-1,3),d.reshape(-1,3),7.,back=110,sm=0).reshape(sh_);g=((Q-P)*d).sum(-1);return P+d*np.clip(g,0,46)[...,None]
-    G.sheet(rf,110,14,3,GREY,'collar',out=lambda P:P-V(20,480,0),name='ruff hide',uvs=(400,60),lw=1.,tb=-.1)
-    fur(G,rf,38,5,lambda u,v:46-16*ss(.62,.72,u),lambda u,v:13.5,'collar',lambda P:P-V(20,480,0),mat=GREY,tb=lambda u,v:-.05+.04*np.sin(u*23),seed=21,parts=6,by=None,curl=.12,lift=.17,down=.16,name='ruff',v=(.03,.80),u=(.045,.955),var=.2,flow=lambda u,v:-.5*np.exp(-(u/.07)**2)+.5*np.exp(-((1-u)/.07)**2))
+        d=nrm(OUT(P)*np.array([1.,1,1])+UP*60.);sh_=P.shape;Q=lie(I,P.reshape(-1,3),d.reshape(-1,3),7.,back=110,sm=0).reshape(sh_);g=((Q-P)*d).sum(-1);return P+d*(np.clip(g,0,46)*(.12+.88*ss(.05,.60,V_)))[...,None]
+    G.sheet(lambda U,V_:rf(.055+.89*U,V_*(.62-.30*np.exp(-(U/.05)**2)-.30*np.exp(-((1-U)/.05)**2))),110,14,3,GREY,'collar',out=lambda P:P-V(20,480,0),name='ruff hide',uvs=(400,60),lw=1.,tb=-.1)
+    fur(G,rf,46,6,lambda u,v:46-16*ss(.62,.72,u),lambda u,v:12.,'collar',lambda P:P-V(20,480,0),mat=GREY,tb=lambda u,v:-.05+.04*np.sin(u*23),seed=21,parts=3,by=None,curl=.13,lift=.13,down=.16,name='ruff',v=(.03,.80),u=(.02,.98),var=.2,flow=lambda u,v:-.5*np.exp(-(u/.07)**2)+.5*np.exp(-((1-u)/.07)**2))
     return rf
 def toggle(G,rf):
     """the hide is held by one thing: a tine of antler through two loops of thong, big enough for a gloved hand"""
@@ -122,7 +119,7 @@ def shoulder(G):
     def cap(U,V_):
         p=(U*2-1)*2.75;t=.04+(1.02+.06*np.sin(p*3+1))*V_;th=np.clip(t,0,1)*np.pi/2;R=56+3*np.sin(p*4);ra=np.where(t<=1,np.sin(th),1.)*R+7*np.clip(t-1,0,1);hh=np.where(t<=1,np.cos(th)*48,-(t-1)*76);return S+V(-2,-6,2)+ax*hh[...,None]+sd*(np.cos(p)*ra)[...,None]+fr*(np.sin(p)*ra)[...,None]
     o=lambda P:P-(S-UP*26+r0*-14);G.sheet(cap,90,26,3,GREY,'upperarm_n',out=o,name='mantle hide',uvs=(260,90),lw=1.1,tb=-.1)
-    fur(G,cap,20,5,46.,14.5,'upperarm_n',o,mat=GREY,tb=lambda u,v:-.09+.05*np.sin(u*19+v*5),seed=31,parts=6,by=None,curl=.10,lift=.13,down=.10,name='mantle',v=(.0,.84),var=.2)
+    fur(G,cap,25,6,48.,12.5,'upperarm_n',o,mat=GREY,tb=lambda u,v:-.09+.05*np.sin(u*19+v*5),seed=31,parts=3,by=None,curl=.12,lift=.11,down=.10,name='mantle',v=(.0,.84),var=.2)
     return cap
 def leg_wraps(G,s):
     """hair down, bound crosswise from the ankle, tied under the knee"""
@@ -137,7 +134,7 @@ def leg_wraps(G,s):
         k,a=J['shin_'+sfx],J['foot_'+sfx];f=fwd(yaw);sd=rgt(yaw) if near else -rgt(yaw);b='shin_'+sfx;L=Limb(k,a,f,sd,[38,42,41,37,32,33],[38,42,42,37,32,33],[40,47,48,41,33,33]);side=rgt(yaw)
         out=lambda P:P-L.c(((P-L.a)@L.T)/L.L);fn=lambda U,V_:L.pt(.16+.80*V_,U*2*np.pi,-3.+2*np.sin(U*31))
         G.sheet(fn,60,16,3,TAWNY,b,out=out,closed=True,name='wrap hide',uvs=(230,120),lw=1.,tb=-.1)
-        fur(G,fn,15,6,34.,12.5,b,out,mat=TAWNY,tb=lambda u,v:.05+.05*np.sin(u*25+v*6),seed=41+near,parts=5,by=None,curl=.09,lift=.12,down=.05,name='wrap fur',v=(.0,.88),var=.2,tooth=.4)
+        fur(G,fn,19,7,34.,10.,b,out,mat=TAWNY,tb=lambda u,v:.05+.05*np.sin(u*25+v*6),seed=41+near,parts=3,by=None,curl=.10,lift=.10,down=.05,name='wrap fur',v=(.0,.88),var=.2)
         I=caster(G,b,skip=('cop','wing','lame'));dr=lambda t,q:L.pt(t,q,10.)
         def thong(t,q,nm='thong',closed=False,w=4.2): Pp=dr(t,q);d=Pp-L.c(t);X=lie(I,Pp,d,-.4,back=60,sm=5,closed=closed);G.tube(np.vstack([X,X[:1]]) if closed else X,w,LEATH,b,rb=1.5,up=np.vstack([d,d[:1]]) if closed else d,exp=4,m=10,name=nm,lw=.95,tb=.14,cap=not closed)
         q=np.linspace(0,2*np.pi,90)
@@ -157,13 +154,13 @@ def wicket(G):
         p=G.B.P[-1];xl=(p['V']-BW.DC)@DW;y=p['V'][:,1];p['V'][:,1]=np.where(y>380,380+(y-380)*(archT(np.clip(xl,-82,82))-4-380)/160.,y);p['N']=tri_normals(p['V'],p['F'])
     # the iron shoe over the arch, nailed
     x=83*np.sin(np.linspace(-np.pi/2,np.pi/2,90));P=np.vstack([D(-83,np.linspace(424,462,8),0.),D(x,archT(x),0.),D(83,np.linspace(462,424,8),0.)]);c=D(0,430,0);G.tube(P,12.8,IRON,'door',rb=2.8,up=P-c,exp=5,m=16,name='shoe',lw=1.15,tb=.02)
-    for t in np.linspace(-1.35,1.35,9): x_=74*np.sin(t);y_=SPR+(RIS-9)*np.cos(t);G.ball(D(x_,y_,10.5),(3.2,3.2,2.4),IRON,'door',ax=np.stack([DW,UP,DN]),lw=.6,name='nail',tb=.12)
+    for t in np.linspace(-1.35,1.35,9)[:6]: x_=74*np.sin(t);y_=SPR+(RIS-9)*np.cos(t);G.ball(D(x_,y_,10.5),(3.2,3.2,2.4),IRON,'door',ax=np.stack([DW,UP,DN]),lw=.6,name='nail',tb=.12)
     # ---- rime on the side of the wind: one crust round the edge, from the foot to the crown, crystals out of it; and what hangs
     g=np.random.default_rng(23);bd=np.vstack([np.stack([np.full(60,81.),np.linspace(14,SPR,60)],1),np.stack([82*np.cos(np.linspace(0,1.9,60)),SPR+RIS*np.sin(np.linspace(0,1.9,60))],1)[1:]]);Lb=np.r_[0,np.cumsum(np.linalg.norm(np.diff(bd,axis=0),axis=1))];Lb/=Lb[-1];cn=np.array([0,SPR])
-    def edge(U,V_): # U along the edge, V from the face over the rim to the back
-        px,py=np.interp(U,Lb,bd[:,0]),np.interp(U,Lb,bd[:,1]);dy=np.maximum(py-SPR,0);nx,ny=np.where(py>SPR,px/82.,1.),dy/RIS;l=np.hypot(nx,ny);nx,ny=nx/l,ny/l;q=(V_-.62)/.12;inw=np.where(V_<.62,(.62-V_)*66,0.);zz=np.where(V_<.62,10.6+3.6*ss(8,0,inw),14.2-26*np.clip(q/3.2,0,1));out_=np.where(V_<.62,-inw,3.2);return D(px+nx*out_,py+ny*out_,zz)
-    frosted(G,edge,300,34,'door',DW*.8+DN*.6+UP*.1,h=5.,seed=4,size=(30.,4.),n=44,wind=nrm(DW+UP*.22+DN*.12),L=(11,34),r=(3.,6.4),uvs=(540,60),cover=lambda u,v:ss(.0,.62,v)**1.15*(1-ss(.93,1.,v))*(1-ss(.80,1.,u))*ss(-.01,.06,u)*(.80+.30*np.sin(u*21+1)*np.sin(u*8+.5)),face=.45,lw=.6)
-    crust(G,D(np.linspace(-46,62,60),archT(np.linspace(-46,62,60))+2.4,2.),None,9.,7.,'door',seed=3,lw=.8)
+    def edge(U,s_,q): # U along the edge, s_ in from it over the boards (their grain is felt), q round the rim
+        px,py=np.interp(U,Lb,bd[:,0]),np.interp(U,Lb,bd[:,1]);dy=np.maximum(py-SPR,0);nx,ny=np.where(py>SPR,px/82.,1.),dy/RIS;l=np.hypot(nx,ny);nx,ny=nx/l,ny/l;o=3.3*ss(0,.12,q)-s_;x_=px+nx*o;return D(x_,py+ny*o,10.9+2.6*ss(9,0,s_)-.55*np.sin(x_*1.55+1.3*np.sin(py*.03))*(s_>.5)-24*np.clip((q-.12)/.88,0,1))
+    rime_band(G,edge,lambda u:21*ss(.03,.34,u)*(1-ss(.70,.96,u))*(.72+.28*np.sin(u*19+1)),'door',nrm(DW*.8+DN*.6+UP*.1),h=5.4,seed=4,groups=9,wind=nrm(DW+UP*.30+DN*.25),face=DN,L=(5,31),r=(1.7,6.),uvs=(540,60))
+    q=np.linspace(-34,40,50);snowcap(G,D(q,archT(q)+3.4,0.),15.5,4.6,'door',seed=3)
     for y0,x1 in ((118,58),(296,58),(462,58)):
         xs=np.linspace(-78,x1,50);tt=(xs+84)/(x1+84);crust(G,D(xs,y0+10.2-4.6*tt,13.5),None,3.6,5.2,'door',seed=y0,lw=.7)
         for x_ in g.uniform(-70,60,6): icicle(G,D(x_,y0-9+4*(x_+80)/160,13.5),g.uniform(12,34),g.uniform(2.6,4.2),'door',seed=int(x_*3))
@@ -176,7 +173,7 @@ def frost(G,rf,cap):
     a=np.linspace(-1.2,1.3,60);crust(G,sh(a,np.full(60,18.5),4.5),None,3.2,4.4,'head',seed=8,lw=.65)
     for a_,l in ((-.75,9),(-.30,16),(.30,9),(.74,19),(1.12,11)): icicle(G,sh(np.array(a_),np.array(-21.5),5.),l,2.6,'head',seed=int(a_*50)+80)
 def make(name=FIG):
-    T=time.time();J.update({k:v.copy() for k,v in J0.items()});J.update(thigh_n=V(-22,322,34),shin_n=V(-34,178,52),foot_n=V(-70,50,44),thigh_f=V(30,322,-34),shin_f=V(94,184,-26),foot_f=V(120,54,-34))
+    T=time.time();J.update({k:v.copy() for k,v in J0.items()});J['upperarm_n']=J['upperarm_n']+V(0,0,19);J['forearm_n']=J['forearm_n']+V(0,0,6);J.update(thigh_n=V(-22,322,34),shin_n=V(-34,178,52),foot_n=V(-70,50,44),thigh_f=V(30,322,-34),shin_f=V(88,182,-26),foot_f=V(85,54,-34))
     G=Fig(BONES+['collar'],37);P=G.B.P
     BW.body(G,'base');drop_parts(G,0,names=('coat','back','breast','rib','patch','fauld','strap')) 
     G.st.clear()

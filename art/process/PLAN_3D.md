@@ -1,6 +1,6 @@
 # The 3D art pass (started 2026-12-30). Branch `art-3d`
 **Cole, 2026-12-30:** "I want to do the full 3D turned in 2D space ... anything else is just going to be a Band-Aid fix." Every figure is built as a solid, lit, then drawn in ink from the fight's angle. The game shows pictures and stays side-on. The designs stay; the old drawing is the blueprint. Several weeks of usage are fine. "Work from what you see the most to what you see the least."
-Status: GO (Cole, 2026-12-30, 12:58). Stage 0 running: the Bulwark and the Last Bastion stand in fights, lit by the room.
+Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling and the Duelist calling are built (8 of 36), none at A+ yet; grades in `grades/solid_*`.
 
 ## Rules
 - All work on `art-3d` (made from `hero-solids`, which came from `sharp-4k`). Never push to living-ink without asking him. Bring living-ink in regularly.
@@ -10,6 +10,9 @@ Status: GO (Cole, 2026-12-30, 12:58). Stage 0 running: the Bulwark and the Last 
 - Show Cole every picture; he grades along with the reviewer. Check foes against their native rooms now and then.
 - **Animations are made at the same time in another chat (branch `motion-revamp`).** Keep every bone's name, parent and place, and what each hand holds. Its new Bulwark set was tried on the solid one on 2026-12-30: no errors. Tell that chat before a stance changes much.
 - Things tied round a limb: `parts.wrap` finds where they lie. Never a guessed distance (it clips).
+- Cole's notes of 2026-12-30 (in SOLID_FIGURES.md in full): no thumb seen on a hand from its back; the near arm lies on the body, not in it; the Bulwarks' doors face the enemies (`DYAW` 62).
+- Builders: two at a time on one machine (two processors, all it carries). More, on more machines, only after the Duelists pass and `ART_STANDARD_3D.md` is written. One grader for all, always beside the Bulwark calling.
+- Cole asked for new chats to be opened by us if we can: a one-time scheduled task starts a fresh chat (untested; give him the message to paste as well).
 - Track in the Ostium Hub. Report milestones only.
 
 ## Order

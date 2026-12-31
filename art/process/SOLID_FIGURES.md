@@ -28,6 +28,10 @@ Read also: `GRADING.md` section 0 (the bar: heroes A+), `HERO_DESIGN_LESSONS.md`
 - Rooms are green, orange, violet, white: the figure must read in all.
 
 ## Faults already met (check your work against each)
+- **A hand on a haft (Cole, 2026-12-30):** the hand makes a C. The thumb closes it from the other side and lies over the fingertips, so a hand seen from its back or knuckles shows four fingers and **no thumb**. `parts.fist` does this; with `people.grip` pass `thumb='behind'`. Only a hand seen from its palm shows the thumb, across the fingers (`thumb='over'`). No thumb laid along the haft, no finger over a guard.
+- **An arm lies on the body, never in it (Cole, 2026-12-30: "sit more on top of his body instead of being clipped into it").** Only the shoulder joins; from a hand's breadth below it the arm's axis is about .9 of its own radius outside whatever it lies on, coat and mail included, so it touches, casts its shadow, and its inner contour is drawn whole. x and y of the joints belong to the rig; z is free. Measure with `python3 armcheck.py` (share of the arm behind the body's front: upper arm under 35%, forearm under 25%). The same for anything that rests on something.
+- Blades and fullers run dead straight: name them 'blade' or 'fuller' and the pen's wobble leaves them alone (`show.steady`).
+- Shared kits: `parts.py` armour and belts, `people.py` heads, hair, hands, bodies, cloth, boots, `rough.py` fur, chain, thorns, ice. Mend a fault there, not in the figure, then build every figure that uses it again.
 - Clipping: cloth through plate, band through greave, fingers through hafts, inner lining through a dented helm. A garment over plate needs a floor under its distance (see `at()` in last_bastion.py).
 - See-through holes: look into every slit and gap, line them with black set just inside.
 - Fingers as one ribbed slab, or tips hanging below the haft: a plate or a finger each, narrower than their spacing, closed round it, thumb over the fingers.

@@ -130,13 +130,10 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
             def fn(U,V_,m0=m0,m1=m1,o=o,dd=dd,k=k): an=(U-.5)*np.pi*1.05;rr=(R+3.6+1.3*np.exp(-((V_-.08)/.16)**2)-1.2*V_)*sc*k;return m0+(m1-m0)*V_[...,None]+(o*np.cos(an)[...,None]+a*(.60*np.sin(an))[...,None])*rr[...,None]
             X,_=G.sheet(fn,18,n,1.6*sc,mat,bone,out=o,name='fplate',lw=1.05,uvs=(18,16),tint=.16)
         tp=ch[2];td=nrm(ch[3]-ch[2]);G.ball(tp+td*2*sc,(6.6*sc*k,7.6*sc,7.6*sc),mat,bone,ax=np.stack([a,td,np.cross(a,td)]),name='tip',lw=.95,tb=-.04)
-        kn=P(x,-1.5,q+16.5);G.ball(kn,(6.3*sc*k,5.6*sc,5.4*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
-    # thumb: shut over the haft beside the first finger, not laid along it like a pointing finger (reviewer, 2026-12-30), plated
-    th=[P(23,27,q+1),P(37,15,q+7.5),P(39,-1,q+9.5),P(33,-16,q+3.5)];G.tube(spline(np.array(th),18),[8.8*sc,8.4*sc,7.8*sc,7.0*sc],LEATH,bone,m=12,up=b,name='thumb',lw=.85,tb=-.10)
-    for j in (0,1,2):
-        p0,p1=th[j],th[j+1];dd=nrm(p1-p0);o=perp(a*.8+b*.7,dd);sdw=np.cross(dd,o)
-        G.sheet(lambda U,V_,p0=p0,p1=p1:p0+(p1-p0)*(V_*1.05-.03)[...,None]+(o*np.cos((U-.5)*3.3)[...,None]+sdw*np.sin((U-.5)*3.3)[...,None])*((11.6-1.3*j-1.0*V_)*sc)[...,None],16,8,1.6*sc,mat,bone,out=o,name='fplate',lw=.8,uvs=(18,16))
-    G.ball(th[3],(9.6*sc,8.2*sc,8.*sc),mat,bone,ax=np.stack([nrm(th[3]-th[2]),np.cross(b,nrm(th[3]-th[2])),b]),name='tip',lw=.95)
+        kn=P(x,-1.5,q+16.5-14*(1-min(k,1)));G.ball(kn,(6.3*sc*k,5.6*sc,5.4*sc),mat,bone,ax=ax,name='gadling',lw=.8,tb=.05)
+    # thumb: it closes the C from the other side of the haft and lies over the fingertips, so whoever sees the back of the hand never sees it (Cole, 2026-12-30: a thumb laid over the haft on
+    # the fingers' side is no grip a hand can hold)
+    th=[P(14,25,-1),P(20,15,-(q+7)),P(15,1,-(q+13)),P(5,-8,-(q+15))];G.tube(spline(np.array(th),18),[9.2*sc,8.6*sc,8.*sc,7.2*sc],mat,bone,m=12,up=a,name='thumb',lw=.9,tb=-.10)
     # the back of the hand: one domed plate from the knuckles to the wrist, a raised line for each tendon
     def bk(U,V_):
         x=(U-.5)*2;wd=lerp(31.5,25,V_)*1.0;y=5.5+33.5*V_;z=q+16.5+7.5*np.cos(x*1.2)-1.5*V_+3.2*np.sin(V_*np.pi)*np.cos(x*1.3)+1.3*np.cos(x*wd/sp*2*np.pi+np.pi)*(1-V_)**1.2-17*np.abs(x)**5;return P(0,0,0)+(a*(x*wd)[...,None]+w*y[...,None]+b*z[...,None])*sc

@@ -50,7 +50,7 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None)
     ch=np.dstack([c*al[...,None],al,bk[...,6],-bk[...,7],np.where(ik>.6,0,bk[...,3]),hat,v,bk[...,5]]+([v2] if alone is not None else [])).astype(np.float32);nc=ch.shape[2]
     if cov.any(): # beyond the edge the surface goes on, so that nothing bleeds in when the picture is scaled
         d,lab=cv2.distanceTransformWithLabels((~cov).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(cov);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;ch[...,4:]=ch[...,4:].reshape(-1,nc-4)[ix[lab]]
-    amp=.55*S;mx=np.broadcast_to(np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5,(H,W)).astype(np.float32);my=np.broadcast_to(np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5,(H,W)).astype(np.float32)
+    amp=.55*S*show.steady(M,ob,S);mx=np.broadcast_to(np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5,(H,W)).astype(np.float32);my=np.broadcast_to(np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5,(H,W)).astype(np.float32)
     ch=np.dstack([cv2.remap(ch[...,i:i+4],mx,my,cv2.INTER_LINEAR) for i in range(0,nc,4)]);z=cv2.remap(np.where(cov,z,1e6).astype(np.float32),mx,my,cv2.INTER_NEAREST)
     if ss>1: ch=np.dstack([cv2.resize(ch[...,i:i+4],(W//ss,H//ss),interpolation=cv2.INTER_AREA) for i in range(0,nc,4)]);z=z[ss//2::ss,ss//2::ss]
     ch[...,:3]/=np.maximum(ch[...,3:4],1e-4);return ch,z
@@ -71,7 +71,9 @@ def compose(layers,chs):
 import glob as _g,re as _r
 RIGS={}
 for _f in sorted(_g.glob(os.path.dirname(os.path.abspath(__file__))+'/*.py')):
-    if _r.search(r'^RIGS\s*=',open(_f).read(),_r.M): RIGS.update(__import__(os.path.basename(_f)[:-3]).RIGS)
+    if not _r.search(r'^RIGS\s*=',open(_f).read(),_r.M): continue
+    try: RIGS.update(__import__(os.path.basename(_f)[:-3]).RIGS)
+    except Exception as e: print('left out, does not load:',os.path.basename(_f),repr(e)[:120]) # another figure's file, half-edited by someone else, must not stop this one
 G=os.path.abspath(os.path.dirname(__file__)+'/../../..')+'/'
 # who goes together, and which bones, turned, take a limb's shadow away from whom (scripts/bone_rig.gd _draw blends the two)
 GROUP0=dict(torso='body',pelvis='body',head='body',bedroll='body',back='body',upperarm_n='arm',forearm_n='arm',hand_n='arm',mace='arm',upperarm_f='far',forearm_f='far',hand_f='far',door='door',thigh_n='near leg',shin_n='near leg',foot_n='near leg',thigh_f='far leg',shin_f='far leg',foot_f='far leg')
