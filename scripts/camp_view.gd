@@ -869,7 +869,7 @@ func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable) -> void
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:
 			h.deck[idx] = cid + "+"
 			Telemetry.upgrade(h, cid)
-			UiFeel.honed(cid + "+", Rect2(Vector2(878.0, y), Vector2(UiCard.W, UiCard.H) * sc))
+			UiFeel.honed(cid + "+", Rect2(Vector2(878.0, y), Vector2(UiCard.W, UiCard.H) * sc), Vector2(-1, -1), Rect2(Vector2(800.0 - w - 78.0, y), Vector2(UiCard.W, UiCard.H) * sc))
 		Run.save()
 		after.call())
 	go.add_theme_font_size_override("font_size", 26)

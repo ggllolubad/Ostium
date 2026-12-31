@@ -54,6 +54,48 @@ func p(t: String, at: Vector2, fs: int, col := CREAM, al := 1, it := false, wide
 	var e := eye
 	return LaidInk.paint(l, func(): return e, level, 0.85)
 
+## Lines written on a thing in the picture: `name` is that thing's face (menus_mock.FACE). Each line: [words, stage px, colour, italic]; `tall`: how much longer the letters are drawn to be read lying down.
+const INK := Color("33211a")
+const REDINK := Color("8a1f16")
+func on_thing(name: String, lines: Array, tall := 1.3, al := 1, cutin := false) -> void:
+	on_face(J["_face"][name], lines, tall, al, cutin)
+
+func on_face(f: Array, lines: Array, tall := 1.3, al := 1, cutin := false, onto: Node = null) -> void:
+	var P: Array = f.map(func(q): return Vector3(q[0], q[1], q[2]))
+	var size := Vector2((P[1] - P[0]).length(), (P[3] - P[0]).length()) * 1000.0
+	var per: float = 1000.0 / eye.scale_at((P[0] + P[2]) * 0.5)
+	cut(f, size, eye, func(k: Control):
+		var hs := lines.map(func(l): return float(l[1]) * per * tall * 1.12)
+		var y: float = (size.y - hs.reduce(func(a, b): return a + b, 0.0)) * 0.5
+		for i in lines.size():
+			var l: Array = lines[i]
+			var passes := [[Vector2.ZERO, l[2]]] if not cutin else [[Vector2(0, -1.6), Color(0.02, 0.01, 0.0, 0.8)], [Vector2(0, 1.4), Color(1.0, 0.9, 0.7, 0.20)], [Vector2.ZERO, l[2]]]
+			for q in passes:
+				var b := UiStyle.label(l[0], int(l[1] * per), UiStyle.font_it if l.size() > 3 and l[3] else UiStyle.font_sc, q[1])
+				b.horizontal_alignment = al
+				# a line too long for what it is written on is written narrower
+				var wide: float = b.get_theme_font("font").get_string_size(l[0], HORIZONTAL_ALIGNMENT_LEFT, -1, int(l[1] * per)).x * 1.03
+				var nar := minf(1.0, size.x / maxf(wide, 1.0))
+				b.scale = Vector2(nar, tall)
+				b.size = Vector2(size.x / nar, l[1] * per)
+				b.position = Vector2(0, y - l[1] * per * 0.14) + q[0]
+				b.set_meta("no_flair", true)
+				k.add_child(b)
+			y += hs[i], onto)
+
+func where(t: String, sub: String) -> void:
+	on_thing("sign", [[t, 28, Color("f0dfb4")], [sub, 19, Color("d3bd8c"), true]], 1.0, 1, true)
+
+## Painted on the level ground at the stage point `at` (the middle of its line), and seen as the ground is.
+func pg(t: String, at: Vector2, fs: int, col := CREAM, al := 1, it := false, wide := 420.0) -> void:
+	var c := eye.at(at + Vector2(0, fs * 0.62), level)
+	var k := eye.scale_at(c)
+	var hw := wide * 0.5 / k
+	var up := (eye.see(c) - eye.see(c + Vector3(0, 0, 0.05))).length() / 0.05
+	var hd := fs * 0.72 / up
+	var y := level + 0.002
+	on_face([[c.x - hw, y, c.z + hd], [c.x + hw, y, c.z + hd], [c.x + hw, y, c.z - hd], [c.x - hw, y, c.z - hd]], [[t, fs, col, it]], k / up * 0.98, al, true)
+
 ## Ink on paper or linen: no edge round it, it only darkens what it is written on.
 func ink(t: String, at: Vector2, fs: int, col := Color("3a2418"), al := 1, it := false, wide := 420.0) -> Label:
 	var l := p(t, at, fs, col, al, it, wide)
@@ -203,58 +245,56 @@ const WHO := [["Quill", 20, ""], ["Thibault", 45, ""], ["Bertram", 64, "2 wounds
 const DECKS := ["Fire first", "Standard", "Last Bastion", "Standard"]
 func company(hp := []) -> void:
 	for i in 4:
-		var d := "deck_%d" % i
-		var x: float = mid(d) + [6, 4, -4, -6][i]
-		var y := foot(d) + 4.0
-		p(WHO[i][0], Vector2(x, y), 23)
+		var second: Array = [DECKS[i], 18, INK, true]
+		if hp.is_empty() and WHO[i][2] != "":
+			second = [DECKS[i] + ", " + WHO[i][2], 17, REDINK, true]
+		on_thing("slip_%d" % i, [[WHO[i][0], 24, INK], second])
+		var x := mid("slip_%d" % i)
+		var y := foot("slip_%d" % i) + 3.0
 		if hp.is_empty():
-			ampoule(x - 62, y + 28, WHO[i][1])
-			p(DECKS[i], Vector2(x, y + 51), 18, SOFT, 1, true, 200)
-			if WHO[i][2] != "":
-				p(WHO[i][2], Vector2(x, y + 72), 17, RED, 1, true)
+			ampoule(x - 62, y, WHO[i][1])
 		else:
-			on.add_child(InkBar.make("hp", Vector2(x - 66, y + 27), Vector2(104, 24), float(hp[i][0]) / hp[i][1], true, false))
-			w("%d/%d" % hp[i].slice(0, 2), Vector2(x + 42, y + 26), 17, CREAM, 0)
-			ampoule(x - 66, y + 49, hp[i][2])
+			on.add_child(InkBar.make("hp", Vector2(x - 66, y - 2), Vector2(104, 24), float(hp[i][0]) / hp[i][1], true, false))
+			w("%d/%d" % hp[i].slice(0, 2), Vector2(x + 42, y - 3), 17, CREAM, 0)
+			ampoule(x - 66, y + 19, hp[i][2])
 
-const COMS := [["com_hunt", "The Hunt"], ["com_road", "The Long Road"], ["com_purge", "The Purge"], ["com_delve", "The Delve"], ["com_escort", "The Escort"]]
+const COMS := [["hunt", "The Hunt"], ["road", "The Long Road"], ["purge", "The Purge"], ["delve", "The Delve"], ["escort", "The Escort"]]
 func commissions(chosen := 0) -> void:
 	for i in 5:
-		p(COMS[i][1], Vector2(mid(COMS[i][0]) + [-6, -4, 0, 2, 4][i], 754), 19, GILT if i == chosen else CREAM)
+		if i == chosen:
+			shine(Vector2(mid("com_" + COMS[i][0]), 725), Vector2(230, 170), 0.42)
+		on_thing("tag_" + COMS[i][0], [[COMS[i][1], 18, REDINK if i == chosen else INK]], 1.2)
 
 func supplies() -> void:
-	for q in [["sup_medicine", "2 tinctures"], ["sup_light", "8 candles"], ["sup_fl", "2 flasks"], ["sup_food", "11 bread"], ["sup_tools", "2 tools"]]:
-		p(q[1], Vector2(0, -7 if q[0] == "sup_food" else 0) + Vector2(mid(q[0]) - (34 if q[0] == "sup_food" else (-16 if q[0] == "sup_light" else 0)), foot(q[0]) - 2), 18, CREAM, 1, true, 160)
+	for q in [["medicine", "2 tinctures"], ["light", "8 candles"], ["fl", "2 flasks"], ["food", "11 bread"], ["tools", "2 tools"]]:
+		on_thing("note_" + q[0], [[q[1], 17, INK, true]], 1.2)
 
-## The key on its cushion is the way on.
-func begin(t: String, sub := "") -> void:
+## The key on its cushion is the way on; the ribbon under it says where to.
+func begin(t: String) -> void:
 	var c := Vector2(mid("pillow"), foot("pillow"))
 	shine(Vector2(c.x, c.y - 74), Vector2(520, 330), 0.26)
-	p(t, Vector2(c.x, c.y - 14), 36, GILT, 1, false, 700)
-	if sub != "":
-		p(sub, Vector2(c.x, c.y + 24), 18, SOFT, 1, true, 700)
+	on_thing("begin", [[t, 38, GILT]], 1.15, 1, true)
 
 func back(t: String) -> void:
 	link(t, Vector2(26, 952))
 
 func vow(t: String, sub: String) -> void:
-	p(t, Vector2(mid("vow_0"), foot("vow_0") - 2), 21)
-	p(sub, Vector2(mid("vow_0"), foot("vow_0") + 23), 17, SOFT, 1, true)
+	on_thing("slip_vow", [[t, 19, INK], [sub, 15, INK, true]], 1.2)
+
+func rulers(chosen := 0) -> void:
+	for i in 3:
+		on_thing("plate_%d" % i, [[["Drowned King", "Bell Below", "Mother of Brine"][i], 15.5, Color("2a1608")]], 1.0, 1)
 
 func _door() -> void:
 	pic("door")
 	on_table()
-	title("The Drowned Kingdom", "Door I  ·  Void and Water, the Drown")
+	where("The Drowned Kingdom", "Door I, of Void and Water")
 	company()
-	for i in 3:
-		var x := 0.0
-		for q in J["ruler_%d" % i].poly:
-			x += q[0] / J["ruler_%d" % i].poly.size()
-		p(["Drowned King", "Bell Below", "Mother of Brine"][i], Vector2(x + (i - 1) * 16, 633), 17, GILT if i == 0 else CREAM)
+	rulers()
 	commissions()
 	supplies()
 	vow("Swollen Dead", "+10% Ostia")
-	begin("Descend", "")
+	begin("Descend")
 	back("Back to the doors")
 
 func _table() -> void:
@@ -308,30 +348,48 @@ func _pack() -> void:
 func _press() -> void:
 	pic("press")
 	on_table()
-	title("The threshold", "The Drowned King is slain, and the Sundered Rime stands open. Press on, or go home.")
+	where("The Threshold", "the Sundered Rime stands open")
 	company([[21, 30, 50], [14, 28, 35], [33, 42, 20], [19, 31, 64]])
-	p("Drowned Lantern, if you press on", Vector2(J["gift"][2] + 14, 620), 18, GILT, 0, true)
+	on_thing("slip_gift", [["Drowned Lantern", 19, INK], ["yours if you press on", 15, INK, true]], 1.2)
 	commissions()
-	p("%s Ostia won" % OS.get_environment("WON") if OS.get_environment("WON") != "" else "148 Ostia won", Vector2(mid("won"), foot("won") + 4), 22, CREAM)
-	p("half is lost if you fall", Vector2(mid("won"), foot("won") + 29), 17, RED, 1, true)
-	p("the other doors", Vector2(mid("key_mire"), foot("key_mire") + 6), 17, SOFT, 1, true)
+	var n := OS.get_environment("WON") if OS.get_environment("WON") != "" else "148"
+	on_thing("slip_won", [[n + " Ostia won", 21, INK], ["half is lost if you fall", 16, REDINK, true]], 1.2)
+	on_thing("slip_doors", [["the other doors", 16, INK, true]], 1.2)
 	var L := CampFire.new()
 	on.add_child(L)
 	L.setup(CampScene.table(), true)
 	L.position = Vector2(mid("home"), foot("home") - 24)
-	L.scale = Vector2.ONE * 1.6
-	link("Go home", Vector2(mid("home") - 74, foot("home") + 2))
-	p("with all 148 Ostia", Vector2(mid("home"), foot("home") + 38), 17, SOFT, 1, true)
+	L.scale = Vector2.ONE * 1.5
+	on_thing("slip_home", [["Go home", 24, INK], ["with all %s Ostia" % n, 16, INK, true]], 1.2)
 	begin("Press on")
+
+func swirl(r: Rect2, before: Node) -> void:
+	var s := ColorRect.new()
+	s.position = r.position - Vector2(6, 6)
+	s.size = r.size + Vector2(12, 12)
+	var mt := ShaderMaterial.new()
+	mt.shader = load("res://shaders/door_swirl.gdshader")
+	mt.set_shader_parameter("noise", UiCard.NOISE)
+	mt.set_shader_parameter("aspect", s.size.x / s.size.y)
+	s.material = mt
+	s.set_meta("no_flair", true)
+	on.add_child(s)
+	on.move_child(s, before.get_index())
 
 func _endless() -> void:
 	pic("endless")
+	var t: TextureRect = on.get_child(-1)
+	var im := Image.load_from_file(src.path_join("endless.png"))
+	im.generate_mipmaps()
+	t.texture = ImageTexture.create_from_image(im)
+	var r: Array = J["swirl"]
+	swirl(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]), t)
 	on_table()
-	title("The Endless Descent", "World after world. At each waystone the company rests, keeps all it holds, and goes home or on.")
+	where("The Endless Descent", "world after world, in no order")
 	company()
 	for q in [["road_0", "a world"], ["road_1", "a waystone"], ["road_2", "a world"], ["road_3", "a waystone"]]:
-		p(q[1], Vector2(J[q[0]][0], J["road_0"][1] + 10), 17, Color("4a2a1c"), 1, true, 160).add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
-	p("the furthest yet: 3 worlds", Vector2(J["best"][0] - 4, J["road_0"][1] + 10), 17, Color("8a221a"), 1, true, 240).add_theme_color_override("font_outline_color", Color(0, 0, 0, 0))
+		on_thing(q[0], [[q[1], 17, Color("4a2a1c"), true]], 1.2)
+	on_thing("road_best", [["the furthest yet: 3 worlds", 17, REDINK, true]], 1.2)
 	supplies()
 	vow("Swollen Dead", "+10% Ostia")
 	begin("Descend")
@@ -408,6 +466,16 @@ func slate(c: CampScene, id: String, tint := Color.WHITE, blot := true) -> void:
 	g.add_child(thing(id, tint)[1])
 	c.shadows.add_child(g)
 
+## The hanging board of the church, in the camp's own scenes.
+func hung(c: CampScene, t: String, sub: String) -> void:
+	var g := Node2D.new()
+	thing("vow_1")
+	g.position = Vector2(T.sign.at[0], T.sign.at[1])
+	g.add_child(thing("sign", Color(0.86, 0.88, 0.95))[1])
+	on.add_child(g)
+	eye = c.far
+	on_face(T.sign.face, [[t, 28, Color("f0dfb4")], [sub, 19, Color("d3bd8c"), true]], 1.0, 1, true)
+
 func _waystone() -> void:
 	var hs: Array = await _party("rime")
 	var c := CampScene.new()
@@ -420,7 +488,7 @@ func _waystone() -> void:
 	h.position = c.far.see(Vector3(0, 0, 4.42))
 	h.add_child(thing("waystone", Color(0.96, 0.97, 1.0))[1])
 	c.ground.add_child(h)
-	title("The third waystone", "3 worlds and 26 rooms behind you. All you hold is kept.")
+	hung(c, "The Third Waystone", "all you hold is kept")
 	bars(c, hs)
 	var V := [["Thin Purses", "Gold rewards are 25% smaller.", "a full purse", "120 gold"], ["Hunted", "Elites appear more often.", "the Tidestone", "every hero begins with 2 Focus"], ["Grim Tide", "Foes begin with 1 Might.", "two relics", "Black Pearl, Saint's Finger"]]
 	var X := [473.0, 800.0, 1127.0]
@@ -432,9 +500,7 @@ func _waystone() -> void:
 		slate(c, "vow_%d" % i, Color.WHITE if hot else Color(0.66, 0.66, 0.72), false)
 		var q: Array = V[i]
 		var t: Dictionary = T["vow_%d" % i]
-		var at := Vector2(c.far.see(Vector3([-0.80, 0.0, 0.80][i], 0.02, 2.66)).x, t.at[1] + t.o[1])
-		ink(q[0], at + Vector2(0, 16), 35, Color("7c1d14") if hot else Color("33211a"))
-		ink(q[1], at + Vector2(0, 58), 22, Color("33211a"), 1, true, 320)
+		on_face(t.face, [[q[0], 36, REDINK if hot else INK], [q[1], 23, INK, true]], 1.75)
 	for i in 4:
 		thing("vow_1")
 		var gf := Node2D.new()
@@ -443,8 +509,8 @@ func _waystone() -> void:
 			gf.add_child(s3)
 		c.shadows.add_child(gf)
 	for i in 3:
-		p("for " + V[i][2], Vector2(X[i], 832), 26, GILT if i == 1 else CREAM)
-		p(V[i][3], Vector2(X[i], 864), 20, SOFT, 1, true, 360)
+		pg("for " + V[i][2], Vector2(X[i], 832), 26, GILT if i == 1 else CREAM)
+		pg(V[i][3], Vector2(X[i], 864), 20, SOFT, 1, true, 360)
 	go("Swear it and go on", Vector2(1210, 912), 344)
 	link("Climb home with 412 Ostia", Vector2(60, 936))
 
@@ -468,7 +534,7 @@ func _path() -> void:
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		var k := 0.635
 		s.scale = Vector2(-k if i == 2 else k, k)
-		s.position = Vector2([375, 800, 1250][i], 496 if i != 1 else 488)
+		s.position = Vector2([355, 800, 1250][i], 496 if i != 1 else 488)
 		s.modulate = Color(1.0, 0.97, 0.92) if i == sel else Color(0.60, 0.60, 0.65)
 		var g := TextureRect.new()
 		g.texture = load("res://assets/art/ui/shop/light.png")
@@ -480,13 +546,13 @@ func _path() -> void:
 		c.ground.add_child(g)
 		c.folk.add_child(s)
 	c.fire.position = Vector2(590, 484)
-	title("Bertram reaches level 4", "Whom will he become?")
+	hung(c, "Bertram reaches level 4", "whom will he become?")
 	var N := ["Last Bastion", "Ironwarden", "Thornguard"]
 	var S := ["no step back", "foes freeze where he stands", "whoever strikes him bleeds"]
 	for i in 3:
-		var x: float = [404.0, 800.0, 1212.0][i]
-		p(N[i], Vector2(x, 516), 31, GILT if i == sel else CREAM)
-		p(S[i], Vector2(x, 556), 21, CREAM if i == sel else SOFT, 1, true, 470)
+		var x: float = [376.0, 800.0, 1212.0][i]
+		pg(N[i], Vector2(x, 516), 31, GILT if i == sel else CREAM)
+		pg(S[i], Vector2(x - (26 if i == 0 else 0), 556), 21, CREAM if i == sel else SOFT, 1, true, 470)
 	var W := [["1 Frost", "on the front foe"], ["4 Block", "1 Frost on every foe"], ["8 Block", "and Fortify"]]
 	thing("vow_1")
 	var cl := Node2D.new()
@@ -497,10 +563,10 @@ func _path() -> void:
 		var sx: float = [0.22, 0.66, 1.10][i]
 		var hot := i == 0
 		var at := func(z: float) -> Vector2: return c.far.see(Vector3(sx, 0.02, z))
-		p("level " + ["4", "7", "10"][i], at.call(2.44) - Vector2(0, 13), 20, SOFT, 1, true)
-		p(W[i][0], at.call(2.25) - Vector2(0, 24), 38, GILT if hot else CREAM)
-		p(W[i][1], at.call(2.07) - Vector2(0, 12), 22, CREAM if hot else SOFT, 1, true)
-	p("As every fight begins", Vector2(1110, 607), 21, SOFT)
+		pg("level " + ["4", "7", "10"][i], at.call(2.44) - Vector2(0, 13), 20, SOFT, 1, true)
+		pg(W[i][0], at.call(2.25) - Vector2(0, 24), 38, GILT if hot else CREAM)
+		pg(W[i][1], at.call(2.07) - Vector2(0, 12), 22, CREAM if hot else SOFT, 1, true)
+	pg("As every fight begins", Vector2(1110, 607), 21, SOFT)
 	var ids: Array = []
 	for cid in Data.CARDS:
 		if Data.CARDS[cid].get("sub", "") == P[sel] and not String(cid).ends_with("+"):

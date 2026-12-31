@@ -1173,10 +1173,21 @@ func _cast_lots() -> void:
 	msg = "The lots fall on %s." % Data.WORLDS[hub_world].name
 	show_prepare()
 
+var setting: SettingOut            # the table before the door, while it is shown (show_prepare, show_threshold)
+
 func show_prepare() -> void:
 	Telemetry.where("church: prepare")
 	Tutor.event("place:prepare")
 	Run.meta_load()
+	# the table before the open door (Cole, 2026-12-30); the sheet below is what a door without its pictures falls back to
+	if SettingOut.has(hub_world):
+		if deck_view.is_empty() or not SettingOutPages.has_packs() or not SettingOutPages.decks(self):
+			SettingOutPages.prepare(self)
+		_toast(msg)
+		msg = ""
+		_send_church("prepare")
+		Tutor.offer.call_deferred("prepare")
+		return
 	var w: Dictionary = Data.WORLDS[hub_world]
 	var room: String = w.rooms[1]
 	var bgp := "res://assets/art/rooms/%s_far.webp" % room
@@ -3938,7 +3949,7 @@ func _confirm_upgrade(h: Dictionary, idx: int, after: Callable, cost: int, back 
 		if idx < h.deck.size() and String(h.deck[idx]) == cid:
 			h.deck[idx] = cid + "+"
 			Telemetry.upgrade(h, cid)
-			UiFeel.honed(cid + "+", Rect2(Vector2(890, 196), Vector2(UiCard.W, UiCard.H) * sc))
+			UiFeel.honed(cid + "+", Rect2(Vector2(890, 196), Vector2(UiCard.W, UiCard.H) * sc), Vector2(-1, -1), Rect2(Vector2(800 - cw - 90, 196), Vector2(UiCard.W, UiCard.H) * sc))
 		Run.save()
 		after.call())
 	_btn("Back", FOOT_L, Vector2(160, 52), func(): _pick_upgrade(h, after, cost, back))
@@ -4693,6 +4704,9 @@ var thr_ruler := ""
 
 func show_threshold() -> void:
 	Telemetry.where("descent: threshold")
+	if SettingOut.has(thr_world if thr_world != "" else String(Run.r.get("world", "drowned"))):
+		SettingOutPages.threshold(self)
+		return
 	var worlds := Run.press_on_worlds()
 	if not worlds.has(thr_world):
 		thr_world = String(Run.r.get("world", "drowned"))
