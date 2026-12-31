@@ -46,10 +46,10 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	vec4 f = textureLod(flow_map, vec2(rp.x / 1480.0, (rp.y - 300.0) / 324.0), 0.0);
 	float go = smoothstep(0.4, 0.9, f.a), s = now * run;
 	// along the stream (y) and across it (x). Two sheets of ripples: one carried by the water, one that runs slower over it, so their crossings come and go
-	vec2 q = go > 0.5 ? vec2(f.g, f.r) : fl, a = go > 0.5 ? vec2(0.0, -s) : vec2(now * 0.035, now * 0.05), b = go > 0.5 ? vec2(0.03 * s, -s * 0.62) : vec2(now * -0.045, now * 0.028);
+	vec2 q = go > 0.5 ? vec2(f.g, f.r) : fl, a = go > 0.5 ? vec2(0.0, -s) : vec2(now * 0.07, now * 0.11), b = go > 0.5 ? vec2(0.03 * s, -s * 0.62) : vec2(now * -0.10, now * 0.06);
 	vec2 n = lean((q + a) / 1.7) * 0.6 + lean((q.yx * vec2(1.0, -1.0) + b.yx * vec2(1.0, -1.0)) / 1.13 + 0.37).yx * vec2(-1.0, 1.0) * 0.45 + lean((q + a * 1.25) / 0.61 + 0.71) * 0.28;
 	float blow = mix(1.0, 0.45 + 1.5 * smoothstep(0.46, 0.66, texture(ripples, fl / vec2(21.0, 34.0) + vec2(now * 0.013, now * 0.006)).b), gust * (1.0 - go));
-	n *= chop * mix(0.62 * blow, 1.0, go) * smoothstep(0.0, 0.10, f.b + 0.02);
+	n *= chop * mix(0.95 * blow, 1.0, go) * smoothstep(0.0, 0.10, f.b + 0.02);
 	// where a drop or a foot has struck: rings that go out and die
 	vec2 rg = vec2(0.0); float crest = 0.0;
 	for (int i = 0; i < 8; i++) {
@@ -66,7 +66,7 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	float deep = smoothstep(0.16, 0.34, -up) * 0.55 + smoothstep(0.42, 0.62, -up) * 0.35;
 	float sky = smoothstep(0.14, 0.32, up) * 0.34 + smoothstep(0.40, 0.58, up) * 0.40;
 	// water that runs or is stirred holds no picture: the joints of the wall painted in it stood still under the ripples like brickwork. It keeps their light, not their lines
-	c = mix(c, calm, mix(0.45, 0.92, go));
+	c = mix(c, calm, mix(0.22, 0.92, go));
 	vec3 w = c * (1.0 + clamp(up, -0.4, 0.4) * 0.6);
 	w = mix(w, c * 0.52, deep * mix(0.6, 1.0, far));
 	w = mix(w, max(pale * 0.92, w), sky * glint);

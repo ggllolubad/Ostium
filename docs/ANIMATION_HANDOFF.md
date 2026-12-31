@@ -25,23 +25,33 @@ The six fighters were only the test of the look. He asked whether that is unders
 - The learning loop: `docs/ANIMATION_LESSONS.md`, `tests/anim_check.gd`, `tests/close_film.gd`, `tools/anim/whole.py`. Read it first, follow it, add to it.
 - Own new idles and attacks: Bulwark, Duelist, Elementalist, Drowned Thrall, Barnacle Knight, Brine Siren, Clock Sentry.
 
-## Open on those seven (grader, 2026-12-31): mend these before or with the next batch
-1. Elementalist's gift to a friend passes through his own head (release while the hand is behind him).
-2. Sentry's Tock: the axe blade should bite, not the spike; one step closer.
-3. Bulwark's front foot shows past his door in a step.
-4. The Siren's hair is one stiff piece again. She needs locks as separate pieces (cut in the 3D figure, or cut by hand from the drawing with what lies behind them painted in): ask Cole which.
-5. The Thrall, the Knight, the Bulwark, the Duelist and the Elementalist have painted-on things that do not move: they wait for 3D.
-6. For the 3D team: the Siren's jaw must be able to shut; one lock of her hair stands up like an aerial; near hands of pole-arm figures need a closed fist; loose things as pieces of their own if they can.
+## The rooms (second chat, 2026-12-31): how they move
+All 70 are built from models, so everything is asked of the model. For a room that is drawn again: `room_weather.py`, `room_plate.py`, `room_move.py`, in that order (tools/art; MOVE_KEEP=<folder> keeps the slow part).
+| What | Tool | In the game |
+|---|---|---|
+| Water that lies, runs, falls; drops, rings, boiling, wind, rain on water, light thrown up on walls. 22 rooms, listed in `ROOMS` in the tool | `room_move.py` (`data/rooms/<room>_move.json`, `<room>_move.webp`) | `room_alive.gd`, `shaders/room_move.gdshaderinc` |
+| Rain, snow, dust, sparks. 40 rooms. They were painted in from a list; the tool takes them off exactly | `room_weather.py`; `rooms_fast.py` no longer paints them | `room_weather.gd` behind and before the fighters, hidden by what stands nearer |
+| Fires. 11 rooms: the painted flames are taken out and what stands behind them drawn in (10 s a room) | `room_plate.py`, `room_fires.json` | `fire_bed.gd`; the camp fire is one too |
+Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room as painted. **If the art branch draws a room again, its painted rain and flames come back: run the three tools for it.**
 
-## To do, in this order (the first three do not wait on the 3D figures)
-0. **Bring `motion-revamp` up to `living-ink`** (merge living-ink INTO this branch, never the other way): all 70 fight rooms were drawn again there, the Tips book and more. Run the gate after it.
-1. **Rooms.** All in `data/rooms/*_stage.json`. List what in each could move: water (streams, pools, drips, sea), fire and lamps, smoke, cloth, chains, snow, leaves, small life. Paint a mask of the moving thing from the room's own
-   model, and move it with the sheets and shaders above. Water first: baths, mire, coast, grotto, fleet, fen. A mockup film of one room goes to Cole before the rest.
-2. **Campfire** (`scripts/camp_fire.gd`): his words, "looks like slices of fire moving side to side". Use the simulated fire (`Elements.flame`, `fire_hold`). Leave the resting figures alone for now.
-3. **Abbey people**: they do not move at all. An idle of their trade for each, by temper.
-4. **Other heroes, then enemies**, in groups by temper, rulers and heroes with the most of their own. 231 of 290 enemies have a set file from before; the rest share one. For each: whole.py, loose.py (as a list for 3D only), a brief, its own idle, its blows, anim_check. `anim_check.gd -- everyone` on
-   2026-12-31: not looked at whole 292, mostly still 113, jaw that does not move 46, a joint that snaps 42, long weapon in one hand 10, weapon against its own arm 6. Final elbow and grip polish waits for each figure's 3D version on
-   `art-3d`. Skip the Thorn Knight for now. Do not rename joints, or tie a motion to layer names or picture sizes.
+## Open
+1. **The sea** (coast_boss, coast_cliffs, coast_cove, coast_light) stands still. It may not be bent. Way in: `sea()` in room3/coast.h already takes a place; give it a time and either draw a loop of the sea alone with the room's own pen, or work the same waves out in a shader.
+2. **Things that hang** (Cole: "whole pieces may swing"): `room_plate.py` can leave out any material (-DSKIP_ID), so the same way gives a clean wall and the thing alone as a picture of its own, turned whole about its peg: the washing in the grotto, the lanterns
+   of the Mere, bells, chains, the wheel, throne banners. Next batch.
+3. Rime rooms: molten rock and the lung in pits_boss should glow and creep; aurora in spire_top; clouds; reeds.
+4. The Elementalist's fire ward to a friend reads as an attack (see the lessons). The played card leaves a dark rectangle as it fades (seen in films on this machine).
+5. The Siren's hair is one stiff piece again. She needs locks as separate pieces (cut in the 3D figure, or cut by hand from the drawing with what lies behind them painted in): ask Cole which.
+6. What is painted on a bigger part of a figure does not move: it waits for 3D. The Siren's jaw must be able to shut; near hands of pole-arm figures need a closed fist.
+7. Below the B+ bar still (second grade): still water C+ (tuned after, not graded), rain B (no crown seen where it strikes the foundry floor; it crosses the sheltered bellows on the roof), fires B (the sulphur vent's inked cone stands still under its flame), camp fire B (three jets keep their places, a level haze behind them), the top of the cistern's fall is cut straight.
+8. Not checked: Vulkan (this machine had no driver; lavapipe has to be installed first), a real Mac or Windows machine, frame rate on a graphics card. The new shaders are plain canvas shaders and a MultiMesh.
+
+## To do, in this order
+0. The hanging things and the sea (above): a film to Cole.
+1. **Abbey people**: they do not move at all. An idle of their trade for each, by temper.
+2. **Other heroes, then enemies**, in groups by temper, rulers and heroes with the most of their own. For each: whole.py, loose.py (as a list for 3D only), a brief, its own idle, its blows, anim_check. Final elbow and grip polish waits for each figure's 3D version on
+   `art-3d`. Skip the Thorn Knight for now. Do not rename joints, or tie a motion to layer names or picture sizes. `anim_check.gd -- everyone` on 2026-12-31: mostly still 113, jaw that does not move 46, a joint that snaps 42, long weapon in one hand 10, weapon against its own arm 6.
+
+First import on a fresh machine: about 50 minutes for 30,000 files, and it begins again if it is stopped. Let it run (no time limit) before anything else; afterwards an import takes 15 seconds.
 
 ## Decided
 - **Lightning is one colour everywhere** (Cole, 2026-12-31): white-hot with a blue-violet edge, as on the card art. Done on the icon, the Static badge, the Neurotoxin icon, the aim signs, the word on cards (`Data.ELEMENT_COLOR.lightning`),

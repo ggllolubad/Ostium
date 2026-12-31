@@ -68,6 +68,9 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 19 | Wet, heavy things swing late and little | me, the Knight's tabard | one number for all cloth | | tool: `max`, `z`, `air` on a loose thing | 1 |
 | 21 | What swings has a furthest point: weed 30 degrees, wet cloth 20, a beard 12, a charm 14 to 55, and no part of a drawing may fold or smear | grader, five figures | one number for a kind; looked at the best frame | a float on a line | tool: `max` on a thing in `loose.py` | 1 |
 | 20 | An outline is read as whatever it most looks like: check every held shape for a rude or silly one | grader, held water | a lump and two drops | | sentence | 1 |
+| 22 | A painted room is mended by its own model, never by hand: what a point is, how far off, what stands behind it can all be asked of `room3/<room>.cpp` | me, rooms | masks painted by eye do not fit | rooms without a model | tool: `room_move.py`, `room_weather.py`, `room_plate.py` | 1 |
+| 23 | Something painted frozen beside something that moves is worse than both standing still | me (rain), grader (masonry mirrored in the stream) | one thing was moved and its neighbour forgotten | | sentence: list everything in the picture that would move, before moving the first | 2 |
+| 24 | Water that runs holds no picture | grader, Drained Cistern: "brickwork" | the painted mirror stood still under the ripples, joints and all | still pools keep most of theirs | tool: `lying()` in `room_move.gdshaderinc` | 1 |
 
 ## 3. Log
 
@@ -101,6 +104,16 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Thrall, Elementalist, Cole, *known* and handed over all the same: stretched drawings. The grader had said "beak", "spike", "smears into a flat triangle" the hour before; I lowered the
   numbers instead of asking whether bending a flat drawing can look right at all. **When three figures fail in the same way, the method is wrong, not the number.** (The same lesson as the drawn water: change the method.)
 
+- 2026-12-31, rooms, *mine*, known only from the merge: my first water moved the painted reflection about, and the painted sea with it. Cole's ruling against bending drawings reached the branch while I worked; rebuilt so the picture
+  stands still and only worked-out light, foam and rings go over it. It looks better than the first. **Fetch the branch before a long piece of work and before every push.**
+- 2026-12-31, Drained Cistern, grader and I, *missed*: dry mud beside the stream looked like a second, frozen stream. Cause: the shadow a held fire throws took the fire's orange out of the floor and left teal, in every room, since the
+  effects were rebuilt. Found by switching layers off one at a time, after two wrong guesses. **When a colour is wrong, switch layers off before theorising.**
+- 2026-12-31, rain, *mine*, seen before grading: nothing fell at all, the engine culled a mesh whose shader places it elsewhere. Give such a node its own rect (`canvas_item_set_custom_rect`).
+- 2026-12-31, Clock Sentry, rule 12, mended: at the moment of the blow the haft stands at 45 degrees, not level, so the edge leads and the spike goes by. A blade set at a right angle to its shaft bites only at a slant.
+- 2026-12-31, Elementalist, rule 13, mended: a gift to a friend in front has its own clip ("<clip>_ahead"), and any gift whose way leads through the giver's head goes over it.
+- 2026-12-31, Bulwark, mended: a shorter step ("gait") and the door held farther out while he walks ("ahead"). The first try (a long step) still showed the foot; the film 2 frames apart showed it, 4 apart did not.
+- 2026-12-31, ward of fire to a friend, grader, *new*, **open**: it strikes his back, slides down him and bursts at his foot, so it reads as an attack. A gift must arrive softly and close round him.
+
 ## 4. Scoreboard
 
 | Batch | First grade | Rounds | Now | Known faults when handed over |
@@ -109,6 +122,9 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
 | Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2 | swing B+, sword A-, idles B+, feet B+, casts B | 1 |
 | Loose things by bending the drawing, seven figures | B- | 1 | struck by Cole: switched off | 3 |
+| Rooms: water, weather, fires, camp fire | C+ to B | 2 (still water tuned again after, not graded) | stream and fall B+, rain and snow B, fires B, camp fire B, still water C+ before the last tuning | 1 (the sea) |
+| Clock Sentry's Tock | swing B+ | 1 | blade bites, B+ | 0 |
+| Gift to a friend | C+ | 1 | no head in the way; lands like an attack, open | 0 |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

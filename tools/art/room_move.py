@@ -30,13 +30,13 @@ ROOMS = {
     "baths_boss": dict(chop=1.6, glint=1.0, shimmer=.5, simmer=dict(rate=4.0, box=[1.5, 7.0, 10.5, 15.0])),
     "baths_furnace": dict(chop=.7, glint=.9, shimmer=.0),
     # I, the Drowned Kingdom: what the sea left behind drips on
-    "brine_grotto": dict(chop=.85, glint=1.0, shimmer=.8, drips=[[.55, 5.6, 5.0, 2.6], [2.6, 10.6, 6.0, 3.4], [-.1, 4.4, 4.6, 5.1], [4.3, 12.0, 7.0, 4.1]]),
+    "brine_grotto": dict(chop=1.15, glint=1.0, shimmer=.8, drips=[[.55, 5.6, 5.0, 2.6], [2.6, 10.6, 6.0, 3.4], [-.1, 4.4, 4.6, 5.1], [4.3, 12.0, 7.0, 4.1]]),
     "throne": dict(chop=.55, glint=.9, shimmer=.25, drips=[[-.2, 6.9, 9.0, 3.9], [.55, 3.4, 8.0, 5.6], [-3.9, 7.4, 8.5, 4.7]]),
     "belfry": dict(chop=.55, glint=.9, shimmer=.35, drips=[[.35, 5.2, 9.0, 2.9], [.8, 5.6, 8.5, 4.9], [-.9, 4.4, 8.0, 6.3]]),
     "ossuary": dict(chop=.45, glint=.9, shimmer=.2, drips=[[-.9, 4.5, 4.4, 3.7], [.3, 9.8, 5.0, 5.2]]),
     "nave": dict(chop=.45, glint=.9, drips=[[.0, 4.0, 7.5, 4.4]]),
     # II, the Rotmire: water that hardly moves, and then a breath of wind goes over it
-    "mire_boss": dict(chop=.95, glint=.7, gust=1.0, simmer=dict(rate=.5, box=[-4, 4, 3.6, 14])),
+    "mire_boss": dict(chop=1.15, glint=.7, gust=1.0, simmer=dict(rate=.5, box=[-4, 4, 3.6, 14])),
     "mire_drown": dict(chop=.9, glint=.6, gust=1.0, simmer=dict(rate=.45, box=[-3, 3, 3.0, 12])),
     "mire_hut": dict(chop=1.0, glint=.6, gust=1.0),
     "mire_bog": dict(chop=.8, glint=.6, gust=.8, simmer=dict(rate=.5, box=[-2.5, 3.5, 3.5, 11])),
