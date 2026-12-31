@@ -19,7 +19,8 @@ LOOK = dict(
     ink="#0b0a0c", shadow="#101a24", air="#22343c", airz=[9, 30], airk=.5, sun="#dfeeea", sunk=1.5, lampk=1.25, fill="#6b7c88", fillk=.2, amb="#33424e", ambk=.42,
     bounce=1., kin=.38,   # unite.h: how strongly the middle things and the near frame take the colours round them
     steps=5, soft=.24, smooth=.22, gamma=.62, shaft="#cfe4e2", shaftk=2.6, hatch=[2.3, .32], hatchat=[.42, .2], line=[.55, 1.15], edge=.5,
-    water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6, foretop=0,   # 0: measured from the far picture
+    water="#060b10", mirror=.75, vig=.35, quiet=[235, 430, .0], sat=1.0, sheen=.5, forek=.6, thin=0,   # how much of the mist and shafts before the middle things is taken away, where they drown in it
+    foretop=0,   # 0: measured from the far picture
    
     mirrorsky="#9fb4b6", sky_id=-1, skyair=0,   # rooms1: what the water shows of open sky; the sky's own id (it takes no air)
     skin=0, ground=[],   # rooms1: ids that lie into one another (flags, silt, a skin of water): no outline is drawn between them
@@ -250,6 +251,7 @@ def main():
             if A is not None:
                 mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / S * .5 - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / S * .5 - .5); a = cv2.remap(A, mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
                 a = np.clip(a * L["shaftk"], 0, 1); q = a * 6 + noise(a.shape, px, py, 5 * S, 41) * .25; a2 = (np.floor(q) + ss(.3, .7, q - np.floor(q))) / 6; a = .55 * a2 + .45 * a
+                if L['thin']: a = a * (1 - L['thin'] * (g[..., 4] >= 1000))
                 c = c + (rgb(L["shaft"]) - c * .4) * a[..., None]
             if BL is not None: c = fx.add_bloom(c, BL, x0, y0, S)
             if (vd := g[..., 17] < -.4).any(): c = np.where(vd[..., None], c * .10 + c_void * .9, c)   # no light falls across the void

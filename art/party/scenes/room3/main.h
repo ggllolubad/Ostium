@@ -123,6 +123,9 @@ static void skyfact(v3 o, v3 r, float *f) { f[4] = 0;
   Sf s; memset(&s, 0, sizeof s); s.p = o + r * FARZ; s.v = -r; s.n = -r; s.id = SKY_ID; s.Z = FARZ; s.px = .02f; surf(s); f[0] = FARZ * 1.2f; f[1] = -r.x; f[2] = -r.y; f[3] = -r.z; f[4] = SKY_ID; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[13] = 1; f[18] = 1e-4f;
   #endif
 }
+#ifndef RAGFOOT
+#define RAGFOOT 0
+#endif
 #ifdef LOWVIEW   // the floor under the picture (rows 480..624, tools/art/rooms_low.py): rays that look down at our feet have to start nearer than NEARZ, or they start under the ground
 static inline float nearz(float uy) { return GROUP == 2 ? NEARZ : mixf(NEARZ, fminf(NEARZ, 1.7f), sat((uy - 484) / 50)); }
 #else
@@ -148,7 +151,7 @@ static void picture(int c, char **v) {
   // LOWSOFT=<file>: rooms whose near snow lies lower than the floor behind it. There it is drawn on whole, and rooms_low.py lets it melt into the ground (cut by depth it ended flat at row 480). The file gets how deep it lies, column by column
   std::vector<float> DEEP(W, 0.f); std::vector<char> WHOLE(W, 0); if (const char *sf = getenv("LOWSOFT")) if (GROUP == 2) {
     #pragma omp parallel for schedule(dynamic, 8)
-    for (int x = 0; x < W; x++) { float ux = x0 + (x + .5f) / S; v3 d = {(ux - CX) / FL, (HZ - 480) / FL, 1}; v3 r = nrm(d); float t, tf; H h; VIS = 4; if (!march(o, r, NEARZ, 9.f, t, h, pxk)) continue; VIS = 1; if (march(o, r, 1.5f, t - .02f, tf, h, pxk)) DEEP[x] = t - tf; VIS = EYEVIS; }
+    for (int x = 0; x < W; x++) { float ux = x0 + (x + .5f) / S; if (getenv("LOWSOFTX") && ux < atof(getenv("LOWSOFTX"))) continue; v3 d = {(ux - CX) / FL, (HZ - 480) / FL, 1}; v3 r = nrm(d); float t, tf; H h; VIS = 4; if (!march(o, r, NEARZ, 9.f, t, h, pxk)) continue; VIS = 1; if (march(o, r, 1.5f, t - .02f, tf, h, pxk)) DEEP[x] = t - tf; VIS = EYEVIS; }
     int R_ = lrintf(30 * S); for (int x = 0; x < W; x++) for (int k = -R_; k <= R_; k++) if (x + k >= 0 && x + k < W && DEEP[x + k] > 0) WHOLE[x] = 1;
     if (FILE *Q = fopen(sf, "wb")) { fwrite(DEEP.data(), 4, W, Q); fclose(Q); } }
   #endif
@@ -160,7 +163,7 @@ static void picture(int c, char **v) {
     #endif
     float *f = &A[((size_t)(y - yb) * W + x) * NCH]; float t; H h; if (GROUP == 1 && T0[(size_t)(y / 8) * TW + x / 8] >= FARZ) continue; if (march(o, r, T0[(size_t)(y / 8) * TW + x / 8], FARZ, t, h, pxk * 1.f)) { if (GROUP == 1 && h.id < 1000) { f[0] = t / l; f[4] = h.id; continue; }   /* the mid layer keeps only its own things */
       #ifdef LOWVIEW
-      if (GROUP == 2 && uy > 480 && !WHOLE[x]) { float tf; H hf; VIS = 1; bool fl = march(o, r, 1.5f, t - .02f, tf, hf, pxk * 2); VIS = EYEVIS; if (fl) continue; }   // the floor is before it: what stands near us ends where it meets the ground
+      if (GROUP == 2 && uy > 480 && !WHOLE[x]) { float tf; H hf; VIS = 1; bool fl = march(o, r, 1.5f, t - .02f, tf, hf, pxk * 2) && EYE + r.y * tf < .2f; VIS = EYEVIS; if (fl) { if (!RAGFOOT) continue; float x_ = r.x * t, dn = (t - tf) * fmaxf(-r.y, 0); if (dn > .035f + .05f * ns(V(x_ * 9, 3.1f, 0)) + .03f * ns(V(x_ * 31, 7.7f, 0))) continue; } }   // (RAGFOOT: thin posts and chains sink in unevenly, not sawn off) the floor is before it: what stands near us ends where it meets the ground
       #endif
       facts(o, r, t, h, pxk, f, 1 / l);
       if (h.id == WATER_ID && !B.empty()) { float *g = &B[((size_t)(y - yb) * W + x) * NCH]; v3 p = o + r * t, n = {f[1], f[2], f[3]}, q = nrm(r - n * (2 * dot(r, n))); q.y = fabsf(q.y) + .004f; q = nrm(q); H h2; float t2; if (march(p + V(0, .02f, 0), q, .02f, FARZ, t2, h2, pxk * 2 + t * pxk * .1f)) { facts(p, q, t2, h2, pxk * 2, g, 1); g[0] = f[0] + t2; } else skyfact(p, q, g); } }
