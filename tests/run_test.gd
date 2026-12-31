@@ -82,7 +82,9 @@ func _init() -> void:
 					var sum := Run.after_combat(s, n)
 				"event":
 					var e := Run.event_for(n)
-					for o in e.options:
+					for k in int(e.get("take", 0)):
+						Run.take_thing(n, String(e.options[k].id))
+					for o in (e.options if not e.has("take") else []):
 						if Run.option_ok(o):
 							Run.apply_option(o)
 							break

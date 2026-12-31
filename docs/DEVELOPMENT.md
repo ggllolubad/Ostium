@@ -45,6 +45,8 @@ It is the "Web demo" export preset (Web, single-threaded, custom feature `demo`)
 
 To try demo mode in the editor or a desktop build, pass `-- --demo`.
 
+Its Hunt is 8 layers (`Demo.LAYERS`; the full game's is 13), and with tips it opens straight on the crypt's first fight, from the title: the yard and the church are met on the way back up. The first Hunt is also gentler (`Demo.ease_at`, 2026-12-30): foe health and damage start at 55% and rise to 80% at the King; once he has fallen (`meta.demo_done`) it plays as the full game does. The Barnacle Gate, a long fight against two armoured foes, is kept out of the first two layers there, and in the full game until a world is won (`Demo.NOT_FIRST`, `r.first_world`). To measure it, run the balance bots with the switch: `balance/descent.gd -- --demo door=1 party=bulwark,duelist,elementalist:lightning planner=casual ruler=drowned_king`. `tests/demo_test.gd` keeps the rules. A lost descent offers the full game too, since most demo players never reach the last sheet.
+
 ## Play data
 
 Exported builds record anonymous play data (`scripts/telemetry.gd`, Cole 2026-12-08): one record per descent (cards offered and taken, cards drawn, played, left unplayed, kept and played by Sly in each fight, upgrades, removals, decks and outcome) and one per launch (time per place, active and idle, the path between places, where the session ended, lessons left early). Only the solo player or co-op host records descents; the editor, tests and sims never record; players can turn it off in Settings ("Share anonymous play data").
@@ -103,6 +105,13 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - A resting hand's cards ignore the mouse; they answer 0.14 s after their hand opens, once they have spread.
 - The open hand is anchored under the pointer that opened it, so opening it can never slide it out from under the mouse and open a neighbour instead.
 - A lesson that points at a card (`card:<id>` in `data/tutorial.json`) holds that card's hand open.
+- **After changing a screen, look at its tip.** Every other picture tool turns the tips off, which is how the tips came to
+  describe panels that were no longer there. `tests/tips_shot.gd` pictures every tip over the screen it belongs to and says
+  FAIL when one points at something that is not there.
+- Every step of a tip names a `target`; one without lies over the middle of the screen, on the very thing it speaks of
+  (`tips_test` fails). Targets outside a fight are found in `scripts/tutor_spots.gd`. A tip waits while the camera moves.
+- **The crypt teaches all of combat, one hero at a time** (Cole, 2026-12-30). `data/crypt.json`: `heroes` (1, 2, 3, 3), `lessons` (round → lesson), `hands` (round → the four cards each hero is dealt, so what the lesson speaks of is there; only with tips on), and `dmg`, so that every fight has a blow worth stopping. The lessons are the `crypt` block of `data/tutorial.json`: like tips, but one a round, holding the screen until each thing is done; `covers` names the ordinary tips a finished one stands for. They play again each time the crypt is entered. Extra targets for them: `foe:<key>`, `hero:<key>`, `course:<name>`, `bar:<word>`. Its foes take a card's full damage (no Swarm). `tests/crypt_walk_test.gd` plays the whole of it by its own instructions; give it a display and a folder for a picture of every step. `balance/crypt_sim.gd` plays the fights with the balance bots.
+- A won fight in the crypt goes straight to the cards on the floor (`main._show_result`), like any other.
 - Hands are drawn in while the Ordo plays out.
 - `main.hand_pointer` is a seam for tests: set it and the row takes that as the pointer. Test: `tests/hand_hover_test.gd` (three heroes, four heroes with six cards, a hand of ten).
 
@@ -113,6 +122,14 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - Release tests: `tests/stuck_notes_test.gd` (a fight under a wandering pointer; any note left on the screen fails the gate) and `tests/screens_test.gd` (nothing of a fight under the abbey, church or chart; Esc does one thing).
 
 - The merchant is met like a keeper of the abbey: `MerchantTable.before` is true while one stands before him, `sit_down()` / `step_back()` move the eye, and the ways on (Leave, Back to the camp) are only there before him. Tests that want the table call `ui.stall.sit_down(true)`. His ring of light is made by `tools/art/merchant/ring.py`.
+
+## The Tips book (2026-12-30)
+
+- `scripts/tips_book.gd`, opened in a fight with G or the word Tips (it replaced the Conjunctions sheet). Tabs and their pages are listed in `sections()`; a page is a function that writes on one leaf.
+- Its numbers are worked by `scripts/tip_sums.gd`, which plays the steps through `Combat` on a made-up foe. Never type a result into a page: change the rule and the page follows. Only the words in `TipsBook.CONJ` are by hand, and `tests/tips_book_test.gd` checks them against the rules, and that every page stays on its leaves.
+- It says how things work and leaves the reader to draw from it (Cole, 2026-12-30): no page tells a player what they did wrong.
+- The book is drawn: `art/abbey_mock/ink3/table_tips.py still` (about a minute here) writes `assets/art/ui/tips/book.webp`, `open.webp` (the tongues drawn out) and `nets` writes `laid.json`. The pages are written flat and lie on the leaves through `scripts/laid_ink.gd`, as on the keepers' tables.
+- Everything on a page is pen work: marks (`assets/art/ui/tips/marks`, made by `tools/art/ui/page_marks.py`), tally strokes for amounts, ruled lines, rubrics, card pictures as miniatures, heroes in brown ink. No boxes, bars, lit rings or framed icons.
 
 ## Settings, keys and controllers (2026-12-10)
 
@@ -126,7 +143,9 @@ The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound,
 
 ## Events (2026-12-10)
 
-68 events in `data/run.json`: 8 for the Drowned Kingdom, 4 for each other world, 4 that turn up anywhere. An event may have its own picture at `assets/art/events/<id>.webp` (or `.png`; the frame is 600 x 540); without one the page shows the room's far painting (`RunUI._event_art`). An option whose outcome includes a relic is shut when the company can carry no more (`Run.option_relic_lost`), instead of taking its price for nothing. An option with two effects on "one hero" names that hero with `highest` or `lowest`, never `random` twice, so both land on the same hero. Test: `tests/events_test.gd` takes every option of every event in a real descent.
+68 events in `data/run.json`: 8 for the Drowned Kingdom, 4 for each other world, 4 that turn up anywhere. A 69th, The Empty Sickbed (`empty_sickbed`), is a place and not a page: see below. An event may have its own picture at `assets/art/events/<id>.webp` (or `.png`; the frame is 600 x 540); without one the page shows the room's far painting (`RunUI._event_art`). An option whose outcome includes a relic is shut when the company can carry no more (`Run.option_relic_lost`), instead of taking its price for nothing. An option with two effects on "one hero" names that hero with `highest` or `lowest`, never `random` twice, so both land on the same hero. Test: `tests/events_test.gd` takes every option of every event in a real descent.
+
+**The Empty Sickbed (2026-12-30).** An event with `"place": "sickbed"` opens `scripts/sickbed_view.gd`: the scene fills the screen and its options are things pressed where they lie. `"take": 2` says how many of the options may be had (`Run.take_thing`, `Run.things_left`; what was taken is kept on the room as `taken`, so a reload finds it so). `"odds": {"descent": 2.5, "endless": 6.0}` is how often it comes next to the others' 1.0 (`Run.event_odds`; about one event stop in five, in the endless descent about two in five). At 0.6 the simulator's company met it in 3 of 120 descents; made to come at the first event of every world it won 31 and 39 of 60 (doors 1 and 7) against 27 and 37 without it, which is within chance: endless is `Run.r.endless` not empty; at most once in a world; never while nobody is hurt or shaken. The outcome `heal` (`pct`, `who`) heals a share of max HP; `who: "pick"` is the hero the player named. Pictures, masks and the nets for the words: `python3 art/abbey_mock/ink3/sickbed_set.py` (scene: `sickbed.py`) into `assets/art/events/sickbed`. Tests: `sickbed_test.gd`; pictures out of a real run: `sickbed_shot.gd`.
 
 ## Entering a fight (2026-12-10)
 

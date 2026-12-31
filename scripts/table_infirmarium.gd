@@ -242,9 +242,8 @@ func _write() -> void:
 	var h := Abbey.hero(sel_hero)
 	for k in ["ease", "dread", "mend"]:
 		var t: Array = J.services[k].text
-		var l := _lbl(Abbey.A.infirmarium[k].text, Vector2(t[0], t[1]), Vector2(t[2], t[3]), 17, UiStyle.font_it, Color("fbf2dc"), HORIZONTAL_ALIGNMENT_CENTER, words)
+		var l := _lbl(Abbey.A.infirmarium[k].text, Vector2(t[0], t[1]), Vector2(t[2], t[3]), 17, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_CENTER, words)      # on pale linen: ink
 		l.add_theme_constant_override("line_spacing", -3)
-		_shadow(l)
 	if h.is_empty():
 		return
 	var S: Dictionary = J.sheet

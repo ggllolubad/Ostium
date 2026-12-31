@@ -3,6 +3,7 @@ shader_type canvas_item;
 uniform vec2 half_size = vec2(0.165, 0.223);
 uniform float rim = 0.075;
 uniform float up = 0.0;
+uniform float burn = 0.0;        // the card burns from its middle outward: its shadow goes with it
 varying float high;
 
 void vertex() {
@@ -17,5 +18,5 @@ void fragment() {
 	float k = 0.92 / (1.0 + high * 9.0);
 	// what little light gets under the rim: a soft dark all round
 	float amb = 0.50 * (1.0 - smoothstep(0.0, 0.016 + high * 0.8, d));
-	COLOR = vec4(0.018, 0.014, 0.016, clamp(max(a * k, amb), 0.0, 1.0) * (1.0 - smoothstep(rim * 0.8, rim, d)) * (1.0 - 0.35 * up));
+	COLOR = vec4(0.018, 0.014, 0.016, clamp(max(a * k, amb), 0.0, 1.0) * (1.0 - smoothstep(rim * 0.8, rim, d)) * (1.0 - 0.35 * up) * (burn > 0.0 ? smoothstep(-0.02, 0.10, length(UV) / (2.0 * length(half_size)) - burn * 1.12 + 0.06) : 1.0));
 }

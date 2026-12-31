@@ -53,7 +53,7 @@ static func _sheet_over(m: Node) -> bool:
 	return false
 
 static func _area(c: Control) -> Rect2:
-	return c.get_global_transform() * Rect2(Vector2.ZERO, c.size)
+	return LaidInk.place(c, c.get_global_transform() * Rect2(Vector2.ZERO, c.size))      # words on a leaf are marked where they are seen
 
 static func _can(c: Control) -> bool:
 	if c.has_meta("walk_skip"):
@@ -155,7 +155,7 @@ func _places() -> Array:
 
 # ------------------------------------------------------------------ the keys
 func _input(ev: InputEvent) -> void:
-	if on and ev is InputEventMouse and not _ours.any(func(q): return (ev as InputEventMouse).position.distance_to(q) < 4.0):
+	if on and not LaidInk.passing and ev is InputEventMouse and not _ours.any(func(q): return (ev as InputEventMouse).position.distance_to(q) < 4.0):
 		_let_go()   # the mouse was moved: the pointer is its own again
 	if not (ev is InputEventKey) or not ev.pressed or SettingsPanel.capturing:
 		return

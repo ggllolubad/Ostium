@@ -1,5 +1,5 @@
 {
- "_doc": "The crypt beneath the church (Cole, 2026-12-03): a guided first descent against harmless foes, offered at the first visit to the church, skippable, replayable from the church. A fixed company (Bulwark, Duelist, Elementalist); foes are its own creatures (enemies.json, world crypt: never in a descent's pools), hp per fight here; damage x dmg. Full health between fights, card spoils carry. Finishing it the first time gives gift Ostia. teach (per fight): the tips that may come from that fight on, in order, one a round, so each fight has one idea; a tip whose moment never came, or the lot if the crypt is skipped, waits for the first real fight.",
+ "_doc": "The crypt beneath the church (Cole, 2026-12-03; remade 2026-12-30 to fully teach combat): a guided first descent, offered at the first visit to the church, skippable, replayable from the church. The company grows a hero at a time (heroes), so a new player meets 4 cards, then 8, then 12. lessons: round -> the lesson of data/tutorial.json (crypt) it opens on. hands: round -> each hero's four cards, so that what a lesson speaks of is in hand (with tips on only). Foes are its own creatures (enemies.json, world crypt: never in a descent's pools), hp per fight here; each fight has a blow worth stopping (dmg). Full health between fights, card spoils carry. Finishing it the first time gives gift Ostia. teach: ordinary tips that may still come, one a round, once the lessons are over.",
  "gift": 30,
  "dmg": 0.6,
  "fights": [
@@ -7,71 +7,177 @@
    "name": "The Steps Down",
    "desc": "Rats in the dark at the foot of the stair.",
    "room": "crypt_stair",
+   "heroes": [
+    "bulwark"
+   ],
+   "dmg": 3.0,
    "enemies": [
     {
      "key": "crypt_rats",
-     "hp": 14
-    },
-    {
-     "key": "crypt_rats",
-     "hp": 14
+     "hp": 24
     }
    ],
-   "teach": [
-    "combat_basics",
-    "combat_order",
-    "combat_ranks"
-   ]
+   "lessons": {
+    "1": "crypt_strike",
+    "2": "crypt_read"
+   },
+   "hands": {
+    "1": {
+     "bulwark": [
+      "bw_mace_blow",
+      "bw_brace",
+      "bw_mace_blow",
+      "bw_interpose"
+     ]
+    },
+    "2": {
+     "bulwark": [
+      "bw_brace",
+      "bw_mace_blow",
+      "bw_mace_blow",
+      "bw_brace"
+     ]
+    }
+   },
+   "teach": []
   },
   {
    "name": "The Ossuary",
    "desc": "Something burrows among the bones, and it comes up under whoever stands at the back.",
    "room": "crypt_stair",
+   "heroes": [
+    "bulwark",
+    "duelist"
+   ],
+   "dmg": 1.6,
    "enemies": [
     {
      "key": "crypt_rats",
-     "hp": 14
+     "hp": 18
     },
     {
      "key": "ossuary_grub",
-     "hp": 24
+     "hp": 46
     }
    ],
-   "teach": [
-    "combat_foes",
-    "combat_swap",
-    "calling_bulwark",
-    "combat_defences"
-   ]
+   "lessons": {
+    "1": "crypt_momentum",
+    "2": "crypt_guard",
+    "3": "crypt_ranks"
+   },
+   "hands": {
+    "1": {
+     "bulwark": [
+      "bw_brace",
+      "bw_mace_blow",
+      "bw_interpose",
+      "bw_mace_blow"
+     ],
+     "duelist": [
+      "du_first_touch",
+      "du_sighting_cut",
+      "du_close_the_measure",
+      "du_parry"
+     ]
+    },
+    "2": {
+     "bulwark": [
+      "bw_brace",
+      "bw_over_the_rim",
+      "bw_mace_blow",
+      "bw_hold_the_line"
+     ],
+     "duelist": [
+      "du_lunge",
+      "du_first_touch",
+      "du_parry",
+      "du_sighting_cut"
+     ]
+    },
+    "3": {
+     "bulwark": [
+      "bw_mace_blow",
+      "bw_brace",
+      "bw_interpose",
+      "bw_mace_blow"
+     ],
+     "duelist": [
+      "du_lunge",
+      "du_first_touch",
+      "du_close_the_measure",
+      "du_parry"
+     ]
+    }
+   },
+   "teach": []
   },
   {
    "name": "The Candle Vault",
    "desc": "A skull of candles that lights itself again, unless it is soaked.",
    "room": "crypt_vault",
+   "heroes": [
+    "bulwark",
+    "duelist",
+    "elementalist"
+   ],
+   "dmg": 1.4,
    "enemies": [
     {
      "key": "undercroft_bats",
-     "hp": 16
+     "hp": 20
     },
     {
      "key": "votive_lamp",
-     "hp": 18
+     "hp": 40
     }
    ],
-   "teach": [
-    "calling_elementalist",
-    "combat_courses",
-    "combat_conj"
-   ]
+   "lessons": {
+    "1": "crypt_course",
+    "2": "crypt_conj",
+    "3": "crypt_ward"
+   },
+   "hands": {
+    "1": {
+     "elementalist": [
+      "el_ink_bolt",
+      "el_ward_sigil",
+      "el_ink_bolt",
+      "el_wet_the_nib"
+     ]
+    },
+    "2": {
+     "elementalist": [
+      "el_sigil_flick",
+      "el_ink_bolt",
+      "el_wet_the_nib",
+      "el_strike_across"
+     ]
+    },
+    "3": {
+     "elementalist": [
+      "el_ward_sigil",
+      "el_sigil_flick",
+      "el_ink_bolt",
+      "el_ward_sigil"
+     ]
+    }
+   },
+   "teach": []
   },
   {
    "name": "The Sexton's Corner",
    "desc": "The one who kept the crypt, and the rats he kept.",
    "room": "crypt_vault",
+   "heroes": [
+    "bulwark",
+    "duelist",
+    "elementalist"
+   ],
+   "dmg": 1.7,
    "enemies": [
     {
      "key": "crypt_rats",
-     "hp": 12
+     "hp": 10
     },
     {
      "key": "old_sexton",
@@ -79,11 +185,26 @@
     },
     {
      "key": "crypt_rats",
-     "hp": 12
+     "hp": 10
     }
    ],
+   "lessons": {
+    "1": "crypt_alone"
+   },
+   "hands": {},
    "teach": [
+    "combat_basics",
+    "combat_answer",
+    "combat_courses",
+    "combat_conj",
+    "combat_order",
+    "combat_ranks",
+    "combat_foes",
+    "calling_bulwark",
     "calling_duelist",
+    "calling_elementalist",
+    "combat_defences",
+    "combat_swap",
     "combat_flask"
    ]
   }

@@ -2090,6 +2090,107 @@
      "to": "all_enemies"
     }
    ]
+  ],
+  "hearth": [
+   [
+    {
+     "t": "block",
+     "n": 2,
+     "to": "adjacent"
+    }
+   ],
+   [
+    {
+     "t": "block",
+     "n": 2,
+     "to": "adjacent"
+    },
+    {
+     "t": "hold",
+     "e": "fire",
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "block",
+     "n": 4,
+     "to": "allies_other"
+    }
+   ]
+  ],
+  "mouth": [
+   [
+    {
+     "t": "hold",
+     "e": "random",
+     "n": 3,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "apply",
+     "e": "held",
+     "n": 2,
+     "attr": "stable",
+     "to": "front_enemy"
+    }
+   ],
+   [
+    {
+     "t": "apply",
+     "e": "held",
+     "n": 1,
+     "attr": "stable",
+     "to": "all_enemies"
+    },
+    {
+     "t": "hold",
+     "e": "largest",
+     "n": 2,
+     "to": "self"
+    },
+    {
+     "t": "status",
+     "s": "focus",
+     "n": 1,
+     "to": "self"
+    }
+   ]
+  ],
+  "whole": [
+   [
+    {
+     "t": "hold",
+     "e": "missing",
+     "kinds": 2,
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "hold",
+     "e": "missing",
+     "kinds": 2,
+     "n": 1,
+     "to": "self"
+    }
+   ],
+   [
+    {
+     "t": "hold",
+     "e": "all",
+     "n": 1,
+     "to": "self"
+    },
+    {
+     "t": "draw",
+     "n": 1
+    }
+   ]
   ]
  },
  "subclass_text": {
@@ -2212,6 +2313,21 @@
    "The front foe begins each fight with 1 less Armor.",
    "+1 Might.",
    "Every foe loses 1 Armor."
+  ],
+  "hearth": [
+   "Each hero beside you begins each fight with 2 Block.",
+   "2 more Block for each of them, and you begin holding 1 Fire.",
+   "Every other hero gains 4 Block."
+  ],
+  "mouth": [
+   "Begin each fight holding 3 stacks of one course.",
+   "2 stacks of the course you hold most of on the front foe. You keep yours.",
+   "1 stack of it on every foe; hold 2 more, and 1 Focus."
+  ],
+  "whole": [
+   "Begin each fight holding 1 stack each of 2 courses.",
+   "2 more courses.",
+   "1 more stack of all six, so you begin Whole; draw 1 more on the first round."
   ]
  },
  "events": [
@@ -5256,6 +5372,71 @@
     }
    ],
    "world": "garden"
+  },
+  {
+   "id": "empty_sickbed",
+   "title": "The Empty Sickbed",
+   "text": "Somebody nursed the wounded here, and left in a hurry. Most of it is gone.",
+   "place": "sickbed",
+   "take": 2,
+   "odds": {
+    "descent": 2.5,
+    "endless": 6.0
+   },
+   "options": [
+    {
+     "id": "salve",
+     "label": "Salve and Linen",
+     "does": "every hero heals 15%",
+     "outcome": [
+      {
+       "t": "heal",
+       "pct": 15,
+       "who": "all"
+      }
+     ],
+     "after": "The salve stings. The linen is clean enough."
+    },
+    {
+     "id": "bottle",
+     "label": "The Last Bottle",
+     "does": "one hero heals 30%",
+     "outcome": [
+      {
+       "t": "heal",
+       "pct": 30,
+       "who": "pick"
+      }
+     ],
+     "after": "It is bitter, and it works."
+    },
+    {
+     "id": "bed",
+     "label": "Sit a While",
+     "does": "every hero sheds 10 stress",
+     "outcome": [
+      {
+       "t": "stress",
+       "n": -10,
+       "who": "all"
+      }
+     ],
+     "after": "For a while there is only the water running."
+    },
+    {
+     "id": "chest",
+     "label": "Search the Chest",
+     "does": "find 1 Medicine",
+     "outcome": [
+      {
+       "t": "supply",
+       "s": "medicine",
+       "n": 1
+      }
+     ],
+     "after": "Under the foul cloths, a clean one, and a tincture rolled in it."
+    }
+   ]
   }
  ],
  "objectives": {

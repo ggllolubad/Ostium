@@ -38,6 +38,14 @@ func _settle(want: Array) -> void:
 	for k in ["seal:", "vow:", "deck:"]:
 		TableGuesthouse._settle_shades(self, k)
 
+func _nets() -> Array:
+	var open := open_book(chapter_tab)
+	var out := [side(open), "slip" if side(open) == "l" else "note"]
+	for k in BOOKS:
+		if k != open:
+			out.append("shut_" + k)
+	return kit.nets(out)
+
 static func open_book(t: String) -> String:
 	return "works" if t == "charter" else t
 
@@ -58,20 +66,21 @@ static func goods(k: TableSet, v := {}) -> Array:
 	var out := []
 	var b := open_book(String(v.get("tab", "charter")))
 	var hand := Vector2(J.hands[1][0], 250)
+	var on := k.nets([side(b)])          # a seal is pressed on the leaf, where its line is seen
 	if b == "works":
 		var us := Abbey.all_unlocks().keys()
 		for i in us.size():
 			if Run.meta.unlocked.has(us[i]):
 				var a := work_at(J, i)
-				out.append({"key": "seal:" + String(us[i]), "place": "seal", "id": "wax_%d" % (i % 3), "at": a + Vector2(288, 30), "from": hand})
+				out.append({"key": "seal:" + String(us[i]), "place": "seal", "id": "wax_%d" % (i % 3), "at": LaidInk.seen_through(on, a + Vector2(288, 30)), "from": hand})
 	elif b == "vows":
 		for i in Run.C.ascension.size():
 			if Run.meta.vows.has(Run.C.ascension[i].id):
-				out.append({"key": "vow:" + String(Run.C.ascension[i].id), "place": "seal", "id": "wax_%d" % (i % 3), "at": vow_at(J, i) + Vector2(20, 22), "from": hand})
+				out.append({"key": "vow:" + String(Run.C.ascension[i].id), "place": "seal", "id": "wax_%d" % (i % 3), "at": LaidInk.seen_through(on, vow_at(J, i) + Vector2(20, 22)), "from": hand})
 	elif b == "decks":
 		var id := String((v.get("sel", {}) as Dictionary).get("id", ""))
 		if id != "" and StarterDecks.owned(id):
-			out.append({"key": "deck:" + id, "place": "seal", "id": "wax_1", "at": deck_seal(J), "from": hand})
+			out.append({"key": "deck:" + id, "place": "seal", "id": "wax_1", "at": LaidInk.seen_through(on, deck_seal(J)), "from": hand})
 	return out
 
 static func deck_seal(J: Dictionary) -> Vector2:
@@ -125,7 +134,7 @@ func _write() -> void:
 	var open := open_book(chapter_tab)
 	for k in BOOKS:
 		if k != open:
-			_named(J.names[k], J.shelf[k][0], J.shelf.name, 150, 18, CREAM)
+			_gilt(J.names[k], Rect2(J.shelf[k][0] - J.shelf.size[0] / 2.0, J.shelf[k][1] + J.shelf.size[1] / 2.0 - 46, J.shelf.size[0], 26))
 	match open:
 		"works":
 			_works()
@@ -138,10 +147,19 @@ func _write() -> void:
 	_deal(_cards_wanted(open))
 	body = keep
 
+## A book's name, tooled in gold on its board under the device.
+func _gilt(t: String, r: Rect2) -> void:
+	var fs := _fit_fs(t, r.size.x - 38.0, 17, 12)
+	var l := _lbl(t, r.position + Vector2(-3, 0), r.size, fs, UiStyle.font_sc, Color("f0cd7a"), HORIZONTAL_ALIGNMENT_CENTER, words)
+	l.autowrap_mode = TextServer.AUTOWRAP_OFF
+	l.add_theme_color_override("font_shadow_color", Color(0.05, 0.02, 0.01, 0.8))
+	l.add_theme_constant_override("shadow_offset_x", -1)
+	l.add_theme_constant_override("shadow_offset_y", -1)
+
 func _heading(p: Array, t: String, sub := "") -> void:
-	_lbl(t, Vector2(p[0], p[1] - 8), Vector2(p[2], 36), 28, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_lbl(t, Vector2(p[0], p[1] - (15 if sub != "" else 6)), Vector2(p[2], 36), 26, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	if sub != "":
-		_lbl(sub, Vector2(p[0], p[1] + 24), Vector2(p[2], 22), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl(sub, Vector2(p[0], p[1] + 12), Vector2(p[2], 24), 16, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
 
 ## A ring ruled in ink with the order's cross in it, waiting for its seal; `n`: the price written under it.
 func _ring(c: Vector2, n: int, lit: bool, r := 19.0) -> void:
@@ -170,8 +188,8 @@ func _ring(c: Vector2, n: int, lit: bool, r := 19.0) -> void:
 
 func _sheet(t: String, sub: String) -> void:
 	var n: Array = kit.J.note_r
-	_lbl(t, Vector2(n[0] + 22, n[1] + 30), Vector2(n[2] - 40, 100), 18, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_LEFT)
-	_lbl(sub, Vector2(n[0] + 22, n[1] + 124), Vector2(n[2] - 40, 78), 16, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_LEFT)
+	_lbl(t, Vector2(n[0] + 22, n[1] + 30), Vector2(n[2] - 40, 100), 19, UiStyle.font_it, TAG_INK, HORIZONTAL_ALIGNMENT_LEFT)
+	_lbl(sub, Vector2(n[0] + 22, n[1] + 124), Vector2(n[2] - 40, 84), 18, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_LEFT)
 
 # ------------------------------------------------------------------ the works
 func _works() -> void:
@@ -191,11 +209,15 @@ func _works() -> void:
 			r.button_down.connect(func(): _pressed_at(r))
 			r.disabled = not can
 			_ring(a + Vector2(288, 24), int(u.cost), can, 18.0)
-		_lbl(u.name, a + Vector2(4, 3), Vector2(252, 26), 20, UiStyle.font_sc, INK if not have else Color("6a4a0c"))
-		var l := _lbl(u.get("text", ""), a + Vector2(4, 27), Vector2(252, 40), 15, UiStyle.font_it, BROWN)
-		l.add_theme_constant_override("line_spacing", -3)
+		if not have and can:
+			_pointing(a + Vector2(2, 15))
+		var in_ := HAND_W if can and not have else 0.0
+		_lbl(u.name, a + Vector2(4 + in_, 0), Vector2(256 - in_, 28), 23 if not have else 22, UiStyle.font_sc, INK if can or have else TODO_INK)
+		var l := _lbl(u.get("text", ""), a + Vector2(4 + in_, 26), Vector2(262 - in_, 44), 17, UiStyle.font_it, INK if can and not have else TODO_INK)
+		l.add_theme_constant_override("line_spacing", -5)
 	var n := ids.filter(func(i): return Run.meta.unlocked.has(i)).size()
-	_sheet("What is signed in this book stands for every company that goes down after.", "%d of %d signed." % [n, ids.size()])
+	var near := ids.filter(func(i): return not Run.meta.unlocked.has(i) and int(Run.meta.ostia) >= int(us[i].cost)).size()
+	_sheet("What is signed in this book stands for every company that goes down after.", "%d of %d signed.%s" % [n, ids.size(), "\n%d more within your means." % near if near > 0 else ""])
 
 # ------------------------------------------------------------------ the vows
 func _vows() -> void:
@@ -213,8 +235,8 @@ func _vows() -> void:
 		r.disabled = not open
 		if not sworn:
 			_ring(a + Vector2(20, 22), 0, open, 13.0)
-		_lbl("%s · %s" % [ROMAN[i], v.name], a + Vector2(46, 1), Vector2(274, 25), 19, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else Color("57432e"))
-		_lbl(v.text, a + Vector2(46, 23), Vector2(274, 22), _fit_it(v.text, 272.0, 15), UiStyle.font_it, BROWN if open else Color(0.33, 0.24, 0.17, 0.95))
+		_lbl("%s · %s" % [ROMAN[i], v.name], a + Vector2(51, -1), Vector2(276, 26), 21, UiStyle.font_sc, (RUBRIC if sworn else INK) if open else Color("604a34"))
+		_lbl(v.text, a + Vector2(51, 22), Vector2(276, 23), _fit_it(v.text, 274.0, 17), UiStyle.font_it, INK if open else Color("604a34"))
 	var nv: int = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max()).size()
 	_sheet("Taken here, they bind every descent. %d of 15 may be sworn." % Run.asc_max(),
 		"%d sworn: +%d%% Ostia and +%d%% experience from every descent." % [nv, int(round((Run.vow_mult("ostia", nv) - 1.0) * 100)), int(round((Run.vow_mult("xp", nv) - 1.0) * 100))] if nv > 0 else "Each vow adds 10% Ostia and 6% experience. Some cards are earned only under vows.")
@@ -237,8 +259,12 @@ func _callings() -> void:
 		var have := Run.class_unlocked(k)
 		var kk: String = k
 		_row(Vector2(lp[0] - 8, y), Vector2(lp[2] + 12, 40), func(): sel = {"kind": "calling", "key": kk}; Sfx.play("ui.toggle"); refresh(), sel.get("key", "") == k, "Secret, until it comes." if hidden else String(Data.HEROES[k].blurb))
-		_lbl("a calling not yet known" if hidden else String(Data.HEROES[k].name), Vector2(lp[0] + 4, y + 7), Vector2(200, 26), 19, UiStyle.font_sc, INK if have else BROWN)
-		_lbl("in the order" if have else ("not yet known" if hidden else "%d / %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)]), Vector2(lp[0] + 196, y + 9), Vector2(lp[2] - 202, 24), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_RIGHT)
+		var line := Rect2(lp[0], y, lp[2] - 4, 40)
+		if have:
+			_stands("done", line)
+		elif not hidden:
+			_stands("todo", line, {"text": "%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], "of": Unlocks.progress(t) / float(maxi(1, int(t.need))), "need": int(t.need)})
+		_lbl("a calling not yet known" if hidden else String(Data.HEROES[k].name), Vector2(lp[0] + 4, y + 5), Vector2(230, 30), 22 if have else 21, UiStyle.font_sc, INK if have else TODO_INK)
 		y += 41
 	if sel.get("kind", "") != "calling":
 		_lbl("Every calling of the order is written here, with what it brings and the deed that brings it to the abbey. Choose a calling.", Vector2(rp[0] + 16, rp[1] + 120), Vector2(rp[2] - 32, 160), 20, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
@@ -265,26 +291,28 @@ func _calling(k: String, rp: Array) -> void:
 	var rk: Array = ranks.keys()
 	rk.sort()
 	var rtxt := "rank %d" % rk[0] if rk.size() == 1 else "ranks %d to %d" % [rk[0], rk[-1]]
-	_rich("[b]Health[/b] %d\n[b]Armor[/b] %d   [b]Grit[/b] %d\nFights from %s." % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt], Vector2(x + 112, y + 44), Vector2(w - 114, 90), 18)
-	_rich("[i]%s[/i]" % String(hd.blurb), Vector2(x + 2, y + 154), Vector2(w - 4, 78), 15, BROWN)
+	_rich("[b]Health[/b] %d\n[b]Armor[/b] %d   [b]Grit[/b] %d\nFights from %s." % [int(hd.hp), int(hd.armor), int(hd.grit), rtxt], Vector2(x + 112, y + 42), Vector2(w - 112, 92), 20)
+	_rich("[i]%s[/i]" % String(hd.blurb), Vector2(x + 10, y + 152), Vector2(w - 16, 80), 17, TODO_INK)
 	var kt := []
 	for cid in hd.get("kit", []):
 		if Data.CARDS.has(cid):
 			kt.append("[b]%s[/b]: %s" % [Data.CARDS[cid].name, UiStyle.rules_links(String(Data.CARDS[cid].text))])
-	_rich("[b]Kit[/b], always in hand: %s" % (", ".join(kt) if not kt.is_empty() else "none"), Vector2(x + 2, y + 234), Vector2(w - 4, 84), 15)
+	var kits := "[b]Kit[/b], always in hand: %s" % (", ".join(kt) if not kt.is_empty() else "none")
+	_rich(kits, Vector2(x + 10, y + 230), Vector2(w - 16, 94), _fit_rich(kits, w - 16, 90, 17, 14))
 	if t.is_empty():
 		_lbl("One of the three callings the order began with.", Vector2(x, y + 346), Vector2(w, 50), 17, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		return
 	var need := int(t.need)
 	var got: int = min(Unlocks.progress(t), need) if not have else need
-	_rich("[center][b]To bring them to the abbey:[/b] %s[/center]" % String(t.text), Vector2(x + 2, y + 322), Vector2(w - 4, 48), 16)
+	var deed := "[center][b]To bring them to the abbey:[/b] %s[/center]" % String(t.text)
+	_rich(deed, Vector2(x + 2, y + 326), Vector2(w - 4, 52), _fit_rich(deed, w - 4, 50, 19, 15))
 	if have:
-		_lbl("Come to the abbey. Recruits of this calling can wait at the Guesthouse gate.", Vector2(x, y + 374), Vector2(w, 44), 15, UiStyle.font_it, Color("6a4a0c"), HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Come to the abbey. Recruits of this calling can wait at the Guesthouse gate.", Vector2(x, y + 374), Vector2(w, 48), 17, UiStyle.font_it, INK, HORIZONTAL_ALIGNMENT_CENTER)
 	elif need > 1:
 		_bar(Vector2(x + 50, y + 384), w - 100, got / float(need), Color(0.7, 0.4, 0.2), 11)
 		_lbl("%d of %d" % [got, need], Vector2(x, y + 398), Vector2(w, 22), 15, UiStyle.font_sc, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 	else:
-		_lbl("Not yet done. It is counted at the end of a descent.", Vector2(x, y + 380), Vector2(w, 24), 15, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("Not yet done. It is counted at the end of a descent.", Vector2(x, y + 382), Vector2(w, 26), 17, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
 	return
 
 ## The three paths, on the slip under the cards.
@@ -294,9 +322,9 @@ func _paths(k: String) -> void:
 	var pl := []
 	for sk in hd.subclasses:
 		var pd := Paths.path(sk)
-		pl.append("[b]%s[/b]: [color=#%s]%s[/color]" % [hd.subclasses[sk], pd.get("ink", "5a3a2a"), UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))])
-	_lbl("Paths, chosen at level 4", Vector2(s[0], s[1] + 8), Vector2(s[2], 22), 16, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
-	_rich("\n".join(pl), Vector2(s[0] + 22, s[1] + 30), Vector2(s[2] - 44, 72), 15)
+		pl.append("[b]%s[/b]: %s" % [hd.subclasses[sk], UiStyle.rules_links(String(pd.get("rider", {}).get("text", "")))])
+	_lbl("Paths, chosen at level 4", Vector2(s[0], s[1] + 8), Vector2(s[2], 24), 18, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+	_rich("\n".join(pl), Vector2(s[0] + 22, s[1] + 30), Vector2(s[2] - 44, 76), 16)
 
 # ------------------------------------------------------------------ the starting decks
 func _decks() -> void:
@@ -306,7 +334,9 @@ func _decks() -> void:
 	for k in Data.CLASS_ORDER:
 		if deck_cls == "" or deck_cls == k:
 			ids += StarterDecks.for_calling(k)
-	_heading(lp, "Starting Decks", "%d of %d in the charter" % [ids.filter(func(id): return StarterDecks.owned(id)).size(), ids.size()])
+	var ready := ids.filter(func(id): return StarterDecks.task_done(id) and not StarterDecks.owned(id))      # what waits only for its price stands first
+	ids = ready + ids.filter(func(id): return not ready.has(id))
+	_heading(lp, "Starting Decks", "%d of %d in the charter%s" % [ids.filter(func(id): return StarterDecks.owned(id)).size(), ids.size(), ", %d ready" % ready.size() if ready.size() > 0 else ""])
 	_calling_row(Vector2(lp[0], lp[1] + 42), lp[2], Data.CLASS_ORDER.filter(func(k): return not StarterDecks.for_calling(k).is_empty()), deck_cls, func(k): deck_cls = k; page = 0; sel = {}; refresh())
 	var pages := TableSmithy.pages(ids.size(), ROWS_DECKS)
 	page = clampi(page, 0, pages - 1)
@@ -318,16 +348,17 @@ func _decks() -> void:
 		var owned := StarterDecks.owned(id)
 		var done := StarterDecks.task_done(id)
 		_row(Vector2(lp[0] - 8, y), Vector2(lp[2] + 12, 34), func(): sel = {"kind": "deck", "id": id}; Sfx.play("ui.toggle"); refresh(), sel.get("id", "") == id, "%s.\n%s." % [d.get("theme", ""), t.get("text", "")])
-		var right := "in the charter" if owned else ("%d ostia" % int(d.cost) if done else "%d / %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)])
-		var rw: float = UiStyle.font_it.get_string_size(right, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x + 6.0
+		var line := Rect2(lp[0], y, lp[2] - 4, 34)
+		var rw := _stands("done", line) if owned else (_stands("ready", line, {"cost": int(d.cost), "can": int(Run.meta.ostia) >= int(d.cost)}) if done else \
+			_stands("todo", line, {"text": "%d of %d" % [min(Unlocks.progress(t), int(t.need)), int(t.need)], "of": Unlocks.progress(t) / float(maxi(1, int(t.need))), "need": int(t.need)}))
 		var nm := "%s · %s" % [String(Data.HEROES[d.cls].name).trim_prefix("The "), StarterDecks.name_of(id)]
-		_lbl(nm, Vector2(lp[0] + 4, y + 5), Vector2(lp[2] - rw - 10, 26), _fit_fs(nm, lp[2] - rw - 14, 18, 13), UiStyle.font_sc, INK if owned or done else BROWN)
-		_lbl(right, Vector2(lp[0] + lp[2] - rw, y + 7), Vector2(rw, 24), 14, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_RIGHT)
+		var in_ := HAND_W if done and not owned and int(Run.meta.ostia) >= int(d.cost) else 0.0
+		_lbl(nm, Vector2(lp[0] + 4 + in_, y + 3), Vector2(lp[2] - rw - 8 - in_, 28), _fit_fs(nm, lp[2] - rw - 12 - in_, 20, 14), UiStyle.font_sc, INK if owned or done else TODO_INK)
 		y += 34
 	if pages > 1:
 		_leaf(Vector2(lp[0], lp[1] - 16), -1, page > 0, func(): page -= 1; refresh())
 		_leaf(Vector2(lp[0] + lp[2] - 34, lp[1] - 16), 1, page < pages - 1, func(): page += 1; refresh())
-		_lbl("%d / %d" % [page + 1, pages], Vector2(lp[0], lp[1] + 402), Vector2(lp[2], 20), 14, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
+		_lbl("%d / %d" % [page + 1, pages], Vector2(lp[0], lp[1] + 402), Vector2(lp[2], 22), 17, UiStyle.font_it, TODO_INK, HORIZONTAL_ALIGNMENT_CENTER)
 	if sel.get("kind", "") != "deck":
 		_lbl("Each path has its own way into the deep. Earn a deck by the deed written against it, then have Aldric sign it into the charter. Choose a deck.", Vector2(rp[0] + 16, rp[1] + 120), Vector2(rp[2] - 32, 160), 20, UiStyle.font_it, BROWN, HORIZONTAL_ALIGNMENT_CENTER)
 		return
@@ -360,15 +391,15 @@ func _deck(id: String, rp: Array) -> void:
 	var w: float = rp[2]
 	_heading(rp, StarterDecks.name_of(id), "%s · starting deck of ten" % Data.HEROES[d.cls].name)
 	_portrait(d.cls, Vector2(x + w / 2.0 - 42, y + 56), Vector2(84, 101), true, null, not Run.class_unlocked(d.cls))
-	_rich("[center][i]%s.[/i][/center]" % String(d.get("theme", "")), Vector2(x + 8, y + 172), Vector2(w - 16, 48), 17, BROWN)
-	_rich("[center]%s[/center]" % String(t.get("text", "")), Vector2(x + 6, y + 224), Vector2(w - 12, 52), 19)
+	_rich("[center][i]%s.[/i][/center]" % String(d.get("theme", "")), Vector2(x + 8, y + 170), Vector2(w - 16, 50), 19, TODO_INK)
+	_rich("[center]%s[/center]" % String(t.get("text", "")), Vector2(x + 6, y + 222), Vector2(w - 12, 56), 21)
 	var need := int(t.need)
 	var p: int = min(Unlocks.progress(t), need)
 	if not owned and not done:
 		_bar(Vector2(x + 50, y + 284), w - 100, p / float(need), Color(0.7, 0.4, 0.2), 11)
 	var line := "In the charter: any %s may bring it, chosen on the Prepare screen." % String(Data.HEROES[d.cls].name).trim_prefix("The ") if owned else \
-		("Earned. Aldric will sign it in for %d ostia." % int(d.cost) if done else ("Done once: not yet." if need == 1 else "%d of %d · %d to go" % [p, need, need - p]))
-	_lbl(line, Vector2(x + 6, y + (372 if owned or done else 304)), Vector2(w - 12, 50), 17, UiStyle.font_sc, INK if owned else RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+		("Ready: press the ring to sign it." if done else ("Done once: not yet." if need == 1 else "%d of %d · %d to go" % [p, need, need - p]))
+	_lbl(line, Vector2(x + 6, y + (372 if owned or done else 304)), Vector2(w - 12, 50), 19, UiStyle.font_sc, INK if owned else (RUBRIC if done else TODO_INK), HORIZONTAL_ALIGNMENT_CENTER)
 	if not owned and done:
 		var c := deck_seal(kit.J)
 		var can: bool = int(Run.meta.ostia) >= int(d.cost)
@@ -484,7 +515,7 @@ func _reader(i: int, id: String, n: int, r: Rect2) -> void:
 	cv.scale = low
 	cv.position = r.position
 	cv.base_y = r.position.y
-	words.add_child(cv)
+	stand.add_child(cv)
 	var pose := func(yes: bool):
 		if not is_instance_valid(cv) or i >= lies.size() or not is_instance_valid(lies[i].lie):
 			return

@@ -47,6 +47,9 @@ func _ready() -> void:
 			var r := ring.rect_of(key)
 			if r.size == Vector2.ZERO and ring.has_method("face"):
 				ring.face(key)   # turn to it; the next placement finds it in view
+			elif r.size != Vector2.ZERO:
+				ring.point_at(key)   # ringed along its own roofs and walls (Cole, 2026-12-30): a box never fits a church
+				Tutor.traced()
 			return get_global_transform() * r if r.size != Vector2.ZERO else Rect2()
 		for sp in spots:
 			if sp.id == want:
@@ -1471,6 +1474,22 @@ func _play() -> void:
 	var tw := create_tween()
 	tw.tween_property(tu, "modulate:a", 0.0, 0.6)
 	tw.tween_callback(tu.queue_free)
+	if Demo.active() and Welcome.due():   # the browser demo's first visit: from the title straight down to the crypt (Cole, 2026-12-30)
+		Welcome.open(self, _demo_begin)
+		return
+	_to_yard()
+
+## With tips, the demo opens on the crypt's first fight: neither the yard nor the church has to load, and there is one
+## thing to do. They are met on the way back up. Without tips, the yard as always.
+func _demo_begin() -> void:
+	if not Tutor.enabled():
+		_to_yard()
+		return
+	Run.meta.crypt_offered = true
+	Run.meta_save()
+	main.start_crypt()
+
+func _to_yard() -> void:
 	var pan := create_tween()
 	pan.tween_method(_set_pan, TITLE_PAN, 0.0, 4.2).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	pan.tween_callback(arrive_in_yard)

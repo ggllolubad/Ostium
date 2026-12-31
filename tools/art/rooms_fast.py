@@ -4,13 +4,15 @@ brings them up: smooth inside one surface, a smooth border between two), then th
 import sys, os, json, subprocess as s, time, re
 import numpy as np
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from room_look import lk
 Image.MAX_IMAGE_PIXELS = None
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')) + '/'; SC = R + 'art/party/scenes/'; room = sys.argv[1]; ms = float(sys.argv[2]) if len(sys.argv) > 2 else 2.6; S = 3.5
+DEF = os.environ.get('RK3_DEF', '-DUNITE=1').split()   # the middle things and the near frame take the room's light (room3/unite.h)
 T = os.environ.get('FT', '/home/claude/team/tmp/rooms_fast/') ; os.makedirs(T, exist_ok=True); b = T + room; crop = sys.argv[3:7]; t0 = time.time()
 js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(SC + 'bg_' + room + '.js')})"
 open(b + '.look.json', 'w').write(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
-s.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', '-o', b + '.bin', SC + 'room3/' + room + '.cpp'], check=True)
-s.run([b + '.bin', b, str(ms), '012', *crop], check=True, stdout=s.DEVNULL); t1 = time.time()
+s.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *DEF, '-o', b + '.bin', SC + 'room3/' + room + '.cpp'], check=True)
+s.run([b + '.bin', b, str(ms), '012', *crop], check=True, stdout=s.DEVNULL, env=dict(os.environ, RK3_LOOK=lk(json.load(open(b + '.look.json'))))); t1 = time.time()
 env = dict(os.environ, INK_SS='2', INK_RS=str(ms))   # since 2026-12-23 the pen brings the facts up itself, tile by tile, at twice the scale: smooth edges
 DST = R + 'assets/art/rooms/' if not crop else T
 for g, l in zip('012', ('far', 'mid', 'fore')):

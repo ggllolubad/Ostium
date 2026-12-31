@@ -299,8 +299,9 @@ func _build_static() -> void:
 		["Leave", "", "Return to the abbey. On a descent the fight is kept exactly as it stands: continue it from the church.", _leave],
 		["Chronicle", "log", "What has happened in this fight and, beside it, the order summary: what your Ordo will do this round and what the foes still do after it.", _toggle_log],
 		["Settings", "", "Volume, display and combat pacing, without leaving the fight (Esc).", _open_settings],
-		["Conjunctions", "glossary", "Every pair of courses and what it does when they meet.", _toggle_glossary],
-		["Paths", "paths", "Each path's rider and mastery, and the hybrids your company has found.", _toggle_paths]]
+		["Tips", "glossary", "How courses, Conjunctions and damage are counted, with worked turns and a page to try a sum on.", _toggle_glossary],
+		["Paths", "paths", "Each path's rider and mastery, and the hybrids your company has found.", _toggle_paths],
+		["Deck", "deck", "Every card of each hero's deck, and which of them are out of this fight.", _toggle_deck]]
 	var bx := 1584.0
 	for e in bar:
 		var word: String = e[0]
@@ -370,6 +371,10 @@ func _build_static() -> void:
 	# the two piles, each with a few words to its right: whose deck and how long it lasts; what the other pile is
 	pile_draw = UiPile.new("draw", PILE_K)
 	add_child(pile_draw)
+	pile_draw.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	pile_draw.gui_input.connect(func(ev: InputEvent):
+		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
+			_toggle_deck())
 	pile_exhaust = UiPile.new("exhaust", PILE_K)
 	add_child(pile_exhaust)
 	pile_belt = UiPile.new("belt", PILE_K)
@@ -930,7 +935,9 @@ func start_crypt() -> void:
 	crypt_pos = 0
 	carry = {}
 	attempt = 0
-	party = ["bulwark", "duelist", "elementalist"]
+	_ensure_run_ui()
+	for id in Tutor.data().get("crypt", {}):   # the crypt teaches afresh each time it is entered
+		Tutor.done_list().erase(id)
 	_start_crypt_fight()
 
 ## Entering a fight without freezing the screen (2026-12-10). The fight's pictures (`paths`, from FightLoad) load on
@@ -981,12 +988,15 @@ func warm_company() -> void:
 
 func _start_crypt_fight() -> void:
 	var f0: Dictionary = Data.CRYPT.fights[crypt_pos]
+	party = f0.heroes.duplicate()   # the company grows a hero at a time, front rank first
 	var foes := []
 	for o in f0.enemies:
 		foes.append(o.key)
 	var rows := []
 	for k in party:
 		rows.append({"key": k, "deck": (carry[k].deck if carry.has(k) else Data.HEROES[k].get("deck", []))})
+	if crypt_pos < Data.CRYPT.fights.size() - 1:
+		SpoilsView.want(String(f0.get("room", "nave")))   # its floor loads while the fight is fought
 	enter_fight(FightLoad.for_fight(String(f0.get("room", "nave")), foes, rows), _build_crypt_fight)
 
 func _build_crypt_fight() -> void:
@@ -999,7 +1009,7 @@ func _build_crypt_fight() -> void:
 		keys.append(o.key)
 	s = Combat.new_state(party, keys, 4000 + crypt_pos * 17 + attempt * 131)
 	s.no_enrage = true   # the crypt teaches: a slow learner is never punished for taking their time
-	s.foe_dmg = float(Data.CRYPT.get("dmg", 0.6))
+	s.foe_dmg = float(f.get("dmg", Data.CRYPT.get("dmg", 0.6)))
 	for i in s.enemies.size():
 		var o: Dictionary = f.enemies[i]
 		var u: Dictionary = s.enemies[i]
@@ -1019,7 +1029,6 @@ func _build_crypt_fight() -> void:
 		"world": "crypt"})
 
 func _crypt_next() -> void:
-	carry = {}
 	for h in s.heroes:
 		var deck: Array = h.deck.duplicate()
 		if spoils.has(h.key):
@@ -1028,6 +1037,26 @@ func _crypt_next() -> void:
 	attempt = 0
 	crypt_pos += 1
 	_start_crypt_fight()
+
+## The cards a crypt lesson speaks of are in hand when it speaks (data/crypt.json, "hands"): each named hero's hand is
+## laid from their own deck, in that order. With tips off the hands are drawn as in any fight.
+func _crypt_hands() -> void:
+	if not crypt or not Tutor.enabled():
+		return
+	var want: Dictionary = Data.CRYPT.fights[crypt_pos].get("hands", {}).get(str(int(s.round)), {})
+	for h in s.heroes:
+		if not want.has(h.key):
+			continue
+		var pool: Array = h.draw + h.hand   # what is not in the hand lies on the draw pile; what was played stays played
+		var hand := []
+		for cid in want[h.key]:
+			for from in [pool, h.discard]:
+				if from.has(cid):
+					from.erase(cid)
+					hand.append(cid)
+					break
+		h.hand = hand
+		h.draw = pool
 
 ## The crypt is done: the Abbot's thanks the first time, back up to the church. A tip whose moment never came waits for
 ## the first real fight.
@@ -1086,6 +1115,8 @@ func resume_run_fight(f: Dictionary) -> void:
 func _begin_fight(e: Dictionary, fresh := true) -> void:
 	_fit_stage()
 	board.visible = true
+	if hub != null:
+		hub.visible = false   # the demo comes to the crypt straight from the title
 	if run_ui != null:
 		run_ui.visible = false
 	for v in unit_views.values():
@@ -1103,6 +1134,7 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	HandThing._was = {}
 	if fresh:
 		Combat.start_round(s)
+		_crypt_hands()
 	active_hero = s.heroes[0].id
 	resolving = false
 	title_l.text = "Of %s · %s" % [Data.WORLDS.get(e.get("world", "drowned"), Data.WORLDS.drowned).name.replace("The ", "the "), e.name]
@@ -1867,7 +1899,8 @@ func pile_hero() -> Dictionary:
 	return s.heroes[0] if not s.heroes.is_empty() else {}
 
 ## The two piles in the bottom-right corner: the draw deck and the exhausted cards of pile_hero(). They say how many
-## and how long the deck lasts, never which cards (Cole, 2026-12-11: what is left to draw is for the player to know).
+## and how long the deck lasts, never which cards are left to draw (Cole, 2026-12-11: that is for the player to know).
+## A click on the draw deck opens the whole deck in name order (Cole, 2026-12-29), which does not tell either.
 func _refresh_piles() -> void:
 	if pile_draw == null:
 		return
@@ -1889,7 +1922,7 @@ func _refresh_piles() -> void:
 		dt += "\nEmpty: the %d discarded are shuffled back in at the next draw." % h.discard.size()
 	else:
 		dt += "\nIt lasts %d more %s of drawing; then the discarded cards (%d now) are shuffled back in." % [left, "round" if left == 1 else "rounds", h.discard.size()]
-	pile_draw.tooltip_text = dt
+	pile_draw.tooltip_text = dt + "\nClick to see every card of the deck (%s)." % Keys.name_of("deck")
 	var et := "%s's exhausted cards: %d, out of the fight until it ends." % [h.name, h.exhaust.size()]
 	var soon: int = int(preview.get("state", {}).get("planned_out", {}).get(h.id, {}).get("exhaust", 0)) if not resolving else 0
 	if soon > 0:
@@ -2600,6 +2633,7 @@ func on_kit_clicked(hid: int, kid: String) -> void:
 	if c.cost > energy_left():
 		_hint("Not enough vigour.")
 		return
+	Tutor.event("kit_clicked")
 	_begin_action({"hero": hid, "card": kid, "source": "kit", "hand_index": -1, "target": -1, "x": 0, "cost": c.cost})
 
 var course_pick: Control = null
@@ -2656,6 +2690,7 @@ func _pick_course(a: Dictionary) -> void:
 		b.focus_mode = Control.FOCUS_NONE
 		b.disabled = bar_now and i == now
 		var ci := i
+		b.set_meta("course", el)
 		b.pressed.connect(func():
 			_close_course_pick()
 			var a2 := a.duplicate()
@@ -2682,6 +2717,7 @@ func _pick_course(a: Dictionary) -> void:
 	course_pick = p   # held so a pick, Cancel, or Esc closes it
 	p.reset_size()
 	p.position = Vector2((1600.0 - p.size.x) / 2.0, 430.0)
+	Tutor.event("course_asked")
 
 func _begin_action(a: Dictionary) -> void:
 	var c: Dictionary = Data.CARDS[a.card]
@@ -2738,9 +2774,13 @@ func on_unit_hover(id: int, on: bool) -> void:
 	light_hero(id, on, "stage")
 
 func cancel_targeting() -> void:
+	if course_pick != null and is_instance_valid(course_pick) and not course_pick.is_queued_for_deletion():
+		Tutor.event("aim_dropped")
 	_close_course_pick()   # Esc, right-click and playing the Ordo close the course picker too
 	if targeting.is_empty() and offering.is_empty():
 		return
+	if not resolving:
+		Tutor.event("aim_dropped")   # a tip that was asking for the target asks for the card again
 	targeting = {}
 	valid_targets = []
 	offering = {}
@@ -2882,14 +2922,15 @@ func _toggle_log() -> void:
 		UiFlair.appear(log_panel)
 		UiFlair.appear(summary_panel)
 
-## The Conjunction glossary (playtest 2026-12-01): all fifteen pairs, their names and what they do, open in a fight.
+## The Tips book (Cole, 2026-12-30; it was the Conjunction glossary): scripts/tips_book.gd, open in a fight.
 var glossary: Control = null
 func _toggle_glossary() -> void:
 	if glossary != null and is_instance_valid(glossary):
 		glossary.queue_free()
 		glossary = null
 		return
-	glossary = FightSheets.conjunctions(self, _toggle_glossary)
+	glossary = TipsBook.open(self, _toggle_glossary)
+	Tutor.event("tips_open")
 
 ## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from
 ## the start, and its six hybrids, each hidden until that deck-into-path pairing has been walked once.
@@ -2900,6 +2941,25 @@ func _toggle_paths() -> void:
 		paths_sheet = null
 		return
 	paths_sheet = FightSheets.paths(self, s.get("heroes", []), _toggle_paths)
+
+## A hero's whole deck (Cole, 2026-12-29): the hero whose hand is open first, the others by their portraits.
+var deck_sheet: Control = null
+func _toggle_deck() -> void:
+	if deck_sheet != null and is_instance_valid(deck_sheet):
+		deck_sheet.queue_free()
+		deck_sheet = null
+		return
+	if s.is_empty() or s.get("heroes", []).is_empty():
+		return
+	cancel_targeting()
+	var h := pile_hero()
+	deck_sheet = FightSheets.deck(self, int(h.id) if not h.is_empty() else int(s.heroes[0].id), _toggle_deck)
+
+## The deck sheet turned to another hero.
+func turn_deck(id: int) -> void:
+	if deck_sheet != null and is_instance_valid(deck_sheet):
+		deck_sheet.queue_free()
+	deck_sheet = FightSheets.deck(self, id, _toggle_deck)
 
 func _input(ev: InputEvent) -> void:
 	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
@@ -2924,7 +2984,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if not fight_on_show():
 		return   # a fight that is over or left answers no key in the abbey, the church or on the chart (Cole, 2026-12-29)
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null and ev.keycode == KEY_ESCAPE \
-			and (glossary == null or not is_instance_valid(glossary)) and targeting.is_empty():
+			and (glossary == null or not is_instance_valid(glossary)) and (deck_sheet == null or not is_instance_valid(deck_sheet)) and targeting.is_empty():
 		_open_settings()   # Esc with nothing to close or cancel opens the settings
 		get_viewport().set_input_as_handled()
 		return
@@ -2943,6 +3003,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 				_toggle_glossary()
 			if paths_sheet != null and is_instance_valid(paths_sheet):
 				_toggle_paths()
+			if deck_sheet != null and is_instance_valid(deck_sheet):
+				_toggle_deck()
 			cancel_targeting()
 		elif Keys.pressed(ev, "log"):
 			_toggle_log()
@@ -2950,6 +3012,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			_toggle_glossary()
 		elif Keys.pressed(ev, "paths"):
 			_toggle_paths()
+		elif Keys.pressed(ev, "deck"):
+			_toggle_deck()
 
 ## Backspace or Ctrl+Z: the last card this player queued comes back out of the Ordo (in co-op, never a partner's).
 ## Replaces the old "strike the last" button (Cole, 2026-12-03); right-click on a slot takes back any one card.
@@ -2969,6 +3033,8 @@ func _commit() -> void:
 		coop.toggle_ready()   # co-op: Ready; the round plays when every player is ready
 		return
 	cancel_targeting()
+	if deck_sheet != null and is_instance_valid(deck_sheet):
+		_toggle_deck()   # the round is seen, not read over
 	if run_mode:
 		Run.save_fight(encounter_idx, s.duplicate(true), plan.duplicate(true))
 	resolving = true
@@ -3033,6 +3099,7 @@ func _commit() -> void:
 				_coop_ui.queue_free()   # the callouts and the Ready roll belong to the fight
 		return
 	Combat.start_round(s)
+	_crypt_hands()
 	Sfx.play("round.start")
 	Sfx.play("card.draw", {"delay": 0.15})
 	if run_mode:
@@ -3186,9 +3253,9 @@ func _play_events() -> void:
 				if v != null:
 					Vfx.element(fx_layer, v.position + v.body_point(), ev.e)
 					if ev.get("vol", false):
-						# Volatile lands with its own look (playtest 2026-12-01): it spits sparks of its colour as it settles
+						# Volatile lands with its own look (playtest 2026-12-01): it spits sparks of its colour, and stays live until the round ends
 						Elements.sparks(fx_layer, v.position + v.body_point(), 16, v.position.y + v.floor_point().y + 6.0, 0.7, Vector2(0, -1), Elements.glow_of(ev.e))
-						_float(v, "+%d %s · Volatile, settles" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
+						_float(v, "+%d %s · Volatile" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
 					else:
 						_float(v, "+%d %s" % [ev.n, Data.ELEMENT_STATUS[ev.e]], Data.ELEMENT_COLOR[ev.e], 20, 80)
 				_sync_views()
@@ -3838,6 +3905,12 @@ func _shake(v: UiUnit) -> void:
 func _show_result() -> void:
 	resolving = false
 	_clear_overlay()
+	if crypt and s.outcome == "victory" and crypt_pos < Data.CRYPT.fights.size() - 1:
+		# straight down to the cards on the floor, as after any other fight (Cole, 2026-12-27): no sheet to press first
+		Sfx.play("victory")
+		_spoils_steps(_crypt_next)
+		Tutor.offer.call_deferred("rewards")
+		return
 	overlay = Control.new()
 	overlay.size = Vector2(1600, 1000)
 	overlay.z_index = 40   # above the fight's HP plates
@@ -3889,27 +3962,15 @@ func _show_result() -> void:
 	var mb := _button("To the title", Vector2(660, y), Vector2(280, 50), overlay)
 	mb.pressed.connect(_show_menu)
 
-## The crypt's end of a fight: spoils and onward, the Abbot's thanks at the bottom, or another try.
+## The crypt's last sheet: the Abbot's thanks at the bottom, or another try. (A fight won on the way there has none: its
+## cards lie on the floor at once, _show_result.)
 func _crypt_result(win: bool, y: int) -> void:
-	var n: int = Data.CRYPT.fights.size()
-	if win and crypt_pos < n - 1:
-		var nb := _button("Take the spoils", Vector2(620, y), Vector2(360, 60), overlay)
-		nb.add_theme_font_size_override("font_size", 22)
-		nb.pressed.connect(func():
-			_spoils_steps(_crypt_next)
-			Tutor.offer.call_deferred("rewards"))
-		var nl := UiStyle.label("Next: " + String(Data.CRYPT.fights[crypt_pos + 1].name), 18, UiStyle.font_it, UiStyle.BROWN)
-		nl.position = Vector2(0, y + 72)
-		nl.size = Vector2(1600, 26)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		overlay.add_child(nl)
-		return
 	if win:
 		var first: bool = not bool(Run.meta.get("crypt_done", false))
 		_crypt_finish()
 		var t := "The crypt is quiet. You know the Ordo now; the doors above are the real thing."
 		if first:
-			t += "\nThe Abbot sends the order's thanks: %d Ostia, enough to sign a recruit." % int(Data.CRYPT.get("gift", 30))
+			t += "\nThe Abbot sends the order's thanks: %d Ostia%s." % [int(Data.CRYPT.get("gift", 30)), "" if Demo.active() else ", enough to sign a recruit"]
 		var done := UiStyle.label(t, 22, UiStyle.font_sc, UiStyle.GREEN)
 		done.position = Vector2(0, y)
 		done.size = Vector2(1600, 70)
@@ -4076,12 +4137,45 @@ func _tutor_targets() -> void:
 				return c.get_global_rect()
 		return Rect2())
 	Tutor.provide("unit", func(id: String) -> Rect2:
-		var v = unit_views.get(int(id))
-		return v.frame_rect() if v != null and is_instance_valid(v) else Rect2())
+		return _tip_at(int(id)))
+	Tutor.provide("foe", func(key: String) -> Rect2:   # by what it is, the first of them still standing
+		for e in s.get("enemies", []):
+			if e.key == key and not e.dead:
+				return _tip_at(int(e.id))
+		return Rect2())
+	Tutor.provide("hero", func(key: String) -> Rect2:
+		for h in s.get("heroes", []):
+			if h.key == key:
+				return _tip_at(int(h.id))
+		return Rect2())
+	Tutor.provide("course", func(el: String) -> Rect2:   # a course on the sheet that asks for one
+		if course_pick != null and is_instance_valid(course_pick):
+			for b in course_pick.find_children("*", "Button", true, false):
+				if String(b.get_meta("course", "")) == el:
+					return b.get_global_rect()
+		return Rect2())
 	Tutor.provide("foes", func(_x: String) -> Rect2: return _units_rect(s.get("enemies", [])))
 	Tutor.provide("heroes", func(_x: String) -> Rect2: return _units_rect(s.get("heroes", [])))
 	Tutor.provide("ordo", func(_x: String) -> Rect2: return (timeline_plan.get_parent() as Control).get_global_rect())
-	Tutor.provide("intents", func(_x: String) -> Rect2: return timeline_enemy.get_global_rect())
+	Tutor.provide("intents", func(_x: String) -> Rect2:   # the chips themselves: the strip measures nothing once it has been written anew
+		var r := Rect2()
+		for c in timeline_enemy.get_children():
+			if not c.is_queued_for_deletion():
+				r = (c as Control).get_global_rect() if r.size == Vector2.ZERO else r.merge((c as Control).get_global_rect())
+		return r)
+	Tutor.provide("stacks", func(id: String) -> Rect2:   # a fighter and what rides over their head
+		var v = unit_views.get(int(id))
+		if v == null or not is_instance_valid(v):
+			return Rect2()
+		var r: Rect2 = v.frame_rect()
+		for c in v.effects.get_children():
+			if c is Control and c.visible and not c.is_queued_for_deletion():
+				r = r.merge((c as Control).get_global_rect())
+		return r)
+	Tutor.provide("bar", func(word: String) -> Rect2:   # a word of the bar over the fight
+		var c := _bar_word(word)
+		return c.get_global_rect() if c != null and c.is_visible_in_tree() else Rect2())
+	TutorSpots.install(self)
 	Tutor.provide("vigour", func(_x: String) -> Rect2: return energy_view.get_global_rect())
 	Tutor.provide("commit", func(_x: String) -> Rect2: return commit_btn.get_global_rect())
 	Tutor.provide("kit", func(_x: String) -> Rect2:
@@ -4097,11 +4191,32 @@ func _tutor_targets() -> void:
 				r = c.get_global_rect()
 		return r)
 	Tutor.provide("belt", func(_x) -> Rect2: return pile_belt.get_global_rect())   # the belt's pile
-	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit button
+	Tutor.provide("kitof", func(kid: String) -> Rect2:   # one calling's kit: the thing before their hand and the words beside it
+		var r := Rect2()
+		var of := -1
 		for c in hand_layer.get_children():
-			if c is Button and String(c.get_meta("kit", "")) == kid:
-				return c.get_global_rect()
-		return Rect2())
+			if c is HandThing and String(c.get_meta("kit", "")) == kid:
+				r = c.get_global_rect()
+				of = c.hid
+		for c in hand_layer.get_children():
+			if of >= 0 and c is HandThing and c.hid == of and c.what == "name":
+				r = r.merge(c.get_global_rect())
+		return r)
+
+## The fighter a tip rings. While it waits for them to be clicked, anywhere in the ring will do (ui_unit.gd _has_point):
+## the Skull floats over its cart, and a click between the two is a click on the Skull to whoever was told to click it.
+var _tip_unit := -1
+var _tip_unit_frame := -9
+func _tip_at(id: int) -> Rect2:
+	var v = unit_views.get(id)
+	if v == null or not is_instance_valid(v):
+		return Rect2()
+	_tip_unit = id
+	_tip_unit_frame = Engine.get_process_frames()
+	return v.frame_rect()
+
+func tip_asks_for(id: int) -> bool:
+	return id == _tip_unit and Engine.get_process_frames() - _tip_unit_frame <= 2 and not targeting.is_empty()
 
 func _units_rect(units: Array) -> Rect2:
 	var r := Rect2()
@@ -4120,6 +4235,8 @@ func _tutor_combat() -> void:
 	_order_tip = false
 	if Tutor.busy():
 		return
+	if crypt and _crypt_lesson():
+		return
 	# one tip a round (2026-12-23), whichever matters most now; the rest keep until a later round. Each is [id, context]
 	var due := []
 	for h in s.heroes:
@@ -4136,6 +4253,13 @@ func _tutor_combat() -> void:
 				pick = h.hand[0]
 	if pick != "" and not Tutor.is_done("combat_basics"):
 		due.append(["combat_basics", {"card": Data.CARDS[pick].name, "card_id": pick}])
+	if plan.is_empty():   # a blow a card in hand can blunt: the number under the hero, then the card, then the number again
+		for h in s.heroes:
+			var guard := _guard_card(h)
+			if guard != "":
+				due.append(["combat_answer", {"hero": h.name, "hero_id": h.id, "hp": int(h.hp), "left": unit_views[h.id].pred_hp,
+					"card": Data.CARDS[guard].name, "card_id": guard}])
+				break
 	var tier: String = Data.ENCOUNTERS[encounter_idx].tier if encounter_idx >= 0 and encounter_idx < Data.ENCOUNTERS.size() else "foe"
 	if tier == "elite":
 		due.append(["combat_elite", {}])
@@ -4187,6 +4311,41 @@ func _tutor_combat() -> void:
 			else:
 				Tutor.offer(d[0], d[1])
 			return
+
+func _bar_word(word: String) -> Button:
+	for c in fight_root.get_children() if fight_root != null else get_children():
+		if c is Button and c.text == word:
+			return c
+	return null
+
+## The crypt's own lesson for this round (data/crypt.json, "lessons"), about the newest hero of the fight.
+func _crypt_lesson() -> bool:
+	var id := String(Data.CRYPT.fights[crypt_pos].get("lessons", {}).get(str(int(s.round)), ""))
+	if id == "" or Tutor.is_done(id):
+		return false
+	var h: Dictionary = s.heroes[0]
+	for x in s.heroes:
+		if x.key == Data.CRYPT.fights[crypt_pos].heroes[-1]:
+			h = x
+	var laid: Dictionary = s.enemies[0]
+	for e in s.enemies:
+		if Data.ELEMENTS.any(func(el): return e.elements[el] > 0):
+			laid = e
+	Tutor.offer(id, {"hero": h.name, "hero_id": h.id, "hp": int(h.hp), "left": unit_views[h.id].pred_hp, "foe": laid.name, "foe_id": laid.id,
+		"tips": "Tips" if _bar_word("Tips") != null else "Conjunctions",
+		"tips_say": "Every rule is in it." if _bar_word("Tips") != null else "All fifteen pairs are in it."})   # the book's name on the bar, once it is there
+	return true
+
+## A Block card this hero can play on themselves when the round is about to cost them something, or "".
+func _guard_card(h: Dictionary) -> String:
+	var v = unit_views.get(h.id)
+	if v == null or not is_instance_valid(v) or int(v.pred_hp) <= 0 or int(h.hp) - int(v.pred_hp) < 3:
+		return ""
+	for c in h.hand:
+		var card: Dictionary = Data.CARDS[c]
+		if card.target == "self" and String(card.fx[0].t) == "block" and Combat.cost_of(s, h, c) <= energy_left():
+			return c
+	return ""
 
 ## A card in hand that would lay a different, Volatile course on this foe: [card id, its course], or [].
 func _conj_card(e: Dictionary, held: String) -> Array:
@@ -4358,13 +4517,26 @@ func _coop_build_ui() -> void:
 	roll.custom_minimum_size = Vector2(150, 0)
 	roll.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	slip.add_child(roll)
-	var y := 162.0
+	# the callouts lie folded under one word (Cole, 2026-12-27): a press opens them, and saying one folds them away again
+	var says := Control.new()
+	says.name = "Says"
+	says.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	says.visible = false
+	_coop_ui.add_child(says)
+	var head := _button("Call out", Vector2(20, 162), Vector2(170, 30), _coop_ui)
+	head.name = "SaysHead"
+	head.add_theme_font_size_override("font_size", 14)
+	head.tooltip_text = "Say a word to the company. Alt+click a foe, card or Ordo slot to point at it."
+	head.pressed.connect(func(): says.visible = not says.visible)
+	var y := 196.0
 	for i in Coop.CALLOUTS.size():
-		var b := _button(Coop.CALLOUTS[i], Vector2(20, y), Vector2(170, 30), _coop_ui)
+		var b := _button(Coop.CALLOUTS[i], Vector2(20, y), Vector2(170, 30), says)
 		b.add_theme_font_size_override("font_size", 14)
-		b.tooltip_text = "Say it to the company. Alt+click a foe, card or Ordo slot to point at it."
+		b.tooltip_text = "Say it to the company."
 		var k: int = i
-		b.pressed.connect(func(): coop.callout(k))
+		b.pressed.connect(func():
+			says.visible = false
+			coop.callout(k))
 		y += 34
 	coop_refresh_ready()
 

@@ -255,6 +255,17 @@ func _do_guesthouse() -> void:
 	ok(await press("letter:0") and d.roster.size() == n + 2, "one is signed in by the letter itself")
 	ok(await press("bed:0") and P.sel_hero == int(d.roster[0].id) and count("gear:") == 2, "a slip on its hook turns to its guest")
 	ok(await press_tip(Abbey.reason_rule(d.roster[1])) and P.sel_hero == int(d.roster[1].id), "so does a line in the book")
+	# what a guest wears is changed here too (Cole, 2026-12-29)
+	P.sel_hero = int(d.roster[0].id)
+	P.refresh()
+	var g0: Dictionary = d.roster[0]
+	d.armoury.append({"id": "a_oilskin", "temper": 0, "runes": []})
+	var had: int = d.armoury.size()
+	ok(await press_tip("Click to see what the armoury has") and words().contains("From the armoury") and words().contains(Run.C.gear.a_oilskin.name), "an empty place opens the armoury at the page of what fits it")
+	ok(await press_tip("Click to put it on") and g0.gear.armor.get("id", "") != "" and d.armoury.size() == had - 1 and P.fit_slot == "", "a press on a line puts it on, and the guest's page is back")
+	ok(await press("gear:armor") and await press_tip("goes back to the armoury") and g0.gear.armor.is_empty() and d.armoury.size() == had, "and it is taken off again into the armoury")
+	ok(P.fitting(g0, "weapon").all(func(it): return Run.C.gear[it.id].cls in [null, g0.key]), "nothing is offered that another calling alone can use")
+	d.armoury.pop_back()
 	P.sel_hero = int(d.roster[0].id)
 	P.refresh()
 	var arm: int = d.armoury.size()
@@ -310,8 +321,8 @@ func _do_chapter() -> void:
 		P.sel = {"kind": "calling", "key": k}
 		P.refresh()
 		ok(words().contains("Paths, chosen") or P._calling_hidden(k), "%s is written there whole" % k)
-	ok(P.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).size() >= 5, "its starting deck lies beside the book")
-	ok(await press("shut:decks") and P.words.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).is_empty(), "the decks; the cards are taken up again")
+	ok(P.stand.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).size() >= 5, "its starting deck lies beside the book")
+	ok(await press("shut:decks") and P.stand.find_children("*", "UiCard", true, false).filter(func(c): return not c.is_queued_for_deletion()).is_empty(), "the decks; the cards are taken up again")
 	ok(await press_tip("The next page") and P.page == 1, "a second page of them")
 	P.page = 0
 	var id: String = StarterDecks.all().keys()[0]
@@ -450,7 +461,7 @@ func _do_scriptorium() -> void:
 	ok(await press_tip("plays once") and not d.tutor_off, "and on")
 	await press("tab:ledger")
 	var c: String = Unlocks.ledger("")[0]
-	ok(await _line(Data.CARDS[c].name) and P.words.find_children("*", "", true, false).any(func(x): return x is CardLie), "a deed of the Ledger shows its card lying on the page")
+	ok(await _line(Data.CARDS[c].name) and P.stand.find_children("*", "", true, false).any(func(x): return x is CardLie), "a deed of the Ledger shows its card lying on the page")
 	ok(await press_tip(String(Data.HEROES[Data.CLASS_ORDER[0]].name)) and P.ledger_cls == Data.CLASS_ORDER[0] and await press_tip("Every calling") and P.ledger_cls == "", "the Ledger is sorted by calling")
 	await press("tab:worlds")
 	ok(await _line("I · %s" % Data.WORLDS.drowned.name) and _all().contains("The road:") and _all().contains("Ruler"), "a world is read")

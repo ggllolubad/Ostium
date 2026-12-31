@@ -59,7 +59,14 @@ static func shape_of(k: String) -> Dictionary:
 
 ## How many layers this descent's map has (start to the end room).
 static func layers() -> int:
-	return int(shape().get("layers", LAYERS)) if not r.is_empty() else LAYERS
+	if r.is_empty():
+		return LAYERS
+	var walked: int = r.get("map", {}).get("layers", []).size()   # the map it is on: a descent saved before a length changed keeps its own
+	return walked if walked > 0 else layers_of(shape_id())
+
+## How long a descent of this shape is: the browser demo's Hunt is shorter.
+static func layers_of(k: String) -> int:
+	return Demo.LAYERS if Demo.active() and k == "hunt" else int(shape_of(k).get("layers", LAYERS))
 
 ## The midpoint waypoint's layer: the guardian, the legendaries, the camp.
 static func mid_layer() -> int:
@@ -315,7 +322,8 @@ static func new_run_roster(party: Array, objective: String, asc: Array, seed: in
 		"belt": belt, "belt_max": int(meta.belt_max), "stash": [],
 		"supplies": start_supplies(asc, shape_key), "doom": 0, "nodes_moved": 0,
 		"map": {}, "at": "", "fights_won": 0, "elites_won": 0, "pilgrim": int(shape_of(shape_key).get("pilgrim", 0)),
-		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false}
+		"has_pearl": false, "log": [], "outcome": "", "pending": [], "visited_camp": false,
+		"first_world": meta.get("cleared", []).is_empty()}   # no world won yet: the first rooms are kinder (Demo.NOT_FIRST; Cole, 2026-12-30)
 	meta.last_world = world
 	if meta.unlocked.has("quartermaster"): r.gold += 40
 	for src in party:
@@ -395,7 +403,7 @@ static func full_deck(h: Dictionary) -> Array:
 static func passives(h: Dictionary) -> Array:
 	if h.subclass == "":
 		return []
-	var tiers: Array = C.subclass_passives.get(h.subclass, [[], [], []])   # the Vessel's paths have no passive yet
+	var tiers: Array = C.subclass_passives.get(h.subclass, [[], [], []])
 	var lv := Paths.passive_level(h)   # a hero whose deck matches its path runs a tier ahead (2026-12-09)
 	var o := []
 	for i in 3:
@@ -457,8 +465,9 @@ static func combat_setup() -> Dictionary:
 	# a world's own difficulty (worlds.json "difficulty", default 1): evens out worlds that are easier or harder than the
 	# rest at every Threat, on foe HP and damage alike (2026-12-03, from sweep v8 averaged over doors 1, 4, 7, 10, 13)
 	var wdiff := float(Data.WORLDS.get(r.get("world", ""), {}).get("difficulty", 1.0))
-	foe_hp *= wdiff
-	foe_dmg *= wdiff
+	var eased := Demo.ease_at(current_layer(), layers() - 1)   # the browser demo's first Hunt (demo.gd); 1 everywhere else
+	foe_hp *= wdiff * eased
+	foe_dmg *= wdiff * eased
 	return {"heroes": hs, "world": r.get("world", ""), "belt": r.belt.duplicate(), "relics": r.relics.duplicate(), "energy": energy, "start": start, "round": round_fx, "stress_res": res, "foe_hp": foe_hp, "tier_hp": tier_hp, "foe_might": foe_might, "foe_dmg": foe_dmg,
 		"boss_hp": 1.15 if has_asc("a_boss") else 1.0}
 
@@ -879,7 +888,7 @@ static func relic_cap() -> int:
 static func _gen_map() -> void:
 	var nodes := {}
 	var layers := []
-	var N := layers()
+	var N := layers_of(shape_id())   # not layers(): the map of the descent before may still be there (press_on)
 	var mid := mid_layer()
 	for L in N:
 		var n := 1 if L in [0, mid, N - 1] else 2 + rint(3)
@@ -973,7 +982,7 @@ static func _pace_map(nodes: Dictionary, layers: Array) -> void:
 
 static func _node_type(L: int) -> String:
 	var sh := shape()
-	var N := layers()
+	var N := layers_of(shape_id())   # not layers(): the map of the descent before may still be there (press_on)
 	if bool(sh.get("camp_row", true)) and L == N - 2:
 		return "camp"   # a row of camps before the end, as Slay the Spire sets rest sites before its bosses
 	var w: Dictionary = sh.weights.duplicate()
@@ -1123,6 +1132,8 @@ static func room_for(n: Dictionary) -> int:
 		if tier == "foe":
 			var hard: bool = e.enemies.size() >= 3
 			if L < 4 and hard and i > first + 2:
+				continue
+			if L < 3 and (Demo.easing() or bool(r.get("first_world", false))) and Demo.NOT_FIRST.has(String(e.name)):
 				continue
 		cand.append(i)
 	if tier == "boss" and String(r.get("commission", "")) != "":
@@ -1467,20 +1478,62 @@ static func event_for(n: Dictionary) -> Dictionary:
 		var cand := []
 		var here := []
 		for e in C.events:
-			if e.get("world", r.get("world", "drowned")) == r.get("world", "drowned"):
+			if e.get("world", r.get("world", "drowned")) == r.get("world", "drowned") and event_odds(e) > 0.0:
 				here.append(e)
 		for e in here:
-			if not seen.has(e.id):
+			if e.has("odds") or not seen.has(e.id):
 				cand.append(e)
-		if cand.is_empty():
+		if cand.all(func(c): return c.has("odds")):
 			cand = here
-		var e: Dictionary = pick(cand)
+		var e: Dictionary = _pick_event(cand)
 		n.event = e.id
-		seen.append(e.id)
+		if e.has("odds"):
+			var at: Dictionary = r.get("event_worlds", {})
+			at[e.id] = r.get("world", "drowned")
+			r.event_worlds = at
+		else:
+			seen.append(e.id)
 		r.events_seen = seen
 	for e in C.events:
 		if e.id == n.event:
 			return e
+	return {}
+
+## How often an event comes, next to the others (1.0). One with "odds" (The Empty Sickbed) has its own number for a descent and for the endless one, comes at most once in a world, may come again in
+## the next, and stays away while nobody is hurt or shaken (Cole, 2026-12-30: "a little bit more rare in regular descents and more frequent in endless descents").
+static func event_odds(e: Dictionary) -> float:
+	if not e.has("odds"):
+		return 1.0
+	if r.get("event_worlds", {}).get(e.id, "") == r.get("world", "drowned"):
+		return 0.0
+	if not living().any(func(h): return int(h.hp) < max_hp(h) or int(h.stress) > 0):
+		return 0.0
+	return float(e.odds.endless if not r.get("endless", {}).is_empty() else e.odds.descent)
+
+static func _pick_event(cand: Array) -> Dictionary:
+	var all := 0.0
+	for e in cand:
+		all += event_odds(e)
+	var x := rnd() * all
+	for e in cand:
+		x -= event_odds(e)
+		if x < 0.0:
+			return e
+	return cand[-1]
+
+## An event with "take" is a place with things lying in it: as many of its options may be taken as it says, each once. What was taken stays on the room, so a reload finds it so.
+static func things_left(n: Dictionary) -> int:
+	return maxi(0, int(event_for(n).get("take", 0)) - n.get("taken", []).size())
+
+static func take_thing(n: Dictionary, id: String, hero := {}) -> Dictionary:
+	var got: Array = n.get("taken", [])
+	if got.has(id) or things_left(n) <= 0:
+		return {}
+	for o in event_for(n).options:
+		if o.get("id", "") == id:
+			got.append(id)
+			n.taken = got
+			return apply_option(o, hero)
 	return {}
 
 static func option_ok(o: Dictionary) -> bool:
@@ -1503,12 +1556,12 @@ static func option_relic_lost(o: Dictionary) -> bool:
 			return not relic_left()
 	return false
 
-## Applies an event option. Returns {text, fight?, card_for?, remove?}.
-static func apply_option(o: Dictionary) -> Dictionary:
+## Applies an event option. Returns {text, fight?, card_for?, remove?}. `hero`: whom the player named, for an outcome whose "who" is "pick" (without one: whoever is worst hurt).
+static func apply_option(o: Dictionary, hero := {}) -> Dictionary:
 	var res := {"text": o.after, "notes": []}
 	gains = []
 	for x in o.outcome:
-		var who: Array = _who(x.get("who", "all"))
+		var who: Array = _who(x.get("who", "all")) if x.get("who", "all") != "pick" else ([hero] if not hero.is_empty() else [worst_hurt()])
 		match x.t:
 			"gold":
 				r.gold = max(0, r.gold + int(x.n))
@@ -1524,6 +1577,10 @@ static func apply_option(o: Dictionary) -> Dictionary:
 				for h in who:
 					h.hp = clamp(h.hp + int(x.n), 1, max_hp(h))
 				res.notes.append("%+d HP (%s)" % [x.n, _names(who)])
+			"heal":
+				for h in who:
+					h.hp = mini(max_hp(h), int(h.hp) + heal_of(h, int(x.pct)))
+				res.notes.append("+%d%% HP (%s)" % [int(x.pct), _names(who)])
 			"maxhp":
 				for h in who:
 					h.base_hp = int(h.base_hp) + int(x.n)
@@ -1574,6 +1631,17 @@ static func apply_option(o: Dictionary) -> Dictionary:
 	res.gains = gains.duplicate(true)
 	save()
 	return res
+
+static func heal_of(h: Dictionary, pct: int) -> int:
+	return int(round(max_hp(h) * pct / 100.0))
+
+static func worst_hurt() -> Dictionary:
+	var l := living()
+	var b: Dictionary = l[0]
+	for h in l:
+		if float(h.hp) / max_hp(h) < float(b.hp) / max_hp(b):
+			b = h
+	return b
 
 static func _who(w: String) -> Array:
 	var l := living()

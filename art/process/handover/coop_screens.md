@@ -1,0 +1,7 @@
+# Co-op's sign and screens: mockups of 2026-12-26, waiting for Cole's pick
+Code: branch `coop-names` (works today on parchment sheets). Pictures: `pics/coop_*.jpg`.
+- Drawn by `art/abbey_mock/ink3/coop_signs.py <a|b|c|d>`; the game's words laid on by `coop_signs_words.py`; the way in as a clip by `coop_way_in.py` (layers from `coop_signs.py c --show wall|door|bar`, `a --show guest`; stills of the title and the yard from the game).
+- **A** ladder of planks (B+), **B** one roofed board (B, below the mark), **C** the gate as the connection screen (B+), **D** the board of house rules (B+). Graded by an independent reviewer, second look.
+- **Cole's rules:** the yard sign hangs from chains out of the top of the screen, no post (a post ends in mid-air when the screen is wider); boards sit where they could really sit on the stone, never over an arch; whatever hangs has a clear point it hangs from.
+- **The way in:** title, Play Together, the view goes back over the wall and down before the gate; a knock or "Open the gate"; the bar is drawn into the wall, the leaves swing in, we walk through, the sign drops on its chains.
+- **Small things left (reviewer):** A: the host's straps more like brass, the key clear of the portrait ring, staples where the chains enter the planks. C: the keystone as its own wedge with a joint on each side, "House rules" and "Open to all" larger or clearer. D: bolts smooth and shorter, something small on the bare wall below.
