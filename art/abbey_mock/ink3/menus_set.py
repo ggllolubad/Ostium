@@ -4,6 +4,7 @@
     python3 menus_set.py desk [scale] [spp]             the table alone: bare, laid for setting out, laid for pressing on, with the endless road, and the door's light on it -> desk_<bare|full|press|road|door>.webp, desk.json
     python3 menus_set.py heap [scale] [spp]             the Ostia won, in heaps of several sizes                            -> heap_<n>.webp
     python3 menus_set.py packs [scale] [spp]            a hero's starting decks, seen from over the table                  -> pack_<bare|tied|open>.webp, pack.json
+    python3 menus_set.py calm                          after all of these, once: see there
     python3 menus_set.py church [scale] [spp]           the church's own picture with the great door open, only what changes -> church_great.webp, .json;   then once: python3 menus_set.py rim
 Every picture covers -400..2000 x -125..1125 on the stage. The table's own pictures are clear round it; a thing that is not there now is simply left out: the game shows the bare table and lays, from the full one,
 the pieces (desk.json `cut`: a rectangle round each thing and its shadow) that are there. The church's door on the left of the great one is the world's own; that world's place is taken by the drowned stair."""
@@ -63,7 +64,7 @@ def pressed(S, cx):
     """what lies there when the first descent is won, in the place of the vow and the supplies: the ring of keys, a place for the relic, the way home (what was won is heap())"""
     for i, p in enumerate(PARTY): hero_place(S, cx, i, (*p[:3], DYE))
     for i in range(3): panel(S, cx + (i - 1) * .335, H, 11.205, .228, .325, 'ruler_%d' % i, False, seed=i, ry=(i - 1) * -9)
-    keys(S, cx - .52, 10.60, ['drowned', 'mire', 'foundry'], None, .66); slip(S, 'slip_doors', cx - .50, 10.345, .23, .062, -3, 53); slip(S, 'slip_won', cx - .96, 10.375, .24, .095, 2, 52); slip(S, 'slip_gift', cx + .56, 10.345, .28, .085, -2, 51); slip(S, 'slip_home', cx + 1.06, 10.345, .24, .095, -2, 54); q = S.stage(A((cx + 1.13, H, 10.515))); SPOTS['home'] = [float(q[0]) - 62, float(q[1]) - 160, float(q[0]) + 62, float(q[1]) + 22]; q = S.stage(A((cx + .56, H, 10.565))); SPOTS['gift'] = [float(q[0]), float(q[1])]
+    keys(S, cx - .52, 10.60, ['drowned', 'mire', 'foundry'], None, .66); slip(S, 'slip_doors', cx - .50, 10.345, .23, .062, -3, 53); slip(S, 'slip_won', cx - .96, 10.375, .275, .160, 2, 52); slip(S, 'slip_gift', cx + .56, 10.345, .28, .085, -2, 51); slip(S, 'slip_home', cx + 1.06, 10.345, .24, .095, -2, 54); q = S.stage(A((cx + 1.13, H, 10.515))); SPOTS['home'] = [float(q[0]) - 62, float(q[1]) - 160, float(q[0]) + 62, float(q[1]) + 22]; q = S.stage(A((cx + .56, H, 10.565))); SPOTS['gift'] = [float(q[0]), float(q[1])]
 def endless_bare(S, cx): board(S, cx); road(S, cx - .62, cx + .60, 10.94); begin(S, cx, world=None); where(S, cx); stub(S, cx, -1.28, 10.50)
 
 
@@ -101,7 +102,7 @@ def desk(sc, spp):
     for what in ('bare', 'full', 'door', 'press', 'road'):
         SPOTS.clear(); FACE.clear(); S = church(FRONT); table_lights(S, what == 'door'); (endless_bare if what == 'road' else bare)(S, CX); (laid if what == 'full' else pressed if what == 'press' else lambda *a: 0)(S, CX)
         P[what] = shoot_(S, sc, spp); al = solid(S, sc); cs = cuts(CUT if what == 'full' else CUTP if what == 'press' else {})
-        if what == 'door': d = cv2.GaussianBlur(np.clip(P['door'] - P['bare'], 0, 1), (0, 0), 2.2 * sc) * al[..., None]; save(cv2.resize(d, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 'desk_door', None, 88); continue
+        if what == 'door': d = cv2.GaussianBlur(np.clip(P['door'] - P['bare'], 0, 1), (0, 0), 2.2 * sc) * al[..., None]; d *= np.clip((np.arange(len(d)) / sc + W[1] - 577) / 26, 0, 1)[:, None, None]; save(cv2.resize(d, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 'desk_door', None, 88); continue
         o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_' + what, al)
         if what in ('full', 'press', 'road'):
             J['cam'] = {k: float(v) for k, v in S.cam.items()}; J[what] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face=dict(FACE), cut=cs)
@@ -117,6 +118,25 @@ def church_door(sc, spp):
     yy, xx = np.mgrid[:old.shape[0], :old.shape[1]]; r = np.hypot((xx - cx) / (m * 2.05 * k), (yy - cy) / (m * 2.35 * k)); al = 1 - np.clip((r - .74) / .26, 0, 1); al = al * al * (3 - 2 * al); al = np.where(op > .02, 1 - op, al); ys, xs = np.nonzero(al > .003); a, b, e, f = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
     save(im[b:f, a:e], 'church_great', al[b:f, a:e], 92); oy, ox = np.nonzero(op > .5); u = lambda v, o: round(float(v / k + o), 1); P_ = cv2.convexHull(np.stack([ox, oy], 1).astype(np.int32))[:, 0]
     json.dump(dict(at=[u(a, x0), u(b, y0)], size=[round((e - a) / k, 1), round((f - b) / k, 1)], swirl=[u(ox.min(), x0), u(oy.min(), y0), round(float(ox.max() - ox.min()) / k, 1), round(float(oy.max() - oy.min()) / k, 1)], poly=[[u(p[0], x0), u(p[1], y0)] for p in P_]), open(os.path.join(OUT, 'church_great.json'), 'w'))
+
+
+def calm():
+    """after desk, packs, heap and hall great: what the renderer leaves that reads as a fault. The bleached streaks in the wood below the deck cloth; the coloured light on the floor behind the great door, a smear under what turns there; the heaps cut clear of the wood they were drawn on, so that they can be set down smaller"""
+    rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGBA'), np.float32) / 255
+    J = json.load(open(os.path.join(OUT, 'pack.json')))
+    for w in ('bare', 'tied', 'open'):
+        a = rd('pack_' + w); k = a.shape[1] / (W[2] - W[0]); y0 = int((852 - W[1]) * k); r = a[y0:, :, :3]; L = r.mean(-1); lo = cv2.blur(cv2.erode(cv2.GaussianBlur(L, (0, 0), 1.2 * k), np.ones((max(3, int(26 * k)), 3), np.uint8)), (int(260 * k), int(40 * k))); f = np.minimum(1, lo * 1.42 / np.maximum(L, 1e-3)); f = np.where(r[..., 0] > r[..., 2] * 1.25, f, 1); 
+        if w == 'bare': was = r.copy()
+        else: thing_ = cv2.dilate((np.abs(r - was).max(-1) > .13).astype(np.uint8), np.ones((3, 3), np.uint8)); thing_ = cv2.morphologyEx(thing_, cv2.MORPH_OPEN, np.ones((int(5 * k),) * 2, np.uint8)); f = np.where(cv2.dilate(thing_, np.ones((3, 3), np.uint8)) > 0, 1, f)
+        f = cv2.GaussianBlur(f, (0, 0), .8 * k); e = np.clip(np.arange(len(f)) / (14 * k), 0, 1)[:, None]; a[y0:, :, :3] = r * (1 - e * (1 - f))[..., None]; save(a[..., :3], 'pack_' + w)
+    a = rd('hall_great'); k = a.shape[1] / (W[2] - W[0]); x0, _, x1, y1 = json.load(open(os.path.join(OUT, 'hall_great.json')))['swirl']; u = lambda v, o: int(round((v - o) * k)); X = slice(u(x0, W[0]) - 1, u(x1, W[0]) + 2); Y = slice(u(y1, W[1]) - 1, u(y1 + 26, W[1])); r = a[Y, X, :3]; t = np.linspace(0, 1, r.shape[0])[:, None, None]; g = r.mean(-1, keepdims=True); a[Y, X, :3] = g * A((.80, .74, 1.30), np.float32) * (.10 + .90 * t) * (1 - t) + r * t; save(a[..., :3], 'hall_great', a[..., 3])
+    H_ = json.load(open(os.path.join(OUT, 'heaps.json')))
+    for n in H_:
+        a = rd('heap_' + n); k = a.shape[1] / (H_[n][2] - H_[n][0]); c = a[..., :3]; light = ((c.mean(-1) > .30) & (c[..., 0] - c[..., 2] < .42)).astype(np.uint8); m = cv2.morphologyEx(light, cv2.MORPH_CLOSE, np.ones((max(3, int(4 * k)),) * 2, np.uint8)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0; h_, w_ = m.shape
+        for q in cs:
+            x, y, w, h = cv2.boundingRect(q)
+            if cv2.contourArea(q) > 14 * k * k and x > 2 and y > 2: cv2.drawContours(m, [q], -1, 1, -1)
+        m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=max(1, round(1.6 * k))); al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55 * k); sh = cv2.warpAffine(m.astype(np.float32), np.float32([[1, 0, 7 * k], [0, 1, 5 * k]]), (w_, h_)); sh = cv2.GaussianBlur(sh, (0, 0), 5 * k) * .62; o = al + sh * (1 - al); save(c * al[..., None] / np.maximum(o, 1e-3)[..., None], 'heap_' + n, np.clip(o, 0, 1))
 
 
 def church_rim():
@@ -165,4 +185,4 @@ def heap(sc, spp):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim}[a[0]]()
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm}[a[0]]()
