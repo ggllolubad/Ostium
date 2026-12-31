@@ -78,11 +78,40 @@ def deck(S, x, y, z, c, ry=0.0, n=12, w=.115, name=None, seed=1, tied=True):
     put(S, b, name)
 
 
-def panel(S, x, y, z, w, h, name, gilt=False, lean=14, seed=1):
-    """a small painted board with an arched head in a frame, leaning on a peg behind: a ruler's likeness (the picture itself is laid on by portrait())"""
-    o = lambda k: shell.arch(w - 2 * k, h - 2 * k, 'round', 14, 0, k); q = np.radians(lean); R = lambda m: m.rot('x', lean).move(x, y, z)
-    S.add(R(plate(o(0), .020, .003)), 'wood', '#5a3c24', '#3a2616', (1.6, 0, .2, .4), shine=.15); S.add(R(plate(o(0), .010, .002, [o(.020)]).move(0, 0, -.014)), *(('brass', '#c09238', '#6a4a20', (.02,)) if gilt else ('wood', '#7a5634', '#4c321e', (1.6, 0, .2, .5))), shine=.5 if gilt else .2)
-    inner = o(.021); P = np.c_[inner, np.full(len(inner), -.0112)]; M = Mesh(P.copy(), np.zeros((0, 3), int)); V = R(M).V; SPOTS[name] = dict(poly=S.stage(V).tolist(), size=[w - .042, h - .042]); SPOTS['_%s_z' % name] = float(S.toC(V.mean(0))[2])
+FACE = {}          # the four corners, in metres, of what the overlay writes on: paper, brass, cloth
+def face(name, V): FACE[name] = A(V, float).tolist(); q = S_[0].stage(A(V, float)); SPOTS[name] = [float(q[:, 0].min()), float(q[:, 1].min()), float(q[:, 0].max()), float(q[:, 1].max())]
+S_ = [None]
+def panel(S, x, y, z, w, h, name, gilt=False, lean=11, seed=1, ry=0.):
+    """a ruler's likeness: a painted board with an arched head in a deep frame, standing in the slot of a heavy foot on the table; a plate for the name on the foot (the picture itself is laid on by portrait())"""
+    S_[0] = S; o = lambda k: shell.arch(w - 2 * k, h - 2 * k, 'round', 16, 0, k); U = lambda m: m.rot('y', ry).move(x, y, z); R = lambda m: U(m.rot('x', lean).move(0, .030, .006)); fr = ('brass', '#c09238', '#6a4a20', (.02,)) if gilt else ('wood', '#7a5634', '#4c321e', (1.6, 0, .2, .5)); sh = .5 if gilt else .2
+    S.add(R(plate(o(0), .030, .003)), 'wood', '#5a3c24', '#3a2616', (1.6, 0, .2, .4), shine=.15); S.add(R(plate(o(0), .022, .004, [o(.022)]).move(0, 0, -.026)), *fr, shine=sh); S.add(R(plate(o(.018), .012, .002, [o(.026)]).move(0, 0, -.020)), *fr, shine=sh)
+    f = w * .70; S.add(U(add([box(-f, f, 0, .020, -.062, .060, .004, (6, 1, 3), .0008, seed), box(-f * .93, f * .93, .018, .046, -.040, .042, .005, (6, 1, 3), .0008, seed + 3)])), 'wood', '#5e4028', '#38250f', (1.6, 0, .25, .5), shine=.18)
+    pl = lambda m: U(m.rot('x', 24).move(0, .020, -.0615)); S.add(pl(plate(A([(-f * .90, 0), (f * .90, 0), (f * .90, .032), (-f * .90, .032)]), .004, .001).move(0, 0, -.002)), 'brass', '#caa04a' if gilt else '#a08450', '#6a4a20', (.05,), shine=.35)
+    k = f * .88; face('plate_' + name[-1], pl(Mesh(A([[-k, .031, -.0026], [k, .031, -.0026], [k, .001, -.0026], [-k, .001, -.0026]]), np.zeros((0, 3), int))).V)
+    inner = o(.024); P = np.c_[inner, np.full(len(inner), -.0112)]; V = R(Mesh(P.copy(), np.zeros((0, 3), int))).V; SPOTS[name] = dict(poly=S.stage(V).tolist(), arch=[[round(float(a / (w - .048) + .5), 4), round(float(1 - (b - inner[:, 1].min()) / (h - .048)), 4)] for a, b in inner], size=[w - .048, h - .048]); SPOTS['_%s_z' % name] = float(S.toC(V.mean(0))[2])
+
+
+def slip(S, name, x, z, w, d, ry=0., seed=1, c=('#d8c8a0', '#a28d62'), y=None):
+    """a slip of rag paper that lies there, its corners lifting a little: words are written on it"""
+    S_[0] = S; y = (H if y is None else y) + .0055; P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .012, .0013, 60 + seed); r = rng(seed); k = r.uniform(.004, .010, 4)
+    rise = lambda u, v: sum(k[i] * np.clip((a * u / (w / 2) + b * v / (d / 2)) - 1.25, 0, 1) ** 1.5 * 3 for i, (a, b) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1)))) + .0008 * np.sin(u * 40 + seed)
+    b = kit.B(); b.add(tk.sheet(P, .0005, .0012, rise, .010, seed, .001), 'sheet', c[0], c[1], (0, 0, 0, .5), shine=.04); f = lambda m: m.rot('y', ry).move(x, y, z); [f(m) for m, *_ in b.parts]; put(S, b); a, e = w / 2 * .95, d / 2 * .92
+    face(name, f(Mesh(A([[-a, .0022, e], [a, .0022, e], [a, .0022, -e], [-a, .0022, -e]]), np.zeros((0, 3), int))).V)
+
+
+def ribbon(S, x, z, w=.50, d=.105, c=('#8e2a22', '#541512')):
+    """the red ribbon the way on is written on: it runs out from under the cushion, its two ends cut to a swallow's tail"""
+    S_[0] = S; W, D = w / 2, d / 2; O = [(-W, -D), (W, -D), (W - .035, 0), (W, D), (-W, D), (-W + .035, 0)]; P = tk.ragged(O, .010, .0008, 77); rise = lambda u, v: .0030 * (1 + np.sin(u * 19 + 1)) * np.clip(np.abs(u) / W - .55, 0, 1) * 2 + .0016 * np.sin(u * 9) ** 2
+    b = kit.B(); b.cloth(tk.sheet(P, .001, .0022, rise, .008, 4, .001), c, 760, .04, shine=.14)
+    for s in (-1, 1): b.cord(tk.stitches(A([(-W + .05, s * D * .80), (W - .05, s * D * .80)]), .0052, .011, .006, .0011, rise=rise), ('#d8ac48', '#7e5c22'))
+    [m.move(x, H + .006, z) for m, *_ in b.parts]; put(S, b); a, e = W * .84, D * .78; face('begin', [[x - a, H + .0115, z + e], [x + a, H + .0115, z + e], [x + a, H + .0115, z - e], [x - a, H + .0115, z - e]])
+
+
+def hanging(S, x, y, z, w=.86, h=.215):
+    """the board that hangs in from above on two chains: where we are"""
+    S_[0] = S; b = kit.B(); b.wood(roughen(box(-w / 2, w / 2, 0, h, 0, .026, .006, (14, 4, 1), .0010, 5), .0012, 30, 3), ('#5c4029', '#38260f'), 2.2, .5); [b.iron(box(s * w * .43 - .012, s * w * .43 + .012, -.004, h + .004, -.004, .030, .002), .3) for s in (-1, 1)]
+    for s in (-1, 1): b.iron(chain((s * w * .43, h + .004, .013), (s * w * .43, h + .9, .013), .034, .0045, 0, 3), .3)
+    [m.move(x, y, z) for m, *_ in b.parts]; put(S, b); a = w * .40; face('sign', [[x - a, y + h - .012, z - .001], [x + a, y + h - .012, z - .001], [x + a, y + .012, z - .001], [x - a, y + .012, z - .001]])
 
 
 def portrait(S, im, name, key, dim=1.0):
@@ -106,7 +135,7 @@ def beyond(S, im, world, room=None, dim=.95):
 
 # ================================================================== the scenes
 FRONT = tc.Cam(cx=CX, cz=8.86, E=2.10, HZ=104., FL=960., th=0.0, ph=0.0)
-Z0_, Z1_ = 10.22, 11.30
+Z0_, Z1_ = 10.22, 11.50
 
 
 def lights(S, world, glow=1.5, table=1.0, x=None):
@@ -127,8 +156,9 @@ def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1,
 
 BOOT = 112.        # its sole away from us
 COM = [('hunt', 'rl_rearguard_horn', .25), ('road', 'rl_spurred_boot', .21), ('purge', 'rl_drum_of_the_charge', .23), ('delve', 'rl_canary_cage', .25), ('escort', 'rl_pilgrim_badge', .20)]
-SUP = [('food_2', .95, 10.575, .165), ('light_2', 1.15, 10.60, .16), ('fl_heal', 1.335, 10.60, .12), ('tools', .90, 10.345, .16), ('medicine', 1.085, 10.375, .115)]
-DX = (-1.42, -1.00, .97, 1.37)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
+SUP = [('food_2', .97, 10.61, .155), ('light_2', 1.165, 10.625, .15), ('fl_heal', 1.325, 10.615, .115), ('tools', .92, 10.43, .15), ('medicine', 1.115, 10.43, .11)]
+SN = [(-.005, -.080), (0, -.078), (0, -.072), (-.02, -.092), (.005, -.078)]
+DX = (-1.40, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
 PARTY = [('elementalist', -1.82, False, ('#3f7f98', '#1f4654')), ('duelist', -1.04, False, ('#98403c', '#541e1c')), ('bulwark', 1.10, True, ('#6478a4', '#323c56')), ('vessel', 1.92, True, ('#b3a588', '#6d6248'))]
 
 
@@ -142,7 +172,7 @@ def stub(S, cx, x, z, h=.15, k=.30):
 
 
 def supplies(S, cx):
-    for id, x, z, w in SUP: thing(S, id, cx + x, H, z, w, 'sup_' + id.split('_')[0])
+    for i, (id, x, z, w) in enumerate(SUP): n = id.split('_')[0]; thing(S, id, cx + x, H, z, w, 'sup_' + n); slip(S, 'note_' + n, cx + x + SN[i][0], z + SN[i][1], .150, .050, (3, -3, 4, -2, 2)[i], 30 + i)
 
 
 def vow(S, x, y, z, name, seed=1, c='#8a1f1a', s=1.0): put(S, vow_b(x, y, z, seed, c, s), name)
@@ -182,12 +212,12 @@ def mixk(c, on_): return RC.mixc(c, .8 if on_ else .45)
 RUL = (('drowned_king', True), ('bell_below', False), ('mother_of_brine', False)); NAMES = [q[0] for q in RUL]
 def dress(S, cx, party=PARTY, sup=True):
     folk(S, cx, party); supplies(S, cx) if sup else None
-    for i, p in enumerate(party): deck(S, cx + DX[i], H, 11.10, p[3], (-7, 4, -3, 6)[i], name='deck_%d' % i, seed=i + 2, w=.135)
+    for i, p in enumerate(party): hero_place(S, cx, i, p)
     stub(S, cx, -1.28, 10.50)
     slates(S, cx - .98, 10.60)
 
 
-def slates(S, x, z): vow(S, x, H, z, 'vow_0', 3, s=1.75)      # the vow sworn for this descent: the order's wax on two strips of linen
+def slates(S, x, z): vow(S, x, H, z, 'vow_0', 3, s=1.75); slip(S, 'slip_vow', x - .03, z - .215, .215, .080, 3, 9)      # the vow sworn for this descent: the order's wax on two strips of linen
 
 
 def pillow(S, x, z, w=.32, c=('#2c4470', '#16233e')):
@@ -217,18 +247,22 @@ def great_key(S, x, y, z, world=None, L=.235, ry=8, name='go'):
 
 
 KT = -10.
-def begin(S, cx, z=10.485, world=None): y = pillow(S, cx, z); great_key(S, cx, y + .002, z - .050, world)
+def begin(S, cx, z=10.50, world=None): ribbon(S, cx, 10.318); y = pillow(S, cx, z); great_key(S, cx, y + .002, z - .050, world)
 
 
+def hero_place(S, cx, i, p): deck(S, cx + DX[i], H, 11.17, p[3], (-7, 4, -3, 6)[i], name='deck_%d' % i, seed=i + 2, w=.135); slip(S, 'slip_%d' % i, cx + DX[i] * .985, 10.925, .245, .180, (3, -2, 2, -3)[i], i + 1)
 def commissions(S, cx, z=10.84):
     cloth(S, cx - .67, cx + .67, z - .165, z + .14, H, ('#4a2320', '#2c1412'))
-    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030, w * dict(delve=.56, purge=.60).get(n, .82), 'com_' + n, turn=BOOT if n == 'road' else None)
+    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030, w * dict(delve=.56, purge=.60).get(n, .82), 'com_' + n, turn=BOOT if n == 'road' else None); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .058, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)
+
+
+def where(S, cx): hanging(S, cx - 1.29, 2.015, 11.0); S.lamp((cx - 1.1, 2.25, 10.1), '#ffcf9a', .34, .1, 5, .5)
 
 
 def door(S):
     """we stand at the table before the open door; the company stands beside it. In the middle of the table the key lies on its cushion: take it, and the descent begins"""
-    cx = CX; board(S, cx); dress(S, cx); commissions(S, cx); begin(S, cx, world='drowned')
-    for i, (k, g) in enumerate(RUL): panel(S, cx + (i - 1) * .29, H, 11.225, .21, .30, 'ruler_%d' % i, g, seed=i)
+    cx = CX; board(S, cx); dress(S, cx); commissions(S, cx); begin(S, cx, world='drowned'); where(S, cx)
+    for i, (k, g) in enumerate(RUL): panel(S, cx + (i - 1) * .335, H, 11.205, .228, .325, 'ruler_%d' % i, g, seed=i, ry=(i - 1) * -9)
     return NAMES
 
 
@@ -271,8 +305,8 @@ WON = int(os.environ.get('WON', 148))
 def press(S):
     """the first descent is won: another door stands open, its key on the cushion; what was won lies stacked on the table, and the lantern is the way home"""
     cx = 1.94; board(S, cx); folk(S, cx); commissions(S, cx); begin(S, cx, world='rime'); stub(S, cx, -1.30, 10.46, .06, .34)
-    for i, p in enumerate(PARTY): deck(S, cx + DX[i], H, 11.10, p[3], (-7, 4, -3, 6)[i], name='deck_%d' % i, seed=i + 2, w=.135)
-    thing(S, 'rl_drowned_lantern', cx - .26, H, 11.13, .24, 'gift'); keys(S, cx - .52, 10.55, ['drowned', 'mire', 'foundry'], None, .80); wafers(S, WON, cx - .96, 10.50); lamp_home(S, cx + 1.13, 10.44)
+    for i, p in enumerate(PARTY): hero_place(S, cx, i, p)
+    where(S, cx); thing(S, 'rl_drowned_lantern', cx, H, 11.24, .26, 'gift'); slip(S, 'slip_gift', cx + .30, 11.205, .31, .130, -2, 51); slip(S, 'slip_won', cx - .96, 10.375, .24, .095, 2, 52); slip(S, 'slip_doors', cx - .50, 10.345, .21, .058, -3, 53); slip(S, 'slip_home', cx + 1.06, 10.345, .24, .095, -2, 54); keys(S, cx - .52, 10.55, ['drowned', 'mire', 'foundry'], None, .80); wafers(S, WON, cx - .96, 10.545); lamp_home(S, cx + 1.13, 10.445)
 
 
 def lamp_home(S, x, z):
@@ -323,7 +357,7 @@ def road(S, x0, x1, z, best=3):
             O = [(-.031, 0), (.033, 0), (.029, .062), (.020, .083), (.002, .091), (-.018, .084), (-.028, .060)]; b.stone(g(roughen(plate(A(O), .024, .004), .0010, 60, i, 2)), ('#a8a9a2', '#70726e')); b.paint(g(add([plate(A([(q, .030), (q + .0028, .030), (q + .0028, .042), (q, .042)]), .001).move(0, 0, -.0022) for q in np.linspace(-.016, .012, 5)] + [plate(arch(.016, .022) + (0, .050), .001).move(0, 0, -.0022)])), '#2a2826', ink=0); b.flame(tuple(g(Mesh(A([[.012, .088, .010]]), np.zeros((0, 3), int))).V[0]), .026)
         q = S.stage(A((x, H, zz - .03))); SPOTS['road_%d' % i] = [float(q[0]), float(q[1])]
     x = X[best * 2 - 1] + .030; zz = float(f(x)) - .012; b.iron(tube([(x, y, zz), (x + .002, y + .150, zz)], .0026, 7), 0, ('#8a6a3a', '#5a4020')); b.cloth(tk_flag(x + .002, y + .148, zz), ('#a82f26', '#5e1a16')); q = S.stage(A((x + .03, y + .15, zz))); SPOTS['best'] = [float(q[0]), float(q[1])]
-    put(S, b, 'road')
+    put(S, b, 'road'); S_[0] = S; [face('road_%d' % i, [[X[j] - .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .110], [X[j] - .10, H + .0065, z - .110]]) for i, j in ((0, 0), (1, 1), (2, 2), (3, 3))]; face('road_best', [[X[4] - .06, H + .0065, z - .040], [X[4] + .26, H + .0065, z - .040], [X[4] + .26, H + .0065, z - .110], [X[4] - .06, H + .0065, z - .110]])
 def tk_flag(x, y, z): g = grid(lambda u, v: (x + u * .066, y - v * (.040 - .0 * u) - .004 * np.sin(u * 5), z + .008 * np.sin(u * 6.5)), 14, 6); g2 = g.copy(); g2.F = g2.F[:, ::-1]; g2.V = g2.V + (0, 0, .0012); return add([g, g2])
 
 
@@ -333,20 +367,22 @@ def dusk(S, k=.12):
         if l['p'][2] > RZ - 1.1: l['k'] = l['k'] * k
     S.glows = [q for q in S.glows if not (q[0][2] > RZ - .8)]
 def endless(S):
-    """the endless descent: the company stands at the door that stands in no wall; on the table the road is laid out, world and waystone and world, and the key lies on its cushion"""
-    cx = EX; dusk(S); board(S, cx); S.lamp((cx, 1.1, 12.80), RC.GLOW[ENDLESS], 1.5, .25, 8, .45); S.lamp((cx - .5, 2.5, 11.0), '#ffd0a0', 1.5, .25, 6, .35); base.keeper_shadow(S, (cx, 0, 13.1), 2.6, .8); standing(S, cx, 12.95, ENDLESS); dress(S, cx, [(k, x + {'duelist': -.17, 'elementalist': -.10, 'bulwark': .20, 'vessel': .14}[k], f, c) for k, x, f, c in PARTY]); road(S, cx - .62, cx + .60, 10.94); begin(S, cx)
+    """the endless descent: the great door in the middle stands open on whatever comes; its chains and its lock lie where they fell. On the table the road is laid out, world and waystone and world, and the key lies on its cushion"""
+    cx = 0.; board(S, cx); where(S, cx); S.lamp((cx, 1.5, RZ - .6), '#8f7dff', 1.5, .5, 8, .35); dress(S, cx, [(k, x + {'duelist': -.12, 'elementalist': -.06, 'bulwark': .14, 'vessel': .10}[k], f, c) for k, x, f, c in PARTY]); road(S, cx - .62, cx + .60, 10.94); begin(S, cx)
 ENDLESS = 'spire'
 
 
 def main(a):
     n, out, sc, spp = a[0], a[1], float(a[2]) if len(a) > 2 else .5, float(a[3]) if len(a) > 3 else .45
-    q = SCENES[n]; S = church(q['cam']); lights(S, q['world'], x=q.get('x')); rulers = q['f'](S) or []; im = S.shot(sc, (-160, -100, 1760, 1100) if '--wide' in a else (0, 0, 1600, 1000), spp=spp).astype(np.float32)
+    q = SCENES[n]; (__import__('great_door').opened() if n == 'endless' else None); S = church(q['cam']); lights(S, q['world'], x=q.get('x')); rulers = q['f'](S) or []; im = S.shot(sc, (-160, -100, 1760, 1100) if '--wide' in a else (0, 0, 1600, 1000), spp=spp).astype(np.float32)
     for w in q.get('open', [q['world']]): im = beyond(S, im, w)
     for i, k in enumerate(rulers): im = portrait(S, im, 'ruler_%d' % i, k, 1.0 if i == 0 else .72)
     SPOTS['_cam'] = {k: float(v) for k, v in S.cam.items()}; SPOTS['_mid'] = [q.get('x') or S.cam['cx'], H, 10.8]
-    Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(out, quality=94); json.dump(SPOTS, open(out.rsplit('.', 1)[0] + '.json', 'w'), indent=1); print(out, im.shape)
+    if n == 'endless':                                                                   # the doorway is left clear: the swirl turns behind it
+        op = S.g['tag'] == {t: i for i, t in enumerate(S.tags)}['opens_great']; op = op * (1 - getattr(S, 'men', 0 * op)); ys, xs = np.nonzero(op > .5); sc_ = im.shape[1] / 1600; SPOTS['swirl'] = [float(xs.min() / sc_), float(ys.min() / sc_), float(xs.max() / sc_), float(ys.max() / sc_)]; Image.fromarray((np.dstack([np.clip(im, 0, 1), 1 - cv2.GaussianBlur(op.astype(np.float32), (0, 0), .5)]) * 255 + .5).astype(np.uint8), 'RGBA').save(out.replace('.jpg', '.png'))
+    Image.fromarray((np.clip(im, 0, 1) * 255 + .5).astype(np.uint8)).save(out, quality=94); SPOTS['_face'] = FACE; json.dump(SPOTS, open(out.rsplit('.', 1)[0] + '.json', 'w'), indent=1); print(out, im.shape)
 over = lambda px, sy0, sy1, z0=Z0_, z1=Z1_, cx=CX: tc.Cam(**ts.solve(H, z0, z1, sy0, sy1, px, cx))
 SIX = [w for w, _ in RC.LOWER]
 SCENES = dict(door=dict(cam=FRONT, f=door, world='drowned'), table=dict(cam=over(560, 985, 120), f=table, world='drowned'), pack=dict(cam=over(600, 1010, 40), f=pack, world='drowned'), press=dict(cam=tc.Cam(**dict(FRONT, cx=1.94)), f=press, world='rime', open=['rime', 'drowned', 'foundry']),
-              endless=dict(cam=tc.Cam(**dict(FRONT, cx=EX)), f=endless, world=ENDLESS, x=EX, open=[ENDLESS]))
+              endless=dict(cam=tc.Cam(**dict(FRONT, cx=0.)), f=endless, world='great', x=0., open=[]))
 if __name__ == '__main__': main(sys.argv[1:])

@@ -1905,6 +1905,21 @@ static func _close_descent() -> int:
 	meta.shape_history = (meta.get("shape_history", []) + [shape_id()]).slice(-6)   # read when the board is redrawn
 	return o
 
+## What this descent has earned so far, as _close_descent will count it (a ruler's hoard melted down comes on top): the Ostia that lie on the table at the threshold. It changes nothing.
+static func ostia_won() -> int:
+	var depth := current_layer()
+	var won: bool = r.outcome == "victory"
+	var o := 4 * depth + 20 * int(r.elites_won) + (60 if won else 0) + 3 * int(r.get("kills_foe", 0)) + 12 * int(r.get("kills_elite", 0)) + 10 * int(r.get("bounties", 0))
+	if won:
+		o += int(shape().get("ostia", 50)) + int(shape().get("ostia_per_layer", 0)) * depth
+		for b in meta.get("board", []):
+			if String(b.shape) == shape_id():
+				o = int(round(o * (float(Data.SHAPES.board.bonuses.ostia.mult) if String(b.bonus) == "ostia" else 1.0)))
+				break
+		if shape_id() == "hunt" and not meta.cleared.has(r.get("world", "drowned")):
+			o += 40
+	return int(round(o * vow_mult("ostia"))) if r.outcome != "abandoned" else int(round(o * float(Abbey.A.get("abandon", {}).get("ostia_mult", 0.5))))
+
 # ------------------------------------------------------------------ pressing on (Cole, 2026-12-16)
 ## After a won descent the company may press on into a second instead of going home: any shape, through any open door
 ## (the one this descent just opened among them). Deck, relics, gear, gold, supplies, wounds and stress go with it. The

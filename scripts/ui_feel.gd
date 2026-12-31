@@ -900,18 +900,26 @@ static func struck(icon: String) -> void:
 ## A card struck from a deck burns away where it lay.
 static func burn(cid: String) -> void:
 	hush()
-	Sfx.play("camp.rest", {"vol_db": -8.0, "pitch": 1.25})   # the fire takes it
 	if not _fresh() or _begin() <= 0.0:
+		Sfx.play("camp.rest", {"vol_db": -8.0, "pitch": 1.25})   # the fire takes it
 		return
+	if CardFate.ready_for(_main):                    # a knife pins it, and it burns from the wound
+		CardFate.play(_group(CardFate.STRIKE_S, true), _main, cid, _press.rect, true)
+		return
+	Sfx.play("camp.rest", {"vol_db": -8.0, "pitch": 1.25})
 	var h := _ghost(_group(0.95), {"card": cid}, _press.rect)
 	(h.get_meta("card") as UiCard).burn_away(0.6)
 
-## A card upgraded: its new face (standing at `r`) takes the seal and slides away into the deck.
-static func honed(cid: String, r: Rect2, to := Vector2(-1, -1)) -> void:
+## A card upgraded (`cid`: what it is now): a hammer falls on it and it is the better card. `r`: where its old face stood; without the great effect the new one takes the seal at `r` and slides into the deck.
+static func honed(cid: String, r: Rect2, to := Vector2(-1, -1), old := Rect2()) -> void:
 	hush()
-	Sfx.play("recruit", {"vol_db": -3.0})
 	if _begin() <= 0.0:
+		Sfx.play("recruit", {"vol_db": -3.0})
 		return
+	if CardFate.ready_for(_main):
+		CardFate.play(_group(CardFate.HONE_S, true), _main, cid, old if old.size.x > 0.0 else r, false)
+		return
+	Sfx.play("recruit", {"vol_db": -3.0})
 	var g := _group(0.95)
 	var h := _ghost(g, {"card": cid}, r)
 	_press_seal(h, Vector2(r.size.x * 0.39, -r.size.y * 0.406), r.size.x * 0.2, 0.7)   # where the card wears it

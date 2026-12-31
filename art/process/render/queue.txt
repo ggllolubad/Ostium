@@ -6,6 +6,11 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd sickbed_vk CASES="rest salve:salve bed:bed:salve chest:chest drink four:bed:chest:4" bash art/process/render/film.sh stills tests/sickbed_shot.gd sickbed 1600x1000:vulkan 2560x1080:vulkan
-cmd camp_vk CASES="drowned:way drowned:tend drowned:forge drowned:hone" bash art/process/render/film.sh stills tests/camp_shot.gd camp 1600x1000:vulkan
-cmd laid_chapter_vk SHOP=chapter ACTS="shut:vows;shut:callings;shut:decks" bash art/process/render/film.sh stills tests/laid_shot.gd laid_chapter 1600x1000:vulkan
+cmd hall_a bash -c 'cd art/abbey_mock/ink3 && for w in drowned mire baths; do python3 menus_set.py hall $w 1.6 .7; done'
+cmd hall_b bash -c 'cd art/abbey_mock/ink3 && for w in pits foundry coast; do python3 menus_set.py hall $w 1.6 .7; done'
+cmd hall_c bash -c 'cd art/abbey_mock/ink3 && for w in fleet rime barrow; do python3 menus_set.py hall $w 1.6 .7; done'
+cmd hall_d bash -c 'cd art/abbey_mock/ink3 && for w in hive spire silence; do python3 menus_set.py hall $w 1.6 .7; done'
+cmd hall_e bash -c 'cd art/abbey_mock/ink3 && for w in pyre garden sky great; do python3 menus_set.py hall $w 1.6 .7; done'
+cmd setting_desk bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py desk 2.0 .7'
+cmd setting_packs bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py packs 2.0 .7'
+cmd setting_heap bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py heap 2.0 .6'
