@@ -16,9 +16,9 @@ Image.MAX_IMAGE_PIXELS = None; ART = rm.R + "assets/art/rooms/"; S = 3.5; BOOK =
 # rows: the part of the picture a wave can reach. sea: how high it lies, how large its waves are drawn, how high near the shore and far out; out: from where to where that goes over; as in the room's .cpp
 SEAS = {
     "coast_boss": dict(rows=[196, 420], sea=[-.42, 1., .10, .65], out=[9.5, 17], dir=[-.10, -.995], breaker=[1.50, 8.9, 1.5, 13.0], far=120, airz=[14, 60, .55], bright=[.27, .19, 1.0]),
-    "coast_cliffs": dict(rows=[270, 392], sea=[-.24, 1.7, .07, .34], out=[11, 17], dir=[.10, -.995], far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
-    "coast_cove": dict(rows=[262, 392], melt=[14.7, 15.6], under=[800, 962], sea=[-.35, 1.7, .05, .36], out=[15.4, 21], dir=[.12, -.99], far=90, airz=[14, 60, .6], bright=[-.12, .25, 1.0]),
-    "coast_light": dict(rows=[284, 624], sea=[-30., 4.55, .31, .31], out=[9, 17], dir=[.40, -.917], far=206, flat=206, airz=[80, 400, .5], bright=[0, .4, .25], plate=False, froth=.9, far_foam=.75, tone=dict(white=[.60, .67, .70])),
+    "coast_cliffs": dict(rows=[270, 392], sea=[-.24, 1.2, .05, .40], out=[11, 17], dir=[.10, -.995], breaker=[.62, 11.6, -11.0, 11.0], far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
+    "coast_cove": dict(rows=[262, 392], froth=.55, melt=[14.7, 18.0], under=[800, 962], sea=[-.35, 1.7, .05, .36], out=[15.4, 21], dir=[.12, -.99], far=90, airz=[14, 60, .6], bright=[-.12, .25, 1.0]),
+    "coast_light": dict(rows=[284, 624], sea=[-30., 4.55, .31, .31], out=[9, 17], dir=[.40, -.917], far=206, flat=206, airz=[80, 400, .5], bright=[0, .4, .25], plate=False, froth=1.35, far_foam=.75, tone=dict(white=[.72, .79, .82], thin=[.10, .15, .18])),
 }
 
 

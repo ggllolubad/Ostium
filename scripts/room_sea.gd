@@ -63,14 +63,14 @@ func tick(t: float) -> void:
 	for i in 2:
 		var turn := t / float(b[3]) + 0.5 * i
 		for j in 6:
-			var x := float(b[2]) + 1.4 + 0.9 * j
+			var x := maxf(float(b[2]) + 1.4, -4.0) + (0.9 if float(b[2]) > -4.0 else 1.9) * j
 			var u := turn - 0.030 * (x - float(b[2]))
 			var id := floorf(u) * 6.0 + j
 			if fposmod(u, 1.0) > 0.63 and fposmod(u, 1.0) < 0.75 and id > float(_fell[i]):
 				_fell[i] = id
 				var z := float(b[1]) - 0.7
-				var k := 652.0 / z
-				var at := RoomAlive.seen(x + randf_range(-0.2, 0.2), float(data.sea[0]) + 0.75, z)
+				var k := 652.0 / z * clampf(float(b[0]) / 1.5, 0.4, 1.0)      # as large as the wave that throws it
+				var at := RoomAlive.seen(x + randf_range(-0.2, 0.2), float(data.sea[0]) + 0.5 * float(b[0]), z)
 				_spray(at - position, k)
 				Elements.smoke(self, at - position, 1.9 * k, 1.5, Color(0.86, 0.91, 0.92, 0.42), {"rise": Vector2(randf_range(-6.0, 6.0), -26.0), "from": 3.0})
 

@@ -70,7 +70,7 @@ func set_room(room: String, layers: Array) -> void:
 		_hang = RoomHang.of(room, d.hangs, map)
 		if _hang != null:
 			add_child(_hang)
-			move_child(_hang, behind.get_index())      # the rain that falls behind the fighters falls before it, or is hidden by it (the map)
+			move_child(_hang, behind.get_index() + 1)      # before the rain that falls behind the fighters: most of that is farther off than what hangs
 	for f in d.get("fires", []):
 		_light_fire(f, map, room.begins_with("pyre"), room.begins_with("pits"))
 	var flow: ImageTexture = StageLight._half(d.map) if d.has("map") else null
@@ -146,10 +146,8 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 		for i in 2:
 			fl.append({"at": Vector2(x0 + wide * (0.44 + 0.12 * i), (float(f.y) - 0.015 * h) * 470.0 / 480.0), "tall": h * 1.45 * [1.0, 0.86][i], "wide": 0.62, "torn": i == 1, "crisp": 0.9, "gain": 2.6, "smoke": 0.35})
 	# beds of flame side by side, two deep, each at another moment of the same fire; never drawn out in width: a long low fire is many small ones
-	var w := maxf(h * 0.95, 6.0)
-	if wide < h * 0.4:      # what is seen of it is narrow: a throat, or a hearth behind a pillar
-		w = maxf(wide * 1.3, h * 0.72)
-	var high := minf(1.45, h / w / 0.86)
+	var w := maxf(minf(h * 0.95, maxf(wide * 1.22, h * 0.52)), 6.0)      # never wider than what it burns on
+	var high := minf(1.9, h / w / 0.86)
 	var n := clampi(ceili(wide / (w * 0.72)), 1, 9)
 	for row in (0 if throat else 2):
 		for i in (n if row == 0 else maxi(1, n - 1)):
@@ -159,7 +157,7 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 			elif wide > w:
 				u = lerpf(0.36 * w / wide, 1.0 - 0.36 * w / wide, u)
 			var k := (1.0 if row == 0 else 0.78) * rng.randf_range(0.90, 1.08)
-			fl.append({"at": Vector2(x0 + wide * u, (float(f.y) + (0.0 if row == 0 else 0.035) * h) * 470.0 / 480.0), "bed": w * k, "high": high, "gain": 2.5, "crisp": 0.9, "hue": hue, "smoke": 0.3, "phase": (float(i) + 0.5 * row) / n + 0.13 * row})
+			fl.append({"at": Vector2(x0 + wide * u, (float(f.y) + (0.0 if row == 0 else 0.035) * h) * 470.0 / 480.0), "bed": w * k, "high": high, "gain": 3.4 if black else 2.5, "crisp": 0.9, "hue": hue, "smoke": 0.3, "phase": (float(i) + 0.5 * row) / n + 0.13 * row})
 	var b := FireBed.new().setup(fl, int(x0))
 	b.calm = UiStyle.reduced_motion()
 	b.in_room(map, float(f.z))

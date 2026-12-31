@@ -45,19 +45,19 @@ void fragment() {
 	float r_ = mix(1.0, smoothstep(-0.02, 0.24, up + 0.10 * (fnoise(vec2(UV.x * 7.0, frame * 0.25)) - 0.5)), root_soft);
 	I *= r_; s.b *= r_;
 	if (root_soft < 0.5 && root_v > 0.94) { I *= smoothstep(0.0, 0.05, 1.0 - UV.y - 0.012 - 0.05 * fnoise(vec2(UV.x * 11.0, frame * 0.12))); }      // a bed of it ends below in coals and gaps, not in a line
-	if (crisp > 0.0) { float k = smoothstep(0.055, 0.30, I); I = mix(I, k * (0.13 + 0.80 * smoothstep(0.12, 1.05, I)), crisp); h = mix(h, floor(h * 6.0 + 0.5 + 0.35 * (fnoise(UV * vec2(9.0, 14.0) + frame * 0.1) - 0.5)) / 6.0, crisp * 0.45); }
+	if (crisp > 0.0) { float k = smoothstep(0.055, 0.30, I); I = mix(I, k * (0.20 + 0.76 * smoothstep(0.12, 1.05, I)), crisp); h = mix(h, floor(h * 6.0 + 0.5 + 0.35 * (fnoise(UV * vec2(9.0, 14.0) + frame * 0.1) - 0.5)) / 6.0, crisp * 0.45); }
 	float hold = smoothstep(0.0, 0.35, fade * 1.35 - (1.0 - s.r));
 	I *= hold;
 	// the colours soot has at its heat: deep red, orange, straw; never white but at the thickest
 	vec3 c = vec3(1.25 * h + 0.10, 0.62 * pow(max(h - 0.10, 0.0), 1.55), 0.40 * pow(max(h - 0.46, 0.0), 2.2));
 	if (hue > 1.5) { c = vec3(0.52 * pow(h, 1.3), 0.60 * h, 0.07 * h * h) * 0.8; }
 	else if (hue > 0.5) { float e = 1.0 - smoothstep(0.06, 0.80, I); c = mix(vec3(0.10, 0.05, 0.20), vec3(0.50, 0.24, 0.92), e) * (0.35 + 0.65 * h);
-		if (crisp > 0.0) { float core = smoothstep(0.34, 0.80, I); c = mix(mix(vec3(0.30, 0.12, 0.66), vec3(0.95, 0.72, 1.35), smoothstep(0.06, 0.30, I)), vec3(0.045, 0.02, 0.08), core); } }      // black at the heart, a pale violet skin round it, dark at the tips
+		if (crisp > 0.0) { c = mix(vec3(0.20, 0.06, 0.46), vec3(1.05, 0.80, 1.45), smoothstep(0.08, 0.75, I)) * (0.7 + 0.5 * h); } }      // in an inked room: a pale heart, violet, dark at the tips
 	vec3 e = c * I * gain;
 	e = 1.0 - exp(-e * 1.25);
 	float sm = s.b * smoke * mix(0.4, 1.0, hold) * smoothstep(0.0, 0.25, fade);
 	vec2 suv = stage_uv(world);
 	vec3 soot = vec3(0.055, 0.050, 0.048) + 0.13 * side_of(suv, 2) + e * 0.12;
-	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, mix(0.75, 0.40, crisp), I) * mix(0.80, 0.96, crisp) : mix(I * 0.55, smoothstep(0.0, 0.42, I) * 0.97, crisp)), 0.0, 1.0);
+	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, mix(0.75, 0.40, crisp), I) * mix(0.80, 0.96, crisp) : mix(I * 0.55, smoothstep(0.0, 0.22, I) * 0.97, crisp)), 0.0, 1.0);
 	COLOR = vec4(e + soot * sm * (1.0 - I), a) * COLOR.a * clear;
 }

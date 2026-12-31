@@ -11,6 +11,7 @@ const WATER := preload("res://shaders/fx_water.gdshader")
 const ICE := preload("res://shaders/fx_ice.gdshader")
 const ORB := preload("res://shaders/fx_orb.gdshader")
 const VOID := preload("res://shaders/fx_void.gdshader")
+const BAND := preload("res://shaders/fx_band.gdshader")
 const SHEETS := {   # picture sheet, grid, frames, one frame's size
 	"hold": [preload("res://assets/fx/fire_hold.png"), Vector2(8, 6), 48, Vector2(128, 256)],
 	"bed": [preload("res://assets/fx/fire_bed.png"), Vector2(12, 8), 96, Vector2(204, 234)],
@@ -279,6 +280,8 @@ static func crown(layer: Node, at: Vector2, wide: float, delay := 0.0, kind := C
 	var m: ShaderMaterial = r.material
 	sheet(m, "crown")
 	_wet(m, kind)
+	if wide < 40.0 and kind == CLEAR:      # a small one is a wet ring and no more: drawn whole it is a pinch of white grit
+		r.modulate.a = 0.38
 	m.set_shader_parameter("bend", 12.0)
 	r.scale.x = 1.0 if randf() < 0.5 else -1.0
 	m.set_shader_parameter("flip", r.scale.x)
@@ -1011,40 +1014,67 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 					r.scale = Vector2.ONE * smoothstep(0.0, 0.12, v) * (1.0 - 0.6 * smoothstep(0.86, 1.0, v))
 					r.modulate.a = 1.0 - smoothstep(0.86, 1.0, v), 0.0, 1.0, dur)
 			tw.tween_callback(func(): for r in two: if is_instance_valid(r): r.queue_free())
-	var kind: Dictionary = CLEAR if e == "water" else VENOM
-	var steps: int = {"fire": 34, "lightning": 13, "water": 22, "toxin": 22, "void": 24, "frost": 8}.get(e, 20)
+	if e in ["water", "toxin", "void", "fire"]:      # a band of it, unbroken, that runs round him; at the end it draws in to him and sinks away
+		var box := Vector2(R * 2.0 + 60.0, R * 0.44 + 70.0)
+		var halves := []
+		for front in [-1.0, 1.0]:
+			var r := quad(back if front < 0.0 else layer, BAND, feet_, box, Vector2(0.5, 0.5))
+			var m: ShaderMaterial = r.material
+			m.set_shader_parameter("kind", {"water": 0, "toxin": 1, "void": 2, "fire": 3}[e])
+			m.set_shader_parameter("front", front)
+			m.set_shader_parameter("room", box)
+			m.set_shader_parameter("from", a0)
+			m.set_shader_parameter("way", way)
+			m.set_shader_parameter("thick", {"water": 11.5, "toxin": 9.5, "void": 8.5, "fire": 5.0}[e])
+			halves.append(r)
+		var t0 := randf() * 9.0
+		var tw := layer.create_tween()
+		tw.tween_method(func(u: float) -> void:
+			for r in halves:
+				if not is_instance_valid(r):
+					continue
+				var m: ShaderMaterial = r.material
+				var in_ := smoothstep(0.76, 1.0, u)
+				m.set_shader_parameter("now", t0 + u * dur)
+				m.set_shader_parameter("reach", smoothstep(0.0, 0.40, u) * 1.12)
+				m.set_shader_parameter("ab", Vector2(R, R * 0.21) * (1.0 - 0.42 * in_))
+				m.set_shader_parameter("fade", 1.0 - smoothstep(0.84, 1.0, u))
+				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset, 0.0, 1.0, dur + 0.15)
+		tw.tween_callback(func(): for r in halves: if is_instance_valid(r): r.queue_free())
+		if e == "water":
+			for i in 7:
+				var a := a0 + way * TAU * (i + 0.5) / 7.0
+				drip(back if sin(a) < 0.0 else layer, feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - tall * 0.70), feet_.y + sin(a) * R * 0.20, 0.25 + 0.11 * i, CLEAR)
+		if e == "fire":      # and it burns: small tongues stand up from it wherever it has come, each for a moment
+			for i in 40:
+				if not ok(layer) or not ok(back):
+					return
+				var u := i / 40.0
+				for k in 3:
+					var a := a0 + way * TAU * randf() * minf(1.0, smoothstep(0.0, 0.40, u) * 1.05)
+					var shut := 1.0 - 0.42 * smoothstep(0.76, 1.0, u)
+					var big := randf()
+					flame(back if sin(a) < 0.0 else layer, feet_ + Vector2(cos(a) * R * shut, sin(a) * R * 0.21 * shut - tall * (0.70 + 0.10 * smoothstep(0.35, 1.0, u))), lerpf(24.0, 62.0, big * big) * (1.0 - 0.6 * smoothstep(0.7, 1.0, u)), randf_range(0.22, 0.40), {"smoke": 0.0, "wind": Vector2(sin(a) * way * 0.25, 0.0)})
+				if i % 5 == 0:
+					embers(layer, feet_ + Vector2(randf_range(-R, R), -tall * 0.75), 2, 0.25, Vector2(0, -1), 40.0)
+				await wait(layer, dur / 40.0)
+		return
+	var steps: int = {"lightning": 13, "frost": 8}.get(e, 20)
 	for i in steps:
 		if not ok(layer) or not ok(back):
 			return
 		var u := float(i) / (steps - 1)
 		var gone := 1.0 - smoothstep(0.80, 1.0, u)
 		match e:
-			"fire":      # three tongues that run after each other, each with a tail
-				for j in 6:
-					var k := j / 2
-					var u2 := u + (0.5 / steps if j % 2 else 0.0)
-					var q: Array = at.call(u2, TAU * k / 3.0 * smoothstep(0.0, 0.3, u2), 0.36 + 0.13 * k)
-					var tail := Vector2(-sin(q[2]), 0.0) * way * -0.45
-					flame(back if q[1] else layer, q[0], randf_range(38.0, 50.0) * (0.55 + 0.45 * gone), 0.34, {"torn": false, "smoke": 0.0, "wind": tail})
-					if j % 2 == 0 and i % 6 == k:
-						embers(back if q[1] else layer, q[0], 2, 0.25, Vector2(0, -1), 40.0)
 			"lightning":      # a hoop of it that crackles; it never comes nearer than an arm's length
-				for k in 9:
-					var a := TAU * k / 9.0
-					var b_ := TAU * (k + 1) / 9.0
-					var h := tall * (0.74 + 0.26 * smoothstep(0.55, 1.0, u)) + 5.0 * sin(3.0 * a + 9.0 * u)
+				var n := 16
+				var at_ := func(k: int) -> Vector2:
+					var a := TAU * k / n
+					return feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - tall * (0.74 + 0.26 * smoothstep(0.55, 1.0, u)) - 5.0 * sin(3.0 * a + 9.0 * u))
+				for k in n:
+					var a := TAU * (k + 0.5) / n
 					if gone > 0.05 and (u > 0.18 or absf(angle_difference(a, a0)) < TAU * (0.1 + u * 2.4)):
-						stroke(back if sin((a + b_) * 0.5) < 0.0 else layer, feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - h), feet_ + Vector2(cos(b_) * R, sin(b_) * R * 0.20 - h), {"w": 1.7 * gone + 0.3, "jag": 0.13, "forks": 1 if k % 3 == 0 else 0, "last": 0.13})
-			"water", "toxin":      # three streams after each other
-				for k in 3:
-					var q: Array = at.call(u, TAU * k / 3.0 * smoothstep(0.0, 0.3, u), 0.36 + 0.13 * k)
-					var q2: Array = at.call(minf(1.0, u + 0.12), TAU * k / 3.0 * smoothstep(0.0, 0.3, u), 0.36 + 0.13 * k)
-					if gone > 0.1:
-						gout(back if q[1] else layer, q[0], q2[0], 0.20, 29.0 * (0.5 + 0.5 * gone), kind, 0.0)
-			"void":      # rags of the dark; nothing behind it is bent
-				for k in 3:
-					var q: Array = at.call(u, TAU * k / 3.0 * smoothstep(0.0, 0.3, u), 0.40 + 0.13 * k)
-					smoke(back if q[1] else layer, q[0], 62.0 * (0.5 + 0.5 * gone), 0.42, Color(0.07, 0.03, 0.13, 0.95), {"from": 3.0, "rise": Vector2(0, -8), "thick": 1.3})
+						stroke(back if sin(a) < 0.0 else layer, at_.call(k), at_.call(k + 1), {"w": 1.6 * gone + 0.3, "jag": 0.09, "forks": 1 if k % 5 == 0 else 0, "last": 0.13})
 			"frost":
 				var q: Array = at.call(u, 0.2, 0.30)
 				smoke(back if q[1] else layer, q[0], 70.0, 0.7, Color(COLD, 0.22), {"from": 5.0, "rise": Vector2(0, 8)})

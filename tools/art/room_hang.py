@@ -25,7 +25,7 @@ def wash():      # the linen on the line in the grotto (brine_things.h)
     A, B = np.array([-4.75, 3.7, 8.1]), np.array([-.72, 3.80, 11.9]); out = []
     for u, w, l, k, n in ((.13, .17, .62, 0, 1), (.27, .34, .86, 1, 2), (.42, .13, 1.02, 3, 3), (.55, .36, .58, 2, 4), (.71, .30, .8, 1, 6), (.85, .14, .8, 3, 7)):
         c = A + (B - A) * u; c[1] -= .42 * 4 * u * (1 - u); q = w * .95 + .12
-        out.append(dict(name=f"wash{n}", box=[c[0] - q, c[0] + q, c[1] - l - .3, c[1] + .16, c[2] - q, c[2] + q], ids=[f"LINEN+{100 * n}"], peg=[round(float(v), 3) for v in c], heavy=.8 if w < .2 else 1.1, wind=.42 if w < .2 else .3, most=7 if w < .2 else 3.5))
+        out.append(dict(name=f"wash{n}", box=[c[0] - q, c[0] + q, c[1] - l - .3, c[1] + .16, c[2] - q, c[2] + q], ids=[f"LINEN+{100 * n}"], peg=[round(float(v), 3) for v in c], heavy=.8 if w < .2 else 1.1, wind=.70 if w < .2 else .5, most=11 if w < .2 else 6))
     return out
 
 
@@ -50,15 +50,16 @@ HANGS = {
     "foundry_mould": [dict(name="bell", box=[-7.8, -5.7, 2.6, 4.62, 9.6, 11.6], ids=["BRONZE"], peg=[-6.75, 4.60, 10.6], heavy=7, wind=.3, most=3)],
     "foundry_floor": [dict(name="bell", box=[.3, 1.6, 2.2, 4.6, 13.2, 14.4], ids=["BRONZE", "IRON"], peg=[.95, 4.5, 13.85], heavy=3, wind=.4, most=4)],
     # the canaries' cages under the chapel's vault
-    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], peg=[x, top - .05, z], heavy=.8, wind=.30, most=6) for i, (x, y, z, top) in enumerate(CAGES)],
+    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], peg=[x, top - .05, z], heavy=.8, wind=.45, most=8) for i, (x, y, z, top) in enumerate(CAGES)]
+        + [dict(name="crown", box=[-.95, .95, 2.85, 4.56, 10.45, 12.35], ids=["IRON", "WAX", "FLAME"], peg=[0, 4.56, 11.4], heavy=2.5, wind=.45, most=5)],
     "pits_boss": [lan("lantern", -3.52, 3.15, 9.42, .70, "HORN", .4)],
     # the cold rooms
     "rime_crevasse": [dict(name="bucket", box=[.45, 1.45, 3.35, 12.5, 13.0, 14.0], ids=["IRON"], peg=[.95, 9.5, 13.5], heavy=1.6, wind=.6, most=3)],
     "fleet_deck": [lan("mast", 2.21, 2.47, 8.49, .62, "LAMPG", .9)],
-    "silence_camp": [dict(name=f"mask{i}", box=[x - .37, x + .37, y - .80, y + .05, 14.6, 15.6], ids=["MASK", "DARK"], peg=[x, y + .05, 15.13], heavy=.9, wind=.75, most=12) for i, (x, y) in enumerate(cord((-4.75, 3.15), (1.3, 3.05), .42, (k + .5) / 8) for k in range(8))]
-        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=1, wind=.6, most=8) for i in range(11)]
-        + [dict(name="pot", box=[0., .95, .50, 2.12, 10.15, 11.05], ids=["POT"], peg=[.47, 2.15, 10.6], heavy=2.5, wind=.7, most=5)],
-    "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.9, wind=.75, most=12) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
+    "silence_camp": [dict(name=f"mask{i}", box=[x - .37, x + .37, y - .80, y + .05, 14.6, 15.6], ids=["MASK", "DARK"], peg=[x, y + .05, 15.13], heavy=.8, wind=1.3, most=22) for i, (x, y) in enumerate(cord((-4.75, 3.15), (1.3, 3.05), .42, (k + .5) / 8) for k in range(8))]
+        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=.8, wind=1.1, most=15) for i in range(11)]
+        + [dict(name="pot", box=[0., .95, .50, 2.12, 10.15, 11.05], ids=["POT"], peg=[.47, 2.15, 10.6], heavy=1.6, wind=1.0, most=8)],
+    "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.8, wind=1.3, most=22) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
     # others
     "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)],
     "spire_boss": [lan("lantern", -5.35, 2.75, 8.3, .6, "LGLOW", .3, up=6.4, most=4)],

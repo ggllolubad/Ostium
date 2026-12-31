@@ -194,7 +194,7 @@ void fragment() {
 			fo = max(fo, (1.0 - face) * q.fallen * net(at.xz * 1.2, 0.8) * smoothstep(0.02, 0.2, q.w));
 		}
 		vec3 fw = white * (0.62 + 0.30 * clamp(0.5 + lean.y * 2.0 + 0.4 * soft_noise(s * 2.1), 0.0, 1.0)) * mix(1.0, 0.80, smoothstep(12.0, 40.0, zs / sea.y));      // foam has its own light and shade: it is heaped, not painted flat
-		c = mix(c, fw, fo);
+		c = mix(c, fw, fo * mix(1.0, 0.55 + 0.4 * soft_noise(s * vec2(2.6, 1.0) + now * 0.3), foot));
 		// the pen: a dark line along the top of a wave that stands before something farther off, broken where it falls white
 		vec2 ov = over(ray, zs); float ln = max(smoothstep(0.004, -0.010, ov.x), 0.55 * smoothstep(0.004, -0.012, ov.y));
 		c = mix(c, deep * 0.55, ln * (1.0 - mix(0.72, 0.25, smoothstep(9.0, 13.0, zs)) * max(fo, q.fallen)) * smoothstep(30.0 * sea.y, 12.0 * sea.y, zs) * 0.9);
@@ -208,6 +208,6 @@ void fragment() {
 	vec3 F = thrown_on(world, vec3(0.0, 0.3, 0.95), 0.0) * 0.76 * mix(0.06, 1.0, smoothstep(30.0, 11.0, zs > 0.0 ? zs : 99.0));
 	COLOR.rgb = COLOR.rgb * (1.0 + F * 1.2) + max(F, vec3(0.0)) * 0.03;
 	COLOR.a *= smoothstep(0.0, 0.004, UV.y);
-	if (melt.y > melt.x && ray.y < 0.0) { COLOR.a *= smoothstep(melt.x, melt.y, min(zs > 0.0 ? zs : 999.0, (sea.x - 1.2) / ray.y) + 0.2 * sin(ray.x * 40.0 + now * 0.7)) * smoothstep(far_z * 0.80, far_z * 0.50, (sea.x - 1.2) / ray.y); }
+	if (melt.y > melt.x && ray.y < 0.0) { COLOR.a *= max(smoothstep(under.x, under.x + 6.0, rp.x) * step(rp.x, under.y) * step(1.0, under.y), smoothstep(melt.x, melt.y, min(zs > 0.0 ? zs : 999.0, (sea.x - 1.2) / ray.y) + 0.2 * sin(ray.x * 40.0 + now * 0.7))) * smoothstep(far_z * 0.80, far_z * 0.50, (sea.x - 1.2) / ray.y); }
 	COLOR *= vcol;
 }

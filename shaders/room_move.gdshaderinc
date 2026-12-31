@@ -81,7 +81,7 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	c = mix(c, calm, max(mix(0.22, 0.92, go), (1.0 - go) * clamp(0.62 * patch_ * gust + 0.55 * smoothstep(0.10, 0.45, abs(up)), 0.0, 0.85)));
 	if (go < 0.5) {      // a light mirrored in it is the first thing a ripple breaks: the drawing stays where it is, but the water shows it only between its dashes
 		float over = smoothstep(0.10, 0.34, dot(c - calm, vec3(0.30, 0.55, 0.15)));
-		c = mix(c, calm * 1.25, over * smoothstep(-0.10, 0.16, up + 0.35 * (texture(ripples, vec2(rp.x / 60.0, rp.y / 11.0 - now * 0.55)).b - 0.5)) * 0.92);
+		c = mix(c, calm * 1.25, over * smoothstep(-0.10, 0.16, up * 0.6 + 1.5 * (texture(ripples, vec2(rp.x / 130.0 + now * 0.02, rp.y / 26.0 - now * 0.22)).b - 0.5)) * 0.94);
 	}
 	vec3 w = c * (1.0 + clamp(up, -0.4, 0.4) * 0.6);
 	w = mix(w, c * 0.52, deep * mix(0.75, 1.0, far));
@@ -110,7 +110,7 @@ vec3 falling(vec3 c, vec3 calm, vec2 rp) {
 		float m = fall_k[i].x, v = fall_k[i].y; vec2 p = vec2(rp.x - b.x, rp.y - b.z) * m;      // metres from its top corner
 		// how much of it is hereabouts: the pieces looked at from above and below at once
 		float g = 0.0, wide = 0.0;
-		for (int k = -4; k <= 4; k++) { float y = clamp(rp.y + float(k) * 4.0, b.z + 1.0, b.w - 1.0), q = 1.0 - abs(float(k)) / 6.0; g += (is_fall(vec2(rp.x - 1.4, y)) + is_fall(vec2(rp.x + 1.4, y)) + 2.0 * is_fall(vec2(rp.x, y))) * 0.25 * q; wide += q; }
+		for (int k = -4; k <= 4; k++) { float y = clamp(rp.y + float(k) * 6.5, b.z + 1.0, b.w - 1.0), q = 1.0 - abs(float(k)) / 6.0; g += (is_fall(vec2(rp.x - 1.4, y)) + is_fall(vec2(rp.x + 1.4, y)) + 2.0 * is_fall(vec2(rp.x, y))) * 0.25 * q; wide += q; }
 		g /= wide;
 		float drop_ = max(p.y, 0.0), t = now * v;
 		// threads: long, drawn out by the fall, faster the farther they have come; two sheets one behind the other
@@ -123,8 +123,7 @@ vec3 falling(vec3 c, vec3 calm, vec2 rp) {
 		if (rp.y < b.z + 1.0) { body = in_ * smoothstep(4.2, 2.2, lip); }
 		if (body <= 0.01) { continue; }
 		vec3 w = mix(c * 0.62 + calm * 0.16, white, th * 0.80);
-		w = mix(w, white * 1.06, smoothstep(3.6, 1.2, abs(lip - 1.2)) * in_ * 0.55);      // the light on its rounded shoulder
-		w *= 1.0 - 0.22 * smoothstep(-2.0, -5.0, lip) * smoothstep(-13.0, -7.0, lip);            // and the shade under it
+		w = mix(calm * 0.50, w, smoothstep(-3.0, 9.0, rp.y - b.z));      // it comes out of the dark of the arch and only lightens as it falls
 		// where it strikes the basin it breaks up in white, soft and never twice alike
 		float foot = smoothstep(9.0, 0.0, b.w + 3.0 - rp.y - 5.0 * texture(ripples, vec2(p.x / 1.1 + now * 0.21, p.y / 0.9 - now * 0.6)).b);
 		w = mix(w, white * 1.05, foot * 0.75);

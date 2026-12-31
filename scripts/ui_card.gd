@@ -777,7 +777,7 @@ static func ink_splatter(layer: Node, at: Vector2, k := 1.0, tint := Color(0, 0,
 		s.rotation = rng.randf() * TAU
 		s.scale = Vector2.ONE * 0.05 * k
 		layer.add_child(s)
-		var a := rng.randf() * TAU
+		var a := PI + rng.randf() * PI      # up and to the sides: never over whoever plays it
 		var dist := rng.randf_range(50.0, 120.0) * k
 		var sz := rng.randf_range(0.18, 0.42) * k
 		var tw := s.create_tween().set_parallel(true)
