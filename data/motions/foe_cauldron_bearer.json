@@ -13,5 +13,679 @@
  "dyn": {
   "pot_n": "plumb",
   "pot_f": "plumb"
+ },
+ "intents": {
+  "Empty a Cauldron": "empty",
+  "Yoke Swing": "swing",
+  "Back to the Furnace": "furnace",
+  "Shoulder Barge": "barge"
+ },
+ "empty": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "io",
+    "b": {
+     "torso": -7,
+     "head": -4,
+     "yoke": -5
+    },
+    "pel": [
+     -8,
+     6
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.34,
+    "e": "lin",
+    "b": {
+     "torso": -9,
+     "head": -6,
+     "yoke": -8
+    },
+    "pel": [
+     -10,
+     7
+    ],
+    "lean": -3
+   },
+   {
+    "t": 0.46,
+    "e": "in",
+    "b": {
+     "torso": 24,
+     "head": 12,
+     "yoke": 17
+    },
+    "pel": [
+     14,
+     26
+    ],
+    "lean": 6
+   },
+   {
+    "t": 0.52,
+    "e": "out",
+    "b": {
+     "torso": 27,
+     "head": 14,
+     "yoke": 22
+    },
+    "pel": [
+     15,
+     30
+    ],
+    "lean": 6
+   },
+   {
+    "t": 0.74,
+    "e": "lin",
+    "b": {
+     "torso": 25,
+     "head": 13,
+     "yoke": 20
+    },
+    "pel": [
+     14,
+     28
+    ],
+    "lean": 6
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "yoke": 0
+    },
+    "pel": [
+     0,
+     0
+    ],
+    "lean": 0
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.6,
+  "fx": "quake",
+  "top": 0.34,
+  "cues": [
+   {
+    "do": "splash",
+    "on": "pot_f",
+    "t": 0.24,
+    "at": [
+     85,
+     520
+    ],
+    "size": 110,
+    "way": [
+     0.4,
+     1
+    ]
+   },
+   {
+    "do": "splash",
+    "on": "pot_f",
+    "t": 0.47,
+    "at": [
+     85,
+     520
+    ],
+    "size": 300,
+    "way": [
+     1,
+     0.4
+    ]
+   },
+   {
+    "do": "steam",
+    "on": "pot_f",
+    "t": 0.47,
+    "at": [
+     85,
+     520
+    ],
+    "till": 0.72,
+    "every": 0.02,
+    "size": 180,
+    "way": [
+     0.8,
+     -0.5
+    ],
+    "go": 150
+   },
+   {
+    "do": "splash",
+    "on": "pot_f",
+    "t": 0.51,
+    "at": [
+     85,
+     520
+    ],
+    "size": 260,
+    "way": [
+     1,
+     0.5
+    ]
+   },
+   {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     300,
+     0
+    ],
+    "what": "along",
+    "for": 0.2,
+    "of": "water",
+    "hard": 1.4,
+    "t": 0.52
+   },
+   {
+    "do": "steam",
+    "on": "foe",
+    "t": 0.6,
+    "at": [
+     0,
+     -40
+    ],
+    "till": 0.76,
+    "every": 0.04,
+    "size": 170,
+    "way": [
+     0,
+     -1
+    ],
+    "go": 90
+   },
+   {
+    "do": "crown",
+    "on": "foe",
+    "t": 0.6,
+    "at": [
+     0,
+     6
+    ],
+    "size": 150
+   }
+  ]
+ },
+ "swing": {
+  "dur": 1.8,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "io",
+    "b": {
+     "torso": 5,
+     "head": 4,
+     "yoke": 4
+    },
+    "pel": [
+     2,
+     8
+    ]
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "torso": -15,
+     "head": 4,
+     "yoke": -16
+    },
+    "pel": [
+     -16,
+     9
+    ],
+    "lean": -4
+   },
+   {
+    "t": 0.43,
+    "e": "lin",
+    "b": {
+     "torso": -16,
+     "head": 4,
+     "yoke": -18
+    },
+    "pel": [
+     -17,
+     9
+    ],
+    "lean": -4
+   },
+   {
+    "t": 0.53,
+    "e": "in",
+    "b": {
+     "torso": 15,
+     "head": -3,
+     "yoke": 16
+    },
+    "pel": [
+     20,
+     16
+    ],
+    "lean": 6
+   },
+   {
+    "t": 0.59,
+    "e": "out",
+    "b": {
+     "torso": 19,
+     "head": -4,
+     "yoke": 24
+    },
+    "pel": [
+     22,
+     18
+    ],
+    "lean": 7
+   },
+   {
+    "t": 0.72,
+    "e": "lin",
+    "b": {
+     "torso": 16,
+     "head": -3,
+     "yoke": 18
+    },
+    "pel": [
+     20,
+     17
+    ],
+    "lean": 6
+   },
+   {
+    "t": 0.95,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "yoke": 0
+    },
+    "pel": [
+     0,
+     0
+    ],
+    "lean": 0
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.53,
+  "fx": "crush",
+  "big": true,
+  "strike": {
+   "bone": "yoke",
+   "at": [
+    90,
+    280
+   ]
+  },
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.43,
+  "cues": [
+   {
+    "do": "splash",
+    "on": "pot_n",
+    "t": 0.36,
+    "at": [
+     571,
+     530
+    ],
+    "size": 110,
+    "way": [
+     -0.5,
+     1
+    ]
+   },
+   {
+    "do": "splash",
+    "on": "pot_f",
+    "t": 0.5,
+    "at": [
+     85,
+     520
+    ],
+    "size": 170,
+    "way": [
+     1,
+     0.2
+    ]
+   },
+   {
+    "do": "splash",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     0,
+     -80
+    ],
+    "size": 230,
+    "way": [
+     1,
+     -0.4
+    ]
+   },
+   {
+    "do": "sparks",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     0,
+     -90
+    ],
+    "n": 10
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.535,
+    "size": 8
+   },
+   {
+    "do": "steam",
+    "on": "foe",
+    "t": 0.54,
+    "at": [
+     0,
+     -70
+    ],
+    "size": 190
+   }
+  ]
+ },
+ "furnace": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0.22,
+    "e": "io",
+    "b": {
+     "torso": -6,
+     "head": -10,
+     "yoke": 2
+    },
+    "pel": [
+     -16,
+     12
+    ],
+    "lean": -3
+   },
+   {
+    "t": 0.36,
+    "e": "io",
+    "b": {
+     "torso": 9,
+     "head": 12,
+     "yoke": -3
+    },
+    "pel": [
+     -14,
+     34
+    ],
+    "lean": 2
+   },
+   {
+    "t": 0.44,
+    "e": "out",
+    "b": {
+     "torso": 7,
+     "head": 10,
+     "yoke": -2
+    },
+    "pel": [
+     -14,
+     30
+    ],
+    "lean": 1
+   },
+   {
+    "t": 0.76,
+    "e": "lin",
+    "b": {
+     "torso": 7,
+     "head": 9,
+     "yoke": -2
+    },
+    "pel": [
+     -14,
+     31
+    ],
+    "lean": 1
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "yoke": 0
+    },
+    "pel": [
+     0,
+     0
+    ],
+    "lean": 0
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.4,
+  "fx": "ward",
+  "cues": [
+   {
+    "do": "steam",
+    "on": "pot_f",
+    "t": 0.34,
+    "at": [
+     85,
+     470
+    ],
+    "till": 0.74,
+    "every": 0.03,
+    "size": 170,
+    "way": [
+     0.1,
+     -1
+    ],
+    "go": 120
+   },
+   {
+    "do": "steam",
+    "on": "pot_n",
+    "t": 0.35,
+    "at": [
+     571,
+     480
+    ],
+    "till": 0.74,
+    "every": 0.03,
+    "size": 170,
+    "way": [
+     0,
+     -1
+    ],
+    "go": 120
+   },
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.36,
+    "at": [
+     0,
+     0
+    ],
+    "size": 230,
+    "n": 6
+   },
+   {
+    "do": "light",
+    "on": "floor",
+    "t": 0.4,
+    "at": [
+     0,
+     -40
+    ],
+    "size": 520,
+    "e": "fire",
+    "hard": 1.6,
+    "for": 0.9
+   }
+  ]
+ },
+ "barge": {
+  "dur": 1.6,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "io",
+    "b": {
+     "torso": 9,
+     "head": 12,
+     "yoke": -6
+    },
+    "pel": [
+     -10,
+     14
+    ],
+    "lean": 2
+   },
+   {
+    "t": 0.32,
+    "e": "lin",
+    "b": {
+     "torso": 11,
+     "head": 14,
+     "yoke": -8
+    },
+    "pel": [
+     -14,
+     18
+    ],
+    "lean": 3
+   },
+   {
+    "t": 0.48,
+    "e": "in",
+    "b": {
+     "torso": 24,
+     "head": 15,
+     "yoke": 9
+    },
+    "pel": [
+     26,
+     20
+    ],
+    "lean": 11
+   },
+   {
+    "t": 0.53,
+    "e": "snap",
+    "b": {
+     "torso": 18,
+     "head": 4,
+     "yoke": 16
+    },
+    "pel": [
+     30,
+     16
+    ],
+    "lean": 8
+   },
+   {
+    "t": 0.68,
+    "e": "lin",
+    "b": {
+     "torso": 15,
+     "head": 3,
+     "yoke": 8
+    },
+    "pel": [
+     26,
+     15
+    ],
+    "lean": 6
+   },
+   {
+    "t": 0.95,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "yoke": 0
+    },
+    "pel": [
+     0,
+     0
+    ],
+    "lean": 0
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.485,
+  "fx": "crush",
+  "strike": {
+   "bone": "torso",
+   "at": [
+    200,
+    330
+   ]
+  },
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.32,
+  "cues": [
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.485,
+    "size": 8
+   },
+   {
+    "do": "dust",
+    "on": "foe",
+    "t": 0.49,
+    "size": 260
+   },
+   {
+    "do": "splash",
+    "on": "pot_f",
+    "t": 0.5,
+    "at": [
+     85,
+     520
+    ],
+    "size": 190,
+    "way": [
+     1,
+     0
+    ]
+   },
+   {
+    "do": "splash",
+    "on": "pot_n",
+    "t": 0.5,
+    "at": [
+     571,
+     530
+    ],
+    "size": 170,
+    "way": [
+     1,
+     0
+    ]
+   }
+  ]
  }
 }

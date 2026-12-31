@@ -1,0 +1,297 @@
+class_name MotionCues
+extends RefCounted
+## What a figure's own movement does to the room while a clip runs (2026-12-31): a hoof that strikes sparks, coal that falls off a shovel, steam out of a seam, the floor that answers a
+## stamp. Before, a clip could only say when its blow lands; all else that a big move ought to throw up had to be written in main.gd, so nothing did. A clip says it itself:
+##   "cues": [{"t": 0.42, "do": "dust", "on": "foot_n", "size": 260}, {"t": 0.5, "till": 0.7, "every": 0.05, "do": "steam", "on": "valve", "at": [210, 90], "way": [0.4, -1]}]
+## t, till: parts of the clip. on: a bone, or "floor" (between its feet) or "foe" (under whoever it strikes). at: where, in the rig's own px as drawn (on a bone; left out: its pivot), or for
+## the floor and the foe how far from there, forward and down ("body": from the middle of it, not its feet). way: written as if it looked to the right.
+## Things that cross the room ("send") leave from there and reach everyone the move is aimed at after "for" seconds: tools/anim/revamp_rulers.py works out when they must leave to arrive with the
+## blow. What it takes: "what" (fire frost water venom void lightning | tether: a chain, rope or root that catches and hauls (scripts/tether_fx.gd) | hurl: pieces of "col" | along: something running over the floor, "of" dust fire ice water roots | gust: "of" steam cold
+## fume smoke dust), and "last": true for the last of the line only.
+
+const Tether := preload("res://scripts/tether_fx.gd")
+
+static func at(v: UiUnit, c: Dictionary, foe: UiUnit = null) -> Vector2:
+	var on := String(c.get("on", "floor"))
+	var q: Array = c.get("at", [])
+	var by := Vector2(float(q[0]) * v.facing, float(q[1])) * v.bone.ds if q.size() == 2 else Vector2.ZERO
+	if on == "foe":
+		return foe.position + (foe.body_point() if c.get("body", false) else foe.floor_point()) + by if foe != null and is_instance_valid(foe) else Vector2.INF
+	var B: Dictionary = v.bone.bones()
+	if on == "floor":
+		return v.position + v.floor_point() + Vector2(v.bone.offset.x - v.bone.base_offset.x, 0.0) + by
+	if not B.has(on):
+		return Vector2.INF      # a path's figure that does not carry it
+	var p := Vector2(q[0], q[1]) if q.size() == 2 else Vector2(B[on].pivot[0], B[on].pivot[1])
+	return v.position + v.sprite.position + v.bone._root() * v.bone.bone_xform(on, {}) * p
+
+## Those it is aimed at, the nearest first.
+static func aimed(v: UiUnit) -> Array:
+	var out := v.aimed.filter(func(t): return is_instance_valid(t) and t != v)
+	out.sort_custom(func(a, b): return absf(a.position.x - v.position.x) < absf(b.position.x - v.position.x))
+	return out
+
+static func fire(v: UiUnit, c: Dictionary) -> void:
+	if String(c.do) == "send":
+		send(v, c)
+	elif String(c.get("on", "")) == "foe":
+		for t in aimed(v):
+			_do(v, c, at(v, c, t), t)
+	else:
+		_do(v, c, at(v, c), null)
+
+static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
+	var L: Node = v.main.fx_layer
+	if not is_instance_valid(L) or p == Vector2.INF:
+		return
+	var sz := float(c.get("size", 100.0))
+	var n := int(c.get("n", 8))
+	var w: Array = c.get("way", [0.0, -1.0])
+	var way := Vector2(float(w[0]) * v.facing, float(w[1]))
+	var fy := (v.position + v.floor_point()).y if foe == null else (foe.position + foe.floor_point()).y
+	var foot := Vector2(p.x, fy)
+	var hard := float(c.get("hard", 1.0))
+	match String(c.do):
+		"dust":      # off the stones, both ways
+			BlowFx.dust(L, foot, sz, Color(String(c.get("col", "a08c6c"))))
+		"stamp":      # a weight comes down: dust, grit, and the floor is felt
+			BlowFx.dust(L, foot, sz)
+			ElemFx.shards(L, foot + Vector2(0, -6), Color(String(c.get("col", "6b5a47"))), n, {"dir": -PI / 2, "spread": 1.1, "vmin": 110.0 * hard, "vmax": 330.0 * hard, "smin": 3.0, "smax": 7.0})
+			Vfx.shake(v.main.field, 3.0 + sz * 0.012, 0.18)
+		"shake":
+			Vfx.shake(v.main.field, float(c.get("size", 5.0)), float(c.get("for", 0.2)))
+		"sparks":      # iron on iron or on stone
+			Elements.sparks(L, p, n, fy + 8.0, hard, way.normalized(), Color(String(c.get("col", "ffd48a"))))
+		"shards":      # bits of whatever it is made of: "col"
+			ElemFx.shards(L, p, Color(String(c.get("col", "6b5a47"))), n, {"dir": way.angle(), "spread": float(c.get("spread", 0.9)), "vmin": 80.0 * hard, "vmax": 300.0 * hard, "smin": 3.0, "smax": float(c.get("big", 7.0))})
+		"smoke", "steam", "cold", "fume", "breath", "ash":
+			var k: Color = {"smoke": Elements.SOOT, "steam": Color(0.80, 0.82, 0.83, 0.62), "cold": Elements.COLD, "fume": Elements.FUME, "breath": Color(0.74, 0.80, 0.82, 0.30), "ash": Color(0.46, 0.43, 0.41, 0.55)}[String(c.do)]
+			if c.has("col"):
+				k = Color(String(c.col), k.a)
+			Elements.smoke(L, p, sz * randf_range(0.85, 1.15), float(c.get("for", 1.3)), k, {"rise": way * float(c.get("go", 60.0)), "thick": float(c.get("thick", 0.8)), "from": float(c.get("from", 1.0))})
+		"splash":
+			Elements.splash(L, p, sz, way.x if absf(way.x) > 0.01 else v.facing, _wet(c), float(c.get("for", 0.92)))
+		"crown":      # something falls into water, or water onto the floor
+			Elements.crown(L, p if c.has("at") and String(c.get("on", "floor")) != "floor" else foot + Vector2(0, float((c.get("at", [0, 0]) as Array)[1]) * v.bone.ds), sz, 0.0, _wet(c))
+		"drip":
+			for i in n:
+				Elements.drip(L, p + Vector2(randf_range(-0.5, 0.5) * sz, randf_range(-6, 6)), fy + randf_range(-3, 7), 0.05 * i + randf() * 0.05, _wet(c))
+		"spurt":
+			Elements.spurt(L, p, sz, way.angle(), float(c.get("for", 0.62)), _wet(c) if c.has("wet") else Elements.BLOOD)
+		"flame":
+			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)))
+		"embers":
+			Elements.embers(L, p, n, hard, way.normalized(), float(c.get("spread", 50.0)))
+		"burst":
+			Elements.light(L, p, "fire", 2.2, 700.0, 0.5)
+			Elements.fireburst(L, p, sz, 1.05, {"hue": 1.0 if c.get("black", false) else 0.0})
+		"chips":      # ice
+			Elements.chips(L, p, n, hard, fy + 6.0, float(c.get("big", 0.8)), way.angle(), float(c.get("spread", 1.0)))
+		"spikes":
+			Elements.spikes(L, foot, sz, n, {"lean": v.facing * 0.3})
+		"arc":      # lightning along itself, from here to a place `to` (rig px on the same bone)
+			var to := at(v, {"on": c.get("to_on", c.get("on", "floor")), "at": c.get("to", [0, 0])})
+			Elements.stroke(L, p, to, {"w": float(c.get("w", 1.8)), "forks": 2, "jag": 0.16, "last": float(c.get("for", 0.16))})
+			Elements.light(L, p, "lightning", 1.6, 500.0, 0.14)
+		"light":
+			Elements.light(L, p, String(c.get("e", "fire")), hard, sz, float(c.get("for", 0.4)))
+		"drawn":      # the air goes in there, and what is loose in it
+			for i in 5:
+				var q0 := p + Vector2(v.facing * randf_range(220.0, 520.0), randf_range(-150.0, 170.0)) * hard
+				Elements.smoke(L, q0, sz * randf_range(0.7, 1.2), 0.75, Color(0.56, 0.50, 0.42, 0.30), {"rise": (p - q0) * 1.25, "thick": 0.6, "from": 6.0})
+			Elements.drawn_in(L, p, 240.0 * hard, n, 0.55)
+		"fall":      # down on them from above: "of" ice, or pieces of "col"
+			var top := p + Vector2(randf_range(-60.0, 60.0), -float(c.get("from", 560.0)))
+			var secs := float(c.get("for", 0.3))
+			if String(c.get("of", "")) == "ice":
+				for i in n:
+					Elements.lance(L, top + Vector2(randf_range(-70, 70), randf_range(-40, 40)), p + Vector2(randf_range(-0.5, 0.5) * sz, 0), secs, randf_range(60.0, 96.0) * hard, 0.0, 0.03 * i)
+			else:
+				_hurl(L, top, p, secs, {"n": n, "col": c.get("col", "6b5a47"), "high": 0.0, "big": c.get("big", 1.2)}, hard)
+		"powder":
+			Elements.blast(L, p, foot, hard)
+
+## Something leaves the figure and crosses the room to those the move is aimed at.
+static func send(v: UiUnit, c: Dictionary) -> void:
+	var L: Node = v.main.fx_layer
+	var from := at(v, c)
+	var line := aimed(v)
+	if from == Vector2.INF or line.is_empty() or not is_instance_valid(L):
+		return
+	if c.get("last", false):
+		line = [line[-1]]
+	var secs := float(c.get("for", 0.3))
+	var k := float(c.get("hard", 1.0))
+	for i in line.size():
+		var t: UiUnit = line[i]
+		var to: Vector2 = t.position + t.body_point() + Vector2(0, float(c.get("low", 0.0)) * v.bone.ds)
+		var foot: Vector2 = t.position + t.floor_point()
+		match String(c.what):
+			"fire":
+				Elements.fireball(L, from, to, secs, 58.0 * k)
+			"water", "venom":
+				var kind: Dictionary = Elements.CLEAR if String(c.what) == "water" else Elements.VENOM
+				for j in 4:
+					Elements.gout(L, from, to + Vector2(0, randf_range(-14, 14) * minf(j, 1.0)), secs, [78.0, 66.0, 54.0, 42.0][j] * k, kind, float(c.get("high", 34.0)) + [0.0, 16.0, -14.0, 14.0][j], 0.035 * j)
+				for j in 5:
+					var u := 0.2 + 0.15 * j
+					Elements.drip(L, from.lerp(to, u) + Vector2(0, 6), foot.y + randf_range(-4, 8), secs * u, kind)
+			"frost":
+				var n := int(c.get("n", 6))
+				for j in n:
+					var s := (float(j) / maxf(n - 1, 1.0) - 0.5) * 2.0
+					Elements.lance(L, from, to + Vector2(randf_range(-12, 12), s * 34.0), secs, randf_range(46.0, 78.0) * k, s * 74.0 + float(c.get("high", -20.0)), 0.014 * j)
+			"lightning":
+				Elements.light(L, from.lerp(to, 0.5), "lightning", 2.4 * k, 1100.0, 0.22)
+				Elements.stroke(L, from, to, {"w": 4.0 * k, "jag": 0.075, "forks": 8, "last": 0.30, "delay": 0.04 * i})
+			"void":
+				SpellFx.fly(L, from, to, "void", k > 1.2)
+			"hurl":
+				_hurl(L, from, to, secs, c, k)
+			"gust":
+				_gust(L, from, to, secs, String(c.get("of", "steam")), k)
+			"tether":      # "of" (TetherFx.LOOK), stays "hold" s, goes back in "home" s
+				var me := func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF
+				var it := func() -> Vector2: return t.core_point() + Vector2(0, float(c.get("low", 0.0))) if is_instance_valid(t) else Vector2.INF
+				Tether.cast(L, me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k})
+			"along":
+				if i == line.size() - 1:      # one thing runs down the whole line
+					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
+
+## The heretics' fire is black, with a violet edge, as the painters have it.
+static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, black: bool) -> void:
+	var r := Elements.flame(L, p, tall, dur, {"wind": wind + Vector2(randf_range(-0.1, 0.1), 0.0), "smoke": 0.6, "hue": 1.0 if black else 0.0})
+	if r != null and black:
+		(r.material as ShaderMaterial).set_shader_parameter("crisp", 0.8)
+
+## Pieces of something thrown: each turns as it flies, casts its bit of dust when it strikes.
+static func _hurl(L: Node, from: Vector2, to: Vector2, secs: float, c: Dictionary, k: float) -> void:
+	var col := Color(String(c.get("col", "6b5a47")))
+	for i in int(c.get("n", 5)):
+		var s := randf_range(7.0, 15.0) * k * float(c.get("big", 1.0))
+		var P := Polygon2D.new()
+		var pts := PackedVector2Array()
+		var m := 6
+		for q in m:
+			pts.append(Vector2.from_angle(TAU * q / m + randf_range(-0.3, 0.3)) * s * randf_range(0.65, 1.1) * Vector2(float(c.get("long", 1.0)), 1.0))
+		P.polygon = pts
+		P.color = col.darkened(randf_range(0.15, 0.4))
+		var lit := Polygon2D.new()
+		lit.polygon = PackedVector2Array([pts[3], pts[4], pts[5], Vector2.ZERO])
+		lit.color = col.lerp(Color.WHITE, 0.25)
+		P.add_child(lit)
+		var ink := Line2D.new()
+		ink.points = pts
+		ink.closed = true
+		ink.width = 2.0
+		ink.default_color = Color(col.darkened(0.85), 0.95)
+		P.add_child(ink)
+		P.position = from
+		P.visible = false
+		L.add_child(P)
+		var a := from + Vector2(randf_range(-26, 26), randf_range(-20, 20)) * k
+		var b := to + Vector2(randf_range(-24, 24), randf_range(-46, 40))
+		var up := float(c.get("high", 60.0)) * randf_range(0.7, 1.3)
+		var spin := randf_range(-9.0, 9.0)
+		var late := 0.0 if i == 0 else randf_range(0.0, 0.10)
+		var tw := P.create_tween()
+		tw.tween_interval(late)
+		tw.tween_callback(P.show)
+		tw.tween_method(func(u: float) -> void:
+			P.position = a.lerp(b, u) - Vector2(0, 4.0 * up * u * (1.0 - u))
+			P.rotation = spin * u * secs * 2.0, 0.0, 1.0, secs)
+		tw.tween_callback(func() -> void:
+			ElemFx.shards(L, b, col, 3, {"dir": -PI / 2, "spread": 1.4, "vmin": 60.0, "vmax": 220.0, "smin": 2.0, "smax": 5.0}))
+		tw.tween_callback(P.queue_free)
+
+## Breath, steam, reek: it rolls over them and past, thick in the middle, torn at its front.
+static func _gust(L: Node, from: Vector2, to: Vector2, secs: float, of: String, k: float) -> void:
+	var col: Color = {"steam": Color(0.84, 0.86, 0.87, 0.60), "cold": Color(0.80, 0.90, 0.95, 0.34), "fume": Elements.FUME, "smoke": Color(0.20, 0.18, 0.17, 0.66), "dust": Color(0.55, 0.48, 0.39, 0.5), "void": Color(0.10, 0.075, 0.14, 0.8), "spores": Color(0.62, 0.60, 0.30, 0.42)}.get(of, Elements.STEAM)
+	var way := to - from
+	for i in 9:
+		var u := i / 8.0
+		var side := way.orthogonal().normalized() * randf_range(-34.0, 34.0) * (0.3 + u) * k
+		Elements.smoke(L, from + side * 0.2, lerpf(90.0, 210.0, u) * k * randf_range(0.85, 1.15), secs * 2.2 + 0.5, col, {"delay": secs * 0.55 * u, "rise": (way * randf_range(0.80, 1.25) + side) / (secs * 2.2 + 0.5) * 1.35, "from": 1.0 + 3.0 * u, "thick": 0.75})
+
+## Something runs over the floor from its foot to theirs, and is under each of them as it passes.
+static func _along(L: Node, from: Vector2, to: Vector2, secs: float, of: String, k: float, c: Dictionary) -> void:
+	var n := clampi(int(from.distance_to(to) / 62.0), 3, 16)
+	for i in n + 1:
+		var u := float(i) / n
+		var p := from.lerp(to, u) + Vector2(randf_range(-9, 9), randf_range(-7, 9))
+		var s := k * lerpf(0.65, 1.15, u)
+		match of:
+			"fire", "black":
+				_flame(L, p, 86.0 * s * randf_range(0.8, 1.2), 0.55, Vector2.ZERO, of == "black")
+				Elements.embers(L, p, 4, 0.7, Vector2(0, -1), 40.0)
+				if i % 3 == 0:
+					Elements.light(L, p, "fire", 1.3, 420.0, 0.3)
+			"ice":
+				Elements.spikes(L, p, 74.0 * s, 4, {"lean": signf(to.x - from.x) * 0.45, "hold": 0.35})
+				Elements.smoke(L, p, 90.0 * s, 0.8, Elements.COLD, {"flat": 0.5})
+			"water":
+				Elements.crown(L, p, 104.0 * s, 0.0, _wet(c))
+				if i % 2 == 0:
+					Elements.crown(L, p + Vector2(24, 6), 60.0 * s, 0.05, _wet(c))
+			_:
+				ElemFx.shards(L, p + Vector2(0, -4), Color(String(c.get("col", "6b5a47"))), 3, {"dir": -PI / 2, "spread": 0.7, "vmin": 90.0, "vmax": 260.0 * k, "smin": 3.0, "smax": 7.0 * k})
+				Elements.smoke(L, p, 104.0 * s, 0.8, Color(0.55, 0.49, 0.42, 0.42), {"flat": 0.5, "rise": Vector2(0, -16), "from": 2.0})
+		await L.get_tree().create_timer(secs / n).timeout
+		if not is_instance_valid(L):
+			return
+
+## What runs out of a comb: dark, thick, and gold where it is thin.
+const HONEY := {"eats": Vector3(0.5, 2.1, 7.0), "milk": Color(0.42, 0.24, 0.04, 0.5), "smooth_": 0.8}
+
+static func _wet(c: Dictionary) -> Dictionary:
+	return {"clear": Elements.CLEAR, "venom": Elements.VENOM, "blood": Elements.BLOOD, "honey": HONEY}.get(String(c.get("wet", "clear")), Elements.CLEAR)
+
+## A piece that is its own (a god's broken-off hand, a man who lets go of a rope) goes over to whoever it is meant for and is there when it lands: from "t" to "there", held till "stay", home
+## by "home". What the keys do with it goes on on top of that; "at": where from the foe's feet its pivot comes to stand.
+static func _carry(v: UiUnit, q: Dictionary, u: float) -> void:
+	var on := String(q.on)
+	var foes := aimed(v)
+	if foes.is_empty() or not v.bone.bones().has(on) or u < float(q.t) or u > float(q.home):
+		return
+	var k := 1.0
+	if u < float(q.there):
+		k = (u - float(q.t)) / (float(q.there) - float(q.t))
+		k = k * k * (3.0 - 2.0 * k)
+	elif u > float(q.stay):
+		k = 1.0 - (u - float(q.stay)) / (float(q.home) - float(q.stay))
+		k = k * k * (3.0 - 2.0 * k)
+	var foe: UiUnit = foes[-1] if q.get("last", false) else foes[0]
+	var a: Array = q.get("at", [0, 0])
+	var B: Dictionary = v.bone.bones()
+	var rest := v.position + v.sprite.position + v.bone._root() * Vector2(B[on].pivot[0], B[on].pivot[1])
+	var want := foe.position + foe.floor_point() + Vector2(float(a[0]) * v.facing, float(a[1])) * v.bone.ds
+	v.bone.shifts[on] = Vector2(v.bone.shifts.get(on, Vector2.ZERO)) + v.bone._root().affine_inverse().basis_xform(want - rest) * k
+
+## Called every frame: what of the clip's cues has come due.
+static func run(v: UiUnit, dt: float) -> void:
+	var mp: MotionPlayer = v.mp
+	var c: Dictionary = {}
+	var u := 0.0
+	var holder: Dictionary = {}
+	if not mp.act.is_empty():
+		c = mp.act.clip
+		u = float(mp.act.t) / float(c.dur)
+		holder = mp.act
+	elif mp.life != null and not mp.life.act.is_empty():      # a small act, while it waits
+		c = mp.life.act.clip
+		u = float(mp.life.act.t) / float(c.dur)
+		holder = mp.life.act
+	if not c.has("cues") or v.main == null or v.main.get("fx_layer") == null or not v.is_visible_in_tree():
+		return
+	if not holder.has("cued"):
+		holder.cued = {}
+	for i in (c.cues as Array).size():
+		var q: Dictionary = c.cues[i]
+		if String(q.do) == "carry":
+			_carry(v, q, u)
+			continue
+		var next := float(holder.cued.get(i, float(q.t)))
+		if u < next or u > float(q.get("till", 9.0)) + 0.02:
+			continue
+		fire(v, q)
+		holder.cued[i] = u + maxf(float(q.every), dt) / (float(c.dur) / mp.rate()) if q.has("every") else 1e9

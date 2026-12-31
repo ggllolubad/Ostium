@@ -1,1 +1,1332 @@
-{"base": "foe_humanoid_rooted", "grasp": {"dur": 1.2, "keys": [{"t": 0.4, "e": "out", "b": {"upperarm": 30, "forearm": 20, "head": 8}}, {"t": 0.6, "e": "in", "b": {"upperarm": -40, "forearm": -20, "head": -8}, "sq": 0.98}, {"t": 0.82, "e": "out", "b": {"upperarm": -32, "forearm": -14}}], "impact": 0.6, "still": 0.9, "fx": "melee"}, "breath": {"dur": 1.4, "keys": [{"t": 0.5, "e": "io", "sq": 1.05, "b": {"head": -10}}, {"t": 0.85, "e": "io", "sq": 1.04, "b": {"head": -8}}], "impact": 0.5, "release": 0.48, "still": 0.9, "fx": "hex_all"}, "intents": {"The Hanging Hand": "grasp", "Slow Breath": "breath", "Breath of the Old Ice": "breath", "Burning Gust": "breath"}, "dyn": {"bucket": "plumb"}, "death": {"dur": 1.8, "still": 1, "plant": true, "hold": true, "keys": [{"t": 0.18, "e": "snap", "b": {"upperarm": 3, "forearm": -6, "hand": -8}}, {"t": 0.5, "e": "in", "b": {"upperarm": -6, "forearm": 10, "hand": 6, "head": 2}}, {"t": 0.84, "e": "in", "b": {"upperarm": -16, "forearm": 22, "hand": 16, "head": 5}}, {"t": 1.0, "e": "out", "b": {"upperarm": -15, "forearm": 21, "hand": 14, "head": 5}}]}}
+{
+ "base": "foe_humanoid_rooted",
+ "grasp": {
+  "dur": 2.4,
+  "keys": [
+   {
+    "t": 0.12,
+    "e": "io",
+    "b": {
+     "head": 1,
+     "body": 0,
+     "upperarm": -2.6,
+     "forearm": -2.9
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "head": -4,
+     "body": 0.5,
+     "upperarm": -17.8,
+     "forearm": -39.5,
+     "hand": 42.8
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "head": -5,
+     "body": 0.6,
+     "upperarm": -18.3,
+     "forearm": -40.8,
+     "hand": 40.5
+    }
+   },
+   {
+    "t": 0.535,
+    "e": "heave",
+    "b": {
+     "head": 3,
+     "body": -0.8,
+     "upperarm": 41.7,
+     "forearm": -22.0,
+     "hand": 33.1
+    }
+   },
+   {
+    "t": 0.565,
+    "e": "out",
+    "b": {
+     "head": 5,
+     "body": -0.9,
+     "upperarm": 48.3,
+     "forearm": -23.4,
+     "hand": 36.0
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "head": 4,
+     "body": -0.8,
+     "upperarm": 46.4,
+     "forearm": -20.9,
+     "hand": 9.3
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "lin",
+    "b": {
+     "head": 4,
+     "body": -0.7,
+     "upperarm": 45.9,
+     "forearm": -20.9,
+     "hand": 7.7
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "head": 2,
+     "body": -0.4,
+     "upperarm": 39.5,
+     "forearm": -9.6,
+     "hand": -3.4
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.63,
+  "fx": "crush",
+  "big": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.44,
+  "cues": [
+   {
+    "do": "chips",
+    "on": "upperarm",
+    "t": 0.14,
+    "at": [
+     520,
+     130
+    ],
+    "till": 0.5,
+    "every": 0.03,
+    "n": 4,
+    "hard": 0.35,
+    "way": [
+     0,
+     1
+    ],
+    "big": 0.7
+   },
+   {
+    "do": "cold",
+    "on": "forearm",
+    "t": 0.14,
+    "at": [
+     420,
+     170
+    ],
+    "till": 0.5,
+    "every": 0.06,
+    "size": 150,
+    "way": [
+     0.2,
+     1
+    ],
+    "go": 60,
+    "for": 1.6
+   },
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.55,
+    "at": [
+     520,
+     0
+    ],
+    "size": 560,
+    "n": 18,
+    "col": "b8c8d4"
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.55,
+    "size": 14,
+    "for": 0.5
+   },
+   {
+    "do": "chips",
+    "on": "hand",
+    "t": 0.55,
+    "n": 26,
+    "hard": 1.6,
+    "way": [
+     1,
+     -0.8
+    ],
+    "spread": 1.3
+   },
+   {
+    "do": "cold",
+    "on": "hand",
+    "t": 0.555,
+    "size": 380,
+    "way": [
+     1,
+     -0.2
+    ],
+    "go": 120
+   },
+   {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     560,
+     0
+    ],
+    "what": "along",
+    "for": 0.24,
+    "of": "ice",
+    "hard": 1.5,
+    "t": 0.5618
+   },
+   {
+    "do": "spikes",
+    "on": "foe",
+    "t": 0.635,
+    "at": [
+     0,
+     4
+    ],
+    "size": 120,
+    "n": 6
+   }
+  ]
+ },
+ "breath": {
+  "dur": 2.8,
+  "keys": [
+   {
+    "t": 0.36,
+    "e": "io",
+    "b": {
+     "body": 1.2,
+     "head": -8,
+     "upperarm": -2,
+     "forearm": 2
+    },
+    "s": {
+     "body": [
+      0,
+      -12
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "b": {
+     "body": 1.2,
+     "head": -10
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "io",
+    "b": {
+     "body": -0.5,
+     "head": 8,
+     "upperarm": 2,
+     "forearm": -2
+    },
+    "s": {
+     "body": [
+      0,
+      4
+     ]
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "lin",
+    "b": {
+     "body": -0.3,
+     "head": 7
+    },
+    "s": {
+     "body": [
+      0,
+      3
+     ]
+    }
+   },
+   {
+    "t": 0.98,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.7,
+  "fx": "hex_all",
+  "top": 0.46,
+  "cues": [
+   {
+    "do": "chips",
+    "on": "upperarm",
+    "t": 0.12,
+    "at": [
+     520,
+     130
+    ],
+    "till": 0.34,
+    "every": 0.06,
+    "n": 2,
+    "hard": 0.35,
+    "way": [
+     0,
+     1
+    ],
+    "big": 0.7
+   },
+   {
+    "do": "cold",
+    "on": "forearm",
+    "t": 0.12,
+    "at": [
+     420,
+     170
+    ],
+    "till": 0.34,
+    "every": 0.12,
+    "size": 150,
+    "way": [
+     0.2,
+     1
+    ],
+    "go": 60,
+    "for": 1.6
+   },
+   {
+    "do": "cold",
+    "on": "head",
+    "t": 0.5,
+    "at": [
+     232,
+     640
+    ],
+    "till": 0.74,
+    "every": 0.014,
+    "size": 190,
+    "way": [
+     1,
+     0.12
+    ],
+    "go": 300,
+    "for": 1.6
+   },
+   {
+    "do": "smoke",
+    "on": "body",
+    "t": 0.5,
+    "at": [
+     620,
+     690
+    ],
+    "till": 0.72,
+    "every": 0.03,
+    "size": 110,
+    "way": [
+     0.3,
+     -1
+    ],
+    "go": 70
+   },
+   {
+    "do": "embers",
+    "on": "body",
+    "t": 0.52,
+    "at": [
+     620,
+     700
+    ],
+    "till": 0.72,
+    "every": 0.05,
+    "n": 3,
+    "hard": 0.5
+   },
+   {
+    "do": "send",
+    "on": "head",
+    "at": [
+     232,
+     640
+    ],
+    "what": "gust",
+    "for": 0.42,
+    "of": "cold",
+    "hard": 1.4,
+    "t": 0.5977
+   },
+   {
+    "do": "flame",
+    "on": "foe",
+    "t": 0.71,
+    "at": [
+     22,
+     4
+    ],
+    "size": 66
+   },
+   {
+    "do": "spikes",
+    "on": "foe",
+    "t": 0.71,
+    "at": [
+     -22,
+     4
+    ],
+    "size": 60,
+    "n": 3
+   }
+  ]
+ },
+ "intents": {
+  "Slow Breath": "breath",
+  "The Adit Opens": "adit",
+  "Settle in the Ice": "settle",
+  "The Hanging Hand": "grasp",
+  "Burning Gust": "gust",
+  "Breath of the Old Ice": "old_ice"
+ },
+ "dyn": {
+  "bucket": "hang"
+ },
+ "death": {
+  "dur": 1.8,
+  "still": 1,
+  "plant": true,
+  "hold": true,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "snap",
+    "b": {
+     "upperarm": 3,
+     "forearm": -6,
+     "hand": -8
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "in",
+    "b": {
+     "upperarm": -6,
+     "forearm": 10,
+     "hand": 6,
+     "head": 2
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "in",
+    "b": {
+     "upperarm": -16,
+     "forearm": 22,
+     "hand": 16,
+     "head": 5
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "out",
+    "b": {
+     "upperarm": -15,
+     "forearm": 21,
+     "hand": 14,
+     "head": 5
+    }
+   }
+  ]
+ },
+ "adit": {
+  "dur": 2.6,
+  "keys": [
+   {
+    "t": 0.12,
+    "e": "io",
+    "b": {
+     "head": 0,
+     "body": 0,
+     "upperarm": -6.0,
+     "forearm": -5.6
+    }
+   },
+   {
+    "t": 0.22,
+    "e": "in",
+    "b": {
+     "head": 0,
+     "body": 0,
+     "upperarm": 1.9,
+     "forearm": 3.6
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "head": 0,
+     "body": 0,
+     "upperarm": -7.3,
+     "forearm": -6.8
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "in",
+    "b": {
+     "head": 2,
+     "body": -0.4,
+     "upperarm": 3.8,
+     "forearm": 5.3
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.8
+    },
+    "s": {
+     "body": [
+      0,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "lin",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.7
+    },
+    "s": {
+     "body": [
+      0,
+      -5
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.5,
+  "fx": "buff",
+  "cues": [
+   {
+    "do": "light",
+    "on": "body",
+    "t": 0.42,
+    "at": [
+     620,
+     690
+    ],
+    "size": 520,
+    "e": "fire",
+    "hard": 2.4,
+    "for": 1.3
+   },
+   {
+    "do": "shards",
+    "on": "body",
+    "t": 0.44,
+    "at": [
+     600,
+     720
+    ],
+    "n": 12,
+    "col": "5a4430",
+    "way": [
+     0.8,
+     -0.5
+    ]
+   },
+   {
+    "do": "smoke",
+    "on": "body",
+    "t": 0.44,
+    "at": [
+     600,
+     690
+    ],
+    "till": 0.74,
+    "every": 0.022,
+    "size": 170,
+    "way": [
+     0.9,
+     -0.4
+    ],
+    "go": 120,
+    "for": 1.6
+   },
+   {
+    "do": "embers",
+    "on": "body",
+    "t": 0.44,
+    "at": [
+     600,
+     700
+    ],
+    "till": 0.72,
+    "every": 0.03,
+    "n": 5,
+    "way": [
+     0.8,
+     -0.6
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.44,
+    "size": 5,
+    "for": 0.6
+   },
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.46,
+    "at": [
+     100,
+     0
+    ],
+    "size": 260,
+    "n": 8
+   }
+  ]
+ },
+ "settle": {
+  "dur": 2.5,
+  "keys": [
+   {
+    "t": 0.24,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": -7,
+     "body": 1.7
+    },
+    "s": {
+     "body": [
+      0,
+      -14
+     ]
+    }
+   },
+   {
+    "t": 0.32,
+    "e": "lin",
+    "b": {
+     "body": 1.7,
+     "head": -7
+    },
+    "s": {
+     "body": [
+      0,
+      -14
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "in",
+    "b": {
+     "head": 6,
+     "body": -0.8,
+     "upperarm": 10.6,
+     "forearm": 8.8
+    },
+    "s": {
+     "body": [
+      0,
+      12
+     ]
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "out",
+    "b": {
+     "head": 4,
+     "body": -0.6,
+     "upperarm": 8.9,
+     "forearm": 7.8
+    },
+    "s": {
+     "body": [
+      0,
+      8
+     ]
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "lin",
+    "b": {
+     "head": 4,
+     "body": -0.6,
+     "upperarm": 8.9,
+     "forearm": 7.8
+    },
+    "s": {
+     "body": [
+      0,
+      8
+     ]
+    }
+   },
+   {
+    "t": 0.98,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.5,
+  "fx": "ward",
+  "top": 0.32,
+  "cues": [
+   {
+    "do": "chips",
+    "on": "upperarm",
+    "t": 0.1,
+    "at": [
+     520,
+     130
+    ],
+    "till": 0.5,
+    "every": 0.03,
+    "n": 5,
+    "hard": 0.35,
+    "way": [
+     0,
+     1
+    ],
+    "big": 0.7
+   },
+   {
+    "do": "cold",
+    "on": "forearm",
+    "t": 0.1,
+    "at": [
+     420,
+     170
+    ],
+    "till": 0.5,
+    "every": 0.06,
+    "size": 150,
+    "way": [
+     0.2,
+     1
+    ],
+    "go": 60,
+    "for": 1.6
+   },
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.46,
+    "at": [
+     0,
+     0
+    ],
+    "size": 700,
+    "n": 16,
+    "col": "b8c8d4"
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.46,
+    "size": 9,
+    "for": 0.5
+   },
+   {
+    "do": "spikes",
+    "on": "floor",
+    "t": 0.48,
+    "at": [
+     330,
+     6
+    ],
+    "size": 130,
+    "n": 6
+   },
+   {
+    "do": "spikes",
+    "on": "floor",
+    "t": 0.505,
+    "at": [
+     200,
+     6
+    ],
+    "size": 120,
+    "n": 6
+   },
+   {
+    "do": "spikes",
+    "on": "floor",
+    "t": 0.53,
+    "at": [
+     70,
+     6
+    ],
+    "size": 110,
+    "n": 6
+   },
+   {
+    "do": "spikes",
+    "on": "floor",
+    "t": 0.5549999999999999,
+    "at": [
+     -60,
+     6
+    ],
+    "size": 130,
+    "n": 6
+   },
+   {
+    "do": "spikes",
+    "on": "floor",
+    "t": 0.58,
+    "at": [
+     -190,
+     6
+    ],
+    "size": 120,
+    "n": 6
+   },
+   {
+    "do": "spikes",
+    "on": "floor",
+    "t": 0.605,
+    "at": [
+     -320,
+     6
+    ],
+    "size": 110,
+    "n": 6
+   }
+  ]
+ },
+ "gust": {
+  "dur": 2.2,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "io",
+    "b": {
+     "body": 1.4,
+     "head": -10,
+     "upperarm": -2
+    },
+    "s": {
+     "body": [
+      0,
+      -13
+     ]
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "lin",
+    "b": {
+     "body": 1.5,
+     "head": -11
+    },
+    "s": {
+     "body": [
+      0,
+      -15
+     ]
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "in",
+    "b": {
+     "body": -1.7,
+     "head": 13,
+     "upperarm": 4,
+     "forearm": -6
+    },
+    "s": {
+     "body": [
+      0,
+      10
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "io",
+    "b": {
+     "body": 0.5,
+     "head": -1,
+     "upperarm": 0,
+     "forearm": 3
+    },
+    "s": {
+     "body": [
+      0,
+      -4
+     ]
+    }
+   },
+   {
+    "t": 0.53,
+    "e": "in",
+    "b": {
+     "body": -1.4,
+     "head": 10,
+     "forearm": -4
+    },
+    "s": {
+     "body": [
+      0,
+      8
+     ]
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "io",
+    "b": {
+     "body": 0.2,
+     "head": 3,
+     "forearm": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.6,
+  "fx": "quake",
+  "top": 0.3,
+  "cues": [
+   {
+    "do": "chips",
+    "on": "upperarm",
+    "t": 0.08,
+    "at": [
+     520,
+     130
+    ],
+    "till": 0.5,
+    "every": 0.05,
+    "n": 3,
+    "hard": 0.35,
+    "way": [
+     0,
+     1
+    ],
+    "big": 0.7
+   },
+   {
+    "do": "cold",
+    "on": "forearm",
+    "t": 0.08,
+    "at": [
+     420,
+     170
+    ],
+    "till": 0.5,
+    "every": 0.1,
+    "size": 150,
+    "way": [
+     0.2,
+     1
+    ],
+    "go": 60,
+    "for": 1.6
+   },
+   {
+    "do": "burst",
+    "on": "body",
+    "t": 0.375,
+    "at": [
+     600,
+     690
+    ],
+    "size": 260
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.38,
+    "size": 9,
+    "for": 0.5
+   },
+   {
+    "do": "burst",
+    "on": "body",
+    "t": 0.385,
+    "at": [
+     880,
+     690
+    ],
+    "size": 230
+   },
+   {
+    "do": "burst",
+    "on": "body",
+    "t": 0.4,
+    "at": [
+     1170,
+     660
+    ],
+    "size": 200
+   },
+   {
+    "do": "smoke",
+    "on": "body",
+    "t": 0.4,
+    "at": [
+     600,
+     660
+    ],
+    "till": 0.62,
+    "every": 0.03,
+    "size": 230,
+    "way": [
+     0.4,
+     -1
+    ],
+    "go": 110,
+    "for": 1.8
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     580,
+     690
+    ],
+    "what": "fire",
+    "for": 0.36,
+    "hard": 1.3,
+    "t": 0.4884
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     580,
+     690
+    ],
+    "what": "gust",
+    "for": 0.36,
+    "of": "smoke",
+    "hard": 1.2,
+    "t": 0.4884
+   },
+   {
+    "do": "flame",
+    "on": "foe",
+    "t": 0.605,
+    "at": [
+     0,
+     4
+    ],
+    "size": 130
+   }
+  ]
+ },
+ "old_ice": {
+  "dur": 3.0,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 0.7,
+     "head": 6
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "head": -13,
+     "body": 1.0,
+     "upperarm": -12.0,
+     "forearm": -9.3
+    },
+    "s": {
+     "body": [
+      0,
+      -16
+     ]
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "b": {
+     "head": -14,
+     "body": 1.0,
+     "upperarm": -12.5,
+     "forearm": -9.8
+    },
+    "s": {
+     "body": [
+      0,
+      -17
+     ]
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "io",
+    "b": {
+     "head": -4,
+     "body": 0.0,
+     "upperarm": 1.9,
+     "forearm": 3.6
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.82,
+    "e": "lin",
+    "b": {
+     "head": -2,
+     "body": -0.2,
+     "upperarm": 2.7,
+     "forearm": 3.6
+    },
+    "s": {
+     "body": [
+      0,
+      3
+     ]
+    }
+   },
+   {
+    "t": 0.98,
+    "e": "io",
+    "b": {
+     "upperarm": 0,
+     "forearm": 0,
+     "hand": 0,
+     "head": 0,
+     "body": 0.0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.71,
+  "fx": "hex_all",
+  "top": 0.5,
+  "cues": [
+   {
+    "do": "chips",
+    "on": "upperarm",
+    "t": 0.18,
+    "at": [
+     520,
+     130
+    ],
+    "till": 0.46,
+    "every": 0.04,
+    "n": 4,
+    "hard": 0.35,
+    "way": [
+     0,
+     1
+    ],
+    "big": 0.7
+   },
+   {
+    "do": "cold",
+    "on": "forearm",
+    "t": 0.18,
+    "at": [
+     420,
+     170
+    ],
+    "till": 0.46,
+    "every": 0.08,
+    "size": 150,
+    "way": [
+     0.2,
+     1
+    ],
+    "go": 60,
+    "for": 1.6
+   },
+   {
+    "do": "cold",
+    "on": "head",
+    "t": 0.52,
+    "at": [
+     232,
+     640
+    ],
+    "till": 0.8,
+    "every": 0.009,
+    "size": 260,
+    "way": [
+     1,
+     -0.02
+    ],
+    "go": 420,
+    "for": 1.7
+   },
+   {
+    "do": "send",
+    "on": "head",
+    "at": [
+     232,
+     640
+    ],
+    "what": "gust",
+    "for": 0.5,
+    "of": "cold",
+    "hard": 1.9,
+    "t": 0.5963
+   },
+   {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     430,
+     0
+    ],
+    "what": "along",
+    "for": 0.5,
+    "of": "ice",
+    "hard": 1.0,
+    "t": 0.5963
+   },
+   {
+    "do": "spikes",
+    "on": "foe",
+    "t": 0.715,
+    "at": [
+     0,
+     4
+    ],
+    "size": 110,
+    "n": 6
+   },
+   {
+    "do": "spikes",
+    "on": "foe",
+    "t": 0.73,
+    "at": [
+     36,
+     2
+    ],
+    "size": 70,
+    "n": 4
+   }
+  ]
+ }
+}

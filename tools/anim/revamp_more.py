@@ -40,7 +40,7 @@ def hexweaver(d):
     ], plant=True))
     # it told her something. she holds it to her ear again
     # the doll up beside her mouth; she tells it something; it answers; she nods
-    EAR = lambda t, h: M(n(59, -36, -97), f(-34, 44, 126), torso=t, head=h)
+    EAR = lambda t, h: M(n(48, -20, -92), f(-34, 44, 126), torso=t, head=h)      # a hand's breadth before her mouth: her face is seen while they confer
     d["act_ear"] = short(clip(2.8, [
         K(0.16, "io", pel=[-4, 11], b=EAR(6, 16)), K(0.24, "io", b=dict(torso=6, head=20)), K(0.31, "io", b=dict(torso=6, head=15)), K(0.38, "io", b=dict(torso=6, head=20)), K(0.44, "lin", pel=[-4, 11], b=EAR(6, 18)),
         K(0.50, "snap", b=dict(torso=2, head=5, poppet=9)), K(0.60, "lin", b=dict(torso=2, head=5, poppet=9)), K(0.66, "io", b=dict(head=13, poppet=0)), K(0.72, "io", b=dict(head=4)), K(0.78, "io", pel=[-3, 8], b=EAR(2, 12)), K(0.90, "io", pel=[0, 5], b=M(n(70, -16, -88), f(-50, 16, 134), torso=-2, head=-8)),
@@ -104,8 +104,8 @@ def oracle(d):
     ], plant=True))
     # the glass turned over: that much more
     d["act_turn"] = short(clip(2.4, [
-        K(0.2, "io", b=M(n(10, -50), torso=-1, head=-3)), K(0.36, "lin", b=M(n(10, -50), torso=-1, head=-3, hourglass=0)), K(0.56, "io", b=dict(hourglass=180)), K(0.60, "lin", b=dict(hourglass=180)), K(0.70, "io", b=dict(hourglass=360)),
-        K(0.80, "lin", b=M(n(10, -50), torso=-1, head=2, hourglass=360)), K(1.0, "io", b=dict(hourglass=360)),
+        K(0.2, "io", b=M(n(10, -44), torso=-1, head=-3)), K(0.36, "lin", b=M(n(10, -44), torso=-1, head=-3, hourglass=0)), K(0.56, "io", b=dict(hourglass=-180)), K(0.60, "lin", b=dict(hourglass=-180)), K(0.70, "io", b=dict(hourglass=0)),      # over on the side away from her eyes, and back the same way
+        K(0.80, "lin", b=M(n(10, -44), torso=-1, head=2, hourglass=0)), K(1.0, "io", b=dict(hourglass=0)),
     ], plant=True))
     d["act_nod"] = clip(2.2, [K(0.24, "io", b=dict(torso=3, head=13)), K(0.6, "lin", b=dict(torso=3, head=13)), K(0.84, "io", b=dict(torso=0, head=-2))], plant=True)      # yes. that one
     d["stance_cast"] = stand(4.0, (0.0, 0.42, [2, 1], M(n(8, -34), torso=2, head=-4)), (0.54, 0.9, [3, 2], M(n(7, -36), torso=3, head=-5)))
@@ -118,18 +118,21 @@ def oracle(d):
         K(0.48, "in", pel=[11, 5], off=[10, 0], lean=2, b=M(n(6, -6), torso=6, head=-5, hourglass=-84)), K(0.54, "lin", b=dict(hourglass=-88)), K(0.70, "io", pel=[11, 5], off=[10, 0], lean=2, b=M(n(6, -4), torso=6, head=-5, hourglass=0)), K(0.90, "io", pel=[1, 1], off=[1, 0], lean=0, b=M(n(38, -44), torso=0, head=0, hourglass=0)),
     ], impact=0.48, release=0.48, plant=True, still=1.0, fx="sand"))
     # held up over all of them; turned; and let fall
-    HIGH = n(-8, -66)
+    HIGH = n(-26, -44)      # out before her and over her brow: the glass is never before her eyes
     d["turn_glass"] = short(clip(1.6, [
-        K(0.14, "io", pel=[0, 5], b=M(n(62, -20), torso=3, head=5)), K(0.34, "out", pel=[0, -5], lean=-2, b=M(HIGH, torso=-5, head=-13, hourglass=0)), K(0.40, "lin", b=dict(hourglass=0)), K(0.52, "io", b=dict(hourglass=180)),
-        K(0.58, "lin", pel=[0, -6], lean=-2, b=M(HIGH, torso=-6, head=-14, hourglass=180)), K(0.66, "in", pel=[14, 12], off=[16, 0], lean=4, b=M(n(12, 6), torso=10, head=-4, hourglass=180)),
-        K(0.82, "lin", pel=[14, 12], off=[16, 0], lean=4, b=M(n(12, 8), torso=10, head=-4, hourglass=180)), K(0.95, "io", pel=[1, 2], off=[1, 0], lean=0, b=M(n(38, -44), torso=0, head=0, hourglass=360)), K(1.0, "lin", b=dict(hourglass=360)),
+        K(0.14, "io", pel=[0, 5], b=M(n(62, -20), torso=3, head=5)), K(0.34, "out", pel=[0, -5], lean=-2, b=M(HIGH, torso=-5, head=-13, hourglass=0)), K(0.40, "lin", b=dict(hourglass=0)), K(0.52, "io", b=dict(hourglass=-180)),
+        K(0.58, "lin", pel=[0, -6], lean=-2, b=M(HIGH, torso=-6, head=-14, hourglass=-180)), K(0.66, "in", pel=[14, 12], off=[16, 0], lean=4, b=M(n(12, 6), torso=10, head=-4, hourglass=-110)),
+        K(0.82, "lin", pel=[14, 12], off=[16, 0], lean=4, b=M(n(12, 8), torso=10, head=-4, hourglass=-28)), K(0.95, "io", pel=[1, 2], off=[1, 0], lean=0, b=M(n(38, -44), torso=0, head=0, hourglass=0)),
     ], impact=0.66, release=0.66, plant=True, still=1.0, fx="sand_big"))
-    # back behind her hip, and up through all of them from underneath, the glass flying out ahead of the hand; it never passes her face
-    d["sweep_glass"] = short(clip(1.35, [
-        K(0.14, "io", pel=[-3, 4], lean=-1, b=M(n(84, 10), torso=-2, head=3, hourglass=0)), K(0.36, "io", pel=[-9, 6], lean=-3, b=M(n(142, 118), torso=-7, head=6, hourglass=0)), K(0.42, "lin", pel=[-9, 6], lean=-3, b=M(n(144, 121), torso=-7, head=6, hourglass=0)),
-        K(0.54, "in", pel=[10, 6], off=[8, 0], lean=3, b=M(n(34, 6), torso=6, head=-4, hourglass=-70)), K(0.62, "out", pel=[11, 3], off=[9, 0], lean=3, b=M(n(4, -26), torso=4, head=-9, hourglass=-96)), K(0.70, "io", pel=[11, 3], off=[9, 0], lean=3, b=M(n(4, -26), torso=4, head=-9, hourglass=-20)),
-        K(0.80, "io", pel=[10, 3], off=[8, 0], lean=3, b=M(n(6, -24), torso=4, head=-9, hourglass=0)), K(0.95, "io", pel=[0, 1], off=[0, 0], lean=0, b=M(n(38, -46), torso=0, head=0, hourglass=0)),
-    ], impact=0.54, release=0.53, plant=True, still=1.0, fx="sand_wave"))
+    # drawn in under her chin, let out behind her at the height of her shoulder, and round, level, with the elbow bent as it passes so that it goes by above her other hand
+    # (from below, as it was, it crossed that hand twice: 2026-12-31)
+    out = lambda way, t, *a: M(n(*a), torso=t, hourglass=round(way - 90 - t - sum(n(*a).values()), 1))      # where the glass flies on its chain: out along the arm, and a little behind it
+    d["sweep_glass"] = short(clip(1.45, [
+        K(0.14, "io", pel=[-3, 3], lean=-1, b=dict(out(92, -3, 118, -30), head=2)), K(0.34, "io", pel=[-9, 5], lean=-3, b=dict(out(96, -8, 158, 172), head=6)), K(0.42, "lin", pel=[-9, 6], lean=-3, b=dict(out(90, -8, 160, 176), head=6)),
+        K(0.49, "in", pel=[2, 6], off=[3, 0], lean=0, b=dict(out(128, 0, 108, 14), head=0)), K(0.55, "lin", pel=[10, 6], off=[8, 0], lean=3, b=dict(out(42, 6, 24, -6), head=-5)),
+        K(0.62, "out", pel=[11, 4], off=[9, 0], lean=3, b=dict(out(-14, 5, 0, -18), head=-8)), K(0.72, "io", pel=[11, 4], off=[9, 0], lean=3, b=dict(out(84, 5, 0, -18), head=-8)),
+        K(0.80, "io", pel=[10, 3], off=[8, 0], lean=3, b=M(n(2, -18), torso=4, head=-8, hourglass=0)), K(0.95, "io", pel=[0, 1], off=[0, 0], lean=0, b=M(n(38, -46), torso=0, head=0, hourglass=0)),
+    ], impact=0.56, release=0.56, plant=True, still=1.0, fx="sand_wave"))
 
 
 # ------------------------------------------------------------------ the Alchemist
@@ -156,6 +159,14 @@ def alchemist(d):
     d["act_fizz"] = short(clip(2.0, [
         K(0.12, "snap", pel=[-10, 5], lean=-2, b=M(f(20, -4, 78), n(98, 20), torso=-7, head=8)), K(0.50, "lin", pel=[-10, 5], lean=-2, b=M(f(20, -4, 78), n(98, 20), torso=-7, head=8)), K(0.60, "io", pel=[-6, 4], lean=-1, b=M(f(34, -8, 76), torso=-3, head=-5)), K(0.76, "lin", pel=[-6, 4], lean=-1, b=M(f(34, -8, 76), torso=-3, head=-5)),
     ], plant=True))
+    # the still on his back hiccups and spits steam down his neck; he puts his elbow into it, twice, without looking round; it is quiet
+    KNOCK, OFF_ = n(160, 44), n(108, 26)
+    d["act_still"] = short(clip(2.9, [
+        K(0.07, "snap", pel=[7, 6], b=M(torso=7, head=4)), K(0.17, "io", pel=[5, 5], b=dict(torso=4, head=-8)), K(0.27, "lin", pel=[4, 5], b=dict(torso=3, head=-8)),
+        K(0.38, "io", pel=[-2, 4], b=M(OFF_, torso=-2, head=4)), K(0.43, "in", b=M(KNOCK, torso=-3)), K(0.50, "io", b=M(OFF_, torso=-2)), K(0.55, "in", b=M(KNOCK, torso=-3)), K(0.60, "lin", b=M(KNOCK, torso=-3, head=6)),
+        K(0.74, "lin", pel=[-2, 4], b=M(n(150, 42), torso=-3, head=7)), K(0.92, "io", pel=[0, 4], b=M(n(112, 58), torso=0, head=0)),
+    ], plant=True, cues=[{"t": 0.05, "till": 0.20, "every": 0.09, "do": "steam", "on": "still", "at": [112, 108], "size": 62, "way": [-0.25, -1], "go": 70, "for": 1.1},
+                         {"t": 0.43, "do": "steam", "on": "still", "at": [112, 108], "size": 30, "way": [0, -1], "go": 34, "for": 0.7}]))
     d["act_neck"] = clip(1.8, [K(0.24, "io", pel=[0, 6], b=dict(torso=4, head=10)), K(0.5, "io", pel=[0, 0], b=dict(torso=-4, head=-9)), K(0.74, "lin", pel=[0, 1], b=dict(torso=-3, head=-7))], plant=True)
     d["stance_cast"] = stand(2.8, (0.0, 0.42, [-8, 8], M(f(-150, -118, 80), n(80, 6), torso=-6, head=4)), (0.54, 0.9, [-7, 10], M(f(-152, -121, 80), n(79, 5), torso=-5, head=3)))
     d["stance_guard"] = stand(3.4, (0.0, 0.42, [-4, 16], M(f(98, -58, 84), n(70, -30), torso=8, head=-2)), (0.54, 0.9, [-4, 18], M(f(99, -60, 84), n(70, -32), torso=9, head=-3)))
@@ -166,7 +177,7 @@ def alchemist(d):
     if far:      # behind his crown while it waits there
         d["stance_cast"]["z"] = [[0.0, 1.0, far]]
     d["stance_attack"] = d["stance_cast"]
-    d["life"] = {"breath": {"rate": 14, "deep": 1.0}, "gap": [4.0, 8.0], "acts": {"act_light": 2, "act_fizz": 2, "act_neck": 3}, "stance": {"attack": "stance_guard", "guard": "stance_guard", "cast": "stance_guard"}}
+    d["life"] = {"breath": {"rate": 14, "deep": 1.0}, "gap": [4.0, 8.0], "acts": {"act_light": 2, "act_fizz": 2, "act_neck": 2, "act_still": 3}, "stance": {"attack": "stance_guard", "guard": "stance_guard", "cast": "stance_guard"}}
     zz = d["throw"]["z"][0][2] if d["throw"].get("z") else {}
     hide = ["@flask"]
     for c in d.values():      # the layer's own number changed when he was drawn anew, and the flask stayed in his fist after the throw
@@ -187,19 +198,37 @@ def alchemist(d):
         K(0.48, "in", pel=[2, 10], lean=1, b=dict(torso=2, head=0)), K(0.54, "in", pel=[17, 18], lean=5, b=M(f(-14, 0, 4), n(130, 80), torso=11, head=-6)), K(0.60, "out", pel=[18, 20], lean=5, b=M(f(8, 22, 24), n(132, 84), torso=14, head=-7)), K(0.72, "lin", pel=[18, 20], lean=5, b=M(f(8, 22, 24), n(132, 84), torso=14, head=-7)),
         K(0.93, "io", pel=[1, 5], lean=0, b=HOME),
     ], impact=0.54, plant=True, still=1.0, fx="melee", z=[[0.12, 0.51, zz]], dash=[0.2, 0.54, 0.73, 0.95], aim=0.2))
-    # a big one: swung back low with both knees under it, round, and up over with all of him
-    d["heave"] = short(clip(1.4, [
-        K(0.16, "io", pel=[-4, 20], b=M(f(112, 96, 90), n(96, 40), torso=10, head=2)), K(0.38, "io", pel=[-16, 10], off=[-10, 0], lean=-5, b=M(f(-152, -112, -80), n(58, -6), torso=-15, head=7)), K(0.48, "lin", pel=[-17, 11], off=[-10, 0], lean=-5, b=M(f(-154, -118, -86), n(56, -8), torso=-16, head=7)),
-        K(0.54, "in", pel=[4, 12], off=[8, 0], lean=1, b=dict(torso=3, head=0)), K(0.60, "in", pel=[20, 22], off=[24, 0], lean=7, b=M(f(-26, -10, 14), n(140, 92), torso=14, head=-8)),
-        K(0.69, "out", pel=[23, 34], off=[25, 0], lean=8, b=M(f(56, 78, 96), n(146, 100), torso=22, head=-9)), K(0.80, "lin", pel=[23, 34], off=[25, 0], lean=8, b=M(f(56, 78, 96), n(146, 100), torso=22, head=-9)), K(0.95, "io", pel=[1, 6], off=[1, 0], lean=0, b=HOME),
-    ], impact=0.60, release=0.59, plant=True, still=1.0, fx="flask", z=[[0.24, 0.57, zz]], hide=[[0.595, 0.96, hide]], big=True))
-    # low, along his thigh, in front of the apron, and up and out of the hand
     over = {k: 26.5 + 0.1 * n for n, k in enumerate(("@upperarm_f", "@forearm_f", "@flask", "@hand_f"))}
+    # a big one, and heavy: down across his own knees with both of them bent under it, a turn of the back, and up and out from the hips onto his toes. It is slung, not thrown: over the
+    # shoulder his arm went behind him with it, and nobody lifts such a thing over his head
+    d["heave"] = short(clip(1.4, [
+        K(0.14, "io", pel=[2, 8], b=M(f(84, 40, 84), n(104, 46), torso=3, head=1)), K(0.35, "io", pel=[-13, 34], off=[-6, 0], lean=-1, b=M(f(118, 134, 116), n(150, 96), torso=17, head=-13)), K(0.45, "lin", pel=[-14, 36], off=[-6, 0], lean=-1, b=M(f(120, 138, 120), n(152, 98), torso=18, head=-14)),
+        K(0.53, "in", pel=[6, 16], off=[8, 0], lean=2, b=M(f(72, 44, 60), n(140, 100), torso=6, head=-7)), K(0.585, "lin", pel=[17, -2], off=[18, 0], lean=4, b=M(f(6, -22, 10), n(150, 118), torso=-5, head=-5)),
+        K(0.65, "out", pel=[20, -9], off=[20, 0], lean=4, b=M(f(-44, -66, -20), n(158, 128), torso=-12, head=-9)), K(0.80, "lin", pel=[20, -9], off=[20, 0], lean=4, b=M(f(-44, -66, -20), n(158, 128), torso=-12, head=-9)), K(0.95, "io", pel=[1, 6], off=[1, 0], lean=0, b=HOME),
+    ], impact=0.585, release=0.58, plant=True, still=1.0, fx="flask", z=[[0.10, 0.62, over]], hide=[[0.585, 0.96, hide]], big=True, feet={"thigh_n": [[0.47, 0.70, 16, -12]]}))
+    # low, along his thigh, in front of the apron, and up and out of the hand
     d["lob"] = short(clip(1.1, [
         K(0.16, "io", pel=[-3, 7], lean=-1, b=M(f(92, 70, 88), n(108, 46), torso=4, head=0)), K(0.36, "io", pel=[-9, 13], off=[-4, 0], lean=-2, b=M(f(104, 88, 92), n(92, 24), torso=9, head=-5)), K(0.42, "lin", pel=[-9, 14], off=[-4, 0], lean=-2, b=M(f(105, 90, 92), n(91, 23), torso=9, head=-5)),
         K(0.51, "in", pel=[7, 6], off=[6, 0], lean=1, b=M(f(52, 14, 40), n(126, 74), torso=-1, head=-6)), K(0.60, "out", pel=[10, -1], off=[8, 0], lean=1, b=M(f(-6, -40, 10), n(134, 84), torso=-7, head=-12)),
         K(0.76, "lin", pel=[10, -1], off=[8, 0], lean=1, b=M(f(-6, -40, 10), n(134, 84), torso=-7, head=-12)), K(0.94, "io", pel=[0, 5], off=[0, 0], lean=0, b=HOME),
     ], impact=0.52, release=0.52, plant=True, still=1.0, fx="flask_high", z=[[0.10, 0.56, over]], hide=[[0.525, 0.94, hide]]))
+    # another flask: his hand goes round to the pouch on his far hip, where the body hides it, and only when the thrown one has burst does it come out with the next
+    POUCH = f(106, 146, 96)
+    for name, old, flies in (("throw", 1.05, 0.42), ("heave", 1.4, 0.42), ("lob", 1.1, 0.55)):
+        c = d[name]
+        ks = [k for k in c["keys"] if k["t"] < 1.0][:-1]      # without the way home
+        there = max(c["release"] * old + flies + 0.12, ks[-1]["t"] * old + 0.26)
+        dur = round(there + 0.52, 2)
+        for k in ks:
+            k["t"] = round(k["t"] * old / dur, 4)
+        BACK = dict(pel=[-3, 7], off=[2, 0], lean=0, b=M(POUCH, n(110, 50), torso=4, head=2))
+        c["keys"] = ks + [K(round(there / dur, 4), "io", **BACK), K(round((there + 0.1) / dur, 4), "lin", **BACK), K(round((there + 0.42) / dur, 4), "io", pel=[0, 5], off=[0, 0], lean=0, b=HOME)]
+        short(c)
+        c["impact"], c["release"], c["dur"] = round(c["impact"] * old / dur, 4), round(c["release"] * old / dur, 4), dur
+        c["z"] = [[round(a * old / dur, 4), round(b * old / dur, 4), q] for a, b, q in c["z"]]
+        c["hide"] = [[round(c["hide"][0][0] * old / dur, 4), round((there + 0.05) / dur, 4), hide]]
+        if "feet" in c:
+            c["feet"] = {l: [[round(a * old / dur, 4), round(b * old / dur, 4), x, y] for a, b, x, y in v] for l, v in c["feet"].items()}
 
 
 # ------------------------------------------------------------------ the Vessel

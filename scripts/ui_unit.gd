@@ -678,6 +678,7 @@ func run_at(far: float) -> void:
 
 ## Goes to `tv` and strikes it: the run is just as long as brings the head of the mace, the point of the sword or the claw onto its body.
 var _foe: UiUnit = null
+var aimed: Array = []      # everyone the move it is making is aimed at (MotionCues)
 func strike_at(tv: UiUnit) -> void:
 	if mp == null or bone == null or mp.act.is_empty():
 		return
@@ -820,6 +821,7 @@ func _pose() -> void:
 		_goes_to()
 		_blade_in()
 		_habits(dt)
+		MotionCues.run(self, dt)
 		_steps()
 		_tick_course(dt)
 		_feed_trail(dt)
@@ -984,7 +986,7 @@ func play_clip(n: String) -> Dictionary:
 	for h in c.get("hits", []):
 		hits.append(float(h) * float(c.dur))
 	var imp := mp.play(n)
-	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits, "late": float(mp.late.get(n, 0.0)) / mp.rate()}
+	return {"clip": n, "impact": imp, "release": mp.release_time(n), "dur": mp.duration(n), "fx": String(c.get("fx", "")), "hits": hits, "at": c.get("hits", []), "late": float(mp.late.get(n, 0.0)) / mp.rate()}
 
 ## The fall when this unit dies; returns its length (0 when there is none, and the caller just fades it).
 func play_death() -> float:
@@ -1061,6 +1063,9 @@ func hand_point() -> Vector2:
 		return sprite.position + _palm()
 	if mp != null and bone != null and not mp.act.is_empty():
 		var o: Array = mp.cast_from(bone)
+		if mp.set_d.get("carries_bow", false) and String(mp.act.clip.get("fx", "")).begins_with("bolt") and bone.bones().has("crossbow"):
+			var pv := Vector2(bone.bones().crossbow.pivot[0], bone.bones().crossbow.pivot[1])
+			o = ["crossbow", pv.lerp(mp._far_point(bone, "crossbow"), 0.94)]      # at the nose of the bow, where it lay: not at the hand under the stock
 		if not o.is_empty():
 			return sprite.position + bone._root() * bone.bone_xform(String(o[0]), {}) * (o[1] as Vector2)
 	# a clip can throw from another hand than its set's (the Pursuivant flings from his free hand)

@@ -676,6 +676,25 @@ static func hit(layer: Node, pos: Vector2, e: String, m := 1.0) -> void:
 				smoke(layer, pos, 170.0 * m, 0.9, Color(0.10, 0.075, 0.14, 0.85), {"rise": Vector2(0, -10)})
 				light(layer, pos, "lightning", 0.8 * m, 380.0, 0.2)
 
+## Powder goes off: white for a blink, a ball of fire that is gone before it has burned, and then smoke, a great deal of it, that stands and drifts. Clay, grit and burning scraps
+## go out low to both sides; the floor is black after.
+static func blast(layer: Node, pos: Vector2, foot: Vector2, m := 1.0) -> void:
+	if not ok(layer):
+		return
+	light(layer, pos, "fire", 5.0 * m, 1300.0, 0.16)
+	light(layer, pos, "fire", 2.4 * m, 900.0, 0.7)
+	fireburst(layer, pos, 250.0 * m, 0.62)
+	fireburst(layer, pos + Vector2(randf_range(-40, 40), -10) * m, 170.0 * m, 0.7, {"delay": 0.04})
+	embers(layer, pos, int(60 * m), 1.9 * m, Vector2(0, -1), 110.0)
+	ElemFx.shards(layer, pos, Color("7a5236"), int(16 * m), {"dir": -PI / 2, "spread": 1.5, "vmin": 200.0, "vmax": 620.0 * m, "smin": 3.0, "smax": 10.0})
+	ElemFx.shards(layer, foot + Vector2(0, -6), Color("5c5148"), int(14 * m), {"dir": -PI / 2, "spread": 1.25, "vmin": 120.0, "vmax": 460.0, "smin": 3.0, "smax": 8.0})
+	for s in [-1.0, 1.0]:      # along the floor
+		smoke(layer, foot + Vector2(s * 40.0, -8), 260.0 * m, 1.3, Color(0.50, 0.46, 0.41, 0.55), {"rise": Vector2(s * 210.0 * m, -6), "flat": 0.5, "thick": 0.8, "from": 3.0})
+	for i in 5:      # and up: grey powder smoke, thick at first
+		smoke(layer, pos + Vector2(randf_range(-46, 46), lerpf(20.0, -56.0, i / 4.0)) * m, randf_range(230.0, 330.0) * m, randf_range(1.7, 2.6), Color(0.40, 0.385, 0.37, 0.80).lerp(SOOT, randf() * 0.5),
+			{"delay": 0.07 + 0.05 * i, "rise": Vector2(randf_range(-22, 22), randf_range(-64, -30)), "thick": 0.95, "from": 2.0})
+	ground(layer, "fire", foot, 0.62 * m, 3.0)
+
 ## What was thrown comes down on the stones, and they drip.
 static func _after_water(layer: Node, pos: Vector2, foot: Vector2, way: float, m: float, kind: Dictionary) -> void:
 	for i in int(5 * m + 1):

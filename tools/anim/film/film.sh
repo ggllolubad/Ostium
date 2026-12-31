@@ -6,11 +6,13 @@
 #   film.sh walk     <name> <rig,rig,...> <how far>
 #   film.sh room     <name> <seconds a room> <room,room,...> [foes csv] [godot args]      the rooms' own movement: water, fire, cloth
 #   film.sh abbey    <name> <seconds each> <smithy,infirmarium,yard:165,...>      the Abbey's people, in their rooms and the yard (tests/abbey_film.gd)
+#   film.sh foes     <name> <foe,foe+mate,...> [room] [part of a move's name]     every move of each foe in turn; then tools/anim/film/moves.py for the sheets
 #   film.sh check    <script.gd>            does it parse
 # Then look:  python3 tools/anim/film/grid.py film.mp4 out.png <cols> x0 y0 x1 y1 <scale> <frame> <frame> ...      (frames 2 apart at every blow)
 set -u
 OUT=${OUT:-/tmp/ostium_films}; mkdir -p "$OUT"; what=$1; shift
-G=${GODOT:-godot}; X='xvfb-run -a -s "-screen 0 1600x1000x24"'
+G=${GODOT:-godot}; [ -n "${SMALL:-}" ] && G="$G --resolution 960x600";      # SMALL=1 PLAIN=1 OSTIUM_FLAT=1: a first look, in a fraction of the time
+ X='xvfb-run -a -s "-screen 0 1600x1000x24"'
 say() { grep -E "SCRIPT|gd:[0-9]" "$1" | sort | uniq -c | head -8; }
 pack() { ffmpeg -loglevel error -y -i "$1.avi" -c:v libx264 -crf 18 -pix_fmt yuv420p -an "$1.mp4" && rm -f "$1.avi"; }
 jpgs() { ffmpeg -loglevel error -y -framerate 30 -i "$1/%04d.jpg" -c:v libx264 -crf 18 -pix_fmt yuv420p "$2.mp4"; ls "$1" | wc -l; rm -rf "$1"; }
@@ -18,6 +20,7 @@ case $what in
   close) n=$1; shift; D=$(mktemp -d); OUT_=$OUT; eval "OUT=$D timeout 900 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/close_film.gd -- \"\$@\"" > "$OUT_/$n.log" 2>&1; say "$OUT_/$n.log"; jpgs "$D" "$OUT_/$n";;
   walk) n=$1; D=$(mktemp -d); eval "OUT=$D timeout 600 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/walk_film.gd -- $2 $3" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; jpgs "$D" "$OUT/$n";;
   fight) n=$1; eval "PARTY=$4 timeout 1500 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/revamp_film.gd -- ${6:-0.2} '$3' $2 ${5:-nave}" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n";;
+  foes) n=$1; eval "timeout 3000 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/foes_film.gd -- $2 ${3:-nave} '${4:-}'" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep -c "^move" "$OUT/$n.log";;
   elements) n=$1; eval "timeout 1500 $X $G --path . ${4:---rendering-driver opengl3} --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/elements_film.gd -- $2 ${3:-nave}" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep -E "^[a-z+]+ [0-9]+$" "$OUT/$n.log" | tr '\n' ' ';;
   room) n=$1; eval "timeout 1500 $X $G --path . ${5:---rendering-driver opengl3} --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/room_film.gd -- $2 $3 '${4:-}'" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep "^room" "$OUT/$n.log" | tr '\n' ' ';;
   abbey) n=$1; eval "timeout 1500 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/abbey_film.gd -- $2 $3" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep -E "^[a-z:0-9]+ [0-9]+$" "$OUT/$n.log" | tr '\n' ' ';;

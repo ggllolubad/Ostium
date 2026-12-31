@@ -677,7 +677,15 @@ READY = {
     "perched": lambda: loop(2.4, Q(0, .42, wing=36, head=-15, tail=-6, off=(-7, -5), jaw=9), Q(.54, .92, wing=41, head=-18, tail=-8, off=(-8, -7), jaw=14)),      # wings up and open, the head drawn back
     "flight": lambda: loop(2.0, Q(0, .42, wing=34, head=-13, tail=-6, off=(-9, -16)), Q(.54, .92, wing=40, head=-16, tail=-8, off=(-10, -20)), plant=False),
 }
-READY_ONE = {"barrow_draugr": lambda: loop(3.0, Q(0, .42, pel=(-12, 15), torso=-11, head=6, w=-25, o=-12), Q(.54, .92, pel=(-12, 17), torso=-12, head=7, w=-28, o=-13))}      # sat back on his heel, the axe behind his shoulder
+# (2026-12-31: these three were told apart from their waiting only by who knew what to look for; now their outline changes)
+READY_ONE = {
+    # chest on the floor, haunches up, tail stood straight: it is a spring
+    "plague_wolf": lambda: loop(2.6, Q(0, .42, pel=(-16, 0), drop=.34, head=18, tail=-30, jaw=12, b=dict(spine_2=8, spine_3=7)), Q(.54, .92, pel=(-18, 0), drop=.38, head=20, tail=-36, jaw=17, b=dict(spine_2=9, spine_3=8))),
+    # doubled down over her own claws with both wings straight up behind her
+    "harpy_matron": lambda: loop(2.4, Q(0, .42, wing=56, head=-24, tail=-22, jaw=13, b=dict(body=17), s=dict(body=(-8, 30))), Q(.54, .92, wing=62, head=-27, tail=-26, jaw=18, b=dict(body=19), s=dict(body=(-10, 36)))),
+    # stood on her tail in the air, wings back, claws out before her
+    "storm_harpy": lambda: loop(2.0, Q(0, .42, wing=56, head=14, tail=18, off=(-14, -34), b=dict(body=-21, thigh_n=-26, thigh_f=-30, leg_n=12, leg_f=10)), Q(.54, .92, wing=64, head=16, tail=22, off=(-16, -42), b=dict(body=-24, thigh_n=-32, thigh_f=-36, leg_n=16, leg_f=12)), plant=False),
+    "barrow_draugr": lambda: loop(3.0, Q(0, .42, pel=(-12, 15), torso=-11, head=6, w=-25, o=-12), Q(.54, .92, pel=(-12, 17), torso=-12, head=7, w=-28, o=-13))}      # sat back on his heel, the axe behind his shoulder
 
 
 def build(key):

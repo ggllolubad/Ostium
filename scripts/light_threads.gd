@@ -39,7 +39,7 @@ static func send(layer: Node, from: Vector2, to: Vector2, secs: float, is_sand :
 
 func _point(w: Array, u: float) -> Vector2:
 	var d := b - a
-	var up := clampf(absf(d.x) * 0.34, 40.0, 128.0) * float(w[0])
+	var up := clampf(absf(d.x) * 0.42, 58.0, 156.0) * float(w[0])
 	var m := a + d * 0.42 + Vector2(0, -up * 2.0 + minf(0.0, d.y) * 0.3) + Vector2(0, float(w[1]) * 26.0)
 	var p := a.lerp(m, u).lerp(m.lerp(b, u), u)
 	return p + Vector2(0, sin(u * 9.0 + float(w[3])) * 5.0 * sin(u * PI)) + Vector2(float(w[1]) * 7.0, 0) * u

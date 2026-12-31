@@ -1,0 +1,107 @@
+extends Node2D
+## Something long between a figure and whoever it has caught (2026-12-31): a chain that is thrown and hauled in, a root, a rope, a tongue. It flies out, hangs in a curve while it is slack, is
+## pulled straight, and is drawn back or lets go. Drawn piece by piece in ink, never a picture pulled out of shape. MotionCues "tether".
+const Self := preload("res://scripts/tether_fx.gd")
+const LOOK := {
+	"chain": [Color("6d6a66"), Color("a5a29b"), 13.0], "rope": [Color("7d6545"), Color("b39a70"), 9.0], "root": [Color("4d3a28"), Color("80664a"), 15.0], "cane": [Color("4b4a2a"), Color("7f8048"), 10.0],
+	"weed": [Color("2c3a24"), Color("55693d"), 12.0], "tongue": [Color("7a2f33"), Color("c2696a"), 24.0], "cable": [Color("6b3f24"), Color("c07a4a"), 11.0], "thread": [Color("3a3632"), Color("d8cfbd"), 3.0], "linen": [Color("a49b88"), Color("d9d1bd"), 22.0], "gut": [Color("6b2a2a"), Color("a85a50"), 11.0],
+}
+var from: Callable
+var to: Callable
+var kind := "chain"
+var out := 0.25        # s to get there
+var hold := 0.5        # s it stays
+var home := 0.25       # s to go back
+var bow := -60.0       # how high it goes on its way out
+var fat := 1.0
+var t := 0.0
+var _seed := 0.0
+
+static func cast(layer: Node, from_: Callable, to_: Callable, k: String, times: Array, o := {}) -> void:
+	var n := Self.new()
+	n.from = from_
+	n.to = to_
+	n.kind = k if LOOK.has(k) else "chain"
+	n.out = times[0]
+	n.hold = times[1]
+	n.home = times[2]
+	n.bow = float(o.get("bow", -60.0))
+	n.fat = float(o.get("fat", 1.0))
+	n._seed = randf() * 9.0
+	n.z_index = 5
+	layer.add_child(n)
+
+func _process(dt: float) -> void:
+	t += dt
+	if t >= out + hold + home:
+		queue_free()
+	queue_redraw()
+
+func _draw() -> void:
+	var a: Vector2 = from.call()
+	var b: Vector2 = to.call()
+	if a == Vector2.INF or b == Vector2.INF:
+		return
+	var reach := 1.0
+	var slack := 0.0
+	if t < out:
+		var u := t / out
+		reach = 1.0 - (1.0 - u) * (1.0 - u)
+		slack = bow
+	elif t < out + hold:
+		var u := (t - out) / maxf(hold, 0.01)
+		slack = lerpf(bow, 0.0, smoothstep(0.0, 0.22, u)) + 26.0 * smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.12, 0.35, u))      # it drops, and is pulled straight
+	else:
+		var u := (t - out - hold) / home
+		reach = 1.0 - u * u
+		slack = 46.0 * sin(u * PI)
+	var tip := a.lerp(b, reach)
+	var mid := a.lerp(tip, 0.5) + Vector2(0, slack * 2.0 * minf(1.0, a.distance_to(tip) / 300.0))
+	var pts := PackedVector2Array()
+	var L := a.distance_to(tip) + absf(slack)
+	var n := clampi(int(L / 11.0), 3, 90)
+	for i in n + 1:
+		var u := float(i) / n
+		var p := a.lerp(mid, u).lerp(mid.lerp(tip, u), u)
+		if t < out:
+			p += (tip - a).orthogonal().normalized() * sin(u * 11.0 + t * 30.0 + _seed) * 7.0 * u
+		pts.append(p)
+	var look: Array = LOOK[kind]
+	var w: float = float(look[2]) * fat
+	if kind == "chain":
+		for i in n:      # one link flat, the next on edge
+			var p := pts[i]
+			var q := pts[i + 1]
+			var d := (q - p).normalized()
+			if i % 2 == 0:
+				_link(p - d * 3.0, q + d * 3.0, w, look)
+			else:
+				draw_line(p - d * 3.5, q + d * 3.5, Color(0.07, 0.06, 0.05), w * 0.52)
+				draw_line(p - d * 3.0, q + d * 3.0, look[0], w * 0.30)
+		return
+	for i in n:
+		var thin := lerpf(1.0, 0.45, float(i) / n) if kind in ["root", "cane", "weed", "tongue"] else 1.0
+		draw_line(pts[i], pts[i + 1], Color(0.07, 0.055, 0.045), w * thin + 3.0)
+		draw_circle(pts[i], (w * thin + 3.0) * 0.5, Color(0.07, 0.055, 0.045))
+	for i in n:
+		var thin := lerpf(1.0, 0.45, float(i) / n) if kind in ["root", "cane", "weed", "tongue"] else 1.0
+		var d := (pts[i + 1] - pts[i]).normalized()
+		var s := d.orthogonal()
+		draw_line(pts[i], pts[i + 1], look[0], w * thin)
+		draw_circle(pts[i], w * thin * 0.5, look[0])
+		draw_line(pts[i] - s * w * thin * 0.22, pts[i + 1] - s * w * thin * 0.22, Color(look[1], 0.75), maxf(1.0, w * thin * 0.22))
+		if kind in ["rope", "cable"]:
+			draw_line(pts[i] - s * w * 0.45, pts[i] + s * w * 0.45 + d * 4.0, Color(0.07, 0.055, 0.045, 0.8), 1.3)
+		elif kind == "cane" and i % 3 == 0:
+			var o := s * (1.0 if i % 2 == 0 else -1.0)
+			draw_colored_polygon(PackedVector2Array([pts[i] - d * 3.0, pts[i] + d * 3.0, pts[i] + o * w * 1.3 - d * 3.0]), Color(0.16, 0.12, 0.07))
+		elif kind == "root" and i % 7 == 3:
+			draw_line(pts[i], pts[i] + s * w * (1.5 if i % 2 == 0 else -1.5) + d * 9.0, Color(0.13, 0.09, 0.06), 2.2)
+
+func _link(p: Vector2, q: Vector2, w: float, look: Array) -> void:
+	var d := (q - p).normalized()
+	var s := d.orthogonal() * w * 0.5
+	var r := PackedVector2Array([p + s * 0.5, p + d * w * 0.3 + s, q - d * w * 0.3 + s, q + s * 0.5, q - s * 0.5, q - d * w * 0.3 - s, p + d * w * 0.3 - s, p - s * 0.5, p + s * 0.5])
+	draw_polyline(r, Color(0.07, 0.06, 0.05), w * 0.46)
+	draw_polyline(r, look[0], w * 0.27)
+	draw_polyline(PackedVector2Array([r[1], r[2]]), look[1], w * 0.10)

@@ -1,0 +1,660 @@
+#!/usr/bin/env python3
+"""The common foes' own blows, by temper (2026-12-31): every move a foe names in data/enemies.json is a clip no one else has, laid over the set of its grip (foe_motions.py) or over the set it had.
+Written like the rulers' (revamp_rulers.py: places in the picture as drawn, 0 toward the heroes, 90 down), but these walk up to whoever they strike, so the body does more and the room less.
+Run after foe_motions.py; writes data/motions/foe_<key>.json.  python3 tools/anim/revamp_common.py [key ...]"""
+import json, os, sys
+from revamp import K, M
+from revamp_rulers import Ruler, cue, send, CH, MASS, OUT
+
+FOES = json.load(open(os.path.join(OUT, "foes.json")))["rigs"]
+
+
+class Foe(Ruler):
+    def __init__(s, key, turned=(), **extra):
+        s.key, s.d, s.turned = key, dict(extra), turned
+        way = CH["tempers"].get(CH["rigs"].get(key, {}).get("temper"), {})
+        s.r = min(1.16, max(0.80, MASS.get(key, 1.0) ** -0.10 * way.get("pace", 1.0)))
+        s.d["intents"] = {}
+
+    def move(s, name, clip_name, dur, keys, cues=(), **kw):
+        k0 = min(keys, key=lambda k: k["t"])
+        for b, v in k0.get("b", {}).items():
+            if b.startswith("hand") and abs(v) > 115: print(f"   {s.key} {clip_name}: {b} turns {v:.0f} at once; is its prop held the other way up (turned)?")
+        return super().move(name, clip_name, dur, keys, cues, **dict({"plant": True}, **kw))
+
+
+def B(t=0, h=0, **k): return dict(dict(torso=t, head=h), **k)
+
+
+# ================================================================== lumbering: they are late, and then they are there
+def the_swollen():
+    """A laundress. The sores are full and she is careful of them; the beetle she is not careful with. Rules: the hand on her hip stays there unless it is needed. Fault to expect: a brawler."""
+    s = Foe("the_swollen", dyn={"cloth": {"g": 0.4, "max": 12.0}})
+    F = lambda t, h, at, way, **k: s.to(B(t, h, **k), "f", at, "beetle", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, sheet=0, bubo=0)
+    # as she did the washing: up past her ear, and flat
+    s.move("Laundry Beetle", "beetle", 1.5, [K(0.16, "io", b=F(4, 3, (100, 330), 60), pel=[-3, 8]), K(0.36, "io", b=F(-10, -5, (150, 118), -118), pel=[-10, 6], lean=-3), K(0.45, "lin", b=F(-11, -6, (152, 114), -122), pel=[-11, 6], lean=-3), K(0.54, "in", b=F(13, 6, (62, 262), 8), pel=[14, 14], lean=5), K(0.60, "out", b=F(16, 8, (64, 286), 34), pel=[14, 17], lean=5), K(0.72, "lin", b=F(15, 7, (66, 284), 32), pel=[13, 16], lean=4), K(0.94, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("splash", 0.545, "foe", (0, -90), size=150, way=[1, -0.4]), cue("chips", 0.54, "beetle", n=10, hard=0.9), cue("shake", 0.54, size=4)], impact=0.54, fx="crush")
+    # it is a wet sheet and it has been out all winter
+    s.move("Frozen Sheet", "sheet", 1.5, [K(0.16, "io", b=dict(s.to(B(5, 8), "n", (166, 214)), sheet=0)), K(0.34, "io", b=dict(s.to(B(-9, 4), "n", (222, 160)), sheet=34), pel=[-8, 5]), K(0.43, "lin", b=dict(s.to(B(-10, 4), "n", (226, 156)), sheet=38), pel=[-9, 5]), K(0.52, "in", b=dict(s.to(B(12, 0), "n", (96, 190)), sheet=-84), pel=[12, 10], lean=4), K(0.58, "out", b=dict(s.to(B(14, 2), "n", (84, 226)), sheet=-58), pel=[12, 11], lean=4), K(0.72, "lin", b=dict(s.to(B(12, 2), "n", (90, 230)), sheet=-30), pel=[10, 10], lean=3), K(0.94, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("chips", 0.50, "sheet", (120, 260), n=20, hard=1.2, way=[1, 0]), cue("cold", 0.51, "sheet", (110, 250), size=150, way=[1, 0], go=170), cue("cold", 0.53, "foe", (0, -90), size=190), cue("shards", 0.53, "foe", (0, -90), n=8, col="cfdde4", hard=1.1), cue("shake", 0.52, size=3)], impact=0.525, fx="melee", edge={"bone": "none"})
+    # she turns that shoulder to you. She really would rather not
+    s.move("The Bubo Creaks", "bubo", 1.8, [K(0.18, "io", b=B(6, 9), pel=[0, 6])] + [K(round(0.26 + 0.03 * i, 3), "lin", b=B(7 + (1.5 if i % 2 else -1), 10, bubo=(3 if i % 2 else -3))) for i in range(6)] + [K(0.46, "lin", b=dict(s.to(B(-6, 12), "n", (236, 262)), bubo=0), pel=[-4, 9]), K(0.53, "snap", b=dict(s.to(B(11, -5), "n", (244, 250)), bubo=8), pel=[8, 8], lean=3), K(0.72, "lin", b=dict(s.to(B(9, -3), "n", (244, 252)), bubo=5), pel=[7, 8], lean=2), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("drip", 0.24, "bubo", (236, 226), till=0.5, every=0.05, n=1, size=30, wet="venom"), cue("splash", 0.525, "bubo", (236, 222), size=150, way=[1, -0.3], wet="venom"), send("venom", "bubo", (236, 222), 0.22, hard=0.9, high=40.0), cue("fume", 0.54, "bubo", (236, 222), size=100)], impact=0.64, fx="hex_all", top=0.26)
+    return s.d
+
+
+def barrow_mason():
+    """He laid the last stone from the inside. Tap, look, tap: he works, and you are in the wall. Rules: a stone is heavy and a mallet is not. Fault to expect: a warrior with a hammer."""
+    s = Foe("barrow_mason", dyn={"apron": {"g": 0.3, "max": 7.0}})
+    F = lambda t, h, at, way, **k: s.to(B(t, h, **k), "f", at, "mallet", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, hod=0, cap=0)
+    stone = lambda t, on, at, n=8, k=1.0: cue("shards", t, on, at, n=n, col="8d867a", hard=k)
+    s.move("Mallet", "mallet", 1.6, [K(0.14, "io", b=F(4, 5, (112, 430), -60), pel=[-2, 9]), K(0.24, "io", b=F(-3, 1, (92, 290), -92), pel=[-5, 7], lean=-1), K(0.34, "io", b=F(-9, -3, (206, 168), -140), pel=[-9, 5], lean=-3), K(0.44, "lin", b=F(-10, -4, (208, 164), -146), pel=[-10, 5], lean=-3), K(0.54, "in", b=F(12, 5, (78, 374), -4, hod=-3), pel=[14, 15], lean=5), K(0.60, "out", b=F(14, 7, (80, 402), 18, hod=-5), pel=[14, 18], lean=5), K(0.74, "lin", b=F(13, 6, (82, 400), 16, hod=-2), pel=[13, 17], lean=4), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [stone(0.545, "hod", (360, 130), 4, 0.5), cue("dust", 0.545, "foe", size=200), cue("shake", 0.54, size=6)], impact=0.54, fx="crush", big=True)
+    # one off the hod; one from the hod again; and round you, and tap
+    s.move("Wall Them In", "wall", 2.2, [K(0.16, "io", b=s.to(B(-3, -4, hod=3), "n", (330, 190))), K(0.26, "io", b=s.to(B(12, 8), "n", (150, 440)), pel=[8, 14], lean=3), K(0.36, "io", b=s.to(B(-3, -4, hod=4), "n", (330, 190)), pel=[0, 6], lean=0), K(0.47, "in", b=s.to(B(15, 9), "n", (132, 430)), pel=[12, 18], lean=4), K(0.53, "lin", b=M(F(-2, 6, (150, 300), -110), dict(upperarm_n=0, forearm_n=0, hand_n=0)), pel=[8, 12], lean=2), K(0.58, "in", b=F(10, 8, (92, 392), -10), pel=[12, 15], lean=4), K(0.65, "io", b=F(4, 6, (110, 340), -60), pel=[10, 13], lean=3), K(0.70, "in", b=F(11, 9, (92, 396), -8), pel=[12, 15], lean=4), K(0.94, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("stamp", 0.26, "foe", (-70, 0), size=170, n=6, col="8d867a"), cue("stamp", 0.47, "foe", (70, 0), size=190, n=7, col="8d867a"), stone(0.47, "foe", (0, -30), 8), stone(0.58, "foe", (0, -110), 6), stone(0.70, "foe", (0, -110), 9, 1.2), cue("dust", 0.58, "foe", size=230, col="8d867a"), cue("shake", 0.58, size=5), cue("shake", 0.70, size=3)], impact=0.58, fx="crush", edge={"bone": "none"}, top=0.16)
+    # and that goes there
+    s.move("Lay a Stone", "lay", 2.0, [K(0.18, "io", b=s.to(B(-3, -5, hod=4), "n", (330, 190))), K(0.36, "in", b=s.to(B(20, 12), "n", (140, 470)), pel=[4, 48]), K(0.44, "io", b=M(F(12, 10, (120, 380), -80), dict(upperarm_n=0, forearm_n=0, hand_n=0)), pel=[4, 46]), K(0.50, "in", b=F(18, 13, (96, 440), -6), pel=[4, 48]), K(0.57, "io", b=F(13, 11, (116, 392), -60), pel=[4, 46]), K(0.62, "in", b=F(18, 13, (96, 442), -4), pel=[4, 48]), K(0.76, "lin", b=F(10, -6, (110, 430), -30), pel=[3, 40]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("stamp", 0.36, "foe", (60, 0), size=230, n=9, col="8d867a"), stone(0.50, "floor", (170, -30), 6), stone(0.62, "floor", (170, -30), 8), cue("dust", 0.50, "foe", (60, 0), size=170, col="8d867a")], impact=0.42, fx="ward")
+    return s.d
+
+
+def pest_house_watchman():
+    """He nailed the sick in, and then he was nailed in: he wears the box. It knocks against the back of his legs. What he does, he does with the bar of a door, two-handed, like a door. Rules: the box arrives after
+    him and pushes. Fault to expect: a swordsman."""
+    s = Foe("pest_house_watchman", dyn={"apron": {"g": 0.3, "max": 6.0}}, grips=[{"prop": "bar", "side": "n", "slide": True}])
+    F = lambda t, h, at, way, **k: s.to(B(t, h, **k), "f", at, "bar", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, box=0, hat=0)
+    wood = lambda t, on="box", at=(520, 460), n=8, k=0.8: cue("shards", t, on, at, n=n, col="54483c", hard=k)
+    # both hands, from beside his hip, flat: as it goes into its brackets
+    s.move("Door-Bar", "bar", 1.7, [K(0.14, "io", b=F(3, 4, (214, 566), -100), pel=[-2, 9]), K(0.34, "io", b=F(-11, 6, (306, 500), -132, box=-3), pel=[-14, 10], lean=-3), K(0.44, "lin", b=F(-12, 6, (312, 494), -138, box=-3), pel=[-15, 10], lean=-3), K(0.53, "in", b=F(10, -4, (156, 508), -8, box=3), pel=[18, 16], lean=4), K(0.59, "out", b=F(14, -5, (150, 540), 18, box=6), pel=[20, 18], lean=5), K(0.72, "lin", b=F(13, -4, (152, 540), 16, box=2), pel=[18, 17], lean=4), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [wood(0.57, n=9), cue("chips", 0.57, "box", (520, 110), n=14, hard=0.7, way=[0, 1]), cue("shake", 0.53, size=8), cue("dust", 0.54, "foe", size=240)], impact=0.535, fx="crush", big=True)
+    # the bar across them; his weight behind it; and with the heel of the hand, one, two, three
+    HOLD = F(12, 3, (150, 470), -86)
+    s.move("Nail Them In", "nail", 2.2, [K(0.16, "io", b=F(-6, 4, (250, 480), -96), pel=[-8, 8]), K(0.30, "in", b=HOLD, pel=[18, 16], lean=5)] + [k for t in (0.42, 0.53, 0.64) for k in (K(t - 0.06, "io", b=F(8, 1, (156, 474), -87), pel=[12, 15], lean=3), K(t, "in", b=F(15, 6, (144, 470), -86, box=3), pel=[21, 17], lean=6))] + [K(0.76, "lin", b=F(13, 5, (148, 470), -86), pel=[18, 16], lean=5), K(0.86, "io", b=F(4, 3, (190, 520), -108), pel=[8, 9], lean=2), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("shake", 0.30, size=4), wood(0.30, "foe", (0, -90), 6)] + [q for i, t in enumerate((0.42, 0.53, 0.64)) for q in (cue("sparks", t, "foe", (0, -70 - 25 * i), n=7, way=[-1, -0.6]), cue("shake", t, size=3 + i), wood(t, "foe", (0, -80), 5))] + [cue("fume", 0.60, "foe", (0, -60), size=120)], impact=0.42, fx="crush", edge={"bone": "none"})
+    # for those who ran. He does not run
+    s.move("Padlock and Chain", "chain", 2.0, [K(0.18, "io", b=s.to(F(-3, 5, (214, 560), -98), "n", (420, 640))), K(0.36, "io", b=s.to(F(-11, 4, (222, 560), -98, box=-3), "n", (520, 420)), pel=[-10, 8], lean=-2), K(0.43, "lin", b=s.to(F(-12, 4, (222, 560), -98, box=-3), "n", (526, 410)), pel=[-11, 8], lean=-2), K(0.50, "snap", b=s.to(F(12, -4, (200, 556), -92, box=4), "n", (214, 450)), pel=[12, 14], lean=3), K(0.62, "lin", b=s.to(F(11, -4, (200, 556), -92, box=1), "n", (218, 452)), pel=[12, 14], lean=3), K(0.71, "snap", b=s.to(F(-12, 3, (222, 560), -98, box=-5), "n", (450, 520)), pel=[-14, 12], lean=-3), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("send", 0.49, "hand_n", what="tether", of="chain", last=True, high=90.0, hold=0.45, home=0.30, hard=1.1, **{"for": 0.20}), cue("sparks", 0.60, "foe", (0, -80), n=12), cue("dust", 0.71, "foe", size=220), cue("shake", 0.71, size=5), wood(0.71, n=6)], impact=0.60, fx="crush", edge={"bone": "none"}, stand=True, let_go=[0.05, 0.92])
+    # somebody is still in there. He stands and lets you listen
+    s.move("The Plea on the Box", "plea", 2.4, [K(0.16, "io", b=dict(REST, torso=-3, head=9), pel=[0, 6]), K(0.24, "lin", b=dict(REST, torso=-3, head=9), pel=[0, 6])] + [k for t in (0.28, 0.36, 0.48, 0.55, 0.62) for k in (K(t, "snap", b=dict(box=3.5, torso=1)), K(round(t + 0.035, 3), "io", b=dict(box=-1, torso=-2)))] + [K(0.76, "lin", b=dict(REST, torso=-2, head=12), pel=[0, 7]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [q for t in (0.28, 0.36, 0.48, 0.55, 0.62) for q in (wood(t, n=4, k=0.5), cue("chips", t, "box", (560, 130), n=5, hard=0.4, way=[0, 1]), cue("shake", t, size=2.2))] + [cue("breath", 0.50, "box", (480, 420), till=0.66, every=0.04, size=110, way=[1, 0], go=120), send("gust", "box", (440, 440), 0.36, of="cold", hard=1.1)], impact=0.62, fx="hex_all", top=0.24)
+    return s.d
+
+
+def boiled_brute():
+    """He stood in the hot pool until he was done. There are no edges left on him; he sways like something on a hook. Rules: the belly comes last and stops last; the club is a statue's leg and he handles it like a
+    stick. Fault to expect: a boxer."""
+    s = Foe("boiled_brute", dyn={"belly": {"g": 0.0, "max": 5.0}, "skirt": {"g": 0.3, "max": 8.0}})
+    N = lambda t, h, at, way, **k: s.to(B(t, h, **k), "n", at, "club", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, belly=0)
+    s.move("Marble Club", "club", 1.7, [K(0.12, "io", b=N(6, 4, (344, 430), 130), pel=[4, 10]), K(0.34, "io", b=N(-12, -4, (386, 110), -128, belly=-3), pel=[-14, 6], lean=-4), K(0.44, "lin", b=N(-13, -5, (388, 104), -134, belly=-3), pel=[-15, 6], lean=-4), K(0.54, "heave", b=N(17, 8, (176, 340), 18, belly=5), pel=[20, 18], lean=6), K(0.59, "out", b=N(20, 11, (186, 372), 42, belly=7), pel=[22, 23], lean=6), K(0.66, "lin", b=N(19, 10, (186, 370), 40, belly=-4), pel=[21, 22], lean=5), K(0.74, "lin", b=N(18, 9, (186, 370), 40, belly=2), pel=[20, 21], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("steam", 0.30, "torso", (330, 160), size=110), cue("stamp", 0.545, "foe", (0, 0), size=330, n=12), cue("shards", 0.545, "foe", (0, -80), n=9, col="d9d4cb", hard=1.1), cue("shake", 0.545, size=10)], impact=0.54, fx="crush", big=True)
+    # by the back of the neck. There is always a pool
+    s.move("Dunk", "dunk", 2.0, [K(0.16, "io", b=s.to(B(-5, 4), "f", (120, 300))), K(0.32, "in", b=s.to(B(8, 0, belly=3), "f", (6, 268)), pel=[14, 8], lean=4), K(0.38, "io", b=s.to(B(2, 3), "f", (22, 190)), pel=[10, 4], lean=1), K(0.42, "lin", b=s.to(B(0, 3), "f", (26, 180)), pel=[9, 3], lean=0), K(0.50, "in", b=s.to(B(27, 14, belly=6), "f", (18, 470)), pel=[16, 46], lean=6), K(0.60, "lin", b=s.to(B(28, 15), "f", (16, 480)), pel=[16, 50], lean=6), K(0.64, "io", b=s.to(B(24, 12), "f", (20, 440)), pel=[16, 42], lean=5), K(0.69, "in", b=s.to(B(28, 15), "f", (16, 482)), pel=[16, 50], lean=6), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("crown", 0.505, "foe", (0, 6), size=230), cue("splash", 0.505, "foe", (0, -10), size=260, way=[0.4, -1]), cue("steam", 0.52, "foe", (0, -30), till=0.76, every=0.04, size=150, way=[0, -1], go=80), cue("crown", 0.69, "foe", (0, 6), size=170), cue("splash", 0.69, "foe", (0, -10), size=170, way=[-0.4, -1]), cue("shake", 0.50, size=5)], impact=0.50, fx="crush", edge={"bone": "none"})
+    return s.d
+
+
+def cauldron_bearer():
+    """He carries it and has forgotten setting it down. The yoke is across his shoulders for good. Everything he does he does with a full pot at each end. Rules: the pots hang plumb and go on after he has stopped;
+    he never lets go. Fault to expect: a man with free hands."""
+    s = Foe("cauldron_bearer", grips=[{"prop": "yoke", "side": "n"}, {"prop": "yoke", "side": "f"}], dyn={"pot_n": "plumb", "pot_f": "plumb"})
+    REST = dict(B(), yoke=0)
+    POT_F, POT_N = (85, 520), (571, 530)
+    slop = lambda t, on, at, w=(0.4, 1), z=110: cue("splash", t, on, at, size=z, way=w)
+    # down on that side till it pours
+    s.move("Empty a Cauldron", "empty", 2.0, [K(0.18, "io", b=B(-7, -4, yoke=-5), pel=[-8, 6], lean=-2), K(0.34, "lin", b=B(-9, -6, yoke=-8), pel=[-10, 7], lean=-3), K(0.46, "in", b=B(24, 12, yoke=17), pel=[14, 26], lean=6), K(0.52, "out", b=B(27, 14, yoke=22), pel=[15, 30], lean=6), K(0.74, "lin", b=B(25, 13, yoke=20), pel=[14, 28], lean=6), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [slop(0.24, "pot_f", POT_F), cue("splash", 0.47, "pot_f", POT_F, size=300, way=[1, 0.4]), cue("splash", 0.51, "pot_f", POT_F, size=260, way=[1, 0.5]), cue("steam", 0.47, "pot_f", POT_F, till=0.72, every=0.02, size=180, way=[0.8, -0.5], go=150), send("along", "floor", (300, 0), 0.20, of="water", hard=1.4), cue("steam", 0.60, "foe", (0, -40), till=0.76, every=0.04, size=170, way=[0, -1], go=90), cue("crown", 0.60, "foe", (0, 6), size=150)], impact=0.60, fx="quake")
+    s.move("Yoke Swing", "swing", 1.8, [K(0.14, "io", b=B(5, 4, yoke=4), pel=[2, 8]), K(0.34, "io", b=B(-15, 4, yoke=-16), pel=[-16, 9], lean=-4), K(0.43, "lin", b=B(-16, 4, yoke=-18), pel=[-17, 9], lean=-4), K(0.53, "in", b=B(15, -3, yoke=16), pel=[20, 16], lean=6), K(0.59, "out", b=B(19, -4, yoke=24), pel=[22, 18], lean=7), K(0.72, "lin", b=B(16, -3, yoke=18), pel=[20, 17], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [slop(0.36, "pot_n", POT_N, (-0.5, 1)), slop(0.50, "pot_f", POT_F, (1, 0.2), 170), cue("splash", 0.535, "foe", (0, -80), size=230, way=[1, -0.4]), cue("steam", 0.54, "foe", (0, -70), size=190), cue("sparks", 0.535, "foe", (0, -90), n=10), cue("shake", 0.535, size=8)], impact=0.53, fx="crush", big=True, strike={"bone": "yoke", "at": [90, 280]}, edge={"bone": "none"})
+    # he turns his back on you to see how the fire is
+    s.move("Back to the Furnace", "furnace", 2.0, [K(0.22, "io", b=B(-6, -10, yoke=2), pel=[-16, 12], lean=-3), K(0.36, "io", b=B(9, 12, yoke=-3), pel=[-14, 34], lean=2), K(0.44, "out", b=B(7, 10, yoke=-2), pel=[-14, 30], lean=1), K(0.76, "lin", b=B(7, 9, yoke=-2), pel=[-14, 31], lean=1), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("steam", 0.34, "pot_f", (85, 470), till=0.74, every=0.03, size=170, way=[0.1, -1], go=120), cue("steam", 0.35, "pot_n", (571, 480), till=0.74, every=0.03, size=170, way=[0, -1], go=120), cue("stamp", 0.36, "floor", (0, 0), size=230, n=6), cue("light", 0.40, "floor", (0, -40), size=520, e="fire", hard=1.6, **{"for": 0.9})], impact=0.40, fx="ward")
+    s.move("Shoulder Barge", "barge", 1.6, [K(0.18, "io", b=B(9, 12, yoke=-6), pel=[-10, 14], lean=2), K(0.32, "lin", b=B(11, 14, yoke=-8), pel=[-14, 18], lean=3), K(0.48, "in", b=B(24, 15, yoke=9), pel=[26, 20], lean=11), K(0.53, "snap", b=B(18, 4, yoke=16), pel=[30, 16], lean=8), K(0.68, "lin", b=B(15, 3, yoke=8), pel=[26, 15], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [slop(0.50, "pot_f", POT_F, (1, 0), 190), slop(0.50, "pot_n", POT_N, (1, 0), 170), cue("dust", 0.49, "foe", size=260), cue("shake", 0.485, size=8)], impact=0.485, fx="crush", strike={"bone": "torso", "at": [200, 330]}, edge={"bone": "none"})
+    return s.d
+
+
+def pump_mule():
+    """It went round for eleven years. It has a very good idea of how long the beam behind it is. Rules: ears first; hindquarters are the heavy end; the beam comes after on its rope. Fault to expect: a horse."""
+    s = Foe("pump_mule", dyn={"tail": {"g": 0.3, "max": 14.0}})
+    P = lambda s1=0, s2=0, n=0, h=0, j=0, e=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h, jaw=j, ears=e), **k)
+    L = [f"leg_{a}_{i}" for a in ("hf", "ff", "hn", "fn") for i in (1, 2, 3)]
+    REST = dict(P(), beam=0, collar=0, **{l: 0 for l in L})
+    UP = dict(leg_fn_1=-52, leg_fn_2=70, leg_fn_3=20, leg_ff_1=-30, leg_ff_2=56, leg_ff_3=16)
+    OUT_ = dict(leg_fn_1=-84, leg_fn_2=20, leg_fn_3=-6, leg_ff_1=-34, leg_ff_2=50, leg_ff_3=10)
+    OUT2 = dict(leg_fn_1=-40, leg_fn_2=60, leg_fn_3=16, leg_ff_1=-82, leg_ff_2=18, leg_ff_3=-6)
+    # it does not turn round for you. It goes up, and it has two of them at that end as well
+    s.move("Double Kick", "kick", 1.8, [K(0.14, "io", b=P(2, 3, 8, 6, 0, -26)), K(0.32, "io", b=dict(P(-13, -6, -8, -4, 6, -34), **UP), pel=[-10, 0]), K(0.40, "lin", b=dict(P(-14, -6, -9, -4, 6, -36), **UP), pel=[-12, 0]), K(0.46, "snap", b=dict(P(-11, -6, -4, -10, 14, -36), **OUT_), pel=[14, 0]), K(0.52, "lin", b=dict(P(-12, -6, -5, -8, 12, -36), **UP), pel=[8, 0]), K(0.59, "snap", b=dict(P(-10, -5, -4, -10, 14, -36), **OUT2), pel=[18, 0]), K(0.72, "in", b=dict(P(3, 4, 10, 4, 4, -20), **{l: 0 for l in UP}), pel=[8, 0]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("dust", 0.30, "floor", (-60, 0), size=170), cue("stamp", 0.465, "foe", (0, 0), size=190, n=6), cue("stamp", 0.595, "foe", (0, 0), size=240, n=9), cue("spurt", 0.595, "foe", (0, -90), size=130, way=[1, -0.4]), cue("shake", 0.465, size=6), cue("shake", 0.595, size=8), cue("stamp", 0.72, "floor", (120, 0), size=230, n=7)], impact=0.595, hits=[0.465, 0.595], fx="crush", strike={"bone": "leg_fn_3", "at": [420, 600]}, edge={"bone": "none"}, top=0.32)
+    # it knows to a foot how far that goes round
+    s.move("Sweep-Beam", "beam", 1.9, [K(0.16, "io", b=dict(P(-2, -2, -8, -6, 0, -20), beam=8)), K(0.32, "io", b=dict(P(-4, -3, -10, -8, 0, -26), beam=16), s={"beam": [-30, 0]}), K(0.40, "lin", b=dict(P(-4, -3, -11, -8, 0, -28), beam=17), s={"beam": [-34, 0]}), K(0.50, "in", b=dict(P(5, 5, 14, 12, 6, -10), beam=-12), s={"beam": [210, 20]}, pel=[14, 0]), K(0.58, "out", b=dict(P(6, 6, 16, 14, 6, -8), beam=-26), s={"beam": [330, 26]}, pel=[16, 0]), K(0.72, "lin", b=dict(P(4, 4, 12, 10, 3, -8), beam=-20), s={"beam": [300, 24]}, pel=[12, 0]), K(0.96, "io", b=REST, s={"beam": [0, 0]}, pel=[0, 0])],
+        [cue("dust", 0.44, "floor", (-200, 0), size=240), cue("dust", 0.50, "floor", (40, 0), size=300), cue("shards", 0.52, "beam", (1040, 560), n=10, col="6a4e36"), send("along", "floor", (240, 0), 0.10, of="dust", hard=1.6), send("hurl", "floor", (200, -20), 0.10, col="8d867a", n=6, high=16.0), cue("shake", 0.55, size=7), cue("stamp", 0.59, "foe", (0, 0), size=230, n=8)], impact=0.585, fx="crush", stand=True, edge={"bone": "none"})
+    return s.d
+
+
+def lantern_cow():
+    """Ships took her for a harbour. She is hobbled at the front and carries the light on her horns as she was taught, slowly. Rules: the lamp hangs plumb whatever she does; the forefeet go together. Fault to
+    expect: a bull."""
+    s = Foe("lantern_cow", dyn={"halter": {"g": 1.0, "z": 0.6, "max": 180.0, "i": 0.35, "f": 9.0, "free": True}, "lantern": "plumb", "bell": "plumb"})
+    P = lambda s1=0, s2=0, n=0, h=0, e=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h, ear=e), **k)
+    FORE = lambda a, b, c: dict(leg_fn_1=a, leg_fn_2=b, leg_fn_3=c, leg_ff_1=a, leg_ff_2=b, leg_ff_3=c)
+    REST = dict(P(), tail=0, **FORE(0, 0, 0))
+    LAMP = (186, 240)
+    s.move("Riding Light", "light", 2.1, [K(0.20, "io", b=P(0, 1, 6, 8)), K(0.40, "io", b=P(-1, -3, -16, -12, 14)), K(0.54, "io", b=P(-1, -3, -14, -8, 10)), K(0.66, "io", b=P(-1, -3, -16, -12, 14)), K(0.78, "lin", b=P(-1, -3, -15, -10, 12)), K(0.97, "io", b=REST)],
+        [cue("light", t, "lantern", LAMP, size=z, e="fire", hard=2.0, **{"for": 0.7}) for t, z in ((0.34, 460), (0.44, 640), (0.56, 560), (0.68, 640))] + [cue("light", 0.46, "foe", (0, -90), size=420, e="fire", hard=1.6, **{"for": 0.9})], impact=0.42, fx="ward")
+    s.move("Lumbering Butt", "butt", 1.7, [K(0.18, "io", b=P(1, 3, 14, 16, -8), pel=[-8, 0]), K(0.34, "io", b=P(1, 4, 19, 28, -12), pel=[-18, 4]), K(0.42, "lin", b=P(1, 4, 20, 30, -12), pel=[-20, 4]), K(0.53, "in", b=P(-1, 4, 12, 34, 6), pel=[34, 2]), K(0.58, "snap", b=P(-2, -2, -8, 14, 10), pel=[38, 0]), K(0.72, "lin", b=P(-1, -1, -5, 12, 6), pel=[30, 0]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("dust", 0.42, "floor", (-60, 0), size=190), cue("arc", 0.53, "lantern", LAMP, to=[60, 420], to_on="head"), cue("light", 0.53, "lantern", LAMP, size=800, e="lightning", hard=2.6, **{"for": 0.25}), cue("sparks", 0.535, "foe", (0, -90), n=16), cue("arc", 0.54, "foe", (-30, -150), to=[20, -20], to_on="foe"), cue("shake", 0.535, size=7)], impact=0.53, fx="crush", strike={"bone": "head", "at": [140, 380]}, edge={"bone": "none"})
+    # both together, since they are tied together
+    s.move("Hobbled Step", "hobble", 1.9, [K(0.16, "io", b=P(1, 4, 8, 6), pel=[-4, 4]), K(0.32, "io", b=dict(P(-7, -6, -9, 4, 10), **FORE(-34, 52, 10)), pel=[-6, 0]), K(0.40, "lin", b=dict(P(-8, -7, -10, 4, 10), **FORE(-36, 54, 10)), pel=[-6, 0]), K(0.48, "in", b=dict(P(2, 6, 14, 6, -8), **FORE(0, 0, 0)), pel=[10, 2]), K(0.54, "out", b=P(2, 5, 16, 8, -6), pel=[12, 4]), K(0.74, "lin", b=P(1, 3, 10, 6), pel=[10, 2]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("stamp", 0.485, "floor", (150, 0), size=400, n=14), cue("shake", 0.485, size=9, **{"for": 0.4}), send("along", "floor", (190, 0), 0.14, of="dust", hard=1.5), cue("stamp", 0.575, "foe", (0, 0), size=230, n=8)], impact=0.57, fx="quake")
+    return s.d
+
+
+def warden():
+    """Something has moved into the hole in its chest and it goes on standing guard round it. It is a good soldier: every move is out of the book, and slow. Rules: the halberd is held by both hands to strike; it
+    comes to rest on its butt. Fault to expect: a duellist."""
+    IN = ["sweep_", "cut"]
+    s = Foe("warden", ("halberd",), dyn={"weed": "hang", "tabard": {"g": 0.3, "max": 7.0}, "skirt_back": {"g": 0.3, "max": 6.0}, "sword": {"g": 0.3, "max": 7.0}}, grips=[{"prop": "halberd", "side": "n", "at": [168, 300], "slide": True, "in": IN}])
+    F = lambda t, h, at, way, **k: s.to(B(t, h, **k), "f", at, "halberd", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, feelers=0)
+    drip = lambda t: cue("drip", t, "halberd", (120, 230), till=t + 0.12, every=0.03, n=2, size=60)
+    s.move("Halberd Sweep", "sweep_", 1.8, [K(0.14, "io", b=F(3, 3, (170, 380), -84), pel=[-2, 8]), K(0.34, "io", b=F(-14, 6, (250, 400), -158), pel=[-14, 12], lean=-3), K(0.44, "lin", b=F(-15, 6, (256, 396), -164), pel=[-15, 12], lean=-3), K(0.53, "in", b=F(10, -4, (126, 384), -6), pel=[16, 16], lean=4), K(0.59, "out", b=F(16, -6, (118, 404), 20), pel=[18, 18], lean=5), K(0.72, "lin", b=F(15, -5, (120, 404), 18), pel=[17, 17], lean=4), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [drip(0.30), cue("splash", 0.50, "halberd", (110, 140), size=200, way=[1, 0]), cue("splash", 0.54, "foe", (0, -80), size=210, way=[1, -0.3]), cue("shake", 0.535, size=6)], impact=0.535, fx="melee")
+    s.move("Halberd Cut", "cut", 1.8, [K(0.14, "io", b=F(5, 4, (160, 410), -80), pel=[0, 10]), K(0.25, "io", b=F(-2, -1, (150, 296), -94), pel=[-5, 7], lean=-1), K(0.36, "io", b=F(-10, -6, (216, 176), -112), pel=[-10, 4], lean=-3), K(0.46, "lin", b=F(-11, -7, (218, 170), -118), pel=[-11, 4], lean=-3), K(0.555, "heave", b=F(14, 6, (104, 380), 12), pel=[18, 18], lean=5), K(0.60, "out", b=F(17, 9, (110, 420), 36), pel=[19, 23], lean=6), K(0.74, "lin", b=F(16, 8, (112, 418), 34), pel=[18, 22], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [drip(0.34), cue("stamp", 0.56, "foe", (0, 0), size=280, n=10), cue("sparks", 0.56, "foe", (0, -60), n=16), cue("spurt", 0.558, "foe", (0, -90), size=170, way=[0.4, -0.9]), cue("shake", 0.557, size=9)], impact=0.555, fx="crush", big=True)
+    s.move("Hold the Door", "door", 1.9, [K(0.20, "io", b=F(-3, -4, (160, 300), -89), pel=[-2, 0]), K(0.28, "lin", b=F(-3, -4, (160, 296), -89), pel=[-2, 0]), K(0.36, "in", b=F(4, 6, (156, 384), -90), pel=[2, 16]), K(0.44, "io", b=s.to(F(2, 2, (150, 376), -90), "n", (330, 330)), pel=[4, 14]), K(0.76, "lin", b=s.to(F(2, 2, (150, 376), -90), "n", (330, 330)), pel=[4, 14]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("stamp", 0.36, "floor", (170, 0), size=260, n=8), cue("sparks", 0.36, "floor", (170, -6), n=10), cue("shake", 0.36, size=5), cue("crown", 0.37, "floor", (120, 4), size=120)], impact=0.38, fx="ward")
+    # and then there is only the thing in the chest looking out
+    s.move("Shut the Visor", "visor", 1.7, [K(0.22, "io", b=s.to(B(-2, -5), "n", (330, 120))), K(0.32, "lin", b=s.to(B(-2, -6), "n", (330, 112))), K(0.38, "in", b=s.to(B(3, 11, feelers=9), "n", (322, 176)), pel=[0, 6]), K(0.46, "io", b=s.to(B(2, 9, feelers=-7), "n", (332, 200)), pel=[0, 6]), K(0.56, "io", b=dict(REST, torso=2, head=9, feelers=8), pel=[0, 6]), K(0.76, "lin", b=dict(REST, torso=2, head=9, feelers=-4), pel=[0, 6]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("sparks", 0.38, "head", (290, 130), n=8, hard=0.7), cue("shake", 0.38, size=2.5), cue("drip", 0.42, "torso", (300, 280), till=0.7, every=0.05, n=1, size=50)], impact=0.40, fx="ward")
+    return s.d
+
+
+def limbs(**k):
+    """fore=(a, b, c) and so on for a beast's legs: which=(hip, knee, foot)."""
+    return {f"leg_{w}_{i + 1}": v for w, t in k.items() for i, v in enumerate(t)}
+
+
+NO = {"edge": {"bone": "none"}}
+def at_(bone, x, y): return {"strike": {"bone": bone, "at": [x, y]}, "edge": {"bone": "none"}}
+def blood(t, y=-90, z=150, way=(0.8, -0.4)): return cue("spurt", t, "foe", (0, y), size=z, way=way)
+def thud(t, z=240, n=8, k=6): return [cue("stamp", t, "foe", (0, 0), size=z, n=n), cue("shake", t, size=k)]
+def bits(t, on, at, col, n=8, k=0.9, way=(0, -1)): return cue("shards", t, on, at, n=n, col=col, hard=k, way=way)
+
+
+def anchor_brute():
+    """The chain goes through his arm. He pulls, and it comes; he lets go, and it goes. He is bent to it and will not straighten. Rules: his back does it, the anchor comes a beat after his hand. Fault to expect: an
+    anchor with no weight."""
+    s = Foe("anchor_brute", dyn={"chain": {"g": 1.0, "z": 0.6, "max": 180.0, "i": 0.35, "f": 9.0, "free": True}, "chain_back": {"g": 0.3, "max": 6.0}, "chain_tail": "hang"})
+    F = lambda t, h, at, **k: s.to(B(t, h, **k), "f", at)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    s.move("Anchor Swing", "swing", 1.9, [K(0.12, "io", b=F(6, 4, (190, 500)), pel=[4, 8]), K(0.34, "io", b=F(-13, -4, (398, 430)), pel=[-16, 8], lean=-4), K(0.42, "lin", b=F(-15, -4, (408, 400)), pel=[-18, 8], lean=-4), K(0.48, "in", b=F(-4, -2, (250, 100)), pel=[0, 4], lean=0), K(0.55, "in", b=F(15, 6, (36, 330)), pel=[20, 14], lean=6), K(0.61, "out", b=F(20, 9, (60, 440)), pel=[22, 20], lean=7), K(0.74, "lin", b=F(19, 8, (64, 446)), pel=[20, 20], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("sparks", 0.20, "floor", (60, -4), n=8, way=[-1, -0.4]), cue("dust", 0.24, "floor", (0, 0), size=170), *thud(0.555, 320, 12, 10), cue("sparks", 0.555, "foe", (0, -70), n=14), blood(0.555)], impact=0.555, fx="crush", big=True, **at_("hand_f", 120, 520))
+    # it goes out over their heads and lands behind the last of them; and then he turns his back and walks
+    s.move("Drag to the Front", "drag", 2.4, [K(0.16, "io", b=F(-8, -2, (330, 480)), pel=[-10, 8], lean=-3), K(0.30, "lin", b=F(-12, -3, (400, 430)), pel=[-14, 8], lean=-4), K(0.38, "snap", b=F(12, -4, (70, 210)), pel=[14, 8], lean=4), K(0.52, "lin", b=F(10, -3, (76, 230)), pel=[12, 8], lean=3)] + [k for i, t in enumerate((0.60, 0.70, 0.80)) for k in (K(t, "in", b=s.to(F(-15 - i, 8, (260, 470)), "n", (300 + 20 * i, 500)), pel=[-18 - 3 * i, 18], lean=-7), K(t + 0.045, "io", b=s.to(F(-4, 4, (130, 420)), "n", (200, 470)), pel=[-6, 14], lean=-3))] + [K(0.97, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("send", 0.37, "hand_f", what="tether", of="chain", last=True, high=190.0, hold=0.55, home=0.70, hard=1.3, **{"for": 0.30}), cue("stamp", 0.52, "foe", (30, 0), size=260, n=9), cue("sparks", 0.52, "foe", (30, -10), n=14), cue("shake", 0.52, size=6)] + [q for t in (0.60, 0.70, 0.80) for q in (cue("dust", t, "foe", size=190), cue("shake", t, size=3))], impact=0.52, fx="crush", stand=True, **NO)
+    return s.d
+
+
+def white_bear():
+    """She came up through the ice with the sea still in her coat. There is a harpoon in her that she no longer feels and a sleeve in her teeth. Rules: water flies off with every stop; a shoulder, then a paw. Fault
+    to expect: a dog of that size."""
+    s = Foe("white_bear", dyn={"net": {"g": 0.3, "max": 6.0}, "sleeve": "hang", "line": {"g": 0.3, "max": 10.0}, "tail": {"g": 0.2, "max": 8.0}})
+    P = lambda s1=0, s2=0, n=0, h=0, j=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h, jaw=j), **k)
+    REST = dict(P(), **limbs(fn=(0, 0, 0), ff=(0, 0, 0)))
+    sea = lambda t, n=14: cue("chips", t, "spine_2", (640, 420), n=n, hard=0.9, spread=1.6)
+    s.move("Lunge", "lunge", 1.7, [K(0.16, "io", b=P(2, 4, 6, 4), pel=[-14, 12]), K(0.36, "io", b=P(3, 7, 10, -2, 6), pel=[-40, 30]), K(0.43, "lin", b=P(3, 7, 11, -3, 6), pel=[-44, 32]), K(0.53, "in", b=dict(P(-3, -4, -9, -14, 26), **limbs(fn=(-26, 20, 0), ff=(-20, 18, 0))), pel=[60, -10]), K(0.56, "snap", b=dict(P(1, 4, 8, 10, -5), **limbs(fn=(-16, 10, 0), ff=(-12, 10, 0))), pel=[64, 8]), K(0.63, "snap", b=P(1, 4, 3, -8, -5), pel=[56, 8]), K(0.69, "snap", b=P(1, 4, 8, 9, -5), pel=[56, 8]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [sea(0.53, 20), blood(0.56, -90, 190, (-0.5, -0.9)), blood(0.63, -90, 130, (0.7, -0.7)), *thud(0.555, 260, 8, 9), cue("steam", 0.40, "jaw", (240, 500), size=110, way=[1, 0], go=60)], impact=0.555, fx="crush", **at_("jaw", 180, 520))
+    # it goes up; you have time to see all five of them; and it is put down on you, and left there
+    s.move("Forepaw", "paw", 1.9, [K(0.16, "io", b=P(1, 2, 4, 4), pel=[-10, 8]), K(0.36, "io", b=dict(P(-5, -9, -8, 6, 4), **limbs(fn=(-46, 22, -14))), pel=[-10, 0]), K(0.46, "lin", b=dict(P(-5, -10, -9, 7, 4), **limbs(fn=(-49, 22, -16))), pel=[-12, 0]), K(0.545, "in", b=dict(P(3, 6, 5, 8, 8), **limbs(fn=(-8, 4, 0))), pel=[22, 14]), K(0.60, "out", b=dict(P(4, 8, 7, 10, 6), **limbs(fn=(2, 2, 4))), pel=[24, 20]), K(0.76, "lin", b=dict(P(4, 8, 8, 12, 10), **limbs(fn=(2, 2, 4))), pel=[22, 20]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [sea(0.34), sea(0.55, 22), *thud(0.55, 380, 14, 13), blood(0.55, -60, 170), cue("spikes", 0.57, "foe", (0, 4), size=90, n=5), cue("steam", 0.68, "jaw", (240, 500), size=130, way=[1, 0.3], go=70)], impact=0.55, fx="crush", big=True, **at_("leg_fn_3", 400, 790))
+    s.move("Swipe at the Rear", "swipe", 1.7, [K(0.18, "io", b=P(2, 3, -4, 4), pel=[-10, 6]), K(0.36, "io", b=dict(P(-3, -7, 6, 4, 4), **limbs(ff=(10, 6, 0), fn=(24, 30, 14))), pel=[-14, 4]), K(0.44, "lin", b=dict(P(-3, -8, 7, 4, 4), **limbs(ff=(10, 6, 0), fn=(26, 32, 14))), pel=[-16, 4]), K(0.52, "in", b=dict(P(1, 1, -6, -4, 10), **limbs(fn=(-58, 10, -22))), pel=[24, 4]), K(0.58, "out", b=dict(P(2, 4, -9, -6, 8), **limbs(fn=(-44, 26, -10))), pel=[28, 10]), K(0.72, "lin", b=dict(P(2, 4, -7, -4, 4), **limbs(fn=(-30, 26, -6))), pel=[24, 10]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [sea(0.50, 20), blood(0.525, -90, 200, (1, -0.2)), blood(0.54, -50, 140, (1, 0.1)), cue("shake", 0.525, size=8), cue("dust", 0.53, "foe", size=220)], impact=0.525, fx="melee", big=True, **at_("leg_fn_3", 380, 740))
+    s.move("Shake Off the Sea", "shake", 2.1, [K(0.16, "io", b=P(2, 3, 6, 6), pel=[0, 12])] + [K(round(0.22 + 0.024 * i, 3), "lin", b=P((2.4 if i % 2 else -2.4), (4 if i % 2 else -4), (9 if i % 2 else -9), (14 if i % 2 else -14), 2, tail=(10 if i % 2 else -10)), pel=[0, 10]) for i in range(16)] + [K(0.66, "io", b=P(-1, -2, -8, -4, 4), pel=[0, 4]), K(0.78, "lin", b=P(-1, -2, -8, -4, 6), pel=[0, 4]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("splash", 0.24 + 0.05 * i, on, at, size=240, way=[(1 if i % 2 else -1), -0.8]) for i, (on, at) in enumerate((("spine_2", (640, 240)), ("spine_1", (1000, 240)), ("neck", (480, 380)), ("spine_1", (1150, 300)), ("spine_2", (760, 220)), ("neck", (440, 400)), ("spine_1", (980, 240))))] + [cue("drip", 0.22, "spine_1", (900, 560), till=0.7, every=0.012, n=3, size=900), cue("shake", 0.24, size=3, **{"for": 0.9}), cue("steam", 0.70, "jaw", (240, 500), size=150, way=[1, 0], go=80)], impact=0.42, fx="ward")
+    return s.d
+
+
+def coke_heaver():
+    """He has fed furnaces since he was nine, and will feed one now if it is the last thing he does; anything will burn. Rules: knees, not back; the basket is alight and he does not know. Fault to expect: a man with
+    a spear."""
+    s = Foe("coke_heaver", ("shovel",), grips=[{"prop": "shovel", "side": "n", "slide": True}])
+    F = lambda t, h, at, way, **k: s.to(B(t, h, **k), "f", at, "shovel", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, basket=0)
+    PAN, BASK = (60, 350), (390, 110)
+    # dug in, lifted, let fly; the pan turns over at the end of it as it does at the furnace door
+    s.move("Shovel of Coke", "coke", 1.8, [K(0.16, "io", b=F(12, 8, (150, 450), 40), pel=[4, 22], lean=2), K(0.24, "snap", b=F(14, 8, (124, 462), 44), pel=[10, 24], lean=3), K(0.40, "io", b=F(-9, -2, (236, 400), -12, basket=-2), pel=[-14, 12], lean=-3), K(0.45, "lin", b=F(-10, -2, (240, 396), -14, basket=-2), pel=[-15, 12], lean=-3), K(0.53, "in", b=F(10, -5, (110, 340), -20, basket=4), pel=[16, 10], lean=4), K(0.58, "snap", b=F(12, -6, (104, 326), 16, basket=6), pel=[17, 10], lean=4), K(0.74, "lin", b=F(10, -5, (110, 332), 14), pel=[15, 10], lean=3), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("embers", 0.24, "shovel", PAN, n=10, hard=0.7), cue("embers", 0.40, "basket", BASK, n=8, hard=0.5), cue("embers", 0.535, "shovel", PAN, n=34, hard=1.7, way=[1, -0.4], spread=20), send("hurl", "shovel", PAN, 0.22, col="c8521a", n=9, high=70.0, big=1.3), send("hurl", "shovel", PAN, 0.24, col="2a2522", n=9, high=90.0, big=1.5), cue("smoke", 0.54, "shovel", PAN, size=130, way=[1, -0.4], go=120), cue("embers", 0.66, "foe", (0, -60), n=22, hard=1.2), cue("flame", 0.665, "foe", (0, -10), size=90), cue("shake", 0.66, size=4)], impact=0.655, fx="quake", stand=True)
+    s.move("Shovel Swing", "swing", 1.6, [K(0.14, "io", b=F(4, 3, (160, 404), 6), pel=[0, 10]), K(0.34, "io", b=F(-13, 5, (270, 376), -160, basket=-3), pel=[-14, 10], lean=-4), K(0.43, "lin", b=F(-14, 5, (276, 372), -166, basket=-3), pel=[-15, 10], lean=-4), K(0.52, "in", b=F(10, -5, (120, 372), -8, basket=4), pel=[18, 14], lean=5), K(0.58, "out", b=F(14, -6, (120, 392), 20, basket=7), pel=[20, 16], lean=5), K(0.72, "lin", b=F(13, -5, (122, 392), 18, basket=2), pel=[18, 15], lean=4), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("embers", 0.50, "shovel", PAN, n=14, hard=1.2, way=[1, 0]), cue("sparks", 0.525, "foe", (0, -100), n=18, way=[1, -0.4]), blood(0.525, -100, 130), cue("shake", 0.525, size=7), cue("embers", 0.55, "basket", BASK, n=12, hard=0.8)], impact=0.525, fx="crush", big=True)
+    return s.d
+
+
+def cyclops_smith():
+    """He lost his eyes to it and works by the ring. The tongs are in one hand and will not be put down; whatever he is about to hit he first touches with the hammer to hear where it is. Rules: the head turns its ear,
+    never its face; the bar is always hot. Fault to expect: a swordsman with a torch."""
+    s = Foe("cyclops_smith", dyn={"apron": {"g": 0.25, "max": 5.0}})
+    H = lambda pose, at, way: s.to(pose, "n", at, "hammer", way)
+    T = lambda pose, at, way: s.to(pose, "f", at, "tongs", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, tongs=0, bar=0)
+    HOT = (45, 150)
+    s.move("Brand", "brand", 1.8, [K(0.16, "io", b=T(B(-3, 8), (170, 330), -110)), K(0.34, "io", b=T(B(-10, 10), (250, 350), -20), pel=[-14, 8], lean=-3), K(0.44, "lin", b=T(B(-11, 10), (258, 350), -16), pel=[-16, 8], lean=-3), K(0.51, "snap", b=T(B(13, -4), (86, 360), -8), pel=[20, 14], lean=6), K(0.70, "lin", b=T(B(14, -6), (80, 362), -7), pel=[22, 15], lean=6), K(0.78, "snap", b=T(B(0, 6), (150, 330), -70), pel=[4, 8], lean=1), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("light", 0.34, "bar", HOT, size=300, e="fire", hard=1.6, **{"for": 0.5}), cue("sparks", 0.515, "bar", HOT, till=0.68, every=0.025, n=6, way=[-1, -0.8]), cue("steam", 0.52, "foe", (0, -110), till=0.72, every=0.03, size=110, way=[0, -1], go=90), cue("smoke", 0.54, "foe", (0, -110), size=130), cue("light", 0.515, "foe", (0, -110), size=460, e="fire", hard=2.4, **{"for": 0.5}), cue("shake", 0.515, size=4)], impact=0.515, fx="pierce", strike={"bone": "bar", "at": [45, 140]}, edge={"bone": "none"})
+    # turned to the light he cannot see; three blows, and he listens to the last
+    TAP = lambda up: H(T(B(4, 11 if up else 15), (150, 470), -20), (238, 330) if up else (196, 400), -60 if up else 34)
+    s.move("Turn the Bar", "turn", 2.3, [K(0.18, "io", b=TAP(True), pel=[0, 8])] + [k for t in (0.28, 0.40, 0.52) for k in (K(t - 0.04, "io", b=TAP(True), pel=[0, 8]), K(t, "in", b=TAP(False), pel=[2, 11]))] + [K(0.60, "io", b=T(B(-3, -9), (140, 320), -96), pel=[0, 4]), K(0.78, "lin", b=T(B(-3, -10), (138, 312), -98), pel=[0, 4]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [q for i, t in enumerate((0.28, 0.40, 0.52)) for q in (cue("sparks", t, "bar", HOT, n=14 + 6 * i, hard=1.0 + 0.2 * i), cue("light", t, "bar", HOT, size=420 + 120 * i, e="fire", hard=2.0, **{"for": 0.2}), cue("shake", t, size=2 + i))] + [cue("light", 0.62, "bar", HOT, size=600, e="fire", hard=2.2, **{"for": 0.8})], impact=0.52, fx="buff", top=0.18)
+    s.move("Bellow", "bellow", 2.0, [K(0.20, "io", b=B(6, 10), pel=[0, 8]), K(0.38, "io", b=H(T(B(-11, -10), (200, 300), -120), (420, 520), 100), pel=[-8, 2], lean=-2), K(0.45, "lin", b=H(T(B(-12, -11), (204, 298), -122), (424, 516), 100), pel=[-9, 2], lean=-2), K(0.52, "snap", b=H(T(B(13, -7), (120, 350), -60), (330, 590), 110), pel=[10, 12], lean=4), K(0.76, "lin", b=H(T(B(11, -6), (124, 348), -62), (330, 588), 110), pel=[8, 11], lean=3), K(0.96, "io", b=REST, pel=[0, 0], lean=0)] + [K(round(0.54 + 0.022 * i, 3), "lin", b=dict(head=(-9 if i % 2 else -5))) for i in range(9)],
+        [cue("steam", 0.52, "head", (150, 260), till=0.72, every=0.02, size=130, way=[1, 0], go=260), send("gust", "head", (150, 260), 0.22, of="dust", hard=1.6), cue("sparks", 0.52, "bar", HOT, n=18), cue("shake", 0.52, size=6, **{"for": 0.7})], impact=0.62, fx="hex_all")
+    s.move("Hammer Blow", "hammer_", 2.0, [K(0.12, "io", b=H(B(5, 12), (300, 560), 60), pel=[2, 10]), K(0.18, "snap", b=H(B(9, 13), (240, 520), 30), pel=[8, 12], lean=2), K(0.27, "lin", b=H(B(6, 16), (260, 520), 34), pel=[4, 10], lean=1), K(0.40, "io", b=H(B(-12, 4), (430, 190), -130), pel=[-14, 4], lean=-4), K(0.48, "lin", b=H(B(-13, 4), (434, 182), -136), pel=[-15, 4], lean=-4), K(0.57, "heave", b=H(B(16, 8), (196, 420), 12), pel=[20, 18], lean=6), K(0.62, "out", b=H(B(20, 10), (206, 464), 36), pel=[22, 25], lean=7), K(0.76, "lin", b=H(B(19, 9), (206, 462), 34), pel=[21, 24], lean=6), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("sparks", 0.18, "foe", (0, -60), n=5, hard=0.6), *thud(0.572, 380, 14, 13), cue("sparks", 0.572, "foe", (0, -60), n=34, hard=1.6), cue("light", 0.572, "foe", (0, -60), size=600, e="fire", hard=2.4, **{"for": 0.2})], impact=0.572, fx="crush", big=True, top=0.40)
+    s.move("Quench", "quench", 2.1, [K(0.20, "io", b=T(B(-2, 5), (160, 300), -80), pel=[0, 4]), K(0.36, "in", b=T(B(17, 14), (150, 560), 74), pel=[4, 30], lean=2), K(0.40, "out", b=T(B(18, 14), (150, 580), 78), pel=[4, 34], lean=2), K(0.72, "lin", b=T(B(15, 8), (152, 576), 77), pel=[4, 31], lean=2), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("crown", 0.37, "floor", (190, 4), size=170), cue("splash", 0.37, "floor", (190, -20), size=170, way=[0.2, -1]), cue("steam", 0.37, "floor", (190, -40), till=0.76, every=0.016, size=210, way=[-0.2, -1], go=170, **{"for": 1.7}), cue("shake", 0.37, size=2.5)], impact=0.42, fx="ward")
+    return s.d
+
+
+def dray_horse():
+    """It was struck between the shafts and it has been up on its hind legs ever since. There is lightning in the shoes. Rules: it comes down once and goes straight back up; the shaft hangs. Fault to expect: a
+    rocking horse."""
+    s = Foe("dray_horse", dyn={"shaft": "plumb", "tail": {"g": 0.3, "max": 14.0}, "traces": {"g": 0.3, "max": 8.0}, "mane": {"g": 0.2, "max": 6.0}})
+    P = lambda s1=0, s2=0, n=0, h=0, j=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h, jaw=j), **k)
+    REST = dict(P(), **limbs(fn=(0, 0, 0), ff=(0, 0, 0), hn=(0, 0, 0), hf=(0, 0, 0)))
+    SHOE = (90, 520)
+    paw = lambda a, b=0, c=0: limbs(fn=(a, b, c))
+    s.move("Rear and Crash", "crash", 1.9, [K(0.16, "io", b=P(3, 3, 6, 6), pel=[0, 10]), K(0.36, "io", b=dict(P(-10, -6, -10, 8, 6), **limbs(fn=(-14, 10, 6), ff=(-10, 8, 4))), pel=[-8, -4]), K(0.45, "lin", b=dict(P(-11, -6, -11, 8, 6), **limbs(fn=(-16, 12, 6), ff=(-12, 10, 4))), pel=[-10, -4]), K(0.55, "in", b=dict(P(24, 12, 14, -8, 14), **limbs(fn=(-14, 18, 8), ff=(-30, 24, 8))), pel=[30, 22]), K(0.60, "out", b=dict(P(26, 14, 18, -6, 10), **limbs(fn=(-10, 26, 8), ff=(-26, 30, 8))), pel=[32, 30]), K(0.70, "lin", b=dict(P(24, 13, 14, -8, 6), **limbs(fn=(-10, 24, 8), ff=(-26, 28, 8))), pel=[30, 28]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [cue("steam", 0.40, "head", (100, 250), size=110, way=[1, 0], go=70), *thud(0.555, 420, 15, 13), cue("arc", 0.555, "foe", (-60, -4), to=[40, -90], to_on="foe"), cue("sparks", 0.555, "foe", (0, -20), n=30, hard=1.5), cue("light", 0.555, "foe", (0, -30), size=700, e="lightning", hard=2.6, **{"for": 0.25})], impact=0.555, fx="crush", big=True, **at_("leg_fn_3", 86, 520))
+    s.move("Sparks Across the Rank", "sparks_", 1.9, [K(0.16, "io", b=P(-4, -3, -6, 4), pel=[-4, 0]), K(0.30, "lin", b=dict(P(-6, -4, -8, 4), **limbs(fn=(-10, 8, 4), ff=(8, 6, 0))), pel=[-6, 0])] + [k for i, t in enumerate((0.38, 0.48, 0.58)) for k in (K(t, "snap", b=dict(P(9 + 2 * i, 6, 8, 2, 6), **(limbs(fn=(-14, 34, 10), ff=(-30, 4, 0)) if i % 2 else limbs(fn=(-34, 6, 0), ff=(-8, 30, 8)))), pel=[8, 12]), K(t + 0.045, "io", b=dict(P(1, 1, -2, 4, 2), **limbs(fn=(-6, 8, 4), ff=(-4, 6, 2))), pel=[2, 4]))] + [K(0.96, "io", b=REST, pel=[0, 0])],
+        [q for i, t in enumerate((0.38, 0.48, 0.58)) for q in (cue("sparks", t, "floor", (190, -6), n=18 + 8 * i, way=[1, -0.7], hard=1.4), cue("stamp", t, "floor", (190, 0), size=170, n=5), cue("shake", t, size=3 + i))] + [send("along", "floor", (230, 0), 0.10, of="fire", hard=1.1), send("lightning", "floor", (190, -20), 0.04, hard=1.0), cue("embers", 0.64, "foe", (0, -40), n=16), cue("arc", 0.64, "foe", (-20, -140), to=[20, -10], to_on="foe")], impact=0.635, fx="quake", stand=True, top=0.30)
+    s.move("Trample", "trample", 2.0, [K(0.16, "io", b=P(-5, -4, -6, 6), pel=[-6, 0]), K(0.30, "lin", b=dict(P(-8, -5, -8, 7), **limbs(fn=(-14, 12, 6), ff=(-6, 6, 2))), pel=[-10, 0]), K(0.38, "in", b=dict(P(17, 9, 10, -4, 6), **limbs(fn=(-20, 6, 4), ff=(-40, 40, 12))), pel=[20, 16]), K(0.47, "in", b=dict(P(12, 8, 6, -2, 4), **limbs(fn=(-34, 44, 12), ff=(-24, 6, 2))), pel=[30, 12]), K(0.56, "in", b=dict(P(20, 11, 12, -4, 8), **limbs(fn=(-18, 6, 4), ff=(-40, 44, 12))), pel=[38, 20]), K(0.66, "in", b=dict(P(14, 9, 8, -2, 4), **limbs(fn=(-34, 44, 12), ff=(-22, 6, 2))), pel=[36, 14]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [q for i, t in enumerate((0.38, 0.47, 0.56, 0.66)) for q in (cue("stamp", t, "foe", (-20 + 14 * i, 0), size=190 + 30 * (i == 2), n=7), cue("shake", t, size=4 + 3 * (i == 2)), cue("sparks", t, "foe", (0, -6), n=10))] + [blood(0.56, -40, 130, (0.4, -1))], impact=0.56, fx="crush", top=0.30, **at_("leg_fn_3", 86, 520))
+    s.move("Wild Eye", "wild", 2.0, [K(0.16, "io", b=P(2, 2, 10, 10), pel=[0, 6]), K(0.28, "snap", b=P(-6, -4, -16, -14, 14), pel=[-4, 0]), K(0.36, "snap", b=P(-4, -3, 4, 18, 4), pel=[-2, 0]), K(0.44, "snap", b=P(-7, -5, -18, -18, 18), pel=[-6, 0]), K(0.52, "snap", b=P(-5, -3, 2, 16, 6), pel=[-4, 0]), K(0.60, "snap", b=P(-8, -6, -20, -22, 24), pel=[-8, 0]), K(0.78, "lin", b=P(-8, -6, -20, -20, 20), pel=[-8, 0]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("steam", t, "head", (90, 250), size=120, way=[1, 0.2], go=140) for t in (0.28, 0.44, 0.60)] + [cue("light", 0.60, "head", (130, 170), size=480, e="lightning", hard=2.4, **{"for": 0.5}), cue("arc", 0.58, "spine_2", (220, 240), till=0.72, every=0.04, to=[300, 440], to_on="spine_2"), send("gust", "head", (90, 250), 0.24, of="steam", hard=1.2), cue("shake", 0.60, size=4)], impact=0.63, fx="hex_all")
+    return s.d
+
+
+def truffle_boar():
+    """It ate everything it was sent to find and now it is the thing that grows. Half a ton with a nose at the end. Rules: the nose leads and the rest is obliged to come; puffs of spore off the caps at every stop.
+    Fault to expect: a dog that charges."""
+    s = Foe("truffle_boar", dyn={"tail": {"g": 0.2, "max": 14.0}, "crest_1": {"g": 0.15, "max": 4.0}, "crest_2": {"g": 0.15, "max": 4.0}, "crest_3": {"g": 0.15, "max": 4.0}, "ear": {"g": 0.3, "max": 12.0}})
+    P = lambda s1=0, s2=0, n=0, h=0, j=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h, jaw=j), **k)
+    REST = dict(P(), **limbs(fn=(0, 0, 0), ff=(0, 0, 0)))
+    puff = lambda t: [cue("fume", t, "crest_2", (640, 120), size=170, way=[-0.4, -1], go=60), cue("breath", t, "crest_1", (930, 230), size=150, way=[-0.4, -1], go=50, col="b3a86a")]
+    earth = lambda t, on="floor", at=(420, -10), n=14, k=1.2, way=(1, -0.8): bits(t, on, at, "4a3a30", n, k, way)
+    s.move("Tusking Charge", "charge", 1.8, [K(0.14, "io", b=dict(P(1, 2, 3, 4), **limbs(fn=(-22, 30, 8))), pel=[-8, 4]), K(0.20, "in", b=dict(P(1, 3, 5, 6), **limbs(fn=(14, -4, 0))), pel=[-12, 8]), K(0.34, "io", b=dict(P(1, 4, 7, 9), **limbs(fn=(0, 0, 0))), pel=[-34, 14]), K(0.42, "lin", b=P(1, 4, 8, 10), pel=[-38, 14]), K(0.53, "in", b=P(1, 5, 8, 14, 4), pel=[56, 10]), K(0.58, "snap", b=P(-2, -4, -9, -20, 8), pel=[62, 0]), K(0.72, "lin", b=P(-2, -3, -7, -16, 4), pel=[52, 2]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [earth(0.20, "floor", (200, -8), 8, 0.8, (-1, -0.6)), cue("dust", 0.48, "floor", size=340), *thud(0.533, 320, 11, 12), blood(0.545, -70, 210, (0.2, -1)), *puff(0.535), blood(0.58, -120, 150, (-0.3, -1))], impact=0.533, fx="crush", big=True, **at_("head", 200, 620))
+    # under your guard, under your feet, under the stone you were standing on
+    s.move("Snout Plough", "plough", 1.9, [K(0.18, "io", b=P(1, 3, 6, 8), pel=[-14, 10]), K(0.32, "io", b=P(1, 6, 11, 14, -4), pel=[-26, 26]), K(0.38, "lin", b=P(1, 6, 11, 15, -4), pel=[-28, 28])] + [K(0.54, "in", b=P(1, 6, 10, 12, -4), pel=[60, 26]), K(0.60, "snap", b=P(-3, -8, -12, -26, 6), pel=[62, 6]), K(0.74, "lin", b=P(-3, -7, -10, -22, 3), pel=[54, 6]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [earth(round(0.42 + 0.03 * i, 3), "head", (150, 790), 8, 1.2, (0.6, -1)) for i in range(5)] + [cue("dust", 0.42, "floor", (420, 0), till=0.56, every=0.04, size=230, col="6b5846"), earth(0.565, "foe", (0, -4), 24, 1.8, (0.3, -1)), *thud(0.565, 340, 12, 11), blood(0.57, -40, 140, (0.2, -1)), *puff(0.60)], impact=0.565, fx="crush", **at_("head", 130, 760))
+    s.move("Trample", "trample", 1.9, [K(0.18, "io", b=P(1, 3, 6, 8), pel=[-14, 8]), K(0.34, "io", b=dict(P(-5, -8, -8, 6, 6), **limbs(fn=(-34, 44, 10), ff=(-18, 30, 6))), pel=[-10, 0]), K(0.42, "lin", b=dict(P(-6, -9, -9, 6, 6), **limbs(fn=(-37, 47, 10), ff=(-20, 32, 6))), pel=[-12, 0]), K(0.51, "in", b=dict(P(2, 7, 9, 8), **limbs(fn=(-8, 4, 0), ff=(-20, 30, 6))), pel=[36, 14]), K(0.59, "in", b=dict(P(2, 7, 10, 9), **limbs(fn=(-6, 4, 0), ff=(-6, 4, 0))), pel=[42, 18]), K(0.74, "lin", b=P(1, 5, 8, 8), pel=[36, 14]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [*thud(0.515, 300, 10, 9), *thud(0.59, 340, 12, 10), earth(0.515, "foe", (0, -6), 12), earth(0.59, "foe", (20, -6), 12), *puff(0.60)], impact=0.515, fx="crush", **at_("leg_fn_3", 600, 860))
+    s.move("Root for Truffles", "root", 2.3, [K(0.20, "io", b=P(1, 6, 10, 12, -2), pel=[4, 20])] + [K(round(0.28 + 0.055 * i, 3), "io", b=P(1, 6 + (1.5 if i % 2 else -1.5), 10, (20 if i % 2 else 6), (8 if i % 2 else -3)), pel=[4 + (8 if i % 2 else -4), 20]) for i in range(7)] + [K(0.72, "snap", b=P(-2, -4, -8, -10, 14), pel=[0, 0])] + [K(round(0.75 + 0.03 * i, 3), "lin", b=dict(jaw=(12 if i % 2 else 2))) for i in range(4)] + [K(0.97, "io", b=REST, pel=[0, 0])],
+        [earth(round(0.30 + 0.11 * i, 3), "head", (150, 800), 9, 0.9, (-0.6, -1)) for i in range(4)] + [*puff(0.72), cue("light", 0.62, "head", (170, 740), size=360, e="fire", hard=1.3, **{"for": 0.7})], impact=0.60, fx="buff", top=0.24)
+    return s.d
+
+
+def galvanic_beetle():
+    """A thing that has been wound up by the sky. It walks as if every foot had to be paid for; the horn comes up like a lever. Rules: the shell never bends; blue comes out of the seams before anything happens. Fault
+    to expect: a mouse."""
+    s = Foe("galvanic_beetle")
+    P = lambda b=0, h=0, **k: dict(dict(body=b, head=h), **k)
+    LG = ("leg_n1", "leg_n2", "leg_n3", "leg_f1", "leg_f2", "leg_f3")
+    G = lambda a: {l: (a if i % 2 else -a) for i, l in enumerate(LG)}
+    REST = dict(P(), **{l: 0 for l in LG})
+    HORN, SEAMS = (70, 400), [((210, 520), (300, 450)), ((260, 470), (420, 520)), ((330, 440), (440, 500)), ((200, 560), (330, 480))]
+    arcs = lambda t0, t1, n: [cue("arc", round(t0 + (t1 - t0) * i / n, 3), "body", SEAMS[i % 4][0], to=list(SEAMS[i % 4][1]), to_on="body") for i in range(n)]
+    s.move("Carapace", "shell", 1.7, [K(0.14, "io", b=dict(P(-2, -6), **G(6)), s={"body": [0, -8]}), K(0.32, "in", b=dict(P(1, 24), **G(-10)), s={"body": [0, 26]}), K(0.37, "out", b=dict(P(0, 22), **G(-9)), s={"body": [0, 22]}), K(0.76, "lin", b=dict(P(0, 22), **G(-9)), s={"body": [0, 22]}), K(0.96, "io", b=REST, s={"body": [0, 0]})],
+        [cue("stamp", 0.32, "floor", (0, 0), size=300, n=8), cue("shake", 0.32, size=4)] + arcs(0.34, 0.66, 6), impact=0.36, fx="ward")
+    s.move("Charged Horn", "horn", 1.5, [K(0.16, "io", b=dict(P(2, 12), **G(5)), s={"body": [-8, 4]}), K(0.34, "io", b=dict(P(4, 26), **G(-8)), s={"body": [-26, 8]}), K(0.42, "lin", b=dict(P(4, 28), **G(-8)), s={"body": [-28, 8]}), K(0.51, "in", b=dict(P(2, 12), **G(10)), s={"body": [30, 4]}), K(0.56, "snap", b=dict(P(-7, -30), **G(12)), s={"body": [34, -8]}), K(0.70, "lin", b=dict(P(-6, -26), **G(10)), s={"body": [28, -6]}), K(0.95, "io", b=REST, s={"body": [0, 0]})],
+        arcs(0.18, 0.44, 5) + [cue("arc", 0.52, "head", HORN, to=[110, 540], to_on="head"), cue("light", 0.525, "head", HORN, size=560, e="lightning", hard=2.6, **{"for": 0.25}), blood(0.53, -80, 140, (0.1, -1)), cue("sparks", 0.53, "foe", (0, -80), n=16), cue("arc", 0.54, "foe", (-20, -140), to=[20, -10], to_on="foe"), cue("shake", 0.53, size=6), cue("dust", 0.53, "foe", size=170)], impact=0.528, fx="pierce", **at_("head", 60, 420))
+    # it opens. You had thought it was a shell
+    s.move("Release the Charge", "release_", 2.2, [K(0.14, "io", b=dict(P(1, 10), **G(6)))] + [K(round(0.20 + 0.022 * i, 3), "lin", b=dict(P((0.8 if i % 2 else -0.8), 16 + (2 if i % 2 else -2)), **G(6 if i % 2 else -6)), s={"body": [-10, (2 if i % 2 else -3)]}) for i in range(13)] + [K(0.55, "snap", b=dict(P(-6, -24), **G(16)), s={"body": [16, -22]}), K(0.74, "lin", b=dict(P(-5, -20), **G(14)), s={"body": [14, -16]}), K(0.96, "io", b=REST, s={"body": [0, 0]})],
+        arcs(0.16, 0.54, 13) + [cue("light", 0.545, "body", (320, 480), size=1300, e="lightning", hard=4.0, **{"for": 0.35}), send("lightning", "head", HORN, 0.04, hard=1.6), cue("send", 0.575, "body", (300, 440), what="lightning", hard=1.3, **{"for": 0.04}), cue("burst", 0.59, "foe", (0, -60), size=140), cue("sparks", 0.59, "foe", (0, -80), n=30, hard=1.5), cue("smoke", 0.60, "foe", (0, -80), size=150), cue("shake", 0.55, size=9, **{"for": 0.4})], impact=0.59, fx="crush", stand=True, big=True, top=0.20, **NO)
+    return s.d
+
+
+def crab():
+    """It has got a wreck on its back and thinks nothing of it. It works from the side: one eye on you, one claw open, one claw shut. Rules: sideways; the mast sways after; the near claw crushes, the far one snips.
+    Fault to expect: a spider."""
+    s = Foe("crab", dyn={"mast": {"g": 0.2, "max": 6.0}, "eyes": {"g": 0.2, "max": 8.0}})
+    N = lambda a, b, c, d: dict(claw_n_1=a, claw_n_2=b, claw_n_3=c, claw_n_4=d)
+    F = lambda a, b, c, d: dict(claw_f_1=a, claw_f_2=b, claw_f_3=c, claw_f_4=d)
+    P = lambda b=0, n=(0, 0, 0, 0), f=(0, 0, 0, 0): dict(dict(body=b), **N(*n), **F(*f))
+    REST = P()
+    PINCH = (60, 480)
+    wet = lambda t, z=150: cue("splash", t, "floor", (60, -20), size=z, way=[0.5, -1])
+    s.move("Claw Crush", "crush_", 1.6, [K(0.16, "io", b=P(-2, (-10, -6, 0, -12)), s={"body": [-10, 0]}), K(0.34, "io", b=P(-5, (-26, -20, -14, -24), (8, 4, 0, 0)), s={"body": [-24, -4]}), K(0.42, "lin", b=P(-5, (-27, -21, -15, -26), (8, 4, 0, 0)), s={"body": [-26, -4]}), K(0.51, "in", b=P(4, (8, 10, 6, -20), (4, 0, 0, 0)), s={"body": [30, 4]}), K(0.54, "snap", b=P(5, (10, 12, 8, 14)), s={"body": [32, 6]}), K(0.61, "snap", b=P(3, (6, 8, 4, 4)), s={"body": [28, 4]}), K(0.66, "snap", b=P(5, (10, 12, 8, 15)), s={"body": [30, 6]}), K(0.95, "io", b=REST, s={"body": [0, 0]})],
+        [wet(0.45), blood(0.54, -80, 160, (-0.5, -0.8)), bits(0.54, "foe", (0, -80), "8b8f92", 9, 1.1), cue("sparks", 0.54, "foe", (0, -80), n=10), cue("shake", 0.54, size=7), bits(0.66, "foe", (0, -80), "8b8f92", 6, 0.8), cue("shake", 0.66, size=4)], impact=0.538, fx="crush", **at_("claw_n_4", 50, 480))
+    s.move("Hull Shell", "hull", 1.8, [K(0.16, "io", b=P(-2, (-8, -4, 0, 0), (-6, 0, 0, 0)), s={"body": [0, -12]}), K(0.34, "in", b=P(1, (22, 26, 20, 10), (16, 14, 10, 6)), s={"body": [0, 30]}), K(0.39, "out", b=P(0, (20, 24, 18, 8), (14, 12, 8, 4)), s={"body": [0, 26]}), K(0.76, "lin", b=P(0, (20, 24, 18, 8), (14, 12, 8, 4)), s={"body": [0, 26]}), K(0.96, "io", b=REST, s={"body": [0, 0]})],
+        [cue("stamp", 0.34, "floor", (0, 0), size=360, n=10), cue("shake", 0.34, size=5), bits(0.345, "mast", (380, 330), "7a6a55", 9, 0.7), wet(0.345, 200), cue("crown", 0.35, "floor", (0, 4), size=230)], impact=0.38, fx="ward")
+    s.move("Sidelong Snip", "snip", 1.5, [K(0.14, "io", b=P(1, (6, 4, 0, 0), (-6, -4, 0, -8)), s={"body": [-8, 2]}), K(0.32, "io", b=P(3, (12, 8, 4, 0), (-20, -12, -8, -24)), s={"body": [-22, 4]}), K(0.41, "lin", b=P(3, (12, 8, 4, 0), (-21, -13, -8, -26)), s={"body": [-24, 4]}), K(0.48, "snap", b=P(-3, (16, 12, 6, 0), (-8, 6, 6, -26)), s={"body": [40, 0]}), K(0.505, "snap", b=P(-3, (16, 12, 6, 0), (-6, 8, 8, 14)), s={"body": [42, 0]}), K(0.60, "io", b=P(1, (8, 6, 2, 0), (-10, -2, 0, 6)), s={"body": [6, 2]}), K(0.95, "io", b=REST, s={"body": [0, 0]})],
+        [wet(0.44, 110), blood(0.505, -50, 140, (0.6, -0.6)), cue("sparks", 0.505, "foe", (0, -50), n=6), cue("shake", 0.505, size=4)], impact=0.503, fx="pierce", **at_("claw_f_4", 60, 590))
+    return s.d
+
+
+def toad(key, extra=()):
+    """What both toads share: they are a stomach with a face. P: body, head, jaw, throat; the hind legs."""
+    s = Foe(key)
+    P = lambda b=0, h=0, j=0, th=0, **k: dict(dict(body=b, head=h, jaw=j, throat=th), **k)
+    REST = dict(P(), **limbs(ff=(0, 0, 0), fn=(0, 0, 0)))
+    MAW = (40, 372)
+    def tongue(name="Tongue", clip_="tongue", wet="venom"):
+        # nothing in its face changes at all until it is back
+        s.move(name, clip_, 1.6, [K(0.20, "io", b=P(1, 4, 0, 3), s={"body": [0, 4]}), K(0.40, "lin", b=P(1, 5, 0, 5), s={"body": [-4, 6]}), K(0.44, "snap", b=P(-3, -9, 26, -4), s={"body": [8, -2]}), K(0.58, "lin", b=P(-3, -8, 24, -4), s={"body": [6, -2]}), K(0.64, "snap", b=P(3, 9, -4, 8), s={"body": [-8, 6]}), K(0.72, "io", b=P(1, 3, 0, -6), s={"body": [-2, 2]}), K(0.80, "io", b=P(1, 6, 0, 9)), K(0.96, "io", b=REST, s={"body": [0, 0]})],
+            [cue("send", 0.435, "head", MAW, what="tether", of="tongue", last=True, high=12.0, hold=0.18, home=0.10, hard=1.0, **{"for": 0.09}), cue("splash", 0.50, "foe", (0, -80), size=130, wet=wet, way=[-0.6, -0.6]), cue("dust", 0.58, "foe", size=150), cue("splash", 0.64, "head", MAW, size=70, wet=wet)], impact=0.50, fx="crush", stand=True, top=0.2, **NO)
+    return s, P, REST, MAW, tongue
+
+
+def mire_toad():
+    """Fat on the fen's poison, and its skin full of other things' eggs. Rules: it does nothing, and it has done it; the throat goes on afterwards. Fault to expect: a frog."""
+    s, P, REST, MAW, tongue = toad("mire_toad")
+    tongue()
+    s.move("Poison Spit", "spit", 1.7, [K(0.16, "io", b=P(1, 6, 0, 8))] + [K(t, "snap", b=P(1 + i, 7 + i, 0, 10 + 5 * i)) for i, t in enumerate((0.24, 0.31, 0.38))] + [K(0.44, "lin", b=P(3, 9, 0, 21), s={"body": [-8, 4]}), K(0.49, "snap", b=P(-6, -16, 22, -12), s={"body": [12, -6]}), K(0.66, "lin", b=P(-5, -12, 16, -9), s={"body": [9, -4]}), K(0.95, "io", b=REST, s={"body": [0, 0]})],
+        [cue("splash", 0.485, "head", MAW, size=130, way=[1, -0.3], wet="venom"), send("venom", "head", MAW, 0.20, hard=0.9, high=40.0), cue("splash", 0.615, "foe", (0, -80), size=150, wet="venom"), cue("fume", 0.63, "foe", (0, -60), size=130), cue("drip", 0.50, "head", MAW, till=0.7, every=0.04, n=1, size=30, wet="venom")], impact=0.61, fx="hex", top=0.24, **NO)
+    s.move("Puff Up", "puff", 1.8, [K(0.14, "io", b=P(1, 4, 0, -4), s={"body": [0, 6]})] + [K(0.24 + 0.08 * i, "snap", b=dict(P(-1 - 2 * i, -3 - 3 * i, 0, 8 + 8 * i), **limbs(ff=(2 * i, -3 * i, 0), fn=(2 * i, -3 * i, 0))), s={"body": [0, -8 - 9 * i]}) for i in range(3)] + [K(0.76, "lin", b=P(-6, -10, 0, 25), s={"body": [0, -26]}), K(0.86, "io", b=P(1, 3, 6, -8), s={"body": [0, 6]}), K(0.96, "io", b=REST, s={"body": [0, 0]})],
+        [cue("shards", 0.24 + 0.08 * i, "body", (240, 260), n=5, col="7a8a3c", hard=0.7) for i in range(3)] + [cue("fume", 0.42, "body", (220, 280), till=0.7, every=0.05, size=120, way=[0, -1], go=40), cue("breath", 0.84, "head", MAW, size=90, way=[1, 0], go=60)], impact=0.40, fx="ward")
+    return s.d
+
+
+def brimstone_toad():
+    """It has lived in the vents until it sweats them. The crust on its back cracks when it breathes. Rules: heat first, movement after; it never hurries, it is what comes off it that hurries. Fault to expect: the
+    other toad in yellow."""
+    s, P, REST, MAW, tongue = toad("brimstone_toad")
+    BACK = (210, 270)
+    crust = lambda t, n=7, k=0.9: cue("shards", t, "body", BACK, n=n, col="c9a43a", hard=k)
+    tongue()
+    s.move("Burning Slime", "slime", 1.8, [K(0.18, "io", b=P(2, 8, 0, 8), s={"body": [0, 6]}), K(0.34, "io", b=P(3, 11, 0, 16), s={"body": [-6, 8]}), K(0.42, "lin", b=P(3, 12, 0, 18), s={"body": [-7, 8]}), K(0.48, "snap", b=P(-7, -20, 26, -12), s={"body": [10, -6]}), K(0.70, "lin", b=P(-6, -16, 20, -10), s={"body": [8, -4]}), K(0.95, "io", b=REST, s={"body": [0, 0]})],
+        [cue("light", 0.30, "throat", (80, 400), size=260, e="fire", hard=1.6, **{"for": 0.5}), cue("splash", 0.475, "head", MAW, size=150, way=[1, -0.4], wet="honey"), cue("send", 0.48, "head", MAW, what="venom", last=True, hard=1.0, high=130.0, **{"for": 0.28}), cue("send", 0.48, "head", MAW, what="fire", last=True, hard=0.7, **{"for": 0.28}), cue("flame", 0.64, "foe", (0, -10), size=100), cue("splash", 0.64, "foe", (0, -60), size=130, wet="honey"), cue("smoke", 0.66, "foe", (0, -60), size=120, col="8a7a30")], impact=0.635, fx="hex", stand=True, **NO)
+    s.move("Brimstone Sweat", "sweat", 2.0, [K(round(0.12 + 0.03 * i, 3), "lin", b=P((1.2 if i % 2 else -1.2) * (0.5 + 0.08 * i), 4, 0, 6 + i), s={"body": [0, 4 + 0.4 * i]}) for i in range(12)] + [K(0.52, "snap", b=P(-4, -8, 8, 2), s={"body": [0, -12]}), K(0.72, "lin", b=P(-3, -7, 6, 2), s={"body": [0, -9]}), K(0.95, "io", b=REST, s={"body": [0, 0]})],
+        [crust(0.24, 4), crust(0.36, 5), crust(0.515, 18, 1.6), cue("fume", 0.20, "body", BACK, till=0.70, every=0.02, size=170, way=[0.4, -0.7], go=90), cue("embers", 0.515, "body", BACK, n=22, hard=1.0), cue("send", 0.52, "body", BACK, what="gust", of="fume", last=True, hard=1.4, **{"for": 0.24}), cue("send", 0.52, "body", BACK, what="hurl", col="d98a2a", n=7, last=True, high=170.0, **{"for": 0.24}), cue("flame", 0.655, "foe", (0, -10), size=80), cue("fume", 0.65, "foe", (0, -50), size=170)], impact=0.645, fx="hex", stand=True, top=0.2, **NO)
+    return s.d
+
+
+def bog_troll():
+    """There is a spade in its back from somebody's attempt. It is made of what it stands in and mends with it. It walks on its knuckles, and when it stops doing that you should go. Rules: the fists are the weight;
+    turf falls off and does not matter. Fault to expect: an ape."""
+    s = Foe("bog_troll", dyn={"spade": {"g": 0.0, "max": 3.0}})
+    A = lambda t, h, f=None, n=None, **k: (lambda p: s.to(s.to(p, "f", f), "n", n) if f and n else s.to(p, "f", f) if f else s.to(p, "n", n) if n else p)(B(t, h, **k))
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    turf = lambda t, on="torso", at=(300, 260), n=9, k=0.8: bits(t, on, at, "54602e", n, k, (0, 1))
+    mud = lambda t, x=0, z=200: cue("splash", t, "floor", (x, -14), size=z, way=[0.4, -1], wet="venom")
+    s.move("Overhead Smash", "smash", 2.0, [K(0.16, "io", b=A(6, 4, (92, 690), (232, 690)), pel=[2, 10]), K(0.36, "io", b=A(-17, -4, (170, 20), (310, 10)), pel=[-14, -4], lean=-4), K(0.47, "lin", b=A(-19, -5, (180, 14), (320, 4)), pel=[-16, -5], lean=-4), K(0.56, "heave", b=A(18, 6, (-40, 560), (40, 600)), pel=[24, 24], lean=6), K(0.60, "out", b=A(21, 9, (-30, 640), (50, 680)), pel=[26, 34], lean=6), K(0.76, "lin", b=A(20, 8, (-28, 640), (52, 680)), pel=[25, 33], lean=5), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [turf(0.30), turf(0.47, n=6), *thud(0.565, 480, 18, 16), turf(0.565, n=18, k=1.4), mud(0.565, 240, 330), cue("splash", 0.565, "foe", (0, -10), size=280, wet="venom", way=[0.3, -1]), blood(0.565, -70, 170, (0.3, -1))], impact=0.562, fx="crush", big=True, **at_("hand_n", 180, 800))
+    s.move("Wading Sweep", "sweep_", 1.9, [K(0.16, "io", b=A(4, 4, None, (240, 700)), pel=[0, 10]), K(0.35, "io", b=A(-8, 6, (90, 690), (470, 560)), pel=[-14, 14], lean=-3), K(0.44, "lin", b=A(-9, 6, (90, 690), (480, 550)), pel=[-16, 14], lean=-3), K(0.53, "in", b=A(14, -2, (120, 680), (30, 640)), pel=[20, 20], lean=5), K(0.59, "out", b=A(18, -4, (140, 680), (-60, 480)), pel=[24, 20], lean=6), K(0.74, "lin", b=A(16, -3, (138, 680), (-50, 500)), pel=[22, 19], lean=5), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [mud(0.47, -60, 230), mud(0.51, 140, 340), cue("splash", 0.535, "foe", (0, -40), size=300, wet="venom", way=[1, -0.6]), send("along", "floor", (240, 0), 0.10, of="water", wet="venom", hard=1.4), cue("shake", 0.535, size=8), turf(0.53, n=8)], impact=0.535, fx="crush", **at_("hand_n", 180, 800))
+    s.move("Peat Slabs", "peat", 2.0, [K(0.20, "io", b=A(20, 10, (60, 770), (200, 780)), pel=[8, 26]), K(0.30, "lin", b=A(21, 10, (60, 780), (200, 786)), pel=[8, 28]), K(0.42, "io", b=A(-7, -2, (110, 420), (250, 430)), pel=[-4, 4]), K(0.50, "in", b=A(2, 6, (150, 400), (270, 380)), pel=[0, 12]), K(0.76, "lin", b=A(2, 6, (150, 402), (270, 382)), pel=[0, 12]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [mud(0.22, 160, 220), turf(0.30, "floor", (160, -20), 16, 1.3), turf(0.42, "floor", (120, -200), 10), cue("stamp", 0.50, "torso", (260, 420), size=200, n=8, col="54602e"), turf(0.50, "torso", (240, 420), 16, 1.1), cue("shake", 0.50, size=4)], impact=0.50, fx="ward", top=0.2)
+    s.move("Shrug Off", "shrug", 1.7, [K(0.18, "io", b=B(5, 8), pel=[0, 14])] + [K(round(0.26 + 0.028 * i, 3), "lin", b=B((5 if i % 2 else -5), (9 if i % 2 else -9), spade=(3 if i % 2 else -3)), pel=[0, 8]) for i in range(9)] + [K(0.60, "io", b=B(-5, -8), pel=[0, -2]), K(0.76, "lin", b=B(-5, -8), pel=[0, -2]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [turf(0.28 + 0.06 * i, n=10, k=1.1) for i in range(4)] + [cue("drip", 0.28, "torso", (280, 420), till=0.56, every=0.02, n=2, size=300, wet="venom"), cue("breath", 0.62, "head", (100, 380), size=120, way=[1, 0], go=80)], impact=0.42, fx="ward")
+    return s.d
+
+
+def midden_sow():
+    """Everything the house let fall went through her. She drags a length of chain by the nose and has a piece of her pen still on. Rules: belly low, snout lower; teats and chain swing. Fault to expect: the boar
+    again; she shoves, he tears."""
+    s = Foe("midden_sow", dyn={"chain": "hang", "tail": {"g": 0.2, "max": 16.0}, "ear_n": {"g": 0.3, "max": 14.0}, "ear_f": {"g": 0.3, "max": 14.0}, "pen": {"g": 0.0, "max": 3.0}})
+    P = lambda s1=0, s2=0, n=0, h=0, j=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h, jaw=j), **k)
+    REST = dict(P(), **limbs(fn=(0, 0, 0), ff=(0, 0, 0)))
+    muck = lambda t, on="floor", at=(330, -10), n=10, k=1.0, way=(1, -0.7): bits(t, on, at, "4c4126", n, k, way)
+    s.move("Charge", "charge", 1.8, [K(0.18, "io", b=P(1, 3, 4, 5), pel=[-16, 8]), K(0.34, "io", b=P(2, 6, 7, 6, 6), pel=[-40, 18]), K(0.42, "lin", b=P(2, 6, 8, 6, 6), pel=[-44, 19]), K(0.53, "in", b=P(1, 4, 5, 2, 4), pel=[64, 12]), K(0.57, "snap", b=P(-1, 1, -3, -8, 12), pel=[72, 6]), K(0.72, "lin", b=P(-1, 1, -2, -6, 6), pel=[58, 6]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("dust", 0.46, "floor", size=360, col="6b5f3a"), muck(0.48), *thud(0.532, 380, 13, 13), cue("splash", 0.535, "foe", (0, -60), size=230, wet="venom", way=[1, -0.4]), cue("fume", 0.54, "foe", (0, -50), size=200), muck(0.535, "foe", (0, -20), 14, 1.4)], impact=0.532, fx="crush", big=True, **at_("head", 60, 600))
+    s.move("Trample", "trample", 2.0, [K(0.18, "io", b=P(1, 4, 4, 4), pel=[-10, 10]), K(0.34, "io", b=dict(P(-6, -8, -6, 4, 8), **limbs(fn=(-30, 40, 10), ff=(-26, 38, 8))), pel=[-8, 0]), K(0.43, "lin", b=dict(P(-6, -9, -7, 4, 8), **limbs(fn=(-33, 43, 10), ff=(-28, 40, 8))), pel=[-10, 0]), K(0.52, "in", b=dict(P(3, 8, 7, 4), **limbs(fn=(-6, 4, 0), ff=(-4, 4, 0))), pel=[34, 22]), K(0.57, "out", b=P(3, 9, 9, 6), pel=[36, 28]), K(0.66, "io", b=dict(P(1, 4, 3, 2), **limbs(fn=(-16, 24, 6))), pel=[36, 14]), K(0.71, "in", b=dict(P(3, 8, 7, 4), **limbs(fn=(0, 0, 0))), pel=[38, 24]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [*thud(0.525, 440, 16, 14), cue("splash", 0.53, "foe", (0, -20), size=260, wet="venom", way=[0.2, -1]), muck(0.525, "foe", (0, -8), 18, 1.6), *thud(0.71, 230, 8, 6), cue("fume", 0.54, "foe", (0, -40), size=190)], impact=0.525, fx="crush", **at_("leg_fn_3", 390, 800))
+    s.move("Gore", "gore", 1.7, [K(0.18, "io", b=P(1, 4, 6, 12), pel=[-10, 10]), K(0.34, "io", b=P(1, 5, 9, 20, 10), pel=[-20, 18]), K(0.43, "lin", b=P(1, 5, 9, 22, 12), pel=[-22, 18]), K(0.52, "in", b=P(0, 1, -2, -4, 18), pel=[34, 8]), K(0.55, "snap", b=P(-1, -2, -7, -16, -6), pel=[38, 2]), K(0.62, "snap", b=P(0, 1, -2, -4, -6), pel=[34, 4]), K(0.67, "snap", b=P(-1, -2, -7, -18, -6), pel=[34, 2]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [blood(0.53, -60, 200, (0.1, -1)), blood(0.63, -80, 150, (-0.6, -0.7)), cue("drip", 0.56, "jaw", (140, 640), till=0.8, every=0.03, n=2, size=90, wet="blood"), cue("shake", 0.53, size=8), cue("dust", 0.53, "foe", size=200)], impact=0.527, fx="pierce", **at_("jaw", 120, 620))
+    s.move("Wallow", "wallow", 2.2, [K(0.18, "io", b=dict(P(2, 6, 4, 4), **limbs(fn=(-20, 40, 14), ff=(-20, 40, 14))), pel=[0, 40]), K(0.30, "io", b=dict(P(-5, 3, 6, 10, 6), **limbs(fn=(-26, 50, 16), ff=(-26, 50, 16))), pel=[0, 70])] + [K(0.40 + 0.09 * i, "io", b=P((4 if i % 2 else -5), (-3 if i % 2 else 4), (8 if i % 2 else -4), (12 if i % 2 else -10), (10 if i % 2 else 2)), pel=[(18 if i % 2 else -18), 72]) for i in range(4)] + [K(0.78, "lin", b=P(0, 2, 2, 4, 4), pel=[0, 66]), K(0.97, "io", b=REST, pel=[0, 0])],
+        [cue("splash", 0.28 + 0.09 * i, "floor", ((200 if i % 2 else -200), -10), size=290, wet="venom", way=[(0.7 if i % 2 else -0.7), -1]) for i in range(5)] + [muck(0.30 + 0.12 * i, "floor", (-100 + 100 * i, -8), 12, 1.2, (0, -1)) for i in range(4)] + [cue("fume", 0.34, "floor", (0, -40), till=0.70, every=0.05, size=210, go=40), cue("shake", 0.30, size=3)], impact=0.42, fx="ward")
+    return s.d
+
+
+def powder_ogre():
+    """It eats powder. There is a slow match in the one hand, that it uses on its teeth, and a keg under the other arm. It has been lucky for a long time. Rules: the belly is lit from inside and arrives last; the match
+    is always alight. Fault to expect: a giant who punches."""
+    s = Foe("powder_ogre", dyn={"belly": {"g": 0.0, "max": 5.0}, "fuse": "hang"})
+    F = lambda p, at: s.to(p, "f", at)
+    N = lambda p, at, turn=0: s.to(p, "n", at, turn=turn)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, belly=0, keg=0)
+    MOUTH, KEG, GUT = (215, 205), (300, 430), (200, 500)
+    glow = lambda t, z=360, h=1.8, f=0.4: cue("light", t, "belly", GUT, size=z, e="fire", hard=h, **{"for": f})
+    grains = lambda t, n=8: cue("shards", t, "keg", (215, 470), n=n, col="26221f", hard=0.5, way=(0, 1))
+    s.move("Smash", "smash", 1.9, [K(0.16, "io", b=F(B(5, 5), (120, 320)), pel=[0, 10]), K(0.36, "io", b=F(B(-13, -4, belly=-3), (270, 40)), pel=[-14, 4], lean=-4), K(0.46, "lin", b=F(B(-14, -5, belly=-3), (276, 32)), pel=[-15, 4], lean=-4), K(0.555, "heave", b=F(B(17, 8, belly=5), (20, 470)), pel=[22, 20], lean=6), K(0.60, "out", b=F(B(21, 11, belly=7), (40, 520)), pel=[24, 28], lean=6), K(0.67, "lin", b=F(B(20, 10, belly=-4), (42, 520)), pel=[23, 27], lean=5), K(0.76, "lin", b=F(B(19, 9), (44, 520)), pel=[22, 26], lean=5), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [grains(0.36), *thud(0.558, 420, 16, 14), cue("embers", 0.558, "hand_f", n=20, hard=1.3), blood(0.56, -70, 150, (0.3, -1)), grains(0.56, 12)], impact=0.557, fx="crush", big=True, **at_("hand_f", 150, 250))
+    s.move("Fiery Belch", "belch", 2.1, [K(0.14, "io", b=B(3, 8, belly=2), pel=[0, 8]), K(0.24, "snap", b=B(-2, 4, belly=-4), pel=[0, 4]), K(0.30, "snap", b=B(0, 8, belly=4), pel=[0, 6]), K(0.40, "io", b=F(B(-11, -12, belly=-3), (130, 330)), pel=[-10, 0], lean=-3), K(0.46, "lin", b=F(B(-12, -13, belly=-3), (130, 330)), pel=[-10, 0], lean=-3), K(0.52, "snap", b=F(B(14, -8, belly=6), (110, 340)), pel=[14, 14], lean=4), K(0.72, "lin", b=F(B(12, -7, belly=3), (112, 340)), pel=[12, 12], lean=3), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [glow(0.22), glow(0.30, 460), glow(0.40, 620, 2.4), cue("smoke", 0.42, "head", MOUTH, size=70, way=[0.4, -1])] + [cue("flame", round(0.515 + 0.02 * i, 3), "head", (205 - 12 * i, 215), size=130 + 16 * i, way=[1, 0]) for i in range(8)] + [cue("light", 0.52, "head", MOUTH, size=1000, e="fire", hard=3.0, **{"for": 0.5}), send("fire", "head", MOUTH, 0.16, hard=1.5), cue("send", 0.56, "head", MOUTH, what="fire", hard=1.2, **{"for": 0.14}), cue("smoke", 0.56, "head", MOUTH, till=0.72, every=0.03, size=150, way=[1, -0.4], go=170), cue("embers", 0.62, "foe", (0, -60), n=20), cue("flame", 0.625, "foe", (0, -8), size=110), cue("shake", 0.52, size=6, **{"for": 0.5})], impact=0.615, fx="quake", stand=True)
+    s.move("Eat Powder", "eat", 2.3, [K(0.20, "io", b=N(B(-2, 6), (250, 440), 14)), K(0.34, "io", b=N(B(-9, -12), (246, 330), 46), pel=[-4, 0]), K(0.58, "lin", b=N(B(-10, -13, belly=2), (246, 326), 50), pel=[-4, 0]), K(0.68, "io", b=N(B(3, 8, belly=5), (250, 470), 8), pel=[0, 8])] + [K(round(0.70 + 0.025 * i, 3), "lin", b=dict(belly=(4 if i % 2 else -2))) for i in range(5)] + [K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("shards", 0.36, "keg", (225, 420), till=0.58, every=0.02, n=4, col="26221f", hard=0.3, way=(0.2, 1)), glow(0.52), glow(0.62, 500, 2.2), glow(0.72, 640, 2.6, 0.6), cue("smoke", 0.70, "head", MOUTH, size=90, way=[0.5, -1], go=70)], impact=0.60, fx="buff")
+    s.move("Keg Bash", "keg_", 1.9, [K(0.16, "io", b=N(B(-3, 3), (280, 500), 0), pel=[-2, 8]), K(0.36, "io", b=N(B(-12, 5, belly=-3), (440, 400), -10), pel=[-14, 10], lean=-3), K(0.45, "lin", b=N(B(-13, 5, belly=-3), (446, 396), -12), pel=[-15, 10], lean=-3), K(0.545, "in", b=N(B(15, -2, belly=5), (110, 420), 14), pel=[22, 16], lean=6), K(0.60, "out", b=N(B(18, -3, belly=6), (100, 440), 20), pel=[24, 18], lean=6), K(0.74, "lin", b=N(B(17, -3), (102, 440), 18), pel=[22, 17], lean=5), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [grains(0.40), *thud(0.545, 300, 11, 11), bits(0.545, "foe", (0, -90), "5a4330", 14, 1.4), cue("smoke", 0.55, "foe", (0, -90), size=170, col="4a4440"), grains(0.55, 20), cue("sparks", 0.545, "foe", (0, -90), n=12)], impact=0.545, fx="crush", big=True, **at_("keg", 230, 460))
+    # it looks at the match, and at the keg. It has never put the two together before
+    s.move("The Keg Goes Off", "goes_off", 2.5, [K(0.16, "io", b=F(B(3, 10), (150, 300)), pel=[0, 6]), K(0.30, "io", b=F(N(B(5, 13), (262, 460), 0), (190, 430)), pel=[0, 10]), K(0.40, "lin", b=F(N(B(5, 14), (262, 460), 0), (192, 432)), pel=[0, 10]), K(0.47, "io", b=F(N(B(-6, -8), (180, 480), 0), (110, 300)), pel=[-10, 6], lean=-3), K(0.50, "lin", b=F(N(B(-7, -9), (176, 480), 0), (108, 298)), pel=[-11, 6], lean=-3), K(0.535, "snap", b=F(N(B(-20, -20, belly=-6), (330, 560), 0), (270, 60)), pel=[-40, 14], lean=-8), K(0.70, "lin", b=F(N(B(-15, -8, belly=3), (320, 560), 0), (240, 120)), pel=[-34, 16], lean=-6), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("sparks", 0.30, "keg", (215, 460), till=0.50, every=0.02, n=4, hard=0.7), cue("smoke", 0.36, "keg", (215, 440), till=0.50, every=0.04, size=70, way=[0.2, -1]), cue("powder", 0.53, "keg", (200, 480), hard=1.3), cue("light", 0.53, "keg", (200, 480), size=2000, e="fire", hard=5.0, **{"for": 0.4}), cue("shake", 0.53, size=22, **{"for": 0.8}), send("fire", "keg", (180, 470), 0.12, hard=1.8), send("hurl", "keg", (180, 470), 0.13, col="5a4330", n=12, high=60.0, big=1.8, long=2.2), send("along", "floor", (240, 0), 0.13, of="dust", hard=2.0), cue("embers", 0.60, "foe", (0, -60), n=24, hard=1.4), cue("smoke", 0.56, "keg", (230, 420), till=0.78, every=0.02, size=260, way=[0, -1], go=150)], impact=0.598, fx="quake", big=True, stand=True)
+    return s.d
+
+
+def shrine_bearer():
+    """A chapel, with a man under it. He is as polite as the weight lets him be. Whatever he means to do, the roof does a moment later. Rules: small steps, bent knees; the bell in the tower speaks when he stops; the
+    staff is held by two hands. Fault to expect: a man who could straighten up."""
+    s = Foe("shrine_bearer", dyn={"bell": "hang", "rosary": "hang", "skirt": {"g": 0.3, "max": 7.0}}, grips=[{"prop": "staff", "side": "f", "slide": True}])
+    N = lambda t, h, at, way=-89, **k: s.to(B(t, h, **k), "n", at, "staff", way)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, shrine=0)
+    LAMP, NICHE = (215, 440), (385, 540)
+    flick = lambda t, z=420, h=1.8, f=0.5: cue("light", t, "shrine", NICHE, size=z, e="fire", hard=h, **{"for": f})
+    tiles = lambda t, n=6: bits(t, "shrine", (440, 330), "6a4e36", n, 0.6, (0, 1))
+    # the gas has been waiting for somebody to bring it a light
+    s.move("Bless the Gas", "gas", 2.2, [K(0.18, "io", b=N(-3, 6, (222, 660)), pel=[0, 4]), K(0.34, "io", b=N(-6, -4, (216, 610), -96, shrine=-1), pel=[-4, 0]), K(0.42, "lin", b=N(-6, -5, (216, 604), -97, shrine=-1), pel=[-4, 0]), K(0.51, "in", b=N(10, 6, (150, 660), -44, shrine=2), pel=[12, 12]), K(0.55, "snap", b=N(-7, -8, (190, 640), -70, shrine=-3), pel=[-12, 6]), K(0.72, "lin", b=N(-5, -5, (190, 644), -72, shrine=1), pel=[-9, 6]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("smoke", 0.20, "floor", (150, -40), till=0.50, every=0.04, size=150, way=[1, 0], go=80, col="7e8468"), flick(0.36), cue("light", 0.42, "staff", LAMP, size=420, e="fire", hard=2.0, **{"for": 0.4}), cue("flame", 0.51, "staff", LAMP, size=80), send("along", "floor", (250, 0), 0.10, of="fire", hard=1.7), cue("powder", 0.575, "foe", (0, -30), hard=0.6), cue("light", 0.57, "foe", (0, -60), size=1100, e="fire", hard=3.4, **{"for": 0.35}), cue("shake", 0.57, size=13, **{"for": 0.5}), tiles(0.58, 10)], impact=0.572, fx="quake", stand=True)
+    s.move("Bless the Powder", "powder_", 2.0, [K(0.20, "io", b=N(-4, -6, (216, 620)), pel=[0, 0]), K(0.34, "lin", b=N(-5, -7, (216, 616)), pel=[0, 0]), K(0.42, "in", b=N(5, 9, (214, 700)), pel=[0, 12]), K(0.76, "lin", b=N(5, 10, (214, 698)), pel=[0, 11]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("stamp", 0.42, "floor", (120, 0), size=170, n=5), flick(0.42, 700, 2.2, 1.0), cue("light", 0.43, "staff", LAMP, size=460, e="fire", hard=2.0, **{"for": 0.8}), cue("light", 0.48, "foe", (0, -80), size=420, e="fire", hard=1.6, **{"for": 0.8}), cue("shake", 0.42, size=2.5)], impact=0.46, fx="ward")
+    s.move("Holy Smoke", "smoke", 2.1, [K(0.20, "io", b=N(5, 8, (200, 680), shrine=2), pel=[2, 8])] + [K(0.32 + 0.11 * i, "io", b=N((-4 if i % 2 == 0 else 5), 3, (206, 670), -89, shrine=(-3 if i % 2 == 0 else 3)), pel=[(-6 if i % 2 == 0 else 6), 6]) for i in range(4)] + [K(0.76, "lin", b=N(0, 5, (210, 676)), pel=[0, 5]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("smoke", 0.28, "shrine", (380, 470), till=0.70, every=0.025, size=150, way=[-0.6, -0.5], go=120, col="cfcabb"), flick(0.32, 460), flick(0.54, 460), cue("smoke", 0.52, "foe", (0, -80), till=0.72, every=0.05, size=130, way=[0, -1], go=50, col="cfcabb")], impact=0.54, fx="heal")
+    s.move("Cross-Lamp Staff", "staff_", 1.7, [K(0.16, "io", b=N(-2, 4, (224, 670), -96), pel=[-2, 5]), K(0.36, "io", b=N(-8, 3, (262, 620), -124, shrine=-2), pel=[-12, 6], lean=-2), K(0.44, "lin", b=N(-9, 3, (264, 616), -128, shrine=-2), pel=[-13, 6], lean=-2), K(0.53, "in", b=N(11, 2, (160, 660), -30, shrine=3), pel=[16, 12], lean=3), K(0.58, "out", b=N(13, 3, (156, 676), -12, shrine=4), pel=[17, 14], lean=3), K(0.72, "lin", b=N(12, 2, (158, 676), -14, shrine=1), pel=[16, 13], lean=3), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("embers", 0.51, "staff", LAMP, n=14, way=[1, 0.4]), cue("embers", 0.532, "foe", (0, -100), n=20), cue("sparks", 0.532, "foe", (0, -100), n=10), cue("light", 0.53, "foe", (0, -100), size=460, e="fire", hard=2.2, **{"for": 0.2}), cue("shake", 0.532, size=5), tiles(0.55)], impact=0.532, fx="melee")
+    s.move("Mumbled Blessing", "mumble", 2.2, [K(0.20, "io", b=dict(N(4, 11, (216, 684)), **{}), pel=[0, 8])] + [K(round(0.28 + 0.045 * i, 3), "io", b=dict(head=(13 if i % 2 else 9), torso=(4.5 if i % 2 else 3.5)), pel=[0, 8]) for i in range(9)] + [K(0.76, "lin", b=dict(head=12, torso=4), pel=[0, 8]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("breath", 0.30, "head", (225, 640), till=0.66, every=0.05, size=80, way=[1, 0], go=110), send("gust", "shrine", NICHE, 0.40, of="smoke", hard=0.9), flick(0.36, 360, 1.4), flick(0.50, 300, 1.0), flick(0.62, 200, 0.8)], impact=0.62, fx="hex_all")
+    s.move("Warding Rite", "rite", 2.1, [K(0.18, "io", b=N(-3, -5, (214, 630)), pel=[0, 2]), K(0.30, "io", b=N(-3, 4, (180, 640), -78), pel=[0, 3]), K(0.40, "io", b=N(-2, 4, (240, 640), -100), pel=[0, 3]), K(0.50, "io", b=N(4, 10, (210, 690), -89), pel=[0, 10]), K(0.76, "lin", b=N(4, 9, (210, 688), -89), pel=[0, 9]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("light", 0.22, "staff", LAMP, size=360, e="fire", hard=1.8, **{"for": 0.5}), cue("light", 0.32, "staff", LAMP, size=360, e="fire", hard=1.8, **{"for": 0.5}), cue("light", 0.50, "foe", (0, -90), size=480, e="fire", hard=2.0, **{"for": 0.8}), flick(0.50, 520), cue("stamp", 0.50, "floor", (120, 0), size=130, n=3)], impact=0.51, fx="buff")
+    return s.d
+
+
+def pyre_knight():
+    """He stands beside his shield the way another man stands beside a door. The torch on it burns the wrong colour. Rules: the shield is planted and he moves round it; when it moves, that is the blow. Fault to expect:
+    a man who fences behind a buckler."""
+    s = Foe("pyre_knight", dyn={"surcoat": {"g": 0.35, "max": 9.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "mace", way)
+    F = lambda p, at, turn=0: s.to(p, "f", at, turn=turn)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    BRAND, HEAD = (138, 200), (400, 80)
+    black = lambda t, on="shield", at=BRAND, till=None, z=90: cue("flame", t, on, at, black=True, till=till, every=0.04, size=z) if till else cue("flame", t, on, at, black=True, size=z)
+    s.move("Guard the Pyre", "guard_", 1.9, [K(0.18, "io", b=F(B(-4, -3), (190, 310)), pel=[-2, 2]), K(0.28, "lin", b=F(B(-4, -3), (190, 306)), pel=[-2, 2]), K(0.36, "in", b=F(B(8, 9), (154, 352)), pel=[6, 14]), K(0.42, "out", b=F(B(7, 8), (156, 348)), pel=[6, 12]), K(0.76, "lin", b=F(B(7, 8), (156, 348)), pel=[6, 12]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("stamp", 0.36, "floor", (150, 0), size=340, n=11), cue("shake", 0.36, size=6), black(0.36, till=0.62, z=120), cue("light", 0.37, "shield", BRAND, size=620, e="void", hard=2.2, **{"for": 0.7}), cue("embers", 0.36, "shield", BRAND, n=16)], impact=0.39, fx="ward")
+    s.move("Black Mace", "mace_", 1.8, [K(0.14, "io", b=N(B(4, 4), (330, 200), -80), pel=[0, 8]), K(0.35, "io", b=N(B(-13, -3), (392, 120), -136), pel=[-12, 5], lean=-4), K(0.44, "lin", b=N(B(-14, -3), (394, 116), -142), pel=[-13, 5], lean=-4), K(0.54, "in", b=N(B(16, 6), (196, 300), 6), pel=[18, 16], lean=5), K(0.59, "out", b=N(B(19, 8), (196, 336), 30), pel=[20, 21], lean=6), K(0.73, "lin", b=N(B(18, 7), (198, 334), 28), pel=[19, 20], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [black(0.34, "mace", HEAD, 0.56, 70), cue("smoke", 0.50, "mace", HEAD, size=90, col="1a1422"), *thud(0.54, 280, 10, 10), cue("burst", 0.542, "foe", (0, -80), size=150, black=True), blood(0.543, -90, 140, (0.5, -0.8)), black(0.56, "foe", (0, -10), 0.70, 80)], impact=0.54, fx="crush", big=True)
+    # it comes up off the ground, and he comes with it
+    s.move("Shield Torch", "torch_", 1.8, [K(0.16, "io", b=F(B(3, 5), (186, 350)), pel=[-2, 10]), K(0.34, "io", b=F(B(-9, 4), (236, 300), -10), pel=[-16, 8], lean=-3), K(0.43, "lin", b=F(B(-10, 4), (240, 298), -12), pel=[-18, 8], lean=-3), K(0.52, "in", b=F(B(13, 3), (66, 300), 22), pel=[24, 12], lean=6), K(0.56, "snap", b=F(B(15, 3), (56, 310), 30), pel=[28, 13], lean=7), K(0.70, "lin", b=F(B(13, 2), (62, 312), 24), pel=[24, 12], lean=5), K(0.84, "in", b=F(B(2, 3), (172, 340), 0), pel=[2, 6], lean=0), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("dust", 0.34, "floor", (130, 0), size=190), black(0.50, z=150), *thud(0.523, 260, 9, 9), cue("burst", 0.525, "foe", (0, -110), size=210, black=True), bits(0.523, "foe", (0, -80), "3a332d", 8, 1.1), black(0.54, "foe", (0, -20), 0.70, 110), cue("light", 0.525, "foe", (0, -110), size=640, e="void", hard=2.4, **{"for": 0.3}), cue("stamp", 0.84, "floor", (150, 0), size=200, n=5)], impact=0.523, fx="crush", **at_("shield", 90, 330))
+    return s.d
+
+
+def faggot_bearer():
+    """Nine hundred years of wood on his back and all of it alight. It does not burn him any more. He bends and it goes over his head; that is all he has ever had to do. Rules: the load is higher than he is and goes
+    where he leans. Fault to expect: a woodcutter."""
+    s = Foe("faggot_bearer", dyn={"skirt": {"g": 0.35, "max": 9.0}, "cord_2": {"g": 0.0, "max": 6.0}})
+    N = lambda p, at, **k: s.to(p, "n", at, **k)
+    F = lambda p, at, **k: s.to(p, "f", at, **k)
+    REST = dict(B(), frame=0, load_top=0, upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    TOP, WOOD = (300, 60), (290, 150)
+    def black(t, till=None, z=130, on="load_top", at=TOP): return cue("flame", t, on, at, black=True, till=till, every=0.05, size=z) if till else cue("flame", t, on, at, black=True, size=z)
+    logs = lambda t, n=8, k=0.9, way=(0.4, 1): bits(t, "load_top", WOOD, "4e3b2a", n, k, way)
+    s.move("Tip the Bundles", "tip", 2.1, [K(0.16, "io", b=B(-4, 5, frame=-2, load_top=-2), pel=[-6, 6]), K(0.34, "io", b=B(-10, 6, frame=-4, load_top=-5), pel=[-12, 8], lean=-3), K(0.43, "lin", b=B(-11, 6, frame=-4, load_top=-6), pel=[-13, 8], lean=-3), K(0.53, "in", b=B(33, 14, frame=9, load_top=12), pel=[18, 26], lean=8), K(0.58, "snap", b=B(37, 16, frame=11, load_top=20), pel=[20, 32], lean=9), K(0.74, "lin", b=B(35, 14, frame=10, load_top=14), pel=[18, 30], lean=8), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [black(0.30), black(0.50, 0.70, 170), logs(0.40, 4, 0.5), logs(0.545, 20, 1.6, (1, 0.3)), send("hurl", "load_top", TOP, 0.12, col="4e3b2a", n=9, high=30.0, big=1.8, long=3.0), cue("embers", 0.55, "load_top", TOP, n=30, hard=1.5, way=[1, 0.4]), *thud(0.61, 300, 10, 9), cue("burst", 0.612, "foe", (0, -50), size=170, black=True), black(0.62, 0.74, 110, "foe", (0, -8))], impact=0.61, fx="crush", stand=True, **NO)
+    s.move("Shoulder the Load", "load", 1.9, [K(0.20, "io", b=B(12, 10, frame=2), pel=[2, 28]), K(0.32, "lin", b=B(13, 11, frame=2), pel=[2, 32]), K(0.42, "in", b=B(-4, -3, frame=-3, load_top=-4), pel=[-2, -4]), K(0.48, "out", b=B(1, 3, frame=1, load_top=2), pel=[0, 6]), K(0.76, "lin", b=B(1, 3), pel=[0, 5]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [logs(0.42, 8, 0.6), cue("embers", 0.42, "load_top", TOP, n=20), black(0.42, 0.66, 150), cue("stamp", 0.48, "floor", (0, 0), size=230, n=6), cue("light", 0.44, "load_top", TOP, size=760, e="void", hard=2.0, **{"for": 0.8}), cue("shake", 0.48, size=3)], impact=0.47, fx="ward")
+    # from somewhere in the bundle
+    s.move("Hatchet", "hatchet", 1.8, [K(0.18, "io", b=N(B(-2, 6), (330, 380))), K(0.28, "lin", b=N(B(-2, 6), (336, 376))), K(0.40, "io", b=N(B(-10, -2), (320, 260)), pel=[-10, 4], lean=-3), K(0.46, "lin", b=N(B(-11, -2), (324, 254)), pel=[-11, 4], lean=-3), K(0.54, "in", b=N(B(15, 6), (70, 440)), pel=[18, 16], lean=6), K(0.59, "out", b=N(B(18, 8), (80, 486)), pel=[20, 20], lean=6), K(0.73, "lin", b=N(B(17, 7), (82, 484)), pel=[19, 19], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [logs(0.28, 4, 0.5), blood(0.542, -80, 170, (0.5, -0.9)), bits(0.542, "foe", (0, -80), "4e3b2a", 8, 1.0), cue("shake", 0.542, size=6), cue("embers", 0.55, "load_top", TOP, n=12)], impact=0.541, fx="melee", **at_("hand_n", 170, 470))
+    return s.d
+
+
+def ore_hauler():
+    """In the harness on his hands and knees, and the load behind him is on fire. He has been told to pull. Rules: everything starts with his feet and ends at the sledge; the chain is tight or it is not. Fault to
+    expect: a man who stands up."""
+    s = Foe("ore_hauler")
+    A = lambda t, h, f=None, n=None, **k: (lambda p: s.to(s.to(p, "f", f), "n", n) if f and n else s.to(p, "f", f) if f else s.to(p, "n", n) if n else p)(B(t, h, **k))
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0, sledge=0)
+    LOAD = (700, 480)
+    coal = lambda t, n=10, k=0.9: [cue("embers", t, "sledge", LOAD, n=n, hard=k), bits(t, "sledge", LOAD, "3a2620", n // 2, k)]
+    s.move("Lean into the Harness", "lean", 2.0, [K(0.18, "io", b=A(-4, 6, (220, 520), (190, 604)), pel=[-8, -4], s={"sledge": [0, 0]})] + [k for i, t in enumerate((0.32, 0.46, 0.60)) for k in (K(t - 0.05, "io", b=A(4, 8, (190 - 10 * i, 526), (150, 604)), pel=[6 * i, 8], s={"sledge": [6 * i, 0]}), K(t, "in", b=A(10, 14, (170 - 14 * i, 530), (170, 606)), pel=[14 + 8 * i, 14], s={"sledge": [14 + 10 * i, 0]}))] + [K(0.78, "lin", b=A(9, 12, (146, 530), (170, 606)), pel=[28, 13], s={"sledge": [32, 0]}), K(0.97, "io", b=REST, pel=[0, 0], s={"sledge": [0, 0]})],
+        [q for t in (0.32, 0.46, 0.60) for q in (*coal(t, 6, 0.6), cue("dust", t, "floor", (-300, 0), size=170), cue("shake", t, size=2.5))] + [cue("breath", 0.38, "head", (80, 460), size=80, way=[1, 0], go=60), cue("breath", 0.62, "head", (80, 460), size=100, way=[1, 0], go=80)], impact=0.46, fx="buff", top=0.27)
+    # the whole of it goes round him on the chain like a stone in a sling
+    s.move("Heave the Sledge Round", "heave_", 2.3, [K(0.18, "io", b=A(6, 8, (180, 526), (160, 604), sledge=0), pel=[8, 12], s={"sledge": [14, 0]}), K(0.34, "io", b=A(-12, -2, (240, 500), (210, 590), sledge=-4), pel=[-14, 0], s={"sledge": [-30, 0]}), K(0.42, "lin", b=A(-13, -2, (244, 498), (214, 588), sledge=-5), pel=[-16, 0], s={"sledge": [-34, 0]}), K(0.55, "in", b=A(17, 14, (150, 540), (120, 600), sledge=9), pel=[20, 16], s={"sledge": [330, 30]}), K(0.60, "snap", b=A(19, 16, (146, 542), (116, 602), sledge=13), pel=[22, 18], s={"sledge": [360, 34]}), K(0.74, "lin", b=A(17, 14, (148, 540), (118, 602), sledge=8), pel=[20, 17], s={"sledge": [346, 32]}), K(0.97, "io", b=REST, pel=[0, 0], s={"sledge": [0, 0]})],
+        [cue("sparks", 0.45, "sledge", (640, 640), till=0.58, every=0.015, n=6, way=[-1, -0.4]), *coal(0.555, 40, 1.8), cue("dust", 0.55, "floor", (120, 0), size=420), cue("shake", 0.56, size=12, **{"for": 0.5}), send("hurl", "sledge", LOAD, 0.12, col="c8521a", n=9, high=40.0, big=1.5), send("along", "floor", (200, 0), 0.10, of="fire", hard=1.0), *thud(0.625, 270, 9, 6), cue("embers", 0.625, "foe", (0, -50), n=20), cue("flame", 0.63, "foe", (0, -8), size=90)], impact=0.62, fx="quake", stand=True)
+    s.move("Shoulder Barge", "barge", 1.6, [K(0.18, "io", b=A(5, 12, (190, 540), (200, 604)), pel=[-8, 14]), K(0.34, "io", b=A(8, 18, (220, 540), (240, 604)), pel=[-18, 22]), K(0.41, "lin", b=A(8, 19, (222, 540), (244, 604)), pel=[-20, 22]), K(0.51, "in", b=A(-10, 6, (110, 470), (90, 590)), pel=[34, -8], s={"sledge": [20, 0]}), K(0.55, "snap", b=A(-4, -8, (120, 480), (96, 596)), pel=[36, -2], s={"sledge": [28, 0]}), K(0.70, "lin", b=A(-3, -5, (130, 490), (110, 600)), pel=[28, 0], s={"sledge": [22, 0]}), K(0.96, "io", b=REST, pel=[0, 0], s={"sledge": [0, 0]})],
+        [*thud(0.513, 250, 8, 9), *coal(0.54, 14, 0.9), blood(0.515, -60, 110, (0.9, -0.2))], impact=0.512, fx="crush", **at_("torso", 150, 420))
+    return s.d
+
+
+def jotun_thane():
+    """A piece of the old ice that has caught fire inside. It hurts, and he has nobody to blame for it but you. Rules: the hip starts it and the club is still coming when he has finished; ice falls off him and steams.
+    Fault to expect: a man in a costume."""
+    s = Foe("jotun_thane", dyn={"beard": {"g": 0.35, "max": 12.0}, "kilt": {"g": 0.3, "max": 7.0}, "chain": "hang"})
+    N = lambda p, at, way: s.to(p, "n", at, "club", way)
+    F = lambda p, at: s.to(p, "f", at)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    HEAD, MAW = (90, 740), (160, 240)
+    ice = lambda t, on="torso", at=(400, 200), n=10, k=0.9: [cue("chips", t, on, at, n=n, hard=k, way=[0, 1], spread=1.4), cue("steam", t, on, at, size=110)]
+    s.move("Glacier Club", "club", 2.0, [K(0.14, "io", b=N(B(5, 4), (296, 520), 118), pel=[2, 10]), K(0.36, "io", b=N(B(-13, -3), (450, 150), -128), pel=[-16, 4], lean=-4), K(0.46, "lin", b=N(B(-14, -4), (454, 142), -134), pel=[-18, 4], lean=-4), K(0.56, "heave", b=N(B(17, 7), (170, 420), 14), pel=[24, 20], lean=6), K(0.61, "out", b=N(B(21, 9), (186, 470), 36), pel=[26, 28], lean=7), K(0.75, "lin", b=N(B(20, 8), (188, 470), 35), pel=[25, 27], lean=6), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [*ice(0.34), *thud(0.562, 460, 17, 15), cue("chips", 0.562, "foe", (0, -40), n=34, hard=1.8), cue("spikes", 0.565, "foe", (0, 4), size=150, n=7), cue("cold", 0.565, "foe", (0, -40), size=260), cue("embers", 0.56, "torso", (420, 420), n=10)], impact=0.561, fx="crush", big=True)
+    # butt of it on the floor. The floor thinks about it
+    s.move("Quake", "quake_", 2.2, [K(0.18, "io", b=N(B(3, 3), (290, 510), 96), pel=[0, 6]), K(0.36, "io", b=N(F(B(-9, -8), (170, 300)), (260, 250), 92), pel=[-4, -6], lean=-2), K(0.46, "lin", b=N(F(B(-10, -9), (172, 296)), (260, 242), 92), pel=[-4, -7], lean=-2), K(0.54, "in", b=N(F(B(13, 11), (130, 460)), (210, 540), 88), pel=[8, 34], lean=3), K(0.58, "out", b=N(F(B(14, 12), (130, 466)), (210, 548), 88), pel=[8, 38], lean=3), K(0.75, "lin", b=N(F(B(13, 10), (130, 464)), (210, 546), 88), pel=[8, 36], lean=3), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("stamp", 0.542, "floor", (170, 0), size=900, n=34, hard=1.6), cue("shake", 0.542, size=19, **{"for": 0.8}), *ice(0.545, n=24, k=1.3), send("along", "floor", (240, 0), 0.20, of="ice", hard=1.4), send("along", "floor", (240, 0), 0.22, of="dust", hard=1.6), cue("spikes", 0.635, "foe", (0, 4), size=130, n=6), cue("light", 0.55, "torso", (380, 420), size=700, e="fire", hard=2.0, **{"for": 0.5})], impact=0.63, fx="quake", big=True, stand=True)
+    s.move("Roar of the Thane", "roar", 2.3, [K(0.18, "io", b=B(6, 9), pel=[0, 10]), K(0.38, "io", b=F(N(B(-12, -14), (420, 480), 110), (180, 400)), pel=[-10, 0], lean=-3), K(0.45, "lin", b=F(N(B(-13, -15), (424, 476), 110), (184, 396)), pel=[-11, 0], lean=-3), K(0.52, "snap", b=F(N(B(13, -6), (320, 560), 104), (60, 430)), pel=[14, 14], lean=4), K(0.76, "lin", b=F(N(B(11, -5), (320, 560), 104), (64, 432)), pel=[12, 13], lean=3), K(0.96, "io", b=REST, pel=[0, 0], lean=0)] + [K(round(0.54 + 0.022 * i, 3), "lin", b=dict(head=(-9 if i % 2 else -4))) for i in range(10)],
+        [cue("steam", 0.515, "head", MAW, till=0.74, every=0.01, size=190, way=[1, 0.05], go=420), cue("cold", 0.52, "head", MAW, till=0.70, every=0.03, size=170, way=[1, 0.1], go=300), send("gust", "head", MAW, 0.24, of="cold", hard=2.0), *ice(0.52, n=26, k=1.4), cue("shake", 0.52, size=9, **{"for": 0.9}), cue("light", 0.52, "torso", (380, 420), size=800, e="fire", hard=2.2, **{"for": 0.8})], impact=0.63, fx="hex_all", big=True)
+    s.move("Brace", "brace", 2.0, [K(0.20, "io", b=N(B(-3, -3), (280, 470), 100), pel=[0, -2]), K(0.36, "in", b=F(N(B(9, 9), (200, 520), 60), (110, 420)), pel=[4, 34]), K(0.41, "out", b=F(N(B(8, 8), (204, 510), 60), (112, 414)), pel=[4, 30]), K(0.76, "lin", b=F(N(B(8, 7), (204, 510), 60), (112, 414)), pel=[4, 30]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("stamp", 0.36, "floor", (0, 0), size=460, n=12), cue("shake", 0.36, size=6)] + [cue("spikes", 0.37 + 0.03 * i, "floor", (190 - 95 * i, 4), size=130, n=6) for i in range(5)] + [cue("cold", 0.38, "floor", (0, -60), till=0.60, every=0.04, size=190, go=40), cue("light", 0.42, "torso", (380, 420), size=560, e="fire", hard=2.0, **{"for": 0.9})], impact=0.42, fx="ward")
+    return s.d
+
+
+def ox(key, extra, dyn):
+    s = Foe(key, dyn=dyn)
+    P = lambda s1=0, s2=0, n=0, h=0, **k: dict(dict(spine_1=s1, spine_2=s2, neck=n, head=h), **k)
+    REST = dict(P(), **limbs(fn=(0, 0, 0), ff=(0, 0, 0), hn=(0, 0, 0), hf=(0, 0, 0)), **{b: 0 for b in extra})
+    return s, P, REST
+
+
+def musk_ox():
+    """The herd burned under him and he has been standing over where they were. He gives you his forehead, which is a wall. Rules: the hair moves with the ground, not with him; steam at the nose before he goes. Fault
+    to expect: a bull at a fair."""
+    s, P, REST = ox("musk_ox", (), {"chain": "hang", "trace": {"g": 0.3, "max": 10.0}, "tail": {"g": 0.2, "max": 10.0}, "yoke": {"g": 0.0, "max": 3.0}})
+    NOSE, BOSS = (70, 560), (180, 380)
+    ice = lambda t, n=12, on="spine_2", at=(480, 420): cue("chips", t, on, at, n=n, hard=0.8, way=[0, 1], spread=1.5)
+    snort = lambda t: cue("steam", t, "head", NOSE, size=110, way=[1, 0.3], go=110)
+    s.move("Horn-Boss Charge", "charge", 1.8, [K(0.14, "io", b=dict(P(0, 2, 6, 8), **limbs(fn=(-20, 34, 8))), pel=[-8, 4]), K(0.20, "in", b=dict(P(0, 3, 8, 10), **limbs(fn=(14, -4, 0))), pel=[-14, 8]), K(0.34, "io", b=dict(P(1, 4, 11, 17), **limbs(fn=(0, 0, 0))), pel=[-40, 14]), K(0.42, "lin", b=P(1, 4, 12, 18), pel=[-44, 14]), K(0.53, "in", b=P(1, 5, 12, 16), pel=[62, 12]), K(0.56, "snap", b=P(-2, 0, 2, 2), pel=[70, 4]), K(0.72, "lin", b=P(-1, 0, 2, 2), pel=[58, 4]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [snort(0.16), snort(0.34), cue("dust", 0.20, "floor", (100, 0), size=170), cue("dust", 0.48, "floor", size=380), *thud(0.532, 420, 14, 15), ice(0.535, 30), cue("sparks", 0.532, "foe", (0, -90), n=16), cue("embers", 0.535, "spine_2", (480, 580), n=14)], impact=0.532, fx="crush", big=True, **at_("head", 130, 440))
+    # he was never alone in it
+    s.move("Stampede", "stampede", 2.0, [K(0.16, "io", b=P(0, 3, 6, 8), pel=[-14, 6]), K(0.30, "lin", b=P(1, 4, 8, 10), pel=[-26, 10])] + [k for i, t in enumerate((0.38, 0.45, 0.52, 0.59)) for k in (K(t, "in", b=dict(P((2 if i % 2 else -2), (6 if i % 2 else 1), (10 if i % 2 else 4), 10), **(limbs(fn=(-6, 4, 0), ff=(-28, 40, 10)) if i % 2 else limbs(fn=(-28, 40, 10), ff=(-6, 4, 0)))), pel=[-6 + 22 * i, 14 if i % 2 else 2]),)] + [K(0.74, "lin", b=P(0, 3, 6, 8), pel=[56, 8]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [q for i, t in enumerate((0.38, 0.45, 0.52, 0.59)) for q in (cue("stamp", t, "foe", (-40 + 30 * i, 0), size=210 + 30 * i, n=8), cue("shake", t, size=5 + 2 * i))] + [cue("dust", 0.40, "floor", (0, 0), till=0.62, every=0.03, size=380), snort(0.30), snort(0.62), ice(0.52, 24), cue("smoke", 0.46, "floor", (-80, -90), till=0.62, every=0.04, size=220, col="8a8078", way=[1, 0], go=260)], impact=0.52, fx="crush", **at_("leg_fn_3", 384, 800))
+    s.move("Close the Herd", "herd", 2.0, [K(0.20, "io", b=P(0, -2, -5, -4), pel=[0, 0]), K(0.38, "io", b=P(1, 3, 7, 12), pel=[26, 8]), K(0.44, "in", b=dict(P(1, 4, 9, 15), **limbs(fn=(4, 0, 0))), pel=[30, 14]), K(0.78, "lin", b=P(1, 4, 9, 15), pel=[30, 13]), K(0.97, "io", b=REST, pel=[0, 0])],
+        [snort(0.28), snort(0.60), cue("stamp", 0.44, "floor", (110, 0), size=300, n=9), cue("shake", 0.44, size=4), ice(0.44, 14), cue("cold", 0.46, "floor", (0, -60), till=0.66, every=0.05, size=240, go=30)], impact=0.45, fx="ward")
+    s.move("Shake the Ice", "shake", 2.2, [K(0.16, "io", b=P(1, 3, 8, 8), pel=[0, 12])] + [K(round(0.22 + 0.026 * i, 3), "lin", b=P((2 if i % 2 else -2), (3 if i % 2 else -3), (7 if i % 2 else -7), (12 if i % 2 else -12)), pel=[0, 8]) for i in range(12)] + [K(0.56, "snap", b=P(-1, -3, -10, -12), pel=[0, -2]), K(0.76, "lin", b=P(-1, -3, -9, -10), pel=[0, -2]), K(0.97, "io", b=REST, pel=[0, 0])],
+        [ice(round(0.24 + 0.05 * i, 3), 22, on, at) for i, (on, at) in enumerate((("spine_2", (420, 300)), ("spine_1", (760, 300)), ("neck", (240, 460)), ("spine_1", (900, 380)), ("spine_2", (520, 380)), ("neck", (220, 420))))] + [cue("cold", 0.28, "spine_2", (420, 400), till=0.60, every=0.02, size=220, way=[1, 0], go=240), send("gust", "spine_2", (330, 420), 0.32, of="cold", hard=1.8), send("hurl", "spine_2", (330, 320), 0.30, col="d5e6ef", n=12, high=70.0, big=0.9), snort(0.56), cue("shake", 0.24, size=3, **{"for": 0.8})], impact=0.62, fx="hex_all")
+    return s.d
+
+
+def gin_ox():
+    """Forty years in a circle, blind, with a beam on his neck. He does not know the dome has stopped. If you are on the circle you are in the way. Rules: one foot, and one foot; the bell gives the time. Fault to
+    expect: rage. He has none."""
+    s, P, REST = ox("gin_ox", ("beam",), {"bell": "plumb", "tail": {"g": 0.2, "max": 8.0}, "blanket": {"g": 0.0, "max": 3.0}, "yoke": {"g": 0.0, "max": 2.0}})
+    BELL = (300, 580)
+    ding = lambda t, k=1.0: [cue("light", t, "bell", BELL, size=220, e="fire", hard=1.0 * k, **{"for": 0.25}), cue("shake", t, size=1.5 * k)]
+    s.move("Head-Down Shove", "shove", 2.0, [K(0.16, "io", b=P(0, 3, 8, 12), pel=[-10, 8]), K(0.32, "io", b=P(1, 5, 12, 20), pel=[-24, 14]), K(0.40, "lin", b=P(1, 5, 12, 21), pel=[-26, 14]), K(0.49, "in", b=P(1, 5, 11, 19), pel=[34, 12]), K(0.58, "io", b=dict(P(0, 4, 10, 18), **limbs(fn=(-16, 24, 6), hn=(14, -6, 0))), pel=[48, 8]), K(0.68, "io", b=dict(P(1, 5, 11, 19), **limbs(fn=(0, 0, 0), hn=(0, 0, 0), ff=(-14, 22, 6))), pel=[70, 10]), K(0.76, "lin", b=dict(P(1, 5, 11, 19), **limbs(ff=(0, 0, 0))), pel=[74, 12]), K(0.97, "io", b=REST, pel=[0, 0])],
+        [*ding(0.32), *thud(0.492, 330, 11, 9), cue("dust", 0.52, "foe", till=0.72, every=0.05, size=240), cue("dust", 0.58, "floor", (100, 0), size=200), cue("dust", 0.68, "floor", (100, 0), size=200)], impact=0.491, fx="crush", big=True, **at_("head", 140, 400))
+    s.move("Trudge the Circle", "trudge", 2.2, [K(0.14, "io", b=P(0, 2, 5, 6), pel=[-6, 4])] + [K(t, "io", b=dict(P((1 if i % 2 else -1), 3, (8 if i % 2 else 5), 9, beam=(3 if i % 2 else -3)), **(limbs(fn=(-20, 32, 8), ff=(6, 0, 0)) if i % 2 == 0 else limbs(fn=(4, 0, 0), ff=(-20, 32, 8)))), pel=[-10 + 16 * i, (2 if i % 2 else 9)]) for i, t in enumerate((0.24, 0.34, 0.44))] + [K(0.54, "in", b=dict(P(1, 5, 10, 10, beam=9), **limbs(fn=(0, 0, 0), ff=(0, 0, 0))), pel=[52, 16]), K(0.60, "io", b=P(0, 4, 8, 8, beam=5), pel=[54, 12]), K(0.76, "lin", b=P(0, 3, 6, 7), pel=[50, 10]), K(0.97, "io", b=REST, pel=[0, 0])],
+        [q for i, t in enumerate((0.24, 0.34, 0.44)) for q in (*ding(t, 0.8), cue("dust", t, "floor", (100, 0), size=150))] + [*ding(0.54, 2.0), *thud(0.542, 400, 14, 12), bits(0.542, "beam", (700, 700), "6a5138", 9, 1.0)], impact=0.54, fx="crush", **at_("leg_fn_3", 350, 810))
+    s.move("Horn Hook", "hook", 1.8, [K(0.18, "io", b=P(0, 3, 7, 14), pel=[-8, 8]), K(0.34, "io", b=P(1, 5, 11, 26), pel=[-18, 14]), K(0.43, "lin", b=P(1, 5, 11, 28), pel=[-20, 14]), K(0.53, "in", b=P(0, 1, 2, 10), pel=[36, 6]), K(0.565, "snap", b=P(-2, -3, -10, -18), pel=[40, -2]), K(0.72, "lin", b=P(-2, -3, -8, -14), pel=[34, -1]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [*ding(0.34), blood(0.545, -90, 220, (0.1, -1)), blood(0.57, -140, 150, (-0.3, -1)), *ding(0.56, 2.0), cue("shake", 0.545, size=9), cue("dust", 0.545, "foe", size=200)], impact=0.543, fx="pierce", big=True, **at_("head", 110, 180))
+    s.move("Keep Walking", "walk", 2.4, [K(0.12, "io", b=P(0, 1, 3, 4), pel=[0, 3])] + [K(round(0.22 + 0.10 * i, 3), "io", b=dict(P((1 if i % 2 else -1), (2 if i % 2 else 0), (6 if i % 2 else 2), (7 if i % 2 else 3), beam=(2.5 if i % 2 else -2.5)), **(limbs(fn=(-18, 30, 8), hf=(-12, 18, 0), ff=(4, 0, 0), hn=(6, 0, 0)) if i % 2 == 0 else limbs(fn=(4, 0, 0), hf=(6, 0, 0), ff=(-18, 30, 8), hn=(-12, 18, 0)))), pel=[0, (1 if i % 2 else 7)]) for i in range(6)] + [K(0.97, "io", b=REST, pel=[0, 0])],
+        [q for i in range(6) for q in (*ding(round(0.22 + 0.10 * i, 3), 0.7), cue("dust", round(0.25 + 0.10 * i, 3), "floor", (90, 0), size=130))], impact=0.52, fx="heal", top=0.22)
+    return s.d
+
+
+def skywreck_knight():
+    """The armour ran in the fall and set. He is inside it, or some of him is. Every movement he makes breaks something that had healed. Rules: joints crack before they turn; gold and violet at the seams. Fault to
+    expect: a knight."""
+    IN = ["lance_"]
+    s = Foe("skywreck_knight", dyn={"tassets": {"g": 0.2, "max": 5.0}}, grips=[{"prop": "lance", "side": "f", "at": [170, 350], "slide": True, "in": IN}])
+    N = lambda p, at, way: s.to(p, "n", at, "lance", way)
+    F = lambda p, at: s.to(p, "f", at)
+    REST = dict(B(), upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    SEAMS = [((150, 170), (250, 250)), ((210, 300), (330, 200)), ((330, 120), (420, 330)), ((120, 280), (240, 330))]
+    seam = lambda t0, t1, n: [cue("arc", round(t0 + (t1 - t0) * i / n, 3), "torso", SEAMS[i % 4][0], to=list(SEAMS[i % 4][1]), to_on="torso") for i in range(n)]
+    gold = lambda t, n=7, k=0.8, on="torso", at=(260, 260): bits(t, on, at, "b98a34", n, k)
+    s.move("Aegis", "aegis", 2.0, [K(0.18, "io", b=B(3, 6), pel=[0, 8]), K(0.26, "snap", b=B(-2, 2), pel=[0, 4]), K(0.36, "io", b=F(B(-6, -7), (120, 230)), pel=[-4, 0]), K(0.44, "in", b=F(B(2, 2), (90, 210)), pel=[2, 10]), K(0.76, "lin", b=F(B(2, 2), (90, 212)), pel=[2, 10]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [gold(0.26, 5, 0.5), gold(0.36, 6, 0.6), *seam(0.28, 0.62, 7), cue("light", 0.44, "hand_f", size=720, e="lightning", hard=2.4, **{"for": 0.8}), cue("light", 0.46, "foe", (0, -90), size=420, e="lightning", hard=1.6, **{"for": 0.7}), cue("stamp", 0.44, "floor", (0, 0), size=240, n=6)], impact=0.45, fx="ward")
+    s.move("Lance Charge", "lance_", 1.8, [K(0.16, "io", b=N(B(3, 4), (236, 350), -4), pel=[-4, 10]), K(0.34, "io", b=N(B(-9, 5), (330, 340), 1), pel=[-18, 12], lean=-3), K(0.43, "lin", b=N(B(-10, 5), (336, 340), 1), pel=[-20, 12], lean=-3), K(0.52, "in", b=N(B(12, -5), (170, 330), 2), pel=[26, 14], lean=6), K(0.56, "snap", b=N(B(14, -6), (156, 332), 2), pel=[30, 15], lean=7), K(0.72, "lin", b=N(B(12, -5), (164, 334), 3), pel=[26, 14], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [gold(0.30, 5, 0.5), *seam(0.24, 0.44, 4), cue("dust", 0.46, "floor", size=250), cue("arc", 0.52, "lance", (30, 350), to=[150, 340], to_on="lance"), cue("sparks", 0.523, "foe", (0, -80), n=24, hard=1.4), cue("light", 0.523, "foe", (0, -80), size=760, e="lightning", hard=3.0, **{"for": 0.25}), *thud(0.523, 230, 7, 9), gold(0.53, 8, 1.1, "foe", (0, -80))], impact=0.522, fx="pierce", big=True)
+    # he falls on you. It is how he got here
+    s.move("Fused Shell", "fused", 1.8, [K(0.16, "io", b=B(5, 6), pel=[-6, 12]), K(0.32, "io", b=F(N(B(-8, -4), (290, 330), -8), (180, 330)), pel=[-14, -6], lean=-4), K(0.40, "lin", b=F(N(B(-9, -4), (292, 328), -8), (182, 328)), pel=[-15, -7], lean=-4), K(0.52, "in", b=F(N(B(26, 12), (240, 370), 20), (120, 380)), pel=[32, 26], lean=12), K(0.56, "out", b=F(N(B(28, 13), (242, 372), 22), (122, 384)), pel=[34, 34], lean=13), K(0.70, "lin", b=F(N(B(26, 12), (242, 372), 22), (122, 384)), pel=[32, 32], lean=12), K(0.80, "io", b=B(8, 5), pel=[10, 14], lean=4), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [gold(0.28, 6, 0.6), *seam(0.20, 0.52, 6), *thud(0.523, 360, 13, 13), gold(0.525, 26, 1.7), cue("sparks", 0.523, "foe", (0, -80), n=22), cue("light", 0.523, "torso", (240, 240), size=900, e="lightning", hard=3.0, **{"for": 0.25}), gold(0.80, 5, 0.5)], impact=0.522, fx="crush", big=True, **at_("torso", 170, 280))
+    return s.d
+
+
+def college_tortoise():
+    """It was here before the college. It is in no hurry; you are the one who will not be here. Rules: nothing at speed except the last inch of the bite. Fault to expect: a comic."""
+    s = Foe("college_tortoise")
+    LG = ("fn", "ff", "hn", "hf")
+    P = lambda sh=0, n=0, h=0, t=0, legs=(0, 0), **k: dict(dict(shell=sh, neck=n, head=h, tail=t), **{f"leg_{w}_{i + 1}": legs[i] for w in LG for i in (0, 1)}, **k)
+    REST, O = P(), {"neck": [0, 0], "shell": [0, 0], "head": [0, 0]}
+    S = lambda n=0, y=0, h=0: {"neck": [n, 0], "shell": [0, y], "head": [h, 0]}
+    s.move("Slow Crushing Bite", "bite", 2.3, [K(0.20, "io", b=P(0, -4, -3), s=S(6, -4)), K(0.38, "io", b=P(-1, -10, -8), s=S(14, -6)), K(0.50, "lin", b=P(-1, -12, -10), s=S(18, -6)), K(0.545, "snap", b=P(1, 6, 9), s=S(34, 0, 8)), K(0.70, "lin", b=P(1, 5, 8), s=S(32, 0, 8)), K(0.76, "snap", b=P(0, 1, 12), s=S(24, 0, 6)), K(0.96, "io", b=REST, s=O)],
+        [cue("shards", 0.547, "foe", (0, -40), n=10, col="8b8f92", hard=1.1), blood(0.547, -40, 150, (-0.6, -0.7)), cue("shake", 0.547, size=9), cue("dust", 0.55, "foe", size=170), blood(0.76, -40, 90, (-0.8, -0.3)), cue("breath", 0.42, "head", (24, 390), size=50, way=[1, 0], go=30)], impact=0.546, fx="crush", big=True, **at_("head", 20, 395))
+    s.move("Into the Shell", "in_", 1.7, [K(0.12, "io", b=P(0, -3, -2), s=S(4, -2)), K(0.24, "in", b=P(0, 4, 3, 10, (30, -40)), s=S(-54, 14, -6)), K(0.29, "out", b=P(0, 4, 3, 10, (30, -40)), s=S(-54, 18, -6)), K(0.76, "lin", b=P(0, 4, 3, 10, (30, -40)), s=S(-54, 17, -6)), K(0.96, "io", b=REST, s=O)],
+        [cue("stamp", 0.25, "floor", (0, 0), size=260, n=8), cue("shake", 0.25, size=4), cue("chips", 0.25, "shell", (220, 290), n=9, hard=0.6)], impact=0.30, fx="ward")
+    # it looks at you. After a time you understand that it is still looking
+    s.move("The Long Pause", "pause", 3.0, [K(0.24, "io", b=P(0, -7, -4), s=S(10, -2)), K(0.70, "lin", b=P(0, -7, -4), s=S(10, -2)), K(0.76, "io", b=P(0, -6, 4), s=S(10, -2)), K(0.84, "lin", b=P(0, -6, 4), s=S(10, -2)), K(0.98, "io", b=REST, s=O)], [cue("light", 0.44, "head", (40, 380), size=130, e="lightning", hard=1.0, **{"for": 0.8}), cue("breath", 0.76, "head", (24, 390), size=60, way=[1, 0], go=30)], impact=0.50, fx="ward")
+    return s.d
+
+
+def speculum_bearer():
+    """He carries a mirror three men across and cannot see past it. He turns it and the light goes where he turns. Rules: the glass has all the weight and he is a bracket under it; the light finds you before he does.
+    Fault to expect: a man with a hat."""
+    s = Foe("speculum_bearer", dyn={"cloth": "plumb", "bag": "plumb"})
+    P = lambda t, h, sp=0, **k: B(t, h, speculum=sp, **k)
+    REST = dict(B(), speculum=0, upperarm_f=0, forearm_f=0, hand_f=0, upperarm_n=0, forearm_n=0, hand_n=0)
+    GLASS, RIM = (430, 200), (215, 110)
+    ice = lambda t, n=8: cue("chips", t, "speculum", (440, 330), n=n, hard=0.7, way=[0, 1], spread=1.5)
+    s.move("Mirror Wall", "wall", 2.1, [K(0.20, "io", b=P(5, 4, -4), pel=[0, 14]), K(0.40, "in", b=P(16, 6, 34), pel=[8, 24], s={"speculum": [40, 60]}), K(0.46, "out", b=P(15, 6, 30), pel=[8, 22], s={"speculum": [40, 56]}), K(0.77, "lin", b=P(15, 6, 30), pel=[8, 22], s={"speculum": [40, 56]}), K(0.97, "io", b=REST, pel=[0, 0], s={"speculum": [0, 0]})],
+        [ice(0.40, 16), cue("stamp", 0.41, "floor", (130, 0), size=330, n=9), cue("shake", 0.41, size=5), cue("light", 0.46, "speculum", GLASS, size=900, e="frost", hard=2.2, **{"for": 0.8})], impact=0.45, fx="ward")
+    s.move("Edge-First", "edge", 1.8, [K(0.18, "io", b=P(-3, 5, 4), pel=[-6, 10]), K(0.34, "io", b=P(-8, 6, 9), pel=[-18, 14], lean=-2), K(0.43, "lin", b=P(-9, 6, 10), pel=[-20, 14], lean=-2), K(0.53, "in", b=P(15, 4, 17), pel=[28, 16], lean=6, s={"speculum": [30, 10]}), K(0.57, "snap", b=P(17, 4, 21), pel=[30, 20], lean=7, s={"speculum": [36, 20]}), K(0.72, "lin", b=P(15, 4, 17), pel=[27, 18], lean=6, s={"speculum": [32, 14]}), K(0.96, "io", b=REST, pel=[0, 0], lean=0, s={"speculum": [0, 0]})],
+        [ice(0.30, 6), *thud(0.532, 260, 9, 10), ice(0.535, 24), cue("sparks", 0.532, "foe", (0, -110), n=14), blood(0.533, -110, 150, (0.8, -0.4))], impact=0.531, fx="crush", big=True, **at_("speculum", 215, 130))
+    # it takes him some time to find you with it
+    s.move("The Mirror Flashes", "flash", 2.1, [K(0.18, "io", b=P(3, 4, -6), pel=[0, 8]), K(0.30, "io", b=P(-2, -2, 7), pel=[-2, 5]), K(0.40, "io", b=P(5, 5, 1), pel=[2, 9]), K(0.48, "lin", b=P(5, 5, 2), pel=[2, 9]), K(0.52, "snap", b=P(8, 7, 9), pel=[5, 11]), K(0.72, "lin", b=P(8, 7, 9), pel=[5, 11]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("light", 0.22, "floor", (200, -20), size=300, e="frost", hard=1.4, **{"for": 0.3}), cue("light", 0.32, "floor", (330, -40), size=300, e="frost", hard=1.4, **{"for": 0.3}), cue("light", 0.42, "foe", (0, -100), size=300, e="frost", hard=1.6, **{"for": 0.3}), cue("light", 0.52, "speculum", GLASS, size=1500, e="lightning", hard=4.0, **{"for": 0.35}), send("lightning", "speculum", GLASS, 0.04, hard=1.1), cue("light", 0.55, "foe", (0, -120), size=800, e="frost", hard=3.0, **{"for": 0.5}), cue("smoke", 0.58, "foe", (0, -120), size=100, col="cfd8dc"), ice(0.52, 12), cue("shake", 0.55, size=4)], impact=0.55, fx="hex", stand=True, **NO)
+    return s.d
+
+
+SETS = {f.__name__: f for f in (the_swollen, barrow_mason, pest_house_watchman, boiled_brute, cauldron_bearer, pump_mule, lantern_cow, warden, anchor_brute, white_bear, coke_heaver, cyclops_smith, dray_horse, truffle_boar, galvanic_beetle, crab, mire_toad, brimstone_toad, bog_troll, midden_sow, powder_ogre, shrine_bearer, pyre_knight, faggot_bearer, ore_hauler, jotun_thane, musk_ox, skywreck_knight, college_tortoise, speculum_bearer, gin_ox)}
+
+
+def write(key):
+    p = os.path.join(OUT, f"foe_{key}.json")
+    j = json.load(open(p)) if os.path.exists(p) else {}
+    base = FOES.get(key)
+    if "base" not in j and base:
+        j["base"] = base
+    d = SETS[key]()
+    was = j.get("intents", {})
+    for g in set(was.values()) - set(d["intents"].values()):      # the clip a move had before, if nothing else plays it
+        if g not in ("strike", "heavy", "sweep", "hex", "guard", "protect", "rouse", "aid") and not any(g in v for v in j.get("slots", {}).values()):
+            j.pop(g, None)
+    j.update(d); j["intents"] = {**{a: b for a, b in was.items() if a not in d["intents"] and b in j}, **d["intents"]}
+    json.dump(j, open(p, "w"), indent=1)
+    have = {q["name"] for q in json.load(open(os.path.join(OUT, "..", "enemies.json")))[key]["intents"].values()}
+    left = have - set(d["intents"]); odd = set(d["intents"]) - have
+    print("wrote", key, len(d["intents"]), "moves", ("| none for: " + ", ".join(left)) if left else "", ("| no such move: " + ", ".join(odd)) if odd else "")
+
+
+if __name__ == "__main__":
+    for k in sys.argv[1:] or SETS: write(k)

@@ -22,147 +22,675 @@
    }
   ]
  },
- "sting": {
-  "dur": 1,
-  "impact": 0.52,
-  "fx": "pierce",
-  "still": 0.9,
+ "drone": {
+  "dur": 2.6,
   "keys": [
    {
-    "t": 0.32,
-    "e": "out",
-    "b": {
-     "abdomen_1": -9,
-     "abdomen_2": -5,
-     "abdomen_3": 8,
-     "sting": 10,
-     "head": -6,
-     "wing_n": 14,
-     "wing_f": -10
-    }
-   },
-   {
-    "t": 0.42,
-    "e": "io",
-    "b": {
-     "abdomen_1": -10,
-     "abdomen_2": -6,
-     "abdomen_3": 10,
-     "sting": 12,
-     "head": -7,
-     "wing_n": -12,
-     "wing_f": 10
-    }
-   },
-   {
-    "t": 0.51,
+    "t": 0.1,
     "e": "lin",
     "b": {
-     "abdomen_1": 17,
-     "abdomen_2": 8,
-     "abdomen_3": -38,
-     "sting": -22,
-     "head": 4,
-     "wing_n": 16,
-     "wing_f": -12
+     "wing_n": -9,
+     "wing_f": 9
     }
    },
    {
-    "t": 0.62,
-    "e": "out",
+    "t": 0.1125,
+    "e": "lin",
     "b": {
-     "abdomen_1": 18,
-     "abdomen_2": 8,
-     "abdomen_3": -42,
-     "sting": -26,
-     "head": 5,
-     "wing_n": -8,
-     "wing_f": 8
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.12,
+    "e": "io",
+    "b": {
+     "leg_n1": -5
+    }
+   },
+   {
+    "t": 0.125,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.132,
+    "e": "io",
+    "b": {
+     "leg_n2": 5
+    }
+   },
+   {
+    "t": 0.1375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.144,
+    "e": "io",
+    "b": {
+     "leg_n3": -5
+    }
+   },
+   {
+    "t": 0.15,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.156,
+    "e": "io",
+    "b": {
+     "leg_f1": 5
+    }
+   },
+   {
+    "t": 0.1625,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.168,
+    "e": "io",
+    "b": {
+     "leg_f2": -5
+    }
+   },
+   {
+    "t": 0.175,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.18,
+    "e": "io",
+    "b": {
+     "leg_f3": 5
+    }
+   },
+   {
+    "t": 0.1875,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.2,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2,
+    "e": "io",
+    "b": {
+     "abdomen_1": -3,
+     "abdomen_2": -4,
+     "abdomen_3": 4,
+     "sting": 5,
+     "head": -5,
+     "antenna_n": -10,
+     "antenna_f": 8
+    }
+   },
+   {
+    "t": 0.2125,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.225,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.25,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2625,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.275,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2875,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3125,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.325,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.35,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3625,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.375,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3875,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "abdomen_1": 2,
+     "abdomen_2": 3,
+     "abdomen_3": -4,
+     "sting": -5,
+     "head": 4,
+     "antenna_n": 8,
+     "antenna_f": -9
+    }
+   },
+   {
+    "t": 0.4125,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.425,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4625,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.475,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4875,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5125,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.525,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5625,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.575,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5875,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "io",
+    "b": {
+     "abdomen_1": -2,
+     "abdomen_2": -3,
+     "abdomen_3": 5,
+     "sting": 5,
+     "head": -3,
+     "antenna_n": -7,
+     "antenna_f": 7
+    }
+   },
+   {
+    "t": 0.6125,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.625,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.65,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6625,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.675,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6875,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "io",
+    "b": {
+     "leg_n1": 0
+    }
+   },
+   {
+    "t": 0.712,
+    "e": "io",
+    "b": {
+     "leg_n2": 0
+    }
+   },
+   {
+    "t": 0.7125,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.724,
+    "e": "io",
+    "b": {
+     "leg_n3": 0
+    }
+   },
+   {
+    "t": 0.725,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.736,
+    "e": "io",
+    "b": {
+     "leg_f1": 0
+    }
+   },
+   {
+    "t": 0.7375,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.748,
+    "e": "io",
+    "b": {
+     "leg_f2": 0
+    }
+   },
+   {
+    "t": 0.75,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
     }
    },
    {
     "t": 0.76,
     "e": "io",
     "b": {
-     "abdomen_1": 8,
-     "abdomen_2": 4,
-     "abdomen_3": -14,
-     "sting": -8,
-     "head": 2
-    }
-   }
-  ]
- },
- "drone": {
-  "dur": 1.1,
-  "fx": "hex_all",
-  "impact": 0.4,
-  "keys": [
-   {
-    "t": 0.19,
-    "e": "io",
-    "b": {
-     "wing_n": 22
+     "leg_f3": 0
     }
    },
    {
-    "t": 0.28,
-    "e": "io",
+    "t": 0.7625,
+    "e": "lin",
     "b": {
-     "wing_n": -22
-    }
-   },
-   {
-    "t": 0.37,
-    "e": "io",
-    "b": {
-     "wing_n": 22
-    }
-   },
-   {
-    "t": 0.46,
-    "e": "io",
-    "b": {
-     "wing_n": -22
-    }
-   },
-   {
-    "t": 0.54,
-    "e": "io",
-    "b": {
-     "wing_n": 22
-    }
-   },
-   {
-    "t": 0.63,
-    "e": "io",
-    "b": {
-     "wing_n": -22
-    }
-   },
-   {
-    "t": 0.72,
-    "e": "io",
-    "b": {
-     "wing_n": 22
+     "wing_n": 9,
+     "wing_f": -9
     }
    },
    {
     "t": 0.81,
     "e": "io",
     "b": {
-     "wing_n": -22
+     "wing_n": 0,
+     "wing_f": 0
     }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.6,
+  "fx": "hex_all",
+  "top": 0.1,
+  "cues": [
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.14,
+    "size": 2.5,
+    "for": 2.0
+   },
+   {
+    "do": "dust",
+    "on": "body",
+    "t": 0.24,
+    "at": [
+     760,
+     260
+    ],
+    "till": 0.7,
+    "every": 0.05,
+    "size": 170,
+    "col": "cfc8dc"
+   },
+   {
+    "do": "chips",
+    "on": "spire",
+    "t": 0.3,
+    "at": [
+     560,
+     300
+    ],
+    "till": 0.66,
+    "every": 0.05,
+    "n": 4,
+    "hard": 0.5,
+    "way": [
+     0,
+     1
+    ]
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     700,
+     260
+    ],
+    "what": "gust",
+    "for": 0.46,
+    "of": "spores",
+    "hard": 1.6,
+    "t": 0.4793
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     600,
+     420
+    ],
+    "what": "gust",
+    "for": 0.4,
+    "of": "spores",
+    "hard": 1.2,
+    "t": 0.4951
    }
   ]
  },
  "intents": {
-  "Royal Sting": "sting",
-  "Swarm the Rear": "sting",
   "Drone of the Hive": "drone",
-  "The Colony Stings": "drone",
-  "The Rod Draws the Strike": "drone",
-  "Eggs Hatch": "drone"
+  "Royal Sting": "royal",
+  "The Colony Stings": "colony",
+  "Eggs Hatch": "hatch",
+  "Swarm the Rear": "swarm",
+  "Royal Jelly": "jelly",
+  "The Rod Draws the Strike": "rod"
  },
  "still_base": true,
  "strike": {
@@ -717,6 +1245,2653 @@
      "wing_n": -14,
      "wing_f": -10
     }
+   }
+  ]
+ },
+ "auto_dyn": false,
+ "royal": {
+  "dur": 1.9,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "abdomen_1": -5,
+     "abdomen_2": -3,
+     "abdomen_3": 5,
+     "sting": 6,
+     "head": -3
+    }
+   },
+   {
+    "t": 0.2,
+    "e": "io",
+    "b": {
+     "leg_n1": -6
+    }
+   },
+   {
+    "t": 0.212,
+    "e": "io",
+    "b": {
+     "leg_n2": 6
+    }
+   },
+   {
+    "t": 0.224,
+    "e": "io",
+    "b": {
+     "leg_n3": -6
+    }
+   },
+   {
+    "t": 0.236,
+    "e": "io",
+    "b": {
+     "leg_f1": 6
+    }
+   },
+   {
+    "t": 0.248,
+    "e": "io",
+    "b": {
+     "leg_f2": -6
+    }
+   },
+   {
+    "t": 0.26,
+    "e": "io",
+    "b": {
+     "leg_f3": 6
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "abdomen_1": -12,
+     "abdomen_2": -8,
+     "abdomen_3": 14,
+     "sting": 14,
+     "head": -8,
+     "body": -3
+    }
+   },
+   {
+    "t": 0.3525,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.365,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3775,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.39,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4025,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.415,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4275,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "abdomen_1": -13,
+     "abdomen_2": -9,
+     "abdomen_3": 16,
+     "sting": 16,
+     "head": -8,
+     "body": -3
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "in",
+    "b": {
+     "abdomen_1": 6,
+     "abdomen_2": -4,
+     "abdomen_3": 10,
+     "sting": 14,
+     "head": 2
+    }
+   },
+   {
+    "t": 0.49,
+    "e": "io",
+    "b": {
+     "wing_n": 0,
+     "wing_f": 0
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "leg_n1": 5
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "abdomen_1": 16,
+     "abdomen_2": 12,
+     "abdomen_3": -46,
+     "sting": -30,
+     "head": 6,
+     "body": 4
+    }
+   },
+   {
+    "t": 0.532,
+    "e": "snap",
+    "b": {
+     "leg_n2": -5
+    }
+   },
+   {
+    "t": 0.544,
+    "e": "snap",
+    "b": {
+     "leg_n3": 5
+    }
+   },
+   {
+    "t": 0.556,
+    "e": "snap",
+    "b": {
+     "leg_f1": -5
+    }
+   },
+   {
+    "t": 0.568,
+    "e": "snap",
+    "b": {
+     "leg_f2": 5
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "leg_f3": -5
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "lin",
+    "b": {
+     "abdomen_1": 17,
+     "abdomen_2": 13,
+     "abdomen_3": -48,
+     "sting": -32,
+     "head": 6,
+     "body": 4
+    }
+   },
+   {
+    "t": 0.71,
+    "e": "io",
+    "b": {
+     "abdomen_1": -4,
+     "abdomen_2": -4,
+     "abdomen_3": 8,
+     "sting": 10,
+     "head": -3
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "leg_n1": 0
+    }
+   },
+   {
+    "t": 0.812,
+    "e": "io",
+    "b": {
+     "leg_n2": 0
+    }
+   },
+   {
+    "t": 0.824,
+    "e": "io",
+    "b": {
+     "leg_n3": 0
+    }
+   },
+   {
+    "t": 0.836,
+    "e": "io",
+    "b": {
+     "leg_f1": 0
+    }
+   },
+   {
+    "t": 0.848,
+    "e": "io",
+    "b": {
+     "leg_f2": 0
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "io",
+    "b": {
+     "leg_f3": 0
+    }
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.56,
+  "fx": "pierce",
+  "edge": {
+   "bone": "none"
+  },
+  "big": true,
+  "top": 0.34,
+  "cues": [
+   {
+    "do": "drip",
+    "on": "sting",
+    "t": 0.3,
+    "at": [
+     62,
+     488
+    ],
+    "till": 0.46,
+    "every": 0.03,
+    "n": 1,
+    "size": 40,
+    "wet": "venom"
+   },
+   {
+    "do": "send",
+    "on": "sting",
+    "t": 0.505,
+    "at": [
+     62,
+     488
+    ],
+    "what": "venom",
+    "hard": 1.4,
+    "high": 10.0,
+    "for": 0.09
+   },
+   {
+    "do": "send",
+    "on": "sting",
+    "t": 0.505,
+    "at": [
+     62,
+     488
+    ],
+    "what": "hurl",
+    "col": "d8b56a",
+    "n": 1,
+    "high": 4.0,
+    "long": 5.0,
+    "big": 1.2,
+    "for": 0.09
+   },
+   {
+    "do": "splash",
+    "on": "sting",
+    "t": 0.51,
+    "at": [
+     62,
+     488
+    ],
+    "size": 170,
+    "way": [
+     1,
+     0
+    ],
+    "wet": "venom"
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.56,
+    "size": 8
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.565,
+    "at": [
+     0,
+     -90
+    ],
+    "size": 200,
+    "way": [
+     1,
+     -0.2
+    ]
+   },
+   {
+    "do": "splash",
+    "on": "foe",
+    "t": 0.565,
+    "at": [
+     0,
+     -80
+    ],
+    "size": 210,
+    "wet": "venom"
+   },
+   {
+    "do": "fume",
+    "on": "foe",
+    "t": 0.58,
+    "at": [
+     0,
+     -60
+    ],
+    "size": 170
+   }
+  ]
+ },
+ "colony": {
+  "dur": 2.5,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "io",
+    "b": {
+     "leg_n1": -8
+    }
+   },
+   {
+    "t": 0.152,
+    "e": "io",
+    "b": {
+     "leg_n2": 8
+    }
+   },
+   {
+    "t": 0.16,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.164,
+    "e": "io",
+    "b": {
+     "leg_n3": -8
+    }
+   },
+   {
+    "t": 0.1725,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.176,
+    "e": "io",
+    "b": {
+     "leg_f1": 8
+    }
+   },
+   {
+    "t": 0.185,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.188,
+    "e": "io",
+    "b": {
+     "leg_f2": -8
+    }
+   },
+   {
+    "t": 0.1975,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.2,
+    "e": "io",
+    "b": {
+     "leg_f3": 8
+    }
+   },
+   {
+    "t": 0.21,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.22,
+    "e": "io",
+    "b": {
+     "abdomen_1": -4,
+     "abdomen_2": -4,
+     "abdomen_3": 6,
+     "sting": 6,
+     "head": -6
+    }
+   },
+   {
+    "t": 0.2225,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.235,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2475,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.26,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2725,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.285,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2975,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.31,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3225,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.335,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3475,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.36,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3725,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "lin",
+    "b": {
+     "abdomen_1": -6,
+     "abdomen_2": -5,
+     "abdomen_3": 8,
+     "sting": 8,
+     "head": -8
+    }
+   },
+   {
+    "t": 0.385,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3975,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.41,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4225,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.435,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "snap",
+    "b": {
+     "leg_n1": 9
+    }
+   },
+   {
+    "t": 0.4475,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.452,
+    "e": "snap",
+    "b": {
+     "leg_n2": -9
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "snap",
+    "b": {
+     "abdomen_1": 5,
+     "abdomen_2": 6,
+     "abdomen_3": -16,
+     "sting": -14,
+     "head": 8,
+     "body": 3
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.464,
+    "e": "snap",
+    "b": {
+     "leg_n3": 9
+    }
+   },
+   {
+    "t": 0.4725,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.476,
+    "e": "snap",
+    "b": {
+     "leg_f1": -9
+    }
+   },
+   {
+    "t": 0.485,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.488,
+    "e": "snap",
+    "b": {
+     "leg_f2": 9
+    }
+   },
+   {
+    "t": 0.4975,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "leg_f3": -9
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.51,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5225,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.535,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.5475,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5725,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.585,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5975,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.61,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6225,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.635,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6475,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6725,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.685,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "lin",
+    "b": {
+     "abdomen_1": 5,
+     "abdomen_2": 6,
+     "abdomen_3": -14,
+     "sting": -12,
+     "head": 7,
+     "body": 3
+    }
+   },
+   {
+    "t": 0.73,
+    "e": "io",
+    "b": {
+     "wing_n": 0,
+     "wing_f": 0
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "leg_n1": 0
+    }
+   },
+   {
+    "t": 0.812,
+    "e": "io",
+    "b": {
+     "leg_n2": 0
+    }
+   },
+   {
+    "t": 0.824,
+    "e": "io",
+    "b": {
+     "leg_n3": 0
+    }
+   },
+   {
+    "t": 0.836,
+    "e": "io",
+    "b": {
+     "leg_f1": 0
+    }
+   },
+   {
+    "t": 0.848,
+    "e": "io",
+    "b": {
+     "leg_f2": 0
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "io",
+    "b": {
+     "leg_f3": 0
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.6,
+  "fx": "quake",
+  "top": 0.22,
+  "cues": [
+   {
+    "do": "arc",
+    "on": "body",
+    "t": 0.3,
+    "at": [
+     600,
+     240
+    ],
+    "till": 0.6,
+    "every": 0.05,
+    "to": [
+     720,
+     520
+    ],
+    "to_on": "body"
+   },
+   {
+    "do": "smoke",
+    "on": "spire",
+    "t": 0.4,
+    "at": [
+     700,
+     460
+    ],
+    "till": 0.6,
+    "every": 0.02,
+    "size": 170,
+    "way": [
+     1,
+     -0.1
+    ],
+    "go": 240,
+    "col": "2a2433"
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     700,
+     500
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 14,
+    "high": 60.0,
+    "big": 0.8,
+    "long": 1.6,
+    "t": 0.5182
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     560,
+     860
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 12,
+    "high": 60.0,
+    "big": 0.8,
+    "long": 1.6,
+    "t": 0.5482
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     740,
+     240
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 10,
+    "high": 60.0,
+    "big": 0.8,
+    "long": 1.6,
+    "t": 0.5782
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     560,
+     470
+    ],
+    "what": "lightning",
+    "for": 0.05,
+    "hard": 0.9,
+    "t": 0.5864
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.6,
+    "size": 5,
+    "for": 0.4
+   },
+   {
+    "do": "sparks",
+    "on": "foe",
+    "t": 0.62,
+    "at": [
+     0,
+     -90
+    ],
+    "n": 12
+   },
+   {
+    "do": "fume",
+    "on": "foe",
+    "t": 0.63,
+    "at": [
+     0,
+     -70
+    ],
+    "size": 180
+   }
+  ]
+ },
+ "hatch": {
+  "dur": 2.6,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "io",
+    "b": {
+     "abdomen_1": 5,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "head": -4
+    }
+   },
+   {
+    "t": 0.22,
+    "e": "io",
+    "b": {
+     "abdomen_1": -4,
+     "abdomen_2": 7,
+     "abdomen_3": 0,
+     "sting": 0
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "io",
+    "b": {
+     "abdomen_1": 2,
+     "abdomen_2": -5,
+     "abdomen_3": 9,
+     "sting": 0
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 2,
+     "abdomen_3": -7,
+     "sting": 12
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "leg_n1": -5
+    }
+   },
+   {
+    "t": 0.412,
+    "e": "io",
+    "b": {
+     "leg_n2": 5
+    }
+   },
+   {
+    "t": 0.424,
+    "e": "io",
+    "b": {
+     "leg_n3": -5
+    }
+   },
+   {
+    "t": 0.436,
+    "e": "io",
+    "b": {
+     "leg_f1": 5
+    }
+   },
+   {
+    "t": 0.448,
+    "e": "io",
+    "b": {
+     "leg_f2": -5
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 3,
+     "sting": -9
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "io",
+    "b": {
+     "leg_f3": 5
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 3,
+     "head": 9,
+     "body": 3
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.61,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.71,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.76,
+    "e": "lin",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "head": 9,
+     "body": 3
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "leg_n1": 0
+    }
+   },
+   {
+    "t": 0.812,
+    "e": "io",
+    "b": {
+     "leg_n2": 0
+    }
+   },
+   {
+    "t": 0.824,
+    "e": "io",
+    "b": {
+     "leg_n3": 0
+    }
+   },
+   {
+    "t": 0.836,
+    "e": "io",
+    "b": {
+     "leg_f1": 0
+    }
+   },
+   {
+    "t": 0.848,
+    "e": "io",
+    "b": {
+     "leg_f2": 0
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "io",
+    "b": {
+     "leg_f3": 0
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.53,
+  "fx": "buff",
+  "top": 0.22,
+  "cues": [
+   {
+    "do": "light",
+    "on": "spire",
+    "t": 0.36,
+    "at": [
+     806,
+     620
+    ],
+    "size": 420,
+    "e": "fire",
+    "hard": 1.6,
+    "for": 1.0
+   },
+   {
+    "do": "shards",
+    "on": "spire",
+    "t": 0.46,
+    "at": [
+     806,
+     620
+    ],
+    "n": 8,
+    "col": "d6cfae",
+    "hard": 0.8
+   },
+   {
+    "do": "splash",
+    "on": "spire",
+    "t": 0.5,
+    "at": [
+     806,
+     620
+    ],
+    "size": 150,
+    "wet": "venom"
+   },
+   {
+    "do": "shards",
+    "on": "spire",
+    "t": 0.52,
+    "at": [
+     806,
+     620
+    ],
+    "n": 12,
+    "col": "d6cfae",
+    "hard": 1.1
+   },
+   {
+    "do": "smoke",
+    "on": "spire",
+    "t": 0.53,
+    "at": [
+     806,
+     620
+    ],
+    "size": 130,
+    "col": "2a2433",
+    "way": [
+     1,
+     -0.3
+    ],
+    "go": 170
+   }
+  ]
+ },
+ "swarm": {
+  "dur": 2.3,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.1525,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "abdomen_1": -4,
+     "abdomen_2": -4,
+     "abdomen_3": 5,
+     "sting": 5,
+     "head": -9,
+     "antenna_n": -12,
+     "antenna_f": -10
+    }
+   },
+   {
+    "t": 0.165,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.1775,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.19,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2025,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.215,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2275,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.24,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2525,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.265,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.2775,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.29,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.29,
+    "e": "snap",
+    "b": {
+     "abdomen_1": 4,
+     "abdomen_2": 3,
+     "abdomen_3": -8,
+     "sting": -8,
+     "head": 10,
+     "antenna_n": 16,
+     "antenna_f": 14,
+     "body": 3
+    }
+   },
+   {
+    "t": 0.3025,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.315,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.3275,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.37,
+    "e": "io",
+    "b": {
+     "wing_n": 0,
+     "wing_f": 0
+    }
+   },
+   {
+    "t": 0.42,
+    "e": "io",
+    "b": {
+     "abdomen_1": -3,
+     "abdomen_2": -3,
+     "abdomen_3": 4,
+     "sting": 4,
+     "head": -7,
+     "antenna_n": -8,
+     "antenna_f": -8
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4525,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.465,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.4775,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.49,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5025,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.515,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5275,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "snap",
+    "b": {
+     "abdomen_1": 5,
+     "abdomen_2": 4,
+     "abdomen_3": -10,
+     "sting": -10,
+     "head": 12,
+     "antenna_n": 18,
+     "antenna_f": 16,
+     "body": 4
+    }
+   },
+   {
+    "t": 0.5525,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.565,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.5775,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.59,
+    "e": "lin",
+    "b": {
+     "wing_n": -9,
+     "wing_f": 9
+    }
+   },
+   {
+    "t": 0.6025,
+    "e": "lin",
+    "b": {
+     "wing_n": 9,
+     "wing_f": -9
+    }
+   },
+   {
+    "t": 0.65,
+    "e": "io",
+    "b": {
+     "wing_n": 0,
+     "wing_f": 0
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "lin",
+    "b": {
+     "abdomen_1": 4,
+     "abdomen_2": 3,
+     "abdomen_3": -8,
+     "sting": -8,
+     "head": 10,
+     "antenna_n": 15,
+     "antenna_f": 13
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.68,
+  "hits": [
+   0.42,
+   0.68
+  ],
+  "fx": "pierce",
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.16,
+  "cues": [
+   {
+    "do": "smoke",
+    "on": "spire",
+    "t": 0.27999999999999997,
+    "at": [
+     700,
+     460
+    ],
+    "size": 170,
+    "way": [
+     1,
+     -0.2
+    ],
+    "go": 240,
+    "col": "2a2433"
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     700,
+     500
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 10,
+    "high": 60.0,
+    "big": 0.8,
+    "last": true,
+    "long": 1.6,
+    "t": 0.331
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     560,
+     860
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 8,
+    "high": 60.0,
+    "big": 0.8,
+    "last": true,
+    "long": 1.6,
+    "t": 0.351
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.42,
+    "at": [
+     0,
+     -90
+    ],
+    "size": 120,
+    "way": [
+     0.6,
+     -0.6
+    ]
+   },
+   {
+    "do": "smoke",
+    "on": "foe",
+    "t": 0.42,
+    "at": [
+     0,
+     -80
+    ],
+    "size": 150,
+    "col": "2a2433"
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.42,
+    "size": 4
+   },
+   {
+    "do": "smoke",
+    "on": "spire",
+    "t": 0.54,
+    "at": [
+     700,
+     460
+    ],
+    "size": 170,
+    "way": [
+     1,
+     -0.2
+    ],
+    "go": 240,
+    "col": "2a2433"
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     700,
+     500
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 14,
+    "high": 60.0,
+    "big": 0.8,
+    "last": true,
+    "long": 1.6,
+    "t": 0.591
+   },
+   {
+    "do": "send",
+    "on": "spire",
+    "at": [
+     560,
+     860
+    ],
+    "what": "hurl",
+    "for": 0.3,
+    "col": "2a2433",
+    "n": 8,
+    "high": 60.0,
+    "big": 0.8,
+    "last": true,
+    "long": 1.6,
+    "t": 0.611
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.68,
+    "at": [
+     0,
+     -90
+    ],
+    "size": 160,
+    "way": [
+     0.6,
+     -0.6
+    ]
+   },
+   {
+    "do": "smoke",
+    "on": "foe",
+    "t": 0.68,
+    "at": [
+     0,
+     -80
+    ],
+    "size": 150,
+    "col": "2a2433"
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.68,
+    "size": 6
+   }
+  ]
+ },
+ "jelly": {
+  "dur": 2.7,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "abdomen_1": 2,
+     "abdomen_2": 2,
+     "abdomen_3": -3,
+     "sting": -4,
+     "head": -6,
+     "body": -2
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "io",
+    "b": {
+     "abdomen_1": 3,
+     "abdomen_2": 3,
+     "abdomen_3": -5,
+     "sting": -5,
+     "head": 12,
+     "body": 4,
+     "antenna_n": 10,
+     "antenna_f": 8
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.39,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "io",
+    "b": {
+     "abdomen_1": 6
+    }
+   },
+   {
+    "t": 0.49,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.56,
+    "e": "io",
+    "b": {
+     "abdomen_1": 1
+    }
+   },
+   {
+    "t": 0.59,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.64,
+    "e": "snap",
+    "b": {
+     "mandible_n": -9,
+     "mandible_f": 9
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "io",
+    "b": {
+     "abdomen_1": 7
+    }
+   },
+   {
+    "t": 0.69,
+    "e": "snap",
+    "b": {
+     "mandible_n": 10,
+     "mandible_f": -8
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "lin",
+    "b": {
+     "abdomen_1": 4,
+     "abdomen_2": 4,
+     "abdomen_3": -6,
+     "sting": -6,
+     "head": 11,
+     "body": 4
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "io",
+    "b": {
+     "abdomen_1": -3,
+     "abdomen_2": -3,
+     "abdomen_3": 4,
+     "sting": 5,
+     "head": -8,
+     "body": -2
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.54,
+  "fx": "heal",
+  "cues": [
+   {
+    "do": "drip",
+    "on": "head",
+    "t": 0.32,
+    "at": [
+     400,
+     750
+    ],
+    "till": 0.7,
+    "every": 0.04,
+    "n": 1,
+    "size": 60,
+    "wet": "honey"
+   },
+   {
+    "do": "light",
+    "on": "head",
+    "t": 0.42,
+    "at": [
+     420,
+     740
+    ],
+    "size": 460,
+    "e": "fire",
+    "hard": 1.6,
+    "for": 0.8
+   },
+   {
+    "do": "light",
+    "on": "abdomen_1",
+    "t": 0.52,
+    "at": [
+     540,
+     240
+    ],
+    "size": 520,
+    "e": "fire",
+    "hard": 1.6,
+    "for": 0.8
+   },
+   {
+    "do": "light",
+    "on": "abdomen_2",
+    "t": 0.6,
+    "at": [
+     330,
+     60
+    ],
+    "size": 520,
+    "e": "fire",
+    "hard": 1.6,
+    "for": 0.8
+   }
+  ]
+ },
+ "rod": {
+  "dur": 2.6,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "abdomen_1": 3,
+     "abdomen_2": 3,
+     "abdomen_3": -4,
+     "sting": -4,
+     "head": 4
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "io",
+    "b": {
+     "abdomen_1": -9,
+     "abdomen_2": -16,
+     "abdomen_3": -60,
+     "sting": -50,
+     "head": 8,
+     "body": -2
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "b": {
+     "abdomen_1": -10,
+     "abdomen_2": -17,
+     "abdomen_3": -66,
+     "sting": -56,
+     "head": 9,
+     "body": -2
+    }
+   },
+   {
+    "t": 0.53,
+    "e": "snap",
+    "b": {
+     "leg_n1": -14
+    }
+   },
+   {
+    "t": 0.53,
+    "e": "lin",
+    "b": {
+     "wing_n": -14,
+     "wing_f": 14
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "snap",
+    "b": {
+     "abdomen_1": -4,
+     "abdomen_2": -10,
+     "abdomen_3": -58,
+     "sting": -48,
+     "head": -10,
+     "body": 4
+    }
+   },
+   {
+    "t": 0.542,
+    "e": "snap",
+    "b": {
+     "leg_n2": 14
+    }
+   },
+   {
+    "t": 0.5425,
+    "e": "lin",
+    "b": {
+     "wing_n": 14,
+     "wing_f": -14
+    }
+   },
+   {
+    "t": 0.554,
+    "e": "snap",
+    "b": {
+     "leg_n3": -14
+    }
+   },
+   {
+    "t": 0.555,
+    "e": "lin",
+    "b": {
+     "wing_n": -14,
+     "wing_f": 14
+    }
+   },
+   {
+    "t": 0.566,
+    "e": "snap",
+    "b": {
+     "leg_f1": 14
+    }
+   },
+   {
+    "t": 0.5675,
+    "e": "lin",
+    "b": {
+     "wing_n": 14,
+     "wing_f": -14
+    }
+   },
+   {
+    "t": 0.578,
+    "e": "snap",
+    "b": {
+     "leg_f2": -14
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "snap",
+    "b": {
+     "leg_n1": 10
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "lin",
+    "b": {
+     "wing_n": -14,
+     "wing_f": 14
+    }
+   },
+   {
+    "t": 0.59,
+    "e": "snap",
+    "b": {
+     "leg_f3": 14
+    }
+   },
+   {
+    "t": 0.592,
+    "e": "snap",
+    "b": {
+     "leg_n2": -10
+    }
+   },
+   {
+    "t": 0.5925,
+    "e": "lin",
+    "b": {
+     "wing_n": 14,
+     "wing_f": -14
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "snap",
+    "b": {
+     "abdomen_1": -7,
+     "abdomen_2": -14,
+     "abdomen_3": -64,
+     "sting": -54,
+     "head": -4,
+     "body": 0
+    }
+   },
+   {
+    "t": 0.604,
+    "e": "snap",
+    "b": {
+     "leg_n3": 10
+    }
+   },
+   {
+    "t": 0.605,
+    "e": "lin",
+    "b": {
+     "wing_n": -14,
+     "wing_f": 14
+    }
+   },
+   {
+    "t": 0.616,
+    "e": "snap",
+    "b": {
+     "leg_f1": -10
+    }
+   },
+   {
+    "t": 0.6175,
+    "e": "lin",
+    "b": {
+     "wing_n": 14,
+     "wing_f": -14
+    }
+   },
+   {
+    "t": 0.628,
+    "e": "snap",
+    "b": {
+     "leg_f2": 10
+    }
+   },
+   {
+    "t": 0.63,
+    "e": "lin",
+    "b": {
+     "wing_n": -14,
+     "wing_f": 14
+    }
+   },
+   {
+    "t": 0.64,
+    "e": "snap",
+    "b": {
+     "leg_f3": -10
+    }
+   },
+   {
+    "t": 0.6425,
+    "e": "lin",
+    "b": {
+     "wing_n": 14,
+     "wing_f": -14
+    }
+   },
+   {
+    "t": 0.655,
+    "e": "lin",
+    "b": {
+     "wing_n": -14,
+     "wing_f": 14
+    }
+   },
+   {
+    "t": 0.6675,
+    "e": "lin",
+    "b": {
+     "wing_n": 14,
+     "wing_f": -14
+    }
+   },
+   {
+    "t": 0.71,
+    "e": "io",
+    "b": {
+     "wing_n": 0,
+     "wing_f": 0
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "io",
+    "b": {
+     "abdomen_1": 4,
+     "abdomen_2": 4,
+     "abdomen_3": -30,
+     "sting": -24,
+     "head": 4
+    }
+   },
+   {
+    "t": 0.78,
+    "e": "io",
+    "b": {
+     "leg_n1": 0
+    }
+   },
+   {
+    "t": 0.792,
+    "e": "io",
+    "b": {
+     "leg_n2": 0
+    }
+   },
+   {
+    "t": 0.804,
+    "e": "io",
+    "b": {
+     "leg_n3": 0
+    }
+   },
+   {
+    "t": 0.816,
+    "e": "io",
+    "b": {
+     "leg_f1": 0
+    }
+   },
+   {
+    "t": 0.828,
+    "e": "io",
+    "b": {
+     "leg_f2": 0
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "io",
+    "b": {
+     "leg_f3": 0
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "abdomen_1": 0,
+     "abdomen_2": 0,
+     "abdomen_3": 0,
+     "sting": 0,
+     "body": 0,
+     "head": 0,
+     "wing_n": 0,
+     "wing_f": 0,
+     "mandible_n": 0,
+     "mandible_f": 0,
+     "antenna_n": 0,
+     "antenna_f": 0,
+     "leg_n1": 0,
+     "leg_n2": 0,
+     "leg_n3": 0,
+     "leg_f1": 0,
+     "leg_f2": 0,
+     "leg_f3": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "impact": 0.61,
+  "fx": "quake",
+  "big": true,
+  "top": 0.5,
+  "cues": [
+   {
+    "do": "arc",
+    "on": "sting",
+    "t": 0.34,
+    "at": [
+     62,
+     488
+    ],
+    "till": 0.52,
+    "every": 0.04,
+    "to": [
+     150,
+     330
+    ],
+    "to_on": "sting"
+   },
+   {
+    "do": "arc",
+    "on": "sting",
+    "t": 0.53,
+    "at": [
+     62,
+     -200
+    ],
+    "to": [
+     62,
+     488
+    ],
+    "to_on": "sting",
+    "hard": 1.8
+   },
+   {
+    "do": "light",
+    "on": "sting",
+    "t": 0.53,
+    "at": [
+     62,
+     488
+    ],
+    "size": 1700,
+    "e": "lightning",
+    "hard": 4.0,
+    "for": 0.35
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.53,
+    "size": 13,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "sting",
+    "t": 0.54,
+    "at": [
+     180,
+     -200
+    ],
+    "to": [
+     62,
+     488
+    ],
+    "to_on": "sting",
+    "hard": 1.6
+   },
+   {
+    "do": "arc",
+    "on": "abdomen_3",
+    "t": 0.55,
+    "at": [
+     110,
+     250
+    ],
+    "till": 0.68,
+    "every": 0.02,
+    "to": [
+     560,
+     260
+    ],
+    "to_on": "abdomen_1"
+   },
+   {
+    "do": "arc",
+    "on": "body",
+    "t": 0.56,
+    "at": [
+     560,
+     280
+    ],
+    "till": 0.7,
+    "every": 0.025,
+    "to": [
+     500,
+     640
+    ],
+    "to_on": "body"
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "t": 0.575,
+    "at": [
+     500,
+     520
+    ],
+    "what": "lightning",
+    "hard": 1.5,
+    "for": 0.05
+   },
+   {
+    "do": "burst",
+    "on": "foe",
+    "t": 0.61,
+    "at": [
+     0,
+     -20
+    ],
+    "size": 120
+   },
+   {
+    "do": "arc",
+    "on": "foe",
+    "t": 0.615,
+    "at": [
+     40,
+     -150
+    ],
+    "to": [
+     -20,
+     -10
+    ],
+    "to_on": "foe"
    }
   ]
  }

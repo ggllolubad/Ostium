@@ -1261,6 +1261,7 @@ func ready_for(n: String) -> String:
 	for k in c.get("keys", []):
 		if float(k.t) < land - 0.04:
 			top = maxf(top, float(k.t))
+	top = float(c.get("top", top))      # a blow whose work is over before it arrives (something has to cross the room first) says itself where its gathering ends
 	if top <= 0.0:
 		return ""
 	var q := Motion.sample(c, top)
@@ -1964,6 +1965,8 @@ func _limit_elbows(rig: BoneRig) -> void:
 	for ch in ELBOWS:
 		if not (B.has(ch[0]) and B.has(ch[1]) and B.has(ch[2])):
 			continue
+		if (set_d.get("free_elbows", []) as Array).has(ch[1]):      # drawn with the arm thrown up behind him: brought down in front the same elbow shows its other side
+			continue
 		if not _rest_bend.has(ch[1]):
 			var a0 := Vector2(B[ch[0]].pivot[0], B[ch[0]].pivot[1])
 			var b0 := Vector2(B[ch[1]].pivot[0], B[ch[1]].pivot[1])
@@ -2499,7 +2502,7 @@ func _resolve_dynamics(rig: BoneRig) -> void:
 		if not B.has(b):
 			continue
 		var pr: Variant = spec[b]
-		var p: Dictionary = (DYN_PRESETS.get(pr, DYN_PRESETS.cloth) if pr is String else pr).duplicate()
+		var p: Dictionary = (DYN_PRESETS.get(pr, DYN_PRESETS.cloth) if pr is String else DYN_PRESETS.cloth.merged(pr, true)).duplicate()
 		var piv := Vector2(B[b].pivot[0], B[b].pivot[1])
 		# weight: everything this bone carries (an anchor on its chain) is what swings. The pendulum hangs from
 		# the pivot to the load's centre of mass, so a heavy end swings slower; and the heavier it is, the less

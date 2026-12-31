@@ -3439,6 +3439,8 @@ func _act_sound(ev: Dictionary, v: UiUnit, kind: String, effect: String, elem: S
 
 ## The acting unit's animation and the effect that travels to its target(s).
 func _act_anim(ev: Dictionary, v: UiUnit) -> void:
+	_powder = String(ev.get("card", "")).trim_suffix("+")
+	_powder = _powder if POWDER.has(_powder) else ""
 	_float(v, ev.text, UiStyle.INK, 20, -40)
 	var targets: Array = []
 	if ev.has("targets"):
@@ -3496,6 +3498,7 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 		for f in it.get("fx", []):
 			if f.t == "apply":
 				elem = f.e
+	v.aimed = targets.duplicate()
 	# a unit with a motion set plays the card's own motion and its effect travels the way the motion throws it
 	var res: Dictionary = {}
 	if ev.has("card"):
@@ -3668,6 +3671,44 @@ func _hang(v: UiUnit, targets: Array, heavy: bool) -> void:
 		BlowFx.punch(field, targets[0].position + targets[0].body_point(), 0.03)
 		Vfx.shake(field, 5.0, 0.2)
 
+## What is thrown or willed at someone lands: they reel in that moment; whoever sent it goes on with what he is doing.
+func _recoil(v: UiUnit, targets: Array, heavy: bool) -> void:
+	for tv in targets:
+		var n := int(_hurt.get(tv.unit_id, 0))
+		if (tv as UiUnit).side != v.side and n > 0:
+			tv.struck(heavy or n >= 12 or n * 3 >= maxi(1, int(tv.max_hp)))
+
+## Waits until the figure itself has come to the point u (0 to 1) of what it is doing. By the figure and not by a clock (2026-12-31): a blow that hangs for a moment as it lands, a
+## heavy one who moves at his own pace or a step taken early put the two some frames apart, and the wound was there before the pin. secs: how long it ought to take.
+func _till(v: UiUnit, u: float, secs: float) -> void:
+	if v.mp == null or v.mp.act.is_empty():
+		await get_tree().create_timer(secs).timeout
+		return
+	var act: Dictionary = v.mp.act
+	var left := secs * 1.6 + 0.6
+	while left > 0.0:
+		var dt := get_process_delta_time()
+		if not is_instance_valid(v) or v.mp == null or not is_same(v.mp.act, act) or float(act.t) + (dt * v.mp.rate() if v.mp.stop <= 0.0 else 0.0) >= u * float(act.clip.dur):
+			return
+		left -= dt
+		await get_tree().process_frame
+
+## Powder: one blast between those it reaches, not a pop of glass on each of them.
+const POWDER := {"fl_blast": 0.8, "al_powder_pot": 0.9, "al_powder_charge": 1.15, "w_pits_blasting_charge": 1.3}
+var _powder := ""
+func _powder_goes(targets: Array) -> void:
+	var mid := Vector2.ZERO
+	var foot := Vector2.ZERO
+	for tv in targets:
+		mid += tv.position + tv.body_point()
+		foot += tv.position + tv.floor_point()
+	mid /= targets.size()
+	foot /= targets.size()
+	var big: float = POWDER[_powder]
+	Elements.blast(fx_layer, mid + Vector2(0, 24), foot, big)
+	Vfx.shake(field, 9.0 * big, 0.32)
+	Sfx.play("act.blast" if Sfx.has_sound("act.blast") else "hit.fire", {"pos": mid})
+
 ## Where the weapon is when it lands, if that is on the body; else the middle of the body.
 func _wound_at(v: UiUnit, tv: UiUnit) -> Vector2:
 	var mid: Vector2 = tv.position + tv.body_point()
@@ -3698,7 +3739,11 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		fx = "hex"
 	var col: Color = Vfx.EL.get(elem, Color("c8b8e8")) if elem != "" else UiStyle.CREAM
 	var thrown := fx.begins_with("flask") or fx.begins_with("bolt") or fx.begins_with("sand") or fx.begins_with("light") or fx == "wave"
-	var t0 := 0.0
+	var land_u := 0.5
+	var free_u := 0.5
+	if v.mp != null and not v.mp.act.is_empty():
+		land_u = float(v.mp.act.clip.get("impact", 0.5))
+		free_u = float(v.mp.act.clip.get("release", land_u))
 	var fx_done := false
 	if v.side == "hero" and fx in ["melee", "crush", "pierce"]:
 		_strike_in_front(v, float(res.impact) * (0.5 if v.mp != null and v.mp.reach_px > 0.0 else 0.75), float(res.dur) * 0.94)
@@ -3716,15 +3761,14 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		# a mark on a foe, a ward on a friend: it goes to them from his hand too
 		var there := targets.filter(func(tv): return tv != v)
 		if not there.is_empty():
-			await get_tree().create_timer(float(res.release) if fx.begins_with("hex") else float(res.impact)).timeout      # his arm is out
+			await _till(v, free_u if fx.begins_with("hex") else land_u, float(res.release) if fx.begins_with("hex") else float(res.impact))      # his arm is out
 			for i in range(1, there.size()):
 				_send(v, there[i], with)
 			await _send(v, there[0], with)
 		else:
-			await get_tree().create_timer(float(res.impact)).timeout
+			await _till(v, land_u, float(res.impact))
 	elif thrown:
-		await get_tree().create_timer(float(res.release)).timeout
-		t0 = float(res.release)
+		await _till(v, free_u, float(res.release))
 		var from := v.position + v.hand_point()
 		var first: UiUnit = targets[0] if not targets.is_empty() else null
 		if first != null:
@@ -3763,8 +3807,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		var hits: Array = res.get("hits", [])
 		if hits.size() > 1:
 			for i in hits.size():
-				await get_tree().create_timer(max(0.0, float(hits[i]) - t0)).timeout
-				t0 = float(hits[i])
+				await _till(v, float((res.at as Array)[i]), float(hits[i]))
 				var last: bool = i == hits.size() - 1
 				for tv in targets:
 					BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), last, int(_hurt.get(tv.unit_id, 0)), tv)
@@ -3779,13 +3822,17 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 			_motion_impact(fx, v, targets, effect, elem, col, true)
 			await get_tree().create_timer(0.12).timeout
 			return
-		await get_tree().create_timer(float(res.impact)).timeout
+		await _till(v, land_u, float(res.impact))
 	if fx == "quake":
 		Vfx.shake(field, 8.0, 0.3)
 	if fx in ["melee", "pierce", "crush", "quake"]:
 		_hang(v, targets, fx in ["crush", "quake"] or bool(v.mp.act.get("clip", {}).get("big", false)))
 	elif spell:
 		_hang(v, targets, fx == "bolt_big")
+	elif hostile and not on_own_side:      # a bolt, a flask, a pin in a doll: whoever has it feels it as it lands, not when the number comes up
+		_recoil(v, targets, fx.ends_with("_big"))
+	if fx.begins_with("flask") and _powder != "" and not targets.is_empty():
+		_powder_goes(targets)
 	_motion_impact(fx, v, targets, effect, elem, col, false)
 	await get_tree().create_timer(0.1 if hostile and not on_own_side else 0.22).timeout   # the number comes up with the blow, not after it
 

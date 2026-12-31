@@ -1919,7 +1919,7 @@
 },
 {
 "name": "108_hull",
-"bone": "hull",
+"bone": "root",
 "z": 108,
 "pos": [
 34.8,

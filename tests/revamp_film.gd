@@ -6,7 +6,7 @@ extends SceneTree
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	SaveIO.dir = "user://test_saves_film"
-	root.size = Vector2i(1600, 1000)
+	root.size = Vector2i(1600, 1000) if OS.get_environment("SMALL") == "" else Vector2i(960, 600)   # SMALL=1: a third of the pixels
 	seed(5)
 	Tutor.quiet = true
 	var m = load("res://scenes/main.tscn").instantiate()
@@ -29,6 +29,11 @@ func _initialize() -> void:
 	if a.size() > 2:
 		Data.ENCOUNTERS[idx]["enemies"] = Array(String(a[2]).split(","))
 	m._start_encounter(idx)
+	if OS.get_environment("PLAIN") != "":   # PLAIN=1 (with OSTIUM_FLAT=1): no room, no hands, for a first look at a third of the time
+		RenderingServer.set_default_clear_color(Color(0.36, 0.39, 0.39))
+		for x in [m.room_root, m.room_front, m.hand_layer, m.stage_shade, m.belt_layer, m.flair_motes]:
+			if x != null:
+				x.visible = false
 	for e in m.s.enemies:
 		e.hp = 400
 		e.max_hp = 400

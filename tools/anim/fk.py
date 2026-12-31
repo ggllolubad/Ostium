@@ -188,3 +188,38 @@ def touch(key, pose, side, prop, on, at, way):
     du = _wrap(math.degrees(u) - _ang((e0[0] - s0[0], e0[1] - s0[1])) - par)
     df = _wrap(_ang((h[0] - e[0], h[1] - e[1])) - _ang((hv[0] - e0[0], hv[1] - e0[1])) - par - du)
     return {U: round(du, 1), F: round(df, 1), H: round(_wrap(math.degrees(turn) - par - du - df), 1)}
+
+
+def reach(key, pose, side, goal, prop=None, way=None, pel=(0, 0), bend=None, names=None, turn=None):
+    """A foe's arm set so that its hand is at `goal`, a place in the picture as drawn (rig px), whatever `pose` (authored offsets) has the body do. prop, way: what it holds points that way
+    (0 toward the heroes, 90 down, -90 up, 180 back). pel: as in the key. bend: -1 or 1 to turn the elbow the other way. names: other bones than upperarm_/forearm_/hand_<side>.
+    turn: how far the hand itself is turned from how it was drawn, on the screen (0: as drawn, whatever the arm does; more: its lower side toward the heroes)."""
+    r = _rigs.setdefault(key, Rig(key))
+    B = r.B
+    U, F, H = names or ("upperarm_" + side, "forearm_" + side, "hand_" + side)
+    act = {b: -v for b, v in pose.items() if b not in (U, F, H)}
+    par = B[U]["parent"]
+    s0, e0, h0 = B[U]["pivot"], B[F]["pivot"], B[H]["pivot"]
+    s = r.apply(par, act, s0) if par else tuple(s0)
+    want = (goal[0] + pel[0], goal[1] - pel[1])
+    l1, l2 = math.dist(s0, e0), math.dist(e0, h0)
+    far = math.dist(s, want)
+    if far > l1 + l2 + 3:
+        print(f"reach: {key} {side} {goal} falls {far - l1 - l2:.0f} px short")
+    d = min(max(far, abs(l1 - l2) + 0.01), l1 + l2 - 0.01)
+    k = bend or math.copysign(1, (e0[0] - s0[0]) * (h0[1] - e0[1]) - (e0[1] - s0[1]) * (h0[0] - e0[0]))
+    a = math.atan2(want[1] - s[1], want[0] - s[0])
+    u = a - k * math.acos(max(-1, min(1, (l1 * l1 + d * d - l2 * l2) / (2 * l1 * d))))
+    e = (s[0] + l1 * math.cos(u), s[1] + l1 * math.sin(u))
+    h = (s[0] + d * math.cos(a), s[1] + d * math.sin(a))
+    pw = r.world(act, par) if par else 0.0
+    du = _wrap(math.degrees(u) - _ang((e0[0] - s0[0], e0[1] - s0[1])) - pw)
+    df = _wrap(_ang((h[0] - e[0], h[1] - e[1])) - _ang((h0[0] - e0[0], h0[1] - e0[1])) - pw - du)
+    out = {U: round(-du, 1), F: round(-df, 1)}
+    if turn is not None:
+        out[H] = round(-_wrap(-turn - pw - du - df), 1)
+    if prop and way is not None:
+        tip = _tips.setdefault((key, prop), _far(key, prop))
+        p = B[prop]["pivot"]
+        out[H] = round(-_wrap(180 - way - _ang((tip[0] - p[0], tip[1] - p[1])) - pw - du - df), 1)
+    return out
