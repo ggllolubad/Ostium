@@ -254,8 +254,8 @@ static func hex_mark(layer: Node, pos: Vector2, col: Color) -> void:
 	burst(layer, pos, Color("2b1d2e", 0.9), {"amount": 16, "radial": -180.0, "vmin": 0.0, "vmax": 10.0, "emit_r": 60.0, "life": 0.45, "smax": 0.5, "gravity": Vector2.ZERO})
 
 ## Sand streaming from the Oracle's glass to the target; awaitable.
-static func sand(layer: Node, from: Vector2, to: Vector2, dur := 0.3) -> void:
-	await LightThreads.send(layer, from, to, dur, true)
+static func sand(layer: Node, from: Vector2, to: Vector2, dur := 0.3, big := false) -> void:
+	await LightThreads.send(layer, from, to, dur, true, big)
 
 const LightThreads := preload("res://scripts/light_threads.gd")
 ## Threads of gold light from an open palm, over the heads of friends; awaitable.

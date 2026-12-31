@@ -3751,7 +3751,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 							else:
 								await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
 				"sand", "sand_big", "sand_wave":
-					await Vfx.sand(fx_layer, from, to, 0.3)
+					await Vfx.sand(fx_layer, from, to, 0.36, fx != "sand")
 				"light", "light_big", "light_wave":
 					await Vfx.light(fx_layer, from, to, 0.30, fx != "light")
 				"":

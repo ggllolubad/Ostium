@@ -1,6 +1,6 @@
 extends Node2D
 ## What leaves the Vessel's open hand and the Oracle's glass. LIGHT: a handful of bright threads that rise out of the palm, go over the heads of whoever stands
-## between, and come down together into one place. SAND: the same way, poured: a rope of grains that falls apart as it lands. Drawn, never a texture pulled
+## between, and come down together into one place. SAND: the same way, poured: a rope of fine grains and dust that falls apart as it lands. Drawn, never a texture pulled
 ## out of shape. Nothing here crosses a friend's body: the way is always a bow, higher the farther it goes.
 const Self := preload("res://scripts/light_threads.gd")
 const GOLD := Color(1.0, 0.80, 0.42)
@@ -28,8 +28,12 @@ static func send(layer: Node, from: Vector2, to: Vector2, secs: float, is_sand :
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		n.material = m
 	n._rng.seed = int(from.x * 7.0 + to.x * 13.0) + 5
-	for i in (64 if is_sand else (8 if big else 6)):
-		n._way.append([n._rng.randf_range(0.82, 1.16), n._rng.randf_range(-1.0, 1.0), n._rng.randf_range(0.0, 0.42 if is_sand else 0.16), n._rng.randf() * TAU, n._rng.randf_range(0.7, 1.3)])
+	if is_sand:      # hundreds, and fine: sixty big round ones were coins (Cole, 2026-12-31)
+		for i in (520 if big else 380):
+			n._way.append([n._rng.randfn(1.0, 0.045), n._rng.randfn(0.0, 0.42), n._rng.randf_range(0.0, 0.46), n._rng.randf() * 0.7, n._rng.randf_range(0.7, 1.35)])
+	else:
+		for i in (8 if big else 6):
+			n._way.append([n._rng.randf_range(0.82, 1.16), n._rng.randf_range(-1.0, 1.0), n._rng.randf_range(0.0, 0.16), n._rng.randf() * TAU, n._rng.randf_range(0.7, 1.3)])
 	layer.add_child(n)
 	await layer.get_tree().create_timer(secs * 1.16).timeout
 
@@ -44,9 +48,9 @@ func _process(delta: float) -> void:
 	t += delta
 	if not _landed and t >= dur * 1.16:
 		_landed = true
-		for i in (22 if sand else 12):
+		for i in (130 if sand else 12):
 			var ang := _rng.randf_range(-PI * 0.95, -PI * 0.05)
-			_bits.append([b + Vector2(_rng.randf_range(-9, 9), _rng.randf_range(-12, 12)), Vector2(cos(ang), sin(ang)) * (_rng.randf_range(40, 150) if sand else _rng.randf_range(14, 60)), _rng.randf_range(0.35, 0.8), _rng.randf_range(1.2, 2.6)])
+			_bits.append([b + Vector2(_rng.randf_range(-9, 9), _rng.randf_range(-12, 12)), Vector2(cos(ang), sin(ang)) * (_rng.randf_range(20, 130) if sand else _rng.randf_range(14, 60)), _rng.randf_range(0.35, 0.8), _rng.randf_range(0.6, 1.2) if sand else _rng.randf_range(1.2, 2.6)])
 	for q in _bits:
 		q[0] += q[1] * delta
 		q[1].y += (520.0 if sand else -18.0) * delta
@@ -58,17 +62,23 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	if sand:
+		# the pour itself, a soft rope of dust, dark under pale so that it shows before a bright window as well as before a dark wall
+		var h := clampf(t / dur / 0.70, 0.0, 1.0)
+		var e := clampf((t / dur - 0.40) / 0.74, 0.0, 1.0)
+		if h > e:
+			var mean := [1.0, 0.0, 0.0, 0.35, 1.0]
+			_thread(mean, e, h, 20.0, Color(0.36, 0.27, 0.16, 0.16))
+			_thread(mean, e, h, 12.0, Color(0.72, 0.60, 0.40, 0.20))
+			_thread(mean, e, h, 5.0, Color(0.84, 0.74, 0.54, 0.34))
 		for w in _way:
-			var u := (t / dur - float(w[2])) / 0.74
-			for k in 3:      # each grain with two behind it
-				var v := u - 0.035 * k
-				if v > 0.0 and v < 1.0:
-					var r := (3.2 - 0.6 * k) * float(w[4])
-					if k == 0:      # a dark edge, or it is lost before a bright window; and some of them glint
-						draw_circle(_point(w, v), r + 1.3, Color(0.30, 0.18, 0.06, 0.55))
-					draw_circle(_point(w, v), r, Color(0.93, 0.74, 0.36, (0.95 - 0.28 * k) * minf(1.0, v * 8.0)))
-					if k == 0 and sin(t * 40.0 + float(w[3]) * 3.0) > 0.55:
-						draw_circle(_point(w, v), r * 0.6, Color(1.0, 0.97, 0.82))
+			var u := (t / dur - float(w[2])) / 0.70
+			if u <= 0.0 or u >= 1.0:
+				continue
+			var p := _point(w, u)
+			var way := (p - _point(w, maxf(0.0, u - 0.02))).normalized()
+			var k := float(w[4])
+			var shade := Color(0.55, 0.42, 0.25).lerp(Color(0.93, 0.85, 0.66), (k - 0.7) / 0.65)      # each grain its own dun, some catch the light
+			draw_line(p - way * 4.2 * k, p, Color(shade, 0.92 * minf(1.0, u * 10.0)), 1.5 * k)
 	else:
 		for w in _way:
 			var head := clampf((t / dur - float(w[2])), 0.0, 1.0)
@@ -82,7 +92,7 @@ func _draw() -> void:
 				draw_circle(_point(w, head), 3.4, Color(PALE, 0.5))
 	for q in _bits:
 		if q[2] > 0.0:
-			draw_circle(q[0], q[3], Color(0.90, 0.80, 0.56, minf(1.0, q[2] * 3.0)) if sand else Color(PALE, minf(0.9, q[2] * 1.8)))
+			draw_circle(q[0], q[3], Color(0.80, 0.69, 0.48, minf(0.95, q[2] * 3.0)) if sand else Color(PALE, minf(0.9, q[2] * 1.8)))
 	if _landed and not sand:      # a soft bloom where it goes in, no ring
 		var s := (t - dur * 1.16) / 0.5
 		if s < 1.0:

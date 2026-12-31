@@ -141,6 +141,7 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Barrow Draugr, Tide Crab, grader, *missed*: statues. The dead do not breathe, but their weight goes from foot to foot (`motion_life.gd`); a crab darts to the side and stops.
 - 2026-12-31, engine, *mine*, found by the tests: two new words in a set ("spin", "level") were already in use for something else, one of them as the name of a clip. **Search every script and set for a word before giving it a meaning.**
 - 2026-12-31, Vessel, *mine*, found by the tests: his new blows would have spilt what he carries. The far hand of the Vessel stays within 11 degrees of level (`_held_level`, `level_hand`).
+- 2026-12-31, Oracle's sand, Cole, *seen*: "why is the Oracle throwing coins?" The grader had written "they read as beads" and I handed it over at B+. Cause: when the grains were lost before the bright window I made them bigger, rounder, gold and outlined, which is what a coin is. Now 380 to 520 fine streaks of dun over a soft rope of dust, dark under pale. **What cannot be seen is given more of itself or something behind it, not a new size.** A grader's word for what a thing looks like (beads, beak, board) is a fault, whatever the grade.
 - 2026-12-31, folk, *mine*: long steps put the thigh out through a drawn tunic. A skirted figure takes short steps with a low knee (`gait`).
 
 ## 4. Scoreboard
