@@ -53,6 +53,8 @@ static func news(lines: Array) -> Array:
 		var s := String(t)
 		if s.contains(" ostia earned below, raised "):       # the slip by the Ostia says how much; how it was counted is on the page held up
 			continue
+		if s.begins_with("Two descents: "):                       # the same: which two they were is said there
+			continue
 		if s.begins_with("[b]A new calling comes to the abbey: "):
 			if not called.is_empty():
 				out.append("[b]%s at the gate: %s.[/b]" % ["A new calling" if called.size() == 1 else "New callings", _list(called)])
@@ -223,7 +225,7 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 	for i in mini(4, gone.size()):
 		var k: int = [1, 2, 0, 3][i]
 		s.piece("gone_%d" % k)
-		s.write("gone_%d" % k, [[first(gone[i]), 25, INK], ["fallen" if gone[i].get("lent", false) else "Shattered", 20, REDINK, true]], 1.0)
+		s.write("gone_%d" % k, [[first(gone[i]), 30, INK], ["fallen" if gone[i].get("lent", false) else "Shattered", 25, REDINK, true]], 1.0)
 		var r := SettingOut.join(s.spot("gone_%d" % k), s.spot("wick_%d" % k), 0.0)
 		SettingOutPages._note(s, r, "%s fell below.%s" % [gone[i].name, "" if gone[i].get("lent", false) else "\nCarried home Shattered: Sister Wenna mends them while others go down."])
 		var w := s.spot("wick_%d" % k)
@@ -232,8 +234,8 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 	if not Run.r.get("opened", []).is_empty():
 		s.piece("key")
 		SettingOutPages._note(s, s.spot("key"), "The key of %s." % _list(Run.r.opened.map(func(w): return String(Data.WORLDS[w].name))))
-	s.heap(int(e.ostia), "heapc")
 	s.piece("won")
+	s.heap(int(e.ostia), "heapc")               # over the slip's own bit of table
 	s.write("won", [["+%d Ostia" % int(e.ostia), 25, REDINK], ["%d in all" % int(Run.meta.ostia), 21, INK, true]], 1.0)
 	var fresh: Array = e.fresh
 	if not fresh.is_empty():
@@ -276,8 +278,8 @@ static func _lies(face: Array, cam: TableSet.Cam) -> Rect2:
 	return r
 
 # ================================================================== they fell
-const CARRIED := [[-84.0, 672.0], [70.0, 664.0], [-46.0, 760.0], [84.0, 762.0]]
-const FOUND := [[-52.0, 796.0], [62.0, 790.0], [2.0, 768.0], [118.0, 758.0], [-112.0, 762.0], [30.0, 704.0]]
+const CARRIED := [[-88.0, 674.0], [52.0, 672.0], [-50.0, 760.0], [80.0, 762.0]]
+const FOUND := [[-46.0, 812.0], [46.0, 812.0], [-132.0, 806.0], [132.0, 806.0], [0.0, 806.0], [90.0, 780.0]]
 
 static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	var hs: Array = Run.r.heroes
@@ -390,12 +392,16 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 			continue
 		var d0: Dictionary = WrittenOn.things()["carry_" + k]
 		var g := WrittenOn.thing("carry_" + k, Color(0.92, 0.90, 0.90))
-		var z := (1.24 if lost.is_empty() else 0.92) * minf(1.0, 132.0 / float(d0.w[1]))
-		g.position = Vector2(800.0 + CARRIED[n][0], CARRIED[n][1] - (0.0 if lost.is_empty() else 20.0))
+		var z := (1.24 if lost.is_empty() else 0.80) * minf(1.0, 132.0 / float(d0.w[1]))
+		g.position = Vector2(800.0 + CARRIED[n][0], CARRIED[n][1] - (0.0 if lost.is_empty() else 14.0 + 0.32 * (CARRIED[n][1] - 670.0)))
 		g.scale = Vector2(z, z)
 		c.shadows.add_child(g)
 		WaystonePage._note(hits, WrittenOn.box("carry_" + k, g.position, z), "What %s carried. It is brought home with them." % first(h))
 		n += 1
+	if not lost.is_empty():                              # the last of the lantern's light lies on what is left there
+		var pool := SettingOut.glow_at(Rect2(560, 730, 480, 170))
+		pool.modulate.a = 0.62
+		c.shadows.add_child(pool)
 	n = 0
 	for q in lost:
 		var k := String(q.id) if q.has("id") else String(q.item.get("id", ""))

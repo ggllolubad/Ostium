@@ -274,11 +274,13 @@ func _build() -> void:
 	var rim := RIM * (1.0 + up + hop * 6.0)
 	var SX := nx
 	var SY := ny
+	var wn := _w * (1.0 if turned >= 1.0 or turned <= 0.0 else maxf(0.10, absf(cos(turned * PI))))      # on its edge it hardly throws one
+	(_shadow.material as ShaderMaterial).set_shader_parameter("half_size", Vector2(wn, _hh) * 0.5)
 	for j in SY + 1:
 		for i in SX + 1:
-			var x := (float(i) / SX - 0.5) * (_w + 2.0 * rim)
+			var x := (float(i) / SX - 0.5) * (wn + 2.0 * rim)
 			var y := (float(j) / SY - 0.5) * (_hh + 2.0 * rim)
-			var h := _height(x / _w + 0.5, y / _hh + 0.5) + thick * 0.5 + 0.05 * up + hop
+			var h := _height(x / wn + 0.5, y / _hh + 0.5) + thick * 0.5 + 0.05 * up + hop
 			var p: Vector3 = _p.at + _u * x + _v * y + Vector3(d.x, 0, d.y) * h
 			V.append(_p.cam.see(p))
 			U.append(Vector2(x, y))

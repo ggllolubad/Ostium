@@ -18,6 +18,7 @@ var why := {}
 var page := 0
 var crumbs: Node2D                # what is left of the wax lies under the cards
 var over: Node2D                  # and the whole seals over them
+var papers: Control
 var lies: Array = []              # [CardLie, its middle on the stage, its width, id, Wax]
 var slip_words: Control
 var slip_ink: LaidInk
@@ -54,7 +55,33 @@ func _ready() -> void:
 	_whole(table, "pack_sealed")
 	crumbs = Node2D.new()
 	add_child(crumbs)
-	for nm in ["head", "why", "all", "begin"]:                    # wax that flies so far slips under the papers, never over what is written
+	marks = Node2D.new()
+	add_child(marks)
+	begin_words()
+	var shown: Array = list.slice(page * PER, mini(list.size(), page * PER + PER))
+	var n := list.size()
+	_say("head", [["Unsealed in the Ledger", 36, REDINK], ["%s can now be found" % SettingOutPages.plural(n, "new card"), 25, INK, true]])
+	# --- the cards
+	var k := shown.size()
+	var cols := k if k <= 4 else ceili(k / 2.0)
+	var rows := 1 if k <= 4 else 2
+	var wide := 212.0 if rows == 2 else (410.0 if k == 1 else 262.0)
+	var gap := 296.0
+	var light := {"lamp": Vector3(MIDDLE - 1.1, 1.75, 11.0), "color": Color(1.0, 0.90, 0.76), "power": 1.35, "reach": 2.6, "fill": 0.36}
+	for i in k:
+		var row := int(i / cols)
+		var in_row: int = cols if row < rows - 1 or rows == 1 else k - cols
+		var at := Vector2(800.0 + (i % cols - (in_row - 1) * 0.5) * gap, 480.0 if rows == 1 else 308.0 + row * 344.0)
+		_card_at(String(shown[i]), at, wide, i, light)
+	over = Node2D.new()
+	add_child(over)
+	for q in lies:
+		if q[4] != null:
+			over.add_child(q[4])
+	papers = Control.new()
+	papers.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(papers)
+	for nm in ["head", "why", "all", "begin"]:                    # the papers once more over the wax: what flies so far slips under them, never over what is written
 		var r := HomePage._lies(S.face[nm], cam).grow(3.0)
 		var t := tex("pack_sealed")
 		var px := t.get_width() / DRAWN.x
@@ -68,32 +95,8 @@ func _ready() -> void:
 		q.size = r.size
 		q.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		q.set_meta("no_flair", true)
-		add_child(q)
-	marks = Node2D.new()
-	add_child(marks)
-	begin_words()
-	var shown: Array = list.slice(page * PER, mini(list.size(), page * PER + PER))
-	var n := list.size()
-	_say("head", [["Unsealed in the Ledger", 36, REDINK], ["%s can now be found" % SettingOutPages.plural(n, "new card"), 25, INK, true]])
-	# --- the cards
-	var k := shown.size()
-	var cols := k if k <= 4 else ceili(k / 2.0)
-	var rows := 1 if k <= 4 else 2
-	var wide := 212.0 if rows == 2 else (330.0 if k == 1 else 262.0)
-	var gap := 296.0
-	var light := {"lamp": Vector3(MIDDLE - 1.1, 1.75, 11.0), "color": Color(1.0, 0.90, 0.76), "power": 1.35, "reach": 2.6, "fill": 0.36}
-	for i in k:
-		var row := int(i / cols)
-		var in_row: int = cols if row < rows - 1 or rows == 1 else k - cols
-		var at := Vector2(800.0 + (i % cols - (in_row - 1) * 0.5) * gap, 480.0 if rows == 1 else 308.0 + row * 344.0)
-		_card_at(String(shown[i]), at, wide, i, light)
-	over = Node2D.new()
-	add_child(over)
-	for q in lies:
-		if q[4] != null:
-			over.add_child(q[4])
+		papers.add_child(q)
 	# --- what is said below, and the ways on
-	_foot()
 	var a := spot("all")
 	hand(ui._btn("Break every seal", a.position, a.size, break_all, hits, ""), a, 0.30)
 	var b := spot("begin")
@@ -125,10 +128,11 @@ func spot(name: String, _from := "") -> Rect2:
 func _say(name: String, lines: Array, tall := 1.0) -> void:
 	WrittenOn.lay(words, nets, WrittenOn.net(S.face[name], cam), lines, tall, HORIZONTAL_ALIGNMENT_CENTER, name)
 
-## "Break every seal", for as long as one is whole.
-func _foot() -> void:
-	var left := lies.filter(func(q): return q[4] != null and not q[4].going).size()
-	_say("all", [["Break every seal" if lies.size() > 1 else "Break the seal", 25, Color(INK, 1.0 if left > 0 else 0.35)]])
+## What stands on the slip at the left: "Break every seal", for as long as one is whole.
+func _foot() -> Array:
+	if lies.any(func(q): return q[4] != null and not q[4].going):
+		return ["Break every seal" if lies.size() > 1 else "Break the seal", 25, INK]
+	return ["All seals broken" if lies.size() > 1 else "The seal is broken", 24, Color(INK, 0.62), true]
 
 # ------------------------------------------------------------------ a card and its wax
 func _card_at(cid: String, at: Vector2, wide: float, i: int, light: Dictionary) -> void:
@@ -200,6 +204,9 @@ func break_one(i: int, wait: float) -> void:
 	UiFeel.seal(0.0, Vector2(-1, -1), 0.05)
 	Sfx.play("card.pick", {"pitch": 1.0 + 0.04 * (i % 4)})
 	var c: CardLie = q[0]
+	move_child(c, crumbs.get_index() + 1)                       # its wax springs over this card alone: every other card lies above it
+	wax.reparent(self)
+	move_child(wax, c.get_index() + 1)
 	wax.fly(crumbs)
 	await get_tree().create_timer(0.02 if UiStyle.reduced_motion() else 0.36).timeout        # they are off it before it turns
 	if not is_inside_tree():
@@ -271,7 +278,7 @@ func _tell(cid: String, fin := "") -> void:
 		slip_ink.queue_free()
 		slip_words.queue_free()
 	slip_words = WrittenOn.sheet(self)
-	var lines := [["Press a card to break its seal", 29, INK]]
+	var lines := [["Press %s to break its seal" % ("a card" if lies.size() > 1 else "the card"), 29, INK]] if lies.any(func(q): return q[4] != null) else [["Point at a card to hold it up", 29, INK]]
 	if fin != "":
 		var r := ""
 		for k in FINISH:
@@ -299,13 +306,14 @@ func _tell(cid: String, fin := "") -> void:
 			lines.append(["%s, %s. Found from now on. Press for its upgrade." % [who, kind] if Data.CARDS.has(cid + "+") else "%s, %s. Found from now on." % [who, kind], 22, INK, true])
 	var N := []
 	WrittenOn.lay(slip_words, N, WrittenOn.net(S.face.why, cam), lines, 1.0)
+	WrittenOn.lay(slip_words, N, WrittenOn.net(S.face.all, cam), [_foot()], 1.0)
 	slip_ink = LaidInk.new().setup(self, [slip_words], LaidInk.BIT << 1)
 	slip_ink.fine = 1.6
 	slip_ink.deaf = true
 	slip_ink.nets = N
 	add_child(slip_ink)
-	move_child(slip_words, over.get_index() + 1)
-	move_child(slip_ink, over.get_index() + 2)
+	move_child(slip_words, papers.get_index() + 1)
+	move_child(slip_ink, papers.get_index() + 2)
 
 ## The wax on one card. Its pictures are measured in radii of the seal (seals.json).
 class Wax extends Node2D:
@@ -385,7 +393,7 @@ class Wax extends Node2D:
 			get_parent().add_child(Glitter.new().burst(position, rad, fin))
 		var r := RandomNumberGenerator.new()                    # no two of them fall alike
 		r.seed = hash(seed_ * 7919 + int(position.x) * 31 + int(position.y))
-		_twist(r.randf_range(-1.25, 1.25), r.randf_range(0.92, 1.12), (n - a) / float(SealedCards.Q.fps) * 0.62)
+		_twist(r.randf_range(-1.25, 1.25), r.randf_range(0.84, 0.97), (n - a) / float(SealedCards.Q.fps) * 0.62)
 		var t := create_tween()
 		for f in range(a + 1, n):
 			t.tween_callback(show_frame.bind(f))
@@ -401,7 +409,7 @@ class Wax extends Node2D:
 		var r := RandomNumberGenerator.new()
 		r.seed = hash(seed_ * 7919 + int(position.x) * 31 + int(position.y))
 		rotation = r.randf_range(-1.25, 1.25)
-		var z := r.randf_range(0.92, 1.12)
+		var z := r.randf_range(0.84, 0.97)
 		scale = Vector2(z, z)
 		show_frame(int(SealedCards.Q.n) - 1)
 		going = true

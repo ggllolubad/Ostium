@@ -389,8 +389,9 @@ func heap(n: int, of := "heap") -> void:
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_SCALE
 	var full := Vector2(b[2] - b[0], b[3] - b[1])
-	t.size = full * 0.76                          # it stands clear of the names behind it
-	t.position = Vector2(b[0] + full.x * 0.12, b[3] - t.size.y - (14.0 if of == "heap" else 20.0))
+	var z := 0.76 if of == "heap" else 0.70
+	t.size = full * z                             # it stands clear of the names behind it
+	t.position = Vector2(b[0] + full.x * (1.0 - z) * (0.5 if of == "heap" else 0.62), b[3] - t.size.y - (14.0 if of == "heap" else 20.0))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_meta("no_flair", true)
 	table.add_child(t)
