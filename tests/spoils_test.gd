@@ -22,6 +22,8 @@ func _initialize() -> void:
 	ok(SpoilsView.on("belfry") and not SpoilsView.on("no_such_room"), "a room with its floor uses it, another keeps the sheets")
 	await cards()
 	await loot()
+	await late()
+	await endless_gear()
 	await pages()
 	await levels()
 	await reload()
@@ -151,6 +153,43 @@ func loot() -> void:
 	ok(Run.r.pending.size() == 1, "only as many relics lie there as can be carried")
 	await click("Press on")
 	ok(Run.r.relics.size() == Run.relic_cap(), "the cap holds")
+
+## What comes to be owed while the floor stands is told what it is and laid down with the rest.
+func late() -> void:
+	await won("foe", [{"kind": "card", "hero": 0}, {"kind": "rune"}])
+	var v: SpoilsView = ui.spoils
+	Run.r.pending += [{"kind": "relic"}, {"kind": "gear"}]
+	await take(0)
+	ok(ui.spoils == v and Run.r.pending.size() == 3 and Run.r.pending.all(func(p): return String(p.get("id", "")) != ""), "a relic and gear owed since the floor was laid out are told what they are")
+	ok(v.loot.size() == 3 and v._loot().all(func(p): return v.loot.has(v._key(p))), "and lie there beside what lay there before")
+	ok(await click("Press on") and Run.r.relics.size() == 1 and Run.r.stash.size() == 1 and Run.r.runes.size() == 1 and ui.spoils == null, "and all of it is packed")
+
+## An endless vow's gear is queued at the waystone: the ruler's floor has gone by then, and a floor of the new world is laid out for it.
+func endless_gear() -> void:
+	await won("foe", [])
+	Endless.rehearse = true
+	ok(Abbey.start_descent(Endless.SHAPE, "drowned", 4242) == "", "an endless descent starts")
+	while Run.current_layer() < Run.layers() - 1:
+		Run.move_to(Run.node(Run.r.at).links[0])
+	var n: Dictionary = Run.node(Run.r.at)
+	var s := Combat.new_state_run(Run.combat_setup(), Run.lineup(n, Run.room_for(n)), 11)
+	s.outcome = "victory"
+	var sum: Dictionary = Run.after_combat(s, n)
+	Run.r.pending = [{"kind": "gear", "tier": "boss"}]
+	SpoilsView.open(ui, sum, n)
+	for k in 3:
+		await process_frame
+	ok(ui.spoils != null and await click("Press on") and ui.spoils == null and Endless.at_mark(), "the ruler's floor is gone at the waystone")
+	var had: int = Run.r.stash.size()
+	Run.r.endless.offer[0].reward = {"kind": "gear"}
+	ok(Endless.go_on(0) == "", "a vow is sworn for gear")
+	ui.show_map()
+	for k in 3:
+		await process_frame
+	var many: int = Run.living().size()
+	ok(ui.spoils != null and Run.r.pending.size() == many and Run.r.pending.all(func(p): return p.has("id")), "its gear lies on a floor, a piece for each hero")
+	ok(await click("Press on") and Run.r.stash.size() == had + many and ui.spoils == null, "and is packed")
+	Endless.rehearse = false
 
 func pages() -> void:
 	await won("foe", three())

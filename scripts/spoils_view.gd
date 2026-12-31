@@ -655,6 +655,7 @@ func _turn_of(hero: int) -> void:
 func step() -> bool:
 	if going:
 		return true
+	_late()
 	var q: Array = Run.r.pending
 	while not q.is_empty() and q[0].has("hero") and Run.r.heroes[q[0].hero].dead:
 		q.pop_front()
@@ -687,6 +688,15 @@ func step() -> bool:
 	_foot_buttons(p)
 	building = false
 	return true
+
+## A thing owed since the floor was laid out: it is told what it is and laid down with the rest.
+func _late() -> void:
+	if _loot().any(func(p): return not p.has("id")):
+		_order()
+	var ls := _loot()
+	for i in ls.size():
+		if not loot.has(_key(ls[i])):
+			_lay_loot(ls[i], i, ls.size())
 
 func _quiet_floor(on: bool) -> void:
 	for n in [things, marks, lying, words, foot]:
@@ -768,8 +778,9 @@ func _ready_card(cv: UiCard, c: CardLie, up: Rect2) -> void:
 			tw.tween_callback(func(): if is_instance_valid(cv) and cv._hover: cv.modulate.a = 1.0)
 		else:
 			cv.modulate.a = 0.0
-	cv.mouse_entered.connect(func(): show.call(true))
-	cv.mouse_exited.connect(func(): show.call(false))
+	# bound, not wrapped in another lambda: the card outlives this floor by a moment when it is taken, and a bound call goes with the floor
+	cv.mouse_entered.connect(show.bind(true))
+	cv.mouse_exited.connect(show.bind(false))
 
 ## The others step back while one is read.
 func _dim(but: Node) -> void:
