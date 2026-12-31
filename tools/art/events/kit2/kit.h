@@ -108,16 +108,21 @@ struct Sf { v3 p, q, n, v; float Z, px; v3 al, em; float wet, gl, ln, mirror, cl
 enum Kind { PLAIN, WOOD, STONE, ROCK, IRON, BRASS, GOLD, CLOTH, LEATHER, SKIN, HAIR, BONE, SNOW, ICE, MUD, WATER, GLOW, ROPE, WAX, STRAW, PAPER, VOIDK, GLASS, WEED };
 struct Mat { int k; v3 a, b; float wet = .1f, gl = 24, sc = 1; };    // a, b: its two colours; sc: scale of its marks
 static Mat mat(int k, uint32_t a, uint32_t b, float wet = .1f, float gl = 24, float sc = 1) { return {k, hex(a), hex(b), wet, gl, sc}; }
-struct Obj { std::function<float(v3)> f; Tf T; v3 c; float r; Mat m; int id; float k = .85f, seed = 0; float hat = -1 /* pen strokes in its shade: 0 none .. 1; -1: as its material has them */, pen = 1 /* its outline: 0 none (snow in the air, steam, light) .. 1 */; bool shad = true, eye = true; std::function<void(Sf &)> paint; std::function<v3(v3)> tex; int sub = 0; v3 hb = {0, 0, 0}; /* half sizes of a box that holds it, if one fits better than the ball */ };
+struct Obj { int part = 0; std::function<float(v3)> f; Tf T; v3 c; float r; Mat m; int id; float k = .85f, seed = 0; float hat = -1 /* pen strokes in its shade: 0 none .. 1; -1: as its material has them */, pen = 1 /* its outline: 0 none (snow in the air, steam, light) .. 1 */; bool shad = true, eye = true; std::function<void(Sf &)> paint; std::function<v3(v3)> tex; int sub = 0; v3 hb = {0, 0, 0}; /* half sizes of a box that holds it, if one fits better than the ball */ };
 static std::vector<Obj *> OB; static std::vector<Tf> TS = {{I3(), {0, 0, 0}}}; static int GID = 0, NID = 1; static float NSEED = 1;
 // things placed inside at(...) live in that thing's own space
 template <class F> static void at(v3 t, M3 R, F f) { const Tf &P = TS.back(); TS.push_back({mulM(P.R, R), toW(P, t)}); f(); TS.pop_back(); }
 template <class F> static void at(v3 t, F f) { at(t, I3(), f); }
+// what can be pressed in the game (Cole, 2026-12-30: "clickable objects/ body parts that let you decide for events"): everything added inside part("name", ...) carries that name; main.h writes who is seen where into <prefix>.p
+static std::vector<std::string> PARTS = {""}; static int PART = 0;
+template <class F> static void part(const char *n, F f) { int o = PART; size_t i = 1; while (i < PARTS.size() && PARTS[i] != n) i++; if (i == PARTS.size()) PARTS.push_back(n); PART = i; float sd = NSEED; f(); PART = o; NSEED = sd + 60.9f; /* whatever is taken from it, all that follows stays as it was */ }
+// GONE("name"): it has been taken already (EV_GONE=name,name): the picture of what is left
+static bool GONE(const char *n) { const char *e = getenv("EV_GONE"); return e && (std::string(",") + e + ",").find(std::string(",") + n + ",") != std::string::npos; }
 // everything added inside one(...) counts as one thing: no outline is drawn where its pieces meet
 template <class F> static void one(F f) { int o = GID; GID = NID++; f(); GID = o; }
 static v3 W(v3 q) { return toW(TS.back(), q); }                       // this space's point, in the world
 // add a shape: c, r a ball that holds all of it (own space). f(q): distance in own space. Returns it, to set .paint, .k (step care), .tex
-static Obj &add(v3 c, float r, Mat m, std::function<float(v3)> f) { Obj *o = new Obj; o->f = f; o->T = TS.back(); o->c = toW(o->T, c); o->r = r; o->m = m; o->id = GID ? GID : NID++; if (m.k == GLOW && r < .025f) o->pen = 0; /* motes, sparks, flakes: no line round them */ o->seed = NSEED; NSEED += 1.37f; OB.push_back(o); return *o; }
+static Obj &add(v3 c, float r, Mat m, std::function<float(v3)> f) { Obj *o = new Obj; o->f = f; o->T = TS.back(); o->c = toW(o->T, c); o->r = r; o->m = m; o->id = GID ? GID : NID++; if (m.k == GLOW && r < .025f) o->pen = 0; /* motes, sparks, flakes: no line round them */ o->seed = NSEED; o->part = PART; NSEED += 1.37f; OB.push_back(o); return *o; }
 // ---------------------------------------------------------------- the camera and the lights
 struct Cam { v3 e; M3 R; float f; } CAM; static int PW = 600, PH = 540;
 static void camera(v3 eye, v3 look, float fov, float tilt = 0) { v3 z = nrm(look - eye), x = nrm(cross(V(0, 1, 0), z)), y = cross(z, x); M3 R = {x, y, z}; CAM = {eye, mulM(R, roll(tilt)), PW / 2 / tanf(fov * PI / 360)}; }

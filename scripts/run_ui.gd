@@ -2484,6 +2484,10 @@ func show_event(n: Dictionary) -> void:
 		SickbedView.open(self, n)
 		Tutor.offer.call_deferred("event")
 		return
+	if EventPlace.ready_for(e):
+		EventPlace.enter(self, n)
+		Tutor.offer.call_deferred("event")
+		return
 	_writ(e.title, Run.world_name(), "", "event")
 	Tutor.offer.call_deferred("event")
 	_story_art(_event_art(e), STORY_ART_POS, STORY_ART_SIZE)
