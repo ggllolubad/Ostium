@@ -21,6 +21,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 - [ ] He stands: weight on his feet, no stiffness, and a path stands differently from its base.
 
 ## 2. What he wears and carries
+- [ ] What dangles (sash, pouch, padlock, charm, tassel, scabbard, hem, cape, hair) is its own layer on its own bone, hung from a point that can be seen, and whole behind and at its top, so that it can swing without a gap. Nothing gets bent or stretched.
 - [ ] Every piece is the real thing it is based on, and could work: it opens, straps on, hinges, hangs from something you can see. Follow every strap, hook and loop to its end: it goes round a thing that is drawn, and that thing hides its far side.
 - [ ] **Shields and weapons face the enemies** (Cole), to the right, turned to us only so far that they still show what they are.
 - [ ] Paths of one calling stand differently, each in a way that says who he is (Cole, 2026-12-30). As black shapes without hats, capes and weapons they are still different people.

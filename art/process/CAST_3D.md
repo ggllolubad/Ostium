@@ -3,6 +3,7 @@ For the maker's brief. The designs were settled in December 2026 and stay; the 3
 Add every new ruling here, with the date, the hour it is given.
 
 ## For all heroes
+- **Loose things are pieces of their own (Cole, 2026-12-31: "I want their kit to seem real and on them"; nothing drawn is bent or stretched).** Whatever dangles is its own layer on its own bone, set where it hangs from, with what lies behind it drawn. Existing bones keep names and parents. Long hair, sashes, tails, weed: a chain of two to four pieces. A wide hem or cape: three to five panels side by side. The animation swings them whole. Lists by figure: `tools/anim/loose.py` on `motion-revamp`, and the Project doc loose-things-for-3d. Still to do on the closed ones: Bulwark (mail skirt, pouch, padlock, rag on the door), Duelist (sash, scabbard, padlock) and the same things on their paths.
 - Ready for a dangerous delve: every one could hold his own (2026-12-16). Never frail, never someone who should not be down there.
 - A path's look follows how it plays, and paths read as different people at a glance (2026-12-16). Each has its own stance (2026-12-30: "own stances is a nice differentiation and gives another avenue to character and personality between paths").
 - The base is a touch plainer than its paths.
@@ -21,7 +22,7 @@ Cole, 2026-12-31: the surgeon's sleeves are rolled above the elbow, his saw hand
 ## To come, in this order
 | Hero | Key | What Cole wants |
 |---|---|---|
-| **Elementalist** | `elementalist` | more magical, not a scholar or priest, yet grounded and gritty. The only one of the four with a hood. Plainer than his paths. Holds the book; the course he is attuned to lives in his hand (truly animated, by the motion chat) |
+| **Elementalist** | `elementalist` | more magical, not a scholar or priest, yet grounded and gritty. The only one of the four with a hood. Plainer than his paths. Holds the book; the course he is attuned to lives in his hand (truly animated, by the motion chat). **Lightning is white with a blue-violet edge everywhere, never yellow or ochre** (Cole, 2026-12-31; on cloth or skin about `#5546c0`, lit `#b3acff`, heart near white): his lightning finger, the Catalyst's band and runes, beads, and later the Vessel. Loose pieces of their own: shoulder cape, red tassel, charm, bottle, amulet, hem of the robe |
 | Accumulator | `elementalist__accumulator` | the charge-porter: big metal vessel on his back, and the metal idea carried through the **whole** figure, not only the pack |
 | Catalyst | `elementalist__catalyst` | the living ward, the most magic-filled: creative runes on the body; the rest plainer, not boring. No book, casts with his hands alone |
 | Prismatic | `elementalist__prismatic` | the star-gazer: mantle of star charts, armillary sphere, casts through his staff. A grounded pointed hat; no crown, no round cowl. Not hunched forward |
