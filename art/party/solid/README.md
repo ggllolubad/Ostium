@@ -1,3 +1,5 @@
+**Start at `art/process/START_3D.md`.** What follows is the first day's notes on the look and the numbers behind it.
+
 # Heroes as solids (started 2026-12-30)
 Cole, 2026-12-30: the heroes' materials read flatter and with less depth than the newest foes'; they are what players see most and must be A+; no part of the designs is sacred; equipment must make sense (the Last Bastion's helm is a houndskull bascinet of about 1390; knees sit on the knee and look where it bends).
 
@@ -6,6 +8,7 @@ Why they looked flat: drawn on a 600 x 820 sheet where elite foes had 900 x 1100
 Every part is modelled, lit by one light with real shadows, then inked by `pen.c` (five tones a stuff). Grown from `art/process/trial3d`.
 `gcc -O3 -march=native -ffast-math -fopenmp -shared -fPIC pen.c -o pen.so -lm`; needs numba-free python: numpy scipy scikit-image opencv trimesh embreex.
 `OUT=<dir> python3 bulwark.py base|last_bastion 2.2` draws one (about 30 s). `zoom.py` close-ups, `two.sh` both side by side.
+Quicker: `art/process/solid/make.sh`.
 `parts.py`: plates on limbs, knees and elbows, sabaton, gauntlet on a haft, sheets, straps. `bulwark.py`, `last_bastion.py`: the figures.
 
 `OUT=<dir> python3 rig_out.py base|last_bastion .9` cuts one into the game's layers without any light (about 60 s); `room_sim.py` shows it in a room's light without the game; `tests/solid_shot.gd` walks it through a room in the game, `SIDE=hero tests/foe_strip.gd` shows every motion.

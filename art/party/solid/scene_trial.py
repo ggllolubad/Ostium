@@ -1,7 +1,7 @@
 import sys,cv2,json,pickle,numpy as np
-sys.path.insert(0,'/home/claude/ostium/art/party/solid')
+import os;H=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,H)
 from bulwark import shoot
-O='/tmp/claude-0/s/675732575513/scratchpad/';RM='/home/claude/ostium/assets/art/rooms/'
+O=os.environ.get('OUT','/tmp')+'/';RM=H+'/../../../assets/art/rooms/'
 SX,SY,OX,OY=2.0859,2.0425,-583.6,-48.;Z=1.5
 def room(n):
     rd=lambda k:cv2.imread(RM+n+'_'+k+'.webp',-1).astype(np.float32)/255;f,m,l=rd('far')[...,:3],rd('mid'),rd('low')

@@ -1,10 +1,10 @@
 #!/bin/bash
 # a small test copy of the game: only some figures, no card pictures
-cd /home/claude/ostium
-KEEP="$(ls assets/art/rigs_li | grep -E "^(bulwark|duelist|hexweaver|vessel|elementalist|alchemist|oracle|pursuivant|billman)") barrow_thane barrow_draugr thrall barnacle_knight thorn_knight eelkin bellringer"
+cd "$(dirname "$0")/../../.."; export SRC=$PWD PLAY=${PLAY:-~/play}
+KEEP="$(ls assets/art/rigs_li | grep -E "^(bulwark|duelist|hexweaver|vessel|elementalist|alchemist|oracle|pursuivant|billman)") barrow_thane barrow_draugr thrall barnacle_knight thorn_knight eelkin bellringer $MORE"   # MORE="key key": other foes to bring along
 python3 - "$KEEP" <<'P'
 import os,sys,shutil,filecmp
-S='/home/claude/ostium/';D=os.path.expanduser('~/play/');keep=set(sys.argv[1].split());n=0
+S=os.environ['SRC']+'/';D=os.environ['PLAY'].rstrip('/')+'/';keep=set(sys.argv[1].split());n=0
 skip=('.git','.godot','art','docs','tools','builds','node_modules','addons_src')
 mode=lambda p:[l for l in open(p) if l.startswith('compress/mode')]
 for r,ds,fs in os.walk(S):

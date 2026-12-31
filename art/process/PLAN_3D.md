@@ -38,4 +38,4 @@ Rooms: the 70 fight rooms are already built as solids. Grade each world's rooms 
 
 ## Moving to a new chat
 At a group's end, or when the chat gets heavy: push everything, bring this file and the Hub up to date, then give Cole the message below with X one higher. **This chat is number 1.**
-> Continue the Ostium 3D art pass. First name this chat "3D character art X" (rename_conversation). Clone ggllolubad/Ostium, branch `art-3d`, and read art/process/PLAN_3D.md, then the files it names. Never push to living-ink without asking me. Next: <the next job>.
+> Continue the Ostium 3D art pass. First name this chat "3D character art X" (rename_conversation). Clone ggllolubad/Ostium, branch `art-3d`, and read art/process/START_3D.md, then the files it names in that order. Run its set-up. Never push to living-ink without asking me. Next: <the next job>.

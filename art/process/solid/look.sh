@@ -6,13 +6,13 @@
 #   look.sh motions <out dir> <rig key> ...    every motion of a hero's set, one sheet a figure
 #   look.sh poses <out dir> <rig key> ...      where every bone is in every motion (ang_<key>.json), for zones.py and pose.py; once a figure, and again when motions change
 # One at a time: a lock keeps two callers apart. First use: `look.sh setup` (engine and first import, some ten minutes).
-R=/home/claude/ostium; G=~/godot/Godot_v4.3-stable_linux.x86_64; exec 9>/tmp/look.lock; flock 9; cd $R
-if [ ! -x $G ]; then mkdir -p ~/godot; (cd ~/godot; curl -sL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip; unzip -qo g.zip); fi
-bash art/process/solid/play_copy.sh >/dev/null; cd ~/play; $G --headless --path . --import > /tmp/look_import.log 2>&1
+R=$(cd "$(dirname "$0")/../../.." && pwd); export PLAY=${PLAY:-~/play}; G=${GODOT:-~/godot/Godot_v4.3-stable_linux.x86_64}; exec 9>/tmp/look.lock; flock 9; cd $R
+if [ ! -x $G ]; then mkdir -p "$(dirname $G)"; (cd "$(dirname $G)"; curl -sL -o g.zip https://github.com/godotengine/godot-builds/releases/download/4.3-stable/Godot_v4.3-stable_linux.x86_64.zip; unzip -qo g.zip); fi
+bash art/process/solid/play_copy.sh >/dev/null; cd $PLAY; $G --headless --path . --import > /tmp/look_import.log 2>&1
 # new pictures get their import settings here; the repository keeps them
 for f in $(cd assets/art/rigs_li; ls */*_n.webp.import */*_v.webp.import 2>/dev/null | sed "p;s/_[nv].webp/.webp/" | sort -u); do [ -f $R/assets/art/rigs_li/${f%.import} ] && ! grep -qs '^uid=' $R/assets/art/rigs_li/$f && cp assets/art/rigs_li/$f $R/assets/art/rigs_li/$f; done
 [ "$1" = setup ] && exit
-k=$1; o=$2; shift 2; mkdir -p $o; export SHOT_SIZE=1920x1200
+k=$1; o=$(mkdir -p $2; cd $2 && pwd); shift 2; export SHOT_SIZE=1920x1200
 run() { timeout 400 xvfb-run -a -s "-screen 0 1920x1200x24" $G --path . --resolution 1920x1200 --rendering-driver ${D:-opengl3} --script res://tests/$1 -- "${@:2}" 2>&1 | grep -i "script err\|shader err\|saved\|NO MOTION" | grep -v gfx_simple | head -12; }
 case $k in
 fight) D=${3:-opengl3} run path_fight_shot.gd $o/$(echo $1 | tr ':,' '-_')_$2.png $1 $2;;

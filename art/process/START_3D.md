@@ -1,0 +1,56 @@
+# 3D figures: start here
+Everything a person or a chat that knows nothing of the earlier ones needs to build Ostium's heroes, folk and foes to the same finish. Cole, 2026-12-31: "all of these checking tools and knowledge and learning cycles and material ... needs to be saved somewhere in GitHub for us to then pull on and be able to replicate these same results in a different chat without the knowledge of this chat."
+**Rule: if it is not in this repository, it is lost.** A script, a brief, a ruling of Cole's or a finding that only lives in a chat or a scratch folder goes in here the same hour.
+
+## In one paragraph
+Each figure is a solid model written in Python (metres, real gear), drawn in ink by our own pen (`pen.c`) from the fight's side-on angle, and cut into layers that the game's skeleton moves. The figure carries no light: the game's shader lights it from the room it stands in and then draws tones and hatching. The game itself stays 2D and side-on.
+
+## Set up (once a machine, about 10 minutes)
+```
+git clone -b art-3d https://github.com/ggllolubad/Ostium.git && cd Ostium
+bash art/process/solid/setup.sh
+```
+
+## Read, in this order
+| File | What it gives |
+|---|---|
+| `PLAN_3D.md` | the order of work, the state now, the standing rules, open risks |
+| `LESSONS_3D.md` | why faults happen, 21 rules with where they came from, **three rounds, not eight**, the learning loop, the scoreboard |
+| `ART_STANDARD_3D.md` | what A+ means; the list a figure is graded by |
+| `SOLID_FIGURES.md` | how to build one: units, kit, stuffs, order of steps, known faults |
+| `CAST_3D.md` | what Cole has ruled on each hero and path, and the order |
+| `solid/BRIEFS.md` | the instructions for the builder and for the grader, ready to use |
+| `grades/solid_*` | every grade so far and what was named |
+| `refs/3d/` | the closed figures as pictures: the finish to match |
+
+## The work on one calling (a hero and his three paths)
+1. **Brief** (5 lines at the top of the figure's file): which lessons matter here, what is new, one line of stance for each path, the real thing behind each piece of gear.
+2. **Rough:** `OUT=<scratch> bash art/process/solid/make.sh rough <figure> ...` Joints right in every motion, outlines apart. No detail before that.
+3. **Build** with parts of closed men from the kit (`parts.py` armour and straps, `people.py` heads, hands, arms, cloth, boots, `rough.py` fur, chain, ice).
+4. **Full:** `make.sh full <figure> ...`, then `make.sh fights <figure> ...`. The maker answers every zone sheet, "clean" or the fault, and grades himself.
+5. **Grade** by someone who did not make it, with the grader's brief: the whole list at once.
+6. **Mend the whole list**, compare the zone sheets before and after, close. Three rounds at most, then to Cole with a picture.
+7. **Show Cole every picture.** His word stands over the grader's.
+8. **Learn:** a line a fault in `LESSONS_3D.md` section 3, the scoreboard, the grades file; what was named twice goes into the kit or becomes a check. New closed men: a picture into `refs/3d/`.
+9. **Commit and push to `art-3d`** (`Patch-Note:` trailer, see CLAUDE.md), bring the Ostium Hub item up to date. Never push to living-ink without asking Cole.
+
+## Tools
+| Tool | What for |
+|---|---|
+| `solid/setup.sh` | a fresh machine made ready |
+| `solid/make.sh rough / full / fights` | model to sheets in one command |
+| `solid/look.sh fight / rooms / walk / motions / poses` | pictures out of the running game |
+| `solid/sheet.py` | a calling side by side, as black shapes, and in four rooms |
+| `solid/order.py`, `solid/figs.py` | which layer goes over which; which file a figure lives in |
+| `art/party/solid/zones.py` | **every joint, large, in every motion** |
+| `preflight.py` | loose pieces, feet under the floor, every motion large |
+| `ends.py` | straps whose end is in plain sight |
+| `noarm.py`, `armcheck.py` | what the near arm hides; whether it lies on the body or in it |
+| `pose.py`, `zoom.py` | one figure in some motions; close-ups |
+| `rig_out.py` | the model cut into the game's files |
+| `mk.sh` | builds the pen; run it after any change to `pen.c` |
+A finding of a check is answered with a picture, never with a sentence.
+
+## What is where
+Models and kit: `art/party/solid/`. The game's files they make: `assets/art/rigs_li/<key>/`, `data/rigs_li/<key>.json`. The light: `shaders/rig_solid.gdshader`, room light `data/rooms/*_stage.json`. Test scenes: `tests/path_fight_shot.gd`, `foe_strip.gd`, `rooms_shot.gd`, `solid_shot.gd`, `pose_dump.gd`. How characters move: Project doc `claude/ostium/movement-rules.md` and branch `motion-revamp`.
+Models are the source, pictures the product: any figure can be made again from its `.py` alone.
