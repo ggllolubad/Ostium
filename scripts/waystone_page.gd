@@ -135,8 +135,8 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
 	var short: bool = two or Endless.reward_text(rw).length() < 70          # a longer one starts higher, and ends above the seal
-	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), mini(31, int(31.0 * (leaf2.size.x - 26.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
-	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * (0.32 if short else 0.27), leaf2.size.x - 4, leaf2.size.y * (0.46 if short else 0.48)), 22 if two else 26, UiStyle.font_rm, INK)
+	_line(f2, _for(rw), Rect2(0, 0.0 if short else -leaf2.size.y * 0.03, leaf2.size.x, leaf2.size.y * (0.34 if short else 0.27)), mini(31 if short else 24, int(31.0 * (leaf2.size.x - 26.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
+	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else (Endless.reward_text(rw) if Endless.reward_text(rw).length() < 105 else RegEx.create_from_string(" \\([^)]*\\)").sub(Endless.reward_text(rw), "", true)), Rect2(2, leaf2.size.y * (0.32 if short else (0.25 if Endless.reward_text(rw).length() < 105 else 0.205)), leaf2.size.x - 4, leaf2.size.y * (0.46 if short else 0.48)), 22 if two else 26, UiStyle.font_rm, INK)
 	var laid: Array = []
 	var m: Array = T["vow_%d" % i].face2[54]                    # beside the words, half way down
 	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-56, 12)
@@ -148,6 +148,11 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	for q in things_of(rw):
 		if q[0] != "":
 			var t := c.put(q[0], at + Vector2(q[1], q[2]), false, q[3])
+			var room := Vector2(100, 92) if not two else Vector2(74, 58)         # whatever it is, it stays in its own place: beside the words, on the sheet
+			var fit := minf(1.0, minf(room.x / (t.box.size.x * float(q[3])), room.y / (t.box.size.y * float(q[3]))))
+			var off := t.box.get_center() * float(q[3]) * fit                      # and in the middle of it, wherever its own point is
+			c.take(t)
+			t = c.put(q[0], at + Vector2(q[1], q[2]) - off + Vector2(0, 0 if two else 4), false, float(q[3]) * fit)
 			t.tint = tint
 			laid.append(t)
 	# pressed: it is the one they mean to swear

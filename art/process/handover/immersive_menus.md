@@ -87,6 +87,10 @@ Cole: "i like the new mini healing event where the options are physical in the e
 - **The art pass, for every event, before it counts as done:** `python3 kit2/poke.py <id>` (bits of one thing poking through another; 30 of the 68 had some), then look at it at 2 to 3 times the size: hands (a real grip, joined to a wrist: `bareArm` under the cuff), neck and shoulders, faces, things that hover (take the floor's own height, not a number), things that repeat, outcomes. Then an outside grade of B+ or better.
 - **Known faults of the kit:** `hood(..., up = false)` makes a lump that eats the neck and reads as knuckles from above: leave it off and let the coat's collar show. A coat with `fold_` over about .020 tears near its hem. (Mended: every boot's sole ran on as a sliver past toe and heel, seen as thin sticks in many pictures; `bootD` in people.h.) The company stands along the foot of the stage from about y 895 on: keep pages and anything pale above that.
 
+- **A wrist that shows** is one piece of skin: melt `armD(p, P, i, -.002f)` into the hand's own `f` (see pilgrim_corpse.cpp). Two pieces side by side read as a doll's joint. Gloves have no nails: nail colour 0.
+- An elbow that stands up beside a lying body reads as a raised knee: lay the arm flat along the side.
+
 ## Small things settled that night
+- **Every reward a waystone can offer has been looked at on its sheet** (`tests/vow_rewards_shot.gd`, 168 of them): the thing is fitted into its own place whatever its size, long texts start higher and drop what stands in brackets (the tooltip has it all). Run it again after any change to that sheet, to a relic's words or to a relic's picture.
 - Five commissions have things of their own (`ink3/commission_things.py`). Vows and the path's cards: headings on one line, small print one size, nothing over the seal.
 - Turned back with finds left below: drawn in chalk on the cushion, with a slip of its own (`desk_turned`, cut `turned` in `desk_home.json`).
