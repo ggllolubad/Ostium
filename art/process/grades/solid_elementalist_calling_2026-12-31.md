@@ -3,7 +3,8 @@
 |---|---|---|---|---|---|
 | rough | bodies and joints, 58 minutes | | | | |
 | 1 | full build, 3 h 5 min; maker's own letters A-, B+, B+, B+/A-; independent grade | B | B+ | B | B |
-| 2 | loose pieces, new joints (1 h 40 min), then the whole list below | | | | |
+| 2 | loose pieces and new joints (1 h 40 min, medium), then the whole list of round 1 (4 h, high); graded by a new grader on high, rest / motion | A- / B+ | A- / B+ | B+ / B | A- / B |
+| 3 | the whole list of round 2, the last mend | | | | |
 
 Rough bodies and round 1 were made and graded on medium effort (Cole, 2026-12-31: high from here on). By START_3D.md they count as a first build: the whole list is made again by a new grader on high after round 2.
 
@@ -246,3 +247,319 @@ S = a player sees it. C = only in a close crop.
 6. The strength of the Catalyst's marks.
 
 Nothing in the repository was edited or committed. My crops are in /tmp/claude-0/-home-claude-ostium/2a9f88b9-f140-5f3a-9ae7-7c76e816dfa6/scratchpad/G/r1/.
+
+---
+# Round 2: the director's decisions on the second whole list (below)
+The grader is right on every S point; I looked at each large. What lies behind them:
+- **Most of it was made by the mends of round 2**: hidden cloth, printed shadows, loose pieces with corners. A loose piece is a small garment of its own: round corners, a slack hem, plain cloth behind it, and no shadow of it anywhere else.
+- **A part that belongs to a limb hangs from that limb** (Prismatic 1, Accumulator 3): the front of a robe from the far thigh, `g` about .55, as SOLID_FIGURES.md says of aprons.
+- **An arm is on one side of the body, whole** (Accumulator 6, Catalyst 5): upper arm, forearm and hand all behind the trunk's layers or all before them, in both motion sets.
+Rulings where there is a choice:
+- *Elementalist 1, 2:* a hand's breadth of sleeve is always seen between hand and body, cuff round the wrist, narrow wrist. If the hand laid over the book will not read, go back to the hand of round 1 (from below, fingers up over the cover), with the book higher and closer to the ribs. *3:* a plain pierced ball: upright ribs, one small stone at the foot. *8:* scorch from the hem upward, ragged. *13:* sign of void: an unbroken ring with a filled smaller disc set off its middle, touching the rim: no letter, no eye. *16:* the chain goes; the book has its strap. Vials: one empty, one cracked, uneven heights.
+- *Accumulator 7:* four fingers of different lengths, bent over the book's lower edge and up on to the cover, wrist in line with the forearm.
+- *Catalyst 1:* nothing on the temple; the face stays bare but for the line on the skull. *2:* heel up by about 4 units at most, sole bent at the ball, or flat. *8, 11, 12:* a line is one line from finger to ward: it breaks only at one drawn scar an arm. *24, 25* and skin: half a step darker, wraps a step darker.
+- *Prismatic 4:* the coat falls straight from the belt over the hips, chest wider than hips. *2:* over_again's piece ends in a round hem, never a point, in both sets.
+Closing: the maker looks at both motion sets, a new grader's check of the points and of what lies beside them, then all four go to Cole with pictures, open points named.
+
+## The second grader's whole list, on high effort
+
+**None of the four is an A yet.** The round of mending worked: most of the earlier list is gone. What stands in the way now is mostly new, and much of it was made by the mends (loose pieces, hidden cloth, printed shadows).
+
+| | At rest | In motion |
+|---|---|---|
+| Elementalist | A- (low) | B+ |
+| Accumulator | A- | B+ |
+| Catalyst | B+ | B |
+| Prismatic | A- (low) | B |
+
+**How to read this**
+- `o3` = cell 3 of the set in the game now. `n3` = cell 3 of the new set.
+- Pixels are inside the 360 px cell unless "calling" stands before them. They are good to about 10 px.
+- S = a player sees it. C = only in a close crop.
+- My first list was written before I opened the old grade: `/tmp/claude-0/-home-claude-ostium/2a9f88b9-f140-5f3a-9ae7-7c76e816dfa6/scratchpad/r3/first_pass.md`. The crops are beside it.
+
+---
+## Shared by several (mend once)
+| # | | Who and where | Wrong | Cure |
+|---|---|---|---|---|
+| G1 | S | Elementalist: coat panels under the satchel, o4,5,7,8,10,12,13, n6,7,8,11,13,14,18. Accumulator: back robe panel, o2,3,8,10,13, n6,18. Prismatic: robe under the cape, see P3 | The shadow of a loose piece stays printed on the cloth when the piece swings away: a dark block or black fringe with a hard edge | What lies under a loose piece gets no shadow from it (the `hang` rule), or only a wide soft one |
+| G2 | C | Near boot of Elementalist and Accumulator, foot_n, every cell; calling (90–300, 1500) and (930–1150, 1515) | The sole is bent like a rocker and has no heel block, only a ragged black stack behind. The far boot has a proper heel. He teeters | The far boot's sole and heel on the near foot, flat on the floor |
+| G3 | C | All near hands; Catalyst's far hand too, calling (2104,490), (2225,650) | A hard black line cuts straight across the finger roots or palm, like a glove seam | End the line halfway, or make it a soft crease |
+| G4 | C | Elementalist, Accumulator, Prismatic, all heads | The same three loose ticks as crow's feet on three men | Two thin tapering lines from the eye's corner, different on each |
+
+---
+## 1. ELEMENTALIST
+| # | | Where | Wrong | Cure |
+|---|---|---|---|---|
+| 1 | **S** | hand_f, elbow_f, belt, **all cells**; clearest hand_f o1 (188,194) and o14/n19; calling (600–640, 780–840) | **The far hand reads as a bare foot.** Four fingers are the toes, the long back of the hand the sole, and it ends in a round blind heel. The sleeve's red mouth lies beside the wrist, not round it | Narrow the wrist and run it into the sleeve. The mouth goes round the wrist, with its near lip over the skin |
+| 2 | **S** | hand_f n6 (165,190), o5, n8 (165,195); belt n6 | Same hand with no sleeve at all: a stump with a chain end beside the pomander | Sleeve mouth on the forearm's bone but drawn round the wrist, so some cloth always shows |
+| 3 | **S** | belt all; hand_f n6 (112,205); swing, pomander; fights | **The pomander is a face:** two dark slots for eyes, a blue stone for a nose, V-shaped bars for a mouth. Owl or cat | Plain upright bars, no slots, stone off the middle or gone |
+| 4 | **S** | shoulder_n, shoulder_f, neck o2,3,8,10,13, n2,5,6,11,13,14,16,18 | With the arm raised, the cape's loose piece is a stiff heart or tongue with a pointed lower end | Wider lower edge, a slack curve, no point; fade its rear edge into the cape |
+| 5 | **S** | shoulder_n, neck o9, n12 (neck n12 top corner (55,125), lower spur (90,340)) | Arm thrown back: the piece stands off like a wing with a peak at the top and a black spur below | Hold the top edge down on the shoulder, round both corners |
+| 6 | **S** | knee_f o12, n17 (135,190–305) | In the step the red lining ends as a straight vertical cut edge, free of the leg | Run the lining on behind the far leg |
+| 7 | S small | knee_f, belt o5,9,10,14, n4,8,12,13,16,19 | The lining is half dark with ruled strokes, half flat bright red, with a hard upright border | One tone, a few broad folds |
+| 8 | S small | knee_f, belt, all; hand_f n6 (110,340) | A sooty blot on the front panel under the fire sign, with a hard core: a hole or thumbprint | Remove it, or let the scorch run down from the hem in ragged form |
+| 9 | C | belt all; hand_f n6 (10,200) | The second vial's dark blue lower part has no glass outline and hangs below the loop as a loose blob | Draw the glass round the whole vial |
+| 10 | C | knee_f o3,4,5,8,12,13 and n6,7,8,13,14,16,17; o4 (138,190), n17 (138,190) | A black tick stands up above the bandage's rear corner in every deep bend | Carry the top turn round the back, or drop that line |
+| 11 | C | hand_f n5,11,16; n11 (83,165) | A pale square patch on the far sleeve beside the cuff | Same tone as the sleeve |
+| 12 | C | neck, shoulder_n o3,10,13, n6,14,18; neck o3 (150,165) | The cape piece's upper edge is double and ragged under the chin | One clean edge |
+| 13 | C | calling (290,560) | The violet sign is whole now but reads as a cent sign or a letter, and lies on its side when the arm lifts | A shape no alphabet has |
+| 14 | C | knee_n all; calling (280,1245) | The lightning sign is weak: a thin bolt with loose specks | One bold bolt, no specks |
+| 15 | C | knee_n o8 | The coat's back panels fan apart and the near leg wrap shows between them | Overlap the panels further |
+| 16 | C | hand_f all | The chain hangs from the wrist's far side; what it goes round is never seen | Show one link crossing the wrist |
+
+**Zones**
+| Zone | Now | New |
+|---|---|---|
+| shoulder_n | 2,3,8,10,13 no. 4; 9 no. 5; rest clean | 2,5,6,11,13,14,16,18 no. 4; 12 no. 5; rest clean |
+| shoulder_f | same cape piece; the far shoulder itself is clean, 14 too | same; clean |
+| elbow_n | clean | clean |
+| elbow_f | joint clean; no. 1 in all, 5 no. 2 | joint clean; no. 1; 6, 8 no. 2; 5,11,16 no. 11 |
+| hand_n | clean but for G3 | the same |
+| hand_f | faulty in all | faulty in all; 6, 8 worst |
+| neck | hood and nape clean; 3,10,13 no. 12; 9 no. 5 | clean; 6,14,18 no. 12; 12 no. 5 |
+| belt | pomander, vial in all; G1 | the same |
+| knee_n | G1; 8 no. 15 | G1; rest clean |
+| knee_f | tick 3,4,5,8,12,13; lining 5,9,10,14; cut 12 | tick 6,7,8,13,14,16,17; lining 4,8,12,13,16,19; cut 17 |
+| foot_n | G2 in all | G2 in all |
+| foot_f | clean; 12 no. 6 at the upper edge | clean; 17 the same |
+
+**To A+:** first the far hand (1, 2), then the pomander, the cape piece (4, 5), the lining (6, 7) and G1. The rest is small.
+
+---
+## 2. ACCUMULATOR (still the most finished)
+| # | | Where | Wrong | Cure |
+|---|---|---|---|---|
+| 1 | **S** | all heads; neck n1 (268,130); hand_f o14, n19; calling (1455,480) | The moustache is one brush that starts behind the mouth and juts past the nose, with a red-brown notch behind it. It reads as **an open mouth with a grey tongue** | Hang it from under the nose, tip at the mouth's corner; skin tone behind it |
+| 2 | **S** | belt, knee_n, knee_f o3,7,11, n9,10,11,12,15,19; belt n11 (290,330); swing coat_b +11 | A plain brown strip with a square cut end hangs below the plated hem | Make the under-panel shorter than the hem and run it round behind |
+| 3 | **S** | knee_f o4,5,7,8,12,14, n4,7,8,12,13,14,16,17,19; o4 (270,110–240), n17 (275,100–220) | The far front of the robe comes out as a **second hump**, a knee where no leg is. In the step it stands far ahead of the leg | Let it follow the far thigh by half; hang it straight, no knee pressed into it |
+| 4 | **S** | belt, knee_f o3,7, n9,10,11,12,15,19; belt n11 (290,190–275), knee_n n9 (285,60–130) | A free black stroke in the middle of the robe beside the apron's edge | It is the apron's old edge line. Take it off the robe |
+| 5 | C | knee_f all; o4 (130,215–290) | A short black upright stroke that starts from nothing above the hem | A fold that runs to the hem, or none |
+| 6 | **S** | hand_f, elbow_f n6; belt n6 (250,130) | Arm forward: the far elbow is a pale cap in front of the belt while the upper arm is behind the coat. Dislocated | Upper arm and forearm on one side of the coat |
+| 7 | **S** | hand_f all; n1 (195–270, 100–180) | The far hand is four straight equal pickets bent square off the forearm | Bend them over the book's edge, unequal lengths, wrist in line |
+| 8 | S small | neck, shoulder_n o4,5, n7,8, slightly n4; neck o5 (175,85) | In the death the scarf's nape stands up as a horn over a black ribbed hollow | A closed round back to the scarf, no ribs |
+| 9 | S small | belt o3,7, n6,10,11 | The hammer swings almost level with its loop, clear of the apron | Limit it to about 25 degrees |
+| 10 | S small | belt, hand_f n5,11,16; belt n11 (280,115) | The belt ends as a square block before the body does, and the leather edge peaks above it | Turn the belt round behind the body, over the leather |
+| 11 | C | elbow_f, hand_f o14 (165,185), n19, n11; pale rim at rest n1 (55,135) | The far elbow is a separate cap: pale rim, tone step, short outline stub on top | One tone across it, the joint-of-one-stuff rule |
+| 12 | C | hand_n, elbow_n at rest and hits; hand_n n1 (65,175) | A jagged black edge remains inside the near sleeve above the cuff | A smooth fold |
+| 13 | C | shoulder_n o3,8,10,13, n5,6,11,13,14,16,18 | A pale closed round of sleeve shows behind the brass lame | Darker, or the lame reaches further back |
+| 14 | C | hand_f, elbow_f all; elbow_f o14 (220,175) | The far cuff's coil reads as wood grain or a fingerprint; white slivers of sleeve below | Six or seven thick turns like the near cuff's; close the gap |
+| 15 | C | calling (1330–1370, 780) | The far sleeve is striped black like a tiger in calling; the game sheets have it plain | Close the tones |
+| 16 | C | calling (1070,430) | Verdigris in hard triangles | Runs from the seam, ragged |
+| 17 | C | foot_f o3,5,8,13, n6,11 | A small notch or tooth in front of the far ankle in deep bends | Soften that fold |
+| 18 | C | belt n13,14,18 | The apron's side seam opens on a dark brown gap | Under-panel in the leather's tone |
+
+**Zones**
+| Zone | Now | New |
+|---|---|---|
+| shoulder_n | 3,8,10,13 no. 13; 4,5 scarf; rest clean | 5,6,11,13,14,16,18 no. 13; 7,8 scarf; rest clean |
+| shoulder_f | clean; moustache in all | clean; the same |
+| elbow_n | straight elbow clean; bent cells no. 12 | the same |
+| elbow_f | rim in all; 14 no. 11 | rim in all; 6 dislocated; 11,19 no. 11 |
+| hand_n | G3; no. 12 | the same |
+| hand_f | pickets and coil in all | the same; 6 worst; 5,11,16 belt end |
+| neck | moustache in all; 4,5 scarf | the same; 7,8 scarf |
+| belt | 3,7,11 strip; 3,7 stroke and hammer | 9,10,11,12,15,19 strip and stroke; 6 elbow; 6,10,11 hammer; 13,14,18 seam |
+| knee_n | strip 3,7,11; G1 on 2,3,8,10,13 | strip and stroke 9,10,11,12,15,19; G1 on 6,18 |
+| knee_f | hump 4,5,7,8,12,14; stub in all | hump 4,7,8,12,13,14,16,17,19; stub in all |
+| foot_n | G2 | G2 |
+| foot_f | no. 17 in 3,5,8,13; rest clean | no. 17 in 6,11; rest clean |
+
+**To A+:** moustache, far hand, and what the apron uncovers (2, 3, 4). Then the one broken cell, n6.
+
+---
+## 3. CATALYST (furthest from it)
+| # | | Where | Wrong | Cure |
+|---|---|---|---|---|
+| 1 | **S** | all four fights; calling (1880,326) | **The snowflake on the temple is a second eye** at fight size: a dark dot with a pale ring between ear and eye | Take it off the face |
+| 2 | **S** | foot_f, all cells; calling (1810–2050, 1415–1510); fights | The far foot stands on its toe corner with a sole straight as a board, about 20 degrees up. He seems to slide off it. A light front heel was asked for; a stiff plank was not | Bend the sole at the ball, toes flat, heel up a third of this; or set it flat |
+| 3 | **S** | calling (1757,530) | The shoulder is a pale disc with a hard diagonal edge against the arm: a doll's ball joint | One soft shadow, no edge |
+| 4 | **S** | shoulder_n, neck o9, n12; n12 fleece (210,165), scrap (213,211) | Arm back: the vest's fleece lies **on** the arm, with a stepped, pale-edged scrap of skin on the vest below | Fleece on the trunk's layer, arm over it, the end of the arm's fade inside the armhole |
+| 5 | **S** | elbow_f n6 (176,159); belt n6 | The far forearm comes in front of belly, fleece and sash while its upper arm is behind the body; the elbow melts into the belly | Whole arm on one side; an outline at the elbow |
+| 6 | **S** | belt, knee_n o3,7,11,13, n6,10,14,15,18; o3 (165,115) | The sash tails break at a sharp corner like a folding rule, with a dark tongue behind the bend | A third piece in the chain, less bend at each, round ends hidden |
+| 7 | **S** | belt o3,7, n6,10,11; n10 (75,115) | The horn stands straight out sideways on two stiff cords, well clear of the hip | Limit it to about 25 degrees; cords slack |
+| 8 | S small | belt, pre, fights | The horn's dark round spot makes it a bird's or fish's head | Remove the spot |
+| 9 | S small | hand_n all; calling (1972,555), (1992,552), (2000,520), (1993,622) | The lightning breaks into loose dashes at the wrist, the wave breaks beside it: his one job is to be a line | Joints of the lines overlap; breaks only where a scar is drawn |
+| 10 | S small | all motion cells, near and far arm | A pale halo round every ink line. It looks airbrushed or stuck on | No glow or lift round ink in skin |
+| 11 | S small | fights, pale room | Skin, fleece and wraps all go nearly white; the wheel holds, the far arm does not | Skin half a step darker, wraps a step darker |
+| 12 | C | elbow_n o2,3,8,9,10, n11,13,14,18,19; n14 (165,165) | At the straight elbow the lightning doubles back as a hook | Both halves meet at one point on the joint |
+| 13 | C | shoulder_n o3,8,10,13, n5,6,13,14,16,18; o3 (180,215) | The fleece ends on the raised arm with a soft pink notch and a gap in the outline | Tuck its end under the arm |
+| 14 | C | shoulder_n o9, n12 (145,150); n6, n14 | A stub of outline inside the shoulder; elbow line running on over the face | Cut both |
+| 15 | C | elbow_f o14, n19 (155,150) | A step in the far arm's upper outline and a ghost edge at the elbow | One contour |
+| 16 | C | elbow_f all (178,212) | A grey smudge outside the far elbow's outline | Mask it |
+| 17 | C | neck all; o4 (175,95); calling (1835,320) | Orange-red patches behind the ear, still; the skull line ends in a scribble at the nape and breaks over the brow | One warm tone; end the line cleanly |
+| 18 | C | neck n, all (248,72) | Tiny black beads over the far brow | Remove |
+| 19 | C | foot_f o3,4,5,8,9,13, n6,7,8,11,13,14,16,18; o3 (200,200); near foot n1 (198,200) | The last turn of the wrap ends in a free wedge corner over the shoe, with a dark open fold behind | Tuck it under the turn above |
+| 20 | C | knee_n n11 (175,95), less 12, 13 | A dark torn blotch on the near knee when folded | Clean the overlap |
+| 21 | C | knee_n, knee_f all | A short black stub above each garter; garter cords like rubber rings with two prongs | Run the seam under the cord; a real flat knot |
+| 22 | C | belt all (165,165) | A steel point under the sash with no hilt above it | Show the hilt, or drop it |
+| 23 | C | calling (1793,517) | A loose white tuft on bare skin | Remove |
+| 24 | C | calling (1866–1900, 1200–1400) | The far wrap has a dark half with ruled strokes and a hard border | One soft shade |
+| 25 | C | calling (2050,690); knee sheets | A hard-edged shadow on the far forearm; flame-shaped pale blots on the far trouser knee | Soften both |
+
+**Zones**
+| Zone | Now | New |
+|---|---|---|
+| shoulder_n | 9 no. 4; 3,8,10,13 no. 13; rest clean | 12 no. 4; 5,6,13,14,16,18 no. 13; rest clean |
+| shoulder_f | clean; 14 no. 15 | 6 no. 5; 19 no. 15; rest clean |
+| elbow_n | joint clean; hook 2,3,8,9,10 | joint clean; hook 11,13,14,18,19 |
+| elbow_f | 14 no. 15; smudge in all | 6 broken; 19; smudge in all |
+| hand_n | broken lightning in all | in all |
+| hand_f | G3; the hand reads now | the same |
+| neck | temple and nape patches in all; 9 no. 4 | plus beads in all; 12 no. 4 |
+| belt | 3,7,11,13 sash; 3,7 horn | 6,10,14,15,18 sash; 6,10,11 horn; 6 arm |
+| knee_n | joint clean; stubs in all | 11, less 12,13 blotch; stubs in all |
+| knee_f | joint clean; stubs in all | the same |
+| foot_n | clean but for no. 19, small | the same |
+| foot_f | **faulty in all** | **faulty in all**; 6, 11 worst |
+
+**To A+:** eye on the temple, plank foot, shoulder ball, n6 and o9/n12, sash and horn swing, unbroken lines without halo.
+
+---
+## 4. PRISMATIC
+| # | | Where | Wrong | Cure |
+|---|---|---|---|---|
+| 1 | **S** | knee_f, belt o4,5,7,12,14 (sliver 6,9,11), n2,6–17,19 (sliver 4); worst n10 (284,239), n11, n12; pre 4,5,7,12 | **The far leg, in violet hose, stands bare in front of the robe** as a flat slab up to the hip. The biggest fault in motion | The robe's front panel hangs from the far thigh (parent `thigh_f`, about half its turn) and is wider |
+| 2 | **S** | shoulder_n, shoulder_f, neck o2,3,8,9,10,13, n2,5,6,11,12,13,14,16,18; o3 (315,155), o9 (136,97) and (82,271), o2 (175,50) | The cape's piece over the arm is a stiff heart-shaped plate with thorns at its corners. In o2 it is a spike up the arm, in o9/n12 a fin | Round corners, a slack hem, rear edge faded into the cape |
+| 3 | **S** | shoulder_n o2 (217,245), 3,8,9,10,13, n5,6,11,12,13,14,16,18 | A ragged black fringe on the robe under the lifted cape: its hem's printed shadow (G1) | Take it out |
+| 4 | **S** | calling (2700–2790, 820–900); all fights | The waist is pinched and the skirt balloons at once under the belt: a crinoline, hips wider than chest | Let the skirt fall straight for a hand's breadth, less fullness |
+| 5 | S small | calling (2757,834); belt all | The belt runs out in front as a pointed tongue and does not turn round him | Follow the body round; the tongue under a keeper |
+| 6 | S small | belt, knee_n o3,4,5,8,13, n6,11,13,14,18; o13 (75,230) | The cape parts on a dark wedge striped like a zebra | Plain violet lining, two or three folds |
+| 7 | S small | knee_n o3,4,5,7; swing mant_a -14 | The cape's front strip comes off as a separate ribbon beside the lining | Less swing, or one piece with the panel |
+| 8 | C | belt n10 (119,173), n6,14,18, o7,13 | The plumb line is a stiff stick, level or outside plumb, and its bob goes behind the cape | It must hang down: its own small bone, or fixed to the quadrant |
+| 9 | C | knee_f n1 (220,185), o3 (220,185) | A dark nub of thigh sticks out of the robe's edge even at rest | Goes with no. 1 |
+| 10 | C | elbow_n o3,10, n14,18 (165,120); shoulder_f o10 (275,140); round cap n8 (165,160) | A hard dark/light step and a notch at the straight near elbow | One tone over the joint |
+| 11 | C | elbow_f o14 (180,150), n19 (170,150) | A step at the far elbow | One contour |
+| 12 | C | elbow_f n2,6,13,14,18 | The far forearm comes out of the robe as a short stub with no elbow | Show a little upper arm |
+| 13 | C | calling (2720,313) | The sideburn is still a square black block | Tapering grey locks |
+| 14 | C | calling (2690,385); neck o5, n7,8,12 | The hair lock is cut off square and lifts clear of the collar | Taper it, end it inside the collar |
+| 15 | C | calling (2735,495)–(2775,537), (2585,555), (2590,572), (2655,582); shoulder_n o1 (245,165) | Loose black strokes and blots on the cape and above its hem | Clear them |
+| 16 | C | calling (2757,665) | Shading on the near forearm like a fingerprint | Smooth tone |
+| 17 | C | calling (2905,140), (2930,120) | The armillary's inner ring ends without meeting the outer; doubled outline left; a black scribble where it ends | Pin it at two points |
+| 18 | C | foot_f all, about (180,90)–(180,155) | Two dots and a curl on the far boot's shaft make a small face | Remove |
+| 19 | C | foot sheets all, ferrule corner | An orange chip on the staff's shoe | Rust along the edge |
+| 20 | C | belt, elbow, all | Every button has a black blob printed to its left | Small soft shadow |
+| 21 | C | foot_f o3,8, n6 | A black slit at the far instep in the deep bend | Soft fold |
+| 22 | C | shoulder_n o9, n12 (225,222) | A pale tick at the edge of the cape piece, a bit of star line left on the layer below | Remove |
+| 23 | C | hand_f n13,14,18 | The far hand turns from grey to orange when the near arm moves off it: printed shadow | No near-arm shadow on it |
+
+**Zones**
+| Zone | Now | New |
+|---|---|---|
+| shoulder_n | 2,3,8,9,10,13 nos. 2, 3; rest no. 15 | 2 no. 2; 5,6,11,12,13,14,16,18 nos. 2, 3; rest no. 15 |
+| shoulder_f | same piece; 10 no. 10; far shoulder clean | same piece; 14 no. 10; clean |
+| elbow_n | 3,10; rest clean | 8,14,18; rest clean |
+| elbow_f | 14; 7,13 plumb line | 19; 2,6,13,14,18 stub; 10 plumb line |
+| hand_n | clean but for G3, dark dots at the finger joints | the same |
+| hand_f | the grip is clean | the grip is clean; 13,14,18 no. 23 |
+| neck | 5 hair; 2,9 cape piece; rest clean | 7,8,12 hair; 12 cape piece; rest clean |
+| belt | leg 4,5,7,12,14; lining 3,4,5,8,13; belt end in all | leg 7,8,10–14,17,19; lining 6,11,13,14,18; belt end in all |
+| knee_n | ribbon 3,4,5,7; leg 4,5,7,12,14 | leg as in knee_f; lining 14,18 |
+| knee_f | 4,5,7,12,14; slivers 3,6,9,11; clean 1,2,8,10,13 | 2,6–17,19; slivers 1,4; clean 3,5,18 |
+| foot_n | clean | clean |
+| foot_f | nos. 18, 19 in all; 3,8 no. 21 | the same; 6 no. 21 |
+
+**To A+:** the far leg (1), the cape piece and its fringe (2, 3), the waist and belt (4, 5), the lining (6, 7).
+
+---
+## Hands: whose they are
+**All eight are right; none is swapped.**
+- **Near hands:** palm up, thumb on our side. Right hands. The turned views agree.
+- **Elementalist, far:** left, fingers over the book, thumb behind. Right hand for the arm, wrong wrist (no. 1).
+- **Accumulator, far:** left, holds the book from below. Stiff, and bent square.
+- **Catalyst, far:** left, palm up, thumb on the side away from us. It reads now.
+- **Prismatic, far:** left, really closed round the staff. The best hand of the eight.
+
+## Could they stand so, and hold their own?
+- **Elementalist:** yes. The wide stride and short coat made a working man of the pilgrim.
+- **Accumulator:** yes, and he says who he is at a glance.
+- **Catalyst:** body yes, footing no.
+- **Prismatic:** yes at rest; the pinched waist weakens him.
+- **Four different people from the waist down?** Yes: wide stride, broad and bent, trousers and wraps, straight and close. The Elementalist's and the Accumulator's feet are the nearest pair.
+- **From the front** (turn sheets) all four are believable men and the arm bones sit inside the flesh.
+- **Sizes:** I saw no head, foot or tool clearly off, by eye only; I measured nothing.
+
+## Only taste
+- Elementalist: the five vials still hang in an even row.
+- Catalyst: the wheel on the breast is a cart wheel at fight size; brush, patch and seam on the vest look a little like letters.
+- Prismatic: the ring in the sphere can read as an eye when small.
+- Accumulator: the wound flask is still a beehive.
+
+## For the animators (not counted)
+- **All:** in the death the two hands run into each other (o5, n8).
+- **Catalyst:** the near arm covers the face, o3,10,13, n6,14.
+- **Accumulator:** the arm lies across chin or mouth, o3,10,13, n5,6,13,14,18; against the face in o2.
+- **Elementalist:** the raised arm covers half the face, o2; the sleeve is at the chin, o3,10,13.
+- **Prismatic:** the ferrule goes below the floor in pre 3,4,7,8,10,13 and hovers in 2,9,11,14. The staff stands on or across his boot in 6,7,10,12, n2,4,10,16. The arm crosses the hat in o2. In n6 and n11 the staff lies across his legs.
+
+---
+# Second pass: the earlier list, point by point
+| Earlier point | Now |
+|---|---|
+| **K1** straight elbow | **Gone** as a dark wedge on all four. Left: tone step on the Prismatic (10), lightning hook on the Catalyst (12), far elbows (Acc. 11, Cat. 15, Pris. 11) |
+| **K2** arm's top as a sausage | **Better.** Covered on three; a pale round on the Accumulator (13). Catalyst o9/n12 is **worse** in a new way (4) |
+| **K3** near leg outside the skirt | **Gone** for the near leg. **Moved** to the far leg on the Prismatic (1); hump on the Accumulator (3) |
+| **K4** one pair of legs | **Gone** |
+| **Elem.** 1 stance | Gone |
+| 2 elbow, 3 nape, 4 satchel ring, 6 hood lining, 7 leg | Gone; a small gap in o8 (15) |
+| 5 bell on a wire | Gone; the pomander has a cord, but **a face** (3) |
+| 8 keg cuff | Gone; the bare wrist that replaced it is **worse** (1, 2) |
+| 9 ochre lightning, 10 cheek, 12 claw, 13 beard, 16 belt ends, 17, 18, 21, 22 | Gone |
+| 11 far wrist breaks up | **Still there** (2) |
+| 14 hair and wrinkles | Hair gone; ticks still there (G4) |
+| 15 violet sign | Better: whole, still a letter (13) |
+| 19 far knee corner | Better; a slight corner and the new tick (10) |
+| 20 dark pages | Better |
+| **Acc.** 1 elbow, 4 pack strap, 6 leg, 9 plate, 12 soot, 13 toe cap, 14 flap, 15 hem lines, 16 dent, 17 patch, 18 mallet, 19 block, 20 emblem | Gone |
+| 2 tear in the near sleeve | Better, still there (12) |
+| 3 far elbow open | Better: closed, but a separate cap (11); n6 broken (6) |
+| 5 sleeve bag | Better (13) |
+| 7 fangs | Gone as fangs; now a tongue (1) |
+| 8 hem plates | Gone: uneven, read as plates |
+| 10 zebra sleeve | Gone in the game sheets, still there in calling (15) |
+| 11 apron slivers | Changed into strip and hump: **worse** (2, 3) |
+| **Cat.** 1 elbow, 4 neck, 6 horn cords, 8 wrist hump, 10 black vest edge, 15 sash scales | Gone. The horn now flies out (7) |
+| 2 far elbow | Better (15) |
+| 3 arm end | Better in 3,8,10,13; **worse** in 9 (4) |
+| 5 marks too weak | **Much better:** near arm and wheel read in all four rooms; the far arm is still weak |
+| 7 camouflage skin | Better; nape patches still there (17) |
+| 9 slab hand | Gone; line at the finger roots left |
+| 11 blurred bolts | Weight better; halo still there (10) |
+| 12 trouser seams | Better; stubs left (21) |
+| 13 drum wraps | Gone |
+| 14 heel spike | Gone; a loose wedge instead (19) |
+| 16 fur lump | Gone; one stray tuft (23) |
+| 17 A on the temple | Changed into **an eye: worse** (1) |
+| **Pris.** 1, 2 elbows | Better (10, 11) |
+| 3 raised arm dissolves, 4 square corner | Gone; the cape piece is the new fault (2) |
+| 5 torn scraps | Gone; the black fringe took their place (3) |
+| 6 staff on his toes | Gone at rest |
+| 7 blunt hat, 10 grinning scale, 11 hem hook, 13 cheek bar, 14 ankle teeth, 18 studs, 19, 20 | Gone |
+| 8 skirt slab at the belt | Gone; the belt's end is not (5) |
+| 9 near leg | Gone; see no. 1 |
+| 12 one dark mass | Better: hose in another tone, and that makes the bare thigh more visible |
+| 15 black sideburn | **Still there** (13) |
+| 16 hem stitching | Better |
+| 17 flecks on the cape | **Still there** (15) |
+
+**The director's decisions**
+| Decision | State |
+|---|---|
+| Elementalist: short coat, wide stance, both boots seen | Done |
+| Book held against the ribs | Partly: it sits low and in front of the belly |
+| Scorch on sleeve, cape edge and brow | Sleeve only; elsewhere it is the blot of no. 8 |
+| Vials untidy, one empty, cracked, missing | Mostly not done |
+| Accumulator: neck cloth, smaller elbow piece | Done; the cloth fails in the death (8) |
+| Catalyst: six lines from fingertips to ward, no inner rings | Done; broken at wrist and elbow (9, 12) |
+| Skin a step darker | Done, not enough in the pale room (11) |
+| Front heel light | Done too hard (2) |
+| Prismatic: pointed hat, fewer studs, horizon ring | Done |
+
+---
+# What I did not look at
+- **No whole-man picture and no fight of the new set exists.** `pre_*` has the 14 motions only, so the 19 new motions were judged from the zone sheets alone.
+- **`pre_accumulator.jpg` is older than the sheets**, or was made another way. Its cells 3 and 7 show dark plates under the hem where the sheets show a plain brown strip. Please make it again.
+- I opened every one of the 96 zone sheets whole. The viewer drops older pictures, so I wrote verdicts from notes made at once. A second look: all twelve Elementalist sheets, six of the Accumulator's (shoulder_n, shoulder_f, elbow_n, elbow_f, belt, knee_f), and single cells for the Catalyst and Prismatic. For those two, and the Accumulator's other six, take the cell lists as "at least these".
+- Swing sheets were seen at 1.15 to 1.4 times size, not cropped piece by piece.
+- I did not open the bare-solid sheets (`zones_*`), and saw no frames between the cells, nothing moving, and only one row of the fight.
+- I rendered nothing, edited nothing in the repository and committed nothing.
