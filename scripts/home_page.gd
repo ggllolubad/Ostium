@@ -89,7 +89,7 @@ static func _marked(t: String) -> String:
 		elif b.ends_with(":") or b.ends_with("Ledger."):
 			m = b
 		s = s.replace("[b]" + b + "[/b]", m)
-	return NUM.sub(s, "$1\u00a0$2", true)
+	return NUM.sub(s, "$1\u00a0$2", true).replace("Sister ", "Sister\u00a0")
 
 static var NUM := RegEx.create_from_string("(\\d) (ostia|Ostia|gold|new|rooms|worlds|veiled|in all)")
 
