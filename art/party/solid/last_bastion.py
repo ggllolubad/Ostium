@@ -152,7 +152,11 @@ def banner(G):
         for k,s_ in ((-1,S_[0]),(1,S_[1])): f_=nrm((s_-V(8,s_[1],0))*V(1,0,1));t_=np.cross(UP,f_);G.tube(np.array([s_+t_*k_*7+f_*(.4) for k_ in (-1,1)]) if 0 else np.array([s_-e*0+t_*x_+f_*.6 for x_ in (-8,8)]),5.6,IRON_,'back',rb=1.6,up=f_,exp=5,name='foot plate',lw=.9);G.ball(s_+t_*np.sign((s_-q)@t_)*4.5+f_*2.6,(2.6,2.6,1.8),STEEL,'back',lw=.5,name='rivet')
 def loose_things(G):
     BW.waist(G);BW.mail_panels(G,[('skirt_b',1.35,3.6,1)]);BW.belt_things(G,33.)
-    parted(G,next(q for q in G.B.P if q['name']=='tabard skirt'),lambda q:-1.05+2.45*q['uv'][:,0]/175,[('coat_f',-1.2,.80,1),('coat_n',.80,1.6,2)],OUT,grp=9892,whole=[q for q in G.B.P if q['name']=='patch' and q['W'][:,G.B.bn.index('pelvis')].mean()>.5])
+    parted(G,next(q for q in G.B.P if q['name']=='tabard skirt'),lambda q:-1.05+2.45*q['uv'][:,0]/175,[('coat_f',-1.5,.80,1),('coat_n',.80,1.8,2)],OUT,grp=9892,whole=[q for q in G.B.P if q['name']=='patch' and q['W'][:,G.B.bn.index('pelvis')].mean()>.5])
+    # the skirt's upper edge thins out behind the belt, along it: when he leaned back it stood over the belt as a black torn line
+    pj=lambda a,h:(lambda p:np.array([p[0],330+(p[1]-330)])*(4200/(4200-p[2]))+np.array([0,330*(1-4200/(4200-p[2]))]))(trunk(np.array(a),np.array(h),23.));p1,p2=pj(.0,344-13.),pj(.75,344-13*np.cos(.75));w_=nrm(p2-p1);w_=np.array([w_[1],-w_[0]]);w_=w_ if w_[1]<0 else -w_;e_=trunk(np.array(.0),np.array(331.),23.)-UP*BW.LBD   # (he sinks on his knees afterwards)
+    if not hasattr(G,'soft'): G.soft=[]
+    G.soft+=[('coat_f',None,e_,V(*w_,0),7.,None)]
     for b,a in (('coat_f',.1),('coat_n',1.1)): BW.hang_on(G,b,trunk(np.array(a),np.array(348.),0.)*V(.7,1,.7))
     BW.loosen(G,'dagger','dagger',trunk(np.array(DAG[3]),np.array(349.),18.));BW.loosen(G,'rag','rag',G.rag_at);BW.loosen(G,'wrist','wrist',G.wrist_at);BW.loosen(G,'banner','banner',G.yard)
     for b in ('arm_tail','shin_tail'): BW.loosen(G,b,b,G.loose[b][0])

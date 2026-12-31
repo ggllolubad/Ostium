@@ -19,7 +19,7 @@ FIG='ironwarden'
 ORDER=[('00_cloak','pelt_tail'),('00_pelt','pelt'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('09_skirt_b','skirt_b'),('09_skirt_f','skirt_f'),('09_skirt_n','skirt_n'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_pouch','pouch'),('11_head','head'),('11_ruff_f','ruff_f'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('13_mantle','mantle'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('16_wrist','wrist'),('17_hand_n','hand_n')]
 NEW=('00_pelt','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_belt','09_badge','09_pouch','11_ruff_f','12_rag','13_mantle','16_wrist');_BL=('belt','mount','buckle')
 _SK=dict(g=.35,z=.5,max=7.,i=.5,f=2.2)   # heavy: mail over a hide
-RIGS={FIG:dict(floor=dict(pelt=(('cloak fur',),(352.,322.),.85,.08)),plain=('pelvis','skirt_b','skirt_f','skirt_n'),free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,new=NEW,z=places(ORDER,NEW),whole=('15_forearm_n','17_hand_n','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_badge','09_pouch','12_rag','16_wrist','00_cloak'),rigbone=dict(collar='torso',ruff_f='torso',mantle='torso'),group=dict(collar='body',mantle='body',ruff_f='body',rag='door',wrist='arm'),pick={'09_belt':_BL},leave={'09_pelvis':_BL},
+RIGS={FIG:dict(unseen=True,floor=dict(pelt=(('cloak fur',),(352.,322.),.85,.08)),plain=('pelvis','skirt_b','skirt_f','skirt_n'),free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,new=NEW,z=places(ORDER,NEW),whole=('15_forearm_n','17_hand_n','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_badge','09_pouch','12_rag','16_wrist','00_cloak'),rigbone=dict(collar='torso',ruff_f='torso',mantle='torso'),group=dict(collar='body',mantle='body',ruff_f='body',rag='door',wrist='arm'),pick={'09_belt':_BL},leave={'09_pelvis':_BL},
  loose=dict(pelt=('torso','cloth',dict(g=.4,z=.5,max=9.,i=.5,f=1.8)),pelt_tail=('pelt','cloth',dict(g=.55,z=.42,max=20.)),skirt_b=('pelvis','cloth',_SK),skirt_f=('pelvis','cloth',_SK),skirt_n=('pelvis','cloth',_SK),tongue=('pelvis','stiff',dict(max=12.)),badge=('pelvis','weight',dict(max=24.)),pouch=('pelvis','weight',dict(g=.7,max=12.,i=.45)),wrist=('mace','strand',dict(g=.8,max=60.)),rag=('door','cloth',dict(g=.6,max=24.))))}
 GREY,TAWNY,HIDEL=33,32,29
 WIND=nrm(V(1.,.16,.30))
@@ -208,7 +208,7 @@ def make(name=FIG):
     s=len(P);BW.legs(G,'base');leg_wraps(G,s)
     for q in P[s:]:
         if q['name'] in ('wing','boss') and q['mat']==STEEL: q['mat']=IRON;q['tb']=q['tb']+.04   # quiet: bright, it was an eye in the fight
-    s=len(P);k=len(G.st);BW.arms(G,'base');P[s:]=[p for p in P[s:] if not (p['name'] in ('pauldron','rib'))];del G.st[k:];cap=shoulder(G);rf=ruff(G)
+    s=len(P);k=len(G.st);G.lame_on=True;BW.arms(G,'base');P[s:]=[p for p in P[s:] if not (p['name'] in ('pauldron','rib'))];del G.st[k:];cap=shoulder(G);rf=ruff(G)
     turn=turn_about(G,s,('mace','hand_n'),V(66,386,146),9.)
     helm(G);curtain(G);beard(G);k=len(P);toggle(G,rf)
     for q in P[k:]: q['W']=np.zeros_like(q['W']);q['W'][:,G.B.bn.index('ruff_f')]=1   # the clasp and the far half of the ruff lie before the breast, behind the door

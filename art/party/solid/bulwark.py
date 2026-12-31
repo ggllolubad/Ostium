@@ -6,7 +6,7 @@ from people import parted,places,settle
 _BELT=('belt','mount','buckle');_FAULD=('fauld','roll','rivet');_SK=dict(g=.35,z=.5,max=7.,i=.5,f=2.2)   # _SK: heavy, mail over quilting
 _PLAIN=('pelvis','skirt_b','skirt_f','skirt_n','coat_f','coat_n')
 _LOOSE=dict(tongue=('pelvis','stiff',dict(max=12.)),badge=('pelvis','weight',dict(max=24.)),wrist=('mace','strand',dict(g=.8,max=60.)),rag=('door','cloth',dict(g=.6,max=24.)))
-def _rig(order,new,z=None,**k): return dict(plain=_PLAIN,order=order,new=new,z=places(order,new,z),free={'far leg':.6},whole=tuple(n for n in new if n not in ('09_belt','09_fauld')),group=dict(rag='door',wrist='arm',**k.pop('group',{})),pick=dict({'09_belt':_BELT,'09_fauld':_FAULD},**k.pop('pick',{})),leave=dict({'09_pelvis':_BELT+_FAULD},**k.pop('leave',{})),**k)
+def _rig(order,new,z=None,**k): return dict(unseen=True,plain=_PLAIN,order=order,new=new,z=places(order,new,z),free={'far leg':.6},whole=tuple(n for n in new if n not in ('09_belt','09_fauld')),group=dict(rag='door',wrist='arm',**k.pop('group',{})),pick=dict({'09_belt':_BELT,'09_fauld':_FAULD},**k.pop('pick',{})),leave=dict({'09_pelvis':_BELT+_FAULD},**k.pop('leave',{})),**k)
 RIGS={'base':_rig([('00_upperarm_f','forearm_f'),('00_shoulder_f','upperarm_f'),('03_foot_f','foot_f'),('01_thigh_f','thigh_f'),('02_shin_f','shin_f'),('06_foot_n','foot_n'),('04_thigh_n','thigh_n'),('05_shin_n','shin_n'),('07_bedroll','bedroll'),('08_torso','torso'),('09_pelvis','pelvis'),
   ('09_skirt_b','skirt_b'),('09_skirt_f','skirt_f'),('09_skirt_n','skirt_n'),('09_fauld','pelvis'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_pouch','pouch'),('11_head','head'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('14_forearm_n','forearm_n'),('15_mace','mace'),('15_wrist','wrist'),('16_hand_n','hand_n')],
   ('09_skirt_b','09_skirt_f','09_skirt_n','09_fauld','09_tongue','09_belt','09_badge','09_pouch','12_rag','15_wrist'),key='bulwark',loose=dict(_LOOSE,skirt_b=('pelvis','cloth',_SK),skirt_f=('pelvis','cloth',_SK),skirt_n=('pelvis','cloth',_SK),pouch=('pelvis','weight',dict(g=.7,max=12.,i=.45)))),
@@ -120,7 +120,9 @@ def legs(G,path):
         LT.keel=3.;LT.kw=.16;X,_=plate(G,LT,.30,.90,*((-1.75,2.0) if near else (-2.75,1.6)),3.5,bT,prof=(lambda v:3.5*np.sin(np.pi*v)) if near else (lambda v:3.5*np.sin(np.pi*v)-7.5*ss(.62,1.,v)),cut0=lambda u:-.10*np.exp(-((u-.62)/.25)**2),roll0=2.4,rolls=1.6,dents=((.62,.55,.09,5),),name='cuisse',lw=1.2)
         G.tube(np.array([LT.pt(np.array(.45),np.array(q),7.6) for q in np.linspace(-1.5 if near else -2.5,1.75,34)]),1.9,STEEL,bT,m=8,name='rib',lw=.6,tb=.05);
         for t in (.52,.74):
+            if near: k1=len(G.B.P)
             if near: strap(G,LT,t,1.86,3.6,np.interp(np.linspace(1.86,3.6,40),[1.86,2.06,2.5],[3.5,3.2,-2.4]),bT,w=6)   # its buckle is behind the thigh, out of sight
+            if near and path=='base' and t<.6: del G.B.P[k1:]   # the Bulwark's upper one lay under his mail, and its rivet stood out as a black tuft when the leg went forward (made and taken away: what is made after it keeps its tint)
         LT.keel=0
         # greave: two halves shut round the calf, a ridge down the shin, flared over the foot
         plate(G,LS,.10 if near else .20,.93,np.pi-1.45,np.pi+1.45,2.6,bS,prof=lambda v:5*v**7,roll1=1.8,name='greave back',tb=-.05)
@@ -212,6 +214,8 @@ def arms(G,path):
         for i in range(4,0,-1):
             t0,t1=.98+(i-1)*.205,1.27+(i-1)*.205;o0=1.5-(i-1)*2.6
             X,_=G.sheet(lambda U,V_:cap(t0+(t1-t0)*V_,(U*2-1)*(2.05-.07*i),o0+2.0*V_),64,8,2.6,STEEL,'upperarm_n',out=oo,name='lame',uvs=(200,20),tint=.12,lw=1.05);G.tube(X[-1],1.6,STEEL,'upperarm_n',m=6,name='roll',lw=.5,tb=.07)
+            if i==4 and getattr(G,'lame_on',False): # the lowest runs on round behind the arm and ends out of sight: with the arm up its cut end stood out as a black hook
+                m0,m1=len(G.B.P)-2,2.05-.07*i;G.B.P[m0]['grp']=9871;G.B.P[m0+1]['grp']=9872;X,_=G.sheet(lambda U,V_:cap(t0+(t1-t0)*V_,-m1-U*.95,o0+2.0*V_),30,8,2.6,STEEL,'upperarm_n',out=oo,name='lame',uvs=(46,20),tint=G.B.P[m0]['tint'],lw=1.05,grp=9871,rnd=G.B.P[m0]['rnd']);G.tube(X[-1],1.6,STEEL,'upperarm_n',m=6,name='roll',lw=.5,tb=.07,grp=9872,rnd=G.B.P[m0+1]['rnd'])
             for p in (-1.45,.0,1.45): q=cap(np.array(t0+(t1-t0)*.55),np.array(p),o0+3.);n=nrm(sd*np.cos(p)+fr*np.sin(p));G.ball(q,(2.4,2.4,2.4),BRASS,'upperarm_n',lw=.5,name='rivet')
         X,_=G.sheet(lambda U,V_:cap(.02+1.06*V_,(U*2-1)*np.pi*.9*(1-.12*V_),5+2.2*np.exp(-np.abs(U*2-1)/.05)*np.clip(V_*2,0,1)-6*np.exp(-((U-.66)/.06)**2-((V_-.62)/.13)**2)),90,30,3.2,STEEL,'upperarm_n',out=oo,name='pauldron',uvs=(230,80),lw=1.3);G.tube(X[-1],2.8,STEEL,'upperarm_n',m=8,name='roll',lw=.75,tb=.06)
         G.tube(np.array([cap(np.array(.80),np.array(p),6.5) for p in np.linspace(-2.2,2.2,40)]),2.0,STEEL,'upperarm_n',m=8,name='rib',lw=.55,tb=.05)

@@ -54,6 +54,7 @@ bash art/process/solid/setup.sh
 | `art/party/solid/gamezones.py` | **every joint, large, in every motion, as the game draws it: judge joints here** (`make.sh full` writes it to `game_<figure>/`; `FINE=1.8` on a rough pkl touches no game file) |
 | `solid/newset.sh` | `OUT=<dir> bash art/process/solid/newset.sh <figure> ...`: every joint in the motions the animation chat is making (branch `motion-revamp`), before they are in the game. Judge both sets |
 | `art/party/solid/swing.py` | every loose piece at both its limits, then all together |
+| `art/party/solid/hidden.py` | what each layer has where others cover it at rest (ink, blood, dark, cut shade), found by itself: look before a swing or a bend bares it. RIGS `unseen=True` makes that part plain (SOLID_FIGURES.md, loose things, 7): on for every new figure |
 | `art/party/solid/zones.py` | the same from the bare solids, without what the export mends: quick, and shows why; its lines at joints are not in the game |
 | `preflight.py` | loose pieces, feet under the floor, every motion large |
 | `ends.py` | straps whose end is in plain sight |
