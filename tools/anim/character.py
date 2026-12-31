@@ -10,17 +10,18 @@ RIGS = os.path.join(ROOT, "data", "rigs_li")
 
 # lead: seconds it may set off before a blow's own gathering, to have time for its steps; step: length of a step in leg lengths; beat: seconds a step takes; lift: how high the foot comes, in leg lengths; sink: how far the body drops onto each step (leg
 # lengths); roll: how far the trunk rocks over the standing foot (degrees); start: how the run builds (1 even, more: slow away and fastest at the blow; less: off at
-# once); pace, idle: how fast its clips and its waiting run; give: how far a blow moves it; limp: one step short and one long; crouch: how low it goes (leg lengths)
+# once); pace, idle: how fast its clips and its waiting run; give: how far a blow moves it; limp: one step short and one long; crouch: how low it goes (leg lengths); push: how far the heel is up as the foot leaves the floor,
+# heel: how far the toes are up as it comes down (degrees; less than 0 it comes down on the ball of the foot, as one who does not want to be heard)
 TEMPER = {
-    "lumbering": dict(lead=0.9, step=1.12, beat=0.42, lift=0.13, sink=0.05, roll=5.0, start=1.7, pace=0.86, idle=0.68, give=0.55),
-    "stately":   dict(lead=0.5, step=0.95, beat=0.34, lift=0.09, sink=0.030, roll=1.5, start=1.15, pace=0.92, idle=0.76, give=0.7),
-    "steady":    dict(lead=0.32, step=0.95, beat=0.25, lift=0.14, sink=0.045, roll=3.0, start=1.2, pace=1.0, idle=0.95, give=1.0),
-    "swift":     dict(lead=0.12, step=1.35, beat=0.15, lift=0.22, sink=0.040, roll=3.0, start=0.75, pace=1.1, idle=1.12, give=1.15),
-    "skulking":  dict(lead=0.25, step=0.90, beat=0.20, lift=0.10, sink=0.030, roll=2.0, start=0.9, pace=1.04, idle=1.0, give=1.05, crouch=0.09),
-    "skittering": dict(lead=0.12, step=0.55, beat=0.07, lift=0.16, sink=0.010, roll=1.0, start=0.7, pace=1.12, idle=1.25, give=1.25),
-    "shambling": dict(lead=0.5, step=0.80, beat=0.33, lift=0.07, sink=0.060, roll=6.0, start=1.35, pace=0.92, idle=0.82, give=1.0, limp=0.35),
-    "frail":     dict(lead=0.4, step=0.62, beat=0.23, lift=0.08, sink=0.025, roll=3.0, start=1.1, pace=0.95, idle=0.9, give=1.3),
-    "clockwork": dict(lead=0.4, step=0.80, beat=0.26, lift=0.16, sink=0.015, roll=0.0, start=1.0, pace=0.98, idle=0.9, give=0.8),
+    "lumbering": dict(lead=0.9, step=1.12, beat=0.42, lift=0.13, sink=0.05, roll=5.0, start=1.7, pace=0.86, idle=0.68, give=0.55, push=34, heel=15),
+    "stately":   dict(lead=0.5, step=0.95, beat=0.34, lift=0.09, sink=0.030, roll=1.5, start=1.15, pace=0.92, idle=0.76, give=0.7, push=30, heel=18),
+    "steady":    dict(lead=0.32, step=0.95, beat=0.25, lift=0.14, sink=0.045, roll=3.0, start=1.2, pace=1.0, idle=0.95, give=1.0, push=38, heel=20),
+    "swift":     dict(lead=0.12, step=1.35, beat=0.15, lift=0.22, sink=0.040, roll=3.0, start=0.75, pace=1.1, idle=1.12, give=1.15, push=48, heel=10),
+    "skulking":  dict(lead=0.25, step=0.90, beat=0.20, lift=0.10, sink=0.030, roll=2.0, start=0.9, pace=1.04, idle=1.0, give=1.05, crouch=0.09, push=40, heel=-12),
+    "skittering": dict(lead=0.12, step=0.55, beat=0.07, lift=0.16, sink=0.010, roll=1.0, start=0.7, pace=1.12, idle=1.25, give=1.25, push=20, heel=0),
+    "shambling": dict(lead=0.5, step=0.80, beat=0.33, lift=0.07, sink=0.060, roll=6.0, start=1.35, pace=0.92, idle=0.82, give=1.0, limp=0.35, push=30, heel=7),
+    "frail":     dict(lead=0.4, step=0.62, beat=0.23, lift=0.08, sink=0.025, roll=3.0, start=1.1, pace=0.95, idle=0.9, give=1.3, push=24, heel=8),
+    "clockwork": dict(lead=0.4, step=0.80, beat=0.26, lift=0.16, sink=0.015, roll=0.0, start=1.0, pace=0.98, idle=0.9, give=0.8, push=30, heel=16),
     "drifting":  dict(step=9.0, beat=0.5, lift=0.0, sink=0.0, roll=0.0, start=1.0, pace=0.94, idle=0.8, give=0.9, glide=1.0),
     "flying":    dict(step=9.0, beat=0.5, lift=0.0, sink=0.0, roll=0.0, start=0.85, pace=1.06, idle=1.1, give=1.2, glide=1.0),
     "slithering": dict(step=9.0, beat=0.5, lift=0.0, sink=0.0, roll=0.0, start=0.9, pace=1.0, idle=0.9, give=0.9, glide=1.0),

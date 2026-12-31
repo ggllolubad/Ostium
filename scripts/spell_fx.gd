@@ -32,10 +32,10 @@ static func gather(layer: Node, at: Callable, e: String, dur: float, big := fals
 		Elements.drawn_in(layer, n.position, 90.0, 24, dur)
 
 ## Crosses from the hand to the target; awaitable, and ends as it strikes.
-static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false) -> void:
+static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false, small := 1.0) -> void:
 	if not Elements.ok(layer):
 		return
-	var k := 1.4 if big else 1.0
+	var k := (1.4 if big else 1.0) * small
 	var way := (to - from).normalized()
 	var L := from.distance_to(to)
 	var dur := 0.2
@@ -60,6 +60,8 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			dur = clampf(L / (1500.0 if e == "water" else 1150.0), 0.26, 0.52)
 			var kind: Dictionary = Elements.CLEAR if e == "water" else Elements.VENOM
 			var high := 34.0 if e == "water" else 110.0
+			# it leaves the palm as a jet, so there is no gap between his hand and what he has thrown
+			Elements.spurt(layer, from, (150.0 if e == "water" else 120.0) * k, way.angle() - (0.10 if e == "water" else 0.42), 0.5, kind)
 			for i in (4 if e == "water" else 3):      # it is flung in one long throw: the head of it, then what follows, thinner
 				Elements.gout(layer, from, to + Vector2(0, randf_range(-14, 14) * minf(i, 1.0)), dur, ([78.0, 66.0, 54.0, 42.0] if e == "water" else [56.0, 74.0, 42.0])[i] * k, kind, high + [0.0, 16.0, -14.0, 14.0][i], (0.042 if e == "water" else 0.05) * i)
 			if big:
@@ -72,8 +74,9 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			var n := 8 if big else 5
 			for i in n:
 				var s := (float(i) / (n - 1) - 0.5) * 2.0
-				Elements.lance(layer, from, to + Vector2(randf_range(-12, 12), s * 34.0), dur, randf_range(46.0, 78.0) * k, s * 130.0 - 26.0, 0.016 * i)
-			Elements.smoke(layer, from + way * 30.0, 170.0 * k, 0.9, Elements.COLD, {"rise": way * 60.0})
+				Elements.lance(layer, from, to + Vector2(randf_range(-12, 12), s * 34.0), dur, randf_range(46.0, 78.0) * k, s * 74.0 - 20.0, 0.016 * i)
+			Elements.chips(layer, from, 4, 0.7, INF, 0.55 * k, way.angle(), 0.6)
+			Elements.smoke(layer, from + way * 8.0, 96.0 * k, 0.55, Elements.COLD, {"rise": way * 260.0, "from": 2.0})
 			dur += 0.05
 		"void":
 			dur = clampf(L / 1700.0, 0.28, 0.46)
@@ -85,3 +88,32 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			Elements.hole(layer, func() -> Vector2: return from.lerp(mid, go[0]).lerp(mid.lerp(to, go[0]), go[0]), 15.0 * k, dur + 0.06, {"open": 0.3})
 			Elements.drawn_in(layer, from, 110.0, 20, dur)
 	await layer.get_tree().create_timer(dur).timeout
+
+## Given, not thrown: a thread of what he holds goes over to a friend, curving, and closes about them.
+static func gift(layer: Node, from: Vector2, to: Vector2, e: String) -> void:
+	if not Elements.ok(layer):
+		return
+	var col := Elements.glow_of(e) if e != "void" else Color(0.55, 0.36, 0.85)
+	var id := "gift%d" % (randi() % 100000)
+	var up := Vector2(0, -clampf(from.distance_to(to) * 0.28, 40.0, 130.0))
+	var ctrl := (from + to) * 0.5 + up
+	var go := func(u: float) -> Vector2: return from.lerp(ctrl, u).lerp(ctrl.lerp(to, u), u)
+	var last := [0.0]
+	var tw := layer.create_tween()
+	tw.tween_method(func(u: float) -> void:
+		var p: Vector2 = go.call(u)
+		if u - float(last[0]) > 0.055:
+			last[0] = u
+			var d: Vector2 = (go.call(minf(1.0, u + 0.03)) - p).normalized()
+			match e:
+				"fire": Elements.embers(layer, p, 7, 0.5, d, 60.0)
+				"frost":
+					Elements.smoke(layer, p, 46.0, 0.6, Elements.COLD, {"rise": d * 60.0, "from": 3.0})
+					Elements.chips(layer, p, 1, 0.3, INF, 0.4, d.angle(), 0.5)
+				"lightning": Elements.stroke(layer, p, go.call(minf(1.0, u + 0.16)), {"w": 1.5, "jag": 0.16, "forks": 1, "last": 0.09})
+				"water", "toxin": Elements.gout(layer, p, go.call(minf(1.0, u + 0.22)), 0.13, 24.0, Elements.CLEAR if e == "water" else Elements.VENOM, 4.0)
+				"void": Elements.smoke(layer, p, 54.0, 0.5, Color(0.07, 0.04, 0.11, 0.7), {"rise": d * 50.0, "from": 3.0})
+		if RoomLight.active:
+			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, 0.34)
+	tw.tween_callback(func(): RoomLight.fx_clear(id))
+	await tw.finished

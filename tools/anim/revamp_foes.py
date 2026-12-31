@@ -37,6 +37,7 @@ def thrall():
         K(0.52, "snap", b={"head": -6, "torso": -1}),
         K(0.78, "lin", b={"head": -6, "torso": -1}),
     ], plant=True)
+    d["habits"] = {"drip": {"bones": ["hand_f", "hand_n", "head", "boat_hook"], "every": 0.55}}
     d["stance_attack"] = stand(4.0, (0.0, 0.42, [-3, 13], M(n(120, 48, -14), torso=7, head=0)), (0.54, 0.9, [1, 16], M(n(119, 47, -13), torso=9, head=-1)))
     d["life"] = {"breath": {"rate": 7, "deep": 1.0}, "gap": [6.0, 12.0], "acts": {"act_retch": 2, "act_jerk": 3}, "stance": {"attack": "stance_attack"}}
     # one hand comes off the pole, he walks onto you, and it shuts
@@ -92,16 +93,24 @@ def barnacle_knight():
     n = lambda u, f, p: foe_arm("barnacle_knight", "n", u, f, "sword", p)
     f = lambda u, fo, p: foe_arm("barnacle_knight", "f", u, fo, "shield", p)
     d = {"mass": 2.8, "sway": 0.0}
-    # he stands. the sword's weight goes from one shoulder to the other, twice a minute
-    d["idle"] = stand(10.0,
-        (0.0, 0.38, [0, 3], M(n(107, -18, -112), torso=0, upperarm_f=0)),
-        (0.5, 0.88, [3, 6], M(n(105, -20, -106), torso=1.5, upperarm_f=-1.5)))
+    # The sword hangs from his arm, down before him and clear of it, because holding it up is work and he has stood here two hundred years. All of him rises with a
+    # breath that has nothing to do with air, and settles; the weight goes over to the other leg, and the point of the sword swings after it and stops
+    LOWS = lambda u, fo, p: n(u, fo, p)
+    d["idle"] = stand(9.0,
+        (0.0, 0.10, [0, 4], M(LOWS(108, 78, 50), torso=1, upperarm_f=0, head=1)),
+        (0.22, 0.30, [-1, -1], M(LOWS(104, 74, 46), torso=-3, upperarm_f=-3, head=-2)),
+        (0.40, 0.50, [0, 5], M(LOWS(109, 80, 53), torso=2, upperarm_f=1, head=3)),
+        (0.60, 0.68, [6, 8], M(LOWS(104, 72, 40), torso=3, upperarm_f=-2, head=2)),
+        (0.76, 0.86, [6, 4], M(LOWS(106, 76, 52), torso=1, upperarm_f=-3, head=-5)))
+    d["habits"] = {"mist": {"bone": "head", "at": [236, 176], "every": 3.6, "wide": 70}, "drip": {"bones": ["shield", "forearm_n", "sword"], "every": 1.7}}
     # the salute he gave when there was someone to give it to
+    d["try_a"] = stand(4.0, (0.0, 0.4, [0, 3], M(n(84, -40, -86), torso=0)), (0.5, 0.9, [3, 6], M(n(82, -42, -84), torso=1.5)))
+    d["try_b"] = stand(4.0, (0.0, 0.4, [0, 3], M(n(108, 74, 48), torso=0)), (0.5, 0.9, [3, 6], M(n(106, 72, 52), torso=1.5)))
     d["act_vigil"] = short(clip(3.6, [
         K(0.22, "io", pel=[-1, 1], b=M(n(66, -62, -92), torso=-1, head=1)),
         K(0.34, "io", b=M(n(66, -62, -92), torso=-1, head=7)),
         K(0.64, "lin", pel=[-1, 1], b=M(n(66, -62, -92), torso=-1, head=7)),
-        K(0.84, "io", pel=[0, 3], b=M(n(102, -20, -108), torso=0, head=0)),
+        K(0.86, "io", pel=[0, 3], b=M(n(108, 78, 50), torso=0, head=0)),
     ], plant=True))
     # the flat of it on the shield's rim, twice
     d["act_rim"] = short(clip(2.3, [
@@ -126,7 +135,8 @@ def barnacle_knight():
         K(0.56, "lin", pel=[18, 24], lean=5, b=M(f(104, 66, 92), torso=12, head=-9)),
         K(0.61, "out", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
         K(0.69, "lin", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
-        K(0.9, "io", pel=[2, 10], lean=0, b=M(n(96, -8, -84), f(83, 32, 84), torso=1, head=0)),
+        K(0.79, "io", pel=[10, 22], lean=2, b=M(n(66, 0, 4), torso=6, head=-3)),
+        K(0.92, "io", pel=[2, 8], lean=0, b=M(n(106, 72, 44), f(83, 32, 84), torso=1, head=0)),
     ], impact=0.56, plant=True, still=1.0, fx="melee", dash=[0.2, 0.56, 0.74, 0.97], aim=0.14, big=True, stride=112, step=16))
     # the shield goes first and he goes behind it, and stops when they do
     d["bash"] = short(clip(1.75, [
@@ -134,7 +144,7 @@ def barnacle_knight():
         K(0.28, "lin", pel=[-12, 20], lean=-3, b=M(n(126, 34, -46), f(98, 50, 90), torso=-6, head=5)),
         K(0.5, "in", pel=[20, 24], lean=7, b=M(n(132, 66, -10), f(30, -10, 70), torso=10, head=-7)),
         K(0.68, "lin", pel=[22, 25], lean=7, b=M(n(132, 66, -10), f(28, -12, 68), torso=11, head=-8)),
-        K(0.86, "io", pel=[2, 12], lean=0, b=M(n(108, -6, -96), f(83, 32, 84), torso=1, head=0)),
+        K(0.86, "io", pel=[2, 12], lean=0, b=M(n(108, 74, 46), f(83, 32, 84), torso=1, head=0)),
     ], impact=0.5, plant=True, still=1.0, fx="crush", dash=[0.22, 0.5, 0.69, 0.96], edge={"bone": "none"}, strike={"bone": "shield", "at": [122, 372]}, depth=5, stride=112, step=16))
     # down on one knee behind it, sword point on the stones: nothing passes
     d["encrust"] = short(clip(1.8, [
@@ -162,19 +172,32 @@ def siren():
     """All one muscle from the pool to the neck, like a conger: she moves slowly and all together, and when she strikes it is over. The arms do nothing by accident."""
     n = lambda u, f: foe_arm("siren", "n", u, f)
     f = lambda u, fo: foe_arm("siren", "f", u, fo)
-    d = {"mass": 1.0, "sway": 0.0}
+    # her hair is in the sea still, whatever the rest of her is in; the pool rocks with her
+    d = {"mass": 1.0, "sway": 0.0,
+         "flow": {"hair": {"amp": 0.115, "waves": 1.05, "rate": 0.27, "split": 1.25, "drag": 0.075}, "pool": {"kind": "pool", "amp": 0.016, "waves": 2.4, "rate": 0.4}},
+         "habits": {"mist": {"bone": "jaw", "at": [98, 226], "when": "jaw", "over": 9.0}, "drip": {"bones": ["hair", "hand_f", "hand_n"], "every": 1.3}}}
     A = M(f(24, -46), n(143, 134))
-    # she leans in to look at them, holds it; draws back, holds it. only the tail's end is never still
-    d["idle"] = clip(7.6, [
-        K(0.0, "io", b=M(A, tail_1=-1, tail_2=-2, torso=-2, head=3, tail_end=-8)),
-        K(0.14, "io", b={"tail_end": 6}),
-        K(0.3, "lin", b=M(A, tail_1=-1, tail_2=-2, torso=-2, head=3)),
-        K(0.32, "io", b={"tail_end": -8}),
-        K(0.46, "io", b=M(f(16, -30), n(136, 122), tail_1=2, tail_2=3, torso=4, head=-7)),
-        K(0.5, "io", b={"tail_end": 6}),
-        K(0.68, "io", b={"tail_end": -8}),
-        K(0.8, "lin", b=M(f(16, -30), n(136, 122), tail_1=2, tail_2=3, torso=4, head=-7)),
-        K(0.86, "io", b={"tail_end": 6}),
+    # She sings under her breath, always: three notes that climb, a long one held with her head thrown back and her throat open, and then she shuts her mouth on it
+    # and leans down to see who has come nearer. All of her goes with it, from the pool up, as weed goes with a wave.
+    sing = lambda t, open_, **b: K(t, "io", b=dict(b, jaw=open_))
+    d["idle"] = clip(9.0, [
+        K(0.0, "io", b=M(f(20, -40), n(140, 128), tail_1=2, tail_2=3, torso=5, head=-4, jaw=-9, tail_end=-10)),
+        sing(0.045, 11, head=-7, tail_1=0, tail_2=1, torso=2),
+        sing(0.09, -4, head=-5, tail_end=9),
+        sing(0.135, 15, head=-11, tail_1=-2, tail_2=-1, torso=-1),
+        sing(0.18, -2, head=-9, tail_end=-9),
+        K(0.24, "io", b=M(f(4, -52), n(150, 150), hand_f=-14, tail_1=-4, tail_2=-5, torso=-6, head=-16, jaw=23)),      # the high one, and her hand goes up with it
+        K(0.29, "io", b=dict(jaw=17, head=-18, tail_end=11)),
+        K(0.34, "io", b=dict(jaw=24, head=-17, hand_f=10)),
+        K(0.39, "io", b=dict(jaw=16, head=-19, tail_end=-8)),
+        K(0.44, "lin", b=M(f(6, -50), n(152, 154), tail_1=-4, tail_2=-6, torso=-7, head=-18, jaw=21)),
+        K(0.52, "io", b=M(f(16, -38), n(142, 132), hand_f=0, tail_1=0, tail_2=0, torso=0, head=-4, jaw=-10, tail_end=10)),
+        K(0.62, "io", b=M(f(10, -22), n(132, 112), tail_1=4, tail_2=6, torso=9, head=-13, jaw=-11, tail_end=-6)),      # she comes down to look
+        K(0.68, "io", b=dict(head=-6, jaw=-11)),
+        K(0.73, "io", b=dict(head=-17, jaw=-11, tail_end=9)),      # from one of them to the next
+        K(0.80, "lin", b=M(f(10, -22), n(132, 112), tail_1=4, tail_2=6, torso=9, head=-15, jaw=-11)),
+        K(0.85, "snap", b=dict(jaw=6, tail_end=-12)),      # her teeth, shown and put away
+        K(0.90, "io", b=dict(jaw=-10, head=-10)),
     ], loop=True)
     # one finger: come
     d["act_beckon"] = clip(2.6, [
@@ -200,7 +223,7 @@ def siren():
     d["stance_cast"] = clip(3.2, [
         K(0.0, "io", b=M(f(6, -44), n(164, 166), tail_1=-2, tail_2=-3, torso=-6, head=-3)), K(0.44, "lin", b=M(f(6, -44), n(164, 166), tail_1=-2, tail_2=-3, torso=-6, head=-3)),
         K(0.56, "io", b=M(f(4, -46), n(166, 168), tail_1=-2, tail_2=-4, torso=-7, head=-4)), K(0.9, "lin", b=M(f(4, -46), n(166, 168), tail_1=-2, tail_2=-4, torso=-7, head=-4))], loop=True)
-    d["life"] = {"breath": {}, "gap": [5.0, 10.0], "acts": {"act_beckon": 3, "act_laugh": 2}, "stance": {"attack": "stance_attack", "cast": "stance_cast"}}
+    d["life"] = {"breath": {"rate": 9, "deep": 1.0}, "gap": [6.0, 11.0], "acts": {"act_beckon": 3, "act_laugh": 2}, "stance": {"attack": "stance_attack", "cast": "stance_cast"}}
     # she gathers down, rises to the full length of her, opens her mouth, and does not move while it lasts
     TALL = M(f(-34, -62), n(200, 232), torso=-12, head=-16, tail_1=-4, tail_2=-6)
     d["song"] = short(clip(2.0, [
@@ -235,7 +258,90 @@ def siren():
     return d
 
 
-SETS = {"thrall": thrall, "barnacle_knight": barnacle_knight, "siren": siren}
+def clock_sentry():
+    """A clock that was given a post. Everything he does he does on the beat: nothing between the ticks moves at all, and then it has moved. He winds a blow up a
+    tooth at a time, both hands on the halberd, holds it at the top of the wheel, and lets the spring go. "Tick, then tock. Always in that order." """
+    n = lambda u, f: foe_arm("clock_sentry", "n", u, f)
+    f = lambda u, fo, p: foe_arm("clock_sentry", "f", u, fo, "halberd", p)
+    MIN, HR = "hand_min", "hand_hour"
+    d = {"mass": 1.95, "sway": 0.0, "dyn": {"keys": "plumb"}, "planted": {"halberd": [156, 642]}, "lift_in": ["tick", "tock", "hit_heavy"],
+         "grips": [{"prop": "halberd", "side": "n", "at": [158, 452], "slide": True, "in": ["tick", "tock"], "palm": [-1, 30], "turn": 90, "posed": True}],
+         "habits": {"frost": {"every": 5.0}}}
+    # twelve ticks to the round. With each the long hand jumps, and he with it, by a hair, first to one side and then to the other
+    ks = []
+    for i in range(12):
+        t, s = i / 12.0, 1 if i % 2 else -1
+        ks.append(K(round(t, 4), "lin", b={MIN: -30 * i, HR: round(-2.5 * i, 1), "head": 2.2 * -s, "torso": 0.7 * -s, "forearm_n": 1.5 * -s}))
+        ks.append(K(round(t + 0.012, 4), "out", b={MIN: -30 * i - 37, "head": 3.4 * s, "torso": 1.1 * s, "forearm_n": 5.0 * s}))      # it goes a little too far, and settles back
+        ks.append(K(round(t + 0.024, 4), "io", b={MIN: -30 * (i + 1), HR: round(-2.5 * (i + 1), 1), "head": 2.2 * s, "torso": 0.7 * s, "forearm_n": 1.5 * s}))
+    ks.append(K(1.0, "lin", b={MIN: -360, HR: -30, "head": 2.2, "torso": 0.7, "forearm_n": 1.5}))
+    d["idle"] = clip(12.0, ks, loop=True, plant=True)
+    # the hour: three strokes on the bell inside him
+    bell = []
+    for i in range(3):
+        t = 0.08 + 0.26 * i
+        bell += [K(round(t, 3), "lin", pel=[0, 0], b={"torso": 0, "head": 0}), K(round(t + 0.025, 3), "snap", pel=[0, 7], b={"torso": 4, "head": -9, "forearm_n": 12}),
+                 K(round(t + 0.09, 3), "out", pel=[0, -1], b={"torso": -1.5, "head": 4, "forearm_n": -5}), K(round(t + 0.16, 3), "io", pel=[0, 0], b={"torso": 0, "head": 0, "forearm_n": 0})]
+    d["act_hour"] = clip(3.0, bell, plant=True)
+    # he looks along the wall, a tooth at a time, and it runs back all at once
+    d["act_watch"] = clip(3.2, [
+        K(0.08, "snap", b={"head": -7}), K(0.2, "lin", b={"head": -7}), K(0.23, "snap", b={"head": -14, "torso": -2}), K(0.36, "lin", b={"head": -14, "torso": -2}),
+        K(0.39, "snap", b={"head": -20, "torso": -4}), K(0.7, "lin", b={"head": -20, "torso": -4}), K(0.76, "in", b={"head": 6, "torso": 1}), K(0.82, "out", b={"head": -2, "torso": 0}),
+        K(0.9, "io", b={"head": 0, "torso": 0})], plant=True)
+    d["stance_attack"] = stand(4.0, (0.0, 0.47, [-4, 9], M(f(58, 40, -76), n(118, 62), torso=-5)), (0.5, 0.97, [-4, 9], M(f(58, 40, -80), n(118, 58), torso=-6)))
+    d["stance_guard"] = stand(4.0, (0.0, 0.47, [3, 12], M(f(28, 0, -90), n(104, 40), torso=3)), (0.5, 0.97, [3, 12], M(f(28, 0, -90), n(104, 36), torso=4)))
+    d["life"] = {"breath": {}, "gap": [6.0, 12.0], "acts": {"act_hour": 2, "act_watch": 3}, "stance": {"attack": "stance_attack", "guard": "stance_guard"}}
+    OVER = {"04_halberd": 24.4, "20_hand_f": 24.6}
+    # Tock. The near hand comes across and takes the haft; up it goes over his shoulder, tooth, tooth, tooth; it stops at the top; the spring lets go
+    UP1, UP2, UP3 = M(f(34, -30, -92), torso=-2, head=1), M(f(-20, -108, -116), torso=-6, head=4), M(f(-62, -148, -142), torso=-11, head=8)
+    d["tock"] = short(clip(2.0, [
+        K(0.12, "io", pel=[0, 5], b=M(f(52, 20, -90), torso=1, head=0)),
+        K(0.2, "snap", pel=[-3, 8], b=dict(UP1, **{MIN: -60})), K(0.25, "lin", pel=[-3, 8], b=UP1),
+        K(0.29, "snap", pel=[-7, 9], lean=-2, b=dict(UP2, **{MIN: -120})), K(0.34, "lin", pel=[-7, 9], lean=-2, b=UP2),
+        K(0.38, "snap", pel=[-12, 11], lean=-4, b=dict(UP3, **{MIN: -180})), K(0.47, "lin", pel=[-13, 12], lean=-4, b=dict(UP3, **{MIN: -180})),
+        K(0.555, "heave", pel=[17, 26], lean=5, b=M(f(22, 6, 8), torso=15, head=-10, **{MIN: -540})),
+        K(0.61, "out", pel=[20, 36], lean=6, b=M(f(40, 24, 30), torso=19, head=-12, **{MIN: -720})),
+        K(0.71, "lin", pel=[20, 36], lean=6, b=M(f(40, 24, 30), torso=19, head=-12)),
+        K(0.75, "snap", pel=[12, 24], lean=3, b=M(f(46, 14, -20), torso=10, head=-6)), K(0.79, "lin", pel=[12, 24], lean=3, b=M(f(46, 14, -20), torso=10, head=-6)),
+        K(0.83, "snap", pel=[4, 10], lean=1, b=M(f(56, 20, -66), torso=3, head=-1)), K(0.88, "lin", pel=[4, 10], lean=1, b=M(f(56, 20, -66), torso=3, head=-1)),
+        K(0.93, "snap", pel=[0, 0], lean=0, b=M(f(64, 45, -90), torso=0, head=0, **{MIN: -720})),
+    ], impact=0.555, plant=True, still=1.0, fx="melee", dash=[0.24, 0.55, 0.72, 0.97], aim=0.2, big=True, z=[[0.1, 0.9, OVER]], edge={"bone": "halberd"}))
+    # Tick. Down to the hip, level, and one short thrust with all of him behind it: out and back on two beats
+    LOW = M(f(112, -14, -4), torso=-6, head=5)
+    OUT = M(f(14, 2, 0), torso=12, head=-9)
+    d["tick"] = short(clip(1.35, [
+        K(0.16, "io", pel=[-2, 9], b=M(f(84, 6, -48), torso=-2, head=1)),
+        K(0.24, "snap", pel=[-10, 17], lean=-2, b=dict(LOW, **{MIN: -90})), K(0.42, "lin", pel=[-10, 17], lean=-2, b=LOW),
+        K(0.5, "snap", pel=[20, 20], lean=5, b=dict(OUT, **{MIN: -180})), K(0.64, "lin", pel=[20, 20], lean=5, b=OUT),
+        K(0.7, "snap", pel=[2, 13], lean=0, b=M(f(98, 0, -10), torso=0, head=0)), K(0.78, "lin", pel=[2, 13], lean=0, b=M(f(98, 0, -10), torso=0, head=0)),
+        K(0.88, "io", pel=[0, 0], b=M(f(64, 45, -90), torso=0, head=0, **{MIN: -180})),
+    ], impact=0.5, plant=True, still=1.0, fx="pierce", dash=[0.2, 0.49, 0.65, 0.96], aim=0.3, z=[[0.1, 0.9, OVER]], edge={"bone": "halberd"}))
+    # Wind Down: he takes the key at his own hip and winds; every turn of it shakes him, and the hands fly round
+    ks = [K(0.12, "io", pel=[0, 4], b=M(n(128, 66), torso=2, head=6))]
+    for i in range(4):
+        t = 0.17 + 0.165 * i
+        ks += [K(round(t, 3), "in", b=M(n(136, 44), hand_n=-34, torso=3.5, head=8, **{MIN: -220 * i})), K(round(t + 0.05, 3), "lin", b=M(n(136, 44), hand_n=-34, torso=3.5, head=8, **{MIN: -220 * i - 60})),
+               K(round(t + 0.10, 3), "snap", pel=[0, 7], b=M(n(124, 78), hand_n=30, torso=-0.5, head=4, **{MIN: -220 * i - 160})), K(round(t + 0.13, 3), "out", pel=[0, 3], b=M(n(124, 78), hand_n=30, torso=0.5, head=5, **{MIN: -220 * (i + 1)}))]
+    ks += [K(0.86, "snap", pel=[0, -2], b=dict(torso=-3, head=-6)), K(0.93, "io", pel=[0, 0], b=dict(torso=0, head=0, upperarm_n=0, forearm_n=0, hand_n=0, **{MIN: -1080}))]
+    d["wind"] = short(clip(2.2, ks, impact=0.34, plant=True, still=1.0, fx="ward"))
+    d["intents"] = {"Tick": "tick", "Tock": "tock", "Wind Down": "wind"}
+    d["slots"] = {"strike": ["tick"], "heavy": ["tock"], "guard": ["wind"]}
+    # struck, he rings, and the hands jump
+    d["hit"] = clip(0.8, [
+        K(0.07, "snap", off=[-9, 0], lean=-2, b={"torso": -5, "head": -9, MIN: -140, "forearm_n": 12}), K(0.2, "io", off=[-7, 0], lean=1, b={"torso": 2, "head": 5, MIN: 60, "forearm_n": -6}),
+        K(0.34, "io", off=[-6, 0], lean=-1, b={"torso": -2, "head": -3, MIN: -30, "forearm_n": 3}), K(0.6, "io", off=[-3, 0], lean=0, b={"torso": 0, "head": 0, MIN: 0, "forearm_n": 0}),
+    ], plant=True, still=0.9)
+    d["hit_heavy"] = clip(1.3, [
+        K(0.06, "snap", pel=[-6, 10], off=[-26, 0], lean=-5, b={"torso": -11, "head": -16, MIN: -500, HR: -120, "upperarm_n": -14, "forearm_n": 26}),
+        K(0.2, "io", pel=[2, 22], off=[-28, 0], lean=2, b={"torso": 9, "head": 12, MIN: -300, "upperarm_n": 4, "forearm_n": -4}), K(0.42, "lin", pel=[2, 22], off=[-28, 0], lean=2, b={"torso": 9, "head": 12}),
+        K(0.46, "snap", pel=[1, 14], off=[-20, 0], b={"torso": 5, "head": 6}), K(0.6, "lin", pel=[1, 14], off=[-20, 0], b={"torso": 5, "head": 6}),
+        K(0.64, "snap", pel=[0, 5], off=[-9, 0], lean=0, b={"torso": 2, "head": 2, MIN: -360, HR: 0}), K(0.8, "lin", pel=[0, 5], off=[-9, 0], b={"torso": 2, "head": 2}),
+        K(0.86, "snap", pel=[0, 0], off=[0, 0], b={"torso": 0, "head": 0, "upperarm_n": 0, "forearm_n": 0, MIN: -360}),
+    ], plant=True, still=1.0)
+    return d
+
+
+SETS = {"thrall": thrall, "barnacle_knight": barnacle_knight, "siren": siren, "clock_sentry": clock_sentry}
 
 if __name__ == "__main__":
     rigs = json.load(open(os.path.join(OUT, "foes.json")))["rigs"]

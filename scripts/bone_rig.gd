@@ -420,7 +420,71 @@ class Over extends Control:
 			if of._z_of(l) < of.split or lt.is_empty() or lt[0] == null or of.gone_bones.has(l.bone) or of.hide_layers.has(l.name) or not of.rig.bones.has(l.bone):
 				continue
 			draw_set_transform_matrix(root * of.bone_xform(String(l.bone), cache))
+			if of.flow.has(l.bone):
+				of._draw_flow(get_canvas_item(), l, lt)
+				continue
 			draw_texture_rect(lt[0], Rect2(lt[1], lt[2]), false)
+
+## Hair, cloth and water that move along their own length (Cole, 2026-12-31: "the hair on the brine siren. Have her hair visually flowing"). The picture of such a bone is
+## drawn on a net, and each knot of the net is carried by waves that run from the root out to the ends, more the further out it is; the ends are left behind when the figure
+## moves and swing on when it stops. MotionPlayer fills this and keeps its time (_flow): bone -> {"root", "len", "amp", "waves", "rate", "split", "drag", "t", "lag", "kind"}.
+var flow := {}
+const NET := Vector2i(16, 12)
+var _nets := {}      # layer -> [points at rest, how far out each is (0 root, 1 end), which way out (unit), its strand's own beat, uvs, colours, indices]
+func _net(l: Dictionary, lt: Array, f: Dictionary) -> Array:
+	if _nets.has(l.name):
+		return _nets[l.name]
+	var pts := PackedVector2Array()
+	var uv := PackedVector2Array()
+	var cols := PackedColorArray()
+	var idx := PackedInt32Array()
+	var outw := PackedFloat32Array()
+	var dir := PackedVector2Array()
+	var beat := PackedFloat32Array()
+	var root: Vector2 = f.root
+	for y in NET.y + 1:
+		for x in NET.x + 1:
+			var q := Vector2(float(x) / NET.x, float(y) / NET.y)
+			var p: Vector2 = (lt[1] as Vector2) + q * (lt[2] as Vector2)
+			var d := p - root
+			pts.append(p)
+			uv.append(q)
+			cols.append(Color.WHITE)
+			outw.append(clampf(d.length() / maxf(float(f.len), 1.0), 0.0, 1.2))
+			var n := d.normalized() if d.length() > 1.0 else Vector2.RIGHT
+			dir.append(n)
+			beat.append(n.angle())
+			if x < NET.x and y < NET.y:
+				var i := y * (NET.x + 1) + x
+				idx.append_array([i, i + 1, i + NET.x + 1, i + 1, i + NET.x + 2, i + NET.x + 1])
+	_nets[l.name] = [pts, outw, dir, beat, uv, cols, idx]
+	return _nets[l.name]
+
+func _draw_flow(ci: RID, l: Dictionary, lt: Array) -> void:
+	var f: Dictionary = flow[l.bone]
+	var N := _net(l, lt, f)
+	var pts: PackedVector2Array = N[0].duplicate()
+	var t: float = f.t
+	var A: float = f.amp
+	var w: float = TAU * float(f.waves)
+	var split: float = f.split
+	var lag: Vector2 = f.lag
+	if String(f.kind) == "pool":      # water lying flat: it rocks, and rings go out over it from what stands in it
+		for i in pts.size():
+			var px: Vector2 = pts[i]
+			var dx := absf(px.x - (f.root as Vector2).x) / maxf(float(f.len), 1.0)
+			pts[i] = px + Vector2(A * 1.6 * dx * sin(t * 1.3 + px.y * 0.2), A * sin(dx * w - t * 2.6) * (0.35 + 0.65 * dx) * smoothstep(1.05, 0.8, dx))
+	else:
+		for i in pts.size():
+			var s: float = N[1][i]
+			if s < 0.02:
+				continue
+			var d: Vector2 = N[2][i]
+			var b: float = float(N[3][i]) * split
+			var run := s * w - t
+			var a := A * pow(s, 1.35) * (sin(run + b) + 0.42 * sin(run * 1.83 - b * 1.7 + 1.1) + 0.22 * sin(run * 0.47 + b * 3.1))
+			pts[i] += Vector2(-d.y, d.x) * a + d * (A * 0.22 * s * s * sin(run * 0.8 + b * 2.0 + 0.6)) + lag * (s * s)
+	RenderingServer.canvas_item_add_triangle_array(ci, N[6], pts, N[5], N[4], PackedInt32Array(), PackedFloat32Array(), (lt[0] as Texture2D).get_rid())
 
 func _draw() -> void:
 	if rig.is_empty():
@@ -451,7 +515,9 @@ func _draw() -> void:
 		else:
 			draw_set_transform_matrix(floor_xf)
 		var over := float(l.get("top", -INF)) - (lt[1] as Vector2).y   # what lies above "top" belonged to a thing put away for a given weapon (hold)
-		if sunk.has(l.bone):
+		if flow.has(l.bone) and over <= 0.0:
+			_draw_flow(get_canvas_item(), l, lt)
+		elif sunk.has(l.bone):
 			_draw_cut(lt, sunk[l.bone][0], sunk[l.bone][1])
 		elif over > 0.0:
 			var tw := Vector2((lt[0] as Texture2D).get_size())

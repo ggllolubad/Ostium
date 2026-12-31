@@ -191,10 +191,7 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			sparks(layer, at + Vector2(70 * f, -36), Vector2(f, -0.5), 22, Color("ffe2a8"), 1.0)
 			Vfx.glow(layer, at + Vector2(60 * f, -30), Color.WHITE, 0.9, 260.0, 0.16)
 		"circle":
-			mark(layer, 3, at + Vector2(54 * f, -8), Vector2(250, 290), 0.0, 0.95, col.lerp(Color.WHITE, 0.55), col)
-			ElemFx.spray(layer, at + Vector2(54 * f, 0), [col.lightened(0.5), col, Color(col, 0.0)], {"n": 26, "life": 0.8, "r": 96.0, "radial": -60.0, "vmin": 4.0, "vmax": 26.0, "tang": 150.0,
-				"size": 0.12, "add": true, "explode": 0.2})
-			Vfx.glow(layer, at, col, 0.9, 330.0, 0.5)
+			Elements.wall(layer, feet, f, v.held_course() if v.course != null else "frost", clampf(tv.sprite_size.y * 0.62, 150.0, 260.0))
 		_:
 			return false
 	return true
@@ -215,10 +212,20 @@ static func boon(layer: Node, tv, st: Dictionary, col: Color) -> bool:
 				mark(layer, 0, at + Vector2(0, -20 + 22 * i), Vector2(250, 66), -0.5 + 0.45 * i, 0.36, Color("fff4ec"), st.body, {"bend": 0.55 if i % 2 == 0 else -0.55, "wait": 0.06 * i, "a": 0.9})
 			sparks(layer, at + Vector2(40, -50), Vector2(0.4, -1), 10, Color("ffd9d0"), 0.6)
 		"circle":
-			mark(layer, 3, feet, Vector2(330, 330), 0.0, 1.0, col.lerp(Color.WHITE, 0.5), col, {"flat": 0.32, "under": true})
-			ElemFx.spray(layer, feet, [col.lightened(0.55), col, Color(col, 0.0)], {"n": 34, "life": 1.0, "box": Vector2(100, 14), "dir": Vector2(0, -1), "spread": 8.0, "vmin": 60.0, "vmax": 240.0,
-				"tang": 90.0, "size": 0.12, "add": true, "explode": 0.25})
-			Vfx.glow(layer, at, col, 1.0, 340.0, 0.6)
+			# what he holds goes round whoever he lifts, close to the floor, and up
+			var e: String = tv.held_course() if tv.course != null else "fire"
+			Vfx.glow(layer, at, col, 0.9, 340.0, 0.6)
+			for i in 5:
+				var a := TAU * i / 5.0
+				var q := feet + Vector2(cos(a) * 84.0, sin(a) * 15.0)
+				match e:
+					"fire": Elements.flame(layer, q, 74.0, 0.8, {"delay": 0.05 * i, "torn": false})
+					"frost": Elements.spikes(layer, q, 58.0, 3, {"delay": 0.05 * i, "hold": 0.4})
+					"lightning": Elements.stroke(layer, q, feet + Vector2(cos(a + 1.25) * 84.0, sin(a + 1.25) * 15.0 - 20.0 * i), {"w": 1.8, "jag": 0.14, "forks": 2, "last": 0.14, "delay": 0.06 * i})
+					"water", "toxin": Elements.crown(layer, q, 62.0, 0.05 * i, Elements.CLEAR if e == "water" else Elements.VENOM)
+			if e == "void":
+				Elements.drawn_in(layer, at, 170.0, 34, 0.6)
+			Elements.ground(layer, e, feet, 0.55, 1.6)
 		_:
 			return false
 	return true
@@ -238,8 +245,7 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), 0.75 * way, 0.34, Color.WHITE, st.body, {"bend": -0.1, "wait": 0.08})
 			gore(layer, at + Vector2(0, -34), Vector2(way, -0.4), 7)
 		"circle":
-			mark(layer, 3, at, Vector2(240, 240), 0.0, 0.85, col.lerp(Color.WHITE, 0.5), col)
-			Vfx.glow(layer, at, col, 0.9, 300.0, 0.5)
+			Vfx.glow(layer, at, col, 0.9, 300.0, 0.5)      # (what he threw has reached them: main.gd _send)
 		_:
 			return false
 	return true

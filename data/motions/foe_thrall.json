@@ -256,6 +256,17 @@
   ],
   "plant": true
  },
+ "habits": {
+  "drip": {
+   "bones": [
+    "hand_f",
+    "hand_n",
+    "head",
+    "boat_hook"
+   ],
+   "every": 0.55
+  }
+ },
  "stance_attack": {
   "dur": 4.0,
   "keys": [

@@ -250,14 +250,14 @@ static func splash(layer: Node, pos: Vector2, wide: float, way := 1.0, kind := C
 	tw.tween_callback(r.queue_free)
 
 ## Blood out of a wound, the way the weapon went (rad).
-static func spurt(layer: Node, pos: Vector2, wide: float, ang: float, dur := 0.62) -> void:
+static func spurt(layer: Node, pos: Vector2, wide: float, ang: float, dur := 0.62, kind := BLOOD) -> void:
 	if not ok(layer):
 		return
 	var side := 1.0 if cos(ang) >= 0.0 else -1.0
 	var r := quad(layer, WATER, pos, Vector2(260, 200) * wide / 150.0, Vector2(40.0 / 260.0, 90.0 / 200.0), true)
 	var m: ShaderMaterial = r.material
 	sheet(m, "spurt")
-	_wet(m, BLOOD)
+	_wet(m, kind)
 	r.scale.x = side
 	var a := ang if side > 0.0 else wrapf(ang - PI, -PI, PI)
 	r.rotation = clampf(a, -0.7, 0.5)
@@ -963,6 +963,42 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 		_:
 			hit(layer, pos, key.get_slice("+", 0), 1.4)
 			hit(layer, pos, key.get_slice("+", 1), 1.4)
+
+## What he holds stands up out of the floor before someone, between them and what is coming: a ward made of the thing itself. `f`: the way they face.
+static func wall(layer: Node, feet_: Vector2, f: float, e: String, tall := 200.0) -> void:
+	if not ok(layer):
+		return
+	var at := feet_ + Vector2(66.0 * f, 0)
+	light(layer, at + Vector2(0, -tall * 0.5), e, {"fire": 1.8, "lightning": 1.6, "void": -0.8}.get(e, 0.7), 460.0, 0.8)
+	match e:
+		"fire":
+			for i in 6:
+				flame(layer, at + Vector2((i - 2.5) * 15.0 * f, 4 + 5 * (i % 3)), tall * [0.62, 0.86, 1.0, 0.94, 0.78, 0.55][i], 1.05, {"delay": 0.035 * absf(i - 2.5), "torn": false, "smoke": 0.35})
+			embers(layer, at, 16, 0.7)
+			ground(layer, "fire", at, 0.5, 2.2)
+		"frost":
+			spikes(layer, at + Vector2(0, 6), tall * 1.02, 6, {"hold": 0.75, "rime": 1.0, "wide": 0.22, "lean": 0.12 * f})
+			spikes(layer, at + Vector2(26 * f, 14), tall * 0.55, 5, {"hold": 0.7, "rime": 1.0, "wide": 0.34, "delay": 0.06, "lean": 0.16 * f})
+			smoke(layer, at, 230.0, 1.4, COLD, {"flat": 0.4, "rise": Vector2(18 * f, 0), "from": 3.0})
+			ground(layer, "frost", at, 0.7, 2.6)
+		"lightning":
+			for k in 4:
+				for i in 3:
+					var x := (i - 1) * 26.0
+					stroke(layer, at + Vector2(x, randf_range(-3, 6)), at + Vector2(x * 0.6 + randf_range(-14, 14), -tall * randf_range(0.8, 1.1)), {"w": 2.0, "jag": 0.13, "forks": 3, "last": 0.13, "delay": 0.13 * k + 0.03 * i})
+			sparks(layer, at, 14, feet_.y, 0.7)
+		"water", "toxin":
+			var kind: Dictionary = CLEAR if e == "water" else VENOM
+			for i in 4:      # it is thrown up out of the floor in a sheet, hangs, and comes down
+				gout(layer, at + Vector2((i - 1.5) * 24.0 * f, 8), at + Vector2((i - 1.5) * 32.0 * f, -tall * [0.8, 1.0, 0.94, 0.7][i]), 0.30, [44.0, 58.0, 54.0, 40.0][i], kind, 0.0, 0.03 * i)
+				crown(layer, at + Vector2((i - 1.5) * 26.0, 6), 46.0, 0.0, kind)
+			await wait(layer, 0.20)
+			splash(layer, at + Vector2(0, -tall * 0.55), tall * 1.35, f, kind, 0.95, 5.0)
+			ground(layer, e, at, 0.8, 3.0)
+			_after_water(layer, at + Vector2(0, -tall * 0.5), at, f, 0.8, kind)
+		"void":
+			hole(layer, at + Vector2(0, -tall * 0.5), 19.0, 0.85)
+			drawn_in(layer, at + Vector2(0, -tall * 0.5), 150.0, 34, 0.7)
 
 static func wait(layer: Node, t: float) -> void:
 	if ok(layer):

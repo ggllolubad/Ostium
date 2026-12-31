@@ -62,7 +62,9 @@ func _initialize() -> void:
 		m.refresh_all()
 		for k in 40:
 			await process_frame
-		var c := "cast_release" if me.mp != null and me.mp.has_clip("cast_release") else ""
+		var res: Dictionary = me.play_clip("invoke" if w in ["lightning", "void"] else "cast")
+		me.begin_cast(w)
+		await create_timer(float(res.release)).timeout
 		await SpellFx.fly(m.fx_layer, me.position + me.hand_point(), to, w, false)
 		Vfx.element(m.fx_layer, to, w, false)
 		tv.play_hit(true)

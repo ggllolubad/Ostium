@@ -721,6 +721,48 @@ func struck(heavy: bool, by := 0.0) -> void:
 func just_struck() -> bool:
 	return Time.get_ticks_msec() - _struck < 900
 
+## What goes on about a figure by itself (its set's "habits"): water that runs off the drowned, breath that comes out of a helm or a mouth, frost shaken from a thing that
+## jolts. {"drip": {"bones", "every" (s)}, "mist": {"bone", "at" (rig px), "every" or "when": a bone and "over": degrees it must be open, "wide"}, "frost": {"every"}}
+var _habit := {}
+func _habits(dt: float) -> void:
+	var H: Dictionary = mp.set_d.get("habits", {})
+	if H.is_empty() or hp <= 0 or main == null or main.get("fx_layer") == null or not is_visible_in_tree() or UiStyle.reduced_motion():
+		return
+	var here := position + sprite.position
+	for k in H:
+		var h: Dictionary = H[k]
+		var left: float = float(_habit.get(k, randf() * 2.0)) - dt
+		if left > 0.0:
+			_habit[k] = left
+			continue
+		_habit[k] = float(h.get("every", 0.35)) * randf_range(0.6, 1.5)
+		match String(k):
+			"drip":
+				var bs: Array = (h.bones as Array).filter(func(b): return bone.bones().has(b))
+				if bs.is_empty():
+					continue
+				var c: Array = mp._art_corners(bone, String(bs.pick_random()))
+				if c.size() < 4:
+					continue
+				var b2 := String(bs.pick_random())
+				c = mp._art_corners(bone, b2)
+				if c.size() < 4:
+					continue
+				var p: Vector2 = here + bone._root() * bone.bone_xform(b2, {}) * Vector2(lerpf(c[2].x, c[3].x, randf_range(0.25, 0.75)), lerpf(c[0].y, c[3].y, 0.86))
+				var fy: float = position.y + sprite.position.y + sprite_size.y * FEET + randf_range(-3, 5)
+				if p.y < fy - 14.0:
+					Elements.drip(main.fx_layer, p, fy, 0.0)
+			"mist":
+				if h.has("when"):
+					if absf(float(bone.angles.get(String(h.when), 0.0))) < float(h.get("over", 10.0)) or signf(float(bone.angles.get(String(h.when), 0.0))) != facing:
+						_habit[k] = 0.1
+						continue
+				var m: Vector2 = here + bone._root() * bone.bone_xform(String(h.bone), {}) * Vector2(h.at[0], h.at[1])
+				Elements.smoke(main.fx_layer, m, float(h.get("wide", 80.0)) * randf_range(0.8, 1.2), 1.5, Color(0.74, 0.80, 0.82, 0.24), {"rise": Vector2(facing * randf_range(34, 60), randf_range(-20, 6)), "from": 2.0, "thick": 0.6})
+			"frost":
+				var at: Vector2 = here + bone.bone_point("torso") + Vector2(randf_range(-40, 40), randf_range(-70, 20)) * bone.ds
+				Elements.chips(main.fx_layer, at, 3, 0.35, position.y + sprite.position.y + sprite_size.y * FEET, 0.35, PI / 2.0, 0.8)
+
 ## A heavy one is felt through the floor as it comes.
 var _steps_seen := 0
 func _steps() -> void:
@@ -746,7 +788,9 @@ func _pose() -> void:
 		if _foe != null and is_instance_valid(_foe) and not mp.act.is_empty() and mp.act.has("to_x") and not mp.act.has("corr"):
 			mp.act.slip = _foe.core_point().x - _foe_at      # they have moved since he set off
 		mp.apply(bone, dt)
+		_goes_to()
 		_blade_in()
+		_habits(dt)
 		_steps()
 		_tick_course(dt)
 		_feed_trail(dt)
@@ -904,10 +948,25 @@ func play_death() -> float:
 	mp.play("death")
 	return mp.duration("death")
 
-## A small hop when the unit changes rank.
-func play_step() -> void:
-	if mp != null and mp.has_clip("step") and not mp.busy():
+## It changes rank: whoever has legs walks there (true: the place is reached a frame at a time, _goes_to); what has none hops or glides, and is moved by the caller.
+var _to_place := {}
+func go_to(p: Vector2) -> bool:
+	_to_place = {}
+	if mp == null or bone == null:
+		return false
+	if mp.shift((p.x - position.x) / maxf(bone.ds, 0.001)):
+		_to_place = {"from": position, "to": p}
+		return true
+	if mp.has_clip("step") and not mp.busy():
 		mp.play("step")
+	return false
+
+func _goes_to() -> void:
+	if _to_place.is_empty():
+		return
+	position = (_to_place.from as Vector2).lerp(_to_place.to, mp.shift_q())
+	if mp.shift_q() >= 1.0:
+		_to_place = {}
 
 ## Plays an action; returns the seconds until the blow lands so callers can sync effects.
 func play_action(kind: String, dur := 0.62) -> float:
@@ -951,6 +1010,14 @@ func held_density(bone_name: String) -> float:
 
 ## Hand point in this view's local coordinates (projectile origin).
 func hand_point() -> Vector2:
+	# whoever holds a course casts out of that hand, out of the course itself (Cole, 2026-12-31: "anything that the elementalist casts should come out of his hand
+	# with the course in it")
+	if course != null and course.visible:
+		return sprite.position + _palm()
+	if mp != null and bone != null and not mp.act.is_empty():
+		var o: Array = mp.cast_from(bone)
+		if not o.is_empty():
+			return sprite.position + bone._root() * bone.bone_xform(String(o[0]), {}) * (o[1] as Vector2)
 	# a clip can throw from another hand than its set's (the Pursuivant flings from his free hand)
 	if mp != null and bone != null and not mp.act.is_empty() and mp.act.clip.has("hand") and bone.bones().has(String(mp.act.clip.hand)):
 		return sprite.position + bone.bone_point(String(mp.act.clip.hand))
@@ -1076,11 +1143,27 @@ func _make_course() -> void:
 	for n in [_over, o]:
 		StageLight.mark(n)
 
+## The course he casts now: what is in his hand turns into it before it is thrown, and back when the arm has come home.
+var _casting := ""
+func begin_cast(e: String) -> void:
+	if course != null:
+		_casting = e
+
+## Where what he holds stands, in the sprite: worked out from the hand as it is this moment.
+func _palm() -> Vector2:
+	var B: Dictionary = bone.bones()
+	return bone._root() * bone.bone_xform("hand_n", {}) * (Vector2(B.sign.pivot[0], B.sign.pivot[1]) + Vector2(1, 13))
+
+func held_course() -> String:
+	return _casting if _casting != "" else (bone.variant if bone.variant != "" else "fire")
+
 const TIPS := [Vector2(23, -21), Vector2(29, -20), Vector2(34, -13), Vector2(9, -18)]    # the fingertips and the thumb's, from the wrist (grid px)
 func _tick_course(dt: float) -> void:
 	if course == null:
 		return
-	course.set_course(bone.variant if bone.variant != "" else "fire")
+	if _casting != "" and (mp == null or mp.act.is_empty()):
+		_casting = ""
+	course.set_course(held_course())
 	var B: Dictionary = bone.bones()
 	var wrist := Vector2(B.hand_n.pivot[0], B.hand_n.pivot[1])
 	var palm := Vector2(B.sign.pivot[0], B.sign.pivot[1]) + Vector2(1, 21)
@@ -1112,7 +1195,7 @@ func _held_light() -> void:
 	if not RoomLight.active or not is_visible_in_tree() or hp <= 0:
 		RoomLight.fx_clear(id)
 		return
-	var e: String = bone.variant
+	var e := held_course()
 	var I: float = {"fire": 1.25, "frost": 0.45, "lightning": 1.0, "water": 0.22, "toxin": 0.34, "void": -0.5}.get(e, 0.5)
 	var at := hand_point()
 	if course != null:      # the light is the thing in the hand itself: as bright as it is now, and where it is

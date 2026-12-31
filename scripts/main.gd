@@ -1250,8 +1250,8 @@ func _place(u: Dictionary, cx: float, animate: bool) -> void:
 	cx = 800.0 + (cx - 800.0) * LINE_K
 	var p := Vector2(cx - v.size.x / 2, FEET_Y - v.feet_y())
 	if animate:
-		if v.position.distance_to(p) > 8.0:
-			v.play_step()
+		if v.position.distance_to(p) > 8.0 and v.go_to(p):
+			return
 		var tw := v.create_tween()
 		tw.tween_property(v, "position", p, 0.3).set_trans(Tween.TRANS_SINE)
 	else:
@@ -3623,9 +3623,23 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 	BlowFx.cast(fx_layer, v, own, float(res.impact))
 	# a foe's course is gathered and thrown like a hero's (2026-12-30: the Siren's spray was a few pale dots)
 	var spell: bool = (v.side != "hero" or String(own.get("guard", "")) == "circle") and elem != "" and fx in ["bolt", "bolt_big", "wave"]
-	if spell:
+	var holds := v.course != null
+	var with := elem if elem in Data.ELEMENTS else (v.held_course() if holds else "")
+	if holds:
+		v.begin_cast(with)      # it is in his hand already: that is what he throws
+	elif spell:
 		SpellFx.gather(fx_layer, func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else Vector2.ZERO, elem, float(res.release), fx == "bolt_big")
-	if thrown:
+	if holds and not thrown:
+		# a mark on a foe, a ward on a friend: it goes to them from his hand too
+		var there := targets.filter(func(tv): return tv != v)
+		if not there.is_empty():
+			await get_tree().create_timer(float(res.release) if fx.begins_with("hex") else float(res.impact) * 0.8).timeout
+			for i in range(1, there.size()):
+				_send(v, there[i], with)
+			await _send(v, there[0], with)
+		else:
+			await get_tree().create_timer(float(res.impact)).timeout
+	elif thrown:
 		await get_tree().create_timer(float(res.release)).timeout
 		t0 = float(res.release)
 		var from := v.position + v.hand_point()
@@ -3688,6 +3702,16 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		_hang(v, targets, fx == "bolt_big")
 	_motion_impact(fx, v, targets, effect, elem, col, false)
 	await get_tree().create_timer(0.1 if hostile and not on_own_side else 0.22).timeout   # the number comes up with the blow, not after it
+
+## What he holds, to someone: thrown small at a foe, given to a friend.
+func _send(v: UiUnit, tv: UiUnit, e: String) -> void:
+	var from := v.position + v.hand_point()
+	var to: Vector2 = tv.position + tv.body_point()
+	if tv.side == v.side:
+		await SpellFx.gift(fx_layer, from, to, e)
+	else:
+		await SpellFx.fly(fx_layer, from, to, e, false, 0.62)
+		tv.touched(e, to, 0.7)
 
 ## He goes through the whole line: each of them is cut as the blade comes to them.
 func _cut_through(v: UiUnit, targets: Array, fx: String, own: Dictionary, elem: String) -> void:

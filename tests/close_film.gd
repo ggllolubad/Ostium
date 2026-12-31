@@ -1,0 +1,81 @@
+extends SceneTree
+## Figures close up, one to a cell, each playing its own list: "idle*6" is six seconds of waiting (its small acts too), any other name is a clip, played at a foe who is far
+## enough off to be walked to. For looking at hands, feet, faces and hair, where a film of a fight is too small.
+## OUT=<folder> xvfb-run godot --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/close_film.gd -- <cols> <how far, px> <rig=clip,clip,...> [rig=...]
+const C := Vector2(640, 640)
+var rows := []
+var view := SubViewport.new()
+var shot := 0
+func _initialize() -> void:
+	RenderingServer.set_default_clear_color(Color(0.3, 0.3, 0.3))
+	var a := OS.get_cmdline_user_args()
+	var cols := int(a[0])
+	var far := float(a[1])
+	var what := a.slice(2)
+	view.size = Vector2i(C.x * cols, C.y * ceili(what.size() / float(cols)))
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	root.add_child(view)
+	for i in what.size():
+		var key := String(what[i]).get_slice("=", 0)
+		var box := Control.new()
+		box.position = Vector2(C.x * (i % cols), C.y * (i / cols))
+		box.size = C
+		box.clip_contents = true
+		view.add_child(box)
+		var bg := ColorRect.new()
+		bg.color = Color(0.42, 0.42, 0.40)
+		bg.size = C
+		box.add_child(bg)
+		var gy := C.y - 40.0
+		for k in 33:
+			var m := ColorRect.new()
+			m.position = Vector2(k * 40.0, gy)
+			m.size = Vector2(2, 14 if k % 4 == 0 else 7)
+			m.color = Color(0.1, 0.1, 0.1)
+			box.add_child(m)
+		var j: Dictionary = Data._load_json(BoneRig.path_for(key))
+		var f := 1.0 if Data.HEROES.has(key.get_slice("__", 0)) else -1.0
+		var sc := 540.0 / maxf(float(j.ground), 560.0)
+		var rig := BoneRig.new()
+		rig.setup(key, Vector2(j.canvas[0], j.canvas[1]) * sc)
+		var x := C.x * (0.5 if far <= 0.0 else (0.30 if f > 0.0 else 0.70))
+		rig.base_offset = Vector2(x - j.canvas[0] * sc * 0.5, gy - float(j.ground) * sc)
+		rig.offset = rig.base_offset
+		rig.material = null
+		rig.size = C
+		box.add_child(rig)
+		var mp := MotionPlayer.new()
+		mp.setup(Motion.set_name_for(key, "hero" if f > 0.0 else "foe"), f, 0.0, rig)
+		rows.append({"mp": mp, "rig": rig, "list": Array(String(what[i]).get_slice("=", 1).split(",")), "wait": 0.0, "far": far, "done": false})
+
+var n := 0
+func _process(_d: float) -> bool:
+	n += 1
+	var busy := false
+	for r in rows:
+		var mp: MotionPlayer = r.mp
+		r.wait -= 1.0 / 30.0
+		if mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
+			if r.list.is_empty():
+				r.done = true
+			else:
+				var c := String(r.list.pop_front())
+				if c.begins_with("idle"):
+					r.wait = float(c.get_slice("*", 1))
+				elif c.begins_with("act_"):
+					mp.life.act = {"clip": mp.set_d[c], "name": c, "t": 0.0, "w": 1.0}
+					r.wait = float(mp.set_d[c].dur) / mp.rate()
+				elif c.begins_with("hit"):
+					mp.play_hit(c == "hit_heavy")
+				elif c.begins_with("shift"):
+					mp.shift(float(c.get_slice("*", 1)))
+				elif mp.has_clip(c):
+					mp.play(c)
+					mp.reach_px = r.far if mp.goes() else 0.0
+		mp.apply(r.rig, 1.0 / 30.0)
+		r.rig.queue_redraw()
+		busy = busy or not r.done
+	if n > 4:
+		view.get_texture().get_image().save_jpg("%s/%04d.jpg" % [OS.get_environment("OUT"), shot], 0.93)
+		shot += 1
+	return not busy or n > 2400
