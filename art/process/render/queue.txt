@@ -7,5 +7,5 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-whole hive_spires
-cmd gate_room_light bash -c 'git fetch -q --depth 1 https://github.com/ggllolubad/Ostium room-light && git checkout -qf FETCH_HEAD && bash art/process/render/look.sh gate room_light'
+cmd home_table bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py home 2.0 .7'
+cmd menus_vulkan bash art/process/render/menus.sh vulkan 1600x1000

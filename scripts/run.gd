@@ -1755,6 +1755,7 @@ static func abandon(keep := -1) -> bool:
 	var kept: Dictionary = found[keep] if not rout and keep >= 0 and keep < found.size() else {}
 	if rout:
 		_rout(saved_fight().s)
+	r["left_below"] = found.filter(func(q): return kept.is_empty() or q != kept)
 	r.erase("fight")
 	r.outcome = "abandoned"
 	r.rout = rout
@@ -1806,6 +1807,17 @@ static func finds() -> Array:
 		if not meta.get("carried", []).has(id):
 			out.append({"kind": "relic", "id": id, "name": String(C.relics[id].name)})
 	return Endless.since_mark(out) if Endless.on() else out
+
+## What was found below and stays there, asked as a descent closes and before it is let go (HomePage shows it): all of it where a company falls on its second descent, what was found since the last waystone where
+## an endless one falls, and what was not carried off where they turned back. A company that falls on a first descent brings its finds home.
+static func left_below() -> Array:
+	if r.is_empty():
+		return []
+	if r.has("left_below"):
+		return r.left_below
+	if String(r.get("outcome", "")) != "victory" and String(r.get("outcome", "")) != "abandoned" and (pressed_on() or Endless.on()):
+		return finds()
+	return []
 
 static func _gear_key(it: Dictionary) -> String:
 	return "" if it.is_empty() else "%s:%d" % [String(it.id), int(it.get("temper", 0))]

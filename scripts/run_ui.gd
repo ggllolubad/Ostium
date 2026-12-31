@@ -4881,10 +4881,13 @@ func show_end() -> void:
 	var demo_end := Demo.active() and won and Run.shape_id() == "hunt" and String(Run.r.get("world", "drowned")) == Demo.WORLD
 	Sfx.music("mus.victory" if won else "mus.defeat", 1.0)   # a short cue that ends
 	var depth := Run.current_layer()
+	var lost := Run.left_below()        # what was found and does not come home, asked before it is let go
 	var o := Run.end_run()
 	var turned := String(Run.r.outcome) == "abandoned"
-	_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d %s won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won, "fight" if int(Run.r.fights_won) == 1 else "fights"])
-	if Endless.on():
+	var laid := HomePage.on()
+	if not laid:
+		_screen("The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"), "%s · depth %d of %d · %d %s won" % [(Run.shape().name + ": " + Data.ENEMIES[Run.r.commission].name) if Run.shape_id() == "hunt" and String(Run.r.get("commission", "")) != "" and Data.ENEMIES.has(Run.r.commission) else Run.shape().name, depth, Run.layers() - 1, Run.r.fights_won, "fight" if int(Run.r.fights_won) == 1 else "fights"])
+	if Endless.on() and not laid:
 		_screen(EndlessUi.end_title(won, turned), EndlessUi.end_sub())
 	# Two lists (review 2026-12-23: one centred column of a dozen lines in four colours). `home`: what came back and what
 	# became of the heroes; `opens`: what the descent has unlocked, and the last words of the road.
@@ -4941,6 +4944,26 @@ func show_end() -> void:
 	var tint := RegEx.create_from_string("\\[color=#(?!9c3d2b)[0-9a-fA-F]{6}\\]([^\\[]*)\\[/color\\]")
 	home = home.map(func(t): return tint.sub(String(t), "$1", true))
 	opens = opens.map(func(t): return tint.sub(String(t), "$1", true))
+	if laid:       # the end of a descent is a place, not a sheet (Cole, 2026-12-30)
+		var seen0 := fresh.duplicate()
+		var why0: Dictionary = Run.r.get("new_card_why", {})
+		var e := {"won": won, "turned": turned, "ostia": o, "home": home, "opens": opens, "fresh": fresh, "why": why0, "lost": lost,
+			"title": "The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"),
+			"sub": ("%s, cleared" % Run.world_name()) if won and Run.shape_id() == "hunt" else "%s, layer %d of %d" % [Run.world_name(), depth, Run.layers()],
+			"said": "%s, depth %d of %d. %s won." % [Run.shape().name, depth, Run.layers(), SettingOutPages.plural(int(Run.r.elites_won), "elite")],
+			"back": func(): Run.r = {}; main._show_menu(), "cards": func(): Run.r = {}; show_unlocks(seen0, why0, 0)}
+		if Endless.on():
+			e.title = EndlessUi.end_title(won, turned)
+			e.sub = EndlessUi.end_sub().get_slice("  \u00b7  ", 1)
+			e.said = EndlessUi.end_sub()
+		if Demo.active() and not won:
+			e["more"] = ["Get the full game (free)", Demo.open_full_game, "All fifteen worlds, the rest of the abbey, nine callings and co-op. Free, for Windows and Mac."]
+		HomePage.open(self, e)
+		if demo_end and not bool(Run.meta.get("demo_done", false)):
+			Run.meta.demo_done = true
+			Run.meta_save()
+			_demo_complete()
+		return
 	var hs: Array = Run.r.heroes
 	var x := 800 - hs.size() * 110
 	if not Run.r.get("opened", []).filter(func(w): return Demo.world_in_demo(w)).is_empty():
@@ -5026,6 +5049,9 @@ func show_unlocks(cards: Array, why: Dictionary, i: int, calm := false, back := 
 		main._show_menu()
 		return
 	Telemetry.where("descent: unlocks")
+	if SealedCards.ready_for(cards):
+		SealedCards.open(self, cards, why, int(i / SealedCards.PER))
+		return
 	var cid: String = cards[i]
 	var c: Dictionary = Data.CARDS[cid]
 	_calm = calm
@@ -5129,6 +5155,9 @@ func show_unlock_summary(cards: Array, why: Dictionary, pg := 0, calm := false) 
 		main._show_menu()
 		return
 	Telemetry.where("descent: unlocks")
+	if SealedCards.ready_for(cards):
+		SealedCards.open(self, cards, why, pg)
+		return
 	var n := cards.size()
 	var pages := int(ceil(n / float(SUMMARY_PER)))
 	pg = clampi(pg, 0, pages - 1)
