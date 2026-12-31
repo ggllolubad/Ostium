@@ -134,7 +134,7 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
 	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), 31, UiStyle.font_sc, REDINK)
-	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * 0.32, leaf2.size.x - 4, leaf2.size.y * 0.54), 30, UiStyle.font_rm, INK)
+	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * 0.32, leaf2.size.x - 4, leaf2.size.y * (0.46 if Endless.reward_text(rw).length() < 70 else 0.62)), 22 if two else 26, UiStyle.font_rm, INK)
 	var laid: Array = []
 	var m: Array = T["vow_%d" % i].m
 	var at := c.far.see(Vector3(float(m[0]) - 0.245, 0.02, float(m[2]) - 0.185))

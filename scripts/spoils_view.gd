@@ -1054,12 +1054,12 @@ func _foot_buttons(p: Dictionary) -> void:
 	if ["card", "legendary"].has(String(p.kind)):
 		var h: Dictionary = Run.r.heroes[p.hero]
 		var picks: Array = p.picks
-		var nb := ui._btn("Take nothing", Vector2(1206, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
+		var nb := ui._btn("Take nothing", Vector2(1180, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
 		_word_button(nb, 22, true)
 		WrittenOn.order(nb)
 		if p.kind == "card":
 			var ok := Run.can_strike(h)
-			var sb := ui._btn("Strike one instead", Vector2(1396, 850), Vector2(196, 34), func():
+			var sb := ui._btn("Strike one instead", Vector2(1372, 850), Vector2(190, 34), func():
 				Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
 				Run.save()
 				ui.show_map(), null,

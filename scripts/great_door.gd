@@ -28,7 +28,7 @@ static func waits() -> bool:
 	return DisplayServer.get_name() != "headless" and Endless.open() and drawn() and has_film() and not bool(Run.meta.get("endless_door", false))
 
 ## What turns behind it, for a doorway of this size.
-static func swirl(r: Rect2, strength := 1.0) -> ColorRect:
+static func swirl(r: Rect2, strength := 1.0, foot := Color.BLACK) -> ColorRect:
 	var c := ColorRect.new()
 	c.position = r.position
 	c.size = r.size
@@ -39,10 +39,29 @@ static func swirl(r: Rect2, strength := 1.0) -> ColorRect:
 	m.set_shader_parameter("noise", UiCard.NOISE)
 	m.set_shader_parameter("aspect", r.size.x / r.size.y)
 	m.set_shader_parameter("strength", strength)
+	m.set_shader_parameter("foot", Vector3(foot.r, foot.g, foot.b))
 	if UiStyle.reduced_motion():
 		m.set_shader_parameter("speed", 0.35)
 	c.material = m
 	return c
+
+## What spills over the threshold: a low mist in the same light, so that nothing ends there in a straight line.
+static func mist(r: Rect2) -> Node2D:
+	var g := Node2D.new()
+	for q in [[0.96, 1.30, 0.20, 0.62], [1.02, 1.75, 0.13, 0.50], [1.00, 0.85, 0.09, 0.55]]:       # how far down, how wide, how high, how bright
+		var s := Sprite2D.new()
+		s.texture = load("res://assets/art/ui/shop/light.png")
+		s.material = SettingOut._add()
+		s.position = Vector2(r.get_center().x, r.position.y + r.size.y * q[0])
+		s.scale = Vector2(r.size.x * q[1], r.size.y * q[2]) * 1.5 / s.texture.get_size()
+		s.modulate = Color(0.40, 0.33, 0.80, q[3])
+		g.add_child(s)
+		if not UiStyle.reduced_motion():
+			g.tree_entered.connect(func():
+				var t := s.create_tween().set_loops()
+				t.tween_property(s, "modulate:a", q[3] * 0.62, 2.1 + q[1]).set_trans(Tween.TRANS_SINE)
+				t.tween_property(s, "modulate:a", q[3], 2.1 + q[1]).set_trans(Tween.TRANS_SINE), CONNECT_ONE_SHOT)
+	return g
 
 ## The door open in the church, over the church's own picture. Laid before the other doors, so nothing of theirs is covered.
 static func stand(ui: RunUI) -> void:
@@ -50,11 +69,10 @@ static func stand(ui: RunUI) -> void:
 		return
 	var d := data("church_great")
 	var r: Array = d.swirl
-	var s := swirl(Rect2(r[0], r[1], r[2], r[3]).grow(2.0), 1.15)
+	var s := swirl(Rect2(r[0], r[1], r[2], r[3]).grow(2.0), 1.15, Color8(76, 65, 75))
 	var p := _laid(ui, "church_great", d)
 	ui.screen.add_child(s)
-	var f := SettingOut.glow_at(Rect2(r[0] - 18.0, r[1] + float(r[3]) - 6.0, float(r[2]) + 36.0, 30.0))      # and it lights the floor before it
-	f.modulate = Color(0.50, 0.42, 1.0, 0.42)
+	var f := mist(Rect2(r[0], r[1], r[2], r[3]))
 	ui.screen.add_child(f)
 	ui.screen.move_child(f, 1)
 	ui.screen.move_child(p, 1)                    # on the church's own picture, under the shade that lies over all of it

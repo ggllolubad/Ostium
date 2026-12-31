@@ -75,8 +75,11 @@ func setup(u: RunUI, w: String, k: String) -> SettingOut:
 		add_child(q)
 	if w == "great":                              # what turns behind the great door, seen through the clear doorway of the picture
 		var r: Array = Lighting._json(DIR + "hall_great.json").swirl
-		back.add_child(GreatDoor.swirl(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]).grow(4.0)))
+		back.add_child(GreatDoor.swirl(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1]).grow(4.0), 1.0, Color8(28, 25, 40)))
 	_whole(back, "hall_" + w)
+	if w == "great":
+		var r: Array = GreatDoor.data("hall_great").swirl
+		back.add_child(GreatDoor.mist(Rect2(r[0], r[1], r[2] - r[0], r[3] - r[1])))
 	return self
 
 func _whole(on: Node, n: String) -> TextureRect:

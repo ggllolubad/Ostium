@@ -68,9 +68,9 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 			ids.append(cid)
 	for j in mini(3, ids.size()):
 		var a := deg_to_rad([3.0, 0.0, -3.0][j])
-		var r := Vector3(cos(a), 0, sin(a)) * 0.166
-		var up := Vector3(0.0, 0.205, 0.396)
-		var m0 := Vector3(-0.985 + j * 0.355, 0.014, 1.90 + [0.015, 0.0, 0.015][j])
+		var r := Vector3(cos(a), 0, sin(a)) * 0.186
+		var up := Vector3(0.0, 0.285, 0.340)
+		var m0 := Vector3(-1.010 + j * 0.394, 0.014, 1.835 + [0.015, 0.0, 0.015][j])
 		var q: Array = [m0 - r + up, m0 + r + up, m0 + r, m0 - r]
 		WrittenOn.card(c.shadows, ui.main, ids[j], q.map(func(z): return [z.x, z.y, z.z]), c.far, Color(1.0, 0.95, 0.86))
 		var b := Rect2(c.far.see(q[0]), Vector2.ZERO)
