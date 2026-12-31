@@ -153,6 +153,105 @@
 168.6
 ],
 "parent": "torso"
+},
+"apron": {
+"pivot": [
+176.4,
+262.8
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.3,
+"z": 0.55,
+"max": 11.0,
+"i": 0.6,
+"f": 2.4
+}
+},
+"hank_rope": {
+"pivot": [
+158.22,
+276.56
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.85,
+"z": 0.42,
+"max": 32.0,
+"i": 0.6,
+"f": 1.4
+}
+},
+"coil_rope": {
+"pivot": [
+131.1,
+197.75
+],
+"parent": "torso",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 9.0,
+"i": 0.5,
+"f": 3.0
+}
+},
+"cape_n": {
+"pivot": [
+170.4,
+179.4
+],
+"parent": "upperarm_n",
+"dyn": {
+"g": 0.12,
+"z": 0.85,
+"max": 18.0,
+"i": 0.2,
+"f": 8.0,
+"free": true
+}
+},
+"sash_1": {
+"pivot": [
+138.71,
+260.98
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.55,
+"z": 0.38,
+"max": 30.0,
+"i": 0.9,
+"f": 1.6
+}
+},
+"sash_2": {
+"pivot": [
+128.59,
+310.18
+],
+"parent": "sash_1",
+"dyn": {
+"g": 0.45,
+"z": 0.38,
+"max": 26.0,
+"i": 0.9,
+"f": 1.6
+}
+},
+"sash_b": {
+"pivot": [
+140.45,
+260.92
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.55,
+"z": 0.38,
+"max": 30.0,
+"i": 0.9,
+"f": 1.6
+}
 }
 },
 "layers": [
@@ -161,12 +260,12 @@
 "bone": "pelvis",
 "z": 0,
 "pos": [
-114.0,
+129.33,
 244.0
 ],
 "size": [
-132.0,
-156.0
+87.33,
+59.33
 ],
 "shade": [
 "upperarm_n",
@@ -181,11 +280,11 @@
 "z": 1,
 "pos": [
 74.0,
-439.33
+428.67
 ],
 "size": [
 64.67,
-35.33
+46.0
 ],
 "shade": [
 "thigh_f",
@@ -197,12 +296,12 @@
 "bone": "thigh_f",
 "z": 2,
 "pos": [
-106.0,
+106.67,
 262.67
 ],
 "size": [
-74.67,
-116.0
+74.0,
+114.67
 ],
 "shade": [
 "thigh_f",
@@ -214,12 +313,12 @@
 "bone": "shin_f",
 "z": 3,
 "pos": [
-81.33,
-354.0
+80.0,
+344.0
 ],
 "size": [
-62.0,
-102.67
+63.33,
+112.0
 ],
 "shade": [
 "thigh_f",
@@ -249,11 +348,11 @@
 "z": 5,
 "pos": [
 213.33,
-444.0
+433.33
 ],
 "size": [
 76.0,
-37.33
+48.0
 ],
 "shade": [
 "thigh_n",
@@ -269,8 +368,8 @@
 264.67
 ],
 "size": [
-80.67,
-118.0
+79.33,
+116.0
 ],
 "shade": [
 "thigh_n",
@@ -283,11 +382,11 @@
 "z": 7,
 "pos": [
 196.0,
-358.0
+348.0
 ],
 "size": [
 54.67,
-106.0
+109.33
 ],
 "shade": [
 "thigh_n",
@@ -314,16 +413,130 @@
 ]
 },
 {
+"name": "07_apron",
+"bone": "apron",
+"z": 8.01,
+"pos": [
+150.0,
+256.67
+],
+"size": [
+96.0,
+143.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
 "name": "08_pelvis",
 "bone": "pelvis",
 "z": 9,
 "pos": [
-114.0,
+129.33,
 244.0
 ],
 "size": [
+87.33,
+44.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_sash_1",
+"bone": "sash_1",
+"z": 9.01,
+"pos": [
+118.67,
+258.67
+],
+"size": [
+25.33,
+60.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_sash_2",
+"bone": "sash_2",
+"z": 9.02,
+"pos": [
+114.0,
+303.33
+],
+"size": [
+20.67,
+68.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_sash_b",
+"bone": "sash_b",
+"z": 9.03,
+"pos": [
+120.67,
+258.67
+],
+"size": [
+24.67,
+91.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_knot",
+"bone": "pelvis",
+"z": 9.04,
+"pos": [
 132.0,
-156.0
+244.0
+],
+"size": [
+17.33,
+23.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_hank_rope",
+"bone": "hank_rope",
+"z": 9.05,
+"pos": [
+147.33,
+268.67
+],
+"size": [
+19.33,
+41.33
 ],
 "shade": [
 "upperarm_n",
@@ -350,16 +563,35 @@
 ]
 },
 {
+"name": "13_coil_rope",
+"bone": "coil_rope",
+"z": 10.01,
+"pos": [
+116.67,
+172.0
+],
+"size": [
+22.67,
+113.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
 "name": "14_mantle",
 "bone": "torso",
 "z": 11,
 "pos": [
-116.67,
+124.0,
 121.33
 ],
 "size": [
-102.0,
-164.0
+94.67,
+104.67
 ],
 "shade": [
 "upperarm_n",
@@ -407,12 +639,12 @@
 "bone": "upperarm_n",
 "z": 14,
 "pos": [
-150.0,
-160.67
+157.33,
+172.67
 ],
 "size": [
-71.33,
-76.67
+64.0,
+64.67
 ],
 "shade": [
 "upperarm_n",
@@ -420,16 +652,35 @@
 ]
 },
 {
+"name": "18_cape_n",
+"bone": "cape_n",
+"z": 14.01,
+"pos": [
+124.0,
+152.0
+],
+"size": [
+94.67,
+74.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
 "name": "15_torso",
 "bone": "torso",
 "z": 15,
 "pos": [
-124.0,
-121.33
+126.0,
+141.33
 ],
 "size": [
-94.67,
-104.67
+92.0,
+61.33
 ],
 "shade": [
 "upperarm_n",
@@ -494,5 +745,14 @@
 ],
 "relit": true,
 "px": 1.5,
-"solid": true
+"solid": true,
+"loose": {
+"apron": "cloth",
+"hank_rope": "weight",
+"coil_rope": "stiff",
+"cape_n": "cloth",
+"sash_1": "cloth",
+"sash_2": "cloth",
+"sash_b": "cloth"
+}
 }

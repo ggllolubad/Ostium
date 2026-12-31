@@ -27,6 +27,24 @@ def load(root,key):
     for l in sorted(J['layers'],key=lambda l:l['z']):
         c,n,v=rd(l['name']),rd(l['name']+'_n'),rd(l['name']+'_v');h,w=c.shape[:2];n,v=n[...,[2,1,0,3]],v[...,[2,1,0,3]];v=v if v.shape[0]==h else cv2.resize(v,(w*(2 if 'shade' in l else 1),h));v=[v[:,:w],v[:,w:2*w] if v.shape[1]>=2*w else v[:,:w]];o.append((l,c[...,[2,1,0,3]],n,v))
     return J,o
+def draw(Ls,T,a,V,w,h=None):
+    """the layers under the bones' places T (and angles a), seen through V: canvas -> picture, w wide: twelve channels, premultiplied"""
+    h=h or w;p=np.zeros((h,w,12),np.float32)
+    for l,col,n,v in Ls:
+        h_,w_=col.shape[:2];M=V@T[l['bone']]@np.array([[l['size'][0]/w_,0,l['pos'][0]],[0,l['size'][1]/h_,l['pos'][1]],[0,0,1.]]);q=(M@np.array([[0,w_,0,w_],[0,0,h_,h_],[1,1,1,1]]))[:2]
+        if q[0].max()<0 or q[1].max()<0 or q[0].min()>w or q[1].min()>h: continue
+        far=max([abs(float(a.get(b,0.))) for b in l.get('shade',())]+[0.]);k=1-float(ss(5.,38.,far));vv=(v[0]*k+v[1]*(1-k)) if 'shade' in l else v[0];nn=n[...,:2]*2-1;R=T[l['bone']][:2,:2];R=R/np.sqrt(abs(np.linalg.det(R)));nn=nn@R.T.astype(np.float32)
+        f=np.dstack([col[...,:3],np.ones((h_,w_),np.float32),nn,(n[...,2]-.5)*2,n[...,3],vv])*col[...,3:4];z=np.sqrt(abs(np.linalg.det(M[:2,:2])))
+        if z<.7: f=np.dstack([cv2.GaussianBlur(f[...,j:j+4],(0,0),.35/z) for j in (0,4,8)])
+        e=np.dstack([cv2.warpAffine(f[...,j:j+4],M[:2].astype(np.float32),(w,h),flags=cv2.INTER_LINEAR if z<1.2 else cv2.INTER_CUBIC) for j in (0,4,8)]);al=np.clip(e[...,3:4],0,1);p=e+p*(1-al)
+    return p
+PRE=dict(hang=(1.,175.),plumb=(1.,180.),upright=(1.,180.),panel=(1.,175.),cape=(.55,30.),cloth=(.5,32.),sleeve=(1.,60.),hair=(.6,30.),skirt=(.25,12.),strap=(.35,10.))   # motion_player.gd DYN_PRESETS: g, max
+def add(T,J,a,turn=None):
+    """bones the pose file does not know (loose pieces put in since): turned by turn[bone] degrees, or, without that, hanging where gravity leaves them at rest in that pose"""
+    for b,v in J['bones'].items():
+        if b in T: continue
+        P=T[v['parent']];d=v.get('dyn',{});g,m=PRE.get(d,(.5,32.)) if isinstance(d,str) else (float(d.get('g',0.)),float(d.get('max',32.)));t=(turn or {}).get(b,0.) if turn is not None else float(np.clip(-g*np.degrees(np.arctan2(P[1,0],P[0,0])),-m,m))
+        q=np.radians(t);p=np.array(v['pivot'],float);R=np.array([[np.cos(q),-np.sin(q)],[np.sin(q),np.cos(q)]]);T[b]=P@np.vstack([np.c_[R,p-R@p],[0,0,1]]);a['angles'].setdefault(b,t)
 def main(fig,want):
     import rig_out
     D=os.environ.get('OUT','/tmp')+'/';key=rig_out.RIGS[fig]['key'];root=os.environ.get('ROOT',H).rstrip('/')+'/'
@@ -37,14 +55,8 @@ def main(fig,want):
         if want and name not in want or not bones: continue
         w=int(wide*px);tiles=[]
         for i,a in enumerate(A):
-            T={b:np.array([[t[0],t[2],t[4]],[t[1],t[3],t[5]],[0,0,1]]) for b,t in a['x'].items()};c=np.mean([(T[b]@np.array([*J['bones'][b]['pivot'],1.]))[:2] for b in bones],0);s=px/sc;V=np.array([[s,0,w/2-c[0]*s],[0,s,w/2-c[1]*s],[0,0,1]]);p=np.zeros((w,w,12),np.float32)
-            for l,col,n,v in Ls:
-                h_,w_=col.shape[:2];M=V@T[l['bone']]@np.array([[l['size'][0]/w_,0,l['pos'][0]],[0,l['size'][1]/h_,l['pos'][1]],[0,0,1.]]);q=(M@np.array([[0,w_,0,w_],[0,0,h_,h_],[1,1,1,1]]))[:2]
-                if q[0].max()<0 or q[1].max()<0 or q[0].min()>w or q[1].min()>w: continue
-                far=max([abs(float(a['angles'].get(b,0.))) for b in l.get('shade',())]+[0.]);k=1-float(ss(5.,38.,far));vv=(v[0]*k+v[1]*(1-k)) if 'shade' in l else v[0];nn=n[...,:2]*2-1;R=T[l['bone']][:2,:2];R=R/np.sqrt(abs(np.linalg.det(R)));nn=nn@R.T.astype(np.float32)
-                f=np.dstack([col[...,:3],np.ones((h_,w_),np.float32),nn,(n[...,2]-.5)*2,n[...,3],vv])*col[...,3:4];z=np.sqrt(abs(np.linalg.det(M[:2,:2])))
-                if z<.7: f=np.dstack([cv2.GaussianBlur(f[...,j:j+4],(0,0),.35/z) for j in (0,4,8)])
-                e=np.dstack([cv2.warpAffine(f[...,j:j+4],M[:2].astype(np.float32),(w,w),flags=cv2.INTER_LINEAR if z<1.2 else cv2.INTER_CUBIC) for j in (0,4,8)]);al=np.clip(e[...,3:4],0,1);p=e+p*(1-al)
+            T={b:np.array([[t[0],t[2],t[4]],[t[1],t[3],t[5]],[0,0,1]]) for b,t in a['x'].items()};add(T,J,a);c=np.mean([(T[b]@np.array([*J['bones'][b]['pivot'],1.]))[:2] for b in bones],0);s=px/sc;V=np.array([[s,0,w/2-c[0]*s],[0,s,w/2-c[1]*s],[0,0,1]])
+            p=draw(Ls,T,a['angles'],V,w)
             p=light(p)+np.array([.50,.494,.478],np.float32)*(1-np.clip(p[...,3:4],0,1));p=(np.clip(cv2.resize(p[...,::-1],(cell,cell),interpolation=cv2.INTER_AREA),0,1)*255).astype(np.uint8);cv2.putText(p,f'{i+1} {a["name"]}',(8,22),0,.55,(255,255,255),3);cv2.putText(p,f'{i+1} {a["name"]}',(8,22),0,.55,(30,30,160),1);p[:,-2:]=40;p[-2:]=40;tiles.append(p)
         while len(tiles)%4: tiles.append(tiles[0]*0+60)
         cv2.imwrite(o+name+'.jpg',np.vstack([np.hstack(tiles[i:i+4]) for i in range(0,len(tiles),4)]),[cv2.IMWRITE_JPEG_QUALITY,88])

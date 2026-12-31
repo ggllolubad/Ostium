@@ -41,10 +41,11 @@ bash art/process/solid/setup.sh
 |---|---|
 | `solid/setup.sh` | a fresh machine made ready |
 | `solid/make.sh rough / full / fights` | model to sheets in one command |
-| `solid/look.sh fight / rooms / walk / motions / poses` | pictures out of the running game |
+| `solid/look.sh fight / rooms / walk / motions / poses / loose` | pictures out of the running game |
 | `solid/sheet.py` | a calling side by side, as black shapes, and in four rooms |
 | `solid/order.py`, `solid/figs.py` | which layer goes over which; which file a figure lives in |
 | `art/party/solid/gamezones.py` | **every joint, large, in every motion, as the game draws it: judge joints here** (`make.sh full` writes it to `game_<figure>/`; `FINE=1.8` on a rough pkl touches no game file) |
+| `art/party/solid/swing.py` | every loose piece at both its limits, then all together |
 | `art/party/solid/zones.py` | the same from the bare solids, without what the export mends: quick, and shows why; its lines at joints are not in the game |
 | `preflight.py` | loose pieces, feet under the floor, every motion large |
 | `ends.py` | straps whose end is in plain sight |
