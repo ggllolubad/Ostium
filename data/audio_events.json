@@ -1014,7 +1014,7 @@
    "desc": "lightning damage landing",
    "tier": 1,
    "files": [
-    "hit/lightning/lightning_04.wav"
+    "hit/lightning/lightning_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [
@@ -2731,7 +2731,7 @@
    "desc": "casting a lightning spell (charge-up)",
    "tier": 1,
    "files": [
-    "cast/lightning/lightning_02.wav"
+    "cast/lightning/lightning_05.wav"
    ],
    "vol_db": 0.0,
    "pitch": [

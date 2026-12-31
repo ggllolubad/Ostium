@@ -1480,7 +1480,8 @@
  },
  "cast.lightning": {
   "sources": [
-   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")"
+   "Sonniss GDC 2023/Justsoundeffects - VOLT - Electromagnetic Fields/ELECEmf_Electric Whooshes_JSE_VEMF.wav",
+   "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_ElectricitySpells_Spell2-002.wav"
   ],
   "synth": []
  },
@@ -1900,7 +1901,11 @@
  },
  "hit.lightning": {
   "sources": [
-   "Lightning SFX video supplied by Cole (\"Lightning Magic Spell SFX | Fantasy Lightning Sound Effects for Games RPG\")"
+   "Sonniss GDC 2023/Stefano Cremona - Pure Nature Ambiences/ThunderPowerful.wav",
+   "Sonniss GDC 2023/InspectorJ - Essentials 01 Thunder/THUN_InsJ_Thunder_Extremely-Close_03.wav",
+   "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_ElectricitySpells_Spell2-002.wav",
+   "Sonniss GDC 2026/Epic Stock Media - Elemental Mutation Whooshes and Impacts/ELECMisc_Impact Electric Tonal Deep Movement Motion Hiss Glitch 01_ESM_EMWI.wav",
+   "Sonniss GDC 2026/InMotionAudio - Arc/ELECArc_ArcDesign15_InMotionAudio_Arc.wav"
   ],
   "synth": []
  },
