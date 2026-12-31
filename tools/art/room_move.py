@@ -28,7 +28,7 @@ ROOMS = {
                           drips=[[-.55, 7.6, 7.2, 3.1], [.1, 11.2, 9.0, 4.7], [-1.35, 5.4, 8.0, 5.9]]),
     "baths_pool": dict(chop=1.0, glint=1.0, shimmer=.55, simmer=dict(rate=1.2, box=[-8, 8, 9.0, 12.5]), drips=[[-2.2, 10.2, 5.4, 4.3], [3.4, 10.8, 5.4, 6.1]]),
     "baths_boss": dict(chop=1.6, glint=1.0, shimmer=.5, simmer=dict(rate=4.0, box=[1.5, 7.0, 10.5, 15.0])),
-    "baths_furnace": dict(chop=.7, glint=.9, shimmer=.0),
+    "baths_furnace": dict(hot=dict(k=.9, ids=["COAL"], way=[2, -3]), chop=.7, glint=.9, shimmer=.0),
     # I, the Drowned Kingdom: what the sea left behind drips on
     "brine_grotto": dict(chop=1.15, glint=1.0, shimmer=.8, drips=[[.55, 5.6, 5.0, 2.6], [2.6, 10.6, 6.0, 3.4], [-.1, 4.4, 4.6, 5.1], [4.3, 12.0, 7.0, 4.1]]),
     "throne": dict(chop=.55, glint=.9, shimmer=.25, drips=[[-.2, 6.9, 9.0, 3.9], [.55, 3.4, 8.0, 5.6], [-3.9, 7.4, 8.5, 4.7]]),
@@ -42,16 +42,28 @@ ROOMS = {
     "mire_bog": dict(chop=.8, glint=.6, gust=.8, simmer=dict(rate=.5, box=[-2.5, 3.5, 3.5, 11])),
     # V, the Storm Foundry: rain
     "foundry_roof": dict(chop=1.1, glint=.9, gust=.8, rain=.75),
-    "foundry_mould": dict(chop=.45, glint=.9, rain=.55, rain_at=[-2.7, 8.6, 3.0, .10]),
-    "foundry_boss": dict(chop=.5, glint=.9, rain=.95, rain_at=[-4.3, 11.6, 1.9, .05]),
+    "foundry_mould": dict(hot=dict(k=.9, ids=["MOLTEN", "COAL", "HOT"], way=[-5, 0]), chop=.45, glint=.9, rain=.55, rain_at=[-2.7, 8.6, 3.0, .10]),
+    "foundry_boss": dict(hot=dict(k=.9, ids=["COAL"], way=[2, -3]), chop=.5, glint=.9, rain=.95, rain_at=[-4.3, 11.6, 1.9, .05]),
     # VI, the Stormwrack Coast
     "coast_boss": dict(chop=.8, glint=.9, rain=.7),
     "coast_cliffs": dict(chop=.8, glint=.9, rain=.7),
     "coast_cove": dict(chop=.8, glint=1.0, shimmer=.3, drips=[[1.6, 8.0, 5.0, 3.0], [-.8, 6.0, 4.6, 4.4]]),
     "coast_light": dict(chop=.5, glint=.9, rain=.8),
     # others
-    "pits_vent": dict(chop=.7, glint=1.0, shimmer=.5, simmer=dict(rate=2.2, box=[-6, 6, 8.5, 12])),
+    "pits_vent": dict(hot=dict(k=.95, ids=["CHIM"], way=[0, -9]), chop=.7, glint=1.0, shimmer=.5, simmer=dict(rate=2.2, box=[-6, 6, 8.5, 12])),
     "garden_heart": dict(chop=.45, glint=.8, simmer=dict(rate=.3, box=[-4, 2, 4, 9])),
+}
+
+
+# What glows and has no water beside it to be listed for: k how strongly it burns up and dims, ids its materials (none: whatever is painted the colour of heat, "warm" and up), way it creeps (units a second),
+# beat: it swells and sinks as one (seconds). The rooms' picture stands still; only how bright it is moves (room_move.gdshaderinc)
+HOT = {
+    "foundry_floor": dict(k=.9, ids=["COAL", "HOT"], way=[2, -3]),
+    "pits_boss": dict(k=.85, ids=["LUNG"], way=[1, -5], beat=5.2),      # the Burning Lung breathes
+    "rime_boss": dict(k=.9, warm=.34, way=[0, 7]),
+    "rime_breach": dict(k=.9, warm=.36, way=[0, 6], box=[790, 1480, 0, 624]),
+    "rime_crevasse": dict(k=.7, warm=.36, way=[0, 4]),
+    "rime_hall": dict(k=.9, warm=.42, way=[-5, 3], box=[0, 420, 330, 624]),
 }
 
 
@@ -69,15 +81,32 @@ def look_of(room):
     return json.loads(s.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
 
 
-def walk(room, rays=1.5, skip=-1):
+def walk(room, rays=1.5, skip=-1, gone=""):
     """what every point is: distance, id, normal"""
     keep = os.environ.get("MOVE_KEEP", "")      # a folder: the walk is kept there while a room is being tuned
-    if keep and os.path.exists(f"{keep}/{room}{'_s%d' % skip if skip >= 0 else ''}.npy"): return np.load(f"{keep}/{room}{'_s%d' % skip if skip >= 0 else ''}.npy")
+    name = f"{keep}/{room}_{rays}{'_s%d' % skip if skip >= 0 else ''}{'_g%08x' % zlib.crc32(gone.encode()) if gone else ''}.npy"
+    if keep and os.path.exists(name): return np.load(name)
     with tempfile.TemporaryDirectory() as T:
-        b = T + "/" + room; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", f"-DSKIP_ID={skip}", "-o", b + ".bin", SC + room + ".cpp"], check=True); s.run([b + ".bin", b, str(rays), "m"], check=True)
+        b = T + "/" + room; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", f"-DSKIP_ID={skip}", *([f"-DSKIP_BOXES={gone}"] if gone else []), "-o", b + ".bin", SC + room + ".cpp"], check=True); s.run([b + ".bin", b, str(rays), "m"], check=True)
         h = np.fromfile(b + ".move", "<i4", 3); a = np.fromfile(b + ".move", "<f4", offset=12).reshape(h[1], h[0], h[2])
-    if keep: np.save(f"{keep}/{room}{'_s%d' % skip if skip >= 0 else ''}.npy", a)
+    if keep: np.save(name, a)
     return a
+
+
+def struck(room, falls):
+    """what the rain comes down on, for each rain in the room: under a roof none falls, and it splashes on the roof instead ("on": x0 x1 z0 z1 and a small map of heights, metres)"""
+    bin_ = None
+    with tempfile.TemporaryDirectory() as T:
+        for q in falls:
+            f = q.get("fall")
+            if not f: continue
+            L = sum(v * v for v in f) ** .5; b = q["box"]
+            if not ((L > .3 and abs(f[1]) > abs(f[0])) or (.1 < L <= .3 and f[0] == 0)): continue
+            if bin_ is None: bin_ = T + "/b.bin"; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", "-o", bin_, SC + room + ".cpp"], check=True)
+            lean = abs(f[0] / f[1]) * b[3]; at = [b[0] - lean, b[1] + lean, b[4], b[5]]; nx, nz = 96, 48; s.run([bin_, T + "/b", "1", "r", *map(str, at), str(b[3]), *map(str, f), str(nx), str(nz)], check=True)
+            h = np.fromfile(T + "/b.rain", "<f4").reshape(nz, nx); t = np.dstack([h, h * 0, h * 0, h * 0]).astype("<f2").tobytes(); q["on"] = {"at": [round(v, 2) for v in at], "w": nx, "h": nz, "n": len(t), "z": base64.b64encode(zlib.compress(t, 9)).decode()}
+            print(f"  rain in {b}: {100 * (h > .3).mean():.0f}% of it comes down on something that stands there")
+    return falls
 
 
 def place(shape):
@@ -158,7 +187,10 @@ def stream(wet, XF, ZF, X, Z, frm, to):
 
 def bake(room, look=None):
     fires = json.load(open(R + "tools/art/room_fires.json")) if os.path.exists(R + "tools/art/room_fires.json") else {}      # rooms whose painted flames were taken out (room_plate.py)
-    c = ROOMS.get(room, {}); F = walk(room, skip=ids(room)["FLAME"]) if room in fires else walk(room); I = ids(room); idn = F[..., 1].astype(int) % 1000; k = F.shape[0] / H; small = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+    hangs = json.load(open(R + "tools/art/room_hangs.json")) if os.path.exists(R + "tools/art/room_hangs.json") else {}; seas = json.load(open(R + "tools/art/room_seas.json")) if os.path.exists(R + "tools/art/room_seas.json") else {}
+    c = ROOMS.get(room, {}); gone = ""
+    if room in hangs: import room_hang; gone = room_hang.boxes(room, ids(room))
+    F = walk(room, skip=ids(room)["FLAME"] if room in fires else -1, gone=gone); I = ids(room); idn = F[..., 1].astype(int) % 1000; k = F.shape[0] / H; small = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
     wet = idn == I.get(c.get("water", "WATER"), -99); fall = np.isin(idn, [I[n] for n in c.get("falls", ["FALLW"]) if n in I])
     cov, fal = small(wet), small(fall)
     # light off the water on what stands round it
@@ -168,6 +200,11 @@ def bake(room, look=None):
         dd = d[np.clip((Zp / g).astype(int), 0, gz - 1), np.clip(((Xp + 13) / g).astype(int), 0, gx - 1)]; shim = np.exp(-dd / 1.1) * np.exp(-np.maximum(Yp, 0) / 2.0) * np.clip(1.1 - np.maximum(F[..., 3], 0) * 1.0, 0, 1) * ~wet * ~fall * (Zp < 34)
     dz = cv2.resize(np.where(F[..., 1] > 0, F[..., 0], 99.).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
     if room not in ROOMS: cov, fal = cov * 0, fal * 0
+    hot = c.get("hot", HOT.get(room)); pic = np.zeros((H, W, 3), np.float32); im = lambda l, h: np.array(Image.open(f"{R}assets/art/rooms/{room}_{l}.webp").convert("RGB").resize((W, h), Image.LANCZOS), np.float32) / 255; pic[:480] = im("far", 480); pic[468:] = im("low", 156)
+    if hot and not fal.max() > .2:
+        g = small(np.isin(idn, [I[n] for n in hot["ids"]])) if "ids" in hot else np.clip((cv2.GaussianBlur(pic[..., 0] - pic[..., 2], (0, 0), 1.2) - hot["warm"]) / .16, 0, 1) * np.clip((pic[..., 0] - .45) / .2, 0, 1)
+        if "box" in hot: q = hot["box"]; k_ = np.zeros((H, W), np.float32); k_[q[2]:q[3], q[0]:q[1]] = 1; g = g * cv2.GaussianBlur(k_, (0, 0), 6)
+        fal = g; print(f"  it glows on {100 * (g > .5).mean():.2f}% of the picture")
     out = np.dstack([cov, fal, small(shim), np.clip(np.log2(np.maximum(dz, 2) / 2) / 5.3, 0, 1)]); Image.fromarray((out * 255 + .5).clip(0, 255).astype(np.uint8)).save(f"{R}assets/art/rooms/{room}_move.webp", lossless=True, quality=100, method=6, exact=True)
     # where on its stream each point of the water is
     X, Z = place((MH, MW)); fine = cv2.resize(wet[int(TOP * k):].astype(np.float32), (MW * 4, MH * 4), interpolation=cv2.INTER_AREA) > .5; XF, ZF = place(fine.shape)
@@ -181,10 +218,10 @@ def bake(room, look=None):
     d = {"room": room, "made_by": "tools/art/room_move.py", "map": {"w": MW, "h": MH, "n": len(t), "z": base64.b64encode(zlib.compress(t, 9)).decode()}}
     if room not in ROOMS: del d["map"]
     fall_ = look_of(room).get("streaks"); done = json.load(open(R + "tools/art/room_weather_done.json")) if os.path.exists(R + "tools/art/room_weather_done.json") else {}
-    if fall_ and room in done: d["falling"] = fall_      # what the painter let fall there, off the picture and in the game's hands (room_weather.py)
-    pic = np.zeros((H, W, 3), np.float32); im = lambda l, h: np.array(Image.open(f"{R}assets/art/rooms/{room}_{l}.webp").convert("RGB").resize((W, h), Image.LANCZOS), np.float32) / 255; pic[:480] = im("far", 480); pic[468:] = im("low", 156)
+    if fall_ and room in done: d["falling"] = struck(room, fall_)      # what the painter let fall there, off the picture and in the game's hands (room_weather.py)
     top = lambda m, q: [round(float(v), 3) for v in np.median(pic[m][pic[m].sum(1) >= np.percentile(pic[m].sum(1), q)], 0)]      # the palest of it as painted: what a crest or a torn sheet may turn to, in this room's light
     if (cov > .9).sum() > 50: d["pale"] = top(cov > .9, 97)
+    if hot and not fall.any(): d["hot"] = {"k": hot["k"], "way": hot["way"], "beat": hot.get("beat", 0)}; fal = fal * 0
     if fal.max() > .2: d["white"] = top(fal > .6, 90)
     if fal.max() > .2:      # the falling water: how far off it is (a metre there is 652 / z units), its top and foot
         ys, xs_ = np.nonzero(fal > .3); lab, nl = nd.label(nd.binary_dilation(fal > .3, iterations=5)); d["falls"] = []
@@ -193,9 +230,11 @@ def bake(room, look=None):
             if q.sum() < 40: continue
             yy, xx = np.nonzero(q); zf = float(np.median(cv2.resize(Zp.astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)[q])); d["falls"].append({"x": [int(xx.min()), int(xx.max())], "y": [int(yy.min()), int(yy.max())], "z": round(zf, 2)})
     if room in fires: d["fires"] = fires[room]
+    if room in hangs: d["hangs"] = hangs[room]
+    if room in seas: d["sea"] = seas[room]
     ip = f"{R}assets/art/rooms/{room}_move.webp.import"
     if not os.path.exists(ip): open(ip, "w").write(IMPORT % room)
-    d.update({k_: v for k_, v in c.items() if k_ not in ("water", "falls")}); json.dump(d, open(f"{R}data/rooms/{room}_move.json", "w"), separators=(",", ":"))
+    d.update({k_: v for k_, v in c.items() if k_ not in ("water", "falls", "hot")}); json.dump(d, open(f"{R}data/rooms/{room}_move.json", "w"), separators=(",", ":"))
     print(f"{room}: water {100 * cov.mean():.1f}% of the picture, falling {100 * fal.mean():.2f}%, falls {d.get('falls')}, file {os.path.getsize(f'{R}data/rooms/{room}_move.json') // 1024} KB, map {os.path.getsize(f'{R}assets/art/rooms/{room}_move.webp') // 1024} KB")
     if look:
         os.makedirs(look, exist_ok=True); up = lambda v: cv2.resize(v.astype(np.float32), (W, H - TOP)); a, b = up(A), up(B); q = np.dstack([np.modf(a * 2)[0] % 1, np.modf(b * 4)[0] % 1, up(run)]) * (cov[TOP:, :, None] > .3); Image.fromarray(np.vstack([(out[TOP:, :, :3] * 255 + out[TOP:, :, 3:] * [90, 90, 0]), q * 255]).clip(0, 255).astype(np.uint8)).save(f"{look}/{room}_move.png")
@@ -204,4 +243,4 @@ def bake(room, look=None):
 if __name__ == "__main__":
     a = sys.argv[1:]; look = None
     if "--look" in a: i = a.index("--look"); look = a[i + 1]; del a[i:i + 2]
-    for r in (a or ROOMS): bake(r, look)
+    for r in (a or list(ROOMS) + list(HOT)): bake(r, look)

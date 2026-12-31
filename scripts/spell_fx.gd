@@ -89,8 +89,8 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			Elements.drawn_in(layer, from, 110.0, 20, dur)
 	await layer.get_tree().create_timer(dur).timeout
 
-## Given, not thrown: a thread of what he holds goes over to a friend, curving, and closes about them.
-## `crown`: the top of the giver's head. If it lies between the hand and the friend, the gift goes over it, never through him.
+## Given, not thrown: what he holds itself goes over to a friend, unhurried, over any head in the way, and slows as it comes to him; there it closes about him (Elements.embrace).
+## `to`: the place beside him where it arrives. `crown`: the top of the giver's head: if it lies between the hand and the friend, the gift goes over it, never through him.
 static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Vector2.INF) -> void:
 	if not Elements.ok(layer):
 		return
@@ -106,26 +106,35 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 					break
 				ctrl.y -= 40.0
 	var go := func(u: float) -> Vector2: return from.lerp(ctrl, u).lerp(ctrl.lerp(to, u), u)
-	var last := [0.0]
+	var n := HandCourse.new()
+	layer.add_child(n)
+	n.position = from
+	n.set_course(e)
+	var dur := clampf(from.distance_to(to) / 620.0, 0.42, 0.66)
+	var last := [0.0, 0.0]
 	var tw := layer.create_tween()
-	tw.tween_method(func(u: float) -> void:
+	tw.tween_method(func(x: float) -> void:
+		if not is_instance_valid(n):
+			return
+		var u := x * (2.0 - x) * 0.6 + x * 0.4      # it slows as it comes
 		var p: Vector2 = go.call(u)
-		if u - float(last[0]) > 0.055:
+		n.position = p + Vector2(0, 14)
+		n.scale = Vector2.ONE * (0.95 - 0.30 * smoothstep(0.80, 1.0, x))
+		n.modulate.a = 1.0 - smoothstep(0.90, 1.0, x)
+		n.tick(maxf(0.0, (x - float(last[1])) * dur), n.global_position)
+		last[1] = x
+		if u - float(last[0]) > 0.09:
 			last[0] = u
 			var d: Vector2 = (go.call(minf(1.0, u + 0.03)) - p).normalized()
 			match e:
-				"fire":
-					Elements.flame(layer, p + Vector2(0, 16), randf_range(44.0, 62.0), 0.42, {"torn": true, "turn": d.angle() + PI * 0.5 + PI, "smoke": 0.2})
-					Elements.embers(layer, p, 5, 0.5, d, 60.0)
-				"frost":
-					Elements.smoke(layer, p, 46.0, 0.6, Elements.COLD, {"rise": d * 60.0, "from": 3.0})
-					Elements.chips(layer, p, 1, 0.3, INF, 0.4, d.angle(), 0.5)
-				"lightning": Elements.stroke(layer, p, go.call(minf(1.0, u + 0.16)), {"w": 1.5, "jag": 0.16, "forks": 1, "last": 0.09})
-				"water", "toxin": Elements.gout(layer, p, go.call(minf(1.0, u + 0.22)), 0.13, 24.0, Elements.CLEAR if e == "water" else Elements.VENOM, 4.0)
-				"void": Elements.smoke(layer, p, 54.0, 0.5, Color(0.07, 0.04, 0.11, 0.7), {"rise": d * 50.0, "from": 3.0})
+				"fire": Elements.embers(layer, p, 3, 0.25, -d, 60.0)
+				"frost": Elements.smoke(layer, p, 48.0, 0.7, Elements.COLD, {"rise": Vector2(0, 16), "from": 4.0})
+				"lightning": Elements.stroke(layer, p, go.call(maxf(0.0, u - 0.12)), {"w": 1.0, "jag": 0.16, "forks": 1, "last": 0.09})
+				"water", "toxin": Elements.drip(layer, p + Vector2(0, 10), maxf(from.y, to.y) + 120.0, 0.0, Elements.CLEAR if e == "water" else Elements.VENOM)
+				"void": Elements.smoke(layer, p, 50.0, 0.6, Color(0.07, 0.04, 0.11, 0.7), {"rise": Vector2(0, 6), "from": 4.0})
 		if RoomLight.active:
-			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, 0.34)
-	if e == "fire":      # the flame itself goes over; what is above is what it drops
-		Elements.fireball(layer, from, to, 0.34, 34.0)
+			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, dur)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))
+	tw.tween_callback(func(): if is_instance_valid(n): n.queue_free())
+	n.tree_exiting.connect(func(): RoomLight.fx_clear(id))
 	await tw.finished

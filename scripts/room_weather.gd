@@ -62,6 +62,14 @@ func _add(n: int, map: Texture2D, q: Dictionary, kind: int) -> ShaderMaterial:
 	m.set_shader_parameter("side", side)
 	m.set_shader_parameter("move_map", map)
 	m.set_shader_parameter("wide", float(q.w))
+	if q.has("on") and kind != 1:
+		var on := StageLight._half(q.on)
+		if on != null:
+			m.set_shader_parameter("roofed", true)
+			m.set_shader_parameter("on_map", on)
+			m.set_shader_parameter("on_at", Vector4(q.on.at[0], q.on.at[1], q.on.at[2], q.on.at[3]))
+	if q.has("fall"):
+		m.set_shader_parameter("fall", Vector3(q.fall[0], q.fall[1], q.fall[2]))
 	var c := Color(String(q.col))
 	m.set_shader_parameter("col", Vector4(c.r, c.g, c.b, float(q.get("a", 0.5)) * (0.75 if kind == 2 else 1.0)))
 	node.material = m

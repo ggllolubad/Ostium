@@ -89,7 +89,17 @@ struct H { float d; int id; };
 #ifndef SKIP_ID
 #define SKIP_ID -1
 #endif
-IN void put_(H &h, float d, int id) { if (SKIP_ID >= 0 && id % 1000 == SKIP_ID) return; if (d < h.d) { h.d = d; h.id = id; } }
+// SKIP_BOXES: x0, x1, y0, y1, z0, z1, id (-1: whatever is in it), one box after another: what hangs there is left out as well (tools/art/room_hang.py: the game swings it itself). A box holds
+// the whole of the thing and nothing else of that material. main.h tells where the question is asked (MP_)
+#ifdef SKIP_BOXES
+static const float SB_[][7] = {SKIP_BOXES}; static thread_local v3 MP_ = {0, 0, 0};
+IN bool gone_(int id) { for (auto &b : SB_) if (MP_.x > b[0] && MP_.x < b[1] && MP_.y > b[2] && MP_.y < b[3] && MP_.z > b[4] && MP_.z < b[5] && (b[6] < 0 || id % 1000 == (int)b[6])) return true; return false; }
+#endif
+IN void put_(H &h, float d, int id) { if (SKIP_ID >= 0 && id % 1000 == SKIP_ID) return;
+  #ifdef SKIP_BOXES
+  if (gone_(id)) return;
+  #endif
+  if (d < h.d) { h.d = d; h.id = id; } }
 // put(h, distance, id) as a macro so that the distance is worked out BEFORE the id: many shapes say by `part` which piece was hit, and
 // put(h, cask(q, .., part), part ? IRON : WOOD) as a plain call read `part` too early (stale colours: rooms2, 06:00)
 #define put(h, d, id) do { float put_d = (d); put_(h, put_d, (id)); } while (0)

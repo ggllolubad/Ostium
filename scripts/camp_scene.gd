@@ -115,6 +115,9 @@ func pitch_lantern(r: String) -> void:
 		for side in [-1, 1, 0]:
 			var m := _flat(ground, load(p), Rect2(800.0 + lie.x - w * 0.5 + side * (w - 1.0), 457.0 + (l[1] - lie.foot) * z, w, l[2] * z), far, _whole, false, side != 0)
 			m.modulate = Color(0.80, 0.80, 0.82) if side == 0 else Color(0.42, 0.42, 0.44)
+	if lie.pic == "":      # what hangs in the room was taken off the painting to swing in the fights: here it hangs still
+		for q in RoomHang.pieces(r):
+			_flat(ground, q.tex, Rect2(800.0 + lie.x - w * 0.5 + q.at.position.x * z, 457.0 + (q.at.position.y - lie.foot) * z, q.at.size.x * z, q.at.size.y * z), far, _whole, false).modulate = Color(0.80, 0.80, 0.82)
 	_furnish()
 	_pool()
 

@@ -19,6 +19,8 @@ var _t := 0.0
 var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: seconds it has been falling (< 0: not yet)}
 var _rings: Array = []      # {at, t, k}
 var _fires: Array[FireBed] = []
+var _sea: RoomSea
+var _hang: RoomHang
 var _was := false
 var _boil := 0.0
 var _mist := 0.0
@@ -39,6 +41,12 @@ func set_room(room: String, layers: Array) -> void:
 	for b in _fires:
 		b.queue_free()
 	_fires.clear()
+	if _sea != null:
+		_sea.queue_free()
+		_sea = null
+	if _hang != null:
+		_hang.queue_free()
+		_hang = null
 	behind.set_falls([], null)
 	before.set_falls([], null)
 	var path := "res://data/rooms/%s_move.json" % room
@@ -53,10 +61,26 @@ func set_room(room: String, layers: Array) -> void:
 	var map: Texture2D = load(pic)
 	behind.set_falls(d.get("falling", []), map)
 	before.set_falls(d.get("falling", []), map)
+	if d.has("sea"):
+		_sea = RoomSea.of(room, d.sea)
+		if _sea != null:
+			add_child(_sea)
+			move_child(_sea, 0)
+	if d.has("hangs"):
+		_hang = RoomHang.of(room, d.hangs, map)
+		if _hang != null:
+			add_child(_hang)
+			move_child(_hang, behind.get_index())      # the rain that falls behind the fighters falls before it, or is hidden by it (the map)
 	for f in d.get("fires", []):
 		_light_fire(f, map, room.begins_with("pyre"))
 	var flow: ImageTexture = StageLight._half(d.map) if d.has("map") else null
-	if flow == null:      # no water here
+	for l in layers:
+		var lm := (l[0] as TextureRect).material as ShaderMaterial
+		if lm != null and l[0].visible:
+			lm.set_shader_parameter("move_map", map)
+			lm.set_shader_parameter("rows", Vector2(l[1], l[2]))
+			lm.set_shader_parameter("deep_on", true)
+	if flow == null and not d.has("hot") and _fires.is_empty():      # no water here, and nothing that glows
 		_push()
 		return
 	for i in layers.size():
@@ -66,7 +90,12 @@ func set_room(room: String, layers: Array) -> void:
 			continue
 		m.set_shader_parameter("move_on", true)
 		m.set_shader_parameter("move_map", map)
-		m.set_shader_parameter("flow_map", flow)
+		if flow != null:
+			m.set_shader_parameter("flow_map", flow)
+		if d.has("hot"):
+			m.set_shader_parameter("hot", float(d.hot.k))
+			m.set_shader_parameter("hot_way", Vector2(d.hot.way[0], d.hot.way[1]))
+			m.set_shader_parameter("hot_beat", float(d.hot.beat))
 		m.set_shader_parameter("ripples", RIPPLES)
 		m.set_shader_parameter("rows", Vector2(layers[i][1], layers[i][2]))
 		m.set_shader_parameter("run", float(d.get("stream", {}).get("speed", 0.0)))
@@ -88,6 +117,8 @@ func set_room(room: String, layers: Array) -> void:
 		how.resize(4)
 		m.set_shader_parameter("fall", box)
 		m.set_shader_parameter("fall_k", how)
+		if not _fires.is_empty():      # the fires throw more unrest on what is near them than a painted one did
+			m.set_shader_parameter("fire_flicker", 0.13)
 		_mats.append(m)
 	var n := 0
 	for p in d.get("drips", []):
@@ -100,16 +131,21 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool) -> void:
 	var x0: float = f.x[0]
 	var wide := maxf(float(f.x[1]) - x0, 4.0)
 	var h: float = f.h
-	var n := clampi(ceili(wide / (h * 0.34)), 2, 7)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(x0 * 7.0) + 3
 	var fl := []
-	for i in n:
-		var u := (float(i) + 0.5) / n
-		var k := (0.62 + 0.38 * sin(PI * u)) * rng.randf_range(0.86, 1.08)
-		if wide < h * 0.5:      # out of a narrow throat: one body of flame, not a row of them
-			u = lerpf(0.5, u, 0.45)
-		fl.append({"at": Vector2(x0 + wide * u, (float(f.y) - rng.randf_range(0.0, 0.03) * h) * 470.0 / 480.0), "tall": h * 1.5 * k, "wide": 0.62 if wide < h * 0.5 else 0.95, "torn": i % 3 == 1, "gain": 3.0, "hue": 1.0 if black else 0.0, "smoke": 0.35})
+	var hue := 1.0 if black else 0.0
+	if wide < h * 0.5:      # out of a narrow throat: one body of flame, and one torn up out of it
+		for i in 2:
+			fl.append({"at": Vector2(x0 + wide * (0.44 + 0.12 * i), (float(f.y) - 0.015 * h) * 470.0 / 480.0), "tall": h * 1.45 * [1.0, 0.86][i], "wide": 0.62, "torn": i == 1, "crisp": 1.0, "gain": 3.0, "hue": hue, "smoke": 0.35})
+	else:      # a bed of coals or wood: beds of flame side by side, two deep, each at another moment
+		var n := clampi(roundi(wide / (h * 1.05)), 1, 4)
+		for row in 2:
+			for i in n + (1 - row if n > 1 else 0):
+				var u := (float(i) + (0.5 if row == 1 or n == 1 else 0.0)) / n
+				var w := maxf(wide / n * 1.15, h * 0.62)
+				u = clampf(u, 0.5 * w / wide * 0.8, 1.0 - 0.5 * w / wide * 0.8) if w < wide else 0.5 + (0.06 if row == 1 else -0.05)
+				fl.append({"at": Vector2(x0 + wide * u, (float(f.y) - (0.05 if row == 0 else 0.0) * h) * 470.0 / 480.0), "bed": w, "high": h / w * (1.07 if row == 0 else 0.80) * rng.randf_range(0.92, 1.08), "gain": 2.4, "hue": hue, "smoke": 0.3})
 	var b := FireBed.new().setup(fl, int(x0))
 	b.calm = UiStyle.reduced_motion()
 	b.in_room(map, float(f.z))
@@ -175,6 +211,10 @@ func _push(dt := 0.0) -> void:
 	for r in _rings:
 		v.append(Vector4(r.at.x, r.at.y, r.t, r.k))
 	v.resize(RINGS)
+	if _sea != null:
+		_sea.tick(_t)
+	if _hang != null:
+		_hang.tick(dt)
 	behind.tick(_t)
 	for b in _fires:
 		b.tick(dt, _t)

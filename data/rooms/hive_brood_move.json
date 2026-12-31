@@ -1,1 +1,1 @@
-{"room":"hive_brood","made_by":"tools/art/room_move.py","falling":[{"n":80,"box":[-3,3,0.3,3,7.6,12],"fall":[0.01,-0.012,0],"w":0.009,"col":"#ead6b0","a":0.6,"seed":3}]}
+{"room":"hive_brood","made_by":"tools/art/room_move.py","falling":[{"n":80,"box":[-3,3,0.3,3,7.6,12],"fall":[0.01,-0.012,0],"w":0.009,"col":"#ead6b0","a":0.6,"seed":3}],"hangs":[{"name":"lantern","at":[740.0,204.57],"peg":[750.08,204.55],"z":9.58,"m":0.01488,"heavy":1,"wind":0.25,"most":14,"low":18.9,"lamp":[750.1,226.0],"cut":[4,4,72,117]}]}

@@ -16,12 +16,17 @@ uniform float now = 0.0;
 uniform float side = 0.0;           // 0 all of it; 1 only what is before the fighters, -1 only what is behind them
 uniform float plane_z = 6.3;
 uniform sampler2D move_map : filter_linear, repeat_disable;     // a: how far off the room is there
+uniform bool roofed = false;        // what the rain comes down on is known (tools/art/room_move.py, struck()): under a roof none falls
+uniform sampler2D on_map : filter_nearest, repeat_disable;      // r: how high the first thing stands that a drop meets which would come down at this place of the floor
+uniform vec4 on_at = vec4(0.0);     // x0, x1, z0, z1
 varying vec3 at;        // along, across, how strong
 varying vec2 room;
 varying float depth;
 
 float chance(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 vec2 seen(vec3 p) { return vec2(740.0 + p.x * 652.0 / p.z, 300.0 - (p.y - 1.2) * 652.0 / p.z); }
+
+float struck(vec2 p) { return textureLod(on_map, vec2((p.x - on_at.x) / (on_at.y - on_at.x), (p.y - on_at.z) / (on_at.w - on_at.z)), 0.0).r; }
 
 void vertex() {
 	vec4 r = INSTANCE_CUSTOM;
@@ -37,7 +42,9 @@ void vertex() {
 	} else if (kind == 2) {
 		float t0 = now * 5.2 + r.w * 7.0, u = fract(t0), n = floor(t0) + r.x * 50.0;
 		float z = mix(1.0 / max(lo.z, 2.4), 1.0 / hi.z, chance(vec2(n * 0.113, r.y))); z = 1.0 / z;      // as many near as far, on the picture
-		a = vec3(mix(lo.x, hi.x, chance(vec2(r.z, n * 0.171))), 0.0, z); b = a;
+		a = vec3(mix(lo.x, hi.x, chance(vec2(r.z, n * 0.171))), 0.0, z);
+		if (roofed) { a.y = struck(a.xz); a.x -= fall.x / (abs(fall.y) + 1e-4) * a.y; if (a.y < -1.0) { strong = 0.0; } }      // on the roof, the bench, the anvil, wherever it is stopped
+		b = a;
 		strong *= (1.0 - u); at.z = u; thick = 0.16 + 0.14 * u; strong *= 1.6;
 	} else {
 		float h = hi.y - lo.y, k = 0.5 + r.w, vy = speed * abs(fall.y) / max(length(fall), 1e-4);
@@ -49,7 +56,11 @@ void vertex() {
 		float w = hi.x - lo.x; a.x = lo.x + mod(a.x + dx - lo.x, w);
 		if (sway > 0.0) { float p = now * (0.5 + r.x) + r.w * 40.0; a += vec3(sin(p) + 0.5 * sin(p * 2.3 + r.y * 9.0), 0.4 * sin(p * 1.4 + r.z * 7.0), 0.5 * cos(p * 0.8)) * sway; }
 		b = a + fall * k;
-		if (speed > 3.0) { b.y = max(b.y, lo.y); }
+		if (speed > 3.0) {
+			float stop = lo.y;
+			if (roofed) { stop = max(stop, struck(vec2(a.x + fall.x / (abs(fall.y) + 1e-4) * a.y, a.z))); if (a.y <= stop) { strong = 0.0; } }
+			b.y = max(b.y, stop);
+		}
 		else { strong *= smoothstep(0.0, 0.08, u) * smoothstep(1.0, 0.92, u); }
 	}
 	a.z = max(a.z, 1.2); b.z = max(b.z, 1.2);

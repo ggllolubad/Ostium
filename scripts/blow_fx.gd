@@ -191,13 +191,17 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			sparks(layer, at + Vector2(70 * f, -36), Vector2(f, -0.5), 22, Color("ffe2a8"), 1.0)
 			Vfx.glow(layer, at + Vector2(60 * f, -30), Color.WHITE, 0.9, 260.0, 0.16)
 		"circle":
-			Elements.wall(layer, feet, f, v.held_course() if v.course != null else "frost", clampf(tv.sprite_size.y * 0.62, 150.0, 260.0))
+			var e: String = v.held_course() if v.course != null else "frost"
+			if tv != v:      # it came to him from a friend: it closes about him, it does not stand up before his face
+				Elements.embrace(layer, Elements.behind(tv), feet, e, clampf(tv.sprite_size.x * 0.30, 62.0, 96.0), clampf(tv.sprite_size.y * 0.62, 130.0, 230.0), signf(v.position.x + v.body_point().x - at.x))
+			else:
+				Elements.wall(layer, feet, f, e, clampf(tv.sprite_size.y * 0.62, 150.0, 260.0))
 		_:
 			return false
 	return true
 
 ## A hero gathers himself or lifts the company.
-static func boon(layer: Node, tv, st: Dictionary, col: Color) -> bool:
+static func boon(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 	var at: Vector2 = tv.position + tv.body_point()
 	var feet: Vector2 = tv.position + tv.floor_point()
 	match String(st.boon):
@@ -214,6 +218,9 @@ static func boon(layer: Node, tv, st: Dictionary, col: Color) -> bool:
 		"circle":
 			# what he holds goes round whoever he lifts, close to the floor, and up
 			var e: String = tv.held_course() if tv.course != null else "fire"
+			if tv != v and v.course != null:
+				Elements.embrace(layer, Elements.behind(tv), feet, v.held_course(), clampf(tv.sprite_size.x * 0.30, 62.0, 96.0), clampf(tv.sprite_size.y * 0.62, 130.0, 230.0), signf(v.position.x + v.body_point().x - at.x))
+				return true
 			Vfx.glow(layer, at, col, 0.9, 340.0, 0.6)
 			for i in 5:
 				var a := TAU * i / 5.0

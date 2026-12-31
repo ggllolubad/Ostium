@@ -171,6 +171,7 @@ static func buff(layer: Node, pos: Vector2, col: Color) -> void:
 static func shake(node: Control, strength := 6.0, dur := 0.25) -> void:
 	if UiStyle.reduced_motion():   # Settings: the screen holds still
 		return
+	RoomHang.jolt(clampf(strength / 8.0, 0.2, 1.2) * 0.22)      # what hangs in the room feels it too
 	# one shake over another (a heavy step, then the blow) starts from where the thing stands, not from where the first had thrown it
 	var base: Vector2 = node.get_meta("shake_home") if int(node.get_meta("shakes", 0)) > 0 else node.position
 	node.set_meta("shake_home", base)

@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""What hangs in a fight room, taken off its wall whole so that the game can let it swing (2026-12-31; Cole: whole pieces may swing, no drawing is bent).
+
+    python3 tools/art/room_hang.py <room> ...        # then room_move.py <room>;  --look <folder> also writes the pieces and the wall without them
+
+Each thing is a box in the room's own space (HANGS below, metres, out of room3/<room>.cpp) and the peg it hangs from. The room is drawn again without them (room3 with SKIP_BOXES), only round about
+them, at the picture's own fineness; that wall is laid into <room>_far.webp, and what was before it, ink and all, goes to <room>_hang.webp as it was painted. tools/art/room_hangs.json says where each
+belongs; scripts/room_hang.gd turns them about their pegs. A room is done once: when it is painted again, take it out of room_hangs.json, run room_plate.py if it has fires, then this."""
+import hashlib, json, os, subprocess as s, sys, tempfile
+import numpy as np, cv2, scipy.ndimage as nd
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm
+Image.MAX_IMAGE_PIXELS = None; ART = rm.R + "assets/art/rooms/"; S = 3.5; BOOK = rm.R + "tools/art/room_hangs.json"
+# box: x0 x1 y0 y1 z0 z1, holding all of it and nothing else of its materials (ids; none: whatever is in the box). peg: what it turns about. heavy: how hard it is to stir (1 a lantern).
+# wind: how much the air of the room moves it. lamp: a light in it, whose shine goes with it. most: the furthest it goes, degrees
+def lan(name, x, y, z, k, glass, wind=1., iron="IRON", lit=True, up=None, **o):
+    """a lantern (things.h) drawn at 1/k of its size, its hook at x, y, z; up: it hangs on a cord or chain from there"""
+    d = dict(name=name, box=[x - .125 / k, x + .125 / k, y - .37 / k, (up + 1 if up else y - .035 / k), z - .125 / k, z + .125 / k], ids=[glass, iron], peg=[x, up or y, z], heavy=1, wind=wind, most=14)
+    if lit: d["lamp"] = [x, y - .23 / k, z]
+    d.update(o); return d
+
+
+def wash():      # the linen on the line in the grotto (brine_things.h)
+    A, B = np.array([-4.75, 3.7, 8.1]), np.array([-.72, 3.80, 11.9]); out = []
+    for u, w, l, k, n in ((.13, .17, .62, 0, 1), (.27, .34, .86, 1, 2), (.42, .13, 1.02, 3, 3), (.55, .36, .58, 2, 4), (.71, .30, .8, 1, 6), (.85, .14, .8, 3, 7)):
+        c = A + (B - A) * u; c[1] -= .42 * 4 * u * (1 - u); q = w * .95 + .12
+        out.append(dict(name=f"wash{n}", box=[c[0] - q, c[0] + q, c[1] - l - .3, c[1] + .16, c[2] - q, c[2] + q], ids=[f"LINEN+{100 * n}"], peg=[round(float(v), 3) for v in c], heavy=.8 if w < .2 else 1.1, wind=.42 if w < .2 else .3, most=7 if w < .2 else 3.5))
+    return out
+
+
+GATE = [(3.850, .854), (4.770, .956), (5.690, 1.274), (6.610, .903), (7.530, .910), (8.450, 1.091), (9.370, 1.320), (10.290, 1.051), (11.210, .662)]      # mire_boss: where each hangs and how long its cord is
+CAGES = [[1.761,4.120,6.069,5.00], [-0.677,3.800,6.929,5.34], [-0.879,4.396,8.508,5.30], [-2.845,2.912,12.374,4.25], [-0.124,4.747,10.678,5.40], [-2.210,2.982,8.801,4.75], [-0.329,4.287,10.040,5.39], [0.006,3.807,5.966,5.40], [-1.857,4.235,5.740,4.96], [1.891,3.596,12.650,4.94], [-2.278,4.137,7.496,4.71], [1.618,3.032,11.955,5.07], [2.310,2.977,8.415,4.69], [0.492,4.238,6.464,5.37], [1.687,4.238,10.897,5.04], [2.784,3.348,7.060,4.31], [0.947,3.900,5.653,5.29], [1.296,3.854,8.208,5.19], [0.266,4.695,10.122,5.39], [-1.885,2.849,10.356,4.94], [-2.463,3.252,11.902,4.58], [-0.024,4.775,5.969,5.40], [-2.883,3.329,11.472,4.21], [-1.411,3.462,8.565,5.15], [0.200,4.341,8.644,5.40], [1.267,3.564,12.443,5.20], [-2.743,1.975,9.274,4.35], [0.318,4.515,11.333,5.39], [1.930,3.220,6.415,4.92], [-1.345,2.998,10.088,5.17], [-2.011,4.150,12.149,4.87], [2.334,3.198,7.486,4.67], [2.203,4.087,8.674,4.76], [1.441,3.559,11.065,5.14], [1.874,2.524,9.294,4.95], [-2.338,3.477,9.295,4.67], [-0.353,4.250,11.149,5.38], [1.708,3.743,10.603,5.03]]      # pits_chapel.cpp, mk()
+cord = lambda a, b, sag, u: [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u - sag * 4 * u * (1 - u)]
+HANGS = {
+    # VI, the coast: the storm is on everything
+    "coast_boss": [dict(name="chain", box=[1.55, 2.15, 1.35, 4.42, 9.6, 10.2], ids=["IRON"], peg=[1.85, 4.42, 9.88], heavy=2.2, wind=1.0, most=7),
+                   dict(name="lantern", box=[-1.45, -.985, 3.85, 4.75, 9.3, 9.9], ids=["IRON", "LAMPG"], peg=[-1.22, 4.55, 9.6], heavy=1, wind=1.0, lamp=[-1.22, 4.2, 9.6], most=9)],
+    "coast_cliffs": [lan("cliff", -4.197, 4.76, 9.6, .72, "LAMPG", 1.1), lan("post", 4.559, 2.66, 6.75, .72, "LAMPG", 1.1)],
+    "coast_cove": [lan("lantern", -3.0, 2.2, 7.3, .62, "LAMPG", .45, up=5.4, ids=["LAMPG", "IRON", "ROPE_"], most=6)],
+    "coast_light": [dict(name="bell", box=[-4.1, -3.25, .6, 2.405, 7.9, 8.8], ids=["BRONZE", "ROPE_"], peg=[-3.65, 2.41, 8.35], heavy=2.4, wind=1.4, most=9)],
+    # I
+    "brine_grotto": wash(),
+    # II, the Mere: hardly a breath
+    "mire_boss": [dict(name=f"gate{i}", box=[x - .40, x + .40, 5.95 - l - .72, 5.93, 12.9, 13.7], ids=["ROPEM"] + (["BUND"], ["HORN", "IRON"], ["ANTL"])[i % 3], peg=[x, 5.95, 13.3], heavy=1.2, wind=.42, most=7, **({"lamp": [x, 5.95 - l - .32, 13.3]} if i % 3 == 1 else {})) for i, (x, l) in enumerate(GATE)],
+    "mire_bog": [lan(f"pole{i}", x + .5 * d, h - .10, z, .85, "HORN", .5) for i, (x, z, h, d) in enumerate([(-5.75, 9.3, 2.45, 1), (5.0, 9.0, 2.30, -1), (-3.45, 12.2, 2.75, 1), (1.35, 15.6, 2.6, -1)])],
+    "mire_hut": [lan("door", 5.3, 2.95, 11.25, .8, "HORN", .5)],
+    # III, V: draughts only; a blow in the fight shakes them
+    "baths_boss": [dict(name="rite", box=[-3.95, -2.75, 3.3, 12.5, 9.6, 10.8], ids=["BRONZE", "SCALE_", "IRON"], peg=[-3.35, 8.0, 10.2], heavy=2, wind=.35, most=3)],
+    "foundry_mould": [dict(name="bell", box=[-7.8, -5.7, 2.6, 4.62, 9.6, 11.6], ids=["BRONZE"], peg=[-6.75, 4.60, 10.6], heavy=7, wind=.3, most=3)],
+    "foundry_floor": [dict(name="bell", box=[.3, 1.6, 2.2, 4.6, 13.2, 14.4], ids=["BRONZE", "IRON"], peg=[.95, 4.5, 13.85], heavy=3, wind=.4, most=4)],
+    # the canaries' cages under the chapel's vault
+    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], peg=[x, top - .05, z], heavy=.8, wind=.30, most=6) for i, (x, y, z, top) in enumerate(CAGES)],
+    "pits_boss": [lan("lantern", -3.52, 3.15, 9.42, .70, "HORN", .4)],
+    # the cold rooms
+    "rime_crevasse": [dict(name="bucket", box=[.45, 1.45, 3.35, 12.5, 13.0, 14.0], ids=["IRON"], peg=[.95, 9.5, 13.5], heavy=1.6, wind=.6, most=3)],
+    "fleet_deck": [lan("mast", 2.21, 2.47, 8.49, .62, "LAMPG", .9)],
+    "silence_camp": [dict(name=f"mask{i}", box=[x - .37, x + .37, y - .80, y + .05, 14.6, 15.6], ids=["MASK", "DARK"], peg=[x, y + .05, 15.13], heavy=.9, wind=.75, most=12) for i, (x, y) in enumerate(cord((-4.75, 3.15), (1.3, 3.05), .42, (k + .5) / 8) for k in range(8))]
+        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=1, wind=.6, most=8) for i in range(11)],
+    "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.9, wind=.75, most=12) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
+    # others
+    "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)],
+    "spire_boss": [lan("lantern", -5.35, 2.75, 8.3, .6, "LGLOW", .3, up=6.4, most=4)],
+    "spire_stair": [lan("lamp", -3.05, 4.335, 13.6, 1 / 2.1, "PANE", .3, up=9.0, most=3)],
+}
+
+
+def num(I, n): a, _, b = n.partition("+"); return I[a] + int(b or 0)
+def seen(p): return 740 + p[0] * 652 / p[2], 300 - (p[1] - 1.2) * 652 / p[2]
+
+
+def boxes(room, I): return ",".join("{" + ",".join(f"{v:.4f}f" for v in t["box"]) + f",{n}.f}}" for t in HANGS[room] for n in ([num(I, i) for i in t["ids"]] if "ids" in t else [-1]))
+
+
+def go(room, look=None):
+    book = json.load(open(BOOK)) if os.path.exists(BOOK) else {}
+    if room in book: print(room, "is done already"); return
+    I = rm.ids(room); G = rm.walk(room, 2.0); k = 2; h, w = G.shape[:2]; Y, X = np.mgrid[0:h, 0:w]; X = (X + .5) / k; Y = (Y + .5) / k; Z = G[..., 0]; Px = (X - 740) * Z / 652; Py = 1.2 - (Y - 300) * Z / 652; idn = G[..., 1].astype(int) % 1000; L = HANGS[room]; masks = []
+    for t in L:
+        b = t["box"]; e = .02; m = (Px > b[0] - e) & (Px < b[1] + e) & (Py > b[2] - e) & (Py < b[3] + e) & (Z > b[4] - e) & (Z < b[5] + e) & (np.isin(idn, [num(I, n) for n in t["ids"]]) if "ids" in t else idn > 0); masks.append(m)
+    for t, m in zip(L, masks):
+        if m.sum() < 60: print(f"{room} {t['name']}: hardly seen, left out ({m.sum()} points)")
+    L, masks = [t for t, m in zip(L, masks) if m.sum() >= 60], [m for m in masks if m.sum() >= 60]
+    gone = boxes(room, I)
+    far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB")).astype(np.float32); was = far.copy(); pieces = []; pad = 26
+    # things close together are drawn in one go
+    rects = []
+    for m in masks:
+        ys, xs = np.nonzero(m); rects.append([int(xs.min() / k) - pad, int(ys.min() / k) - pad, int(xs.max() / k) + pad, int(ys.max() / k) + pad])
+    todo = [list(r) for r in rects]; again = True
+    while again:
+        again = False
+        for a in range(len(todo)):
+            for b in range(a + 1, len(todo)):
+                p, q = todo[a], todo[b]; u = [min(p[0], q[0]), min(p[1], q[1]), max(p[2], q[2]), max(p[3], q[3])]; ar = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+                if ar(u) < 1.25 * (ar(p) + ar(q)): todo[a] = u; del todo[b]; again = True; break
+            if again: break
+    for r in todo:
+        x0, y0, x1, y1 = max(0, r[0] - r[0] % 2), max(0, r[1] - r[1] % 2), min(1480, r[2] + r[2] % 2), min(480, r[3] + r[3] % 2)
+        with tempfile.TemporaryDirectory() as T:
+            s.run([sys.executable, rm.R + "tools/art/rooms_fast.py", room, "2.6", str(x0), str(y0), str(x1), str(y1)], check=True, env=dict(os.environ, FT=T + "/", RK3_DEF=f"-DUNITE=1 -DSKIP_BOXES={gone}"))
+            new = np.array(Image.open(f"{T}/{room}_far.webp").convert("RGB")).astype(np.float32)
+        ox, oy = int(round(x0 * S)), int(round(y0 * S)); hh, ww = min(new.shape[0], far.shape[0] - oy, int(round((y1 - y0) * S))), min(new.shape[1], far.shape[1] - ox, int(round((x1 - x0) * S))); new = new[:hh, :ww]; old = was[oy:oy + hh, ox:ox + ww]
+        allm = np.zeros((h, w), np.float32)
+        for m in masks: allm = np.maximum(allm, m)
+        sub = lambda m: cv2.resize(m[int(y0 * k):int(y1 * k), int(x0 * k):int(x1 * k)].astype(np.float32), (int(round((x1 - x0) * S)), int(round((y1 - y0) * S))), interpolation=cv2.INTER_LINEAR)[:hh, :ww]
+        A = sub(allm); near = cv2.dilate((A > .2).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))); out = 1. - near; bl = lambda v, sg: cv2.GaussianBlur(v, (0, 0), sg)
+        d = bl((old - new) * out[..., None], 20) / np.maximum(bl(out.astype(np.float32), 20), 1e-2)[..., None]; new = np.clip(new + d, 0, 255)      # the glow and air that hung round it are still on the wall
+        a = bl(near.astype(np.float32), 2.6)[..., None]; clean = old * (1 - a) + new * a; far[oy:oy + hh, ox:ox + ww] = far[oy:oy + hh, ox:ox + ww] * (1 - a) + new * a
+        for t, m, rc in zip(L, masks, rects):
+            if not (rc[0] >= r[0] and rc[1] >= r[1] and rc[2] <= r[2] and rc[3] <= r[3]): continue
+            M = sub(m.astype(np.float32)); core = M > .5; ring = cv2.dilate(core.astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (13, 13))) > 0
+            ring &= sub((Z > float(np.percentile(Z[m], 5)) - .35).astype(np.float32)) > .5      # what stands before it keeps its own edge
+            for m2 in masks:
+                if m2 is not m: ring &= sub(m2.astype(np.float32)) < .2
+            # what the thing's own colour is at its edge: the darkest near it (the ink round it) or the nearest of itself, whichever says more
+            inn = cv2.erode(core.astype(np.uint8), np.ones((3, 3))) > 0; inn = inn if inn.sum() > 30 else core; ind = nd.distance_transform_edt(~inn, return_indices=True)[1]; F1 = old[ind[0], ind[1]]
+            ink = cv2.erode(old, np.ones((7, 7))); al = np.zeros(M.shape, np.float32); F = F1.copy()
+            for f in (F1, ink):
+                v = f - new; q = ((old - new) * v).sum(-1) / np.maximum((v * v).sum(-1), 60.); q = np.where((v * v).sum(-1) < 150, 0, q); better = q > al; al = np.where(better, q, al); F = np.where(better[..., None], f, F)
+            al = np.clip((al - .10) / .80, 0, 1); al = np.where(inn, 1., al * ring); al = np.where(core & ~inn, np.maximum(al, .8), al); al = bl(al.astype(np.float32), .6); col = np.where(al[..., None] > .9, old, F)
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((al > .12).astype(np.uint8), connectivity=8)      # crumbs of the pen on what stood beside it stay on the wall
+            big = [i for i in range(1, n_) if st[i][4] > .02 * core.sum() or st[i][4] > 400]; al = al * cv2.dilate(np.isin(lab, big).astype(np.uint8), np.ones((3, 3)))
+            ys, xs = np.nonzero(al > .03); u0, v0, u1, v1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; pc = np.dstack([col, al * 255])[v0:v1, u0:u1]; pc[..., :3][pc[..., 3] < 2] = 0
+            peg = seen(t["peg"]); e = dict(name=t["name"], at=[round((u0 + ox) / S, 2), round((v0 + oy) / S, 2)], peg=[round(peg[0], 2), round(peg[1], 2)], z=round(float(np.percentile(Z[m], 10)), 2), m=round(t["peg"][2] / 652, 5), heavy=t.get("heavy", 1), wind=t.get("wind", 1.), most=t.get("most", 12))
+            ys, xs = np.nonzero(m); e["low"] = round(float(np.hypot((xs / k - peg[0]).mean(), (ys / k - peg[1]).mean())), 1)      # from the peg to the middle of its weight, in the painting's units
+            if "lamp" in t: q = seen(t["lamp"]); e["lamp"] = [round(q[0], 1), round(q[1], 1)]
+            for kk in ("flat", "group"): 
+                if kk in t: e[kk] = t[kk]
+            pieces.append((e, pc))
+        if look:
+            os.makedirs(look, exist_ok=True); Image.fromarray(np.vstack([old, clean]).clip(0, 255).astype(np.uint8)).save(f"{look}/{room}_wall_{x0}.png")
+    # all pieces on one sheet
+    W = max(1024, max(p.shape[1] for _, p in pieces) + 8); x = y = 4; row = 0; pos = []
+    for e, p in sorted(pieces, key=lambda q: -q[1].shape[0]):
+        if x + p.shape[1] + 4 > W: x = 4; y += row + 6; row = 0
+        e["cut"] = [x, y, p.shape[1], p.shape[0]]; pos.append((x, y, p)); x += p.shape[1] + 6; row = max(row, p.shape[0])
+    sh = np.zeros((y + row + 4, W, 4), np.float32)
+    for x, y, p in pos: sh[y:y + p.shape[0], x:x + p.shape[1]] = p
+    Image.fromarray((sh + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_hang.webp", quality=92, method=5, exact=True)
+    if look:
+        g = np.full(sh.shape[:2] + (3,), 128, np.float32); a = sh[..., 3:] / 255; Image.fromarray((g * (1 - a) + sh[..., :3] * a).astype(np.uint8)).save(f"{look}/{room}_hang.png"); Image.fromarray((far + .5).clip(0, 255).astype(np.uint8)).save(f"{look}/{room}_far.webp", quality=90)
+        if "--dry" in sys.argv: print([e for e, _ in pieces]); return
+    Image.fromarray((far + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_far.webp", quality=90, method=5); book[room] = [e for e, _ in pieces]; json.dump(book, open(BOOK, "w"), indent=0)
+    mk = rm.R + "tools/art/room_weather_done.json"; dn = json.load(open(mk))
+    if room in dn: dn[room] = hashlib.md5(open(f"{ART}{room}_far.webp", "rb").read()).hexdigest(); json.dump(dn, open(mk, "w"), indent=0, sort_keys=True)
+    print(room, "taken off:", ", ".join(e["name"] for e, _ in pieces), flush=True)
+
+
+if __name__ == "__main__":
+    a = [q for q in sys.argv[1:] if q != "--dry"]; look = None
+    if "--look" in a: i = a.index("--look"); look = a[i + 1]; del a[i:i + 2]
+    for r in a or HANGS: go(r, look)

@@ -14,6 +14,8 @@ uniform float fx_gain = 0.95;
 uniform float fire_flicker = 0.06;
 uniform vec2 fade = vec2(0.0);   // from clear to full over these rows of the layer's own px (0, 0: no fade): where one layer runs into the next
 
+uniform bool deep_on = false;    // how far off each point is, is known (room_move.gdshaderinc, move_map a): a flame in a hand does not light the sky, nor a cliff thirty metres away
+
 varying float row;
 
 #include "res://shaders/room_move.gdshaderinc"
@@ -57,6 +59,10 @@ void fragment() {
 		}
 	}
 	add *= depth_k * fx_gain;
+	if (deep_on) {
+		float z = 2.0 * pow(2.0, texture(move_map, vec2(UV.x, mix(rows.x, rows.y, UV.y) / 624.0)).a * 5.3);
+		add *= mix(0.06, 1.0, smoothstep(30.0, 11.0, z));
+	}
 	float day = dot(a.rgb, vec3(0.30, 0.55, 0.15));
 	add *= 1.0 - 0.82 * smoothstep(0.42, 0.85, day);      // daylight far off is brighter than any fire in here: it does not change
 	// lit like the painted surface would be: the effect's colour times the paint, plus a little of it in the air

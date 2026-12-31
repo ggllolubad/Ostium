@@ -13,6 +13,7 @@ const ORB := preload("res://shaders/fx_orb.gdshader")
 const VOID := preload("res://shaders/fx_void.gdshader")
 const SHEETS := {   # picture sheet, grid, frames, one frame's size
 	"hold": [preload("res://assets/fx/fire_hold.png"), Vector2(8, 6), 48, Vector2(128, 256)],
+	"bed": [preload("res://assets/fx/fire_bed.png"), Vector2(12, 8), 96, Vector2(204, 234)],
 	"comet": [preload("res://assets/fx/fire_comet.png"), Vector2(8, 3), 24, Vector2(128, 320)],
 	"burst": [preload("res://assets/fx/fire_burst.png"), Vector2(8, 5), 36, Vector2(240, 268)],
 	"puff": [preload("res://assets/fx/smoke_puff.png"), Vector2(8, 4), 32, Vector2(208, 208)],
@@ -583,6 +584,15 @@ class Fall extends Node2D:
 			draw_polyline(PackedVector2Array([_at(b, maxf(0.0, u - 0.05)), _at(b, maxf(0.0, u - 0.025)), _at(b, u)]), Color(b[4], 0.7 * smoothstep(0.0, 0.25, u)), b[3] * (1.0 - 0.6 * u), true)
 
 # ------------------------------------------------------------------ whoever is there
+## A layer right behind one figure (the same space as the fighters'), for what passes at his back. It goes by itself.
+static func behind(u: UiUnit, last := 3.6) -> Control:
+	var c := Control.new()
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	u.get_parent().add_child(c)
+	u.get_parent().move_child(c, u.get_index())
+	_free(c, last)
+	return c
+
 ## The figure standing at `pos` (the fighters' own space, as the layer's), if any.
 static func who(layer: Node, pos: Vector2) -> UiUnit:
 	var best: UiUnit = null
@@ -963,6 +973,75 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 		_:
 			hit(layer, pos, key.get_slice("+", 0), 1.4)
 			hit(layer, pos, key.get_slice("+", 1), 1.4)
+
+## What he holds closes round a friend (2026-12-31; a ward of fire for a friend read as an attack on him: it struck his back and burst at his foot). It comes round behind him, passes before him at the
+## height of his belt and settles in a low ring about his feet, never on him: every piece leans outward. `back` lies behind the figure, `layer` before it. dir: the side it comes from.
+static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 78.0, tall := 150.0, dir := -1.0) -> void:
+	if not ok(layer) or not ok(back):
+		return
+	light(layer, feet_ + Vector2(0, -tall * 0.5), e, {"fire": 1.1, "lightning": 1.0, "void": -0.6}.get(e, 0.5), 420.0, 1.3)
+	var N := 32
+	var round_ := 0.70      # seconds for the turn about him
+	var turns := 1.35
+	var kind: Dictionary = CLEAR if e == "water" else VENOM
+	var way := 1.0 if dir < 0.0 else -1.0
+	# from the height of his shoulders down to the floor, wider as it comes down
+	var at := func(u: float) -> Vector2:
+		var a := (PI if dir < 0.0 else 0.0) + way * TAU * turns * u      # from the side it comes from, first behind him, then before him
+		var r := wide * lerpf(0.86, 1.10, u)
+		return feet_ + Vector2(cos(a) * r, sin(a) * r * 0.26 - tall * pow(1.0 - minf(u, 1.0), 1.25))
+	var hind := func(u: float) -> bool: return sin((PI if dir < 0.0 else 0.0) + way * TAU * turns * u) < 0.0
+	for i in N:
+		var u := float(i) / (N - 1)
+		var p: Vector2 = at.call(u)
+		var on: Node = back if hind.call(u) else layer
+		var t := round_ * u
+		var out := signf(p.x - feet_.x)
+		match e:
+			"fire":
+				flame(on, p + Vector2(0, 14), randf_range(50.0, 68.0) * (1.0 if on == back else 0.72), 0.50 + 0.15 * u, {"delay": t, "torn": false, "smoke": 0.06, "wind": Vector2(0.16 * out, 0.0)})
+				if i % 6 == 0:
+					embers(on, p, 3, 0.3, Vector2(out, -0.6), 40.0)
+			"frost":
+				if i % 2 == 0:
+					smoke(on, p, 92.0, 1.0, Color(COLD, 0.42), {"delay": t, "from": 4.0, "rise": Vector2(out * 10.0, 10.0)})
+				if i % 3 == 0:
+					chips(on, p, 2, 0.35, feet_.y + 6.0, 0.55, way * PI * 0.5, 0.9)
+			"lightning":
+				if i % 2 == 0:
+					stroke(on, p, at.call(u + 5.0 / N), {"w": 2.1, "jag": 0.10, "forks": 1, "last": 0.30, "delay": t})
+			"water", "toxin":
+				gout(on, p, at.call(u + 5.0 / N), 0.30, 50.0, kind, 4.0, t)
+				if i % 4 == 2:
+					drip(on, p + Vector2(0, 8), feet_.y + randf_range(-4.0, 10.0), t + 0.15, kind)
+			"void":
+				smoke(on, p, 88.0, 1.0, Color(0.06, 0.035, 0.10, 0.85), {"delay": t, "from": 3.0, "rise": Vector2(out * -10.0, -4.0)})
+	await wait(layer, round_ * 0.86)
+	if not ok(layer) or not ok(back):
+		return
+	# and stands about him a moment, low, in a ring
+	for i in 14:
+		var a := TAU * (i + 0.5) / 14.0
+		var on: Node = back if sin(a) < 0.0 else layer
+		var p := feet_ + Vector2(cos(a) * wide * 1.14, sin(a) * wide * 0.30)
+		match e:
+			"fire":
+				flame(on, p, randf_range(56.0, 78.0) * (1.45 if sin(a) < -0.2 else 0.42), randf_range(1.0, 1.35), {"delay": 0.02 * (i % 4), "torn": false, "smoke": 0.05, "wind": Vector2(0.14 * cos(a), 0.0)})
+			"frost":
+				if i % 2 == 0:
+					spikes(on, p, randf_range(44.0, 66.0) * (1.4 if sin(a) < 0.0 else 0.8), 3, {"delay": 0.02 * (i % 5), "hold": 0.9, "rime": 1.0, "wide": 0.30, "lean": 0.34 * cos(a)})
+			"lightning":
+				var q := feet_ + Vector2(cos(a + TAU / 14.0) * wide * 1.14, sin(a + TAU / 14.0) * wide * 0.30)
+				for k in 3:
+					stroke(on, p, q + Vector2(0, -8.0 * k), {"w": 1.8, "jag": 0.12, "forks": 1, "last": 0.20, "delay": 0.16 * k + 0.03 * (i % 5)})
+			"water", "toxin":
+				gout(on, p + Vector2(0, 6), p + Vector2(cos(a) * 16.0, -46.0 * (1.3 if sin(a) < 0.0 else 0.8)), 0.26, 34.0, kind, 0.0, 0.02 * (i % 5))
+				crown(on, p, 52.0, 0.02 * (i % 5), kind)
+			"void":
+				if i % 2 == 0:
+					smoke(on, p, 110.0, 1.2, Color(0.06, 0.035, 0.10, 0.8), {"from": 5.0, "flat": 0.55, "rise": Vector2(0, -8)})
+	if e != "fire":
+		ground(layer, e, feet_, 0.5, 1.8)
 
 ## What he holds stands up out of the floor before someone, between them and what is coming: a ward made of the thing itself. `f`: the way they face.
 static func wall(layer: Node, feet_: Vector2, f: float, e: String, tall := 200.0) -> void:

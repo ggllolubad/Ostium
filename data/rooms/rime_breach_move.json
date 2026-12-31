@@ -1,1 +1,1 @@
-{"room":"rime_breach","made_by":"tools/art/room_move.py","falling":[{"n":34,"emit":[7.6,1.2,16,1.2],"w":0.02,"col":"#ffa040","a":0.8,"seed":2,"up":1,"g":1.6},{"n":22,"emit":[-8.6,0.4,16.6,0.9],"w":0.02,"col":"#ffa040","a":0.8,"seed":6,"up":1,"g":0.8}]}
+{"room":"rime_breach","made_by":"tools/art/room_move.py","falling":[{"n":34,"emit":[7.6,1.2,16,1.2],"w":0.02,"col":"#ffa040","a":0.8,"seed":2,"up":1,"g":1.6},{"n":22,"emit":[-8.6,0.4,16.6,0.9],"w":0.02,"col":"#ffa040","a":0.8,"seed":6,"up":1,"g":0.8}],"hot":{"k":0.9,"way":[0,6],"beat":0}}

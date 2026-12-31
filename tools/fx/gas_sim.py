@@ -168,6 +168,22 @@ def fall():      # a heavy vapour that pours down and creeps: cold off ice, fume
         if f >= 44: fr.append(look_smoke(s, 0.07))
     sheet('vapour_fall', fr, 8, (128, 216), 12)
 
-JOBS = {'hold': hold, 'comet': comet, 'burst': burst, 'puff': puff, 'fall': fall}
+def bed():      # a fire on a bed of logs or coals (2026-12-31): it burns now here, now there; tongues die and spring up elsewhere, so nothing in it keeps its place
+    s = Gas(152, 72, 176, 21); fr = []; sub = 2; r = np.random.default_rng(5); n_ = 10
+    px = np.linspace(-44, 44, n_) + r.uniform(-5, 5, n_); py = r.uniform(-13, 13, n_); ra = r.uniform(6.5, 10.5, n_) * (1.18 - 0.42 * (px / 52) ** 2); w = r.uniform(0.050, 0.105, n_); ph = r.uniform(0, 6.28, n_)
+    for f in range(30 + 96 + 16):
+        for q in range(sub):
+            n = s.noise(11.0, s.t * 1.0); src = np.zeros(s.n, np.float32)
+            for i in range(n_):
+                a = np.clip(0.74 + 0.66 * math.sin(w[i] * s.t + ph[i]) + 0.25 * math.sin(2.7 * w[i] * s.t + ph[i] * 3), 0, 1.15)
+                if a < 0.12: continue
+                x = px[i] + 7 * math.sin(0.043 * s.t + ph[i] * 2); d = np.sqrt((s.X - x) ** 2 + (s.Yy - py[i]) ** 2 + ((s.Z - 9) * 2.0) ** 2); src = np.maximum(src, np.clip((ra[i] * a + 3.6 * n - d) / 2.4, 0, 1))
+            src = src.astype(np.float32); s.Y = np.maximum(s.Y, src * 0.95)
+            s.step(1.0 / sub, heat_up=0.60, burn=0.036, smoke=0.05, curl=0.17, fade=0.05, div=src * 0.040)
+        if f >= 30: I, H, D = look_fire(s, 0.12); fr.append(pack(I, H, D, 0.75))
+        if f % 20 == 0: print(f, float(s.w.max()), flush=True)
+    sheet('fire_bed', [[c[14:170, 8:144] for c in q] for q in fr], 12, (204, 234), 16)
+
+JOBS = {'bed': bed, 'hold': hold, 'comet': comet, 'burst': burst, 'puff': puff, 'fall': fall}
 if __name__ == '__main__':
     for n in sys.argv[1:] or JOBS: t = time.time(); JOBS[n](); print(n, round(time.time() - t), 's')

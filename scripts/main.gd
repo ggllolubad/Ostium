@@ -3162,7 +3162,7 @@ func _card_play_fx(a: Dictionary) -> void:
 		out.tween_property(cv, "position:y", cv.position.y - 70.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 		# the card fades as one picture. Fading its parts inside the group left a black oblong for a frame at the end (2026-12-30)
 		out.parallel().tween_property(cv.body, "self_modulate:a", 0.0, 0.3)
-		out.parallel().tween_property(cv._halo, "self_modulate:a", 0.0, 0.3)
+		out.parallel().tween_property(cv._halo, "self_modulate:a", 0.0, 0.12)
 		out.tween_callback(cv.queue_free)
 	await get_tree().create_timer(0.14 * hold).timeout
 
@@ -3783,7 +3783,12 @@ func _send(v: UiUnit, tv: UiUnit, e: String) -> void:
 	var from := v.position + v.hand_point()
 	var to: Vector2 = tv.position + tv.body_point()
 	if tv.side == v.side:
-		await SpellFx.gift(fx_layer, from, to, e, v.crown_point())
+		# it comes to his side, never into his back
+		var side_ := signf(v.position.x + v.body_point().x - to.x)
+		var feet: Vector2 = tv.position + tv.floor_point()
+		var wide := clampf(tv.sprite_size.x * 0.30, 62.0, 96.0)
+		var tall := clampf(tv.sprite_size.y * 0.62, 130.0, 230.0)
+		await SpellFx.gift(fx_layer, from, feet + Vector2(side_ * wide * 0.86, -tall), e, v.crown_point())
 	else:
 		await SpellFx.fly(fx_layer, from, to, e, false, 0.62)
 		tv.touched(e, to, 0.7)
@@ -3816,7 +3821,7 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 		# each calling's own guard, power and mark, where it has one (BlowFx.STYLE)
 		if (effect == "shield" or fx == "ward") and tv.side == v.side and BlowFx.guard(fx_layer, v, tv, own, own_col):
 			continue
-		if effect != "heal" and (effect == "buff" or fx == "buff") and tv.side == v.side and BlowFx.boon(fx_layer, tv, own, own_col):
+		if effect != "heal" and (effect == "buff" or fx == "buff") and tv.side == v.side and BlowFx.boon(fx_layer, v, tv, own, own_col):
 			continue
 		if fx in ["hex", "hex_all"] and tv.side != v.side and BlowFx.bane(fx_layer, tv, own, own_col, v.facing):
 			if elem != "" and effect in ["hit", "spell", "dread"]:

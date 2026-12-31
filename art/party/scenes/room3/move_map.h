@@ -14,3 +14,11 @@ static void movemap(char **v) {
       #endif
     } }
   char n[600]; snprintf(n, 600, "%s.move", v[1]); FILE *F = fopen(n, "wb"); fwrite(hd, 4, 3, F); fwrite(A.data(), 4, A.size(), F); fclose(F); }
+
+// argument "r": what the rain strikes. <bin> <out prefix> <-> r x0 x1 z0 z1 top dx dy dz nx nz -> <prefix>.rain: nx * nz floats. For the drop that would come down at floor place (x, z), falling along
+// (dx, dy, dz) from height `top`: how high the first thing it meets stands there (a roof, a bench, the floor); -9 where it falls past everything.
+static void rainmap(char **v) { float a[10]; for (int i = 0; i < 10; i++) a[i] = atof(v[4 + i]); const int nx = (int)a[8], nz = (int)a[9]; std::vector<float> A((size_t)nx * nz, -9.f); const v3 f = {a[5], a[6], a[7]}, d = f * (1 / len(f)); GROUP = 0; if (!GOK) bake();
+  #pragma omp parallel for schedule(dynamic, 2)
+  for (int j = 0; j < nz; j++) for (int i = 0; i < nx; i++) { VIS = 3; const float x = a[0] + (i + .5f) * (a[1] - a[0]) / nx, z = a[2] + (j + .5f) * (a[3] - a[2]) / nz, l = a[4] / -d.y; v3 o = V(x, 0, z) - d * l; float t = 0; PX = .02f;
+    for (int k = 0; k < 900; k++) { v3 p = o + d * t; if (p.y < -1.2f) break; float h = map(p).d; if (h < .006f) { A[(size_t)j * nx + i] = p.y; break; } t += fmaxf(h * STEP, .006f); } }
+  char n[600]; snprintf(n, 600, "%s.rain", v[1]); FILE *F = fopen(n, "wb"); fwrite(A.data(), 4, A.size(), F); fclose(F); }

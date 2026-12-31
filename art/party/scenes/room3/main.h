@@ -35,6 +35,10 @@
 #ifndef UNITE
 #define UNITE 0
 #endif
+#ifdef SKIP_BOXES
+static H map_at(v3 p) { MP_ = p; return map(p); }
+#define map map_at
+#endif
 static const float HZ = 300, FL = 652, CX = 740, EYE = 1.2f; static const int W0 = 1480, H0 = 480;
 // VIS: which groups a distance question sees (1 far, 2 mid, 4 fore). The eye sees one layer; shadows see far and mid together.
 // The whole room sampled once on a grid (GCELL metres apart): shadows, closeness and the empty stretch of every ray read it instead
@@ -206,5 +210,5 @@ int main(int c, char **v) {   // <out prefix> <scale> <groups, e.g. 012: far, mi
   #if UNITE
   if (const char *e = getenv("RK3_LOOK")) { char *p = (char *)e; for (int i = 0; i < 9; i++) RLK[i] = strtof(p, &p); }
   #endif
-  setup(); if (*v[3] == 'b') { bake(); return 0; } if (*v[3] == 'l') { stagelight(v); return 0; } if (*v[3] == 'm') { movemap(v); return 0; }   // "b": only make the grid
+  setup(); if (*v[3] == 'b') { bake(); return 0; } if (*v[3] == 'l') { stagelight(v); return 0; } if (*v[3] == 'm') { movemap(v); return 0; } if (*v[3] == 'r') { rainmap(v); return 0; }   // "b": only make the grid
   for (char *g = v[3]; *g; g++) { GROUP = *g - '0'; picture(c, v); fflush(stdout); } }

@@ -13,6 +13,7 @@ uniform float smoke = 0.5;
 uniform vec2 wind = vec2(0.0);     // bends it: how far its end is carried off, in its own heights
 uniform float root_v = 0.92;       // where its root is (V)
 uniform float root_soft = 0.0;     // 1: no body to it at the root (a fire that stands on cloth, on a floor), only the tongues
+uniform float crisp = 0.0;         // 1: its tongues have an edge, as everything beside it in an inked room has
 uniform float hue = 0.0;           // 0 fire; 1 the void's flame, that burns black at the heart and violet at the edge; 2 green, foul
 // a fire that belongs to the room stands at its own place in it: what is nearer hides it (scripts/room_alive.gd)
 uniform bool in_room = false;
@@ -27,9 +28,13 @@ vec3 cell(vec2 uv, float f) {
 	return textureLod(tex, (vec2(mod(f, grid.x), floor(f / grid.x)) + uv) / grid, 0.0).rgb;
 }
 void fragment() {
+	float clear = 1.0;
 	if (in_room) {
 		vec2 rp = stage_xf.xy + world * stage_xf.zw;
-		if (2.0 * pow(2.0, texture(move_map, rp / vec2(1480.0, 624.0)).a * 5.3) < stands - 0.12) { discard; }
+		// (asked at four points round about, so that the edge of what hides it is a smooth one)
+		float lim = log2((stands - 0.12) * 0.5) / 5.3; clear = 0.0;
+		for (int i = 0; i < 4; i++) { clear += 0.25 * step(lim, texture(move_map, (rp + vec2(float(i & 1), float(i >> 1)) * 0.9 - 0.45) / vec2(1480.0, 624.0)).a); }
+		if (clear < 0.01) { discard; }
 	}
 	float up = max((root_v - UV.y) / root_v, 0.0);
 	vec2 uv = UV - vec2(wind.x * up * up, wind.y * up * (1.0 - up) * 0.5);
@@ -39,6 +44,8 @@ void fragment() {
 	float I = s.r * s.r, h = s.g;
 	float r_ = mix(1.0, smoothstep(-0.02, 0.24, up + 0.10 * (fnoise(vec2(UV.x * 7.0, frame * 0.25)) - 0.5)), root_soft);
 	I *= r_; s.b *= r_;
+	if (root_soft < 0.5 && root_v > 0.94) { I *= smoothstep(0.0, 0.05, 1.0 - UV.y - 0.012 - 0.05 * fnoise(vec2(UV.x * 11.0, frame * 0.12))); }      // a bed of it ends below in coals and gaps, not in a line
+	if (crisp > 0.0) { float k = smoothstep(0.055, 0.30, I); I = mix(I, k * (0.13 + 0.80 * smoothstep(0.12, 1.05, I)), crisp); h = mix(h, floor(h * 6.0 + 0.5 + 0.35 * (fnoise(UV * vec2(9.0, 14.0) + frame * 0.1) - 0.5)) / 6.0, crisp * 0.45); }
 	float hold = smoothstep(0.0, 0.35, fade * 1.35 - (1.0 - s.r));
 	I *= hold;
 	// the colours soot has at its heat: deep red, orange, straw; never white but at the thickest
@@ -50,6 +57,6 @@ void fragment() {
 	float sm = s.b * smoke * mix(0.4, 1.0, hold) * smoothstep(0.0, 0.25, fade);
 	vec2 suv = stage_uv(world);
 	vec3 soot = vec3(0.055, 0.050, 0.048) + 0.13 * side_of(suv, 2) + e * 0.12;
-	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, 0.75, I) * 0.80 : I * 0.55), 0.0, 1.0);
-	COLOR = vec4(e + soot * sm * (1.0 - I), a) * COLOR.a;
+	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, 0.75, I) * 0.80 : I * mix(0.55, 0.92, crisp)), 0.0, 1.0);
+	COLOR = vec4(e + soot * sm * (1.0 - I), a) * COLOR.a * clear;
 }

@@ -34,5 +34,5 @@ void fragment() {
 		col.rgb = mix(col.rgb, outline_col.rgb, a / max(col.a + a, 1e-3));
 		col.a = clamp(col.a + a, 0.0, 1.0);
 	}
-	COLOR = col;
+	COLOR = col * COLOR;      // it fades with its card: without this the shadow stood as a dark oblong until the faded card was gone
 }
