@@ -74,7 +74,7 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |
 |---|---|---|---|---|
-| Bulwark | B+, B, B+, B+ | 4 to 6 | (closing) | many, see below |
-| Duelist | B+, B, B+, B+ | (running) | (running) | many, see below |
+| Bulwark | B+, B, B+, B+ | 4 to 6, then 4 short ones after a fresh look | A+, A+, A+, A+ (closed) | many, see below |
+| Duelist | B+, B, B+, B+ | 5 for the base, 6 or more for the paths | A+, A, A-, A- (sixth pass running) | many, see below |
 
 **What the first two callings say about the loop itself.** `HERO_DESIGN_LESSONS.md` (written 2026-12-16 to 22) already had rules 5, 6, 7, 8, 9, 10, 11 and 19, nearly word for word, and each was broken again and named again, some of them five times. The rules were right and did nothing: 24,000 characters read once, marked "partly old", in no order, with no moment at which anyone had to answer to them. That is why this file is short, why the brief comes before building and the self-grade before handing over, and why a rule named twice has to leave the page and go into the kit.

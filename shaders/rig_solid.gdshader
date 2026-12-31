@@ -160,8 +160,8 @@ void fragment() {
 		hue = mix(hue, vec3(dot(hue, LUMA)), 0.36);   // Cole, 2026-12-30, shown both: "B gives the look of being there without looking weirdly colored" (steel stood as copper in the forge)
 		c *= hue / max(dot(hue, LUMA), 1e-3) * (1.18 * pow(mean / 0.62, mean < 0.62 ? 1.0 : 0.45) + 0.6 * glow);
 		// strong light makes a thing bright, not white: cloth, skin, wood and stone keep their own colour in it (olive sackcloth stood as white linen in a
-		// pale nave). Metal may flash
-		float up = dot(c, LUMA) / max(dot(alb.rgb, LUMA), 0.02), top = mix(0.42, 1.2, metal);
+		// pale nave). Metal may flash a little more, yet keep its tones (it turned to white enamel)
+		float up = dot(c, LUMA) / max(dot(alb.rgb, LUMA), 0.02), top = mix(0.42, 0.62, metal);
 		c *= up > 1.0 ? (1.0 + top * (1.0 - exp(-(up - 1.0) / top))) / up : 1.0;
 		// what burns by itself is not dimmed
 		float own = smoothstep(0.84, 0.95, alb.r) * smoothstep(0.35, 0.55, alb.r - alb.b);

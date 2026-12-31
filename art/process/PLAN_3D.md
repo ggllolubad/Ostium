@@ -1,6 +1,6 @@
 # The 3D art pass (started 2026-12-30). Branch `art-3d`
 **Cole, 2026-12-30:** "I want to do the full 3D turned in 2D space ... anything else is just going to be a Band-Aid fix." Every figure is built as a solid, lit, then drawn in ink from the fight's angle. The game shows pictures and stays side-on. The designs stay; the old drawing is the blueprint. Several weeks of usage are fine. "Work from what you see the most to what you see the least."
-Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling and the Duelist calling are built (8 of 36), none at A+ yet; grades in `grades/solid_*`.
+Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling (4) and the Duelist are A+ and closed; Bladedancer, Bloodletter and Executioner in their sixth pass. 5 of 36 closed, 8 built. Grades in `grades/solid_*`, lessons in `LESSONS_3D.md`.
 
 ## Rules
 - All work on `art-3d` (made from `hero-solids`, which came from `sharp-4k`). Never push to living-ink without asking him. Bring living-ink in regularly.
@@ -9,6 +9,7 @@ Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling and t
 - **No light in the drawing (Cole, 2026-12-30).** "We can't go back to what we originally did, where we lit everybody within the render." `rig_out.py` writes a figure's own colour, which way each point looks, and what shades it from each side; `shaders/rig_solid.gdshader` lays the room's measured light on it at the place it stands and only then draws tones and hatching. A sun shaft lights whoever stands in it, the room's colour falls on everyone. Judge a figure in rooms, never only on grey.
 - Show Cole every picture; he grades along with the reviewer. Check foes against their native rooms now and then.
 - **Animations are made at the same time in another chat (branch `motion-revamp`).** Keep every bone's name, parent and place, and what each hand holds. Its new Bulwark set was tried on the solid one on 2026-12-30: no errors. Tell that chat before a stance changes much.
+- Every path has its own stance, one that says who he is; the room's colour is on them but steel stays steel (both Cole, 2026-12-30).
 - Things tied round a limb: `parts.wrap` finds where they lie. Never a guessed distance (it clips).
 - Cole's notes of 2026-12-30 (in SOLID_FIGURES.md in full): no thumb seen on a hand from its back; the near arm lies on the body, not in it; the Bulwarks' doors face the enemies (`DYAW` 62).
 - Builders: two at a time on one machine (two processors, all it carries). More, on more machines, only after the Duelists pass and `ART_STANDARD_3D.md` is written. One grader for all, always beside the Bulwark calling.
@@ -29,9 +30,9 @@ Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling and t
 Rooms: the 70 fight rooms are already built as solids. Grade each world's rooms beside its new foes; mend the near and middle layers there (hub item `room-layer-art`).
 
 ## Open risks
-- Neither rebuilt hero has reached A+ yet.
+- Motions: the stab (M2) puts the Bloodletter's saw hand on his forehead and the Bladedancer's second blade behind his thigh since they have their own stances; doors and the stone sink a few pixels in leans. For the animation chat (`motion-revamp`), which must also bring its motions onto the new rest poses.
 - Shadows of a limb leave with it (two sets of shading a layer, `shade` in the rig, BoneRig._draw). A shoulder plate still turns with the whole arm on the highest swings.
-- Not done for the two in the game: portraits (`full.webp`), resting poses, given weapons on a solid rig, Vulkan, the release gate, speed on a weak graphics card.
+- Not done for the two in the game: portraits (`full.webp`), resting poses, given weapons on a solid rig, the release gate (Vulkan seen with lavapipe on 2026-12-30: the same picture), speed on a weak graphics card.
 - Size: the Windows file was 1,904 MB on 2026-12-24, the limit is 2,147 (Cole: own website or Steam are ways out). New parts replace old ones (411 MB of rigs now). No baked film frames.
 - Fur, skin, plants and ghosts are not in the pen's materials yet.
 

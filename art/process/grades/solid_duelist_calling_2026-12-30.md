@@ -4,3 +4,7 @@ Faults of all: wavy blades (mended: `show.steady`), hilts a knot of wire, cheek 
 Cole on hands: the thumb closes the C behind the fingers and is not seen (mended in both kits).
 Second pass under way.
 **Second round:** Duelist A-, Bladedancer A-, Bloodletter A-, Executioner B+. Left: breeches out of the back of the far boots, boxy shirt, the far shoulder as a ball in the lunge, Executioner's near arm and a scrap in his motions. Third pass under way.
+
+**Third round:** Duelist A, the others A-. **Fourth:** all A- under a harder look (hangers on nothing, belts cut square, sash tails through each other). Cole: hooks on the Bloodletter's case hang on nothing; the buckle he likes as it is; every path its own stance.
+**Fifth round (own stances):** Duelist **A+, closed**; Bladedancer A (shoulder strap parts when he leans back); Bloodletter A- (front knee, open saw hand, bib corner); Executioner A- (near arm a ball in a glove). Sixth pass under way.
+For the animation side: M2, the stab, needs its own arm angles for the Bloodletter (saw hand on his forehead) and the Bladedancer (second blade behind his thigh): tools/anim/hero_motions.py.
