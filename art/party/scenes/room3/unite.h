@@ -31,7 +31,10 @@ static v3 bounce(v3 p, v3 n, v3 view) {      // view: from the point to the eye
   float fx = p.x / CELL, fy = (p.y - .1f) / CELL, fz = p.z / CELL; int x = floorf(fx), y = floorf(fy), z = floorf(fz); fx -= x; fy -= y; fz -= z; float nn[3] = {n.x, n.y, n.z}; v3 a = {0, 0, 0}, b = {0, 0, 0}; float ws = 0;
   for (int i = 0; i < 8; i++) { float w = ((i & 1) ? fx : 1 - fx) * ((i & 2) ? fy : 1 - fy) * ((i & 4) ? fz : 1 - fz); if (w < .02f) continue; Cube c = cubeat(x + (i & 1), y + (i >> 1 & 1), z + (i >> 2)); if (!c.ok) continue; ws += w;
     for (int k = 0; k < 3; k++) { const float *q = c.c[k * 2 + (nn[k] < 0)]; float u = nn[k] * nn[k] * w; a = a + V(q[0], q[1], q[2]) * u; } const float *q = c.c[4]; b = b + V(q[0], q[1], q[2]) * w; }
-  if (ws < .02f) return V(0, 0, 0); float g = powf(1 - sat(dot(n, view)), 2.6f); return a * (1 / ws) + b * (g * 1.5f / ws); }
+  if (ws < .02f) return V(0, 0, 0); float g = powf(1 - sat(dot(n, view)), 2.6f) * (GROUP == 2 ? 1.5f : .5f);
+  float la = a.x * .3f + a.y * .59f + a.z * .11f, lm = 0; for (int i = 0; i < 8; i++) { Cube c = cubeat(x + (i & 1), y + (i >> 1 & 1), z + (i >> 2)); if (!c.ok) continue; float w = ((i & 1) ? fx : 1 - fx) * ((i & 2) ? fy : 1 - fy) * ((i & 4) ? fz : 1 - fz); for (int q = 0; q < 6; q++) lm += w * (c.c[q][0] * .3f + c.c[q][1] * .59f + c.c[q][2] * .11f) / 6; }
+  float m = clampf(powf(la / fmaxf(lm, 1e-4f), 1.1f), .3f, 2.2f);      // the side toward the light part of the room is lighter still, the other darker: that is what shows a thing's shape
+  return a * (m / ws) + b * (g / ws); }
 // the floor under a thing climbs its sides (what lies flat, wax or coins or a skull's crown, keeps its own colour)
 static void settle(Sf &s) {
   if (SETTLE <= 0 || s.em.x + s.em.y + s.em.z > 0) return; int v0 = VIS; VIS = 1; v3 q = s.p; float down = 9; for (int i = 0; i < 14; i++) { PX = .02f; float d = map(q).d; if (d < .02f) { down = s.p.y - q.y; break; } q.y -= fmaxf(d * .8f, .02f); if (s.p.y - q.y > .9f) break; }

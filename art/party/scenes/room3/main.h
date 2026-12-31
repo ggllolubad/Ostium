@@ -58,12 +58,15 @@ static void bake() { for (int i = 0; i < 3; i++) GN[i] = (int)ceilf((GB[i * 2 + 
   GOK = true; }
 static inline float gridd(v3 p) { float x = (p.x - GB[0]) / GCELL, y = (p.y - GB[2]) / GCELL, z = (p.z - GB[4]) / GCELL; if (!GOK || !(x > 0 && y > 0 && z > 0 && x < GN[0] - 1.01f && y < GN[1] - 1.01f && z < GN[2] - 1.01f)) return -99; int a = (int)x, b = (int)y, c = (int)z; float u = x - a, v = y - b, w = z - c; const float *q = &GR[((size_t)c * GN[1] + b) * GN[0] + a]; size_t dy = GN[0], dz = (size_t)GN[0] * GN[1];
   return mixf(mixf(mixf(q[0], q[1], u), mixf(q[dy], q[dy + 1], u), v), mixf(mixf(q[dz], q[dz + 1], u), mixf(q[dz + dy], q[dz + dy + 1], u), v), w); }
-static inline float soft(v3 p) { float g = gridd(p); return g > -50 ? g : map(p).d; }   // near enough for shadows
+static inline float soft(v3 p) { if (UNITE && VIS == 4) return map(p).d; float g = gridd(p); return g > -50 ? g : map(p).d; }   // near enough for shadows
 static bool march(v3 o, v3 d, float t0, float t1, float &t, H &h, float pxk) {
   t = t0; for (int i = 0; i < NSTEP && t < t1; i++) { PX = t * pxk; float g = VIS == 4 ? -99 : gridd(o + d * t); if (g > GCELL * 2.6f) { t += (g - GCELL * 1.5f) * .85f; continue; } h = map(o + d * t); if (h.d < PX * .35f + 1e-4f) return true; t += fmaxf(h.d * STEP, PX * (.35f + (i > 240 ? (i - 240) * .01f : 0))); }
   return t < t1 && h.d < PX * 5; }   // out of steps beside something it only grazed: what it was nearest to, never open sky (square bites out of far hills round every pole)
 static v3 normal(v3 p, float e) { static const v3 k[4] = {{1, -1, -1}, {-1, -1, 1}, {-1, 1, -1}, {1, 1, 1}}; v3 n = {0, 0, 0}; for (auto &q : k) n = n + q * map(p + q * e).d; return nrm(n); }
 // light left after what stands in the way: 1 clear, 0 blocked; k: how sharp the shadow's edge is
+#ifndef NEARLIT
+#define NEARLIT .45f
+#endif
 #if UNITE
 static thread_local int SEE = 0;
 static inline float roomd(v3 p) { float g = gridd(p); if (g > -50) return g; int v = VIS; VIS = 3; g = map(p).d; VIS = v; return g; }
@@ -72,7 +75,7 @@ static float shade2(v3 p, v3 d, float tmax, float k, float t0) { float r = 1, t 
 #endif
 static float shade(v3 p, v3 d, float tmax, float k, float t0 = .05f) {
   #if UNITE
-  if (GROUP == 2 && !SEE) return shade2(p, d, tmax, k, t0);
+  if (GROUP == 2 && !SEE) { SEE = 9; float own = shade(p, d, fminf(tmax, 1.2f), k, t0); SEE = 0; return own <= .02f ? 0 : own * (NEARLIT + (1 - NEARLIT) * shade2(p, d, tmax, k, t0)); }      // what the room hides from the light keeps part of it: without that a pillar has no lit side
   #endif
   float r = 1, t = t0; PX = .06f; if (GROUP == 2 && !UNITE) tmax = fminf(tmax, 1.2f);   /* the near frame only shades itself */ for (int i = 0; i < 120 && t < tmax; i++) { float h = soft(p + d * t); r = fminf(r, k * (h + .004f) / fminf(t, k * .4f));   /* never softer than 0.4 m: a room may answer 0.5 m for things it has not looked at closely */ if (r < .02f) return 0; t += clampf(h * .55f, .03f, .28f + t * .04f); } return ss(0, 1, r); }
 static float occ(v3 p, v3 n) { float o = 0, s = 1; PX = .06f; for (int i = 0; i < 5; i++) { float h = .03f + .15f * i * (1 + .35f * i); float d = soft(p + n * h); o += fmaxf(h - d, 0) / h * s; s *= .72f; } return sat(1 - .42f * o); }
@@ -104,7 +107,7 @@ static void facts(v3 o, v3 rd, float t, H h, float pxk, float *f, float zk) {
   f[0] = s.Z; f[1] = s.n.x; f[2] = s.n.y; f[3] = s.n.z; f[4] = s.id; f[5] = s.al.x; f[6] = s.al.y; f[7] = s.al.z; f[8] = sun; f[9] = I; f[10] = C.x; f[11] = C.y; f[12] = C.z;
   f[13] = occ(s.p, s.n); f[14] = sp * fmaxf(s.wet, 0); f[16] = sat(s.ln); f[17] = s.wet; f[18] = fmaxf(s.em.x, fmaxf(s.em.y, s.em.z)); f[20] = s.gv.x; f[21] = s.gv.y; f[22] = s.gv.z; f[23] = s.sky; f[19] = sat(dot(s.n, nrm(V(-.5f, .62f, -.6f))));
   #if UNITE
-  if (!SEE && s.id >= 1000 && f[18] <= 0) { v3 b = bounce(s.p + s.n * .06f, s.n, s.v); float c = 1; { PX = .02f; for (int i = 0; i < 3; i++) { float h = i == 0 ? .03f : i == 1 ? .09f : .24f; c *= 1 - (i == 2 ? .45f : .5f) * sat(1 - fmaxf(map(s.p + s.n * h).d, 0) / h); } } c *= GROUP == 2 ? .72f : .78f; f[24] = b.x * c; f[25] = b.y * c; f[26] = b.z * c; }   // little of it gets into a joint
+  if (!SEE && s.id >= 1000 && f[18] <= 0) { v3 b = bounce(s.p + s.n * .06f, s.n, s.v); float c = 1; { PX = .02f; for (int i = 0; i < 3; i++) { float h = i == 0 ? .03f : i == 1 ? .09f : .24f; c *= 1 - (i == 2 ? .45f : .5f) * sat(1 - fmaxf(map(s.p + s.n * h).d, 0) / h); } } c *= GROUP == 2 ? .72f : .5f; f[24] = b.x * c; f[25] = b.y * c; f[26] = b.z * c; }   // little of it gets into a joint
   // where a thing and the room meet, each darkens the other: a tight dark at the touch and a wide soft one round it
   if (!SEE && GROUP < 2) { VIS = s.id < 1000 ? 2 : 1; PX = .02f; float d = fmaxf(map(s.p).d, 0), w1 = sat((.16f - fmaxf(map(s.p + s.n * .16f).d, 0)) / .16f), w2 = sat((.5f - fmaxf(map(s.p + s.n * .5f).d, 0)) / .5f);
     float k = (1 - .55f * expf(-d / .05f)) * (1 - .5f * w1) * (1 - .55f * w2); if (s.id >= 1000) k = mixf(1, k, .55f); if (f[18] <= 0) { f[13] *= k; f[8] *= .12f + .88f * k; f[9] *= .12f + .88f * k; for (int i = 24; i < 27; i++) f[i] *= .3f + .7f * k; } }

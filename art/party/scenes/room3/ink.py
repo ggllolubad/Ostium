@@ -83,7 +83,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     un = G.shape[-1] > 26 and L["bounce"] > 0
     if un:   # unite.h: a thing in the room (not the room itself) is coloured and modelled by what stands round it
         bo = np.clip(G[..., 24:27], 0, 3); bl = bo @ np.float32([.3, .59, .11]); th = (bl > 0).astype(np.float32); hue = np.clip(bo / np.maximum(bl, 1e-3)[..., None], .45, 1.9)
-        k = (L["kin"] * th)[..., None]; g_ = (al @ np.float32([.3, .59, .11]))[..., None]; al = al * (1 - k) + (g_ + (al - g_) * .75) * hue * k
+        k = (L["kin"] * th)[..., None]; g_ = (al @ np.float32([.3, .59, .11]))[..., None]; al = al * (1 - k) + g_ * hue * k   # pulled toward the colour of the light round it, never past it
     wob = noise(sh_, x0, y0, 5 * S, 3) * .5 + noise(sh_, x0, y0, 1.7 * S, 4) * .35
     lum = L["sunk"] * G[..., 8] + L["lampk"] * G[..., 9]
     if un: lum = lum + th * bl * L["bounce"] * .5
