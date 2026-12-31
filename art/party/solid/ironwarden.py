@@ -13,10 +13,14 @@ What was wrong in the drawing: fur in flakes like camouflage, a helm like a tent
 from rough import *
 from bulwark import *
 import bulwark as BW
+from people import hang,settle,parted,places
 from studio import run
 FIG='ironwarden'
-ORDER=[('00_cloak','back'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,whole=('15_forearm_n','17_hand_n'),rigbone=dict(back='torso',collar='torso'),group=dict(collar='body'))}
+ORDER=[('00_cloak','pelt_tail'),('00_pelt','pelt'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('09_skirt_b','skirt_b'),('09_skirt_f','skirt_f'),('09_skirt_n','skirt_n'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_pouch','pouch'),('11_head','head'),('11_ruff_f','ruff_f'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('13_mantle','mantle'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('16_wrist','wrist'),('17_hand_n','hand_n')]
+NEW=('00_pelt','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_belt','09_badge','09_pouch','11_ruff_f','12_rag','13_mantle','16_wrist');_BL=('belt','mount','buckle')
+_SK=dict(g=.35,z=.5,max=7.,i=.5,f=2.2)   # heavy: mail over a hide
+RIGS={FIG:dict(plain=('pelvis','skirt_b','skirt_f','skirt_n'),free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,new=NEW,z=places(ORDER,NEW),whole=('15_forearm_n','17_hand_n','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_badge','09_pouch','12_rag','16_wrist','00_cloak'),rigbone=dict(collar='torso',ruff_f='torso',mantle='torso'),group=dict(collar='body',mantle='body',ruff_f='body',rag='door',wrist='arm'),pick={'09_belt':_BL},leave={'09_pelvis':_BL},
+ loose=dict(pelt=('torso','cloth',dict(g=.4,z=.5,max=9.,i=.5,f=1.8)),pelt_tail=('pelt','cloth',dict(g=.55,z=.42,max=20.)),skirt_b=('pelvis','cloth',_SK),skirt_f=('pelvis','cloth',_SK),skirt_n=('pelvis','cloth',_SK),tongue=('pelvis','stiff',dict(max=12.)),badge=('pelvis','weight',dict(max=24.)),pouch=('pelvis','weight',dict(g=.7,max=12.,i=.45)),wrist=('mace','strand',dict(g=.8,max=60.)),rag=('door','cloth',dict(g=.6,max=24.))))}
 GREY,TAWNY,HIDEL=33,32,29
 WIND=nrm(V(1.,.16,.30))
 # ---- the head
@@ -90,10 +94,10 @@ def cloak(G):
     def cl(U,V_,lift=0.):
         a0=1.72+2.85*U;hm=213+150*ss(.33,.60,U)+16*np.interp(U,np.linspace(0,1,200),cut)+120*np.clip(.22-U,0,1)**1.1;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);a=a0+(2.38-a0)*.50*ss(.45,1.02,t)*(U<2);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
         P=trunk(a,hh,o+lift);P[...,1]=h;P[...,0]-=64*t**1.7*(1+.12*np.sin(a*3+t*3));P[...,2]+=-10*t;return P
-    G.sheet(cl,120,60,3.4,GREY,'back',out=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1),name='cloak',uvs=(330,440),lw=1.2,tb=-.22)
+    G.sheet(cl,120,60,3.4,GREY,'pelt',out=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1),name='cloak',uvs=(330,440),lw=1.2,tb=-.22)
     o=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1)
     mt=lambda u,v,g:np.where(v+g.normal(size=len(v))*.17+.06*np.sin(u*15)<.60,GREY,TAWNY)
-    fur(G,cl,27,19,lambda u,v:76-6*v,lambda u,v:14.5-4.5*v**2,'back',o,mat=mt,tb=lambda u,v:-.07-.05*np.sin(u*17+v*3)+.05*(v>.6)-.10*ss(.75,1.,v),seed=11,parts=3,by=None,curl=.11,lift=.10,down=.05,name='cloak fur',var=.24,jit=.42)
+    fur(G,cl,27,19,lambda u,v:76-6*v,lambda u,v:14.5-4.5*v**2,'pelt',o,mat=mt,tb=lambda u,v:-.07-.05*np.sin(u*17+v*3)+.05*(v>.6)-.10*ss(.75,1.,v),seed=11,parts=3,by=None,curl=.11,lift=.10,down=.05,name='cloak fur',var=.24,jit=.42)
     return cl
 def ruff(G):
     """the shoulders of the hide, doubled over: long hair, and the clasp before it. It lies on the hide of the near arm, and is drawn after it"""
@@ -115,12 +119,12 @@ def toggle(G,rf):
         for k in (-1,1):
             Q=spline([q_+x*k*3 for q_ in far]+[e+x*k*3,(lerp(e,c,.55)+z*3+x*k*4) if sg>0 else lie(I,trunk(np.array([.02]),np.array([h0+7.]),30.),OUT(trunk(np.array([.02]),np.array([h0]),0.)),4.,back=70,sm=0)[0]+x*k*3.6,c+y*sg*9+x*k*3.6+z*2,c+x*k*2.6+z*8.6,c-y*sg*8.5+x*k*2.6+z*1],26);laid(G,Q,3.1,'collar',mat=LEATH,name='loop',lw=.75,tb=.16)
 def shoulder(G):
-    """the hide over the near shoulder: it goes with the arm"""
+    """the hide over the near shoulder: it stays with the body: the arm comes out from under it (turned with the arm it was a second pelt)"""
     S,E=J['upperarm_n'],J['forearm_n'];up=nrm(E-S);ax=-up;fr=perp(f0,ax);sd=np.cross(ax,fr);sd=sd if sd@r0>0 else -sd;r=np.random.default_rng(3)
     def cap(U,V_):
         p=(U*2-1)*2.75;t=.04+(1.02+.06*np.sin(p*3+1))*V_;th=np.clip(t,0,1)*np.pi/2;R=56+3*np.sin(p*4);ra=np.where(t<=1,np.sin(th),1.)*R+7*np.clip(t-1,0,1);hh=np.where(t<=1,np.cos(th)*48,-(t-1)*76);return S+V(-2,-6,2)+ax*hh[...,None]+sd*(np.cos(p)*ra)[...,None]+fr*(np.sin(p)*ra)[...,None]
-    o=lambda P:P-(S-UP*26+r0*-14);G.sheet(cap,90,26,3,GREY,'upperarm_n',out=o,name='mantle hide',uvs=(260,90),lw=1.1,tb=-.1)
-    fur(G,cap,25,6,48.,12.5,'upperarm_n',o,mat=GREY,tb=lambda u,v:-.09+.05*np.sin(u*19+v*5),seed=31,parts=3,by=None,curl=.12,lift=.11,down=.10,name='mantle',v=(.0,.84),var=.2)
+    o=lambda P:P-(S-UP*26+r0*-14);G.sheet(cap,90,26,3,GREY,'mantle',out=o,name='mantle hide',uvs=(260,90),lw=1.1,tb=-.1)
+    fur(G,cap,25,6,48.,12.5,'mantle',o,mat=GREY,tb=lambda u,v:-.09+.05*np.sin(u*19+v*5),seed=31,parts=3,by=None,curl=.12,lift=.11,down=.10,name='mantle',v=(.0,.84),var=.2)
     return cap
 def leg_wraps(G,s):
     """hair down, bound crosswise from the ankle, tied under the knee"""
@@ -173,20 +177,41 @@ def frost(G,rf,cap):
     frosted(G,fn,90,90,'head',hout,h=5.,seed=9,size=(9.,14.),n=15,wind=nrm(WIND+UP*.30),L=(7,24),r=(2.2,4.6),cover=lambda u,v:np.exp(-((u-.45)/.27)**2)*(1.02-.25*v),face=.35,lw=.55)
     a=np.linspace(-1.2,1.3,60);crust(G,sh(a,np.full(60,18.5),4.5),None,3.2,4.4,'head',seed=8,lw=.65)
     for a_,l in ((-.75,9),(-.30,16),(.30,9),(.74,19),(1.12,11)): icicle(G,sh(np.array(a_),np.array(-21.5),5.),l,2.6,'head',seed=int(a_*50)+80)
+def loose_things(G):
+    P=G.B.P;ang=lambda v,c=V(8,0,0):np.arctan2((v-c)@r0,(v-c)@f0);far=lambda v:(np.abs(np.angle(np.exp(1j*(ang(v,V(20,0,0))+.95))))<1.25)
+    # the ruff: round the far shoulder it is a layer of its own
+    comb(G,[q for q in P if q['name']=='ruff'],lambda v:['ruff_f' if x else None for x in far(v)])
+    p=next(q for q in P if q['name']=='ruff hide');c=p['V'][p['F']].mean(1);m=far(c);i=next(i for i,q in enumerate(P) if q is p);new=[]
+    for k_,b in ((~m,None),(m,'ruff_f')):
+        u,iv=np.unique(p['F'][k_].ravel(),return_inverse=True);W=p['W'][u].copy()
+        if b: W[:]=0;W[:,G.B.bn.index(b)]=1
+        new.append(dict(p,F=iv.reshape(-1,3),W=W,**{z:p[z][u] for z in ('V','N','uv','tb','wr')}))
+    P[i:i+1]=new
+    # the wolf's hide: the tail swings from the back
+    Y=326.;cut_at(G,next(q for q in P if q['name']=='cloak'),Y,20.,'pelt_tail',0.);comb(G,[q for q in P if q['name']=='cloak fur'],lambda v:['pelt_tail' if y<Y else None for y in v[:,1]])
+    z=np.vstack([q['V'] for q in P if q['name']=='cloak']);z=z[np.abs(z[:,1]-Y)<8].mean(0);hang(G,'pelt',V(-24,524,0),shades=True);hang(G,'pelt_tail',z+UP*8,shades=True)
+    # mail, hide and hem in three pieces side by side
+    pn=[('skirt_b',1.35,2.80,1),('skirt_f',-.90,.35,2),('skirt_n',.35,1.35,3)]
+    parted(G,next(q for q in P if q['name']=='coat'),lambda q:q['uv'][:,0]/560*2*np.pi,pn,OUT,grp=None);parted(G,next(q for q in P if q['name']=='mail'),lambda q:q['uv'][:,0]/620*2*np.pi,pn,OUT)
+    comb(G,[q for q in P if q['name']=='hem'],lambda v:[next((b for b,u,w,_ in pn if u<=x<w),None) for x in ang(v)])
+    for b,a in (('skirt_b',2.0),('skirt_f',-.2),('skirt_n',.85)): hang(G,b,trunk(np.array(a),np.array(346.),0.)*V(.7,1,.7),shades=True)
+    BW.belt_things(G);BW.loosen(G,'rag','rag',G.rag_at);BW.loosen(G,'wrist','wrist',G.wrist_at)
 def make(name=FIG):
     T=time.time();J.update({k:v.copy() for k,v in J0.items()});J['upperarm_n']=J['upperarm_n']+V(0,0,19);J['forearm_n']=J['forearm_n']+V(0,0,6);J.update(thigh_n=V(-22,322,34),shin_n=V(-34,178,52),foot_n=V(-70,50,44),thigh_f=V(30,322,-34),shin_f=V(88,182,-26),foot_f=V(85,54,-34))
-    G=Fig(BONES+['collar'],37);P=G.B.P
+    G=Fig(BONES+['collar','mantle','ruff_f','pelt','pelt_tail','skirt_b','skirt_f','skirt_n','tongue','badge','pouch','rag','wrist'],37);P=G.B.P
     BW.body(G,'base');drop_parts(G,0,names=('coat','back','breast','rib','patch','fauld','strap')) 
     G.st.clear()
     # what of the shared body belonged to those plates
     P[:]=[p for p in P if not (p['name'] in ('roll','rivet','buckle') and (G.B.bn[int(p['W'].sum(0).argmax())]=='torso' or p['name'] in ('roll','rivet') and p['mat'] in (STEEL,BRASS)))]
-    P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);coat(G);belt(G);P[:]=[p for p in P if p['name'] not in ('loop','cord','tongue','chape')];BW.hang(G);cl=cloak(G);
+    P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);[round_foot(q,J['torso']) for q in P if q['name']=='jack'];coat(G);belt(G);P[:]=[p for p in P if p['name'] not in ('loop','cord','tongue','chape')];BW.hang(G);cl=cloak(G);
     s=len(P);BW.legs(G,'base');leg_wraps(G,s)
     for q in P[s:]:
         if q['name'] in ('wing','boss') and q['mat']==STEEL: q['mat']=IRON;q['tb']=q['tb']+.04   # quiet: bright, it was an eye in the fight
     s=len(P);k=len(G.st);BW.arms(G,'base');P[s:]=[p for p in P[s:] if not (p['name'] in ('pauldron','rib'))];del G.st[k:];cap=shoulder(G);rf=ruff(G)
     turn=turn_about(G,s,('mace','hand_n'),V(66,386,146),9.)
-    helm(G);curtain(G);beard(G);toggle(G,rf);wicket(G);frost(G,rf,cap)
+    helm(G);curtain(G);beard(G);k=len(P);toggle(G,rf)
+    for q in P[k:]: q['W']=np.zeros_like(q['W']);q['W'][:,G.B.bn.index('ruff_f')]=1   # the clasp and the far half of the ruff lie before the breast, behind the door
+    G.wrist_at=turn(G.wrist_at);wicket(G);frost(G,rf,cap);loose_things(G)
     for sfx in 'nf':
         A=J['foot_'+sfx]
         for d,q in ((0,30),(50,34),(95,26)): G.stain(V(A[0]+d,4,A[2]),q,.2,.5,1)
@@ -195,7 +220,7 @@ def make(name=FIG):
         n=G.B.bn[int(q['W'].sum(0).argmax())]
         if n in ('upperarm_f','forearm_f','hand_f'): q['tb']=q['tb']+.30
         elif n in ('thigh_f','shin_f'): q['tb']=q['tb']+.15
-    M=G.B.pack();M['REST']=M['V'].copy();M['ST0']=G.st;M['J']={k:v.copy() for k,v in J.items()};M['PIV']={};M['PIV0']=dict(mace=V(66,386,0))
-    stand(M,0.,-2.,0.);M['BOX']=(-265,350,-26,790)
+    M=G.B.pack();M['REST']=M['V'].copy();M['ST0']=G.st;M['J']={k:v.copy() for k,v in J.items()};settle(G,M);M['PIV']={};M['PIV0']=dict(mace=V(66,386,0))
+    stand(M,0.,-2.,0.,still=('stone','rag'),also=('mantle','pelt','pelt_tail','ruff_f','wrist'));M['BOX']=(-265,350,-26,790)
     M['ST']=np.array(G.st,np.float32);print(name,'parts',len(P),'tris',len(M['F']),'stains',len(G.st),round(time.time()-T,1),flush=True);return M
 if __name__=='__main__': run(make,sys.argv)

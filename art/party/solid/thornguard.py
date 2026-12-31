@@ -14,10 +14,15 @@ What was wrong in the drawing: sack like a paper bag, arm a log, chain that hung
 from rough import *
 from bulwark import *
 import bulwark as BW
+from people import give,hang,settle,parted,places
 from studio import run
 FIG='thornguard'
-ORDER=[('00_chain','chain'),('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('11_head','head'),('12_door','door'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
-RIGS={FIG:dict(soft=dict(upperarm_n=0.,forearm_n=20.),z=dict({n:i for i,(n,_) in enumerate(ORDER[1:])},**{'00_chain':0,'00_stone':.5}),free={'far leg':.6},key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n'),rigbone=dict(collar='torso',chain='pelvis'),group=dict(stone='stone',chain='stone',collar='body'))}
+ORDER=[('00_chain','chain'),('00_stone','stone'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('09_skirt_b','skirt_b'),('09_skirt_f','skirt_f'),('09_skirt_n','skirt_n'),('09_girdle','pelvis'),('09_girdle_a','girdle_a'),('09_girdle_b','girdle_b'),('09_lashes','lashes'),('09_scourge','scourge'),('09_knot','pelvis'),('11_head','head'),('12_door','door'),('12_rag','rag'),('12_lock','lock'),('12_chain','chain_n'),('13_upperarm_n','upperarm_n'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('17_hand_n','hand_n')]
+NEW=('09_skirt_b','09_skirt_f','09_skirt_n','09_girdle','09_girdle_a','09_girdle_b','09_lashes','09_scourge','09_knot','12_rag','12_chain','12_lock')
+_SK=dict(g=.35,z=.5,max=7.,i=.5,f=2.2);_CO=dict(g=.7,max=20.,i=.7)
+RIGS={FIG:dict(plain=('pelvis','skirt_b','skirt_f','skirt_n'),soft=dict(upperarm_n=0.,forearm_n=20.),z=places(ORDER,NEW,dict({n:i for i,(n,_) in enumerate([q for q in ORDER if q[0] not in NEW][1:])},**{'00_chain':0,'00_stone':.5})),new=NEW,free={'far leg':.6},key='bulwark__thornguard',order=ORDER,whole=('13_upperarm_n','15_forearm_n','17_hand_n')+tuple(n for n in NEW if n not in ('09_girdle','09_knot','12_chain')),rigbone=dict(collar='torso',chain='pelvis',chain_n='torso'),group=dict(stone='stone',chain='stone',collar='body',chain_n='body',rag='door'),
+ pick={'09_girdle':('girdle','ring'),'09_knot':('girdle knot','lashing')},leave={'09_pelvis':('girdle','ring','girdle knot','lashing')},
+ loose=dict(skirt_b=('pelvis','cloth',_SK),skirt_f=('pelvis','cloth',_SK),skirt_n=('pelvis','cloth',_SK),girdle_a=('pelvis','strand',_CO),girdle_b=('pelvis','strand',_CO),scourge=('pelvis','weight',dict(g=.7,max=13.,i=.5)),lashes=('scourge','strand',dict(g=.6,max=16.,i=.7)),lock=('torso','weight',dict(g=.95,max=28.,i=.5)),rag=('door','cloth',dict(g=.6,max=24.))))}
 SACK,SHIRT,TAN=QUILT,35,26
 # ---- the head
 HC=V(60,602,16);HY=20.;HP=np.radians(-13);FH=fwd(HY)*np.cos(HP)+UP*np.sin(HP);RH=rgt(HY);UH=np.cross(RH,FH);UH=UH if UH[1]>0 else -UH
@@ -109,7 +114,9 @@ def smock(G):
         for s_ in (1,-1): z=(h-(CY+CA*np.sin(a-CX)*s_))/7.;o=o-3.2*np.exp(-z**2)*(h>SE+30)+1.6*np.exp(-((np.abs(z)-1.9)/.8)**2)*(h>SE+30)   # the chain bites into it
         return trunk(a,h,np.maximum(o-20*arm,7.-18*arm)+lift)
     ph=2*np.pi;top=lambda a:507-10*np.exp(-(a/.55)**2)
-    G.sheet(lambda U,V_:(lambda a:at(a,top(a)+(SE-5-top(a))*V_))(U*ph),n,70,2.4,SHIRT,'torso',out=OUT,closed=True,name='smock',uvs=(560,170),lw=1.2,tb=-.15)
+    def upper(U,V_): # below the girdle it goes on in a round about the waist's joint: when he falls, its cut end stood out behind like a torn board
+        a=U*ph;v=V_*1.2;P=at(a,top(a)+(SE-5-top(a))*np.minimum(v,1.));t=np.clip((v-1)/.2,0,1);k=np.sqrt(np.clip(1-(t*.98)**2,0,1));c=V(8,0,0);P[...,0]=c[0]+(P[...,0]-c[0])*k;P[...,2]*=k;P[...,1]-=t*58;return P
+    G.sheet(upper,n,84,2.4,SHIRT,'torso',out=OUT,closed=True,name='smock',uvs=(560,204),lw=1.2,tb=-.15)
     G.sheet(lambda U,V_:(lambda a:at(a,SE+5+(hem(a)-SE-5)*V_))(U*ph),n+80,70,2.4,SHIRT,'pelvis',out=OUT,closed=True,name='smock skirt',uvs=(560,150),lw=1.2,tb=-.15)
     # threads out of the torn hem
     for i in range(34): a=r.uniform(-.5,3.0);p=at(a,hem(np.array(a))+1.);l=r.uniform(5,15);G.tube(spline([p,p-UP*l*.5+f0*r.normal()*2+r0*r.normal()*2,p-UP*l+f0*r.normal()*4],7),.8,SHIRT,'pelvis',m=5,name='thread',lw=.4,tb=.05)
@@ -125,25 +132,28 @@ def girdle(G,at):
     """a cord with three knots in it, for the vows; the scourge hangs from it"""
     a=np.linspace(0,2*np.pi,150);bh=lambda a:347-5*np.cos(a);I=caster(G,('torso','pelvis'),skip=('thread',))
     for k in (0,1): P=trunk(a,bh(a)+4.-8.6*k+1.6*np.sin(a*1+k),14.);laid(G,lie(I,P,OUT(P),2.6,back=60,sm=6,closed=True),4.9,'pelvis',closed=True,tb=.05,name='girdle',lw=.75)
-    c=lie(I,trunk(np.array([.50]),np.array([346.]),14.),OUT(trunk(np.array([.5]),np.array([346.]),0.)),6.,sm=0)[0];R=tn(np.array(.5),np.array(346.));G.ball(c,(9.5,10,7.5),HEMP,'pelvis',ax=R,name='knot',lw=1.);G.ring(c+R[2]*2,nrm(R[0]+R[1]*.6),9.,8.4,3.6,HEMP,'pelvis',n=26,m=8,name='knot',lw=.75,tb=.08);G.ring(c+R[2]*1.,nrm(R[0]-R[1]*.5),8.6,8.4,3.2,HEMP,'pelvis',n=26,m=8,name='knot',lw=.75,tb=.03)
+    c=lie(I,trunk(np.array([.50]),np.array([346.]),14.),OUT(trunk(np.array([.5]),np.array([346.]),0.)),6.,sm=0)[0];R=tn(np.array(.5),np.array(346.));G.ball(c,(9.5,10,7.5),HEMP,'pelvis',ax=R,name='girdle knot',lw=1.);G.ring(c+R[2]*2,nrm(R[0]+R[1]*.6),9.,8.4,3.6,HEMP,'pelvis',n=26,m=8,name='girdle knot',lw=.75,tb=.08);G.ring(c+R[2]*1.,nrm(R[0]-R[1]*.5),8.6,8.4,3.2,HEMP,'pelvis',n=26,m=8,name='girdle knot',lw=.75,tb=.03)
     for s,l in ((1,88),(-1,64)):
-        x=R[0]*s;P=spline([c+R[2]*4,c+x*8+R[2]*9-UP*8,at(np.array(.5+.08*s),np.array(346-l*.45),5.),at(np.array(.5+.10*s),np.array(346.-l),4.5)],40);laid(G,P,4.4,'pelvis',tb=.05,name='girdle end',lw=.7,fray=7,seed=s+9)
+        k0=len(G.B.P);x=R[0]*s;P=spline([c+R[2]*4,c+x*8+R[2]*9-UP*8,at(np.array(.5+.08*s),np.array(346-l*.45),5.),at(np.array(.5+.10*s),np.array(346.-l),4.5)],40);laid(G,P,4.4,'pelvis',tb=.05,name='girdle end',lw=.7,fray=7,seed=s+9)
         for q in ((.42,.62,.82) if s>0 else (.55,.85)): p=P[int(q*39)];d=nrm(P[min(int(q*39)+1,39)]-P[int(q*39)-1]);G.ball(p,(7.,6.4,7.),HEMP,'pelvis',name='knot',lw=.9,tb=.04);G.ring(p,nrm(d+R[0]*.8),6.4,6.4,2.7,HEMP,'pelvis',n=20,m=7,name='knot',lw=.6,tb=.10)
+        b='girdle_a' if s>0 else 'girdle_b';give(G,k0,b);hang(G,b,c+x*4)
 def scourge(G,at):
     """a turned stock with a thong; five cords, a knot and a bit of iron in each; not clean"""
-    a0=1.42;R=tn(np.array(a0),np.array(330.));c=at(np.array(a0),np.array(352.),15.);d=nrm(-UP+R[0]*.10+R[2]*.04);P=lambda t:c+d*t
+    k0=len(G.B.P);a0=1.42;R=tn(np.array(a0),np.array(330.));c=at(np.array(a0),np.array(352.),15.);d=nrm(-UP+R[0]*.10+R[2]*.04);P=lambda t:c+d*t
     G.tube(np.array([P(t) for t in np.linspace(-26,48,24)]),[7.4,5.6,5.2,5.8,5.2,6.2],OAK,'pelvis',m=14,name='stock',lw=1.1,tb=-.02)
     for t in (-26,46): G.ball(P(t),(7.8,5,7.8),OAK,'pelvis',ax=np.stack([np.cross(d,R[2]),d,R[2]]),name='stock',lw=.95)
     for t in np.linspace(26,42,5): G.ring(P(t),d,6.6,6.6,2.1,LEATH,'pelvis',n=22,m=7,name='bind',lw=.6)
-    r=np.random.default_rng(4)
+    k1=len(G.B.P);r=np.random.default_rng(4)
     for i in range(5):
         x=(i-2)*1.;l=92+r.uniform(-14,18);s=P(48)+R[0]*x*2.4+R[2]*r.normal()*1.5;e=s-UP*l+R[0]*(x*10+r.normal()*3)+R[2]*14;m=lerp(s,e,.5)+R[0]*(x*2.5+r.normal()*2)+R[2]*(11+r.normal()*2);Q=spline([s,m,e],26);laid(G,Q,2.9,'pelvis',mat=LEATH,name='lash',lw=.7,tb=.06+.05*(i%2))
         for q in (12,18,25): G.ball(Q[q],(4.5,4.2,4.5),LEATH,'pelvis',name='knot',lw=.75,tb=.05)
         for q in (18,25): spike(G,Q[q],nrm(R[0]*(1 if (i+q)%2 else -1)+R[2]*.5-UP*.3),8.5,1.5,'pelvis',collar=False,lw=.6,tb=.2)
         G.stain(e,8,.6,.95)
+    k2=len(G.B.P)
     for sg in (1,-1): # two turns of cord over it, crossed, made fast round the girdle: that is what it hangs by
         laid(G,spline([c+R[0]*-19-UP*sg*9-R[2]*11,c+R[0]*-11-UP*sg*6+R[2]*2,c-UP*4+R[2]*(9+1.5*sg),c+R[0]*11+UP*sg*6+R[2]*2-UP*6,c+R[0]*19+UP*sg*9-R[2]*11-UP*6],24),2.9,'pelvis',mat=LEATH,name='lashing',lw=.7,tb=.10)
-    laid(G,spline([P(-20)+R[2]*4,P(-30)+R[0]*9+R[2]*7,P(-26)+R[0]*3+R[2]*9],12),2.,'pelvis',mat=LEATH,name='thong')
+    laid(G,spline([P(-20)+R[2]*4,P(-30)+R[0]*9+R[2]*7,P(-26)+R[0]*3+R[2]*9],12),2.,'pelvis',mat=LEATH,name='thong');give(G,k0,'scourge',names=('stock','bind','thong'));give(G,k1,'lashes',end=k2);hang(G,'scourge',c);hang(G,'lashes',P(46))
+CUT_=40.
 def chains(G,at):
     """crossed on the breast, a lock at the crossing; behind, both go into the ring that the stone hangs on"""
     I=caster(G,('torso','head'),skip=('thread','tie'));cx,cy=CX,CY
@@ -152,14 +162,17 @@ def chains(G,at):
     # the other goes over the near shoulder, on the arm's own cap, and down the back: a layer of its own, drawn after the arm
     I2=caster(G,('torso','upperarm_n'),skip=('thread','tie','briar','spike','twist'));S=J['upperarm_n']+V(0,-2,13)
     K=[(trunk(np.array(q),np.array(y),14.),OUT(trunk(np.array(q),np.array(y),0.)[None])[0]) for q,y in ((-.9,432.),(-.35,446.),(.2,466.),(cx,cy))]+[(S+V(40,-2,14),nrm(V(.9,.1,.8))),(S+V(30,20,14),nrm(V(.7,.6,.7))),(S+V(10,40,6),nrm(V(.25,1,.35))),(S+V(-16,38,-2),nrm(V(-.4,1,.15))),(S+V(-42,8,-16),nrm(V(-1,.35,.1)))]+[(trunk(np.array(q),np.array(y),14.),OUT(trunk(np.array(q),np.array(y),0.)[None])[0]) for q,y in ((2.55,486.),(3.1,458.),(3.8,440.))]
-    P=spline([q for q,_ in K],200);d=nrm(spline([nrm(q) for _,q in K],200));Q=lie(I2,P,d,5.4,back=60,sm=5);chain(G,Q,'collar',r=3.1,l=12.2,w=7.6,n=d,lw=.75,tb=.10,flat=.5)
+    P=spline([q for q,_ in K],200);d=nrm(spline([nrm(q) for _,q in K],200));Q=lie(I2,P,d,5.4,back=60,sm=5);k0=len(G.B.P);chain(G,Q,'collar',r=3.1,l=12.2,w=7.6,n=d,lw=.75,tb=.10,flat=.5)
+    for q in G.B.P[k0:]: # only what lies on top of the shoulder is over the arm; breast and back are under it, wherever it is swung
+        m=q['V'].mean(0)
+        if m[1]<S[1]+CUT_: q['W']=np.zeros_like(q['W']);q['W'][:,G.B.bn.index('chain_n')]=1
     p=lie(I,trunk(np.array([cx]),np.array([cy]),24.),OUT(trunk(np.array([cx]),np.array([cy]),0.)),12.,sm=0)[0];R=tn(np.array(cx),np.array(cy))
     # the lock: an iron box with a bowed shackle, a keyhole under a swinging scutcheon
-    c=p-UP*21+R[2]*2;G.sdf(lambda q:np.maximum(smin(sd_box(q,c,R,(15,13.5,6.5),3.5),sd_ell(q,c-UP*9,R,(13,9.5,6.4)),3),-sd_box(q,c-UP*3+R[2]*7,R,(1.9,4.6,2.4),.4)),c-24,c+24,1.1,IRON,'collar',name='padlock',lw=1.15,tb=.12)
+    k3=len(G.B.P);c=p-UP*21+R[2]*2;G.sdf(lambda q:np.maximum(smin(sd_box(q,c,R,(15,13.5,6.5),3.5),sd_ell(q,c-UP*9,R,(13,9.5,6.4)),3),-sd_box(q,c-UP*3+R[2]*7,R,(1.9,4.6,2.4),.4)),c-24,c+24,1.1,IRON,'collar',name='padlock',lw=1.15,tb=.12)
     G.tube(np.array([c+R[0]*x+UP*(12+y)+R[2]*z for x,y,z in ((-9,-3,0),(-9.5,6,0),(-7,14,0),(0,17.5,0),(7,14,0),(9.5,6,0),(9,-3,0))]),3.0,STEEL,'collar',m=9,up=R[2],name='shackle',lw=.9,tb=.05)
     G.ball(c-UP*3+R[2]*5.4,(3.4,6.4,.8),BLACK,'collar',ax=R,name='keyhole',lw=0,tint=0);G.ball(c+UP*4.4+R[2]*6.8,(4.6,3.4,1.4),IRON,'collar',ax=R,name='scutcheon',lw=.6,tb=.2)
     for x,y in ((-11,8),(11,8),(-10,-7),(10,-7)): G.ball(c+R[0]*x+UP*y+R[2]*6.6,(1.9,1.9,1.4),STEEL,'collar',ax=R,name='rivet',lw=.45,tb=.1)
-    G.stain(c-UP*6+R[2]*6,8,1.,.5,1)
+    give(G,k3,'lock');hang(G,'lock',c+UP*26);G.stain(c-UP*6+R[2]*6,8,1.,.5,1)
 STONE=V(-213,0,0)
 def stone(G):
     """a field stone with an iron staple leaded into it; the chain goes up to the ring at his back, taut, for he leans on it"""
@@ -281,14 +294,19 @@ def spiked_door(G):
 SKN=27;ST_=-.17
 def make(name=FIG):
     T=time.time();J.update({k:v.copy() for k,v in J0.items()});J.update(shin_n=V(-66,176,50),foot_n=V(-132,50,42),thigh_n=V(-22,318,34),thigh_f=V(30,318,-34),shin_f=V(100,180,-26),foot_f=V(85,54,-34))
-    G=Fig(BONES+['stone','collar','chain'],23);P=G.B.P
+    G=Fig(BONES+['stone','collar','chain','chain_n','skirt_b','skirt_f','skirt_n','girdle_a','girdle_b','scourge','lashes','lock','rag'],23);P=G.B.P
     BW.body(G,'base');drop_parts(G,0,keep=('coat','mail'));G.st.clear()
     at=smock(G);BW.legs(G,'base')
     s=len(P);BW.arms(G,'base');drop_parts(G,s,bones=('upperarm_n','forearm_n'));P[s:]=[p for p in P[s:] if p['name']!='loop'];k=len(G.st)   # no wrist loop: its shadow lay on the skirt like a pattern
     bare_arm(G,s);gauntlet(G,s)
     helm_under(G);off=sack(G);crown(G,off);armhole(G);chains(G,at);girdle(G,at);scourge(G,at);rg=back_ring(G,at)
     s=len(P);BW.door(G,'base');drop_parts(G,s,names=('bolt','stump'));[p.update(tb=p['tb']-.16) for p in P[s:] if p['name'] in ('plank','splinter')];spiked_door(G)
+    BW.loosen(G,'rag','rag',G.rag_at)
     e=stone(G)
+    # the skirt in three pieces before what stays: each turns about the girdle; its threads and patches go with it
+    k=next(q for q in P if q['name']=='smock skirt');A_=lambda q:q['uv'][:,0]/560*2*np.pi if q is k else np.arctan2((q['V']-V(8,0,0))@r0,(q['V']-V(8,0,0))@f0);pv=G.B.bn.index('pelvis')
+    parted(G,k,A_,[('skirt_b',1.32,2.75,1),('skirt_f',-.90,.30,2),('skirt_n',.30,1.32,3)],OUT,whole=[q for q in P if q['name'] in ('thread','patch','stitch') and q['W'][:,pv].mean()>.5])
+    for b,a in (('skirt_b',2.0),('skirt_f',-.2),('skirt_n',.85)): hang(G,b,trunk(np.array(a),np.array(347.),0.)*V(.7,1,.7),shades=True)
     for q in P:
         if q['name']=='voider': q['mat']=LEATH;q['tb']=q['tb']-.22   # no scrap of mail at the back of the far knee
     for q in P: # his iron is not kept bright
@@ -304,7 +322,7 @@ def make(name=FIG):
     # where the ring will be when he stands: the chain is made to meet it there
     SINK,LEAN=4.,8.
     draw_chain(G,e,rg-UP*SINK)
-    M=G.B.pack();M['REST']=M['V'].copy();M['ST0']=G.st;M['J']={k:v.copy() for k,v in J.items()};M['J']['stone']=STONE.copy();M['PIV']={};M['PIV0']=dict(mace=V(66,386,0))
-    stand(M,SINK,LEAN,0.,still=('stone','chain'));M['PIV']['stone']=STONE;M['BOX']=(-285,350,-26,735)
+    M=G.B.pack();M['REST']=M['V'].copy();M['ST0']=G.st;M['J']={k:v.copy() for k,v in J.items()};M['J']['stone']=STONE.copy();settle(G,M);M['PIV']={};M['PIV0']=dict(mace=V(66,386,0))
+    stand(M,SINK,LEAN,0.,still=('stone','chain','rag'),also=('lock','chain_n'));M['PIV']['stone']=STONE;M['BOX']=(-285,350,-26,735)
     M['ST']=np.array(G.st,np.float32);print(name,'parts',len(P),'tris',len(M['F']),'stains',len(G.st),round(time.time()-T,1),flush=True);return M
 if __name__=='__main__': run(make,sys.argv)

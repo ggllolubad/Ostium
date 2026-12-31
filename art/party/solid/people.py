@@ -1046,10 +1046,11 @@ def panels(G,X,out,cuts,bones,rank,th,mat,under=26,sink=6.,name='skirt',**k):
 def parted(G,p,at,panels,out,over=.30,sink=4.,grp=9890,whole=()):
     """a hem that is made already (p, one of G.B.P: a coat, a mail skirt), parted into pieces side by side that swing one by one, at rest without a line between them. at(p): the angle round the body of each of its points. panels: [(bone, from, to, rank)]; what no panel
     takes stays on its own bone with rank 0. Of two neighbours the one of lower rank runs on under the other for `over` (radians), up to `sink` below it: it is the same cloth, hem and all, so nothing broken shows when they part. In the order the lower rank comes first.
+    grp: a number from 9700 on, another for each stuff; None for what lies under another parted stuff, or that one gets its lines back (one number a pixel).
     whole: other parts (threads, patches, tufts) that go with the panel in whose middle they are"""
     f=np.asarray(at(p),float);F=p['F'];rel=lambda q,m:np.angle(np.exp(1j*(q-m)));fc=np.angle(np.exp(1j*f[F]).mean(1));own=np.zeros(len(F),int)-1;wide=np.abs(rel(f[F],fc[:,None])).max(1)<.5
     for i,(b,u0,u1,r) in enumerate(panels): own[np.abs(rel(fc,(u0+u1)/2))<=(u1-u0)/2]=i
-    P=G.B.P;k=next(i for i,q in enumerate(P) if q is p);rk=lambda i:0 if i<0 else panels[i][3];p['grp']=grp;new=[];ed=[(u,i,j) for i,(b,u0,u1,r) in enumerate(panels) for u,j in ((u0,-1),(u1,1))]
+    P=G.B.P;k=next(i for i,q in enumerate(P) if q is p);rk=lambda i:0 if i<0 else panels[i][3];p['grp']=p.get('grp') if grp is None else grp;new=[];ed=[(u,i,j) for i,(b,u0,u1,r) in enumerate(panels) for u,j in ((u0,-1),(u1,1))]
     def piece(i):
         m=own==i;D=np.zeros(len(f))
         for u,j,s in ed: # every edge between two pieces, from both sides
@@ -1058,7 +1059,9 @@ def parted(G,p,at,panels,out,over=.30,sink=4.,grp=9890,whole=()):
                 w=-s if a==j else s;x=rel(fc,u)*w;m|=(own==a)&(x>=-1e-6)&(x<over)&wide;D=np.maximum(D,np.where((rel(f,u)*w>-1e-6)&(rel(f,u)*w<over+.2),ss(0,.10,rel(f,u)*w),0))
         return m,D
     for i in range(-1,len(panels)):
-        m,D=piece(i);u,iv=np.unique(F[m].ravel(),return_inverse=True);V_=p['V'][u]-nrm(np.asarray(out(p['V'][u]),float)*V(1,0,1))*(D[u]*sink)[:,None];W=p['W'][u].copy()
+        m,D=piece(i)
+        if not m.any(): continue
+        u,iv=np.unique(F[m].ravel(),return_inverse=True);V_=p['V'][u]-nrm(np.asarray(out(p['V'][u]),float)*V(1,0,1))*(D[u]*sink)[:,None];W=p['W'][u].copy()
         if i>=0: W[:]=0;W[:,G.B.bn.index(panels[i][0])]=1
         new.append(dict(p,F=iv.reshape(-1,3),V=V_,W=W,**{q:p[q][u] for q in ('N','uv','tb','wr')}))
     P[k:k+1]=new

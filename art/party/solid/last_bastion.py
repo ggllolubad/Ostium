@@ -6,7 +6,7 @@ def houndskull(G):
     Visor: hung on side pins; its sights are slits in a raised lip; the snout is a drawn-out cone that begins under the sights and grows out of round
     cheeks in a hollow curve; a toothless mouth slit under it; breaths thick on the right cheek. Mail laced to a leather band by staples."""
     HC=V(62,578,16);yw=14.;pt=np.radians(-9);fh=fwd(yw)*np.cos(pt)+UP*np.sin(pt);rh=rgt(yw);uh=np.cross(rh,fh);uh=uh if uh[1]>0 else -uh
-    X=aventail(G,HC-UP*4-fh*3,fwd(yw),rh,pts=1,rim=(46,46))
+    X=aventail(G,HC-UP*4-fh*3,fwd(yw),rh,pts=1,rim=(46,46),tuck=(2.45,.62,24.))
     out=lambda P:P-HC-uh*((P-HC)@uh)[:,None]
     # skull: rings round an axis that leans back as it rises. front, back, side by height
     hs=np.array([-46,-30,-8,14,36,58,76,90,100,106.]);fr=np.array([43,46,48,48,42,29,13,-4,-19,-29.]);bk=np.array([47,50,53,54,53.5,52,49,44.5,38,31.]);sd=np.array([42,44.5,46.5,46.5,43,36.5,28,18.5,9.5,1.])
@@ -71,7 +71,7 @@ def tabard(G):
     r=np.random.default_rng(5);n=120;cut=np.interp(np.linspace(0,1,n),np.linspace(0,1,17),r.random(17))
     def at(a,h,U,lift=0.): f_=ss(372,300,h);o=23+(8.5*np.sin(a*8+1+h*.012)+3.2*np.sin(a*15+h*.03))*ss(512,440,h)*(1-.6*ss(400,370,h))+9.5*np.sin(a*4.6+(h-430)*.016+.4)*ss(508,455,h)*ss(350,385,h)+3.5*np.sin(a*10+h*.02)*ss(500,450,h)*ss(350,380,h)+3.4*np.sin(a*21+1.3*np.sin(h*.03))*np.exp(-((h-349)/30)**2)+f_*(7*np.sin(a*6.5+.4)+3*np.sin(a*13+h*.02))+6*ss(330,230,h);lo=np.interp(h,[340,372,392,440,480,520],[14,18,20.,20.,18.5,16]);o=lo+np.logaddexp(0,(o-lo)/2.2)*2.2;return trunk(a,h,o+lift)   # never into the breastplate
     an=lambda U,V_:-1.05+2.45*U+.05*np.sin(V_*9)*ss(.9,1,U)
-    top=lambda a:516-18*np.exp(-(a/.5)**2);hm=lambda U:208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6;SEAM=lambda a:348-13*np.cos(a)   # it runs under the belt
+    top=lambda a:516-18*np.exp(-(a/.5)**2);hm=lambda U:208+58*np.interp(U,np.linspace(0,1,n),cut)**1.5+26*np.exp(-((U-.63)/.035)**2)*1.6+36*np.exp(-(U/.075)**2);SEAM=lambda a:348-13*np.cos(a)   # it runs under the belt
     # two pieces, parted under the belt: the breast goes with the chest, the skirts with the hips
     def up_(U,V_): a=an(U,V_*.55);h=top(a)+(SEAM(a)-5-top(a))*V_;return at(a,h,U,-22*ss(SEAM(a)+20,SEAM(a)-6,h)*np.clip(np.cos(a),0,1))   # drawn in toward the belt in front, or its corner juts out when he leans back
     def lo_(U,V_): a=an(U,.55+.45*V_);h=SEAM(a)+4+(hm(U)-SEAM(a)-4)*V_;return at(a,h,U)
@@ -87,8 +87,9 @@ def tabard(G):
     def pat(U,V_): a=.52+(U-.5)*.42;return trunk(a,292-34*V_+3*np.sin(U*8),36+3*np.sin(a*6.5+.4))
     G.sheet(pat,24,20,1.8,MAIL,'pelvis',out=OUT,name='patch',uvs=(44,36),lw=1.)
     # the abbey's door and the dagger hang from it: over its face, round its edge
-    BW.hang(G,True,27.);Q_,x_,R_,a_=DAG
+    BW.hang(G,True,27.);Q_,x_,R_,a_=DAG;k0=len(G.B.P)
     for s_ in (-1,1): over(G,trunk(np.array(a_+.13*s_-.02),np.array(349.),18.),R_[2],[Q_(15)+x_*8.6*s_,Q_(10)+x_*9.4*s_+R_[2]*3],3.8,'pelvis',rb=1.6,exp=4,name='hanger',lw=.85,plumb=False)
+    BW.mark(G,'dagger',k0)
     G.stain(trunk(np.array(.6),np.array(306.),30.),11,1.3,.9);G.stain(trunk(np.array(.3),np.array(218.),36.),60,.1,.7,1)
 BAND=37   # clean linen torn for it, paler than the coat, so that the arm stands off the chest
 def bound_arm(G):
@@ -98,7 +99,9 @@ def bound_arm(G):
     spiral(G,L,.165,.70,10,'upperarm_n',18,mat=BAND,seed=8,wob=.006,lift=.5,rb=1.1,tb=.02,tilt=.05,cross=2,xtilt=.10)
     H_=lambda t,p,l:wrap(G,L,np.full(n,t),ph,'upperarm_n',lift=l,skip=('knot','tail','loose end'),reach=170.)[0][int(p/(2*np.pi)*n)%n]
     k=H_(.40,1.25,3.5);kn=L.ax(.40,1.25)[2];G.ball(k,(8,7,5.5),BAND,'upperarm_n',ax=L.ax(.40,1.25),name='knot',lw=1.)
+    k0=len(G.B.P);BW.hang_on(G,'arm_tail',k+kn*3,False)
     for s_,l in ((1,34),(-1,24)): P=spline([k+kn*2,k+kn*6+V(5*s_,-8,0),k+kn*7.5+V(9*s_,-l*.6,0),k+kn*7+V(6*s_,-l,0)],16);G.tube(P,np.linspace(3,6,16),BAND,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
+    BW.mark(G,'arm_tail',k0)
     G.stain(H_(.27,1.9,1.),11,1.6,.9);G.stain(H_(.52,2.0,1.),10,1.5)
 def arrow(G,tip,d,l,bone,brk=False):
     d=nrm(d);P=np.array([tip+d*t for t in np.linspace(0,l,24)]);G.tube(P,2.7,OAK,bone,m=9,name='shaft',lw=.95,tb=.16)
@@ -110,20 +113,22 @@ def arrow(G,tip,d,l,bone,brk=False):
     for t in (4,48): G.ring(e-d*t,d,3.,3.,1.,RED,bone,n=16,m=5,name='bind',lw=.35)
 def rondel(G):
     """the long dagger at his hip, where the other man has a pouch"""
-    a=1.86;R=tn(np.array(a),np.array(330.));c=trunk(np.array(a),np.array(326.),31.);d=nrm(-UP*.90-f0*.42+r0*.10);x=np.cross(d,R[2]);P=lambda t:c+d*t
+    k0=len(G.B.P);a=1.86;R=tn(np.array(a),np.array(330.));c=trunk(np.array(a),np.array(326.),31.);d=nrm(-UP*.90-f0*.42+r0*.10);x=np.cross(d,R[2]);P=lambda t:c+d*t
     G.tube(np.array([P(t) for t in np.linspace(6,112,24)]),np.interp(np.linspace(0,1,24),[0,.9,1],[8.6,5.4,3.6]),LEATH,'pelvis',rb=np.interp(np.linspace(0,1,24),[0,1],[4.8,3.2]),up=R[2],m=14,name='sheath',lw=1.1,tb=-.04)
     G.tube(np.array([P(96),P(108),P(117),P(120)]),[6,5.6,4.2,1.5],BRASS,'pelvis',rb=[4.2,4,3.2,1.2],up=R[2],m=14,name='chape',lw=.95)
     for t in (14,44): G.ring(P(t),d,9.4-t*.03,6.2,2.6,BRASS,'pelvis',n=26,m=8,rt=1.5,ref=x,name='locket',lw=.8)
     for t,r in ((2,14.5),(-31,12.5)): G.ball(P(t),(r,3.,r),STEEL,'pelvis',ax=np.stack([x,d,np.cross(x,d)]),nu=34,nv=10,name='rondel',lw=1.05)
     G.tube(np.array([P(t) for t in np.linspace(-1,-29,12)]),[5.0,5.6,6.2,5.6,5.0],OAK,'pelvis',m=12,name='grip',lw=1.,tb=.05);G.ball(P(-35),(4,3.4,4),BRASS,'pelvis',name='button',lw=.7)
-    global DAG;DAG=(P,x,R,a)
+    BW.mark(G,'dagger',k0);global DAG;DAG=(P,x,R,a)
 def shin_binding(G):
     """the lower strap of the near greave is gone: linen tied over it, and wet"""
     k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22]);n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
     spiral(G,L,.45,.72,7,'shin_n',14.5,skip=('knot','tail','loose end','strap','rivet','buckle'),mat=BAND,seed=3,lift=.5,rb=1.0,tilt=.030,cross=2,xtilt=.026,tight=2.6)
     P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),BAND,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,BAND,'shin_n',n=22,m=8,name='knot',lw=.75)
+    k0=len(G.B.P);BW.hang_on(G,'shin_tail',q+ax[2]*3,False)
     for s_,l in ((1,34),(-1,25)): # its two ends hang plumb before the plate
         T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),BAND,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)
+    BW.mark(G,'shin_tail',k0)
     for dq,dy,rr,run,k_ in ((1.75,0,8.5,.4,.9),(1.62,5,5.5,.2,.8),(1.86,-4,6,2.6,.85),(1.55,-3,3.5,1.6,.7),(1.98,6,3.,.1,.6)): G.stain(P[int(dq/(2*np.pi)*n)]+UP*dy,rr,run,k_)   # soaked through, not a square
 IRON_=STEEL
 def banner(G):
@@ -133,18 +138,24 @@ def banner(G):
     x=nrm(r0*.55+V(-1,0,0)*.75);c=t-d*42+nrm(np.cross(x,UP))*(np.sign(np.cross(x,UP)[2]))*13;hw=46;G.tube(np.array([c-x*hw*1.12,c+x*hw*1.12]),4.2,OAK,'back',m=10,name='yard',lw=1.1,tb=.06);G.ring(c,nrm(d+x),8,8,2.4,HEMP,'back',n=24,m=7,name='lash',lw=.7);G.ring(c,nrm(d-x),8,8,2.4,HEMP,'back',n=24,m=7,name='lash',lw=.7)
     r=np.random.default_rng(8);n=90;tt=np.interp(np.linspace(0,1,n),np.linspace(0,1,13),r.random(13));nn=nrm(np.cross(x,UP));nn=nn if nn[2]>0 else -nn
     def cl(U,V_): l=104+46*np.interp(U,np.linspace(0,1,n),tt)-34*np.exp(-((U-.72)/.07)**2);y=-4-l*V_;w=2+(3+8*V_)*np.sin(U*11+V_*2.2+.5)+4*np.sin(U*23+1)*V_;return c+x*((U-.5)*2*hw*(1-.10*V_))[...,None]+UP*y[...,None]+nn*w[...,None]
-    X,_=G.sheet(cl,n,60,1.8,LINEN,'back',out=nn,name='banner',uvs=(92,140),lw=1.2,tb=-.14)
+    G.yard=c.copy();k0=len(G.B.P);X,_=G.sheet(cl,n,60,1.8,LINEN,'back',out=nn,name='banner',uvs=(92,140),lw=1.2,tb=-.14)
     for u in np.linspace(.04,.96,7): p=X[0,int(u*(n-1))];G.ring(p+UP*5,x,7,7,1.6,HEMP,'back',n=18,m=6,name='tie',lw=.5)
     f=lambda u,y:cl(np.asarray(.5+u/92.),np.asarray((y-4)/(104+46*np.interp(.5+u/92.,np.linspace(0,1,n),tt)-34*np.exp(-((.5+u/92.-.72)/.07)**2))))+nn*2.2
     t_=np.linspace(0,np.pi,22);o=np.vstack([[[-17,84]],np.stack([-17*np.cos(t_),42-23*(1-np.abs(np.cos(t_))**2.3)**.8-3*np.exp(-(np.cos(t_)/.12)**2)],1),[[17,84]],[[-17,84]]]);o=np.vstack([lerp(o[i],o[i+1],np.linspace(0,1,6,endpoint=False)[:,None]) for i in range(len(o)-1)]);G.tube(f(o[:,0],o[:,1]),2.5,RED,'back',rb=1.1,up=np.broadcast_to(nn,(len(o),3)),m=8,name='device',lw=.55)
     for u in (-8.5,0,8.5): y=np.linspace(20+abs(u)*1.4,82,12);G.tube(f(np.full(12,float(u)),y),1.4,RED,'back',rb=.9,up=np.broadcast_to(nn,(12,3)),m=7,name='device',lw=.4)
-    G.stain(c-UP*104+nn*4-x*14,9,2.2,.85)
+    BW.mark(G,'banner',k0);G.stain(c-UP*104+nn*4-x*14,9,2.2,.85)
     # two iron staples riveted to the back plate hold the pole: rope that went behind the arm was tied to nothing (reviewer, seen when the arm lifts)
     ab=np.pi+.10
     for h in (408,486):
         q=b+d*((h-b[1])/d[1]);n_=nrm((q-trunk(np.array(ab),np.array(float(h)),0.))*V(1,0,1));e=np.cross(UP,n_);S_=[trunk(np.array(ab+k*.17),np.array(float(h)),8.5) for k in (-1,1)];S_=S_ if (S_[0]-S_[1])@e<0 else S_[::-1]
         G.tube(spline([S_[0]-n_*3,q-e*10.5-n_*2,q-e*7.6+n_*5.2,q+n_*9.,q+e*7.6+n_*5.2,q+e*10.5-n_*2,S_[1]-n_*3],34),5.6,IRON_,'back',rb=1.9,up=UP,exp=4,m=12,name='staple',lw=.95)
         for k,s_ in ((-1,S_[0]),(1,S_[1])): f_=nrm((s_-V(8,s_[1],0))*V(1,0,1));t_=np.cross(UP,f_);G.tube(np.array([s_+t_*k_*7+f_*(.4) for k_ in (-1,1)]) if 0 else np.array([s_-e*0+t_*x_+f_*.6 for x_ in (-8,8)]),5.6,IRON_,'back',rb=1.6,up=f_,exp=5,name='foot plate',lw=.9);G.ball(s_+t_*np.sign((s_-q)@t_)*4.5+f_*2.6,(2.6,2.6,1.8),STEEL,'back',lw=.5,name='rivet')
+def loose_things(G):
+    BW.waist(G);BW.mail_panels(G,[('skirt_b',1.35,2.80,1)]);BW.belt_things(G,33.)
+    parted(G,next(q for q in G.B.P if q['name']=='tabard skirt'),lambda q:-1.05+2.45*q['uv'][:,0]/175,[('coat_f',-1.2,.80,1),('coat_n',.80,1.6,2)],OUT,grp=9892,whole=[q for q in G.B.P if q['name']=='patch' and q['W'][:,G.B.bn.index('pelvis')].mean()>.5])
+    for b,a in (('coat_f',.1),('coat_n',1.1)): BW.hang_on(G,b,trunk(np.array(a),np.array(348.),0.)*V(.7,1,.7))
+    BW.loosen(G,'dagger','dagger',trunk(np.array(DAG[3]),np.array(349.),18.));BW.loosen(G,'rag','rag',G.rag_at);BW.loosen(G,'wrist','wrist',G.wrist_at);BW.loosen(G,'banner','banner',G.yard)
+    for b in ('arm_tail','shin_tail'): BW.loosen(G,b,b,G.loose[b][0])
 def dress(G):
     houndskull(G);shin_binding(G);tabard(G);bound_arm(G);banner(G)
     for a,h,d,l in ((2.15,470.,V(-.86,.30,.40),128),(2.16,424.,V(-.90,-.04,.44),140)): # each goes in through the back plate where we can see it

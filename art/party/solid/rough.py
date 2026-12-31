@@ -87,6 +87,29 @@ def fur(G,fn,nu,nv,L,W,bone,out,mat=WOLF,tb=0.,seed=0,jit=.42,flow=0.,down=0.,va
     d=nrm(b)+nrm(a)*((flow(UU,VV) if callable(flow) else flow)+.26*np.sin(p[:,0]*.041+p[:,1]*.027+p[:,2]*.033+seed)+.16*np.sin(p[:,0]*.09-p[:,1]*.06+seed*2)+r.normal(size=len(p))*.07)[:,None]-UP*down;ev=lambda x:x(UU,VV) if callable(x) else np.full(len(p),float(x));s=np.exp(r.normal(size=len(p))*var);bn=bone if isinstance(bone,str) else {q:w(UU,VV) for q,w in bone.items()}
     if k.get('by',0) is None: k['by']=np.sin(p[:,0]*.055+p[:,1]*.031+seed)+np.sin(p[:,1]*.047-p[:,2]*.05+seed*3)+r.normal(size=len(p))*.55
     (clumps if clump else locks)(G,p,d,n,ev(L)*s**.6,ev(W)*s**.5,bn,mat=mat(UU,VV,r) if callable(mat) else mat,tb=ev(tb)+r.normal(size=len(p))*.03,seed=seed+1,**k)
+def comb(G,parts,bone_of,k=12,m=13):
+    """hair made by clumps() sorted on to other bones, tuft by tuft: bone_of(roots) gives each tuft's bone, None: it stays where it is"""
+    for p in list(parts):
+        n=len(p['V'])//(k*m);b=bone_of(p['V'].reshape(n,k*m,3)[:,:m].mean(1));tf=p['F'][:,0]//(k*m);i=next(i for i,q in enumerate(G.B.P) if q is p);new=[]
+        for q in sorted(set(b),key=str):
+            u,iv=np.unique(p['F'][np.array([z==q for z in b])[tf]].ravel(),return_inverse=True)
+            if len(u):
+                W=p['W'][u].copy()
+                if q is not None: W[:]=0;W[:,G.B.bn.index(q)]=1
+                new.append(dict(p,F=iv.reshape(-1,3),W=W,**{z:p[z][u] for z in ('V','N','uv','tb','wr')}))
+        G.B.P[i:i+1]=new
+def cut_at(G,p,y,over,lower,drop=None):
+    """a hanging sheet parted across at the height y: what is below goes to the bone `lower` and begins `over` higher, what is above ends `over` lower (drop: so much instead; 0 under fur, whose roots it would cover): they lie over one another"""
+    drop=over if drop is None else drop
+    c=p['V'][p['F']].mean(1)[:,1];i=next(i for i,q in enumerate(G.B.P) if q is p);new=[]
+    for up in (0,1):
+        u,iv=np.unique(p['F'][c>y-drop if up else c<y+over].ravel(),return_inverse=True);W=p['W'][u].copy()
+        if not up: W[:]=0;W[:,G.B.bn.index(lower)]=1
+        new.append(dict(p,F=iv.reshape(-1,3),W=W,**{z:p[z][u] for z in ('V','N','uv','tb','wr')}))
+    G.B.P[i:i+1]=new
+def round_foot(p,piv,near=8.):
+    """what of a coat or a jack goes on under the belt, kept within a round about the waist's joint piv: cut off square, its corner stood out behind over the belt when he fell"""
+    q=(p['V']-piv)[:,:2];m=np.abs(q[:,1])<near;R=np.where(q[:,0]>0,q[m,0].max(),-q[m,0].min());l=np.linalg.norm(q,axis=1);k=np.where(q[:,1]<0,np.minimum(1.,R*.985/np.maximum(l,1e-6)),1.);p['V']=np.c_[np.asarray(piv)[:2]+q*k[:,None],p['V'][:,2]]
 # ---- iron: chains, thorns
 def link(G,c,T,n,l,w,r,bone,mat=IRON,lw=.7,name='chain',tb=0.,m=8):
     """one welded link: T along it, n square to its face, l half length, w half width (to the middle of the wire)"""
