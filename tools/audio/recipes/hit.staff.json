@@ -1,0 +1,15 @@
+{
+ "event": "hit.staff",
+ "bus": "sfx",
+ "variants": 3,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "staff_01",
+  "staff_02",
+  "staff_03"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes B, C, D of tools/audio/hits/build.py (Listening Room round 51)."
+}

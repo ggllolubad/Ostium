@@ -1843,15 +1843,6 @@
   ],
   "synth": []
  },
- "hit.blade": {
-  "sources": [
-   "2015/Timothy McHugh - Gorification [HD]/gore - large metal blade wet stab slash and remove from flesh - medium - 14.wav",
-   "2015/Timothy McHugh - Gorification [HD]/gore - large metal knife ring - 8.wav",
-   "Sonniss GDC 2026/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
-   "Sonniss GDC 2026/David Dumais Audio - Melee Weapons Sound Effects Pack 2/SWSH_SWING IMPACTS Quick Heavy Weapon Swing To Thud Impact Var 01_DDUMAIS_MWP2.wav"
-  ],
-  "synth": []
- },
  "hit.blocked": {
   "sources": [
    "Sonniss GDC 2026/344 Audio - Cinematic Fight Vol. 1/FGHTImpt_4 x Punch, Body 02_344 Audio_Cinematic Fight Vol 1.wav",
@@ -5302,6 +5293,84 @@
   "sources": [
    "Sonniss GDC 2019/Airborne Sound - Airy Whooshes/Whoosh,Sound Design,Airy,Full,Soft,Shudder,Very Slow,Aftershock.wav",
    "Sonniss GDC 2019/L.A. Sounds - Transition Movement Pack 002/Whoosh Vacuum Movement Medium.wav"
+  ],
+  "synth": []
+ },
+ "hit.fist": {
+  "sources": [
+   "Sonniss GDC 2017/Gamemaster Audio -  Punch Sound Pack/punch_grit_wet_impact_05.wav",
+   "Sonniss GDC 2019/Airborne Sound - Organic Whooshes/Whoosh,Organic,Fabric,Glove,Airy,Breathy,Punchy.wav",
+   "Sonniss GDC 2017/Gamemaster Audio -  Punch Sound Pack/punch_general_body_impact_03.wav",
+   "Sonniss GDC 2018/The Chris Alan - Hand-to-Hand Combat - Body Hits & Vocal Excursions/Hand-to-Hand Combat - Body Hits - Deep Punch 02.wav",
+   "Sonniss GDC 2020/Shapeforms - Hit & Punch/PUNCH_PERCUSSIVE_HEAVY_06.wav"
+  ],
+  "synth": []
+ },
+ "hit.hammer": {
+  "sources": [
+   "Sonniss GDC 2019/Sound Spark LLC – Metal Hits, Scrapes and Squeaks/Metal_Sheets_Sledgehammer_Hit_02.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 2of5/Eiravaein Works - Ilmarinen/Ilmarinen,blacksmith,forge,hammer,anvil,strike,loose,ringing,splash,iron,thin.M.wav",
+   "Sonniss GDC 2019/Rock The Speakerbox - Melee/MELEE - DESIGNED - BASEBALL BAT Aluminum Hit Head.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/David Dumais Audio - Melee Weapons Sound Effects Pack 2/METLImpt_METAL SWING HIT Weapon Swing To Metallic Body Impact And Resonant Tail 01_DDUMAIS_MWP2.wav",
+   "Sonniss GDC 2020/SmartSoundFX - Impacts, Hits & Whooshes/IMPACT METAL Short Slam_03.wav",
+   "Sonniss GDC 2024/Pole Position - The Metal Hit Sweeteners Library/Iron - Thick - HIT - Hammer.wav",
+   "Sonniss GDC 2024/Mechanical Wave - Torturing Metal/METLImpt_Metal Impact-03_MWSFX_TM.wav"
+  ],
+  "synth": []
+ },
+ "hit.staff": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPBlnt_Spear And Stick Impact, Wooden MKH 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss GDC 2019/InspectorJ - Wooden Fence Destruction/WoodenFence_Thud_Multi_1.wav",
+   "Sonniss GDC 2017/Double Trouble Audio - Wood Impacts and Debris/Impacts Hard - Short Wobbly Tail 01.wav",
+   "Sonniss GDC 2016/The AudioVille - Wooden Staffs and Sword Fight/WOODEN SWORD HIT-11.M.wav",
+   "Sonniss GDC 2020/Wav Junction Sound Effects - Tools/0005_Hammer_on_Wood.wav",
+   "Sonniss GDC 2016/The AudioVille - Wooden Staffs and Sword Fight/STICK HIT-13 - WILD.M.wav"
+  ],
+  "synth": []
+ },
+ "hit.crush": {
+  "sources": [
+   "Sonniss GDC 2019/Red Libraries - Bodyfall/RL_bodyfall_Dirt_M4_Close_Stereo_Hard_Impact_10.wav",
+   "Sonniss GDC 2019/Baxter Audio - IMPACT/10 Hit Deep Thud.wav",
+   "Sonniss GDC 2018/Antisample - Rocks and Stones/Rock_Impact_Slide_Wood_Cave_MONO_04.wav",
+   "Sonniss GDC 2017/Gamemaster Audio -  Punch Sound Pack/punch_heavy_huge_distorted_01.wav",
+   "Sonniss GDC 2017/Mechanical Wave - Rock,Brick and Dirt - Part 02/Multiple Rock Hit Dirt_RBDII 07.wav",
+   "Sonniss GDC 2018/Soundrangers - Foley Elements Rocks, Dirt And Stone/boulder_impact_on_stones_14.wav",
+   "Sonniss GDC 2016/Mattia Cellotto - Rocks Momentum/Collapsed Stone House - Rock Single Large Impacts - 1 Meter. Rock,Large,Impact,Single,Land,Various_04.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mechanical Wave - Rock Brick and Dirt/Smash Rock On Debris_RBD 04.wav"
+  ],
+  "synth": []
+ },
+ "hit.sword": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Timothy McHugh - Gorification [HD]/gore - large metal blade wet stab slash and remove from flesh - hard - 1.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Machete_Hit_Ring_Fienup_001.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 4of5/Soundopolis - Blades/Knife_Sword_Shing_Fienup_001.wav",
+   "Sonniss GDC 2019/Sound Spark LLC – Gore/Melee_Deep_Wound_05.wav",
+   "Sonniss GDC 2017/Soundopolis - Halloween 101/SH101_Sword Attack_Hollywood_Fienup_004.wav",
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Historical Weapons Vol. 2/WEAPSwrd_Sword Slide Cuts, Metallic, Impact CM4 2_344 Audio_Medieval Weapons Vol 2.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Timothy McHugh - Gorification [HD]/gore - large metal knife muted ring - 13.wav",
+   "Sonniss GDC 2020/SmartSoundFX – Medieval/SWORD Hit Metal 02.wav"
+  ],
+  "synth": []
+ },
+ "hit.axe": {
+  "sources": [
+   "Sonniss GDC 2024/Justsoundeffects - Melee Weapons/WEAPAxe_Long Two-Handed Axe Flesh Hit_JSE_MW.wav",
+   "Sonniss GDC 2019/Matt Script - You Me & Debris/wood_breaking_cracking_snapping_breaking_peeling_bones_break_snap_crack_13.wav",
+   "Sonniss GDC 2019/PMSFX - BLOODBATH/PM_BB_DESIGNED_CINEMATIC_CHOPS_19.wav",
+   "Sonniss GDC 2024/Justsoundeffects - Gore Mini Pack/GOREBone_Bone Breaks Celery 01_JSE_GMP.wav",
+   "Sonniss GDC 2017/Nikkö Barrera-Amaya - Vegetable Madness/BREAK_Spatula_Cabbage_3.wav",
+   "Sonniss GDC 2019/BlueZone - Wood Sound Effects/Bluezone_BC0254_wood_crushing_branches_001_001.wav"
+  ],
+  "synth": []
+ },
+ "hit.swarm": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle13of14/TheWorkRoom Audio Post - Animal Footsteps Foley - Insects/ANF036.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - Crunch Mode/Egg,Break,Creature,Crunch,Crack,Various02.wav",
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
   ],
   "synth": []
  }

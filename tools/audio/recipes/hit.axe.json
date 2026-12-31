@@ -1,0 +1,16 @@
+{
+ "event": "hit.axe",
+ "bus": "sfx",
+ "variants": 4,
+ "lufs": -16.5,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "axe_01",
+  "axe_02",
+  "axe_03",
+  "axe_04"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes A, B, C, E of tools/audio/hits/build.py (Listening Room round 51)."
+}

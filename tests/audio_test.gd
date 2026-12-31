@@ -30,11 +30,13 @@ func _initialize() -> void:
 	var rv: AudioEffectReverb = AudioServer.get_bus_effect(AudioServer.get_bus_index("World"), 0)
 	ok(is_equal_approx(rv.room_size, float(A.worlds.drowned.room)), "world space applied (drowned reverb)")
 	# fallbacks
-	ok(A.resolve("hit.physical").get("id", "") == "hit.blunt", "generic physical hit falls back to the blunt hit")
-	for wc in ["blunt", "blade", "pierce", "claw", "bite", "lash"]:
-		ok(A.resolve("hit." + wc).get("id", "") == "hit." + wc, "hit.%s has its own sound" % wc)
-	ok(A.weapon_of("bulwark") == "blunt" and A.weapon_of("duelist") == "pierce", "heroes strike with their weapon class")
-	ok(A.weapon_of("duelist__no_such_sub") == "pierce", "a subclass rig falls back to its calling's weapon")
+	ok(A.resolve("hit.physical").get("id", "") == "hit.fist", "generic physical hit falls back to the fist")
+	for wc in ["fist", "hammer", "staff", "crush", "sword", "axe", "swarm"]:
+		var hit: Dictionary = A.resolve("hit." + wc)
+		ok(hit.get("id", "") == "hit." + wc and hit.files.size() >= 3, "hit.%s has its own sounds, and several of them" % wc)
+	ok(A.weapons.values().all(func(w): return A.events.has("hit." + w) and A.has_sound("hit." + w)), "every fighter's kind of hit is heard")
+	ok(A.weapon_of("bulwark") == "hammer" and A.weapon_of("duelist") == "dagger" and A.weapon_of("billman") == "axe", "heroes strike with what they carry")
+	ok(A.weapon_of("duelist__no_such_sub") == "dagger", "a subclass rig falls back to its calling's weapon")
 	# the two later callings have the same set of sounds as the first seven, and their weapons' own on top (2026-12-25)
 	for c in ["alchemist", "bulwark", "duelist", "elementalist", "hexweaver", "oracle", "vessel", "billman", "pursuivant"]:
 		ok(A.hero_voices.has(c) and A.weapons.has(c), "%s has a voice and a weapon" % c)
@@ -44,7 +46,7 @@ func _initialize() -> void:
 	for c in ["billman", "pursuivant"]:
 		var set_d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/motions/hero_%s.json" % c))
 		ok(load("res://scripts/main.gd").CLIP_SOUNDS[c].keys().all(func(k): return set_d.has(k)), "%s: every motion with its own sound exists" % c)
-	ok(A.weapon_of("crab") == "claw" and A.weapon_of("magma_hound") == "bite", "creatures strike with claws and jaws")
+	ok(A.weapon_of("crab") == "pincer" and A.weapon_of("magma_hound") == "bite" and A.weapon_of("crypt_rats") == "swarm", "creatures strike with pincers, jaws and swarms")
 	ok(Data.ENEMIES.keys().all(func(k): return A.weapons.has(k)), "every creature has a weapon class")
 	for el in Data.ELEMENTS:
 		for part in ["cast", "travel", "hit"]:

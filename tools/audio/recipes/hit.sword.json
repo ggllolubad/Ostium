@@ -1,0 +1,17 @@
+{
+ "event": "hit.sword",
+ "bus": "sfx",
+ "variants": 5,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "sword_01",
+  "sword_02",
+  "sword_03",
+  "sword_04",
+  "sword_05"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes B, C, D, E, F of tools/audio/hits/build.py (Listening Room round 51)."
+}

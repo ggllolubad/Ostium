@@ -201,13 +201,13 @@ func voice_of(enemy_key: String) -> String:
 func hero_voice(key: String) -> String:
 	return "hero_" + String(hero_voices.get(key.get_slice("__", 0), "male"))
 
-## A character's weapon class (blunt, blade, pierce, claw, bite, lash) by rig key, so its physical hits sound like
-## what struck: a mace is not a rapier. A subclass rig ("bulwark__x") falls back to its calling's.
+## Which kind of hit a character lands, by rig key (fist, hammer, staff, crush, sword, axe, dagger, spear, bite, swarm, claw,
+## pincer, lash, tentacle; tools/audio/hits/kinds.py). A subclass rig ("bulwark__x") falls back to its calling's.
 func weapon_of(rig_key: String) -> String:
 	if weapons.has(rig_key):
 		return String(weapons[rig_key])
 	var base := rig_key.get_slice("__", 0)
-	return String(weapons.get(base, "blunt"))
+	return String(weapons.get(base, "fist"))
 
 func _stream(file: String) -> AudioStream:
 	if _streams.has(file):

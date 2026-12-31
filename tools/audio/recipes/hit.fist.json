@@ -1,0 +1,15 @@
+{
+ "event": "hit.fist",
+ "bus": "sfx",
+ "variants": 3,
+ "lufs": -18,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "fist_01",
+  "fist_02",
+  "fist_03"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes A, B, G of tools/audio/hits/build.py (Listening Room round 51)."
+}

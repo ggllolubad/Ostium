@@ -1,0 +1,15 @@
+{
+ "event": "hit.hammer",
+ "bus": "sfx",
+ "variants": 3,
+ "lufs": -14.5,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "hammer_01",
+  "hammer_02",
+  "hammer_03"
+ ],
+ "by": "hits",
+ "note": "2026-12-30: takes C, G, H of tools/audio/hits/build.py (Listening Room round 51)."
+}

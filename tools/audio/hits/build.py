@@ -1,4 +1,9 @@
-"""Physical hits, second pass (2026-12-30).
+"""Physical hits, third pass (2026-12-30). PICKED holds the takes Cole chose; ONE holds what he sent back.
+
+Cole on the second pass: "a lot of this kind of doubling of sounds where it's like one sound followed by a very brief
+pause and then another sound [...] it can be layered, can have depth, but it needs to just be one instance of sound that
+happens from start to finish." one() makes the layers peak together and fall along one slope; steps.py counts the blows.
+
 
 Cole on the first pass: "a lot of reused sounds across all of these hits [...] it's better to not have consistent
 undertones like cloth sounds or flesh sounds [...] focus on making every individual kind of attack sound unique from the
@@ -6,12 +11,11 @@ other one so they're always distinguishable." So:
 - no layer for what is struck, and no common thud underneath;
 - a recording belongs to one kind of attack only (raw() stops the build if not); within a kind the takes are close
   relatives, eight of each, because he would rather hear more options than miss a good one;
-- each kind has its own shape in time as well as its own material: a dagger is two ticks, a claw three rips, a giant a
-  long fall, a whip a hiss and then a crack.
+- each kind has its own material and its own fall, never a second blow to tell it by.
 Fist A, B, C, Hammer D, Staff A, C, D and Giant A, C, E are the ones he had kept; Staff and Giant now have weights of
 their own in place of the shared punches.
 
-python3 build.py SRC1 SRC2 COURSES_SRC OUT_DIR      (sel.json: key to file; onsets.json from an.py)
+python3 build.py SRC_DIR... OUT_DIR      (sel.json: key to file; onsets.json from an.py)
 """
 import json
 import os
@@ -27,9 +31,11 @@ import importlib.util  # noqa: E402
 _s = importlib.util.spec_from_file_location("lc", os.path.join(os.path.dirname(HERE), "lightning_clean", "build.py"))
 LC = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(LC)
+sys.path.insert(0, HERE)
+from steps import steps  # noqa: E402
 
 SR = 48000
-DIRS, OUT = sys.argv[1:4], sys.argv[4]
+DIRS, OUT = sys.argv[1:-1], sys.argv[-1]
 ON = json.load(open(os.path.join(HERE, "onsets.json")))
 SEL = json.load(open(os.path.join(HERE, "sel.json")))
 _c, OWNER, CUR = {}, {}, ["", ""]
@@ -83,185 +89,190 @@ def rush(k, n=0, up=0.09, lo=700, hi=9000, r=1.0):
     t = np.arange(y.shape[1]) / y.shape[1]
     return norm(y * (t ** 2.2 * np.clip((1 - t) / 0.12, 0, 1))[None])
 
+def at_peak(k, t):
+    """The loudest moment of a recording within 0.25 s of t."""
+    x = raw(k, 0)
+    a = int(t * SR)
+    w = np.hanning(289)
+    return a + int(np.argmax(np.convolve((LC.f(x[:, a:a + SR // 4], "highpass", 90) ** 2).mean(0), w, "same")))
 
-KINDS = {
+
+def C(k, t, r=1.0, lo=60, hi=11000, low=0.35, pre=0.02, tau=None):
+    """One event cut around its own peak, so layers can all peak together. pre: how much of its own rise is kept."""
+    m = at_peak(k, t)
+    x = raw(k, 0)
+    a = max(0, m - int(pre * r * SR))
+    y = x[:, a:m + int(1.0 * r * SR)]
+    y = np.pad(y, ((0, 0), (int(pre * r * SR) - (m - a), 0)))
+    y = LC.speed(y, r)
+    y = low * y + (1 - low) * LC.f(y, "highpass", 140)
+    y = LC.band(y, lo, hi)
+    if tau:
+        y = LC.decay(y, tau, 0.001, pre + 0.01)
+    return norm(y)
+
+
+def one(layers, tau, rise=0.02, hold=0.012, air=1.0):
+    """Everything as one sound: the layers peak at one moment, then the whole falls away along a single slope. Loudness is
+    followed every few milliseconds and kept under that slope, so nothing lands a second time; dips are filled only as far
+    as steps.py needs to count one blow. air: how loud the approach may get, against the peak (a whip's hiss)."""
+    L = [(C(k, t, **dict(dict(pre=rise), **o)) * 10 ** (db / 20)) for k, t, o, db in layers]
+    n = max(y.shape[1] for y in L)
+    b0 = np.sum([np.pad(y, ((0, 0), (0, n - y.shape[1]))) for y in L], 0)
+    w = np.hanning(int(0.014 * SR))
+    for fill in (1.0, 1.15, 1.3, 1.5, 1.7):
+        b, t = b0, None
+        for _ in range(4):
+            e = np.sqrt(np.convolve((LC.band(b, 140, 9000) ** 2).mean(0), w / w.sum(), "same") + 1e-9)
+            if t is None:
+                p = int(rise * SR)
+                p = max(0, p - 480) + int(np.argmax(e[max(0, p - 480):p + 960]))
+                t = (np.arange(n) - p) / SR
+                fall = np.where(t < 0, np.where(t < -0.006, air, 1) * np.exp(np.clip(t, -1, 0) / (rise * 0.8)), np.exp(-np.clip(t - hold, 0, None) / tau))
+            g = np.clip(e[p] * fall / e, 0, fill)
+            b = b * np.convolve(np.pad(g, 144, "edge"), np.ones(289) / 289, "valid")[None]
+        if len(steps(b.T, SR, 3, 20)) == 1:
+            break
+    FILL.append(fill)
+    return norm(b)
+
+
+FILL = []
+PICKED = {
  "hit.fist": (0.24, -18, "Fist", "Dry, short and close. Skin and knuckles, no ring and no tail", [
-  ("Round 50 C, from your notes: a rough blow", [(K, ("p_grit",), dict(tau=.05, hi=4500), 0, 0), (K, ("z_glove",), dict(tau=.04, hi=5000), 0, -10)]),
-  ("Round 50 A, from your notes: a solid punch", [(K, ("p_body",), dict(tau=.05, hi=4500), 0, 0), (K, ("p_deep",), dict(tau=.04), 0, -2)]),
-  ("Round 50 B, from your notes: a gut punch", [(K, ("p_lb",), dict(tau=.06, hi=1100, low=.8), 0, 0), (K, ("p_let",), dict(tau=.05, hi=1400, low=.7), 0, -3)]),
-  ("Backhand: a sharp smack", [(K, ("p_perc",), dict(tau=.05), 0, 0), (K, ("p_slap",), dict(tau=.04, hi=6000), 0, -6)])]),
+  ("A", "Round 50 C, from your notes: a rough blow", [(K, ("p_grit",), dict(tau=.05, hi=4500), 0, 0), (K, ("z_glove",), dict(tau=.04, hi=5000), 0, -10)]),
+  ("B", "Round 50 A, from your notes: a solid punch", [(K, ("p_body",), dict(tau=.05, hi=4500), 0, 0), (K, ("p_deep",), dict(tau=.04), 0, -2)]),
+  ("G", "Hook: rounder and slower", [(K, ("p_body",), dict(tau=.06, r=.88, hi=3500), 0, 0), (K, ("p_perc",), dict(tau=.05), 0, -4)])]),
  "hit.hammer": (0.85, -14.5, "Hammer", "Iron. A heavy blow with a clang in it that rings on", [
-  ("Round 50 D, from your notes, with more behind it", [(K, ("b_orc",), dict(tau=.12, low=.9, hi=2500), 0, 0), (K, ("q_forge",), dict(tau=.36, lo=500, hi=6000), 0, 1)]),
-  ("Anvil: a crack, then the iron sings", [(K, ("p_ham",), dict(tau=.12, low=1, hi=3500), 0, 0), (K, ("q_anv", 1), dict(tau=.34, lo=500, hi=6000, r=.75), 0, -2)]),
-  ("Sledge: a wall of iron", [(K, ("q_sledge",), dict(tau=.12, low=1, hi=1500), 0, 0), (K, ("q_ilm",), dict(tau=.40, lo=500, hi=6000, r=.55), 0, 1)]),
-  ("Great maul: slow, deep and ringing", [(K, ("q_large",), dict(tau=.30, low=1, hi=5000), 0, -1), (K, ("m_hub",), dict(tau=.40, lo=500, hi=5000, r=.8), 0, 1), (K, ("m_anv",), dict(tau=.12, low=1), 0, -5)])]),
+  ("C", "Sledge: a wall of iron", [(K, ("q_sledge",), dict(tau=.12, low=1, hi=1500), 0, 0), (K, ("q_ilm",), dict(tau=.40, lo=500, hi=6000, r=.55), 0, 1)]),
+  ("G", "Mace: a blunt blow with steel in it", [(K, ("b_bat", 0), dict(tau=.10, low=.8, hi=2000), 0, 0), (K, ("m_fpw", 1), dict(tau=.42, lo=600, hi=6000), 0, 3)]),
+  ("H", "Bell-metal: the longest ring", [(K, ("m_door",), dict(tau=.12, low=1, hi=2500), 0, 0), (K, ("b_iron", 0), dict(tau=.34, lo=500, hi=6000, r=.45), 0, 1), (K, ("q_forge",), dict(tau=.44, lo=500, hi=5000, r=.8), 0, 3)])]),
  "hit.staff": (0.32, -17, "Staff", "Hollow wood. A knock you could tell from the next room", [
-  ("Round 50 A, from your notes: across the body, with wood for weight", [(K, ("q_plank",), dict(tau=.10, hi=3000), 0, 0), (K, ("b_wood1",), dict(tau=.05, hi=3500), 0, -5)]),
-  ("Round 50 C, from your notes: a light, quick pole", [(K, ("b_spst",), dict(tau=.05, hi=3500), 0, 0), (K, ("w_fence",), dict(tau=.08, hi=2500), 0, -5)]),
-  ("Round 50 D, from your notes: a thick club", [(K, ("w_hard",), dict(tau=.10, r=.75, hi=3000), 0, 0), (K, ("b_wsw",), dict(tau=.05, hi=3000), 0, -8)]),
-  ("Knock: the clearest wood of the four", [(K, ("q_hwood", 1), dict(tau=.10, r=.8, hi=3500), 0, 0), (K, ("b_wood2",), dict(tau=.05, hi=3500), 0, -10)])]),
+  ("B", "Round 50 C, from your notes: a light, quick pole", [(K, ("b_spst",), dict(tau=.05, hi=3500), 0, 0), (K, ("w_fence",), dict(tau=.08, hi=2500), 0, -5)]),
+  ("C", "Round 50 D, from your notes: a thick club", [(K, ("w_hard",), dict(tau=.10, r=.75, hi=3000), 0, 0), (K, ("b_wsw",), dict(tau=.05, hi=3000), 0, -8)]),
+  ("D", "Knock: the clearest wood of the four", [(K, ("q_hwood", 1), dict(tau=.10, r=.8, hi=3500), 0, 0), (K, ("b_wood2",), dict(tau=.05, hi=3500), 0, -10)])]),
  "hit.crush": (1.1, -14, "Giant", "The longest and lowest. The ground takes it and comes loose", [
-  ("Round 50 A, from your notes: a great body landing", [(K, ("p_fall",), dict(tau=.20, low=1, r=.8), 0, 0), (K, ("p_dthud",), dict(tau=.30, low=1), 0, 0), (many, ("k_slide", [0, 2, 4], [.18, .3, .44, .6]), dict(tau=.05), 0, -10)]),
-  ("Round 50 C, from your notes: a falling tree", [(K, ("w_crea",), dict(tau=.22, low=.9, r=.8), 0, 0), (K, ("q_beam",), dict(tau=.34, low=1), 0, -1)]),
-  ("Round 50 E, from your notes: earth-shaker", [(K, ("p_huge",), dict(tau=.30, r=.6, low=1), 0, 0), (many, ("k_dirt", [2, 4, 1, 5], [.10, .2, .3, .43, .58]), dict(tau=.05), 0, -11)]),
-  ("Boulder: stone, then rubble running off", [(K, ("q_bould",), dict(tau=.26, r=.6, low=1), 0, 0), (K, ("q_house", 4), dict(tau=.26, low=1, r=.8), 0, -2), (many, ("k_deb", [1, 3, 2], [.14, .26, .4, .56]), dict(tau=.04), 0, -11)])]),
+  ("A", "Round 50 A, from your notes: a great body landing", [(K, ("p_fall",), dict(tau=.20, low=1, r=.8), 0, 0), (K, ("p_dthud",), dict(tau=.30, low=1), 0, 0), (many, ("k_slide", [0, 2, 4], [.18, .3, .44, .6]), dict(tau=.05), 0, -10)]),
+  ("C", "Round 50 E, from your notes: earth-shaker", [(K, ("p_huge",), dict(tau=.30, r=.6, low=1), 0, 0), (many, ("k_dirt", [2, 4, 1, 5], [.10, .2, .3, .43, .58]), dict(tau=.05), 0, -11)]),
+  ("D", "Boulder: stone, then rubble running off", [(K, ("q_bould",), dict(tau=.26, r=.6, low=1), 0, 0), (K, ("q_house", 4), dict(tau=.26, low=1, r=.8), 0, -2), (many, ("k_deb", [1, 3, 2], [.14, .26, .4, .56]), dict(tau=.04), 0, -11)])]),
  "hit.sword": (0.65, -17, "Sword", "Steel. A bright slice with a ring that hangs in the air", [
-  ("A clean slice, the edge singing after", [(K, ("q_sword",), dict(tau=.08, lo=1500), 0, -7), (K, ("q_gleam",), dict(tau=.34, lo=2200, lead=.05), 0, 0)]),
-  ("Long blade: a cut and a clear ring", [(K, ("s_blade1",), dict(tau=.07, lo=900), 0, -3), (K, ("s_mach",), dict(tau=.34, lo=1500), 0, 0)]),
-  ("Fast draw across: mostly steel", [(K, ("q_shing", 1), dict(tau=.34, lo=1500), 0, 0), (K, ("s_deep",), dict(tau=.06, lo=900), 0, -4)]),
-  ("Two edges: it slides along something hard", [(K, ("s_holl",), dict(tau=.06, lo=2000), 0, -9), (K, ("q_slide", 2), dict(tau=.20, lo=1800), 0, 0), (K, ("s_ring",), dict(tau=.30, lo=2000), .02, -2)])]),
+  ("B", "Long blade: a cut and a clear ring", [(K, ("s_blade1",), dict(tau=.07, lo=900), 0, -3), (K, ("s_mach",), dict(tau=.34, lo=1500), 0, 0)]),
+  ("C", "Fast draw across: mostly steel", [(K, ("q_shing", 1), dict(tau=.34, lo=1500), 0, 0), (K, ("s_deep",), dict(tau=.06, lo=900), 0, -4)]),
+  ("D", "Two edges: it slides along something hard", [(K, ("s_holl",), dict(tau=.06, lo=2000), 0, -9), (K, ("q_slide", 2), dict(tau=.20, lo=1800), 0, 0), (K, ("s_ring",), dict(tau=.30, lo=2000), .02, -2)]),
+  ("E", "Steel on the bone: brighter", [(K, ("m_sw2",), dict(tau=.32, lo=1500), 0, 0)]),
+  ("F", "Backhand cut: it slides, then rings", [(K, ("q_slide", 3), dict(tau=.12, lo=1800), 0, 0), (K, ("q_shing", 0), dict(tau=.32, lo=1500, lead=.03), .01, 0)])]),
  "hit.axe": (0.34, -16.5, "Axe", "A chop, a crack as it splits, and it stops dead. No ring at all", [
-  ("Into a trunk", [(K, ("b_axe", 1), dict(tau=.04, low=.7, hi=2500), 0, 0), (K, ("q_wbrk",), dict(tau=.05), .055, -1)]),
-  ("Butcher's block: thick and final", [(K, ("q_chop1", 0), dict(tau=.04, low=.8, hi=2500), 0, 0), (K, ("n_cel", 1), dict(tau=.05), .055, -2)]),
-  ("Split: something comes apart", [(K, ("s_chop", 1), dict(tau=.04, hi=2500, low=.8), 0, 0), (K, ("q_branch",), dict(tau=.05), .055, -1)]),
-  ("Felling stroke: the heaviest", [(K, ("q_axei",), dict(tau=.05, low=1, hi=2500, r=.8), 0, 0), (K, ("w_short", 1), dict(tau=.06, r=1.1, lo=400), .06, 2)])]),
- "hit.dagger": (0.24, -19, "Dagger", "Two quick little stabs, in and in. Small, thin and fast", [
-  ("In, in", [(K, ("t_dag", 0), dict(tau=.02, lo=1500), 0, 0), (K, ("t_dag", 1), dict(tau=.025, lo=1500), .085, -1)]),
-  ("A needle: the thinnest", [(K, ("t_pmbb",), dict(tau=.02, lo=1500), 0, 0), (K, ("t_jca1",), dict(tau=.02, lo=1500), .08, -1)]),
-  ("Quick and nasty, a little wet", [(K, ("t_stab",), dict(tau=.02, lo=1500), 0, 0), (K, ("s_blade4",), dict(tau=.025, lo=1500), .085, -1)]),
-  ("Rapier: a flick and a prick", [(K, ("q_xarr",), dict(tau=.02, lo=1500), 0, 0), (K, ("s_blade14",), dict(tau=.025, lo=1500), .08, -1)])]),
- "hit.spear": (0.6, -16, "Spear", "A deep thrust, a beat, and then it is pulled out", [
-  ("Driven in, dragged out", [(K, ("t_punch",), dict(tau=.06, low=1, hi=2000), 0, 0), (K, ("t_dis", 4), dict(tau=.12, lo=500, hi=7000), .24, -2)]),
-  ("Punched through", [(K, ("t_xbow",), dict(tau=.06, low=1, hi=2500), 0, 0), (K, ("q_pry", 0), dict(tau=.12, lo=500), .24, -2)]),
-  ("Pike: the most weight behind it", [(K, ("b_shov",), dict(tau=.07, low=1, hi=2000), 0, 0), (K, ("q_wmel", 0), dict(tau=.13, lo=600), .25, 1)]),
-  ("Lance: a deep thud and a sucking pull", [(K, ("t_scrw", 2), dict(tau=.06, low=1, hi=2000), 0, 0), (K, ("q_water", 0), dict(tau=.12, lo=500), .24, -2)])]),
- "hit.bite": (0.6, -15.5, "Great jaws", "Jaws clamp, then bone goes: crunch, crunch", [
-  ("Clamp and crunch", [(K, ("e_mon",), dict(tau=.09, low=.8, hi=2500), 0, -5), (K, ("e_hard5",), dict(tau=.06, r=.8), .11, 1), (K, ("n_leek",), dict(tau=.08, r=.8), .23, 0)]),
-  ("Shaken: it bites, and bites down again", [(K, ("e_juicy", 0), dict(tau=.05, r=.7), 0, -5), (K, ("n_wetb",), dict(tau=.05, r=.8), .11, 1), (K, ("e_juicy", 3), dict(tau=.09, r=.8), .23, 0)]),
-  ("Bone breaker", [(K, ("q_tail", 0), dict(tau=.09, low=.8, hi=2500), 0, -5), (K, ("n_b34",), dict(tau=.05, r=.6), .11, 0), (K, ("h_brk", 0), dict(tau=.08, r=.75), .23, 1)]),
-  ("Slow crush: the pressure builds, then gives", [(K, ("q_dog", 1), dict(tau=.08, low=.8, hi=2500), 0, -5), (K, ("e_celb",), dict(tau=.05, r=.75), .11, 0), (K, ("q_ice", 1), dict(tau=.09, r=.8), .23, 1)])]),
+  ("A", "Into a trunk", [(K, ("b_axe", 1), dict(tau=.04, low=.7, hi=2500), 0, 0), (K, ("q_wbrk",), dict(tau=.05), .055, -1)]),
+  ("B", "Butcher's block: thick and final", [(K, ("q_chop1", 0), dict(tau=.04, low=.8, hi=2500), 0, 0), (K, ("n_cel", 1), dict(tau=.05), .055, -2)]),
+  ("C", "Split: something comes apart", [(K, ("s_chop", 1), dict(tau=.04, hi=2500, low=.8), 0, 0), (K, ("q_branch",), dict(tau=.05), .055, -1)]),
+  ("E", "Into a trunk, a deeper bite", [(K, ("b_axe", 3), dict(tau=.045, low=.8, hi=2500, r=.88), 0, 0), (K, ("q_wbrk",), dict(tau=.05, r=.8), .06, -1)])]),
  "hit.swarm": (0.65, -17, "Swarm", "A flurry of tiny bites. It never lands as one blow", [
-  ("Rats: gnawing all over", [(many, ("e_apple", [0, 1], [0, .05, .09, .15, .19, .26, .31, .39, .46]), dict(tau=.02, r=1.45, lo=1500), 0, 0)]),
-  ("Wasps: stings like dropped pins", [(many, ("q_anf", [0, 1, 2, 3, 4, 5], [0, .05, .1, .14, .2, .25, .31, .36, .43, .5]), dict(tau=.015, lo=1200), 0, 0)]),
-  ("Lice: brittle little legs and teeth", [(many, ("e_egg", [0, 2, 3, 4], [0, .06, .1, .16, .21, .27, .33, .4, .47]), dict(tau=.02, lo=1200), 0, 0)]),
-  ("Leeches: wet and quick", [(many, ("q_corp", [0, 1], [0, .06, .11, .16, .22, .28, .34, .4, .47]), dict(tau=.022, lo=1200), 0, 0)])]),
- "hit.claw": (0.5, -16, "Claws", "Three rips, one after another, tearing downward", [
-  ("Ragged: cloth going in three places", [(K, ("q_box", 1), dict(tau=.035, r=1.15, lo=500), 0, 0), (K, ("q_box", 2), dict(tau=.035, lo=500), .075, 0), (K, ("q_box", 4), dict(tau=.11, r=.85, lo=400), .15, 0)]),
-  ("Long rake: one tear that runs", [(K, ("q_tsh", 4), dict(tau=.04, r=1.2, lead=.02, lo=500), 0, 0), (K, ("q_tsh", 0), dict(tau=.04, r=1.0, lo=500), .075, 0), (K, ("q_tsh", 5), dict(tau=.13, r=.85, lo=400), .15, 0)]),
-  ("Deep: hide, not cloth", [(K, ("c_crr", 0), dict(tau=.035, r=1.15, lo=500), 0, 0), (K, ("s_rip", 1), dict(tau=.035, lo=500), .075, 0), (K, ("c_crr", 3), dict(tau=.11, r=.8, lo=400), .15, 0)]),
-  ("Talons: thin and quick", [(K, ("q_card", 3), dict(tau=.035, r=1.1, lo=500, hi=8000), 0, 0), (K, ("q_card", 0), dict(tau=.035, r=.95, lo=500, hi=8000), .07, 0), (K, ("q_card", 4), dict(tau=.11, r=.8, lo=400, hi=7000), .14, 0)])]),
- "hit.pincer": (0.3, -19.5, "Pincers", "Click, clack: two hard shells snapping shut", [
-  ("Crab: a hollow snap", [(K, ("h_pep", 0), dict(tau=.022, r=.8, lo=400), 0, -2), (K, ("h_pep", 1), dict(tau=.035, r=.7, lo=400), .11, 0)]),
-  ("Great claw: heavier shell", [(K, ("q_heads",), dict(tau=.022, r=1.2, lo=400, hi=5000), 0, -2), (K, ("h_crab",), dict(tau=.04, lo=400, hi=5000), .11, 0)]),
-  ("Beetle: small, dry and hard", [(K, ("q_bark", 1), dict(tau=.022, lo=400, hi=5000, r=.7), 0, -2), (K, ("q_bark", 0), dict(tau=.035, lo=400, hi=5000), .11, 0)]),
-  ("Lobster: loud and wooden", [(K, ("q_brick",), dict(tau=.022, lo=400, hi=5000, r=1.3), 0, -2), (K, ("w_saw", 2), dict(tau=.035, lo=400, hi=5000), .11, 0)])]),
- "hit.lash": (0.5, -16, "Whip", "A hiss through the air, then the crack", [
-  ("Bullwhip", [(rush, ("q_whip", 1), {}, 0, -5), (K, ("q_whip", 0), dict(tau=.05, lead=.004, lo=700), .13, 0)]),
-  ("Leather: a thicker strap", [(rush, ("l_rope",), {}, 0, -4), (K, ("l_flog", 5), dict(tau=.05, low=.1, lo=500), .13, 0), (K, ("q_spurt",), dict(tau=.02, lo=1500), .13, -3)]),
-  ("Chain: links whistle round and bite", [(rush, ("q_bambo", 1), {}, 0, -5), (K, ("l_chain", 0), dict(tau=.10, lo=900, hi=7000, r=.8), .13, 0)]),
-  ("Switch: thin and stinging", [(rush, ("c_fast", 1), dict(lo=1500), 0, -5), (K, ("c_fast", 0), dict(tau=.04, lo=900), .12, -1), (K, ("q_sling",), dict(tau=.03, low=.1, lo=700), .12, 0)])]),
- "hit.tentacle": (0.6, -16, "Tentacles and tails", "A dark, wet slap that sticks, then peels away", [
-  ("Slap: fat and wet", [(K, ("g_mud",), dict(tau=.11, low=.6, hi=1800), 0, 0), (K, ("g_b22",), dict(tau=.12, r=.7, hi=3000), 0, -4), (many, ("g_tom", [1, 2, 3], [.24, .29, .35, .42]), dict(tau=.02, hi=3500, r=.7), 0, -7)]),
-  ("Suckers: it sticks, then lets go", [(K, ("p_smash",), dict(tau=.12, low=.7, hi=1800), 0, 0), (many, ("g_b63", [1, 0, 2], [.22, .27, .32, .38, .45]), dict(tau=.02, hi=3500, r=.8), 0, -6)]),
-  ("Slime: the softest", [(K, ("g_b05",), dict(tau=.12, r=.6, low=.7, hi=1800), 0, 0), (many, ("q_orng", [0, 1, 3], [.22, .28, .33, .41]), dict(tau=.02, hi=3500, r=.6), 0, -6)]),
-  ("Tail: long, meaty and heavy", [(K, ("l_tail", 1), dict(tau=.15, low=.8, hi=1800), 0, 0), (many, ("g_splt", [0, 1], [.23, .29, .36, .44]), dict(tau=.025, hi=3500, r=.55), 0, -7)])]),
+  ("B", "Wasps: stings like dropped pins", [(many, ("q_anf", [0, 1, 2, 3, 4, 5], [0, .05, .1, .14, .2, .25, .31, .36, .43, .5]), dict(tau=.015, lo=1200), 0, 0)]),
+  ("C", "Lice: brittle little legs and teeth", [(many, ("e_egg", [0, 2, 3, 4], [0, .06, .1, .16, .21, .27, .33, .4, .47]), dict(tau=.02, lo=1200), 0, 0)]),
+  ("D", "Leeches: wet and quick", [(many, ("q_corp", [0, 1], [0, .06, .11, .16, .22, .28, .34, .4, .47]), dict(tau=.022, lo=1200), 0, 0)])]),
  "hit.blocked": (0.5, -17, "Blocked", "A flat, dead clank on a shield. It stops there", [
-  ("Shield, flat on", [(K, ("m_shield", 1), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)]),
-  ("Shield, caught low", [(K, ("m_shield", 2), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)]),
-  ("Shield, braced", [(K, ("m_shield", 4), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)]),
-  ("Shield, a step back", [(K, ("m_shield", 3), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)])]),
+  ("A", "Shield, flat on", [(K, ("m_shield", 1), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)]),
+  ("C", "Shield, braced", [(K, ("m_shield", 4), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)]),
+  ("D", "Shield, a step back", [(K, ("m_shield", 3), dict(tau=0.067, low=.5, lo=250, hi=4500), 0, 0)]),
+  ("E", "Shield, square on, longer", [(K, ("m_shield", 0), dict(tau=0.084, low=.5, lo=250, hi=4500), 0, 0)]),
+  ("F", "Caught on the rim", [(K, ("m_parry",), dict(tau=0.059, low=.4, lo=250, hi=4500), 0, 0), (K, ("m_shield", 1), dict(tau=0.067, lo=600, hi=4500, r=1.1), 0, -5)]),
+  ("G", "Plate: a dull clank", [(K, ("m_plhit",), dict(tau=0.055, low=.4, lo=250, hi=4500), 0, 0), (K, ("m_plate",), dict(tau=0.050, low=.3, lo=250), 0, -4)])]),
  "hit.zero": (0.3, -23, "No damage", "Barely there. A soft pat that goes nowhere", [
-  ("Shrugged off", [(K, ("m_leath",), dict(tau=.07, hi=2000), 0, 0)]),
-  ("A pat", [(K, ("p_blk",), dict(tau=.07, hi=900, low=.7), 0, 0)]),
-  ("Brushed aside", [(K, ("z_cm",), dict(tau=.07, hi=2000), 0, 0)])]),
+  ("A", "Shrugged off", [(K, ("m_leath",), dict(tau=.07, hi=2000), 0, 0)]),
+  ("B", "A pat", [(K, ("p_blk",), dict(tau=.07, hi=900, low=.7), 0, 0)]),
+  ("C", "Brushed aside", [(K, ("z_cm",), dict(tau=.07, hi=2000), 0, 0)]),
+  ("E", "Shrugged off, lower", [(K, ("m_leath",), dict(tau=.08, hi=1600, r=.8), 0, 0)]),
+  ("F", "A buckle, barely", [(K, ("m_drop",), dict(tau=.05, hi=1800, low=.5), 0, 0)])]),
 }
 
-MORE = {
- "hit.fist": [
-  ("Knuckles: harder and bonier", [(K, ("p_head", 3), dict(tau=.05, hi=3500), 0, 0)]),
-  ("Body shot", [(K, ("p_light",), dict(tau=.05), 0, 0), (K, ("p_keep",), dict(tau=.05, hi=4000), 0, -2)]),
-  ("Hook: rounder and slower", [(K, ("p_body",), dict(tau=.06, r=.88, hi=3500), 0, 0), (K, ("p_perc",), dict(tau=.05), 0, -4)]),
-  ("Jab: the quickest", [(K, ("p_grit",), dict(tau=.032, r=1.18, hi=5000), 0, 0), (K, ("p_slap",), dict(tau=.03, hi=5000, r=.9), 0, -9)])],
- "hit.hammer": [
-  ("Warhammer: a tighter clang", [(K, ("p_ham", 2), dict(tau=.12, low=1, hi=3000), 0, 0), (K, ("q_anv", 0), dict(tau=.34, lo=500, hi=6000, r=.8), 0, -1)]),
-  ("Forge hammer: lower iron", [(K, ("p_ham", 3), dict(tau=.12, low=1, hi=3000), 0, 0), (K, ("q_anv", 2), dict(tau=.36, lo=400, hi=5500, r=.62), 0, 0)]),
-  ("Mace: a blunt blow with steel in it", [(K, ("b_bat", 0), dict(tau=.10, low=.8, hi=2000), 0, 0), (K, ("m_fpw", 1), dict(tau=.42, lo=600, hi=6000), 0, 3)]),
-  ("Bell-metal: the longest ring", [(K, ("m_door",), dict(tau=.12, low=1, hi=2500), 0, 0), (K, ("b_iron", 0), dict(tau=.34, lo=500, hi=6000, r=.45), 0, 1), (K, ("q_forge",), dict(tau=.44, lo=500, hi=5000, r=.8), 0, 3)])],
- "hit.staff": [
-  ("Knock, a little deeper", [(K, ("q_hwood", 3), dict(tau=.10, r=.72, hi=3200), 0, 0)]),
-  ("Crook: two woods together", [(K, ("b_spst", 3), dict(tau=.05, r=.85, hi=3500), 0, 0), (K, ("w_fence", 3), dict(tau=.08, hi=2500), 0, -4)]),
-  ("Cudgel: short and stout", [(K, ("q_hwood", 0), dict(tau=.08, r=.65, hi=3000), 0, 0), (K, ("b_wood2",), dict(tau=.04, r=.8, hi=3500), 0, -7)]),
-  ("Pole end: a hollow poke", [(K, ("q_plank", 1), dict(tau=.08, hi=3000), 0, 0), (K, ("w_hard", 1), dict(tau=.07, r=.85, hi=3000), 0, -2)])],
- "hit.crush": [
-  ("Quake: the floor rolls", [(K, ("q_quake", 1), dict(tau=.42, low=1, hi=1200), 0, 0), (K, ("p_stomp", 4), dict(tau=.16, r=.6, low=1), 0, -4)]),
-  ("Toppling: wood and weight", [(K, ("q_tree", 4), dict(tau=.34, low=1, hi=3500), 0, 0), (K, ("p_fallw",), dict(tau=.2, r=.7, low=1), 0, 0)]),
-  ("Stamp: straight down", [(K, ("q_erad", 3), dict(tau=.30, low=1, hi=3000), 0, 0), (K, ("p_huge",), dict(tau=.22, r=.7, low=1), 0, -2)]),
-  ("Landslide: stones after the blow", [(K, ("q_house", 0), dict(tau=.24, r=.6, low=1), 0, 0), (K, ("q_house", 5), dict(tau=.26, low=1, r=.8), 0, 0), (many, ("k_deb", [1, 3, 2], [.16, .27, .41, .55, .66]), dict(tau=.04, r=.8), 0, -10)])],
- "hit.sword": [
-  ("Steel on the bone: brighter", [(K, ("m_sw2",), dict(tau=.32, lo=1500), 0, 0)]),
-  ("Backhand cut: it slides, then rings", [(K, ("q_slide", 3), dict(tau=.12, lo=1800), 0, 0), (K, ("q_shing", 0), dict(tau=.32, lo=1500, lead=.03), .01, 0)]),
-  ("Short sword: a smaller ring", [(K, ("s_mach", 1), dict(tau=.26, lo=1500, r=1.12), 0, 0), (K, ("s_deep",), dict(tau=.05, lo=1200), 0, -7)]),
-  ("Greatsword: longer and lower steel", [(K, ("s_mach", 2), dict(tau=.38, lo=1100, r=.8), 0, 0), (K, ("s_blade1",), dict(tau=.07, lo=900, r=.85), 0, -5)])],
- "hit.axe": [
-  ("Into a trunk, a deeper bite", [(K, ("b_axe", 3), dict(tau=.045, low=.8, hi=2500, r=.88), 0, 0), (K, ("q_wbrk",), dict(tau=.05, r=.8), .06, -1)]),
-  ("Cleaver: a quick, wet chop", [(K, ("q_chop2",), dict(tau=.045, low=.8, hi=2500), 0, 0), (K, ("n_cel", 5), dict(tau=.05, r=.85), .055, -1)]),
-  ("Kindling: more splinter than weight", [(K, ("s_chop", 3), dict(tau=.045, low=.9, hi=2500), 0, 0), (K, ("w_pile", 1), dict(tau=.06, lo=500), .055, 0)]),
-  ("Two-hander", [(K, ("b_axe", 2), dict(tau=.05, low=1, hi=2200, r=.8), 0, 0), (K, ("q_branch",), dict(tau=.055, r=.8), .06, 0)])],
- "hit.dagger": [
-  ("In, in: drier", [(K, ("t_dag", 3), dict(tau=.022, lo=1500), 0, 0), (K, ("t_dag", 4), dict(tau=.025, lo=1500), .085, 0)]),
-  ("Dart: two hard little points", [(K, ("t_jca2",), dict(tau=.02, lo=1500), 0, 0), (K, ("t_arr5",), dict(tau=.025, lo=1500), .08, 0)]),
-  ("Shiv: rougher", [(K, ("t_dag", 2), dict(tau=.022, lo=1400, r=.9), 0, 0), (K, ("t_pmbb",), dict(tau=.025, lo=1400, r=.9), .085, 0)]),
-  ("Flurry: the fastest pair", [(K, ("s_blade4",), dict(tau=.02, lo=1500, r=1.15), 0, 0), (K, ("t_stab",), dict(tau=.022, lo=1500, r=1.12), .065, 0)])],
- "hit.spear": [
-  ("Boar spear: close and heavy", [(K, ("t_scrw", 1), dict(tau=.06, low=1, hi=2000), 0, 0), (K, ("t_dis", 5), dict(tau=.12, lo=500, hi=7000), .24, -1)]),
-  ("Trident: a wider wound", [(K, ("t_scrw", 3), dict(tau=.06, low=1, hi=2000), 0, 0), (K, ("q_pry", 1), dict(tau=.13, lo=500), .23, -1)]),
-  ("Halberd point: slower", [(K, ("t_punch",), dict(tau=.07, low=1, hi=1800, r=.82), 0, 0), (K, ("q_wmel", 4), dict(tau=.12, lo=500), .26, -1)]),
-  ("Harpoon: it does not want to come out", [(K, ("b_shov",), dict(tau=.07, low=1, hi=1800, r=.85), 0, 0), (K, ("q_water", 3), dict(tau=.10, lo=400, r=.8), .24, 0), (K, ("t_dis", 3), dict(tau=.10, lo=500, hi=7000), .33, -4)])],
- "hit.bite": [
-  ("Hound: quick, hard crunches", [(K, ("e_mon",), dict(tau=.08, low=.8, hi=2500, r=1.15), 0, -4), (K, ("e_cf",), dict(tau=.05, r=.8), .10, 1), (K, ("q_ice", 0), dict(tau=.08), .21, 0)]),
-  ("Gristle: slower, chewier", [(K, ("q_tail", 1), dict(tau=.09, low=.8, hi=2500), 0, -5), (K, ("n_dry",), dict(tau=.06, r=.7), .12, 0), (K, ("q_nuts", 0), dict(tau=.08, r=.7), .25, 1)]),
-  ("Whole mouthful", [(K, ("q_dog", 0), dict(tau=.08, low=.8, hi=2500), 0, -4), (K, ("q_nuts", 3), dict(tau=.05, r=.8), .11, 0), (K, ("q_apl",), dict(tau=.08, r=.75), .23, 1)]),
-  ("Wet and splintering", [(K, ("e_juicy", 2), dict(tau=.06, r=.65), 0, -4), (K, ("n_snap", 1), dict(tau=.05, r=.6), .11, 1), (K, ("e_jcrk", 0), dict(tau=.09, r=.75), .23, 1)])],
- "hit.swarm": [
-  ("Gnats: the smallest", [(many, ("q_skit", [0, 2], [0, .04, .09, .13, .18, .22, .27, .33, .38, .44, .5]), dict(tau=.012, lo=1200, r=.8), 0, 0)]),
-  ("Beetles: clicking as they bite", [(many, ("q_snip", [0, 1, 2, 3, 4, 5], [0, .05, .11, .16, .21, .28, .33, .4, .47]), dict(tau=.015, lo=1200, r=.6), 0, 0)]),
-  ("Roaches: dry and busy", [(many, ("n_crep", [0, 1], [0, .05, .09, .15, .2, .26, .3, .37, .42, .49]), dict(tau=.018, lo=1200, r=1.2), 0, 0)]),
-  ("Hornets: heavier stings", [(many, ("q_anf", [4, 2, 5, 0], [0, .06, .12, .17, .24, .3, .37, .45]), dict(tau=.02, lo=1000, r=.7), 0, 0)])],
- "hit.claw": [
-  ("Harpy: ripping sailcloth", [(K, ("q_carp", 4), dict(tau=.035, r=1.0, lo=500), 0, 0), (K, ("q_carp", 0), dict(tau=.035, r=.85, lo=500), .075, 0), (K, ("q_carp", 3), dict(tau=.11, r=.7, lo=400), .15, 0)]),
-  ("Bear: wetter and heavier", [(K, ("q_pine",), dict(tau=.035, r=1.0, lo=500), 0, 0), (K, ("q_ripa",), dict(tau=.035, r=.9, lo=500), .075, 0), (K, ("q_guts",), dict(tau=.12, r=.85, lo=400), .15, 0)]),
-  ("Ragged, a little lower", [(K, ("q_box", 0), dict(tau=.035, r=1.0, lo=450), 0, 0), (K, ("q_box", 3), dict(tau=.035, r=.88, lo=450), .075, 0), (K, ("q_box", 5), dict(tau=.11, r=.78, lo=350), .15, 0)]),
-  ("Long rake, slower", [(K, ("q_tsh", 3), dict(tau=.04, r=1.1, lo=500), 0, 0), (K, ("q_tsh", 5), dict(tau=.04, r=.95, lo=500), .085, 0), (K, ("q_tsh", 4), dict(tau=.14, r=.78, lo=400), .17, 0)])],
- "hit.pincer": [
-  ("Crab, smaller", [(K, ("h_pep", 0), dict(tau=.02, r=1.05, lo=400), 0, -2), (K, ("h_pep", 1), dict(tau=.03, r=.95, lo=400), .10, 0)]),
-  ("Mantis: thin and sharp", [(K, ("q_cab", 0), dict(tau=.022, r=.8, lo=400, hi=5500), 0, -2), (K, ("q_cab", 3), dict(tau=.035, r=.75, lo=400, hi=5500), .11, 0)]),
-  ("Great claw, slower", [(K, ("q_heads",), dict(tau=.025, r=.95, lo=350, hi=4500), 0, -2), (K, ("n_poly", 1), dict(tau=.05, lo=350, hi=4500), .13, 0)]),
-  ("Lobster, lighter", [(K, ("w_saw", 0), dict(tau=.022, r=1.1, lo=400, hi=5000), 0, -2), (K, ("q_snapv", 1), dict(tau=.035, r=.65, lo=400, hi=5000), .11, 0)])],
- "hit.lash": [
-  ("Bullwhip, longer and lower", [(rush, ("q_whip", 1), dict(r=.85), 0, -5), (K, ("q_whip", 0), dict(tau=.07, lead=.004, lo=500, r=.82), .14, 0)]),
-  ("Rope end", [(rush, ("q_bambo", 3), {}, 0, -5), (K, ("l_flog", 0), dict(tau=.05, low=.1, lo=500), .13, 0), (K, ("c_fast", 0), dict(tau=.025, lo=1200), .13, -4)]),
-  ("Lighter chain", [(rush, ("q_bambo", 5), {}, 0, -5), (K, ("l_chain", 1), dict(tau=.10, lo=900, hi=7000, r=.75), .13, 0), (K, ("q_sling",), dict(tau=.025, low=.1, lo=700), .13, -4)]),
-  ("Switch, doubled", [(rush, ("l_rope",), dict(r=1.2, lo=1200), 0, -5), (K, ("q_spurt",), dict(tau=.03, lo=1000), .11, 0), (K, ("q_whip", 0), dict(tau=.03, lead=.004, lo=1200, r=1.25), .15, -2)])],
- "hit.tentacle": [
-  ("Eel: long and slick", [(K, ("l_tail", 0), dict(tau=.15, low=.7, hi=1500, r=.9), 0, 0), (many, ("g_tom", [0, 3, 1], [.24, .31, .37]), dict(tau=.03, hi=3500, r=.7), 0, -6)]),
-  ("Slap, heavier", [(K, ("p_smash",), dict(tau=.13, low=.8, hi=1600, r=.82), 0, 0), (many, ("q_orng", [1, 3, 0], [.24, .3, .36, .44]), dict(tau=.025, hi=3500, r=.55), 0, -6)]),
-  ("Slime, thicker", [(K, ("g_b22",), dict(tau=.14, r=.55, hi=2000), 0, 0), (many, ("g_b63", [0, 2, 1], [.23, .3, .38]), dict(tau=.03, hi=3000, r=.6), 0, -5)]),
-  ("Mud: a dull, sticky blow", [(K, ("g_mud",), dict(tau=.14, low=.7, hi=1500, r=.8), 0, 0), (many, ("g_splt", [1, 0], [.23, .3, .39]), dict(tau=.03, hi=3000, r=.5), 0, -6)])],
- "hit.blocked": [
-  ("Shield, square on, longer", [(K, ("m_shield", 0), dict(tau=0.084, low=.5, lo=250, hi=4500), 0, 0)]),
-  ("Caught on the rim", [(K, ("m_parry",), dict(tau=0.059, low=.4, lo=250, hi=4500), 0, 0), (K, ("m_shield", 1), dict(tau=0.067, lo=600, hi=4500, r=1.1), 0, -5)]),
-  ("Plate: a dull clank", [(K, ("m_plhit",), dict(tau=0.055, low=.4, lo=250, hi=4500), 0, 0), (K, ("m_plate",), dict(tau=0.050, low=.3, lo=250), 0, -4)]),
-  ("Great shield: lower", [(K, ("m_shield", 2), dict(tau=0.084, low=.6, lo=180, hi=3800, r=.8), 0, 0)])],
- "hit.zero": [
-  ("A sleeve", [(K, ("z_cloth",), dict(tau=.06, hi=2000, low=.4), 0, 0)]),
-  ("Shrugged off, lower", [(K, ("m_leath",), dict(tau=.08, hi=1600, r=.8), 0, 0)]),
-  ("A buckle, barely", [(K, ("m_drop",), dict(tau=.05, hi=1800, low=.5), 0, 0)])],
+
+D = dict
+ONE = {   # letter, description, layers (recording, seconds, options, dB), fall, rise
+ "hit.dagger": (0.2, -19, "Dagger", "One small, fast blade: a slice, or a point going in. Thin and bright, over at once", [
+  ("A", "Stab: the blade slides in and stops", [("t_stab", .05, D(lo=1200, low=0), 0)], .028, .03),
+  ("B", "Stab: short and firm", [("t_dag", 2.40, D(lo=1000, low=0), 0)], .028, .015),
+  ("C", "Stab: a little deeper", [("t_dag", 3.93, D(lo=900, low=0, r=.9), 0)], .032, .015),
+  ("D", "Stab, with the swing in it", [("t_dag", 0.0, D(lo=1200, low=0), 0), ("d_jcs2", .02, D(lo=1200), -7)], .028, .025),
+  ("E", "Slice: quick and light", [("d_jcs1", .03, D(lo=1200), 0), ("d_slc", .69, D(lo=1200), -2)], .03, .025),
+  ("F", "Slice: a cut that runs a little", [("d_cbx", 7.46, D(lo=1200, r=1.2), 0), ("t_dag", 4.72, D(lo=1200, low=0), -2)], .035, .02),
+  ("G", "Slice: thin steel, the brightest", [("d_mr34", .06, D(lo=1800), 0), ("t_pmbb", .10, D(lo=1200, low=0), -1)], .028, .02),
+  ("H", "Slice: a wet, clean opening", [("q_wmel", 7.29, D(lo=1100, r=1.35), 0), ("t_dag", 1.28, D(lo=1500, low=0), -3)], .035, .015)]),
+ "hit.spear": (0.36, -16, "Spear", "One deep thrust. A dull, dry thud with a point on the front of it", [
+  ("A", "Your pick from round 51, with the wet part taken off", None, 0, 0),
+  ("B", "Driven in: the longest of these", [("t_xbow", .28, D(low=1, hi=1500), 0)], .055, .02),
+  ("C", "Your pick with a harder point", [("t_scrw", 7.91, D(low=1, hi=1500), 0), ("y_nail", 2.06, D(lo=300, hi=3500), -9)], .045, .01),
+  ("D", "Pike: the heaviest", [("b_shov", .10, D(low=1, hi=1300, r=.9), 0), ("t_arr5", .14, D(lo=300, hi=3500), -9)], .06, .012),
+  ("E", "Quick thrust", [("t_punch", .05, D(low=1, hi=1600), 0), ("t_jca2", 0.0, D(lo=700, hi=4000), -14)], .04, .008),
+  ("F", "Lance: slower and lower", [("t_scrw", 2.68, D(low=1, hi=1500, r=.8), 0), ("t_xbow", .28, D(low=1, hi=1300, r=.85), -5)], .06, .012),
+  ("G", "Boar spear: short and blunt", [("t_scrw", .74, D(low=1, hi=1600), 0)], .045, .01),
+  ("H", "Javelin: it arrives", [("t_scrw", .19, D(low=1, hi=1500), 0), ("t_arr5", .14, D(lo=300, hi=3500, r=.8, tau=.03), -8)], .05, .01)]),
+ "hit.bite": (0.45, -15.5, "Great jaws", "Jaws shut on bone: one big crunch, full of splinters", [
+  ("A", "Clean, hard crunch", [("e_hard5", .12, D(r=.75), 0), ("e_mon", .81, D(low=1, hi=700), -4)], .085, .012),
+  ("B", "Bone giving way", [("n_leek", .25, D(r=.75), 0), ("q_tail", 1.05, D(low=1, hi=600), -5)], .10, .01),
+  ("C", "Wet jaws, close up", [("j_zom", .44, D(r=.8, low=.8), 0), ("e_juicy", 0.0, D(r=.7), -2)], .085, .02),
+  ("D", "Heavy: a body in the mouth", [("j_hvy", .48, D(r=.85, low=1), 0), ("e_mon", .81, D(low=1, hi=700, r=.85), -5)], .10, .01),
+  ("E", "Thick and splintering", [("j_leek", .18, D(r=.75, tau=.07), 0), ("j_cbk", .21, D(low=1, hi=800, r=.7), -5)], .09, .01),
+  ("F", "Dry crack", [("n_b34", .25, D(r=.55), 0), ("q_dog", .12, D(low=1, hi=700), -5)], .09, .012),
+  ("G", "Gristle: lower and chewier", [("e_celb", .22, D(r=.65), 0), ("q_tail", .51, D(low=1, hi=600), -5)], .11, .02),
+  ("H", "Brittle: ribs", [("h_brk", .21, D(r=.7), 0), ("n_dry", 0.0, D(r=.7, low=.8), -3), ("q_dog", .12, D(low=1, hi=600, r=.8), -3)], .10, .012)]),
+ "hit.claw": (0.5, -16, "Claws", "One long raking tear. It opens at once and keeps tearing", [
+  ("A", "Long rake, from round 51 B", [("q_tsh", 0.4, D(lo=700, r=.9), 0), ("r_c44", .02, D(lo=700, r=.8), -3)], .09, .02),
+  ("B", "Hide, from round 51 C", [("c_crr", .89, D(lo=600, r=.8), 0), ("s_rip", .34, D(lo=600, r=.8), -2), ("d_rip", .33, D(lo=800, r=.7), -3)], .08, .015),
+  ("C", "Ragged and wide", [("r_box2", 1.62, D(lo=700, r=.8), 0), ("r_mag", .39, D(lo=800, r=.8), -3)], .09, .015),
+  ("D", "Deep: the lowest tear", [("r_env", 6.89, D(lo=500, r=.9), 0), ("q_guts", .10, D(lo=600), -3)], .10, .015),
+  ("E", "Talons: thin and fast", [("r_craft", 12.71, D(lo=1000, hi=8000, r=.8), 0), ("r_c13", .07, D(lo=800, r=.8), -3)], .07, .015),
+  ("F", "Sailcloth", [("q_carp", .30, D(lo=700, r=.8), 0), ("r_craft", 4.30, D(lo=800, hi=8000, r=.7), -4)], .09, .015),
+  ("G", "Bark and skin", [("r_wood", .26, D(lo=600, r=.85), 0), ("r_skin", 2.26, D(lo=700, r=.8), -2)], .09, .015),
+  ("H", "Smooth: one clean pull", [("r_prp", .38, D(lo=700, hi=8000, r=.75), 0), ("r_card", .94, D(lo=700, r=.8), -4)], .10, .02)]),
+ "hit.pincer": (0.16, -19.5, "Pincers", "One hard snap of shell. Tiny, dry and hollow", [
+  ("A", "Crab: hollow shell", [("h_pep", .77, D(r=.75, lo=500, low=0, hi=5000), 0)], .016, .006),
+  ("B", "Great claw: heavier", [("q_heads", .14, D(lo=500, low=0, hi=4500), 0), ("j_crab9", 0.0, D(lo=700, low=0, hi=6000), -7)], .02, .006),
+  ("C", "Knock of two shells", [("s_bil", 1.05, D(lo=600, low=0, hi=6000, r=.9), 0)], .02, .006),
+  ("D", "Lobster: loud", [("w_saw", .75, D(lo=600, low=0, hi=5000), 0), ("n_poly", 1.53, D(lo=700, low=0, hi=6000, r=.7), -3)], .018, .006),
+  ("E", "Dry snap", [("s_snap9", .35, D(lo=700, low=0, hi=6000, r=.75), 0)], .016, .006),
+  ("F", "Beetle: small and tight", [("q_bark", 0.0, D(lo=700, low=0, hi=6000, r=.8), 0)], .014, .006),
+  ("G", "Cracking shut", [("q_cab", 2.16, D(lo=600, low=0, hi=6000, r=.7), 0), ("s_umb", .25, D(lo=700, low=0, hi=6000, r=.8), -6)], .018, .006),
+  ("H", "Old shell: lowest", [("s_bil", .21, D(lo=350, low=0, hi=3500), 0), ("h_pep", .77, D(r=.6, lo=450, low=0), -3)], .022, .006)]),
+ "hit.lash": (0.36, -16.5, "Whip", "One crack, with the air still in it", [
+  ("A", "Bullwhip", [("q_whip", 0.0, D(lo=900, low=0, tau=.03), 0)], .035, .07),
+  ("B", "Whip: a rounder snap", [("w_whip21", .10, D(lo=500, low=0, tau=.05), 0)], .04, .06),
+  ("C", "Leather strap", [("l_flog", .0, D(lo=800, low=0), 0), ("w_strap", .23, D(lo=900), -6)], .045, .06),
+  ("D", "Switch: thin and stinging", [("q_sling", 0.0, D(lo=900, low=0, tau=.03), 0), ("w_pole", .76, D(lo=900, tau=.03), -3)], .035, .06),
+  ("E", "Chain", [("l_chain", 0.0, D(lo=900, hi=8000, r=.85, tau=.09), 0), ("w_rope3", .66, D(lo=400, hi=4000), -5)], .08, .06),
+  ("F", "Rope end", [("l_flog", 1.5, D(lo=700, low=0, r=.85), 0), ("w_rwf", 3.12, D(lo=400), -4)], .05, .06),
+  ("G", "Bullwhip, longer and lower", [("q_whip", 0.0, D(lo=600, low=0, r=.8, tau=.04), 0), ("w_whip21", .10, D(lo=500, r=.8, tau=.06), -5)], .055, .075),
+  ("H", "Tail of a whip: quickest", [("w_whip21", .10, D(lo=900, low=0, r=1.3), 0), ("q_whip", 0.0, D(lo=1500, low=0, r=1.2), -3)], .035, .05)]),
+ "hit.tentacle": (0.5, -16, "Tentacles and tails", "One heavy, wet slap. Dark and soft, and it clings a moment", [
+  ("A", "Fat and wet", [("g_mud", .06, D(low=.8, hi=1800), 0), ("g_b22", 1.27, D(hi=2500, r=.8), -4)], .12, .02),
+  ("B", "Slick: the softest", [("x_b16", .04, D(low=.8, hi=1800, r=.85), 0), ("g_jel", .07, D(hi=2500, r=.6), -6)], .11, .015),
+  ("C", "Heavy: a whole limb", [("p_smash", 0.0, D(low=.8, hi=1600), 0), ("g_b05", .17, D(hi=2500, r=.7), -4)], .12, .02),
+  ("D", "Tail: long and meaty", [("l_tail", .13, D(low=.8, hi=1600), 0), ("x_tomq", 1.12, D(hi=2500, r=.6), -6)], .15, .03),
+  ("E", "Slap and spray", [("x_fg49", .06, D(hi=2500, r=.6), 0), ("x_wb11", .06, D(low=.8, hi=1200), 0)], .11, .02),
+  ("F", "Thick and sticky", [("x_js1", 2.48, D(hi=2200, r=.7), 0), ("x_wb4", .06, D(low=.8, hi=1200), -1)], .13, .02),
+  ("G", "Off the water", [("x_fish", .08, D(hi=2500, r=.6), 0), ("x_wb14", .11, D(low=.8, hi=1200), -1)], .13, .02),
+  ("H", "Dull and deep", [("g_mud", .06, D(low=1, hi=1300, r=.75), 0), ("g_splt", 0.0, D(hi=1800, r=.5), -8)], .14, .025)]),
 }
-for _k, _t in MORE.items():
-    KINDS[_k][4].extend(_t)
+SHAPE = {"hit.claw": dict(hold=.11), "hit.lash": dict(air=.3, hold=.006), "hit.pincer": dict(hold=.004), "hit.dagger": dict(hold=.02), "hit.tentacle": dict(hold=.03)}
 
 
 def main():
     meta = []
-    for ev, (n, lufs, name, desc, takes) in KINDS.items():
-        for i, (text, layers) in enumerate(takes):
-            CUR[:] = [ev, "ABCDEFGH"[i]]
-            L = [(fn(*a, **o), at, db) for fn, a, o, at, db in layers]
-            p = os.path.join(OUT, "%s_%s.wav" % (ev.replace(".", "_"), "ABCDEFGH"[i]))
-            LC.dsp.save(p, LC.build(n, L, lufs, fade=min(0.15, n * 0.3), top=10000, low=45))
-            meta.append({"event": ev, "take": "ABCDEFGH"[i], "name": name, "desc": desc, "text": text, "path": os.path.basename(p)})
-    json.dump({"takes": meta, "sources": {k: sorted(f for f, o in OWNER.items() if o == k) for k in KINDS}}, open(os.path.join(OUT, "meta.json"), "w"), indent=1, ensure_ascii=False)
-    print(len(meta), "takes from", len(OWNER), "recordings, none shared")
+
+    def put(ev, n, lufs, name, desc, letter, text, L, picked):
+        p = os.path.join(OUT, "%s_%s.wav" % (ev.replace(".", "_"), letter))
+        LC.dsp.save(p, LC.build(n, L, lufs, fade=min(0.15, n * 0.3), top=10000, low=45))
+        meta.append({"event": ev, "take": letter, "name": name, "desc": desc, "text": text, "path": os.path.basename(p), "picked": picked})
+    for ev, (n, lufs, name, desc, takes) in PICKED.items():
+        for letter, text, layers in takes:
+            CUR[:] = [ev, letter]
+            put(ev, n, lufs, name, desc, letter, text, [(fn(*a, **o), at, db) for fn, a, o, at, db in layers], ev not in ("hit.blocked", "hit.zero"))
+    for ev, (n, lufs, name, desc, takes) in ONE.items():
+        for letter, text, layers, tau, rise, *more in takes:
+            CUR[:] = [ev, letter]
+            y = one(layers, tau, rise, **SHAPE.get(ev, {})) if layers else K("t_scrw", 2, tau=.06, low=1, hi=2000)
+            put(ev, n, lufs, name, desc, letter, text, [(y, 0, 0)], False)
+    json.dump({"takes": meta, "sources": {k: sorted(f for f, o in OWNER.items() if o == k) for k in list(PICKED) + list(ONE)}}, open(os.path.join(OUT, "meta.json"), "w"), indent=1, ensure_ascii=False)
+    print(len(meta), "takes from", len(OWNER), "recordings, none shared; fill", FILL)
 
 
 if __name__ == "__main__":

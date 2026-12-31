@@ -1,4 +1,4 @@
-import sys,json,numpy as np;sys.path.insert(0,'/home/claude/ostium/tools/audio');import dsp
+import sys,json,numpy as np;import os;sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))));import dsp
 from scipy.signal import stft
 def mel(n=26,N=1025,sr=48000):
     m=lambda f:2595*np.log10(1+f/700);im=lambda q:700*(10**(q/2595)-1);p=im(np.linspace(m(60),m(12000),n+2));f=np.linspace(0,sr/2,N);return np.array([np.clip(np.minimum((f-p[i])/(p[i+1]-p[i]),(p[i+2]-f)/(p[i+2]-p[i+1])),0,None) for i in range(n)])
@@ -17,6 +17,5 @@ def run(M,base):
     pr=sorted((C[i,j],K[i],K[j]) for i in range(len(K)) for j in range(i));print('  ',[(round(a,2),b,c) for a,b,c in pr[:7]])
     for i,m in enumerate(M):
         if nn[i]!=k[i]: print('   mix-up',m['event'],m['take'],'->',nn[i],M[int(np.argmin(D[i]))]['take'],round(D[i].min(),2))
-old=[m for m in json.load(open('../c53/out/meta.json')) if m['event'].startswith('hit')]
-print('FIRST');run(old,'../c53/out/')
-print('NOW');run(json.load(open('out/meta.json'))['takes'],'out/')
+base=sys.argv[1].rstrip('/')+'/'   # python3 distinct.py BUILD_OUT
+run(json.load(open(base+'meta.json'))['takes'],base)
