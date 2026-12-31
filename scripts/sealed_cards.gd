@@ -366,6 +366,8 @@ class Wax extends Node2D:
 			if t > 0.0 and t < 1.0:
 				_star(g[0], rad * 0.30 * sin(t * PI), Color(1.0, 0.95, 0.80, sin(t * PI)))
 	func _star(p: Vector2, r: float, c: Color) -> void:
+		if r < 0.5:                                             # too small to be a shape
+			return
 		for a in [0.0, PI * 0.5]:
 			var d := Vector2.from_angle(a + 0.12)
 			var n := d.orthogonal()
@@ -442,5 +444,7 @@ class Glitter extends Node2D:
 			var p: Vector2 = b[0] + b[1] * (1.0 - pow(1.0 - t, 2.4)) * 0.62 + Vector2(0, 26.0 * t * t)
 			var k := (0.55 + 0.45 * sin(age * 26.0 + b[3])) * (1.0 - t)
 			var s: float = b[4] * (0.7 + 0.6 * k)
+			if s < 0.3:
+				continue
 			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -s * 1.5), p + Vector2(s * 0.45, 0), p + Vector2(0, s * 1.5), p + Vector2(-s * 0.45, 0)]), Color(col, k))
 			draw_colored_polygon(PackedVector2Array([p + Vector2(-s, 0), p + Vector2(0, s * 0.3), p + Vector2(s, 0), p + Vector2(0, -s * 0.3)]), Color(col, k * 0.8))
