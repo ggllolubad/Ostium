@@ -206,9 +206,18 @@ func _choose(k: String, j := -1) -> void:
 const LOOKS := {"gold": "coins_gold", "food": "food", "light": "light", "medicine": "medicine", "tools": "tools"}
 
 func _won(gains: Array) -> void:
-	var c: Array = P.get("won", [800, 760])
+	var c0 = P.get("won", [800, 760])                          # where what was won lies: one place, or one for each choice
+	var c: Array = c0.get(chosen, [800, 760]) if c0 is Dictionary else c0
+	var tint := Color(String(P.get("tint", "f0ebe6")))         # the light it lies in
+	var low = P.get("won_name", 62)
+	var big := float(P.get("won_big", 0.82))
+	var in_ := Control.new()                                   # what stands inside something is hidden below its rim (`won_clip`: how far down it can be seen)
+	in_.size = Vector2(size.x, float(P.get("won_clip", size.y)))
+	in_.clip_contents = P.has("won_clip")
+	in_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(in_)
 	var sh := Node2D.new()
-	add_child(sh)
+	in_.add_child(sh)
 	var n_ := gains.size()
 	for i in n_:
 		var g: Dictionary = gains[i]
@@ -218,12 +227,12 @@ func _won(gains: Array) -> void:
 		sh.add_child(glow)
 		var t := SpoilsThing.new()
 		var what := String(LOOKS.get(g.icon, g.icon))
-		t.lay(what, at, 0.95 if SpoilsThing.known(what) else 0.8, [-7.0, 5.0, -3.0][i % 3], Color(0.94, 0.92, 0.90), sh)
-		sh.add_child(t)
+		t.lay(what, at, big * (1.0 if SpoilsThing.known(what) else 0.84), [-7.0, 5.0, -3.0][i % 3], tint, sh)
+		in_.add_child(t)
 		var l := LaidInk.paint(UiStyle.label(String(g.name), 27, UiStyle.font_sc, COIN))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.size = Vector2(240, 34)
-		l.position = at + Vector2(-120, float(P.get("won_name", 62)))
+		l.position = at + Vector2(-120, float(low.get(chosen, 62) if low is Dictionary else low))
 		add_child(l)
 		var b := Control.new()
 		b.position = at - Vector2(80, 70)

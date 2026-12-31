@@ -43,7 +43,7 @@ for i, (n, opt) in enumerate(C['things'].items()):
     lit = im * (.95 * a_ + .22 * near)[..., None] * np.clip(1 - im.max(2, keepdims=True), 0, 1) ** .8 + np.array([1., .62, .28], np.float32) * e * (.14 + im) * .9; lit = np.clip(np.minimum(lit, 1 - im), 0, 1); J['lit'][n] = cut((lit * 255 + .5).astype(np.uint8), np.where(lit.max(2) > .014, 1., 0.), 'lit_' + n, .6)
     s = cv2.resize(a, hit.shape[::-1], interpolation=cv2.INTER_AREA) > .3; dt = cv2.distanceTransform((~s).astype(np.uint8), cv2.DIST_L2, 5); w = (dt < 5) & (dt < far); hit[w] = i + 1; far = np.minimum(far, dt); ys, xs = np.where(s); J.setdefault('box', {})[n] = [int(xs.min() * 4 - 160), int(ys.min() * 4 - 100), int((xs.max() - xs.min() + 1) * 4), int((ys.max() - ys.min() + 1) * 4)]
     B = draw(n, WIN); d = np.abs(B.astype(np.int16) - G).max(2) > 7; al = soft(d, 5 * k); J['after'][n] = cut(np.dstack([B, (al * 255).astype(np.uint8)]), al, 'after_' + n)
-Image.fromarray(hit).save(OUT + '/hit.png'); J['order'] = list(C['things']); J['won'] = C.get('won', [800, 760]); J['won_name'] = C.get('won_name', 62)
+Image.fromarray(hit).save(OUT + '/hit.png'); J['order'] = list(C['things']); J['won'] = C.get('won', [800, 760]); J['won_name'] = C.get('won_name', 62); J['tint'] = C.get('tint', 'f0ebe6'); J['won_big'] = C.get('won_big', .82); J.update({k_: C[k_] for k_ in ('won_clip',) if k_ in C})
 # ---- where the words lie
 e, R, F = cam[:3], cam[3:12].reshape(3, 3), cam[12]
 def see(p): q = R @ (np.asarray(p, float) - e); u = 300 + F * q[0] / q[2]; v = 270 - F * q[1] / q[2]; return (u - cx) / U + 800, (v - cy) / U + 500
