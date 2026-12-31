@@ -53,7 +53,7 @@ The rules are finished and on this branch, folded in from `endless-mode` as one 
 - **The waystone:** `EndlessUi.mark(ui)`. Keep its first line, `Endless.reach_mark()`: it banks everything, and is safe to call again. The three vows are `Endless.d().offer`, each `{vow, again, reward}`; words from `Endless.vow()`, `vow_text()`, `reward_name()`, `reward_text()`. Swear with `Endless.go_on(i)`, go home with `ui.show_end`, what home pays is `Endless.worth_now()`.
 - **Pictures of all its pages:** `tests/endless_shot.gd` clicks through them.
 
-**Released to `sharp-4k`** (`LIVE` is true there; it reaches players when Cole says yes to `living-ink`). The lines that went with it (the commits before it say `Patch-Note: none`):
+**All of it is in (2026-12-30, night); only the switch is left.** `LIVE` stays false until Cole has played it and says yes, so that no other release carries it out by accident. Then: set it to true in a commit of its own, with these lines (the commits before it say `Patch-Note: none`):
 
     Patch-Note: New mode: the Endless Descent. Walk world after world in shuffled order. At every ruler slain you reach a save point: go home with everything, or swear one of three vows, take the reward beside it and go on.
     Patch-Note: Ostia from an Endless Descent grows with every room and every world cleared, and is paid even if the company falls.

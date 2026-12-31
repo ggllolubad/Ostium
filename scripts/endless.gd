@@ -264,7 +264,7 @@ static func reward_name(rw: Dictionary) -> String:
 static func reward_text(rw: Dictionary) -> String:
 	match String(rw.kind):
 		"purse": return "%d gold." % PURSE
-		"larder": return "%d Food, %d Light, %d Medicine and %d Tools." % [LARDER.food, LARDER.light, LARDER.medicine, LARDER.tools]
+		"larder": return "%d Food, %d Light, %d Medicine, %d Tool%s." % [LARDER.food, LARDER.light, LARDER.medicine, LARDER.tools, "" if int(LARDER.tools) == 1 else "s"]
 		"whet": return "Every hero upgrades a card."
 		"relic": return String(Run.C.relics[rw.relics[0]].text)
 		"gear": return "Rare gear for every hero."

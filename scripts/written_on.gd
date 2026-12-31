@@ -171,7 +171,7 @@ static func heading(on: Control, t: String, sub: String, at := Vector2(800, 88),
 	var near := TableSet.Cam.new()
 	near.read(CampScene.table().near)
 	var q := shared(on)
-	lay(q[0], q[1], net(d.face, near, at - Vector2(d.at[0], d.at[1]), Vector2(d.at[0], d.at[1]), k), [[t, 37, Color("84190f")], [sub, 23, Color("2e1c14"), true]], 1.0)
+	lay(q[0], q[1], net(d.face, near, at - Vector2(d.at[0], d.at[1]), Vector2(d.at[0], d.at[1]), k), [[t, 45.0 * k, Color("84190f")], [sub, 29.0 * k, Color("2e1c14"), true]], 1.0)
 
 ## One sheet of words for everything that is written on things of a screen, and one ink for it: [sheet, nets]. Two inks over one another would write each word twice.
 static func shared(on: Control) -> Array:
@@ -188,6 +188,40 @@ static func shared(on: Control) -> Array:
 		ink.nets = q[1]
 		on.add_child(ink)).call_deferred()
 	return q
+
+## A button that is a slip of paper: its words are ink on it, and turn red under the pointer.
+static func order(b: Button, tint := Color(0.92, 0.88, 0.82)) -> void:
+	if not known("tag") or b.get_parent() == null:
+		return
+	var g := thing("tag", tint)
+	var d: Dictionary = things().tag
+	g.scale = Vector2((b.size.x + 30.0) / float(d.w[0]), (b.size.y + 20.0) / float(d.w[1]))
+	g.position = b.position + b.size * 0.5 - (Vector2(d.o[0], d.o[1]) + Vector2(d.w[0], d.w[1]) * Vector2(0.5, 0.56)) * g.scale
+	b.get_parent().add_child(g)
+	b.get_parent().move_child(g, b.get_index())
+	b.add_theme_color_override("font_color", Color("2e1c14"))
+	b.add_theme_color_override("font_hover_color", Color("9c2114"))
+	b.add_theme_color_override("font_pressed_color", Color("6a1008"))
+	b.add_theme_color_override("font_disabled_color", Color("2e1c14", 0.45))
+	b.add_theme_constant_override("outline_size", 0)
+	b.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	b.mouse_entered.connect(func(): if not b.disabled and is_instance_valid(g): g.modulate = Color(1.14, 1.10, 1.02))
+	b.mouse_exited.connect(func(): if is_instance_valid(g): g.modulate = Color.WHITE)
+
+## How many there are of a card: a scrap of paper on its corner.
+static func count(on: Node, n: int, at: Vector2, k := 1.0) -> void:
+	if known("count"):
+		var g := thing("count", Color(0.98, 0.95, 0.90))
+		g.position = at
+		g.scale = Vector2(k, k)
+		on.add_child(g)
+	var l := UiStyle.label("\u00d7%d" % n, int(29 * k), UiStyle.font_sc, Color("7c1a10"))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	l.set_meta("no_flair", true)
+	on.add_child(l)
+	l.size = Vector2(70, 40) * k
+	l.position = at - l.size * Vector2(0.5, 0.54)
 
 ## A thing of the pages laid on a floor or a blanket seen from above.
 static func set_down(on: Node, id: String, at: Vector2, k := 1.0, turn := 0.0, tint := Color(0.92, 0.88, 0.82)) -> void:

@@ -113,6 +113,13 @@ def quick():
     def face_(q, x, y, z, c, tilt=0.):
         f = lambda m: m.rot('x', tilt).rot('y', q).move(x, y, z); b.add(f(cd()), 'hide', '#cbb98c', '#8d7a52', shine=.08); b.add(f(box(-w / 2 + .004, w / 2 - .004, .0030, .0044, -d / 2 + .004, d / 2 - .004, .0008)), 'hide', c[0], c[1], shine=.12, ink=.5); b.brass(f(add([tube([(-w * .36, .0050, -d * .40), (w * .36, .0050, -d * .40), (w * .36, .0050, d * .40), (-w * .36, .0050, d * .40)], .0011, 5, closed=True), tube([(np.cos(t) * w * .18, .0050, np.sin(t) * w * .18) for t in np.linspace(0, 6.283, 21)[:-1]], .0014, 5, closed=True)])))
     face_(12, -.058, .0495, .012, ('#5a2c22', '#331712')); face_(-24, .074, .004, -.020, ('#5a2c22', '#331712')); face_(-47, .128, .008, -.050, ('#5a2c22', '#331712'), 3.); return turn(b, lambda m: m.move(MID[0], .0135, MID[1]))
+def slip_of(i, w, d, tab):
+    """a stiff slip of paper on the ground: its corners lifted, one of them turned over, each a little other than the next"""
+    b = kit.B(); r = rng(31 + i); P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .009, .0018, 121 + 7 * i); h = r.uniform(.006, .020, 4); c = r.uniform(-.25, .25) * w
+    ris = lambda u, v: .0032 * (1 + geo.fbm(np.stack([u * 14, v * 14, 0 * u + i], -1), 5 + i, 3)) + .0040 * np.exp(-((u - c - .1 * v) / .007) ** 2) + sum(h[k] * np.clip(a * u / (w / 2) + e * v / (d / 2) - 1.15, 0, 1) ** 1.4 * 2.2 for k, (a, e) in enumerate(((-1, -1), (1, -1), (1, 1), (-1, 1))))
+    b.add(tk.sheet(P, .003, .0034, ris, .007, 5 + i, .0016), 'sheet', '#dccca4', '#8f7a52', (0, 0, 0, .6), shine=.04); f = lambda m: m.rot('y', (-2.5, 1.5, 3.)[i % 3]).move(MID[0], .0135, MID[1]); a, e = w * .47, d * .45; TAB[tab] = f(Mesh(A([[-a, .006, e], [a, .006, e], [a, .006, -e], [-a, .006, -e]]), np.zeros((0, 3), int))).V.tolist(); return turn(b, f)
+
+
 def note():
     """a slip of paper on the ground, for a name and a line under it"""
     b = kit.B(); w, d = .335, .120; r = rng(3); P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .012, .0014, 21); ris = lambda u, v: .0030 * (1 + np.sin(u * 17 + 1)) * np.clip(np.abs(u) / (w / 2) - .4, 0, 1) + .006 * np.clip(np.abs(u) / (w / 2) + np.abs(v) / (d / 2) - 1.45, 0, 1); b.add(tk.sheet(P, .002, .0014, ris, .009, 5, .001), 'sheet', '#dccca4', '#a69064', (0, 0, 0, .5), shine=.04); f = lambda m: m.rot('y', -1.5).move(MID[0], .0135, MID[1])
@@ -226,7 +233,7 @@ def spread():
     return b
 STEP = (.22, .66, 1.10)
 import table_kit as tk
-T = dict(waystone=(LAMP, waystone), knife=(OVER, knife), whet=(OVER, whet), rope=(OVER, rope), book=(OVER, book)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note), 'helm': (OVER, helm), 'scales': (OVER, scales), 'still_light': (OVER, still_light), 'quick': (OVER, quick)}); T['tome'] = (LAMP, tome); T['heading'] = (OVER, heading); T['knife_lie'] = (OVER, knife_lie); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
+T = dict(waystone=(LAMP, waystone), knife=(OVER, knife), whet=(OVER, whet), rope=(OVER, rope), book=(OVER, book)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note), 'helm': (OVER, helm), 'scales': (OVER, scales), 'still_light': (OVER, still_light), 'quick': (OVER, quick)}); T['tome'] = (LAMP, tome); T['heading'] = (OVER, heading); T.update({'slip_%d' % i: (OVER, lambda i=i: slip_of(i, .335, .128, 'slip_%d' % i)) for i in range(3)}); T['tag'] = (OVER, lambda: slip_of(4, .205, .060, 'tag')); T['count'] = (OVER, lambda: slip_of(5, .070, .052, 'count')); T['knife_lie'] = (OVER, knife_lie); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
 
 
 def one(a):
@@ -235,7 +242,7 @@ def one(a):
         import spoils
         s = tc.Cam(**J['camera']).stage(A((GX[int(n[-1])], .014, 2.02))); pl = dict(at=[float(s[0]), float(s[1])], y=.014, m=(.27, .24, .215, .235)[int(n[-1])], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, f, pl, 3.2); import cv2; sh = np.clip(cv2.GaussianBlur(sh, (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8); Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; return n, w
     b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = (0.0, .0, 4.42) if n == 'waystone' else (MID[0], .012, MID[1]) if n.startswith(('knife', 'hammer')) else (float(V[:, 0].mean()), .012, float(V[:, 2].mean())); s = tc.Cam(**J['camera']).stage(A(at)); pl = dict(at=[float(s[0]), float(s[1])], y=at[1], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, 3.2 if n[:3] in ('way', 'vow', 'spr', 'sig', 'cha', 'nam', 'owe', 'tom') else 2.4)
-    if n[:4] in ('char', 'name', 'spre', 'note', 'sign', 'head', 'vow_'): import cv2; sh = np.clip(cv2.GaussianBlur(cv2.medianBlur(sh, 5), (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8)      # broad flat sheets: the light under their edge is grainy
+    if n[:4] in ('char', 'name', 'spre', 'note', 'sign', 'head', 'vow_', 'slip', 'tag', 'coun'): import cv2; sh = np.clip(cv2.GaussianBlur(cv2.medianBlur(sh, 5), (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8)      # broad flat sheets: the light under their edge is grainy
     Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; w['m'] = list(at); w['face'] = TAB.get(n); w['face2'] = FACE2.get(n); return n, w
 
 
@@ -244,7 +251,7 @@ def ship(src, names):
     D = os.path.join(ROOT, 'assets/art/ui/page'); os.makedirs(D, exist_ok=True); T_ = json.load(open(os.path.join(src, 'things.json'))); f = os.path.join(D, 'things.json'); O = json.load(open(f)) if os.path.exists(f) else {}
     for n in names: Image.open(os.path.join(src, n + '.png')).save(os.path.join(D, n + '.webp'), quality=92, method=6); Image.open(os.path.join(src, n + '_s.png')).convert('RGB').save(os.path.join(D, n + '_s.webp'), quality=90, method=6); O[n] = {k: T_[n][k] for k in ('o', 'w', 'so', 'sw', 'at', 'm', 'face', 'face2') if T_[n].get(k) is not None}
     json.dump(O, open(f, 'w'), separators=(',', ':'))
-PAGE = 'sign spread charter name_0 name_1 name_2 note whet rope book helm scales still_light quick waystone vow_0 vow_1 vow_2 tome heading knife_lie hammer_0'.split()
+PAGE = 'sign spread charter name_0 name_1 name_2 note whet rope book helm scales still_light quick waystone vow_0 vow_1 vow_2 tome heading knife_lie hammer_0 slip_0 slip_1 slip_2 tag count'.split()
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ uniform float aspect = 0.55;                 // width over height of what it is 
 uniform vec2 eye = vec2(0.5, 0.46);
 uniform float strength : hint_range(0.0, 1.0) = 1.0;      // how far it has woken
 uniform float speed = 1.0;
+uniform vec3 foot = vec3(0.0);                // the floor it goes down into, as dark as it is there
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 const vec3 W[8] = vec3[8](vec3(0.16, 0.50, 0.47), vec3(0.62, 0.45, 0.12), vec3(0.62, 0.20, 0.10), vec3(0.42, 0.62, 0.78), vec3(0.45, 0.28, 0.66), vec3(0.40, 0.48, 0.20), vec3(0.74, 0.60, 0.36), vec3(0.66, 0.30, 0.38));
 
@@ -60,6 +61,6 @@ void fragment() {
 	float hole = smoothstep(0.10, 0.44, r + n1 * 0.12);
 	c *= hole * mix(1.25, 0.70, smoothstep(0.35, 1.25, r));
 	c += vec3(0.26, 0.20, 0.46) * exp(-pow((r - 0.19 - 0.012 * sin(t * 1.7)) / 0.035, 2.0)) * (0.5 + n2);
-	c *= smoothstep(1.0, 0.90, UV.y);                     // toward the threshold it goes down into the dark
-	COLOR = vec4(c * strength, 1.0);
+	c = mix(c * strength, foot, smoothstep(0.80, 0.99, UV.y + n2 * 0.05));                     // toward the threshold it sinks into the floor's own dark, and ends in no line
+	COLOR = vec4(c, 1.0);
 }

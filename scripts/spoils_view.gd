@@ -750,7 +750,8 @@ func _offer(p: Dictionary) -> void:
 			_gloom(Vector2(at.x, 711), Vector2(320, 92))
 			var b := ui._btn("Replace a Basic", Vector2(at.x - 80, 698), Vector2(160, 26), func(): ui._swap_for_basic(p, h, kind, picks, cid, _next), null,
 				"Take %s and replace %s with it. The deck stays at %d cards." % [Data.CARDS[cid].name, ("a " + Data.CARDS[bs[0]].name) if bs.size() == 1 else "one Basic card", h.deck.size()])
-			_word_button(b, 19, true)
+			_word_button(b, 20, true)
+			WrittenOn.order(b)
 
 ## The card that lies there and the one that is read are two: this ties them together.
 func _ready_card(cv: UiCard, c: CardLie, up: Rect2) -> void:
@@ -850,7 +851,7 @@ const TALENT := {"tough": ["rope", 0.90, 0.0], "grit": ["helm", 0.86, 8.0], "iro
 ## A level's three talents as things on the floor, each with a slip of paper before it (Cole, 2026-12-30). Pressed, it is taken.
 func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 	var small := 0.72 if ruler else 1.0
-	var top := 352.0 if ruler else 214.0
+	var top := 366.0 if ruler else 214.0
 	WrittenOn.heading(ui.screen, "%s reaches level %d" % [h.name, int(p.level)], "+4 max HP, and one of these", Vector2(836, top), 0.56 if ruler else 0.72)
 	var sheet := WrittenOn.shared(ui.screen)
 	var words: Control = sheet[0]
@@ -879,12 +880,15 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		ui.screen.add_child(g)
 		var na := Vector2(x + 2, (650.0 if ruler else 622.0))
 		var nk := 0.98 if ruler else 1.18
-		var s := WrittenOn.thing("note", c * Color(0.90, 0.94, 1.0))
+		_gloom(na + Vector2(8, 12), Vector2(470, 210) * nk * 0.9, 0.62)
+		var sl := "slip_%d" % i if WrittenOn.known("slip_%d" % i) else "note"
+		note = WrittenOn.things()[sl]
+		var s := WrittenOn.thing(sl, c * Color(0.98, 1.0, 1.04))
 		s.position = na
 		s.scale = Vector2.ONE * nk
 		ui.screen.add_child(s)
-		WrittenOn.lay(words, nets, WrittenOn.net(note.face, near, na - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), nk), [[String(t.name), 27 if ruler else 33, Color("84190f")], [String(t.text).trim_suffix("."), 22 if ruler else 26, Color("2e1c14"), true]], 1.0)
-		var r := WrittenOn.box(w[0], at, g.scale.x).merge(WrittenOn.box("note", na, nk)).grow(6.0)
+		WrittenOn.lay(words, nets, WrittenOn.net(note.face, near, na - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), nk), [[String(t.name), 31 if ruler else 38, Color("84190f")], [String(t.text).trim_suffix("."), 26 if ruler else 32, Color("2e1c14"), true]], 1.0)
+		var r := WrittenOn.box(w[0], at, g.scale.x).merge(WrittenOn.box(sl, na, nk)).grow(6.0)
 		var b := ui._btn(String(t.name), r.position, r.size, func():
 			UiFeel.seal(74.0, Vector2(-1, -1), 0.06)
 			Sfx.play("levelup")
@@ -1050,18 +1054,18 @@ func _foot_buttons(p: Dictionary) -> void:
 	if ["card", "legendary"].has(String(p.kind)):
 		var h: Dictionary = Run.r.heroes[p.hero]
 		var picks: Array = p.picks
-		var nb := ui._btn("Take nothing", Vector2(1230, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
-		_word_button(nb, 21, true)
-		_gloom(Vector2(1306, 868), Vector2(260, 84), 0.8)
+		var nb := ui._btn("Take nothing", Vector2(1180, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
+		_word_button(nb, 22, true)
+		WrittenOn.order(nb)
 		if p.kind == "card":
 			var ok := Run.can_strike(h)
-			var sb := ui._btn("Strike one instead", Vector2(1396, 850), Vector2(196, 34), func():
+			var sb := ui._btn("Strike one instead", Vector2(1372, 850), Vector2(190, 34), func():
 				Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
 				Run.save()
 				ui.show_map(), null,
 				"Take no card; remove one card from %s's deck instead." % h.name if ok else "%s's deck is down to %d cards: nothing more can be struck." % [h.name, Run.MIN_DECK])
-			_word_button(sb, 21, true)
-			_gloom(Vector2(1494, 868), Vector2(320, 84), 0.8)
+			_word_button(sb, 22, true)
+			WrittenOn.order(sb)
 			sb.disabled = sb.disabled or not ok
 	elif p.kind == "talent":
 		return                       # a level is chosen before the company goes on

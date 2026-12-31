@@ -197,9 +197,9 @@ static func _seat(ui: RunUI, s: SettingOut, h: Dictionary, k: int, vials := fals
 	for q in inj:
 		tip += "\nWounded: %s." % String(Run.C.injuries[q].name if Run.C.get("injuries", {}) is Dictionary and Run.C.injuries.has(q) else q)
 	var dead: bool = h.get("dead", false)
-	var lines := [[first(h), 27, INK], ["fallen" if dead else second, 21, REDINK if dead else INK, true]]
+	var lines := [[first(h), 27, INK], ["fallen" if dead else second, 23, REDINK if dead else INK, true]]
 	if not inj.is_empty() and not dead:
-		lines.append([plural(inj.size(), "wound"), 18, REDINK, true])
+		lines.append([plural(inj.size(), "wound"), 21, REDINK, true])
 	s.write("slip_%d" % k, lines)
 	var r := s.spot("slip_%d" % k)
 	var at := Vector2(r.get_center().x - 64, r.end.y + 1)
@@ -322,7 +322,7 @@ static func threshold(ui: RunUI) -> void:
 	var won := Run.ostia_won()
 	s.heap(won)
 	s.piece("won")
-	s.write("slip_won", [["%d Ostia won" % won, 25, INK], ["half is lost if you fall", 21, REDINK, true]])
+	s.write("slip_won", [["%d Ostia won" % won, 25, INK], ["half is lost if you fall", 26, REDINK, true]])
 	_note(s, s.spot("slip_won"), "Won below: %d Ostia.\nWin again, and both descents come home, the second paying half again the Ostia and a quarter more experience.\nFall, or turn back, and these are halved and nothing found below comes home.\nThis descent's Tooth and doors are kept whatever happens." % won)
 	# --- the ring of the other doors' keys
 	if worlds.size() > 1:
