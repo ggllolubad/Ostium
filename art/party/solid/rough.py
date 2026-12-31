@@ -214,9 +214,9 @@ def drop_parts(G,start,names=None,bones=None,keep=()):
         b=bn[int(p['W'].sum(0).argmax())];hit=(names is None or p['name'] in names) and (bones is None or b in bones) and p['name'] not in keep
         if not hit: o.append(p)
     G.B.P[:]=o
-def stand(M,sink=0.,lean=0.,bow=0.,still=('stone',),neck=None,z0=315.):
-    """the body sinks on its legs, leans from the hips and bows its head: for the mesh, the stains and the joints (M['PIV']). neck: where the head turns (before)"""
-    b=list(M['bones']);W=M['W'];legs=[i for i,n in enumerate(b) if n.split('_')[0] in ('thigh','shin','foot','door')+tuple(still)];up=[b.index(n) for n in UPPER if n in b];hd=b.index('head');nk=np.asarray(neck if neck is not None else M['J']['head'],float)
+def stand(M,sink=0.,lean=0.,bow=0.,still=('stone',),neck=None,z0=315.,also=()):
+    """the body sinks on its legs, leans from the hips and bows its head: for the mesh, the stains and the joints (M['PIV']). neck: where the head turns (before). also: bones of the figure's own that lean with the upper body (what hangs from the breast)"""
+    b=list(M['bones']);W=M['W'];legs=[i for i,n in enumerate(b) if n.split('_')[0] in ('thigh','shin','foot','door')+tuple(still)];up=[b.index(n) for n in tuple(UPPER)+tuple(also) if n in b];hd=b.index('head');nk=np.asarray(neck if neck is not None else M['J']['head'],float)
     def rot(p,a,c): x,y=p[...,0]-c[0],p[...,1]-c[1];return np.stack([np.cos(a)*x-np.sin(a)*y+c[0],np.sin(a)*x+np.cos(a)*y+c[1],p[...,2]],-1)
     def move(p,wl,wu,wh): p=rot(p,-np.radians(bow)*wh,nk) if bow else p.copy();p[...,1]-=sink*(1-wl);k=np.where(p[...,1]<z0-5,0,wu)*ss(z0-10,z0+95,p[...,1]);return rot(p,-np.radians(lean)*k,(0.,z0)),k
     wl,wu,wh=W[:,legs].sum(1),W[:,up].sum(1),W[:,hd];Q,k=move(M['V'].astype(float),wl,wu,wh);n=M['N'].astype(float);n=rot(n,-np.radians(bow)*wh,(0.,0.));n=rot(n,-np.radians(lean)*k,(0.,0.));M['V']=Q.astype(np.float32);M['N']=n.astype(np.float32)
@@ -224,7 +224,7 @@ def stand(M,sink=0.,lean=0.,bow=0.,still=('stone',),neck=None,z0=315.):
     for q,p in M['J'].items():
         s=q.split('_')[0]
         if s in ('thigh','shin','foot','door') or q in still: continue
-        M['PIV'][q]=f(p,(0.,1. if q in UPPER else 0.,0.))
+        M['PIV'][q]=f(p,(0.,1. if q in tuple(UPPER)+tuple(also) else 0.,0.))
     for q in list(M['PIV0']) if 'PIV0' in M else []: M['PIV'][q]=f(M['PIV0'][q],(0.,1.,0.))
     # a stain goes with the surface it was put on
     from scipy.spatial import cKDTree

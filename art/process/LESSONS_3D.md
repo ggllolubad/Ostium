@@ -110,6 +110,8 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 
 - 2026-12-31, Bloodletter, *found by laying the new rest picture beside the old one*: the nape mended for his fall had a dent at rest, and the coif was a shade greyer, because every part takes a random tint in the order it is made and a part had been put in before it. After every mend for a motion, compare the rest pose with the committed one, at the same size.
 
+- 2026-12-31, Bloodletter's smock, *found by the coordinator, missed by the maker*: when the apron swung away, the linen behind it had a hard L-shaped line, a grey band, a step in the hem and a blood run cut off straight: the cloth had been draped over the thigh behind the apron, where nobody would see it. **What is hidden behind a loose piece is judged as if it were the front:** plain, whole, one hem, one tone. Look at the loose sheet at both limits for exactly that. `skirt(plain=(from, to))` makes the hidden part so.
+
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |
 |---|---|---|---|---|

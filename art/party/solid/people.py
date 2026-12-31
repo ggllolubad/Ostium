@@ -544,10 +544,10 @@ def glove_cuff(G,E,W,bone,l=34.,r0=14.,r1=24.,mat=DLEATH,th=2.4,scallop=2.5,star
     e=X[-1];G.tube(np.vstack([e,e[:1]]),1.5,mat,bone,m=7,name='hem',lw=.5,tb=tb+.10,wr=.5,cap=False)
     if seam: q=X[-4]+nrm(X[-4]-(c+np.outer((X[-4]-c)@d,d)))*1.;[G.tube(q[[i,i+1]],.6,mat,bone,m=5,lw=.2,name='stitch',tb=tb+.35) for i in range(0,55,2) if not neat or nrm(X[-4][i]-(c+((X[-4][i]-c)@d)*d))[2]>.35]
     return X
-def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=26.,cuff_out=9.,foot=1.,toe_up=0.,heel=True,strap_=True,slack=1.06,seed=3,pitch=0.,made=None,fasten='strap',spring=3.5,seams=True,wear=.55,sole=DLEATH,metal=BRASS,wavy=1.,stump=58.,wing=1.,ankle_r=0.,**k):
+def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=26.,cuff_out=9.,foot=1.,toe_up=0.,heel=True,strap_=True,slack=1.06,seed=3,pitch=0.,made=None,fasten='strap',spring=3.5,seams=True,wear=.55,sole=DLEATH,metal=BRASS,wavy=1.,stump=58.,wing=1.,ankle_r=0.,draw_in=0.,**k):
     """a soft boot: leg of leather that slumps in creases at the ankle, foot with its instep, a shaped sole (arch, toe spring) and stacked heel, the top turned down (cuff: its depth, 0 a plain bound edge).
     K knee, A ankle, yaw where the toe looks; h0: how far down the shin it begins; pitch: heel lifted (degrees). fasten: 'strap' over the instep and under the arch, 'spur' the same with a
-    butterfly of leather, 'lace' up the outside, 'buckles' round the leg, None. wear: how rubbed its creases, toe and heel are. stump: how high the foot's own piece goes up inside the leg (58; lower, 45, and nothing of it looks out behind when the ankle bends far); wing: how far the spur's butterfly rises before the shin. ankle_r: leg and foot each end in a round of this radius about the ankle (RIGS soft: shin over foot), so that no hem or heel looks out however the ankle bends; about 17"""
+    butterfly of leather, 'lace' up the outside, 'buckles' round the leg, None. wear: how rubbed its creases, toe and heel are. stump: how high the foot's own piece goes up inside the leg (58; lower, 45, and nothing of it looks out behind when the ankle bends far); wing: how far the spur's butterfly rises before the shin. ankle_r: leg and foot each end in a round of this radius about the ankle (RIGS soft: shin over foot), so that no hem or heel looks out however the ankle bends; about 17. draw_in: over so many units above the ankle (45) the front of the leg narrows to that round: wider than the foot's ball, its line ran on past the ankle and stood off as a spur when the foot bent"""
     K,A=np.asarray(K,float),np.asarray(A,float);d=fwd(yaw);s=rgt(yaw);sc=foot;q=np.radians(pitch);f=d*np.cos(q)-UP*np.sin(q);u=UP*np.cos(q)+d*np.sin(q);ft='foot_'+sfx;sh='shin_'+sfx;fasten=fasten if strap_ else None
     a0=lerp(K,A,h0);B=A-u*14*sc+f*3;g=A-u*(A[1]-4) if pitch==0 else A-u*46*sc;g_=9900+G.B.bn.index(ft)%2   # g: under the ankle on the sole
     P=lambda x,y,z:g+f*x*sc+u*y*sc+s*z*sc;ax=np.stack([f,u,s]);low=lambda x:-5.2*ss(-6,44,x)+spring*np.maximum((x-56)/30,0)**2   # the sole falls from the heel's seat to the ball, and rises at the toe
@@ -559,6 +559,9 @@ def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=
         from scipy.ndimage import gaussian_filter as gf2
         return lerp(X,np.stack([gf2(Y[...,i],(1.6,1.6),mode=('nearest','wrap')) for i in range(3)],-1),ss(.48,.62,u_)[:,None,None])
     X,C=sleeve(G,[a0,A+UP*4,B],r,(sh,),(),mat,ease=1.04,slack=slack,nu=56,nv=60,th=2.2,round_=.16,seed=seed,folds=1.,name='boot',tb=tb,steps=50,g=.4,ends=(1.02,.98),grp=g_,wear=wear,skin=None if ankle_r else ankle,stop=(A,-f,ankle_r) if ankle_r else None,made=made or (('ring',.60,.97,2.6,6),('bend',.88,f,3.0,4),('ring',.15,.55,1.3,3)),**k)
+    if draw_in and ankle_r: # in the picture's plane: along the shin (t, 0 at the ankle) and before it (x)
+        d_=nrm((A-K)*V(1,1,0));e_=V(-d_[1],d_[0],0);e_=e_ if e_@d>0 else -e_;B_=[p for p in G.B.P[-6:] if p['name'] in ('boot','boot joint') and p['W'][:,G.B.bn.index(sh)].mean()>.5];Q_=np.vstack([p['V'] for p in B_])-A;b_=np.linspace(-draw_in-6,2.,36);xm=np.array([(Q_@e_)[np.abs(Q_@d_-c_)<2.5].max(initial=1.) for c_ in b_])
+        for p in B_: q_=p['V']-A;t=q_@d_;x=q_@e_;w_=ss(-draw_in,-4,t)*(x>0);p['V']=p['V']+e_*(x*w_*(np.minimum((ankle_r+1.)/np.interp(t,b_,xm),1.)-1))[:,None]
     ht=62 if not ankle_r else 50+ankle_r/sc;c=np.array([P(-40,-10,-34),P(96,-10,-34),P(-40,ht,34),P(96,ht,34),P(-40,ht,-34),P(96,-10,34)]);Vv,F,N=mesh_sdf(fo,c.min(0),c.max(0),1.8);v=(Vv-g)@ax.T/sc;cr=np.sin(v[:,0]*.42+v[:,2]*.10)*np.exp(-((v[:,0]-45)/12)**2)*ss(6,18,v[:,1])
     G.add(Vv,F,mat,ft,N=N,uv=np.stack([v[:,2]*sc,v[:,0]*sc],1),name='shoe',lw=1.1,tb=tb-.14*ss(12,0,v[:,1]-low(v[:,0])),wr=wear*(.85*np.exp(-((v[:,0]-76)/10)**2)+.6*np.exp(-((v[:,0]+30)/6)**2)+.7*np.clip(cr,0,1)-.5*ss(9,2,v[:,1]-low(v[:,0]))),grp=g_,rnd=.5)
     t=np.linspace(0,2*np.pi,56,endpoint=False);x=np.where(np.cos(t)>0,28+60*np.cos(t),28+61*np.cos(t));zz=np.interp(x,[-33,-22,-4,14,48,72,84,88],[8,15,16.5,14.5,22,16,8,1])*np.sign(np.sin(t))*np.abs(np.sin(t))**.55
@@ -706,9 +709,9 @@ def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,d
         for r_ in range(nv): q=np.argsort(np.r_[an]);Y[r_]=np.stack([np.interp(an+shift[r_],an,Y[r_,:,k_]) for k_ in range(3)],1)
         w2=np.roll(wg,-i,1);w2=np.concatenate([w2,w2[:,:1]],1);cloth(G,Y,th,mat,bone,T.out,name=name,wrg=w2,**k);X=Y
     return X
-def skirt(G,T,h0,h1,mat,bone='pelvis',off0=6.,flare=26.,n=14,depth=8.,top=.35,nu=170,nv=60,seed=1,body=None,wind=None,arc=None,ragged=0.,name='skirt',steps=80,g=.35,th=1.8,bias=None,wrf=None,sew=False,quiet=None,soft=0.,flush=False,hang=0.,**k):
+def skirt(G,T,h0,h1,mat,bone='pelvis',off0=6.,flare=26.,n=14,depth=8.,top=.35,nu=170,nv=60,seed=1,body=None,wind=None,arc=None,ragged=0.,name='skirt',steps=80,g=.35,th=1.8,bias=None,wrf=None,sew=False,quiet=None,soft=0.,flush=False,hang=0.,plain=None,**k):
     """what hangs from a belt or the shoulders: a robe's, smock's or apron's skirt from height h0 to h1 (number or function of the angle). arc: (from, to) angles for an open panel (an apron, a front), None all round.
-    ragged: how deep its hem is torn. bias: push of the hem, a vector. wrf(X): wear, one number a grid point; quiet: (from, to) angles where something is worn over it: it lies flat there (a third number: how much of the folds stays, .1 if not given). flush: its farther half does not look out behind the nearer one. soft: thick leather, its folds rounded by so many columns. hang: 0..1, how straight it falls below its widest place (else it draws in again under the thigh like a barrel). sew: hems turned and stitched on the three free sides of a panel"""
+    ragged: how deep its hem is torn. bias: push of the hem, a vector. wrf(X): wear, one number a grid point; quiet: (from, to) angles where something is worn over it: it lies flat there (a third number: how much of the folds stays, .1 if not given). flush: its farther half does not look out behind the nearer one. soft: thick leather, its folds rounded by so many columns. hang: 0..1, how straight it falls below its widest place (else it draws in again under the thigh like a barrel). plain: (from, to) angles that something loose hides: there it falls plumb, without folds, and its hem goes on at the height it has beside them. (Draped over the thigh, it had tucked in under it: when the apron swung away, a broken corner lay there.) sew: hems turned and stitched on the three free sides of a panel"""
     cl=arc is None;a=np.linspace(0,2*np.pi,nu,endpoint=False) if cl else np.linspace(arc[0],arc[1],nu);v=np.linspace(0,1,nv);H=(lambda q:q(a) if callable(q) else np.full(nu,float(q)));A,B=H(h0),H(h1)
     if ragged: r=np.random.default_rng(seed+9);z=r.random(int(nu/5)+2);B=B+ragged*np.interp(np.arange(nu)/5,np.arange(len(z)),z)**1.6*(1+0*a)
     if ragged and cl: B[-6:]=lerp(B[-6:],B[0],np.linspace(0,1,6))
@@ -720,6 +723,12 @@ def skirt(G,T,h0,h1,mat,bone='pelvis',off0=6.,flare=26.,n=14,depth=8.,top=.35,nu
         from scipy.ndimage import gaussian_filter as gf2
         X=np.stack([gf2(X[...,i],(soft*.6,soft),mode=('nearest','wrap' if cl else 'nearest')) for i in range(3)],-1)
     if hang: c_=T.c(X[...,1].ravel()).reshape(X.shape);q_=((X-c_)*o).sum(2);X=X+o*((np.maximum.accumulate(q_,axis=0)-q_)*hang)[...,None]
+    if plain is not None: # these columns made anew: out from the body as far as the cloth beside or above them stands, evenly down to the hem
+        from scipy.ndimage import gaussian_filter as gf2
+        m_=np.angle(np.exp(1j*(a-(plain[0]+plain[1])/2)));w=ss((plain[1]-plain[0])/2+.10,(plain[1]-plain[0])/2-.22,np.abs(m_));e=int(np.argmin(np.abs(np.angle(np.exp(1j*(a-plain[1]-.12))))));md='wrap' if cl else 'nearest';r_=np.linalg.norm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1),axis=2);ty=X[0,:,1];y_=ty+(X[-1,e,1]-ty)*v[:,None];R_=np.zeros_like(y_)
+        for q in range(nu): z=np.array([r_[X[:,q,1]>=yy-.5,q].max(initial=r_[0,q]) for yy in y_[:,q]]);R_[:,q]=z
+        R_=gf2(R_,(3.,7.),mode=('nearest',md));c_=T.c(y_.ravel()).reshape(X.shape);q=X-T.c(X[...,1].ravel()).reshape(X.shape);ph=np.arctan2(q[...,2],q[...,0]);e0=int(np.argmin(np.abs(np.angle(np.exp(1j*(a-plain[0]+.12))))));t=np.clip(np.angle(np.exp(1j*(a-(plain[0]+plain[1])/2)))/(plain[1]-plain[0]+.24)+.5,0,1)[None];dl=np.angle(np.exp(1j*(ph[:,e]-ph[:,e0])))[:,None];dl=np.where(dl*np.sign(dl[0])<0,dl+2*np.pi*np.sign(dl[0]),dl)
+        ph=ph[:,e0][:,None]+dl*t;D_=np.stack([np.cos(ph),0*ph,np.sin(ph)],-1);R_=np.maximum(R_,lerp(r_[:,e0][:,None],r_[:,e][:,None],t));X=lerp(X,c_*V(1,0,1)+UP*y_[...,None]+D_*R_[...,None],w[None,:,None])
     if flush: X[...,0]=np.maximum(X[...,0],np.array([x[z>-22].min()+.5 for x,z in zip(X[...,0],X[...,2])])[:,None])
     Y,N=cloth(G,X,th,mat,bone,T.out,closed=cl,name=name,wrg=None if wrf is None else wrf(X),**k)
     if sew:
@@ -1034,6 +1043,29 @@ def panels(G,X,out,cuts,bones,rank,th,mat,under=26,sink=6.,name='skirt',**k):
         if i<len(bones)-1 and rank[i+1]>rank[i]: e=np.arange(z+1,min(z+under+1,X.shape[1]));c=np.r_[c,e];d=np.r_[d,e-z]
         cloth(G,X[:,c]-o[:,c]*np.minimum(d*1.6,sink)[None,:,None],th,mat,b,out,name=name,**k);R.append(next(p for p in reversed(G.B.P) if p['name']==name))
     return R
+def parted(G,p,at,panels,out,over=.30,sink=4.,grp=9890,whole=()):
+    """a hem that is made already (p, one of G.B.P: a coat, a mail skirt), parted into pieces side by side that swing one by one, at rest without a line between them. at(p): the angle round the body of each of its points. panels: [(bone, from, to, rank)]; what no panel
+    takes stays on its own bone with rank 0. Of two neighbours the one of lower rank runs on under the other for `over` (radians), up to `sink` below it: it is the same cloth, hem and all, so nothing broken shows when they part. In the order the lower rank comes first.
+    whole: other parts (threads, patches, tufts) that go with the panel in whose middle they are"""
+    f=np.asarray(at(p),float);F=p['F'];rel=lambda q,m:np.angle(np.exp(1j*(q-m)));fc=np.angle(np.exp(1j*f[F]).mean(1));own=np.zeros(len(F),int)-1;wide=np.abs(rel(f[F],fc[:,None])).max(1)<.5
+    for i,(b,u0,u1,r) in enumerate(panels): own[np.abs(rel(fc,(u0+u1)/2))<=(u1-u0)/2]=i
+    P=G.B.P;k=next(i for i,q in enumerate(P) if q is p);rk=lambda i:0 if i<0 else panels[i][3];p['grp']=grp;new=[];ed=[(u,i,j) for i,(b,u0,u1,r) in enumerate(panels) for u,j in ((u0,-1),(u1,1))]
+    def piece(i):
+        m=own==i;D=np.zeros(len(f))
+        for u,j,s in ed: # every edge between two pieces, from both sides
+            o=[q for q in range(-1,len(panels)) if q!=j and (np.any((own==q)&(np.abs(rel(fc,u+s*.03))<.03)))];n=o[0] if o else -1;a,b=(j,n) if rk(n)<rk(j) else (n,j)   # a on top, b goes on under it
+            if b==i:
+                w=-s if a==j else s;x=rel(fc,u)*w;m|=(own==a)&(x>=-1e-6)&(x<over)&wide;D=np.maximum(D,np.where((rel(f,u)*w>-1e-6)&(rel(f,u)*w<over+.2),ss(0,.10,rel(f,u)*w),0))
+        return m,D
+    for i in range(-1,len(panels)):
+        m,D=piece(i);u,iv=np.unique(F[m].ravel(),return_inverse=True);V_=p['V'][u]-nrm(np.asarray(out(p['V'][u]),float)*V(1,0,1))*(D[u]*sink)[:,None];W=p['W'][u].copy()
+        if i>=0: W[:]=0;W[:,G.B.bn.index(panels[i][0])]=1
+        new.append(dict(p,F=iv.reshape(-1,3),V=V_,W=W,**{q:p[q][u] for q in ('N','uv','tb','wr')}))
+    P[k:k+1]=new
+    for q in whole:
+        a=float(np.angle(np.exp(1j*np.asarray(at(q),float)).mean()));i=next((i for i,(b,u0,u1,r) in enumerate(panels) if abs(rel(a,(u0+u1)/2))<=(u1-u0)/2),-1)
+        if i>=0: q['W']=np.zeros_like(q['W']);q['W'][:,G.B.bn.index(panels[i][0])]=1
+    return new
 def ankle_round(G,K,A,sfx,back=12.,slack=1.02):
     """after boot(): the lower end of the shaft made round about the ankle A, as wide behind and before as it is just above it. Its corner stood out behind like a torn flap as soon as the shin leaned over the foot (use with boot(stump=45, seams=False))"""
     i=G.B.bn.index('shin_'+sfx);K,A=np.asarray(K,float),np.asarray(A,float);d=nrm((A-K)*V(1,1,0));e=V(-d[1],d[0],0)

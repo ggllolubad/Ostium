@@ -145,8 +145,8 @@ def THIGHS(p):
         h,k=J['thigh_'+s]+V(0,8,z),J['shin_'+s]
         for i in range(3): d=np.minimum(d,sd_cap(p,lerp(h,k,i*.25),lerp(h,k,(i+1)*.25),THR[i]*1.12,THR[i+1]*1.12))
     return d
-BOOTS=dict(duelist=dict(mat=BOOTL,tb=-.13,fasten='strap',cuff=24,cuff_out=9,h0=.17,ankle_r=17.5),
- bladedancer=dict(mat=DLEATH,tb=-.13,fasten='spur',cuff=37,cuff_out=15,h0=.08,spring=5.,r=(29.5,31.5,27,18.5,16.5),ankle_r=17.),
+BOOTS=dict(duelist=dict(mat=BOOTL,tb=-.13,fasten='strap',cuff=24,cuff_out=9,h0=.17,ankle_r=17.5,draw_in=45.),
+ bladedancer=dict(mat=DLEATH,tb=-.13,fasten='spur',cuff=37,cuff_out=15,h0=.08,spring=5.,r=(29.5,31.5,27,18.5,16.5),ankle_r=17.,draw_in=45.),
  bloodletter=dict(mat=BOOTL,tb=-.27,fasten='lace',cuff=0,h0=.50,r=(28,26.5,22.5,19,17.5),slack=1.09,ankle_r=17.5),
  executioner=dict(mat=DLEATH,tb=-.17,fasten='buckles',cuff=0,h0=.05,r=(31,33,30,21.5,19),metal=IRON,foot=1.,ankle_r=18.5))
 def legs(G,path,mat=WOOL,tb=-.07,patch=True):
@@ -292,7 +292,7 @@ def knife(G,O,a,wr,back):
 def bl_body(G,path):
     shirt(G,path,mat=RAW,tb=-.03,blouse=(1.16,1.12))
     legs(G,path,mat=WOOL,tb=-.18,patch=False)
-    n1=len(G.B.P);lb=lambda p:np.minimum(TR.sd(p)-6,THIGHS(p)-4);wg=lambda X:-.75*ss(.80,1.,np.linspace(0,1,60))[:,None]+0*X[...,0];skirt(G,TR,354,204,RAW,off0=7,flare=17,n=7,depth=3.6,seed=6,body=lb,tb=-.05,soft=5.,flush=True,ragged=5,lw=1.15,steps=70,wrf=wg,quiet=(-1.35,2.95,.75));n2=len(G.B.P)
+    n1=len(G.B.P);lb=lambda p:np.minimum(TR.sd(p)-6,THIGHS(p)-4);wg=lambda X:-.75*ss(.80,1.,np.linspace(0,1,60))[:,None]+0*X[...,0];skirt(G,TR,354,204,RAW,off0=7,flare=17,n=7,depth=3.6,seed=6,body=lb,tb=-.05,soft=5.,flush=True,ragged=5,lw=1.15,steps=70,wrf=wg,quiet=(-1.35,2.95,.75),plain=(-1.15,1.6));n2=len(G.B.P)
     # bib apron of oiled leather: breast, a strap over the shoulder and down the back, a skirt that falls over the thigh
     
     def f(a,h,o):
