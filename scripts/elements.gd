@@ -801,8 +801,8 @@ static func conj(layer: Node, pos: Vector2, key: String, foot: Vector2) -> void:
 				var x := [-52.0, 30.0, -10.0, 60.0, -34.0, 14.0][i] as float
 				gout(layer, pos + Vector2(x * 1.5 - way * 50, -340 - 30 * (i % 3)), pos + Vector2(x, -40 + 16 * (i % 3)), 0.20 + 0.02 * (i % 4), [34.0, 46.0, 40.0, 30.0, 44.0, 36.0][i], BLACK, 0.0, 0.03 * i)
 			await wait(layer, 0.18)
-			splash(layer, pos + Vector2(0, -20), 380.0, way, BLACK, 0.9)
-			splash(layer, pos + Vector2(0, 30), 330.0, -way, BLACK, 0.95, 2.0)
+			splash(layer, pos + Vector2(0, -20), 380.0, way, BLACK, 0.8, 7.0)      # already broken up as it arrives: the first pictures of a splash are one solid lump
+			splash(layer, pos + Vector2(0, 30), 330.0, -way, BLACK, 0.85, 9.0)
 			mark.call("water", 1.6)
 			ground(layer, "water", foot, 0.95, 3.4)
 			_after_water(layer, pos, foot, way, 1.3, BLACK)
