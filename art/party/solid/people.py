@@ -618,6 +618,11 @@ def give(G,start,bone,names=None,end=None):
     """the pieces made since number `start` (len(G.B.P) before) go to another bone: all of them, or those called names"""
     for p in G.B.P[start:end]:
         if names is None or p['name'] in names: p['W']=np.zeros_like(p['W']);p['W'][:,G.B.bn.index(bone)]=1
+def held_in(G,name,bone,piv,x,h,soft=10.,turn=33.,low=6.):
+    """what of the piece(s) `name` lies hidden behind a belt or sash (below h) is drawn in to within x of the joint piv, in front: the trunk turns there, and a shirt's foot came out under the sash as a white lump when he fell. turn: how far he bows (degrees); low: how far under the joint it may then come"""
+    for p in G.B.P:
+        if p['name']!=name or p['W'][:,G.B.bn.index(bone)].mean()<.5: continue
+        q=p['V'];d=(q-piv)[:,:2];l=np.linalg.norm(d,axis=1);k=ss(h+soft,h,q[:,1])*(d[:,0]>0);a_=np.radians(turn)-np.arctan2(d[:,1],d[:,0]);t=np.minimum(np.minimum(l,x),low/np.maximum(np.sin(np.clip(a_,1e-3,np.pi/2)),1e-3));f=1+(t/np.maximum(l,1e-6)-1)*k;p['V']=np.c_[np.asarray(piv)[:2]+d*f[:,None],q[:,2]]
 def strip(G,X,bones,draw,grp=9870):
     """a hanging strip of cloth (rows from the top down, across) parted into len(bones) pieces that swing one from another. Each ends in a round about the joint, the lower one lies on top and thins out over the upper: no line and no corner. draw(rows, bone, group). returns the last bone"""
     n,m=X.shape[:2];Y=smoothgrid(X,m,n)(*np.meshgrid(np.linspace(0,1,m*3-2),np.linspace(0,1,n*3-2),indexing='xy'));mid=Y.mean(1);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(mid,axis=0),axis=1))];k=[0]+[int(np.argmin(np.abs(s-s[-1]*q/len(bones)))) for q in range(1,len(bones))]+[len(Y)-1];nar=lambda i,c,r:mid[i]+(Y[i]-mid[i])*max(1-((s[i]-s[c])/r)**2,.0009)**.5
@@ -929,13 +934,13 @@ def part_off(G,name,where,bone,grp):
     i=max(i for i,p in enumerate(G.B.P) if p['name']==name);p=G.B.P[i];m=where(p['V'][p['F']].mean(1))<0;W=np.zeros_like(p['W']);W[:,G.B.bn.index(bone)]=1;p['grp']=grp;out=[]
     for k,w in ((~m,p['W']),(m,W)): u,iv=np.unique(p['F'][k].ravel(),return_inverse=True);out.append(dict(p,F=iv.reshape(-1,3),W=w[u],**{q:p[q][u] for q in ('V','N','uv','tb','wr')}))
     G.B.P[i]=out[0];G.B.P.append(out[1])
-def neck_apart(G,H,cut,piv,base,r=22.,bone='neck',grp=9860,over=9.,wide=27.):
+def neck_apart(G,H,cut,piv,base,r=22.,bone='neck',grp=9860,over=9.,wide=27.,flare=.7):
     """the neck of a face made with meshed(neck=base, r=r) as a piece of its own: the face keeps what lies above cut(local points)=0, the neck reaches `over` further up under it. It turns with the head (rigbone neck='head') but stands before the torso in the order, so it goes down BEHIND the collar,
-    and it ends in a round (wide) about the head's joint piv: a neck's cut end stood up out of the collar like a horn, or a slab with a corner, when he bowed (every death). RIGS: plain=('neck','head'), and a floor for the neck, whose foot stood in the collar's dark"""
+    and it ends in a round (wide; flare: how fast it may widen upward from there) about the head's joint piv: a neck's cut end stood up out of the collar like a horn, or a slab with a corner, when he bowed (every death). RIGS: plain=('neck','head'), and a floor for the neck, whose foot stood in the collar's dark"""
     p=next(q for q in reversed(G.B.P) if q['name']=='face');k=cut(H.loc(p['V'][p['F']].mean(1)))>=0;p['grp']=grp;u,iv=np.unique(p['F'][k].ravel(),return_inverse=True)
     for q in ('V','W','N','uv','tb','wr'): p[q]=p[q][u]
     p['F']=iv.reshape(-1,3);fn_,b=H.necked(base,r);c=H.loc(np.asarray(piv,float));up=nrm((H.C-np.asarray(piv,float))*V(1,1,0));up=nrm(H.loc(np.asarray(piv,float)+up*50)-c);smax=lambda a,d,k_:-smin(-a,-d,k_)
-    rnd=lambda p:(lambda t:np.linalg.norm(p-c-t[:,None]*up,axis=1)-wide-.7*t)(np.maximum((p-c)@up,0));f=lambda p:np.maximum(smax(smin(H.face(p),fn_(p),3.),rnd(p),7.),cut(p)-over);lo=np.minimum(V(-52,-60,-40),np.minimum(b,c)-34);hi=np.maximum(V(34,10,40),np.maximum(b,c)+34);Vv,F,N=mesh_sdf(f,lo,hi,1.5)
+    rnd=lambda p:(lambda t:np.linalg.norm(p-c-t[:,None]*up,axis=1)-wide-flare*t)(np.maximum((p-c)@up,0));f=lambda p:np.maximum(smax(smin(H.face(p),fn_(p),3.),rnd(p),7.),cut(p)-over);lo=np.minimum(V(-52,-60,-40),np.minimum(b,c)-34);hi=np.maximum(V(34,10,40),np.maximum(b,c)+34);Vv,F,N=mesh_sdf(f,lo,hi,1.5)
     G.add(H.C+(Vv*H.sc)@H.A,F,H.skin,bone,N=N@H.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+4)*36,Vv[:,1]],1)*H.sc,name='neck',tint=p['tint'],rnd=p['rnd'],lw=p['lw'],wr=.05,grp=grp)
 def under_neck(H,base,bone,r=22.,top=-9.,h=1.6,**k):
     """a neck of its own, for a head that bows far (the Elementalists nod 40 degrees): it goes down behind the collar or the breast and up under the jaw. bone: a model's bone of its own that turns with the head (RIGS rigbone neck='head') and stands

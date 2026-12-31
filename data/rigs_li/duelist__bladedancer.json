@@ -153,6 +153,90 @@
 168.6
 ],
 "parent": "torso"
+},
+"scabbard": {
+"pivot": [
+142.51,
+278.3
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 9.0,
+"i": 0.5,
+"f": 3.0
+}
+},
+"scabbard_2": {
+"pivot": [
+115.37,
+298.69
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 6.0,
+"i": 0.5,
+"f": 3.0
+}
+},
+"plume": {
+"pivot": [
+152.23,
+98.21
+],
+"parent": "head",
+"dyn": {
+"g": 0.25,
+"z": 0.4,
+"max": 12.0,
+"i": 0.8,
+"f": 2.0
+}
+},
+"sash_1": {
+"pivot": [
+165.34,
+266.26
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.55,
+"z": 0.38,
+"max": 30.0,
+"i": 0.9,
+"f": 1.6
+}
+},
+"sash_2": {
+"pivot": [
+155.91,
+324.36
+],
+"parent": "sash_1",
+"dyn": {
+"g": 0.45,
+"z": 0.38,
+"max": 26.0,
+"i": 0.9,
+"f": 1.6
+}
+},
+"sash_b": {
+"pivot": [
+168.85,
+266.25
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.55,
+"z": 0.38,
+"max": 30.0,
+"i": 0.9,
+"f": 1.6
+}
 }
 },
 "layers": [
@@ -161,12 +245,50 @@
 "bone": "pelvis",
 "z": 0,
 "pos": [
-35.33,
+109.33,
 246.67
 ],
 "size": [
-184.0,
-146.0
+110.0,
+60.67
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "06_scabbard_2",
+"bone": "scabbard_2",
+"z": 0.01,
+"pos": [
+35.33,
+276.0
+],
+"size": [
+116.67,
+85.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "06_scabbard",
+"bone": "scabbard",
+"z": 0.02,
+"pos": [
+72.0,
+274.67
+],
+"size": [
+91.33,
+113.33
 ],
 "shade": [
 "upperarm_n",
@@ -181,11 +303,11 @@
 "z": 1,
 "pos": [
 115.33,
-440.67
+430.0
 ],
 "size": [
 68.67,
-34.67
+45.33
 ],
 "shade": [
 "thigh_f",
@@ -214,12 +336,12 @@
 "bone": "shin_f",
 "z": 3,
 "pos": [
-125.33,
-350.0
+123.33,
+344.0
 ],
 "size": [
-67.33,
-102.0
+69.33,
+109.33
 ],
 "shade": [
 "thigh_f",
@@ -317,11 +439,11 @@
 "z": 9,
 "pos": [
 224.67,
-430.67
+422.67
 ],
 "size": [
 70.67,
-49.33
+57.33
 ],
 "shade": [
 "thigh_n",
@@ -338,7 +460,7 @@
 ],
 "size": [
 82.67,
-115.33
+116.67
 ],
 "shade": [
 "thigh_n",
@@ -351,11 +473,11 @@
 "z": 11,
 "pos": [
 202.67,
-351.33
+344.0
 ],
 "size": [
-61.33,
-93.33
+63.33,
+101.33
 ],
 "shade": [
 "thigh_n",
@@ -365,14 +487,14 @@
 {
 "name": "10_neck",
 "bone": "head",
-"z": 11.5,
+"z": 11.01,
 "pos": [
-136.0,
-130.67
+143.33,
+131.33
 ],
 "size": [
-63.33,
-40.0
+53.33,
+35.33
 ],
 "shade": [
 "upperarm_n",
@@ -390,7 +512,7 @@
 143.33
 ],
 "size": [
-85.33,
+82.67,
 121.33
 ],
 "shade": [
@@ -405,12 +527,88 @@
 "bone": "pelvis",
 "z": 13,
 "pos": [
-35.33,
-247.33
+109.33,
+249.33
 ],
 "size": [
-184.0,
-145.33
+110.0,
+58.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_sash_b",
+"bone": "sash_b",
+"z": 13.01,
+"pos": [
+126.0,
+262.67
+],
+"size": [
+49.33,
+102.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_sash_1",
+"bone": "sash_1",
+"z": 13.02,
+"pos": [
+148.67,
+263.33
+],
+"size": [
+24.67,
+66.67
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_sash_2",
+"bone": "sash_2",
+"z": 13.03,
+"pos": [
+120.67,
+321.33
+],
+"size": [
+41.33,
+71.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "12_knot",
+"bone": "pelvis",
+"z": 13.04,
+"pos": [
+158.0,
+248.0
+],
+"size": [
+19.33,
+26.67
 ],
 "shade": [
 "upperarm_n",
@@ -424,12 +622,50 @@
 "bone": "head",
 "z": 14,
 "pos": [
+128.67,
+74.67
+],
+"size": [
+76.0,
+78.67
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "18_plume",
+"bone": "plume",
+"z": 14.01,
+"pos": [
 105.33,
 52.67
 ],
 "size": [
-99.33,
-100.67
+54.67,
+47.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n",
+"cape",
+"torso"
+]
+},
+{
+"name": "18_brooch",
+"bone": "head",
+"z": 14.02,
+"pos": [
+147.33,
+93.33
+],
+"size": [
+9.33,
+10.0
 ],
 "shade": [
 "upperarm_n",
@@ -448,7 +684,7 @@
 ],
 "size": [
 14.0,
-29.33
+32.0
 ],
 "shade": [
 "upperarm_n",
@@ -545,5 +781,13 @@
 ],
 "relit": true,
 "px": 1.5,
-"solid": true
+"solid": true,
+"loose": {
+"scabbard": "stiff",
+"scabbard_2": "stiff",
+"plume": "stiff",
+"sash_1": "cloth",
+"sash_2": "cloth",
+"sash_b": "cloth"
+}
 }
