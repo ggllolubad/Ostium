@@ -7,12 +7,4 @@
 #   low <room> ...                the floor under a fight room (rows 468..624)
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
-cmd home_table bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py home 2.0 .7'
-cmd home_heap bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py homeheap 2.0 .6'
 cmd sealed_table bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py sealed 2.0 .7'
-cmd trophies_0 bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py spoil simmering_matron burning_lung drowned_king leviathan_ice anvil_titan cold_star last_hour hive_queen rl_pilgrim_badge'
-cmd trophies_1 bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py spoil best_families owner bell_below the_broadside crucible unspoken_bear stilled_college procession'
-cmd trophies_2 bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py spoil great_copper powder_mill mother_of_brine the_shrouds storm_catcher hearth_grandmother great_refractor cicada_under_the_road'
-cmd trophies_3 bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py spoil mire_mother barrow_king riven_jarl thunder_whale saint_unending antlered_mother shattered_god rl_spurred_boot'
-cmd trophies_4 bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py spoil stilt_hall rat_king sleeper_under_the_hold last_prize iron_bull lady_of_the_bower wheel_of_thrones rl_drum_of_the_charge'
-cmd trophies_5 bash -c 'cd art/abbey_mock/ink3 && python3 menus_set.py spoil old_heron dead_cart firstbreaker wind_seller confessor green_lion fourfold_beast rl_canary_cage'
