@@ -160,7 +160,7 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 		var u := i / 10.0
 		var fall := randf_range(-10.0, 90.0) * (0.4 + u)
 		Elements.smoke(layer, p + Vector2(v.facing * randf_range(10.0, 34.0), randf_range(-8, 10)), randf_range(70.0, 130.0) + 90.0 * u, randf_range(1.2, 1.7),
-			Color(0.70, 0.77, 0.79, randf_range(0.16, 0.30)), {"rise": Vector2(v.facing * randf_range(420.0, 760.0), fall), "from": 2.0 + 5.0 * randf(), "thick": 0.7})
+			Color(0.70, 0.77, 0.79, randf_range(0.42, 0.62)), {"rise": Vector2(v.facing * randf_range(420.0, 760.0), fall), "from": 2.0 + 5.0 * randf(), "thick": 0.7})
 		if i % 3 == 0:
 			Elements.crown(layer, p + Vector2(v.facing * randf_range(40.0, 90.0), 14), randf_range(22.0, 36.0), 0.0)
 		await layer.get_tree().create_timer(0.06).timeout
