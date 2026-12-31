@@ -206,7 +206,7 @@ class Head:
         nz_=lambda p:sd_cap(p,V(38,-4,0),V(45,-16,0),5.,6.)
         def fn(p):
             x,y,z=p[...,0],p[...,1],np.abs(p[...,2]);d=smin(s.skull(p),sd_ell(p,V(22,-24,0),np.eye(3),(20,30,24)),14);d=smin(d,nz_(p),8);d=smin(d,sd_cap(p,V(37,6,-20),V(37,6,20),5.,5.),9);d=smin(d,sd_cap(p,V(-4,-6,0),V(-14,-80,0),34,47),16);a=np.arctan2(p[...,2],x+6);lo=ss(8,-50,y);off=off_-.62*off_*np.exp(-((z-15)/13)**2-((y+1)/11)**2)*ss(10,24,x)
-            f=3.4*lo*np.sin(a*8+.6*np.sin(y*.06)+1.)+2.*lo*np.sin(a*13+y*.03);g=np.abs(np.sin(y*.11+x*.05+1.5*np.sin(a*2)))**.7;return d-off-f-slack*g*ss(4,-20,y)*.8-1.6*np.sin(x*.10+z*.18+y*.04)*ss(4,30,y)-.9*np.exp(-(p[...,2]/1.2)**2)*ss(50,30,x)
+            f=3.4*lo*np.sin(a*8+.6*np.sin(y*.06)+1.)+.7*lo*np.sin(a*13+y*.03);g=np.abs(np.sin(y*.11+x*.05+1.5*np.sin(a*2)))**.7;fr_=ss(-12,22,x);f=f*(1-.92*fr_);g=lerp(g,.5-.5*np.cos(2*(y*.095+x*.05+.35*np.sin(a*2)+.5)),fr_);return d-off-f-slack*g*ss(4,-20,y)*.8*(1-.65*fr_)+1.*fr_*np.exp(-((y+14.5)/5.5)**2-(z/15)**2)-1.6*np.sin(x*.10+z*.18+y*.04)*ss(4,30,y)-.9*np.exp(-(p[...,2]/1.2)**2)*ss(50,30,x)
         def full(p):
             d=fn(p);d=np.maximum(d,-(d+2.4));
             if holes:
@@ -263,11 +263,11 @@ def _handmesh(G,chains,thumb,palmfn,wr,ax,mat,bone,sc,nails,h=.8,creases=True,tb
             for _ in range(18): m_=(lo+hi)/2;q=palmfn(P+b*m_[:,None])<0;lo=np.where(q,m_,lo);hi=np.where(q,hi,m_)
             G.tube(P+b*(lo+.3)[:,None],np.r_[.2,np.full(10,.75),.2]*sc,mat,bone,m=6,lw=.4,name='point',tb=.10)
 FING=[(-1,.97,.95),(0,1.05,1.),(-1,1.,.97),(-3.5,.84,.86)]     # first to little finger: how far back the knuckle sits, length, thickness
-def grip(G,O,a,wr,back,bone,rh,sc=1.,mat=TAN,ob=0.,finger='round',thumb='over',nails=True,tb=0.,sp=9.4,R=5.1,fore=None,waist=1.,**k):
+def grip(G,O,a,wr,back,bone,rh,sc=1.,mat=TAN,ob=0.,finger='round',thumb='over',nails=True,tb=0.,sp=9.4,R=5.1,fore=None,waist=1.,stub=22.,**k):
     """a hand shut on a hilt or a haft that runs through O. a: along it, toward the thumb; wr: the wrist's place; back: out of the hand's back; rh: the haft's radius.
     ob: degrees the haft lies aslant in the palm (a sword held in line with the arm: 25..45). finger 'over': the first finger laid over a cross-guard;
     thumb 'behind' (a hand seen from its back or its knuckles: the thumb closes the C on the far side and is not seen; Cole, 2026-12-30), 'over' (closed on the fingers: only for a hand seen
-    from the palm) or 'along' (laid on the haft), 'shut' (seen from the palm, held fast: the thumb lies down across the fingers and no hollow is left). fore: (elbow, radius) runs the heel of the hand on up a bare forearm so that no end of it shows; waist: how slim the wrist's end is"""
+    from the palm) or 'along' (laid on the haft), 'shut' (seen from the palm, held fast: the thumb lies down across the fingers and no hollow is left). fore: (elbow, radius) runs the heel of the hand on up a bare forearm so that no end of it shows; waist: how slim the wrist's end is; stub: how far the bare forearm's piece goes past the wrist (short, where the forearm itself is carried on under the hand: a long one stands out as a knob when the hand turns)"""
     O=np.asarray(O,float);wr=np.asarray(wr,float);a=nrm(a);w0=perp(wr-O,a);b=perp(perp(back,a),w0);q=rh/sc;P=lambda x,y,z:O+(a*x+w0*y+b*z)*sc;t=np.radians(ob);ct,st=np.cos(t),np.sin(t)
     K=lambda x,y,z:P(x*ct-y*st,y*ct+x*st*.55,z)            # the palm's own frame, turned about the back
     Q=q+R;chains=[]
@@ -291,9 +291,9 @@ def grip(G,O,a,wr,back,bone,rh,sc=1.,mat=TAN,ob=0.,finger='round',thumb='over',n
         if thumb=='shut': d=smin(d,sd_cap(p,K(-.2*sp,21,-(q*.7)),K(x-9,14,-(q+2.)),8.*sc,8.*sc),5*sc);d=smin(d,sd_cap(p,K(-1.2*sp,22,-(q*.6)),K(-1.1*sp,12,-(q+1.)),7.5*sc,6.5*sc),5*sc)   # the balls of thumb and hand meet the finger ends
         if fore is not None:
             f_=nrm(np.asarray(fore[0],float)-W)
-            for z in (-3.2,3.2): d=smin(d,sd_cap(p,W+r_*z,W+f_*22+r_*z,fore[1]*.86,fore[1]*.97),5)
+            for z in (-3.2,3.2): d=smin(d,sd_cap(p,W+r_*z,W+f_*stub+r_*z,fore[1]*.86,fore[1]*(.86+.005*stub)),5)
         return d
-    _handmesh(G,chains,th,palm,W,np.stack([r_,nrm(W-O),b]),mat,bone,sc,nails,tb=tb,far=None if fore is None else W+nrm(np.asarray(fore[0],float)-W)*24,**k);return dict(P=P,K=K,palm=palm,chains=chains,thumb=th)
+    _handmesh(G,chains,th,palm,W,np.stack([r_,nrm(W-O),b]),mat,bone,sc,nails,tb=tb,far=None if fore is None else W+nrm(np.asarray(fore[0],float)-W)*(stub+2),**k);return dict(P=P,K=K,palm=palm,chains=chains,thumb=th)
 def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,-11),thumb=((35,20),14,12),nails=True,tb=0.,sp=9.2,R=5.,**k):
     """a hand by its joints. W wrist, m from the wrist to the knuckles, back out of its back, side +1 right hand, -1 left. flex: three bends (degrees) a finger, first to little;
     spread: degrees toward the thumb; thumb: ((out to the side, toward the palm), bend, bend). Returns the finger ends and P(x toward the thumb, y toward the fingers, z out of the back)"""
@@ -313,21 +313,20 @@ def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,
         return q
     _handmesh(G,chains,th,palm,P(0,-6,0),np.stack([r,-m,b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,palm=palm,chains=chains,thumb=th)
 def whole_arm(G,S,E,W,sfx,mat=TAN,k=1.,kf=1.,l=1.,tb=0.,h=1.6,out=V(0,0,1)):
-    """a strong bare arm as one limb with one outline, from the cap of the shoulder to the wrist (after the Thornguard's): a single field, parted at the elbow only so that it can bend, each half ending
-    there in a round of its own. k: how thick the upper arm is (1: a cap of 31, 21 above the elbow), kf the forearm; l: how long its muscles are, 1 for an upper arm of 95"""
+    """a strong bare arm as one limb with one outline, from the cap of the shoulder to the wrist (after the Thornguard's): two fields that
+    each end in the same full ball about the elbow, so that it stays round however far it bends or opens. k: how thick the upper arm is (1: a cap of 31, 21 above the elbow), kf the forearm; l: how long its muscles are, 1 for an upper arm of 95"""
     S,E,W=(np.asarray(q,float) for q in (S,E,W));T=nrm(E-S);T2=nrm(W-E);bk=nrm(-(nrm(S-E)+nrm(W-E)));fr=perp(-bk,T);o=np.cross(T,fr);o=o if o@out>0 else -o
     ax=np.stack([fr,T,o]);L=np.linalg.norm(E-S);L2=np.linalg.norm(W-E);R=lambda *q:np.array(q)*np.array([k,l*L/95.,k]);P=lambda t,x=0.,z=0.:S+T*L*t+(fr*x+o*z)*k
     u2=perp(-bk,T2);w2=np.cross(T2,u2);w2=w2 if w2@out>0 else -w2;ax2=np.stack([u2,T2,w2]);R2=lambda *q:np.array(q)*np.array([kf,l*L2/95.,kf]);Q=lambda t,x=0.,z=0.:E+T2*L2*t+(u2*x+w2*z)*kf
-    def body(p):
-        d=sd_cap(p,P(-.02,0,-2),P(.97),21.5*k,15.8*k);d=smin(d,sd_cap(p,E,Q(1.05),16.*kf,11.8*kf),7)
-        d=smin(d,sd_ell(p,P(.14,-1,5),ax,R(31,46,31)),9);d=smin(d,sd_cap(p,P(.16,-2,13),P(.46,1,10),17*k,6*k),7)
-        d=smin(d,sd_ell(p,P(.56,9,2),ax,R(19.5,50,19.5)),9);d=smin(d,sd_ell(p,P(.50,-11,3),ax,R(19,44,19)),7);d=smin(d,sd_ell(p,P(.62,-8,9),ax,R(10,26,10)),6)
-        d=smin(d,sd_cap(p,P(.10,12,3),P(.90,6,3),16*k,12.5*k),8);d=smin(d,sd_cap(p,P(.80,3,8),Q(.34,5,6),7.5*k,10*kf),7)   # the muscle that crosses the bend ties the two together
-        d=smin(d,sd_ell(p,Q(.30,-5,3),ax2,R2(14.5,40,15.5)),8);d=smin(d,sd_ell(p,Q(.28,7,6),ax2,R2(13.5,38,14)),8)
-        d=smin(d,np.linalg.norm(p-(E+bk*12.5*k),axis=1)-8.5*k,6.);return smin(d,sd_cap(p,E+bk*12*k,Q(.8,-6,1),5.5*k,3.2*kf),5)
-    cut=lambda p:(p-E)@nrm(T+T2);smax=lambda a,b,q:-smin(-a,-b,q)
-    ends={'upperarm_':lambda p:smax(np.maximum(body(p),np.minimum(cut(p)-7,np.linalg.norm(p-E,axis=1)-26*k)),sd_cap(p,P(-.3),E,70,23.5*k),4.),'forearm_':lambda p:smax(np.maximum(body(p),np.minimum(-cut(p)-7,np.linalg.norm(p-E,axis=1)-26*k)),sd_cap(p,E,W,22.5*max(k,kf),18.5*kf),6.)}
-    for b,fn in ends.items():
+    re=17.5*k
+    def up(p):
+        d=sd_cap(p,P(-.02,0,-2),P(1.),22.5*k,re);d=smin(d,sd_ell(p,P(.14,-1,5),ax,R(32,46,31)),9);d=smin(d,sd_cap(p,P(.16,-2,13),P(.46,1,10),17*k,6*k),7)
+        d=smin(d,sd_ell(p,P(.52,8,2),ax,R(19.5,47,19.5)),9);d=smin(d,sd_ell(p,P(.50,-10,3),ax,R(19,46,19)),8);d=smin(d,sd_ell(p,P(.60,-8,9),ax,R(10,26,10)),7)
+        return smin(d,sd_cap(p,P(.10,11,3),P(.80,5,2),16*k,13.*k),8)
+    def fo(p):
+        d=sd_cap(p,E,Q(1.05),re,11.8*kf);d=smin(d,sd_ell(p,Q(.30,-5,3),ax2,R2(14.5,40,15.5)),9);d=smin(d,sd_ell(p,Q(.30,5.5,5),ax2,R2(14,40,14.5)),9)
+        return smin(d,sd_cap(p,E+bk*9.5*k,Q(.8,-6,1),8.5*k,3.2*kf),7)   # the elbow's point and the ridge below it belong to the forearm and turn with it
+    for b,fn in (('upperarm_',up),('forearm_',fo)):
         a_,b_=(S,E) if b[0]=='u' else (E,W);Vv,F,N=mesh_sdf(fn,np.minimum(a_,b_)-62,np.maximum(a_,b_)+62,h);el=np.linalg.norm(Vv-(E+bk*17*k),axis=1);G.add(Vv,F,mat,b+sfx,N=N,uv=np.stack([(Vv-a_)@o,(Vv-a_)@nrm(b_-a_)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=9700+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(el/11)**2),tb=tb)
 def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True,cut=0.,crook=False,nest=0.):
     """a bare arm: shoulder cap, biceps over triceps, the elbow's point, a forearm fullest just below it. cut: ends that far before the wrist, where grip(fore=...) takes over. crook: a line where upper arm and forearm press together. nest: the upper arm's end at the elbow is so much smaller than the forearm's round one, which hides it at any bend. out: away from the body. rs: deltoid, middle of the upper arm, elbow, forearm, wrist"""
@@ -503,16 +502,16 @@ def glove_cuff(G,E,W,bone,l=34.,r0=14.,r1=24.,mat=DLEATH,th=2.4,scallop=2.5,star
     e=X[-1];G.tube(np.vstack([e,e[:1]]),1.5,mat,bone,m=7,name='hem',lw=.5,tb=tb+.10,wr=.5,cap=False)
     if seam: q=X[-4]+nrm(X[-4]-(c+np.outer((X[-4]-c)@d,d)))*1.;[G.tube(q[[i,i+1]],.6,mat,bone,m=5,lw=.2,name='stitch',tb=tb+.35) for i in range(0,55,2) if not neat or nrm(X[-4][i]-(c+((X[-4][i]-c)@d)*d))[2]>.35]
     return X
-def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=26.,cuff_out=9.,foot=1.,toe_up=0.,heel=True,strap_=True,slack=1.06,seed=3,pitch=0.,made=None,fasten='strap',spring=3.5,seams=True,wear=.55,sole=DLEATH,metal=BRASS,wavy=1.,**k):
+def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=26.,cuff_out=9.,foot=1.,toe_up=0.,heel=True,strap_=True,slack=1.06,seed=3,pitch=0.,made=None,fasten='strap',spring=3.5,seams=True,wear=.55,sole=DLEATH,metal=BRASS,wavy=1.,stump=58.,wing=1.,**k):
     """a soft boot: leg of leather that slumps in creases at the ankle, foot with its instep, a shaped sole (arch, toe spring) and stacked heel, the top turned down (cuff: its depth, 0 a plain bound edge).
     K knee, A ankle, yaw where the toe looks; h0: how far down the shin it begins; pitch: heel lifted (degrees). fasten: 'strap' over the instep and under the arch, 'spur' the same with a
-    butterfly of leather, 'lace' up the outside, 'buckles' round the leg, None. wear: how rubbed its creases, toe and heel are"""
+    butterfly of leather, 'lace' up the outside, 'buckles' round the leg, None. wear: how rubbed its creases, toe and heel are. stump: how high the foot's own piece goes up inside the leg (58; lower, 45, and nothing of it looks out behind when the ankle bends far); wing: how far the spur's butterfly rises before the shin"""
     K,A=np.asarray(K,float),np.asarray(A,float);d=fwd(yaw);s=rgt(yaw);sc=foot;q=np.radians(pitch);f=d*np.cos(q)-UP*np.sin(q);u=UP*np.cos(q)+d*np.sin(q);ft='foot_'+sfx;sh='shin_'+sfx;fasten=fasten if strap_ else None
     a0=lerp(K,A,h0);B=A-u*14*sc+f*3;g=A-u*(A[1]-4) if pitch==0 else A-u*46*sc;g_=9900+G.B.bn.index(ft)%2   # g: under the ankle on the sole
     P=lambda x,y,z:g+f*x*sc+u*y*sc+s*z*sc;ax=np.stack([f,u,s]);low=lambda x:-5.2*ss(-6,44,x)+spring*np.maximum((x-56)/30,0)**2   # the sole falls from the heel's seat to the ball, and rises at the toe
     def fo(p,cap=True):
-        v=(p-g)@ax.T/sc;x,y,z=v.T;y=y-low(x);v=np.stack([x,y,z],1);w=sd_ell(v,(-10,17,0),np.eye(3),(21,20,18));w=smin(w,sd_cap(v,V(-4,40,0),V(-7,56,0),16.5,14.5),10);w=smin(w,sd_cap(v,V(6,28,1),V(48,13,3),20,12.5),12);w=smin(w,sd_ell(v,(52,10,4),np.eye(3),(33,11.5,18.5)),9)
-        w=w+1.7*np.sin(x*.42+z*.10)*np.exp(-((x-45)/12)**2)*ss(6,18,y)+1.6*np.sin(y*.50+x*.35)*np.exp(-((y-40)/13)**2-((x-2)/26)**2);w=np.maximum(w,3.-y);return np.maximum(w*sc,(y-58)*sc) if cap else w*sc
+        v=(p-g)@ax.T/sc;x,y,z=v.T;y=y-low(x);v=np.stack([x,y,z],1);w=sd_ell(v,(-10,17,0),np.eye(3),(21,20,18));w=smin(w,sd_cap(v,V(-4,40,0),V(-7+2*(58-stump)/13,stump-2,0),16.5,14.5-3.5*(58-stump)/13),10);w=smin(w,sd_cap(v,V(6,28,1),V(48,13,3),20,12.5),12);w=smin(w,sd_ell(v,(52,10,4),np.eye(3),(33,11.5,18.5)),9)
+        w=w+1.7*np.sin(x*.42+z*.10)*np.exp(-((x-45)/12)**2)*ss(6,18,y)+1.6*np.sin(y*.50+x*.35)*np.exp(-((y-40)/13)**2-((x-2)/26)**2);w=np.maximum(w,3.-y);return np.maximum(w*sc,(y-stump)*sc) if cap else w*sc
     def ankle(X,u_): # the shaft lies on the foot all round, then goes into it along one even line: two skins that cross here and there showed as torn flakes
         p=X.reshape(-1,3);U_=np.repeat(u_,X.shape[1]);s_=fo(p,False);e_=np.eye(3)*.6;n_=nrm(np.stack([fo(p+e_[i],False)-fo(p-e_[i],False) for i in range(3)],1));lo=np.interp(U_,[.50,.66,.82,.93,1],[-40,1.4,1.4,-4.5,-7]);hi=np.interp(U_,[.76,.82,.93,1],[60,1.4,-4.5,-7]);m_=np.clip(np.clip(s_,lo,hi)-s_,-16,16);Y=(p+n_*m_[:,None]).reshape(X.shape)
         from scipy.ndimage import gaussian_filter as gf2
@@ -548,7 +547,7 @@ def boot(G,K,A,yaw,sfx,out,h0=.10,r=(27,29,25,18.5,17.5),mat=LEATH,tb=-.10,cuff=
         if fasten=='spur':
             from scipy.ndimage import gaussian_filter1d as gf_
             along=nrm(np.cross(s,w));along=along if along@f>0 else -along
-            def wingl(U,V_): an=np.pi/2+(U-.5)*1.9;b=(V_-.5)*2;wd=(17*np.abs(np.cos((U-.5)*2.6))**.7+3.5+2.5*np.cos((U-.5)*14))*sc;oo=o+along*(b*wd)[...,None];D_=s*np.cos(an)[...,None]+w*np.sin(an)[...,None];R_=hug(G,bs,oo.reshape(-1,3),D_.reshape(-1,3),90*sc,skip=('strap',));R_=np.where(np.isnan(R_),np.nanmedian(R_),R_).reshape(U.shape);R_=np.maximum(gf_(gf_(R_,2.2,axis=0,mode='nearest'),2.6,axis=1,mode='nearest'),gf_(R_,.8,axis=1,mode='nearest'));return oo+D_*(R_+2.4)[...,None]
+            def wingl(U,V_): an=np.pi/2+(U-.5)*1.9;b=(V_-.5)*2;wd=(17*np.abs(np.cos((U-.5)*2.6))**.7+3.5+2.5*np.cos((U-.5)*14))*sc*np.where(b<0,wing,1.);oo=o+along*(b*wd)[...,None];D_=s*np.cos(an)[...,None]+w*np.sin(an)[...,None];R_=hug(G,bs,oo.reshape(-1,3),D_.reshape(-1,3),90*sc,skip=('strap',));R_=np.where(np.isnan(R_),np.nanmedian(R_),R_).reshape(U.shape);R_=np.maximum(gf_(gf_(R_,2.2,axis=0,mode='nearest'),2.6,axis=1,mode='nearest'),gf_(R_,.8,axis=1,mode='nearest'));return oo+D_*(R_+2.4)[...,None]
             Y,_=G.sheet(wingl,30,14,1.8,mat,ft,out=lambda p:p-o,name='cuff',lw=1.,uvs=(50,36),tb=tb+.08,wr=.12);e=np.vstack([Y[0],Y[1:,-1],Y[-1][::-1],Y[1:-1,0][::-1],Y[0][:1]]);G.tube(e,1.1,mat,ft,m=6,lw=.4,name='hem',tb=tb+.22,wr=.6);G.ball(o+w*(hug(G,(ft,),o,w[None],90)[0]+.5),(3.4,3.4,2.4),metal,ft,ax=np.stack([s,np.cross(w,s),w]),lw=.6,name='stud')
     elif fasten=='lace':
         nv,nu=X.shape[:2];fn=smoothgrid(X,nu,nv,True);k0=int(np.argmax(nrm(X[nv//2]-C[nv//2])@nrm(np.asarray(out,float)*.75+f*.65)))/nu;vv=np.linspace(.04,.74,7);da=.042;pt=lambda uu,vv_,l:(lambda q,m:q+nrm(q-m)*l)(fn(np.array([[uu%1.]]),np.array([[vv_]]))[0,0],C[int(vv_*(nv-1))])
@@ -593,7 +592,7 @@ def collar(G,T,h,mat=LINEN,bone='torso',drop=20.,off=2.,flare=11.,gap=.30,point=
     if lit: t=G.B.P[-1]['tb'];t[len(t)//2:]=lit   # its under side, seen where a corner stands off, is linen in shade and no black hole
     if edge is not None: G.tube(X[-1],1.1,edge,bone,m=6,lw=.4,name='hem',tb=tb+.05)
     return X
-def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,wear=0.,calm=None,bag=None,**k):
+def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,wear=0.,calm=None,bag=None,dent=None,**k):
     """a loose shirt or smock's body: cloth round a Trunk from height h0 down to h1 where a belt holds it (pin1), longer than the way there, so that it bags over the belt. calm: (angle, width) where it lies without folds; bag: (out, down, how many, how deep, angle or angles of the belt's knot and of a strap, which press it down) how it is bloused at the waist: drawn in to the body, then a bag that hangs unevenly over the belt, gathered in small folds where it is held. open_: (angle, half width, h at the foot of the opening) a neck left open"""
     from scipy.ndimage import gaussian_filter as gf2
     a=np.linspace(0,2*np.pi,nu,endpoint=False);v=np.linspace(0,1,nv);X=np.stack([T.pt(a,h0(a)+(h1-h0(a))*t if callable(h0) else h0+(h1-h0)*t,off0+(off1-off0)*np.sin(t*np.pi*.5)) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1));lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2)*(1+(ease-1)*np.sin(v*np.pi*.75+.3)[:,None]);lv=np.linalg.norm(X[1:]-X[:-1],axis=2)*slack;rg=np.random.default_rng(seed+40);w_=1. if calm is None else (1-.92*np.exp(-(np.angle(np.exp(1j*(a-calm[0])))/calm[1])**2))[None,:,None]
@@ -605,6 +604,8 @@ def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,d
         ph=np.cumsum(.55+.9*np.convolve(np.r_[(z_:=rg.random(nu)),z_[:6]],np.ones(7)/7,'valid'));ph=ph/ph[-1]*2*np.pi*m_;am=.55+.45*np.sin(a*4+1.);ga=np.abs(np.sin(ph/2))**.8*2-1   # soft swells, narrow creases between them
         B=np.interp(v,[0,.62,.74,.84,.91,.96,1],[0,0,.35,.85,1.,.72,0])[:,None];Dn=np.interp(v,[0,.62,.78,.90,.96,1],[0,0,.30,1.,.95,0])[:,None];X=X+o*(B*out_*(1+.30*f_)*hd*(1-.55*(1-w_[0,:,0]))+B*dp*ga*am)[...,None];X[...,1]-=Dn*down*(.75+.65*f_)*hd-Dn*dp*.5*ga*am
         X=np.stack([gf2(X[...,i],(1.2,.7),mode=('nearest','wrap')) for i in range(3)],-1)
+    if dent is not None: # (angle, half width, ((height, how far off the body at most), ...)): a strap that goes in under the belt presses it down there
+        c_=T.c(X[...,1].ravel()).reshape(X.shape);v_=(X-c_)*V(1,0,1);l_=np.linalg.norm(v_,axis=2);an_=np.stack([np.interp(X[i,:,1],[p[0] for p in dent[2]],[p[1] for p in dent[2]]) for i in range(nv)]);b_=np.linalg.norm((T.pt(np.broadcast_to(a,l_.shape).ravel(),X[...,1].ravel(),0.)-c_.reshape(-1,3))*V(1,0,1),axis=1).reshape(l_.shape);w_d=ss(dent[1]*1.9,dent[1],np.abs(np.angle(np.exp(1j*(a-dent[0])))))[None];X=X+v_/np.maximum(l_,1e-6)[...,None]*(np.minimum(b_+an_-l_,0)*w_d)[...,None]
     q=np.linalg.norm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1),axis=2)
     wg=np.clip((q-gf2(q,(3,5),mode=('nearest','wrap')))/2.,-.6,1.)*wear   # the ridges of its folds, faded
     if open_ is None: cloth(G,X,th,mat,bone,T.out,closed=True,name=name,wrg=wg,**k)
@@ -615,12 +616,12 @@ def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,d
     return X
 def skirt(G,T,h0,h1,mat,bone='pelvis',off0=6.,flare=26.,n=14,depth=8.,top=.35,nu=170,nv=60,seed=1,body=None,wind=None,arc=None,ragged=0.,name='skirt',steps=80,g=.35,th=1.8,bias=None,wrf=None,sew=False,quiet=None,soft=0.,flush=False,**k):
     """what hangs from a belt or the shoulders: a robe's, smock's or apron's skirt from height h0 to h1 (number or function of the angle). arc: (from, to) angles for an open panel (an apron, a front), None all round.
-    ragged: how deep its hem is torn. bias: push of the hem, a vector. wrf(X): wear, one number a grid point; quiet: (from, to) angles where something is worn over it: it lies flat there. flush: its farther half does not look out behind the nearer one. soft: thick leather, its folds rounded by so many columns. sew: hems turned and stitched on the three free sides of a panel"""
+    ragged: how deep its hem is torn. bias: push of the hem, a vector. wrf(X): wear, one number a grid point; quiet: (from, to) angles where something is worn over it: it lies flat there (a third number: how much of the folds stays, .1 if not given). flush: its farther half does not look out behind the nearer one. soft: thick leather, its folds rounded by so many columns. sew: hems turned and stitched on the three free sides of a panel"""
     cl=arc is None;a=np.linspace(0,2*np.pi,nu,endpoint=False) if cl else np.linspace(arc[0],arc[1],nu);v=np.linspace(0,1,nv);H=(lambda q:q(a) if callable(q) else np.full(nu,float(q)));A,B=H(h0),H(h1)
     if ragged: r=np.random.default_rng(seed+9);z=r.random(int(nu/5)+2);B=B+ragged*np.interp(np.arange(nu)/5,np.arange(len(z)),z)**1.6*(1+0*a)
     if ragged and cl: B[-6:]=lerp(B[-6:],B[0],np.linspace(0,1,6))
     X=np.stack([T.pt(a,np.maximum(A+(B-A)*t,T.h[0]) if False else A+(B-A)*t,off0+flare*t**1.1)+(0 if bias is None else np.asarray(bias,float)*t**1.4) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1))
-    if quiet is not None: q=np.angle(np.exp(1j*(a-(quiet[0]+quiet[1])/2)));w_=ss((quiet[1]-quiet[0])/2+.12,(quiet[1]-quiet[0])/2-.08,np.abs(q))[None,:,None];X=X-o*w_*(off0*.45+flare*.35*v[:,None,None]);o=o*(1-.9*w_)
+    if quiet is not None: q=np.angle(np.exp(1j*(a-(quiet[0]+quiet[1])/2)));w_=ss((quiet[1]-quiet[0])/2+.12,(quiet[1]-quiet[0])/2-.08,np.abs(q))[None,:,None];X=X-o*w_*(off0*.45+flare*.35*v[:,None,None]);o=o*(1-(.9 if len(quiet)<3 else 1-quiet[2])*w_)
     X=pleat(X,o,n,depth,top,seed=seed,closed=cl);pin=np.zeros((nv,nu),bool);pin[0]=1
     X=drape(X,pin,body or T.sd,lift=2.2,closed=cl,steps=steps,g=g,bend=.18,seed=seed,wind=wind)
     if soft:
