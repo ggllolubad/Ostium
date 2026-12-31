@@ -37,7 +37,7 @@ JP=dict(duelist={},
  bladedancer=dict(head=V(-3,542,4),hair_queue=V(-29,596,8),upperarm_n=V(15,507,62),forearm_n=V(98,470,106),hand_n=V(155,464,112),rapier=V(177,443,141),upperarm_f=V(-29,505,-44),forearm_f=V(-118,532,-68),hand_f=V(-126,588,-88),dagger=V(-119,616,-92),thigh_n=V(34,326,26),shin_n=V(104,190,46),foot_n=V(148,68,42),thigh_f=V(4,334,-26),shin_f=V(16,190,-22),foot_f=V(-44,50,-46),cape=V(-40,509,-20)),
  # bent over his work, patient: back round, head low before him, knees bent, feet flat and close, elbows in; the knife at belly height, the saw low at his side
  bloodletter=dict(head=V(58,522,6),hair_queue=V(34,568,8),upperarm_n=V(45,486,72),forearm_n=V(64,398,100),hand_n=V(120,376,112),rapier=V(141,354,138),upperarm_f=V(8,488,-44),forearm_f=V(-54,424,-76),hand_f=V(-86,376,-94),dagger=V(-102,352,-102),thigh_n=V(24,320,28),shin_n=V(98,188,48),foot_n=V(66,50,42),thigh_f=V(-8,326,-28),shin_f=V(18,176,-32),foot_f=V(-62,50,-52)),
- executioner=dict(head=V(10,536,4),upperarm_n=V(14,491,68),forearm_n=V(25,399,98),hand_n=V(98,406,100),rapier=V(136,385,112),upperarm_f=V(0,488,-52),forearm_f=V(14,423,-43),hand_f=V(86,440,44),dagger=V(88,432,78),thigh_n=V(28,322,34),shin_n=V(92,186,60),foot_n=V(120,48,60),thigh_f=V(-8,328,-30),shin_f=V(-64,188,-44),foot_f=V(-116,46,-62)))
+ executioner=dict(head=V(10,536,4),upperarm_n=V(14,491,68),forearm_n=V(3,400,92),hand_n=V(98,406,100),rapier=V(136,385,112),upperarm_f=V(0,488,-52),forearm_f=V(14,423,-43),hand_f=V(86,440,44),dagger=V(88,432,78),thigh_n=V(28,322,34),shin_n=V(92,186,60),foot_n=V(120,48,60),thigh_f=V(-8,328,-30),shin_f=V(-64,188,-44),foot_f=V(-116,46,-62)))
 def blocks(G):
     """the bare masses, to judge stance and proportion"""
     G.sheet(lambda U,V_:TR.pt(U*2*np.pi,540-250*V_),80,60,2,WOOL,'torso',out=TR.out,closed=True)
@@ -69,7 +69,7 @@ def rapier(G,O,a,wr,back,bone='rapier',L=250.,front='hilt'):
     q=25;T([(q,-4,0),(q+1,14,0),(q+2.5,27,0),(q+6,36,0)],[4.,3.5,3.1,3.6],name='cross',bn=bone);G.ball(P(q+7,38,0),4.5,STEEL,bone,ax=ax,lw=.85,name='knob')
     T([(q,-3,0),(q+2,-17,1),(q-6,-27.5,2),(-6,-28.5,2),(-24,-19,1),(-32,-6,0)],[4.,3.6,3.5,3.5,3.4,3.2],n=40,name='bow')
     T([(q,12,1),(q+3,13,15),(q+5,0,25),(q+3,-14,16),(q,-14,1)],[3.2,3.4,3.8,3.4,3.2],n=36,name='ring',up=a)
-    x=np.r_[0.,18,26,np.linspace(40,L*.86,9),L*.91,L*.95,L*.98,L*1.005];h=np.r_[5.7,5.7,5.6,np.interp(np.linspace(0,1,9),[0,.6,1],[5.5,4.6,3.7]),3.1,2.2,1.3,.5];o_=np.vstack([np.c_[x,-h],[[L*1.02,0.]],np.c_[x,h][::-1]]);bv=np.r_[h*.82,0.,h[::-1]*.82];flat(G,P(q+4),np.stack([a,w,b]),o_,lambda x:np.interp(x,[0,L*.80,L*.92,L*.98,L*1.02],[2.1,1.9,1.2,.5,.08]),STEEL,bone,bevel=bv,name='blade',lw=.95,tb=.12)
+    x=np.r_[0.,18,26,np.linspace(40,L*.86,9),L*.91,L*.95,L*.98,L*1.005];h=np.r_[5.7,5.7,5.6,np.interp(np.linspace(0,1,9),[0,.6,1],[5.5,4.6,3.7]),3.1,2.2,1.3,.5];o_=np.vstack([np.c_[x,-h],[[L*1.02,0.]],np.c_[x,h][::-1]]);bv=np.r_[h*.82,0.,h[::-1]*.82] if bone!='dagger' else lambda o:np.abs(o[:,1])*.72;flat(G,P(q+4),np.stack([a,w,b]),o_,(lambda t:np.interp(t,x,h)*.12) if bone=='dagger' else lambda x:np.interp(x,[0,L*.80,L*.92,L*.98,L*1.02],[2.1,1.9,1.2,.5,.08]),STEEL,bone,bevel=bv,name='blade',lw=.95,tb=.12)
     return P
 def dagger(G,O,a,wr,back,bone='dagger',L=128.):
     w=nrm(np.cross(back,a));w=w if w@(wr-O)>0 else -w;b=nrm(np.cross(a,w));b=b if b@np.asarray(back)>0 else -b;P=lambda t,y=0.,z=0.:O+a*t+w*y+b*z;ax=np.stack([w,a,b])
@@ -85,7 +85,7 @@ def hands(G,path):
     # the rapier hand, turned knuckles up; the dagger hand upright behind his head
     O=J['rapier'];b=perp(V(.52,.66,.52),A_R)
     if path=='bloodletter':
-        grip(G,O,A_R,J['hand_n'],b,'hand_n',5.6,sc=1.08,mat=TAN,ob=40,thumb='behind',fore=(J['forearm_n'],12.5));knife(G,O,A_R,J['hand_n'],b);O=J['dagger'];b=perp(V(.1,-.2,-1),A_D);grip(G,O,A_D,J['hand_f'],b,'hand_f',6.2,sc=1.08,mat=TAN,fore=(J['forearm_f'],12.));saw(G,O,A_D,J['hand_f'],b);return
+        grip(G,O,A_R,J['hand_n'],b,'hand_n',5.6,sc=1.08,mat=TAN,ob=40,thumb='behind',fore=(J['forearm_n'],12.5));knife(G,O,A_R,J['hand_n'],b);O=J['dagger'];b=perp(V(.1,-.2,-1),A_D);grip(G,O,A_D,J['hand_f'],b,'hand_f',6.2,sc=1.08,mat=TAN,thumb='shut',fore=(J['forearm_f'],12.));saw(G,O,A_D,J['hand_f'],b);return
     grip(G,O,A_R,J['hand_n'],b,'hand_n',5.2,sc=1.05,mat=DLEATH,ob=46,thumb='behind');rapier(G,O,A_R,J['hand_n'],b)
     O=J['dagger'];b=perp(V(.1,-.2,-1),A_D);grip(G,O,A_D,J['hand_f'],b,'hand_f',5.4,sc=1.05,mat=DLEATH);dagger(G,O,A_D,J['hand_f'],b) if path=='duelist' else rapier(G,O,A_D,J['hand_f'],b,bone='dagger',L=208.,front='hilt_f')
 # ------------------------------------------------------------------------------------------------ clothes
@@ -162,7 +162,7 @@ def legs(G,path,mat=WOOL,tb=-.07,patch=True):
         f=fwd(yaw)
         for x,r,k in ((-18,26,.55),(22,30,.55),(66,26,.6)): G.stain(A*V(1,0,1)+f*x+UP*(2+max(0,(A[1]-52)*(1 if x<0 else 0))),r,.3,k,1)
         for t_,x,r in ((.62,12,7),(.78,-8,9),(.86,14,8),(.70,2,5)): G.stain(lerp(K,A,t_)+V(x,0,18*(1 if s=='n' else -.2)),r,.6,.55,1)
-        G.stain(K+V(14,-4,16),17,.4,.35,1)
+        if path=='duelist': G.stain(K+V(14,-4,16),17,.4,.35,1)
     if path=='bladedancer': G.sdf(lambda p:sd_ell(p,V(3,337,0),np.stack([fwd(PV),UP,rgt(PV)]),(41,21,45)),V(-52,300,-60),V(64,366,60),2.2,mat,'pelvis',name='seat',lw=1.,tb=tb)   # full in the seat, up under the sash
     G.sdf(lambda p:smin(sd_ell(p,V(9,318,0),np.stack([fwd(PV),UP,rgt(PV)]),(39,30,46)),sd_ell(p,V(4,340,0),np.eye(3),(36,24,43)),10),V(-50,280,-60),V(66,372,60),2.2,mat,'pelvis',name='seat',lw=1.,tb=tb)
 def panes(G,X,C,bone,near,ti):
@@ -209,11 +209,11 @@ def shirt(G,path,mat=WHITE,tb=0.,blouse=(1.34,1.16)):
     G.sheet(chest,90,60,1.,TAN,'torso',out=TR.out,name='breast',uvs=(110,120),wr=.08,lw=.8)
     top=lambda a:529-10*np.exp(-(np.angle(np.exp(1j*a))/.5)**2)
     if bl: # bloused over the sash, open to the breastbone, a slack lace across
-        tunic(G,TR,top,381,mat,off0=3.5,off1=11,ease=1.18,slack=1.11,n=15,depth=3.4,seed=7,grp=9805,calm=(2.85,.55),bag=(13.,9.,26,2.4,(1.75,2.72,3.35)),open_=(.30,.50,450),lw=1.15,tb=tb,steps=100,wear=.16)
+        tunic(G,TR,top,381,mat,off0=3.5,off1=11,ease=1.18,slack=1.11,n=15,depth=3.4,seed=7,grp=9805,calm=(2.85,.55),bag=(13.,9.,26,2.4,(1.75,2.60,3.30)),open_=(.30,.50,450),lw=1.15,tb=tb,steps=100,wear=.16)
     else: tunic(G,TR,top,350,mat,off0=3.5,off1=8,ease=1.16,slack=1.10,n=15,depth=3.0,seed=7,grp=9805,calm=(2.85,.60),open_=(0.,.20,498),lw=1.15,tb=tb,wear=.16)
     collar(G,TR,530.,mat,drop=24 if bl else 5,off=3.5,flare=15 if bl else 5.5,tb=tb+.03,gap=.50 if bl else .3,point=15 if bl else 3,stand=7,seed=3,over=SLV if bl else None,far=1. if bl else 0.,lit=.55 if bl else 0.)
     S,E,W=J['upperarm_n'],J['forearm_n'],J['hand_n'];d=nrm(E-S);e,s_=blouse;P,el=near_arm(.80 if bl else .22);eb=[.92,1.12,1.30,1.34,1.34,1.26,1.10,1.0]
-    X,C=sleeve(G,P,[27,30,27.5,25,23,17,11.5] if bl else [28,31,28.5,25.5,23],('upperarm_n','forearm_n'),(el,),mat,grp=9807,body=[lambda p:TR.sd(p)-(13 if bl else 12)],joint=.88 if bl else 1.02,knee=None if bl else 1.10,root=0. if bl else 1.02,ease=eb if bl else e,slack=s_,seed=5,nv=64,tb=tb,wear=.16,even=(.42,.147),tuck=None if bl else (lerp(E,W,.36)-nrm(W-E)*13,nrm(W-E),21.5),made=(('bend',el-.01,nrm(S-E)+nrm(W-E),3.6,5),('pull',.05,.50,V(-.2,.7,.6),3.6,.5),('pull',.08,.58,V(-.3,-.5,.7),3.2,.6),('pull',.04,.45,V(.4,.5,.7),3.,-.3),('ring',.78,.97,2.6,4)),ends=(.92,1.),lw=1.15,g=.42,steps=80)
+    X,C=sleeve(G,P,[27,30,27.5,25,23,17,11.5] if bl else [28,31,28.5,25.5,23],('upperarm_n','forearm_n'),(el,),mat,grp=9807,body=[lambda p:TR.sd(p)-(13 if bl else 12)],joint=.88 if bl else 1.02,knee=None if bl else 1.10,root=0. if bl else 1.02,ease=eb if bl else e,slack=s_,seed=5,nv=64,tb=tb,wear=.16,even=(.42,.147),tuck=(W-nrm(W-E)*22,nrm(W-E),15.,9) if bl else (lerp(E,W,.36)-nrm(W-E)*13,nrm(W-E),21.5),made=(('bend',el-.01,nrm(S-E)+nrm(W-E),3.6,5),('pull',.05,.50,V(-.2,.7,.6),3.6,.5),('pull',.08,.58,V(-.3,-.5,.7),3.2,.6),('pull',.04,.45,V(.4,.5,.7),3.,-.3),('ring',.78,.97,2.6,4)),ends=(.92,1.),lw=1.15,g=.42,steps=80)
     # the shoulder blade under the far sleeve belongs to the back: a raised arm grows out of him there, one brought forward leaves no stump (a dozen units past his back's line, no more)
     S=J['upperarm_f']+V(0,0,16);x_=-10. if bl else 2.;c0,c1=S+V(x_,2 if bl else -9,0),S+V(x_-5,-34,0);q1=S+V(x_+1,-78,-4);G.sdf(lambda p:smin(sd_cap(p,c0,c1,27.,17.),sd_cap(p,c1,q1,17.,6.),16),np.minimum(c0,q1)-V(40,14,40),np.maximum(c0,q1)+40,2.,mat,'torso',name='shirt',lw=.5,tb=tb+.02,grp=9805,rnd=.5,wr=.05)
     S,E,W=J['upperarm_f'],J['forearm_f'],J['hand_f'];d=nrm(E-S);P=[S-d*8+r_c*6,E,lerp(E,W,.80)] if bl else [S-d*1+r_c*6,E,lerp(E,W,.26)]
@@ -222,8 +222,8 @@ def slung(G,a,h,w,mat=DLEATH,tb=0.,buck=None,lift=1.4,skip=('collar','lace','eye
     """a strap over his right shoulder: angles a and heights h along it; to: points it runs on to, off the body (a scabbard's ring); part: (height, bone) from there down it belongs to that bone, one piece lapped over the other (the body bends there); it lies on what the body wears and goes over the sleeve's root"""
     n=80;t=np.linspace(0,1,n);x=np.linspace(0,1,len(a));A=smooth(np.array(a,float),t) if len(a)>2 else np.interp(t,x,a);H=smooth(np.array(h,float),t);c=TR.c(H);D=nrm(TR.pt(A,H)-c);R=hug(G,('torso','pelvis'),c,D,skip=skip+OFF);R=np.where(np.isnan(R),np.linalg.norm(TR.pt(A,H)-c,axis=1)+3,R);R=taut(R,4,False,2);P=c+D*(R+lift)[:,None];k=np.exp(-((A-1.45)/.35)**2)[:,None]
     from scipy.ndimage import gaussian_filter1d as gf
-    if to is not None: e_=spline(np.vstack([P[[-9,-1]],np.atleast_2d(to)]),30)[1:];P=np.vstack([P[:-9],e_])
-    P=gf(P,2.5,axis=0,mode='nearest');n=len(P);cut=n if part is None else int(np.nonzero(P[:,1]>part[0])[0][-1]);k=np.exp(-((np.interp(np.linspace(0,1,n),np.linspace(0,1,80),A) if to is None else np.r_[A[:-9],np.full(n-71,A[-1])])-1.45)**2/.35**2)[:,None];up=gf(TR.out(P)+UP*22*k,3,axis=0);G.tube(P[:cut+6],w,mat,bone,rb=1.6,up=up[:cut+6],exp=5,m=14,name='strap',lw=.95,tb=tb,wr=.12)
+    if to is not None: c_=int(np.nonzero(P[:,1]>np.atleast_2d(to)[0][1]+9)[0][-1])-80;e_=spline(np.vstack([P[[c_-1,c_]],np.atleast_2d(to)]),30)[2:];P=np.vstack([P[:c_],e_]);A=np.r_[A[:c_],np.full(len(P)-80-c_,A[-1])]
+    P=gf(P,2.5,axis=0,mode='nearest');n=len(P);cut=n if part is None else int(np.nonzero(P[:,1]>part[0])[0][-1]);k=np.exp(-((np.interp(np.linspace(0,1,n),np.linspace(0,1,80),A) if to is None else A)-1.45)**2/.35**2)[:,None];up=gf(TR.out(P)+UP*22*k,3,axis=0);G.tube(P[:cut+6],w,mat,bone,rb=1.6,up=up[:cut+6],exp=5,m=14,name='strap',lw=.95,tb=tb,wr=.12)
     if part is not None: P[cut-2:]+=nrm(up[cut-2:])*1.6;G.tube(P[cut-2:],w,mat,part[1],rb=1.6,up=up[cut-2:],exp=5,m=14,name='strap',lw=.95,tb=tb,wr=.12)
     T_=nrm(np.gradient(P,axis=0));u=nrm(up-(up*T_).sum(1)[:,None]*T_);s=np.cross(T_,u)
     for z in (1,-1):
@@ -232,18 +232,21 @@ def slung(G,a,h,w,mat=DLEATH,tb=0.,buck=None,lift=1.4,skip=('collar','lace','eye
     return P
 def bd_arms(G,path):
     shirt(G,path)
-    for s,l in (('n',21),('f',19)): glove_cuff(G,J['forearm_'+s],J['hand_'+s],'forearm_'+s,l=l+3,r0=15,r1=21.5,start=4)
+    for s,l in (('n',21),('f',19)): glove_cuff(G,J['forearm_'+s],J['hand_'+s],'forearm_'+s,l=l+3,r0=15,r1=21.5,start=4,neat=True)
 def bd_waist(G,path):
     B=belt(G,TR,lambda a:322-9*np.sin(a+.3)-3*np.cos(a*2),5.8,WORN,skip=OFF+('shirt',),size=(7.5,9),mounts=(1.7,2.05,2.5));scabbard(G,V(-10,318,-64),nrm(V(-.62,-.78,-.02)),BRASS,w=.95,on=backmost(B,.42),w_=5.8);pass
     lb=lambda p:np.minimum(TR.sd(p)-14*ss(350,335,p[:,1]),THIGHS(p)-9);sash(G,TR,374,334,'pelvis',off=17.,knot=1.75,body=lb,folds=5,tails=((190,27,0.),(140,24,.8)),wind=lambda X,t:np.stack([-.17-.10*np.sin(X[...,1]*.045+1.),0*X[...,0],.05*np.sin(X[...,1]*.05)],-1),fringe=13)
     # the strap over his shoulder carries the longer scabbard: it lies over the sash and runs on, one piece, to the ring of its locket
     s0,dr=V(-28,317,-54),nrm(V(-.82,-.57,.02));e=nrm(np.cross(dr,V(0,0,1)));rg=s0+dr*55+e*np.sign(e[1])*13.;scabbard(G,s0,dr,BRASS,w=.95,hang=None)
-    slung(G,[.5,1.0,1.42,1.9,2.32,2.62,2.76,2.80],[478,512,531,520,464,404,356,330],5.6,buck=.52,tb=-.02,skip=('collar','lace','eyelet','knot','tail','fringe','scabbard','chape','locket','hanger'),lift=3.6,part=(366,'pelvis'),to=[rg+V(11,7,6),rg+V(1,-1,2),s0+dr*55])
+    slung(G,[.5,1.0,1.42,1.9,2.32,2.55,2.60],[478,512,531,520,464,404,344],5.6,buck=.56,tb=-.02,to=[TR.pt(np.array([2.59]),np.array([356.]),4.)[0],TR.pt(np.array([2.60]),np.array([346.]),1.)[0]])   # down his back and in under the sash
+    q=lambda a,h,o:(lambda p:p+nrm((p-TR.c(np.array([h]))[0])*V(1,0,1))*o)(worn(G,a,h,('pelvis','thigh_f'),skip=('tail','fringe','sash','knot')));Q=spline(np.array([q(2.60,357.,-5.),q(2.63,346.,-2.),q(2.68,334.,2.6),q(2.74,324.,3.2),rg+V(13,9,7),rg+V(1,-1,2),s0+dr*55]),44);up=nrm(TR.out(Q)*V(1,0,1)+V(0,14,24));G.tube(Q,5.6,DLEATH,'pelvis',rb=1.5,up=up,exp=5,m=14,name='strap',lw=.95,tb=-.02,wr=.12);T_=nrm(np.gradient(Q,axis=0));u=nrm(up-(up*T_).sum(1)[:,None]*T_);s=np.cross(T_,u)   # and out below it to the ring
+    for z in (1,-1):
+        for i in range(8,36,2): G.tube(Q[[i,i+1]]+s[[i,i+1]]*z*4.+u[[i,i+1]]*1.4,.5,DLEATH,'pelvis',m=5,lw=.12,name='stitch',tb=.30)
 def bd_legs(G,path): legs(G,path,mat=VELVET,tb=.0,patch=False)
 # ------------------------------------------------------------------------------------------------ the Bloodletter: a barber-surgeon
-def worn(G,a,h,bones=('pelvis','torso','thigh_n'),reach=170.):
+def worn(G,a,h,bones=('pelvis','torso','thigh_n'),reach=170.,skip=('tail','fringe')):
     """a point on whatever is outermost at angle a, height h"""
-    c=TR.c(np.array([float(h)]));D=nrm(TR.pt(np.array([a]),np.array([float(h)]))-c);r=hug(G,bones,c,D,reach,skip=('tail','fringe'));return c[0]+D[0]*(r[0] if r[0]==r[0] else 60.)
+    c=TR.c(np.array([float(h)]));D=nrm(TR.pt(np.array([a]),np.array([float(h)]))-c);r=hug(G,bones,c,D,reach,skip=skip);return c[0]+D[0]*(r[0] if r[0]==r[0] else 60.)
 def edge_blood(G,at,t0,t1,r,seed=1,step=5.):
     """blood drawn along a cutting edge: one ragged run, broad in one or two places, a thread in others, torn off here and there, and a few drops inward of it. at(t,o): a point t along the edge, o in from it"""
     g=np.random.default_rng(seed);n=int((t1-t0)/(step*.36));t=np.linspace(t0,t1,n);w=np.interp(t,np.linspace(t0,t1,9),np.r_[.25,g.permutation([1.,.18,.75,.0,.45,.12,.9]),.1])**1.3
@@ -274,17 +277,17 @@ def knife(G,O,a,wr,back):
 def bl_body(G,path):
     shirt(G,path,mat=RAW,tb=-.03,blouse=(1.16,1.12))
     legs(G,path,mat=WOOL,tb=-.18,patch=False)
-    lb=lambda p:np.minimum(TR.sd(p)-6,THIGHS(p)-4);wg=lambda X:-.75*ss(.80,1.,np.linspace(0,1,60))[:,None]+0*X[...,0];skirt(G,TR,354,204,RAW,off0=7,flare=17,n=15,depth=6.5,seed=6,body=lb,tb=-.05,ragged=10,lw=1.15,steps=70,wrf=wg,quiet=(-1.35,1.62))
+    lb=lambda p:np.minimum(TR.sd(p)-6,THIGHS(p)-4);wg=lambda X:-.75*ss(.80,1.,np.linspace(0,1,60))[:,None]+0*X[...,0];skirt(G,TR,354,204,RAW,off0=7,flare=17,n=15,depth=5.,seed=6,body=lb,tb=-.05,soft=2.6,flush=True,ragged=5,lw=1.15,steps=70,wrf=wg,quiet=(-1.35,2.0))
     # bib apron of oiled leather: breast, a strap over the shoulder and down the back, a skirt that falls over the thigh
     
     def f(a,h,o):
         X=TR.pt(a,h,o+4*np.sin(h*.05+a*3));Y=X.reshape(-1,3);c=TR.c(Y[:,1]);v=Y-c;l=np.linalg.norm(v,axis=1);r=hug(G,('torso',),c,nrm(v),only=('shirt',));r=np.where(np.isnan(r),0,r+3.4).reshape(X.shape[:2])
         from scipy.ndimage import maximum_filter as mf,gaussian_filter as gf
         r=np.maximum(gf(mf(r,5),2.5),r).ravel();return (c+nrm(v)*np.maximum(l,r)[:,None]).reshape(X.shape)
-    B_,_=G.sheet(lambda U,V_:(lambda a,h:f(a,h,13.+3.*np.sin(np.pi*V_)))(-1.25+2.55*U,498-10*np.cos((U-.45)*3.)-(1-ss(0,.75,V_))*24*ss(.62,1.,U)-(150)*V_),60,40,2.4,BOOTL,'torso',out=TR.out,name='bib',uvs=(130,150),lw=1.2,tb=-.04);G.tube(np.vstack([B_[0],B_[1:,-1]]),1.5,BOOTL,'torso',m=7,lw=.5,name='hem',tb=.10,wr=.6)
+    B_,_=G.sheet(lambda U,V_:(lambda a,h:f(a,h,1.5+13.*ss(0,.55,V_)))(-1.25+2.55*U,lerp(476-19*ss(.93,.42,U),338.,V_)),60,40,2.4,BOOTL,'torso',out=TR.out,name='bib',uvs=(130,150),lw=1.2,tb=-.04);G.tube(np.vstack([B_[0],B_[1:,-1]]),1.5,BOOTL,'torso',m=7,lw=.5,name='hem',tb=.10,wr=.6)
     ap=lambda p:np.minimum(TR.sd(p)-13*ss(330,350,p[:,1]),THIGHS(p)-10);wa=lambda X:.75*np.exp(-((np.linspace(0,1,64)-.40)/.12)**2)[:,None]*np.exp(-((np.linspace(-1,1,96)-.05)/.45)**2)[None]-.7*ss(.86,1.,np.linspace(0,1,64))[:,None]+0*X[...,0]
-    A_=skirt(G,TR,358,172,BOOTL,off0=15,flare=22,n=5,depth=6.,top=.12,seed=9,body=ap,arc=(-.12,1.70),tb=-.04,lw=1.2,th=2.2,nu=96,nv=64,name='apron',steps=120,g=.5,bias=V(20,0,8),wrf=wa,sew=True)
-    slung(G,[.95,1.10,1.42,1.90,2.35,2.75],[478,506,521,519,488,352],4.8,mat=BOOTL,tb=.0,skip=('collar','lace','eyelet','bib'))
+    A_=skirt(G,TR,358,172,BOOTL,off0=15,flare=22,n=5,depth=6.,top=.12,seed=9,body=ap,arc=(-.05,1.70),tb=-.04,lw=1.2,th=2.2,nu=96,nv=64,name='apron',steps=120,g=.5,bias=V(20,0,8),wrf=wa,sew=True)
+    p_=slung(G,[1.15,1.20,1.42,1.90,2.35,2.75],[462,488,521,519,488,352],4.8,mat=BOOTL,tb=.0,skip=('collar','lace','eyelet'));n_=nrm(TR.out(p_[5:6])[0]);G.ball(p_[5]+n_*2.4,(2.9,2.9,1.7),BRASS,'torso',ax=TR.ax(np.array(1.2),np.array(p_[5][1])),lw=.5,name='stud')   # sewn and studded to the bib's corner
     # a plain belt over the apron, close under the sash: it holds the apron on, and the case hangs from it (Cole: a hook must be hooked on something, its back hidden)
     B=belt(G,TR,lambda a:339-2.*np.cos(a-1.2)+0*a,4.9,WORN,skip=OFF+('strap',),lift=1.3,th=1.8,buck=.50,metal=IRON,size=(6.2,7.2),lie=True)
     sash(G,TR,374,346,'pelvis',off=23.,knot=2.0,body=lambda p:np.minimum(TR.sd(p)-26,THIGHS(p)-22),tails=((92,19,0.),(66,16,.8)),wind=(-.08,0,.02),fringe=7)
@@ -331,7 +334,7 @@ def ex_body(G,path):
         for i in range(0,len(q)-1,2): G.tube(q[[i,i+1]]+V(3.,0,0),.5,BOOTL,'torso',m=5,lw=.12,name='stitch',tb=.2)
     legs(G,path,mat=WOOL,tb=-.22,patch=False)
     SH=[('cap',J['shin_'+s],lerp(J['shin_'+s],J['foot_'+s],.6),43,40) for s in 'nf'];ap=lambda p:np.min([TR.sd(p)-5,THIGHS(p)-5,sd_cap(p,*SH[0][1:]),sd_cap(p,*SH[1][1:])],0);wa=lambda X:.75*np.exp(-((np.linspace(0,1,64)-.42)/.13)**2)[:,None]*np.exp(-((np.linspace(-1,1,96)-.0)/.45)**2)[None]-.8*ss(.84,1.,np.linspace(0,1,64))[:,None]+0*X[...,0]
-    skirt(G,TR,356,lambda a:150+46*ss(.05,-.60,a),BOOTL,off0=8,flare=40,n=8,depth=8.,top=.10,seed=5,body=ap,arc=(-.62,1.80),tb=-.15,lw=1.25,th=2.6,nu=96,nv=64,name='apron',steps=110,g=.45,bias=V(20,0,14),wrf=wa,sew=True)
+    skirt(G,TR,356,lambda a:150+46*ss(.05,-.60,a),BOOTL,off0=8,flare=40,n=8,depth=8.,top=.10,soft=3.2,seed=5,body=ap,arc=(-.62,1.80),tb=-.15,lw=1.25,th=2.6,nu=96,nv=64,name='apron',steps=110,g=.45,bias=V(20,0,14),wrf=wa,sew=True)
     A=belt(G,TR,lambda a:336-9*np.cos(a)-3*np.sin(a*2+.5),7.,WORN,skip=OFF+('strap','rope'),lift=1.4,buck=.92,metal=IRON,size=(10,11),mounts=())
     sash(G,TR,378,346,'pelvis',off=9.,knot=2.35,body=lambda p:np.minimum(TR.sd(p)-15,THIGHS(p)-14),folds=4,tails=((155,25,0.),(122,22,.8)),wind=(-.07,0,.02),fringe=10)
     # a hank of cord at the belt, hung by a loop round it
@@ -342,17 +345,21 @@ def ex_body(G,path):
 def coil(G,T2):
     """the long rope: coiled, slung on his back by two turns of itself that go over the right shoulder and across the breast"""
     a=2.72;o=T2.pt(np.array(a),np.array(470.),12.)*V(1,0,1)+UP*446;R=TR.ax(np.array(a),np.array(440.));h_=TR.c(np.linspace(380,500,12));D=np.repeat(R[2][None],12,0);r=np.nanmax(hug(G,('mantle','torso'),h_,D));o=TR.c(np.array(446.))+R[2]*(r-3)
-    for i in range(7): t=np.linspace(0,2*np.pi,60);g=np.random.default_rng(i);w_=25+2.2*i+g.normal();rope(G,o+np.outer(np.sin(t)*w_,R[0])+np.outer(-34+np.cos(t)*(64+3.*i+3*g.normal()),UP)+R[2]*(3.4*(i%3)+3*np.cos(t)[:,None]),3.3,'mantle',lw=.6)
-    q=o+UP*16+R[2]*5;rope(G,np.array([q+R[0]*((30+1.*t)*np.cos(t))+R[2]*(11*np.sin(t))-UP*2.1*t for t in np.linspace(0,6*np.pi,100)]),3.3,'mantle',lw=.6)
+    for i in range(7): t=np.linspace(0,2*np.pi,60);g=np.random.default_rng(i);w_=25+2.2*i+g.normal();rope(G,o+np.outer(np.sin(t)*w_,R[0])+np.outer(-34+np.cos(t)*(64+3.*i+3*g.normal()),UP)+R[2]*(3.4*(i%3)+3*np.cos(t)[:,None]),3.3,'mantle',lw=.6,name='rope coil')
+    q=o+UP*16+R[2]*5;rope(G,np.array([q+R[0]*((30+1.*t)*np.cos(t))+R[2]*(11*np.sin(t))-UP*2.1*t for t in np.linspace(0,6*np.pi,100)]),3.3,'mantle',lw=.6,name='rope coil')
     for k in (0,1): # over the shoulder
-        n=60;t=np.linspace(0,1,n);A=np.interp(t,[0,.3,.55,.8,1],[2.72,2.2,1.55,.75,-.75])+.07*k;H=np.interp(t,[0,.15,.35,.55,.75,1],[486,508,527,529,508,462])-5*k;c=T2.c(H);D=nrm(T2.pt(A,H)-c+UP*18*np.exp(-((t-.45)/.16)**2)[:,None]);r=hug(G,('mantle',),c,D,skip=('rope',));r=np.where(np.isnan(r),np.nanmedian(r),r);P=c+D*(taut(r,4,False,2)+2.6)[:,None]
+        n=60;t=np.linspace(0,1,n);A=np.interp(t,[0,.3,.55,.8,1],[2.72,2.2,1.55,.75,-.75])+.07*k;H=np.interp(t,[0,.15,.35,.55,.75,1],[486,508,527,529,508,462])-5*k;c=T2.c(H);D=nrm(T2.pt(A,H)-c+UP*18*np.exp(-((t-.45)/.16)**2)[:,None]);r=hug(G,('mantle',),c,D,skip=('rope','rope coil'));r=np.where(np.isnan(r),np.nanmedian(r),r);P=c+D*(taut(r,4,False,2)+2.6)[:,None]
         from scipy.ndimage import gaussian_filter1d as gf
         rope(G,gf(P,2,axis=0,mode='nearest'),3.2,'mantle',lw=.6)
+def long_glove(G,E,W):
+    """the headsman's left hand wears a soft glove to over the elbow, slack, in folds"""
+    d=nrm(W-E);m=perp(V(0,-1,0),d);X,C=sleeve(G,[E-d*3,lerp(E,W,.45)+m*3.5,W-d*7],[22.5,23.5,20.5,16.5,15.],('forearm_f',),(),DLEATH,ease=1.05,slack=1.13,nu=56,nv=56,th=2.,round_=.3,seed=9,folds=2.2,name='cuff',g=.4,steps=60,ends=(1.,1.),wear=.6,made=(('ring',.14,.50,4.2,3),('ring',.56,.94,3.2,4),('pull',.05,.6,V(0,.2,1),2.6,.6)))
+    G.ball(E,(22.,)*3,DLEATH,'forearm_f',nu=30,nv=20,name='cuff',lw=1.,grp=9809,rnd=.5);G.ball(W,(14.,)*3,DLEATH,'forearm_f',nu=24,nv=16,name='cuff joint',lw=.9,tb=-.10)
 def ex_arms(G,path):
     # bare and thick; gauntlet gloves; both hands on the long grip
-    a=nrm(V(.60,-.79,.12));G_=J['rapier'];S,E,W=J['upperarm_n'],J['forearm_n'],J['hand_n'];bare_arm(G,S,E,W,'n',V(0,0,1),rs=(35,28.5,21,24.5,13.5),veins=False,cut=14);S2,E2,W2=J['upperarm_f'],J['forearm_f'],J['hand_f'];bare_arm(G,S2,E2,W2,'f',V(0,0,-1),rs=(33,26,18.5,19.5,14),veins=False,cut=16,nest=.86)
-    b=perp(V(.35,.72,.60),a);grip(G,G_,a,W,b,'hand_n',7.,sc=1.12,mat=DLEATH,ob=26,thumb='behind',tb=.0,waist=.80);glove_cuff(G,E,W,'forearm_n',l=28,r0=15.5,r1=25,tb=.0,start=12)
-    O2=G_-a*49;J['dagger']=O2;b=perp(V(.55,.62,.56),a);grip(G,O2,a,W2,b,'hand_f',7.,sc=1.10,mat=DLEATH,ob=14,thumb='behind',tb=.0,waist=.80);glove_cuff(G,E2,W2,'forearm_f',l=76,r0=15.5,r1=25,tb=.0,start=14);greatsword(G,G_,a)
+    a=nrm(V(.60,-.79,.12));G_=J['rapier'];S,E,W=J['upperarm_n'],J['forearm_n'],J['hand_n'];whole_arm(G,S,E,W,'n',k=1.12,kf=1.12);S2,E2,W2=J['upperarm_f'],J['forearm_f'],J['hand_f'];bare_arm(G,S2,E2,W2,'f',V(0,0,-1),rs=(33,26,18.5,19.5,14),veins=False,cut=16,nest=.86,fore=False)
+    b=perp(V(.35,.72,.60),a);grip(G,G_,a,W,b,'hand_n',7.,sc=1.12,mat=DLEATH,ob=26,thumb='behind',tb=.0,waist=.80);glove_cuff(G,E,W,'forearm_n',neat=True,l=28,r0=15.5,r1=25,tb=.0,start=12)
+    O2=G_-a*49;J['dagger']=O2;b=perp(V(.55,.62,.56),a);grip(G,O2,a,W2,b,'hand_f',7.,sc=1.10,mat=DLEATH,ob=14,thumb='behind',tb=.0,waist=.80);long_glove(G,E2,W2);greatsword(G,G_,a)
 def ex_hood(G,path):
     H=head(G,path);H.sackhood(tb=-.12,off_=5.)
     # its cape over the shoulders, torn along the hem
@@ -370,10 +377,11 @@ _R=dict(hair=.10,tidy=220.,whole=('06_pelvis','05_pelvis'),rigbone=dict(hilt='ra
 def _nm(old,new): return [(dict(zip(old,new)).get(n,n),b) for n,b in _O]
 _N=['21_upperarm_n','22_forearm_n','24_rapier','25_hand_n','26_rapier']
 RIGS={'duelist':dict(_R,key='duelist',order=_O),
- 'bladedancer':dict(_R,key='duelist__bladedancer',rigbone=dict(hilt='rapier',hilt_f='dagger'),group=dict(_R['group'],hilt_f='far'),z={'22_upperarm_n':23,'23_forearm_n':24,'25_rapier':25,'26_hand_n':26,'27_rapier':27,'19_hair_queue':.5},
+ 'bladedancer':dict(_R,key='duelist__bladedancer',mend='breeches',rigbone=dict(hilt='rapier',hilt_f='dagger'),group=dict(_R['group'],hilt_f='far'),z={'22_upperarm_n':23,'23_forearm_n':24,'25_rapier':25,'26_hand_n':26,'27_rapier':27,'19_hair_queue':.5},
   order=[e for q in _nm(['02_forearm_f']+_N,['02_lowerarm_f','22_upperarm_n','23_forearm_n','25_rapier','26_hand_n','27_rapier']) for e in ([q,('07_dagger','hilt_f')] if q[1]=='hand_f' else [] if q[1]=='cape' else [q])]),
- 'bloodletter':dict(_R,key='duelist__bloodletter',free={'near leg':1.,'far leg':1.},z={'19_upperarm_n':20,'20_forearm_n':21,'24_rapier':24,'25_hand_n':25},
+ 'bloodletter':dict(_R,key='duelist__bloodletter',mend='breeches',free={'near leg':1.,'far leg':1.},z={'19_upperarm_n':20,'20_forearm_n':21,'24_rapier':24,'25_hand_n':25},
   order=[q for q in _nm(['01_shoulder_f','02_forearm_f']+_N,['00_shoulder_f','01_lowerarm_f','19_upperarm_n','20_forearm_n','24_rapier','25_hand_n','26_rapier']) if q[1] not in ('cape','hilt','hair_queue')]),
- 'executioner':dict(_R,key='duelist__executioner',free={'near leg':1.,'far leg':1.},rigbone=dict(hilt='rapier',mantle='torso'),group=dict(_R['group'],mantle='body',upperarm_f='far',forearm_f='far',hand_f='arm'),z={},whole=('05_forearm_f','00_upperarm_f','14_mantle','05_pelvis'),
+ 'executioner':dict(_R,key='duelist__executioner',mend='breeches',free={'near leg':1.,'far leg':1.},rigbone=dict(hilt='rapier',mantle='torso'),group=dict(_R['group'],mantle='body',upperarm_f='far',forearm_f='far',hand_f='arm'),z={},whole=('05_forearm_f','00_upperarm_f','14_mantle','05_pelvis'),lift=dict(mantle=(-4.,.8,.16)),leave={'15_torso':('rope coil',)},   # the coil hangs behind the arm, the rope's two turns over the mantle
+ 
   order=[('05_pelvis','pelvis'),('06_foot_f','foot_f'),('03_thigh_f','thigh_f'),('04_shin_f','shin_f'),('00_upperarm_f','upperarm_f'),('12_foot_n','foot_n'),('09_thigh_n','thigh_n'),('10_shin_n','shin_n'),('07_torso','torso'),('08_pelvis','pelvis'),('05_forearm_f','forearm_f'),('14_mantle','mantle'),('18_upperarm_n','upperarm_n'),('15_torso','mantle'),('16_head','head'),('22_rapier','rapier'),('23_hand_f','hand_f'),('19_forearm_n','forearm_n'),('24_hand_n','hand_n')])}
 if __name__=='__main__': run(make,sys.argv)

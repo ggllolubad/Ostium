@@ -32,7 +32,7 @@ def reach(pos,nr,mp,cov):
         for q in l: lib.vis(ctypes.c_long(len(f)),P(f),P(g),P(q[5]),P(q[0]),P(q[1]),P(q[2]),P(q[3]),ctypes.c_float(q[4]),q[5].shape[0],ctypes.c_float(2.4),ctypes.c_float(1/len(l)),P(a))
         o[...,k][cov]=a
     return o
-def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,tidy=0.):
+def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,tidy=0.,mend=None,lift=None):
     """the faces `keep` (mask) as channels: rgb a | nx ny bias hatch | right left above open (picture not premultiplied)"""
     F=np.ascontiguousarray(M['F'][keep]);obj=np.ascontiguousarray(M['obj'][keep]);mat=np.ascontiguousarray(M['mat'][keep]);Vv=M['V'];N=M['N'];x0,x1,y0,y1=box;W=int(round((x1-x0)*px))*ss;H=int(round((y1-y0)*px))*ss;S=px*ss
     k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32);tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
@@ -49,6 +49,19 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,
     cov,ob,z,ik=show.pen_line(tri,dep,obj,M,nr,np.clip(tn,0,1),S,ink,sil,seam);al=np.maximum(cov.astype(np.float32),ik);v=reach(ps,nr,mp,cov)
     if alone is not None: # the same without the limbs that will move away: (shadow maps, openness a vertex)
         A2=A.copy();A2[:,11]=M['ao'];bk2=np.zeros_like(bk);lib.baketo(P(bk2));t2=np.empty_like(tn);q1,q2,q3=rgb.copy(),nr.copy(),ps.copy();lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A2),P(obj),P(mat),P(M['OB']),P(RAMP),None,ctypes.byref(L),P(q1),P(q2),P(q3),P(t2));lib.baketo(None);v2=np.dstack([reach(ps,nr,alone[0],cov),bk[...,5]]);bk[...,5]=bk2[...,5]
+    if mend is not None: # the ball in a sleeve's or stocking's bend, and the cloth just by a cut, stood in the dark inside each other: when the joint opens, the limb over it goes on there
+        O_=np.where(tri>=0,obj[tri],0);jo,lg=mend;gp=M['G'][O_];jm=(tri>=0)&jo[O_];kn=lambda u:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*u*S)|1,)*2);dl=lambda m,u:cv2.dilate(m.astype(np.uint8),kn(u))>0
+        gs=np.unique(np.r_[gp[jm],M['G'][lg]]);jm=dl(jm,6.) if jm.any() else jm
+        if seam is not None and lg.any(): jm|=dl(np.isin(seam,np.unique(M['G'][lg])),6.)&np.isin(gp,M['G'][lg])
+        jm&=(tri>=0)&np.isin(gp,gs);src=(tri>=0)&np.isin(gp,gs)&~jm
+        if jm.any() and src.any():
+            d,lab=cv2.distanceTransformWithLabels((~src).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(src);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;J_=ix[lab];w_=(cv2.GaussianBlur(jm.astype(np.float32),(0,0),1.5*S)*jm)[...,None]
+            def go(a): e=np.where((jm|(tri<0))[...,None],a.reshape(H*W,-1)[J_],a).astype(np.float32);return (a*(1-w_)+np.dstack([cv2.GaussianBlur(e[...,i],(0,0),2.2*S) for i in range(e.shape[2])])*w_).astype(np.float32)
+            rgb=go(rgb);bk[...,3:8]=go(np.ascontiguousarray(bk[...,3:8]));v=go(v)
+            if alone is not None: v2=go(v2)
+    if lift is not None: # the inside of a cape or a mantle's far half, seen when the arm before it goes down: cloth in shade, not a hole
+        w_=(cv2.GaussianBlur(((tri>=0)&(ps[...,2]<lift[0])).astype(np.float32),(0,0),1.*S)*(tri>=0))[...,None]*lift[1];v=np.maximum(v,w_).astype(np.float32);bk[...,5]=np.maximum(bk[...,5],w_[...,0]);bk[...,3]+=w_[...,0]/lift[1]*lift[2]
+        if alone is not None: v2=np.maximum(v2,w_).astype(np.float32)
     c=rgb*(1-ik[...,None])+INK*ik[...,None];hat=np.clip(bk[...,4],0,1)*.47;hat=np.where(bk[...,9]>.5,hat+.53,hat);hat=np.where(ik>.5,.47,hat)
     ch=np.dstack([c*al[...,None],al,bk[...,6],-bk[...,7],np.where(ik>.6,0,bk[...,3]),hat,v,bk[...,5]]+([v2] if alone is not None else [])).astype(np.float32);nc=ch.shape[2]
     if cov.any(): # beyond the edge the surface goes on, so that nothing bleeds in when the picture is scaled
@@ -110,7 +123,7 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         if had[0]!=q: had[1]=None;keep=np.isin(gr,MOVES[q][0]);had[0],had[1]=q,(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
         return had[1]
     for z,(name,bone) in enumerate(ORDER_):
-        ch,_=bake(M,b==bone,px,box,mp,ss,under=None if name in R_.get('whole',()) else under,alone=alone(GROUP[bone]),seam=sm.get(bone),tidy=R_.get('tidy',0.));fr=R_.get('free',{}).get(GROUP[bone],0.);
+        ch,_=bake(M,(b==bone)&~np.isin(np.asarray(M['name']).astype(str)[M['obj']],R_.get('leave',{}).get(name,())),px,box,mp,ss,under=None if name in R_.get('whole',()) else under,alone=alone(GROUP[bone]),seam=sm.get(bone),tidy=R_.get('tidy',0.),mend=[np.array([str(q).endswith(e) for q in M['name']]) for e in (' joint',R_['mend'])] if R_.get('mend') else None,lift=R_.get('lift',{}).get(bone));fr=R_.get('free',{}).get(GROUP[bone],0.);
         if fr and ch.shape[2]>12: ch[...,8:12]=ch[...,8:12]*(1-fr)+ch[...,12:16]*fr   # legs under an apron: seen only when they have left its shade
         C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
         t_=np.ascontiguousarray(q[...,6],np.float32);b_=cv2.bilateralFilter(t_,0,.09,7.*px/.9);d_=t_-b_;k_=np.clip((np.abs(d_)-.02)/.03,0,1);q[...,6]=cv2.GaussianBlur(b_,(0,0),1.2)+d_*k_*k_*(3-2*k_)   # weave and grain fainter than a tone's edge push an evenly lit cloth to and fro over it: patches like camouflage. Marks that are meant to show are stronger and stay
