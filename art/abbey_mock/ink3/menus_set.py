@@ -174,15 +174,55 @@ def packs(sc, spp):
 
 
 HEAPS = (8, 24, 48, 80, 120, 170, 230, 300, 400, 520)
-def heap(sc, spp):
+def heap(sc, spp, hx=CX - .96, hz=10.545, nm='heap'):
     """the same table with so many Ostia on it, cut out round them"""
     S = church(FRONT); table_lights(S, False); bare(S, CX); B = shoot_(S, sc, spp); J = {}
     for n in HEAPS:
-        S = church(FRONT); table_lights(S, False); bare(S, CX); wafers(S, n, CX - .96, 10.545); q = SPOTS['won']; b = [int(q[0]) - 20, int(q[1]) - 16, int(q[2]) + 26, int(q[3]) + 16]; im = shoot_(S, sc, spp); settle(im, B, np.ones(im.shape[:2], np.float32), dict(h=b), sc); k = lambda v: round(v * sc); im = im[k(b[1] - W[1]):k(b[3] - W[1]), k(b[0] - W[0]):k(b[2] - W[0])]
-        save(im, 'heap_%d' % n); J[n] = b
-    json.dump(J, open(os.path.join(OUT, 'heaps.json'), 'w'))
+        S = church(FRONT); table_lights(S, False); bare(S, CX); wafers(S, n, hx, hz); q = SPOTS['won']; b = [int(q[0]) - 20, int(q[1]) - 16, int(q[2]) + 26, int(q[3]) + 16]; im = shoot_(S, sc, spp); settle(im, B, np.ones(im.shape[:2], np.float32), dict(h=b), sc); k = lambda v: round(v * sc); im = im[k(b[1] - W[1]):k(b[3] - W[1]), k(b[0] - W[0]):k(b[2] - W[0])]
+        save(im, '%s_%d' % (nm, n)); J[n] = b
+    json.dump(J, open(os.path.join(OUT, nm + 's.json'), 'w'))
+
+
+HX = .79; RY = 15.          # coming home: the two pages, turned to whoever stands at the table (Cole, 2026-12-30)
+def home(sc, spp):
+    """coming home (Cole, 2026-12-30): the table they left from. Bare: its two unrolled pages, the cushion, the ribbon, two candles. Laid: the unsealed cards in their wrapper, the next door's key, the slip for what was won, and by the far edge a snuffed candle with a name for each who fell
+    -> desk_home.webp, desk_homes.webp, desk_home.json"""
+    import menus_home as MH; flat = M.slip; M.slip = M.placecard; P = {}; J = dict(top=H, box=list(W)); cx = CX
+    def base(S):
+        board(S, cx); where(S, cx); stub(S, cx, -1.43, 11.16, .11, .26); stub(S, cx, 1.41, 11.14, .16, .26); pillow(S, cx, 10.98, .40, ('#5a1d22', '#2c0c10')); MH.scroll(S, 'home', cx - HX, 10.76, .74, .55, -RY, 3, 1); MH.scroll(S, 'opens', cx + HX, 10.76, .74, .55, RY, 4, 1); ribbon(S, cx, 10.395, .62, .115)
+    def more(S):
+        MH.packet(S, cx + .305, 10.80, 9, w=.14); b_ = SPOTS['packet']; K_ = M.KT; M.KT = 0.; great_key(S, cx - .275, H + .004, 10.70, None, .19, 112, 'key'); M.KT = K_; M.placecard(S, 'won', cx + .15, 10.565, .215, .085, -3, 52)
+        for i, x in enumerate((-.62, -.36, .36, .62)): MH.wick(S, cx + x + .085, 11.385, (.10, .13, .12, .09)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + .085 + a, H + h, 11.385] for a in (-.045, .045) for h in (0, .16)])))]; M.placecard(S, 'gone_%d' % i, cx + x - .035, 11.33, .165, .085, (3, 2, -2, -3)[i], 60 + i)
+    for what in ('bare', 'full'):
+        SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); (more(S) if what == 'full' else None); P[what] = shoot_(S, sc, spp); al = solid(S, sc)
+        cs = cuts(dict(packet=['packet'], key=['key'], won=['won'], **{'gone_%d' % i: ['gone_%d' % i, 'wick_%d' % i] for i in range(4)})) if what == 'full' else {}
+        o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_home' if what == 'bare' else 'desk_homes', al)
+    J['cam'] = {k: float(v) for k, v in S.cam.items()}; J['home'] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face={**FACE, **MH.GRID}, cut=cs); json.dump(J, open(os.path.join(OUT, 'desk_home.json'), 'w'), separators=(',', ':'), default=float); M.slip = flat
+
+
+def spoil(ids):
+    """what they took: the ruler's thing on the cushion, for each ruler and for the commissions that end without one -> trophy_<name>.webp (its shadow in it), trophies<_first>.json"""
+    import rulers, menus_things as MT; S = church(FRONT); table_lights(S, False); L = dict(lamps=[[[CX - .10, H + 1.05, 10.40], '#ffbe78', 1.9, .07, .55], [[CX + 1.2, 1.9, 9.6], '#ffcf98', .8, .2, .5], [[CX, 1.6, 12.6], '#9fc4cc', .7, .3, .5]], amb=[.05, .055, .07], expo=1.42, vig=0.0, focus=[0, 0]); J_ = dict(camera=dict(FRONT), light=L); y = H + .044; at = S.stage(A((CX, y, 10.98))); out = {}
+    for n in ids:
+        i = n if n.startswith('rl_') else 'rx_' + n; pl = dict(at=[float(at[0]), float(at[1])], y=float(y), m=.30, ground=['cloth', '#5a1d22', '#2c0c10', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J_, i, pl, 2.4); im, r = lay_shadow(im, sh, w, 2.4, .72); Image.fromarray(im).save(os.path.join(OUT, 'trophy_%s.webp' % n), quality=90, method=6, alpha_quality=95); out[n] = [round(float(at[0]) + r[0], 1), round(float(at[1]) + r[1], 1), r[2], r[3]]; print(n, r, flush=True)
+    json.dump(out, open(os.path.join(OUT, 'trophies_%s.json' % ids[0]), 'w'))
+
+
+def lay_shadow(im, sh, w, px, dark):
+    """a picture and its shadow at rest as one -> (RGBA, [x, y, wide, high] from its place)"""
+    im = im.astype(np.float32) / 255; h, wd = im.shape[:2]; o, so, sw = w['o'], w['so'], w['sw']; X0, Y0 = so; W_, H_ = int(sw[0] * px), int(sw[1] * px); s = cv2.resize(1 - sh[..., 0].astype(np.float32) / 255, (W_, H_), interpolation=cv2.INTER_LINEAR) * dark; Q = np.zeros((H_, W_, 4), np.float32); Q[..., 3] = s; x, y = int(round((o[0] - X0) * px)), int(round((o[1] - Y0) * px)); q = Q[y:y + h, x:x + wd]; hh, ww = q.shape[:2]; i = im[:hh, :ww]; al = i[..., 3:] + q[..., 3:] * (1 - i[..., 3:]); q[..., :3] = i[..., :3] * i[..., 3:] / np.maximum(al, 1e-4); q[..., 3:] = al
+    ys, xs = np.nonzero(Q[..., 3] > .01); a0, b0, a1, b1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; return (np.clip(Q[b0:b1, a0:a1], 0, 1) * 255 + .5).astype(np.uint8), [round(X0 + a0 / px, 2), round(Y0 + b0 / px, 2), round((a1 - a0) / px, 2), round((b1 - b0) / px, 2)]
+
+
+def sealed(sc, spp):
+    """the unsealed cards, seen from over the same table: a dark red cloth, the slips for what is said, the ribbon; the cards and their wax are the game's (scripts/sealed_cards.gd) -> pack_sealed.webp, sealed.json"""
+    import menus_home as MH; SPOTS.clear(); FACE.clear(); cam = M.over(600, 1075, 6); S = church(cam); lights(S, 'drowned'); S.moonl = None; board(S, CX, 1.95, 11.80, 0.); P = lambda x, y: S.cam.at(x, y, H); a, b_ = P(150, 842), P(1450, 118); cloth(S, a[0], b_[0], a[2], b_[2], H, ('#4a2320', '#2c1412'), 9, .010); p = P(-60, 330); S.lamp((p[0], H + .30, p[2]), '#ffb45c', 1.05, .03, 5, .9)
+    for i, (nm, x, y, w_, h_, r_) in enumerate((('head', 800, 72, 620, 84, .6), ('why', 800, 906, 620, 112, -.8), ('all', 262, 908, 270, 58, 1.6), ('more', 1338, 72, 230, 50, -1.4), ('less', 262, 72, 230, 50, 1.2))): a, b_ = P(x - w_ / 2, y + h_ / 2), P(x + w_ / 2, y - h_ / 2); MH.FLAT(S, nm, (a[0] + b_[0]) / 2, (a[2] + b_[2]) / 2, b_[0] - a[0], b_[2] - a[2], r_, 70 + i)
+    a, b_ = P(1150, 944), P(1526, 874); ribbon(S, (a[0] + b_[0]) / 2, (a[2] + b_[2]) / 2, b_[0] - a[0], b_[2] - a[2]); save(shoot_(S, sc, spp), 'pack_sealed'); json.dump(dict(cam={k: float(v) for k, v in S.cam.items()}, top=H, spots=dict(SPOTS), face=dict(FACE)), open(os.path.join(OUT, 'sealed.json'), 'w'), separators=(',', ':'), default=float)
 
 
 if __name__ == '__main__':
-    a = sys.argv[1:]; f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm, 'calm_hall': lambda: calm('hall')}[a[0]]()
+    a = sys.argv[1:]
+    if a[0] == 'spoil': spoil(a[1:]); sys.exit()
+    f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc'), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm, 'calm_hall': lambda: calm('hall')}[a[0]]()
