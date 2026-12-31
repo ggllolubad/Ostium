@@ -11,19 +11,21 @@
 #define SETTLE .4f        // a room may say how much of its floor clings to its things
 #endif
 // SEE (main.h): which groups a light ray asks (0: as the layer says)
-static float LK[9] = {1.5f, .87f, .93f, .92f, 1.25f, .42f, .20f, .26f, .30f};      // the look's sun (strength, colour), lamps, dark (strength, colour): RK3_LOOK, set by draft.py and rooms_fast.py
+static float RLK[9] = {1.5f, .87f, .93f, .92f, 1.25f, .42f, .20f, .26f, .30f};      // the look's sun (strength, colour), lamps, dark (strength, colour): RK3_LOOK, set by draft.py and rooms_fast.py
 static void facts(v3 o, v3 rd, float t, H h, float pxk, float *f, float zk);
 static void skyfact(v3 o, v3 r, float *f);
 struct Cube { float c[6][3]; bool ok; };
 static std::unordered_map<long long, Cube> CUBES; static std::mutex CUBM;
 static const float CELL = .45f;
 // what the six sides of a small cube at a place receive from the far and middle room
+static inline bool fin(float x) { unsigned u; memcpy(&u, &x, 4); return (u & 0x7f800000u) != 0x7f800000u; }      // -ffast-math throws isnan away
 static Cube gather(v3 p) {
   Cube q; memset(&q, 0, sizeof q); int v0 = VIS, s0 = SEE; SEE = 3; VIS = 3; PX = .05f; q.ok = soft(p) > .03f; if (!q.ok) { VIS = v0; SEE = s0; return q; }
   const int N = 160; float w[6] = {0}; for (int i = 0; i < N; i++) { float y = 1 - 2 * (i + .5f) / N, r = sqrtf(1 - y * y), a = i * 2.39996323f; v3 d = V(r * cosf(a), y, r * sinf(a)); float t, f[NCH] = {0}; H h; float c[3] = {0, 0, 0}; VIS = 3;
-    if (march(p, d, .03f, 14.f, t, h, .02f)) { facts(p, d, t, h, .02f, f, 1); float s = f[8] * LK[0], l = f[9] * LK[4], ao = .4f + .6f * f[13];
-      for (int k = 0; k < 3; k++) { float e = f[18] > 0 ? f[5 + k] * (1 + f[18]) * 1.4f : f[5 + k] * (fminf(s, 1.6f) * LK[1 + k] + fminf(l, 1.6f) * f[10 + k] + LK[5] * LK[6 + k] * 1.3f) * ao * 1.3f + f[20 + k]; c[k] = fminf(e, 2.2f); } }
+    if (march(p, d, .03f, 14.f, t, h, .02f)) { facts(p, d, t, h, .02f, f, 1); float s = f[8] * RLK[0], l = f[9] * RLK[4], ao = .4f + .6f * f[13];
+      for (int k = 0; k < 3; k++) { float e = f[18] > 0 ? f[5 + k] * (1 + f[18]) * 1.4f : f[5 + k] * (fminf(s, 1.6f) * RLK[1 + k] + fminf(l, 1.6f) * f[10 + k] + RLK[5] * RLK[6 + k] * 1.3f) * ao * 1.3f + f[20 + k]; c[k] = fminf(e, 2.2f); } }
     else { skyfact(p, d, f); if (f[4] > 0) for (int k = 0; k < 3; k++) c[k] = f[5 + k]; }
+    if (!fin(c[0]) || !fin(c[1]) || !fin(c[2])) { if (getenv("RK3_NAN")) fprintf(stderr, "nan at %f %f %f dir %f %f %f id %g f8 %g f9 %g f13 %g lampcol %g al %g gv %g\n", p.x, p.y, p.z, d.x, d.y, d.z, f[4], f[8], f[9], f[13], f[10], f[5], f[20]); continue; }
     float dv[3] = {d.x, d.y, d.z}; for (int k = 0; k < 3; k++) { int s = k * 2 + (dv[k] < 0); float u = fabsf(dv[k]); w[s] += u; for (int m = 0; m < 3; m++) q.c[s][m] += c[m] * u; } }
   for (int s = 0; s < 6; s++) for (int m = 0; m < 3; m++) q.c[s][m] /= fmaxf(w[s], 1e-4f); VIS = v0; SEE = s0; return q; }
 static Cube cubeat(int x, int y, int z) { long long k = ((long long)(x + 4096) << 40) | ((long long)(y + 4096) << 20) | (z + 4096); { std::lock_guard<std::mutex> g(CUBM); auto i = CUBES.find(k); if (i != CUBES.end()) return i->second; } Cube c = gather(V(x * CELL, y * CELL + .1f, z * CELL)); std::lock_guard<std::mutex> g(CUBM); CUBES[k] = c; return c; }

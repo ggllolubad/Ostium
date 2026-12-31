@@ -83,7 +83,7 @@ def tone(G, L, S, x0, y0, mirror=False):
     sh_ = G.shape[:2]; Z = G[..., 0]; ao = G[..., 13]; al = G[..., 5:8]
     un = G.shape[-1] > 26 and L["bounce"] > 0
     if un:   # unite.h: a thing in the room (not the room itself) is coloured and modelled by what stands round it
-        bo = np.clip(G[..., 24:27], 0, 3); bl = bo @ np.float32([.3, .59, .11]); th = (bl > 0).astype(np.float32); hue = np.clip(bo / np.maximum(bl, 1e-3)[..., None], .45, 1.9)
+        bo = np.clip(G[..., 24:27], 0, 3); bl = bo @ np.float32([.3, .59, .11]); th = (bl > 0).astype(np.float32); hue = np.clip(bo / np.maximum(bl, 1e-3)[..., None], .45, 1.9) ** .75; bo = bl[..., None] * hue
         g_ = (al @ np.float32([.3, .59, .11]))[..., None]; k = (L["kin"] * th)[..., None] * (1 - .7 * ss(.34, .62, g_)); al = al * (1 - k) + g_ * hue * k   # pulled toward the colour of the light round it, never past it
     wob = noise(sh_, x0, y0, 5 * S, 3) * .5 + noise(sh_, x0, y0, 1.7 * S, 4) * .35
     lum = L["sunk"] * G[..., 8] + L["lampk"] * G[..., 9]
@@ -201,7 +201,7 @@ def main():
     if SS > 1 or RS != S: S = S * SS; G = Up(raw, RS, S, X0, Y0); R = Up(R, RS, S, X0, Y0) if R is not None else None
     if grp == 2 and not L["foretop"]:   # how light the room behind is: the near frame's lights stay under that
         f = os.environ.get("INK_FAR") or sys.argv[2].replace(".i2.", ".i0."); q = cv2.imread(f) if os.path.exists(f) else None
-        L["foretop"] = .2 if q is None else float(np.clip(np.percentile(cv2.resize(q, (148, 48), interpolation=cv2.INTER_AREA)[:, :, ::-1] @ np.float32([.3, .59, .11]) / 255, 72), .1, .6)); print("foretop", round(L["foretop"], 3))
+        L["foretop"] = .2 if q is None else float(np.clip(np.percentile(cv2.resize(q, (148, 48), interpolation=cv2.INTER_AREA)[:, :, ::-1] @ np.float32([.3, .59, .11]) / 255, 80), .14, .6)); print("foretop", round(L["foretop"], 3))
     H, W = G.shape[:2]; img = np.zeros((H, W, 4 if grp else 3), np.uint8); T, M = 1100 if SS < 2 else 1400, int(24 * S); ox, oy = int(X0 * S), int(Y0 * S)
     if A is not None:
         A = cv2.GaussianBlur(np.array(A[..., 0]), (0, 0), 1.6)
@@ -259,7 +259,7 @@ def main():
             if grp == 2 and g.shape[-1] > 26:   # the near frame lies in the same dark edges of the picture as the room behind it
                 c = c * (1 - L["vig"] * .6 * (np.abs(Xu / 1480 - .5) * 2) ** 2.6)[..., None]
             if grp == 2 and g.shape[-1] > 26:   # it stands before the picture and must not outshine it: its lights are held under `foretop`
-                q = c * L['forek']; u = (q @ np.float32([.3, .59, .11]))[..., None]; m = L['foretop']; c = np.where(g[..., 18:19] > .004, c, c * np.where(u > m, (m + (u - m) * .35) / np.maximum(u, 1e-4), 1))
+                q = c * L['forek']; u = (q @ np.float32([.3, .59, .11]))[..., None]; m = L['foretop']; c = np.where(g[..., 18:19] > .004, c, c * np.where(u > m, (m + (u - m) * .6) / np.maximum(u, 1e-4), 1))
             if grp == 2: c = c * np.where(g[..., 18:19] > .004, .96, L['forek'])   # the near frame is dimmed, but not a flame or a lit pane in it
             m = np.mean(c, -1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)
             sy, sx = slice(ty - y0, ty2 - y0), slice(tx - x0, tx2 - x0); img[ty:ty2, tx:tx2, :3] = (c[sy, sx][..., ::-1] * 255 + .5).astype(np.uint8)
