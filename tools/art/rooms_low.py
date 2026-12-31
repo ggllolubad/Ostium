@@ -7,17 +7,21 @@ Draw it again whenever the room itself is drawn again. --test: also writes a pic
 import json, os, subprocess as s, sys, time
 import cv2, numpy as np
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from room_look import lk
 Image.MAX_IMAGE_PIXELS = None
 R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')) + '/'; SC = R + 'art/party/scenes/'; ART = R + 'assets/art/rooms/'
 T = os.environ.get('FT', '/home/claude/team/tmp/rooms_low/'); os.makedirs(T, exist_ok=True)
 S, RAYS, TOP, A, JOIN, END = 3.5, 2.5, 440, 468, 480, 624   # the pen needs some rows above what is kept; rays a unit; first row drawn, first kept, where the picture ends, last
 SOFT = 'silence_boss silence_rift silence_camp silence_tundra rime_glacier'.split()   # near snow that lies lower than the floor behind it: it melts into the ground below the join
+DEF = os.environ.get('RK3_DEF', '-DUNITE=1').split()   # the middle things and the near frame take the room's light (room3/unite.h)
+RAG = 'hive_spires spire_dome spire_orrery'.split()   # a pole or chains near us: the foot ends unevenly
+SOFTX = {'silence_boss': '700'}   # only what lies right of this melts: the bone arch at the left stands
 px = lambda v: int(round(v * S)); ov = px(JOIN) - px(A)
 
 
 def ink(b, g):
     for go in range(4):   # OpenCV's remap fails now and then for no reason of ours
-        if not s.run([sys.executable, SC + 'room3/ink.py', f'{b}.g{g}', f'{b}.i{g}.png', str(S), str(g), b + '.look.json', '0', str(TOP)], stdout=s.DEVNULL, env=dict(os.environ, INK_SS='2', INK_RS=str(RAYS))).returncode: break
+        if not s.run([sys.executable, SC + 'room3/ink.py', f'{b}.g{g}', f'{b}.i{g}.png', str(S), str(g), b + '.look.json', '0', str(TOP)], stdout=s.DEVNULL, env=dict(os.environ, INK_SS='2', INK_RS=str(RAYS), INK_FAR=ART + os.path.basename(b) + '_far.webp')).returncode: break
     else: sys.exit('ink failed: ' + b)
     return np.array(Image.open(f'{b}.i{g}.png').convert('RGBA' if g else 'RGB'))[px(A - TOP):px(END - TOP)].astype(np.float32)
 
@@ -35,8 +39,8 @@ def low(room, test):
     js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(SC + 'bg_' + room + '.js')})"
     look = json.loads(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); look['bloom'] = None   # the glow comes from what stands above: settle() carries it on
     json.dump(look, open(b + '.look.json', 'w'))
-    s.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', '-DLOWVIEW', '-o', b + '.bin', SC + 'room3/' + room + '.cpp'], check=True)
-    s.run([b + '.bin', b, str(RAYS), '02', '0', str(TOP), '1480', str(END)], check=True, stdout=s.DEVNULL, env=dict(os.environ, **({'LOWSOFT': b + '.deep'} if room in SOFT else {}))); t1 = time.time()
+    s.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *DEF, *(['-DRAGFOOT=1'] if room in RAG else []), '-DLOWVIEW', '-o', b + '.bin', SC + 'room3/' + room + '.cpp'], check=True)
+    s.run([b + '.bin', b, str(RAYS), '02', '0', str(TOP), '1480', str(END)], check=True, stdout=s.DEVNULL, env=dict(os.environ, RK3_LOOK=lk(look), **({'LOWSOFT': b + '.deep', **({'LOWSOFTX': SOFTX[room]} if room in SOFTX else {})} if room in SOFT else {}))); t1 = time.time()
     cut = lambda l: np.array(Image.open(f'{ART}{room}_{l}.webp').convert('RGBA').crop((0, px(A), 5180, px(JOIN)))).astype(np.float32)
     far, mid, fore = cut('far')[..., :3], cut('mid'), cut('fore'); a = mid[..., 3:] / 255; old = far * (1 - a) + mid[..., :3] * a
     f = ink(b, 2)
@@ -49,8 +53,8 @@ def low(room, test):
     n = settle(ink(b, 0), old, np.clip(1 - a[..., 0], .02, 1), 70)
     if has:
         f = settle(f, np.dstack([fore[..., :3], al[:ov]]), (fore[..., 3] > 250) * (al[:ov] > 250) * 1., 70); f[..., 3] = al
-        sm = cv2.resize(al / 255, None, fx=.1, fy=.1, interpolation=cv2.INTER_AREA); sh = cv2.GaussianBlur(sm, (0, 0), 3.2); sh = np.maximum(sh, .8 * cv2.GaussianBlur(np.roll(sm, 2, 0), (0, 0), 1.4)); sh = cv2.resize(sh, (n.shape[1], n.shape[0]), interpolation=cv2.INTER_LINEAR)
-        n *= 1 - .55 * (np.clip(sh, 0, 1) * np.clip((np.arange(n.shape[0]) - ov) / (22 * S), 0, 1)[:, None])[..., None]   # the shade a near thing lays about its foot
+        sm = cv2.resize(al / 255, None, fx=.1, fy=.1, interpolation=cv2.INTER_AREA); sh = cv2.GaussianBlur(sm, (0, 0), 3.2); sh = np.maximum(sh, 1.15 * cv2.GaussianBlur(np.roll(sm, 2, 0), (0, 0), 1.6)); sh = cv2.resize(sh, (n.shape[1], n.shape[0]), interpolation=cv2.INTER_LINEAR)
+        n *= 1 - .62 * (np.clip(sh, 0, 1) * np.clip((np.arange(n.shape[0]) - ov) / (9 * S), 0, 1)[:, None])[..., None]   # the shade a near thing lays about its foot
         Image.fromarray((f + .5).clip(0, 255).astype(np.uint8), 'RGBA').save(f'{ART}{room}_lowfore.webp', quality=86, method=5)
     elif os.path.exists(f'{ART}{room}_lowfore.webp'): os.remove(f'{ART}{room}_lowfore.webp')
     Image.fromarray((n + .5).clip(0, 255).astype(np.uint8)).save(f'{ART}{room}_low.webp', quality=86, method=5)
