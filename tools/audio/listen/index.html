@@ -99,7 +99,7 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 10:37 pm</p><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 10:48 pm</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -297,12 +297,12 @@ const courses=()=>rounds.find(r=>r.events.some(e=>e.id==="cast.fire"));
 const NONE={variants:[],desc:""},CROSS=/lightning$/;
 const mixEv=(r,e)=>(rounds.find(x=>x.id===r)||{events:[]}).events.find(x=>x.id===e)||NONE;
 const mixVar=p=>mixEv(p.r,p.e).variants.find(v=>v.name===p.t);
-const kind=e=>e.split(".")[0],ORDER={cast:0,travel:1,hit:2,conj:3};
+const kind=e=>e.split(".")[0],ORDER={cast:0,travel:1,hit:2,struck:2.5,conj:3};
 const mixTitle=p=>short(mixEv(p.r,p.e))+" "+p.t.replace("Take ","");
 function gameAt(p){ // when the game would start this part
  const k=kind(p.e),fast=mix.some(q=>kind(q.e)==="travel"&&CROSS.test(q.e)),cast=mix.some(q=>kind(q.e)==="cast"),trav=mix.some(q=>kind(q.e)==="travel");
  const go=cast?(fast?.54:.46):0,land=trav?go+(fast?.08:.22):cast?.62:0;
- return k==="cast"?0:k==="travel"?go:k==="hit"?land:k==="conj"?land+(mix.some(q=>kind(q.e)==="hit")?.28:0):null;
+ return k==="cast"?0:k==="travel"?go:k==="hit"?land:k==="struck"?land+.01:k==="conj"?land+(mix.some(q=>kind(q.e)==="hit")?.28:0):null;
 }
 function mixAuto(all){mix.forEach(p=>{if(all)p.own=false;if(!p.own){const t=gameAt(p);if(t!==null)p.at=+t.toFixed(2)}})}
 function mixStore(){try{localStorage.setItem("ostium-mix",JSON.stringify(mix))}catch(e){}}
