@@ -322,6 +322,8 @@ func _presses(drink: bool, got: Array) -> void:
 				CampView._clear(b)
 				b.mouse_entered.connect(point.bind(i, true))
 				b.mouse_exited.connect(point.bind(i, false))
+				if not _buttons[id].is_empty():      # its written name is pressed too, but to the keys the thing is one stop
+					b.set_meta("walk_skip", true)
 				_buttons[id].append(b)
 	_link("Walk on", func(): ui._done_node(""))
 
