@@ -38,7 +38,8 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None)
     k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32);tri=np.empty((H,W),np.int32);b1=np.empty((H,W),np.float32);b2=b1.copy();dep=b1.copy();lib.raster(len(F),P(F),P(sx),P(sy),P(iz),W,H,P(tri),P(b1),P(b2),P(dep),0)
     zz=np.where(tri>=0,1/np.maximum(dep,1e-9),1e6).astype(np.float32)
     if under is not None: # what lies inside a layer drawn before this one (a sleeve's end in the chest) is not drawn at all, or it would lie on top of it
-        hid=(under<zz-1.5)&(tri>=0);tri[hid]=-1;dep[hid]=0;np.minimum(under,np.where(hid,1e6,zz),out=under)
+        hid=(under<zz-1.5)&(tri>=0);hid=(cv2.GaussianBlur(hid.astype(np.float32),(0,0),2.2*S)>.5*cv2.GaussianBlur((tri>=0).astype(np.float32),(0,0),2.2*S))&(tri>=0)&(under<zz+4.);   # along a smooth curve: a ragged one shows as a tear when the limb moves
+        tri[hid]=-1;dep[hid]=0;np.minimum(under,np.where(hid,1e6,zz),out=under)
     L=Lt();L.K[:]=np.array(NEUTRAL['K'],float).ravel();L.key[:]=nz(NEUTRAL['key']);L.kcol[:]=(1,1,1);L.kk=.6;L.amb=.6;L.gain=1;L.px=px;L.hatch=1;L.grade=0;L.sm_n=0
     # what grime and dark a hollow has of its own must not come from a limb that will swing away: colour and tone from the figure without it
     A=np.ascontiguousarray(np.concatenate([Vv,N,Vv,M['uv'],(M['ao'] if alone is None else alone[1])[:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32));rgb=np.empty((H,W,3),np.float32);nr=rgb.copy();ps=rgb.copy();tn=np.empty((H,W),np.float32);bk=np.zeros((H,W,10),np.float32)
@@ -65,7 +66,7 @@ def compose(layers,chs):
     H,W=chs[0].shape[:2];o=np.zeros((H,W,12),np.float32);o[...,7]=.47
     for c in chs: a=c[...,3:4];o[...,:3]=c[...,:3]*a+o[...,:3]*(1-a);o[...,4:]=c[...,4:]*a+o[...,4:]*(1-a);o[...,3:4]=a+o[...,3:4]*(1-a)
     o[...,:3]/=np.maximum(o[...,3:4],1e-4);return o
-# ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
+# ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, whole={layers drawn entire, even what now lies behind an earlier one: a limb that motions bring forward}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
 # model's 0, y of the floor) in rig units (stored / .6), group={bone: who it goes with}, moves={group: (who still shades it when it moves, the bones whose turning counts)})}.
 # Layer names stay those of the old drawing where held weapons or motions name them.
 import glob as _g,re as _r
@@ -102,7 +103,7 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         if had[0]!=q: had[1]=None;keep=np.isin(gr,MOVES[q][0]);had[0],had[1]=q,(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))
         return had[1]
     for z,(name,bone) in enumerate(ORDER_):
-        ch,_=bake(M,b==bone,px,box,mp,ss,under=under,alone=alone(GROUP[bone]),seam=sm.get(bone));C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
+        ch,_=bake(M,b==bone,px,box,mp,ss,under=None if name in R_.get('whole',()) else under,alone=alone(GROUP[bone]),seam=sm.get(bone));C=over_(C,ch[...,:12]);Amax=np.maximum(Amax,ch[...,3]);a=ch[...,3];ys,xs=np.nonzero(a>.004);x0,x1,y0,y1=max(xs.min()-2,0),xs.max()+3,max(ys.min()-2,0),ys.max()+3;q=ch[y0:y1,x0:x1];h_,w_=q.shape[:2]
         im=np.dstack([q[...,2],q[...,1],q[...,0],q[...,3]]);n=np.dstack([q[...,6]*.5+.5,q[...,5]*.5+.5,q[...,4]*.5+.5,np.maximum(q[...,7],.03)]);v=np.dstack([q[...,10],q[...,9],q[...,8],np.maximum(q[...,11],.03)])   # never quite 0: a picture's colours are thrown away where its alpha is nothing
         if q.shape[2]>12: v=np.hstack([v,np.dstack([q[...,14],q[...,13],q[...,12],np.maximum(q[...,15],.03)])])   # beside it: without the limb that moves
         for e,i,Q in (('',im,92),('_n',n,92),('_v',v,80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')

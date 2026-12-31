@@ -139,7 +139,7 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
         x=(U-.5)*2;wd=lerp(31.5,25,V_)*1.0;y=5.5+33.5*V_;z=q+16.5+7.5*np.cos(x*1.2)-1.5*V_+3.2*np.sin(V_*np.pi)*np.cos(x*1.3)+1.3*np.cos(x*wd/sp*2*np.pi+np.pi)*(1-V_)**1.2-17*np.abs(x)**5;return P(0,0,0)+(a*(x*wd)[...,None]+w*y[...,None]+b*z[...,None])*sc
     X,_=G.sheet(bk,40,16,2.2*sc,mat,bone,out=b,name='metacarpal',lw=1.05,uvs=(60,34));G.tube(X[0],1.5*sc,mat,bone,m=6,lw=.6,name='roll',tb=.06)
     return P
-def cuff(G,L,s0,s1,off0,off1,bone,mat=STEEL):
+def cuff(G,L,s0,s1,off0,off1,bone,mat=STEEL): # bone: the forearm's, never the hand's, or it swings off the arm when a wrist turns
     X,_=plate(G,L,s0,s1,-np.pi*.98,np.pi*.98,off0,bone,mat,prof=lambda v:(off1-off0)*v**1.6,nu=60,nv=16,roll1=2.0,name='cuff',lw=1.05);return X
 
 def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.,width=0.):

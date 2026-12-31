@@ -185,7 +185,7 @@ def arms(G,path):
     G.ball(P(Lm+37),(8,9,8),IRON,'mace',ax=np.stack([ux,a,uz]),name='finial',lw=.9)
     G.stain(M+V(6,10,30),13,.5);G.stain(M+V(-16,-14,20),8,1.6)
     G.tube(spline([P(-40)+V(0,-4,4),P(-52)+V(-14,-18,6),P(-52)+V(-10,-40,4),P(-46)+V(6,-22,8),P(-38)+V(4,-4,6)],24),1.7,LEATH,'mace',m=6,name='loop',lw=.7)
-    fist(G,O,a,O+V(-33,4,-27),V(-.44,.17,.88),'hand_n',9.6,sc=.98);LC=Limb(lerp(E,Wn,.62),lerp(E,O,.93),nrm(UP*.5+r0*.85),nrm(UP*.85-r0*.5),[23,24,26],[23,24,25]);cuff(G,Limb(lerp(E,O+V(-33,4,-27),1.04),lerp(E,O+V(-33,4,-27),.50),nrm(UP*.5+r0*.85),UP,[22,24],[22,24]),0,1,1.,13,'hand_n')
+    fist(G,O,a,O+V(-33,4,-27),V(-.44,.17,.88),'hand_n',9.6,sc=.98);LC=Limb(lerp(E,Wn,.62),lerp(E,O,.93),nrm(UP*.5+r0*.85),nrm(UP*.85-r0*.5),[23,24,26],[23,24,25]);cuff(G,Limb(lerp(E,O+V(-33,4,-27),1.04),lerp(E,O+V(-33,4,-27),.50),nrm(UP*.5+r0*.85),UP,[22,24],[22,24]),0,1,1.,13,'forearm_n')
     # the far arm, in the door's straps
     S,E,W=J['upperarm_f'],J['forearm_f'],J['hand_f'];L1=Limb(S,E,UP,r0,[38,34,30],[38,34,30]);L2=Limb(E,W,UP,r0,[29,27,22],[29,27,22])
     for L,b in ((L1,'upperarm_f'),(L2,'forearm_f')): G.sheet(lambda U,V_:L.pt(-.05+1.1*V_,U*2*np.pi,-2),50,20,3,QUILT,b,out=lambda P:P-L.c(((P-L.a)@L.T)/L.L),closed=True,name='sleeve',tb=-.15);plate(G,L,.15,.9,-3,3,3,b,roll0=2,roll1=2,name='far plate',tb=-.1)

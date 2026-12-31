@@ -14,7 +14,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 - [ ] **The near arm lies on the body, not in it** (Cole). Only the shoulder joins. The arm's whole inner contour is drawn and it throws its shadow on what it lies on. Check: `armcheck.py`.
 - [ ] Shoulder, elbow, wrist, hip, knee and ankle can be pointed at, under clothes too.
 - [ ] **Hands make a C** (Cole). From the back or the knuckles: four fingers, no thumb. From the palm: the thumb across the fingers. The grip really closes round the thing held.
-- [ ] Cuff meets glove, sleeve goes into cuff. No skin showing where there should be none.
+- [ ] Cuff meets glove, sleeve goes into cuff. No skin showing where there should be none. A cuff belongs to the **forearm's** bone: on the hand's it swings loose whenever a wrist turns.
 - [ ] He stands: weight on his feet, no stiffness, and a path stands differently from its base.
 
 ## 2. What he wears and carries
@@ -51,7 +51,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 1. Large, on grey: head, hands, every place where two things meet.
 2. In a real fight, at the size players see, beside other heroes and a foe.
 3. In at least four rooms: green, orange, a pale one, ice blue. Foes also in their own world's rooms.
-4. In every motion.
+4. In every motion, the raised arm and the deepest crouch looked at **large**, not only on the sheet: torn edges, floating cuffs and loose shoulders hide there.
 5. In silhouette, beside the rest of its calling.
 6. By someone who did not make it, then by Cole, who sees every picture.
 
