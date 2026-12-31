@@ -310,8 +310,8 @@ def hand(G,W,m,back,side,bone,sc=1.,mat=TAN,flex=((12,18,10),)*4,spread=(8,2,-4,
         for z in (-3.6,3.6): q=smin(q,sd_cap(p,P(z*1.3,6,0),P(z,-5,0),7.*sc,6.8*sc),5*sc)
         return q
     _handmesh(G,chains,th,palm,P(0,-6,0),np.stack([r,-m,b]),mat,bone,sc,nails,tb=tb,**k);return dict(P=P,palm=palm,chains=chains,thumb=th)
-def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True,cut=0.):
-    """a bare arm: shoulder cap, biceps over triceps, the elbow's point, a forearm fullest just below it. cut: ends that far before the wrist, where grip(fore=...) takes over. out: away from the body. rs: deltoid, middle of the upper arm, elbow, forearm, wrist"""
+def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,tb=0.,h=1.7,veins=True,cut=0.,crook=False):
+    """a bare arm: shoulder cap, biceps over triceps, the elbow's point, a forearm fullest just below it. cut: ends that far before the wrist, where grip(fore=...) takes over. crook: a line where upper arm and forearm press together. out: away from the body. rs: deltoid, middle of the upper arm, elbow, forearm, wrist"""
     S,E,W=(np.asarray(q,float) for q in (S,E,W));u=nrm(E-S);f=nrm(W-E);fl=nrm(S-E)+nrm(W-E);fl=perp(out,u) if np.linalg.norm(fl)<.12 else nrm(fl);iu=perp(fl,u);jf=perp(fl,f);o=np.asarray(out,float);Lu=np.linalg.norm(E-S);Lf=np.linalg.norm(W-E);d_,m_,e_,g_,w_=rs
     def up(p):
         d=sd_cap(p,S+u*4,E,m_*.92,e_*.92);d=smin(d,sd_cap(p,S+perp(o,u)*3+u*2,S+u*Lu*.42+perp(o,u)*4,d_*.93,d_*.42),9);d=smin(d,sd_ell(p,S+u*Lu*.56+iu*m_*.34,np.stack([u,iu,np.cross(u,iu)]),(Lu*.30,m_*.80,m_*.80)),6);d=smin(d,sd_ell(p,S+u*Lu*.50-iu*m_*.36,np.stack([u,iu,np.cross(u,iu)]),(Lu*.36,m_*.76,m_*.84)),6);return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.30),axis=1)-e_*.72,5)
@@ -321,7 +321,7 @@ def bare_arm(G,S,E,W,sfx,out,mat=TAN,rs=(31,25,19,20,12.5),upper=True,fore=True,
         return smin(d,np.linalg.norm(p-(E-nrm(fl)*e_*.36),axis=1)-e_*.62,5)
     for go,fn,a,b,bone in ((upper,up,S,E,'upperarm_'+sfx),(fore,fo,E,W,'forearm_'+sfx)):
         if not go: continue
-        m=max(rs)+12;Vv,F,N=mesh_sdf(fn,np.minimum(a,b)-m,np.maximum(a,b)+m,h);G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-a)@np.cross(nrm(b-a),iu),(Vv-a)@nrm(b-a)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=9700+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(np.linalg.norm(Vv-(E-nrm(fl)*e_*.8),axis=1)/11)**2),tb=tb)
+        m=max(rs)+12;Vv,F,N=mesh_sdf(fn,np.minimum(a,b)-m,np.maximum(a,b)+m,h);G.add(Vv,F,mat,bone,N=N,uv=np.stack([(Vv-a)@np.cross(nrm(b-a),iu),(Vv-a)@nrm(b-a)],1),name='arm',lw=1.05,tint=.04,rnd=.5,grp=(9704 if crook and bone[0]=='u' else 9700)+G.B.bn.index('hand_'+sfx)%2,wr=.10+.30*np.exp(-(np.linalg.norm(Vv-(E-nrm(fl)*e_*.8),axis=1)/11)**2),tb=tb)
     if veins and fore:
         def lay(P): # onto the forearm
             c=E+np.outer((P-E)@f,f);d=nrm(P-c);lo=np.zeros(len(P));hi=np.full(len(P),45.)
@@ -440,6 +440,12 @@ def creases(X,C,L,made,seed=1):
         elif m[0]=='pull':
             _,v0,v1,d,dep,turn=m;a0=where(v0,d);q=np.clip((s/L-v0)/(v1-v0),0,1);A=wrap_(an[None]-a0-turn*q-.12*np.sin(q*5+a0))*R0;off+=dep*pr(A,R0*(.075+.05*q))*np.sin(np.pi*np.clip((s/L-v0)/(v1-v0),0,1))**.6
     creases.off=off;return X+O*np.maximum(off,-.35*R0)[...,None]
+def knuckle(X,C,R,i,k):
+    """cloth drawn in round a joint at row i of the middle line C to k times the limb's radius R[i], free again a limb's width away"""
+    a=np.linalg.norm(C-C[i],axis=1)/R[i];q=X-C[:,None];l=np.linalg.norm(q,axis=2);lim=(R[i]*(k*np.sqrt(np.clip(1-np.minimum(a,.35)**2,0,1))+.42*np.maximum(a-.35,0)))[:,None];m=np.minimum(l,lim);m=np.where(a[:,None]<2.2,m,l);return C[:,None]+q*(m/np.maximum(l,1e-6))[...,None]
+def tucked(X,o,d,r):
+    """cloth held within a mouth at o, of radius r, opening against d; above the mouth it may swell out again"""
+    d=nrm(d);v=X-np.asarray(o,float);s=v@d;q=v-s[...,None]*d;l=np.linalg.norm(q,axis=-1);lim=np.where(s>-3,r,r+np.maximum(-3-s,0)*.9);return np.asarray(o,float)+s[...,None]*d+q*np.minimum(1,lim/np.maximum(l,1e-6))[...,None]
 def on_tube(G,X,C,u,v,wu,wv,mat,bone,lift=1.4,th=1.2,seed=1,stitch=BLACK,tb=0.,name='patch',closed=True):
     """a patch sewn on a draped tube: u, v its middle (0..1 round and along), wu, wv its half sizes in the same; uneven, with coarse stitches"""
     nv,nu=X.shape[:2];f=smoothgrid(X,nu,nv,closed);r=np.random.default_rng(seed);j=r.random(4)*6
@@ -447,24 +453,25 @@ def on_tube(G,X,C,u,v,wu,wv,mat,bone,lift=1.4,th=1.2,seed=1,stitch=BLACK,tb=0.,n
     def fn(U,V_): a=U*2-1;b=V_*2-1;uu=u+wu*(a*(1+.10*np.sin(b*2+j[0]))+.06*np.sin(b*3+j[1]));vv=v+wv*(b*(1+.10*np.sin(a*2+j[2]))+.06*np.sin(a*3+j[3]));P=f(uu,np.clip(vv,0,1));return P+nrm(P-mid(np.clip(vv,0,1)))*lift
     Y,N=G.sheet(fn,22,22,th,mat,bone,out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)],name=name,lw=.9,tb=tb,uvs=(30,30));e=[(i,0,0,1) for i in range(1,21,4)]+[(i,21,0,-1) for i in range(1,21,4)]+[(0,i,1,0) for i in range(3,21,4)]+[(21,i,-1,0) for i in range(3,21,4)]
     for i,k,di,dk in e: n=N[k,i];a=Y[k+2*dk,i+2*di]+n*1.;o=nrm(Y[k,i]-Y[k+2*dk,i+2*di]);G.tube(np.array([a,Y[k,i]+n*1.3,Y[k,i]+o*3.2+n*.2]),.75,stitch,bone,m=5,lw=.15,name='stitch',tint=0)
-def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,wear=0.,made=(),up2=2,joint=.985,root=0.,both=(True,True),ends=(1.,1.),over=2,wind=None,**k):
+def sleeve(G,P,r,bones,cuts,mat,ease=1.12,slack=1.10,body=None,nu=52,nv=44,th=1.8,round_=.30,up=V(0,.02,1),steps=80,g=.30,folds=1.5,seed=1,name='sleeve',lw=1.05,grp=0,wear=0.,tuck=None,even=None,knee=None,made=(),up2=2,joint=.985,root=0.,both=(True,True),ends=(1.,1.),over=2,wind=None,**k):
     """a sleeve or a trouser leg: a tube of cloth on the bent line P (shoulder, elbow, wrist), wider (ease) and longer (slack) than the limb of radii r (along it), held at both ends and let fall,
-    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between. joint: size of the ball put in each cut; root: size of a ball that closes the shoulder end (0 none)"""
+    so that it folds at the bend and bags where it is loose. bones with cuts: where along it (0..1) one bone's piece ends and the next begins; the pieces share a group, no line between. tuck: (point, direction, radius[, rows]) of the mouth of a boot or glove it goes into: nothing of it stands wider there; rows: only so many rows before the mouth are held (a sharply bent arm). even: (from, to) along it, the cloth grows smooth: no wall where it comes off the body, no crumple in a sharp crook. knee: at the first cut the cloth stands no wider than this times the limb, so that no corner of it shows however far the joint bends (joint: the same number). joint: size of the ball put in each cut; root: size of a ball that closes the shoulder end (0 none)"""
     from scipy.ndimage import gaussian_filter1d as gf
     P=np.asarray(P,float);L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];t=np.linspace(0,L[-1],nv);C=np.stack([np.interp(t,L,P[:,i]) for i in range(3)],1);C=np.vstack([C[:1],gf(C,nv*round_*.22,axis=0,mode='nearest')[1:-1],C[-1:]]);u=t/L[-1];R=np.interp(u,np.linspace(0,1,len(r)),r) if len(r)<4 else smooth(r,u)
     T,S_,U=frames(C,up);ph=np.linspace(0,2*np.pi,nu,endpoint=False);D=S_[:,None]*np.cos(ph)[None,:,None]+U[:,None]*np.sin(ph)[None,:,None];e=np.interp(u,[0,.12,.88,1],[ends[0],ease,ease,ends[1]]) if np.ndim(ease)==0 else np.interp(u,np.linspace(0,1,len(ease)),ease);rg=np.random.default_rng(seed);q=u[:,None]*nv*.42+.8*np.sin(ph+rg.random()*6)[None]+rg.random()*6;X=C[:,None]+D*(R*e)[:,None,None]
     ru=(2*np.pi*R*np.maximum(e,1.)/nu)[:,None]*np.ones((1,nu));rv=np.linalg.norm(np.diff(X,axis=0),axis=2)*slack;X=X+D*(folds*np.sin(q)*np.sin(np.pi*u)[:,None]**.5)[...,None]*(both[0] or both[1]);pin=np.zeros((nv,nu),bool);pin[0]=both[0];pin[-1]=both[1]
-    lim=[('cap',C[i],C[min(i+4,nv-1)],R[i]*.94,R[min(i+4,nv-1)]*.94) for i in range(0,nv-1,4)];b=body_sdf(lim+(body or []),4.);X=drape(X,pin,b,lift=.8,closed=True,ru=ru,rv=rv,steps=steps,g=g,bend=.16,seed=seed,wind=wind);X=creases(X,C,L[-1],made,seed);wg=np.clip(creases.off/3.,-.6,1.)*wear if wear else None;c=[0]+[int(round(q*(nv-1))) for q in cuts]+[nv-1];grp=grp or 9800+seed
+    lim=[('cap',C[i],C[min(i+4,nv-1)],R[i]*.94,R[min(i+4,nv-1)]*.94) for i in range(0,nv-1,4)];b=body_sdf(lim+(body or []),4.);X=drape(X,pin,b,lift=.8,closed=True,ru=ru,rv=rv,steps=steps,g=g,bend=.16,seed=seed,wind=wind);X=creases(X,C,L[-1],made,seed);X=lerp(X,np.stack([gf(gf(X[...,i],3.5,axis=0,mode='nearest'),4.,axis=1,mode='wrap') for i in range(3)],-1),ss(*even,u)[:,None,None]) if even else X;i0=0 if tuck is None or len(tuck)<4 else max(int(np.argmin(np.linalg.norm(C-np.asarray(tuck[0],float),axis=1)))-tuck[3],0);X=X if tuck is None else np.concatenate([X[:i0],tucked(X[i0:],*tuck[:3])]);X=X if knee is None else knuckle(X,C,R,int(round(cuts[0]*(nv-1))),knee);wg=np.clip(creases.off/3.,-.6,1.)*wear if wear else None;c=[0]+[int(round(q*(nv-1))) for q in cuts]+[nv-1];grp=grp or 9800+seed
     out=lambda p:p-C[np.argmin(((p[:,None]-C[None])**2).sum(2),1)]
     for i,bn in enumerate(bones): a=max(c[i]-(over if i else 0),0);z=min(c[i+1]+(over if i<len(bones)-1 else 0),nv-1);cloth(G,X[a:z+1],th,mat,bn,out,closed=True,up=up2,name=name,lw=lw,grp=grp,rnd=.5,uvs=(2*np.pi*R.mean(),L[-1]*(z-a)/nv),wrg=None if wg is None else wg[a:z+1],**k)
     for i,q in enumerate(c[1:-1]): G.ball(C[q],R[q]*joint,mat,bones[i],nu=30,nv=20,lw=lw,name=name+' joint',grp=grp,rnd=.5,**{z:w for z,w in k.items() if z in ('tb','tint')})   # what a bent joint would leave open
     if root: G.ball(C[1],R[1]*e[1]*root,mat,bones[0],nu=30,nv=20,lw=lw,name=name+' root',grp=grp,rnd=.5,**{z:w for z,w in k.items() if z in ('tb','tint')})   # an arm that a motion brings before the chest shows its shoulder
     return X,C
 def glove_cuff(G,E,W,bone,l=34.,r0=14.,r1=24.,mat=DLEATH,th=2.4,scallop=2.5,start=.0,fringe=False,up=V(0,.02,1),tb=0.,seam=True,**k):
-    """a gauntlet's flared cuff from the wrist W back over the forearm toward E"""
+    """a gauntlet's flared cuff from the wrist W back over the forearm toward E. bone: the forearm, so that the hand turns inside it"""
     E,W=np.asarray(E,float),np.asarray(W,float);d=nrm(E-W);f=perp(up,d);s=np.cross(d,f);ph=2*np.pi;c=W-d*(4+start)
     fn=lambda U,V_:c+d*((l+4+start+scallop*np.cos(U*ph*2+.6))*V_)[...,None]+(f*np.cos(U*ph)[...,None]+s*np.sin(U*ph)[...,None])*(r0+(r1-r0)*V_**1.5+.8*np.sin(U*ph*3+V_*4)*V_)[...,None]
     X,_=G.sheet(fn,56,18,th,mat,bone,out=lambda P:P-(c+np.outer((P-c)@d,d)),closed=True,name='cuff',uvs=(ph*r1,l),lw=1.05,tb=tb,wr=np.repeat(np.linspace(-.1,.35,18),56) if False else .05,**k)
+    G.ball(W,(r0*.90,)*3,mat,bone,nu=24,nv=16,name='cuff joint',lw=.9,tb=tb-.10)   # the glove's wrist: closed however the hand turns
     e=X[-1];G.tube(np.vstack([e,e[:1]]),1.5,mat,bone,m=7,name='hem',lw=.5,tb=tb+.10,wr=.5,cap=False)
     if seam: q=X[-4]+nrm(X[-4]-(c+np.outer((X[-4]-c)@d,d)))*1.;[G.tube(q[[i,i+1]],.6,mat,bone,m=5,lw=.2,name='stitch',tb=tb+.35) for i in range(0,55,2)]
     return X
@@ -546,16 +553,23 @@ def sash(G,T,h0,h1,bone,mat=RED,off=5.,knot=2.2,tails=((118,20,0.),(88,17,.8)),b
     return c
 def collar(G,T,h,mat=LINEN,bone='torso',drop=20.,off=2.,flare=11.,gap=.30,point=9.,th=1.8,tb=0.,stand=8.,seed=1,edge=None,over=None):
     """a shirt's collar standing round the neck and folded down over the coat: open in front by `gap` (radians), its corners drawn to points. over: a distance function it must lie on (a sleeve's top)"""
-    def fn(U,V_): a=gap+(2*np.pi-2*gap)*U;fr=np.exp(-(np.minimum(U,1-U)/.10)**2);b=ss(.28,.42,V_);d=np.maximum(V_-.34,0)/.66;y=h+stand*np.sin(np.minimum(V_/.34,1)*np.pi/2)-d*(drop+stand+point*fr)+1.2*np.sin(a*5+seed)*d;o=off+np.interp(V_,[0,.2,.34,.5,1],[-2.5,-.5,1.5,4.5,flare])+1.6*np.sin(a*7+seed*2)*d;P=T.pt(a,np.minimum(y,h+stand),o);return P if over is None else press_out(P,over,2.6)
+    def fn(U,V_): a=gap+(2*np.pi-2*gap)*U;fr=np.exp(-(np.minimum(U,1-U)/.10)**2);b=ss(.28,.42,V_);d=np.maximum(V_-.34,0)/.66;y=h+stand*np.sin(np.minimum(V_/.34,1)*np.pi/2)-d*(drop+stand+point*fr)+1.2*np.sin(a*5+seed)*d;o=off+np.interp(V_,[0,.2,.34,.5,1],[-2.5,-.5,1.5,4.5,flare])+1.6*np.sin(a*7+seed*2)*d;P=T.pt(a,np.minimum(y,h+stand),o);return P if over is None else press_out(P,over,5.5,6)
     X,_=G.sheet(fn,120,26,th,mat,bone,out=lambda P:T.out(P)+UP*6,name='collar',uvs=(170,38),lw=1.05,tb=tb)
     if edge is not None: G.tube(X[-1],1.1,edge,bone,m=6,lw=.4,name='hem',tb=tb+.05)
     return X
-def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,wear=0.,**k):
-    """a loose shirt or smock's body: cloth round a Trunk from height h0 down to h1 where a belt holds it (pin1), longer than the way there, so that it bags over the belt. open_: (angle, half width, h at the foot of the opening) a neck left open"""
-    a=np.linspace(0,2*np.pi,nu,endpoint=False);v=np.linspace(0,1,nv);X=np.stack([T.pt(a,h0(a)+(h1-h0(a))*t if callable(h0) else h0+(h1-h0)*t,off0+(off1-off0)*np.sin(t*np.pi*.5)) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1));lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2)*(1+(ease-1)*np.sin(v*np.pi*.75+.3)[:,None]);lv=np.linalg.norm(X[1:]-X[:-1],axis=2)*slack;X=pleat(X,o,n,depth,.10,seed=seed,closed=True);pin=np.zeros((nv,nu),bool);pin[0]=1;pin[-1]=pin1
-    X=drape(X,pin,body or T.sd,lift=1.8,closed=True,ru=lu,rv=lv,steps=steps,g=.35,bend=.15,seed=seed)
-    q=np.linalg.norm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1),axis=2)
+def tunic(G,T,h0,h1,mat,bone='torso',off0=3.,off1=9.,ease=1.12,slack=1.10,n=16,depth=3.,nu=150,nv=50,seed=1,body=None,name='shirt',steps=70,open_=None,th=1.8,pin1=True,wear=0.,calm=None,bag=None,**k):
+    """a loose shirt or smock's body: cloth round a Trunk from height h0 down to h1 where a belt holds it (pin1), longer than the way there, so that it bags over the belt. calm: (angle, width) where it lies without folds; bag: (out, down, how many, how deep, angle of the belt's knot, which presses it up) how it is bloused at the waist: drawn in to the body, then a bag that hangs unevenly over the belt, gathered in small folds where it is held. open_: (angle, half width, h at the foot of the opening) a neck left open"""
     from scipy.ndimage import gaussian_filter as gf2
+    a=np.linspace(0,2*np.pi,nu,endpoint=False);v=np.linspace(0,1,nv);X=np.stack([T.pt(a,h0(a)+(h1-h0(a))*t if callable(h0) else h0+(h1-h0)*t,off0+(off1-off0)*np.sin(t*np.pi*.5)) for t in v]);o=nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1));lu=np.linalg.norm(np.roll(X,-1,1)-X,axis=2)*(1+(ease-1)*np.sin(v*np.pi*.75+.3)[:,None]);lv=np.linalg.norm(X[1:]-X[:-1],axis=2)*slack;rg=np.random.default_rng(seed+40);w_=1. if calm is None else (1-.92*np.exp(-(np.angle(np.exp(1j*(a-calm[0])))/calm[1])**2))[None,:,None]
+    X=pleat(X,o*w_,n,depth,.10,seed=seed,closed=True)
+    pin=np.zeros((nv,nu),bool);pin[0]=1;pin[-1]=pin1
+    X=drape(X,pin,body or T.sd,lift=1.8,closed=True,ru=lu,rv=lv,steps=steps,g=.35,bend=.15,seed=seed)
+    if bag:
+        out_,down,m_,dp,kn=bag;f_=sum(rg.normal()*np.sin(a*q+rg.random()*6.3)/q**.5 for q in (2,3,5,7));f_/=np.abs(f_).max();hd=1-.75*np.exp(-(np.angle(np.exp(1j*(a-kn)))/.33)**2);fd=(body or T.sd)(X.reshape(-1,3)).reshape(X.shape[:2]);w3=(ss(.30,.60,v)*ss(1.,.80,v))[:,None];X=X-o*(w3*.60*np.clip(fd-3,0,30))[...,None]
+        ph=np.cumsum(.55+.9*np.convolve(np.r_[(z_:=rg.random(nu)),z_[:6]],np.ones(7)/7,'valid'));ph=ph/ph[-1]*2*np.pi*m_;am=.55+.45*np.sin(a*4+1.);ga=np.abs(np.sin(ph/2))**.8*2-1   # soft swells, narrow creases between them
+        B=np.interp(v,[0,.62,.74,.84,.91,.96,1],[0,0,.35,.85,1.,.72,0])[:,None];Dn=np.interp(v,[0,.62,.78,.90,.96,1],[0,0,.30,1.,.95,0])[:,None];X=X+o*(B*out_*(1+.30*f_)*hd*(1-.55*(1-w_[0,:,0]))+B*dp*ga*am)[...,None];X[...,1]-=Dn*down*(.75+.65*f_)*hd-Dn*dp*.5*ga*am
+        X=np.stack([gf2(X[...,i],(1.2,.7),mode=('nearest','wrap')) for i in range(3)],-1)
+    q=np.linalg.norm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1),axis=2)
     wg=np.clip((q-gf2(q,(3,5),mode=('nearest','wrap')))/2.,-.6,1.)*wear   # the ridges of its folds, faded
     if open_ is None: cloth(G,X,th,mat,bone,T.out,closed=True,name=name,wrg=wg,**k)
     else: # rolled so that the opening is the grid's edge, its two sides drawn apart
@@ -579,7 +593,7 @@ def skirt(G,T,h0,h1,mat,bone='pelvis',off0=6.,flare=26.,n=14,depth=8.,top=.35,nu
     return X
 def rolled(G,E,W,t,r,bone,mat,w=11.,n=3,up=V(0,.02,1),seed=1,tb=0.,**k):
     """a sleeve's end rolled up above the wrist: n uneven turns at t (0..1) from E to W; r the arm's radius there"""
-    E,W=np.asarray(E,float),np.asarray(W,float);d=nrm(W-E);f=perp(up,d);s=np.cross(d,f);c=lerp(E,W,t);g=np.random.default_rng(seed);a=np.linspace(0,2*np.pi,60)
+    E,W=np.asarray(E,float),np.asarray(W,float);d=nrm(W-E);f=perp(up,d);s=np.cross(d,f);c=lerp(E,W,t);g=np.random.default_rng(seed);a=np.linspace(-np.pi,np.pi,61)   # where a turn closes looks away from us
     for i in range(n): o=c-d*(w*.72*i)+0;R=r+2.2+1.4*(1 if i==1 else .5);p=g.random()*6;P=o+(f*np.cos(a)[:,None]+s*np.sin(a)[:,None])*R+d*(1.8*np.sin(a*2+p)+1.*np.sin(a*3+p*2))[:,None];G.tube(P,w*.50,mat,bone,rb=3.6,up=P-o,m=14,exp=2.6,name='roll',lw=.9,tb=tb,cap=False,**k)
 def beret(H,mat,cord=BRASS,r=60.,tilt=-13.,back=8.,h0=21.,lean=(-4.,0.),tb=0.,n=22,seed=2):
     """a soft velvet cap: gathered into a band round the brow, its crown wide and slack; tilt: degrees, lower on his left"""
@@ -637,10 +651,10 @@ def belt(G,T,hh,w,bones,bone='pelvis',mat=DLEATH,lift=1.2,th=1.9,buck=1.05,metal
         q,A=at(buck+.24,.8);G.tube(np.array([q+A[1]*(w+1.2),q+A[2]*1.,q-A[1]*(w+1.2)]),2.6,mat,bone,rb=1.2,up=A[2],exp=4,name='keeper',lw=.75,tb=tb+.05)
     for m in mounts: q,A=at(m,.4);G.ball(q,(2.7,2.7,1.7),metal,bone,ax=A,lw=.5,name='mount')
     return at
-def tube_seam(G,X,C,d,v0,v1,bone,mat,tb=0.,stitch=None,two=False,lift=.5,r=.9,turn=0.,name='seam'):
+def tube_seam(G,X,C,d,v0,v1,bone,mat,tb=0.,stitch=None,two=False,lift=.5,r=.9,turn=0.,name='seam',k=None):
     """a seam down a draped sleeve, trouser leg or boot, on the side that looks toward d: a raised welt with its stitches"""
-    nv,nu=X.shape[:2];f=smoothgrid(X,nu,nv,True);i=int((v0+v1)/2*(nv-1));k=int(np.argmax(nrm(X[i]-C[i])@nrm(d)))/nu;n=max(int((v1-v0)*nv*1.6),12);v=np.linspace(v0,v1,n);u=(k+turn*(v-v0)/(v1-v0))%1.;mid=np.stack([np.interp(v*(nv-1),np.arange(nv),C[:,j]) for j in range(3)],1)
+    nv,nu=X.shape[:2];f=smoothgrid(X,nu,nv,True);i=int((v0+v1)/2*(nv-1));k=int(np.argmax(nrm(X[i]-C[i])@nrm(d)))/nu if k is None else k;n=max(int((v1-v0)*nv*1.6),12);v=np.linspace(v0,v1,n);u=(k+turn*(v-v0)/(v1-v0))%1.;mid=np.stack([np.interp(v*(nv-1),np.arange(nv),C[:,j]) for j in range(3)],1)
     P=f(u[None],v[None])[0];o=nrm(P-mid);G.tube(P+o*lift,r,mat,bone,rb=r*.8,up=o,m=7,lw=.45,name=name,tb=tb-.04,wr=.2);s=nrm(np.cross(np.gradient(P,axis=0),o))
     for sg in ((1,-1) if two else (1,)):
         for j in range(0,n-1,2): G.tube(P[[j,j+1]]+s[[j,j+1]]*sg*(r+1.5)+o[[j,j+1]]*(lift+.15),.42,mat if stitch is None else stitch,bone,m=5,lw=.12,name='stitch',tb=tb+.32,tint=0)
-    return P,o,s
+    return k

@@ -27,6 +27,8 @@ def nz2(W,H,s,seed):
     k=(W,H,round(s,2),seed)
     if k not in _n: _n[k]=noise2(W,H,s,seed)
     return _n[k]
+SEAM=.38   # weight of the hair line where a sleeve or a bare arm is parted between two layers (a figure's RIGS may set its own: 'hair')
+DRAPED={'mantle','hood','cape','shirt'}   # on wide hanging cloth a short stroke belongs to no fold
 SOFT={'shirt','smock','hood','cape','mantle','skirt','breeches','seat','apron','bib','sleeve','boot','tail','jerkin','sash','shoe','boot top','cap','cuff'}
 def pen_line(tri,dep,obj,M,nr,tn,S,ink=1.,sil_k=1.5,seam=None):
     """how strongly the ink line covers each pixel: by the gap in depth, at the outline and at creases. seam: for a cut-out layer, the group
@@ -41,10 +43,10 @@ def pen_line(tri,dep,obj,M,nr,tn,S,ink=1.,sil_k=1.5,seam=None):
         w=np.zeros_like(gap);w=np.where(do&~dg,np.interp(gap,[2.2,4.5,16,50],[0,.5,.95,1.6]),w);w=np.where(dg,np.interp(gap,[0,3,10,40,90],[.75,.9,1.15,1.6,1.9]),w)
         nd=(nr[a]*nr[b]).sum(-1);slope=np.minimum(np.abs(nr[a][...,2]),np.abs(nr[b][...,2]));jump=~do&cov[a]&cov[b]&(gap>5+4/np.maximum(slope,.12)/S);w=np.where(jump,np.interp(gap,[5,20,60],[.8,1.3,2.0]),w);w=np.where(~do&(nd<.62)&~jump,np.maximum(w,.6),w)
         w=w*near;w=np.where(sil,np.where(near<.01,0,np.maximum(near,.45)*sil_k),w)
-        if seam is not None: w=np.where(sil&(np.where(cov[a],gr[a],gr[b])==np.where(cov[a],seam[b],seam[a])),w*.38,w)
+        if seam is not None: w=np.where(sil&(np.where(cov[a],gr[a],gr[b])==np.where(cov[a],seam[b],seam[a])),w*SEAM,w)
         wid[a]=np.maximum(wid[a],w);wid[b]=np.maximum(wid[b],w);f=~do&~sil&(w>0);cr[a]|=f&so[a];cr[b]|=f&so[b]
     if cr.any(): # a fold's line that breaks up into dashes is no line: scraps of it shorter than a fold go
-        n_,lab,st,_=cv2.connectedComponentsWithStats(cr.astype(np.uint8),connectivity=8);bad=np.maximum(st[:,2],st[:,3])<11*S;bad[0]=False;wid[bad[lab]&cr]=0
+        n_,lab,st,_=cv2.connectedComponentsWithStats(cr.astype(np.uint8),connectivity=8);ln=np.where(cov,np.array([str(n) in DRAPED for n in M['name']])[ob],False);dr=np.bincount(lab.ravel(),ln.ravel(),n_)>.5*st[:,4];bad=np.maximum(st[:,2],st[:,3])<np.where(dr,36,11)*S;bad[0]=False;wid[bad[lab]&cr]=0
     # weight: heavier under and away from the light, thinner where it falls; the hand's own unevenness
     nv=nz2(W,H,38*S,3)*.75+nz2(W,H,11*S,4)*.5;wid*=np.clip(1.0+nv-.42*np.clip(cv2.blur(tn,(5,5))-.55,-.5,.6),.45,1.7)
     e=(wid>.05);dist,lab=cv2.distanceTransformWithLabels((~e).astype(np.uint8),cv2.DIST_L2,5,labelType=cv2.DIST_LABEL_PIXEL)

@@ -66,7 +66,7 @@ def compose(layers,chs):
     H,W=chs[0].shape[:2];o=np.zeros((H,W,12),np.float32);o[...,7]=.47
     for c in chs: a=c[...,3:4];o[...,:3]=c[...,:3]*a+o[...,:3]*(1-a);o[...,4:]=c[...,4:]*a+o[...,4:]*(1-a);o[...,3:4]=a+o[...,3:4]*(1-a)
     o[...,:3]/=np.maximum(o[...,3:4],1e-4);return o
-# ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, whole={layers drawn entire, even what now lies behind an earlier one: a limb that motions bring forward}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
+# ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, hair=weight of the line where a sleeve is parted, whole={layers drawn entire, even what now lies behind an earlier one: a limb that motions bring forward}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
 # model's 0, y of the floor) in rig units (stored / .6), group={bone: who it goes with}, moves={group: (who still shades it when it moves, the bones whose turning counts)})}.
 # Layer names stay those of the old drawing where held weapons or motions name them.
 import glob as _g,re as _r
@@ -97,7 +97,7 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
     show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP=dict(GROUP0,**R_.get('group',{}));MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
     enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
-    gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss);ZS=R_.get('z',{})
+    gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss);show.SEAM=R_.get('hair',.38);ZS=R_.get('z',{})
     def alone(q): # the shadows of one group standing by itself: made when asked for, one at a time (they are large)
         if q not in MOVES: return None
         if had[0]!=q: had[1]=None;keep=np.isin(gr,MOVES[q][0]);had[0],had[1]=q,(maps(M,F=np.ascontiguousarray(M['F'][keep])),openness(M,keep))

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3ba4jxkf70s7"
-path="res://.godot/imported/00_upperarm_f_n.webp-98cfe887c6624793347749aa897fe5bc.ctex"
+uid="uid://dtow0r04n71hf"
+path="res://.godot/imported/14_mantle_v.webp-8d580bc3fb26f30eeadfe07ad0431f84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/duelist__bloodletter/00_upperarm_f_n.webp"
-dest_files=["res://.godot/imported/00_upperarm_f_n.webp-98cfe887c6624793347749aa897fe5bc.ctex"]
+source_file="res://assets/art/rigs_li/duelist__executioner/14_mantle_v.webp"
+dest_files=["res://.godot/imported/14_mantle_v.webp-8d580bc3fb26f30eeadfe07ad0431f84.ctex"]
 
 [params]
 

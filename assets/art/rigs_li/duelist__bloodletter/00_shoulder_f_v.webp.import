@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crho8bofmpk0i"
-path="res://.godot/imported/00_upperarm_f_v.webp-899d7d91ec993970d18c619f112205ba.ctex"
+uid="uid://01jqdon860bl"
+path="res://.godot/imported/00_shoulder_f_v.webp-9e8566ced96ad7b217c6a7dd5b473b7d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/duelist__bloodletter/00_upperarm_f_v.webp"
-dest_files=["res://.godot/imported/00_upperarm_f_v.webp-899d7d91ec993970d18c619f112205ba.ctex"]
+source_file="res://assets/art/rigs_li/duelist__bloodletter/00_shoulder_f_v.webp"
+dest_files=["res://.godot/imported/00_shoulder_f_v.webp-9e8566ced96ad7b217c6a7dd5b473b7d.ctex"]
 
 [params]
 
