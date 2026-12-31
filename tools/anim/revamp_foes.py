@@ -9,6 +9,23 @@ from revamp import K, clip, M, short, stand
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "motions")
 
 
+def over(d, base):
+    """For one whose waiting is far from how it was drawn. What a clip asks for is laid over the waiting that is still there under it (all of it under a small act, less
+    and less of it toward the middle of a blow), so what is there already is taken off: the poses above can be written as they are meant to look."""
+    import math
+    for name, c in d.items():
+        if not isinstance(c, dict) or "keys" not in c or c.get("loop") or name.startswith("hit"):
+            continue
+        for k in c["keys"]:
+            left = 1.0 if name.startswith("act_") else 1.0 - c.get("still", 0.6) * math.sin(math.pi * k["t"])
+            for b, v in base.items():
+                if b in k.get("b", {}):
+                    k["b"][b] = round(k["b"][b] - v * left, 1)
+        if c["keys"][-1]["t"] < 1.0:
+            c["keys"].append(K(1.0, "io", b={b: 0 for b in base}))
+    return d
+
+
 def thrall():
     """Drowned, and full of water: he is slow to start because all of it has to come with him, and slow to stop for the same reason. Both hands stay on the
     pole, always, except when he lets go with one to take hold of you."""
@@ -136,7 +153,7 @@ def barnacle_knight():
         K(0.61, "out", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
         K(0.69, "lin", pel=[20, 34], lean=6, b=M(n(-6, -10, 8), f(106, 68, 92), torso=14, head=-9)),
         K(0.79, "io", pel=[10, 22], lean=2, b=M(n(66, 0, 4), torso=6, head=-3)),
-        K(0.92, "io", pel=[2, 8], lean=0, b=M(n(106, 72, 44), f(83, 32, 84), torso=1, head=0)),
+        K(0.92, "io", pel=[2, 8], lean=0, b=M(n(98, 44, 22), f(83, 32, 84), torso=1, head=0)),
     ], impact=0.56, plant=True, still=1.0, fx="melee", dash=[0.2, 0.56, 0.74, 0.97], aim=0.14, big=True, stride=112, step=16))
     # the shield goes first and he goes behind it, and stops when they do
     d["bash"] = short(clip(1.75, [
@@ -144,7 +161,7 @@ def barnacle_knight():
         K(0.28, "lin", pel=[-12, 20], lean=-3, b=M(n(126, 34, -46), f(98, 50, 90), torso=-6, head=5)),
         K(0.5, "in", pel=[20, 24], lean=7, b=M(n(132, 66, -10), f(30, -10, 70), torso=10, head=-7)),
         K(0.68, "lin", pel=[22, 25], lean=7, b=M(n(132, 66, -10), f(28, -12, 68), torso=11, head=-8)),
-        K(0.86, "io", pel=[2, 12], lean=0, b=M(n(108, 74, 46), f(83, 32, 84), torso=1, head=0)),
+        K(0.86, "io", pel=[2, 12], lean=0, b=M(n(100, 50, 26), f(83, 32, 84), torso=1, head=0)),
     ], impact=0.5, plant=True, still=1.0, fx="crush", dash=[0.22, 0.5, 0.69, 0.96], edge={"bone": "none"}, strike={"bone": "shield", "at": [122, 372]}, depth=5, stride=112, step=16))
     # down on one knee behind it, sword point on the stones: nothing passes
     d["encrust"] = short(clip(1.8, [
@@ -165,7 +182,7 @@ def barnacle_knight():
         K(0.6, "lin", pel=[1, 28], off=[-23, 0], lean=1, b={"torso": 6, "head": 6}),
         K(0.88, "io", pel=[0, 5], off=[-4, 0], lean=0, b={"torso": 0, "head": 0}),
     ], plant=True, still=1.0)
-    return d
+    return over(d, n(107, 77, 50))
 
 
 def siren():
@@ -255,7 +272,7 @@ def siren():
         K(0.34, "lin", b={"tail_1": -3, "tail_2": -5, "torso": -9, "head": -12, "jaw": 14, "upperarm_f": -12, "upperarm_n": 12}),
         K(0.74, "io", b={"tail_1": 0, "tail_2": 1, "torso": 1, "head": 1, "jaw": 0, "upperarm_f": 0, "upperarm_n": 0}),
     ], still=0.9)
-    return d
+    return over(d, M(f(14, -36), n(140, 130)))
 
 
 def clock_sentry():

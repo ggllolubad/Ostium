@@ -46,6 +46,9 @@ func _initialize() -> void:
 		box.add_child(rig)
 		var mp := MotionPlayer.new()
 		mp.setup(Motion.set_name_for(key, "hero" if f > 0.0 else "foe"), f, 0.0, rig)
+		if not mp._runs:      # one that stays where it is stands in the middle
+			rig.base_offset.x += C.x * 0.55 - x
+			rig.offset = rig.base_offset
 		rows.append({"mp": mp, "rig": rig, "list": Array(String(what[i]).get_slice("=", 1).split(",")), "wait": 0.0, "far": far, "done": false})
 
 var n := 0
