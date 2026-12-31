@@ -53,6 +53,7 @@ static func news(lines: Array) -> Array:
 		var s := String(t)
 		if s.contains(" ostia earned below, raised "):       # the slip by the Ostia says how much; how it was counted is on the page held up
 			continue
+		s = s.replace(" is paid their debt: ", " is paid ")
 		if s.begins_with("Two descents: "):                       # the same: which two they were is said there
 			continue
 		if s.begins_with("[b]A new calling comes to the abbey: "):

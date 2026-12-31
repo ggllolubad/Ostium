@@ -188,7 +188,7 @@ def heap(sc, spp, hx=CX - .96, hz=10.545, nm='heap', base=None):
 
 PAGE_AT = ((186, 693), (537, 644), (571, 867), (203, 919)); HX = .79; RY = 15.          # coming home: the two pages, turned to whoever stands at the table (Cole, 2026-12-30)
 def home_base(S):
-    import menus_home as MH; cx = CX; board(S, cx); where(S, cx); stub(S, cx, -1.49, 11.20, .11, .26); stub(S, cx, 1.47, 11.18, .16, .26); pillow(S, cx, 10.98, .40, ('#5a1d22', '#2c0c10')); MH.scroll(S, 'home', cx - HX, 10.76, .74, .55, -RY, 3, 1, quad=PAGE_AT); MH.scroll(S, 'opens', cx + HX, 10.76, .74, .55, RY, 4, 1, quad=MH.MT.mirror(PAGE_AT, 1)); ribbon(S, cx, 10.395, .62, .115)
+    import menus_home as MH; cx = CX; board(S, cx); where(S, cx); stub(S, cx, -1.45, 11.20, .11, .26); stub(S, cx, 1.43, 11.18, .16, .26); pillow(S, cx, 10.98, .40, ('#5a1d22', '#2c0c10')); MH.scroll(S, 'home', cx - HX, 10.76, .74, .55, -RY, 3, 1, quad=PAGE_AT); MH.scroll(S, 'opens', cx + HX, 10.76, .74, .55, RY, 4, 1, quad=MH.MT.mirror(PAGE_AT, 1)); ribbon(S, cx, 10.395, .62, .115)
 
 
 def home(sc, spp):
