@@ -93,7 +93,8 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 .saved-seqs li{border-top:1px solid var(--line);padding:10px 0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .saved-seqs b{font-weight:600}.saved-seqs span{color:var(--dim);flex:1 1 240px}
 .part select:focus-visible,.part input:focus-visible,.mix .name:focus-visible,.mix input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.folio.q{grid-template-columns:minmax(0,210px) minmax(0,1fr) minmax(0,1fr) minmax(0,220px);gap:8px 14px;padding-block:12px;align-items:center}
+.q .who{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:12px;align-items:center}.q .who>:only-child{grid-column:1/-1}.q .pic{border-radius:3px;background-repeat:no-repeat}
+.folio.q{grid-template-columns:minmax(0,310px) minmax(0,1fr) minmax(0,1fr) minmax(0,190px);gap:8px 14px;padding-block:12px;align-items:center}
 .q h2{font-size:20px;margin:0}.q .desc{margin:2px 0 0;font-size:14px;line-height:1.35}
 .q .qv{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid var(--line)}.q .qv.pick{border-color:var(--gold)}
 .q .take{border:0;padding:9px 12px;min-height:58px;width:100%}.q .keep{border:0;border-left:1px solid var(--line);background:none;color:inherit;font:inherit;font-size:14px;padding:0 14px;min-width:64px;cursor:pointer}
@@ -107,7 +108,7 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 31, 2:55 am</p><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 31, 2:12 pm</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -220,13 +221,15 @@ function starsTxt(n){return n?"★".repeat(n)+"☆".repeat(5-n):""}
 const slug=id=>id.replace(/[^a-z0-9]+/gi,"-"),short=e=>e.desc.split("(")[0].trim(),settled=e=>{const r=rv(e.id);return r.verdict||Object.values(r.variants).some(v=>v.pick)};
 const inMix=(e,t)=>mix.some(p=>p.r===round.id&&p.e===e&&p.t===t);
 const plus=(ev,v)=>{const on=inMix(ev.id,v.name);return `<button type="button" class="plus${on?" in":""}" data-add="${esc(v.name)}" aria-label="${esc(on?"Take out of my sequence: ":"Put in my sequence: ")+esc(short(ev)+" "+v.name)}" title="${on?"In your sequence. Press to take it out.":"Put in my sequence"}">${on?"&#10003;":"+"}</button>`};
+const pic=ev=>{const P=round.pics;if(!P||!ev.pic)return"";const [x,y]=ev.pic,at=(i,n)=>n>1?i/(n-1)*100:0;
+ return `<div class="pic" role="img" aria-label="${esc(short(ev))}" style="aspect-ratio:${esc(P.ratio)};background-image:url(${esc(P.file)});background-size:${P.cols*100}% ${P.rows*100}%;background-position:${at(x,P.cols)}% ${at(y,P.rows)}%"></div>`};
 function render(){
  $("#brief").textContent=round.brief||"";
  const box=$("#folios");
  document.querySelector(".stage").hidden=!!round.fights;$("#mix").hidden=!round.fights;
  if(!round.events.length){box.innerHTML='<p class="empty">This round has no sounds yet.</p>';return}
  if(round.quick){box.innerHTML=`<div class="qtop"><button type="button" class="btn main" data-run="1">${run?"Stop the run":"Play them all in order"}</button><span class="lab">Plays version 1 then version 2 of each foe, from the last one you played.</span></div>`+round.events.map(ev=>{const r=rv(ev.id);
-  return `<article class="folio q" id="s-${slug(ev.id)}" data-ev="${esc(ev.id)}"><div><h2>${esc(short(ev))}</h2><p class="desc">${esc(ev.desc.slice(ev.desc.indexOf("(")+1).replace(/\)\s*$/,""))}</p></div>${ev.variants.map((v,i)=>{const t=r.variants[v.name]||{};
+  return `<article class="folio q" id="s-${slug(ev.id)}" data-ev="${esc(ev.id)}"><div class="who">${pic(ev)}<div><h2>${esc(short(ev))}</h2><p class="desc">${esc(ev.desc.slice(ev.desc.indexOf("(")+1).replace(/\)\s*$/,""))}</p></div></div>${ev.variants.map((v,i)=>{const t=r.variants[v.name]||{};
    return `<div class="qv${t.pick?" pick":""}"><button type="button" class="take${sel.ev===ev.id&&sel.vi===i?" on":""}" data-vi="${i}"><b>${esc(v.name)}</b><em>${esc(v.text)}</em></button><button type="button" class="keep" data-keep="${i}" aria-pressed="${!!t.pick}" aria-label="${esc("Keep "+short(ev)+" "+v.name)}">${t.pick?"Kept":"Keep"}</button></div>`}).join("")}
    <div class="qn"><textarea id="n-${esc(ev.id)}" data-note="1" rows="1" aria-label="${esc("Note on "+short(ev))}" placeholder="Note">${esc(r.note||"")}</textarea><div class="row"><button type="button" class="tag${r.verdict==="redo"?" on":""}" data-verdict="redo">Neither is right</button><span class="saved" data-saved></span></div></div></article>`}).join("");
   tally();return}

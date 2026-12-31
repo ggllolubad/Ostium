@@ -29,9 +29,23 @@ for h in R0["foes"].split():
         parts += [x, np.zeros((2, 4800))]; n += x.shape[1] + 4800
     k = "foe." + h; nm[k] = N[h]["name"]
     ev.append(dict(id=k, desc="%s (%s)" % (nm[k], N[h]["who"]), bus="SFX", context="combat", pitch=[1, 1], vol_jitter_db=0, variants=vs, part=k, note="Strikes twice, is hurt, dies."))
+# a picture of each foe beside its name (Cole, 2026-12-31): the game's own drawing, shrunk, all of a round in one sheet
+from PIL import Image  # noqa: E402
+CW, CH, COLS = 200, 170, 8
+os.makedirs(os.path.join(W, "img"), exist_ok=True)
+sheet = Image.new("RGB", (CW * COLS, CH * -(-len(ev) // COLS)), (112, 100, 82))
+for i, h in enumerate(R0["foes"].split()):
+    im = Image.open("assets/art/rigs_li/%s/full.webp" % h).convert("RGBA")
+    im = im.crop(im.getchannel("A").point(lambda a: 255 * (a > 40)).getbbox())
+    im.thumbnail((CW - 12, CH - 10), Image.LANCZOS)
+    x, y = i % COLS * CW, i // COLS * CH
+    sheet.paste(im, (x + (CW - im.width) // 2, y + CH - 5 - im.height), im)
+    ev[i]["pic"] = [i % COLS, i // COLS]
+sheet.save(os.path.join(W, "img", "foes%s.jpg" % RID), quality=84)
+PIC = dict(file="img/foes%s.jpg" % RID, cols=COLS, rows=sheet.height // CH, ratio="%d/%d" % (CW, CH))
 R = [r for r in json.load(open(os.path.join(W, "rounds.json"))) if r["id"] != RID]
 first = os.environ.get("OPEN", RID)   # which round the page opens on
-R.append(dict(id=RID, title=R0["title"], date="2026-12-31", events=ev, quick=True, names=nm, brief=R0["lead"] + " " + SAID))
+R.append(dict(id=RID, title=R0["title"], date="2026-12-31", events=ev, quick=True, pics=PIC, names=nm, brief=R0["lead"] + " " + SAID))
 for r in R:
     r.pop("open", None)
     if r["id"] == first:

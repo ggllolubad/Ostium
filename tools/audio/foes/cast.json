@@ -769,7 +769,7 @@
  },
  "crab": {
   "name": "Wreck Crab",
-  "who": "A bigger crab in borrowed armor",
+  "who": "An enormous crab wearing a wrecked ship",
   "versions": [
    [
     "bz_crabat",
@@ -801,7 +801,7 @@
  },
  "kraken_arm": {
   "name": "The Grasping Deep",
-  "who": "One arm of something enormous",
+  "who": "One giant hand, reaching up out of the sea",
   "versions": [
    [
     "bz_water",
@@ -809,9 +809,9 @@
     "Something huge moving in water"
    ],
    [
-    "tent",
-    0.55,
-    "Writhing, enormous"
+    "subm",
+    0.62,
+    "Heavy water, falling off it"
    ]
   ]
  },

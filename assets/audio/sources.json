@@ -5748,5 +5748,298 @@
    "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Hollywood Dragons/Dragon Long Huff 2.wav"
   ],
   "synth": []
+ },
+ "voice.hearth_cat.attack": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Sound Effects Collection/ANMLCat_Cat Moew_ 03_MWSFX_SEC.wav"
+  ],
+  "synth": []
+ },
+ "voice.hearth_cat.hurt": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Sound Effects Collection/ANMLCat_Cat Moew_ 03_MWSFX_SEC.wav"
+  ],
+  "synth": []
+ },
+ "voice.hearth_cat.death": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Sound Effects Collection/ANMLCat_Cat Moew_ 03_MWSFX_SEC.wav"
+  ],
+  "synth": []
+ },
+ "voice.throne_lion.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Fox Audio Post-Production - Dino - Roars & Growls/DRY_T-Rex_roar_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.throne_lion.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Fox Audio Post-Production - Dino - Roars & Growls/DRY_T-Rex_roar_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.throne_lion.death": {
+  "sources": [
+   "Sonniss GDC 2018/Fox Audio Post-Production - Dino - Roars & Growls/DRY_T-Rex_roar_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.dray_horse.attack": {
+  "sources": [
+   "Sonniss GDC 2017/Jack Powell - Shetland Pony Vox/Pony Nicker Heavy_08.wav",
+   "Sonniss GDC 2017/Jack Powell - Shetland Pony Vox/Pony Nicker Soft_07.wav"
+  ],
+  "synth": []
+ },
+ "voice.dray_horse.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/Jack Powell - Shetland Pony Vox/Pony Nicker Heavy_08.wav"
+  ],
+  "synth": []
+ },
+ "voice.dray_horse.death": {
+  "sources": [
+   "Sonniss GDC 2017/G4F SFX - Horses/G4F SFX06 - HORSES - Whinny distant 01.wav"
+  ],
+  "synth": []
+ },
+ "voice.pump_mule.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Camel Growl Vocalizations/ANIMAL WILD Camel A, Grunt, Groan, Roar x13.wav 12.wav"
+  ],
+  "synth": []
+ },
+ "voice.pump_mule.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Camel Growl Vocalizations/ANIMAL WILD Camel A, Grunt, Groan, Roar x13.wav 12.wav"
+  ],
+  "synth": []
+ },
+ "voice.pump_mule.death": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Camel Growl Vocalizations/ANIMAL WILD Camel A, Grunt, Groan, Roar x13.wav 12.wav"
+  ],
+  "synth": []
+ },
+ "voice.lantern_cow.attack": {
+  "sources": [
+   "Sonniss GDC 2016/Sound Ex Machina -  Animal Farm/Cow moo, variety of versions, barn ambience 01.wav"
+  ],
+  "synth": []
+ },
+ "voice.lantern_cow.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/Sound Ex Machina -  Animal Farm/Cow moo, variety of versions, barn ambience 01.wav"
+  ],
+  "synth": []
+ },
+ "voice.lantern_cow.death": {
+  "sources": [
+   "Sonniss GDC 2016/Sound Ex Machina -  Animal Farm/Cow moo, variety of versions, barn ambience 01.wav"
+  ],
+  "synth": []
+ },
+ "voice.musk_ox.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Ivo Vicic - European mountain forest animals and soundscapes/104 Red deer_autumn_Roaring 1.WAV"
+  ],
+  "synth": []
+ },
+ "voice.musk_ox.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Ivo Vicic - European mountain forest animals and soundscapes/104 Red deer_autumn_Roaring 1.WAV"
+  ],
+  "synth": []
+ },
+ "voice.musk_ox.death": {
+  "sources": [
+   "Sonniss GDC 2020/Ivo Vicic - European mountain forest animals and soundscapes/104 Red deer_autumn_Roaring 1.WAV"
+  ],
+  "synth": []
+ },
+ "voice.gin_ox.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Camel Growl Vocalizations/ANIMAL WILD Camel C, Grunt, Groan, Roar, Expressive x10.wav 05.wav"
+  ],
+  "synth": []
+ },
+ "voice.gin_ox.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Camel Growl Vocalizations/ANIMAL WILD Camel C, Grunt, Groan, Roar, Expressive x10.wav 05.wav"
+  ],
+  "synth": []
+ },
+ "voice.gin_ox.death": {
+  "sources": [
+   "Sonniss GDC 2020/Articulated Sounds - Camel Growl Vocalizations/ANIMAL WILD Camel C, Grunt, Groan, Roar, Expressive x10.wav 05.wav"
+  ],
+  "synth": []
+ },
+ "voice.iron_bull.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Fox Audio Post-Production - Mechanimal – Vocalization/Mechanimal_096.wav"
+  ],
+  "synth": []
+ },
+ "voice.iron_bull.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Fox Audio Post-Production - Mechanimal – Vocalization/Mechanimal_096.wav"
+  ],
+  "synth": []
+ },
+ "voice.iron_bull.death": {
+  "sources": [
+   "Sonniss GDC 2020/Fox Audio Post-Production - Mechanimal – Vocalization/Mechanimal_096.wav"
+  ],
+  "synth": []
+ },
+ "voice.truffle_boar.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Pig/EFX SD Pig 02 Snort 18.wav",
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Pig/EFX SD Pig 02 Snort 12.wav"
+  ],
+  "synth": []
+ },
+ "voice.truffle_boar.hurt": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Farm Animals/ANMLFarm_Pig Squeal and Snort-18_MWSFX_FA.wav"
+  ],
+  "synth": []
+ },
+ "voice.truffle_boar.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Pig/EFX SD Pig 01 Snort 01.wav"
+  ],
+  "synth": []
+ },
+ "voice.midden_sow.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Pig/EFX SD Pig 07 Squeal 08.wav",
+   "Sonniss GDC 2020/SoundBits - Collected Animals/Pig_Grunt_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.midden_sow.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/SoundBits - Collected Animals/Pig_Grunt_09.wav"
+  ],
+  "synth": []
+ },
+ "voice.midden_sow.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Pig/EFX SD Pig 07 Squeal 20.wav"
+  ],
+  "synth": []
+ },
+ "voice.spore_deer.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Ivo Vicic - Red Deer and Roe Deer - Roaring, barking and other sounds/08 Roe deer_barking_parabolic 1.wav"
+  ],
+  "synth": []
+ },
+ "voice.spore_deer.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Ivo Vicic - Red Deer and Roe Deer - Roaring, barking and other sounds/08 Roe deer_barking_parabolic 1.wav"
+  ],
+  "synth": []
+ },
+ "voice.spore_deer.death": {
+  "sources": [
+   "Sonniss GDC 2018/Ivo Vicic - Red Deer and Roe Deer - Roaring, barking and other sounds/08 Roe deer_barking_parabolic 1.wav"
+  ],
+  "synth": []
+ },
+ "voice.silence_stag.attack": {
+  "sources": [
+   "Sonniss GDC 2024/UberDuo - Horsin’ Around – Character Play Set/ANMLHors_Horse, Quarter Horse, Mare, Snort_Uberduo_HORS_Stereo-001.wav",
+   "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti sniff 04.wav"
+  ],
+  "synth": []
+ },
+ "voice.silence_stag.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti sniff 04.wav"
+  ],
+  "synth": []
+ },
+ "voice.silence_stag.death": {
+  "sources": [
+   "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti sniff 04.wav"
+  ],
+  "synth": []
+ },
+ "voice.familiar.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/goat_call_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.familiar.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/goat_call_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.familiar.death": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/goat_call_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.patroness_monkey.attack": {
+  "sources": [
+   "Sonniss GDC 2020/SoundBits - Collected Animals/Gibbons_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.patroness_monkey.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/SoundBits - Collected Animals/Gibbons_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.patroness_monkey.death": {
+  "sources": [
+   "Sonniss GDC 2020/SoundBits - Collected Animals/Gibbons_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.snow_hare.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Game Materials/ICEFric_Dry Ice Squeak Metal Animal Mouse Imitation Short 07_ESM_HDGM.wav",
+   "Sonniss GDC 2020/Articulated Sounds - Pig Farm Animal Groan/ANIMAL FARM Pig, Baby, Scream, Shrill, City Street 01.wav"
+  ],
+  "synth": []
+ },
+ "voice.snow_hare.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Game Materials/ICEFric_Dry Ice Squeak Metal Animal Mouse Imitation Short 07_ESM_HDGM.wav"
+  ],
+  "synth": []
+ },
+ "voice.snow_hare.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - HD Game Materials/ICEFric_Dry Ice Squeak Metal Animal Mouse Imitation Short 07_ESM_HDGM.wav"
+  ],
+  "synth": []
+ },
+ "voice.college_tortoise.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti groan 21.wav"
+  ],
+  "synth": []
+ },
+ "voice.college_tortoise.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti groan 21.wav"
+  ],
+  "synth": []
+ },
+ "voice.college_tortoise.death": {
+  "sources": [
+   "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti groan 21.wav"
+  ],
+  "synth": []
  }
 }

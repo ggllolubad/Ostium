@@ -1150,99 +1150,83 @@
  },
  "charred_destrier": {
   "name": "Charred Destrier",
-  "who": "A war horse. It screams when it charges",
+  "who": "A war horse. Deep and heavy now, no scream",
+  "say": [
+   "Hard snorts, no whinny",
+   "A whinny at half speed, an octave down"
+  ],
   "sounds": {
    "attack": [
     [
-     "Scream",
-     "h_whin",
-     0.7,
-     0.75,
-     0.95,
-     0.35
-    ],
-    [
-     "Scream, lower",
-     "h_whin",
-     0.7,
-     0.75,
-     0.78,
-     0.4
-    ],
-    [
-     "Cut short",
-     "h_whin",
-     0.88,
+     "Hard snort",
+     "h_sn3",
+     2.78,
      0.46,
-     0.88,
-     0.2
+     0.72,
+     0.25
     ],
     [
      "Blowing hard",
      "h_blow",
      0.05,
      0.58,
-     0.9,
-     0.2
+     0.62,
+     0.3
+    ],
+    [
+     "Low whinny",
+     "h_whin",
+     0.7,
+     0.5,
+     0.5,
+     0.35
+    ],
+    [
+     "Low whinny, two",
+     "h_whin",
+     0.95,
+     0.5,
+     0.46,
+     0.4
     ]
    ],
    "hurt": [
     [
-     "Sharp whinny",
-     "h_whin",
-     0.62,
-     0.4,
-     1.05,
-     0.18
-    ],
-    [
-     "Blow",
-     "h_blow",
-     0.05,
-     0.42,
-     1.1,
+     "Snort",
+     "h_sn3",
+     0.8,
+     0.36,
+     0.85,
      0.16
     ],
     [
-     "Lower",
+     "Low, cut short",
      "h_whin",
-     0.9,
-     0.38,
-     0.72,
-     0.18
+     0.62,
+     0.24,
+     0.55,
+     0.16
     ]
    ],
    "death": [
     [
-     "The scream falls",
+     "The last breath",
+     "h_sn3",
+     0.15,
+     0.5,
+     0.48,
+     0.7
+    ],
+    [
+     "The whinny sinks",
      "h_whin",
      0.85,
-     0.9,
-     0.62,
-     0.9
-    ],
-    [
-     "Breath, and nothing",
-     "h_blow",
-     0.04,
-     0.6,
-     0.55,
-     0.6
-    ],
-    [
-     "Long scream",
-     "h_whin",
-     0.6,
-     1.17,
      0.8,
-     0.8
+     0.42,
+     1.2
     ]
    ]
-  },
-  "say": [
-   "A scream",
-   "A scream, lower, and hard breath"
-  ]
+  }
  },
  "pump_mule": {
   "name": "Pump Mule",
@@ -2220,99 +2204,83 @@
  },
  "green_lion": {
   "name": "Green Lion",
-  "who": "A lion's roar with leaves and dead wood in it",
+  "who": "A lion, from real animals this time",
+  "say": [
+   "A big dog's snarl, slowed to lion size",
+   "A real stag's roar, slowed and deeper"
+  ],
   "sounds": {
    "attack": [
     [
-     "Roar",
-     "roar5",
-     0.21,
-     1.0,
-     0.9,
-     0.45
+     "Snarling roar",
+     "dg_snarl",
+     5.42,
+     0.52,
+     0.56,
+     0.35
     ],
     [
-     "Roar, deeper",
-     "roar5",
-     0.21,
-     1.0,
-     0.72,
-     0.5
-    ],
-    [
-     "Snapping roar",
-     "lm11",
-     0.01,
-     0.69,
-     0.85,
-     0.25
-    ],
-    [
-     "Snapping roar, deeper",
-     "lm11",
-     0.01,
-     0.69,
-     0.68,
+     "Lunge",
+     "dg_snarl",
+     3.85,
+     0.48,
+     0.56,
      0.3
     ],
     [
-     "Lunging roar",
-     "roar5",
-     0.21,
+     "Deep roar",
+     "st_dist",
+     2.02,
      0.62,
-     1.05,
-     0.25
+     0.62,
+     0.4
+    ],
+    [
+     "Deep roar, two",
+     "st_dist",
+     0.8,
+     0.62,
+     0.62,
+     0.4
     ]
    ],
    "hurt": [
     [
-     "Cut roar",
-     "lm11",
-     0.2,
-     0.4,
-     1.0,
+     "Caught",
+     "dg_snarl",
+     4.33,
+     0.26,
+     0.66,
      0.16
     ],
     [
      "Grunt",
-     "roar5",
-     0.21,
-     0.45,
-     0.85,
-     0.2
-    ],
-    [
-     "Rasp",
-     "grwl24",
-     1.1,
-     0.46,
-     0.9,
-     0.2
+     "st_dist",
+     1.7,
+     0.28,
+     0.7,
+     0.16
     ]
    ],
    "death": [
     [
-     "The shape comes apart",
-     "roar5",
-     0.25,
-     1.2,
-     0.62,
-     1.3
+     "It lets go",
+     "dg_snarl",
+     6.66,
+     0.48,
+     0.4,
+     0.9
     ],
     [
-     "Withering",
-     "lm11",
-     0.05,
-     0.64,
-     0.5,
-     0.9
+     "The roar sinks",
+     "st_dist",
+     0.3,
+     0.9,
+     0.54,
+     1.2
     ]
    ]
-  },
-  "say": [
-   "A roar",
-   "A snapping roar"
-  ]
+  }
  },
  "throne_lion": {
   "name": "Throne Lion",
@@ -6835,7 +6803,7 @@
  },
  "crab": {
   "name": "Wreck Crab",
-  "who": "A bigger crab in borrowed armor",
+  "who": "An enormous crab wearing a wrecked ship",
   "say": [
    "A shell slamming, bigger",
    "Slow, deep clicking"
@@ -7011,10 +6979,10 @@
  },
  "kraken_arm": {
   "name": "The Grasping Deep",
-  "who": "One arm of something enormous",
+  "who": "One giant hand, reaching up out of the sea",
   "say": [
    "Something huge moving in water",
-   "Writhing, enormous"
+   "Heavy water, falling off it"
   ],
   "sounds": {
    "attack": [
@@ -7036,21 +7004,21 @@
     ],
     [
      "Strike",
-     "tent",
-     0.48,
+     "subm",
+     4.06,
+     0.56,
+     0.62,
      0.3,
-     0.55,
-     0.2,
-     0.02
+     0.05
     ],
     [
      "Second strike",
-     "tent",
-     0,
-     0.34,
-     0.55,
-     0.25,
-     0.02
+     "subm",
+     6.94,
+     0.53,
+     0.62,
+     0.3,
+     0.05
     ]
    ],
    "hurt": [
@@ -7064,12 +7032,12 @@
     ],
     [
      "Hurt",
-     "tent",
-     0.51,
-     0.18,
-     0.58,
-     0.14,
-     0.015
+     "subm",
+     7.97,
+     0.24,
+     0.66,
+     0.16,
+     0.05
     ]
    ],
    "death": [
@@ -7083,12 +7051,12 @@
     ],
     [
      "Dies",
-     "tent",
-     0,
-     0.52,
-     0.41,
-     0.8,
-     0.03
+     "subm",
+     6.91,
+     0.71,
+     0.46,
+     1.1,
+     0.05
     ]
    ]
   }

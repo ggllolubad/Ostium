@@ -1,14 +1,136 @@
 {
  "57": {
-  "plague_wolf": {"attack": "AC", "hurt": "AB", "death": "A"},
-  "lapdog": {"attack": "BC", "hurt": "CD", "death": "A"},
-  "cinder_hound": {"attack": "BC", "hurt": "BD", "death": "A"},
-  "magma_hound": {"attack": "AD", "hurt": "A", "death": "A"},
-  "glacier_wolverine": {"attack": "AB", "hurt": "C", "death": "A"},
-  "lead_dog": {"attack": "CD", "hurt": "D", "death": "B"},
-  "rift_hound": {"attack": "CD", "hurt": "A", "death": "B"},
-  "gate_mastiff": {"attack": "DE", "hurt": "B", "death": "C"},
-  "white_bear": {"attack": "AB", "hurt": "D", "death": "B"},
-  "unspoken_bear": {"attack": "AB", "hurt": "C", "death": "A"}
+  "plague_wolf": {
+   "attack": "AC",
+   "hurt": "AB",
+   "death": "A"
+  },
+  "lapdog": {
+   "attack": "BC",
+   "hurt": "CD",
+   "death": "A"
+  },
+  "cinder_hound": {
+   "attack": "BC",
+   "hurt": "BD",
+   "death": "A"
+  },
+  "magma_hound": {
+   "attack": "AD",
+   "hurt": "A",
+   "death": "A"
+  },
+  "glacier_wolverine": {
+   "attack": "AB",
+   "hurt": "C",
+   "death": "A"
+  },
+  "lead_dog": {
+   "attack": "CD",
+   "hurt": "D",
+   "death": "B"
+  },
+  "rift_hound": {
+   "attack": "CD",
+   "hurt": "A",
+   "death": "B"
+  },
+  "gate_mastiff": {
+   "attack": "DE",
+   "hurt": "B",
+   "death": "C"
+  },
+  "white_bear": {
+   "attack": "AB",
+   "hurt": "D",
+   "death": "B"
+  },
+  "unspoken_bear": {
+   "attack": "AB",
+   "hurt": "C",
+   "death": "A"
+  }
+ },
+ "58": {
+  "hearth_cat": {
+   "attack": "AE",
+   "hurt": "A",
+   "death": "A"
+  },
+  "throne_lion": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "B"
+  },
+  "dray_horse": {
+   "attack": "CE",
+   "hurt": "A",
+   "death": "A"
+  },
+  "pump_mule": {
+   "attack": "BC",
+   "hurt": "C",
+   "death": "B"
+  },
+  "lantern_cow": {
+   "attack": "AC",
+   "hurt": "A",
+   "death": "B"
+  },
+  "musk_ox": {
+   "attack": "AD",
+   "hurt": "A",
+   "death": "B"
+  },
+  "gin_ox": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "iron_bull": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "truffle_boar": {
+   "attack": "AC",
+   "hurt": "A",
+   "death": "A"
+  },
+  "midden_sow": {
+   "attack": "DE",
+   "hurt": "C",
+   "death": "B"
+  },
+  "spore_deer": {
+   "attack": "AC",
+   "hurt": "A",
+   "death": "A"
+  },
+  "silence_stag": {
+   "attack": "BD",
+   "hurt": "C",
+   "death": "B"
+  },
+  "familiar": {
+   "attack": "AC",
+   "hurt": "A",
+   "death": "A"
+  },
+  "patroness_monkey": {
+   "attack": "AC",
+   "hurt": "A",
+   "death": "A"
+  },
+  "snow_hare": {
+   "attack": "CD",
+   "hurt": "C",
+   "death": "C"
+  },
+  "college_tortoise": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  }
  }
 }
