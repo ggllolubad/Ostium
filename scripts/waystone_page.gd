@@ -136,7 +136,7 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var two: bool = String(rw.kind) == "relics"
 	var short: bool = two or Endless.reward_text(rw).length() < 70          # a longer one starts higher, and ends above the seal
 	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), mini(31, int(31.0 * (leaf2.size.x - 26.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
-	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * (0.32 if short else 0.27), leaf2.size.x - 4, leaf2.size.y * (0.46 if short else 0.52)), 22 if two else 26, UiStyle.font_rm, INK)
+	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * (0.32 if short else 0.27), leaf2.size.x - 4, leaf2.size.y * (0.46 if short else 0.48)), 22 if two else 26, UiStyle.font_rm, INK)
 	var laid: Array = []
 	var m: Array = T["vow_%d" % i].face2[54]                    # beside the words, half way down
 	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-56, 12)
@@ -184,6 +184,9 @@ static func _for(rw: Dictionary) -> String:
 
 ## Words in the middle of their place, over as many lines as they need, as large as it allows.
 static func _line(on: Control, t: String, r: Rect2, most: int, font: Font, col: Color) -> void:
+	for i in range(t.length() - 1, 0, -1):                       # a number stays with what it counts
+		if t[i] == " " and t[i - 1].is_valid_int():
+			t[i] = "\u00a0"
 	var l := PathPage._hand(on, t, r, most, col, font)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

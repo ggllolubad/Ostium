@@ -210,7 +210,8 @@ func _won(gains: Array) -> void:
 	var c: Array = c0.get(chosen, [800, 760]) if c0 is Dictionary else c0
 	var tint := Color(String(P.get("tint", "f0ebe6")))         # the light it lies in
 	var low = P.get("won_name", 62)
-	var big := float(P.get("won_big", 0.82))
+	var b0 = P.get("won_big", 0.82)
+	var big := float(b0.get(chosen, 0.82) if b0 is Dictionary else b0)
 	var in_ := Control.new()                                   # what stands inside something is hidden below its rim (`won_clip`: how far down it can be seen)
 	in_.size = Vector2(size.x, float(P.get("won_clip", size.y)))
 	in_.clip_contents = P.has("won_clip")
