@@ -120,7 +120,7 @@ def shin_binding(G):
     P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),BAND,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,BAND,'shin_n',n=22,m=8,name='knot',lw=.75)
     for s_,l in ((1,34),(-1,25)): # its two ends hang plumb before the plate
         T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),BAND,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)
-    G.stain(P[int(1.75/(2*np.pi)*n)],12,1.8,.9)
+    for dq,dy,rr,run,k_ in ((1.75,0,8.5,.4,.9),(1.62,5,5.5,.2,.8),(1.86,-4,6,2.6,.85),(1.55,-3,3.5,1.6,.7),(1.98,6,3.,.1,.6)): G.stain(P[int(dq/(2*np.pi)*n)]+UP*dy,rr,run,k_)   # soaked through, not a square
 def banner(G):
     """the company's banner, its pole snapped, lashed to his back"""
     b=trunk(np.array(np.pi+.10),np.array(400.),16.);t=b+V(-26,296,0)+r0*4;d=nrm(t-b);L=np.linalg.norm(t-b);G.tube(np.array([b+d*q for q in np.linspace(-20,L,40)]),6.2,OAK,'back',m=12,name='pole',lw=1.15,tb=.06)
