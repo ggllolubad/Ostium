@@ -79,16 +79,16 @@ def belt(G):
     for i in (12,46,54,62,70,78): d=OUT(P)[i];n=nrm(d);G.ball(X[i]+n*2.6,(3.4,3.4,2.),BRASS,'pelvis',ax=np.stack([np.cross(UP,n),UP,n]),lw=.6,name='mount')
 def coat(G):
     """hide with the hair in, a hand of it turned out at the hem"""
-    r=np.random.default_rng(16);hem=lambda a:212-7*np.cos(a-2.6)+5*np.sin(a*3+1)+30*np.exp(-((a-1.25)/.42)**2)
+    r=np.random.default_rng(16);hem=lambda a:221-7*np.cos(a-2.6)+5*np.sin(a*3+1)+30*np.exp(-((a-1.25)/.42)**2)
     def cf(U,V_): a=U*2*np.pi;h=352+(hem(a)-352)*V_;q=ss(268,215,h);return trunk(a,h,-6+17*q+(6*np.sin(a*6+.4)+3*np.sin(a*13))*q)
     G.sheet(cf,240,44,3.,HIDEL,'pelvis',out=OUT,closed=True,name='coat',uvs=(560,140),lw=1.15,tb=.05)
-    fur(G,cf,56,4,29,9.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.84,1.),parts=3,by=None,curl=.13,lift=.12,down=.2,name='hem')
+    fur(G,cf,44,3,47,11.,'pelvis',OUT,mat=GREY,tb=-.06,seed=3,v=(.74,.97),parts=3,by=None,curl=.10,lift=.09,down=.12,name='hem',var=.26,tooth=.5,flow=.18)
     return cf
 def cloak(G):
     """the wolf: from the shoulders to the calf, the wind drawing it back. Hide inside, hair outside, grizzled above, tawny below"""
     r=np.random.default_rng(9);cut=np.interp(np.linspace(0,1,200),np.linspace(0,1,15),r.uniform(0,1,15))
     def cl(U,V_,lift=0.):
-        a0=1.72+2.85*U;hm=116+190*ss(.40,.68,U)+16*np.interp(U,np.linspace(0,1,200),cut)+120*np.clip(.22-U,0,1)**1.1;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);a=a0+(2.45-a0)*.36*ss(.5,1.05,t)*(U<2);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
+        a0=1.72+2.85*U;hm=196+165*ss(.33,.60,U)+16*np.interp(U,np.linspace(0,1,200),cut)+120*np.clip(.22-U,0,1)**1.1;h=548+(hm-548)*V_;t=np.clip((548-h)/440,0,1);a=a0+(2.38-a0)*.50*ss(.45,1.02,t)*(U<2);hh=np.maximum(h,300);o=16+8*ss(0,.12,t)+30*t+(3+9*t)*np.sin(a*5.2+.8+t*.8)+3*np.sin(a*11+2)*t
         P=trunk(a,hh,o+lift);P[...,1]=h;P[...,0]-=64*t**1.7*(1+.12*np.sin(a*3+t*3));P[...,2]+=-10*t;return P
     G.sheet(cl,120,60,3.4,GREY,'back',out=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1),name='cloak',uvs=(330,440),lw=1.2,tb=-.22)
     o=lambda P:(P-V(10,0,0)+V(64,0,0)*np.clip((548-P[:,1:2])/440,0,1)**1.7)*V(1,0,1)
@@ -102,7 +102,7 @@ def ruff(G):
         a=.62+(2*np.pi-1.35)*U;t=V_;h=554-14*np.cos(a)-(40+10*np.sin(a)**2)*t**1.3;P=trunk(a,np.minimum(h,552.),2+30*np.sin(np.clip(t*1.15+.12,0,1)*np.pi/2)+2*np.sin(a*7))+UP*np.maximum(h-552,0)[...,None]
         d=nrm(OUT(P)*np.array([1.,1,1])+UP*60.);sh_=P.shape;Q=lie(I,P.reshape(-1,3),d.reshape(-1,3),7.,back=110,sm=0).reshape(sh_);g=((Q-P)*d).sum(-1);return P+d*(np.clip(g,0,46)*(.12+.88*ss(.05,.60,V_)))[...,None]
     G.sheet(lambda U,V_:rf(.055+.89*U,V_*(.62-.30*np.exp(-(U/.05)**2)-.30*np.exp(-((1-U)/.05)**2))),110,14,3,GREY,'collar',out=lambda P:P-V(20,480,0),name='ruff hide',uvs=(400,60),lw=1.,tb=-.1)
-    fur(G,rf,46,6,lambda u,v:46-16*ss(.62,.72,u),lambda u,v:12.,'collar',lambda P:P-V(20,480,0),mat=GREY,tb=lambda u,v:-.05+.04*np.sin(u*23),seed=21,parts=3,by=None,curl=.13,lift=.13,down=.16,name='ruff',v=(.03,.80),u=(.02,.98),var=.2,flow=lambda u,v:-.5*np.exp(-(u/.07)**2)+.5*np.exp(-((1-u)/.07)**2))
+    fur(G,rf,46,6,lambda u,v:46-16*ss(.62,.72,u)-20*ss(.24,.34,u)*(1-ss(.62,.72,u)),lambda u,v:12.,'collar',lambda P:P-V(20,480,0),mat=GREY,tb=lambda u,v:-.05+.04*np.sin(u*23),seed=21,parts=3,by=None,curl=.13,lift=.13,down=.16,name='ruff',v=(.03,.80),u=(.02,.98),var=.2,flow=lambda u,v:-.5*np.exp(-(u/.07)**2)+.5*np.exp(-((1-u)/.07)**2))
     return rf
 def toggle(G,rf):
     """the hide is held by one thing: a tine of antler through two loops of thong, big enough for a gloved hand"""
@@ -160,7 +160,7 @@ def wicket(G):
     def edge(U,s_,q): # U along the edge, s_ in from it over the boards (their grain is felt), q round the rim
         px,py=np.interp(U,Lb,bd[:,0]),np.interp(U,Lb,bd[:,1]);dy=np.maximum(py-SPR,0);nx,ny=np.where(py>SPR,px/82.,1.),dy/RIS;l=np.hypot(nx,ny);nx,ny=nx/l,ny/l;o=3.3*ss(0,.12,q)-s_;x_=px+nx*o;return D(x_,py+ny*o,10.9+2.6*ss(9,0,s_)-.55*np.sin(x_*1.55+1.3*np.sin(py*.03))*(s_>.5)-24*np.clip((q-.12)/.88,0,1))
     rime_band(G,edge,lambda u:21*ss(.03,.34,u)*(1-ss(.70,.96,u))*(.72+.28*np.sin(u*19+1)),'door',nrm(DW*.8+DN*.6+UP*.1),h=5.4,seed=4,groups=9,wind=nrm(DW+UP*.30+DN*.25),face=DN,L=(5,31),r=(1.7,6.),uvs=(540,60))
-    q=np.linspace(-34,40,50);snowcap(G,D(q,archT(q)+3.4,0.),15.5,4.6,'door',seed=3)
+    q=np.linspace(-56,66,90);snowcap(G,D(q,archT(q)+2.6,0.),15.,3.6,'door',seed=3,tb=.02,lw=.55)
     for y0,x1 in ((118,58),(296,58),(462,58)):
         xs=np.linspace(-78,x1,50);tt=(xs+84)/(x1+84);crust(G,D(xs,y0+10.2-4.6*tt,13.5),None,3.6,5.2,'door',seed=y0,lw=.7)
         for x_ in g.uniform(-70,60,6): icicle(G,D(x_,y0-9+4*(x_+80)/160,13.5),g.uniform(12,34),g.uniform(2.6,4.2),'door',seed=int(x_*3))
@@ -188,6 +188,7 @@ def make(name=FIG):
         A=J['foot_'+sfx]
         for d,q in ((0,30),(50,34),(95,26)): G.stain(V(A[0]+d,4,A[2]),q,.2,.5,1)
     for q in P:
+        if q['name']=='voider' and q['mat']==MAIL and G.B.bn[int(q['W'].sum(0).argmax())]=='shin_f': q['mat']=LEATH;q['tb']=q['tb']-.22
         n=G.B.bn[int(q['W'].sum(0).argmax())]
         if n in ('upperarm_f','forearm_f','hand_f'): q['tb']=q['tb']+.30
         elif n in ('thigh_f','shin_f'): q['tb']=q['tb']+.15

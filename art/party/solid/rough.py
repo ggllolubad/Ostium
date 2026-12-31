@@ -182,8 +182,8 @@ def rime_band(G,base,width,bone,out,h=5.,seed=0,groups=9,wind=V(1,.2,.4),face=V(
     fn=lambda U,V_:raw(U,V_)+nm(U,V_)*rise(U,V_)[...,None];UU,VV=np.meshgrid(np.linspace(0,1,nu),np.linspace(0,1,nv));G.sheet(fn,nu,nv,.8,WHITE,bone,out=out,name=name,uvs=uvs,lw=.16,tb=(tb-.34*(1-ss(.0,.52,VV))+.10*(lump(UU,VV)-.5)).ravel(),tint=.02,grp=grp)
     cu=np.sort(g.random(groups*6));cu=cu[np.asarray(width(cu))>5];cu=g.permutation(cu)[:groups];wd=nrm(wind);fc=nrm(face)
     for i,c in enumerate(cu):
-        big=(1.,.35,.6,.2,.8,.3,.5,.15,.9)[i%9];k=int(3+6*big+g.integers(0,3));u=np.clip(c+g.normal(size=k)*(.006+.012*big),.0,1.);v=np.clip(g.choice([.40,.62,.74],k,p=[.34,.40,.26])+g.normal(size=k)*.06,.18,.84);P=fn(u,v);z=g.random(k)**1.5*big;z[0]=big;on=ss(.60,.40,v)[:,None]
-        d=nrm(wd*(1-.55*on)+fc*(.35+.9*on)+g.normal(size=(k,3))*.38);crystals(G,P-d*1.,d,L[0]+(L[1]-L[0])*z,r[0]+(r[1]-r[0])*z**.8,bone,seed=seed+i*7,grp=grp,lw=lw,tb=tb+.06)
+        big=(1.,.22,.62,.12,.85,.30,.16,.45,.10)[i%9];k=int(2+6*big+g.integers(0,3));sg=.005+.013*big;e=np.clip(g.normal(size=k),-1.6,1.6);e[0]*=.3;u=np.clip(c+e*sg,.0,1.);v=np.clip((.40 if i%3==1 else .60)+g.normal(size=k)*.11,.16,.82);P=fn(u,v);z=g.random(k)**2.2*big;z[0]=big;on=ss(.62,.42,v)[:,None];tg=nrm(fn(np.clip(u+.01,0,1),v)-fn(np.clip(u-.01,0,1),v))   # each company bursts from one root: its outer spars lean away, along the edge
+        d=nrm(wd*(1-.45*on)+fc*(.25+.85*on)+tg*(e*.62+g.normal()*.30)[:,None]+g.normal(size=(k,3))*.22);crystals(G,P-d*1.,d,L[0]+(L[1]-L[0])*z,r[0]+(r[1]-r[0])*z**.8,bone,seed=seed+i*7,grp=grp,lw=lw,tb=tb+.06)
 def crystals(G,p,d,L,r,bone,seed=0,grp=0,lw=.6,tb=.13,name='crystal',mat=WHITE):
     """grown spars: five-sided, widest near the middle, a slanting blunt point"""
     g=np.random.default_rng(seed)
@@ -191,7 +191,7 @@ def crystals(G,p,d,L,r,bone,seed=0,grp=0,lw=.6,tb=.13,name='crystal',mat=WHITE):
         q=perp(g.normal(size=3),a);u=np.cross(a,q);t=np.array([-.15,.25,.62,1.]);z=np.array([.75,1.,.66,.10])*w;an=np.arange(5)*2*np.pi/5+g.random()*.6;rr=g.uniform(.75,1.2,5);V_=np.vstack([c+a*(l*x)+(np.outer(np.cos(an)*rr,q)+np.outer(np.sin(an)*rr,u))*y+a[None]*(np.cos(an+g.random())*w*.5*(x>.9))[:,None] for x,y in zip(t,z)]);F=np.vstack([grid_faces(4,5),[[15,16,17],[15,17,18],[15,18,19]]]);F=orient(V_-V_.mean(0),F);v,f,N,_=autosmooth(V_,F,25);G.add(v,f,mat,bone,N=N,uv=np.zeros((len(v),2)),name=name,lw=lw,tb=tb,tint=.10,grp=grp)
 def snowcap(G,P,w,h,bone,out=UP,mat=WHITE,lw=.7,tb=.12,seed=0,name='snow'):
     """a low cap of snow along P: thickest where it lies level, drawn out to nothing at both ends, its edge soft"""
-    g=np.random.default_rng(seed);P=along(P,2.);n=len(P);t=np.linspace(0,1,n);k=np.clip(np.sin(t*np.pi),0,1)**.8*(1+.16*np.sin(t*11+g.random()*6)+.08*np.sin(t*23));G.tube(P+np.outer(h*.35*k,UP),np.maximum(w*(.35+.65*k)*np.minimum(k*5,1),.3),mat,bone,rb=np.maximum(h*k,.2),up=out,m=16,exp=2.3,name=name,lw=lw,tb=tb,tint=.02)
+    g=np.random.default_rng(seed);P=along(P,2.);n=len(P);t=np.linspace(0,1,n);k=np.clip(np.sin(t*np.pi),0,1)**1.35*(1+.14*np.sin(t*11+g.random()*6)+.07*np.sin(t*23));G.tube(P+np.outer(h*.35*k,UP),np.maximum(w*np.minimum(k*1.15,1),.3),mat,bone,rb=np.maximum(h*k,.2),up=out,m=16,exp=2.3,name=name,lw=lw,tb=tb,tint=.02)
 def icicle(G,p,l,r,bone,seed=0,lw=.7,mat=ICE,lean=0.):
     """hangs plumb from p, thick at its root, a swelling or two, a blunt tip"""
     g=np.random.default_rng(seed+int(abs(p[0]*13+p[2]*5+l*3)));t=np.linspace(0,1,12);G.tube(np.array([p+UP*r*.5-UP*l*x+V(lean*l*x*x,0,0) for x in t]),r*(1.12*(1-t)**.72+.10)*(1+.13*np.sin(t*19+g.random()*6)*(1-t)),mat,bone,m=8,up=(0,0,1),name='icicle',lw=lw,tb=.16,tint=.10)
