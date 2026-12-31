@@ -25,7 +25,7 @@ func _one(out: String, key: String) -> void:
 	r.size = Vector2(vp.size)
 	vp.add_child(r)
 	var mp := MotionPlayer.new()
-	if not mp.setup(Motion.set_name_for(key, "hero"), -1.0, 0.0, r):
+	if not mp.setup(Motion.set_name_for(key, "hero"), 1.0, 0.0, r):   # heroes face right (scripts/ui_unit.gd setup). Until 2026-12-31 this was -1: every hero's motions were judged mirrored
 		print("NO MOTION"); return
 	var o := []
 	mp.t_idle = 0.0

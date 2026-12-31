@@ -65,6 +65,7 @@ class Head:
     def meshed(s,h=1.15,cut=None,name='face',neck=None,r=22.,**k):
         """the face as one skin; blood and stubble as vertex numbers. beard: how far a shaved beard shows (0..1)"""
         G=s.G;beard=k.pop('beard',0.);lo=V(-50,-54,-36);hi=V(58,53,36);fc=s.face
+        if s.f['jaw']>1.05: lo=lo-V(0,0,6*h);hi=hi+V(0,0,6*h)   # a broad jaw went out through the side of the box: a black hole under the ear
         if neck is not None: nf_,b_=s.necked(neck,r);fc=lambda p:smin(s.face(p),nf_(p),3.);lo=np.minimum(lo,b_-V(30,0,36));hi=np.maximum(hi,b_+V(10,0,10))
         fn=fc if cut is None else (lambda p:np.maximum(fc(p),cut(p)));Vv,F,N=mesh_sdf(fn,lo,hi,h);x,y,z=Vv.T;az=np.abs(z)
         w=.42*np.exp(-((x-48)/7)**2-((y+17)/6)**2-(z/8)**2)+.24*np.exp(-((x-27)/12)**2-((y+13)/8)**2-((az-21)/9)**2)+.55*np.exp(-((x-38)/7)**2-((y+29)/3.6)**2-(z/10.5)**4)+.10*np.exp(-((y-16)/9)**2)*(x>15)
@@ -727,3 +728,131 @@ def tube_seam(G,X,C,d,v0,v1,bone,mat,tb=0.,stitch=None,two=False,lift=.5,r=.9,tu
     for sg in (() if plain else (1,-1) if two else (1,)):
         for j in range(0,n-1,2): G.tube(P[[j,j+1]]+s[[j,j+1]]*sg*(r+1.5)+o[[j,j+1]]*(lift+.15),.42,mat if stitch is None else stitch,bone,m=5,lw=.12,name='stitch',tb=tb+.32,tint=0)
     return k
+# ====================================================================================================================== ink in the skin (Elementalists, 2026-12-31)
+INKS=dict(fire=49,frost=50,lightning=51,water=52,toxin=53,void=54)
+def inlay(G,p,fn,mat,lift=.28,sub=1,near=4.,tb=0.,name='ink'):
+    """a mark IN a surface: the piece of the part p (what G.add gives back, or G.B.P[i]) where fn(points)<0, cut out along that very line and laid on it by a hair. Same group, same line weight, same bones and
+    shade: it turns with the form and never stands up. fn: signed distance in units, exact near its edge. sub: how often the mesh is halved first (thin strokes: 2)"""
+    D=fn(p['V']);k=np.nonzero(D[p['F']].min(1)<near)[0]
+    if not len(k): return None
+    u,F=np.unique(p['F'][k],return_inverse=True);F=F.reshape(-1,3);A=np.concatenate([p['V'][u],p['N'][u],p['uv'][u],p['tb'][u][:,None],p['wr'][u][:,None],p['W'][u]],1)
+    for _ in range(sub):
+        e=np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),1);q,i=np.unique(e,axis=0,return_inverse=True);i=i.reshape(3,-1).T+len(A);A=np.vstack([A,(A[q[:,0]]+A[q[:,1]])/2]);a,b,c=F.T;x,y,z=i.T
+        F=np.vstack([np.stack(t,1) for t in ((a,x,z),(x,b,y),(z,y,c),(x,y,z))])
+    D=fn(A[:,:3]);n=(D[F]<0).sum(1);O=[F[n==3]];new=[];o=len(A)
+    def cut(i,j): # where the line crosses the edges i-j
+        nonlocal o
+        t=(D[i]/(D[i]-D[j]))[:,None];new.append(A[i]*(1-t)+A[j]*t);r=np.arange(o,o+len(i));o+=len(i);return r
+    for one in (True,False):
+        f=F[n==(1 if one else 2)]
+        if not len(f): continue
+        s=(D[f]<0) if one else (D[f]>=0);r=s.argmax(1);g=np.arange(len(f));a,b,c=f[g,r],f[g,(r+1)%3],f[g,(r+2)%3];x,y=cut(a,b),cut(a,c);O+=[np.stack([a,x,y],1)] if one else [np.stack([x,b,c],1),np.stack([x,c,y],1)]
+    A=np.vstack([A]+new);F=np.vstack(O)
+    if not len(F): return None
+    u,F=np.unique(F,return_inverse=True);F=F.reshape(-1,3);A=A[u];N=nrm(A[:,3:6]);m=A.shape[1];bn={b:A[:,10+i] for i,b in enumerate(G.B.bn) if A[:,10+i].max()>0}
+    if not p['grp']: p['grp']=8000+[id(q) for q in G.B.P].index(id(p))   # one group with what it lies in: no line between them
+    return G.add(A[:,:3]+N*lift,F,mat,bn,N=N,uv=A[:,6:8],tb=A[:,8]+tb,wr=A[:,9],tint=p['tint'],lw=p['lw'],grp=p['grp'],rnd=p['rnd'],name=name)
+def ink_tips(G,H,start,mats=('void','fire','lightning','water','toxin'),l=13.,seed=1,sc=1.,nails=True):
+    """his mark: fingertips stained for good with the six inks. H what hand() gave back, start len(G.B.P) before it; mats: first finger to little, then the thumb; l how far up from the tip, no two alike, edge ragged"""
+    r=np.random.default_rng(seed);P=[p for p in G.B.P[start:] if p['name'] in ('finger','thumb')];C=list(H['chains'])+[H['thumb']]
+    for i,(p,c,m) in enumerate(zip(P,C,mats)):
+        (a,_),(b,R)=c[-2],c[-1];d=nrm(b-a);L=l*sc*(.75+.5*r.random());j=r.random(3)*6
+        f=lambda q,a=a,b=b,d=d,R=R,L=L,j=j:np.maximum(-((q-b)@d)-(L-R)+1.3*np.sin(q[:,0]*.9+q[:,2]*.7+j[0])+.8*np.sin(q[:,1]*1.3-q[:,2]*1.1+j[1]),sd_cap(q,a,b+d*R,R*2.2)-0.);inlay(G,p,f,INKS.get(m,m),tb=.03*(r.random()-.5))
+    if nails:
+        N_=[p for p in G.B.P[start:] if p['name']=='nail'];
+        for p,m in zip(N_,mats): p['mat']=INKS.get(m,m);p['tb']=p['tb']+.10
+def dome(G,S,pole,toward,R,mat,bone,reach=(1.35,1.2,1.2),th=2.2,flare=4.,long=1.12,nu=72,nv=22,rough=0.,seed=1,name='cap',out=None,**k):
+    """what is worn over the ball of a shoulder: a round cap about the joint S itself, so that arm and cap never part however the arm turns. pole: out of its middle; toward: where it reaches farthest (down the arm).
+    reach: how far round in radians toward the arm, to both sides, to the neck. returns the grid (rows from the middle out)"""
+    p=nrm(pole);e=perp(toward,p);s=np.cross(p,e);j=np.random.default_rng(seed).random(3)*6
+    def fn(U,V_): a=U*2*np.pi;c=np.cos(a);t=(np.where(c>0,reach[0]*c*c,reach[2]*c*c)+reach[1]*np.sin(a)**2)*V_;r=R+flare*V_**4+rough*(np.sin(a*3+j[0])+.6*np.sin(a*5+j[1]))*V_**2;return np.asarray(S,float)+r[...,None]*(p*np.cos(t)[...,None]+(e*(np.cos(a)*long)[...,None]+s*np.sin(a)[...,None])*np.sin(t)[...,None])
+    X,_=G.sheet(fn,nu,nv,th,mat,bone,out=lambda q:q-np.asarray(S,float),closed=True,name=name,uvs=(2*np.pi*R,R*1.3),**k);return X
+# ---------------------------------------------------------------------------------------------------------------------- hoods, tall hats, long hair (made for the Elementalists, 2026-12-31)
+def hood(H,mat,lining=QUILT,edge=((-84,50),(-68,37),(-56,27),(-38,14),(-10,6),(18,8),(42,14),(66,20)),low=-72.,slack=6.,peak=((-30,30,0),(-66,14,0),30.,10.),turn=11.,nape=(40.,60.,-20.),folds=2.2,seed=1,tb=0.,h=1.6,bone=None):
+    """a hood worn up but pushed back: a shell over the skull with a slack peak behind, cut open round the face along `edge` ((y, x) pairs, local: how far forward its rim stands at each height), its rim
+    turned back so that the lining shows as a band `turn` broad; a sewn ridge over the crown; folds that run from the throat back over the ears. It ends at `low` (local y), inside its cape's neck"""
+    G=H.G;bone=bone or H.bone;r=np.random.default_rng(seed);j=r.random(5)*6;ey,ex=np.array(edge,float).T;f=lambda y,z=0.:np.interp(y,ey,ex)+1.5*np.sin(y*.07+j[0])*np.sign(z)
+    def body(p):
+        q=np.stack([p[...,0],p[...,1],np.sqrt(p[...,2]**2+1.)],-1);d=H.skull(p)-slack;d=smin(d,sd_ell(q,V(-20,14,0),np.eye(3),(42,42,40)),10);d=smin(d,sd_cap(q,V(*peak[0]),V(*peak[1]),peak[2],peak[3]),14)
+        d=smin(d,sd_cap(q,V(-14,-10,0),V(nape[2],-84,0),nape[0],nape[1]),14);d=smin(d,sd_cap(q,V(-7,-44,0),V(3,-90,0),30,39),12)
+        x,y,z=p[...,0],p[...,1],p[...,2];a=np.arctan2(y+58,18-x);rr=np.hypot(y+58,18-x);k=ss(20,55,rr);e=np.exp(-((x-f(y,z))/11)**2)
+        w=folds*k*np.sin(a*8.5+1.1*np.sin(rr*.045+j[1])+j[2]*np.sign(z))*ss(2.7,1.7,a)+1.5*np.sin(z*.13+x*.06+j[3])*ss(20,50,y);lo=1.8*np.sin(np.arctan2(z,x+8)*7+y*.05+j[4])*ss(-20,-45,y)
+        return d-w-lo-e*(3.+1.5*np.sin(y*.09+j[3]))-1.1*np.exp(-(z/1.3)**2)*ss(-10,12,y)
+    cut=lambda p:p[...,0]-f(p[...,1],p[...,2]);lo_,hi_=V(-98,low-3,-76),V(66,72,76)
+    for t0,t1,m,nm,l,t in ((0.,2.6,mat,'hood',1.2,tb),(2.7,4.4,lining,'hood lining',.6,tb-.12)):
+        def fn(p): d=body(p);return np.maximum(np.maximum(d+t0,-(d+t1)),np.maximum(cut(p)*.9,low-p[...,1]))
+        Vv,F,N=mesh_sdf(fn,lo_,hi_,h);G.add(H.C+(Vv*H.sc)@H.A,F,m,bone,N=N@H.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+14)*46,Vv[:,1]],1)*H.sc,name=nm,tb=t,lw=l)
+    # the rim, turned back: found on the shell itself, column by column from the throat on his left over the crown to the throat on his right
+    n,m_=120,12;a=np.linspace(-3.1,3.1,n)
+    def at(a,back,out):
+        lo=np.full(a.shape,8.);hi=np.full(a.shape,95.);P=lambda q:np.stack([f(-6+q*np.cos(a),np.sin(a))-back,-6+q*np.cos(a),q*np.sin(a)],-1)
+        for _ in range(22): m=(lo+hi)/2;i=body(P(m))<out;lo=np.where(i,m,lo);hi=np.where(i,hi,m)
+        return P((lo+hi)/2)
+    X=[]
+    for v in np.linspace(0,1,m_): bk=np.interp(v,[0,.2,.35,1],[3.,-1.6,-1.,turn])*np.where(v>.35,1+.22*np.sin(a*3+j[0])+.12*np.sin(a*7+j[1]),1.);o=np.interp(v,[0,.2,.35,1],[-3.6,-.8,1.8,2.6]);X.append(at(a,bk,o))
+    X=np.array(X);fn=smoothgrid(X,n,m_);W=lambda U,V_:H.C+(fn(U,V_)*H.sc)@H.A;G.sheet(W,n,24,1.8,lining,bone,out=lambda p:p-H.P(-14,-6,0),name='hood',uvs=(260,turn+6),lw=1.1,tb=tb+.03);return body
+def loafhat(H,mat,path=((-6,20),(-9,60),(-18,98),(-38,126),(-58,136)),r=(41.5,5.),wide=.88,brim=27.,droop=(5.,9.),seed=3,tb=0.,h0=22.,tilt=-6.,sag=2.6,bone=None):
+    """a tall felt hat, a sugarloaf gone soft: one cone that tapers evenly along its bent middle line `path` (local x, y), dented where it bends; a brim of uneven breadth that droops (front and back, sides).
+    returns pt(angle, how far out) of the brim's upper side"""
+    G=H.G;bone=bone or H.bone;rg=np.random.default_rng(seed);j=rg.random(6)*6;C=spline(np.array([(x,y,0) for x,y in path],float),60);s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(C,axis=0),axis=1))];s/=s[-1];T=nrm(np.gradient(C,axis=0));S=np.cross(V(0,0,1),T);S=np.where((S[:,:1]<0),-S,S);t_=np.radians(tilt)
+    tl=lambda p:np.stack([p[...,0]*np.cos(t_)-(p[...,1]-h0)*np.sin(t_),h0+p[...,0]*np.sin(t_)+(p[...,1]-h0)*np.cos(t_),p[...,2]],-1);W=lambda p:H.C+(tl(p)*H.sc)@H.A;I=lambda A,v:np.stack([np.interp(v,s,A[:,k]) for k in range(3)],-1)
+    def crown(U,V_):
+        a=U*2*np.pi;v=np.minimum(V_/.93,1);cap=np.sqrt(np.clip(1-((V_-.93)/.07)**2,0,1))*(V_>.93)+(V_<=.93);R=(r[0]+(r[1]-r[0])*v)*cap;R=R*(1+.022*np.sin(a*2+j[0]+v*3)+.018*np.sin(a*3+j[1]-v*4))+sag*np.sin(v*17+1.2*np.cos(a)+j[2])*ss(.30,.55,v)*ss(1,.85,v)*(.55-.45*np.cos(a))
+        c=I(C,v)+I(T,v)*((V_>.93)*(V_-.93)/.07*r[1])[...,None];return W(c+I(S,v)*(R*np.cos(a))[...,None]+V(0,0,1)*(R*wide*np.sin(a))[...,None])
+    G.sheet(crown,110,90,2.4,mat,bone,out=lambda p:p-W(C[np.argmin(((p[:,None]-W(C)[None])**2).sum(2),1)]),closed=True,name='hat',uvs=(260,170),lw=1.2,tb=tb)
+    def pt(a,v,o=0.):
+        b=brim*(1+.10*np.sin(a*2+j[3])+.07*np.sin(a*3+j[4]));y=C[0][1]-1+3.*np.exp(-(v/.12)**2)-(droop[0]*np.cos(a)**2+droop[1]*np.sin(a)**2)*v**1.7+(3.2*np.sin(a*2+j[5])+2.*np.sin(a*3+j[0]))*v**1.5+o;q=r[0]-1.+b*v;return W(np.stack([C[0][0]+q*np.cos(a),y,q*(wide+.06*v)*np.sin(a)],-1))
+    X,N=G.sheet(lambda U,V_:pt(U*2*np.pi,V_),130,26,3.6,mat,bone,out=H.U,closed=True,name='brim',uvs=(330,30),lw=1.2,tb=tb+.02);return pt
+def longhair(H,mat,length=(-78,-96),back=16.,n=74,w=4.2,seed=5,a0=1.18,start=20.,tb=0.,onto=None,lift=5.,far=None):
+    """long hair worn loose from under a hat: heavy locks from the temples round the back, over or behind the ear, down to the shoulders. a0: where it begins, round from the face (radians); length: local y of its ends,
+    at the temple and behind; back: how far it hangs back there. onto: (grid, outward(points)) of a collar or mantle that they fall over: from its neck on each lock follows it down. far: the bone of the locks on the farther side (they lie behind the neck, so in a layer before it)"""
+    r=np.random.default_rng(seed);fn=H.base;Q=[]
+    H.cap(mat,lambda p:np.maximum(np.maximum(p[...,1]-start-4,-30-p[...,1]),np.where(p[...,1]>-4,p[...,0]-9,p[...,0]+8)),off=2.5,tb=tb-.16)
+    for lay in (0,1):
+        for i in range(n):
+            u=(i+r.random())/n;a=a0+(2*np.pi-2*a0)*u;k=np.abs(np.sin(a));bk=ss(a0,a0+.9,min(a,2*np.pi-a));z=np.sin(a);y1=lerp(length[0],length[1],bk)*(.86+.2*r.random());o=2.5+2.6*lay+1.2*r.random()
+            p=np.array([[np.cos(a)*40-4,start,z*34],[np.cos(a)*40-5,2,z*36]]);q=H.out(p,np.array([.6,o]),fn);x2=q[1][0]-back*.35*(1-bk*.5);z2=q[1][2]*1.02;e=np.array([[x2-1,-30,z2*1.01],[x2-back*.5,(y1-30)/2,z2*.98+r.normal()*1.5],[x2-back*.8+r.normal()*2,y1,z2*.93+r.normal()*2.5]]);P=spline(np.vstack([q,e]),24)
+            if onto is not None: # the way down over the collar is its own surface, column by column
+                X,out=onto;w0=H.C+(e[0]*H.sc)@H.A;k_=X[0].mean(0);g=nrm((w0-k_)*V(1,0,1));h=nrm((X[2]-k_)*V(1,0,1));c_=int(np.clip(np.argmax(h@g),2,X.shape[1]-3));m_=X.shape[0];rw=(np.array([.04,.14,.25,.36])*(.75+.6*r.random())*(m_-1)).astype(int);Y=X[rw,c_];n_=nrm(np.cross(X[rw,c_+2]-X[rw,c_-2],X[np.minimum(rw+2,m_-1),c_]-X[np.maximum(rw-2,0),c_]));n_=np.where((n_*out(Y)).sum(1)[:,None]<0,-n_,n_);Y=Y+n_*(lift+1.8*lay+np.array([1.5,1.,.5,0.])[:,None]);P=spline(np.vstack([q,(Y-H.C)@H.A.T/H.sc]),24)
+            H.lock(P,np.array([.8,1.,1.05,1.,.75,.12])*w*(.7+.5*r.random()),np.array([.6,1,1,1,.8,.3])*1.7,mat,m=8,lw=.42,grp=960,name='lock',bone=far if far and P[:,2].mean()<-3 else None,tb=tb+r.normal()*.07-(.12 if lay==0 else 0),c=V(-4,P[:,1].mean(),0))
+def heavyfolds(X,out,n=9,depth=16.,width=.045,seed=1,closed=False,start=(0.,0.,.1,.3),drift=.03,rise=.22,at=None,top=.10):
+    """few deep folds in heavy cloth, laid into a grid X (rows from where it is held down to the hem, columns, 3) without a fall: each a narrow valley between two soft swells, beginning where the cloth is held or a
+    little lower, widening and deepening to the hem, uneven in place, depth and breadth. out (rows, columns, 3); width: of a valley at the hem, as a share of the breadth; at: their places (0..1), else dealt out unevenly;
+    rise: how much of a valley's depth lifts the hem; top: how much of it is there at the held edge"""
+    r=np.random.default_rng(seed);nv,nu=X.shape[:2];u=np.linspace(0,1,nu,endpoint=not closed)[None];v=np.linspace(0,1,nv)[:,None]
+    if at is None: w=.55+.9*r.random(n);c=np.cumsum(w)/w.sum()-w/w.sum()*.5
+    else: c=np.asarray(at,float);n=len(c)
+    D=np.zeros((nv,nu))
+    for i in range(n):
+        k=depth*(.55+.75*r.random());wd=width*(.7+.7*r.random());v0=r.choice(start);d=r.normal()*drift;x=u-c[i]-d*v;x=(x+.5)%1.-.5 if closed else x;x=x/(wd*(.40+.60*v));a=np.abs(x);g=(top+(1-top)*ss(v0,min(v0+.75,1.15),v))*(v>=v0) if v0==0 else ss(v0,1.1,v)
+        D+=k*g*(-np.exp(-a**1.5)+.60*np.exp(-((a-1.7)/.95)**2))
+    Y=X+np.broadcast_to(out,X.shape)*D[...,None];Y[...,1]-=rise*D*v**2;heavyfolds.D=D;return Y
+def overall(T,a,hs,off,body=None,lift=2.,smooth_=(1.5,2.)):
+    """a grid round a Trunk: angles a (columns; or rows x columns), heights hs (rows; or rows x columns), standing off it by off, pressed out of `body` and smoothed: the plain mass of a cape, a mantle or a robe
+    before its folds. Returns the grid and which way is out"""
+    from scipy.ndimage import gaussian_filter as gf2
+    a,hs=np.asarray(a,float),np.asarray(hs,float);A=np.broadcast_to(a,(hs.shape[0],a.shape[-1]));H=np.broadcast_to(hs if hs.ndim==2 else hs[:,None],A.shape);X=T.pt(A,H,np.broadcast_to(np.asarray(off,float),A.shape));cl=abs(A[0,-1]-A[0,0])>6.2
+    if body is not None:
+        for _ in range(3): X=press_out(X,body,lift,2);X=np.stack([gf2(X[...,i],smooth_,mode=('nearest','wrap' if cl else 'nearest')) for i in range(3)],-1)
+        X=press_out(X,body,lift,1)
+    return X,nrm((X-T.c(X[...,1].ravel()).reshape(X.shape))*V(1,0,1))
+def halves(G,X,a,yaw,th,mat,near,far,out,lap=3,**k):
+    """a cape or mantle (grid X, its columns at the angles a round a Trunk whose front looks at `yaw`) drawn in two pieces that part where it turns from us, each on its own bone: the farther one then has a layer behind
+    the body, or its inside would lie over his breast when he moves. Same group: no line between"""
+    a=np.asarray(a,float);z=np.sin(a+np.radians(yaw));cl=k.pop('closed',False);nu=len(a);k.setdefault('grp',9870)
+    if not cl: # only the largest unbroken run is the near one: a corner that just turns back toward us stays with the farther half
+        i=np.nonzero(z>=0)[0];g=np.split(i,np.nonzero(np.diff(i)>1)[0]+1);z=np.full(nu,-1.);z[max(g,key=len)]=1.
+    i=np.nonzero(z>=0)[0];o=np.nonzero(z<0)[0]
+    def run(ix): # one unbroken run of columns, also over the closing seam
+        g=np.nonzero(np.diff(ix)>1)[0];ix=np.r_[ix[g[0]+1:],ix[:g[0]+1]] if len(g) and cl else ix;b,e=ix[0]-lap,ix[-1]+lap;return [q%nu for q in range(b,b+len(ix)+2*lap)] if cl else list(range(max(b,0),min(e,nu-1)+1))
+    for ix,b in ((i,near),(o,far)): cloth(G,X[:,run(ix)],th,mat,b,out,**k)
+def part_off(G,name,where,bone,grp):
+    """the last piece called `name` cut in two along where(points)<0: that part goes to another bone (a neck, which goes down into a collar, from the head, whose beard and hair lie over it). One group, no line"""
+    i=max(i for i,p in enumerate(G.B.P) if p['name']==name);p=G.B.P[i];m=where(p['V'][p['F']].mean(1))<0;W=np.zeros_like(p['W']);W[:,G.B.bn.index(bone)]=1;p['grp']=grp;out=[]
+    for k,w in ((~m,p['W']),(m,W)): u,iv=np.unique(p['F'][k].ravel(),return_inverse=True);out.append(dict(p,F=iv.reshape(-1,3),W=w[u],**{q:p[q][u] for q in ('V','N','uv','tb','wr')}))
+    G.B.P[i]=out[0];G.B.P.append(out[1])
+def under_neck(H,base,bone,r=22.,top=-9.,h=1.6,**k):
+    """a neck of its own, for a head that bows far (the Elementalists nod 40 degrees): it goes down behind the collar or the breast and up under the jaw. bone: a model's bone of its own that turns with the head (RIGS rigbone neck='head') and stands
+    before the torso in the order, so that no end of it is ever seen; the face is then meshed() without neck. grp: one with the face and a bare breast, and there is no line at the joins"""
+    fn_,b=H.necked(base,r);lo=np.minimum(V(-50,-54,-36),b-V(30,30,36));hi=np.maximum(V(30,0,36),b+V(26,10,36));Vv,F,N=mesh_sdf(lambda p:np.maximum(fn_(p),p[:,1]-top),lo,hi,h);k.setdefault('lw',.95);k.setdefault('wr',.10)
+    return H.G.add(H.C+(Vv*H.sc)@H.A,F,H.skin,bone,N=N@H.A,uv=np.stack([np.arctan2(Vv[:,2],Vv[:,0]+4)*36,Vv[:,1]],1)*H.sc,name='neck',tint=.03,rnd=.5,**k)

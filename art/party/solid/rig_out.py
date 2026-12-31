@@ -53,7 +53,7 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,
         O_=np.where(tri>=0,obj[tri],0);jo,lg=mend;gp=M['G'][O_];jm=(tri>=0)&jo[O_];kn=lambda u:cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(int(2*u*S)|1,)*2);dl=lambda m,u:cv2.dilate(m.astype(np.uint8),kn(u))>0
         gs=np.unique(np.r_[gp[jm],M['G'][lg]]);jm=dl(jm,6.) if jm.any() else jm
         if seam is not None and lg.any(): jm|=dl(np.isin(seam,np.unique(M['G'][lg])),6.)&np.isin(gp,M['G'][lg])
-        jm&=(tri>=0)&np.isin(gp,gs);src=(tri>=0)&np.isin(gp,gs)&~jm
+        jm&=(tri>=0)&np.isin(gp,gs);src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&(mat[np.maximum(tri,0)]>=49)&(mat[np.maximum(tri,0)]<=54);jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
         if jm.any() and src.any():
             d,lab=cv2.distanceTransformWithLabels((~src).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(src);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;J_=ix[lab];w_=(cv2.GaussianBlur(jm.astype(np.float32),(0,0),1.5*S)*jm)[...,None]
             def go(a): e=np.where((jm|(tri<0))[...,None],a.reshape(H*W,-1)[J_],a).astype(np.float32);return (a*(1-w_)+np.dstack([cv2.GaussianBlur(e[...,i],(0,0),2.2*S) for i in range(e.shape[2])])*w_).astype(np.float32)
@@ -94,7 +94,8 @@ def exact(f):
     if t!=s or not os.path.exists(f): open(f,'w').write(t)
 # ---- the figures. A hero's module holds RIGS={figure: dict(key=the rig's name in data/rigs_li, order=[(layer name, bone) from back to front], rigbone={model bone: rig bone}, hair=weight of the line where a sleeve is parted, free={group: 0..1, how much of the shade that others throw on it at rest is left out from the start}, tidy=scraps under so many square units that a cut leaves by themselves are dropped, whole={layers drawn entire, even what now lies behind an earlier one: a limb that motions bring forward}, z={layer name: its place, where not its number in the order (motions put a limb between others by number)}, canvas=(x of the
 # model's 0, y of the floor) in rig units (stored / .6), group={bone: who it goes with}, moves={group: (who still shades it when it moves, the bones whose turning counts)})}.
-# Layer names stay those of the old drawing where held weapons or motions name them.
+# seams=True: zones.py leaves out the outline along a cut inside one sleeve, leg or bare arm, as the game's files do (hair).
+# courses=True: the six courses are kept in the rig without pictures (Elementalists). Layer names stay those of the old drawing where held weapons or motions name them.
 import glob as _g,re as _r
 RIGS={}
 for _f in sorted(_g.glob(os.path.dirname(os.path.abspath(__file__))+'/*.py')):
@@ -144,6 +145,7 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=ZS.get(name,z),pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in MOVES else {})))
     for l in L: assert l['bone'] in J['bones'],l
     J.update(layers=L,solid=True,relit=True,px=round(px/RS,3));ys,xs=np.nonzero(Amax>.02);J['ink']=[round((xs.min()/px+box[0]+OX)*RS,2),round((ys.min()/px+GY-box[3])*RS,2),round((xs.max()/px+box[0]+OX)*RS,2),round((ys.max()/px+GY-box[3])*RS,2)]
+    if R_.get('courses'): J['variants']={q:{} for q in ('fire','frost','lightning','toxin','water','void')}   # the Elementalists: the course stays known to the game (the light from his hand, scripts/ui_unit.gd _held_light), but no layer of the figure changes with it: what burns in his hand is drawn and moved elsewhere
     pv=lambda p:[round((OX+p[0])*RS,2),round((GY-p[1])*RS,2)]
     for q,p in M['J'].items():
         if q in J['bones']: J['bones'][q]['pivot']=pv(p)

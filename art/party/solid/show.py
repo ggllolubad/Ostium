@@ -8,7 +8,11 @@ PAL={0:['#dbe1d2','#abb4a6','#7c877e','#4c5856','#272f32'],1:['#c9ad96','#8d7060
  # people: living skin tan, fair, brown; black leather, black wool; hair black, brown, grey; the white of an eye; grey-green wool; velvet; white linen and feather; lips; brown boot leather; raw linen
  26:['#e6bd97','#c89570','#9a6a50','#643f35','#30201f'],27:['#efd3bd','#d5ab93','#a97b69','#6f4a43','#372427'],28:['#b88a66','#8c6147','#654334','#422b26','#201619'],29:['#8c7c6e','#5b4f48','#3f3633','#292323','#151214'],30:['#5f5b66','#3a3741','#28262f','#1b1a21','#0f0e13'],
  31:['#6f6866','#3f3a3b','#282425','#1a1719','#0e0c0e'],32:['#a58366','#6e4f3a','#4a3528','#30231d','#191314'],33:['#dcd8cf','#aba69c','#7b7670','#4d4a4a','#262527'],34:['#f4eee0','#dcd4c4','#a89f94','#6e6663','#3a3335'],35:['#a39c86','#787261','#575247','#393632','#1d1b1c'],
- 36:['#6f6884','#423c56','#2d293d','#1e1b2a','#110f18'],37:['#f0eadb','#cfc7b6','#9d968a','#66615d','#343134'],38:['#c98f78','#a4654f','#7a4438','#4f2b29','#27181a'],39:['#a98764','#785a42','#54402f','#362922','#1b1513'],40:['#e4dac2','#beb196','#8e836d','#5b5247','#2b2623']}
+ 36:['#6f6884','#423c56','#2d293d','#1e1b2a','#110f18'],37:['#f0eadb','#cfc7b6','#9d968a','#66615d','#343134'],38:['#c98f78','#a4654f','#7a4438','#4f2b29','#27181a'],39:['#a98764','#785a42','#54402f','#362922','#1b1513'],40:['#e4dac2','#beb196','#8e836d','#5b5247','#2b2623'],
+ # the Elementalists: travelling wool, midnight wool, pale thread, felt, copper, brass gone green, fleece, faded violet; then skin with old ink in it: fire, frost, lightning, water, toxin, void
+ 41:['#b3a68f','#857866','#5d5248','#3c3431','#1d191a'],42:['#6a7390','#3f4763','#2a304a','#1b1f32','#0f111c'],43:['#efe6c6','#d2c69c','#a3966f','#6b6149','#363026'],44:['#6d6872','#474250','#312d3a','#211e28','#121017'],
+ 45:['#e8b48c','#b87550','#844b34','#512d23','#22140f'],46:['#b9c6a4','#84957a','#5d6c5b','#3b4640','#1c2220'],47:['#e6dcc6','#c3b69c','#938671','#5e5449','#2d2725'],48:['#8a7899','#5f4e70','#443752','#2d2538','#17131e'],
+ 49:['#c9785a','#a14f3a','#75352b','#4a2422','#241416'],50:['#a9b9bd','#7d949e','#566d79','#384952','#1d262d'],51:['#cfae5c','#a5843c','#765b2c','#4a3a22','#241c14'],52:['#7f97b4','#4f6d94','#37506f','#25374c','#141d29'],53:['#97a56c','#6b7d47','#4c5a35','#323c27','#191f16'],54:['#a386a6','#775a80','#553f5e','#382b40','#1c1722']}
 NM=max(PAL)+1
 RAMP=np.array([[c for h in reversed(PAL[m]) for c in hx(h)] for m in range(NM)],np.float32)
 class Lt(ctypes.Structure): _fields_=[('K',ctypes.c_float*18),('key',ctypes.c_float*3),('kcol',ctypes.c_float*3),('kk',ctypes.c_float),('amb',ctypes.c_float),('gain',ctypes.c_float),('sm_o',ctypes.c_float*3),('sm_u',ctypes.c_float*3),('sm_v',ctypes.c_float*3),('sm_w',ctypes.c_float*3),('sm_s',ctypes.c_float),('sm_n',ctypes.c_int),('sm_bias',ctypes.c_float),('px',ctypes.c_float),('hatch',ctypes.c_float),('grade',ctypes.c_float),('time',ctypes.c_float)]
@@ -58,7 +62,7 @@ def steady(M,ob,S):
     t=np.array([n in ('blade','fuller','scabbard','chape','locket','saw blade') for n in M['name']]);m=np.where(ob>=0,t[np.maximum(ob,0)],False)
     if not m.any(): return 1.
     k=2*int(3*S)+1;m=cv2.dilate(m.astype(np.uint8),np.ones((k,k),np.uint8)).astype(np.float32);return 1-.94*cv2.GaussianBlur(m,(0,0),2.*S)
-def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=1.,hatch=1.,smn=1600,info=False,raw=False,only=None):
+def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=1.,hatch=1.,smn=1600,info=False,raw=False,only=None,seam=None):
     """box x0 x1 y0 y1 in units at the figure's plane; px: picture pixels a unit"""
     Vv,N=skin(M,T)
     if yaw: R=turn(yaw,(0,0,0))[:3,:3].astype(np.float32);Vv=Vv@R.T;N=N@R.T
@@ -73,7 +77,7 @@ def render(M,T=None,yaw=0.,px=1.0,box=(-345,215,-22,822),light=NEUTRAL,ss=2,ink=
     sm+=float((c-o)@key);A=np.concatenate([Vv,N,M['V'],M['uv'],M['ao'][:,None],M['tb'][:,None],M['wr'][:,None]],1).astype(np.float32);A=np.ascontiguousarray(A)
     rgb=np.empty((H,W,3),np.float32);nr=rgb.copy();ps=rgb.copy();tn=np.empty((H,W),np.float32)
     lib.shade(W,H,P(tri),P(b1),P(b2),P(F),P(A),P(M['obj']),P(M['mat']),P(M['OB']),P(RAMP),P(sm),ctypes.byref(L),P(rgb),P(nr),P(ps),P(tn))
-    cov,ob,z,ik=pen_line(tri,dep,M['obj'],M,nr,tn,S,ink)
+    cov,ob,z,ik=pen_line(tri,dep,M['obj'],M,nr,tn,S,ink,seam=seam)
     al=np.maximum(cov.astype(np.float32),ik);inkc=np.array([.062,.052,.052],np.float32)*(1 if light['grade']==0 else .8);out=rgb*(1-ik[...,None])+inkc*ik[...,None];out=np.dstack([out*al[...,None],al])
     # the hand is never quite steady
     amp=.55*S*steady(M,ob,S);mx=np.arange(W,dtype=np.float32)[None]+nz2(W,H,13*S,7)*amp*1.5;my=np.arange(H,dtype=np.float32)[:,None]+nz2(W,H,13*S,8)*amp*1.5;out=cv2.remap(out.astype(np.float32),np.broadcast_to(mx,(H,W)).astype(np.float32),np.broadcast_to(my,(H,W)).astype(np.float32),cv2.INTER_LINEAR)

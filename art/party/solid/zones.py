@@ -13,11 +13,13 @@ def main(fig,want):
     D=os.environ.get('OUT','/tmp')+'/';R=rig_out.RIGS[fig];key=R['key'];A=json.load(open(D+f'ang_{key}.json'));J=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f'../../../data/rigs_li/{key}.json')))
     M=pickle.load(open(D+fig+'.pkl','rb'));fb=rig_out.bone_of(M)[M['obj']];px=float(os.environ.get('S','2.4'));sc=float(J['scale']);OX,GY=R.get('canvas',(270.,790.));box=(-420.,560.,-90.,900.);rb=R.get('rigbone',{});z=R.get('z',{});L={}
     od=[q[1] for q in sorted(enumerate(R['order']),key=lambda q:z.get(q[1][0],q[0]))]
+    sm=rig_out.seams(M,fb,px,box,1) if R.get('seams') else {}   # a cut inside one sleeve or limb gets no outline there, as in the game's files
+    if sm: import show;show.SEAM=R.get('hair',.38)
     for n,bo in od:
         if bo in L or not (fb==bo).any(): continue
         m=dict(M)
         for q in('F','obj','mat'): m[q]=np.ascontiguousarray(M[q][fb==bo])
-        im=(np.clip(shoot(m,px,1,box,smn=1200),0,1)*255+.5).astype(np.uint8);ys,xs=np.nonzero(im[...,3]);
+        im=(np.clip(shoot(m,px,1,box,smn=1200,**({'seam':sm[bo]} if bo in sm else {})),0,1)*255+.5).astype(np.uint8);ys,xs=np.nonzero(im[...,3]);
         if len(ys): x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;L[bo]=(im[y0:y1,x0:x1],x0,y0)
     K=np.array([[sc/px,0,(OX+box[0])*sc],[0,sc/px,(GY-box[3])*sc],[0,0,1]]);Ki=np.linalg.inv(K);o=D+f'zones_{fig}/';os.makedirs(o,exist_ok=True);done=[]
     for name,(bones,wide) in ZONES.items():

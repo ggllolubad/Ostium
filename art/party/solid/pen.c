@@ -39,14 +39,14 @@ static inline void ramp(const f*R,f t,f soft,f*o){ // five tones, dark first
 static inline void mixc(f*o,f r,f g,f b,f k){o[0]=lp(o[0],r,k);o[1]=lp(o[1],g,k);o[2]=lp(o[2],b,k);}
 // stains: kind (0 blood, 1 mud, 2 soot), place in rest coordinates, reach, how far it runs down
 static f ST[400][8];static int nST=0; void stains(int n,const f*a){nST=n>400?400:n;memcpy(ST,a,sizeof(f)*8*nST);}
-#define METAL (m==3||m==17||m==18||m==23)
+#define METAL (m==3||m==17||m==18||m==23||m==45||m==46)
 // people (people.py): 26 27 28 living skin (tan, fair, brown), 29 black leather, 30 black wool, 31 32 33 hair (black, brown, grey), 34 the white of an eye,
 // 35 grey-green wool, 36 velvet, 37 white linen and feather, 38 sinew: lips, wet flesh, 39 brown boot leather, 40 raw linen.
 // On leather wr is rubbing (+: edges, toes, the ridges of creases), on cloth and velvet fading or sheen on the ridges (+) and ground-in dirt (-). On skin the vertex number wr is blood under it (+) or stubble (-).
-#define FLESH ((m>=26&&m<=28)||m==38)
+#define FLESH ((m>=26&&m<=28)||m==38||(m>=49&&m<=54))   // 49 to 54: skin with one of the six inks in it
 #define HAIRY (m>=31&&m<=33)
 #define LTHR (m==29||m==39)
-#define WOOLLY (m==30||m==35||m==37||m==40)
+#define WOOLLY (m==30||m==35||m==37||m==40||m==41||m==42||m==44||m==48)
 // The unlit picture for the game (rig_out.py): BK gets ten numbers a pixel: own colour (rgb, as at the second lightest tone), what the stuff adds to
 // the tone, how dark it must be for a pen stroke to be laid here (0..1, 1 never), openness, the normal with its small dents, metal or not.
 #define LT0 .62f
@@ -103,7 +103,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
   f tn=lt*(1+pat*.75f)+pat*.16f+tb*.6f+tb*lt*.6f+(rnd-.5f)*tint+(nz*.17f+nf*.07f)*(FLESH?.30f:m==34?0.f:LTHR||WOOLLY||m==36?.34f:1.f);
   if(METAL){ // what plate mirrors: the bright sky over it, the dark line of the walls, the floor's faint return
    f R1=2*N[2]*N[1],R0=2*N[2]*N[0],R2=2*N[2]*N[2]-1;f env=.17f*ss(.18f,.50f,R1-.18f*R0)*(1-.5f*ss(.78f,.97f,R1))-.17f*(1-ss(.04f,.24f,fabsf(R1+.05f)))+.09f*ss(-.25f,-.6f,R1);
-   f hl=ss(.90f,.965f,R0*L->key[0]+R1*L->key[1]+R2*L->key[2])*sh;tn+=(env*lp(.35f,1,sh)*lp(.3f,1,ao)+(BK?0:hl*.40f))*1.f*(m==18?.55f:m==23?.8f:1.f);tn-=wr*.10f+(m==17?.13f:.04f);tn-=.30f*ss(.62f,.25f,ao);}
+   f hl=ss(.90f,.965f,R0*L->key[0]+R1*L->key[1]+R2*L->key[2])*sh;tn+=(env*lp(.35f,1,sh)*lp(.3f,1,ao)+(BK?0:hl*.40f))*1.f*(m==18?.55f:(m==23||m==45||m==46)?.8f:1.f);tn-=wr*.10f+(m==17?.13f:.04f);tn-=.30f*ss(.62f,.25f,ao);}
   if(BK){f*g=BK+10*i;g[3]=m==24?1.f:tn-LT0;g[5]=ao;g[6]=N[0];g[7]=N[1];g[8]=N[2];g[9]=METAL?1:0;}
   const f HK=FLESH?0.f:HAIRY||m==34?0.f:m==36?.25f:m==37?.14f:LTHR?.50f:m==30||m==35?.7f:1.f;
   f hd=ss(.50f,.18f,tn)*L->hatch*HK*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1);
