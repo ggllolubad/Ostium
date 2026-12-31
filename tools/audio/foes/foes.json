@@ -1,0 +1,1054 @@
+{
+ "plague_wolf": {
+  "name": "Plague Wolf",
+  "who": "Ragged, biting snarls from a real dog fight",
+  "sounds": {
+   "attack": [
+    [
+     "Lunging snarl",
+     "dg_fight",
+     5.24,
+     0.45,
+     0.92
+    ],
+    [
+     "Snarl, higher",
+     "dg_fight",
+     2.16,
+     0.5,
+     0.9
+    ],
+    [
+     "Short and vicious",
+     "dg_fight",
+     12.69,
+     0.42,
+     0.9,
+     0.2
+    ],
+    [
+     "Teeth first",
+     "dg_fight",
+     1.79,
+     0.4,
+     0.88
+    ],
+    [
+     "Longer, worrying at it",
+     "dg_fight",
+     10.98,
+     0.52,
+     0.88,
+     0.2
+    ]
+   ],
+   "hurt": [
+    [
+     "Yelp into a snarl",
+     "dg_fight",
+     2.73,
+     0.34,
+     0.92
+    ],
+    [
+     "Hurt cry",
+     "dg_fight",
+     3.06,
+     0.36,
+     0.9
+    ],
+    [
+     "Lower",
+     "dg_fight",
+     10.62,
+     0.36,
+     0.86
+    ],
+    [
+     "Snapped",
+     "dg_fight",
+     6.99,
+     0.27,
+     0.92
+    ]
+   ],
+   "death": [
+    [
+     "The snarl gives out",
+     "dg_wim6",
+     0.43,
+     0.26,
+     0.55,
+     0.25
+    ],
+    [
+     "A thin whine",
+     "dg_wim6",
+     1.45,
+     0.17,
+     0.5,
+     0.2
+    ],
+    [
+     "Falling",
+     "dg_fight",
+     3.94,
+     0.6,
+     0.7,
+     0.4
+    ],
+    [
+     "Last breath",
+     "dg_fight",
+     0.62,
+     0.95,
+     0.8,
+     0.5
+    ]
+   ]
+  }
+ },
+ "lapdog": {
+  "name": "Lapdog",
+  "who": "Tiny, shrill and furious",
+  "sounds": {
+   "attack": [
+    [
+     "Yap",
+     "dg_small",
+     0.29,
+     0.18,
+     1.05
+    ],
+    [
+     "Yap, two",
+     "dg_small",
+     0.05,
+     0.2,
+     1.05
+    ],
+    [
+     "Yap, sharper",
+     "dg_border",
+     9.17,
+     0.19,
+     1.2
+    ],
+    [
+     "Little growl",
+     "dg_york",
+     0.95,
+     0.5,
+     1.15,
+     0.2
+    ],
+    [
+     "Growl and bite",
+     "dg_york",
+     2.29,
+     0.26,
+     1.1
+    ]
+   ],
+   "hurt": [
+    [
+     "Yelp",
+     "dg_shih",
+     3.16,
+     0.25,
+     1.1
+    ],
+    [
+     "Squeal",
+     "dg_shih",
+     3.75,
+     0.25,
+     1.0
+    ],
+    [
+     "Thin yelp",
+     "dg_york",
+     7.15,
+     0.19,
+     1.0
+    ],
+    [
+     "Indignant",
+     "dg_york",
+     13.22,
+     0.34,
+     1.1
+    ]
+   ],
+   "death": [
+    [
+     "A long whimper",
+     "dg_wim26",
+     3.4,
+     0.66,
+     1.1,
+     0.3
+    ],
+    [
+     "Whimper, higher",
+     "dg_wim26",
+     3.4,
+     0.6,
+     1.3,
+     0.25
+    ],
+    [
+     "A small sigh",
+     "dg_wim26",
+     1.1,
+     0.46,
+     1.1,
+     0.2
+    ],
+    [
+     "Fading growl",
+     "dg_york",
+     8.06,
+     0.62,
+     0.95,
+     0.4
+    ]
+   ]
+  }
+ },
+ "cinder_hound": {
+  "name": "Cinder Hound",
+  "who": "Hoarse barks with ash in the throat",
+  "sounds": {
+   "attack": [
+    [
+     "Hoarse bark",
+     "dg_bigg",
+     17.91,
+     0.19,
+     0.85
+    ],
+    [
+     "Barked growl",
+     "dg_bigg",
+     4.34,
+     0.3,
+     0.85
+    ],
+    [
+     "Rasping bark",
+     "dg_bigg",
+     14.66,
+     0.24,
+     0.82
+    ],
+    [
+     "Lower",
+     "dg_bigg",
+     7.17,
+     0.22,
+     0.76
+    ],
+    [
+     "Heavier",
+     "dg_bigg",
+     12.64,
+     0.25,
+     0.78
+    ]
+   ],
+   "hurt": [
+    [
+     "Cut short",
+     "dg_bigg",
+     9.56,
+     0.19,
+     0.95
+    ],
+    [
+     "Choked",
+     "dg_bigg",
+     2.47,
+     0.27,
+     0.92
+    ],
+    [
+     "Higher",
+     "dg_bigg",
+     6.95,
+     0.22,
+     0.95
+    ],
+    [
+     "Hoarse",
+     "dg_bigg",
+     15.14,
+     0.25,
+     0.9
+    ]
+   ],
+   "death": [
+    [
+     "The bark dies in its throat",
+     "dg_bigg",
+     4.8,
+     0.6,
+     0.65,
+     0.4
+    ],
+    [
+     "Hoarse and falling",
+     "dg_bigg",
+     0.7,
+     0.26,
+     0.48,
+     0.3
+    ],
+    [
+     "Low and spent",
+     "dg_bigg",
+     12.89,
+     0.29,
+     0.45,
+     0.35
+    ]
+   ]
+  }
+ },
+ "magma_hound": {
+  "name": "Magma Hound",
+  "who": "Huge and slow. A furnace under the growl",
+  "sounds": {
+   "attack": [
+    [
+     "Roar from the chest",
+     "bst_att",
+     0.1,
+     0.82,
+     0.95,
+     0.3
+    ],
+    [
+     "Roar, deeper",
+     "bst_att",
+     0.1,
+     0.82,
+     0.8,
+     0.35
+    ],
+    [
+     "Burning growl",
+     "fire_v",
+     0.92,
+     0.66,
+     0.95,
+     0.25
+    ],
+    [
+     "Snap",
+     "bst_thr",
+     0.12,
+     0.7,
+     0.95,
+     0.25
+    ],
+    [
+     "Snap, deeper",
+     "bst_thr",
+     0.12,
+     0.7,
+     0.8,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Grunt",
+     "m6a",
+     0.06,
+     0.46,
+     0.95,
+     0.2
+    ],
+    [
+     "Grunt, deeper",
+     "m6a",
+     0.06,
+     0.44,
+     0.8,
+     0.2
+    ],
+    [
+     "Bitten off",
+     "bst_thr",
+     0.16,
+     0.34,
+     1.05,
+     0.16
+    ],
+    [
+     "A cough of fire",
+     "fire_v",
+     0.17,
+     0.44,
+     1.0,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "The furnace goes out",
+     "fire_v",
+     0.17,
+     0.76,
+     0.7,
+     0.5
+    ],
+    [
+     "It sinks",
+     "m6a",
+     0.06,
+     0.92,
+     0.68,
+     0.6
+    ],
+    [
+     "A long growl, falling",
+     "hh_idle",
+     3.6,
+     1.7,
+     0.95,
+     1.1
+    ]
+   ]
+  }
+ },
+ "glacier_wolverine": {
+  "name": "Glacier Wolverine",
+  "who": "Low, dry and rattling. Much bigger than it looks",
+  "sounds": {
+   "attack": [
+    [
+     "Rattling growl",
+     "dg_growl",
+     4.25,
+     0.41,
+     0.9,
+     0.2
+    ],
+    [
+     "Coming at you",
+     "dg_growl",
+     10.06,
+     0.42,
+     0.95,
+     0.2
+    ],
+    [
+     "Longer",
+     "dg_growl",
+     7.4,
+     0.72,
+     0.95,
+     0.25
+    ],
+    [
+     "Hoarse roar",
+     "growl14",
+     0.21,
+     0.8,
+     0.95,
+     0.35
+    ],
+    [
+     "Hoarse roar, higher",
+     "growl14",
+     0.21,
+     0.85,
+     1.15,
+     0.35
+    ]
+   ],
+   "hurt": [
+    [
+     "Bark of pain",
+     "dg_growl",
+     0.03,
+     0.21,
+     0.85
+    ],
+    [
+     "Spat",
+     "dg_growl",
+     9.7,
+     0.24,
+     0.85
+    ],
+    [
+     "Growl, cut short",
+     "dg_growl",
+     2.58,
+     0.42,
+     1.05,
+     0.2
+    ],
+    [
+     "Hiss and growl",
+     "dg_growl",
+     9.08,
+     0.32,
+     0.9
+    ]
+   ],
+   "death": [
+    [
+     "The rattle slows",
+     "dg_growl",
+     8.95,
+     0.5,
+     0.6,
+     0.35
+    ],
+    [
+     "Hoarse, falling away",
+     "growl14",
+     0.3,
+     1.05,
+     0.78,
+     0.8
+    ],
+    [
+     "A last growl",
+     "dg_growl",
+     6.78,
+     0.46,
+     0.62,
+     0.4
+    ]
+   ]
+  }
+ },
+ "lead_dog": {
+  "name": "Lead Dog",
+  "who": "A sled dog that talks back. More howl than bark",
+  "sounds": {
+   "attack": [
+    [
+     "Bark",
+     "ep1",
+     0.01,
+     0.19,
+     0.95
+    ],
+    [
+     "Bark, sharper",
+     "ep3",
+     0.33,
+     0.21,
+     0.95
+    ],
+    [
+     "Bark, longer",
+     "ep2",
+     0.03,
+     0.36,
+     0.92
+    ],
+    [
+     "Bark with a howl after it",
+     "ep1",
+     0.01,
+     0.75,
+     0.92,
+     0.45
+    ],
+    [
+     "Complaint",
+     "ep5",
+     0.01,
+     0.62,
+     0.92,
+     0.25
+    ]
+   ],
+   "hurt": [
+    [
+     "Yelp",
+     "ep5",
+     4.12,
+     0.27,
+     0.95
+    ],
+    [
+     "Whine",
+     "ep5",
+     0.66,
+     0.45,
+     0.95,
+     0.2
+    ],
+    [
+     "Caught",
+     "ep3",
+     0.56,
+     0.3,
+     0.9
+    ],
+    [
+     "Protest",
+     "ep5",
+     1.1,
+     0.52,
+     0.95,
+     0.2
+    ]
+   ],
+   "death": [
+    [
+     "A howl that falls",
+     "ep5",
+     4.38,
+     0.98,
+     0.85,
+     0.6
+    ],
+    [
+     "Calling the team",
+     "ep5",
+     1.72,
+     1.2,
+     0.88,
+     0.7
+    ],
+    [
+     "Worn out",
+     "ep5",
+     3.22,
+     0.52,
+     0.72,
+     0.4
+    ]
+   ]
+  }
+ },
+ "rift_hound": {
+  "name": "Rift Hound",
+  "who": "Not quite a dog. Something else is using its throat",
+  "sounds": {
+   "attack": [
+    [
+     "Deep and wrong",
+     "mem20",
+     0.3,
+     1.0,
+     1.15,
+     0.35
+    ],
+    [
+     "Torn open",
+     "m4c",
+     0.58,
+     0.61,
+     0.9,
+     0.25
+    ],
+    [
+     "Torn open, lower",
+     "m4c",
+     0.58,
+     0.61,
+     0.74,
+     0.3
+    ],
+    [
+     "Shriek and growl",
+     "m4c",
+     0.07,
+     0.52,
+     0.88,
+     0.25
+    ],
+    [
+     "Opening jaws",
+     "m10c",
+     0.34,
+     0.6,
+     0.9,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Cracked",
+     "mw_hu",
+     0.4,
+     0.4,
+     0.85,
+     0.2
+    ],
+    [
+     "Shriek, short",
+     "mw_hu",
+     0.18,
+     0.26,
+     0.75
+    ],
+    [
+     "Swallowed",
+     "m10c",
+     0.04,
+     0.3,
+     0.85
+    ],
+    [
+     "Low",
+     "m10c",
+     0.34,
+     0.45,
+     0.7,
+     0.25
+    ]
+   ],
+   "death": [
+    [
+     "It is pulled back",
+     "m9d",
+     0.11,
+     1.35,
+     0.9,
+     0.7
+    ],
+    [
+     "Draining out",
+     "m9d",
+     1.4,
+     1.2,
+     0.85,
+     0.8
+    ],
+    [
+     "Closing",
+     "mem31",
+     1.1,
+     1.05,
+     1.05,
+     0.7
+    ]
+   ]
+  }
+ },
+ "gate_mastiff": {
+  "name": "Gate Mastiff",
+  "who": "One enormous bark at a time",
+  "sounds": {
+   "attack": [
+    [
+     "Great bark",
+     "dg_big",
+     7.96,
+     0.24,
+     0.76
+    ],
+    [
+     "Great bark, two",
+     "dg_big",
+     9.66,
+     0.23,
+     0.76
+    ],
+    [
+     "Great bark, longer",
+     "dg_big",
+     4.91,
+     0.36,
+     0.78
+    ],
+    [
+     "Deepest",
+     "dg_big",
+     15.39,
+     0.36,
+     0.68
+    ],
+    [
+     "Rough",
+     "dg_big1",
+     0.2,
+     0.27,
+     0.78
+    ]
+   ],
+   "hurt": [
+    [
+     "A bark that breaks",
+     "dg_big",
+     10.29,
+     0.35,
+     0.85
+    ],
+    [
+     "Higher",
+     "dg_big1",
+     0.48,
+     0.29,
+     0.88
+    ],
+    [
+     "Surprised",
+     "dg_big",
+     3.11,
+     0.32,
+     0.88
+    ],
+    [
+     "Short",
+     "dg_big",
+     13.54,
+     0.25,
+     0.85
+    ]
+   ],
+   "death": [
+    [
+     "A heavy breath out",
+     "dg_shuf",
+     4.69,
+     0.6,
+     0.8,
+     0.4
+    ],
+    [
+     "A groan",
+     "dg_mutt",
+     0.36,
+     0.3,
+     0.48,
+     0.3
+    ],
+    [
+     "The bark trails off",
+     "dg_big",
+     2.6,
+     0.37,
+     0.52,
+     0.35
+    ]
+   ]
+  }
+ },
+ "white_bear": {
+  "name": "White Bear",
+  "who": "A full bear roar, wide open",
+  "sounds": {
+   "attack": [
+    [
+     "Roar",
+     "mg4",
+     2.6,
+     0.75,
+     0.95,
+     0.25
+    ],
+    [
+     "Roar, longer",
+     "mg4",
+     5.49,
+     0.95,
+     0.95,
+     0.35
+    ],
+    [
+     "Roar, higher",
+     "mg4",
+     11.12,
+     0.82,
+     1.0,
+     0.3
+    ],
+    [
+     "Swiped",
+     "mg4",
+     3.33,
+     0.75,
+     0.95,
+     0.25
+    ],
+    [
+     "Deepest",
+     "mg4",
+     8.12,
+     0.84,
+     0.88,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Bear groan",
+     "bear_p",
+     0.5,
+     0.54,
+     1.0,
+     0.2
+    ],
+    [
+     "Bear groan, lower",
+     "bear_p",
+     0.5,
+     0.54,
+     0.84,
+     0.2
+    ],
+    [
+     "Grunt",
+     "mg4",
+     10.26,
+     0.42,
+     0.95,
+     0.18
+    ],
+    [
+     "Growled",
+     "mg4",
+     13.67,
+     0.29,
+     0.85
+    ]
+   ],
+   "death": [
+    [
+     "The groan runs out",
+     "bear_p",
+     0.3,
+     0.76,
+     0.68,
+     0.5
+    ],
+    [
+     "It goes down roaring",
+     "mg4",
+     12.46,
+     1.2,
+     0.84,
+     0.8
+    ],
+    [
+     "Long and low",
+     "mg4",
+     0.14,
+     1.09,
+     0.76,
+     0.8
+    ]
+   ]
+  }
+ },
+ "unspoken_bear": {
+  "name": "Unspoken Bear",
+  "who": "A roar with the voice taken out. Only the breath is left",
+  "sounds": {
+   "attack": [
+    [
+     "A roar with no voice",
+     "dr_huffs",
+     0.15,
+     0.9,
+     0.9,
+     0.4
+    ],
+    [
+     "Slower and bigger",
+     "dr_huffs",
+     0.15,
+     0.9,
+     0.74,
+     0.5
+    ],
+    [
+     "Rushing breath",
+     "mw_lb",
+     0.84,
+     0.84,
+     0.95,
+     0.35
+    ],
+    [
+     "Rushing breath, bigger",
+     "mw_lb",
+     0.84,
+     0.84,
+     0.8,
+     0.4
+    ],
+    [
+     "Huge exhale",
+     "dr_huffl",
+     0.21,
+     1.0,
+     0.95,
+     0.6
+    ]
+   ],
+   "hurt": [
+    [
+     "Knocked out of her",
+     "yt_gb",
+     0.38,
+     0.52,
+     0.95,
+     0.25
+    ],
+    [
+     "Deeper",
+     "yt_gb",
+     0.38,
+     0.52,
+     0.78,
+     0.3
+    ],
+    [
+     "A shudder",
+     "dr_flut",
+     0.2,
+     0.75,
+     1.0,
+     0.35
+    ],
+    [
+     "Short breath",
+     "dr_huffs",
+     0.15,
+     0.5,
+     1.1,
+     0.3
+    ]
+   ],
+   "death": [
+    [
+     "The last breath",
+     "dr_huffl",
+     3.2,
+     1.55,
+     0.95,
+     1.1
+    ],
+    [
+     "Sinking",
+     "yt_br",
+     0.14,
+     0.74,
+     0.62,
+     0.6
+    ],
+    [
+     "Everything goes quiet",
+     "mw_lb",
+     0.01,
+     1.05,
+     0.68,
+     1.0
+    ]
+   ]
+  }
+ }
+}
