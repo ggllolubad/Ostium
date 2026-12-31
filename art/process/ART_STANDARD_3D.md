@@ -15,7 +15,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 - [ ] Shoulder, elbow, wrist, hip, knee and ankle can be pointed at, under clothes too.
 - [ ] **Hands make a C** (Cole). From the back or the knuckles: four fingers, no thumb. From the palm: the thumb across the fingers. The grip really closes round the thing held.
 - [ ] Cuff meets glove, sleeve goes into cuff. No skin showing where there should be none. A cuff belongs to the **forearm's** bone: on the hand's it swings loose whenever a wrist turns.
-- [ ] **Proportion** within this game's style: stocky men, large helms, hands, feet and weapon heads (Cole, shown them smaller, 2026-12-30: "touch nothing else"). What is asked: does any part look wrong *beside the rest of him and of his calling*? (The hounskull did: too much forehead.) A doubt goes to Cole as a picture of both.
+- [ ] **Proportion**: stocky men, but feet, weapons and helms near their real size (Cole, 2026-12-30, shown the Bulwark both ways: "i liked your closer to real sizes example"; and of the hounskull: less forehead and height). Look up or measure the real piece and write its size in the figure's file; go more than about a tenth beyond it only for a reason, and then show Cole a picture of both.
 - [ ] He stands: weight on his feet, no stiffness, and a path stands differently from its base.
 
 ## 2. What he wears and carries

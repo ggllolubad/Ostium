@@ -92,7 +92,7 @@ def legs(G,path):
         knee(G,k+f*4,h-k,a-k,f,sd,34.,(bT,bS),wing=near,sc=1.12 if near else 1.25,keel=6 if near else 9,wrap=0 if near else .62,lames=2)
         if not near: G.ball(k-f*4,(33,40,31),MAIL,bS,nu=60,nv=44,name='voider',lw=.9)
         G.tube(np.array([k+f*3-f*np.cos(q)*37+rgt(yaw)*np.sin(q)*36 for q in np.linspace(-1.5,1.5,24)]),3.6,LEATH,bS,rb=1.8,up=UP*0+f,exp=5,name='kneestrap',lw=.85)
-        sabaton(G,a,yaw,bF,bS,.97,near=near)
+        sabaton(G,a,yaw,bF,bS,.84,near=near)   # near the real size, as the mace and the Ironwarden's cone (Cole, 2026-12-30, shown both)
 def aventail(G,HC,fh,rh,pts=13,rim=(50,47),under=None):
     """the mail that hangs from the helm over the shoulders"""
     ph=2*np.pi
@@ -164,14 +164,14 @@ def arms(G,path):
         G.tube(np.array([cap(np.array(.80),np.array(p),6.5) for p in np.linspace(-2.2,2.2,40)]),2.0,STEEL,'upperarm_n',m=8,name='rib',lw=.55,tb=.05)
         G.stain(cap(np.array(.95),np.array(.75),6.),11,2.2,.85);G.stain(cap(np.array(1.5),np.array(.95),3.),6,2.,.85)
     # the mace and the hand on it
-    O=V(66,386,146);M=O+(V(142,214,-58) if not LB else V(192,142,-70));a=nrm(M-O);P=lambda t:O+a*t;Lm=np.linalg.norm(M-O)
+    O=V(66,386,146);M=O+.84*(V(142,214,-58) if not LB else V(192,142,-70));a=nrm(M-O);P=lambda t:O+a*t;Lm=np.linalg.norm(M-O)
     G.tube(np.array([P(t) for t in np.linspace(-46,Lm+4,40)]),[7.6,7.4,7.2,7.0],OAK,'mace',m=14,name='haft',lw=1.15,disp=lambda s,p:.6*np.sin(s*31+np.sin(p)*2))
     for i in range(17): t=-38+i*5.6;G.ring(P(t),a+UP*.18,8.6,8.6,2.7,LEATH,'mace',n=24,m=6,name='wrap',lw=.6)
     G.ball(P(-50),(10,8,10),IRON,'mace',ax=np.stack([np.cross(a,UP),a,np.cross(np.cross(a,UP),a)]),name='pommel',lw=1.)
     ux=nrm(np.cross(a,V(0,0,1)));uz=np.cross(ux,a)
     for t,r in ((Lm-50,10.5),(Lm-40,9.5),(Lm+30,11)): G.ring(P(t),a,r,r,3.4,IRON,'mace',n=26,m=8,name='collar',lw=.9)
     G.tube(np.array([P(t) for t in np.linspace(Lm-46,Lm+34,14)]),[9.5,11.5,12,10.5],IRON,'mace',m=16,name='socket',lw=1.,tb=.1);
-    pr=np.array([(-38,9.8),(-30,11.5),(-20,16),(-11,25),(-4,38),(1,46),(5,44),(8,33),(14,23),(22,17),(31,11.)]);k=len(pr)   # a flange: hollow up from the socket to a beak, hollow down to the crown
+    pr=np.array([(-38,9.8),(-30,11.5),(-20,16),(-11,25),(-4,38),(1,46),(5,44),(8,33),(14,23),(22,17),(31,11.)])*np.array([.86,.78]);k=len(pr)   # a flange: hollow up from the socket to a beak, hollow down to the crown
     for i in range(6): # six, one of them edge on to us, so that the gaps between them are seen
         an=np.pi/6+np.pi/3*i;d=ux*np.cos(an)+uz*np.sin(an);n=np.cross(a,d);rows=[(lambda f,t:np.array([P(Lm+x)+d*(7+(r-7)*f)+n*t*(1-.25*abs(x)/37) for x,r in pr]))(f,t) for f,t in ((0,3.6),(.72,2.6),(1,.45),(1,-.45),(.72,-2.6),(0,-3.6))];Vv=np.vstack(rows);R_=len(rows);F=[]
         for r_ in range(R_):

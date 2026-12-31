@@ -25,7 +25,7 @@ hout=lambda P:P-HC-UH*((P-HC)@UH)[:,None]
 from scipy.interpolate import PchipInterpolator as PI
 _rk=PI([-90,-20,0,22,48,76,100,118,130,137],[.98,1.,1.,.97,.83,.60,.375,.20,.115,.07])
 def sh(a,h,o=0.):
-    a,h=np.broadcast_arrays(np.asarray(a,float),np.asarray(h,float));k=_rk(h);return HC+FH*(np.cos(a)*(54*k+o))[...,None]+RH*(np.sin(a)*(49*k+o))[...,None]+UH*h[...,None]
+    a,h=np.broadcast_arrays(np.asarray(a,float),np.asarray(h,float));k=_rk(h);return HC+FH*(np.cos(a)*(54*k+o))[...,None]+RH*(np.sin(a)*(49*k+o))[...,None]+UH*np.where(h>20,20+(h-20)*.80,h)[...,None]
 axs=lambda a,h:(lambda n:np.stack([np.cross(UH,n),UH,n]))(nrm(hout(sh(np.array([a]),np.array([h])))[0]))
 def helm(G):
     A=lambda U:(U*2-1)*np.pi;seams=np.array([.42,.42+np.pi/2,.42+np.pi,.42-np.pi/2])
@@ -36,7 +36,7 @@ def helm(G):
         h=np.linspace(12,128,40);P=sh(np.full(40,s),h,2.2);G.tube(P,np.interp(h,[12,40,128],[8.5,6.,2.6]),STEEL,'head',rb=1.9,up=hout(P)+UH*30,exp=5,m=14,name='strap',lw=.95,tb=-.10)
         for q in (24,44,64,84,103): G.ball(sh(np.array(s),np.array(float(q)),4.2),(2.7,2.7,2.),STEEL,'head',ax=axs(s,q),lw=.55,name='rivet',tb=.08)
     # the finial: a socket and a stub of spike
-    G.tube(np.array([HC+UH*h for h in (122,128,134,138,142,152,160)]),[8.4,7.6,6.4,8.2,5.4,3.6,.8],IRON,'head',m=16,name='finial',lw=1.05,tb=.06)
+    G.tube(np.array([HC+UH*(20+(h-20)*.80) for h in (122,128,134,138,142,152,160)]),[8.4,7.6,6.4,8.2,5.4,3.6,.8],IRON,'head',m=16,name='finial',lw=1.05,tb=.06)
     # the brow band
     G.sheet(lambda U,V_:sh(A(U),-5+22*V_,3.6+1.*np.sin(V_*np.pi)),130,8,3.,IRON,'head',out=hout,closed=True,name='brow band',uvs=(330,22),lw=1.15,tb=.03)
     for h in (-4.4,16.6): P=sh(np.linspace(0,2*np.pi,110),np.full(110,h),4.2);G.tube(P,1.8,IRON,'head',m=7,name='roll',lw=.6,tb=.10)
