@@ -18,3 +18,20 @@ For the animation side, in the true poses (this replaces the earlier M2 to M6 no
 - salute: hand and hilt before the face (Bladedancer, Bloodletter).
 - death: the Bloodletter's saw hand ends under his chin with the saw before his face; the Duelist's rapier runs 27 to 44 pixels into the floor, the Bladedancer's 9 to 20, the Executioner's sword 10.
 - sweep_cut: the Executioner's bare upper arm rises in front of his cape.
+
+## In motion, as the game draws them (grader, 2026-12-31, figures at 789070b45)
+All twelve `game_<figure>` sheets of each man seen large, all 16 cells, the turned views, the whole-figure sheets of both motion sets, and a look at fight size. S = seen at fight size, C = only large. All eight hands are the hands of their arms.
+
+| Man | Rest | Motion | Must be mended for A+ |
+|---|---|---|---|
+| Duelist | A | A- | front ankle; nape in death |
+| Bladedancer | A+ | A- | shirt under the sash; white flecks at the beard; front ankle in deep bends |
+| Bloodletter | A+ | A- | death: far shoulder, nape, strap end, thigh outside the apron |
+| Executioner | A+ | B+ | near arm against the cape |
+
+**Duelist, ours.** S small, at rest too: the front boot's leg ends in a torn zigzag on the shoe (foot_n, all 16); in deep bends a spur and a notch of background at the heel (2, 3, 4, 6, 8, 12, 15, 16). The drawing's boot is whole, so it is the cut between shin and foot. S small: death (neck 3, 4) the nape is a flat slab with a square corner behind the collar. C: dark notch on the front knee (knee_n 4); flap behind the far ankle (foot_f 3, 4, 6, 10). The remade sleeve is cloth in every motion.
+**Bladedancer, ours.** S: death (belt 3, 4) a white lump of shirt below the sash. S small: death (neck 3, 4) paper-white flecks between collar and beard. S small: spur and notch at the front heel (foot_n 2, 3, 4, 6, 7, 8, 12, 15, 16). C: square lights and dotted grain on the near sleeve: at fight size they are soft creases, not counted; a paper-white triangle in the collar (neck, most cells).
+**Bloodletter, ours.** S: death (shoulder_f 3, 4) the far shoulder is a loose ball behind the back. S small, death: the nape is a lump with lines like knuckles (neck 3, 4); the back strap ends in the air above the sash (elbow_n 3, 4); the front thigh comes out past the apron (knee_n 3, 4; milder 6, 9, 10, 11). C: wrist pinched in dagger_stab (elbow_f 2); soft outline at the far wrist and under the near elbow; corner at the heel (foot_n 2, 8, 12, 16).
+**Executioner, ours.** S: sweep_cut (shoulder_n 15) the upper arm starts with a cut edge in front of the cape, under the chin. S: en_garde, flurry, parry, riposte, salute, thrust (shoulder_n 6, 8, 11, 12, 13, 16) the cape's corner hangs over the arm as a claw with a soft smudge, a thin wedge of skin below it, the arm above it: two arms. C: square tab of the cape (shoulder_n 3, 4); heel (foot_n 2, 4, 6, 8, 12, 15, 16). The leather on his chest reads a little like bark: taste.
+**Motion:** rapiers and sword through the floor in death; the Duelist's dagger comes out in front of his far thigh in death; salute puts hand and hilt before the face (Bladedancer, Bloodletter); the Bloodletter's saw hand lies on his face in death; the plume crosses the raised hilt; feet off the floor in dodge and en_garde (en_garde stands on it in the new set).
+**The new motion set shows more, in our part:** the Executioner's whole bare arm with its round top lies outside the cape in dagger_stab, and again in riposte; the Bladedancer's unfinished chest shows as a patch of skin at the shirt's front edge in riposte, stance_attack and thrust. His folded sleeves there are the old ones: not judged. Make the zone sheets again with that set before calling anyone finished.
