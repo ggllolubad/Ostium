@@ -117,7 +117,14 @@ def writ(i):
     for q in k.parts: q[0].rot('x', 90); V = q[0].V
     up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1
     for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(0, .008, -d / 2 + .030)
-    b.parts += k.parts; return turn(b, lambda m: m.rot('y', (4, -2, -5)[i]).move(x, .014, z))
+    f_ = lambda m: m.rot('y', (4, -2, -5)[i]).move(x, .014, z); TAB['vow_%d' % i] = f_(Mesh(A([[-w * .45, .012, d * .43], [w * .45, .012, d * .43], [w * .45, .012, -d * .16], [-w * .45, .012, -d * .16]]), np.zeros((0, 3), int))).V.tolist(); b.parts += k.parts; return turn(b, f_)
+
+
+def sign():
+    """the board that hangs in from above on two chains, as in the church: where we are"""
+    b = kit.B(); w, h, x, y, z = .86, .215, -1.45, 1.285, 3.0; b.wood(roughen(box(-w / 2, w / 2, 0, h, 0, .026, .006, (14, 4, 1), .0010, 5), .0012, 30, 3), ('#5c4029', '#38260f'), 2.2, .5); [b.iron(box(s * w * .43 - .012, s * w * .43 + .012, -.004, h + .004, -.004, .030, .002), .3) for s in (-1, 1)]
+    for s in (-1, 1): b.iron(chain((s * w * .43, h + .004, .013), (s * w * .43, h + .6, .013), .034, .0045, 0, 3), .3)
+    f = lambda m: m.rot('x', -14).move(x, y, z); a = w * .40; TAB['sign'] = f(Mesh(A([[-a, h - .012, -.001], [a, h - .012, -.001], [a, .012, -.001], [-a, .012, -.001]]), np.zeros((0, 3), int))).V.tolist(); return turn(b, f)
 
 
 def spread():
@@ -132,7 +139,7 @@ def spread():
     return b
 STEP = (.22, .66, 1.10)
 import table_kit as tk
-T = dict(waystone=(LAMP, waystone), knife=(OVER, knife), whet=(OVER, whet), rope=(OVER, rope), book=(OVER, book)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread)}); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
+T = dict(waystone=(LAMP, waystone), knife=(OVER, knife), whet=(OVER, whet), rope=(OVER, rope), book=(OVER, book)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign)}); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
 
 
 def one(a):
@@ -140,7 +147,7 @@ def one(a):
     if isinstance(f, str):                                                                # a thing the game has, drawn for this place at its full fineness
         import spoils
         s = tc.Cam(**J['camera']).stage(A((GX[int(n[-1])], .014, 2.02))); pl = dict(at=[float(s[0]), float(s[1])], y=.014, m=(.27, .24, .215, .235)[int(n[-1])], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, f, pl, 3.2); import cv2; sh = np.clip(cv2.GaussianBlur(sh, (0, 0), 3).astype(float) / .88, 0, 255).astype(np.uint8); Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; return n, w
-    b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = (0.0, .0, 4.42) if n == 'waystone' else (MID[0], .012, MID[1]) if n.startswith(('knife', 'hammer')) else (float(V[:, 0].mean()), .012, float(V[:, 2].mean())); s = tc.Cam(**J['camera']).stage(A(at)); pl = dict(at=[float(s[0]), float(s[1])], y=at[1], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, 3.2 if n[:3] in ('way', 'vow', 'spr') else 2.4)
+    b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = (0.0, .0, 4.42) if n == 'waystone' else (MID[0], .012, MID[1]) if n.startswith(('knife', 'hammer')) else (float(V[:, 0].mean()), .012, float(V[:, 2].mean())); s = tc.Cam(**J['camera']).stage(A(at)); pl = dict(at=[float(s[0]), float(s[1])], y=at[1], ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, 3.2 if n[:3] in ('way', 'vow', 'spr', 'sig') else 2.4)
     Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; w['m'] = list(at); w['face'] = TAB.get(n); return n, w
 
 
