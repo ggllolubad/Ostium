@@ -112,6 +112,8 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 
 - 2026-12-31, Bloodletter's smock, *found by the coordinator, missed by the maker*: when the apron swung away, the linen behind it had a hard L-shaped line, a grey band, a step in the hem and a blood run cut off straight: the cloth had been draped over the thigh behind the apron, where nobody would see it. **What is hidden behind a loose piece is judged as if it were the front:** plain, whole, one hem, one tone. Look at the loose sheet at both limits for exactly that. `skirt(plain=(from, to))` makes the hidden part so.
 
+- 2026-12-31, the four Bulwarks, *found by laying rest beside rest and by looking at single layers*: every spike and peg at a knee or a hem was a plate or lining on the WRONG bone (the far knee's upper lames on the thigh, their cop on the shin): ask which bone each edge is on before reshaping it. A piece moved to another bone changes what is cast on to it (the Ironwarden's fur came out smoother, because the ruff no longer lay on it): name the new bone wherever the old one was asked for.
+
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |
 |---|---|---|---|---|

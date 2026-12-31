@@ -19,7 +19,7 @@ FIG='ironwarden'
 ORDER=[('00_cloak','pelt_tail'),('00_pelt','pelt'),('01_upperarm_f','forearm_f'),('01_shoulder_f','upperarm_f'),('04_foot_f','foot_f'),('02_thigh_f','thigh_f'),('03_shin_f','shin_f'),('07_foot_n','foot_n'),('05_thigh_n','thigh_n'),('06_shin_n','shin_n'),('08_torso','torso'),('09_pelvis','pelvis'),('09_skirt_b','skirt_b'),('09_skirt_f','skirt_f'),('09_skirt_n','skirt_n'),('09_tongue','tongue'),('09_belt','pelvis'),('09_badge','badge'),('09_pouch','pouch'),('11_head','head'),('11_ruff_f','ruff_f'),('12_door','door'),('12_rag','rag'),('13_upperarm_n','upperarm_n'),('13_mantle','mantle'),('14_torso','collar'),('15_forearm_n','forearm_n'),('16_mace','mace'),('16_wrist','wrist'),('17_hand_n','hand_n')]
 NEW=('00_pelt','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_belt','09_badge','09_pouch','11_ruff_f','12_rag','13_mantle','16_wrist');_BL=('belt','mount','buckle')
 _SK=dict(g=.35,z=.5,max=7.,i=.5,f=2.2)   # heavy: mail over a hide
-RIGS={FIG:dict(plain=('pelvis','skirt_b','skirt_f','skirt_n'),free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,new=NEW,z=places(ORDER,NEW),whole=('15_forearm_n','17_hand_n','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_badge','09_pouch','12_rag','16_wrist','00_cloak'),rigbone=dict(collar='torso',ruff_f='torso',mantle='torso'),group=dict(collar='body',mantle='body',ruff_f='body',rag='door',wrist='arm'),pick={'09_belt':_BL},leave={'09_pelvis':_BL},
+RIGS={FIG:dict(floor=dict(pelt=(('cloak fur',),(352.,322.),.85,.08)),plain=('pelvis','skirt_b','skirt_f','skirt_n'),free={'far leg':.6},key='bulwark__ironwarden',order=ORDER,new=NEW,z=places(ORDER,NEW),whole=('15_forearm_n','17_hand_n','09_skirt_b','09_skirt_f','09_skirt_n','09_tongue','09_badge','09_pouch','12_rag','16_wrist','00_cloak'),rigbone=dict(collar='torso',ruff_f='torso',mantle='torso'),group=dict(collar='body',mantle='body',ruff_f='body',rag='door',wrist='arm'),pick={'09_belt':_BL},leave={'09_pelvis':_BL},
  loose=dict(pelt=('torso','cloth',dict(g=.4,z=.5,max=9.,i=.5,f=1.8)),pelt_tail=('pelt','cloth',dict(g=.55,z=.42,max=20.)),skirt_b=('pelvis','cloth',_SK),skirt_f=('pelvis','cloth',_SK),skirt_n=('pelvis','cloth',_SK),tongue=('pelvis','stiff',dict(max=12.)),badge=('pelvis','weight',dict(max=24.)),pouch=('pelvis','weight',dict(g=.7,max=12.,i=.45)),wrist=('mace','strand',dict(g=.8,max=60.)),rag=('door','cloth',dict(g=.6,max=24.))))}
 GREY,TAWNY,HIDEL=33,32,29
 WIND=nrm(V(1.,.16,.30))
@@ -101,7 +101,7 @@ def cloak(G):
     return cl
 def ruff(G):
     """the shoulders of the hide, doubled over: long hair, and the clasp before it. It lies on the hide of the near arm, and is drawn after it"""
-    I=caster(G,('torso','upperarm_n'),skip=('mantle',))
+    I=caster(G,('torso','upperarm_n','mantle'),skip=('mantle',))
     def rf(U,V_):
         a=.62+(2*np.pi-1.35)*U;t=V_;h=554-14*np.cos(a)-(40+10*np.sin(a)**2)*t**1.3;P=trunk(a,np.minimum(h,552.),2+30*np.sin(np.clip(t*1.15+.12,0,1)*np.pi/2)+2*np.sin(a*7))+UP*np.maximum(h-552,0)[...,None]
         d=nrm(OUT(P)*np.array([1.,1,1])+UP*60.);sh_=P.shape;Q=lie(I,P.reshape(-1,3),d.reshape(-1,3),7.,back=110,sm=0).reshape(sh_);g=((Q-P)*d).sum(-1);return P+d*(np.clip(g,0,46)*(.12+.88*ss(.05,.60,V_)))[...,None]
@@ -191,9 +191,10 @@ def loose_things(G):
     Y=326.;cut_at(G,next(q for q in P if q['name']=='cloak'),Y,20.,'pelt_tail',0.);comb(G,[q for q in P if q['name']=='cloak fur'],lambda v:['pelt_tail' if y<Y else None for y in v[:,1]])
     z=np.vstack([q['V'] for q in P if q['name']=='cloak']);z=z[np.abs(z[:,1]-Y)<8].mean(0);hang(G,'pelt',V(-24,524,0),shades=True);hang(G,'pelt_tail',z+UP*8,shades=True)
     # mail, hide and hem in three pieces side by side
-    pn=[('skirt_b',1.35,2.80,1),('skirt_f',-.90,.35,2),('skirt_n',.35,1.35,3)]
-    parted(G,next(q for q in P if q['name']=='coat'),lambda q:q['uv'][:,0]/560*2*np.pi,pn,OUT,grp=None);parted(G,next(q for q in P if q['name']=='mail'),lambda q:q['uv'][:,0]/620*2*np.pi,pn,OUT)
-    comb(G,[q for q in P if q['name']=='hem'],lambda v:[next((b for b,u,w,_ in pn if u<=x<w),None) for x in ang(v)])
+    pn=[('skirt_b',1.35,3.6,1),('skirt_f',-1.70,.35,2),('skirt_n',.35,1.35,3)]
+    p2=[('skirt_b',1.26,3.6,1),('skirt_f',-1.70,.44,2),('skirt_n',.44,1.26,3)]   # hide and hem end a little within the mail's edge: where they looked out beside it, it got a line
+    parted(G,next(q for q in P if q['name']=='coat'),lambda q:q['uv'][:,0]/560*2*np.pi,p2,OUT,grp=None);parted(G,next(q for q in P if q['name']=='mail'),lambda q:q['uv'][:,0]/620*2*np.pi,pn,OUT)
+    comb(G,[q for q in P if q['name']=='hem'],lambda v:[next((b for b,u,w,_ in p2 if u<=x<w or u<=x+2*np.pi<w),None) for x in ang(v)])
     for b,a in (('skirt_b',2.0),('skirt_f',-.2),('skirt_n',.85)): hang(G,b,trunk(np.array(a),np.array(346.),0.)*V(.7,1,.7),shades=True)
     BW.belt_things(G);BW.loosen(G,'rag','rag',G.rag_at);BW.loosen(G,'wrist','wrist',G.wrist_at)
 def make(name=FIG):

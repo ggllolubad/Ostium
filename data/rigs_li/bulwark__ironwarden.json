@@ -146,20 +146,177 @@
 116.88
 ],
 "parent": "torso"
+},
+"pelt": {
+"pivot": [
+143.23,
+160.18
+],
+"parent": "torso",
+"dyn": {
+"g": 0.4,
+"z": 0.5,
+"max": 9.0,
+"i": 0.5,
+"f": 1.8
+}
+},
+"pelt_tail": {
+"pivot": [
+82.63,
+273.51
+],
+"parent": "pelt",
+"dyn": {
+"g": 0.55,
+"z": 0.42,
+"max": 20.0,
+"i": 0.9,
+"f": 1.6
+}
+},
+"skirt_b": {
+"pivot": [
+131.99,
+266.4
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 7.0,
+"i": 0.5,
+"f": 2.2
+}
+},
+"skirt_f": {
+"pivot": [
+193.61,
+266.4
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 7.0,
+"i": 0.5,
+"f": 2.2
+}
+},
+"skirt_n": {
+"pivot": [
+166.1,
+266.4
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 7.0,
+"i": 0.5,
+"f": 2.2
+}
+},
+"tongue": {
+"pivot": [
+182.15,
+267.6
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.35,
+"z": 0.5,
+"max": 12.0,
+"i": 0.5,
+"f": 3.0
+}
+},
+"badge": {
+"pivot": [
+155.13,
+266.4
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.85,
+"z": 0.42,
+"max": 24.0,
+"i": 0.6,
+"f": 1.4
+}
+},
+"pouch": {
+"pivot": [
+121.75,
+266.4
+],
+"parent": "pelvis",
+"dyn": {
+"g": 0.7,
+"z": 0.42,
+"max": 12.0,
+"i": 0.45,
+"f": 1.4
+}
+},
+"wrist": {
+"pivot": [
+190.88,
+264.92
+],
+"parent": "mace",
+"dyn": {
+"g": 0.8,
+"z": 0.36,
+"max": 60.0,
+"i": 0.9,
+"f": 1.5
+}
+},
+"rag": {
+"pivot": [
+304.46,
+267.6
+],
+"parent": "door",
+"dyn": {
+"g": 0.6,
+"z": 0.38,
+"max": 24.0,
+"i": 0.9,
+"f": 1.6
+}
 }
 },
 "layers": [
 {
 "name": "00_cloak",
-"bone": "torso",
+"bone": "pelt_tail",
 "z": 0,
 "pos": [
 29.33,
+262.0
+],
+"size": [
+78.67,
+118.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "00_pelt",
+"bone": "pelt",
+"z": 0.01,
+"pos": [
+45.33,
 141.33
 ],
 "size": [
-182.67,
-238.67
+166.67,
+178.67
 ],
 "shade": [
 "upperarm_n",
@@ -219,7 +376,7 @@
 264.0
 ],
 "size": [
-88.0,
+82.67,
 110.0
 ],
 "shade": [
@@ -234,11 +391,11 @@
 "z": 5,
 "pos": [
 178.67,
-337.33
+336.0
 ],
 "size": [
 71.33,
-114.67
+116.0
 ],
 "shade": [
 "thigh_f",
@@ -307,12 +464,131 @@
 "bone": "pelvis",
 "z": 10,
 "pos": [
+120.0,
+333.33
+],
+"size": [
+66.67,
+30.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_skirt_b",
+"bone": "skirt_b",
+"z": 10.01,
+"pos": [
 87.33,
+260.0
+],
+"size": [
+82.0,
+116.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_skirt_f",
+"bone": "skirt_f",
+"z": 10.02,
+"pos": [
+168.67,
+260.0
+],
+"size": [
+78.0,
+109.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_skirt_n",
+"bone": "skirt_n",
+"z": 10.03,
+"pos": [
+140.67,
+260.0
+],
+"size": [
+74.67,
+117.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_tongue",
+"bone": "tongue",
+"z": 10.04,
+"pos": [
+172.67,
+267.33
+],
+"size": [
+21.33,
+43.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_belt",
+"bone": "pelvis",
+"z": 10.05,
+"pos": [
+109.33,
 255.33
 ],
 "size": [
-157.33,
-122.0
+109.33,
+28.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_badge",
+"bone": "badge",
+"z": 10.06,
+"pos": [
+147.33,
+260.67
+],
+"size": [
+16.67,
+50.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "09_pouch",
+"bone": "pouch",
+"z": 10.07,
+"pos": [
+96.67,
+251.33
+],
+"size": [
+30.0,
+56.67
 ],
 "shade": [
 "upperarm_n",
@@ -337,6 +613,23 @@
 ]
 },
 {
+"name": "11_ruff_f",
+"bone": "torso",
+"z": 11.01,
+"pos": [
+165.33,
+138.0
+],
+"size": [
+85.33,
+68.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
 "name": "12_door",
 "bone": "door",
 "z": 12,
@@ -354,16 +647,50 @@
 ]
 },
 {
+"name": "12_rag",
+"bone": "rag",
+"z": 12.01,
+"pos": [
+295.33,
+268.0
+],
+"size": [
+17.33,
+92.0
+],
+"shade": [
+"door",
+"upperarm_n"
+]
+},
+{
 "name": "13_upperarm_n",
 "bone": "upperarm_n",
 "z": 13,
+"pos": [
+104.67,
+134.67
+],
+"size": [
+76.67,
+104.67
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "13_mantle",
+"bone": "torso",
+"z": 13.01,
 "pos": [
 88.0,
 124.0
 ],
 "size": [
-110.67,
-115.33
+108.67,
+70.0
 ],
 "shade": [
 "upperarm_n",
@@ -379,8 +706,8 @@
 118.67
 ],
 "size": [
-159.33,
-87.33
+116.0,
+62.67
 ],
 "shade": [
 "upperarm_n",
@@ -409,12 +736,29 @@
 "bone": "mace",
 "z": 16,
 "pos": [
-180.0,
+184.0,
 90.0
 ],
 "size": [
-93.33,
-208.0
+89.33,
+185.33
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "16_wrist",
+"bone": "wrist",
+"z": 16.01,
+"pos": [
+180.0,
+261.33
+],
+"size": [
+21.33,
+36.67
 ],
 "shade": [
 "upperarm_n",
@@ -441,5 +785,17 @@
 ],
 "relit": true,
 "px": 1.5,
-"solid": true
+"solid": true,
+"loose": {
+"pelt": "cloth",
+"pelt_tail": "cloth",
+"skirt_b": "cloth",
+"skirt_f": "cloth",
+"skirt_n": "cloth",
+"tongue": "stiff",
+"badge": "weight",
+"pouch": "weight",
+"wrist": "strand",
+"rag": "cloth"
+}
 }
