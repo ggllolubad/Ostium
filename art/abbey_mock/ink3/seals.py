@@ -11,7 +11,7 @@ from menus_mock import *
 import cv2
 from kit import split
 TAU = 2 * np.pi; R0 = .052; N = 20; FPS = 24; CRACK = 5
-WAX = {'plain': ('#b83a2c', None), 'copper': ('#8e2820', ('#f59a5c', '#9c4f28')), 'silver': ('#a02c26', ('#e6ecf6', '#8a93a4')), 'gold': ('#98241f', ('#f6cc58', '#94691e')), 'black': ('#2a2028', ('#ffd45c', '#9c6c1a'))}
+WAX = {'plain': ('#b83a2c', None), 'copper': ('#6a2418', ('#ff9d58', '#a4501f')), 'silver': ('#a02c26', ('#e6ecf6', '#8a93a4')), 'gold': ('#98241f', ('#f6cc58', '#94691e')), 'black': ('#2a2028', ('#ffd45c', '#9c6c1a'))}
 noi = lambda P, s: geo.noise(np.asarray(P, float), s)
 
 

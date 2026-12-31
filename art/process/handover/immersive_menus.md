@@ -67,3 +67,13 @@ The rules are finished and on this branch, folded in from `endless-mode` as one 
 - **Flicker:** a stone's tone comes from its part number (`geo._pid`). Anything built before the walls whose number of parts changes from frame to frame gives every stone a new tone. `scene()` calls `state()` first, then sets the count to 1. Measure a strip of bare wall from frame to frame before calling a film done: steady is under 10 thousandths.
 - **Next pages, mockups only:** `menus_home.py home|fallen|cards`. Defeat way B (the world's own floor) was put together in the game from CampScene, `charter` and `sign`. Waiting for Cole's answers. In the game the door behind them should swing shut as they come home.
 - Still open from the reviewer: the smallest print on the waystone's vows, card rules on the path's cards.
+
+## The end of a descent and the new cards (night of 2026-12-30)
+Cole's words, 21:13: homecoming good but turn the pages toward the viewer, the same on defeat; defeat joins the snuffed candles with what was lost; new cards lovely, rarity as glitter dry-brushed on the wax.
+- **Homecoming** (`scripts/home_page.gd` `_table`): the church table again (SettingOut kind `home`). The two scrolls are turned to the middle; pointing at one or pressing it holds it up large (`_hold_up`). Trophy on the pillow, Ostia as stacks (`heapc_<n>`), a name card and a snuffed candle for whoever comes home Shattered.
+- **Defeat** (`_fallen`): the floor of the world they fell in. Candles go out one after another. In the middle lies what each one carried (`carry_<calling>`).
+- **What is really lost** (`Run.left_below()`): an ordinary fall brings the finds home. Finds stay below only after a fall on a pressed-on second descent, an endless fall since the last waystone, or turning back. Only then do lost finds lie in the pile and the slip counts them. Do not show a loss the rules do not make.
+- **New cards** (`scripts/sealed_cards.gd`): eight to a cloth, the game's own card back under a wax seal. Common plain red, uncommon copper, rare silver, path card gold, legendary gold on black. Press breaks the wax, the pieces fly clear, the card turns.
+- **Seals** are drawn by `ink3/seals.py` (20 frames for each finish, one `seals.json` for all). Drawn finish by finish on GitHub each writes `seals_<finish>.json`: merge their `rect` into `seals.json` and delete the parts.
+- **Ostia stacks**: `menus_set.py homeheap`, fetch, then `menus_set.py calm_heapc` exactly once on the fresh files (it cuts the stacks from the table; run twice it eats them). Look at all ten afterwards.
+- Pictures and film: `tests/end_shot.gd` (home, home_loss, turned, fell, fell_second, cards, cards_open, cards_one, film). Rules: `tests/end_test.gd`.
