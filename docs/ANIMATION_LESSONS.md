@@ -61,6 +61,7 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 17 | What a clip asks for is laid over the waiting still there under it: take that off, or it is done twice | me, Barnacle Knight | a new resting pose far from the drawn one | small acts near rest | tool: `over()` in `revamp_foes.py` | 2 |
 | 18 | One clock for a fight | grader (vanishing lights) | real time and film time ran apart | menus | tool: `RoomLight.clock` | 1 |
 | 19 | Wet, heavy things swing late and little | me, the Knight's tabard | one number for all cloth | | tool: `max`, `z`, `air` on a loose thing | 1 |
+| 21 | What swings has a furthest point: weed 30 degrees, wet cloth 20, a beard 12, a charm 14 to 55, and no part of a drawing may fold or smear | grader, five figures | one number for a kind; looked at the best frame | a float on a line | tool: `max` on a thing in `loose.py` | 1 |
 | 20 | An outline is read as whatever it most looks like: check every held shape for a rude or silly one | grader, held water | a lump and two drops | | sentence | 1 |
 
 ## 3. Log
@@ -84,13 +85,22 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, `anim_check.gd`, *mine*: after a change it found no jumps on anyone, where it had found 57 the minute before. It was reading radians as degrees. **A check that goes quiet all at once is broken until shown otherwise.**
 - 2026-12-31, Thrall and Knight, check JUMP, *missed*: joints turning 75 to 160 degrees in a frame in clips that three grades had passed. The check pays.
 
+- 2026-12-31, all seven, grader, *new*, made by the physics itself: the Thrall's hat weed stood out like a trunk, his beard became a beak, the Elementalist's shoulder cape folded into a spike,
+  the Knight's shield weed smeared into a triangle, the Duelist's black scabbard was listed as cloth. Limits lowered, the beard and the cape take hold lower down. Cause: I gave each kind one
+  number and looked at the liveliest frame with pleasure instead of the worst one with care. **After adding anything that swings, film the hardest blow and look for the frame where it is furthest out.** Rule 21.
+- 2026-12-31, Elementalist, grader, *known* (rule 13): a water ward for a friend in front of him still passes through his own head, because the hand is behind him as it lets go. **Open.** Look: the gift, 2 frames apart.
+- 2026-12-31, Clock Sentry, grader, *known* (rule 12): the spike crosses the target's waist and the blade only grazes his leg. **Open.**
+- 2026-12-31, Bulwark, grader, *new*: his front foot pokes out past his door in a step. **Open.** Feet of one who stands behind something stay behind it.
+- 2026-12-31, all, *mine*: figures were graded at first on the thing that had been asked for only. Ask the grader every time for the whole figure as well.
+
 ## 4. Scoreboard
 
 | Batch | First grade | Rounds | Now | Known faults when handed over |
 |---|---|---|---|---|
 | Six test fighters, motion | C+ to B | 3 | A- (elements round: steps B+) | not counted |
 | Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
-| Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2, regrade due | | 1 |
+| Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2 | swing B+, sword A-, idles B+, feet B+, casts B | 1 |
+| Loose things by physics, seven figures | B- | 1, tuned after, not graded again | open | 0 |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

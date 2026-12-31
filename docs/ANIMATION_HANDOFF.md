@@ -6,16 +6,29 @@ Branch `motion-revamp`. Nothing of it is on `living-ink`; ask Cole before that. 
 The six fighters were only the test of the look. He asked whether that is understood because six took long: work in batches, one film for each batch.
 
 ## Done, and working for everyone
-- Elements and the fifteen Conjunctions: simulated sheets (`tools/fx/gas_sim.py`, `water_sim.py` -> `assets/fx/`), lit by the room, marks on bodies (`fx_touch.gdshaderinc`), stains on the floor (`StageLight.stain`).
-- Tempers for all 290 enemies and the heroes (`tools/anim/character.py`), weight, real steps, blows that land on the body, grips.
-- Own new idles and attacks: Bulwark, Duelist, Elementalist, Drowned Thrall, Barnacle Knight, Brine Siren.
+- Elements and the fifteen Conjunctions: simulated sheets (`tools/fx/gas_sim.py`, `water_sim.py` -> `assets/fx/`), lit by the room, marks on bodies and floor. Wards and gifts made of the element (`Elements.wall`, `SpellFx.gift`).
+- Every cast leaves from the hand, thing or mouth it is cast with (`MotionPlayer.cast_from`; the Elementalist: out of the course he holds, `UiUnit._palm`).
+- Tempers for all 290 enemies and the heroes, weight, real steps with feet that roll (`gait_foot`), a change of rank is walked (`shift`), blows that land on the body, grips.
+- Hair, capes, veils and banners flow (`_resolve_flow`, on by the bone's name). Loose things painted on a bigger part swing (`tools/anim/loose.py`, `_loose`): **listed for seven figures only.**
+- The learning loop: `docs/ANIMATION_LESSONS.md`, `tests/anim_check.gd`, `tests/close_film.gd`, `tools/anim/whole.py`. Read it first, follow it, add to it.
+- Own new idles and attacks: Bulwark, Duelist, Elementalist, Drowned Thrall, Barnacle Knight, Brine Siren, Clock Sentry.
+
+## Open on those seven (grader, 2026-12-31): mend these before or with the next batch
+1. Elementalist's gift to a friend passes through his own head (release while the hand is behind him).
+2. Sentry's Tock: the axe blade should bite, not the spike; one step closer.
+3. Bulwark's front foot shows past his door in a step.
+4. Too stiff: the Duelist's cape in the lunge; the Bulwark's bedroll and pouch.
+5. Look again at the loose things tuned last (Thrall's hat weed and beard, Knight's shield weed, amulet, shoulder cape): not graded since.
+6. For the 3D team: the Siren's jaw must be able to shut; one lock of her hair stands up like an aerial; near hands of pole-arm figures need a closed fist; loose things as pieces of their own if they can.
 
 ## To do, in this order (the first three do not wait on the 3D figures)
+0. **Bring `motion-revamp` up to `living-ink`** (merge living-ink INTO this branch, never the other way): all 70 fight rooms were drawn again there, the Tips book and more. Run the gate after it.
 1. **Rooms.** All in `data/rooms/*_stage.json`. List what in each could move: water (streams, pools, drips, sea), fire and lamps, smoke, cloth, chains, snow, leaves, small life. Paint a mask of the moving thing from the room's own
    model, and move it with the sheets and shaders above. Water first: baths, mire, coast, grotto, fleet, fen. A mockup film of one room goes to Cole before the rest.
 2. **Campfire** (`scripts/camp_fire.gd`): his words, "looks like slices of fire moving side to side". Use the simulated fire (`Elements.flame`, `fire_hold`). Leave the resting figures alone for now.
 3. **Abbey people**: they do not move at all. An idle of their trade for each, by temper.
-4. **Other heroes, then enemies**, in groups by temper, rulers and heroes with the most of their own. 231 of 290 enemies have a set file from before; the rest share one. Final elbow and grip polish waits for each figure's 3D version on
+4. **Other heroes, then enemies**, in groups by temper, rulers and heroes with the most of their own. 231 of 290 enemies have a set file from before; the rest share one. For each: whole.py, loose.py, a brief, its own idle, its blows, anim_check. `anim_check.gd -- everyone` on
+   2026-12-31: not looked at whole 292, mostly still 113, jaw that does not move 46, a joint that snaps 42, long weapon in one hand 10, weapon against its own arm 6. Final elbow and grip polish waits for each figure's 3D version on
    `art-3d`. Skip the Thorn Knight for now. Do not rename joints, or tie a motion to layer names or picture sizes.
 
 ## Decisions waiting on Cole

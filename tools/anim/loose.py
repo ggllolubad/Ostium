@@ -37,23 +37,23 @@ LOOSE = {
        
         L("weed on the belt, front", "pelvis", "strand", 230, 368, 230, 421, 10), L("weed on the belt", "pelvis", "strand", 292, 368, 292, 419, 10),
         L("scabbard", "pelvis", "stiff", 331, 366, 389, 512, 13, max=9),
-        L("weed on the shield 1", "shield", "strand", 151, 448, 149, 492, 9), L("weed on the shield 2", "shield", "strand", 170, 448, 168, 536, 10), L("weed on the shield 3", "shield", "strand", 189, 446, 186, 502, 9),
+        L("weed on the shield 1", "shield", "strand", 151, 448, 149, 492, 7, max=24, z=0.4), L("weed on the shield 2", "shield", "strand", 170, 448, 168, 536, 8, max=28, z=0.4), L("weed on the shield 3", "shield", "strand", 189, 446, 186, 502, 7, max=24, z=0.4),
         L("weed on the foot", "foot_n", "strand", 371, 602, 370, 633, 8)],
     "thrall": [
-        L("weed, near", "head", "strand", 162, 165, 160, 217, 9), L("weed, far", "head", "strand", 117, 152, 115, 229, 9), B("beard", "head", "strand", 122, 182, 154, 202),
+        L("weed, near", "head", "strand", 162, 165, 160, 217, 9, max=24, z=0.42), L("weed, far", "head", "strand", 117, 152, 115, 229, 9, max=26, z=0.42), B("beard", "head", "strand", 122, 190, 154, 203, max=12, z=0.5),
         R("belly", "torso", 160, 286, 58, 44), L("rope end", "pelvis", "strand", 228, 308, 227, 352, 10), L("net and float", "boat_hook", "chain", 35, 236, 35, 293, 13),
         B("trouser rags", "shin_f", "cloth", 124, 414, 168, 443)],
     "siren": [
         L("side fin", "tail_2", "fin", 215, 384, 187, 371, 15)],
     "clock_sentry": [],
     "duelist": [
-        L("sash, red", "pelvis", "cloth", 144, 262, 131, 374, 14), L("sash, black", "pelvis", "cloth", 140, 270, 103, 367, 11), L("padlock", "pelvis", "chain", 177, 266, 177, 291, 7)],
+        L("sash, red", "pelvis", "cloth", 144, 262, 131, 374, 14), L("scabbard, black", "pelvis", "stiff", 140, 270, 103, 367, 11, max=8), L("padlock", "pelvis", "chain", 177, 266, 177, 291, 7)],
     "bulwark": [
-        B("mail skirt", "pelvis", "mail", 101, 286, 240, 358), L("pouch", "torso", "weight", 129, 262, 129, 301, 14), L("padlock", "torso", "chain", 165, 279, 165, 307, 8),
+        B("mail skirt", "pelvis", "mail", 101, 286, 240, 358, z=0.30, air=0.5), L("pouch", "torso", "weight", 129, 262, 129, 301, 14), L("padlock", "torso", "chain", 165, 279, 165, 307, 8),
         L("red rag on the door", "door", "cloth", 303, 290, 308, 365, 12)],
     "elementalist": [
-        B("shoulder cape", "torso", "cloth", 118, 164, 178, 207), L("red tassel", "torso", "strand", 129, 272, 127, 305, 9), L("charm", "torso", "chain", 144, 274, 144, 294, 6),
-        L("bottle", "torso", "chain", 194, 271, 194, 301, 7), L("amulet", "torso", "chain", 181, 266, 178, 381, 13), B("hem of the robe", "skirt", "cloth", 99, 372, 254, 459)],
+        B("shoulder cape", "torso", "cloth", 118, 184, 176, 207, max=13, z=0.5), L("red tassel", "torso", "strand", 129, 272, 127, 305, 9), L("charm", "torso", "chain", 144, 274, 144, 294, 6),
+        L("bottle", "torso", "chain", 194, 271, 194, 301, 7), L("amulet", "torso", "weight", 181, 266, 178, 381, 13, max=14, z=0.3), B("hem of the robe", "skirt", "cloth", 99, 372, 254, 459)],
 }
 
 if __name__ == "__main__":
