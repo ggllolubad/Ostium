@@ -14,7 +14,7 @@ T = os.environ.get('FT', '/home/claude/team/tmp/rooms_low/'); os.makedirs(T, exi
 S, RAYS, TOP, A, JOIN, END = 3.5, 2.5, 440, 468, 480, 624   # the pen needs some rows above what is kept; rays a unit; first row drawn, first kept, where the picture ends, last
 SOFT = 'silence_boss silence_rift silence_camp silence_tundra rime_glacier'.split()   # near snow that lies lower than the floor behind it: it melts into the ground below the join
 DEF = os.environ.get('RK3_DEF', '-DUNITE=1').split()   # the middle things and the near frame take the room's light (room3/unite.h)
-RAG = 'hive_spires spire_dome spire_orrery'.split()   # a pole or chains near us: the foot ends unevenly
+RAG = 'spire_dome spire_orrery'.split()   # a pole or chains near us: the foot ends unevenly
 SOFTX = {'silence_boss': '700'}   # only what lies right of this melts: the bone arch at the left stands
 px = lambda v: int(round(v * S)); ov = px(JOIN) - px(A)
 
