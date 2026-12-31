@@ -313,11 +313,11 @@
 "bone": "forearm_f",
 "z": 1,
 "pos": [
-220.67,
+221.33,
 210.67
 ],
 "size": [
-63.33,
+62.67,
 56.67
 ]
 },
@@ -450,11 +450,11 @@
 "z": 10,
 "pos": [
 72.0,
-261.33
+270.0
 ],
 "size": [
 186.0,
-107.33
+98.67
 ],
 "shade": [
 "upperarm_n",
@@ -632,6 +632,40 @@
 ]
 },
 {
+"name": "12_lock",
+"bone": "lock",
+"z": 11.01,
+"pos": [
+189.33,
+178.0
+],
+"size": [
+25.33,
+36.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
+"name": "12_chain",
+"bone": "torso",
+"z": 11.02,
+"pos": [
+110.0,
+131.33
+],
+"size": [
+141.33,
+100.0
+],
+"shade": [
+"upperarm_n",
+"forearm_n"
+]
+},
+{
 "name": "12_door",
 "bone": "door",
 "z": 12,
@@ -663,40 +697,6 @@
 "shade": [
 "door",
 "upperarm_n"
-]
-},
-{
-"name": "12_lock",
-"bone": "lock",
-"z": 12.02,
-"pos": [
-189.33,
-178.0
-],
-"size": [
-25.33,
-36.0
-],
-"shade": [
-"upperarm_n",
-"forearm_n"
-]
-},
-{
-"name": "12_chain",
-"bone": "torso",
-"z": 12.03,
-"pos": [
-110.0,
-131.33
-],
-"size": [
-141.33,
-100.0
-],
-"shade": [
-"upperarm_n",
-"forearm_n"
 ]
 },
 {
