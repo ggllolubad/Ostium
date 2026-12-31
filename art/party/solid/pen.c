@@ -128,7 +128,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
     f n1=fb(rx*.05f,ry*.05f,rz*.05f+12);mixc(c,.33f*z,.21f*z,.15f*z,ss(.60f,.70f,n1)*.22f);
     f G_=2.1f;i32 X=(i32)floorf(rx/G_),Y=(i32)floorf(ry/G_),Z=(i32)floorf(rz/G_);if(h1(X,Y,Z+700)>.982f){f px=(X+.5f)*G_-rx,py=(Y+.5f)*G_-ry;mixc(c,.30f*z,.16f*z,.12f*z,(1-ss(.20f,.45f,sqrtf(px*px+py*py)))*.35f);}}
   if(LTHR){ // rubbed: the paler hide comes through where it bends and knocks (wr), never in patches of its own
-    f n=fb(rx*.095f+rnd*5,ry*.095f,rz*.095f);f k=ss(.49f,.60f,n*.55f+wr*.62f);f z=cl(.34f+tn*.95f,.28f,1.25f);mixc(c,(m==39?.66f:.50f)*z,(m==39?.50f:.40f)*z,(m==39?.35f:.31f)*z,k*.55f);
+    f X_=.8f*rx+.6f*ry,Y_=-.48f*rx+.64f*ry+.6f*rz,Z_=.36f*rx-.48f*ry+.8f*rz;f n=vn(X_*.10f+rnd*5,Y_*.10f,Z_*.10f)*.62f+vn(Y_*.27f+3,Z_*.27f,X_*.27f)*.38f;f k=ss(.49f,.60f,n*.55f+wr*.62f);f z=cl(.34f+tn*.95f,.28f,1.25f);mixc(c,(m==39?.66f:.50f)*z,(m==39?.50f:.40f)*z,(m==39?.35f:.31f)*z,k*.55f);
     f k2=ss(.0f,.8f,-wr)*(.5f+.5f*n);mixc(c,c[0]*.62f,c[1]*.58f,c[2]*.54f,k2*.8f);}
   if(WOOLLY||m==36){f n=fb(rx*.12f+rnd*5,ry*.12f,rz*.12f);f k=ss(.44f,.62f,n*.5f+wr*.5f);if(m!=36)mixc(c,c[0]*1.20f,c[1]*1.18f,c[2]*1.12f,k*.45f);f k2=cl(-wr,0,1)*(.35f+.9f*n);mixc(c,c[0]*.66f,c[1]*.60f,c[2]*.52f,k2);}
   if(m==4){mixc(c,.42f,.38f,.31f,ss(.57f,.63f,fb(rx*.03f,ry*.02f,rz*.03f+4))*.35f);}

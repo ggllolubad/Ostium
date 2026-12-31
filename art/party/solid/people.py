@@ -164,7 +164,7 @@ class Head:
             for i in range(11):
                 v=i/10;a=V(12.5-4.5*v,10.5-6.5*v,z*29.);b=V(-3-1.*v,14.5-3.2*v,z*32);c=V(-15-2*v,6.5-7.*v,z*31);d=V(-28,-1-11*v,z*24);q=spline(np.array([a,b,c,d,np.asarray(tie,float)-V(0,5*v,0)]),18);o=np.interp(u,[0,.15,.9,1],[-.2,1.3,1.8,1.2])+.5*r.random();s.lock(s.out(q,o),np.array([.3,1.1,1.5,1.6,1.4,.6])*(.75+.5*r.random()),[.4,.9,1.,1.,.9,.6],mat,m=6,lw=.34,grp=k.get('grp',910),tb=tb+r.normal()*.07,name='lock',tint=.16)
             for i in range(9): # the whisker before the ear, thinning down into the beard
-                v=i/8;q=spline(np.array([(9.-5.5*v,9.5-3*v,z*29.5),(8.5-4.5*v,1.,z*30.5),(8.-4.*v,-8-2*r.random(),z*30.5)]),8);s.lock(s.out(q,np.linspace(.1,.9,8)),[.3,.85,.8,.15],[.3,.7,.6,.2],mat,m=5,lw=.22,grp=920,tb=tb+r.normal()*.07,name='beard lock')
+                v=i/8;q=spline(np.array([(10.-5.5*v,14.-4*v,z*29.5),(8.5-4.5*v,1.,z*30.5),(8.-4.*v,-8-2*r.random(),z*30.5)]),8);s.lock(s.out(q,np.linspace(.1,.9,8)),[.3,.85,.8,.15],[.3,.7,.6,.2],mat,m=5,lw=.22,grp=920,tb=tb+r.normal()*.07,name='beard lock')
     def beard(s,mat,length=9.,point=7.,cheek=0.,thick=3.2,n=150,seed=5,grey=None,full=1.,tb=0.,lipgap=1.):
         """a beard: length of its locks on the jaw, how much longer the chin's are (point). grey: a second stuff for some locks at the chin"""
         fn=s.face;mk=lambda p:s.beard_mask(p,cheek,gap=lipgap);r=np.random.default_rng(seed)

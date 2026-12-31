@@ -15,7 +15,8 @@ def houndskull(G):
     def sk(a,h,o=0.):
         a,h=np.broadcast_arrays(np.asarray(a,float),np.asarray(h,float));f_,b_=Fq(h),Bq(h);c=(f_-b_)/2;r=(f_+b_)/2+o;w=ss(20,70,h);q=np.abs(np.abs(a)-0);ridge=3.4*(np.exp(-np.abs(a)/.20)+.8*np.exp(-(np.pi-np.abs(a))/.20))*ss(20,60,h)*(1-ss(98,106,h));return HC+fh*(c+np.cos(a)*(r+ridge))[...,None]+rh*(np.sin(a)*(Sq(h)+o))[...,None]+uh*h[...,None]
     A=lambda U:(U*2-1)*np.pi
-    dent=lambda a,h:-6.5*np.exp(-((a-1.75)/.26)**2-((h-46)/12)**2)-5*np.exp(-((a-.9)/.24)**2-((h-60)/10)**2)-5*np.exp(-((a-2.4)/.2)**2-((h-2)/11)**2)
+    tri=lambda x,y:np.clip(-np.maximum.reduce([-y*.9-x*.35-9,y*.75-x*.55-10,x+y*.12-11])/9,0,1)   # one blow, three flat sides
+    dent=lambda a,h:-6.5*np.exp(-((a-1.75)/.26)**2-((h-46)/12)**2)-5*tri((a-.9)*46,h-60.)-5*np.exp(-((a-2.4)/.2)**2-((h-2)/11)**2)
     # the face opening is cut from the skull: its front edge rises to the brow
     edge=lambda a:np.where(np.abs(a)<1.32,28.-0*a,28-(28+46)*ss(1.32,1.60,np.abs(a)))
     S_,_=G.sheet(lambda U,V_:(lambda a:(lambda h:sk(a,h,dent(a,h)))(edge(a)+(106-edge(a))*V_**.92))(A(U)),200,72,3.4,STEEL,'head',out=out,closed=True,name='skull',uvs=(300,150),lw=1.3)
@@ -85,14 +86,15 @@ def tabard(G):
     def pat(U,V_): a=.52+(U-.5)*.42;return trunk(a,292-34*V_+3*np.sin(U*8),36+3*np.sin(a*6.5+.4))
     G.sheet(pat,24,20,1.8,MAIL,'pelvis',out=OUT,name='patch',uvs=(44,36),lw=1.)
     G.stain(trunk(np.array(.6),np.array(300.),30.),12,2.4,.9);G.stain(trunk(np.array(.3),np.array(218.),36.),60,.1,.7,1)
+BAND=37   # clean linen torn for it, paler than the coat, so that the arm stands off the chest
 def bound_arm(G):
     """the near shoulder's plates are gone: linen round the arm, wet through"""
     S,E=J['upperarm_n'],J['forearm_n'];L=Limb(S+UP*34,E,nrm(f0*.9+r0*.3),r0,[16,36,42,39,35,32],[16,36,43,39,35,32])
     n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.215,.70,9,'upperarm_n',18,seed=8,wob=.006,lift=.5,rb=1.1,tb=.02,tilt=.05,cross=2,xtilt=.10)
+    spiral(G,L,.165,.70,10,'upperarm_n',18,mat=BAND,seed=8,wob=.006,lift=.5,rb=1.1,tb=.02,tilt=.05,cross=2,xtilt=.10)
     H_=lambda t,p,l:wrap(G,L,np.full(n,t),ph,'upperarm_n',lift=l,skip=('knot','tail','loose end'),reach=170.)[0][int(p/(2*np.pi)*n)%n]
-    k=H_(.40,1.25,3.5);kn=L.ax(.40,1.25)[2];G.ball(k,(8,7,5.5),LINEN,'upperarm_n',ax=L.ax(.40,1.25),name='knot',lw=1.)
-    for s_,l in ((1,34),(-1,24)): P=spline([k+kn*2,k+kn*6+V(5*s_,-8,0),k+kn*7.5+V(9*s_,-l*.6,0),k+kn*7+V(6*s_,-l,0)],16);G.tube(P,np.linspace(3,6,16),LINEN,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
+    k=H_(.40,1.25,3.5);kn=L.ax(.40,1.25)[2];G.ball(k,(8,7,5.5),BAND,'upperarm_n',ax=L.ax(.40,1.25),name='knot',lw=1.)
+    for s_,l in ((1,34),(-1,24)): P=spline([k+kn*2,k+kn*6+V(5*s_,-8,0),k+kn*7.5+V(9*s_,-l*.6,0),k+kn*7+V(6*s_,-l,0)],16);G.tube(P,np.linspace(3,6,16),BAND,'upperarm_n',rb=1.3,up=r0,exp=4,m=10,name='tail',lw=.9)
     G.stain(H_(.27,1.9,1.),11,1.6,.9);G.stain(H_(.52,2.0,1.),10,1.5)
 def arrow(G,tip,d,l,bone,brk=False):
     d=nrm(d);P=np.array([tip+d*t for t in np.linspace(0,l,24)]);G.tube(P,2.7,OAK,bone,m=9,name='shaft',lw=.95,tb=.16)
@@ -114,10 +116,10 @@ def rondel(G):
 def shin_binding(G):
     """the lower strap of the near greave is gone: linen tied over it, and wet"""
     k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22]);n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
-    spiral(G,L,.44,.72,7,'shin_n',14.5,seed=3,lift=.5,rb=1.0,tilt=.030,cross=2,xtilt=.06)
-    P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),LINEN,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,LINEN,'shin_n',n=22,m=8,name='knot',lw=.75)
+    spiral(G,L,.44,.72,7,'shin_n',14.5,mat=BAND,seed=3,lift=.5,rb=1.0,tilt=.030,cross=2,xtilt=.06)
+    P,_=wrap(G,L,np.full(n,.63),ph,'shin_n',lift=3.4,skip=('knot','tail'));q=P[int(1.25/(2*np.pi)*n)];ax=L.ax(.63,1.25);G.ball(q,(7.5,7,5),BAND,'shin_n',ax=ax,name='knot',lw=1.);G.ring(q+ax[2]*1.5,nrm(ax[0]+ax[1]*.4),6.2,5.6,2.6,BAND,'shin_n',n=22,m=8,name='knot',lw=.75)
     for s_,l in ((1,34),(-1,25)): # its two ends hang plumb before the plate
-        T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),LINEN,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)
+        T=np.array([q+ax[2]*2,q+V(5*s_,-6,0)+ax[2]*5,q+V(9*s_,-l*.55,0)+ax[2]*7,q+V(7*s_,-l,0)+ax[2]*7.5]);T=spline(T,18);G.tube(T,np.linspace(2.8,5.6,18),BAND,'shin_n',rb=1.2,up=ax[2],exp=4,m=10,name='tail',lw=.9)
     G.stain(P[int(1.75/(2*np.pi)*n)],12,1.8,.9)
 def banner(G):
     """the company's banner, its pole snapped, lashed to his back"""

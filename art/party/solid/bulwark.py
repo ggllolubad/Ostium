@@ -232,10 +232,12 @@ def door(G,path):
         def rib(U,V_): x=(U-.5)*(15+4*np.sin(V_*3));y=-6-l*V_-4*np.abs(U-.5)*2*ss(.93,1,V_)*3;return kx+DW*(dx*V_**.6+x+5*np.sin(V_*5+ph))[...,None]+UP*y[...,None]+DN*(1+3.5*np.sin(V_*7+U*4+ph)+3*np.sin(U*6.28))[...,None]
         G.sheet(rib,16,60,1.4,RED,'door',out=DN,name='strip',uvs=(15,l),lw=1.05)
     # the tally of kills, cut with a knife; gouges; a bolt's stump
-    for i in range(12): 
-        g=i//5;x=-52+(i%5)*7.6+g*46;y=418 if not LB else 374
-        if i%5==4: G.tube(np.array([D(x-37,y-13,9.6),D(x+3,y+11,9.6)]),1.35,BLACK,'door',rb=.8,up=DN,m=6,name='tally',lw=.35,tint=0);G.tube(np.array([D(x-37,y-15,9.7),D(x+3,y+9,9.7)]),.8,BONE,'door',m=5,name='tally',lw=.1)
-        else: s=r.normal()*1.5;G.tube(np.array([D(x+s,y+15+s,9.6),D(x-s,y-15,9.6)]),1.35,BLACK,'door',rb=.8,up=DN,m=6,name='tally',lw=.35,tint=0);G.tube(np.array([D(x+s+1.7,y+14+s,9.7),D(x-s+1.7,y-14,9.7)]),.8,BONE,'door',m=5,name='tally',lw=.1)
+    y=418 if not LB else 374
+    # few strokes, wide apart, no two alike: on a door turned to the enemies a crowd of them runs into a black comb
+    for x,u_,v_,s in ((-60,17,-12,1.6),(-43,14,-17,-.8),(-27,19,-11,.9),(-10,13,-15,-1.8),(17,16,-14,1.2),(35,12,-18,-.6),(None,0,0,0)):
+        A_,B_=((-70,-9),(1,8)) if x is None else ((x+s,u_),(x-s,v_))
+        t=np.linspace(0,1,12);Q=lambda o,z:np.array([D(A_[0]+(B_[0]-A_[0])*q+o+.7*np.sin(q*5+u_),y+A_[1]+(B_[1]-A_[1])*q,z) for q in t]);w_=1.7*np.sin(np.pi*(.10+.86*t))**.6
+        G.tube(Q(0,9.6),w_,BLACK,'door',rb=.8,up=DN,m=6,name='tally',lw=.3,tint=0);G.tube(Q(2.0,9.7),w_*.5,OAK,'door',rb=.6,m=5,name='tally',lw=0,tb=.42,tint=0)
     for x,y,l,an in ((-8,250,34,-1.0),(48,170,46,-.8),(-50,350,24,.5),(20,520 if not LB else 330,30,-.5),(-20,60,26,.3)):
         d=DW*np.cos(an)+UP*np.sin(an);e=DW*-np.sin(an)+UP*np.cos(an);t=np.linspace(-1,1,14);P=np.array([D(x,y,9.7)+d*q*l/2 for q in t]);w_=(np.sqrt(1-t**2)*1.5+.15)*(1+.5*np.sin(t*9+x));P=P+e*(1.1*np.sin(t*3+y))[:,None];G.tube(P,w_,BLACK,'door',rb=.5,up=DN,m=8,name='gouge',lw=.35,tint=0);pass
     b=D(-28,476 if not LB else 396,8);d=nrm(-DW*.45+UP*.42+DN*.8);G.tube(np.array([b,b+d*36]),3.1,OAK,'door',m=9,name='bolt',lw=.95,tb=.1);G.tube(np.array([b+d*34,b+d*41+UP*1.5,b+d*46-UP*1]),[3,1.8,.4],BONE,'door',m=6,name='stump',lw=.7)
