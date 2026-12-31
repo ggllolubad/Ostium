@@ -179,7 +179,7 @@ def make(name=FIG):
     G.st.clear()
     # what of the shared body belonged to those plates
     P[:]=[p for p in P if not (p['name'] in ('roll','rivet','buckle') and (G.B.bn[int(p['W'].sum(0).argmax())]=='torso' or p['name'] in ('roll','rivet') and p['mat'] in (STEEL,BRASS)))]
-    P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);coat(G);belt(G);cl=cloak(G);
+    P[:]=[p for p in P if p['name'] not in ('belt','mount')];lamellar(G);coat(G);belt(G);P[:]=[p for p in P if p['name'] not in ('loop','cord')];BW.hang(G);cl=cloak(G);
     s=len(P);BW.legs(G,'base');leg_wraps(G,s)
     for q in P[s:]:
         if q['name'] in ('wing','boss') and q['mat']==STEEL: q['mat']=IRON;q['tb']=q['tb']+.04   # quiet: bright, it was an eye in the fight

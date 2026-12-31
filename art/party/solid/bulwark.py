@@ -54,24 +54,31 @@ def body(G,path):
     P=np.array([trunk(np.array(a),np.array(bh(a)),15.-2.5*np.cos(a-2.2)) for a in np.linspace(0,2*np.pi,90)]);G.tube(P,8.5,LEATH,'pelvis',rb=2.6,up=(P-V(0,0,0))*V(1,0,1),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
     if LB: G.B.P.pop()
     a=.42;LB or buckle(G,trunk(np.array(a),np.array(bh(a)),20.),tn(np.array(a),np.array(bh(a))),'pelvis',10,11.5)
-    for a in (() if LB else (-.35,-.1,.9,1.15,2.05,2.35,2.65,2.95)): G.ball(trunk(np.array(a),np.array(bh(a)),19.),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount')
+    for a in (() if LB else (-.35,-.1,.9,1.36,2.35,2.65,2.95)): G.ball(trunk(np.array(a),np.array(bh(a)),18.2-2.5*np.cos(a-2.2)),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount')
     c0=.62;L=lambda x,y,z:trunk(np.array(c0+x/100),np.array(bh(c0)+y),18.+z+(17 if LB else 0));G.tube(spline([L(-10,-2,2),L(-4,-14,5),L(1,-34,4),L(4,-58,2)],14),6.,LEATH,'pelvis',rb=2.1,up=tn(np.array(c0),np.array(330.))[2],exp=5,name='tongue',lw=.9);G.ball(L(4.5,-61,2),(6.4,7,2.6),BRASS,'pelvis',ax=tn(np.array(c0),np.array(300.)),lw=.8,name='chape')
     if LB: import last_bastion as LBm;LBm.rondel(G)
     else: pouch(G)
     badge_(G,27. if LB else 0.)
+    if not LB: hang(G)
+PH,PO=311.,29.   # low enough that its two loops are seen to go over the belt
+def hang(G,LB=False,dz=0.):
+    """what goes over the belt, once the belt is on: the pouch's two loops, the cord of the abbey's door"""
+    if not LB:
+        a=1.72;R=tn(np.array(a),np.array(320.));c=trunk(np.array(a),np.array(PH),PO)
+        for x in (-10.5,10.5): over(G,c+R[0]*x+UP*36-R[2]*8,R[2],[c+R[0]*x+UP*13+R[2]*8,c+R[0]*x+UP*22+R[2]*6],4.7,'pelvis',rb=1.6,exp=4,lw=.8,tb=.04)
+    a=1.12;R=tn(np.array(a),np.array(300.));c=trunk(np.array(a),np.array(292.),20.+dz)
+    for x in (-3.4,3.4): over(G,trunk(np.array(a+.01*x),np.array(346.),18.+dz),R[2],[c+UP*13.5+R[2]*1.6+R[0]*x*.12,c+UP*17+R[2]*2.4+R[0]*x*.35,c+UP*30+R[2]*3+R[0]*x*.8],1.35,'pelvis',rb=1.35,m=7,lw=.6,name='cord')
 def pouch(G):
-    R=tn(np.array(1.72),np.array(320.));c=trunk(np.array(1.72),np.array(322.),30.);
+    R=tn(np.array(1.72),np.array(320.));c=trunk(np.array(1.72),np.array(PH),PO);
     G.sdf(lambda p:smin(sd_box(p,c+UP*2,R,(19,23,9),8),sd_ell(p,c-UP*13+R[2]*3,R,(22,17,13)),7),c-44,c+44,1.8,LEATH,'pelvis',name='pouch',lw=1.1,tb=-.08)
     def flap(U,V_): x=(U-.5)*2;y=22-(30+7*np.cos(x*1.5))*V_;z=11.5+3.6*np.sin(V_*2.6)*np.cos(x*1.1)-4*np.abs(x)**5;return c+(R[0]*(x*21)[...,None]+UP*y[...,None]+R[2]*z[...,None])
     X,_=G.sheet(flap,26,16,2.4,LEATH,'pelvis',out=R[2],name='flap',uvs=(42,36),tb=.10,lw=1.);G.tube(X[-1],1.4,LEATH,'pelvis',m=6,name='roll',lw=.5,tb=.12);G.tube(np.array([c+UP*8+R[2]*16,c-UP*13+R[2]*18.5,c-UP*21+R[2]*18]),3.6,LEATH,'pelvis',rb=1.6,up=R[2],exp=4,name='tab',lw=.8,tb=-.05);G.ball(c-UP*12+R[2]*20.5,(3.2,3.2,2.2),BRASS,'pelvis',ax=R,lw=.7,name='stud')
-    for x in (-10,10): G.tube(np.array([c+R[0]*x+UP*16+R[2]*11,c+R[0]*x+UP*30+R[2]*5,c+R[0]*x+UP*32-R[2]*5]),4,LEATH,'pelvis',rb=1.8,up=R[2],exp=4,name='loop',lw=.8)
 def badge_(G,dz):
     bh=lambda a:349-13*np.cos(a)-3
     # the badge: a small iron door on a cord
     a=1.12;R=tn(np.array(a),np.array(300.));c=trunk(np.array(a),np.array(292.),20.+dz);t=np.linspace(0,np.pi,14);o=np.vstack([[[-9,-14],[9,-14]],np.stack([9*np.cos(t),6+9*np.sin(t)],1)]);
     def badge(p): q=(p-c)@R.T;b=np.maximum(np.maximum(np.abs(q[:,0])-9.5,-q[:,1]-14),np.where(q[:,1]>5,np.hypot(q[:,0],q[:,1]-5)-9.5,-9));i=np.maximum(np.maximum(np.abs(q[:,0])-5.6,-q[:,1]-10),np.where(q[:,1]>5,np.hypot(q[:,0],q[:,1]-5)-5.6,-9));return np.minimum(np.maximum(np.maximum(b,-i),np.abs(q[:,2])-2.6),np.maximum(b,np.abs(q[:,2]+.6)-1.2))
     G.sdf(badge,c-20,c+20,.9,BRASS,'pelvis',name='badge',lw=.95);G.ball(c+R[2]*2.4-UP*2+R[0]*2.5,(1.5,1.5,1.2),STEEL,'pelvis',ax=R,lw=.5,name='stud')
-    G.tube(spline([trunk(np.array(a-.05),np.array(bh(a)),19.+dz),c+UP*28+R[2]*3,c+UP*14+R[2]*1.5],10),1.3,LEATH,'pelvis',m=6,name='cord',lw=.6)
 def legs(G,path):
     LB=path=='last_bastion'
     for sfx,yaw,side,near in (('f',4,r0*-1,False),('n',26,None,True)):

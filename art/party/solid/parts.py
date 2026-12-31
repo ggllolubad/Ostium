@@ -70,6 +70,7 @@ def buckle(G,c,ax,bone,w=8,h=9,mat=BRASS):
     x,y,z=ax;P=[c+x*a*w+y*b*h+z*2 for a,b in ((-1,-1),(1,-1),(1,1),(-1,1),(-1,-1))];Q=np.vstack([lerp(P[i],P[i+1],np.linspace(0,1,6,endpoint=False)[:,None]) for i in range(4)]+[P[0][None]]);G.tube(Q,1.7,mat,bone,m=6,up=z,lw=.7,name='buckle');G.tube(np.array([c-x*w+z*2.6,c+x*w*.9+z*3.4]),1.2,mat,bone,m=6,up=z,lw=.5,name='buckle')
 def strap(G,L,t,p0,p1,off,bone,w=6.,tilt=0.,buck=None,mat=LEATH,th=2.):
     n=40;ph=np.linspace(p0,p1,n);tt=t+tilt*np.linspace(-.5,.5,n);P=L.pt(tt,ph,off+1.2);G.tube(P,w*.5+1,mat,bone,rb=th,m=12,up=L.pt(tt,ph,off+5)-P,exp=5,lw=.85,name='strap',tb=.02)
+    for q in (.075,.925): i=q*(n-1);j=int(i);G.ball(P[j]+L.ax(tt[j],ph[j],off)[2]*(th+.5),(2.2,2.2,1.4),BRASS,bone,ax=L.ax(tt[j],ph[j],off),lw=.5,name='rivet',tb=.04)   # riveted to the plate, or it ends on nothing (ends.py)
     if buck is not None: a=L.ax(t,buck,off);buckle(G,L.pt(np.array(t+tilt*((buck-p0)/(p1-p0)-.5)),buck,off+3.),a,bone,w*.75,w*.85)
 def knee(G,k,dA,dB,front,side,r,bones,wing=True,sc=1.,lames=2,keel=5,mat=STEEL,wrap=0.):
     """a joint's plate: a cop that sits on the bend and looks where the joint points, lames over and under it, a wing on the outside.
@@ -142,6 +143,19 @@ def fist(G,O,a,wr,back,bone,rh,sc=1.,mat=STEEL):
 def cuff(G,L,s0,s1,off0,off1,bone,mat=STEEL): # bone: the forearm's, never the hand's, or it swings off the arm when a wrist turns
     X,_=plate(G,L,s0,s1,-np.pi*.98,np.pi*.98,off0,bone,mat,prof=lambda v:(off1-off0)*v**1.6,nu=60,nv=16,roll1=2.0,name='cuff',lw=1.05);return X
 
+def over(G,p,d,lead,w,bone,rb=1.3,what='belt',mat=LEATH,name='loop',plumb=True,n=30,**k):
+    """what hangs from a belt goes round it: lead is the way up from the thing carried; from there on over the belt's face, round its top edge and down behind, where the belt hides it. p: about where on the belt, d: outward there. The belt (the last piece named so) must be built already, and is looked for, not guessed. Cole and the reviewer, 2026-12-30: three straps on nothing, hook ends showing"""
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    import trimesh
+    q=[q for q in G.B.P if q['name']==what][-1];I=RayMeshIntersector(trimesh.Trimesh(q['V'],q['F'],process=False));d=nrm(np.asarray(d,float)*V(1,0,1));hs=np.linspace(-30,30,241);p=V(*p);e=np.cross(UP,d);lead=np.asarray(lead,float)
+    for _ in range(3 if plumb and abs(e[0])>.35 else 0): # hung plumb: on the belt it stands straight above what it carries, as we see it
+        o=p+d*60+UP*hs[:,None];loc,ray,_=I.intersects_location(o,np.broadcast_to(-d,o.shape),multiple_hits=False);p=p+e*(lead[-1][0]-np.median(loc[:,0]))/e[0]
+    o=p+UP*hs[:,None]+d*60
+    loc,ray,_=I.intersects_location(o,np.broadcast_to(-d,o.shape),multiple_hits=False);assert len(ray)>8,('no',what,'where a strap should go over it',name,p)
+    z=np.full(241,np.nan);z[ray]=(loc-o[ray])@d+60;ok=np.isfinite(z)&(z>np.nanmax(z)-14);top,bot=hs[ok].max(),hs[ok].min();H=top-bot;zm=np.nanmax(np.where(ok,z,np.nan))
+    f=lambda y,out:p+UP*y+d*(np.interp(y,hs[ok],z[ok])+out);t=rb+.5
+    Q=np.vstack([lead,[f(bot+.12*H,t),f(bot+.5*H,t),f(top-.16*H,t),p+UP*(top+rb*.4)+d*(zm+.3),p+UP*(top+rb+.5)+d*(zm-3.),p+UP*(top-1.)+d*(zm-6.4),p+UP*(top-.5*H)+d*(zm-7.2)]])
+    G.tube(spline(Q,n),w,mat,bone,rb=rb,up=d,name=name,**k)
 def wrap(G,L,t,ph,bone,lift=2.,skip=(),smooth_=5,reach=140.,width=0.):
     """where a band tied round a limb really lies: over whatever is already worn there (plates, straps, buckles), found by looking inward from outside.
     A band drawn at a guessed distance cuts into the plate (Cole, 2026-12-30: the Last Bastion's shin). t, ph: along and round, arrays; returns points"""

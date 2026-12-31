@@ -82,7 +82,10 @@ def tabard(G):
     for x in (-9.5,0,9.5): h=np.linspace(414,466-abs(x)*1.25,12);G.tube(em(np.full(12,x),h),2.2,RED,'torso',rb=.7,up=OUT(em(np.full(12,x),h)),m=7,name='device',lw=.4)
     # the belt goes over it again
     bh=lambda a:352-13*np.cos(a)-3;oB=lambda a:np.interp((a+1.6)%6.2832-1.6,[-1.6,-1.15,-.9,1.35,1.62,4.6832],[17,17,33,33,18,17]);P=np.array([trunk(np.array(a),np.array(bh(a)),oB(a)) for a in np.linspace(0,2*np.pi,110)]);G.tube(P,8.2,LEATH,'pelvis',rb=2.6,up=OUT(P),exp=3.2,m=16,name='belt',lw=1.1,cap=False,tb=.03)
-    for a in (-.5,-.15,.95,1.25,2.1,2.4,2.7): G.ball(trunk(np.array(a),np.array(bh(a)),oB(a)+2.6),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount');buckle(G,trunk(np.array(.45),np.array(bh(.45)),36.8),tn(np.array(.45),np.array(bh(.45))),'pelvis',9.5,10.5)
+    for a in (-.5,-.15,.95,1.36,2.4,2.7): G.ball(trunk(np.array(a),np.array(bh(a)),oB(a)+2.6),(3.4,3.4,2.),BRASS,'pelvis',ax=tn(np.array(a),np.array(bh(a))),lw=.6,name='mount');buckle(G,trunk(np.array(.45),np.array(bh(.45)),36.8),tn(np.array(.45),np.array(bh(.45))),'pelvis',9.5,10.5)
+    # the abbey's door and the dagger hang from it: over its face, round its edge
+    BW.hang(G,True,27.);Q_,x_,R_,a_=DAG
+    for s_ in (-1,1): over(G,trunk(np.array(a_+.13*s_-.02),np.array(349.),18.),R_[2],[Q_(15)+x_*8.6*s_,Q_(10)+x_*9.4*s_+R_[2]*3],3.8,'pelvis',rb=1.6,exp=4,name='hanger',lw=.85,plumb=False)
     # mail patched on where a blade went through
     def pat(U,V_): a=.52+(U-.5)*.42;return trunk(a,292-34*V_+3*np.sin(U*8),36+3*np.sin(a*6.5+.4))
     G.sheet(pat,24,20,1.8,MAIL,'pelvis',out=OUT,name='patch',uvs=(44,36),lw=1.)
@@ -113,7 +116,7 @@ def rondel(G):
     for t in (14,44): G.ring(P(t),d,9.4-t*.03,6.2,2.6,BRASS,'pelvis',n=26,m=8,rt=1.5,ref=x,name='locket',lw=.8)
     for t,r in ((2,14.5),(-31,12.5)): G.ball(P(t),(r,3.,r),STEEL,'pelvis',ax=np.stack([x,d,np.cross(x,d)]),nu=34,nv=10,name='rondel',lw=1.05)
     G.tube(np.array([P(t) for t in np.linspace(-1,-29,12)]),[5.0,5.6,6.2,5.6,5.0],OAK,'pelvis',m=12,name='grip',lw=1.,tb=.05);G.ball(P(-35),(4,3.4,4),BRASS,'pelvis',name='button',lw=.7)
-    for s_ in (-1,1): G.tube(spline([trunk(np.array(a+.14*s_),np.array(346.),19.),P(16)+x*7*s_+R[2]*2,P(16)+x*8*s_-R[2]*2],10),3.4,LEATH,'pelvis',rb=1.6,up=R[2],exp=4,name='hanger',lw=.85)
+    global DAG;DAG=(P,x,R,a)
 def shin_binding(G):
     """the lower strap of the near greave is gone: linen tied over it, and wet"""
     k,a=J['shin_n'],J['foot_n'];L=Limb(k,a,fwd(26),rgt(26),[31,32,30,26,22,22],[31,33,32,27,21.5,21.5],[30,36,38,31,22,22]);n=96;ph=np.linspace(0,2*np.pi,n,endpoint=False)
