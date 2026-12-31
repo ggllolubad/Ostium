@@ -10,7 +10,7 @@
 #include "more.h"
 void build() {
   const bool fed = GONE("food"), dead_ = GONE("him");
-  camera({-.30f, 1.12f, -1.22f}, {.07f, .785f, .4f}, 45); lamp({-.36f, .56f, -.20f}, 0xffb163, 3.3f, 4.2f, 1, 5); lamp({-1.6f, 2.0f, -2.2f}, 0x7f9cb0, .95f, 7, 1, 8); lamp({-.85f, 1.45f, -1.25f}, 0xffc68c, 1.15f, 4.5f, 1, 7); look("\"near\":1.7,\"amb\":\"#2c343c\",\"ambk\":0.55,\"air\":\"#0c0e12\",\"airz\":[3,7],\"airk\":0.7,\"fill\":\"#5a6a78\",\"fillk\":0.18,\"bg\":\"#08080a\",\"lampk\":1.35");
+  camera({-.30f, 1.12f, -1.22f}, {.07f, .785f, .4f}, 45); lamp({-.36f, .56f, -.20f}, 0xffb163, 3.3f, 4.2f, 1, 5); lamp({-1.6f, 2.0f, -2.2f}, 0x7f9cb0, .95f, 7, 1, 8); lamp({-.30f, 1.30f, -1.00f}, 0xffc68c, 1.7f, 3.2f, 0); look("\"near\":1.7,\"amb\":\"#2c343c\",\"ambk\":0.55,\"air\":\"#0c0e12\",\"airz\":[3,7],\"airk\":0.7,\"fill\":\"#5a6a78\",\"fillk\":0.18,\"bg\":\"#08080a\",\"lampk\":1.35");
   Mat st = mat(STONE, 0x55504a, 0x736b5e, .15f), skin = mat(SKIN, 0x9a8068, 0xab927a, .4f, 20), rag = mat(CLOTH, 0x4a4438, 0x2f2b25, .05f), rag2 = mat(CLOTH, 0x5a3f33, 0x3a2a24, .05f), hr = mat(HAIR, 0x2c2620, 0x5a5042, .35f, 22);
   // the wall and its niche (sill .40 up), the niche's own back and floor
   at({.12f, -.02f, 0}, [&] { wall(7, 4, .95f, st, .62f, .30f, .028f, [](float x, float y) { return -fmaxf(len2(x, fmaxf(y - 1.20f, 0)) - .74f, .42f - y); }); at({0, 0, .88f}, [&] { wall(2, 2.4f, .3f, st, .5f, .26f, .02f); });

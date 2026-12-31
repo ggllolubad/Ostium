@@ -6,8 +6,9 @@
 // the rim, their rings of melt are left.)
 // Somebody reached in on the wrong side: a hand is there still, to the wrist, in the clear ice.
 #include "rime.h"
-static const float RX = .66f, RZ = .55f, WY = .70f;
-static float bowl(v3 p) { return len2(p.x / RX, p.z / RZ); }
+static const float RX = .63f, RZ = .57f, WY = .70f;
+// cut square, once, by somebody, and rounded since: an oval one, with ice along its edge, was an eye
+static float bowl(v3 p) { float x = p.x + .10f * p.z, z = p.z - .07f * p.x; float a = fabsf(x / RX), b = fabsf(z / RZ); return powf(powf(a, 4.2f) + powf(b, 4.2f), 1 / 4.2f) * (1 + .035f * ns(V(p.x * 3.2f, 7, p.z * 3.2f))); }
 static float rimY(float x, float z) { return .80f + .05f * ns(V(x * 1.8f, 1, z * 1.8f)) + .10f * ss(.2f, 1.2f, z) + .05f * ss(.5f, 1.0f, -x) ; }
 // the side it leaves by: a notch worn in the rim, and the ice standing in it. how high the ice is, and its ribs, each a water of its own year; they start as nothing in the clear and end as nothing
 static float outZ(float x) { return -.06f + .05f * sinf(x * 4) - 1.05f * sq(fmaxf(x - .40f, 0)); }
@@ -38,10 +39,11 @@ void build() {
       Obj &b = add({0, .085f, 0}, .16f, tn, [](v3 p) { v3 q = V(p.x, p.y, p.z * 1.75f); float d = ell(q - V(0, .078f, 0), V(.066f, .080f, .066f)); d = smax(d, -p.y, .010f); d = smin(d, fmaxf(len2(p.x, p.z) - .0165f + .002f * ss(.17f, .19f, p.y), fmaxf(.13f - p.y, p.y - .190f)), .020f); d = smin(d, len2(len2(p.x, p.z) - .0175f, p.y - .186f) - .0042f, .003f); return fmaxf(d, -fmaxf(len2(p.x, p.z) - .0125f, .165f - p.y)); }); b.k = .7f; b.paint = [](Sf &s) { s.ln = fmaxf(s.ln, .6f * ss(.0020f, .0007f, fabsf(fabsf(s.q.z) - .0005f)) * (s.q.y > .01f)); if (len2(s.q.x, s.q.z) < .0135f && s.q.y > .16f) s.al = s.al * .2f; };
       for (float y : {.045f, .108f}) add({0, y, 0}, .09f, lea, [=](v3 p) { v3 q = V(p.x, p.y, p.z * 1.75f); float r = .066f * sqrtf(fmaxf(1 - sq((y - .078f) / .080f), 0)) + .002f; return len2(fmaxf(fabsf(p.y - y) - .007f, 0), len2(q.x, q.z) - r) * .7f - .0026f; }); rope({{.062f, .108f, 0}, {.090f, .070f, -.012f}, {.112f, .012f, -.040f}, {.085f, .008f, -.095f}, {.020f, .008f, -.105f}}, .0042f, lea);
       at({n == 1 ? -.095f : .105f, .013f, -.045f}, turn(40 * n, 0, 82), [&] { turned({{.011f, 0}, {.0135f, .020f}, {.018f, .022f}, {.018f, .032f}, {.006f, .036f}}, 0, mat(WOOD, 0x7a5a38, 0x9c7a50), true); }); }); } });
-  always([&] { if (dipped) for (int i = 0; i < 7; i++) { float x = -.42f + .30f * h1(i, 71), z = -.62f - .12f * h1(i, 72); coin({x, rimY(x, z) + .014f, z}, turn(0, 16 * (h1(i, 73) - .5f), 16 * (h1(i, 74) - .5f)), .022f, i & 1 ? mat(GOLD, 0xd2a440, 0x8a6a2c, 1, 30) : mat(GOLD, 0x9a5c34, 0x4e6a54, 1, 30)); } });
+  always([&] { if (dipped) for (int i = 0; i < 7; i++) { float x = -.42f + .30f * h1(i, 71), z = -.70f - .10f * h1(i, 72); coin({x, rimY(x, z) + .028f, z}, turn(0, 16 * (h1(i, 73) - .5f), 16 * (h1(i, 74) - .5f)), .022f, i & 1 ? mat(GOLD, 0xd2a440, 0x8a6a2c, 1, 30) : mat(GOLD, 0x9a5c34, 0x4e6a54, 1, 30)); } });
   // where it stood over the lip on that side it has set as it ran: a bank of ribs down the outside of the rim, drawn out into points
-  for (int i = 0; i < 9; i++) { float a = -.62f + .16f * i, x0 = cosf(a) * RX * 1.02f, z0 = sinf(a) * RZ * 1.02f, L = .16f + .16f * h1(i, 81); v3 d = nrm(V(cosf(a) * RZ, 0, sinf(a) * RX)); v3 p0 = V(x0, rimY(x0, z0) + .030f, z0), p1 = p0 + d * (L * .55f) + V(0, .016f, 0), p2 = p0 + d * L; p2.y = rimY(p2.x, p2.z) + .006f; float r = .030f + .022f * h1(i, 82); add(p1, L * .8f + .08f, mat(ICE, 0x7fa8ba, 0xc4dde6, 1, 70), [=](v3 p) { return smin(cone(p, p0, p1, r, r * .95f), cone(p, p1, p2, r * .95f, r * .30f), .02f) - .006f * ns(p * 14.f); }).paint = [](Sf &s) { s.clear = .12f; }; }
+  { struct Rb { v3 a, m, e; float r; }; std::vector<Rb> rb; for (int i = 0; i < 10; i++) { float z0 = -.40f + .080f * i + .050f * (h1(i, 83) - .5f), x0 = RX - .10f * z0 - .02f, L = (.12f + .30f * sq(h1(i, 81))) * (1 - .5f * sq((z0 + .02f) / .45f)); v3 d = nrm(V(1, 0, .30f * z0 + .30f * (h1(i, 84) - .5f))); v3 p0 = V(x0, rimY(x0, z0) + .012f, z0), p1 = p0 + d * (L * .55f) + V(0, .006f, 0), p2 = p0 + d * L; p2.y = rimY(p2.x, p2.z) + .002f; rb.push_back({p0, p1, p2, .030f + .034f * h1(i, 82)}); }
+    /* one mass: each year's run has set against the last */ Obj &o = add({.88f, .80f, -.04f}, .62f, mat(ICE, 0x7fa8ba, 0xc4dde6, 1, 70), [=](v3 p) { float d = 9; for (auto &q : rb) d = smin(d, smin(cone(p, q.a, q.m, q.r, q.r * .95f), cone(p, q.m, q.e, q.r * .95f, q.r * .22f), .03f), .050f); return d - .010f * ns(p * 9.f) - .004f * ns(V(p.x * 9, p.y * 9, p.z * 34)); }); o.k = .6f; o.paint = [](Sf &s) { s.clear = .22f; s.al = mix3(s.al, hex(0xe6f2f4), .5f * ss(.1f, .6f, ns(s.p * 8.f))); s.pen = .6f; }; }
   // coins that never got there, on the rim
-  coin({-.10f, rimY(-.10f, -.60f) + .012f, -.60f}, turn(0, 5, 4), .023f, mat(GOLD, 0x9a5c34, 0x4e6a54, 1, 30)); coin({-.05f, rimY(-.05f, -.63f) + .013f, -.63f}, turn(0, -4, 8), .021f, mat(IRON, 0xa8b0b0, 0x5c6460, 1, 40));
+  coin({-.10f, rimY(-.10f, -.70f) + .026f, -.70f}, turn(0, 5, 4), .023f, mat(GOLD, 0x9a5c34, 0x4e6a54, 1, 30)); coin({-.05f, rimY(-.05f, -.735f) + .022f, -.735f}, turn(0, -4, 8), .021f, mat(IRON, 0xa8b0b0, 0x5c6460, 1, 40));
 }
 #include "main.h"
