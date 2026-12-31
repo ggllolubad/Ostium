@@ -258,22 +258,23 @@ static func _missing(s: SettingOut, lost: Array) -> void:
 		return
 	var mid := s.spot("pillow").get_center()
 	var most := mini(4, known.size())
+	s.piece("lost", "turned")
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://shaders/chalk_line.gdshader")
 	for i in most:
 		var id := _id_of(known[i])
 		var t: Texture2D = load(SpoilsThing.DIR + id + ".webp") if SpoilsThing.known(id) else UiStyle.icon(id)
-		var k := 84.0 / maxf(t.get_width(), t.get_height())
+		var k := minf(78.0 / t.get_width(), 58.0 / (t.get_height() * 0.84))
 		var p := Sprite2D.new()
 		p.texture = t
 		p.material = mat
 		p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		p.scale = Vector2(k, k * 0.84)
 		p.rotation = [-0.16, 0.12, 0.08, -0.10][i]
-		p.position = mid + (Vector2((i - (most - 1) * 0.5) * 78.0, -6.0) if most < 4 else Vector2((i - 1.5) * 64.0, -6.0))
+		p.position = mid + (Vector2((i - (most - 1) * 0.5) * 74.0, -16.0) if most < 4 else Vector2((i - 1.5) * 60.0, -16.0))
 		s.table.add_child(p)
-	var l := s.paint("%s left below" % SettingOutPages.plural(lost.size(), "find"), mid + Vector2(0, 58), 23, Color("e6b8a2"), HORIZONTAL_ALIGNMENT_CENTER, true, 260)
-	SettingOutPages._note(s, s.spot("pillow").merge(Rect2(l.position, l.size)), "Left below: %s." % ", ".join(lost.map(func(q): return String(q.name))))
+	s.write("lost", [["%s left below" % SettingOutPages.plural(lost.size(), "find"), 24, REDINK, true]], 1.0, HORIZONTAL_ALIGNMENT_CENTER, "turned")
+	SettingOutPages._note(s, s.spot("pillow").merge(s.spot("lost", "turned")), "Left below: %s." % ", ".join(lost.map(func(q): return String(q.name))))
 
 static func _id_of(q: Dictionary) -> String:
 	return String(q.id) if q.has("id") else String(q.get("item", {}).get("id", ""))

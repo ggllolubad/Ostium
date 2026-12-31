@@ -45,7 +45,10 @@ static func data() -> Dictionary:
 	if J.is_empty():
 		J = Lighting._json(DIR + "desk.json")
 		if ResourceLoader.exists(DIR + "desk_homes.webp"):
-			J["home"] = Lighting._json(DIR + "desk_home.json").home      # coming home: the same table, seen from the same place
+			var H: Dictionary = Lighting._json(DIR + "desk_home.json")      # coming home: the same table, seen from the same place
+			J["home"] = H.home
+			if H.has("turned"):                                            # and the slip for what they left below, when they turned back
+				J["turned"] = H.turned
 	return J
 
 static func tex(n: String) -> Texture2D:
@@ -302,8 +305,8 @@ func end_words() -> void:
 	move_child(hits, -1)
 
 ## Lines on a thing of the picture: [words, stage px, colour, italic]. A line too long for what it is written on is written smaller, then narrower. `tall`: how much longer the letters are drawn, to be read lying down.
-func write(name: String, lines: Array, tall := 1.0, al := HORIZONTAL_ALIGNMENT_CENTER) -> void:
-	var f: Array = P["tied"].face.get(name, []) if packs else J[kind].face.get(name, J["full"].face.get(name, []))
+func write(name: String, lines: Array, tall := 1.0, al := HORIZONTAL_ALIGNMENT_CENTER, from := "") -> void:
+	var f: Array = P["tied"].face.get(name, []) if packs else J[from if from != "" else kind].face.get(name, J["full"].face.get(name, []))
 	if f.is_empty() or lines.is_empty():
 		return
 	WrittenOn.lay(words, nets, WrittenOn.net(f, cam), lines, tall, al, name)

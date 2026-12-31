@@ -203,6 +203,8 @@ def home(sc, spp):
         SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); (more(S) if what == 'full' else None); P[what] = shoot_(S, sc, spp); al = solid(S, sc)
         cs = cuts(dict(packet=['packet'], key=['key'], won=['won'], **{'gone_%d' % i: ['gone_%d' % i, 'wick_%d' % i] for i in range(4)})) if what == 'full' else {}
         o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_home' if what == 'bare' else 'desk_homes', al)
+    keep = (dict(SPOTS), dict(FACE), dict(MH.GRID)); cs_ = cs; SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); M.placecard(S, 'lost', cx + .335, 10.80, .215, .066, 4, 58)          # they turned back: a slip for what stayed below, where the new cards would lie
+    q = shoot_(S, sc, spp); al = solid(S, sc); c3 = cuts(dict(lost=['lost'])); settle(q, P['bare'], al, c3, sc); save(q, 'desk_turned', al); J['turned'] = dict(spots=dict(lost=SPOTS['lost']), face=dict(lost=FACE['lost']), cut=c3); SPOTS.clear(); FACE.clear(); MH.GRID.clear(); SPOTS.update(keep[0]); FACE.update(keep[1]); MH.GRID.update(keep[2]); cs = cs_
     J['cam'] = {k: float(v) for k, v in S.cam.items()}; J['home'] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face={**FACE, **MH.GRID}, cut=cs); json.dump(J, open(os.path.join(OUT, 'desk_home.json'), 'w'), separators=(',', ':'), default=float); M.slip = flat
 
 

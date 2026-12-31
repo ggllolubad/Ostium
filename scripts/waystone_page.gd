@@ -128,14 +128,15 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var w := leaf.size.x
 	var h := leaf.size.y
 	var nm := String(v.name) + ("" if int(o.again) == 0 else ", again")        # on one line, however long
-	_line(f, nm, Rect2(0, 0, w, h * 0.42), mini(39, int(39.0 * (w - 8.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
+	_line(f, nm, Rect2(0, 0, w, h * 0.42), mini(39, int(39.0 * (w - 22.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
 	_line(f, Endless.vow_text(String(o.vow)), Rect2(4, h * 0.40, w - 8, h * 0.60), 28, UiStyle.font_rm, INK)
 	# and under the penwork what is given for it, which lies there on the paper
 	var leaf2 := WrittenOn.leaf(nets, WrittenOn.net(T["vow_%d" % i].face2, c.far), 1.12)
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
-	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), mini(31, int(31.0 * (leaf2.size.x - 6.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
-	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * 0.32, leaf2.size.x - 4, leaf2.size.y * (0.46 if Endless.reward_text(rw).length() < 70 else 0.62)), 22 if two else 26, UiStyle.font_rm, INK)
+	var short: bool = two or Endless.reward_text(rw).length() < 70          # a longer one starts higher, and ends above the seal
+	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.34), mini(31, int(31.0 * (leaf2.size.x - 26.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
+	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw), Rect2(2, leaf2.size.y * (0.32 if short else 0.27), leaf2.size.x - 4, leaf2.size.y * (0.46 if short else 0.52)), 22 if two else 26, UiStyle.font_rm, INK)
 	var laid: Array = []
 	var m: Array = T["vow_%d" % i].face2[54]                    # beside the words, half way down
 	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-56, 12)
