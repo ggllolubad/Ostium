@@ -16,6 +16,7 @@ def main(fig,sheet):
                 below=m[y0+2:].any(1);deep=int(np.nonzero(below)[0].max()+2) if below.any() else 0
                 m[y0-1:y0+2]=m[y0-2]|m[min(y0+2,ch-1)]
             else: deep=0
+            cn,_=cv2.findContours(m.astype(np.uint8),cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_NONE);f_=np.zeros(m.shape,np.uint8);cv2.drawContours(f_,cn,-1,1,-1);m=f_>0   # grey steel inside a figure is not a gap
             nl,lab,st,ce=cv2.connectedComponentsWithStats(m.astype(np.uint8),connectivity=8);a=st[1:,4];big=a.max();loose=[(int(st[i+1,4]),int(ce[i+1][0]),int(ce[i+1][1])) for i in range(nl-1) if 14<a[i]<big]
             if n==1: rest=deep   # what stands nearer to us is a little under the line at rest already
             if deep>rest+5: print(f'motion {n}: {deep-rest} px further under the floor than at rest')
