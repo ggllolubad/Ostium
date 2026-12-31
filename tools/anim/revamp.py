@@ -78,6 +78,9 @@ def duelist(d):
     F0 = f(-158, -56, -135)                     # the dagger high behind him, as drawn
     BACK = f(-172, -100, -160)                    # back for balance
     d["mass"] = 0.85
+    # light cloth on a man who crosses the floor in one bound: it streams out behind him in the lunge and comes round him as he stops (it was too stiff)
+    d.setdefault("dyn", {})["cape"] = {"g": 0.45, "z": 0.34, "max": 42.0, "i": 1.1, "f": 1.3}
+    d["flow"] = {"cape": {"drag": 0.065, "amp": 0.055, "most": 0.52}}
     d["edge"] = {"bone": "rapier", "from": 0.3}
     # a fencer's guard: still, a short step in to measure them, the point under theirs and up again, a step out
     d["idle"] = stand(5.4,
@@ -220,6 +223,10 @@ def bulwark(d):
     n = lambda u, f, p: arm("bulwark", "n", u, f, "mace", p)
     DOOR = {"bone": "door", "at": [317, 238]}
     d["mass"] = 1.9
+    d.setdefault("dyn", {})["bedroll"] = {"g": 0.40, "z": 0.24, "max": 16.0, "i": 1.15, "f": 2.3}      # it jumps on his back with every step
+    # he walks behind the door: it goes out before him at arm's length, and he steps no farther than it covers
+    d["gait"] = {"step": 0.92}
+    d["ahead"] = {"door": 30}
     d["edge"] = {"bone": "mace", "from": 0.55}
     # he stands behind the door. now and then the weight goes from one leg to the other, and everything on him goes with it
     d["idle"] = stand(8.4,
@@ -403,6 +410,21 @@ def elementalist(d):
         K(0.34, "snap", pel=[11, 9], off=[8, 0], lean=2, b=M(n(-8, -10), torso=5, head=-4)),
         K(0.74, "lin", pel=[11, 9], off=[8, 0], lean=2, b=M(n(-8, -10), torso=5, head=-4)),
     ], impact=0.38, release=0.34, plant=True, still=1.0, fx="hex", power=[[0.0, 1.0], [0.3, 1.7], [0.36, 0.5], [0.76, 0.6], [1.0, 1.0]]))
+    GIVE = [[0.0, 1.0], [0.2, 0.75], [0.42, 1.7], [0.52, 0.3], [0.76, 0.35], [1.0, 1.0]]
+    # to a friend behind him: he gathers it in, turns his head to them, and holds it out past his shoulder
+    d["offer_sign"] = short(clip(1.1, [
+        K(0.18, "io", pel=[3, 7], b=M(n(74, -30), torso=3, head=8)),
+        K(0.44, "io", pel=[-7, 5], off=[-6, 0], lean=-3, b=M(n(174, 168), torso=-8, head=-13)),
+        K(0.74, "lin", pel=[-7, 5], off=[-6, 0], lean=-3, b=M(n(174, 168), torso=-8, head=-13)),
+        K(0.9, "io", pel=[0, 4], off=[0, 0], lean=0, b=M(n(66, -44), torso=1, head=3)),
+    ], impact=0.48, release=0.46, plant=True, still=1.0, fx="ward", power=GIVE))
+    # to a friend in front: the hand goes out to them, open, a little under the eyes, and he looks along it
+    d["offer_sign_ahead"] = short(clip(1.1, [
+        K(0.18, "io", pel=[-4, 8], b=M(n(82, -32), torso=-2, head=8)),
+        K(0.44, "io", pel=[12, 11], off=[10, 0], lean=3, b=M(n(4, -16), f(88, -4, -80), torso=6, head=-5)),
+        K(0.74, "lin", pel=[12, 11], off=[10, 0], lean=3, b=M(n(4, -16), f(88, -4, -80), torso=6, head=-5)),
+        K(0.9, "io", pel=[1, 4], off=[0, 0], lean=0, b=M(n(60, -46), f(82, -10), torso=1, head=2)),
+    ], impact=0.48, release=0.46, plant=True, still=1.0, fx="ward", power=GIVE))
     d["attune"] = short(clip(1.15, [
         K(0.16, "io", pel=[0, 9], b=M(n(80, -34), torso=3, head=7)),
         K(0.38, "out", pel=[0, 0], lean=-2, b=M(n(6, -68), f(70, -30, -76), torso=-4, head=-8)),

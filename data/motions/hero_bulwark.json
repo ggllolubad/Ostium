@@ -312,7 +312,13 @@
   "still": 0.6
  },
  "dyn": {
-  "bedroll": "strap"
+  "bedroll": {
+   "g": 0.4,
+   "z": 0.24,
+   "max": 16.0,
+   "i": 1.15,
+   "f": 2.3
+  }
  },
  "level": {
   "door": 0.85
@@ -1297,6 +1303,12 @@
  },
  "hand": "hand_n",
  "mass": 1.9,
+ "gait": {
+  "step": 0.92
+ },
+ "ahead": {
+  "door": 30
+ },
  "edge": {
   "bone": "mace",
   "from": 0.55

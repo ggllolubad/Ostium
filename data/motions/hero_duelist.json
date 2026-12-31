@@ -315,7 +315,13 @@
   "still": 0.6
  },
  "dyn": {
-  "cape": "cape",
+  "cape": {
+   "g": 0.45,
+   "z": 0.34,
+   "max": 42.0,
+   "i": 1.1,
+   "f": 1.3
+  },
   "hair_queue": "hair"
  },
  "idle": {
@@ -1833,6 +1839,13 @@
  },
  "hand": "hand_n",
  "mass": 0.85,
+ "flow": {
+  "cape": {
+   "drag": 0.065,
+   "amp": 0.055,
+   "most": 0.52
+  }
+ },
  "edge": {
   "bone": "rapier",
   "from": 0.3

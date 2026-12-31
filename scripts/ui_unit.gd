@@ -934,10 +934,21 @@ func _w(pose: Dictionary, g: String, rot := 0.0, dx := 0.0, dy := 0.0, sx := 1.0
 
 ## Plays a card's motion: {"impact": s, "release": s, "fx": how its effect travels, "hits": [s...], "clip": name}.
 ## Empty when this unit has no motion set (the caller falls back to play_action).
-func play_card(card_id: String) -> Dictionary:
+func play_card(card_id: String, to: UiUnit = null) -> Dictionary:
 	if mp == null:
 		return {}
-	return play_clip(CardMotion.clip_for(card_id, mp.set_d))
+	var n := CardMotion.clip_for(card_id, mp.set_d)
+	# what is given to a friend is held out to where that friend stands: a clip that reaches back over the shoulder may have one of its own for a friend in front
+	if to != null and to != self and to.side == side and (to.position.x - position.x) * facing > 0.0 and mp.has_clip(n + "_ahead"):
+		n += "_ahead"
+	return play_clip(n)
+
+## The crown of its head, in the parent's px.
+func crown_point() -> Vector2:
+	if bone != null and bone.bones().has("head"):
+		var P: Array = bone.bones().head.pivot
+		return position + sprite.position + bone._root() * bone.bone_xform("head", {}) * (Vector2(P[0], P[1]) + Vector2(0, -52))
+	return position + body_point() - Vector2(0, sprite_size.y * FEET * 0.5)
 
 ## Plays a clip (or a slot name) from the unit's set; same result shape as play_card.
 func play_clip(n: String) -> Dictionary:

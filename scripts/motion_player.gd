@@ -57,6 +57,9 @@ func _weigh(rig: BoneRig) -> void:
 	var named: Dictionary = who.get("rigs", {}).get(rig.key, who.get("rigs", {}).get(rig.key.split("__")[0], {}))
 	temper = String(set_d.get("carries", named.get("temper", "steady")))
 	way = who.get("tempers", {}).get(temper, {})
+	if set_d.has("gait"):      # what is its own in how it goes
+		way = way.duplicate()
+		way.merge(set_d.gait, true)
 	pace = 1.0 if own else clampf(pow(mass, -0.10) * float(way.get("pace", 1.0)), 0.80, 1.16)
 	_idle_pace = 1.0 if own else clampf(pow(mass, -0.12) * float(way.get("idle", 1.0)), 0.62, 1.3)
 	_leg = 0.0
@@ -1439,6 +1442,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 		_roll_feet(rig)
 	else:
 		feet = {}
+	_hold_ahead(rig, delta)
 	if pose.drop > 0.0:
 		_splay_legs(rig)
 	_plant_staffs(rig)
@@ -1491,6 +1495,21 @@ func _floor(rig: BoneRig) -> void:
 			var parent: Variant = B[b].parent
 			var pb: Transform2D = root * (rig.bone_xform(String(parent), {}) if parent != null else Transform2D.IDENTITY)
 			rig.shifts[b] = rig.shifts.get(b, Vector2.ZERO) + pb.affine_inverse().basis_xform(Vector2(0.0, -excess))   # (basis_xform_inv is wrong for a scaled figure: it lifted a door less than half as far as it had sunk)
+
+## What one goes behind (a door, a tower shield) is held farther out while he walks, so his foot does not come out past it ("ahead": {"door": 30}, rig px).
+var _ahead := 0.0
+func _hold_ahead(rig: BoneRig, dt: float) -> void:
+	var what: Dictionary = set_d.get("ahead", {})
+	if what.is_empty():
+		return
+	var on := 1.0 if _running > 0.0 or not _shift.is_empty() else 0.0
+	_ahead = lerpf(_ahead, on, 1.0 - exp(-dt * 11.0))
+	if _ahead < 0.01:
+		return
+	for b in what:
+		if rig.bones().has(b):
+			var pb := rig._root() * rig.bone_xform(String(rig.bones()[b].parent), {})
+			rig.shifts[b] = rig.shifts.get(b, Vector2.ZERO) + pb.affine_inverse().basis_xform(Vector2(float(what[b]) * _ahead * facing * rig.ds, 0.0))
 
 ## A staff he leans on stands where it was set down ("planted": {"staff": [x, y]}, its foot as drawn, rig px): it turns about
 ## its foot and slides through the hand that holds it as the body sinks, sways or falls. In the clips of "lift_in" (by
@@ -2145,7 +2164,7 @@ func _resolve_flow(rig: BoneRig) -> void:
 		if far < 24.0:
 			continue
 		rig.flow[b] = {"root": root, "len": far, "amp": float(spec.get("amp", 0.04)) * far, "waves": float(spec.get("waves", 0.8)), "rate": float(spec.get("rate", 0.4)), "split": float(spec.get("split", 0.7)),
-			"drag": float(spec.get("drag", 0.03)), "kind": String(spec.get("kind", "")), "t": phase * 3.0, "lag": Vector2.ZERO, "v": Vector2.ZERO, "was": Vector2.INF}
+			"drag": float(spec.get("drag", 0.03)), "most": float(spec.get("most", 0.34)), "kind": String(spec.get("kind", "")), "t": phase * 3.0, "lag": Vector2.ZERO, "v": Vector2.ZERO, "was": Vector2.INF}
 
 ## Its time, and what it is left behind by: the end of it follows the place it hangs from on a soft spring.
 func _flow(rig: BoneRig, dt: float) -> void:
@@ -2162,7 +2181,7 @@ func _flow(rig: BoneRig, dt: float) -> void:
 		var vel: Vector2 = ((end - (f.was as Vector2)) / dt).limit_length(1600.0)
 		f.was = end
 		var want: Vector2 = xf.affine_inverse().basis_xform(-vel * float(f.drag) * rig.ds) * 1.6      # in the thing's own axes
-		want = want.limit_length(float(f.len) * 0.34)
+		want = want.limit_length(float(f.len) * float(f.most))
 		var n := maxi(1, ceili(dt / 0.012))
 		for i in n:
 			var h := dt / n

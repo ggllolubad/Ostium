@@ -90,13 +90,21 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 	await layer.get_tree().create_timer(dur).timeout
 
 ## Given, not thrown: a thread of what he holds goes over to a friend, curving, and closes about them.
-static func gift(layer: Node, from: Vector2, to: Vector2, e: String) -> void:
+## `crown`: the top of the giver's head. If it lies between the hand and the friend, the gift goes over it, never through him.
+static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Vector2.INF) -> void:
 	if not Elements.ok(layer):
 		return
 	var col := Elements.glow_of(e) if e != "void" else Color(0.55, 0.36, 0.85)
 	var id := "gift%d" % (randi() % 100000)
 	var up := Vector2(0, -clampf(from.distance_to(to) * 0.28, 40.0, 130.0))
 	var ctrl := (from + to) * 0.5 + up
+	if crown != Vector2.INF and absf(to.x - from.x) > 1.0:
+		var u0 := (crown.x - from.x) / (to.x - from.x)
+		if u0 > 0.02 and u0 < 0.98:
+			for i in 12:
+				if from.lerp(ctrl, u0).lerp(ctrl.lerp(to, u0), u0).y < crown.y - 34.0:
+					break
+				ctrl.y -= 40.0
 	var go := func(u: float) -> Vector2: return from.lerp(ctrl, u).lerp(ctrl.lerp(to, u), u)
 	var last := [0.0]
 	var tw := layer.create_tween()
