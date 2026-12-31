@@ -1,6 +1,6 @@
 #!/bin/bash
 # Makes a fresh machine or a fresh chat ready to build, draw, check and photograph solid figures. Run from any clone, wherever it lies:
-#   bash art/process/solid/setup.sh          about 10 minutes, most of it the test copy's first import (NOGAME=1 leaves that out)
+#   bash art/process/solid/setup.sh          10 to 25 minutes, most of it the test copy's first import (NOGAME=1 leaves that out)
 # Nothing here writes to the repository.
 set -e
 cd "$(dirname "$0")/../../.."; export PLAY=${PLAY:-~/play}

@@ -5,11 +5,13 @@ Everything a person or a chat that knows nothing of the earlier ones needs to bu
 ## In one paragraph
 Each figure is a solid model written in Python (metres, real gear), drawn in ink by our own pen (`pen.c`) from the fight's side-on angle, and cut into layers that the game's skeleton moves. The figure carries no light: the game's shader lights it from the room it stands in and then draws tones and hatching. The game itself stays 2D and side-on.
 
-## Set up (once a machine, about 10 minutes)
+## Set up (once a machine; 10 minutes, up to 25 on two busy processors)
 ```
 git clone -b art-3d https://github.com/ggllolubad/Ostium.git && cd Ostium
 bash art/process/solid/setup.sh
 ```
+
+**Tried from nothing on 2026-12-31:** a fresh clone in an empty folder, own Python, own Godot, only the commands on this page. Set-up, `rough` (1.5 minutes), `full` (3 minutes) and `fights` (4 minutes) all ran; of the Bulwark's 51 pictures 46 came out the same to the last bit as those in the game, the other five differ in a few blood drops (the pen was changed after his export). **Try it again whenever tools change:** what works here may lean on something only this machine has (it did: the first try failed on a package version).
 
 ## Read, in this order
 | File | What it gives |
