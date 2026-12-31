@@ -339,8 +339,35 @@ def beggar():
     return d
 
 
+def digger():
+    """Between two graves. Both hands and his chin's weight on the spade; the back is let down and eased up again; he looks along the row at what is still to do."""
+    d = folk(1.3, "steady", 13, {"n": "room", "f": "room"}, {"act_ease": 3, "act_row": 2}, [4.0, 8.0])
+    d["idle"] = loop(8.0, P(0.0, "io", 0.40, pel=(3, 3), torso=3, head=7), P(0.52, "io", 0.92, pel=(-2, 2), torso=1, head=2))
+    d["act_ease"] = clip(3.0, P(0.24, "io", 0.60, pel=(-4, 0), torso=-6, head=-10), P(0.80, "io", None, pel=(1, 3), torso=2, head=5))
+    d["act_row"] = clip(2.6, P(0.2, "io", 0.66, torso=1, head=-8))
+    return d
+
+
+def wounded():
+    """On his back under somebody's cloak. Nothing goes but the breath, which is short, and now and then his head, which cannot find the place where it does not hurt."""
+    d = {"mass": 1.0, "sway": 0.0, "runs": False, "knees": False, "grips": [], "hands": {}, "dyn": {}, "life": {"breath": {}, "gap": [5.0, 10.0], "acts": {"act_turn": 1}}}
+    B = lambda t, e, till=None, **b: [{"t": t, "e": e, "b": b}] + ([{"t": till, "e": "lin", "b": b}] if till else [])
+    d["idle"] = loop(3.2, B(0.0, "io", 0.10, chest=0, head=0), B(0.40, "io", 0.44, chest=2.2, head=-1.2), B(0.86, "io", None, chest=0, head=0))
+    d["act_turn"] = clip(3.4, B(0.22, "io", 0.40, head=7), B(0.62, "io", 0.74, head=-4))
+    return d
+
+
+def abbot():
+    """At the rail before the candles, his head bandaged. He has stopped asking for himself. The head goes down over his hands a little at a time and is lifted again to the light."""
+    d = person(1.2, 9, 0.8, {"n": "room", "f": "room"}, {"act_up": 3, "act_bow": 2}, [6.0, 12.0], robed=True)
+    d["idle"] = loop(11.0, P(0.0, "io", 0.20, torso=0, head=2), P(0.38, "io", 0.62, torso=2, head=8), P(0.76, "io", 0.94, torso=0, head=1))
+    d["act_up"] = clip(4.0, P(0.24, "io", 0.66, torso=-2, head=-9))
+    d["act_bow"] = clip(3.6, P(0.26, "io", 0.60, torso=3, head=13))
+    return d
+
+
 SETS = {k: v for k, v in globals().items() if callable(v) and k in ("hild", "wenna", "wenna_table", "godric", "lucan", "aldric", "ide", "hosteller", "fenn", "fenn_table",
-                                                                     "novice", "porter", "pilgrim", "sweeper", "kneeler", "crone", "beggar")}
+                                                                     "novice", "porter", "pilgrim", "sweeper", "kneeler", "crone", "beggar", "digger", "wounded", "abbot")}
 
 if __name__ == "__main__":
     json.dump({"left": LEFT}, open(os.path.join(OUT, "abbey.json"), "w"), indent=1)

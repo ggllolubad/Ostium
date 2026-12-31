@@ -79,6 +79,7 @@ lining is one stiff board; the Pursuivant's head cannot come down to the stock (
 - Oracle: the sweep still crosses her other hand; in the turn the glass covers her eyes.
 - Pursuivant: whoever the bolt hits recoils five frames after it sticks. The bolt first shows below the bow.
 - Threads of light and the Alchemist's head: raise the bow of the way a little (`light_threads.gd` `_point`).
+- Grave-digger, the wounded man and the Abbot at his rail have sets now (`abbey_digger`, `abbey_wounded`, `abbey_abbot`), seen on a sheet only; no screen shows them yet.
 - Vessel: after the last film his far hand was set level in every blow (what he carries must not spill) and his fall got the sleeve rule; seen on a sheet, not in a film.
 - Billman: `ground`, the butt now meets the floor on my sheet, not graded; his idle in the second rank not seen in a fight.
 - Harpy and wolf: a stance that changes the outline (`READY` in `foe_waits.py`).
