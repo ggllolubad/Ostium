@@ -1034,7 +1034,7 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 					r.modulate.a = 1.0 - smoothstep(0.86, 1.0, v), 0.0, 1.0, dur)
 			tw.tween_callback(func(): for r in two: if is_instance_valid(r): r.queue_free())
 	if e in ["water", "toxin", "void", "fire"]:      # a band of it, unbroken, that runs round him; at the end it draws in to him and sinks away
-		var box := Vector2(R * 2.0 + 60.0, R * 0.44 + 70.0)
+		var box := Vector2(R * 2.0 + 60.0, R * 0.44 + 130.0)
 		var halves := []
 		for front in [-1.0, 1.0]:
 			var r := quad(back if front < 0.0 else layer, BAND, feet_, box, Vector2(0.5, 0.5))
@@ -1044,6 +1044,8 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 			m.set_shader_parameter("room", box)
 			m.set_shader_parameter("from", a0)
 			m.set_shader_parameter("way", way)
+			m.set_shader_parameter("reach", 0.0)      # (nothing of it before its first step: it stood whole at his feet for one frame)
+			m.set_shader_parameter("fade", 0.0)
 			m.set_shader_parameter("thick", {"water": 9.0, "toxin": 8.0, "void": 8.5, "fire": 5.0}[e])
 			halves.append(r)
 		var t0 := randf() * 9.0
@@ -1055,7 +1057,7 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 				var m: ShaderMaterial = r.material
 				var in_ := smoothstep(0.76, 1.0, u)
 				m.set_shader_parameter("now", t0 + u * dur)
-				m.set_shader_parameter("reach", 0.10 + smoothstep(0.0, 0.40, u) * 1.02)
+				m.set_shader_parameter("reach", 0.10 + smoothstep(0.0, 0.40, u) * (1.14 if e in ["water", "toxin"] else 1.02))
 				m.set_shader_parameter("ab", Vector2(R, R * 0.21) * (1.0 - 0.42 * in_))
 				m.set_shader_parameter("fade", 1.0 - smoothstep(0.84, 1.0, u))
 				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset, 0.0, 1.0, dur + 0.15)

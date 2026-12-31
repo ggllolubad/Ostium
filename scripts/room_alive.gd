@@ -96,15 +96,20 @@ func set_room(room: String, layers: Array) -> void:
 			m.set_shader_parameter("hot", float(d.hot.k))
 			m.set_shader_parameter("hot_way", Vector2(d.hot.way[0], d.hot.way[1]))
 			m.set_shader_parameter("hot_beat", float(d.hot.beat))
+			m.set_shader_parameter("crust", float(d.hot.get("crust", 0.0)))
+			if d.hot.has("mouth"):
+				m.set_shader_parameter("crust_at", Vector2(d.hot.mouth[0], d.hot.mouth[1]))
 		m.set_shader_parameter("ripples", RIPPLES)
 		m.set_shader_parameter("rows", Vector2(layers[i][1], layers[i][2]))
 		m.set_shader_parameter("run", float(d.get("stream", {}).get("speed", 0.0)))
 		for k in ["chop", "glint", "foam", "shimmer", "rain", "gust"]:
 			if d.has(k):
 				m.set_shader_parameter(k, float(d[k]))
-		for k in ["pale", "white"]:
+		for k in ["pale", "white", "lamp"]:
 			if d.has(k):
 				m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
+		if d.has("still_from"):
+			m.set_shader_parameter("still_from", Vector2(d.still_from[0], d.still_from[1]))
 		if d.has("rain_at"):
 			m.set_shader_parameter("rain_at", Vector4(d.rain_at[0], d.rain_at[1], d.rain_at[2], d.rain_at[3]))
 		var box := PackedVector4Array()

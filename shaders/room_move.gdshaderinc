@@ -14,15 +14,19 @@ uniform float glint = 0.8;
 uniform float foam = 0.0;
 uniform float shimmer = 0.0;
 uniform vec3 pale = vec3(0.8);     // the palest of this water as painted
+uniform vec3 lamp = vec3(0.0);     // the light of the lamps mirrored in it (black: none are; where they stand in it: map b)
 uniform vec3 white = vec3(0.9);    // and of the falling water
 uniform vec4 fall[4];              // left, right, top, foot of each fall
 uniform vec4 fall_k[4];            // metres to a unit there, m/s, how white, -
 uniform int falls = 0;
 uniform float rain = 0.0;          // how thick rain falls into it
 uniform vec4 rain_at = vec4(0.0);  // x, z, how far round it, what falls elsewhere (all 0: everywhere)
+uniform vec2 still_from = vec2(0.0);   // (z) from here on it goes over into the open sea, whose own waves run on over it (room_sea.gdshader): its own ripples end before that, never at a line
 uniform float gust = 0.0;          // wind in patches over still water
 uniform float hot = 0.0;           // how strongly what glows here (its place in map g, where no water falls) burns up and dims: coals, molten rock, the throat of a vent
 uniform vec2 hot_way = vec2(0.0, -6.0);    // which way the heat creeps, units a second
+uniform float crust = 0.0;         // how much of the cone is cooled rock, between channels it runs down in (room for the eye in what is painted as one blaze)
+uniform vec2 crust_at = vec2(0.0); // the mouth it comes out of (the painting's x, y)
 uniform float hot_beat = 0.0;      // it swells and sinks as one, as a breath: seconds a breath
 uniform vec4 ring[8];              // place on the floor (metres), seconds since it was struck, how hard
 
@@ -42,8 +46,9 @@ vec2 rained(vec2 fl) {
 	return s;
 }
 
-vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
-	vec3 was = c;
+vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
+	vec3 was = c; bool lamps = lamp.r > 0.0;
+	if (lamps) { c = mix(c, calm * 0.80, smoothstep(0.18, 0.31, lit)); }      // the painter's still picture of the lamp is out of the water
 	float z = 1.2 * 652.0 / max(rp.y - 300.0, 4.0);
 	vec2 fl = vec2((rp.x - 740.0) * z / 652.0, z);
 	vec4 f = textureLod(flow_map, vec2(rp.x / 1480.0, (rp.y - 300.0) / 324.0), 0.0);
@@ -53,7 +58,7 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	vec2 n = lean((q + a) / 1.7) * 0.6 + lean((q.yx * vec2(1.0, -1.0) + b.yx * vec2(1.0, -1.0)) / 1.13 + 0.37).yx * vec2(-1.0, 1.0) * 0.45 + lean((q + a * 1.25) / 0.61 + 0.71) * 0.28;
 	// wind over still water comes in patches, each a dark, ruffled field with a bright forward edge that goes across the pool; where it lies the water holds no picture
 	vec2 wq = fl / vec2(9.0, 5.5) - vec2(now * 0.055, now * 0.021); float patch_ = smoothstep(0.48, 0.60, texture(ripples, wq).b * 0.72 + texture(ripples, wq * 2.3 + 0.4).b * 0.28);
-	float blow = mix(1.0, 0.55 + 1.25 * patch_, gust * (1.0 - go));
+	float blow = mix(1.0, 0.16 + 1.55 * patch_, gust * (1.0 - go));
 	if (go < 0.5) {      // the long low waves such a wind leaves, seen as bands that come toward us
 		n = n * 0.80 + lean((fl + vec2(now * 0.16, now * 0.34)) / vec2(5.2, 3.6)) * vec2(0.35, 0.75) * (0.55 + 0.45 * patch_ * gust);
 	}
@@ -75,10 +80,11 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 		float v = log2(max(rp.y - 292.0, 2.0)) * 1.15, w_ = (rp.x - 740.0) / clamp((rp.y - 288.0) / 62.0, 0.30, 1.6), a1 = texture(ripples, vec2(w_ / 230.0 + now * 0.011, v - now * 0.050)).b, a2 = texture(ripples, vec2(w_ / 170.0 - now * 0.014, v * 1.31 + now * 0.043 + 0.37)).b;
 		up += (a1 + a2 - 1.0) * mix(1.6, 2.1, gust) * chop * blow * smoothstep(4.5, 8.0, z) * smoothstep(0.0, 0.10, f.b + 0.02);
 	}
+	float own = still_from.y > 0.0 ? smoothstep(still_from.y, still_from.x, z) : 1.0; up *= own;
 	float deep = smoothstep(0.16, 0.34, -up) * 0.55 + smoothstep(0.42, 0.62, -up) * 0.35;
 	float sky = smoothstep(0.14, 0.32, up) * 0.34 + smoothstep(0.40, 0.58, up) * 0.40;
 	// water that runs or is stirred holds no picture: the joints of the wall painted in it stood still under the ripples like brickwork. It keeps their light, not their lines
-	c = mix(c, calm, max(mix(0.22, 0.92, go), (1.0 - go) * clamp(0.62 * patch_ * gust + 0.55 * smoothstep(0.10, 0.45, abs(up)), 0.0, 0.85)));
+	c = mix(c, calm, own * max(mix(0.22, 0.92, go), (1.0 - go) * clamp(0.62 * patch_ * gust + 0.72 * smoothstep(0.08, 0.36, abs(up)), 0.0, 0.85)));
 	if (go < 0.5) {      // a light mirrored in it is the first thing a ripple breaks: the drawing stays where it is, but the water shows it only between its dashes
 		float over = smoothstep(0.10, 0.34, dot(c - calm, vec3(0.30, 0.55, 0.15)));
 		c = mix(c, calm * 1.25, over * smoothstep(-0.10, 0.16, up * 0.6 + 3.2 * (texture(ripples, vec2(rp.x / 130.0 + now * 0.02, rp.y / 26.0 - now * 0.22)).b - 0.5)) * 0.94);
@@ -87,6 +93,18 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov) {
 	w = mix(w, c * 0.52, deep * mix(0.75, 1.0, far));
 	w = mix(w, max(pale * 0.92, w), sky * glint);
 	w = mix(w, max(pale * 1.08, w), smoothstep(0.10, 0.26, crest) * 0.8);
+	// a lamp in stirred water is no picture of a lamp: it is a trail of broken pieces that lie flat, each pushed a little to one side, some long, some hardly there; they open, close and drift,
+	// closest under the lamp and thinner toward us. Dimmer than the lamp itself
+	if (lamps) {
+		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), y_ = rp.y / (4.3 * sqrt(near_)) + 0.55 * (texture(ripples, vec2(rp.x / (70.0 * near_) + now * 0.03, now * 0.05)).b - 0.5) - now * 0.22, rung = floor(y_), fr_ = fract(y_);
+		float r1_ = chance(vec2(rung, 3.0)), r2_ = chance(vec2(rung, 7.0)), push = near_ * (9.0 * (r2_ - 0.5) + 5.0 * sin(now * (0.7 + r1_) + r2_ * 40.0)), here_ = 0.5 + 0.5 * sin(now * (0.9 + 1.2 * r1_) + r2_ * 40.0);
+		float l_ = texture(move_map, (rp + vec2(push, 0.0)) / vec2(1480.0, 624.0)).b;
+		if (l_ > 0.30) {
+			float side = texture(ripples, vec2(rp.x / (46.0 * near_) + rung * 0.37 + now * 0.05, rung * 0.61)).b, thin_ = 0.20 + 0.26 * r1_;      // no two as thick, and each thins out to its ends
+			float a_ = smoothstep(0.44, 0.66, l_ * 0.72 + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5)), body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, 0.25));
+			w += lamp * a_ * body_ * (0.16 + 0.50 * l_ * l_) + lamp * 0.045 * smoothstep(0.34, 1.0, l_);
+		}
+	}
 	// foam: long threads and flecks that go with the water, thickest under the fall, gathered along the shores
 	if (foam > 0.0 && go > 0.1) {
 		float th = texture(ripples, vec2(f.g / 2.6, (f.r - s) / 3.1)).a, fk = texture(ripples, (q + a) / 1.9 + 0.13).b;
@@ -106,11 +124,21 @@ float is_fall(vec2 rp) { return texture(move_map, rp / vec2(1480.0, 624.0)).g; }
 vec3 falling(vec3 c, vec3 calm, vec2 rp) {
 	for (int i = 0; i < falls; i++) {
 		vec4 b = fall[i];
+		if (rp.x > b.x - 8.0 && rp.x < b.y + 8.0 && rp.y > b.z - 48.0 && rp.y < b.z + 3.0) {      // the channel it comes out of: a dark hole in the wall, and in its floor a skin of water that runs to the lip and catches the light
+			float off = fall_k[i].x * 652.0, in_ = 0.0;
+			for (int k = 0; k < 9; k++) { in_ += smoothstep(off + 1.0, off + 2.0, 2.0 * pow(2.0, texture(move_map, (rp + 0.9 * vec2(float(k % 3) - 1.0, float(k / 3) - 1.0)) / vec2(1480.0, 624.0)).a * 5.3)) / 9.0; }
+			in_ = smoothstep(0.25, 0.75, in_);
+			float dark = smoothstep(b.z - 40.0, b.z - 24.0, rp.y) * 0.35 + 0.45, flat_ = smoothstep(b.z - 11.0, b.z - 8.0, rp.y + 0.7 * sin(rp.x * 0.5 + now * 1.7));
+			vec3 hole = c * mix(vec3(0.52, 0.58, 0.58), vec3(0.27, 0.33, 0.33), dark);
+			float k_ = 6.0 / max(rp.y - (b.z - 14.0), 1.0), gl = texture(ripples, vec2((rp.x - 0.5 * (b.x + b.y)) * k_ / 46.0, k_ * 0.9 + now * 0.34)).b * 0.6 + texture(ripples, vec2(rp.x * k_ / 21.0 + 0.3, k_ * 1.7 + now * 0.52)).a * 0.4;
+			hole = mix(hole, mix(calm * 0.34, white * 0.92, smoothstep(0.50, 0.66, gl)), flat_ * 0.9);
+			c = mix(c, hole, in_);
+		}
 		if (rp.x < b.x - 8.0 || rp.x > b.y + 8.0 || rp.y < b.z - 6.0 || rp.y > b.w + 7.0) { continue; }
 		float m = fall_k[i].x, v = fall_k[i].y; vec2 p = vec2(rp.x - b.x, rp.y - b.z) * m;      // metres from its top corner
 		// how much of it is hereabouts: the pieces looked at from above and below at once
-		float g = 0.0, wide = 0.0;
-		for (int k = -4; k <= 4; k++) { float y = clamp(rp.y + float(k) * 6.5, b.z + 1.0, b.w - 1.0), q = 1.0 - abs(float(k)) / 6.0; g += (is_fall(vec2(rp.x - 1.4, y)) + is_fall(vec2(rp.x + 1.4, y)) + 2.0 * is_fall(vec2(rp.x, y))) * 0.25 * q; wide += q; }
+		float g = 0.0, wide = 0.0, torn_ = 15.0 * (texture(ripples, vec2(p.x / 1.3 + 0.2, 0.31 + now * 0.05)).b - 0.5) + 9.0 * (texture(ripples, vec2(p.x / 0.42, 0.77 - now * 0.09)).b - 0.5);      // where it comes off a ledge its edge is ragged
+		for (int k = -4; k <= 4; k++) { float y = clamp(rp.y + torn_ + float(k) * 6.5, b.z + 1.0, b.w - 1.0), q = 1.0 - abs(float(k)) / 6.0; g += (is_fall(vec2(rp.x - 1.4, y)) + is_fall(vec2(rp.x + 1.4, y)) + 2.0 * is_fall(vec2(rp.x, y))) * 0.25 * q; wide += q; }
 		g /= wide;
 		float drop_ = max(p.y, 0.0), t = now * v;
 		// threads: long, drawn out by the fall, faster the farther they have come; two sheets one behind the other
@@ -125,16 +153,24 @@ vec3 falling(vec3 c, vec3 calm, vec2 rp) {
 		vec3 w = mix(c * 0.62 + calm * 0.16, white, th * 0.80);
 		w = mix(calm * 0.50, w, smoothstep(-3.0, 9.0, rp.y - b.z));      // it comes out of the dark of the arch and only lightens as it falls
 		// where it strikes the basin it breaks up in white, soft and never twice alike
-		float foot = smoothstep(9.0, 0.0, b.w + 3.0 - rp.y - 5.0 * texture(ripples, vec2(p.x / 1.1 + now * 0.21, p.y / 0.9 - now * 0.6)).b);
+		float foot = smoothstep(17.0, 1.0, b.w + 3.0 - rp.y - 11.0 * texture(ripples, vec2(p.x / 1.1 + now * 0.21, p.y / 0.9 - now * 0.6)).b);
 		w = mix(w, white * 1.05, foot * 0.75);
 		c = mix(c, w, body * (0.62 + 0.34 * th) * fall_k[i].z / 0.9);
+
+	}
+	for (int i = 0; i < falls; i++) {      // and all along its foot it goes up again: a low restless heap of white, never level, never gone
+		vec4 b = fall[i]; float m = fall_k[i].x, x = (rp.x - 0.5 * (b.x + b.y)) / (0.5 * (b.y - b.x) + 9.0); if (abs(x) > 1.0 || rp.y < b.w - 30.0 || rp.y > b.w + 14.0) { continue; }
+		vec2 p = vec2(rp.x - b.x, rp.y - b.z) * m; float t = now * fall_k[i].y, n1 = texture(ripples, vec2(p.x / 2.3, t * 0.16)).b, n2 = texture(ripples, vec2(p.x / 0.9 + 0.3, t * 0.34)).b, n3 = texture(ripples, vec2(p.x / 2.4, p.y / 2.0 + t * 0.20)).b * 0.7 + texture(ripples, vec2(p.x / 1.1 + 0.5, p.y / 0.9 + t * 0.34)).b * 0.3;
+		float hi = (5.0 + 15.0 * n1 + 9.0 * (n2 - 0.5)) * sqrt(1.0 - x * x), lo = 7.0 + 5.0 * n2, y = b.w + 1.0 - rp.y;
+		float h_ = smoothstep(hi, hi * 0.35, y + 7.0 * (n3 - 0.5)) * smoothstep(-lo * sqrt(1.0 - x * x), 4.0 - lo * sqrt(1.0 - x * x), y + 3.0 * (n1 - 0.5));
+		c = mix(c, mix(calm * 0.8 + 0.1, white * 1.04, smoothstep(0.30, 0.66, n3 + 0.02 * y)), h_ * 0.82);
 	}
 	return c;
 }
 
 vec3 room_move(vec3 c, vec3 calm, vec2 rp) {
 	vec4 m = texture(move_map, rp / vec2(1480.0, 624.0));
-	if (m.r > 0.12) { c = lying(c, calm, rp, m.r); }
+	if (m.r > 0.12) { c = lying(c, calm, rp, m.r, m.b); }
 	if (falls > 0) { c = falling(c, calm, rp); }
 	else if (hot > 0.0 && m.g > 0.02) {      // the glow goes over it in slow drifts, now here now there; where it is brightest it goes toward straw. The rock itself stands still
 		vec2 w1 = normalize(hot_way + vec2(1e-3)), q = vec2(dot(rp, vec2(-w1.y, w1.x)), dot(rp, w1) - length(hot_way) * now);      // across the way it creeps, and along it: long veins, never blots
@@ -145,8 +181,18 @@ vec3 room_move(vec3 c, vec3 calm, vec2 rp) {
 		float heat = smoothstep(0.42, 0.88, c.r) * smoothstep(0.10, 0.45, c.r - c.b), lit = heat * m.g * hot;
 		vec3 up = c * vec3(1.10, 1.16, 1.0) + vec3(0.16, 0.09, 0.01) * heat, down = c * vec3(0.84, 0.70, 0.62);
 		c = mix(c, mix(down, up, g), lit);
+		if (crust > 0.0) {      // what comes out of the throat runs down in a few narrow channels that fan out with the cone; between them the rock has cooled and stands still, black, lit only along the banks.
+			// (Plates of crust were tried first: whatever their shape they read as an animal's coat)
+			float dy = rp.y - crust_at.y, u = (rp.x - crust_at.x) / (15.0 + 0.70 * max(dy, 0.0)); u += 0.10 * (texture(ripples, vec2(u * 0.20, rp.y / 150.0)).b - 0.5);
+			float bed = texture(ripples, vec2(u * 0.33 + 0.13, rp.y / 760.0)).b * 0.62 + texture(ripples, vec2(u * 0.81 + 0.40, rp.y / 330.0)).b * 0.38, rough = texture(ripples, rp / 46.0).b - 0.5, fine_ = texture(ripples, rp / vec2(19.0, 30.0)).b - 0.5;
+			float level_ = 0.018 * sin(now * 0.7 + u * 5.0), bank = 0.515 - bed + 0.05 * rough + 0.03 * fine_ + level_;      // over 0: rock; under it: it runs
+			float rock = smoothstep(-0.006, 0.014, bank) * crust * smoothstep(0.35, 0.75, m.g) * smoothstep(-2.0, 16.0, dy) * step(abs(u), 1.6);
+			vec3 stone = vec3(0.17, 0.085, 0.055) * (0.80 + 1.5 * rough + 1.3 * fine_ + 0.35 * dot(c, vec3(0.33))) + vec3(0.62, 0.20, 0.03) * smoothstep(0.060, 0.0, bank) * (0.75 + 0.5 * g);
+			float down_ = texture(ripples, vec2(u * 1.1 + 0.6, (rp.y - now * 13.0) / 95.0)).b * 0.6 + texture(ripples, vec2(u * 2.3, (rp.y - now * 21.0) / 48.0)).b * 0.4;      // hotter and cooler gouts that go down with it
+			c = mix(mix(c, c * mix(vec3(0.80, 0.52, 0.36), vec3(1.18, 1.14, 1.05), smoothstep(0.40, 0.60, down_)), smoothstep(0.35, 0.75, m.g) * crust * step(abs(u), 1.6)), max(stone, vec3(0.0)), rock);
+		}
 	}
-	if (shimmer > 0.0 && m.b > 0.02) {      // the light the moving water throws up: a net of bright lines that opens and closes
+	if (shimmer > 0.0 && m.b > 0.02 && !(lamp.r > 0.0 && m.r > 0.12)) {      // the light the moving water throws up: a net of bright lines that opens and closes
 		vec2 q = rp / vec2(150.0, 120.0);
 		float a = texture(ripples, q + vec2(now * 0.021, now * 0.013)).b, b = texture(ripples, q * 0.83 + vec2(-now * 0.017, now * 0.019) + 0.4).b;
 		float net = pow(clamp(1.0 - abs(a - b) * 7.0, 0.0, 1.0), 3.0);
