@@ -73,4 +73,5 @@ def main():
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -95,7 +95,7 @@ textarea{width:100%;min-height:64px;background:var(--panel);border:1px solid var
 </style>
 
 <header class="band"><div class="wrap top">
- <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 8:49 pm</p><p class="sub" id="brief">Loading the round...</p></div>
+ <div><h1>Ostium Listening Room</h1><p class="sub">Page updated December 30, 9:03 pm</p><p class="sub" id="brief">Loading the round...</p></div>
  <div class="row"><label class="lab" for="round">Round</label><select id="round"></select><span class="tally" id="tally"></span></div>
 </div></header>
 
@@ -281,6 +281,7 @@ $("#stop").onclick=()=>{stopAll();stopFight();mixStop()};
 
 // ---- make your own sequence: parts are {r: round, e: event, t: take name, at: seconds, own: moved by hand}
 let mixTimer=0,mixRaf=0,seqDocs=[];
+const courses=()=>rounds.find(r=>r.events.some(e=>e.id==="cast.fire"));
 const NONE={variants:[],desc:""},CROSS=/lightning$/;
 const mixEv=(r,e)=>(rounds.find(x=>x.id===r)||{events:[]}).events.find(x=>x.id===e)||NONE;
 const mixVar=p=>mixEv(p.r,p.e).variants.find(v=>v.name===p.t);
@@ -339,7 +340,7 @@ const dragEnd=()=>{if(drag){drag=null;mixDraw()}};$("#parts").addEventListener("
 $("#mixplay").onclick=()=>mixPlay();$("#mixstop").onclick=()=>$("#stop").onclick();
 $("#mixmore").onclick=()=>{const o=$("#mixextra");o.hidden=!o.hidden;$("#mixmore").setAttribute("aria-expanded",!o.hidden);$("#mix").classList.toggle("open",!o.hidden);$("#mixmore").textContent=o.hidden?"More":"Less"};
 new ResizeObserver(()=>document.documentElement.style.setProperty("--bar",$("#mix").offsetHeight+"px")).observe($("#mix"));
-$("#mixadd").onclick=()=>{const have=mix.map(p=>kind(p.e)),last=mix[mix.length-1],el=last?last.e.split(".")[1]:"fire",R=rounds.find(r=>r.open)||round;
+$("#mixadd").onclick=()=>{const have=mix.map(p=>kind(p.e)),last=mix[mix.length-1],el=last?last.e.split(".")[1]:"fire",R=courses()||round;
  const e=["cast","travel","hit"].filter(k=>!have.includes(k)).map(k=>R.events.find(x=>x.id===k+"."+el)).find(Boolean)||R.events.find(x=>x.id==="hit."+el)||R.events[0];
  const p={r:R.id,e:e.id,t:e.variants[0].name,at:last?+(last.at+.4).toFixed(2):0,own:have.includes(kind(e.id))};mix.push(p);mixAuto();mixDraw();mixStore()};
 $("#mixtime").onclick=()=>{mixAuto(true);mixDraw();mixStore();$("#mixmsg").textContent="Parts now start when the game would start them."};
@@ -359,7 +360,7 @@ $("#seqs").addEventListener("click",async e=>{const b=e.target.closest("button")
  else{try{await db.doc("sequences/"+d.id).delete()}catch(x){$("#mixmsg").textContent="Could not delete ("+(x&&x.code||"error")+")"}}});
 function mixStart(){try{mix=JSON.parse(localStorage.getItem("ostium-mix")||"null")||[]}catch(e){mix=[]}
  mix=mix.filter(p=>p&&mixVar(p)&&isFinite(p.at));
- const R=rounds.find(r=>r.open);if(!mix.length&&R)mix=["cast.fire","travel.fire","hit.fire"].filter(e=>mixEv(R.id,e).variants.length).map(e=>({r:R.id,e,t:mixEv(R.id,e).variants[0].name,at:0}));
+ const R=courses();if(!mix.length&&R)mix=["cast.fire","travel.fire","hit.fire"].filter(e=>mixEv(R.id,e).variants.length).map(e=>({r:R.id,e,t:mixEv(R.id,e).variants[0].name,at:0}));
  mixAuto();mixDraw()}
 function seqWatch(){db.collection("sequences").onSnapshot(s=>{seqDocs=s.docs.map(x=>({...JSON.parse(JSON.stringify(x.data())),id:x.id})).filter(d=>Array.isArray(d.parts)).sort((a,b)=>(b.created||0)-(a.created||0));seqDraw()},()=>{})}
 $("#play").onclick=()=>{if(!sel.ev&&round.events[0])sel={ev:round.events[0].id,vi:0};if(sel.ev)play(sel.ev,sel.vi)};

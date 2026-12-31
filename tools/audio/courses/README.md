@@ -28,3 +28,9 @@ hit E (from `lightning_clean`), travel A; water cast A, travel C, hit New 3; tox
 hit New 1. Each course now has a `travel.<course>` sound (`_travel_sound` in `scripts/main.gd`); flasks, sand and light keep
 the shared `projectile` whoosh. Fire's travel and hits, frost's cast and hit and lightning's travel use the JC Sounds pack
 (CC BY 4.0), so the game must credit JC Sounds before these go live.
+
+## Second pass: Conjunctions (2026-12-30)
+
+`conj2.py` makes two new takes for ten Conjunctions, told in the steps of the new effects (`Elements.conj`, branch
+`motion-revamp`) and built from the course picks. `conj_round.py` puts them first in round 49. Lockdown and Cryo-rot keep
+their first takes; Plasma, Electrocute and Neurotoxin keep round 47's.
