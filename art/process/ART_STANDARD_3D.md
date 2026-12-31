@@ -53,6 +53,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 1. Large, on grey: head, hands, every place where two things meet.
 2. In a real fight, at the size players see, beside other heroes and a foe.
 3. In at least four rooms: green, orange, a pale one, ice blue. Foes also in their own world's rooms.
+   The room's colour is on him, and his stuffs are still themselves: steel is steel in a forge, a white shirt is white (Cole, 2026-12-30: "the look of being there without looking weirdly colored"). Strong light makes cloth bright, never white.
 4. In every motion, the raised arm and the deepest crouch looked at **large**, not only on the sheet: torn edges, floating cuffs and loose shoulders hide there.
 5. In silhouette, beside the rest of its calling.
 6. By someone who did not make it, then by Cole, who sees every picture.
