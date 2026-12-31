@@ -129,6 +129,7 @@ var J := {}
 var at := -1.2                         # seconds from the first frame; before that the hall is seen as it is
 var shown := -1
 var held := {}                         # frame -> its picture, or true while it is being read
+var _turned := 40.0
 var stage: Node2D                      # what moves nearer
 var first: TextureRect
 var last: TextureRect
@@ -256,19 +257,30 @@ func _process(dt: float) -> void:
 		_once("chains2", "armor.break", {"vol_db": -10.0, "pitch": 0.62})
 	if s >= int(J.open):
 		_once("open", "door.open", {"pitch": 0.8})
-	if s >= int(J.open) + 8:
-		_once("wake", "cast.void", {"vol_db": -8.0, "pitch": 0.6})
-	var woken := smoothstep(float(J.open), float(n) + 14.0, at * fps)
-	last.modulate.a = smoothstep(float(J.open), float(n) - 2.0, at * fps)
+	# awake by the time it begins to pull at what lies before the door (Cole, 2026-12-30: "make the vortex suck those in, and that's how those despawn")
+	var pull := float(J.get("pull", n))
+	var wide := float(J.get("wide", n - 2))
+	if s >= int(pull) + 2:
+		_once("pull", "cast.void", {"vol_db": -5.0, "pitch": 0.45})
+	if s >= int(pull) + 5:
+		_once("drag", "armor.break", {"vol_db": -13.0, "pitch": 0.9})
+	if s >= int(pull) + 13:
+		_once("drag2", "armor.break", {"vol_db": -14.0, "pitch": 0.72})
+	if s >= int(pull) + 27:
+		_once("gone", "door.open", {"vol_db": -10.0, "pitch": 0.5})
+	var woken := smoothstep(float(J.open) - 2.0, pull + 8.0, at * fps)
+	last.modulate.a = smoothstep(float(J.open), wide, at * fps)
+	_turned += dt * lerpf(1.0, 2.6, smoothstep(pull - 6.0, pull + 8.0, at * fps) * (1.0 - smoothstep(float(n) - 10.0, float(n) + 8.0, at * fps)))        # it turns faster while it draws them in
+	(turns.material as ShaderMaterial).set_shader_parameter("ahead", _turned)
 	(turns.material as ShaderMaterial).set_shader_parameter("strength", woken * 1.1)
 	if not UiStyle.reduced_motion():
-		var u := smoothstep(float(J.open) - 8.0, float(n) + 34.0, at * fps)        # a step nearer as it opens
+		var u := smoothstep(float(J.open) - 8.0, float(n) + 20.0, at * fps)        # a step nearer as it opens
 		stage.scale = Vector2.ONE * lerpf(1.0, 1.34, u)
 		var shake := 0.0
 		if s in [int(J.fall) + 9, int(J.fall) + 10, int(J.fall) + 14, int(J.fall) + 15]:
 			shake = 3.0 if Engine.get_process_frames() % 2 else -2.0
 		stage.position = Vector2(800, 520) * (1.0 - stage.scale.x) + Vector2(0, shake)
-	if at * fps > n + 24.0:
+	if at * fps > n + 20.0:
 		_leave(0.9)
 
 func _gui_input(ev: InputEvent) -> void:

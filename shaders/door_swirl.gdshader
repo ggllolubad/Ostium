@@ -6,6 +6,7 @@ uniform float aspect = 0.55;                 // width over height of what it is 
 uniform vec2 eye = vec2(0.5, 0.46);
 uniform float strength : hint_range(0.0, 2.0) = 1.0;      // how far it has woken
 uniform float speed = 1.0;
+uniform float ahead = -1.0;                   // set by a film that lets it turn faster for a while: its own clock, seconds
 uniform vec3 foot = vec3(0.0);                // the floor it goes down into, as dark as it is there
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform sampler2D worlds : repeat_disable, filter_linear_mipmap;      // art/abbey_mock/ink3/door_worlds.py: three across, five down
@@ -21,7 +22,7 @@ float hash(vec2 p) {
 void fragment() {
 	vec2 p = (UV - eye) * vec2(aspect, 1.0) * 2.0;
 	float px = max(length(dFdx(p)), 0.0001);          // one pixel, in p
-	float t = TIME * speed;
+	float t = ahead < 0.0 ? TIME * speed : ahead;
 	float r = length(p) + 0.0001;
 	float a = atan(p.y, p.x);
 	float l = log(r);
