@@ -9,5 +9,5 @@
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 cmd place2_pilgrim_corpse bash -c 'cd tools/art/events && python3 kit2/place.py pilgrim_corpse 2.4'
 cmd place2_drowned_chapel bash -c 'cd tools/art/events && python3 kit2/place.py drowned_chapel 2.4'
-cmd place2_plague_doctor bash -c 'cd tools/art/events && python3 kit2/place.py plague_doctor 2.4'
+cmd place3_plague_doctor bash -c 'cd tools/art/events && python3 kit2/place.py plague_doctor 2.4'
 cmd menus_vulkan7 bash art/process/render/menus.sh vulkan 1600x1000
