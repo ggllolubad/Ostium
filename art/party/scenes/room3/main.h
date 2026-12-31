@@ -197,9 +197,14 @@ static void picture(int c, char **v) {
 #else
 static void stagelight(char **) {}
 #endif
+#if __has_include("move_map.h")   // what each point of the picture is (argument "m"), for tools/art/room_move.py
+#include "move_map.h"
+#else
+static void movemap(char **) {}
+#endif
 int main(int c, char **v) {   // <out prefix> <scale> <groups, e.g. 012: far, mid, fore> [x0 y0 x1 y1 in room units]; writes <prefix>.g<group>.g/.r/.s
   #if UNITE
   if (const char *e = getenv("RK3_LOOK")) { char *p = (char *)e; for (int i = 0; i < 9; i++) RLK[i] = strtof(p, &p); }
   #endif
-  setup(); if (*v[3] == 'b') { bake(); return 0; } if (*v[3] == 'l') { stagelight(v); return 0; }   // "b": only make the grid
+  setup(); if (*v[3] == 'b') { bake(); return 0; } if (*v[3] == 'l') { stagelight(v); return 0; } if (*v[3] == 'm') { movemap(v); return 0; }   // "b": only make the grid
   for (char *g = v[3]; *g; g++) { GROUP = *g - '0'; picture(c, v); fflush(stdout); } }

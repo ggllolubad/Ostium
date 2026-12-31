@@ -36,6 +36,12 @@ uniform float stain_k[8];
 uniform vec4 flash = vec4(0.0);    // the strongest light an effect throws: its place (metres), w how strong
 uniform vec3 flash_col = vec3(1.0);
 uniform float now = 0.0;
+// where the room's own water moves (scripts/room_alive.gd) whoever is mirrored in it moves with it
+uniform bool move_on = false;
+uniform sampler2D move_map : filter_linear, repeat_disable;
+uniform sampler2D ripples : filter_linear_mipmap, repeat_enable;
+uniform float water_t = 0.0;
+uniform float stir = 0.0;
 
 varying vec2 world;
 
@@ -97,6 +103,9 @@ float shadow(vec3 p, vec4 c, float sf, vec3 keep) {
 	return under + smoothstep(0.02, 0.8, s / 9.0) * (1.0 - smoothstep(2.0, 4.0, far) * 0.6) * (1.0 - steep);
 }
 
+// deeper, but of the same colour: each colour deepened for itself turned a grey shade navy, and mud under it looked like water (the drained cistern)
+vec3 deep(vec3 k) { k = max(k, vec3(0.02)); k = mix(vec3(dot(k, vec3(0.30, 0.55, 0.15))), k, 0.55); return k * pow(max(dot(k, vec3(0.30, 0.55, 0.15)), 0.02), cast_k - 1.0); }
+
 void fragment() {
 	vec2 rp = stage_xf.xy + world * stage_xf.zw;
 	if (rp.y < 372.0) {
@@ -125,9 +134,9 @@ void fragment() {
 	float con = 1.0 - (1.0 - 0.8 * tight) * (1.0 - 0.5 * wide);
 	vec3 keep = vec3(1.0) - contact_k * con * (1.0 - room_ink);
 	float s0 = shadow(p, caster0, soft0, f0.rgb), s1 = shadow(p, caster1, soft1, f1), s2 = shadow(p, caster2, soft2, f2);
-	keep *= mix(vec3(1.0), pow(max(f0.rgb, vec3(0.02)), vec3(cast_k)), s0);
-	keep *= mix(vec3(1.0), pow(max(f1, vec3(0.02)), vec3(cast_k)), s1);
-	keep *= mix(vec3(1.0), pow(max(f2, vec3(0.02)), vec3(cast_k)), s2);
+	keep *= mix(vec3(1.0), deep(f0.rgb), s0);
+	keep *= mix(vec3(1.0), deep(f1), s1);
+	keep *= mix(vec3(1.0), deep(f2), s2);
 	// a fire in the air, a stroke of lightning: whoever stands in its way leaves the floor dark behind them
 	if (flash.w > 0.01) {
 		vec3 fd = flash.xyz - p; float near = flash.w / (1.0 + dot(fd, fd) * 0.55);
@@ -153,7 +162,13 @@ void fragment() {
 	if (wetness > 0.05 && rp.y > feet_room_y - 1.0) {
 		float dy = rp.y - feet_room_y;
 		float wob = sin(rp.y * 2.1 + rp.x * 0.05) * 0.5 + sin(rp.y * 0.9) * 0.5;
-		vec4 m = fig(vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2));
+		vec2 at = vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2);
+		if (move_on) {
+			float wet = texture(move_map, rp / vec2(1480.0, 624.0)).r;
+			vec2 n = (texture(ripples, p.xz / 1.3 + vec2(water_t * 0.11, water_t * 0.23)).rg + texture(ripples, p.zx / 0.9 + vec2(water_t * -0.17, water_t * 0.09)).gr - 1.0) * stir * wet;
+			at += vec2(n.x * 7.0, n.y * 20.0) * smoothstep(0.0, 14.0, dy);
+		}
+		vec4 m = fig(at);
 		float w = smoothstep(0.1, 0.8, wetness) * mirror_k * exp(-dy * 0.03);
 		vec3 mc = clamp((m.rgb - 0.03 * m.a) * 1.15, 0.0, 1.0);
 		add = add * (1.0 - w * m.a * 0.6) + mc * w;

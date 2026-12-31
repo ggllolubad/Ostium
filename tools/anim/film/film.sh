@@ -4,6 +4,7 @@
 #   film.sh fight    <name> <foes csv> "<rounds>" <party csv> [room] [seconds of waiting first]     a real fight; rounds.txt is one that shows every kind of cast
 #   film.sh elements <name> <six|conj|name,name> [room] [godot args, e.g. "--rendering-driver vulkan"]
 #   film.sh walk     <name> <rig,rig,...> <how far>
+#   film.sh room     <name> <seconds a room> <room,room,...> [foes csv] [godot args]      the rooms' own movement: water, fire, cloth
 #   film.sh check    <script.gd>            does it parse
 # Then look:  python3 tools/anim/film/grid.py film.mp4 out.png <cols> x0 y0 x1 y1 <scale> <frame> <frame> ...      (frames 2 apart at every blow)
 set -u
@@ -17,5 +18,6 @@ case $what in
   walk) n=$1; D=$(mktemp -d); eval "OUT=$D timeout 600 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/walk_film.gd -- $2 $3" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; jpgs "$D" "$OUT/$n";;
   fight) n=$1; eval "PARTY=$4 timeout 1500 $X $G --path . --rendering-driver opengl3 --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/revamp_film.gd -- ${6:-0.2} '$3' $2 ${5:-nave}" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n";;
   elements) n=$1; eval "timeout 1500 $X $G --path . ${4:---rendering-driver opengl3} --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/elements_film.gd -- $2 ${3:-nave}" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep -E "^[a-z+]+ [0-9]+$" "$OUT/$n.log" | tr '\n' ' ';;
+  room) n=$1; eval "timeout 1500 $X $G --path . ${5:---rendering-driver opengl3} --fixed-fps 30 --write-movie $OUT/$n.avi --script res://tests/room_film.gd -- $2 $3 '${4:-}'" > "$OUT/$n.log" 2>&1; say "$OUT/$n.log"; pack "$OUT/$n"; grep "^room" "$OUT/$n.log" | tr '\n' ' ';;
   check) timeout 90 $G --headless --path . --check-only --script "res://$1" 2>&1 | grep -E "Parse|SCRIPT ERROR|error" | head;;
 esac

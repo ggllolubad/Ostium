@@ -45,6 +45,7 @@ var board: Control
 var room_root: Control
 var room_low: TextureRect     # the room's floor painted on below its frame, where it has been (_set_room)
 var room_lowfore: TextureRect
+var room_alive: RoomAlive      # the room's water and what else moves in it by itself
 var room_front: Control
 var stage_k := STAGE_K        # how much larger than its old self the stage is drawn (_fit_stage)
 var stage_shade: TextureRect
@@ -212,6 +213,10 @@ func _build_static() -> void:
 	room_far = _room_layer()
 	room_low = _low_layer()      # opaque, over the far painting's last rows; what stands in the middle stands on it
 	room_mid = _room_layer()
+	room_alive = RoomAlive.new()
+	room_alive.position = room_far.position
+	room_alive.size = room_far.size
+	room_root.add_child(room_alive)
 	board.add_child(field)
 	# the figures' shadows and reflections on the painted floor (scripts/stage_light.gd)
 	figure_view = StageLight.make_view(self)
@@ -657,6 +662,7 @@ func _set_room(room: String) -> void:
 	StageLight.set_motes(motes)
 	flair_motes.modulate = StageLight.dust_colour()
 	_light_rooms()
+	room_alive.set_room(room, [[room_far, 0.0, 480.0], [room_low, LOW.x, LOW.y]], stage_floor.material)
 	# the near layers stand still on the painted floor (2026-12-27: their slow side-to-side drift read as props sliding)
 	for r in [room_mid, room_fore]:
 		r.position = Vector2(60, 96)
@@ -3490,7 +3496,7 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 	# a unit with a motion set plays the card's own motion and its effect travels the way the motion throws it
 	var res: Dictionary = {}
 	if ev.has("card"):
-		res = v.play_card(ev.card)
+		res = v.play_card(ev.card, targets[0] if targets.size() == 1 else null)
 	elif v.mp != null:
 		var it: Dictionary = ev.get("intent", {})
 		# a ruler's own motion for this move, if its set names one; else the move's kind
@@ -3775,7 +3781,7 @@ func _send(v: UiUnit, tv: UiUnit, e: String) -> void:
 	var from := v.position + v.hand_point()
 	var to: Vector2 = tv.position + tv.body_point()
 	if tv.side == v.side:
-		await SpellFx.gift(fx_layer, from, to, e)
+		await SpellFx.gift(fx_layer, from, to, e, v.crown_point())
 	else:
 		await SpellFx.fly(fx_layer, from, to, e, false, 0.62)
 		tv.touched(e, to, 0.7)
