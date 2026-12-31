@@ -864,7 +864,7 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		var t: Dictionary = Run.C.talents[k]
 		var w: Array = TALENT[k]
 		var x := 836.0 + (i - 1) * (322.0 if ruler else 404.0)
-		var at := Vector2(x, 510.0 if ruler else 408.0)
+		var at := Vector2(x, 496.0 if ruler else 404.0)
 		var c := lit(at).lerp(Color.WHITE, 0.25)
 		var glow := Sprite2D.new()
 		glow.texture = load("res://assets/art/ui/shop/light.png")
@@ -876,11 +876,11 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		_gloom(at + Vector2(10, 40), Vector2(400, 260) * small, 0.7)
 		var g := WrittenOn.thing(w[0], c)
 		var td: Dictionary = WrittenOn.things()[w[0]]                # as large as its place allows, its middle over the slip
-		var tk := minf(372.0 / float(td.w[0]), 306.0 / float(td.w[1])) * float(w[1]) * small
+		var tk := minf(372.0 / float(td.w[0]), (268.0 if ruler else 300.0) / float(td.w[1])) * float(w[1]) * small
 		g.scale = Vector2(tk, tk)
 		g.position = at - (Vector2(td.o[0], td.o[1]) + Vector2(td.w[0], td.w[1]) * 0.5) * tk
 		ui.screen.add_child(g)
-		var na := Vector2(x + 2, (650.0 if ruler else 622.0))
+		var na := Vector2(x + 2, (664.0 if ruler else 626.0))
 		var nk := 0.98 if ruler else 1.18
 		_gloom(na + Vector2(8, 12), Vector2(470, 210) * nk * 0.9, 0.62)
 		var sl := "slip_%d" % i if WrittenOn.known("slip_%d" % i) else "note"

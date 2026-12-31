@@ -58,3 +58,12 @@ The rules are finished and on this branch, folded in from `endless-mode` as one 
     Patch-Note: New mode: the Endless Descent. Walk world after world in shuffled order. At every ruler slain you reach a save point: go home with everything, or swear one of three vows, take the reward beside it and go on.
     Patch-Note: Ostia from an Endless Descent grows with every room and every world cleared, and is paid even if the company falls.
     Patch-Note: It opens when you clear your first world, at the great door in the middle of the church.
+
+## Evening of 2026-12-30: Cole's second look
+- **Writs are unrolled scrolls.** `menus_things.curl(d, face, near, wrap, lip, far)` bends a flat sheet and everything laid on it (penwork, wax, linen) along one curve; `lines()` gives the face as rows of nine points in metres. `WrittenOn.net` takes either four corners or such rows.
+- **What a level gives** is in `talent_things.py` (rope, shield, cuirass, still_light, mark, book, quick). `split(m, f)` returns first where f < 0. On the floor they are sized by their own box, not by a number each.
+- **The swirl** is made of the fifteen worlds: `door_worlds.py` lays one view of each into `worlds.webp`, `door_swirl.gdshader` winds them in. No ring round its dark middle: that read as an eye. `ahead` lets a film set its clock.
+- **The unlocking** has 88 frames; from PULL (49) the vortex draws in the lock, the chains and splinters of ice (`pulled()`, `way()`, `splinters()`). Open doors everywhere stand without the heap now.
+- **Flicker:** a stone's tone comes from its part number (`geo._pid`). Anything built before the walls whose number of parts changes from frame to frame gives every stone a new tone. `scene()` calls `state()` first, then sets the count to 1. Measure a strip of bare wall from frame to frame before calling a film done: steady is under 10 thousandths.
+- **Next pages, mockups only:** `menus_home.py home|fallen|cards`. Defeat way B (the world's own floor) was put together in the game from CampScene, `charter` and `sign`. Waiting for Cole's answers. In the game the door behind them should swing shut as they come home.
+- Still open from the reviewer: the smallest print on the waystone's vows, card rules on the path's cards.
