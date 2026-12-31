@@ -20,6 +20,8 @@ hero's design is sacred: anything that does not look good or read well may be ch
 8. **Holds up close, in motion, and beside the best piece in the game.**
 **A+**: all of that, and nothing left to name. One clear failure on any point is not an A.
 
+For figures of the 3D pass use the list in `ART_STANDARD_3D.md`.
+
 ## 1. A grade is a comparison, never an opinion
 A picture is graded beside its **anchors**: finished pieces of the newest standard, pinned below. The question is not "is
 this good?" but "put beside the anchor, which axis falls short, and by how much?". When better work is made, the anchor

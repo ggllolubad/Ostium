@@ -20,7 +20,7 @@ Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling and t
 |---|---|---|
 | 0 | Pilot: the base Bulwark through the whole chain: A+, cut to the rig, light maps, every motion, a real fight on both renderers | 1 |
 | 1 | Heroes and paths, a calling at a time; Cole looks at each calling. Resting poses, portraits and hub poses come from the same models | 36, and 36 resting poses |
-| 2 | `ART_STANDARD_3D.md`: what makes it A+ (a list to check against, with pictures), how to build it, in the repo and as a Project doc; GRADING.md follows it | |
+| 2 | `ART_STANDARD_3D.md`: what makes it A+, a list to check against (first edition written 2026-12-30; add to it with every note of Cole's), in the repo and as a Project doc | |
 | 3 | The Abbey: keepers and folk, then its scenes checked beside them | 17 figures |
 | 4 | The Crypt | 5 foes |
 | 5 | The Drowned Kingdom | 19 foes |

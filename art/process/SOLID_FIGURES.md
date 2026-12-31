@@ -1,6 +1,6 @@
 # Building a figure as a solid (from 2026-12-30). Read this before you build one.
 Cole: "I want to do the full 3D turned in 2D space ... flawless work for the heroes. I want to be able to look through them and not pick out any issues." He loves the look of the Bulwark and the Last Bastion (`art/party/solid/bulwark.py`, `last_bastion.py`): they are the model for finish.
-Read also: `GRADING.md` section 0 (the bar: heroes A+), `HERO_DESIGN_LESSONS.md` (designs, faults that come back; what it says about shading by hand is old), `PLAN_3D.md`.
+Read also: **`ART_STANDARD_3D.md` (the list your figure is graded by; go through it before you hand over)**, `GRADING.md` section 0 (the bar: heroes A+), `HERO_DESIGN_LESSONS.md` (designs, faults that come back; what it says about shading by hand is old), `PLAN_3D.md`.
 
 ## What stays and what may change
 - **The idea, role, silhouette signature, palette and gear of the hero stay**: players know them, Cole loves the designs. The old drawing (`assets/art/rigs_li/<key>/full.webp` in git: `git show hero-solids:assets/art/rigs_li/<key>/full.webp`) is the blueprint. Whatever does not make sense as a real thing is put right: equipment works, hands grip, joints bend where they bend.
@@ -36,7 +36,8 @@ Read also: `GRADING.md` section 0 (the bar: heroes A+), `HERO_DESIGN_LESSONS.md`
 - See-through holes: look into every slit and gap, line them with black set just inside.
 - Fingers as one ribbed slab, or tips hanging below the haft: a plate or a finger each, narrower than their spacing, closed round it, thumb over the fingers.
 - A wound or crack built as a raised tube reads as a cord. Cut it in: black, thinner than its lit lip.
-- Bandages as separate hoops: turns must cross and overlap, ends tucked or tied.
+- Bandages as separate hoops: turns must cross and overlap, ends tucked or tied. `parts.spiral(tilt=, cross=, xtilt=)` winds real cloth: each line across it lies on what is under that line.
+- A limb built from short balls of muscle reads as sausages, wire or straps make it worse: long masses, soft joins (`smin` 8 to 10), one outline.
 - Belts that end like a plank past the body; hems like paper bunting; ropes like tubing (give them a twist); badges like piping (flat, worn paint or applique).
 - Objects that read as something else at fight size (a mace head as a crumpled bag). Turn or shape them until they read.
 - An accidental eye: any oval with a dark middle and a pale ring.
