@@ -4,7 +4,7 @@ Status: GO (Cole, 2026-12-30, 12:58). Stage 1 running: the Bulwark calling (4) a
 
 ## Rules
 - All work on `art-3d` (made from `hero-solids`, which came from `sharp-4k`). Never push to living-ink without asking him. Bring living-ink in regularly.
-- Bar: heroes and paths A+, all else A, graded by someone who did not make it, in groups and beside the Bulwark. Past 8 attempts it goes to Cole.
+- Bar: heroes and paths A+, all else A, graded by someone who did not make it, in groups and beside the Bulwark. Three rounds at most, then it goes to Cole with a picture (Cole, 2026-12-31, on the passes: "We seriously need to find a way to cut down on this"; how: `LESSONS_3D.md`).
 - Materials read as the material; equipment works; middle contrast (heroes a touch down, foes a touch up); no bold border.
 - **No light in the drawing (Cole, 2026-12-30).** "We can't go back to what we originally did, where we lit everybody within the render." `rig_out.py` writes a figure's own colour, which way each point looks, and what shades it from each side; `shaders/rig_solid.gdshader` lays the room's measured light on it at the place it stands and only then draws tones and hatching. A sun shaft lights whoever stands in it, the room's colour falls on everyone. Judge a figure in rooms, never only on grey.
 - Show Cole every picture; he grades along with the reviewer. Check foes against their native rooms now and then.

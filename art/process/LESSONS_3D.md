@@ -5,7 +5,7 @@ Read this before a new character, together with `ART_STANDARD_3D.md` (what is gr
 ## The loop (every calling, every group of foes)
 1. **Before building: the brief.** Read section 1 and the open rows of section 2. Write at the top of the figure's file, in 5 lines at most: which lessons matter for this character and why; what is new here that no lesson covers (a first woman, a robe to the floor, an animal); which **one** thing will most likely be named first. A lesson that does not fit this figure is left out, and the brief says so.
 2. **While building: the kit first.** If a lesson is built into the kit, use that function. If you work round it, say why.
-3. **Before handing over: grade yourself.** Run `preflight.py`, `noarm.py` and `ends.py` (straps that end in plain sight), look at every picture large, then write your own letter and the three faults you expect to be named.
+3. **Before handing over: grade yourself.** Run `zones.py` (every joint in every motion), `preflight.py`, `noarm.py` and `ends.py` (straps that end in plain sight), look at every picture large, then write your own letter and the three faults you expect to be named.
 4. **After grading (grader, then Cole): compare.** For every fault named, one line in section 3:
    - **seen**: you had named it yourself. Fix it. (Then ask why it was handed over.)
    - **missed**: you had not. What look, at what size, in what pose would have shown it? That look goes into step 3.
@@ -15,6 +15,25 @@ Read this before a new character, together with `ART_STANDARD_3D.md` (what is gr
 6. **At the end of a calling:** fill in the scoreboard. First-pass grades should rise and "known" faults should fall. If they do not, the fault is in this loop, not in the maker: change it.
 
 **Weighing feedback.** Cole's note is about what he sees; the cause is ours to find, and his words go beside the rule. The grader is an eye, not a judge of taste: where his cure would harm the design, take the fault and find another cure. When the two disagree, Cole's word stands. A note on one figure is tested on all before it is applied to all: does it hold for a robe, a bare arm, a beast?
+
+## Three rounds, not eight (from 2026-12-31)
+Cole, 2026-12-31: "This is a lot of revision passes. We seriously need to find a way to cut down on this moving forward for the rest of them."
+**What the two callings cost.** The Duelists' six passes took 75 to 105 minutes each for four men, whether the list held 25 faults or 9: the number of passes is the cost, not the number of faults. After the first grade (25 faults) five more rounds named 63: 16, 11, 15, 12, 9.
+**Why they came one round at a time:**
+- 26 of the 63 show only when he moves. Motions were first graded in round 2, on sheets where a man is 330 pixels tall.
+- The grader spent one to four minutes on four men in sixteen poses. He named the worst, not all; much of what he named in rounds 4 to 6 had been there since the first ("a fault I missed in every earlier round", "I called this better in round two and then dropped it").
+- The same joints broke again and again (knee in the boot, far arm, shoulder, cuff, strap ends), because each man's were built anew.
+- Mends broke other things (black teeth on the blades, square tips, the open sleeve).
+
+**So, for every figure from the Elementalist on:**
+1. **Rough first.** Body, limbs, big garments and weapon, no detail, through `zones.py` (every joint, large, in every motion; under a minute) and as a black shape beside his calling. No detail goes on until every joint holds. A joint costs minutes to change then and a pass later.
+2. **Approved parts by default.** Arms, hands, neck, knees in boots, belts, hangers and sashes come from the closed men in the kit. New work goes into what makes him himself. A part built anew says why in the brief.
+3. **The maker answers all twelve zone sheets** in writing, "clean" or the fault, before he hands over.
+4. **The first grade is the whole list.** One man at a time, all twelve sheets, rest large, four rooms; every zone gets a verdict. Not "the worst points". What he names later though it was on his first sheets goes on the scoreboard as his miss.
+5. **Round 2 mends the whole list.** Zone sheets before and after side by side: look at what changed and at what lies next to it.
+6. **Round 3 closes.** Only what can be seen at fight size opens a mend again. What shows only in a close crop is mended with the rest and closed from one picture, without a round.
+7. **After three it goes to Cole with a picture**, not into a fourth round (it was eight). A closed man never waits for the others.
+This is a plan, not a proof: both callings so far began at B+. The Elementalist is the test. If they take more than three, change this list first.
 
 ## 1. What lies behind most of it
 Ten principles. Nearly every fault of 2026-12-30 comes from breaking one of them.

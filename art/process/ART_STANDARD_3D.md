@@ -5,7 +5,7 @@ First written 2026-12-30 from the Bulwark calling and the first Duelists. The ma
 - **A+**: every line below holds, and an independent grader has nothing left to name.
 - **A**: at most one small, optional change is left.
 - One line that clearly fails: not an A, however good the rest is.
-- Anything that has gone round eight times goes to Cole.
+- Three rounds: build, one complete list mended, close. What is not closed then goes to Cole with a picture (`LESSONS_3D.md`, "Three rounds, not eight").
 
 **What to grade against:** `assets/art/rigs_li/bulwark*` in a real fight, and the four large pictures side by side. Always in a group, never a figure alone.
 
