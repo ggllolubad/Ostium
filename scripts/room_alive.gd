@@ -12,6 +12,8 @@ const RINGS := 8
 static var here: RoomAlive
 
 var data := {}
+var behind := RoomWeather.new(-1.0)      # what falls behind the fighters, and before them (main.gd lays that one over them)
+var before := RoomWeather.new(1.0)
 var _mats: Array[ShaderMaterial] = []
 var _t := 0.0
 var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: seconds it has been falling (< 0: not yet)}
@@ -23,6 +25,7 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_meta("no_flair", true)
 	here = self
+	add_child(behind)
 
 ## `layers`: [[TextureRect, first row, last row]] of the painting that can hold water, the upper one first. Call after their materials are set.
 func set_room(room: String, layers: Array) -> void:
@@ -31,6 +34,8 @@ func set_room(room: String, layers: Array) -> void:
 	_drips.clear()
 	_rings.clear()
 	visible = false
+	behind.set_falls([], null)
+	before.set_falls([], null)
 	var path := "res://data/rooms/%s_move.json" % room
 	var pic := "res://assets/art/rooms/%s_move.webp" % room
 	if not FileAccess.file_exists(path) or not ResourceLoader.exists(pic) or OS.get_environment("OSTIUM_FLAT") != "" or OS.get_environment("OSTIUM_STILL") != "":
@@ -38,18 +43,22 @@ func set_room(room: String, layers: Array) -> void:
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not d is Dictionary:
 		return
-	var flow := StageLight._half(d.map)
-	if flow == null:
-		return
 	data = d
 	visible = true
+	var map: Texture2D = load(pic)
+	behind.set_falls(d.get("falling", []), map)
+	before.set_falls(d.get("falling", []), map)
+	var flow: ImageTexture = StageLight._half(d.map) if d.has("map") else null
+	if flow == null:      # no water here
+		_push()
+		return
 	for i in layers.size():
 		var l: TextureRect = layers[i][0]
 		var m := l.material as ShaderMaterial
 		if not l.visible or l.texture == null or m == null:
 			continue
 		m.set_shader_parameter("move_on", true)
-		m.set_shader_parameter("move_map", load(pic))
+		m.set_shader_parameter("move_map", map)
 		m.set_shader_parameter("flow_map", flow)
 		m.set_shader_parameter("ripples", RIPPLES)
 		m.set_shader_parameter("rows", Vector2(layers[i][1], layers[i][2]))
@@ -94,7 +103,7 @@ func _ring(at: Vector2, k: float) -> void:
 	_rings.append({"at": at, "t": 0.0, "k": k})
 
 func _process(dt: float) -> void:
-	if not is_visible_in_tree() or _mats.is_empty():
+	if not is_visible_in_tree():
 		return
 	if UiStyle.reduced_motion():
 		dt *= 0.45
@@ -131,6 +140,8 @@ func _push() -> void:
 	for r in _rings:
 		v.append(Vector4(r.at.x, r.at.y, r.t, r.k))
 	v.resize(RINGS)
+	behind.tick(_t)
+	before.tick(_t)
 	for m in _mats:
 		m.set_shader_parameter("now", _t)
 		if not _rings.is_empty() or _was:

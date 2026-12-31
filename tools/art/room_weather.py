@@ -5,9 +5,9 @@
 
 Every drop in the pictures was laid there by room3/fx.py from a list in bg_<room>.js ("streaks"): where it is in space, how long, how strong. So it can be taken off as exactly as it was
 put on: picture = room * T + drops, and T and the drops are known. Only under a spark (T near 0) is nothing left of the room; there the hole is closed from round about.
-What fell is written to data/rooms/<room>_move.json ("falling"), with the room's depth (<room>_deep.webp) so that a pillar still hides the rain behind it (scripts/room_weather.gd).
-A picture that was cleaned carries the note "no weather", so it is not done twice."""
-import json, os, sys
+What fell is written to data/rooms/<room>_move.json ("falling") by room_move.py (run it after this), with how far off the room is, so that a pillar still hides the rain behind it (scripts/room_weather.gd).
+room_weather_done.json says which pictures are clean (by their sum), so none is done twice. rooms_fast.py and rooms_low.py leave the drops out of what they draw from now on."""
+import hashlib, json, os, sys
 import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm, stage_light
@@ -43,10 +43,14 @@ def clean(im, T, A, L, y0):
 def go(room, out=None):
     L = stage_light.look(room); G = rm.walk(room); k = G.shape[0] / rm.H; Z = np.where(G[..., 1] > 0, G[..., 0], 99.).astype(np.float32)
     done = json.load(open(MARK)) if os.path.exists(MARK) else {}
+    if not out and done.get(room) == hashlib.md5(open(f"{ART}{room}_far.webp", "rb").read()).hexdigest(): print(room, "is clean already"); return
     for l, y0, y1 in (("far", 0, 480), ("low", 468, 624)):
         p = f"{ART}{room}_{l}.webp"; im = np.array(Image.open(p).convert("RGB")); T, A = veil(room, L, Z, k, y0, y1); T, A = T[:im.shape[0], :im.shape[1]], A[:im.shape[0], :im.shape[1]]
         q, holes, share = clean(im, T, A, L, y0); Image.fromarray(q).save(f"{out}/{room}_{l}.webp" if out else p, quality=90, method=5); print(f"{room} {l}: drops on {100 * share:.1f}% of it, {holes} points closed by hand", flush=True)
         if out: np.save(f"{out}/{room}_{l}_T.npy", T)
+    if not out: done[room] = hashlib.md5(open(f"{ART}{room}_far.webp", "rb").read()).hexdigest(); json.dump(done, open(MARK, "w"), indent=0, sort_keys=True)
+
+
 MARK = rm.R + "tools/art/room_weather_done.json"
 
 

@@ -37,7 +37,7 @@ def settle(new, old, w, reach):
 def low(room, test):
     t0 = time.time(); b = T + room
     js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(SC + 'bg_' + room + '.js')})"
-    look = json.loads(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); look['bloom'] = None   # the glow comes from what stands above: settle() carries it on
+    look = json.loads(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); look['bloom'] = look['streaks'] = None   # the glow comes from what stands above: settle() carries it on
     json.dump(look, open(b + '.look.json', 'w'))
     s.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *DEF, *(['-DRAGFOOT=1'] if room in RAG else []), '-DLOWVIEW', '-o', b + '.bin', SC + 'room3/' + room + '.cpp'], check=True)
     s.run([b + '.bin', b, str(RAYS), '02', '0', str(TOP), '1480', str(END)], check=True, stdout=s.DEVNULL, env=dict(os.environ, RK3_LOOK=lk(look), **({'LOWSOFT': b + '.deep', **({'LOWSOFTX': SOFTX[room]} if room in SOFTX else {})} if room in SOFT else {}))); t1 = time.time()

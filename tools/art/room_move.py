@@ -5,7 +5,7 @@
 
 The rooms are built in space (art/party/scenes/room3/<room>.cpp), so nobody has to paint a mask: room3/move_map.h says what each point of the finished
 picture is, and this turns it into a map in the painting's own units (1480 x 624: rows 480..624 are <room>_low.webp):
-  <room>_move.webp   R  how much of this point is lying water      G  falling water      B  how much light off the water reaches this wall      A  open sea (marked, not moved yet: it needs waves of its own)
+  <room>_move.webp   R  how much of this point is lying water      G  falling water      B  how much light off the water reaches this wall      A  how far off the room is there, log2(z / 2) / 5.3
   "map" (half floats, 370 x 162 over rows 300..624)   r, g  where a point of the water is along its stream and across it, metres (a still pool: its place on the floor)
                                                        b  metres to the nearest shore       a  how far this water runs: 1 the stream, 0 standing
 scripts/room_alive.gd plays it, shaders/room_fx.gdshader draws it. What a room's water does (speed, where it comes in, drips) is in ROOMS below.
@@ -62,6 +62,11 @@ def ids(room):
         if not part: continue
         n, _, v = part.partition("="); k = int(v) if v.strip() else k + 1; out[n.strip()] = k
     return out
+
+
+def look_of(room):
+    f = json.dumps(R + f"art/party/scenes/bg_{room}.js"); js = "const m=require('module'),o=m._load;m._load=function(r,...a){return r.includes('room_kit3')?{room:q=>console.log(JSON.stringify(q.look||{})),P:()=>[0,0],K:()=>1}:o.call(this,r,...a)};require(" + f + ")"
+    return json.loads(s.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
 
 
 def walk(room, rays=1.5):
@@ -152,7 +157,7 @@ def stream(wet, XF, ZF, X, Z, frm, to):
 
 
 def bake(room, look=None):
-    c = ROOMS[room]; F = walk(room); I = ids(room); idn = F[..., 1].astype(int) % 1000; k = F.shape[0] / H; small = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
+    c = ROOMS.get(room, {}); F = walk(room); I = ids(room); idn = F[..., 1].astype(int) % 1000; k = F.shape[0] / H; small = lambda m: cv2.resize(m.astype(np.float32), (W, H), interpolation=cv2.INTER_AREA)
     wet = idn == I.get(c.get("water", "WATER"), -99); fall = np.isin(idn, [I[n] for n in c.get("falls", ["FALLW"]) if n in I])
     cov, fal = small(wet), small(fall)
     # light off the water on what stands round it
@@ -160,8 +165,9 @@ def bake(room, look=None):
     if c.get("shimmer"):
         g = .1; gx, gz = 260, 300; occ = np.zeros((gz, gx), bool); xi, zi = ((Xp[wet] + 13) / g).astype(int), (Zp[wet] / g).astype(int); ok = (xi >= 0) & (xi < gx) & (zi >= 0) & (zi < gz); occ[zi[ok], xi[ok]] = True; occ = nd.binary_closing(occ, iterations=4); d = nd.distance_transform_edt(~occ) * g
         dd = d[np.clip((Zp / g).astype(int), 0, gz - 1), np.clip(((Xp + 13) / g).astype(int), 0, gx - 1)]; shim = np.exp(-dd / 1.1) * np.exp(-np.maximum(Yp, 0) / 2.0) * np.clip(1.1 - np.maximum(F[..., 3], 0) * 1.0, 0, 1) * ~wet * ~fall * (Zp < 34)
-    sea = small(np.isin(idn, [I[n] for n in ("SEA_",) if n in I]))
-    out = np.dstack([cov, fal, small(shim), sea]); Image.fromarray((out * 255 + .5).clip(0, 255).astype(np.uint8)).save(f"{R}assets/art/rooms/{room}_move.webp", lossless=True, quality=100, method=6, exact=True)
+    dz = cv2.resize(np.where(F[..., 1] > 0, F[..., 0], 99.).astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)
+    if room not in ROOMS: cov, fal = cov * 0, fal * 0
+    out = np.dstack([cov, fal, small(shim), np.clip(np.log2(np.maximum(dz, 2) / 2) / 5.3, 0, 1)]); Image.fromarray((out * 255 + .5).clip(0, 255).astype(np.uint8)).save(f"{R}assets/art/rooms/{room}_move.webp", lossless=True, quality=100, method=6, exact=True)
     # where on its stream each point of the water is
     X, Z = place((MH, MW)); fine = cv2.resize(wet[int(TOP * k):].astype(np.float32), (MW * 4, MH * 4), interpolation=cv2.INTER_AREA) > .5; XF, ZF = place(fine.shape)
     A, B, run = np.zeros(X.shape), np.zeros(X.shape), np.zeros(X.shape)      # (still water: the shader has its place from the picture)
@@ -172,6 +178,9 @@ def bake(room, look=None):
     dist = nd.distance_transform_edt(on) * g; shore = nd.map_coordinates(dist, [(Z - zs[0]) / g, (X - xs[0]) / g], order=1, mode="nearest")
     t = np.dstack([A, B, np.minimum(shore, 4), run]).astype("<f2").tobytes()
     d = {"room": room, "made_by": "tools/art/room_move.py", "map": {"w": MW, "h": MH, "n": len(t), "z": base64.b64encode(zlib.compress(t, 9)).decode()}}
+    if room not in ROOMS: del d["map"]
+    fall_ = look_of(room).get("streaks"); done = json.load(open(R + "tools/art/room_weather_done.json")) if os.path.exists(R + "tools/art/room_weather_done.json") else {}
+    if fall_ and room in done: d["falling"] = fall_      # what the painter let fall there, off the picture and in the game's hands (room_weather.py)
     pic = np.zeros((H, W, 3), np.float32); im = lambda l, h: np.array(Image.open(f"{R}assets/art/rooms/{room}_{l}.webp").convert("RGB").resize((W, h), Image.LANCZOS), np.float32) / 255; pic[:480] = im("far", 480); pic[468:] = im("low", 156)
     top = lambda m, q: [round(float(v), 3) for v in np.median(pic[m][pic[m].sum(1) >= np.percentile(pic[m].sum(1), q)], 0)]      # the palest of it as painted: what a crest or a torn sheet may turn to, in this room's light
     if (cov > .9).sum() > 50: d["pale"] = top(cov > .9, 97)

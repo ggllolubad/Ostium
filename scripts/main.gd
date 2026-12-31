@@ -255,6 +255,8 @@ func _build_static() -> void:
 	room_root.remove_child(room_lowfore)
 	room_fore.add_child(room_lowfore)   # it sways with the near frame it belongs to
 	room_lowfore.position -= room_fore.position
+	room_alive.before.position = room_far.position
+	room_front.add_child(room_alive.before)
 	var frame := Panel.new()
 	var fsb := StyleBoxFlat.new()
 	fsb.draw_center = false

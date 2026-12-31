@@ -10,7 +10,7 @@ R = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..
 DEF = os.environ.get('RK3_DEF', '-DUNITE=1').split()   # the middle things and the near frame take the room's light (room3/unite.h)
 T = os.environ.get('FT', '/home/claude/team/tmp/rooms_fast/') ; os.makedirs(T, exist_ok=True); b = T + room; crop = sys.argv[3:7]; t0 = time.time()
 js = f"const m=require('module'),o=m._load;m._load=function(r,...a){{return r.includes('room_kit3')?{{room:q=>console.log(JSON.stringify(q.look||{{}})),P:()=>[0,0],K:()=>1}}:o.call(this,r,...a)}};require({json.dumps(SC + 'bg_' + room + '.js')})"
-open(b + '.look.json', 'w').write(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
+_lk = json.loads(s.run(['node', '-e', js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1]); _wx = bool(_lk.get('streaks')); _lk['streaks'] = None; json.dump(_lk, open(b + '.look.json', 'w'))   # rain, snow, dust and sparks are not painted in: the game lets them fall (room_weather.py)
 s.run(['g++', '-O3', '-march=native', '-ffast-math', '-fopenmp', '-w', *DEF, '-o', b + '.bin', SC + 'room3/' + room + '.cpp'], check=True)
 s.run([b + '.bin', b, str(ms), '012', *crop], check=True, stdout=s.DEVNULL, env=dict(os.environ, RK3_LOOK=lk(json.load(open(b + '.look.json'))))); t1 = time.time()
 env = dict(os.environ, INK_SS='2', INK_RS=str(ms))   # since 2026-12-23 the pen brings the facts up itself, tile by tile, at twice the scale: smooth edges
@@ -29,4 +29,8 @@ if not crop:
     open(p, 'w').write(json.dumps(d, indent=1))
     s.run([sys.executable, R + 'tools/art/room_lights.py', room], check=True, cwd=R)
     s.run([sys.executable, R + 'tools/art/stage_light.py', room], cwd=R)   # the light where the fighters stand, measured in the same scene (10 s)
+if not crop:
+    if _wx:
+        import hashlib; mk = R + 'tools/art/room_weather_done.json'; dn = json.load(open(mk)) if os.path.exists(mk) else {}; dn[room] = hashlib.md5(open(f'{DST}{room}_far.webp', 'rb').read()).hexdigest(); json.dump(dn, open(mk, 'w'), indent=0, sort_keys=True)
+    if os.path.exists(R + f'data/rooms/{room}_move.json'): s.run([sys.executable, R + 'tools/art/room_move.py', room], cwd=R)   # what moves in it
 print(f'{room}: march {t1 - t0:.0f}s, rest {time.time() - t1:.0f}s')
