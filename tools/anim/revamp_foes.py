@@ -316,8 +316,9 @@ def clock_sentry():
     OVER = {"04_halberd": 24.4, "20_hand_f": 24.6}
     # Tock. The near hand comes across and takes the haft; up it goes over his shoulder, tooth, tooth, tooth; it stops at the top; the spring lets go
     UP1, UP2, UP3 = M(f(74, 34, -62), torso=3, head=-2), M(f(-20, -108, -116), torso=-6, head=4), M(f(-62, -148, -142), torso=-11, head=8)
-    STRIKE = M(f(28, 10, -14), torso=15, head=-10)
-    LOWEST = M(f(74, 40, -8), torso=18, head=-12)
+    # the haft still stands at a slant as it lands, so the edge comes down on them and the spike goes by over their head; then it sinks in
+    STRIKE = M(f(10, -12, -46), torso=15, head=-10)
+    LOWEST = M(f(38, 10, -30), torso=18, head=-12)
     d["tock"] = short(clip(2.0, [
         K(0.11, "io", pel=[2, 9], b=dict(UP1, **{MIN: -60})), K(0.20, "lin", pel=[2, 9], b=UP1),      # across his body, and the other hand is on it before anything goes up
         K(0.29, "io", pel=[-8, 9], lean=-2, b=dict(UP2, **{MIN: -120})), K(0.33, "lin", pel=[-8, 9], lean=-2, b=UP2),
@@ -329,7 +330,7 @@ def clock_sentry():
         K(0.76, "out", pel=[12, 24], lean=3, b=M(f(66, 24, -14), torso=10, head=-6)), K(0.79, "lin", pel=[12, 24], lean=3, b=M(f(66, 24, -14), torso=10, head=-6)),
         K(0.84, "out", pel=[4, 10], lean=1, b=M(f(62, 26, -62), torso=3, head=-1)), K(0.88, "lin", pel=[4, 10], lean=1, b=M(f(62, 26, -62), torso=3, head=-1)),
         K(0.94, "out", pel=[0, 0], lean=0, b=M(f(63, 54, -90), torso=0, head=0, **{MIN: -720})),
-    ], impact=0.555, plant=True, still=1.0, fx="melee", dash=[0.24, 0.55, 0.72, 0.97], aim=0.24, big=True, z=[[0.1, 0.9, OVER]], edge={"bone": "halberd"}, strike={"bone": "halberd", "at": [96, 190]}, depth=10))
+    ], impact=0.555, plant=True, still=1.0, fx="melee", dash=[0.24, 0.55, 0.72, 0.97], aim=0.24, big=True, z=[[0.1, 0.9, OVER]], edge={"bone": "halberd"}, strike={"bone": "halberd", "at": [96, 190]}, depth=24))
     # Tick. Down to the hip, level, and one short thrust with all of him behind it: out and back on two beats
     LOW = M(f(112, -14, -4), torso=-6, head=5)
     OUT = M(f(14, 2, 0), torso=12, head=-9)

@@ -1240,9 +1240,9 @@
     ],
     "lean": 6,
     "b": {
-     "upperarm_f": -35.4,
-     "forearm_f": -8.3,
-     "hand_f": 119.4,
+     "upperarm_f": -53.4,
+     "forearm_f": -12.3,
+     "hand_f": 109.4,
      "torso": 15,
      "head": -10,
      "hand_min": -180
@@ -1257,9 +1257,9 @@
     ],
     "lean": 7,
     "b": {
-     "upperarm_f": 10.6,
-     "forearm_f": -24.3,
-     "hand_f": 95.4,
+     "upperarm_f": -25.4,
+     "forearm_f": -18.3,
+     "hand_f": 103.4,
      "torso": 18,
      "head": -12,
      "hand_min": -360
@@ -1274,9 +1274,9 @@
     ],
     "lean": 7,
     "b": {
-     "upperarm_f": 10.6,
-     "forearm_f": -24.3,
-     "hand_f": 95.4,
+     "upperarm_f": -25.4,
+     "forearm_f": -18.3,
+     "hand_f": 103.4,
      "torso": 18,
      "head": -12
     }
@@ -1402,7 +1402,7 @@
     190
    ]
   },
-  "depth": 10
+  "depth": 24
  },
  "tick": {
   "dur": 1.35,
