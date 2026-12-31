@@ -25,7 +25,7 @@ at 0.50 s). If that effect's timing changes, change `SHUT`. `void_round.py` puts
 
 Cole's picks, put in by `install.py`: fire keeps its two casts, travel B, hits A and D; frost C, C, C; lightning cast B and
 hit E (from `lightning_clean`), travel A; water cast A, travel C, hit New 3; toxin B, B, B; void cast New 2, travel New 3,
-hit New 1. Each course now has a `travel.<course>` sound (`_travel_sound` in `scripts/main.gd`); flasks, sand and light keep
+hit Deep 1 (New 1 with a deeper pull, his later note: "a deep pull rather than a bright suck"). Each course now has a `travel.<course>` sound (`_travel_sound` in `scripts/main.gd`); flasks, sand and light keep
 the shared `projectile` whoosh. Fire's travel and hits, frost's cast and hit and lightning's travel use the JC Sounds pack
 (CC BY 4.0), so the game must credit JC Sounds before these go live.
 

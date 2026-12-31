@@ -1080,7 +1080,7 @@
    "max_poly": 4,
    "cooldown": 0.03,
    "status": "final",
-   "recipe_hash": "c1524aecdc"
+   "recipe_hash": "1b3f029bec"
   },
   "block.gain": {
    "bus": "SFX",

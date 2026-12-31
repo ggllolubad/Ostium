@@ -17,14 +17,14 @@ PICKS = {
  "cast.toxin": [T("cast.toxin", "B")], "travel.toxin": [T("travel.toxin", "B")], "hit.toxin": [T("hit.toxin", "B")],
  "cast.void": [(os.path.join(v, "cast_void_2.wav"), "void_hole.py", "cast.void", "New 2")],
  "travel.void": [(os.path.join(v, "travel_void_3.wav"), "void_hole.py", "travel.void", "New 3")],
- "hit.void": [(os.path.join(v, "hit_void_1.wav"), "void_hole.py", "hit.void", "New 1")]}
+ "hit.void": [(os.path.join(v, "hit_void_7.wav"), "void_hole.py", "hit.void", "Deep 1")]}
 TEXT = {}
 for d in (c, w, v):
     M = json.load(open(os.path.join(d, "meta.json")))
     for m in M["takes"] if isinstance(M, dict) else M:
         TEXT[os.path.abspath(os.path.join(d, os.path.relpath(m["path"], "out")))] = m["text"]
 CODE = {n: open(os.path.join(HERE, n)).read() for n in ("build.py", "water_hit.py", "void_hole.py")}
-EXTRA = {"sparks(": "f_match", "steam(": "t_fizz", "sick(": "t_acid", "bub(": "t_bubl", "crackle(": "i_b1", "puff(": "a_soft"}
+EXTRA = {"deep(": "y_deep", "sparks(": "f_match", "steam(": "t_fizz", "sick(": "t_acid", "bub(": "t_bubl", "crackle(": "i_b1", "puff(": "a_soft"}
 LIGHT = {'"spell"': "Sonniss GDC 2023/David Dumais Audio - Magic Sound FX Pack 2/MagicPack2_ElectricitySpells_Spell2-002.wav"}
 
 

@@ -17,7 +17,7 @@ def add(x):
 
 for t in json.load(open(os.path.join(out, "meta.json"))):
     x = dsp.load(os.path.join(out, os.path.basename(t["path"]))); q = measure.metrics(x)
-    vs.setdefault(t["event"], []).append(dict(name="New %d" % t["take"], text=t["text"], file=add(x), dur=round(x.shape[1] / 48000, 3),
+    vs.setdefault(t["event"], []).append(dict(name=t["name"], text=t["text"], file=add(x), dur=round(x.shape[1] / 48000, 3),
                                               lufs=q["lufs"], attack_ms=q["attack_ms"], centroid=q["centroid_hz"], ring=0))
 R = json.load(open(os.path.join(W, "rounds.json")))
 r = next(r for r in R if r["id"] == "49")
@@ -25,8 +25,9 @@ key = lambda k: tuple(sorted(k.split(".")[1].split("+")))
 new = {key(k): v for k, v in vs.items()}
 for e in r["events"]:
     if key(e["id"]) in new:
-        e["variants"] = new.pop(key(e["id"])) + [v for v in e["variants"] if not v["name"].startswith("New ")]
-        e["note"] = "New 1 and 2 follow the steps of the new effect and use the course sounds you chose. A to D are the first tries."
+        e["variants"] = new.pop(key(e["id"])) + [v for v in e["variants"] if not v["name"].startswith(("New ", "Deep "))]
+        void = "void" in e["id"]
+        e["note"] = ("Deep 1 and 2 are New 1 and 2 with a lower, heavier pull. " if void else "") + "New 1 and 2 follow the steps of the new effect and use the course sounds you chose. A to D are the first tries."
 assert not new, new
 E = json.load(open("data/audio_events.json"))["events"]
 for k in r["extras"]:

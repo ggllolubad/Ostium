@@ -23,7 +23,7 @@ def load(name, *argv):
 
 sys.path[:0] = [os.path.dirname(HERE), os.path.join(os.path.dirname(HERE), "lightning_clean")]
 B, W, V = load("build", SRC1, OUT), load("water_hit", SRCW, SRC1, OUT), load("void_hole", SRCV, SRC1, OUT)
-H, S, pull, out, shut, puff = B.H, W.S, V.pull, V.out, V.shut, V.puff
+H, S, pull, deep, out, shut, puff = B.H, W.S, V.pull, V.deep, V.out, V.shut, V.puff
 LEN, LUFS = 1.4, -14.0
 
 CONJ = {
@@ -60,14 +60,36 @@ CONJ = {
 }
 
 
+# The void ones again with a deeper pull (Cole: "a deep pull rather than a bright suck"); each follows the New take of its number.
+DEEP = {
+ "void+water": [
+  ("New 1, the hole pulling lower and heavier", [(pull("w_wave", 0.3, shut=0.16, start=0.01, p=1.3, r1=1.3), 0, -5), (S("x_tub", 0.59, 0.3), 0.14, 0), (W.low("w_dd", 0.07), 0.14, -8), (deep("v_vac", 0.35, 1.2, shut=0.72, p=2.2), 0.44, 0), (deep("w_wave", 0.5, 1.0, shut=0.72, start=0.1, p=2.4), 0.44, -5), (shut("v_dark", 0.08, hi=600), 1.152, -4)]),
+  ("New 2, sunk deeper: black water dragged down", [(pull("w_wave", 0.3, shut=0.13, start=0.01, p=1.3, r0=0.6, r1=1.0, hi=2500), 0, -5), (S("x_lws", 1.10, 0.22, swell=0.6), 0.10, 0), (H("w_sub", 0.5), 0.16, -2), (H("w_bub", 0.5, at=1.35), 0.3, -9), (deep("y_deep", 1.0, 1.4, shut=0.72, rev=True, p=2.0), 0.44, 0), (shut("y_low", 0.03, 0.06, 50), 1.152, -2)])],
+ "fire+void": [
+  ("New 1, the fire dragged down into the dark", [(H("f_l1", 0.3, at=0.45), 0, 0), (H("f_torch", 0.35), 0, -4), (deep("f_i5", 0, 1.0, hi=1500, shut=0.90, start=0.15, rev=True, p=2.4), 0, 0), (deep("v_vac", 0.3, 1.2, shut=0.90, start=0.15, p=2.6), 0, -4), (shut("v_dark", 0.08, hi=600), 0.892, -4), (puff(), 0.892, -17)]),
+  ("New 2, lower: a slow, heavy breath in", [(out("y_deep", 0.0, 0.12, 60, 3000), 0, -1), (H("f_orc", 0.35), 0, 0), (deep("f_torch", 0.1, 1.2, hi=1000, shut=0.90, start=0.12, p=2.0, r1=1.2), 0, 0), (shut("y_low", 0.03, 0.06, 50), 0.892, -3), (puff(), 0.892, -17)])],
+ "frost+void": [
+  ("New 1, a deep drag to the point, then the glass", [(deep("v_vac", 0.35, 1.2, shut=0.44, p=2.2), 0, 0), (deep("y_warp", 0, 1.2, shut=0.44, rev=True, cut=0.11, p=2.6), 0, -3), (H("i_dd", 0.2), 0.48, 0), (H("i_p1", 0.18), 0.48, -1), (H("i_evo", 0.5, at=0.46, hi=7000), 0.5, -7)]),
+  ("New 2, the heaviest pull, then one great crack", [(deep("y_deep", 1.0, 1.4, shut=0.44, rev=True, p=2.0), 0, 1), (H("i_i3", 0.22), 0.48, 0), (H("i_esm", 0.3), 0.48, -1), (H("i_l1", 0.4, hi=8000), 0.52, -9)])],
+ "lightning+void": [
+  ("New 1, drawn in low, so the lightning is the bright part", [(deep("v_vac", 0.35, 1.2, shut=0.34, p=2.0), 0, 0), (deep("y_warp", 0, 1.2, shut=0.34, rev=True, cut=0.11, p=2.4), 0, -3), (B.bolt(0.12), 0.36, 0), (B.zap(0.2), 0.36, -4), (H("v_dark", 0.2), 0.36, -4)]),
+  ("New 2, a deep heave, then thunder", [(deep("y_deep", 1.0, 1.4, shut=0.34, rev=True, p=1.8), 0, 1), (H("l_i4", 0.3, at=0.96), 0.36, 0), (B.bolt(0.16), 0.36, -1), (B.siz(0.3), 0.40, -13)])],
+ "toxin+void": [
+  ("New 1, a deep pull, then the rot", [(deep("v_port", 1.8, 1.2, shut=0.42, p=2.4), 0, 0), (H("t_b2", 0.2, 0.8), 0.43, 0), (H("t_mud", 0.35), 0.44, -1), (B.bub(2.0, 0.4), 0.55, -8)]),
+  ("New 2, swallowed whole, then a sick breath out", [(deep("y_warp", 0, 1.4, shut=0.42, rev=True, cut=0.11, p=2.6), 0, 0), (shut("v_dark", 0.08, hi=600), 0.41, -2), (H("v_gm10", 0.4, at=2.27), 0.42, -5), (H("t_mud", 0.35), 0.44, 0), (B.sick(0.5), 0.45, -16)])],
+}
+
+
 def main():
     meta = []
     for k, takes in CONJ.items():
-        for i, (text, layers) in enumerate(takes):
-            p = os.path.join(OUT, "conj_%s_%d.wav" % (k.replace("+", "_"), i + 1))
+        for i, (text, layers) in enumerate(DEEP.get(k, []) + takes):
+            d = len(DEEP.get(k, []))
+            name = "Deep %d" % (i + 1) if i < d else "New %d" % (i - d + 1)
+            p = os.path.join(OUT, "conj_%s_%s.wav" % (k.replace("+", "_"), name.lower().replace(" ", "_")))
             layers = [(B.soft_end(x) if x.shape[1] > 0.6 * 48000 else x, at, db) for x, at, db in layers]
             W.LC.dsp.save(p, W.LC.build(LEN, layers, LUFS, fade=0.25, top=9000))
-            meta.append({"event": "conj." + k, "take": i + 1, "text": text, "path": p})
+            meta.append({"event": "conj." + k, "take": i + 1, "name": name, "text": text, "path": p})
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)
 
 

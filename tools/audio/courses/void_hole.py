@@ -67,6 +67,21 @@ def pull(k, at, shut=SHUT, start=0.06, p=2.6, r0=0.8, r1=1.7, rev=False, lo=120,
     return norm(y * e[None])
 
 
+def deep(k, at, depth=1.0, hi=None, bed=0.6, **o):
+    """The same drag, lower (Cole, 2026-12-30: "a deep pull rather than a bright suck"). The recording runs slower and
+    speeds up less, its top is taken off, and a blast played backwards swells underneath it. depth: 1 a little, 2 a lot."""
+    q = 2 ** (-0.7 * depth)
+    o["r0"] = o.get("r0", 0.8) * q
+    o["r1"] = o["r0"] + (o.get("r1", 1.7) * q - o["r0"]) * 0.6
+    top = hi or 1700 * 2 ** (-0.6 * depth)
+    o["lo"] = 50
+    y = pull(k, at, hi=top, **o)
+    y = LC.f(y, "lowpass", top * 1.3)
+    w = {a: o[a] for a in ("shut", "start", "p") if a in o}
+    b = pull("y_deep", 1.0, rev=True, lo=45, hi=320, r0=0.8, r1=1.1, **w)
+    return norm(norm(y) + norm(b) * bed * depth ** 0.5)
+
+
 def shut(k, at, tau=0.045, lo=60, hi=900, r=1.0):
     """The snap as it closes: short, dull and dead."""
     return out(k, at, tau, lo, hi, r, 0.003, 0.015)
@@ -101,7 +116,9 @@ TAKES = {
   ("Swallowed: air torn away and gulped down", [(out("y_db17", 0.0, 0.10, 70), 0, 0), (pull("v_port", 1.8, p=3.0, r0=0.7, r1=2.2), 0, -4), (pull("y_inh", 3.42, p=2.0, r0=0.9, r1=1.3, lo=300), 0, -10), (shut("v_dark", 0.08, 0.05), S, -3)]),
   ("Ruin: stone and dust thrown out, then falling into it", [(out("y_mexp", 0.0, 0.11), 0, 0), (pull("y_dirt", 2.6, rev=True, cut=0.44, p=2.4, lo=200, hi=7000), 0, -1), (pull("v_vac", 0.35, p=3.0, r1=1.8), 0, -3), (shut("y_uexp", 0.12), S, -4), (puff(), S, -15)]),
   ("Whirl: going round and round as it closes", [(out("y_db5", 0.03, 0.11), 0, 0), (out("y_vin", 0.2, 0.12), 0, -5), (pull("y_hollow", 1.7, p=2.0, r0=1.0, r1=2.6, orbit=0.75, hi=5000), 0, -4), (pull("v_port", 2.6, p=2.4, r0=0.9, r1=2.0, orbit=0.8), 0, -7), (shut("v_dark", 0.08), S, -4)]),
-  ("Snap: the quickest, out and back in half a second", [(out("y_uexp", 0.05, 0.08, 70), 0, 0), (out("y_mexp", 0.0, 0.06, 300), 0, -6), (pull("y_warp", 0, shut=0.50, rev=True, p=3.0, cut=0.11), 0, 0), (pull("v_vac", 0.45, shut=0.50, p=2.6, r1=2.0), 0, -4), (shut("v_dark", 0.08, 0.05), 0.492, -3), (puff(), 0.492, -14)])],
+  ("Snap: the quickest, out and back in half a second", [(out("y_uexp", 0.05, 0.08, 70), 0, 0), (out("y_mexp", 0.0, 0.06, 300), 0, -6), (pull("y_warp", 0, shut=0.50, rev=True, p=3.0, cut=0.11), 0, 0), (pull("v_vac", 0.45, shut=0.50, p=2.6, r1=2.0), 0, -4), (shut("v_dark", 0.08, 0.05), 0.492, -3), (puff(), 0.492, -14)]),
+  ("Deep 1: New 1 with the pull a little deeper", [(out("y_warp", 0.12), 0, 0), (deep("y_warp", 0, 0.6, bed=0.45, rev=True, cut=0.11), 0, 0), (shut("v_dark", 0.08, lo=50, hi=600), S, -4), (puff(), S, -17)]),
+  ("Deep 2: lower still, more felt than heard", [(out("y_warp", 0.12, hi=4000), 0, 0), (deep("y_warp", 0, 2.0, rev=True, cut=0.11), 0, 0), (shut("y_low", 0.03, 0.06, 50, 500), S, -2), (puff(), S, -19)])],
  "cast.void": [
   ("Hole in the hand: air spiralling down into his palm", [(swell("v_vac", 0.25, orbit=0.5), 0, 0), (swell("y_hollow", 1.4, orbit=0.6, r0=1.2, r1=1.8, hi=3000), 0, -4)]),
   ("Weight: a deep pull, the room leaning toward him", [(swell("y_deep", 1.1, rev=True, lo=60, hi=2500), 0, 0), (swell("v_port", 1.6, hi=2500), 0, -4)]),
@@ -121,7 +138,8 @@ def main():
         for i, (text, layers) in enumerate(takes):
             p = os.path.join(OUT, "%s_%d.wav" % (ev.replace(".", "_"), i + 1))
             LC.dsp.save(p, LC.build(n, layers, lufs, fade=fade, top=8000))
-            meta.append({"event": ev, "take": i + 1, "text": text, "path": p})
+            name, text = ("New %d" % (i + 1), text) if not text.startswith("Deep") else text.split(": ", 1)
+            meta.append({"event": ev, "take": i + 1, "name": name, "text": text[0].upper() + text[1:], "path": p})
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)
 
 
