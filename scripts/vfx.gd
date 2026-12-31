@@ -4,7 +4,7 @@ extends RefCounted
 ## (a Control above the fighters) that free themselves when done.
 
 const EL := {
-	"fire": Color("f08a3c"), "frost": Color("bfe0f0"), "lightning": Color("f4dc78"), "water": Color("5f9ac8"),
+	"fire": Color("f08a3c"), "frost": Color("bfe0f0"), "lightning": Color("b3acff"), "water": Color("5f9ac8"),
 	"toxin": Color("9ac060"), "void": Color("9a7ac8"), "physical": Color("e8dcc0"), "blood": Color("8a1a12"),
 }
 
@@ -98,9 +98,8 @@ static func slash(layer: Node, pos: Vector2, col: Color, facing: float, big := f
 		_free_after(l, 0.6)
 
 static func bolt(layer: Node, from: Vector2, to: Vector2, col: Color) -> void:
-	glow(layer, to, col.lerp(Color.WHITE, 0.4), 1.6, 420.0, 0.22)   # the light it throws on the figures
-	ElemFx.arc(layer, from, to, col, {"flicks": 3, "w": 3.0, "jag": 0.12})
-	ElemFx.glow(layer, to, col, 8, 50, 0.25, true, 1.0, 0.9)
+	Elements.light(layer, from.lerp(to, 0.6), "lightning", 2.4, 1000.0, 0.22)
+	Elements.stroke(layer, from, to, {"w": 3.6, "jag": 0.08, "forks": 7, "last": 0.28})
 
 ## A glowing projectile with a trail; awaitable.
 static func projectile(layer: Node, from: Vector2, to: Vector2, col: Color, dur := 0.26) -> void:
@@ -145,10 +144,6 @@ static func projectile(layer: Node, from: Vector2, to: Vector2, col: Color, dur 
 
 ## Element signature effects: each course's own hit (quality pass, 2026-12-04, in ElemFx). big is the heavier version.
 static func element(layer: Node, pos: Vector2, e: String, big := false) -> void:
-	var c: Color = EL.get(e, EL.physical)
-	var m := 1.6 if big else 1.0
-	# the burst lights those round it in its own colour (void darkens nothing: it throws a dim violet)
-	glow(layer, pos, c, (0.5 if e == "void" else 1.2) * m, 380.0 * m, 0.55)
 	ElemFx.element(layer, pos, e, big)
 
 static func blood(layer: Node, pos: Vector2, amount := 22) -> void:

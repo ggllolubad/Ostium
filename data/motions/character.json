@@ -1,0 +1,1616 @@
+{
+"note": "made by tools/anim/character.py; the rules are in docs/MOVEMENT_RULES.md",
+"tempers": {
+"lumbering": {
+"lead": 0.75,
+"step": 1.22,
+"beat": 0.36,
+"lift": 0.13,
+"sink": 0.075,
+"roll": 5.0,
+"start": 1.7,
+"pace": 0.86,
+"idle": 0.68,
+"give": 0.55
+},
+"stately": {
+"lead": 0.5,
+"step": 0.95,
+"beat": 0.34,
+"lift": 0.09,
+"sink": 0.03,
+"roll": 1.5,
+"start": 1.15,
+"pace": 0.92,
+"idle": 0.76,
+"give": 0.7
+},
+"steady": {
+"lead": 0.32,
+"step": 0.95,
+"beat": 0.25,
+"lift": 0.14,
+"sink": 0.045,
+"roll": 3.0,
+"start": 1.2,
+"pace": 1.0,
+"idle": 0.95,
+"give": 1.0
+},
+"swift": {
+"lead": 0.12,
+"step": 1.35,
+"beat": 0.15,
+"lift": 0.22,
+"sink": 0.04,
+"roll": 3.0,
+"start": 0.75,
+"pace": 1.1,
+"idle": 1.12,
+"give": 1.15
+},
+"skulking": {
+"lead": 0.25,
+"step": 0.9,
+"beat": 0.2,
+"lift": 0.1,
+"sink": 0.03,
+"roll": 2.0,
+"start": 0.9,
+"pace": 1.04,
+"idle": 1.0,
+"give": 1.05,
+"crouch": 0.09
+},
+"skittering": {
+"lead": 0.12,
+"step": 0.55,
+"beat": 0.07,
+"lift": 0.16,
+"sink": 0.01,
+"roll": 1.0,
+"start": 0.7,
+"pace": 1.12,
+"idle": 1.25,
+"give": 1.25
+},
+"shambling": {
+"lead": 0.5,
+"step": 0.8,
+"beat": 0.33,
+"lift": 0.07,
+"sink": 0.06,
+"roll": 6.0,
+"start": 1.35,
+"pace": 0.92,
+"idle": 0.82,
+"give": 1.0,
+"limp": 0.35
+},
+"frail": {
+"lead": 0.4,
+"step": 0.62,
+"beat": 0.23,
+"lift": 0.08,
+"sink": 0.025,
+"roll": 3.0,
+"start": 1.1,
+"pace": 0.95,
+"idle": 0.9,
+"give": 1.3
+},
+"clockwork": {
+"lead": 0.4,
+"step": 0.8,
+"beat": 0.26,
+"lift": 0.16,
+"sink": 0.015,
+"roll": 0.0,
+"start": 1.0,
+"pace": 0.98,
+"idle": 0.9,
+"give": 0.8
+},
+"drifting": {
+"step": 9.0,
+"beat": 0.5,
+"lift": 0.0,
+"sink": 0.0,
+"roll": 0.0,
+"start": 1.0,
+"pace": 0.94,
+"idle": 0.8,
+"give": 0.9,
+"glide": 1.0
+},
+"flying": {
+"step": 9.0,
+"beat": 0.5,
+"lift": 0.0,
+"sink": 0.0,
+"roll": 0.0,
+"start": 0.85,
+"pace": 1.06,
+"idle": 1.1,
+"give": 1.2,
+"glide": 1.0
+},
+"slithering": {
+"step": 9.0,
+"beat": 0.5,
+"lift": 0.0,
+"sink": 0.0,
+"roll": 0.0,
+"start": 0.9,
+"pace": 1.0,
+"idle": 0.9,
+"give": 0.9,
+"glide": 1.0
+},
+"rooted": {
+"step": 0.9,
+"beat": 0.3,
+"lift": 0.1,
+"sink": 0.03,
+"roll": 2.0,
+"start": 1.0,
+"pace": 0.94,
+"idle": 0.8,
+"give": 0.5
+}
+},
+"rigs": {
+"abbess": {
+"temper": "stately",
+"why": "seen"
+},
+"alchemist": {
+"temper": "steady",
+"why": "seen"
+},
+"alchemist__apothecary": {
+"temper": "steady",
+"why": "seen"
+},
+"alchemist__plaguewright": {
+"temper": "steady",
+"why": "seen"
+},
+"alchemist__transmuter": {
+"temper": "steady",
+"why": "seen"
+},
+"anchor_brute": {
+"temper": "lumbering",
+"why": "name: anchor"
+},
+"antlered_mother": {
+"temper": "stately",
+"why": "seen"
+},
+"antlion": {
+"temper": "rooted",
+"why": "seen"
+},
+"anvil_titan": {
+"temper": "lumbering",
+"why": "seen"
+},
+"arc_smith": {
+"temper": "steady",
+"why": "nothing said"
+},
+"ash_pardoner": {
+"temper": "frail",
+"why": "seen"
+},
+"ash_penitent": {
+"temper": "shambling",
+"why": "seen"
+},
+"aurora_moth": {
+"temper": "flying",
+"why": "wings"
+},
+"automaton_tender": {
+"temper": "steady",
+"why": "seen"
+},
+"barnacle_knight": {
+"temper": "lumbering",
+"why": "seen"
+},
+"barrow_chaplain": {
+"temper": "stately",
+"why": "seen"
+},
+"barrow_draugr": {
+"temper": "shambling",
+"why": "seen"
+},
+"barrow_king": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"barrow_mason": {
+"temper": "lumbering",
+"why": "seen"
+},
+"barrow_thane": {
+"temper": "lumbering",
+"why": "seen"
+},
+"bath_leech": {
+"temper": "slithering",
+"why": "seen"
+},
+"bath_mistress": {
+"temper": "stately",
+"why": "name: mistress"
+},
+"beekeeper": {
+"temper": "steady",
+"why": "seen"
+},
+"belfry_bats": {
+"temper": "flying",
+"why": "seen"
+},
+"bell_below": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"bellows_imp": {
+"temper": "flying",
+"why": "wings"
+},
+"bellows_sister": {
+"temper": "steady",
+"why": "seen"
+},
+"bellringer": {
+"temper": "shambling",
+"why": "seen"
+},
+"berserker": {
+"temper": "swift",
+"why": "seen"
+},
+"best_families": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"billman": {
+"temper": "steady",
+"why": "seen"
+},
+"billman__breaker": {
+"temper": "steady",
+"why": "seen"
+},
+"billman__hookman": {
+"temper": "steady",
+"why": "seen"
+},
+"billman__shieldmate": {
+"temper": "steady",
+"why": "seen"
+},
+"blight_dryad": {
+"temper": "rooted",
+"why": "seen"
+},
+"blight_snails": {
+"temper": "slithering",
+"why": "seen"
+},
+"bloated": {
+"temper": "shambling",
+"why": "name: corpse"
+},
+"bog_body": {
+"temper": "shambling",
+"why": "name: bog body"
+},
+"bog_troll": {
+"temper": "lumbering",
+"why": "name: troll"
+},
+"boiled_brute": {
+"temper": "lumbering",
+"why": "name: brute"
+},
+"brimstone_toad": {
+"temper": "lumbering",
+"why": "name: toad"
+},
+"bronze_automaton": {
+"temper": "clockwork",
+"why": "seen"
+},
+"brood_mother": {
+"temper": "skittering",
+"why": "seen"
+},
+"bulwark": {
+"temper": "lumbering",
+"why": "seen"
+},
+"bulwark__ironwarden": {
+"temper": "lumbering",
+"why": "seen"
+},
+"bulwark__last_bastion": {
+"temper": "lumbering",
+"why": "seen"
+},
+"bulwark__thornguard": {
+"temper": "lumbering",
+"why": "seen"
+},
+"burning_lung": {
+"temper": "rooted",
+"why": "seen"
+},
+"canary_priest": {
+"temper": "stately",
+"why": "name: priest"
+},
+"candle_wraith": {
+"temper": "drifting",
+"why": "name: wraith"
+},
+"capstan_gang": {
+"temper": "rooted",
+"why": "seen"
+},
+"cauldron_bearer": {
+"temper": "lumbering",
+"why": "seen"
+},
+"censer_deacon": {
+"temper": "stately",
+"why": "seen"
+},
+"charred_destrier": {
+"temper": "swift",
+"why": "seen"
+},
+"choir_of_eyes": {
+"temper": "drifting",
+"why": "lore: the dead; no legs to be seen"
+},
+"choirboy": {
+"temper": "frail",
+"why": "seen"
+},
+"cicada_under_the_road": {
+"temper": "rooted",
+"why": "seen"
+},
+"cinder_hound": {
+"temper": "swift",
+"why": "name: hound"
+},
+"clock_jack": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"clock_sentry": {
+"temper": "clockwork",
+"why": "seen"
+},
+"coke_heaver": {
+"temper": "lumbering",
+"why": "name: heaver"
+},
+"cold_star": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"college_tortoise": {
+"temper": "lumbering",
+"why": "name: tortoise"
+},
+"confessor": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"courier": {
+"temper": "swift",
+"why": "seen"
+},
+"court_fool": {
+"temper": "rooted",
+"why": "seen"
+},
+"coven_mother": {
+"temper": "stately",
+"why": "seen"
+},
+"crab": {
+"temper": "lumbering",
+"why": "seen"
+},
+"cragsman": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"crucible": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"crypt_rats": {
+"temper": "skittering",
+"why": "seen"
+},
+"crypt_rats__alt": {
+"temper": "skittering",
+"why": "seen"
+},
+"cyclops_smith": {
+"temper": "lumbering",
+"why": "seen"
+},
+"dead_cart": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"deck_hand": {
+"temper": "shambling",
+"why": "name: drowned"
+},
+"dowser": {
+"temper": "skulking",
+"why": "seen"
+},
+"dray_horse": {
+"temper": "lumbering",
+"why": "name: dray"
+},
+"drowned_bosun": {
+"temper": "shambling",
+"why": "name: drowned"
+},
+"drowned_drummer": {
+"temper": "shambling",
+"why": "name: drowned"
+},
+"drowned_king": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"drowned_merchant": {
+"temper": "shambling",
+"why": "name: drowned"
+},
+"drum_seer": {
+"temper": "steady",
+"why": "seen"
+},
+"duelist": {
+"temper": "swift",
+"why": "seen"
+},
+"duelist__bladedancer": {
+"temper": "swift",
+"why": "seen"
+},
+"duelist__bloodletter": {
+"temper": "swift",
+"why": "seen"
+},
+"duelist__executioner": {
+"temper": "swift",
+"why": "seen"
+},
+"eel_catcher": {
+"temper": "skulking",
+"why": "seen"
+},
+"eelkin": {
+"temper": "swift",
+"why": "beast"
+},
+"elementalist": {
+"temper": "stately",
+"why": "seen"
+},
+"elementalist__accumulator": {
+"temper": "stately",
+"why": "seen"
+},
+"elementalist__catalyst": {
+"temper": "stately",
+"why": "seen"
+},
+"elementalist__prismatic": {
+"temper": "stately",
+"why": "seen"
+},
+"ephemeris_clerk": {
+"temper": "steady",
+"why": "seen"
+},
+"faggot_bearer": {
+"temper": "lumbering",
+"why": "seen"
+},
+"fallen_angel": {
+"temper": "stately",
+"why": "seen"
+},
+"familiar": {
+"temper": "skulking",
+"why": "seen"
+},
+"fen_hag": {
+"temper": "frail",
+"why": "seen"
+},
+"fen_lurker": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"fire_setter": {
+"temper": "steady",
+"why": "nothing said"
+},
+"firstbreaker": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"fissure_worm": {
+"temper": "slithering",
+"why": "no legs"
+},
+"fleet_marine": {
+"temper": "steady",
+"why": "seen"
+},
+"flower_strewer": {
+"temper": "swift",
+"why": "seen"
+},
+"folk_beggar": {
+"temper": "frail",
+"why": "name: beggar"
+},
+"folk_crone": {
+"temper": "frail",
+"why": "name: crone"
+},
+"folk_digger": {
+"temper": "steady",
+"why": "nothing said"
+},
+"folk_kneeler": {
+"temper": "steady",
+"why": "nothing said"
+},
+"folk_novice": {
+"temper": "frail",
+"why": "name: novice"
+},
+"folk_pilgrim": {
+"temper": "frail",
+"why": "name: pilgrim"
+},
+"folk_porter": {
+"temper": "steady",
+"why": "nothing said"
+},
+"folk_sweeper": {
+"temper": "steady",
+"why": "nothing said"
+},
+"folk_wounded": {
+"temper": "drifting",
+"why": "nothing said; no legs to be seen"
+},
+"fourfold_beast": {
+"temper": "rooted",
+"why": "seen"
+},
+"frog_catcher": {
+"temper": "skulking",
+"why": "seen"
+},
+"frost_selkie": {
+"temper": "skulking",
+"why": "seen"
+},
+"frostbit_leper": {
+"temper": "shambling",
+"why": "name: frostbit"
+},
+"frozen_halberdier": {
+"temper": "stately",
+"why": "name: halberdier"
+},
+"frozen_saint": {
+"temper": "rooted",
+"why": "seen"
+},
+"frozen_whaler": {
+"temper": "steady",
+"why": "seen"
+},
+"fungal_husk": {
+"temper": "shambling",
+"why": "name: husk"
+},
+"fuse_imp": {
+"temper": "skittering",
+"why": "seen"
+},
+"gallery_rats": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"galley_cook": {
+"temper": "steady",
+"why": "nothing said"
+},
+"galvanic_beetle": {
+"temper": "lumbering",
+"why": "seen"
+},
+"gas_burner": {
+"temper": "skulking",
+"why": "seen"
+},
+"gas_miner": {
+"temper": "steady",
+"why": "nothing said"
+},
+"gate_mastiff": {
+"temper": "swift",
+"why": "seen"
+},
+"gear_spider": {
+"temper": "clockwork",
+"why": "seen"
+},
+"gibbeted_wrecker": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"gin_ox": {
+"temper": "lumbering",
+"why": "name: ox"
+},
+"glacier_wolverine": {
+"temper": "swift",
+"why": "seen"
+},
+"grave_worm": {
+"temper": "rooted",
+"why": "seen"
+},
+"gravedigger": {
+"temper": "steady",
+"why": "nothing said"
+},
+"great_copper": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"great_refractor": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"green_lion": {
+"temper": "lumbering",
+"why": "seen"
+},
+"guild_warden": {
+"temper": "stately",
+"why": "name: warden"
+},
+"harpy_matron": {
+"temper": "flying",
+"why": "seen"
+},
+"hearth_cat": {
+"temper": "swift",
+"why": "name: cat"
+},
+"hearth_grandmother": {
+"temper": "rooted",
+"why": "seen"
+},
+"herald_of_heaven": {
+"temper": "stately",
+"why": "seen"
+},
+"hexweaver": {
+"temper": "skulking",
+"why": "seen"
+},
+"hexweaver__doomsayer": {
+"temper": "skulking",
+"why": "seen"
+},
+"hexweaver__mirrorhex": {
+"temper": "skulking",
+"why": "seen"
+},
+"hexweaver__pactbound": {
+"temper": "skulking",
+"why": "seen"
+},
+"highwayman": {
+"temper": "skulking",
+"why": "seen"
+},
+"hive_drone": {
+"temper": "flying",
+"why": "wings"
+},
+"hive_queen": {
+"temper": "rooted",
+"why": "seen"
+},
+"hollow_wanderer": {
+"temper": "shambling",
+"why": "name: hollow"
+},
+"hookline": {
+"temper": "steady",
+"why": "nothing said"
+},
+"horologist": {
+"temper": "stately",
+"why": "seen"
+},
+"hush_child": {
+"temper": "rooted",
+"why": "seen"
+},
+"hypocaust_roaches": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"hypocaust_stoker": {
+"temper": "skulking",
+"why": "seen"
+},
+"ice_edge_orca": {
+"temper": "slithering",
+"why": "no legs"
+},
+"ice_eel": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"ice_fisher": {
+"temper": "steady",
+"why": "nothing said"
+},
+"icewed_captain": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"invalid_countess": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"iron_bull": {
+"temper": "rooted",
+"why": "seen"
+},
+"jotun_thane": {
+"temper": "lumbering",
+"why": "name: jotun"
+},
+"keeper_aldric": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_fenn": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_godric": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_hild": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_hosteller": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_ide": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_lucan": {
+"temper": "steady",
+"why": "nothing said"
+},
+"keeper_wenna": {
+"temper": "steady",
+"why": "nothing said"
+},
+"kettle_crab": {
+"temper": "skittering",
+"why": "seen"
+},
+"kings_hawk": {
+"temper": "flying",
+"why": "wings"
+},
+"kraken_arm": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"ky_abbot_room": {
+"temper": "stately",
+"why": "name: abbot"
+},
+"ky_aldric": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_aldric_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_fenn": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_fenn_counter": {
+"temper": "drifting",
+"why": "nothing said; no legs to be seen"
+},
+"ky_fenn_table": {
+"temper": "drifting",
+"why": "nothing said; no legs to be seen"
+},
+"ky_godric": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_godric_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_hild": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_hild_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_hosteller": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_hosteller_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_ide": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_ide_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_lucan": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_lucan_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_wenna": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_wenna_room": {
+"temper": "lumbering",
+"why": "weight"
+},
+"ky_wenna_table": {
+"temper": "steady",
+"why": "nothing said"
+},
+"lady_of_the_bower": {
+"temper": "rooted",
+"why": "seen"
+},
+"ladys_fool": {
+"temper": "swift",
+"why": "seen"
+},
+"lamp_room_girl": {
+"temper": "steady",
+"why": "seen"
+},
+"lamprey": {
+"temper": "rooted",
+"why": "seen"
+},
+"lantern_cow": {
+"temper": "lumbering",
+"why": "name: cow"
+},
+"lantern_gnats": {
+"temper": "flying",
+"why": "seen"
+},
+"lapdog": {
+"temper": "swift",
+"why": "name: lapdog"
+},
+"last_hour": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"last_prize": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"lead_dog": {
+"temper": "swift",
+"why": "seen"
+},
+"leech_barber": {
+"temper": "skulking",
+"why": "seen"
+},
+"leech_swarm": {
+"temper": "slithering",
+"why": "seen"
+},
+"lemming_drift": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"leviathan_ice": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"lighthouse_keeper": {
+"temper": "steady",
+"why": "seen"
+},
+"lustral_priest": {
+"temper": "stately",
+"why": "name: priest"
+},
+"magma_hound": {
+"temper": "swift",
+"why": "name: hound"
+},
+"mantis_duelist": {
+"temper": "swift",
+"why": "seen"
+},
+"mead_bearer": {
+"temper": "steady",
+"why": "seen"
+},
+"miasma_matriarch": {
+"temper": "drifting",
+"why": "seen"
+},
+"midden_sow": {
+"temper": "lumbering",
+"why": "weight"
+},
+"mire_mother": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"mire_toad": {
+"temper": "lumbering",
+"why": "name: toad"
+},
+"mold_wight": {
+"temper": "shambling",
+"why": "seen"
+},
+"mole_catcher": {
+"temper": "skulking",
+"why": "seen"
+},
+"moth_witch": {
+"temper": "flying",
+"why": "seen"
+},
+"mother_of_brine": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"mould_sitter": {
+"temper": "rooted",
+"why": "seen"
+},
+"mounted_overseer": {
+"temper": "steady",
+"why": "seen"
+},
+"musk_ox": {
+"temper": "lumbering",
+"why": "name: ox"
+},
+"nail_wife": {
+"temper": "steady",
+"why": "seen"
+},
+"obsidian_maiden": {
+"temper": "steady",
+"why": "seen"
+},
+"old_heron": {
+"temper": "stately",
+"why": "seen"
+},
+"old_sexton": {
+"temper": "frail",
+"why": "seen"
+},
+"oracle": {
+"temper": "stately",
+"why": "seen"
+},
+"oracle__augur": {
+"temper": "stately",
+"why": "seen"
+},
+"oracle__chronomancer": {
+"temper": "stately",
+"why": "seen"
+},
+"oracle__fatebinder": {
+"temper": "stately",
+"why": "seen"
+},
+"orchard_picker": {
+"temper": "steady",
+"why": "seen"
+},
+"ore_hauler": {
+"temper": "lumbering",
+"why": "name: hauler"
+},
+"ossuary_grub": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"owner": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"pale_hunter": {
+"temper": "skulking",
+"why": "seen"
+},
+"patroness": {
+"temper": "stately",
+"why": "seen"
+},
+"patroness_monkey": {
+"temper": "swift",
+"why": "name: monkey"
+},
+"pearl_diver": {
+"temper": "skulking",
+"why": "seen"
+},
+"pest_house_watchman": {
+"temper": "lumbering",
+"why": "seen"
+},
+"physic_of_the_waters": {
+"temper": "stately",
+"why": "seen"
+},
+"pit_adder": {
+"temper": "slithering",
+"why": "no legs"
+},
+"pit_boy": {
+"temper": "frail",
+"why": "seen"
+},
+"pit_crawler": {
+"temper": "skittering",
+"why": "seen"
+},
+"plague_wolf": {
+"temper": "swift",
+"why": "name: wolf"
+},
+"pond_swan": {
+"temper": "swift",
+"why": "seen"
+},
+"porter_of_heaven": {
+"temper": "stately",
+"why": "seen"
+},
+"powder_mill": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"powder_monkey": {
+"temper": "swift",
+"why": "name: monkey"
+},
+"powder_ogre": {
+"temper": "lumbering",
+"why": "seen"
+},
+"procession": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"pump_mule": {
+"temper": "lumbering",
+"why": "weight"
+},
+"puppet_host": {
+"temper": "shambling",
+"why": "seen"
+},
+"pursuivant": {
+"temper": "steady",
+"why": "seen"
+},
+"pursuivant__arbalester": {
+"temper": "steady",
+"why": "seen"
+},
+"pursuivant__inquisitor": {
+"temper": "steady",
+"why": "seen"
+},
+"pursuivant__pyrewarden": {
+"temper": "steady",
+"why": "seen"
+},
+"putto": {
+"temper": "flying",
+"why": "seen"
+},
+"pyre_knight": {
+"temper": "lumbering",
+"why": "seen"
+},
+"pyre_seraph": {
+"temper": "flying",
+"why": "seen"
+},
+"questioner": {
+"temper": "stately",
+"why": "seen"
+},
+"rat_catcher": {
+"temper": "skulking",
+"why": "seen"
+},
+"rat_king": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"recanter": {
+"temper": "frail",
+"why": "seen"
+},
+"recording_angel": {
+"temper": "stately",
+"why": "seen"
+},
+"rift_crawler": {
+"temper": "skittering",
+"why": "seen"
+},
+"rift_hound": {
+"temper": "swift",
+"why": "name: hound"
+},
+"rift_leviathan": {
+"temper": "slithering",
+"why": "no legs"
+},
+"rime_colossus": {
+"temper": "clockwork",
+"why": "seen"
+},
+"rime_gulls": {
+"temper": "flying",
+"why": "wings"
+},
+"rime_shade": {
+"temper": "drifting",
+"why": "seen"
+},
+"rime_thrall": {
+"temper": "shambling",
+"why": "name: thrall"
+},
+"riven_jarl": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"road_centipede": {
+"temper": "skittering",
+"why": "seen"
+},
+"road_warden": {
+"temper": "steady",
+"why": "seen"
+},
+"rock_octopus": {
+"temper": "rooted",
+"why": "seen"
+},
+"rodwarden": {
+"temper": "steady",
+"why": "seen"
+},
+"root_horror": {
+"temper": "rooted",
+"why": "seen"
+},
+"rot_witch": {
+"temper": "shambling",
+"why": "seen"
+},
+"sailmaker": {
+"temper": "steady",
+"why": "seen"
+},
+"saint_unending": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"salamander": {
+"temper": "skittering",
+"why": "seen"
+},
+"scalded_attendant": {
+"temper": "shambling",
+"why": "name: scalded"
+},
+"scarecrow": {
+"temper": "rooted",
+"why": "seen"
+},
+"scold": {
+"temper": "steady",
+"why": "seen"
+},
+"scorched_doves": {
+"temper": "flying",
+"why": "seen"
+},
+"sea_lice": {
+"temper": "slithering",
+"why": "seen"
+},
+"sexton_beetles": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"shattered_god": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"ship_breaker": {
+"temper": "lumbering",
+"why": "seen"
+},
+"ships_surgeon": {
+"temper": "steady",
+"why": "seen"
+},
+"shock_eel": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"shrine_bearer": {
+"temper": "lumbering",
+"why": "seen"
+},
+"silence_stag": {
+"temper": "stately",
+"why": "seen"
+},
+"silent_singers": {
+"temper": "rooted",
+"why": "seen"
+},
+"simmering_matron": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"sin_eater": {
+"temper": "shambling",
+"why": "seen"
+},
+"siren": {
+"temper": "slithering",
+"why": "seen"
+},
+"skald": {
+"temper": "stately",
+"why": "seen"
+},
+"skywreck_knight": {
+"temper": "lumbering",
+"why": "seen"
+},
+"slag_slave": {
+"temper": "shambling",
+"why": "seen"
+},
+"sledge_hauler": {
+"temper": "lumbering",
+"why": "name: sledge"
+},
+"sleeper_under_the_hold": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"snow_hare": {
+"temper": "swift",
+"why": "seen"
+},
+"snow_house_builder": {
+"temper": "steady",
+"why": "nothing said"
+},
+"spark_swarm": {
+"temper": "drifting",
+"why": "seen"
+},
+"speculum_bearer": {
+"temper": "lumbering",
+"why": "seen"
+},
+"spire_termites": {
+"temper": "rooted",
+"why": "seen"
+},
+"spire_wasps": {
+"temper": "flying",
+"why": "wings"
+},
+"spore_deer": {
+"temper": "shambling",
+"why": "seen"
+},
+"star_lighter": {
+"temper": "stately",
+"why": "seen"
+},
+"starless_eye": {
+"temper": "drifting",
+"why": "nothing said; no legs to be seen"
+},
+"steam_nymph": {
+"temper": "drifting",
+"why": "seen"
+},
+"steam_wraith": {
+"temper": "drifting",
+"why": "seen"
+},
+"stilled_college": {
+"temper": "rooted",
+"why": "seen"
+},
+"stilt_fowler": {
+"temper": "stately",
+"why": "seen"
+},
+"stilt_hall": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"stopped_pilgrim": {
+"temper": "shambling",
+"why": "seen"
+},
+"storm_catcher": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"storm_harpy": {
+"temper": "flying",
+"why": "wings"
+},
+"storm_petrels": {
+"temper": "flying",
+"why": "seen"
+},
+"storm_shade": {
+"temper": "swift",
+"why": "seen"
+},
+"strand_wife": {
+"temper": "shambling",
+"why": "lore: drowned"
+},
+"strigil_master": {
+"temper": "lumbering",
+"why": "seen"
+},
+"struck_shepherd": {
+"temper": "shambling",
+"why": "seen"
+},
+"talos_sentinel": {
+"temper": "clockwork",
+"why": "seen"
+},
+"the_broadside": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"the_gardener": {
+"temper": "steady",
+"why": "seen"
+},
+"the_shrouds": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"the_swollen": {
+"temper": "lumbering",
+"why": "seen"
+},
+"thorn_knight": {
+"temper": "stately",
+"why": "name: knight"
+},
+"thrall": {
+"temper": "shambling",
+"why": "seen"
+},
+"throne_lion": {
+"temper": "rooted",
+"why": "seen"
+},
+"thunder_seraph": {
+"temper": "stately",
+"why": "seen"
+},
+"thunder_whale": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"tide_crab": {
+"temper": "skittering",
+"why": "seen"
+},
+"timberman": {
+"temper": "steady",
+"why": "seen"
+},
+"tinker": {
+"temper": "steady",
+"why": "seen"
+},
+"tithe_reeve": {
+"temper": "stately",
+"why": "seen"
+},
+"truffle_boar": {
+"temper": "lumbering",
+"why": "name: boar"
+},
+"tub_hurrier": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"turf_wife": {
+"temper": "steady",
+"why": "seen"
+},
+"twin_seeress": {
+"temper": "stately",
+"why": "seen"
+},
+"unburnt_inquisitor": {
+"temper": "stately",
+"why": "name: inquisitor"
+},
+"undercroft_bats": {
+"temper": "flying",
+"why": "seen"
+},
+"unspoken_bear": {
+"temper": "lumbering",
+"why": "name: bear"
+},
+"venom_spider": {
+"temper": "skittering",
+"why": "seen"
+},
+"vessel": {
+"temper": "stately",
+"why": "seen"
+},
+"vessel__hearth": {
+"temper": "stately",
+"why": "seen"
+},
+"vessel__mouth": {
+"temper": "stately",
+"why": "seen"
+},
+"vessel__whole": {
+"temper": "stately",
+"why": "seen"
+},
+"voiceless_chief": {
+"temper": "stately",
+"why": "seen"
+},
+"void_mammoth": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"votive_lamp": {
+"temper": "drifting",
+"why": "nothing said; no legs to be seen"
+},
+"votive_pilgrim": {
+"temper": "frail",
+"why": "seen"
+},
+"walrus_brute": {
+"temper": "slithering",
+"why": "no legs"
+},
+"warden": {
+"temper": "lumbering",
+"why": "seen"
+},
+"weeping_nun": {
+"temper": "drifting",
+"why": "seen"
+},
+"weigher_of_souls": {
+"temper": "drifting",
+"why": "seen"
+},
+"weighman": {
+"temper": "steady",
+"why": "seen"
+},
+"wheel_of_thrones": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"white_bear": {
+"temper": "lumbering",
+"why": "name: bear"
+},
+"wind_seller": {
+"temper": "rooted",
+"why": "sits or stands fast"
+},
+"wire_drawer": {
+"temper": "steady",
+"why": "seen"
+},
+"wrecker": {
+"temper": "skulking",
+"why": "seen"
+}
+}
+}

@@ -88,6 +88,7 @@ func set_figure_dx(dx: float, animate := false) -> void:
 	queue_redraw()
 
 func setup(m: Node, u: Dictionary, sz: Vector2, feet := 0.966) -> void:
+	add_to_group("fighters")
 	main = m
 	FEET = feet
 	unit_id = u.id
@@ -605,6 +606,7 @@ func _notification(what: int) -> void:
 func _process(delta: float) -> void:
 	_light_tick()
 	_held_light()
+	_touch_tick(delta)
 	t_idle += delta
 	if not act.is_empty():
 		act.t += delta
@@ -1110,12 +1112,36 @@ func _held_light() -> void:
 	if not RoomLight.active or not is_visible_in_tree() or hp <= 0:
 		RoomLight.fx_clear(id)
 		return
-	var c: Color = Vfx.EL.get(bone.variant, Color.WHITE)
-	var I := 0.55 if bone.variant != "void" else 0.3
-	if bone.variant == "fire":   # a flame breathes
-		var t := Time.get_ticks_msec() / 1000.0 + float(get_instance_id() % 97)
-		I *= 1.0 + 0.12 * sin(t * 7.3) + 0.07 * sin(t * 13.1)
-	RoomLight.fx_set(id, get_global_transform() * hand_point(), c, I, 240.0)
+	var e: String = bone.variant
+	var I: float = {"fire": 1.25, "frost": 0.45, "lightning": 1.0, "water": 0.22, "toxin": 0.34, "void": -0.5}.get(e, 0.5)
+	var at := hand_point()
+	if course != null:      # the light is the thing in the hand itself: as bright as it is now, and where it is
+		I *= course.glow * course.power
+		at = sprite.position + course.position + Vector2(0, -34.0 * bone.ds)
+	RoomLight.fx_set(id, get_global_transform() * at, Elements.glow_of(e), I, 330.0 if e in ["fire", "lightning"] else 210.0, 6.0)
+
+## An element has touched them (Elements.hit): it spreads over them from there, holds, and goes (shaders/fx_touch.gdshaderinc).
+const TOUCH := {"fire": [1, 1.25, 120.0], "frost": [2, 1.5, 125.0], "lightning": [3, 0.55, 230.0], "water": [4, 2.6, 150.0], "toxin": [5, 1.8, 115.0], "void": [6, 0.85, 135.0]}   # kind, seconds, how far
+var _touch := {}
+func touched(e: String, at: Vector2, m := 1.0) -> void:
+	if TOUCH.has(e):
+		_touch = {"k": TOUCH[e], "at": at, "t": 0.0, "m": m}
+
+func _touch_tick(dt: float) -> void:
+	if _touch.is_empty() or body == null or not body.material is ShaderMaterial:
+		return
+	_touch.t += dt
+	var u: float = _touch.t / float(_touch.k[1])
+	var sm: ShaderMaterial = body.material
+	if u >= 1.0:
+		sm.set_shader_parameter("touch_kind", 0)
+		_touch = {}
+		return
+	sm.set_shader_parameter("touch_kind", int(_touch.k[0]))
+	sm.set_shader_parameter("touch_at", (get_parent() as CanvasItem).get_global_transform() * (_touch.at as Vector2) if get_parent() is CanvasItem else _touch.at)
+	sm.set_shader_parameter("touch_r", float(_touch.k[2]) * sqrt(float(_touch.m)) * (1.0 - pow(1.0 - minf(1.0, _touch.t / 0.30), 2.0)))
+	sm.set_shader_parameter("touch_k", 1.0 - smoothstep(0.45, 1.0, u))
+	sm.set_shader_parameter("touch_t", _touch.t)
 
 func _exit_tree() -> void:
 	RoomLight.fx_clear("held%d" % get_instance_id())

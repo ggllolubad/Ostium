@@ -1,0 +1,44 @@
+// Fire out of a real simulation (tools/fx/gas_sim.py): R how bright (square root), G how hot, B the smoke in it. It gives light and does not take it; its smoke takes the room's.
+shader_type canvas_item;
+render_mode unshaded, blend_premul_alpha;
+#include "res://shaders/fx_light.gdshaderinc"
+uniform sampler2D tex : filter_linear, repeat_disable;
+uniform vec2 grid = vec2(8.0, 6.0);
+uniform float frames = 48.0;
+uniform bool loops = true;
+uniform float frame = 0.0;
+uniform float gain = 3.4;
+uniform float fade = 1.0;          // 1 whole; toward 0 it burns out from its thin places
+uniform float smoke = 0.5;
+uniform vec2 wind = vec2(0.0);     // bends it: how far its end is carried off, in its own heights
+uniform float root_v = 0.92;       // where its root is (V)
+uniform float hue = 0.0;           // 0 fire; 1 the void's flame, that burns black at the heart and violet at the edge; 2 green, foul
+varying vec2 world;
+void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
+vec3 cell(vec2 uv, float f) {
+	f = loops ? mod(f, frames) : clamp(f, 0.0, frames - 1.0);
+	vec2 px = 0.75 / vec2(textureSize(tex, 0)) * grid;
+	uv = clamp(uv, px, 1.0 - px);
+	return textureLod(tex, (vec2(mod(f, grid.x), floor(f / grid.x)) + uv) / grid, 0.0).rgb;
+}
+void fragment() {
+	float up = max((root_v - UV.y) / root_v, 0.0);
+	vec2 uv = UV - vec2(wind.x * up * up, wind.y * up * (1.0 - up) * 0.5);
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) { discard; }
+	float f0 = floor(frame);
+	vec3 s = mix(cell(uv, f0), cell(uv, f0 + 1.0), frame - f0);
+	float I = s.r * s.r, h = s.g;
+	float hold = smoothstep(0.0, 0.35, fade * 1.35 - (1.0 - s.r));
+	I *= hold;
+	// the colours soot has at its heat: deep red, orange, straw; never white but at the thickest
+	vec3 c = vec3(1.25 * h + 0.10, 0.62 * pow(max(h - 0.10, 0.0), 1.55), 0.40 * pow(max(h - 0.46, 0.0), 2.2));
+	if (hue > 1.5) { c = vec3(0.52 * pow(h, 1.3), 0.60 * h, 0.07 * h * h) * 0.8; }
+	else if (hue > 0.5) { float e = 1.0 - smoothstep(0.1, 0.62, I); c = vec3(0.46, 0.20, 0.85) * h * e; }
+	vec3 e = c * I * gain;
+	e = 1.0 - exp(-e * 1.25);
+	float sm = s.b * smoke * mix(0.4, 1.0, hold) * smoothstep(0.0, 0.25, fade);
+	vec2 suv = stage_uv(world);
+	vec3 soot = vec3(0.055, 0.050, 0.048) + 0.13 * side_of(suv, 2) + e * 0.12;
+	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.05, 0.5, I) * 0.95 : I * 0.55), 0.0, 1.0);
+	COLOR = vec4(e + soot * sm * (1.0 - I), a) * COLOR.a;
+}

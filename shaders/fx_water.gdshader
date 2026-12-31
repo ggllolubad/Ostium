@@ -1,0 +1,53 @@
+// Water out of a real simulation (tools/fx/water_sim.py): R, G which way its surface leans, B how thick, A where it is. Clear water has no colour to speak of: what is seen
+// is the room behind it, bent; the light of the room on its shoulders; and white where it is torn small. Venom is the same with a colour that eats the light.
+shader_type canvas_item;
+render_mode unshaded;
+#include "res://shaders/fx_light.gdshaderinc"
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+uniform sampler2D tex : filter_linear, repeat_disable;
+uniform vec2 grid = vec2(6.0, 5.0);
+uniform float frames = 30.0;
+uniform float frame = 0.0;
+uniform float fade = 1.0;
+uniform float turn = 0.0;          // how far the picture is turned on the screen, so its light is not turned with it
+uniform float flip = 1.0;
+uniform float flip_y = 1.0;
+uniform vec3 eats = vec3(0.95, 0.34, 0.22);      // how much of each colour a depth of it keeps
+uniform vec4 milk : source_color = vec4(0.72, 0.86, 0.88, 0.16);      // what floats in it, and how much
+uniform float smooth_ = 1.0;       // venom is thick: its skin is smoother
+uniform float bend = 24.0;         // px
+varying vec2 world;
+void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
+vec4 cell(vec2 uv, float f) {
+	f = clamp(f, 0.0, frames - 1.0);
+	vec2 px = 0.75 / vec2(textureSize(tex, 0)) * grid;
+	uv = clamp(uv, px, 1.0 - px);
+	return textureLod(tex, (vec2(mod(f, grid.x), floor(f / grid.x)) + uv) / grid, 0.0);
+}
+void fragment() {
+	vec4 s = cell(UV, floor(frame));
+	float a = s.a * fade;
+	if (a < 0.01) { discard; }
+	vec2 n = (s.rg - 0.5) * 2.0;
+	n *= vec2(flip, flip_y);
+	n = vec2(n.x * cos(turn) - n.y * sin(turn), n.x * sin(turn) + n.y * cos(turn));
+	n *= smooth_;
+	float nz = sqrt(max(1.0 - dot(n, n), 0.03));
+	vec2 cpx = SCREEN_PIXEL_SIZE / vec2(max(abs(dFdx(world.x)), 1e-4), max(abs(dFdy(world.y)), 1e-4));
+	vec3 back = textureLod(screen_texture, SCREEN_UV - n * cpx * bend * (0.35 + s.b), 0.0).rgb;
+	vec2 suv = stage_uv(world);
+	vec3 up = side_of(suv, 2), rt = side_of(suv, 0), lt = side_of(suv, 1), fr = side_of(suv, 4), bk = side_of(suv, 5);
+	vec3 round_ = (up * clamp(0.5 - n.y * 0.7, 0.0, 1.0) + (n.x > 0.0 ? rt : lt) * abs(n.x) + fr * nz * 0.4) * 0.75;
+	vec3 T = thrown_on(world, vec3(n, nz), 0.0);
+	vec3 c = back * exp(-eats * s.b * 1.6);
+	float torn = (1.0 - s.b) * (1.0 - nz) ;                       // small and steep: it scatters
+	c = mix(c, milk.rgb * (round_ + T), clamp(milk.a * (0.5 + s.b * 1.6) + torn * 0.42, 0.0, 0.97));
+	float F = 0.03 + 0.97 * pow(1.0 - nz, 4.0);
+	c += (round_ * 0.8 + bk * 0.35) * F * 0.6;
+	// the glint of whatever is brightest: overhead, on the side the light comes from, and each thing that flashes
+	vec3 lean = vec3(stage_on ? tile(suv, 6.0).rg : vec2(-0.3, -0.5), 0.0);
+	vec3 h1 = normalize(normalize(vec3(lean.x * 0.8 + 0.12, -0.85, 0.45)) + vec3(0.0, 0.0, 1.0));
+	c += (up * 0.9 + bk * 0.4) * pow(max(dot(vec3(n, nz), h1), 0.0), 60.0) * 1.1;
+	c += T * pow(1.0 - nz, 2.0) * 0.5;
+	COLOR = vec4(clamp(c, 0.0, 1.0), a * COLOR.a);
+}

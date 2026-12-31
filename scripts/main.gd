@@ -2376,6 +2376,7 @@ func _ordo_drag_tick() -> void:
 var ordo_hover_t := -1.0
 func _process(dt: float) -> void:
 	NoteWatch.sweep(dt)
+	StageLight.tick_floor(stage_floor)
 	RoomLight.tick()   # the effects' lights (the fight's bolts, bursts and held flames) follow and fade
 	_hand_hover_tick(dt)
 	_belt_tick(dt)
@@ -3433,6 +3434,11 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 		v.mp.life.stance = ""   # it has done what it stood ready for
 	if not res.is_empty() and v.mp.goes():
 		_run_at(v, targets)
+		var lead := float(v.mp.act.get("lead", 0.0))
+		if lead > 0.0:      # it set off early, for the steps it needs (MotionPlayer._pace_out): everything that is timed to the blow waits as long
+			for k in ["impact", "release", "dur", "late"]:
+				res[k] = float(res.get(k, 0.0)) + lead
+			res.hits = (res.get("hits", []) as Array).map(func(h): return float(h) + lead)
 	if not res.is_empty() and String(res.fx) != "":
 		if float(res.get("late", 0.0)) > 0.0:   # a heavy weapon: it is heard when it comes down
 			get_tree().create_timer(float(res.late)).timeout.connect(_act_sound.bind(ev, v, kind, effect, elem, String(res.clip)))
@@ -3459,7 +3465,10 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 						Vfx.bolt(fx_layer, from, to, Vfx.EL.lightning)
 					else:
 						Sfx.play("projectile", {"pos": from})
-						await Vfx.projectile(fx_layer, from, to, Vfx.EL.get(elem, Color("c8b8e8")))
+						if elem in Data.ELEMENTS:
+							await SpellFx.fly(fx_layer, from, to, elem)
+						else:
+							await Vfx.projectile(fx_layer, from, to, Color("c8b8e8"))
 				Vfx.element(fx_layer, to, elem if elem != "" else "void")
 			"shield":
 				Vfx.shield(fx_layer, to)
@@ -3638,7 +3647,10 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 						Vfx.bolt(fx_layer, from, to, col)
 						await get_tree().create_timer(0.08).timeout
 					else:
-						await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
+						if elem in Data.ELEMENTS:
+							await SpellFx.fly(fx_layer, from, to, elem, fx == "bolt_big")
+						else:
+							await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
 				"sand", "sand_big", "sand_wave":
 					await Vfx.sand(fx_layer, from, to, 0.3)
 				"light", "light_big", "light_wave":

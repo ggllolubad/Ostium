@@ -32,6 +32,7 @@ uniform float back_w = 3.0;    // px
 
 // the room's measured light (scripts/stage_light.gd): the rim from the light behind, the air before the figure, the ground over the shoes
 #include "res://shaders/stage_light.gdshaderinc"
+#include "res://shaders/fx_touch.gdshaderinc"
 uniform sampler2D front_tex : filter_linear, repeat_disable;
 uniform vec4 stage_xf = vec4(0.0, 0.0, 1.0, 1.0);
 uniform vec2 stage_y = vec2(30.0, 446.0);
@@ -81,6 +82,7 @@ void fragment() {
 			open += h * float(step_k);
 		}
 		vec3 o = stage_finish(c.rgb, uv, feet_room_y - rp.y, rt, lt, dirv, open * 0.125, c.a);
+		o = touched(o, world, open * 0.125, tile(uv, 2.0).rgb);
 		// the lit air between the eye and the figure
 		o = o * (1.0 - air.a * air_k) + air.rgb * air_k;
 		// pebbles, snow, mud stand before the shoes
@@ -137,6 +139,6 @@ void fragment() {
 		float be = clamp(c.a - min(min(b1, b2), b3) * 1.05, 0.0, 1.0);
 		outc += back_col * be * (0.08 + lin * 1.4);
 	}
-	COLOR = vec4(to_srgb(outc), c.a);
+	COLOR = vec4(touched(to_srgb(outc), world, 0.0, vec3(0.8)), c.a);
 	}
 }

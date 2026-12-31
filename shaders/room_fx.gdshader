@@ -10,7 +10,7 @@ uniform vec4 light_pos[24];    // x, y (canvas px), range (px), kind (1 fire, 5 
 uniform vec4 light_col[24];    // rgb, intensity
 uniform int light_count = 0;
 uniform float depth_k = 1.0;   // the far layer takes a little less of an effect's light than the midground
-uniform float fx_gain = 0.7;
+uniform float fx_gain = 0.95;
 uniform float fire_flicker = 0.06;
 uniform vec2 fade = vec2(0.0);   // from clear to full over these rows of the layer's own px (0, 0: no fade): where one layer runs into the next
 
@@ -52,7 +52,7 @@ void fragment() {
 	}
 	add *= depth_k * fx_gain;
 	// lit like the painted surface would be: the effect's colour times the paint, plus a little of it in the air
-	vec3 o = lin * (1.0 + fire_flicker * fl) + lin * add * 2.2 + add * 0.035;
+	vec3 o = lin * (1.0 + fire_flicker * fl) * (1.0 + min(add, vec3(0.0)) * 1.4) + lin * max(add, vec3(0.0)) * 2.6 + max(add, vec3(0.0)) * 0.03;
 	if (fade.x != fade.y) {
 		float f = clamp((row - fade.x) / (fade.y - fade.x), 0.0, 1.0);
 		a.a *= f * f * (3.0 - 2.0 * f);

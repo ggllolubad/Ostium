@@ -67,29 +67,31 @@ static func mark(layer: Node, kind: int, pos: Vector2, size: Vector2, ang: float
 	tw.tween_callback(r.queue_free)
 
 static func sparks(layer: Node, pos: Vector2, way: Vector2, n: int, col := Color("ffd48a"), hard := 1.0) -> void:
-	var p := ElemFx.spray(layer, pos, [Color(1, 1, 0.92, 1), col, Color(col.darkened(0.5), 0.0)], {"n": n, "life": 0.34, "dir": way, "spread": 42.0, "vmin": 170.0 * hard,
-		"vmax": 620.0 * hard, "grav": Vector2(0, 900), "damp": 120.0, "size": 0.1, "add": true, "explode": 0.96})
-	if p != null:
-		p.texture = ElemFx._flame()
-		p.particle_flag_align_y = true
-		p.scale_amount_min = 0.12
-		p.scale_amount_max = 0.42
+	var u := Elements.who(layer, pos)
+	Elements.sparks(layer, pos, n, Elements.feet(layer, pos, u).y + 8.0, hard * 1.1, way.normalized(), col)
 
+## Blood is a liquid like any other (Elements): it is thrown the way the weapon went, falls on the stones and runs.
 static func gore(layer: Node, pos: Vector2, way: Vector2, n: int) -> void:
-	ElemFx.spray(layer, pos, [Color("a3170f"), Color("6d0f0a"), Color("3a0705", 0.0)], {"n": n, "life": 0.6, "dir": way, "spread": 26.0, "vmin": 90.0, "vmax": 430.0,
-		"grav": Vector2(0, 1100), "size": 0.13, "explode": 0.93})
+	var u := Elements.who(layer, pos)
+	var foot := Elements.feet(layer, pos, u)
+	var side := 1.0 if way.x >= 0.0 else -1.0
+	Elements.splash(layer, pos, 95.0 + n * 4.0, side, Elements.BLOOD, 0.62, 5.0)
+	for i in maxi(2, int(n / 7.0)):
+		Elements.crown(layer, foot + Vector2(side * randf_range(0, 110), randf_range(-3, 11)), randf_range(13.0, 28.0), randf_range(0.24, 0.5), Elements.BLOOD)
+		Elements.drip(layer, pos + Vector2(randf_range(-12, 12), randf_range(0, 20)), foot.y + randf_range(-2, 7), randf_range(0.3, 1.1), Elements.BLOOD)
+	if n >= 20:
+		Elements.ground(layer, "blood", foot + Vector2(side * 40, 3), 0.16 + n * 0.004, 3.4)
 
+## Dust off the stones: it goes out low along the floor both ways, and hangs.
 static func dust(layer: Node, feet: Vector2, size: float, col := Color("a08c6c")) -> void:
-	mark(layer, 2, feet, Vector2(size, size), 0.0, 0.62, col.lightened(0.25), col, {"flat": 0.3, "ink": col.darkened(0.6), "a": 0.85})
+	var c := Color(col.lerp(Color(0.6, 0.58, 0.55), 0.35), 0.42)
 	for s in [-1.0, 1.0]:
-		ElemFx.spray(layer, feet + Vector2(s * size * 0.12, -4), [Color(col, 0.6), Color(col.darkened(0.25), 0.35), Color(col, 0.0)], {"n": 9, "life": 0.8, "puff": true,
-			"dir": Vector2(s, -0.28), "spread": 16.0, "vmin": 40.0, "vmax": size * 0.95, "damp": 190.0, "size": 0.75, "grow": 2.0, "grav": Vector2(0, -26), "spin": 60.0})
+		Elements.smoke(layer, feet + Vector2(s * size * 0.10, 4), size * 0.62, 1.05, c, {"rise": Vector2(s * size * 0.34, -4), "flat": 0.34, "thick": 0.8})
+	Elements.smoke(layer, feet + Vector2(0, 0), size * 0.70, 1.3, c, {"rise": Vector2(0, -12), "flat": 0.42, "thick": 0.55, "delay": 0.05})
 
 ## What a heavy foot throws up as it comes down.
 static func step(layer: Node, feet: Vector2, size: float, col := Color("8f7d62")) -> void:
-	for s in [-1.0, 1.0]:
-		ElemFx.spray(layer, feet + Vector2(s * size * 0.1, -3), [Color(col, 0.5), Color(col.darkened(0.25), 0.28), Color(col, 0.0)], {"n": 5, "life": 0.55, "puff": true,
-			"dir": Vector2(s, -0.22), "spread": 14.0, "vmin": 30.0, "vmax": size * 1.4, "damp": 260.0, "size": 0.4, "grow": 1.8, "grav": Vector2(0, -16), "spin": 60.0})
+	Elements.smoke(layer, feet + Vector2(0, 3), size * 0.85, 0.75, Color(col.lerp(Color(0.6, 0.58, 0.55), 0.35), 0.34), {"rise": Vector2(0, -5), "flat": 0.34, "thick": 0.7})
 
 ## A blow lands. way: where the weapon was going; feet: the floor under whoever it hits; big: a heavy one.
 static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Vector2, st: Dictionary, elem_col: Color, big: bool, hurt := 8, on: Variant = null) -> void:
@@ -111,11 +113,10 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		"pierce":
 			# in at the front as a needle that ends where the blade goes in, out at the back as a torn spray
 			mark(layer, 0, pos - way * 62.0, Vector2(150, 30) * k, way.angle(), 0.24, core, body.lerp(Color("cfc8bc"), 0.5), {"bend": 0.0})
-			mark(layer, 1, pos - way * 18.0, Vector2(270, 220) * bl, way.angle(), 0.5, WET, BLOOD, {"way": 1.0, "ink": Color("1d0403"), "wait": late, "on": on})
-			gore(layer, pos + way * 34.0, way, int(30 * bl))
+			_bleed(layer, pos + way * 26.0, way, int(30 * bl), late, on)
 			sparks(layer, pos, -way + Vector2(0, -0.4), int(8 * k))
 		"crush":
-			mark(layer, 1, pos + way * 16.0, Vector2(250, 215) * bl, way.angle(), 0.45, WET, BLOOD, {"way": 0.55, "ink": Color("1d0403"), "a": 0.92, "wait": late, "on": on})
+			_bleed(layer, pos + way * 8.0, way, int(20 * bl), late, on)
 			dust(layer, feet, 420.0 * k)
 			sparks(layer, pos, way + Vector2(0, -0.9), int(20 * k), Color("ffc06a"), 1.1)
 			ElemFx.shards(layer, feet + Vector2(0, -6), Color("6b5a47"), int(9 * k), {"dir": -PI / 2, "spread": 1.1, "vmin": 160.0, "vmax": 420.0, "smin": 3.0, "smax": 8.0})
@@ -125,9 +126,15 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 			mark(layer, 0, pos, Vector2(300, 120) * k, a, 0.32, core, body, {"bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
 			if big:
 				mark(layer, 0, pos + Vector2(0, 14), Vector2(300, 90) * k, a + 0.5, 0.32, core, body, {"bend": -0.3, "wait": 0.05})
-			mark(layer, 1, pos + way * 10.0, Vector2(300, 215) * bl, a, 0.5, WET, BLOOD, {"way": 0.85, "ink": Color("1d0403"), "wait": late, "on": on})
-			gore(layer, pos, way, int(24 * bl))
+			_bleed(layer, pos, way, int(26 * bl), late, on)
 			sparks(layer, pos, way, int(9 * k))
+
+## A moment after the blow, from where the wound is by then.
+static func _bleed(layer: Node, pos: Vector2, way: Vector2, n: int, late: float, on: Variant) -> void:
+	var from: Vector2 = on.core_point() if on != null and is_instance_valid(on) else Vector2.ZERO
+	await Elements.wait(layer, late)
+	if Elements.ok(layer):
+		gore(layer, pos + ((on.core_point() - from) if on != null and is_instance_valid(on) else Vector2.ZERO), way, n)
 
 ## What a figure's power does from the moment it begins (the Siren's song goes out from her mouth before it reaches anyone).
 static func cast(layer: Node, v, st: Dictionary, till: float) -> void:

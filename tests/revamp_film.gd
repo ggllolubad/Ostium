@@ -54,7 +54,7 @@ func _initialize() -> void:
 			h.stress = 0
 			if p.size() > 3 and p[3] != "":
 				h.attuned = Data.ELEMENTS.find(p[3])
-			var tg: Variant = m.s.enemies[mini(int(p[2]), m.s.enemies.size() - 1)].id if Data.CARDS[p[1]].target == "enemy" else (m.s.heroes[0].id if m.s.heroes[0].id != h.id else m.s.heroes[1].id)
+			var tg: Variant = m.s.enemies[mini(int(p[2]), m.s.enemies.size() - 1)].id if Data.CARDS[p[1]].target == "enemy" else (m.s.heroes[0].id if m.s.heroes[0].id != h.id or m.s.heroes.size() < 2 else m.s.heroes[1].id)
 			plan.append({"hero": h.id, "card": p[1], "source": "hand", "hand_index": h.hand.size() - 1, "target": tg, "x": 0, "cost": 0})
 		m.s.energy = 30
 		m.plan = plan

@@ -38,6 +38,7 @@ static func load_room(room: String, layer: Control) -> void:
 
 static func clear() -> void:
 	on = false
+	stains = []
 
 ## Half floats, deflated and written as text (so that they travel inside the .json files every export already takes).
 static func _half(t: Dictionary) -> ImageTexture:
@@ -146,6 +147,66 @@ static func set_floor(r: ColorRect, view: SubViewport) -> void:
 			s = float(c.get("soft", 0.07))
 		m.set_shader_parameter("caster%d" % i, p)
 		m.set_shader_parameter("soft%d" % i, s)
+
+## What the fight leaves on the floor: water stands there and mirrors them, fire scorches it, cold whitens it, venom lies on it (scripts/elements.gd). `at`: canvas px,
+## on the floor; `r` metres. The oldest goes when there is no room.
+const STAIN := {"water": 1.0, "fire": 2.0, "lightning": 2.0, "frost": 3.0, "toxin": 4.0, "blood": 5.0}
+static var stains: Array = []
+static var _stained := false
+static func stain(kind: String, at: Vector2, r: float, hold: float) -> void:
+	if not on or not STAIN.has(kind):
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	var m := _metres(at)
+	for s in stains:      # what falls into what lies there already spreads it
+		if s.kind == STAIN[kind] and Vector2(s.p).distance_to(m) < (float(s.r) + r) * 0.45:
+			s.r = minf(1.35, sqrt(float(s.r) * float(s.r) + r * r * 0.5))
+			s.end = maxf(float(s.end), now + hold)
+			return
+	if stains.size() >= 8:
+		stains.pop_front()
+	stains.append({"kind": STAIN[kind], "p": m, "r": r, "t": now, "end": now + hold})
+
+static func _metres(at: Vector2) -> Vector2:      # a place on the floor: across, and into the room
+	var rp: Vector2 = xf.affine_inverse() * at
+	var z := 1.2 * 652.0 / maxf(rp.y - 300.0, 40.0)
+	return Vector2((rp.x - 740.0) * z / 652.0, z)
+
+## Every frame of a fight: the stains as they are now, and the strongest light an effect throws, for the shadows it casts (RoomLight.tick).
+static func tick_floor(r: ColorRect) -> void:
+	if not on or r == null or not r.visible:
+		return
+	var m: ShaderMaterial = r.material
+	var now := Time.get_ticks_msec() / 1000.0
+	stains = stains.filter(func(s): return now < float(s.end) + 1.6)
+	if not stains.is_empty() or _stained:
+		var a := PackedVector4Array()
+		var k := PackedFloat32Array()
+		for s in stains:
+			var u := clampf((now - float(s.t)) / 0.35, 0.0, 1.0)
+			a.append(Vector4(s.p.x, s.p.y, float(s.r) * (0.35 + 0.65 * sqrt(u)), s.kind))
+			k.append(smoothstep(0.0, 0.3, u) * (1.0 - smoothstep(float(s.end), float(s.end) + 1.6, now)))
+		a.resize(8)
+		k.resize(8)
+		m.set_shader_parameter("stain", a)
+		m.set_shader_parameter("stain_k", k)
+		m.set_shader_parameter("now", fmod(now, 1000.0))
+	_stained = not stains.is_empty()
+	var best := 0.0
+	var L := {}
+	for id in RoomLight.fx:
+		var e: Dictionary = RoomLight.fx[id]
+		var I: float = float(e.I) * RoomLight._fx_fade(e, now)
+		if I > best:
+			best = I
+			L = e
+	if best > 0.05:
+		var rp: Vector2 = xf.affine_inverse() * (L.pos as Vector2)
+		var z: float = float(data.z)
+		m.set_shader_parameter("flash", Vector4((rp.x - 740.0) * z / 652.0, maxf(0.25, 1.2 - (rp.y - 300.0) * z / 652.0), z + 0.55, minf(best, 3.0)))
+		m.set_shader_parameter("flash_col", Vector3(L.col.r, L.col.g, L.col.b))
+	else:
+		m.set_shader_parameter("flash", Vector4.ZERO)
 
 ## Marks a figure's own nodes (and what they hang from) so that the figure view sees them.
 static func mark(n: CanvasItem) -> void:

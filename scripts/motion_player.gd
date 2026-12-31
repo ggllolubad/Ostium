@@ -45,12 +45,26 @@ func set_phase(n: int) -> void:
 var mass := 1.0
 var pace := 1.0        # how fast its clips run for its weight; 1 for a set timed by hand ("mass" in the set)
 var _idle_pace := 1.0
+var temper := "steady"
+var way := {}          # that temper's numbers
+var _leg := 0.0        # how long its legs are (rig px)
 var _runs := false     # it can go to the one it strikes
 func _weigh(rig: BoneRig) -> void:
 	var own: bool = set_d.has("mass")
 	mass = float(set_d.mass) if own else float(Motion.load_set("mass").get("rigs", {}).get(rig.key, Motion.load_set("mass").get("rigs", {}).get(rig.key.split("__")[0], 1.0)))
-	pace = 1.0 if own else clampf(pow(mass, -0.16), 0.84, 1.12)
-	_idle_pace = 1.0 if own else clampf(pow(mass, -0.3), 0.68, 1.25)
+	# and how it carries itself: its temper (data/motions/character.json, made by tools/anim/character.py; the rules are in docs/MOVEMENT_RULES.md)
+	var who: Dictionary = Motion.load_set("character")
+	var named: Dictionary = who.get("rigs", {}).get(rig.key, who.get("rigs", {}).get(rig.key.split("__")[0], {}))
+	temper = String(set_d.get("carries", named.get("temper", "steady")))
+	way = who.get("tempers", {}).get(temper, {})
+	pace = 1.0 if own else clampf(pow(mass, -0.10) * float(way.get("pace", 1.0)), 0.80, 1.16)
+	_idle_pace = 1.0 if own else clampf(pow(mass, -0.12) * float(way.get("idle", 1.0)), 0.62, 1.3)
+	_leg = 0.0
+	var B: Dictionary = rig.bones()
+	for q in ["thigh_n", "leg_fn_1", "leg_n"]:
+		if B.has(q):
+			_leg = maxf(30.0, rig.ground() - float(B[q].pivot[1]))
+			break
 	_runs = not set_d.get("still_base", false) and not set_d.get("kneels", false) and set_d.get("runs", true) and not Motion.body_plan(rig.bones()).ends_with("_rooted") \
 		and (set_d.get("hauls", {}) as Dictionary).is_empty()
 
@@ -67,6 +81,14 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 		_resolve_groups(rig)
 		_resolve_aims(rig)
 		_resolve_legs_and_crew(rig)
+		_hips = []
+		for l in legs:
+			var B: Dictionary = rig.bones()
+			if B.has(l[0]) and B.has(l[1]) and B.has(l[2]):
+				var h := Vector2(B[l[0]].pivot[0], B[l[0]].pivot[1])
+				var k := Vector2(B[l[1]].pivot[0], B[l[1]].pivot[1])
+				var a := Vector2(B[l[2]].pivot[0], B[l[2]].pivot[1])
+				_hips.append([a.x - h.x, a.y - h.y, h.distance_to(k) + k.distance_to(a), 1 if other_foot(String(l[0])) else 0])
 		_resolve_dynamics(rig)
 		_resolve_grips(rig)
 		if not grips.is_empty() and not rig.rig.layers.any(func(l): return l.has("file")):      # (a given weapon is held by another place)
@@ -690,12 +712,18 @@ func _dash(c: Dictionary, u: float, ds: float) -> Vector2:
 	far = minf(far, float(c.get("most", 9999.0)))
 	if act.has("far"):
 		far = (float(_mark_now(u).far) + float(act.get("slip", 0.0)) * facing) / maxf(ds, 0.001)      # just as far as brings what it strikes with onto the body (meet)
+	if walks(c, far) and not act.has("paced"):
+		_pace_out(c, far)
+		d = act.dash
 	var go := clampf((u - float(d[0])) / maxf(0.001, float(d[1]) - float(d[0])), 0.0, 1.0)
 	var back := clampf((u - float(d[2])) / maxf(0.001, float(d[3]) - float(d[2])), 0.0, 1.0)
 	# a light one is off the mark at once and has time to spare; a heavy one gathers, and is at its fastest when it arrives
 	var smooth := go * go * (3.0 - 2.0 * go)
 	var out := lerpf(smooth, pow(go, 1.9), clampf((mass - 1.0) * 0.75, 0.0, 0.85)) if mass >= 1.0 else lerpf(smooth, 1.0 - pow(1.0 - go, 2.6), clampf((1.0 - mass) * 2.2, 0.0, 0.6))
 	var home := back * back * (3.0 - 2.0 * back)
+	_walk = {}
+	if walks(c, far):
+		return _stride_out(c, d, far, go, back)
 	_ran = far * (out - home)
 	_running = (sin(PI * go) + sin(PI * back)) * clampf(absf(far) / 90.0, 0.0, 1.0)
 	_run_way = facing if back <= 0.0 else -facing
@@ -709,6 +737,113 @@ func _dash(c: Dictionary, u: float, ds: float) -> Vector2:
 		if _running > 0.25 and hop < 14.0:
 			footfall += 1
 	return Vector2(far * (out - home) * facing, down - hop)
+
+## Whether it goes there on its feet, step by step (a leap, a glide and a thing without legs do not).
+func walks(c: Dictionary, far: float) -> bool:
+	return _leg > 0.0 and legs.size() >= 2 and float(c.get("hop", 0.0)) < 14.0 and float(way.get("glide", 0.0)) < 0.5 and absf(far) > 24.0 and not c.get("free", false)
+
+## Goes there in steps as long as its legs and its temper make them (Cole, 2026-12-30, of the Barnacle Knight: "fewer larger steps [...] weird how he like skitters up").
+## Each foot stands where it was put until it is its turn; the body rides over it, sinks as the next one lands, and rocks with it. `_walk` tells _step_feet.
+var _walk := {}      # {far, q: how far of the way, n: steps, home}
+
+## When it must set off to be there in its own steps: it starts walking before the blow's first gathering if the clip has no time for them ("lead", seconds; the fight
+## waits that long, main.gd _run_at), and may still be walking home as the clip ends ("tail").
+func _pace_out(c: Dictionary, far: float) -> void:
+	act.paced = true
+	var d := _dash_times(c)
+	var secs := float(c.dur) / maxf(rate(), 0.1)
+	var beat := float(way.get("beat", 0.25))
+	var most := float(way.get("lead", 0.25))
+	var n := _steps_for(far)
+	var short := maxf(0.0, n * beat - (float(d[1]) - 0.02) * secs)
+	act.lead = minf(short, most)
+	d[0] = clampf(float(d[1]) - n * beat / secs, 0.02 - float(act.lead) / secs, float(d[0]))
+	act.t = float(act.t) - float(act.lead) * rate()
+	var back := n * beat * 0.8 / secs
+	d[3] = clampf(float(d[2]) + back, float(d[3]), 0.985 + most * 0.6 / secs)
+	act.tail = maxf(0.0, float(d[3]) - 0.985)
+	act.dash = d
+func _steps_for(far: float) -> int:      # never longer than its legs can stand apart
+	return clampi(int(ceil(absf(far) / (_leg * float(way.get("step", 0.95)) * 1.12) - 0.05)), 2, 14)
+
+func _stride_out(c: Dictionary, d: Array, far: float, go: float, back: float) -> Vector2:
+	var there := back <= 0.0
+	var x := go if there else back
+	var n := _steps_for(far)
+	# how the way is covered: by its temper slow off the mark or quick, and in surges, one to a step, the more the heavier it is
+	var start := float(way.get("start", 1.2)) if there else 1.0
+	var q := pow(x, start)
+	q = lerpf(q, x * x * (3.0 - 2.0 * x), 0.45)
+	var surge := clampf(0.18 + 0.20 * (mass - 0.8), 0.1, 0.62)
+	q = clampf(q - surge * sin(TAU * n * q) / (TAU * n), 0.0, 1.0)
+	_ran = far * (q if there else 1.0 - q)
+	_running = 1.0 if x > 0.0 and x < 1.0 else 0.0
+	_run_way = facing if there else -facing
+	_walk = {"far": far, "q": q, "n": n, "home": not there, "on": _running}
+	var land := int(floor(q * n + 0.02))
+	if land != _fell:
+		_fell = land
+		if land > 0:
+			footfall += 1
+	# the hips come down as far as the legs are apart, and a little more as the weight lands
+	var geo := 0.0
+	for l in _hips:
+		var g := gait_foot(int(l[3]))
+		var dx: float = float(l[0]) * facing + float(g[0])
+		var reach: float = float(l[2]) * 0.985
+		var up: float = float(g[1]) + toe(float(g[0])) * 0.19 * _leg
+		geo = maxf(geo, float(l[1]) - up - sqrt(maxf(reach * reach - dx * dx, reach * reach * 0.30)))
+	geo = minf(geo, _leg * 0.30)
+	var phase := fposmod(q * n, 1.0)
+	var sink := float(way.get("sink", 0.04)) * _leg * exp(-phase * 5.0) * smoothstep(0.0, 0.06, q) * (1.0 - smoothstep(0.97, 1.0, q))
+	var crouch := float(way.get("crouch", 0.0)) * _leg * sin(PI * clampf(x, 0.0, 1.0))
+	_rock = float(way.get("roll", 2.0)) * (0.5 + 0.5 * cos(phase * TAU)) * sin(PI * x) * (1.0 if there else -0.6)
+	return Vector2(_ran * facing, geo + sink + crouch)
+var _rock := 0.0
+var _hips := []      # each leg: ankle from hip at rest (x, y), how far it reaches, its group
+
+static func other_foot(l: String) -> bool:
+	return l.ends_with("_f") or l.contains("_ff") or l.contains("_hn")
+
+## The heel comes up as the foot is left behind: 0 flat to 1 on the toes.
+func toe(off: float) -> float:
+	return smoothstep(0.22, 0.85, -off / maxf(_leg, 1.0)) * float(way.get("toe", 1.0))
+
+## And the foot is turned with it, once the legs are set.
+func _roll_feet(rig: BoneRig) -> void:
+	for leg in legs:
+		if rig.bones().has(leg[2]) and String(leg[2]).begins_with("foot"):
+			var g := gait_foot(1 if other_foot(String(leg[0])) else 0)
+			var k := toe(float(g[0]))
+			rig.angles[leg[2]] = float(rig.angles.get(leg[2], 0.0)) + 34.0 * k * facing
+
+## Where foot group g (0 the near one, 1 the far one) is, from where it would stand under the body: [forward (rig px, along the facing), how high].
+func gait_foot(g: int) -> Array:
+	var n: int = _walk.n
+	var q: float = _walk.q
+	var lame := float(way.get("limp", 0.0))
+	var at := 0.0
+	var up := 0.0
+	for i in n:
+		if i % 2 != g:
+			continue
+		# each step swings while the body goes one n-th of the way; the last two bring both feet home. A lame one takes one short and one long
+		var w0 := (float(i) + (0.5 * lame if i % 2 == 1 else 0.0)) / n
+		var w1 := (float(i) + 1.0 + (0.5 * lame if i % 2 == 0 else 0.0)) / n
+		var to := minf(1.0, float(i + 2) / n)
+		if q >= minf(w1, 1.0):
+			at = to
+		elif q > w0:
+			var k := (q - w0) / (w1 - w0)
+			at = lerpf(at, to, k * k * (3.0 - 2.0 * k))
+			up = sin(PI * pow(k, 0.85))
+			break
+		else:
+			break
+	var far: float = _walk.far
+	var off := (at - q) * far * (1.0 if not _walk.home else -1.0)
+	var high: float = up * float(way.get("lift", 0.12)) * _leg * (0.35 if lame > 0.0 and g == 1 else 1.0)
+	return [off, high]
 
 func _stride(c: Dictionary) -> float:
 	return float(c.get("stride", 78.0))
@@ -838,6 +973,8 @@ func meet(rig: BoneRig, p: Dictionary, by: Vector2) -> bool:
 	marks.append(got)
 	marks.sort_custom(func(x, y): return float(x.u) < float(y.u))
 	act.far = got.far
+	if goes() and walks(c, float(got.far) / maxf(rig.ds, 0.001)) and not act.has("paced"):
+		_pace_out(c, float(got.far) / maxf(rig.ds, 0.001))
 	act.fix = got
 	act.marks = marks
 	act.strike = sp
@@ -1032,6 +1169,8 @@ func busy() -> bool:
 ## Advances the clocks and writes the pose into the rig (display offset in px is returned through the rig).
 func apply(rig: BoneRig, delta: float) -> void:
 	_running = 0.0
+	_walk = {}
+	var walking := false
 	# the moment a blow lands both figures all but stop, then go on (freeze)
 	if stop > 0.0:
 		stop -= delta
@@ -1055,26 +1194,31 @@ func apply(rig: BoneRig, delta: float) -> void:
 		var u: float = act.t / float(c.dur)
 		if u >= 1.0 and c.get("hold", false):
 			u = 1.0   # a fall stays down while the figure fades
-		if u >= 1.0 and not c.get("hold", false):
+		if u >= 1.0 + float(act.get("tail", 0.0)) and not c.get("hold", false):
 			act = {}
 		else:
 			# the idle settles under a big action so it does not wobble the blow
+			var was := u      # before the clip begins and after it ends it may still be on its way (_pace_out)
+			u = clampf(u, 0.0, 1.0)
 			idle_w = 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
 			Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)
 			if reach_px > 0.0 and goes():
-				var run := _dash(c, u, rig.ds)
+				var run := _dash(c, was, rig.ds)
 				pose.off += Vector2(run.x, minf(run.y, 0.0))
 				pose.pel.y += maxf(run.y, 0.0)
+				if not _walk.is_empty():
+					pose.lean += _rock
+					walking = true
 				if act.has("fix"):
 					var dt4: Array = act.dash
-					var fw := smoothstep(float(dt4[0]), float(dt4[1]), u) * (1.0 - smoothstep(float(dt4[2]), minf(1.0, float(dt4[3])), u))
+					var fw := smoothstep(float(dt4[0]), float(dt4[1]), was) * (1.0 - smoothstep(float(dt4[2]), minf(1.0, float(dt4[3])), was))
 					var mk := _mark_now(u)
 					if String(mk.arm) != "":
 						pose.b[mk.arm] = float(pose.b.get(mk.arm, 0.0)) + float(mk.deg) * fw
 					pose.pel.y += float(mk.sink) * fw
 			z = Motion.z_at(c, u)
 			hide = Motion.hidden_at(c, u)
-			plant = c.get("plant", false)
+			plant = c.get("plant", false) or walking
 	var free: bool = not act.is_empty() and act.clip.get("free", false)   # the clip moves the legs itself (a step)
 	if has_clip(idle_n):
 		var ic: Dictionary = set_d[idle_n]
@@ -1162,6 +1306,8 @@ func apply(rig: BoneRig, delta: float) -> void:
 		var mid_action: bool = not act.is_empty() and float(act.t) / float(act.clip.dur) < 0.85 and not act.clip.get("steps", false)
 		var up: Array = act.clip.get("lift", []) if not act.is_empty() else []   # legs a clip moves itself while the rest stand ("lift": ["leg_fn_1"])
 		Motion.plant_feet(rig, legs if up.is_empty() else legs.filter(func(l): return not up.has(l[0])), _step_feet(rig, pose, delta, mid_action), _shin_ends)
+		if walking:
+			_roll_feet(rig)
 	else:
 		feet = {}
 	if pose.drop > 0.0:
@@ -2133,9 +2279,14 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 		pos += lag
 		if _running > 0.02:
 			# it runs there and back: the legs go by turns, a stride about as long as the leg, high for a quick figure and dragged by a heavy one
-			var stride := _stride(act.clip)
-			var ph := _ran / stride * PI + (PI if String(o[0]).ends_with("_f") or String(o[0]).contains("_ff") or String(o[0]).contains("_hn") else 0.0)
-			pos += Vector2(_run_way * cos(ph) * stride * 0.42, -maxf(0.0, sin(ph)) * float(act.clip.get("step", 34.0))) * _running
+			var other := other_foot(String(o[0]))
+			if not _walk.is_empty():
+				var f2 := gait_foot(1 if other else 0)
+				pos = a_rest(want, pose) + Vector2(float(f2[0]) * facing, -float(f2[1]) - toe(float(f2[0])) * 0.19 * _leg)
+			else:
+				var stride := _stride(act.clip)
+				var ph := _ran / stride * PI + (PI if other else 0.0)
+				pos += Vector2(_run_way * cos(ph) * stride * 0.42, -maxf(0.0, sin(ph)) * float(act.clip.get("step", 34.0))) * _running
 		# a clip can lift a planted foot itself and set it down again ("feet": {"thigh_n": [[from, to, dx, dy]]}): a stamp, a tapping toe
 		for src in ([act] if not act.is_empty() else []) + ([life.act] if life != null and not life.act.is_empty() else []):
 			for m in src.clip.get("feet", {}).get(o[0], []):
@@ -2144,6 +2295,10 @@ func _step_feet(rig: BoneRig, pose: Dictionary, delta: float, hold_steps: bool) 
 					pos += Vector2(float(m[2]) * facing, float(m[3])) * sin(PI * (fu - float(m[0])) / (float(m[1]) - float(m[0])))
 		out[o[0]] = pos - pose.off
 	return out
+
+## The floor under where a foot belongs just now: with the body along the way, but never down with its hips.
+func a_rest(want: Vector2, pose: Dictionary) -> Vector2:
+	return Vector2(want.x, want.y - maxf(pose.off.y, 0.0))
 
 var _robe_known := 0   # 1 yes, -1 no
 var _robe_bone := ""

@@ -88,6 +88,8 @@ func _initialize() -> void:
 				if blow and mp.goes():
 					mp.reach_px = 330.0
 					mp.meet(r, prof[[foe, f]], at)
+					for i in int(round(float(mp.act.get("lead", 0.0)) * FPS)):      # it may set off before the clip begins
+						mp.apply(r, 1.0 / FPS)
 				var n := int(ceil(float(cl.dur) * FPS / mp.rate()))
 				var land := int(round(float(cl.get("impact", 0.5)) * float(cl.dur) * FPS / mp.rate()))
 				for i in n:

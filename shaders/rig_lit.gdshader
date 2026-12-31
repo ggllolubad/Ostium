@@ -86,14 +86,14 @@ void fragment() {
 				float d = length((world - lp) * vec2(1.0, 1.25));
 				float win = pow(clamp(1.0 - pow(d / rng, 4.0), 0.0, 1.0), 2.0);
 				float att = light_col[i].w * win / (1.0 + pow(d / (rng * 0.3), 2.0));
-				if (att < 0.002) {
+				if (abs(att) < 0.002) {
 					continue;
 				}
-				vec3 l3 = normalize(vec3(lp - world, light_height));
+				vec3 l3 = normalize(vec3(lp - world, light_pos[i].w > 5.5 ? 46.0 : light_height));      // kind 6: held close, or on the body itself
 				float S = mix(1.0, m + relief * (gx * l3.x + gy * l3.y) / max(length(l3.xy), 1e-4), length(l3.xy));
 				F += light_col[i].rgb * att * max(S, 0.1);
 			}
-			c = to_srgb(to_lin(c) + lin * F / (1.0 + 0.4 * F));
+			c = to_srgb(max(to_lin(c) + (F.r + F.g + F.b < 0.0 ? to_lin(c) * max(F, vec3(-0.9)) : lin * F / (1.0 + 0.4 * F)), 0.0));      // (the void takes light: less than nothing)
 		}
 		COLOR = vec4(c, alb.a);
 	} else if (!use_scene || light_count == 0) {

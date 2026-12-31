@@ -30,7 +30,17 @@ uniform float contact_k = 0.85;
 uniform float cast_k = 2.2;      // a shadow is painted a little deeper than it is
 uniform float mirror_k = 0.55;
 
+// what the fight leaves on the floor for a while: xy place (metres, across and into the room), z radius, w kind (0 none, 1 wet, 2 scorched, 3 hoar, 4 venom, 5 blood)
+uniform vec4 stain[8];
+uniform float stain_k[8];
+uniform vec4 flash = vec4(0.0);    // the strongest light an effect throws: its place (metres), w how strong
+uniform vec3 flash_col = vec3(1.0);
+uniform float now = 0.0;
+
 varying vec2 world;
+
+float hsh(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float nse(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hsh(i), hsh(i + vec2(1.0, 0.0)), f.x), mix(hsh(i + vec2(0.0, 1.0)), hsh(i + vec2(1.0, 1.0)), f.x), f.y); }
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -118,16 +128,33 @@ void fragment() {
 	keep *= mix(vec3(1.0), pow(max(f0.rgb, vec3(0.02)), vec3(cast_k)), s0);
 	keep *= mix(vec3(1.0), pow(max(f1, vec3(0.02)), vec3(cast_k)), s1);
 	keep *= mix(vec3(1.0), pow(max(f2, vec3(0.02)), vec3(cast_k)), s2);
+	// a fire in the air, a stroke of lightning: whoever stands in its way leaves the floor dark behind them
+	if (flash.w > 0.01) {
+		vec3 fd = flash.xyz - p; float near = flash.w / (1.0 + dot(fd, fd) * 0.55);
+		float sf = shadow(p, vec4(flash.xyz, 1.0), 0.10, vec3(0.5));
+		keep *= mix(vec3(1.0), 1.0 / (1.0 + flash_col * near * 2.6), sf);
+	}
+	float wetness = f0.a; vec3 laid = vec3(0.0); vec2 rough = vec2(0.0);
+	for (int i = 0; i < 8; i++) {
+		if (stain_k[i] < 0.01) { continue; }
+		vec2 q = (p.xz - stain[i].xy); float r = length(q) / max(stain[i].z, 0.01), an = nse(p.xz * 5.0 + float(i) * 9.0) * 0.6 + nse(p.xz * 14.0) * 0.3;
+		float s = smoothstep(1.0, 0.72, r + (an - 0.45) * 0.75) * stain_k[i], w = stain[i].w;
+		if (w < 1.5) { wetness = max(wetness, s * 0.95); keep *= mix(1.0, 0.60, s); }
+		else if (w < 2.5) { keep *= mix(vec3(1.0), vec3(0.42, 0.38, 0.36), s * (0.5 + 0.7 * an)); laid += vec3(0.9, 0.26, 0.05) * smoothstep(0.62, 0.8, nse(p.xz * 22.0)) * s * max(stain_k[i] * 2.0 - 1.0, 0.0) * (0.6 + 0.4 * sin(now * 7.0 + an * 30.0)); }
+		else if (w < 3.5) { float ic = s * smoothstep(0.25, 0.7, an + 0.35 * s); keep *= mix(1.0, 0.55, ic); laid += fc * 0.0 + vec3(0.62, 0.72, 0.78) * ic * 0.42 * (0.5 + fc) ; wetness = max(wetness, s * 0.5); }
+		else if (w > 4.5) { wetness = max(wetness, s * 0.6); keep *= mix(vec3(1.0), vec3(0.42, 0.07, 0.05), s); }
+		else { wetness = max(wetness, s * 0.8); keep *= mix(vec3(1.0), vec3(0.46, 0.56, 0.18), s); laid += vec3(0.16, 0.21, 0.03) * s * (0.4 + fc) * 0.6; }
+	}
 	// a colour kept unevenly (blue where the warm lamp is gone) is laid on as the floor's own colour in that light
 	float k = min(keep.r, min(keep.g, keep.b));
-	vec3 add = fc * (keep - k);
+	vec3 add = fc * (keep - k) + laid;
 	float a = 1.0 - k;
 	// wet floor
-	if (f0.a > 0.05 && rp.y > feet_room_y - 1.0) {
+	if (wetness > 0.05 && rp.y > feet_room_y - 1.0) {
 		float dy = rp.y - feet_room_y;
 		float wob = sin(rp.y * 2.1 + rp.x * 0.05) * 0.5 + sin(rp.y * 0.9) * 0.5;
 		vec4 m = fig(vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2));
-		float w = smoothstep(0.1, 0.8, f0.a) * mirror_k * exp(-dy * 0.03);
+		float w = smoothstep(0.1, 0.8, wetness) * mirror_k * exp(-dy * 0.03);
 		vec3 mc = clamp((m.rgb - 0.03 * m.a) * 1.15, 0.0, 1.0);
 		add = add * (1.0 - w * m.a * 0.6) + mc * w;
 		a = 1.0 - (1.0 - a) * (1.0 - w * m.a * 0.6);
