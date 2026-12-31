@@ -441,6 +441,7 @@ for _q in RIGS: RIGS[_q]['unseen']=True   # what other layers cover at rest is p
 RIGS['bloodletter']['line']={'hand_f':1.4}
 RIGS['bladedancer']['raised']={'01_shoulder_f':(16.,[([(-34,488),(-58,484),(-86,494)],2.6,.5),([(-36,478),(-52,472),(-72,474)],2.2,.5),([(-34,500),(-50,500),(-66,507)],2.,.42)])}   # the far sleeve when the arm goes up behind his head
 for _q in ('bloodletter','executioner'): RIGS[_q]['unseen']=dict(ends=('shin_f','foot_f'))   # the far ankle, dark inside the joint
+RIGS['bloodletter']['unseen']['ways']=('upperarm_n','forearm_n')
 _into('bladedancer','06_pelvis',[('06_scabbard_2','scabbard_2'),('06_scabbard','scabbard')],whole=('06_scabbard','06_scabbard_2'),soft_at=_ANK+_KN,as_is=[q[:2] for q in _KN])
 _into('bladedancer','12_pelvis',[_SASH[2],_SASH[0],_SASH[1],_SASH[3]],whole=[n for n,_ in _SASH[:3]],leave={'12_pelvis':('knot',)},pick={'12_knot':('knot',)})
 _into('bladedancer','18_head',[('18_plume','plume'),('18_brooch','head')],whole=('18_plume',),leave={'18_head':('brooch',)},pick={'18_brooch':('brooch',)})

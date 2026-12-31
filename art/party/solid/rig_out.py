@@ -143,9 +143,9 @@ def unseen(Z,ZS,px,ends=()):
             far=ss_(2.,17.,d)[...,None];pl=v
             def on(q): n=q.reshape(-1,4)[ix[lab]].astype(np.float32);n=cv2.GaussianBlur(n,(0,0),3.*px);return n*(1-far)+pl*far
         else: on=lambda q:v
-        if e is not None: # an end in its joint takes the light of the limb it belongs to: its round turns away from it in there and would be black
+        if e is not None: # an end in its joint takes the light of the limb it belongs to, and no hatching: its round turns away from it in there and would be one black spot
             q=(1-e)*(p[...,3]>.6);bl=lambda m:cv2.GaussianBlur(m.astype(np.float32),(0,0),8.*px);d_=np.maximum(bl(q),1e-4)[...,None];g_=lambda m:np.dstack([bl(m[...,i]*q) for i in range(m.shape[2])])/d_
-            e3=e[...,None];p[...,4:7]=p[...,4:7]*(1-e3)+g_(p[...,4:7])*e3;p[...,8:12]=p[...,8:12]*(1-e3)+g_(p[...,8:12])*e3;v=p[...,8:12].copy();w1=np.maximum(w1,e);w0=np.maximum(w0,e)
+            e3=e[...,None];p[...,4:7]=p[...,4:7]*(1-e3)+g_(p[...,4:7])*e3;p[...,8:12]=p[...,8:12]*(1-e3)+g_(p[...,8:12])*e3;p[...,7]=p[...,7]*(1-e)+np.where(p[...,7]>.5,1.,.47)*e;v=p[...,8:12].copy();w1=np.maximum(w1,e);w0=np.maximum(w0,e)
         a2=p[...,3];a=a1*(1-w1)+a2*w1;o=c.copy();k=np.maximum(a,1e-4);o[...,:3]=(c[...,:3]*(a1*(1-w1))[...,None]+p[...,:3]*(a2*w1)[...,None])/k[...,None];o[...,3]=a;o[...,4:8]=c[...,4:8]*(1-w1[...,None])+p[...,4:8]*w1[...,None]
         for j in range(8,c.shape[2],4): q=c[...,j:j+4];g=on(q);g=g if e is None else g*(1-e[...,None])+v*e[...,None];o[...,j:j+4]=q*(1-w0[...,None])+g*w0[...,None]
         if j2 is not None and c.shape[2]>12: o[...,12:16]=o[...,12:16]*(1-j2[...,None])+v*j2[...,None]   # what is seen by the joint at rest keeps its shade there, and loses it as the joint opens (the shader goes from one to the other)
@@ -182,7 +182,7 @@ def exact(f):
 #   The game swings a bone only if it carries "dyn" (scripts/motion_player.gd, _resolve_dynamics): each kind writes the one that fits it (DYN below). A third word gives this piece another: (parent, kind, 'strap'), one of the game's presets, or
 #   numbers over its kind's: (parent, kind, dict(max=12.)). g how far gravity pulls it back to hanging as drawn (1 a free pendulum, 0 carried stiffly), z damping, max degrees either way, i how hard the body flings it, f stiffness. None: it does not swing by itself.
 #   Only NEW bones here, never one the rig had before the solid figures (cape, skirt, satchel): a bone taken off this list is taken out of the rig.
-# unseen=True: what other layers cover at rest is plain when a motion uncovers it: no baked shade, blood, scraps of line (see unseen() above). dict(ends=(bones)): the ends of these at their soft joints too, though they are seen.
+# unseen=True: what other layers cover at rest is plain when a motion uncovers it: no baked shade, blood, scraps of line (see unseen() above). dict(ends=(bones)): the ends of these at their soft joints too, though they are seen. ways=(bones): round a soft joint these look the way the limb about it does (an elbow's point turns its surface down, and stood as a dark wedge when the arm went up).
 # line={bone: units}: with feather; its outline thins out over so much only (a wrist whose line broke into haze).
 # raised={layer: (units, [(points, width, depth), ...])}: with unseen; the layer's light when its limb has moved far (the second half of _v): evened over so many units, and folds drawn into it as shade, at their place in the rest pose. Nothing of it is seen at rest.
 # courses=True: the six courses are kept in the rig without pictures (Elementalists). Layer names stay those of the old drawing where held weapons or motions name them.
@@ -278,6 +278,9 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
                 if bone not in t[:2]: continue
                 yy,xx=np.mgrid[0:H//ss,0:W//ss].astype(np.float32);r_=np.hypot((xx+.5)/px+box[0]-t[2][0],box[3]-(yy+.5)/px-t[2][1]);k=lambda a,b,q:np.maximum(0 if q is None else q,np.clip((b-r_)/(b-a),0,1)).astype(np.float32);j2=k(24.,44.,j2)
                 if bone in UN.get('ends',()): en=k(24.,38.,en)
+                if bone in UN.get('ways',()):
+                    q=(1-np.clip((26.-r_)/8.,0,1))*(ch[...,3]>.6);bl=lambda m:cv2.GaussianBlur(m.astype(np.float32),(0,0),9.*px);d_=np.maximum(bl(q),1e-4);e_=np.clip((30.-r_)/13.,0,1)
+                    for i in (4,5): m_=bl(ch[...,i]*q)/d_;ch[...,i]=ch[...,i]*(1-e_)+m_*e_;p_[...,i]=p_[...,i]*(1-e_)+m_*e_
             ys,xs=np.nonzero(np.maximum(ch[...,3],p_[...,3])>.002);y0,y1,x0,x1=max(ys.min()-3,0),ys.max()+4,max(xs.min()-3,0),xs.max()+4;Z.append((name,ZS.get(name,z),(y0,x0),ch[y0:y1,x0:x1].astype(np.float16),p_[y0:y1,x0:x1].astype(np.float16),None if en is None else en[y0:y1,x0:x1].copy(),None if j2 is None else j2[y0:y1,x0:x1].copy()));ch=pl=p_=en=j2=None
     if UN:
         R=unseen(Z,ZS,px)
