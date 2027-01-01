@@ -80,7 +80,7 @@ func _ask(key: String) -> void:
 					gap = minf(gap, (rig.ground() * rig.ds - mp._low_of(rig, b)) / rig.ds)
 				_count(run, best, "FLOAT", gap, 9.0, u)
 			if not c.get("covers", false) and not face.is_empty():
-				_count(run, best, "FACE", _over(rig, face, mp.facing) - seen0, 0.30, u)
+				_count(run, best, "FACE", _over(rig, face, mp.facing) - seen0, 0.16, u)
 			for p in palms:
 				var g: Dictionary = p[0]
 				if mp.freed() > 0.3 or mp._let_go_w() > 0.3:

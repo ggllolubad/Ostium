@@ -1712,6 +1712,20 @@ func _tether(rig: BoneRig) -> void:
 			rig.shifts[b] = (rig.bone_xform(String(root), {}).affine_inverse() * low if root != null else low) - at
 			rig.angles[b] = rad_to_deg(float(rig.angles[b]))
 			continue
+		if B.has(b) and String(T[b].to) == "root":      # it hangs from something that never moves (a hook on the mast): its top stays there, it turns with the hand and slides through it. "loose" in a clip, [from, to]: torn off for that while
+			var hook := Vector2(T[b].end[0], T[b].end[1])
+			var hand := Vector2(B[b].pivot[0], B[b].pivot[1])
+			var up: Variant = B[b].parent
+			var back: Transform2D = (rig.bone_xform(String(up), {}) if up != null else Transform2D.IDENTITY).affine_inverse()
+			var goal: Vector2 = back * hook
+			var fast: float = 1.0
+			if not act.is_empty() and act.clip.has("loose"):
+				var u: float = float(act.t) / float(act.clip.dur)
+				fast = 1.0 - smoothstep(float(act.clip.loose[0]), float(act.clip.loose[0]) + 0.05, u) * (1.0 - smoothstep(float(act.clip.loose[1]) - 0.08, float(act.clip.loose[1]), u))
+			var turned: float = (hook - hand).angle_to(goal - hand)
+			rig.angles[b] = rad_to_deg(lerp_angle(deg_to_rad(float(rig.angles.get(b, 0.0))), turned, fast))
+			rig.shifts[b] = (rig.shifts.get(b, Vector2.ZERO) as Vector2).lerp(goal - hand - (goal - hand).normalized() * (hook - hand).length(), fast)
+			continue
 		if not (B.has(b) and B.has(T[b].to)):
 			continue
 		var e := Vector2(T[b].end[0], T[b].end[1])

@@ -1358,49 +1358,49 @@
     "t": 0.5,
     "e": "in",
     "b": {
-     "torso": 16,
+     "torso": 12,
      "head": -4,
-     "upperarm_n": -75.1,
-     "forearm_n": 65.2,
-     "hand_n": 26.4
+     "upperarm_n": -84.9,
+     "forearm_n": 89.8,
+     "hand_n": 15.7
     },
     "pel": [
      10,
-     3
+     -2
     ],
-    "lean": 3
+    "lean": 2
    },
    {
     "t": 0.54,
     "e": "out",
     "b": {
-     "torso": 17,
+     "torso": 13,
      "head": 2,
-     "upperarm_n": -71.7,
+     "upperarm_n": -68.5,
      "forearm_n": 89.8,
-     "hand_n": 29.5
+     "hand_n": 30.2
     },
     "pel": [
      11,
-     4
+     -2
     ],
-    "lean": 4
+    "lean": 2
    },
    {
     "t": 0.68,
     "e": "lin",
     "b": {
-     "torso": 16,
+     "torso": 12,
      "head": 2,
-     "upperarm_n": -69.8,
+     "upperarm_n": -66.6,
      "forearm_n": 89.8,
-     "hand_n": 28.5
+     "hand_n": 29.3
     },
     "pel": [
      10,
-     4
+     -2
     ],
-    "lean": 3
+    "lean": 2
    },
    {
     "t": 0.75,
@@ -1414,9 +1414,9 @@
     },
     "pel": [
      6,
-     8
+     0
     ],
-    "lean": 2
+    "lean": 1
    },
    {
     "t": 0.95,

@@ -320,9 +320,11 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 | `"lie": 0.97` on a flame | the flame blown flat toward the heroes |
 | `into=[x, y]` on `pour`; `cue("cup")`, `cue("seam", to=, w=)`, `cue("streaks", long=, n=)` | where the pour ends (in the figure's picture); metal standing in a cup; a glowing crack; runs of metal down a side |
 | `"on": "root"` on a cue | the figure's own middle on the floor |
+| `tether: {"cable_f": {"to": "root", "end": [x, y]}}`, `loose=[from, to]` in a clip | that end stays at a place of the picture that never moves, the rest turns with the hand and slides through it; loose: torn off for that while |
+| `gait: {"glide": 1}` | what is its own in how it goes: here no steps are seen |
 | `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
 
-**Asking before filming.** `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player
+**Asking before filming.** `tools/anim/apart.py <foe> ...`: IDLE (what it holds is the way it waits), ALIKE (two moves of one figure are one pose). `godot --headless --script res://tests/shaders_check.gd`: every shader compiles. `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player
 (12 px for a body, 34 for what a hand holds). `tests/anim_check.gd` for the rest.
 
 **Filming.** `CELL=900 tools/anim/film/film.sh close <name> 5 300 foe=clip,clip ...`: five foes, each on its own list, a minute; it draws no effects. `film.sh foes <name> <foe,foe> nave "<part of a move's name>"`: in the game, with effects; a ruler about six minutes, one move of it one minute.

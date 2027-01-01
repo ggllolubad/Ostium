@@ -236,19 +236,16 @@ func _streaks() -> void:
 		var u := clampf((t - late) / (secs * 0.45), 0.0, 1.0)
 		var run := long * (u * u * 0.6 + u * 0.4)
 		var at := p + Vector2(x * wide, 0)
-		var w := 3.0 + 2.4 * fposmod(f * 0.29 + _seed, 1.0)
+		var w := 1.5 + 1.3 * fposmod(f * 0.29 + _seed, 1.0)      # a film of water on copper, not a tube: outlined and beaded they were worms (graded so, 2026-12-31)
 		var last := at
 		for i in range(1, 15):      # it does not run straight: it finds its way between the rivets
 			var v := i / 14.0
 			var q := at + Vector2(sin(v * 7.0 + f * 1.9) * 2.6, run * v)
-			draw_line(last, q, Color(0.10, 0.09, 0.09, 0.62 * fade), w + 2.2)
-			draw_line(last, q, Color(0.60, 0.72, 0.74, 0.78 * fade), w)
-			draw_line(last + Vector2(-w * 0.25, 0), q + Vector2(-w * 0.25, 0), Color(0.95, 1.0, 1.0, 0.85 * fade), maxf(1.0, w * 0.3))
+			draw_line(last, q, Color(0.16, 0.10, 0.09, 0.20 * fade), w * 2.6)      # wet metal is darker
+			draw_line(last, q, Color(0.86, 0.93, 0.94, (0.24 + 0.34 * v) * fade), w)
 			last = q
 		if u < 1.0:      # the drop at its end
-			draw_circle(last, w * 0.95 + 1.2, Color(0.10, 0.09, 0.09, 0.7 * fade))
-			draw_circle(last, w * 0.95, Color(0.68, 0.80, 0.82, 0.95 * fade))
-			draw_circle(last - Vector2(w * 0.3, w * 0.35), w * 0.3, Color(1, 1, 1, 0.9 * fade))
+			draw_circle(last, w * 0.85, Color(0.93, 0.98, 0.99, 0.75 * fade))
 
 ## One smooth strip: its line, its body, its light, and where it is hottest.
 func _ribbon(pts: PackedVector2Array, wid: PackedFloat32Array) -> void:

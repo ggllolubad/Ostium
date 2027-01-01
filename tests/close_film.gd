@@ -89,9 +89,9 @@ func _process(_d: float) -> bool:
 						mp.set_d = mp.set_d.duplicate()
 						mp.set_d["idle"] = mp.set_d[st]
 					r.wait = float(c.get_slice("*", 1))
-				elif c.begins_with("walk"):      # "walk*500": so far (rig px), at a stroll; the Abbey's people
+				elif c.begins_with("walk*"):      # "walk*500": so far (rig px), at a stroll; the Abbey's people
 					r.way = [float(c.get_slice("*", 1)), 0.0]
-				elif c.begins_with("shift"):
+				elif c.begins_with("shift*"):
 					mp.shift(float(c.get_slice("*", 1)))
 				elif mp.has_clip(c):
 					mp.play(c)

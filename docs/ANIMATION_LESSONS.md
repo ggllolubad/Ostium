@@ -123,6 +123,12 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 74 | A check plays it as the fight does, run-up and all | me: clips clean standing, knees in the floor in the room | the check stood the figure at the foe | | `blow_check.gd` runs up 300 px | 1 |
 | 75 | A shape people know (a hand, a tongue, a cloth) is drawn as that shape, not out of tubes | grader, the Matron: "an anchor" | I joined round lines and hoped | rope, chain | tool: a shader of its own (`fx_water_hand`) | 2 |
 | 76 | A shader is compiled before it is filmed | me: the hand of water failed to compile (`a ? b : c ? d : e` is not allowed in Godot), so nothing was there, and nothing said so in the film | the error stands in a log nobody reads | | check: `tests/shaders_check.gd`, in the gate (SHADER ERROR fails it) | 1 |
+| 77 | What is held is a pose, not the waiting moved by a few degrees; and no two moves of a figure share one | grader, the first five stately: 0 of 5 | I keyed hands and left the trunk at 3 to 6 degrees | | check: `tools/anim/apart.py` (IDLE, ALIKE: outlines laid over each other, at the hit and the hold); `B()` and `grand()` in `revamp_stately.py` | 24 |
+| 78 | The act that is named happens | grader, ten foes: a jug that never pours, a drum never struck, a flask that never reaches the mouth | I keyed the gesture towards it and stopped | | write down the one frame that proves it, key that first | 10 |
+| 79 | Grade the first five of a kind, then write the rest (48 again) | me: all 24 stately were written before the first verdict came, and all 24 were written again | waiting felt like idling | | while the five are graded, work on another kind | 1 |
+| 80 | Read a place off the drawing, not off the grid | grader, the Storm Catcher three times: cables off their hooks | the cable goes on above the picture's edge; I had its top 150 px too low | | tool: `tether` `"to": "root"` pins one end for good; `loose` in a clip lets it go | 1 |
+| 81 | The tool that films must film every clip | grader: clips called `walk` and `shift_` were read as orders | | | `close_film.gd` asks for the star (`walk*300`) | 4 |
+| 82 | In a long skirt nobody strides | grader, Abbess, Bath-Mistress: cut legs beside the hem | the run is for legs that are seen | | `"gait": {"glide": 1}` (ROBED) | 9 |
 
 ## 3. Log
 

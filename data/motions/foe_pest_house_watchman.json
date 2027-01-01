@@ -237,14 +237,14 @@
     "t": 0.36,
     "e": "io",
     "b": {
-     "torso": 0,
+     "torso": -5,
      "head": 2,
-     "upperarm_f": -32.0,
-     "forearm_f": 64.8,
-     "hand_f": -56.2
+     "upperarm_f": 2.3,
+     "forearm_f": 81.4,
+     "hand_f": -118.0
     },
     "pel": [
-     2,
+     -3,
      12
     ],
     "lean": 0
@@ -258,7 +258,7 @@
      "box": 4,
      "upperarm_f": -96.5,
      "forearm_f": 53.0,
-     "hand_f": 82.2
+     "hand_f": -277.8
     },
     "pel": [
      23,
@@ -270,14 +270,14 @@
     "t": 0.47000000000000003,
     "e": "io",
     "b": {
-     "torso": 0,
+     "torso": -5,
      "head": 2,
-     "upperarm_f": -32.0,
-     "forearm_f": 64.8,
-     "hand_f": -56.2
+     "upperarm_f": 2.3,
+     "forearm_f": 81.4,
+     "hand_f": -118.0
     },
     "pel": [
-     2,
+     -3,
      12
     ],
     "lean": 0
@@ -291,7 +291,7 @@
      "box": 4,
      "upperarm_f": -96.5,
      "forearm_f": 53.0,
-     "hand_f": 82.2
+     "hand_f": -277.8
     },
     "pel": [
      23,
@@ -303,14 +303,14 @@
     "t": 0.5800000000000001,
     "e": "io",
     "b": {
-     "torso": 0,
+     "torso": -5,
      "head": 2,
-     "upperarm_f": -32.0,
-     "forearm_f": 64.8,
-     "hand_f": -56.2
+     "upperarm_f": 2.3,
+     "forearm_f": 81.4,
+     "hand_f": -118.0
     },
     "pel": [
-     2,
+     -3,
      12
     ],
     "lean": 0
@@ -324,7 +324,7 @@
      "box": 4,
      "upperarm_f": -96.5,
      "forearm_f": 53.0,
-     "hand_f": 82.2
+     "hand_f": -277.8
     },
     "pel": [
      23,
@@ -340,7 +340,7 @@
      "head": 5,
      "upperarm_f": -93.2,
      "forearm_f": 65.8,
-     "hand_f": 25.0
+     "hand_f": -335.0
     },
     "pel": [
      18,
@@ -356,7 +356,7 @@
      "head": 3,
      "upperarm_f": -30.9,
      "forearm_f": 41.3,
-     "hand_f": -15.8
+     "hand_f": -375.8
     },
     "pel": [
      8,
@@ -372,7 +372,7 @@
      "head": 0,
      "upperarm_f": 0,
      "forearm_f": 0,
-     "hand_f": 0,
+     "hand_f": -360,
      "upperarm_n": 0,
      "forearm_n": 0,
      "hand_n": 0,
@@ -384,6 +384,13 @@
      0
     ],
     "lean": 0
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "hand_f": -360.0
+    }
    }
   ],
   "still": 1.0,

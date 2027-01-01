@@ -240,8 +240,8 @@
     "b": {
      "torso": 12,
      "head": -6,
-     "upperarm_f": 25.8,
-     "forearm_f": -45.6,
+     "upperarm_f": 36.5,
+     "forearm_f": 27.4,
      "upperarm_n": -36.2,
      "forearm_n": -14.3,
      "hand_n": 42.5
@@ -258,8 +258,8 @@
     "b": {
      "torso": 14,
      "head": -7,
-     "upperarm_f": 32.8,
-     "forearm_f": -53.0,
+     "upperarm_f": 39.8,
+     "forearm_f": 28.3,
      "upperarm_n": -44.1,
      "forearm_n": -12.5,
      "hand_n": 45.6
@@ -276,8 +276,8 @@
     "b": {
      "torso": 12,
      "head": -6,
-     "upperarm_f": 25.8,
-     "forearm_f": -45.6,
+     "upperarm_f": 36.5,
+     "forearm_f": 27.4,
      "upperarm_n": -38.0,
      "forearm_n": -12.9,
      "hand_n": 42.9
