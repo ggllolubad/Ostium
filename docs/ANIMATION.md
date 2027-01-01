@@ -238,8 +238,14 @@ their cards; 468 of 945 cards landed as the same plain rings; a struck foe recoi
 | `floor_free: [bone]` in a set | the floor leaves it alone. A hand named here is no fist that stands on the stones (the Prismatic's staff is painted on his hand) |
 | `free_elbows: ["forearm_n"]` in a set | that elbow may bend either way: drawn with the arm thrown up, it shows its other side when it comes down |
 | `posed: true` in a grip | the clips are made for both hands: the carrying arm is left where it was put, only the second hand looks for the haft |
+| `"spare": ["vial"]` in a rig, `"show": [[from, to, ["@vial"]]]` in a clip | a picture that is not there unless a clip shows it: what he takes out of a pouch and throws (the Transmuter). Added by `tools/anim/cut_pieces.py` |
+| `writes: "word"` in a set | that bone's picture is written from left to right, hangs, and is wiped away again, over and over (the Fatebinder); gone at once as she falls |
+| `hand_at: [x, y]` in a set | the point of its `hand` bone (rig px as drawn) that things leave from, where the pivot is not it: the sand out of the glass, not out of the top of its chain |
 | `throws: "res://..."` in a set | the picture that flies, where the thing in his hand is not it |
 | `tether: {"stone": {"to": "ground"}}` | that piece lies on the ground whatever he does, goes along when he walks, and stays where it is when he falls |
+| `"z_on": 0.3` in a stance | how far into the stance its `z` begins to count (0.5 without it) |
+| the same with `"heel": "foot_n"` | going back he shoves it home before that heel, a step at a time (the Thornguard's stone) |
+| `dyn: {"flame1": {"g": 1.0, "max": 180, "i": 0.35, "f": 6.0, "free": true}}` | a flame on a candle: a bone of its own (`flames()` in `tools/anim/cut_pieces.py`) that burns upward however its bearer leans; a clip blows it out with `hide` |
 | `z` in a stance or a small act, `let_go` in a small act | as in a blow. An arm that goes up goes up behind the head |
 
 **Flicking** (`tests/motion_jitter.gd`, 60 fps, every clip of every rig). Three causes, all in `MotionPlayer`: the floor argued with a swing each frame (now

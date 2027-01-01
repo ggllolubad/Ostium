@@ -48,7 +48,8 @@ func setup(r: AbbeyRing, meta: Dictionary) -> void:
 	_add("pilgrim", {"path": arc(168, 205), "speed": 0.5})      # across the road from the gate, not along it: they are drawn from the side, and walked on the spot when they went away from us
 	_add("sweeper", {"path": [Vector2(0.4, 6.0), Vector2(0.5, 13.0)], "speed": 0.0})
 	# those at a task in one place, facing what they tend
-	_add("kneeler", {"at": mem + (Vector2.ZERO - mem).normalized() * 0.9, "face_to": mem})
+	var ahead := -mem.normalized()
+	_add("kneeler", {"at": mem + ahead * 0.45 + Vector2(ahead.y, -ahead.x) * 0.95, "face_to": mem + ahead * 0.45})      # beside it, seen from the side as she is drawn: straight before it nothing said which way she faced, and she knelt with her back to it
 	_add("crone", {"at": well + (Vector2.ZERO - well).normalized() * 1.25, "face_to": well})
 	_add("beggar", {"at": Vector2(2.3, -22.5), "face_to": Vector2(0, -22.5)})
 	_add("novice", {"path": arc(-150, -118), "speed": 0.45, "rig": "folk_novice"})
@@ -400,7 +401,7 @@ func _process(delta: float) -> void:
 				if P.hop.is_empty() and fmod(t + f.t0, 5.0) < delta:
 					var ns: float = P.s + P.dir * 0.35
 					if ns < 0.0 or ns > L:
-						P.turning = 0.0      # and sets off the other way next time
+						P.dir = -P.dir      # and goes back over it: toward us and away, so there is nothing to turn round for (he and his broom were mirrored from one picture to the next, in the front of the yard)
 					else:
 						P.hop = {"from": P.s, "to": ns, "t": 0.0}
 				if not P.hop.is_empty():
@@ -415,7 +416,9 @@ func _process(delta: float) -> void:
 					P.turning = 0.0
 					P.turn = false
 			else:
-				P.s += P.dir * float(P.speed) * delta
+				# he sets off and comes to a stand as anyone does: from one picture to the next he was going, or not (grader, 2027-01-01)
+				var gone: float = P.s if P.dir > 0.0 else L - P.s
+				P.s += P.dir * float(P.speed) * delta * (0.16 + 0.84 * minf(smoothstep(0.0, 0.45, L - gone), smoothstep(-0.03, 0.30, gone)))
 				if P.s < 0.0 or P.s > L:
 					P.s = clampf(P.s, 0.0, L)
 					P.turn = true
@@ -437,6 +440,9 @@ func _process(delta: float) -> void:
 					P.erase("turning")
 			pos = _at(path, P.s)
 			heading_to = _at(path, clampf(P.s + P.dir * 0.3, 0.0, L)) - pos
+			if f.loop == "sweep":
+				heading_to = Vector2.ZERO if P.has("faced") else Vector2(1.0, 0.0)
+				P.faced = true
 		elif P.face_to != null:
 			heading_to = (P.face_to as Vector2) - pos
 		var pr := project(pos)

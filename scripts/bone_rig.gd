@@ -13,6 +13,7 @@ var order: Array = []    # layers sorted by z
 var angles := {}
 var shifts := {}         # bone -> Vector2: a bone moved in its parent's space (the pelvis dropping into a crouch)
 var hide_layers := {}       # layer name -> true: not drawn for now (a flask that has left the hand)
+var spare: Array = []    # bones whose picture is not there unless a clip shows it ("spare" in the rig, "show" in the clip)
 var z_over := {}         # layer name -> z: a motion's own draw order (a far arm crossing the face on a throw)
 var _z_key := ""
 var offset := Vector2.ZERO
@@ -42,6 +43,9 @@ func setup(k: String, display_size: Vector2) -> void:
 	ds = display_size.y / float(rig.canvas[1])
 	order = rig.layers.duplicate()
 	order.sort_custom(func(a, b): return a.z < b.z)
+	spare = rig.get("spare", [])
+	for b in spare:
+		hide_layers["@" + String(b)] = true
 	for l in rig.layers:
 		layer_tex[l.name] = _entry(String(l.name), l)
 	if relit():

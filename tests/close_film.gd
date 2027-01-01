@@ -49,7 +49,7 @@ func _initialize() -> void:
 		if not mp._runs:      # one that stays where it is stands in the middle
 			rig.base_offset.x += C.x * 0.55 - x
 			rig.offset = rig.base_offset
-		rows.append({"mp": mp, "rig": rig, "list": Array(String(what[i]).get_slice("=", 1).split(",")), "wait": 0.0, "way": [], "far": far, "done": false})
+		rows.append({"key": key, "mp": mp, "rig": rig, "list": Array(String(what[i]).get_slice("=", 1).split(",")), "wait": 0.0, "way": [], "far": far, "done": false})
 
 var n := 0
 func _process(_d: float) -> bool:
@@ -70,13 +70,16 @@ func _process(_d: float) -> bool:
 				r.rig.base_offset.x += 0.62 * mp._leg / 30.0 * r.rig.ds * mp.facing
 			else:
 				r.way = []
-		if ready and r.way.is_empty() and mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
+		var own: bool = mp.life != null and not mp.life.act.is_empty() and not r.list.is_empty() and String(r.list[0]).begins_with("act_")      # one he has begun by himself is seen out first: cut off it jumped, and three graders hunted that jump (2027-01-01)
+		if ready and not own and r.way.is_empty() and mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
 			if r.list.is_empty():
 				r.done = true
 			else:
 				var c := String(r.list.pop_front())
 				if r == rows[0] and OS.get_environment("TIMES") != "":      # TIMES=1: says at which picture the first figure begins each
 					print("clip ", c, " ", shot)
+				if OS.get_environment("EACH") != "":      # EACH=1: of every figure, for a film in which each has a list of his own (the Abbey's people)
+					print("begins ", r.key, " ", c, " ", shot)
 				if mp.life != null:
 					mp.life.stance = ""
 				if c.begins_with("idle"):

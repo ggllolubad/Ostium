@@ -78,7 +78,7 @@ func apply(mp: MotionPlayer, pose: Dictionary, delta: float, w: float) -> void:
 		return
 	act.t += delta * mp.rate()
 	# an action or a blow takes over: the small act is let go of quickly
-	act.w = move_toward(float(act.w), 1.0 if w > 0.75 and mp.hit.is_empty() and stance == "" else 0.0, delta / 0.16)
+	act.w = move_toward(float(act.w), 1.0 if w > 0.75 and mp.act.is_empty() and mp.hit.is_empty() and stance == "" else 0.0, delta / (0.16 if mp.act.is_empty() else 0.11))      # (the dagger he had thrown up hung in the air while he wound up: a blow waits for nothing)
 	var c: Dictionary = act.clip
 	var u: float = float(act.t) / float(c.dur)
 	if u >= 1.0 or float(act.w) <= 0.0:

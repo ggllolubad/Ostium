@@ -271,9 +271,9 @@ static func _lerp(a: Variant, b: Variant, x: float) -> Variant:
 	return a + (b - a) * x
 
 ## Layers a clip hides at a normalized time ("hide": [[t0, t1, [layer, ...]]]).
-static func hidden_at(c: Dictionary, u: float) -> Dictionary:
+static func hidden_at(c: Dictionary, u: float, what := "hide") -> Dictionary:
 	var h := {}
-	for z in c.get("hide", []):
+	for z in c.get(what, []):
 		if u >= float(z[0]) and u <= float(z[1]):
 			for n in z[2]:
 				h[n] = true

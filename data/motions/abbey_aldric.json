@@ -90,7 +90,7 @@
  "life": {
   "breath": {
    "rate": 9,
-   "deep": 0.8
+   "deep": 2.4
   },
   "gap": [
    6.0,

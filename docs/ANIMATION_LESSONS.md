@@ -215,6 +215,18 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 165 | A disc in the sky (sun, moon) is named to the sky tool; it is neither cloud nor "odd" | me, the Pyre's sun: an empty ring | with the frozen zone round it gone, the tool took the disc out as painted cloud | `sun=` in `room_sky.py` |
 | 166 | What winds, runs: a rope on a drum moves by what the drum winds | grader, foundry, round after: "the rope does not move one point" | I had reckoned it at under 2 points and left it | |
 | 167 | A light is followed from its wick or lens outward: no gap, nothing beside it | grader, the lighthouse's beam dark behind the glass, candle flames beside their wicks | the beam was laid on sky only; the flame was rooted in the middle of its box | |
+| 168 | Who lies, lies on most of himself, not on his lowest point | three graders, all 36 falls: "hangs over the floor", "one corner touches" | rule 139 kept the lowest point on the floor; a board that touches with one corner hovers | | `bed()` tries how far he tips, how much his back gives and how deep he sinks, and takes what lies nearest along its whole lower edge; `cut_at()` draws nothing of him under the floor; `moments.py` to look | 36 |
+| 169 | The dead do not hold anything up, and nothing of theirs goes on burning or standing | grader, the Whole's chains, the Hexweavers' candles, the Inquisitor's tail | cloth and chains kept the swing they have on a standing man; flames were painted on the candle | | loose things go limp in a clip with `drops`; `flames()` in `cut_pieces.py`: each flame a bone, kept upright, blown out as she comes down | 9 |
+| 170 | What a clip gives away is in the hand that gives, and what is thrown is seen in the hand first | graders, the pin offered in place of the doll; the Transmuter's empty fist; the Oracle's sand from the air | one clip for four figures with different things in their hands | | a `spare` bone shown by `show`; `hand_at` says where things leave; look at each path's own hands | 5 |
+| 171 | A small act is let go the moment a real one begins | grader, the Duelists' blade through the face | the act's pose was mixed into the blow for a third of a second | | `MotionLife`: 0.11 s | 4 |
+| 172 | Two clips that end in the same picture are one clip | grader, Vessel: four blows, "arms wide, palms to us" | each was good alone; they were never laid side by side | | a sheet with the blow frame of every clip of a figure: `moments.py` | 4 |
+| 173 | What he drags is pushed home by something | me, film: the Thornguard's boot walked through his stone | it slid back by itself | | `tether ... "heel"` | 1 |
+| 174 | Where the order of two things changes, they do not touch | graders, mace before and behind the helmet, arm before and behind the chest, shaft through the face, fist over the eyes: eight figures | the order changed halfway into the stance, wherever the arm was then | | `z_on` in a stance: how far into it; the start of the `z` window in a clip; or carry the hand round the other way (360 degrees less) | 8 |
+| 175 | One knee, then the other | grader, twelve figures: "one leg with one boot", "knees in the air" | both legs went down together and lay over each other | who goes over his hem | `fall_man`: the near knee, the far foot planted, then the far knee | 24 |
+| 176 | What he holds before him does not lift him | grader, the four Bulwarks: "he slides up the door" | the door was measured as a part of him | | `grounded()` measures him without it, and the door slides ahead | 4 |
+| 177 | A pose and how long it is held are one thing in the code | me, Brother Fenn's arm straight out for a year of looking | a loop took the same key twice, and the second time it was empty | | look whether what was asked for is in the json | 1 |
+| 178 | A walk is two equal steps, sinks over four frames and comes to a stand | grader, the yard: "he limps", "a tick at every step", "stops dead" | the foot drawn in front stayed in front; the sinking was there whole in the first frame; the yard set the pace, not the walker | a limp that is meant | `going.even`, `_landed` in `motion_player.gd`; the pace in `yard_life.gd` | 4 |
+| 179 | Ask the film whether it is the film | three graders hunted jumps that `close_film.gd` made itself by cutting a small act off | | | it waits now until the act is over | 3 |
 
 ## 3. Log
 
@@ -315,6 +327,13 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2027-01-01, the falls, *mine*, all 36: first a bow, then a kneeling man sunk to the thighs, then the hull of the drawing was asked. Three tries; the first two guessed a number.
 - 2027-01-01, struck with a weapon in both hands, grader, *missed* twice: I wrote the hit anew and said it was mended. It was the engine between two clips.
 - 2027-01-01, the Alchemist's elbow, grader, *known*, three rounds: I mended his waiting twice, and it was a small act that began in it. The player was asked at last (angle by angle, and the name of what it plays): four minutes. Lesson 88.
+- 2027-01-01, second heroes chat, all 36, three new graders, *known* for the most part: every fault on my own list "Known and not mended" was named again, and the falls held the third column down for everyone. **A list of known faults is the first thing to mend, before the next film.** Here Cole had asked for the grades first.
+- 2027-01-01, the falls, fourth try: the lowest point lay on the floor as it should, and everybody still hovered. I had measured the wrong thing. Rule 147.
+- 2027-01-01, the films, *mine*: a clip listed after `death` never begins and the film never ends (a held fall is for ever); nothing goes after `death`. A close film that begins with an `act_` plays nothing: begin with `idle*1`.
+- 2027-01-01, the second copy of the repository, *mine*: copied without dates and `.import` files it imported everything anew for most of an hour. The line that works is in the Toolkit.
+- 2027-01-01, second heroes chat, rounds five and six: a new grader measures what the last one let pass. Billman's waiting went from A- to B+ because this one laid his three stances side by side. That is no drift of the bar: two stances were one picture. **Before filming, one sheet with all stances and all blow frames of a figure.**
+- 2027-01-01, Brother Fenn, *mine since December*: his arm stood straight out through three rounds of grading because the script read the same key twice. Nobody asked why an arm that is told to sink does not. **Told and not done: look into the json first.**
+- 2027-01-01, the films, *mine*: three fights at full size took a morning. At 960 x 600 they take half, and a grader of motion needs no more.
 
 ## 4. Scoreboard
 
@@ -322,6 +341,8 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 |---|---|---|---|---|
 | Spells: six courses, fifteen Conjunctions (2027-01-01) | D to B | 3, then mended and not graded after | B- to B+ | 3 shared, in EFFECTS_HANDOFF |
 | All nine heroes and 27 paths, 108 grades (2027-01-01) | none at A- | 3, then mended and not graded after | 28 at A-, the rest B- to B+ | `ANIMATION_HEROES.md`, Next |
+| The same, second chat (2027-01-01), three rounds, nine new graders | 36 of 108 at A- as the first chat left them | 3, then mended and not graded after | 44 at A- (3 "for now"), the rest B to B+ | `ANIMATION_HEROES.md`, Next |
+| The Abbey's people, 20 figures, by the new bar (2027-01-01) | 9 pass whole (two of them only on grey) | 1, then mended and not graded after | | walking and turning, all four |
 | Six test fighters, motion | C+ to B | 3 | A- (elements round: steps B+) | not counted |
 | Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
 | Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2 | swing B+, sword A-, idles B+, feet B+, casts B | 1 |

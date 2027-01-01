@@ -4,7 +4,11 @@
 bulwark__thornguard   the stone and its chain were one layer on his back: the stone hung in the air when he fell. Two pieces: "stone" lies on the ground, "chain" goes from it to him.
 billman__hookman      the chain round his sleeve was one layer on the forearm, and the half above the elbow stood out in the air: each half is its own bone's now.
 vessel__whole         beam, pans and the end of his mantle were one layer on his back: the pans leaned with him. Each pan with its chains is a piece and hangs from its corner of the beam.
-bulwark__ironwarden   the fur was on his chest like a board: on a bone of its own ("bedroll", which was there and empty), it hangs."""
+bulwark__ironwarden   the fur was on his chest like a board: on a bone of its own ("bedroll", which was there and empty), it hangs.
+alchemist__transmuter the plain flask he throws is a picture of its own in his hand, there only while a clip shows it ("spare" in the rig).
+hexweaver, 3 paths    each candle flame is a bone of its own, burns upward and can be blown out.
+inquisitor, augur, fatebinder   the bell on the bow, the raven on the crook, the word that is written: things of their own.
+elementalist, accumulator       the loose leaf that stuck out of the shut book is gone."""
 import json, os
 from PIL import Image
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
@@ -181,3 +185,215 @@ if "gear_3b" not in j["bones"]:
         j["bones"][bone]["pivot"] = [round(l["pos"][0] + big[0] / sc, 1), round(l["pos"][1] + big[1] / sc, 1)]
         print(k, bone, j["bones"][bone], j["bones"][bone + "b"])
     save(k, j)
+k = "alchemist__transmuter"
+j = json.load(open(rig(k)))
+if "vial" not in j["bones"]:      # the plain flask he throws: in his hand from the pouch to the throw, and only then ("spare"; "show" in a clip)
+    import shutil
+    a = json.load(open(rig("alchemist")))
+    l = next(q for q in a["layers"] if q["name"] == "18_flask")
+    for suf in ("", "_s"):
+        shutil.copyfile(os.path.join(R, "assets", "art", "rigs_li", "alchemist", "18_flask%s.webp" % suf), os.path.join(R, "assets", "art", "rigs_li", k, "20_vial%s.webp" % suf))
+    i = next(i for i, q in enumerate(j["layers"]) if q["bone"] == "flask")
+    j["layers"].insert(i + 1, dict(l, name="20_vial", bone="vial", z=j["layers"][i]["z"] + 0.5))
+    j["bones"]["vial"] = {"pivot": a["bones"]["flask"]["pivot"], "parent": "hand_f"}
+    j["spare"] = ["vial"]
+    save(k, j)
+    print(k, "a plain flask for his throws")
+k = "vessel__whole"      # a sliver of the beam's lower line was left on the end of his mantle: it stood up from his shoulder when he lay
+d = os.path.join(R, "assets", "art", "rigs_li", k)
+for suf in ("", "_s"):
+    p = os.path.join(d, "01_torso%s.webp" % suf)
+    im = Image.open(p).convert("RGBA")
+    w = round(290 * im.width / 475)
+    if suf == "" and im.crop((0, 0, w, im.height)).getbbox() is None:
+        break
+    im.paste((0, 0, 0, 0), (0, 0, w, im.height))
+    im.save(p, lossless=True)
+
+
+def pics(k, name):
+    """The picture of a layer and its shading: (ending, picture, px of it to one of the drawing's 1x)."""
+    for suf in ("", "_s"):
+        p = os.path.join(R, "assets", "art", "rigs_li", k, name + suf + ".webp")
+        if os.path.exists(p):
+            yield suf, p, Image.open(p).convert("RGBA")
+
+
+# the loose leaf that stuck out of the top of a shut book ("a paper-knife", "a feather", three graders): taken away, and the edge of the cover inked where it stood. The line is the cover's top edge, px of 81 and 142 wide
+for k, name, (x0, y0, x1, y1), wide in (("elementalist", "16_book", (0, 46.5, 81, 29.5), 81), ("elementalist__accumulator", "15_book", (61, 34.0, 142, 38.0), 142)):
+    for suf, p, im in pics(k, name):
+        f = im.width / wide
+        top = lambda x: (y0 + (y1 - y0) * (x / f - x0) / (x1 - x0)) * f
+        if suf == "" and im.crop((0, 0, im.width, int(20 * f))).getbbox() is None:
+            break
+        px = im.load()
+        for x in range(im.width):
+            for y in range(0, max(0, int(top(x)))):
+                px[x, y] = (0, 0, 0, 0)
+            if suf == "":
+                for y in range(int(top(x)), min(im.height, int(top(x) + 2.2 * f))):
+                    if px[x, y][3] > 120:
+                        px[x, y] = (30, 20, 16, 255)
+        im.save(p, lossless=True)
+        if suf == "": print(k, "the loose leaf is out of his book")
+
+
+def cut_off(k, name, box, wide, bone, new, pivot, parent, over=0.05, only=None):
+    """box of a layer (px of a picture `wide` across) becomes a layer of its own on a bone of its own. only(x, y): which px of the box are his."""
+    j = json.load(open(rig(k)))
+    if bone in j["bones"]:
+        return
+    l = next(q for q in j["layers"] if q["name"] == name)
+    for suf, p, im in pics(k, name):
+        f = im.width / wide
+        b = tuple(round(v * f) for v in box)
+        piece = im.crop(b)
+        im.paste((0, 0, 0, 0), b)
+        if only:
+            a, back = piece.load(), im.load()
+            for x in range(piece.width):
+                for y in range(piece.height):
+                    if not only((x + b[0]) / f, (y + b[1]) / f):
+                        back[x + b[0], y + b[1]] = a[x, y]
+                        a[x, y] = (0, 0, 0, 0)
+        piece.save(os.path.join(os.path.dirname(p), new + suf + ".webp"), lossless=True)
+        im.save(p, lossless=True)
+    sc = wide / l["size"][0]
+    j["bones"][bone] = {"pivot": [round(l["pos"][0] + pivot[0] / sc, 1), round(l["pos"][1] + pivot[1] / sc, 1)], "parent": parent}
+    j["layers"].insert(j["layers"].index(l) + 1, dict(l, name=new, bone=bone, z=l["z"] + over, pos=[round(l["pos"][0] + box[0] / sc, 2), round(l["pos"][1] + box[1] / sc, 2)], size=[round((box[2] - box[0]) / sc, 2), round((box[3] - box[1]) / sc, 2)]))
+    save(k, j)
+    print(k, bone, j["bones"][bone])
+
+
+# the bell on the Inquisitor's bow was painted on the stock and stood out sideways when its nose was on the floor; the Augur's raven was painted on her crook and never stirred
+cut_off("pursuivant__inquisitor", "16_crossbow", (224, 55, 266, 131), 324, "bow_bell", "16_bell", (244, 56), "crossbow", only=lambda x, y: y > 92 or abs(x - 244) < 7)
+cut_off("oracle__augur", "34_staff", (0, 0, 143, 113), 143, "raven", "34_raven", (70, 114), "staff")
+k = "alchemist__plaguewright"      # the far front of his coat hung on his hips and the near front on his breast: when he bent, the far one stood by itself like a third leg
+j = json.load(open(rig(k)))
+if j["bones"]["skirt"]["parent"] == "pelvis":
+    j["bones"]["skirt"]["parent"] = "torso"
+    save(k, j)
+    print(k, "both halves of the coat go together")
+# the word the Fatebinder writes was one picture with her quill and hung from it like a rag: it is a thing of its own, written and wiped away again ("writes" in the set, MotionPlayer._ink)
+cut_off("oracle__fatebinder", "34_quill", (38, 118, 170, 168), 170, "word", "34_word", (38, 132), "quill", only=lambda x, y: x > 41 or y > 140)
+
+
+def flames(k, name, wicks, below, r=17, staff=None):
+    """The flames of a stand of candles were painted on it and burned sideways when she bent or lay: each is a bone of its own, upright by itself ("dyn": "upright"), and a clip can blow it out ("hide").
+    wicks: where each flame stands on its candle, px of the picture; below this line (px) nothing is flame. staff (x0, x1): a pole behind them, which stays. The glow is drawn round each flame again, in the colour and strength it had."""
+    j = json.load(open(rig(k)))
+    if "flame1" in j["bones"]:
+        return
+    l = next(q for q in j["layers"] if q["name"] == name)
+    sc, at = None, j["layers"].index(l)
+    for suf, p, im in pics(k, name):
+        if suf:      # the shading: the same piece of it
+            whole = Image.open(p)
+            for n, (wx, wy) in enumerate(wicks, 1):
+                whole.crop((wx - r - 3, max(0, wy - 36), wx + r + 3, wy + 10)).save(os.path.join(os.path.dirname(p), "%s_flame%d%s.webp" % (name[:2], n, suf)), lossless=True)
+            continue
+        sc = im.width / l["size"][0]
+        a = im.load()
+        new = [Image.new("RGBA", (2 * r + 6, wy + 10 - max(0, wy - 36)), (0, 0, 0, 0)) for wx, wy in wicks]
+        for n, (wx, wy) in enumerate(wicks):
+            b, top = new[n].load(), max(0, wy - 36)
+            for x in range(new[n].width):
+                for y in range(new[n].height):
+                    X, Y = x + wx - r - 3, y + top
+                    d = (((X - wx) ** 2 + (Y - wy + 6) ** 2) ** 0.5) / r
+                    g = int(58 * max(0.0, 1 - max(0.0, d - 0.35) / 0.65) ** 1.3)
+                    b[x, y] = (255, 182, 77, g) if g else (0, 0, 0, 0)
+                    if 0 <= X < im.width and abs(X - wx) <= (4 if staff else 7) and Y < wy and (a[X, Y][3] > 80 or (a[X, Y][3] > 20 and max(a[X, Y][:3]) < 150 and Y < wy - 12)) and (not staff or (a[X, Y][0] > 150 and a[X, Y][2] < 0.75 * a[X, Y][0])) and min(range(len(wicks)), key=lambda q: abs(wicks[q][0] - X)) == n:
+                        b[x, y] = a[X, Y]
+            new[n].save(os.path.join(os.path.dirname(p), "%s_flame%d.webp" % (name[:2], n + 1)), lossless=True)
+        x0, x1 = min(w[0] for w in wicks) - r - 4, max(w[0] for w in wicks) + r + 4
+        for x in range(max(0, x0), min(im.width, x1)):
+            wx, wy = min(wicks, key=lambda q: abs(q[0] - x))
+            for y in range(max(0, min(w[1] for w in wicks) - 36), below):
+                c = a[x, y]
+                flame = c[0] > 150 and c[2] < 0.75 * c[0]
+                pole = staff and staff[0] <= x <= staff[1]
+                if c[3] <= 140 or (y < wy and (flame or not pole)) or (flame and y < wy + 2):
+                    a[x, y] = (46, 33, 25, 255) if (pole or y >= wy) and c[3] > 140 else (0, 0, 0, 0)
+        im.save(p, lossless=True)
+    for n, (wx, wy) in enumerate(wicks, 1):
+        X, Y = l["pos"]
+        top = max(0, wy - 36)
+        j["bones"]["flame%d" % n] = {"pivot": [round(X + wx / sc, 1), round(Y + wy / sc, 1)], "parent": l["bone"]}
+        j["layers"].insert(at + n, dict(l, name="%s_flame%d" % (name[:2], n), bone="flame%d" % n, z=l["z"] + 0.02 * n, pos=[round(X + (wx - r - 3) / sc, 2), round(Y + top / sc, 2)], size=[round((2 * r + 6) / sc, 2), round((wy + 10 - top) / sc, 2)]))
+    save(k, j)
+    print(k, "three flames that burn upward")
+
+
+flames("hexweaver", "25_torso", [(23, 56), (37, 33), (54, 55)], 64)
+flames("hexweaver__mirrorhex", "21_torso", [(22, 56), (36, 33), (53, 54)], 64)
+flames("hexweaver__pactbound", "23_torso", [(22, 57), (36, 34), (54, 55)], 64)
+flames("hexweaver__doomsayer", "01_staff", [(22, 137), (35, 119), (48, 144)], 152, staff=(29, 41))
+crumbs("pursuivant__pyrewarden", ("08_thigh_f", "14_thigh_n", "15_pelvis"), 2000)      # tatters of the burnt hem that hung in the air by themselves when he knelt
+crumbs("pursuivant", ("08_thigh_f", "14_thigh_n"), 2000)
+cut_off("pursuivant__pyrewarden", "20_crossbow", (262, 0, 290, 45), 324, "smoke", "20_smoke", (275, 45), "crossbow")      # the smoke of his match was painted on the bow and ran down to the floor with it: it rises
+cut_off("duelist", "12_pelvis", (0, 50, 80, 209), 166, "sash", "12_sash", (72, 46), "pelvis")      # the ends of his sash and the scabbard were one piece with his belt: as stiff as a board at every step, and they stood up in the air over him when he lay
+cut_off("duelist__bladedancer", "13_pelvis", (0, 38, 106, 260), 191, "sash", "13_sash", (92, 34), "pelvis")
+cut_off("duelist__executioner", "08_pelvis", (0, 45, 62, 209), 148, "sash", "08_sash", (50, 40), "pelvis")
+# the Abbey's people: three drops under each of the novice's pails were painted in the air and swung with it; a wisp of breath stood before two faces, always the same; the end of Wenna's far upper arm stuck out past her elbow
+crumbs("folk_novice", ("00_pail_f", "16_pail_n"), 2000)
+
+
+def rub_out(k, name, gone):
+    """gone(x, y, rgba), x and y from 0 to 1 across the picture: what goes."""
+    for suf, p, im in pics(k, name):
+        px, n = im.load(), 0
+        for x in range(im.width):
+            for y in range(im.height):
+                if px[x, y][3] and gone(x / im.width, y / im.height, px[x, y]):
+                    px[x, y] = (0, 0, 0, 0)
+                    n += 1
+        if n and suf == "":
+            im.save(p, lossless=True)
+            print(k, name, n, "points rubbed out")
+        if suf == "":
+            break
+
+
+rub_out("ky_ide_room", "28_head", lambda x, y, c: x > 0.625)
+rub_out("ky_wenna_table", "02_upperarm_f", lambda x, y, c: x > 0.86 and y > 0.62)
+rub_out("ky_fenn", "24_head", lambda x, y, c: x > 0.45)
+k = "oracle__fatebinder"      # the word hangs in the air where it was written: on the quill it waved about with his fist
+j = json.load(open(rig(k)))
+if j["bones"]["word"]["parent"] == "quill":
+    j["bones"]["word"]["parent"] = None
+    save(k, j)
+    print(k, "the word is let go")
+
+
+def new_forearm(k, name, of, layers, turn):
+    """The Prismatic's near forearm was a few ink lines with the background between them. He wears the robe his teacher wears, elbow for elbow: that sleeve, turned whole about the elbow until it points to his own hand."""
+    d = os.path.join(R, "assets", "art", "rigs_li")
+    j, o = json.load(open(rig(k))), json.load(open(rig(of)))
+    if j.get("forearm_n_of") == of:
+        return
+    l = next(q for q in j["layers"] if q["name"] == name)
+    px, W, H = j["px"], *[round(v * j["px"]) for v in j["canvas"]]
+    ex, ey = [v * px for v in j["bones"]["forearm_n"]["pivot"]]
+    box = None
+    for suf in ("", "_s"):
+        C = Image.new("RGBA", (W, H), (0, 0, 0, 0) if not suf else (127, 127, 170, 255))
+        for q in o["layers"]:
+            if q["name"] in layers:
+                im = Image.open(os.path.join(d, of, q["name"] + suf + ".webp")).convert("RGBA")
+                at = (round(q["pos"][0] * px), round(q["pos"][1] * px))
+                if suf:      # the shading has no edge of its own: the picture's
+                    C.paste(im, at, Image.open(os.path.join(d, of, q["name"] + ".webp")).convert("RGBA").split()[3])
+                else:
+                    C.alpha_composite(im, at)
+        C = C.rotate(-turn, Image.BICUBIC, center=(ex, ey), fillcolor=(0, 0, 0, 0) if not suf else (127, 127, 170, 255))
+        box = box or C.getbbox()
+        C = C.crop(box)
+        (C if not suf else C.convert("RGB")).save(os.path.join(d, k, name + suf + ".webp"), lossless=True)
+    l["pos"], l["size"] = [round(box[0] / px, 2), round(box[1] / px, 2)], [round((box[2] - box[0]) / px, 2), round((box[3] - box[1]) / px, 2)]
+    j["forearm_n_of"] = of
+    save(k, j)
+    print(k, "a whole sleeve")
+
+
+new_forearm("elementalist__prismatic", "15_forearm_n", "elementalist", ("18_forearm_n", "20_forearm_n", "21_forearm_n"), 18.5)

@@ -255,6 +255,8 @@ def sheet(key, st, names, n=8, box=None, sc=1.0, face=None, cols=None):
             if f.short: print(nm, round(u, 2), "cannot reach:", f.short)
             z = next((q[2] for q in c.get("z", []) if q[0] <= u <= q[1]), {})
             hid = [x for q in c.get("hide", []) if q[0] <= u <= q[1] for x in q[2]]
+            shown = [x for q in c.get("show", []) if q[0] <= u <= q[1] for x in q[2]]
+            hid += ["@" + b for b in f.j.get("spare", []) if "@" + b not in shown]
             im = f.draw(P, box, z, floor=f.j["ground"] + 6 if c.get("folds") else None, hide=[l["name"] for l in f.j["layers"] if l["name"] in hid or "@" + l["bone"] in hid])
             cv2.putText(im, f"{nm} {u:.2f}", (4, 14), 0, .42, (255, 255, 0), 1)
             pics.append(im)

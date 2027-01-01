@@ -5,7 +5,7 @@ Directions as if everyone looked right: x forward, y down, turns clockwise; a fi
 Their hands are ON things: a page, a board, a book held to the chest. "hands" in a set says what each is on (MotionPlayer._put_hands); "h" moves a hand from where it is drawn and the
 arm follows. Look at a clip at once with tools/anim/pose.py, then judge it in tests/close_film.gd.
   python3 tools/anim/abbey_motions.py [name ...]"""
-import json, os, sys
+import json, math, os, sys
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "motions")
 LEFT = ["ky_hild_room", "ky_godric_room", "ky_hosteller_room", "ky_fenn_table", "ky_fenn_counter",
@@ -95,12 +95,12 @@ def wenna_table():
     d["idle"] = loop(12.0,
         P(0.0, "io", 0.16, pel=(3, 1), torso=0, head=2), P(0.22, "io", 0.42, pel=(-1, 2), torso=1.4, head=22),      # down to the sheet
         P(0.45, "io", 0.50, pel=(-2, 2), torso=1.4, head=16), P(0.54, "io", 0.62, pel=(-4, 2), torso=1.4, head=23),      # along it
-        P(0.70, "io", 0.86, pel=(-9, 1), torso=-1.8, head=-7), P(0.93, "io", 0.95, pel=(-4, 2), torso=-1, head=1))      # her weight on the near arm, and up at the beds
-    d["act_sigh"] = clip(3.0, P(0.22, "io", 0.32, pel=(0, 0), torso=-4, head=-8), P(0.54, "io", 0.74, pel=(-2, 2), torso=1.4, head=20))
+        P(0.70, "io", 0.86, pel=(-3, 2), torso=-1.0, head=-8), P(0.93, "io", 0.95, pel=(-2, 2), torso=-0.6, head=1))      # her weight on the near arm, and up at the beds
+    d["act_sigh"] = clip(3.0, P(0.22, "io", 0.32, pel=(2, 2), torso=-1.6, head=-9), P(0.54, "io", 0.74, pel=(-2, 2), torso=1.4, head=20))
     # a sound from the beds
     d["act_listen"] = clip(2.6, P(0.14, "snap", 0.46, pel=(-3, 1), torso=-1.8, head=-10), P(0.56, "io", 0.74, pel=(-2, 1), torso=-1.8, head=-5))
     d["act_tap"] = clip(1.6, *[q for i in range(3) for q in (P(0.2 + 0.16 * i, "out", None, tf=-4, f=(0, -4), head=0), P(0.28 + 0.16 * i, "in", None, tf=0, f=(0, 0), head=1.5))])
-    d["guest"] = loop(4.6, P(0.0, "out", 0.45, pel=(-3, 1), torso=-5, head=-8), P(0.56, "io", 0.93, pel=(-1, 4), torso=-4, head=-5))
+    d["guest"] = loop(4.6, P(0.0, "out", 0.45, pel=(3, 2), torso=-1.8, head=-10), P(0.56, "io", 0.93, pel=(3, 4), torso=-1.2, head=-7))
     return d
 
 
@@ -110,7 +110,7 @@ def godric():
     not believe it, and begins again at the top."""
     d = person(1.4, 11, 0.8, {"n": "torso", "f": "room"}, {"act_cold": 3, "act_hitch": 2}, [7.0, 13.0], "guest", dyn={"candles": {"g": 0.1, "z": 0.6, "max": 2.0, "i": 0.5, "f": 3.0}})
     ks = []
-    step = lambda i: dict(pel=(2, 1 + 0.7 * i), torso=1 + 0.5 * i, head=-7 + 3.2 * i, f=(1, 5 + 11.0 * i))
+    step = lambda i: dict(pel=(2, 1 + 0.7 * i), torso=1 + 0.5 * i, head=-7 + 3.2 * i, f=(1, 3 + 7.0 * i))
     for i in range(6):      # a notch, and a nod to it, and the next
         t = 0.03 + 0.062 * i
         s = step(i)
@@ -131,22 +131,22 @@ def lucan():
     """Stooped, exact, never done. Words, not wriggling: the quill goes along the slope a word at a time, lifts between them, comes back for the next line; then he reads it over
     with his nose to the page. The far hand holds the sheet and does not move."""
     d = person(0.9, 13, 0.7, {"n": "room", "f": "room"}, {"act_blow": 3, "act_cramp": 2, "act_over": 3}, [6.0, 11.0], "guest", dyn={"quill": {"g": 0.0, "z": 0.5, "max": 3.0, "i": 0.6, "f": 3.0}, "belt_gear": BELT})
-    sl = lambda s, up=0.0: (round(0.90 * s, 1), round(-0.42 * s - up, 1))      # along the slope of his desk
+    sl = lambda s, up=0.0: (round(0.90 * s - 6, 1), round(-0.42 * s - up - 15, 1))      # along the slope of his desk, on the strip of page that shows above his other sleeve (he wrote on the sleeve: grader, 2027-01-01)
     ks = []
-    at, t = -34.0, 0.03
+    at, t = -36.0, 0.03
     for w in (5, 3, 6, 4):      # letters to the word
         for i in range(w * 2):
-            at += 1.6
+            at += 1.05
             ks.append(P(t, "lin", None, pel=(2, 2), torso=2.2 + at * 0.02, head=5 + at * 0.05, n=(sl(at)[0], sl(at)[1] + (2.6 if i % 2 else -2.6)), tn=(-3 if i % 2 else 2)))
             t += 0.0105
-        at += 5.0
+        at += 3.4
         ks.append(P(t + 0.008, "io", t + 0.02, pel=(2, 2), torso=2.2, head=5 + at * 0.05, n=sl(at - 3, 7), tn=-5))      # lifted
         t += 0.034
     d["idle"] = loop(14.0, *ks, P(t + 0.03, "io", t + 0.05, pel=(0, 1), torso=0, head=3, n=(6, 14), tn=-4),
         P(t + 0.11, "io", t + 0.15, pel=(2, 2), torso=4, head=11, n=(-8, 16), tn=-4), P(t + 0.21, "io", t + 0.25, pel=(2, 2), torso=4, head=2, n=(-8, 16), tn=-4),      # he reads it over
-        P(0.955, "io", 0.975, pel=(2, 2), torso=2, head=4, n=sl(-34, 7), tn=-5))
+        P(0.955, "io", 0.975, pel=(2, 2), torso=2, head=4, n=sl(-36, 7), tn=-5))
     # he blows on the ink
-    d["act_blow"] = clip(2.2, P(0.24, "io", 0.32, pel=(1, 2), torso=4, head=12, n=(-10, 14)), P(0.4, "io", 0.66, pel=(1, 3), torso=5, head=8, n=(-10, 14)))
+    d["act_blow"] = clip(2.2, P(0.24, "io", 0.32, pel=(1, 2), torso=4, head=12, n=(-2, 6)), P(0.4, "io", 0.66, pel=(1, 3), torso=5, head=8, n=(-2, 6)))
     # sixty years of it in that hand: shaken out, opened, and back to work
     d["act_cramp"] = clip(2.2, P(0.18, "io", None, pel=(-3, 0), torso=-3, head=6, n=(-26, 22), tn=10), *[P(0.26 + 0.055 * i, "io", None, pel=(-3, 0), torso=-3, head=6, n=(-26 + (4 if i % 2 else -4), 26), tn=(24 if i % 2 else -6)) for i in range(6)], P(0.68, "io", 0.74, pel=(-2, 0), torso=-1, head=5, n=(-14, 14), tn=0))
     # over his spectacles, at whoever is whispering
@@ -159,7 +159,7 @@ def lucan():
 def aldric():
     """Stately. He does almost nothing, and all of it is meant: the weight stays over both feet, only the face goes from one to the next, and two fingers on the book say when he has
     waited long enough."""
-    d = person(1.3, 9, 0.8, {"n": "ledger", "f": "ledger"}, {"act_tap": 3, "act_grace": 2, "act_square": 2}, [6.0, 11.0], "guest", dyn={"robe_back": BACK, "cord": CORD}, robed=True)
+    d = person(1.3, 9, 2.4, {"n": "ledger", "f": "ledger"}, {"act_tap": 3, "act_grace": 2, "act_square": 2}, [6.0, 11.0], "guest", dyn={"robe_back": BACK, "cord": CORD}, robed=True)
     d["idle"] = loop(15.0, P(0.0, "io", 0.16, torso=-1.5, head=-2, pel=(0, 0)), P(0.215, "io", 0.33, torso=-2, head=6, pel=(-6, 1)), P(0.395, "io", 0.56, torso=2, head=14, pel=(6, 2)),      # down at the charter
         P(0.62, "io", 0.80, torso=-4, head=-9, pel=(-5, 0), ledger=-2), P(0.87, "io", 0.95, torso=-2, head=0, pel=(-1, 0), ledger=0))
     d["act_tap"] = clip(1.7, *[q for i in range(2) for q in (P(0.2 + 0.2 * i, "out", None, tn=-9, n=(0, -5), head=1), P(0.28 + 0.2 * i, "in", 0.31 + 0.2 * i, tn=1, n=(0, 1), head=2.5))])
@@ -205,20 +205,27 @@ def hosteller():
 def fenn():
     """In the yard, with the book open on his arm: he counts what is on the shelf with the quill, one, two, three, and it goes into the book. Plump, quick in the hand, light on his feet."""
     d = person(1.3, 15, 1.0, {"n": "torso", "f": "torso"}, {"act_sum": 3, "act_specs": 2}, [6.0, 11.0], "guest", robed=True)
-    READ = dict(pel=(-3, 3), torso=2, head=8, f=(-10, 6), tf=3, n=(0, -5))      # (his writing hand is drawn pointing away from the book: it ticks, it cannot write)
-    ks = []
-    for i in range(3):
-        ks += [P(0.05 + 0.085 * i, "out", 0.075 + 0.085 * i, pel=(4, 1), torso=2, head=-5 + i, f=(6 + 2 * i, 2 + 7 * i), tf=4), P(0.11 + 0.085 * i, "io", None, pel=(3, 1), torso=1, head=-4 + i, f=(-2 + 2 * i, -7 + 7 * i), tf=-7)]
-    d["idle"] = loop(10.0, *ks, P(0.40, "io", 0.52, **READ), P(0.55, "io", 0.66, **dict(READ, head=10, n=(-1, -7))), P(0.72, "io", 0.80, pel=(-6, 0), torso=-4, head=-9, f=(-10, 3), tf=-2), P(0.90, "io", 0.96, pel=(-1, 1), torso=-2, head=-2, f=(-6, 2), tf=0))
-    d["act_sum"] = clip(2.6, P(0.2, "io", 0.7, pel=(-4, 0), torso=-4, head=-13, f=(-12, -16), tf=-6))
-    d["act_specs"] = clip(2.0, P(0.2, "io", 0.3, torso=2, head=8, pel=(0, 2)), P(0.44, "io", 0.72, torso=-1, head=-6, pel=(-1, 0)))
-    d["guest"] = loop(4.8, P(0.0, "io", 0.45, pel=(-3, 0), torso=-4, head=-5, f=(-8, 4), tf=-2, n=(0, -5)), P(0.56, "io", 0.93, pel=(-2, 1), torso=-3, head=-1, f=(-8, 5), tf=-1, n=(0, -4)))
+    DOWN = (-20, 92)      # his writing hand let down to the book on his arm (it is drawn pointing away from the book: it ticks, it cannot write)
+    READ = dict(pel=(-3, 3), torso=3, head=12, f=DOWN, tf=3, n=(0, -5))
+
+    def count(t, dt):
+        """One, two, three: the quill goes to each, up, and stops there, and his face with it."""
+        ks = []
+        for i in range(3):
+            ks += [P(t + dt * i, "out", t + dt * (i + 0.55), pel=(4, 1), torso=1 + i, head=-9 + 5 * i, f=(4 + 2 * i, -30 + 20 * i), tf=4), P(t + dt * (i + 0.72), "io", None, pel=(3, 1), torso=1 + i, head=-8 + 5 * i, f=(-4, -36 + 20 * i), tf=-8)]
+        return ks
+    d["idle"] = loop(11.0, P(0.0, "io", 0.10, pel=(-2, 1), torso=-1, head=-4, f=DOWN), *count(0.17, 0.085), P(0.50, "io", 0.56, **READ), P(0.59, "io", 0.70, **dict(READ, head=15, n=(-1, -7))), P(0.77, "io", 0.90, pel=(-6, 0), torso=-4, head=-9, f=DOWN, tf=-2))
+    d["act_sum"] = clip(3.4, *count(0.10, 0.17), P(0.72, "io", 0.86, **dict(READ, head=15)), calm=True)
+    d["act_specs"] = clip(2.4, P(0.2, "io", 0.34, torso=5, head=17, pel=(2, 4), f=DOWN, n=(-3, -12)), P(0.50, "io", 0.76, torso=-4, head=-9, pel=(-4, 0), f=DOWN, n=(2, 2)), calm=True)      # nose to the page, and the page held off
+    d["guest"] = loop(4.8, P(0.0, "io", 0.45, pel=(2, 0), torso=-3, head=-12, f=DOWN, tf=-2, n=(0, 3)), P(0.56, "io", 0.93, pel=(3, 1), torso=-2, head=-9, f=DOWN, tf=-1, n=(0, 4)))      # the book goes down, the face comes up
     # his writing hand sits in its cuff and is drawn to one angle: the whole arm goes from the shoulder, the hand with it
     d["hands"].pop("f", None)
     for c in d.values():
         for k in (c["keys"] if isinstance(c, dict) and isinstance(c.get("keys"), list) else []):
-            x, y = k["h"].pop("f", [0, 0])
-            k["b"]["upperarm_f"], k["b"]["forearm_f"] = round(-0.2 * x + 0.3 * y, 1), round(0.7 * y, 1)
+            if "f" not in k["h"]:      # a pose and how long it is held are one and the same thing here: taken twice, the second time it was nothing, and his arm stood straight out whatever he was told (until 2027-01-01)
+                continue
+            x, y = k["h"].pop("f")
+            k["b"]["upperarm_f"], k["b"]["forearm_f"] = round(-0.2 * x + 0.3 * y, 1), round(0.7 * min(y, 12 + 0.0 * y), 1)
             k["b"]["hand_f"] = round(0.35 * k["b"].get("hand_f", 0), 1)
     return d
 
@@ -273,14 +280,19 @@ def novice():
     return d
 
 
+SACK = [46, 6]
+
+
 def porter():
     """A sack of meal on one shoulder; he has carried a thousand. The weight sits, the free arm swings to answer it."""
     d = folk(1.5, "steady", 16, {"n": "sack"}, {"act_hitch": 4, "act_wipe": 2}, [1.5, 3.5], gait={"step": 0.66, "lift": 0.07})
     d["idle"] = loop(7.0, P(0.0, "io", 0.42, pel=(-3, 3), torso=3, head=2, upperarm_f=4), P(0.52, "io", 0.92, pel=(3, 4), torso=4, head=6, upperarm_f=-3))
     d["walk"] = two_steps(P(0.25, "io", None, torso=5, head=3, upperarm_f=-18, forearm_f=-10), [{"t": 0.35, "e": "io", "b": {"sack": 5.0}}], [{"t": 0.52, "e": "io", "b": {"sack": 1.2}}], P(0.75, "io", None, torso=5, head=4, upperarm_f=18, forearm_f=-3), [{"t": 0.85, "e": "io", "b": {"sack": -4.6}}])
     d["act_hitch"] = clip(1.4, P(0.2, "io", None, pel=(0, 7), torso=6, head=6), P(0.36, "snap", 0.42, pel=(0, -1), torso=0, head=0, sack=-3), P(0.52, "in", None, pel=(0, 6), torso=4, head=3, sack=1), P(0.7, "io", None, pel=(0, 3), torso=3, head=2))
-    d["act_wipe"] = clip(2.0, P(0.26, "io", 0.5, torso=-1, head=-8, upperarm_f=-14, forearm_f=-26))
+    d["act_wipe"] = clip(2.2, P(0.24, "io", 0.60, torso=1, head=-9, upperarm_f=5), P(0.74, "io", 0.80, torso=2, head=4, upperarm_f=-3))      # (his arm is drawn in two that part at the elbow: it can not come up to his brow, and held out it offered something to nobody. He looks up to see how far it still is)
     d["round"] = ROUND(-14, -8)
+    for k in d["round"]["keys"]:      # the sack comes round behind his neck to the middle as he goes down, and there he is turned: it jumped its own length across
+        k["s"] = {"sack": SACK}
     return d
 
 
@@ -289,9 +301,9 @@ def pilgrim():
     d = folk(1.0, "steady", 13, {"n": "room"}, {"act_far": 3, "act_lean": 2}, [2.0, 4.0], dyn={"cloak": {"g": 0.7, "z": 0.4, "max": 8.0, "i": 0.9, "f": 1.6}, "scrip": {"g": 0.8, "z": 0.3, "max": 10.0, "i": 0.9, "f": 1.2}}, gait={"step": 0.72, "lift": 0.07})
     d["idle"] = loop(8.0, P(0.0, "io", 0.42, pel=(3, 3), torso=3, head=2, upperarm_f=2), P(0.54, "io", 0.92, pel=(-2, 1), torso=0, head=-3, upperarm_f=-2))
     # the staff is on the ground for a step and a half and goes back past him; then it is swung out before him
-    d["walk"] = two_steps(P(0.0, "io", None, torso=4, head=2, n=(20, -2), tn=-13, upperarm_f=-2, forearm_f=-7), P(0.25, "lin", None, torso=4, head=2, n=(3, 0), tn=-1, upperarm_f=-16, forearm_f=-10), P(0.56, "lin", None, torso=3, head=3, n=(-18, -2), tn=13, upperarm_f=8, forearm_f=-5), P(0.68, "io", None, torso=3, head=3, n=(-13, -15), tn=9, upperarm_f=15, forearm_f=-3), P(0.90, "io", None, torso=4, head=2, n=(19, -10), tn=-12, upperarm_f=8, forearm_f=-5))
+    d["walk"] = two_steps(P(0.0, "io", None, torso=4, head=2, n=(20, -2), tn=-13, upperarm_f=-2, forearm_f=-7), P(0.25, "lin", None, torso=4, head=2, n=(3, 0), tn=-1, upperarm_f=-16, forearm_f=-10), P(0.46, "lin", None, torso=3, head=3, n=(-10, -2), tn=8, upperarm_f=8, forearm_f=-5), P(0.60, "io", None, torso=3, head=3, n=(-8, -15), tn=6, upperarm_f=15, forearm_f=-3), P(0.90, "io", None, torso=4, head=2, n=(19, -10), tn=-12, upperarm_f=8, forearm_f=-5))
     d["act_far"] = clip(2.8, P(0.2, "io", 0.7, pel=(2, -1), torso=-2, head=-9))
-    d["act_lean"] = clip(3.2, P(0.24, "io", 0.72, pel=(7, 5), torso=8, head=14, n=(0, 0)))
+    d["act_lean"] = clip(3.2, P(0.24, "io", 0.72, pel=(1, 9), torso=3, head=8, n=(5, 4)))      # his weight on it by the knees: bent over it the staff stood out of the crown of his hat
     d["round"] = ROUND(-6, -7, n=(-34, -15), tn=6)
     return d
 
@@ -299,10 +311,10 @@ def pilgrim():
 def sweeper():
     """Old, hooded, in no hurry: there will be leaves tomorrow. The back does the work: a long stroke out, a short one home, the broom tapped clean on the stones."""
     d = folk(0.9, "frail", 14, {"n": "torso", "f": {"on": "broom", "swing": True}}, {"act_tap": 3, "act_back": 3}, [4.0, 8.0], gait={"step": 0.5})
-    d["idle"] = loop(4.4, P(0.0, "io", 0.06, pel=(-5, 2), torso=1, head=9, n=(-3, -9), tn=-5), P(0.36, "io", 0.42, pel=(9, 6), torso=10, head=15, n=(14, -2), tn=-25), P(0.56, "io", 0.60, pel=(1, 2), torso=3, head=12, n=(1, -18), tn=-10),
-                     P(0.80, "io", 0.84, pel=(8, 5), torso=9, head=15, n=(12, -2), tn=-23))
+    d["idle"] = loop(4.4, P(0.0, "io", 0.06, pel=(-5, 2), torso=1, head=9, n=(4, -7), tn=-12), P(0.36, "io", 0.42, pel=(9, 6), torso=10, head=13, n=(24, -2), tn=-33), P(0.56, "io", 0.60, pel=(1, 2), torso=3, head=11, n=(8, -10), tn=-17),
+                     P(0.80, "io", 0.84, pel=(8, 5), torso=9, head=13, n=(22, -2), tn=-31))
     d["walk"] = two_steps(P(0.0, "io", None, torso=5, head=9, n=(17, -13), tn=-20), P(0.5, "io", None, torso=5, head=10, n=(17, -11), tn=-19))
-    d["act_tap"] = clip(1.7, *[q for i in range(3) for q in (P(0.16 + 0.17 * i, "io", None, pel=(0, 1), torso=1, head=12, n=(0, -11)), P(0.24 + 0.17 * i, "in", None, pel=(0, 3), torso=3, head=13, n=(0, 0)))])
+    d["act_tap"] = clip(1.7, *[q for i in range(3) for q in (P(0.16 + 0.17 * i, "io", None, pel=(0, 1), torso=1, head=11, n=(7, -9), tn=-9), P(0.24 + 0.17 * i, "in", None, pel=(0, 3), torso=3, head=12, n=(7, 0), tn=-9))])
     d["act_back"] = clip(3.4, P(0.24, "io", 0.6, pel=(-3, -2), torso=-7, head=-12, n=(2, 2), tn=4))      # straightens, as far as it goes
     d["round"] = ROUND()
     return d
@@ -334,7 +346,7 @@ def beggar():
     little is in it."""
     d = folk(0.8, "frail", 17, {"n": "torso"}, {"act_shake": 4, "act_hear": 3}, [3.0, 7.0], dyn={"bowl": {"g": 0.5, "z": 0.7, "max": 6.0, "i": 0.3, "f": 3.0}})
     d["idle"] = loop(9.0, P(0.0, "io", 0.38, pel=(-2, 2), torso=3, head=6, n=(-3, 3)), P(0.46, "io", 0.56, pel=(-4, 1), torso=-2, head=-9, n=(-3, 2)), P(0.66, "io", 0.90, pel=(5, 4), torso=9, head=-3, n=(13, -9), tn=-4))
-    d["act_shake"] = clip(2.0, P(0.2, "io", 0.26, pel=(3, 2), torso=6, head=-2, n=(8, -6)), *[P(0.32 + 0.055 * i, "io", None, pel=(3, 2), torso=6, head=-2, n=(8 + (2.5 if i % 2 else -2.5), -6), tn=(5 if i % 2 else -5)) for i in range(5)], P(0.62, "io", 0.8, pel=(3, 2), torso=6, head=2, n=(8, -5)))
+    d["act_shake"] = clip(2.0, P(0.2, "io", 0.26, pel=(3, 2), torso=6, head=-2, n=(8, -6)), *[P(0.32 + 0.055 * i, "io", None, pel=(3, 2), torso=6, head=-2, n=(8 + (5 if i % 2 else -5), -6 + (i % 2) * 2), tn=(8 if i % 2 else -8)) for i in range(5)], P(0.62, "io", 0.8, pel=(3, 2), torso=6, head=2, n=(8, -5)))
     d["act_hear"] = clip(2.6, P(0.12, "snap", 0.62, torso=-2, head=-10, n=(0, -2)))
     return d
 
@@ -351,9 +363,13 @@ def digger():
 def wounded():
     """On his back under somebody's cloak. Nothing goes but the breath, which is short, and now and then his head, which cannot find the place where it does not hurt."""
     d = {"mass": 1.0, "sway": 0.0, "runs": False, "knees": False, "grips": [], "hands": {}, "dyn": {}, "life": {"breath": {}, "gap": [5.0, 10.0], "acts": {"act_turn": 1}}}
-    B = lambda t, e, till=None, **b: [{"t": t, "e": e, "b": b}] + ([{"t": till, "e": "lin", "b": b}] if till else [])
-    d["idle"] = loop(3.2, B(0.0, "io", 0.10, chest=0, head=0), B(0.40, "io", 0.44, chest=2.2, head=-1.2), B(0.86, "io", None, chest=0, head=0))
-    d["act_turn"] = clip(3.4, B(0.22, "io", 0.40, head=7), B(0.62, "io", 0.74, head=-4))
+    def B(t, e, till=None, up=0.0, roll=0.0):
+        """up: how high the breath lifts chest and hands (the head stays lying); roll: the head turned on the cushion about the back of the skull, not about the neck."""
+        a, (x, y) = math.radians(roll), (17.0, -13.0)
+        k = {"t": t, "e": e, "b": {"head": roll}, "s": {"chest": [0, round(-up, 2)], "head": [round(x - (x * math.cos(a) - y * math.sin(a)), 2), round(y - (x * math.sin(a) + y * math.cos(a)) + up, 2)]}}
+        return [k] + ([dict(k, t=till, e="lin")] if till else [])
+    d["idle"] = loop(2.3, B(0.0, "io", 0.14), B(0.42, "io", 0.48, up=3.0), B(0.84, "io"))
+    d["act_turn"] = clip(4.2, B(0.14, "io", 0.34, roll=13, up=1.5), B(0.50, "io", 0.66, roll=-9), B(0.80, "io", 0.84, roll=3))
     return d
 
 
