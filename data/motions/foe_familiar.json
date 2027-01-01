@@ -1,11 +1,7 @@
 {
  "tether": {
   "tether": {
-   "to": "neck",
-   "end": [
-    276,
-    464
-   ]
+   "to": "floor"
   }
  },
  "dyn": {
@@ -91,10 +87,10 @@
     "t": 0.505,
     "e": "heave",
     "b": {
-     "spine_1": 14,
-     "spine_2": 18,
-     "neck": 24,
-     "head": 26,
+     "spine_1": 7,
+     "spine_2": 8,
+     "neck": 30,
+     "head": 34,
      "jaw": 0,
      "leg_fn_1": 5.5,
      "leg_fn_2": 12.0,
@@ -113,10 +109,10 @@
     "t": 0.55,
     "e": "out",
     "b": {
-     "spine_1": 12,
-     "spine_2": 14,
-     "neck": 20,
-     "head": 30,
+     "spine_1": 6,
+     "spine_2": 7,
+     "neck": 28,
+     "head": 38,
      "jaw": 0
     },
     "pel": [
@@ -129,10 +125,10 @@
     "t": 0.72,
     "e": "lin",
     "b": {
-     "spine_1": 11,
-     "spine_2": 13,
-     "neck": 18,
-     "head": 26,
+     "spine_1": 6,
+     "spine_2": 6,
+     "neck": 26,
+     "head": 34,
      "jaw": 0
     },
     "pel": [

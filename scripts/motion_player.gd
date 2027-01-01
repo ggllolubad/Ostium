@@ -125,6 +125,8 @@ func setup(set_name: String, f: float, seed_phase := 0.0, rig: BoneRig = null) -
 				# (Cole, 2026-12-07: the Weeping Nun's robe turned 40 degrees and jerked about)
 				if set_d.get("floor", []).has(b):
 					continue
+				if set_d.get("burrows", []).has(b):      # what goes under goes under: laid on the floor like a dropped pole, the lurker's tail turned right round and showed its stump (graded four times, 2026-12-31)
+					continue
 				# a jaw is not laid on the floor like a pole: lifted off it, it went up through the snout (2026-12-23: a dying eel-kin)
 				if set_d.get("floor_free", []).has(b):   # things a set leaves alone at the floor (a shawl's end in the water)
 					continue

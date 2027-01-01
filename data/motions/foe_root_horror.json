@@ -665,6 +665,8 @@
  "burrows": [
   "arm_1",
   "arm_2",
-  "arm_3"
+  "arm_3",
+  "trunk_1",
+  "trunk_2"
  ]
 }

@@ -271,8 +271,16 @@ def blight_snails():
         [slime(round(0.26 + 0.05 * i, 3), 40 + 50 * i) for i in range(6)] + [cue("dust", 0.20, "floor", (120, 0), size=120), cue("crown", 0.54, "foe", (0, 6), size=170, wet="venom"), cue("splash", 0.55, "foe", (0, -30), size=170, way=[0, -1], wet="venom"), blood(0.555, -50, 60, (0.3, -0.7)), cue("light", 0.55, "foe", (0, -40), size=320, e="void", hard=1.6, **{"for": 0.5}), cue("shake", 0.55, size=4)], impact=0.55, fx="crush", stand=True, **NO)
     s.move("Slime Trail", "trail", 2.3, [K(0.20, "io", b=dict(REST, urn=0, **{b: 8 for b in UP_})), K(0.42, "io", b=dict(REST, urn=1, **{b: -9 for b in UP_}), s=dict(O, snail_1=[14, 8], snail_2=[12, 10], snail_8=[16, 12], snail_6=[10, 4])), K(0.50, "lin", b=dict(REST, urn=1, **{b: -10 for b in UP_}), s=dict(O, snail_1=[16, 10], snail_2=[14, 12], snail_8=[18, 14], snail_6=[12, 4])), K(0.78, "lin", b=dict(REST, urn=1, **{b: -8 for b in UP_}), s=dict(O, snail_1=[16, 10], snail_2=[14, 12], snail_8=[18, 14], snail_6=[12, 4])), K(0.97, "io", b=REST, s=O)],
         [cue("pour", 0.38, "urn", (100, 420), size=22, way=[1, 0.4], **{"for": 0.8}) if False else cue("drip", 0.38, "urn", (96, 440), till=0.62, every=0.02, n=3, size=44, wet="venom"), at(0.44, send("flood", "floor", (110, 0), 0.20, of="venom", size=50)), slime(0.44, 110, 130), slime(0.52, 150, 160), cue("crown", 0.64, "foe", (0, 6), size=210, wet="venom"), cue("fume", 0.64, "foe", (0, -20), till=0.76, every=0.03, size=110, go=60), cue("light", 0.64, "foe", (0, -40), size=300, e="void", hard=1.4, **{"for": 0.5})], impact=0.64, fx="hex", top=0.16, **NO)
-    s.move("Into the Shell", "shut", 1.9, [K(0.14, "io", b=dict(REST, **{b: (9 if i % 2 else -9) for i, b in enumerate(SN)}))] + [K(round(0.24 + 0.006 * i, 3), "snap", b={b: 0 if b in FLOOR_ else (-16 if i % 2 else 16)}, s={b: [0, 0 if b in FLOOR_ else 17]}) for i, b in enumerate(SN)] + [K(0.50, "in", b=dict(urn=-0.8), s={}), K(0.55, "snap", b=dict(urn=0.5)), K(0.60, "io", b=dict(urn=0)), K(0.79, "lin", b={b: 0 if b in FLOOR_ else (-16 if i % 2 else 16) for i, b in enumerate(SN)}, s={b: [0, 0 if b in FLOOR_ else 15] for b in SN}), K(0.97, "io", b=REST, s=O)],
-        [cue("sparks", round(0.24 + 0.006 * i, 3), b, tuple(at0[b]), n=2, hard=0.25) for i, b in enumerate(SN)] + [cue("dust", 0.50, "floor", size=170), cue("shake", 0.50, size=3)], impact=0.44, fx="ward", top=0.10)
+    MOUTH_ = (64, 392)
+    def into(v, only=None):
+        S = dict(O)
+        for q in UP_:
+            w = v if only is None or q in only else 0.0
+            par = B_[q]["parent"]; ps = S[par] if par in S else [0, 0]
+            S[q] = [round(-(MOUTH_[0] - at0[q][0]) * w - ps[0], 1), round((MOUTH_[1] - at0[q][1]) * w - ps[1], 1)]
+        return S
+    s.move("Into the Shell", "shut", 1.9, [K(0.14, "io", b=dict(REST, **{b: (9 if i % 2 else -9) for i, b in enumerate(UP_)}), s=O), K(0.22, "io", b=dict(REST, **{b: -14 for b in UP_}), s=into(0.12)), K(0.34, "in", b=dict(REST, **{b: 20 for b in UP_}), s=into(1.0)), K(0.76, "lin", b=dict(REST, **{b: 20 for b in UP_}), s=into(1.0)), K(0.88, "out", b=dict(REST, **{b: -8 for b in UP_}), s=into(0.2)), K(0.97, "io", b=REST, s=O)],
+        [cue("sparks", round(0.24 + 0.006 * i, 3), b, tuple(at0[b]), n=2, hard=0.25) for i, b in enumerate(SN)] + [cue("dust", 0.50, "floor", size=170), cue("shake", 0.50, size=3)], impact=0.44, fx="ward", top=0.10, hide=[[0.335, 0.77, ["@" + b for b in UP_]]])
     for c in ("trail", "shut"):
         for k in s.d[c]["keys"]:
             if "urn" in k.get("b", {}) and k["b"]["urn"]:
@@ -285,20 +293,21 @@ def lantern_gnats():
     to expect: a cloud picture pushed about."""
     s = Foe("lantern_gnats", runs=False, dyn={"lantern": "plumb"})
     G_ = ["gnat_1", "gnat_2", "gnat_3", "gnat_4"]
-    def frame(t, sw, turn, tails=(0, 0), apart=1.0, lamp=0):
+    def frame(t, sw, turn, tails=(0, 0), apart=1.0, lamp=0, fill=0.0):      # fill: those below the lantern come up into the hole where it hung
         b = dict(swarm=round(turn + 2 * math.sin(t * 30), 1), tail_1=round(tails[0] + 4 * math.sin(t * 26 + 1), 1), tail_2=round(tails[1] + 6 * math.sin(t * 26 + 2.2), 1), lantern=lamp)
         S = {"swarm": [round(sw[0] + 3 * math.sin(t * 41), 1), round(sw[1] + 3 * math.cos(t * 37), 1)]}
+        S["tail_1"], S["tail_2"] = [round(4 * fill, 1), round(-112 * fill, 1)], [round(44 * fill - 4 * fill, 1), round(-30 * fill, 1)]
         for i, g in enumerate(G_):
             r = 14 * apart; S[g] = [round(r * math.sin(t * 38 + i * 1.7), 1), round(r * math.cos(t * 44 + i * 2.3), 1)]; b[g] = round(14 * math.sin(t * 60 + i), 1)
         return K(round(t, 3), "lin", b=b, s=S)
-    REST, O = {b: 0 for b in ["swarm", "tail_1", "tail_2", "lantern"] + G_}, {b: [0, 0] for b in ["swarm"] + G_}
+    REST, O = {b: 0 for b in ["swarm", "tail_1", "tail_2", "lantern"] + G_}, {b: [0, 0] for b in ["swarm", "tail_1", "tail_2"] + G_}
     END_ = K(0.985, "io", b=REST, s=O)
     def run(path, n=56): return [frame(0.96 * i / n, *path(0.96 * i / n)) for i in range(1, n)] + [END_]
     def pour(t):
         if t < 0.30: v = ease(t / 0.30); return (-10 * v, -18 * v), -10 * v, (-16 * v, -20 * v), 1 + v, 0
-        if t < 0.50: v = ((t - 0.30) / 0.20) ** 1.6; return (-10 + 300 * v, -18 + 30 * v - 40 * math.sin(math.pi * v)), -10 + 34 * v, (-16 + 56 * v, -20 + 70 * v), 2, -12 * math.sin(math.pi * v)
-        if t < 0.68: v = (t - 0.50) / 0.18; return (290 + 12 * math.sin(v * 12), 12 + 14 * math.cos(v * 14)), 24 - 14 * v, (40 - 70 * v, 50 - 90 * v), 3, 8 * math.sin(v * 9) * (1 - v)
-        v = ease((t - 0.68) / 0.27); return (290 * (1 - v), 12 * (1 - v) - 50 * math.sin(math.pi * v)), 10 - 26 * math.sin(math.pi * v) - 10 * v, (-30 * (1 - v), -40 * (1 - v)), 3 - 2 * v, 0
+        if t < 0.50: v = ((t - 0.30) / 0.20) ** 1.6; return (-10 + 300 * v, -18 + 30 * v - 40 * math.sin(math.pi * v)), -10 + 34 * v, (-16 + 56 * v, -20 + 70 * v), 2, -12 * math.sin(math.pi * v), ease(v / 0.6)
+        if t < 0.68: v = (t - 0.50) / 0.18; return (290 + 12 * math.sin(v * 12), 12 + 14 * math.cos(v * 14)), 24 - 14 * v, (40 - 70 * v, 50 - 90 * v), 3, 8 * math.sin(v * 9) * (1 - v), 1.0
+        v = ease((t - 0.68) / 0.27); return (290 * (1 - v), 12 * (1 - v) - 50 * math.sin(math.pi * v)), 10 - 26 * math.sin(math.pi * v) - 10 * v, (-30 * (1 - v), -40 * (1 - v)), 3 - 2 * v, 0, 1 - ease(v)
     s.move("Pour off the Lantern", "pour", 2.6, run(pour),
         [cue("light", 0.34, "lantern", (118, 270), size=420, e="fire", hard=1.8, **{"for": 1.2}), *[cue("embers", round(0.34 + 0.03 * i, 3), "swarm", (100, 270), n=3, hard=0.5, col="2a2a1c") for i in range(5)], *[blood(round(0.51 + 0.035 * i, 3), -60 - 24 * (i % 3), 50, ((0.6 if i % 2 else -0.5), -0.4)) for i in range(5)], cue("fume", 0.52, "foe", (0, -80), till=0.66, every=0.03, size=90, go=40), cue("shake", 0.51, size=4, **{"for": 0.4})], impact=0.51, fx="melee", stand=True, over=[0.38, 0.84], **NO)
     def swell(t):
