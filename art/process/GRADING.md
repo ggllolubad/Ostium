@@ -51,6 +51,9 @@ Touch-ups: a sash a shade too bright, one fold that hangs a little stiff.
 - **Say what you did not see.** What was not looked at has not passed.
 - **The maker never grades his own work.** Cole's word stands over any grade: what he finds in play reopens the piece.
 
+### The menus have a closed list (Cole, 2027-01-01)
+For the seventeen menu screens: the faults named in rounds 1 to 4 are the whole list (`grades/menus/FINAL_LIST.md`). The next grader checks those, one by one, and adds only what a player would notice at normal size. No fresh search every round. This is for the menus; other kinds are graded as above until Cole says so there too.
+
 ### What a grade looks like
 `<piece>: <grade> | seen: <in game / film / size> | faults: <what, where> or none | touch-ups: <two at most> | not seen: <...>`
 A grade without these is not a grade. Every grader gets the same words: `GRADER_BRIEF.md`.
