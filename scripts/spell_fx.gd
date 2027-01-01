@@ -89,14 +89,14 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			Elements.drawn_in(layer, from, 110.0, 20, dur)
 	await layer.get_tree().create_timer(dur).timeout
 
-## Given, not thrown: what he holds itself goes over to a friend, unhurried, over any head in the way, and slows as it comes to him; there it closes about him (Elements.embrace).
+## Given, not thrown: what he holds itself goes over to a friend, unhurried, over any head in the way; there it runs on round him (Elements.embrace), which begins where this ends.
 ## `to`: the place beside him where it arrives. `crown`: the top of the giver's head: if it lies between the hand and the friend, the gift goes over it, never through him.
 static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Vector2.INF) -> void:
 	if not Elements.ok(layer):
 		return
 	var col := Elements.glow_of(e) if e != "void" else Color(0.55, 0.36, 0.85)
 	var id := "gift%d" % (randi() % 100000)
-	var up := Vector2(0, -clampf(from.distance_to(to) * 0.28, 40.0, 130.0))
+	var up := Vector2(0, -clampf(from.distance_to(to) * 0.28, 8.0, 130.0))
 	var ctrl := (from + to) * 0.5 + up
 	if crown != Vector2.INF and absf(to.x - from.x) > 1.0:
 		var u0 := (crown.x - from.x) / (to.x - from.x)
@@ -106,35 +106,48 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 					break
 				ctrl.y -= 40.0
 	var go := func(u: float) -> Vector2: return from.lerp(ctrl, u).lerp(ctrl.lerp(to, u), u)
-	var n := HandCourse.new()
-	layer.add_child(n)
-	n.position = from
-	n.set_course(e)
-	var dur := clampf(from.distance_to(to) / 480.0, 0.50, 0.80)
-	var last := [0.0, 0.0]
+	var L := from.distance_to(to)
+	if e == "lightning":      # it does not hang in the air between them: it leaps, and leaps again down the same way until the ring has taken it up
+		for i in 4:
+			Elements.stroke(layer, from, to, {"w": 1.8 if i != 1 else 2.8, "jag": 0.12, "forks": 3, "last": 0.14, "delay": 0.075 * i})
+		Elements.sparks(layer, to, 5, maxf(from.y, to.y) + 110.0, 0.5)
+		await layer.get_tree().create_timer(0.11, false).timeout
+		return
+	var dur := clampf(L / 520.0, 0.13, 0.72)
+	var px := 44.0
+	var n := Elements.Body.of(layer, e, px)
+	n.visible = true
+	var last := [0.0]
+	if e in ["water", "toxin"] and absf((ctrl - from).angle()) < 0.9:      # a jet out of the palm, and what rains from it
+		Elements.spurt(layer, from, 86.0, (ctrl - from).angle() * 0.5, 0.42, Elements.CLEAR if e == "water" else Elements.VENOM)
 	var tw := layer.create_tween()
 	tw.tween_method(func(x: float) -> void:
 		if not is_instance_valid(n):
 			return
-		var u := x * (2.0 - x) * 0.6 + x * 0.4      # it slows as it comes
+		var u := x * (1.25 - 0.25 * x)
 		var p: Vector2 = go.call(u)
-		n.position = p + Vector2(0, 14)
-		n.scale = Vector2.ONE * (0.95 - 0.70 * smoothstep(0.78, 1.0, x))      # it is used up by the ring that grows out of it: it gets less, it does not turn to glass
-		n.modulate.a = 1.0 - smoothstep(0.95, 1.0, x)
-		n.tick(maxf(0.0, (x - float(last[1])) * dur), n.global_position)
-		last[1] = x
-		if u - float(last[0]) > (0.09 if e != "void" else 0.045):
-			last[0] = u
-			var d: Vector2 = (go.call(minf(1.0, u + 0.03)) - p).normalized()
+		var d: Vector2 = ctrl.lerp(to, u) - from.lerp(ctrl, u)
+		n.go(p, d.angle(), lerpf(0.72, 1.0, smoothstep(0.0, 0.5, x)), 0.28 + p.distance_to(from) / 110.0, x * dur)
+		if u - float(last[0]) > 0.12 or float(last[0]) == 0.0:
+			last[0] = maxf(u, 0.001)
 			match e:
-				"fire": Elements.embers(layer, p, 3, 0.25, -d, 60.0)
+				"fire": Elements.embers(layer, p, 3, 0.25, -d.normalized(), 60.0)
 				"frost": Elements.smoke(layer, p, 48.0, 0.7, Elements.COLD, {"rise": Vector2(0, 16), "from": 4.0})
-				"lightning": Elements.stroke(layer, p, go.call(maxf(0.0, u - 0.12)), {"w": 1.0, "jag": 0.16, "forks": 1, "last": 0.09})
-				"water", "toxin": Elements.drip(layer, p + Vector2(0, 10), maxf(from.y, to.y) + 120.0, 0.0, Elements.CLEAR if e == "water" else Elements.VENOM)
+				"water", "toxin": Elements.drip(layer, p + Vector2(0, 8), maxf(from.y, to.y) + 120.0, 0.0, Elements.CLEAR if e == "water" else Elements.VENOM)
 				"void": Elements.drawn_in(layer, p, 60.0, 5, 0.3)
 		if RoomLight.active:
 			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, dur)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))
 	tw.tween_callback(func(): if is_instance_valid(n): n.queue_free())
 	n.tree_exiting.connect(func(): RoomLight.fx_clear(id))
-	await layer.get_tree().create_timer(maxf(0.01, dur - 0.10), false).timeout      # the ring is begun while the last of the handful is still going out: one after the other left a frame with neither
+	await layer.get_tree().create_timer(maxf(0.01, dur - 0.034), false).timeout      # the ring's head is there in the frame this one goes
+
+## His own power: what he holds goes down to the floor before him, runs round his feet and climbs about him to his shoulders.
+static func round_himself(layer: Node, v, feet: Vector2, e: String, wide: float, tall: float) -> void:
+	await gift(layer, held_at(v), Elements.ring_at(feet, wide, tall, v.facing, 0.10), e)
+	if Elements.ok(layer) and is_instance_valid(v):
+		Elements.embrace(layer, Elements.behind(v), feet, e, wide, tall, v.facing, {"low": 0.10, "high": 1.02, "dur": 1.5})
+
+## Where what he holds is, on the board: in the one hand that holds it, whichever hand the move is done with.
+static func held_at(v) -> Vector2:
+	return v.position + v.sprite.position + v.course.position + Vector2(0, -20.0 * v.bone.ds) if v.course != null else v.position + v.hand_point()

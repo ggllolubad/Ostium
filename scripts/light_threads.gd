@@ -10,20 +10,32 @@ var a := Vector2.ZERO
 var b := Vector2.ZERO
 var dur := 0.3
 var sand := false
+var soft := false      # for a friend: it comes to rest over him, nothing strikes
+var under: Node2D      # the same threads in amber, laid on and not added: light added to a bright window was not to be seen
 var t := 0.0
 var _way := []       # one for each thread: [rise, side, late, phase]
 var _bits := []      # what is left at the place it struck: [pos, vel, life, size]
 var _landed := false
 var _rng := RandomNumberGenerator.new()
 
-static func send(layer: Node, from: Vector2, to: Vector2, secs: float, is_sand := false, big := false) -> void:
+class Under extends Node2D:
+	var of: Node2D
+	func _draw() -> void:
+		of.draw_under(self)
+
+static func send(layer: Node, from: Vector2, to: Vector2, secs: float, is_sand := false, big := false, gentle := false) -> void:
 	var n := Self.new()
 	n.a = from
 	n.b = to
 	n.dur = secs
 	n.sand = is_sand
+	n.soft = gentle
 	n.z_index = 6
 	if not is_sand:
+		n.under = Under.new()
+		n.under.of = n
+		n.under.show_behind_parent = true
+		n.add_child(n.under)
 		var m := CanvasItemMaterial.new()
 		m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		n.material = m
@@ -32,7 +44,7 @@ static func send(layer: Node, from: Vector2, to: Vector2, secs: float, is_sand :
 		for i in (520 if big else 380):
 			n._way.append([n._rng.randfn(1.0, 0.045), n._rng.randfn(0.0, 0.42), n._rng.randf_range(0.0, 0.46), n._rng.randf() * 0.7, n._rng.randf_range(0.7, 1.35)])
 	else:
-		for i in (8 if big else 6):
+		for i in (13 if big else 8):
 			n._way.append([n._rng.randf_range(0.82, 1.16), n._rng.randf_range(-1.0, 1.0), n._rng.randf_range(0.0, 0.16), n._rng.randf() * TAU, n._rng.randf_range(0.7, 1.3)])
 	layer.add_child(n)
 	await layer.get_tree().create_timer(secs * 1.16).timeout
@@ -48,7 +60,7 @@ func _process(delta: float) -> void:
 	t += delta
 	if not _landed and t >= dur * 1.16:
 		_landed = true
-		for i in (130 if sand else 22):
+		for i in (130 if sand else (0 if soft else 20)):
 			var ang := _rng.randf_range(-PI * 0.95, -PI * 0.05)
 			_bits.append([b + Vector2(_rng.randf_range(-9, 9), _rng.randf_range(-12, 12)), Vector2(cos(ang), sin(ang)) * (_rng.randf_range(20, 130) if sand else _rng.randf_range(40, 190)), _rng.randf_range(0.35, 0.8), _rng.randf_range(0.6, 1.2) if sand else _rng.randf_range(0.5, 1.1)])
 	for q in _bits:
@@ -59,6 +71,18 @@ func _process(delta: float) -> void:
 	if t > dur * 1.16 + 0.9:
 		queue_free()
 	queue_redraw()
+	if under != null:
+		under.queue_redraw()
+
+func draw_under(on: Node2D) -> void:
+	for w in _way:
+		var s := _span(w)
+		if s.y > 0.0 and s.x < 0.999:
+			_thread(w, s.x, s.y, 5.5 * float(w[4]), Color(0.62, 0.34, 0.07, 0.30), on)
+			_thread(w, s.x, s.y, 2.6 * float(w[4]), Color(0.86, 0.55, 0.16, 0.80), on)
+
+func _span(w: Array) -> Vector2:
+	return Vector2(clampf((t / dur - float(w[2]) - 0.46) / 0.9, 0.0, 1.0), clampf((t / dur - float(w[2])), 0.0, 1.0))
 
 func _draw() -> void:
 	if sand:
@@ -88,15 +112,15 @@ func _draw() -> void:
 			_thread(w, tail, head, 6.5 * float(w[4]), Color(GOLD, 0.16))
 			_thread(w, tail, head, 3.0 * float(w[4]), Color(GOLD, 0.42))
 			_thread(w, tail, head, 1.3 * float(w[4]), Color(PALE, 0.95))
-			if head < 1.0:
-				draw_circle(_point(w, head), 3.4, Color(PALE, 0.5))
 	for q in _bits:
 		if q[2] <= 0.0:
 			continue
 		if sand:
 			draw_circle(q[0], q[3], Color(0.80, 0.69, 0.48, minf(0.95, q[2] * 3.0)))
 		else:      # splinters of light, thin ones (a dozen white discs were beads)
-			draw_line(q[0] - (q[1] as Vector2) * 0.085, q[0], Color(PALE, minf(0.85, q[2] * 1.6)), q[3] * 1.3, true)
+			var v_: Vector2 = q[1]
+			var k_ := minf(1.0, float(q[2]) * 2.2)
+			Elements.wisp(self, PackedVector2Array([q[0] - v_ * 0.075 * k_, q[0] - v_ * 0.045 * k_ + v_.orthogonal() * 0.006, q[0] - v_ * 0.018 * k_ + v_.orthogonal() * 0.005, q[0]]), q[3] * 2.3 * k_, Color(GOLD.lerp(PALE, k_), 0.9), true)
 	if _landed and not sand:      # a soft bloom where it goes in, no ring
 		var s := (t - dur * 1.16) / 0.5
 		if s < 1.0:
@@ -104,7 +128,7 @@ func _draw() -> void:
 				draw_circle(b, lerpf(10.0, 58.0, sqrt(s)) * (1.0 - i / 8.0), Color(GOLD, 0.075 * (1.0 - s)))
 
 ## A thread from u0 to u1 of its way: nothing at the tail, full just behind its head, and a point in front.
-func _thread(w: Array, u0: float, u1: float, wide: float, col: Color) -> void:
+func _thread(w: Array, u0: float, u1: float, wide: float, col: Color, on: Node2D = null) -> void:
 	const N := 22
 	var up := PackedVector2Array()
 	var dn := PackedVector2Array()
@@ -120,4 +144,4 @@ func _thread(w: Array, u0: float, u1: float, wide: float, col: Color) -> void:
 		var f := float(i) / N
 		var c0 := Color(col, col.a * f)
 		var c1 := Color(col, col.a * (f + 1.0 / N))
-		draw_primitive(PackedVector2Array([up[i], up[i + 1], dn[i + 1], dn[i]]), PackedColorArray([c0, c1, c1, c0]), PackedVector2Array())
+		(on if on != null else self).draw_primitive(PackedVector2Array([up[i], up[i + 1], dn[i + 1], dn[i]]), PackedColorArray([c0, c1, c1, c0]), PackedVector2Array())

@@ -464,6 +464,10 @@ class Shards extends Node2D:
 	var bits: Array = []      # [place, speed, angle, spin, size, tilt, life]
 	var col := Color(0.62, 0.76, 0.72)
 	var floor_y := INF
+	var solid := false      # lumps of ice, of stone; not panes of glass
+	var long := false       # splinters
+	var wide := 0.0         # how deep the strip of floor is that they come to lie on, px
+	var till := 1.1
 	var t := 0.0
 	func _process(delta: float) -> void:
 		t += delta
@@ -472,14 +476,56 @@ class Shards extends Node2D:
 			b[0] = (b[0] as Vector2) + (b[1] as Vector2) * delta
 			b[2] = float(b[2]) + float(b[3]) * delta
 			b[5] = float(b[5]) + float(b[3]) * 0.8 * delta
-			if b[0].y > floor_y and b[1].y > 0.0:
-				b[0].y = floor_y
+			var fl := floor_y + (float(b[7]) * wide if b.size() > 7 else 0.0)
+			if b[0].y > fl and b[1].y > 0.0:
+				b[0].y = fl
+				if absf(b[1].y) < 90.0:      # it lies
+					b[1] = Vector2.ZERO
+					b[3] = 0.0
 				b[1] = Vector2(b[1].x * 0.45, -b[1].y * 0.28)
 				b[3] = float(b[3]) * 0.5
-		if t > 1.1:
+		if t > till:
 			queue_free()
 		queue_redraw()
+	## A lump: six corners, no two lumps alike, and three faces that meet in it; each face is as light as it is turned, and it gets smaller as it goes, never paler.
+	func _lump(b: Array) -> void:
+		var k := 1.0 - smoothstep(float(b[6]) * 0.75, float(b[6]) + 0.12, t)
+		var s := float(b[4]) * k * 0.85
+		if s < 0.5:
+			return
+		var q := float(b[6]) * 9.0
+		var X := Transform2D(float(b[2]), b[0])
+		if long:      # a splinter: three times as long as it is thick, split at its ends, pale where it broke
+			var r_ := 0.5 + 0.5 * sin(float(b[2]) * 2.0 + q)
+			var w := PackedVector2Array([X * Vector2(-s * 1.5, -s * 0.10), X * Vector2(-s * 0.7, -s * (0.30 + 0.1 * sin(q))), X * Vector2(s * 1.2, -s * 0.26), X * Vector2(s * (1.7 + 0.5 * sin(q * 2.0)), s * 0.05), X * Vector2(s * 0.9, s * 0.24), X * Vector2(-s * 1.1, s * 0.30)])
+			draw_colored_polygon(w, Color(col * lerpf(0.65, 1.25, r_), 1.0))
+			if s > 2.0:
+				draw_line(X * Vector2(-s * 0.9, 0.0), X * Vector2(s * 1.1, s * 0.02), Color(col.lightened(0.35), 0.7), maxf(0.7, s * 0.10), true)
+				draw_line(X * Vector2(-s * 1.1, s * 0.30), X * Vector2(s * 0.9, s * 0.24), Color(col.darkened(0.75), 0.75), maxf(0.7, s * 0.10), true)
+			return
+		var v := PackedVector2Array()
+		for i in 6:
+			var a := TAU * i / 6.0 + 0.35 * sin(q * 3.0 + i * 2.1)
+			v.append(X * (Vector2(cos(a) * (1.0 + 0.45 * sin(q)), sin(a) * 0.72) * s * (0.82 + 0.28 * sin(q * 5.0 + i * 1.7))))
+		if s < 2.2:
+			draw_colored_polygon(v, Color(col, 0.85))
+			return
+		var mid := X * (Vector2(cos(float(b[5])), sin(float(b[5])) * 0.7) * s * 0.34)
+		for f in 3:
+			var turned := 0.5 + 0.5 * sin(float(b[2]) + TAU * f / 3.0 + 0.9)
+			var face := PackedVector2Array([mid, v[f * 2], v[f * 2 + 1], v[(f * 2 + 2) % 6]])
+			if Geometry2D.triangulate_polygon(face).is_empty():
+				continue
+			draw_colored_polygon(face, Color((col * lerpf(0.50, 1.20, turned)).lerp(Color(1, 1, 1), 0.45 * pow(turned, 8.0)), 0.90))
+		if s > 3.5 and col.b < col.r * 1.05:      # (ice has no line round it: there it was a pane in a frame)
+			var edge := v.duplicate()
+			edge.append(v[0])
+			draw_polyline(edge, Color(col.r * 0.26, col.g * 0.34, col.b * 0.36, 0.60), 0.8, true)
 	func _draw() -> void:
+		if solid:
+			for b in bits:
+				_lump(b)
+			return
 		for b in bits:
 			var k := 1.0 - smoothstep(float(b[6]) * 0.75, float(b[6]) + 0.12, t)
 			if k <= 0.0:
@@ -567,19 +613,46 @@ class Mantle extends Node2D:
 	var feet := Vector2.ZERO
 	var size := Vector2(100, 170)
 	var t := 0.0
-	var dur := 1.15
+	var dur := 1.45
 	var front := false
 	var ways: Array = []      # [angle, late, width, wave]
 	func _pt(w: Array, u: float) -> Vector2:
 		var a := float(w[0]) + 0.5 * u
-		var r := size.x * (0.10 + 0.96 * pow(smoothstep(0.0, 0.62, u), 0.75)) + 3.0 * sin(u * 14.0 + float(w[3]) + t * 5.0) * u
+		var r := size.x * (0.10 + 0.96 * pow(smoothstep(0.0, 0.34, u), 0.70)) + 3.0 * sin(u * 14.0 + float(w[3]) + t * 5.0) * u
 		return feet + Vector2(cos(a) * r, sin(a) * r * 0.21 - size.y * 1.34 * (1.0 - u * u * 0.35 - u * 0.65))
 	func _process(delta: float) -> void:
 		t += delta
 		if t > dur + 0.1:
 			queue_free()
 		queue_redraw()
+	func _veil() -> void:      # between thread and thread the light hangs as cloth does, in folds
+		for j in ways.size() - 1:
+			var w: Array = ways[j]
+			var w2: Array = ways[j + 1]
+			var x := (t - maxf(float(w[1]), float(w2[1]))) / (dur - 0.2)
+			var head := clampf(x * 2.1, 0.0, 1.0)
+			var tail := clampf(x * 1.9 - 0.85, 0.0, 1.0)
+			if head <= tail:
+				continue
+			var n := 14
+			for m in 3:      # three folds to a breadth
+				var f0 := m / 3.0
+				var f1 := (m + 1) / 3.0
+				for i in n:
+					var u0 := lerpf(tail, head, float(i) / n)
+					var u1 := lerpf(tail, head, float(i + 1) / n)
+					var a0 := _pt(w, u0).lerp(_pt(w2, u0), f0)
+					var b0 := _pt(w, u0).lerp(_pt(w2, u0), f1)
+					var a1 := _pt(w, u1).lerp(_pt(w2, u1), f0)
+					var b1 := _pt(w, u1).lerp(_pt(w2, u1), f1)
+					var k0 := sin(PI * clampf((i + 0.5) / n, 0.0, 1.0)) * (0.55 if front else 1.0)
+					var l0 := 0.07 + 0.25 * (0.5 + 0.5 * sin(float(w[3]) * 3.0 + f0 * TAU + u0 * 3.0 + t * 2.0))
+					var l1 := 0.07 + 0.25 * (0.5 + 0.5 * sin(float(w[3]) * 3.0 + f1 * TAU + u0 * 3.0 + t * 2.0))
+					if f1 > 0.99:      # (edge to edge with the next breadth)
+						l1 = 0.07 + 0.25 * (0.5 + 0.5 * sin(float(w2[3]) * 3.0 + u0 * 3.0 + t * 2.0))
+					draw_primitive(PackedVector2Array([a0, a1, b1, b0]), PackedColorArray([Color(1.0, 0.80, 0.44, l0 * k0), Color(1.0, 0.80, 0.44, l0 * k0), Color(1.0, 0.80, 0.44, l1 * k0), Color(1.0, 0.80, 0.44, l1 * k0)]), PackedVector2Array())
 	func _draw() -> void:
+		_veil()
 		for w in ways:
 			var x := (t - float(w[1])) / (dur - 0.2)
 			var head := clampf(x * 2.1, 0.0, 1.0)
@@ -595,8 +668,9 @@ class Mantle extends Node2D:
 				var f := float(i) / n
 				run.append(_pt(w, lerpf(tail, head, f)))
 				var al := sin(PI * minf(1.0, f * 1.02)) * k
+				al *= 1.0 - smoothstep(0.35, 0.80, tail)      # (what was left of each at his feet was a row of matches)
 				c0.append(Color(1.0, 0.78, 0.40, 0.20 * al))
-				c1.append(Color(1.0, 0.93, 0.74, 0.85 * al))
+				c1.append(Color(1.0, 0.90, 0.66, 0.60 * al))
 			draw_polyline_colors(run, c0, float(w[2]) * 4.6, true)
 			draw_polyline_colors(run, c1, float(w[2]), true)
 
@@ -610,5 +684,77 @@ static func mantle(layer: Node, back: Node, feet_: Vector2, size: Vector2) -> vo
 		m.front = front
 		m.material = ElemFx._additive()
 		for i in (7 if front else 9):
-			m.ways.append([(0.0 if front else PI) + PI * (i + 0.5 + randf_range(-0.2, 0.2)) / (7 if front else 9), randf() * 0.16, randf_range(0.9, 1.7), randf() * TAU])
+			m.ways.append([(0.0 if front else PI) + PI * (i + 0.5 + randf_range(-0.2, 0.2)) / (7 if front else 9), randf() * 0.10, randf_range(0.7, 1.3), randf() * TAU])
 		(layer if front else back).add_child(m)
+
+# ------------------------------------------------------------------ light that is drawn in
+## Threads of light out of the air (or out of one place, `out_of`) that bend in to a point and go into it: what heals, what is given back. They come one after another; the last is the brightest.
+class Gather extends Node2D:
+	var to: Callable
+	var ways: Array = []      # [from, bend, late, width]
+	var t := 0.0
+	var dur := 0.5
+	var col := Color(1.0, 0.84, 0.50)
+	func _ready() -> void:
+		material = ElemFx._additive()
+	func _process(delta: float) -> void:
+		t += delta
+		if t > dur * 2.2:
+			queue_free()
+		queue_redraw()
+	func _draw() -> void:
+		var b: Vector2 = to.call()
+		if b == Vector2.INF:
+			return
+		for w in ways:
+			var u := (t - float(w[2])) / dur
+			if u <= 0.0 or u >= 1.35:
+				continue
+			var a: Vector2 = w[0]
+			var m := a.lerp(b, 0.45) + (b - a).orthogonal() * float(w[1])
+			var run := PackedVector2Array()
+			for i in 15:
+				var x := clampf(u * u * 0.6 + u * 0.55 - 0.50 * (1.0 - i / 14.0), 0.0, 1.0)
+				run.append(a.lerp(m, x).lerp(m.lerp(b, x), x))
+			var k := 0.35 + 0.65 * clampf(u, 0.0, 1.0)      # brightest as it goes in
+			Elements.wisp(self, run, float(w[3]) * 5.5, Color(col, 0.17 * k), true)
+			Elements.wisp(self, run, float(w[3]) * 1.5, Color(col.lerp(Color(1.0, 0.95, 0.82), 0.6 * k), 0.9 * k), true)
+			if u > 0.9 and u < 1.2:
+				draw_texture_rect(ElemFx._glow(), Rect2(b - Vector2(16, 16), Vector2(32, 32)), false, Color(col, 0.30 * (1.0 - absf(u - 1.05) / 0.15)))
+
+static func gather(layer: Node, to: Callable, n: int, far: float, o := {}) -> void:
+	if not Elements.ok(layer):
+		return
+	var g := Gather.new()
+	g.to = to
+	g.dur = float(o.get("dur", 0.5))
+	g.col = o.get("col", g.col)
+	var c: Vector2 = to.call()
+	for i in n:
+		var a := TAU * (i + randf_range(-0.3, 0.3)) / n
+		var from: Vector2 = (o.out_of as Vector2) + Vector2(randf_range(-16, 16), randf_range(-34, 34)) if o.has("out_of") else c + Vector2(cos(a), sin(a) * 0.8) * far * randf_range(0.7, 1.15)
+		g.ways.append([from, randf_range(0.16, 0.42) * (1.0 if not o.has("out_of") or i % 2 == 0 else -1.0), randf() * float(o.get("over", 0.45)), randf_range(0.8, 1.5) * float(o.get("thin", 1.0))])
+	layer.add_child(g)
+
+# ------------------------------------------------------------------ stone
+## The floor itself is set up before somebody: a crack runs over the stones from whoever does it, and where it ends their slabs break up out of the ground, stand there, and sink in rubble.
+static func slabs(layer: Node, from: Vector2, feet: Vector2, f: float, tall: float) -> void:
+	if not Elements.ok(layer):
+		return
+	var at := feet + Vector2(62.0 * f, 4)
+	var n := clampi(int(from.distance_to(at) / 46.0), 1, 7)
+	for i in n:      # it runs there under the floor
+		if not Elements.ok(layer):
+			return
+		var q := from.lerp(at, (i + 0.5) / n)
+		BlowFx.step(layer, q + Vector2(0, 2), 96.0, Color("9a8f7c"))
+		ElemFx.shards(layer, q, Color(0.46, 0.45, 0.41), 2, {"dir": -PI / 2, "spread": 0.8, "vmin": 70.0, "vmax": 190.0, "smin": 2.0, "smax": 5.0, "floor": q.y + 3.0, "from": 16.0})
+		await Elements.wait(layer, 0.028)
+	if not Elements.ok(layer):
+		return
+	var stone := {"stone": true, "col": Color(0.47, 0.47, 0.43), "rime": 0.0, "hold": 0.95}
+	Elements.spikes(layer, at + Vector2(-3.0 * f, 2), tall, 4, stone.merged({"wide": 0.24, "lean": 0.16 * f, "squat": true}))
+	Elements.spikes(layer, at + Vector2(10.0 * f, 9), tall * 0.58, 5, stone.merged({"wide": 0.46, "lean": 0.10 * f, "delay": 0.04, "squat": true}))
+	BlowFx.dust(layer, at, 330.0, Color("9a8f7c"))
+	ElemFx.shards(layer, at, Color(0.46, 0.45, 0.41), 12, {"dir": -PI / 2, "spread": 1.0, "vmin": 110.0, "vmax": 380.0, "smin": 2.5, "smax": 7.0, "floor": at.y + 5.0, "from": 40.0})
+	Vfx.shake(layer.get_parent(), 3.0, 0.16)

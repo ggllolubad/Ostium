@@ -8,12 +8,13 @@ uniform vec2 box = vec2(150.0, 190.0);      // size of the picture in its own px
 uniform vec2 root = vec2(75.0, 165.0);
 uniform int count = 1;
 uniform vec4 at[6];        // foot x, y (from the root, y up), length, half width
-uniform vec4 set_[6];      // lean (rad, right), tilt toward us (rad), turn about itself (rad), 1: pointed at both ends
+uniform vec4 set_[6];      // lean (rad, right), tilt toward us (rad), turn about itself (rad), and what it is: 0 grown, rooted, with a point; 1 pointed at both ends; 2 rooted and broken off; 3 a broken piece; 4 an icicle
 uniform float seed = 0.0;
 uniform float rime = 1.0;          // hoar about the roots
 uniform float fade = 1.0;
 uniform vec4 ice_col : source_color = vec4(0.80, 0.92, 0.96, 1.0);      // (not "tint": RoomLight sets one of its own on every material)
 uniform float bend = 15.0;
+uniform float stone = 0.0;          // 1: not ice but the floor's own stone, broken up
 uniform float milk = 0.45;          // how clouded: 0 like glass
 varying vec2 world;
 void vertex() { world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
@@ -39,14 +40,20 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 		vec3 O = vec3(q, 0.0);
 		for (int k = 0; k < 6; k++) {
 			float h = fhash(vec2(float(k) + 3.0, float(i) + seed)), a = set_[i].z + (float(k) + 0.35 * (h - 0.5)) * 1.0471976;
-			vec3 r = u * cos(a) + v * sin(a);
-			plane(r, W * (0.78 + 0.4 * h), O, t0, t1, n0, n1, t0b, t1b);
+			vec3 r = u * cos(a) + v * sin(a); float what = set_[i].w, flat_ = what > 1.5 && what < 3.5 ? 0.50 + 0.75 * abs(cos(a * 1.0 + 1.3 * h)) : 1.0;      // (broken ice is plates and wedges, not prisms)
+			if (what > 3.5) { vec3 c_ = normalize(r + ax * (W * (0.85 + 0.3 * h) / L)); plane(c_, dot(c_, ax * L), O, t0, t1, n0, n1, t0b, t1b); continue; }
+			plane(r, W * (0.78 + 0.4 * h) * flat_, O, t0, t1, n0, n1, t0b, t1b);
+			if (what > 1.5) {      // where it broke: two or three slanting faces, never a point over the middle
+				if (k < 3) { float b_ = 6.28 * fhash(vec2(float(k) + 21.0, float(i) + seed)) , s_ = 0.35 + 0.95 * h; vec3 e_ = normalize(ax + (u * cos(b_) + v * sin(b_)) * s_); plane(e_, dot(e_, ax * L * (1.0 - 0.16 * float(k))), O, t0, t1, n0, n1, t0b, t1b);
+					if (what > 2.5) { vec3 f_ = normalize(-ax + (u * cos(b_ + 2.0) + v * sin(b_ + 2.0)) * s_); plane(f_, -dot(f_, -ax * L * 0.10 * float(k)) * 0.0 + dot(f_, ax * L * 0.12 * float(k)), O, t0, t1, n0, n1, t0b, t1b); } }
+				continue;
+			}
 			float h2 = fhash(vec2(float(k) + 11.0, float(i) + seed * 1.7)), g = 0.42 + 0.30 * h2;      // the point's faces, never even
 			vec3 m = normalize(r * cos(g) * 1.0 + ax * sin(g));
 			plane(m, dot(m, ax * L), O, t0, t1, n0, n1, t0b, t1b);
-			if (set_[i].w > 0.5) { vec3 m2 = normalize(r * cos(g * 0.8) - ax * sin(g * 0.8)); plane(m2, 0.0, O, t0, t1, n0, n1, t0b, t1b); }
+			if (what > 0.5) { vec3 m2 = normalize(r * cos(g * 0.8) - ax * sin(g * 0.8)); plane(m2, 0.0, O, t0, t1, n0, n1, t0b, t1b); }
 		}
-		if (set_[i].w < 0.5) { plane(-ax, W * 0.6, O, t0, t1, n0, n1, t0b, t1b); }
+		if (set_[i].w < 0.5 || (set_[i].w > 1.5 && set_[i].w < 2.5) || set_[i].w > 3.5) { plane(-ax, W * 0.6, O, t0, t1, n0, n1, t0b, t1b); }
 		if (t1 > t0 && t0 > -5e3) {
 			float z = t0;
 			hid += (t1 - t0);
@@ -58,8 +65,8 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 	}
 	float hoar = 0.0;
 	if (rime > 0.0) {      // needles of hoar about the roots
-		float r = length(p * vec2(1.0, 1.5) - vec2(0.0, 1.0)), th = atan(p.y, p.x);
-		float w = 13.0 + 7.0 * fnoise(vec2(th * 6.0 + seed, 1.0)) + 5.0 * fnoise(vec2(th * 17.0, seed));
+		float r = length(p * vec2(0.62, 2.6) - vec2(0.0, 1.0));      // (it lies on what they grow out of: round, it was a thistle)
+		float w = 11.0 + 9.0 * ffbm(p * vec2(0.20, 0.34) + seed);
 		hoar = smoothstep(w + 3.0, w - 6.0, r) * (0.55 + 0.6 * fnoise(p * 0.8 + seed)) * rime;
 	}
 	float body = best < 5e3 ? smoothstep(0.0, 0.35, skin) : 0.0;
@@ -72,7 +79,7 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 		vec3 back = textureLod(screen_texture, scr - off * cpx * bend * 0.3, 0.0).rgb;      // (hardly moved: no drawing behind it is bent)
 		c = back * exp(-vec3(0.020, 0.009, 0.006) * min(hid, 60.0));
 		vec3 n = N0;
-		vec3 face = up * max(n.y, 0.0) * 1.15 + (n.x > 0.0 ? rt : lt) * abs(n.x) * 0.9 + fr * max(n.z, 0.0) * 0.72 + side_of(suv, 3) * max(-n.y, 0.0) * 0.4 + bk * 0.2;
+		vec3 face = up * max(n.y, 0.0) * 0.98 + (n.x > 0.0 ? rt : lt) * abs(n.x) * 0.9 + fr * max(n.z, 0.0) * 0.72 + side_of(suv, 3) * max(-n.y, 0.0) * 0.4 + bk * 0.2;
 		vec3 all = max(max(up, bk), max(rt, lt));
 		face = face * 0.62 + (up + rt + lt + fr + bk) * 0.075 + all * 0.10;      // light that enters by any face wanders about in it: ice glows with whatever is brightest near it
 		face = mix(face, vec3(dot(face, vec3(0.30, 0.55, 0.15))), 0.4);      // it keeps some of its own cold colour in a warm room
@@ -84,8 +91,15 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 		float F = 0.04 + 0.96 * pow(1.0 - clamp(n.z, 0.0, 1.0), 4.0);
 		c += (face * 0.7 + bk * 0.3) * F * 0.5;
 		// each face shines as one, when it is turned right; the back faces glint through
-		c += 0.7 * (up + bk * 0.5) * (smoothstep(0.90, 0.995, dot(n, normalize(vec3(-0.25, 0.62, 0.74)))) * 0.55 + smoothstep(0.93, 1.0, dot(vec3(N1.x, N1.y, -N1.z), normalize(vec3(0.35, 0.5, 0.79)))) * 0.25);
+		c += 0.52 * (up + bk * 0.5) * (smoothstep(0.90, 0.995, dot(n, normalize(vec3(-0.25, 0.62, 0.74)))) * 0.55 + smoothstep(0.93, 1.0, dot(vec3(N1.x, N1.y, -N1.z), normalize(vec3(0.35, 0.5, 0.79)))) * 0.25);
 		c += (up * 0.7 + fr * 0.3 + T * 0.6) * (smoothstep(0.9 * fat, 0.0, edge) * 0.20 + smoothstep(0.8 * fat, 0.0, edge2) * 0.05);
+		if (stone > 0.5) {
+			float grain = ffbm(lp * vec2(0.16, 0.13) + seed), pits = smoothstep(0.60, 0.72, ffbm(lp * 0.34 + 5.0 + seed)), crack_ = smoothstep(0.030, 0.008, abs(ffbm(lp * vec2(0.055, 0.035) + 3.0 + seed) - 0.5));
+			vec3 f_ = up * max(n.y, 0.0) * 1.05 + (n.x > 0.0 ? rt : lt) * abs(n.x) * 0.85 + fr * max(n.z, 0.0) * 0.55 + (up + rt + lt + fr) * 0.05 + T * 0.8;
+			c = ice_col.rgb * f_ * (0.66 + 0.62 * grain) * (1.0 - 0.35 * pits) * (1.0 - 0.75 * crack_);
+			c = mix(c, c * 1.35 + 0.02, smoothstep(1.6 * fat, 0.4 * fat, edge) * smoothstep(0.35, 0.6, grain));      // worn pale along its edges
+			c *= mix(0.16, 1.0, smoothstep(0.0, 0.95, skin));      // and ink round it
+		}
 		c *= mix(0.66, 1.0, smoothstep(0.0, 0.7, skin));      // it darkens where it turns away, as glass does
 	}
 	vec3 white = vec3(0.86, 0.92, 0.95) * (up * 0.75 + fr * 0.25 + thrown_on(world, vec3(0.0, -0.4, 0.9), 0.0)) * (0.72 + 0.4 * fnoise(p * 1.3));

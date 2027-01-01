@@ -659,7 +659,7 @@ func _feed_trail(dt: float) -> void:
 		e[1] = hold.lerp(e[2], maxf(float(said.get("from", 0.0)), 1.0 - 130.0 / long) if not said.has("from") else float(said.from))
 	trail.strength = float(said.get("ink", 1.0))
 	var xf: Transform2D = Transform2D(0.0, sprite.position) * bone._root() * bone.bone_xform(String(e[0]), {})
-	trail.feed(xf * (e[1] as Vector2), xf * (e[2] as Vector2), dt if mp.stop <= 0.0 else 0.0, on)
+	trail.feed(xf * (e[1] as Vector2), xf * (e[2] as Vector2), dt if mp.stop <= 0.0 else 0.0, on, dt)
 
 ## Which way its weapon was going when it last went fast: the way a cut opens and blood flies.
 func blow_way(point := false) -> Vector2:
@@ -1266,7 +1266,7 @@ func _held_light() -> void:
 	var I: float = {"fire": 1.25, "frost": 0.45, "lightning": 1.0, "water": 0.22, "toxin": 0.34, "void": -0.5}.get(e, 0.5)
 	var at := hand_point()
 	if course != null:      # the light is the thing in the hand itself: as bright as it is now, and where it is
-		I *= course.glow * course.power
+		I *= course.glow * course.power * clampf(course.scale.x / maxf(0.01, bone.ds), 0.0, 1.0)      # (an empty palm gives no light: a black cloud stood over his hand after he had given the void away)
 		at = sprite.position + course.position + Vector2(0, -34.0 * bone.ds)
 	RoomLight.fx_set(id, get_global_transform() * at, Elements.glow_of(e), I, 330.0 if e in ["fire", "lightning"] else 210.0, 6.0)
 

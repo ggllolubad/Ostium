@@ -63,6 +63,7 @@ func _initialize() -> void:
 	quit()
 
 func _ready_all() -> void:
+	StageLight.stains = []      # what the last effect left on the floor is not this one's (a grader took the fire's embers for the lightning's, 2027-01-01)
 	for e in m.s.enemies:
 		e.max_hp = 400
 		e.hp = 400
@@ -88,7 +89,7 @@ func _hero(key: String) -> Dictionary:
 			return h
 	return {}
 
-func _done(who: String, what: String, f0: int, still := 34) -> void:
+func _done(who: String, what: String, f0: int, still := 50) -> void:
 	for k in still:      # until it has gone
 		await process_frame
 	print("move ", who, " | ", what, " | ", f0 - n0, " | ", Engine.get_process_frames() - n0)
@@ -112,8 +113,10 @@ func _say(c: String) -> void:
 		await process_frame
 	var f0 := Engine.get_process_frames()
 	var who: Dictionary = m.s.heroes[1 % m.s.heroes.size()]
+	if c == "death":
+		m.s.enemies[0].hp = 0      # (with life left it was given a new figure at once, which stood where the other fell)
 	m.s.events = [{"heal": {"t": "heal", "unit": who.id, "n": 8}, "stress": {"t": "stress", "unit": who.id, "n": 9}, "block": {"t": "block", "unit": who.id, "n": 7},
-		"wound": {"t": "dmg", "unit": who.id, "n": 9, "blocked": 0}, "death": {"t": "death", "unit": m.s.enemies[-1].id}}[c]]
+		"wound": {"t": "dmg", "unit": who.id, "n": 9, "blocked": 0}, "death": {"t": "death", "unit": m.s.enemies[0].id}}[c]]
 	await m._play_events()
 	await _done("say", c, f0)
 

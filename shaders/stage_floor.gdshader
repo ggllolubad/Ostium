@@ -144,6 +144,10 @@ void fragment() {
 		vec2 q = (p.xz - stain[i].xy); float r = length(q) / max(stain[i].z, 0.01), an = nse(p.xz * 5.0 + float(i) * 9.0) * 0.6 + nse(p.xz * 14.0) * 0.3;
 		float s = smoothstep(1.0, 0.72, r + (an - 0.45) * 0.75) * stain_k[i], w = stain[i].w;
 		if (w < 1.5) { wetness = max(wetness, s * 0.95); keep *= mix(1.0, 0.60, s); }
+		else if (w > 5.5) {      // lightning: burnt along the way it ran, in thin crooked branches, that glimmer blue for a moment and are soot then
+			vec2 q_ = p.xz * 9.0 + (vec2(nse(p.xz * 14.0), nse(p.xz * 14.0 + 9.0)) - 0.5) * 2.2; float br = min(abs(nse(q_ * 0.5) - 0.5), abs(nse(q_ * 0.9 + 4.0) - 0.5) * 1.3), ln = smoothstep(0.055, 0.012, br) * s;
+			keep *= mix(vec3(1.0), vec3(0.34, 0.33, 0.35), clamp(ln + s * 0.22, 0.0, 1.0)); laid += vec3(0.50, 0.46, 1.0) * smoothstep(0.030, 0.0, br) * s * max(stain_k[i] * 2.4 - 1.6, 0.0) * (0.4 + 0.6 * step(0.45, fract(now * 9.0 + an * 3.0)));
+		}
 		else if (w < 2.5) { keep *= mix(vec3(1.0), vec3(0.42, 0.38, 0.36), s * (0.5 + 0.7 * an)); laid += vec3(0.9, 0.26, 0.05) * smoothstep(0.62, 0.8, nse(p.xz * 22.0)) * s * max(stain_k[i] * 2.0 - 1.0, 0.0) * (0.6 + 0.4 * sin(now * 7.0 + an * 30.0)); }
 		else if (w < 3.5) { float ic = s * smoothstep(0.25, 0.7, an + 0.35 * s); keep *= mix(1.0, 0.55, ic); laid += fc * 0.0 + vec3(0.62, 0.72, 0.78) * ic * 0.42 * (0.5 + fc) ; wetness = max(wetness, s * 0.5); }
 		else if (w > 4.5) { wetness = max(wetness, s * 0.6); keep *= mix(vec3(1.0), vec3(0.42, 0.07, 0.05), s); }

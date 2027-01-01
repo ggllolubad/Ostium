@@ -26,9 +26,9 @@ func tint(core: Color, body: Color) -> void:
 	(material as ShaderMaterial).set_shader_parameter("core", core)
 	(material as ShaderMaterial).set_shader_parameter("body", body)
 
-func feed(inner: Vector2, tip: Vector2, delta: float, on: bool) -> void:
+func feed(inner: Vector2, tip: Vector2, delta: float, on: bool, real := -1.0) -> void:      # real: the time that has passed, also while the weapon hangs in whoever it hit
 	for p in pts:
-		p[2] += delta
+		p[2] += delta if real < 0.0 else real
 	while not pts.is_empty() and float(pts[0][2]) > LIFE:
 		pts.pop_front()
 	if delta > 0.0:

@@ -7,6 +7,7 @@ extends RefCounted
 
 const SH := preload("res://shaders/ink_blow.gdshader")
 const PowerFx := preload("res://scripts/power_fx.gd")
+const LightThreads := preload("res://scripts/light_threads.gd")
 const BLOOD := Color("5c100c")
 const WET := Color("b8574a")
 const INK := Color("17100c")
@@ -31,10 +32,25 @@ const STYLE := {
 static func style_of(v) -> Dictionary:
 	var k := String(v.bone.key).split("__")[0] if v != null and v.bone != null else ""
 	var st: Dictionary = STYLE.get(k, STYLE.foe)
+	if v != null and v.mp != null and not v.mp.act.is_empty():
+		st = st.duplicate()
+		st.act = String(v.mp.act.get("name", ""))
+		st.tip = tip_of(v)
+		if String((v.mp.act.clip.get("strike", {}) as Dictionary).get("bone", "")) == "door":
+			st.wood = true      # planks, not iron
 	if v != null and v.mp != null and v.mp.bites_for() > 0.0:      # the edge stops in them and stays: see land()
 		st = st.duplicate()
 		st.bites = v.mp.bites_for()
 	return st
+
+## The far end of what he strikes with, as it is now.
+static func tip_of(v) -> Vector2:
+	if v == null or v.mp == null or v.bone == null:
+		return Vector2.INF
+	var e: Array = v.mp.edge(v.bone, "")
+	if e.size() < 3 or String(e[0]) == "" or not v.bone.bones().has(e[0]):
+		return Vector2.INF
+	return v.position + v.sprite.position + v.mp.point_now(v.bone, [e[0], e[2]])
 
 ## One painted mark: `size` px across, turned to `ang`, living `dur` seconds.
 static func mark(layer: Node, kind: int, pos: Vector2, size: Vector2, ang: float, dur: float, core: Color, body: Color, o := {}) -> void:
@@ -86,13 +102,21 @@ static func gore(layer: Node, pos: Vector2, way: Vector2, n: int) -> void:
 	var u := Elements.who(layer, pos)
 	var foot := Elements.feet(layer, pos, u)
 	var side := 1.0 if way.x >= 0.0 else -1.0
-	for i in (1 if n < 14 else 2):
-		Elements.spurt(layer, pos + Vector2(0, 5 * i), 92.0 + n * 2.6 - 20.0 * i, way.angle() + randf_range(-0.25, 0.1) - 0.3 * i)
+	for i in (1 if n < 12 else 2):      # a sheet of it that tears, no two alike ...
+		Elements.spurt(layer, pos + Vector2(0, 5 * i), (70.0 + n * 2.1) * (1.0 - 0.34 * i), way.angle() + randf_range(-0.25, 0.15) - 0.42 * i, randf_range(0.46, 0.60), Elements.BLOOD, 0.03 * i, randf_range(0.0, 2.0))
+	Elements.fling(layer, pos, int(n * 2.6) + 6, (way.normalized() + Vector2(0, -0.35)).normalized(), 330.0 + 6.0 * n, foot.y, Elements.BLOOD, 0.62)      # ... and fine drops, far ahead of it, that lie where they fall
 	for i in maxi(2, int(n / 7.0)):
-		Elements.plop(layer, foot + Vector2(side * randf_range(0, 110), randf_range(-3, 11)), randf_range(13.0, 28.0), randf_range(0.24, 0.5), Elements.BLOOD)
 		Elements.drip(layer, pos + Vector2(randf_range(-12, 12), randf_range(0, 20)), foot.y + randf_range(-2, 7), randf_range(0.3, 1.1), Elements.BLOOD)
 	if n >= 6:
-		Elements.ground(layer, "blood", foot + Vector2(side * 40, 3), 0.15 + n * 0.005, 9.0)      # it lies there a good while after the blow
+		_lies(layer, foot + Vector2(side * 62, 3), 0.15 + n * 0.005)
+
+## The stain comes when the blood does, and where.
+static func _lies(layer: Node, at: Vector2, r: float) -> void:
+	await Elements.wait(layer, 0.34)
+	if Elements.ok(layer):
+		for i in 4:
+			Elements.plop(layer, at + Vector2(randf_range(-46, 46), randf_range(-6, 8)), randf_range(12.0, 30.0), 0.05 * i, Elements.BLOOD)
+		Elements.ground(layer, "blood", at, r, 9.0)      # it lies there a good while after the blow
 
 ## Dust off the stones: it goes out low along the floor both ways, and hangs.
 static func dust(layer: Node, feet: Vector2, size: float, col := Color("a08c6c")) -> void:
@@ -117,9 +141,14 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 	# what flies out is blood, whatever the blow carries; the course has its own show (Vfx.element)
 	Vfx.glow(layer, pos, core, 0.9 * k, 280.0 * k, 0.18)
 	if not wounds:   # taken on a shield or a shell: iron on iron, no blood
-		sparks(layer, pos - way * 20.0, -way + Vector2(0, -0.5), int(20 * k), Color("ffd48a"), 1.1)
+		if String(st.get("act", "")) != "" and st.get("tip", Vector2.INF) != Vector2.INF and pos.distance_to(st.tip) < 110.0:      # where the head of it is in this very picture
+			pos = st.tip
+		sparks(layer, pos + way * 4.0, -way + Vector2(0, -0.5), int(26 * k), Color("ffd48a"), 1.15)
+		if on != null and is_instance_valid(on):
+			on.touched("glint", pos)
 		if kind == "crush":
-			dust(layer, feet, 300.0 * k)
+			dust(layer, feet, 380.0 * k)
+			Elements.smoke(layer, pos + way * 10.0, 120.0, 0.7, Color(0.60, 0.56, 0.50, 0.42), {"rise": -way * 40.0 + Vector2(0, -20), "from": 3.0, "thick": 0.8})
 		return
 	if on != null and is_instance_valid(on) and on.bone != null and (on.bone.bones().has("door") or on.bone.bones().has("shield")) and (pos.x - on.core_point().x) * on.facing > 16.0:
 		# it came down on the door or the shield and what is behind it was hurt through it: wood and sparks here, the blood where he is
@@ -138,8 +167,12 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 		"crush":
 			_bleed(layer, pos + way * 8.0, way, int(20 * bl), late, on)
 			dust(layer, feet, 420.0 * k)
-			sparks(layer, pos, way + Vector2(0, -0.9), int(20 * k), Color("ffc06a"), 1.1)
-			ElemFx.shards(layer, feet + Vector2(0, -6), Color("6b5a47"), int(9 * k), {"dir": -PI / 2, "spread": 1.1, "vmin": 160.0, "vmax": 420.0, "smin": 3.0, "smax": 8.0})
+			if not st.get("wood", false):
+				sparks(layer, pos, way + Vector2(0, -0.9), int(14 * k), Color("ffc06a"), 1.0)
+			else:      # wood on a man: dust out of his clothes
+				Elements.smoke(layer, pos, 170.0 * k, 0.8, Color(0.60, 0.56, 0.49, 0.5), {"rise": way * 60.0, "from": 2.0, "thick": 0.9})
+			if big and not st.get("wood", false):
+				ElemFx.shards(layer, feet, Color(0.46, 0.44, 0.40), int(7 * k), {"dir": -PI / 2, "spread": 1.0, "vmin": 90.0, "vmax": 300.0, "smin": 2.5, "smax": 6.0, "from": 46.0})
 			mark(layer, 6, feet, Vector2(420, 420) * k, 0.0, 1.3, Color("d9ccb4"), INK, {"flat": 0.3, "under": true})
 		_:
 			var a := way.angle()
@@ -227,7 +260,7 @@ static func send(layer: Node, v, targets: Array, st: Dictionary, friends: bool) 
 			var beside: Vector2 = tv.position + tv.floor_point() + Vector2(signf(v.position.x + v.body_point().x - at.x) * g.x, -g.y * 0.8)
 			match String(st.guard):
 				"sand": Vfx.sand(layer, from, beside, 0.28)
-				"light": Vfx.light(layer, from, tv.position + tv.floor_point() + Vector2(0, -g.y * 1.30), 0.28)
+				"light": LightThreads.send(layer, from, tv.position + tv.floor_point() + Vector2(0, -g.y * 1.34), 0.28, false, false, true)
 			last = 0.30
 			continue
 		match String(st.bane):
@@ -244,8 +277,12 @@ static func send(layer: Node, v, targets: Array, st: Dictionary, friends: bool) 
 				PowerFx.waft(layer, from, tv.crown_point() + Vector2(0, 26), Color(0.42, 0.46, 0.17, 0.60), 0.46)
 				last = 0.42
 			"halt":
-				Vfx.light(layer, from, at + Vector2(0, -30), 0.26, true)
-				last = 0.28
+				if String(st.get("elem", "")) in Data.ELEMENTS:      # he wills a course on them: that is what crosses (light first, and then a black hole over it, was two cards at once)
+					SpellFx.fly(layer, from, at, st.elem, false, 0.8)
+					last = clampf(from.distance_to(at) / 1700.0, 0.28, 0.46)
+				else:
+					Vfx.light(layer, from, at + Vector2(0, -30), 0.26, true)
+					last = 0.28
 	if last > 0.0:
 		await Elements.wait(layer, last)
 
@@ -268,12 +305,19 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 	var f: float = tv.facing
 	match String(st.guard):
 		"door":
-			# the door comes down like a gate: the floor jumps, and an iron-strapped wall of light stands before whoever it covers
+			tv.set_meta("braced", RoomLight.clock)
+			if tv != v:      # he cannot stand before everyone: he drives the door into the floor where he is, it runs there under the stones, and they stand up before her
+				var own_feet: Vector2 = v.position + v.floor_point() + Vector2(60.0 * v.facing, 0)
+				dust(layer, own_feet, 380.0, Color("9a8464"))
+				ElemFx.shards(layer, own_feet, Color(0.46, 0.45, 0.41), 6, {"dir": -PI / 2, "spread": 1.1, "vmin": 80.0, "vmax": 240.0, "smin": 2.5, "smax": 5.5, "from": 30.0, "floor": own_feet.y + 6.0})
+				PowerFx.slabs(layer, own_feet, feet, f, clampf(tv.sprite_size.y * 0.52, 110.0, 190.0))
+				return true
+			# the door comes down like a gate: the floor jumps under it
 			dust(layer, feet + Vector2(70 * f, 0), 420.0, Color("9a8464"))
 			mark(layer, 6, feet + Vector2(76 * f, 0), Vector2(380, 380), 0.0, 1.2, Color("d9ccb4"), INK, {"flat": 0.28, "under": true})
-			ElemFx.shards(layer, feet + Vector2(76 * f, -4), Color("8a7a64"), 14, {"dir": -PI / 2, "spread": 0.95, "vmin": 150.0, "vmax": 480.0, "smin": 3.0, "smax": 9.0})
-			ElemFx.shards(layer, at + Vector2(80 * f, 10), Color("6b4527"), 7, {"dir": -PI / 2 + 0.5 * f, "spread": 0.8, "vmin": 90.0, "vmax": 260.0, "smin": 3.0, "smax": 6.0})
-			sparks(layer, feet + Vector2(80 * f, -6), Vector2(f, -0.7), 14)
+			ElemFx.shards(layer, feet + Vector2(76 * f, 2), Color(0.46, 0.45, 0.41), 8, {"dir": -PI / 2, "spread": 1.25, "vmin": 80.0, "vmax": 260.0, "smin": 2.5, "smax": 6.0, "from": 34.0, "floor": feet.y + 6.0})
+			for s in [-1.0, 1.0]:      # the stones give their dust from under its whole foot
+				Elements.smoke(layer, feet + Vector2(76 * f + s * 34.0, 2), 210.0, 1.2, Color(0.62, 0.58, 0.50, 0.55), {"rise": Vector2(s * 120.0, -10), "flat": 0.45, "thick": 0.9, "from": 2.0})
 			Vfx.glow(layer, at, Color("ffdf9e"), 0.8, 320.0, 0.35)
 		"shell":
 			# the shell closes: barnacles crust over whoever it guards and the stones take the weight
@@ -288,10 +332,14 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			Vfx.glow(layer, at + Vector2(60 * f, -30), Color.WHITE, 0.9, 260.0, 0.16)
 		"circle":
 			var e: String = v.held_course() if v.course != null else "frost"
+			var wide := clampf(tv.sprite_size.x * 0.30, 62.0, 96.0)
+			var tall := clampf(tv.sprite_size.y * 0.62, 130.0, 230.0)
 			if tv != v:      # it came to him from a friend: it closes about him, it does not stand up before his face
-				Elements.embrace(layer, Elements.behind(tv), feet, e, clampf(tv.sprite_size.x * 0.30, 62.0, 96.0), clampf(tv.sprite_size.y * 0.62, 130.0, 230.0), signf(v.position.x + v.body_point().x - at.x))
+				Elements.embrace(layer, Elements.behind(tv), feet, e, wide, tall, signf(v.position.x + v.body_point().x - at.x))
 			else:
-				Elements.wall(layer, feet, f, e, clampf(tv.sprite_size.y * 0.62, 150.0, 260.0))
+				if v.course != null:
+					v.course.spent = 0.5
+				Elements.wall(layer, feet, f, e, clampf(tv.sprite_size.y * 0.62, 150.0, 260.0), SpellFx.held_at(v))
 		"haft":
 			# the butt goes into the floor and the ash takes the blow: grit, a split of wood, iron that rings
 			dust(layer, feet + Vector2(24 * f, 0), 330.0, Color("9a8464"))
@@ -315,11 +363,58 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			PowerFx.mantle(layer, Elements.behind(tv), feet, PowerFx.girth(tv))
 			Vfx.glow(layer, feet + Vector2(0, -PowerFx.girth(tv).y * 1.3), Color(1.0, 0.86, 0.55), 1.0, 420.0, 1.0)
 			tv.touched("mend", feet + Vector2(0, -PowerFx.girth(tv).y * 1.1), 0.9)
+			if tv != v and String(st.get("act", "")).begins_with("give_back"):      # and what was lent comes back: out of the friend's breast to the giver's hands
+				_comes_back(layer, v, tv)
 		_:
 			return false
 	return true
 
 ## A hero gathers himself or lifts the company.
+## Iron beaten on iron, three strokes: each throws its sparks where the head of it is at that moment, rings through the floor, and the heat of it lights him from there.
+static func _struck_iron(layer: Node, v, tv, feet: Vector2) -> void:
+	for i in 3:
+		if not Elements.ok(layer) or not is_instance_valid(v):
+			return
+		var at := tip_of(v)
+		if at == Vector2.INF:
+			at = v.position + v.hand_point()
+		Elements.light(layer, at, "fire", 2.6 - 0.4 * i, 420.0, 0.16, true)
+		Elements.sparks(layer, at, 26 - 4 * i, feet.y + 8.0, 1.0, Vector2(0.5 * v.facing, -1), Color("ffc878"))
+		Elements.embers(layer, at, 9, 0.8, Vector2(0.3 * v.facing, -1), 75.0)
+		dust(layer, feet, 250.0 + 60.0 * i, Color("9a8464"))
+		if i == 0:
+			tv.touched("glint", at)
+		await Elements.wait(layer, 0.15)
+
+## A weapon beaten on his own shield: wood and iron, twice, and the noise of it goes along the floor to every foe; their heads come round.
+static func beat(layer: Node, v, foes: Array) -> void:
+	for i in 2:
+		if not Elements.ok(layer) or not is_instance_valid(v):
+			return
+		var feet: Vector2 = v.position + v.floor_point()
+		var at: Vector2 = v.position + v.body_point() + Vector2(66.0 * v.facing, -34.0 + 16.0 * i)
+		ElemFx.shards(layer, at, Color(0.42, 0.28, 0.16), 4, {"dir": 0.0 if v.facing > 0.0 else PI, "spread": 1.0, "vmin": 70.0, "vmax": 210.0, "smin": 1.6, "smax": 3.6, "floor": feet.y + 6.0})
+		sparks(layer, at, Vector2(v.facing, -0.6), 9, Color("ffc878"), 0.8)
+		Elements.smoke(layer, at, 130.0, 0.7, Color(0.62, 0.56, 0.47, 0.5), {"rise": Vector2(70.0 * v.facing, -14), "from": 2.0, "thick": 0.8})
+		dust(layer, feet + Vector2(50.0 * v.facing, 0), 300.0, Color("9a8464"))
+		Vfx.shake(layer.get_parent(), 3.0, 0.12)
+		for tv in foes:
+			_rumble(layer, feet, tv)
+		await Elements.wait(layer, 0.24)
+
+static func _rumble(layer: Node, from: Vector2, tv) -> void:
+	var to: Vector2 = tv.position + tv.floor_point()
+	var n := clampi(int(from.distance_to(to) / 70.0), 2, 9)
+	for i in range(1, n + 1):
+		if not Elements.ok(layer):
+			return
+		step(layer, from.lerp(to, float(i) / n), 92.0 + 8.0 * i, Color("9a8f7c"))
+		await Elements.wait(layer, 0.022)
+	if is_instance_valid(tv):
+		tv.touched("glint", tv.position + tv.body_point())
+		if tv.mp != null and tv.mp.act.is_empty():
+			tv.mp.play_hit(false, 0.4)
+
 static func boon(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 	var at: Vector2 = tv.position + tv.body_point()
 	var feet: Vector2 = tv.position + tv.floor_point()
@@ -327,31 +422,22 @@ static func boon(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 		"oath":
 			# struck iron: the floor answers, and heat stands off him
 			dust(layer, feet, 340.0, Color("9a8464"))
-			mark(layer, 4, feet + Vector2(0, -160), Vector2(280, 340), 0.0, 0.95, Color("fff0cc"), Color("d8882c"), {"under": true})
-			ElemFx.spray(layer, feet, [Color("ffe2a0"), Color("e08a2c"), Color("5a1c08", 0.0)], {"n": 26, "life": 0.95, "box": Vector2(66, 8), "dir": Vector2(0, -1), "spread": 12.0,
-				"vmin": 90.0, "vmax": 300.0, "size": 0.12, "add": true, "explode": 0.35})
+			_struck_iron(layer, v, tv, feet)
 		"flourish":
 			for i in 3:
 				mark(layer, 0, at + Vector2(0, -20 + 22 * i), Vector2(250, 66), -0.5 + 0.45 * i, 0.36, Color("fff4ec"), st.body, {"bend": 0.55 if i % 2 == 0 else -0.55, "wait": 0.06 * i, "a": 0.9})
 			sparks(layer, at + Vector2(40, -50), Vector2(0.4, -1), 10, Color("ffd9d0"), 0.6)
 		"circle":
-			# what he holds goes round whoever he lifts, close to the floor, and up
-			var e: String = tv.held_course() if tv.course != null else "fire"
-			if tv != v and v.course != null:
-				Elements.embrace(layer, Elements.behind(tv), feet, v.held_course(), clampf(tv.sprite_size.x * 0.30, 62.0, 96.0), clampf(tv.sprite_size.y * 0.62, 130.0, 230.0), signf(v.position.x + v.body_point().x - at.x))
+			# what he holds goes round whoever he lifts; round himself it begins at his feet and climbs
+			var e: String = v.held_course() if v.course != null else (tv.held_course() if tv.course != null else "fire")
+			var wide := clampf(tv.sprite_size.x * 0.30, 62.0, 96.0)
+			var tall := clampf(tv.sprite_size.y * 0.62, 130.0, 230.0)
+			if tv != v:
+				Elements.embrace(layer, Elements.behind(tv), feet, e, wide, tall, signf(v.position.x + v.body_point().x - at.x))
 				return true
-			Vfx.glow(layer, at, col, 0.9, 340.0, 0.6)
-			for i in 5:
-				var a := TAU * i / 5.0
-				var q := feet + Vector2(cos(a) * 84.0, sin(a) * 15.0)
-				match e:
-					"fire": Elements.flame(layer, q, 74.0, 0.8, {"delay": 0.05 * i, "torn": false})
-					"frost": Elements.spikes(layer, q, 58.0, 3, {"delay": 0.05 * i, "hold": 0.4})
-					"lightning": Elements.stroke(layer, q, feet + Vector2(cos(a + 1.25) * 84.0, sin(a + 1.25) * 15.0 - 20.0 * i), {"w": 1.8, "jag": 0.14, "forks": 2, "last": 0.14, "delay": 0.06 * i})
-					"water", "toxin": Elements.plop(layer, q, 62.0, 0.05 * i, Elements.CLEAR if e == "water" else Elements.VENOM)
-			if e == "void":
-				Elements.drawn_in(layer, at, 170.0, 34, 0.6)
-			Elements.ground(layer, e, feet, 0.55, 1.6)
+			if v.course != null:
+				v.course.spent = 0.55
+			SpellFx.round_himself(layer, v, feet, e, wide * 0.86, tall)
 		"whet":
 			# a stone along the edge, twice; or his hand on a friend's arm: then only the iron answers
 			if tv == v and v.bone != null and v.bone.bones().has("bill"):
@@ -384,14 +470,21 @@ static func boon(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			tv.touched("mend", q, 0.9)
 		"filled":
 			# the light comes back to the hands it was given from
-			for i in 4:
-				var a := TAU * (i + 0.5) / 4.0 + randf() * 0.5
-				Vfx.LightThreads.send(layer, at + Vector2(cos(a) * 170.0, sin(a) * 60.0 - 40.0), v.position + v.hand_point(), 0.30 + 0.04 * i)
+			PowerFx.gather(layer, func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else Vector2.INF, 22, 210.0, {"over": 0.55, "dur": 0.50})
+			Elements.light(layer, v.position + v.hand_point(), "fire", 1.2, 300.0, 0.9, true)
 			Vfx.glow(layer, v.position + v.hand_point(), Color(1.0, 0.86, 0.55), 1.1, 340.0, 0.9)
 			tv.touched("mend", v.position + v.hand_point(), 0.9)
 		_:
 			return false
 	return true
+
+static func _comes_back(layer: Node, v, tv) -> void:
+	await Elements.wait(layer, 0.42)
+	if Elements.ok(layer) and is_instance_valid(v) and is_instance_valid(tv):
+		PowerFx.gather(layer, func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else Vector2.INF, 11, 0.0, {"out_of": tv.core_point(), "over": 0.35, "dur": 0.42})
+		await Elements.wait(layer, 0.45)
+		if Elements.ok(layer) and is_instance_valid(v):
+			v.touched("mend", v.position + v.hand_point(), 0.8)
 
 ## A hero marks a foe without wounding it.
 static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> bool:
@@ -418,8 +511,9 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 				Elements.smoke(layer, tv.crown_point() + Vector2(randf_range(-20, 20), 30 + randf_range(-10, 10)), randf_range(120.0, 170.0), randf_range(1.2, 1.7), Color(0.42, 0.46, 0.17, 0.55), {"delay": 0.05 * i, "rise": Vector2(randf_range(-10, 10), -8), "from": 5.0})
 			tv.touched("toxin", tv.crown_point() + Vector2(0, 30), 0.5)
 		"halt":
-			Vfx.glow(layer, at, Color(1.0, 0.92, 0.72), 1.8, 420.0, 0.5)
-			tv.touched("glint", at)
+			if String(st.get("elem", "")) == "":
+				Vfx.glow(layer, at, Color(1.0, 0.92, 0.72), 1.8, 420.0, 0.5)
+				tv.touched("glint", at)
 		_:
 			return false
 	return true

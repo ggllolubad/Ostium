@@ -157,6 +157,9 @@ static func blood(layer: Node, pos: Vector2, amount := 22) -> void:
 	for e in (u.get_meta("had", {}) as Dictionary).values():      # burnt, frozen, drowned: that does not spray blood
 		if RoomLight.clock - float(e) < 0.6:
 			return
+	if u.bone != null and (u.bone.bones().has("door") or u.bone.bones().has("shield")):      # who stands behind a door bleeds behind it, not out of its planks
+		BlowFx.gore(Elements.behind(u), u.core_point() + Vector2(-16.0 * u.facing, -34.0), Vector2(-u.facing, -0.25), clampi(int(amount * 0.5), 5, 18))
+		return
 	BlowFx.gore(layer, pos + Vector2(8.0 * u.facing, -6.0), Vector2(u.facing * 0.7, 0.3), clampi(int(amount * 0.45), 4, 16))
 
 ## Mended: light goes through them from the breast outward, and the dust about them shows in it.
@@ -168,8 +171,8 @@ static func heal(layer: Node, pos: Vector2) -> void:
 		u.set_meta("mended", RoomLight.clock)
 		u.touched("mend", pos)
 	glow(layer, pos, Color(1.0, 0.82, 0.52), 1.1, 340.0, 0.9)
-	for i in Gfx.particles(3):      # (motes in a beam: few, fine, in no hurry)
-		Elements.embers(layer, pos + Vector2(randf_range(-46, 46), randf_range(-10, 70)), 3, 0.16, Vector2(0, -1), 30.0, Color(1.0, 0.84, 0.55))
+	# it comes to him out of the air about him, bends in to the breast and goes in there (a tint alone said nothing, and was anybody's: graded 2027-01-01)
+	BlowFx.PowerFx.gather(layer, func() -> Vector2: return u.core_point() if u != null and is_instance_valid(u) else pos, 20, 130.0, {"over": 0.50, "dur": 0.60, "thin": 0.62})
 
 ## Braced: a light runs over steel and leather, grit goes from under the feet.
 static func shield(layer: Node, pos: Vector2, _col := Color("93b3da")) -> void:
@@ -178,11 +181,22 @@ static func shield(layer: Node, pos: Vector2, _col := Color("93b3da")) -> void:
 		return
 	u.set_meta("braced", RoomLight.clock)
 	u.touched("glint", pos)
-	BlowFx.step(layer, u.position + u.floor_point(), 130.0)
+	var foot := u.position + u.floor_point()
+	for s in [-1.0, 1.0]:      # his feet are set: grit goes out both ways, and a little iron rings
+		Elements.smoke(layer, foot + Vector2(s * 24.0, 2), 150.0, 0.9, Color(0.62, 0.58, 0.50, 0.5), {"rise": Vector2(s * 90.0, -6), "flat": 0.42, "thick": 0.9, "from": 2.0})
+		ElemFx.shards(layer, foot + Vector2(s * 20.0, 0), Color(0.46, 0.45, 0.41), 3, {"dir": -PI / 2 + s * 0.7, "spread": 0.5, "vmin": 60.0, "vmax": 190.0, "smin": 1.8, "smax": 4.0})
 
-static func stress(layer: Node, pos: Vector2) -> void:
-	for i in 3:      # something dark closes about the head
-		Elements.smoke(layer, pos + Vector2(randf_range(-22, 22), -56 + randf_range(-14, 14)), randf_range(64.0, 104.0), randf_range(0.9, 1.3), Color(0.13, 0.10, 0.17, 0.5), {"delay": 0.05 * i, "rise": Vector2(randf_range(-10, 10), -26), "from": 4.0})
+static func stress(layer: Node, pos: Vector2, n := 6) -> void:
+	# dread winds in about the head: dark threads with a violet edge that come out of the air, turn and close on the brow (a grey smudge could not be told from his own shadow)
+	var u := Elements.who(layer, pos)
+	var head := u.crown_point() + Vector2(0, 26) if u != null else pos + Vector2(0, -70)
+	var k := clampf(0.30 + n * 0.08, 0.35, 1.0)      # as much as there is
+	Elements.drawn_in(layer, head, 76.0 + 22.0 * k, int(30 * k) + 4, 0.95, true)
+	for i in int(4 * k):
+		var a := TAU * i / 4.0 + 0.5
+		Elements.smoke(layer, head + Vector2(cos(a) * 46.0, sin(a) * 26.0), randf_range(84.0, 116.0), randf_range(0.9, 1.2), Color(0.12, 0.075, 0.19, 0.44), {"delay": 0.05 * i, "rise": Vector2(-cos(a) * 46.0, -sin(a) * 26.0 - 8.0), "from": 2.0, "thick": 0.9})
+	if u != null:
+		u.touched("void", head, 0.30 * k)
 
 ## Roused: the feet dig in, the breath stands before the mouth.
 static func buff(layer: Node, pos: Vector2, _col: Color) -> void:
@@ -286,6 +300,11 @@ static func sand(layer: Node, from: Vector2, to: Vector2, dur := 0.3, big := fal
 	await LightThreads.send(layer, from, to, dur, true, big)
 
 const LightThreads := preload("res://scripts/light_threads.gd")
+## Where light that hurts has gone in there is a burn, and no blood.
+static func seared(tv) -> void:
+	tv.touched("fire", tv.core_point(), 0.5)
+	tv.set_meta("bled", RoomLight.clock)
+
 ## Threads of gold light from an open palm, over the heads of friends; awaitable.
 static func light(layer: Node, from: Vector2, to: Vector2, dur := 0.24, big := false) -> void:
 	glow(layer, from, Color(1.0, 0.88, 0.55), 1.0, 320.0, dur + 0.3)

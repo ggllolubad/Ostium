@@ -150,7 +150,7 @@ static func set_floor(r: ColorRect, view: SubViewport) -> void:
 
 ## What the fight leaves on the floor: water stands there and mirrors them, fire scorches it, cold whitens it, venom lies on it (scripts/elements.gd). `at`: canvas px,
 ## on the floor; `r` metres. The oldest goes when there is no room.
-const STAIN := {"water": 1.0, "fire": 2.0, "lightning": 2.0, "frost": 3.0, "toxin": 4.0, "blood": 5.0}
+const STAIN := {"water": 1.0, "fire": 2.0, "lightning": 6.0, "frost": 3.0, "toxin": 4.0, "blood": 5.0}
 static var stains: Array = []
 static var _stained := false
 static func stain(kind: String, at: Vector2, r: float, hold: float) -> void:

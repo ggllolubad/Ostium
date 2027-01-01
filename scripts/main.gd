@@ -3250,8 +3250,7 @@ func _play_events() -> void:
 				await get_tree().create_timer(0.22).timeout
 			"block":
 				if v != null:
-					if String(BlowFx.style_of(v).get("guard", "")) == "":
-						Vfx.shield(fx_layer, v.position + v.body_point())
+					Vfx.shield(fx_layer, v.position + v.body_point())      # (not again where a guard has just been shown)
 					_float(v, "+%d block" % ev.n, UiStyle.BLUE, 20, 60)
 				_sync_views()
 				await get_tree().create_timer(0.14).timeout
@@ -3289,7 +3288,7 @@ func _play_events() -> void:
 				await get_tree().create_timer(0.45).timeout
 			"stress":
 				if v != null and ev.n > 0:
-					Vfx.stress(fx_layer, v.position + v.body_point())
+					Vfx.stress(fx_layer, v.position + v.body_point(), int(ev.n))
 				if v != null:
 					_float(v, "+%d stress" % ev.n, Color("cdb0f2"), 20, 100)   # pale on a dark edge: violet on white was lost on snow and linen
 				_sync_views()
@@ -3302,6 +3301,7 @@ func _play_events() -> void:
 			"death":
 				if v != null:
 					Vfx.blood(fx_layer, v.position + v.body_point(), 50)
+					Elements.pool(fx_layer, v, v.position + v.floor_point() + Vector2(-10.0 * v.facing, 3), 190.0, Elements.BLOOD, {"late": 0.45, "hold": 1.2})      # and it runs out under him as he lies
 					unit_views.erase(ev.unit)
 					v.mouse_filter = Control.MOUSE_FILTER_IGNORE   # the fallen are pointed at no more: their slip (its last words on Grit) goes with them
 					if v.vial != null:
@@ -3314,6 +3314,9 @@ func _play_events() -> void:
 				await get_tree().create_timer(0.4).timeout
 				_layout_units()
 			"move":
+				if v != null:      # feet that are dragged or hurried over stones
+					for puff in 4:
+						Elements.smoke(fx_layer, v.position + v.floor_point() + Vector2(randf_range(-30, 30), 3), 120.0, 0.9, Color(0.62, 0.58, 0.50, 0.42), {"delay": 0.05 * puff, "flat": 0.38, "thick": 0.8, "rise": Vector2(randf_range(-20, 20), -6), "from": 2.0})
 				_layout_units()
 				await get_tree().create_timer(0.25).timeout
 			"summon":
@@ -3720,6 +3723,9 @@ func _wound_at(v: UiUnit, tv: UiUnit) -> Vector2:
 	var mid: Vector2 = tv.position + tv.body_point()
 	var met := v.strike_now()
 	if v._foe == tv and met != Vector2.INF:
+		var half := clampf(tv.sprite_size.x * 0.34, 46.0, 130.0)
+		if absf(met.x - mid.x) > half + 24.0:      # the head of it is still on its way through somebody nearer: it shows on whom it is for
+			return Vector2(mid.x + signf(met.x - mid.x) * half, clampf(met.y, mid.y - 80.0, mid.y + 50.0))
 		return met
 	if v.trail == null or v.trail.last == Vector2.INF:
 		return mid
@@ -3778,6 +3784,9 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 		# what the other heroes will on someone crosses the room too (2027-01-01)
 		var early := BlowFx.sends(own, fx, v, targets, on_own_side)
 		await _till(v, maxf(0.0, land_u - early / maxf(0.1, float(res.dur))), maxf(0.0, float(res.impact) - early))
+		if elem != "":
+			own = own.duplicate()
+			own.elem = elem
 		await BlowFx.send(fx_layer, v, targets, own, on_own_side)
 	elif thrown:
 		await _till(v, free_u, float(res.release))
@@ -3809,9 +3818,18 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 							else:
 								await Vfx.projectile(fx_layer, from, to, col, 0.22 if fx == "bolt" else 0.3)
 				"sand", "sand_big", "sand_wave":
+					for tv in targets.slice(1):      # every one of them has his own
+						Vfx.sand(fx_layer, from, tv.position + tv.body_point(), 0.36, true)
 					await Vfx.sand(fx_layer, from, to, 0.36, fx != "sand")
 				"light", "light_big", "light_wave":
+					for tv in targets.slice(1):
+						Vfx.light(fx_layer, from, tv.position + tv.body_point(), 0.34, true)
+					if fx == "light_big":      # both hands: the second a breath later and higher
+						Vfx.light(fx_layer, from + Vector2(-16.0 * v.facing, -10), to + Vector2(0, -22), 0.36, true)
 					await Vfx.light(fx_layer, from, to, 0.30, fx != "light")
+					for tv in targets:
+						if is_instance_valid(tv) and (tv as UiUnit).side != v.side and int(_hurt.get(tv.unit_id, 0)) > 0:
+							Vfx.seared(tv)
 				"":
 					pass
 				_:
@@ -3856,7 +3874,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 
 ## What he holds, to someone: thrown small at a foe, given to a friend.
 func _send(v: UiUnit, tv: UiUnit, e: String) -> void:
-	var from := v.position + v.hand_point()
+	var from := SpellFx.held_at(v)
 	if v.course != null:
 		v.course.spent = 0.55
 	var to: Vector2 = tv.position + tv.body_point()
@@ -3866,7 +3884,7 @@ func _send(v: UiUnit, tv: UiUnit, e: String) -> void:
 		var feet: Vector2 = tv.position + tv.floor_point()
 		var wide := clampf(tv.sprite_size.x * 0.30, 62.0, 96.0)
 		var tall := clampf(tv.sprite_size.y * 0.62, 130.0, 230.0)
-		await SpellFx.gift(fx_layer, from, feet + Vector2(side_ * wide * 1.14, -tall * 0.70), e, v.crown_point())
+		await SpellFx.gift(fx_layer, from, Elements.ring_at(feet, wide, tall, side_), e, v.crown_point())
 	else:
 		await SpellFx.fly(fx_layer, from, to, e, false, 0.62)
 		tv.touched(e, to, 0.7)
@@ -3894,6 +3912,11 @@ func _cut_through(v: UiUnit, targets: Array, fx: String, own: Dictionary, elem: 
 func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem: String, col: Color, quiet: bool) -> void:
 	var own: Dictionary = BlowFx.style_of(v)
 	var own_col: Color = Vfx.EL[elem] if elem != "" else (Data.ELEMENT_COLOR[Data.ELEMENTS[int(Combat.find(s, v.unit_id).get("attuned", 0))]] if String(own.guard) == "circle" and v.side == "hero" else UiStyle.GOLD)
+	if elem != "":
+		own = own.duplicate()
+		own.elem = elem
+	if v.side == "hero" and String(own.get("act", "")).begins_with("taunt"):      # he beats on the door, whatever else the card does
+		BlowFx.beat(fx_layer, v, unit_views.values().filter(func(o: UiUnit) -> bool: return is_instance_valid(o) and o.side != v.side))
 	# a foe's own curse that brings what it does with it (cues) is not given the stock one as well: it came up over all four at once while the ring was still on its way (2026-12-31)
 	var brings: bool = v.side != "hero" and v.mp != null and not v.mp.act.is_empty() and (v.mp.act.clip.get("cues", []) as Array).any(func(q: Dictionary) -> bool: return String(q.get("on", "")) == "foe" or String(q.get("do", "")) == "send")
 	for tv in targets:

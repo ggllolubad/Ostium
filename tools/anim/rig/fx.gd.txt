@@ -36,6 +36,8 @@ func _initialize() -> void:
 func _v(x):
 	if x is String:
 		return ImageTexture.create_from_image(Image.load_from_file(x))
+	if x is Array and x.size() > 0 and x[0] is Array:      # [[a, b, c, d], ...]: an array of vec4
+		return PackedVector4Array(x.map(func(q): return Vector4(q[0], q[1], q[2], q[3])))
 	if x is Array:
 		return Vector2(x[0], x[1]) if x.size() == 2 else (Vector3(x[0], x[1], x[2]) if x.size() == 3 else Vector4(x[0], x[1], x[2], x[3]))
 	return x

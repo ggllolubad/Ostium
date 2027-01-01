@@ -167,42 +167,27 @@ static func spray(layer: Node, pos: Vector2, cols: Array, o := {}) -> CPUParticl
 
 ## Small flat pieces (ice, glass, sparks of slag) thrown on ballistic arcs, turning as they fly.
 static func shards(layer: Node, pos: Vector2, col: Color, n: int, o := {}) -> void:
+	# (2027-01-01: each was a flat three-cornered piece with a black line round it, an arrowhead, and faded in the air. Now lumps and splinters in the room's light, that fall, skip and lie there)
 	if not _ok(layer):
 		return
-	for i in n:
-		var poly := Polygon2D.new()
-		var s: float = randf_range(float(o.get("smin", 4.0)), float(o.get("smax", 10.0)))
-		poly.polygon = PackedVector2Array([Vector2(0, -s * 1.6), Vector2(s * 0.6, s * 0.4), Vector2(-s * 0.5, s * 0.7)])
-		poly.polygon = PackedVector2Array([Vector2(randf_range(-0.2, 0.2) * s, -s * randf_range(1.2, 1.9)), Vector2(s * randf_range(0.35, 0.7), -s * 0.1), Vector2(s * randf_range(0.2, 0.5), s * 0.6), Vector2(-s * randf_range(0.3, 0.6), s * randf_range(0.4, 0.8))])
-		poly.color = col.darkened(randf_range(0.1, 0.45))
-		var lit := Polygon2D.new()      # one face catches the light, and ink holds the edge
-		lit.polygon = PackedVector2Array([poly.polygon[0], poly.polygon[1], Vector2.ZERO])
-		lit.color = col.lerp(Color.WHITE, 0.45)
-		poly.add_child(lit)
-		var edge := Line2D.new()
-		edge.points = poly.polygon
-		edge.closed = true
-		edge.width = 1.4
-		edge.default_color = Color(col.darkened(0.82), 0.9)
-		poly.add_child(edge)
-		poly.position = pos + Vector2(randf_range(-8, 8), randf_range(-8, 8))
-		poly.rotation = randf() * TAU
-		if o.get("add", false):
-			poly.material = _additive()
-		layer.add_child(poly)
+	if o.get("add", false):
+		Elements.embers(layer, pos, n, 1.0, Vector2.from_angle(float(o.get("dir", -PI / 2))), rad_to_deg(float(o.get("spread", PI))), col)
+		return
+	var u := Elements.who(layer, pos)
+	var s: Node2D = BlowFx.PowerFx.Shards.new()
+	s.solid = true
+	s.long = bool(o.get("long", col.r > col.b * 2.1))      # wood splits along its grain
+	s.col = col
+	s.till = 1.9
+	s.floor_y = maxf(float(o.get("floor", Elements.feet(layer, pos, u).y + 4.0 if u != null else pos.y + 90.0)), pos.y + 3.0)
+	s.wide = 10.0
+	for i in Gfx.particles(n):
+		var k := pow(randf(), 1.6)
 		var a: float = float(o.get("dir", -PI / 2)) + randf_range(-1, 1) * float(o.get("spread", PI))
-		var v := Vector2.from_angle(a) * randf_range(float(o.get("vmin", 120.0)), float(o.get("vmax", 320.0)))
-		var g: float = float(o.get("grav", 700.0))
-		var dur: float = randf_range(0.45, float(o.get("life", 0.8)))
-		var p0 := poly.position
-		var spin := randf_range(-9, 9)
-		var r0 := poly.rotation
-		var tw := poly.create_tween().set_parallel(true)
-		tw.tween_method(func(t: float) -> void:
-			poly.position = p0 + v * t + Vector2(0, 0.5 * g * t * t)
-			poly.rotation = r0 + spin * t, 0.0, dur, dur)
-		tw.tween_property(poly, "modulate:a", 0.0, dur * 0.4).set_delay(dur * 0.6)
-		_free_after(poly, dur + 0.05)
+		s.bits.append([pos + Vector2(randf_range(-1, 1) * float(o.get("from", 10.0)), randf_range(-3, 2)), Vector2.from_angle(a) * randf_range(float(o.get("vmin", 120.0)), float(o.get("vmax", 320.0))) * (1.15 - 0.4 * k), randf() * TAU, randf_range(-14, 14),
+			lerpf(float(o.get("smin", 4.0)) * 0.55, float(o.get("smax", 10.0)) * 0.85, k), randf() * TAU, randf_range(1.0, 1.7), randf_range(-1.0, 1.0)])
+	BlowFx.PowerFx._lit(s, 0.14)
+	layer.add_child(s)
 
 ## A forked arc of lightning between two points: a wide soft glow under a bright core, re-struck a few times.
 static func arc(layer: Node, from: Vector2, to: Vector2, col: Color, o := {}) -> void:

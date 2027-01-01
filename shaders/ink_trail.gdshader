@@ -21,7 +21,8 @@ void fragment() {
 	float rag = 0.955 + 0.045 * noise(vec2(age * 30.0 + seed, 3.0));      // the brush's edge is not a line
 	float a = wet * smoothstep(0.05, 0.6, y) * (1.0 - smoothstep(rag - 0.02, rag, y));
 	float lip = smoothstep(rag - 0.1, rag - 0.05, y);
-	vec3 c = mix(ink.rgb, body.rgb, smoothstep(0.3, 0.62, 1.0 - hair));
+	a *= smoothstep(0.0, 0.22, UV.x) * (0.55 + 0.45 * smoothstep(1.0, 0.86, UV.x));      // it thins toward both ends: cut square it was a strip of film
+	vec3 c = mix(mix(ink.rgb, body.rgb, 0.62), body.rgb, smoothstep(0.25, 0.70, 1.0 - hair));      // (black hairs beside pale ones were stripes)
 	c = mix(c, core.rgb, lip * age * smoothstep(0.35, 0.6, 1.0 - hair + 0.2 * age) * 0.8);
-	COLOR = vec4(c, a * COLOR.a * mix(0.62, 0.95, lip));
+	COLOR = vec4(c, a * COLOR.a * mix(0.34, 0.90, lip));
 }
