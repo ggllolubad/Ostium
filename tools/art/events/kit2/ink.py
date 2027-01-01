@@ -178,9 +178,27 @@ def draw(G, L, S, x0, y0, SS=1):
 
 
 
+FIRE = [np.float32([[0, .50, .10, .05], [.16, .74, .20, .05], [.42, .94, .42, .09], [.80, 1.0, .62, .18], [1.35, 1.0, .80, .38], [2.4, 1.0, .91, .62]]),       # heat, colour: wood
+        np.float32([[0, .10, .12, .45], [.16, .14, .22, .66], [.45, .24, .42, .88], [.90, .46, .66, .98], [1.6, .74, .88, 1.0], [2.6, .90, .97, 1.0]])]      # sulphur
+
+
+def burn(c, FI, x0, y0, x1, y1, SS, S, px, py):
+    """fire: how much heat a ray went through (main.h) as colour, in soft steps like everything else, see-through at its edge and foot, with a thin dark red line where it ends"""
+    H, W = FI.shape[:2]; mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) / SS - .5, (np.arange(y0, y1, dtype=np.float32) + .5) / SS - .5); a, b = max(0, int(y0 / SS) - 3), min(H, int(y1 / SS) + 4)
+    for i in (0, 1):
+        f = np.ascontiguousarray(FI[a:b, :, i])
+        if f.max() < .02: continue
+        h = np.maximum(cv2.remap(f, mx, my - a, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), 0); w = noise(h.shape, px, py, 7 * S, 51) * .10 + noise(h.shape, px, py, 2.6 * S, 52) * .05; h2 = h * (1 + w)
+        q = np.log1p(h2 * 3) * 3.2; q = np.floor(q) + ss(.22, .78, q - np.floor(q)); hb = .35 * h2 + .65 * (np.expm1(q / 3.2) / 3); R = FIRE[i]; col = np.stack([np.interp(hb, R[:, 0], R[:, 1 + j]) for j in range(3)], -1).astype(np.float32)
+        al = (ss(.035, .55, h2) * .93)[..., None]; g = cv2.GaussianBlur(h, (0, 0), max(.6, .5 * S)); gr = np.hypot(cv2.Sobel(g, cv2.CV_32F, 1, 0, scale=.125), cv2.Sobel(g, cv2.CV_32F, 0, 1, scale=.125)) + 1e-5
+        ln = np.exp(-np.square((g - .11) / gr / max(.8, .42 * S))) * ss(.012, .06, gr * S) * .7 * ss(.08, .30, cv2.GaussianBlur(h, (0, 0), 3 * S)); c = c * (1 - al) + (col + c * .10) * al; c = c + (np.float32([.30, .10, .02]) if i == 0 else np.float32([.03, .08, .28])) * cv2.GaussianBlur(np.minimum(h, 1.2), (0, 0), 7 * S)[..., None] * (1 - al) * .55
+        c = c * (1 - .42 * ln[..., None]) + np.float32([.34, .07, .03] if i == 0 else [.05, .05, .30]) * (.42 * ln[..., None])
+    return c
+
+
 def main():
     pre, out, S = sys.argv[1], sys.argv[2], float(sys.argv[3]); X0, Y0 = (float(sys.argv[4]), float(sys.argv[5])) if len(sys.argv) > 5 else (0, 0)
-    L = dict(LOOK, **json.load(open(pre + ".look.json"))); G, R, T, A = [read(pre + k) for k in (".g", ".r", ".t", ".s")]
+    L = dict(LOOK, **json.load(open(pre + ".look.json"))); G, R, T, A, FI = [read(pre + k) for k in (".g", ".r", ".t", ".s", ".f")]
     G = np.array(G)   # a single ray that slipped into a crack no wider than itself makes a row of black dots: it takes the facts of the surface round it
     Zf = np.where(G[..., 4] > 0, G[..., 0], 1e3).astype(np.float32); nb = [np.roll(Zf, d, (0, 1)) for d in ((-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1))]
     deep = sum((n < Zf * .985 - .002).astype(np.int8) for n in nb) >= 6; deep[0] = deep[-1] = False; deep[:, 0] = deep[:, -1] = False
@@ -213,6 +231,7 @@ def main():
                 # where the air changes because something nearer stands before it, its tones must not go ragged: that left soot-like dots all along poles and chains
                 lz = np.log(np.clip(zq, 1e-3, zmax)).astype(np.float32); fl = (cv2.dilate(lz, np.ones((3, 3))) - cv2.erode(lz, np.ones((3, 3))) < .05).astype(np.float32); fl = cv2.erode(fl, np.ones((3, 3)), iterations=max(1, int(round(S)))); ga = cv2.GaussianBlur(ga * fl, (0, 0), 2 * S) / np.maximum(cv2.GaussianBlur(fl, (0, 0), 2 * S), .15); q = al * 6 + (noise(al.shape, px, py, 6 * S, 41) * .35 + noise(al.shape, px, py, 2.2 * S, 42) * .15) * np.clip(4 * S * 6 * ga / .35, 0, 1); st = (np.floor(q) + ss(.25, .75, q - np.floor(q))) / 6; k = np.where(al > .004, ((1 - L["airq"]) * al + L["airq"] * np.clip(st, 0, 1)) / np.maximum(al, .004), 0)[..., None]
                 c = c * (1 - np.clip(al[..., None] * k, 0, 1)) + np.clip(a[..., :3], 0, 1.5) * k
+            if FI is not None: c = burn(c, FI, x0, y0, x1, y1, SS, S, px, py)
             if BL is not None: kx = BL.shape[1] / G.shape[1]; mx, my = np.meshgrid((np.arange(x0, x1, dtype=np.float32) + .5) * kx - .5, (np.arange(y0, y1, dtype=np.float32) + .5) * BL.shape[0] / G.shape[0] - .5); bl = cv2.remap(BL, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); c = c + bl * (1 - np.clip(c, 0, 1) * .6)
             rr = np.hypot(Xu / 300 - 1, Yu / 270 - 1); c = c * L["expose"] * (1 - L["vig"] * ss(.55, 1.45, rr))[..., None]
             m = c.mean(-1, keepdims=True); c = np.clip(m + (c - m) * L["sat"], 0, 1)

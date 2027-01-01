@@ -16,7 +16,7 @@ def draw(gone, win):
     n = gone or 'all'; f = f'{D}/{n}.png'
     if not (os.path.exists(f) and os.environ.get('EV_KEEP')):
         a = [str(round(v, 4)) for v in (*to_u(*win[:2]), *to_u(*win[2:]))]; env = dict(os.environ, EV_GONE=gone); env.setdefault('OMP_NUM_THREADS', str(os.cpu_count()))
-        subprocess.run([f'{D}/bin', n, str(S), *a], cwd=D, env=env, check=True); subprocess.run([sys.executable, H + '/ink.py', n, n + '.png', str(S), a[0], a[1]], cwd=D, env=env, check=True); [os.remove(f'{D}/{n}.{e}') for e in 'grts' if os.path.exists(f'{D}/{n}.{e}')]
+        subprocess.run([f'{D}/bin', n, str(S), *a], cwd=D, env=env, check=True); subprocess.run([sys.executable, H + '/ink.py', n, n + '.png', str(S), a[0], a[1]], cwd=D, env=env, check=True); [os.remove(f'{D}/{n}.{e}') for e in 'grtsf' if os.path.exists(f'{D}/{n}.{e}')]
     return np.asarray(Image.open(f).convert('RGB'))
 
 
