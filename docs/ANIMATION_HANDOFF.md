@@ -117,7 +117,7 @@ Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first imp
 | `soft.py`, `short_way.py`, `feet_up.py` | used by the generators: no joint jumps; a hand turns the short way; legs of one piece keep their foot down | by themselves | |
 | graders | `art/process/GRADER_BRIEF.md` plus `tools/anim/desk/GRADER_LOOK.md` | two agents, kept | ledgers, copied to `docs/grades/` |
 
-**Reference piece.** `bash tools/anim/desk/gen.sh fuse_imp throne_lion` must leave `git diff --stat data/motions/foe_fuse_imp.json data/motions/foe_throne_lion.json` empty, and `python3 tools/anim/desk/show.py 8 fuse_imp throne_lion` must give the same picture as `docs/grades/reference_fuse_imp_throne_lion.png` (`cmp`).
+**Reference piece.** `bash tools/anim/desk/gen.sh fuse_imp weigher_of_souls` must leave `git diff --stat data/motions/foe_fuse_imp.json data/motions/foe_weigher_of_souls.json` empty, and `python3 tools/anim/desk/show.py 8 fuse_imp weigher_of_souls` must give the same picture as `docs/grades/reference_fuse_imp_weigher_of_souls.png` (`cmp`). Both passed the strict grade. Close films are judged by eye: `bash tools/anim/desk/close.sh ref fuse_imp weigher_of_souls`.
 
 First import on a fresh machine: about 50 minutes for 30,000 files, and it begins again if it is stopped. Let it run (no time limit) before anything else; afterwards an import takes 15 seconds.
 
