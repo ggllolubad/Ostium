@@ -38,7 +38,7 @@ A real decision that is Cole's: write it in /home/claude/team/bank/<your name>.m
 `art/party/worlds/eel_kin.js` (creature) and one redrawn hero that uses `kit_touch2.js` / `kit_robe2.js` / `kit_vessel2.js` (hands, arms, sleeves, cloth).
 
 ## What good is
-- Characters A-, backgrounds B+, on GRADING.md, by the redraw test. Below the mark: redraw it. At the mark: make the small changes on its list too.
+- A- for everything (since 2026-12-31), on GRADING.md section 0, by the redraw test. Below the mark: redraw it. At the mark: make the small changes on its list too.
 - Make it real first (3D: sides, near and far, what is behind what, how it is held, where the weight is), then draw what the camera sees.
 - Look at every render yourself with Read, at full size, then zoomed on hands, faces, joins, edges. Say what is wrong before you fix it. Two to four passes each.
   Never call something done that you have not looked at after its last render. After 8 attempts bank it and move on.

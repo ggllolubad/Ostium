@@ -9,6 +9,6 @@ Applies to all new or changed art, including mockups.
 - Read first: art/process/NEW_SCREEN_GUIDE.md, ART_METHOD.md and GRADING.md. Rooms: ROOM_METHOD.md. Heroes: HERO_DESIGN_LESSONS.md. Current state: HANDOFF.md.
 - Setup: bash art/process/team/setup_here.sh, on branch sharp-4k (bring it up to living-ink first).
 - Build solids in metres, light them from the scene, then ink them. No flat shapes, icons or crops of other pictures. Final renders run on GitHub.
-- Someone other than the maker grades it: characters A-, everything else B+.
+- Someone other than the maker grades it. The pass mark is **A- for everything** (what that means: art/process/GRADING.md, section 0). Only the 3D figures have a higher one (A, heroes A+).
 - New screens: mockups and questions first.
 - Never push to living-ink without asking Cole.

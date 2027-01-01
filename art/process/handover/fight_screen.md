@@ -18,7 +18,7 @@ Everything is on `sharp-4k` (last: b73df34614). Never push to `living-ink`. How 
 - `OSTIUM_PLATES=sheets`, or `"fight_plates": "sheets"` in settings.json: the old plates and the old stage.
 - `OSTIUM_SIGNS=` aim (shown), aimring, butt, words, numbers, arrows, bodies, blood, burst. `OSTIUM_HAND=tight`: closed hands.
 
-## The review (fight_review_hud.md beside this file; the mark needed is B+)
+## The review (fight_review_hud.md beside this file; the mark needed was B+ then; since 2026-12-31 it is A-)
 - Passed: Billman A-; Oracle, Elementalist, Pursuivant, Alchemist, Duelist B+.
 - Below, and drawn or built again since, **NOT YET GRADED AGAIN**: Bulwark's door, Hexweaver's poppet, Vessel's cup, Swap soles, gold coin, and the strip as a whole (prices paired up "1 1", "used", co-op coins and names, the note, things touching cards).
 - Changed after they had passed, so look again: Elementalist (burning stone larger, others dimmed), Duelist (longer rapier), Oracle (rods off the waist), Pursuivant (thicker string and cranks), Alchemist (green glass).

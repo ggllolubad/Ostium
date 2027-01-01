@@ -25,7 +25,7 @@ Everything is on `sharp-4k`, nothing on `living-ink`.
 6. Ship the scripts, then on GitHub (lines in `art/process/render/queue.txt`, pushed): `cmd <name> T still`, `room`, `things`, `items`, `flow`, `move 1 8`, `move 9 16`, `move 17 24`. Home with `python3 art/process/render/fetch.py <name part>`; give them `.import` files like the Smithy's; ship.
 7. `scripts/table_<shop>.gd` (`goods`, `goods_now`, `_write`) and its line in `TableSet.SHOPS`.
 8. `_do_<shop>` in `tests/table_shops_test.gd`, `ACTS` in `tests/table_look.gd`. Stills: `cmd <name> env SHOP=<shop> bash art/process/render/film.sh stills tests/table_look.gd <name> 1920x1200 1280x800`. Gate: `look gate <name>`. Co-op: `cmd <name> bash art/process/render/coop.sh <name>`.
-9. A grading by someone who did not draw it; B+ or better.
+9. A grading by someone who did not draw it; A- or better (GRADING.md section 0; the grades below were given when B+ passed).
 About two to three hours each; the ones with books longer.
 
 ## What the reviewers found (all mended unless listed under open faults)
