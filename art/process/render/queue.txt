@@ -8,8 +8,16 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd menusF_vk1600 bash art/process/render/menus_all.sh vulkan 1600x1000
-cmd menusF_gl1280 bash art/process/render/menus_all.sh opengl3 1280x800
-cmd menusF_gl2560 bash art/process/render/menus_all.sh opengl3 2560x1080
-cmd menusF_films bash art/process/render/menus_all.sh opengl3 1600x1000 films
-cmd menusF_tests bash art/process/render/tests.sh menusF 900 shrine_test camp_test end_test endless_test merchant_table_test run_test
+cmd place24_garden_sleeper bash -c 'cd tools/art/events && python3 kit2/place.py garden_sleeper 2.4'
+cmd place24_towel_cupboard bash -c 'cd tools/art/events && python3 kit2/place.py towel_cupboard 2.4'
+cmd place24_abbess_ghost bash -c 'cd tools/art/events && python3 kit2/place.py abbess_ghost 2.4'
+cmd place24_bone_scribe bash -c 'cd tools/art/events && python3 kit2/place.py bone_scribe 2.4'
+cmd place24_fairy_ring bash -c 'cd tools/art/events && python3 kit2/place.py fairy_ring 2.4'
+cmd place24_fleet_loaded_gun bash -c 'cd tools/art/events && python3 kit2/place.py fleet_loaded_gun 2.4'
+cmd place24_frozen_campfire bash -c 'cd tools/art/events && python3 kit2/place.py frozen_campfire 2.4'
+cmd place24_frozen_scout bash -c 'cd tools/art/events && python3 kit2/place.py frozen_scout 2.4'
+cmd place24_lantern_keeper bash -c 'cd tools/art/events && python3 kit2/place.py lantern_keeper 2.4'
+cmd place24_rime_hanging_climber bash -c 'cd tools/art/events && python3 kit2/place.py rime_hanging_climber 2.4'
+cmd place24_fleet_paymaster bash -c 'cd tools/art/events && python3 kit2/place.py fleet_paymaster 2.4'
+cmd place24_spire_astronomers_supper bash -c 'cd tools/art/events && python3 kit2/place.py spire_astronomers_supper 2.4'
+cmd place24_pyre_ash_reader bash -c 'cd tools/art/events && python3 kit2/place.py pyre_ash_reader 2.4'
