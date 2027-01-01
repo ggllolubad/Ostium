@@ -15,9 +15,9 @@ const FIELD := [
 const WAY := [
 	["company", "satchel", 250.0, "The Company"], ["forge", "anvil", 524.0, "The Forge"], ["tend", "medicine_3", 800.0, "Tend the Wounded"],
 	["strike", "cull", 1082.0, "Strike a Card"], ["market", "lamp", 1352.0, "The Market"]]
-const CARD_TOP := 178.0
-const CARD_FOOT := 846.0
-const AREA := Rect2(120, CARD_TOP, 1360, CARD_FOOT - CARD_TOP)
+const CARD_TOP := 190.0                  # inside the cloth's inner seam (x 108 to 1492, y 180 to 800), clear of it all round
+const CARD_FOOT := 796.0
+const AREA := Rect2(146, CARD_TOP, 1308, CARD_FOOT - CARD_TOP)
 const SLOT_NAMES := {"weapon": "weapon", "armor": "armor", "trinket1": "trinket", "trinket2": "trinket"}
 
 var ui: RunUI
@@ -766,7 +766,7 @@ static func grid(n: int, area: Rect2) -> Array:
 	var rows := 1
 	for r in range(1, 6):
 		var cols := ceili(float(n) / r)
-		var w := minf(minf(area.size.x / cols - 16.0, (area.size.y / r - 20.0) * UiCard.W / UiCard.H), 250.0)
+		var w := minf(minf(area.size.x / cols - 16.0, (area.size.y / r - (20.0 if r < 3 else 14.0)) * UiCard.W / UiCard.H), 250.0)
 		if w > best + 0.5:
 			best = w
 			rows = r
@@ -796,6 +796,12 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 		var at: Vector2 = ps[i] + Vector2(r.randf_range(-4, 4), r.randf_range(-4, 4))
 		var spot := _above().at(at, 0.016)
 		var c := CardLie.new()
+		for j in mini(2, int(count.get(cid, 1)) - 1):             # a pile is a pile: the others lie under it, each a little aside, and when one is struck they are still there
+			var t := CardLie.new()
+			above.add_child(t)
+			var off := Vector2(7.0, 6.0) * (2 - j) * (1.0 if i % 2 == 0 else -1.0) if int(count[cid]) > 2 else Vector2(8.0, 7.0)
+			t.lay(ui.main, "", {"cam": _above(), "at": _above().at(at + Vector2(off.x, absf(off.y)), 0.006 + 0.005 * j), "yaw": r.randf_range(-0.045, 0.045), "w": w / _above().scale_at(spot), "light": _light, "seed": hash(cid) + i + 31 * (j + 1), "wear": 0.3, "twin": c})
+			cards.append(t)
 		above.add_child(c)
 		c.lay(ui.main, cid, {"cam": _above(), "at": spot, "yaw": r.randf_range(-0.05, 0.05), "w": w / _above().scale_at(spot), "light": _light, "seed": hash(cid) + i, "wear": 0.7, "late": 0 if DisplayServer.get_name() == "headless" else 1 + i})
 		cards.append(c)
@@ -820,8 +826,15 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 		if not ok and why.is_valid():
 			cv.tooltip_text = why.call(cid)
 		_lift_card(cv, c, rr, next, at.x > 800.0)
-		if int(count.get(cid, 1)) > 1:
-			WrittenOn.count(ui.screen, int(count[cid]), at + Vector2(w * 0.5 - 12.0, -w * UiCard.H / UiCard.W * 0.5 + 6.0), 0.95)
+		var many := int(count.get(cid, 1))
+		if many > 1:
+			var tag_at := at + Vector2(w * 0.5 - 12.0, -w * UiCard.H / UiCard.W * 0.5 + 6.0)
+			var tag := WrittenOn.count(ui.screen, many, tag_at, 0.95)
+			var less := WrittenOn.count(ui.screen, many - 1, tag_at, 0.95)          # what it says when one of them has been struck (CardFate._behind)
+			for q in less:
+				if q != null:
+					q.modulate.a = 0.0
+			c.set_meta("tags", [tag, less if many > 2 else []])
 
 ## Pointed at, the card that lies there comes up to the eye, and beside it what it would become.
 func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) -> void:
@@ -901,14 +914,14 @@ func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 			return ua
 		return String(Data.CARDS[h.deck[a]].name) < String(Data.CARDS[h.deck[b]].name) if String(Data.CARDS[h.deck[a]].name) != String(Data.CARDS[h.deck[b]].name) else a < b)
 	var can: int = h.deck.filter(func(c): return ui._upgradable(String(c))).size()
-	_head("Hone", "Press the card of %s's that is to be made better; point at one to see how.  %s" % [h.name, "%d of %d can be." % [can, h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_lie")
+	_head("Hone", "Press a card to make it better; point at one to see how.  %s" % ["%d of %s's %d can be." % [can, String(h.name).get_slice(" ", 0), h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_lie")
 	_company_foot(Callable(), "", false)
 	_deal(order.map(func(i): return String(h.deck[i])), func(k): ui._confirm_upgrade(h, order[k], after, cost, back), func(c): return ui._upgradable(c), func(c): return c + "+" if ui._upgradable(c) else "",
 		{}, func(c): return "Already honed." if String(c).ends_with("+") else "This card has no better form.")
 	if cost > 0:
 		_link("Back", Vector2(1240, 924), after)
 	else:
-		_link("Leave this deck as it is", Vector2(1240, 874), after, "%s leaves their cards as they are." % h.name)
+		_link("Leave this deck as it is", Vector2(1240, 874 if back.is_valid() else 924), after, "%s leaves their cards as they are." % h.name)
 	if back.is_valid():
 		_link("Back" if loose else "Back to the fire", Vector2(1240, 924), back, "" if loose else "Nothing has been honed yet: the food goes back in the pack.")
 	_go(1.0)
@@ -916,6 +929,7 @@ func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 ## The card as it is and as it will be, side by side: say yes or go back (RunUI._confirm_upgrade).
 func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable, cost := 0) -> void:
 	var cid: String = h.deck[idx]
+	CardFate.warm()
 	_turn_to(h)
 	_step(ui._owner(h))
 	take_all(true)
@@ -1011,6 +1025,7 @@ func strike(h: Dictionary, title: String, sub: String, picked: Callable, pass_la
 		UiFeel.burn(cc)
 		h.deck.erase(cc)
 		Run.save()
+		ui._toast("%s is struck from %s's deck." % [Data.CARDS[cc].name, h.name])
 		picked.call(cc), func(_c): return true, Callable(), c[1])
 	_link("Leave this deck as it is" if pass_label == "Pass" else pass_label, Vector2(1240, 924), pass_cb)
 	_go(1.0)
@@ -1029,7 +1044,7 @@ func make_room(h: Dictionary, incoming: String, picked: Callable, back: Callable
 	for cid in ids:
 		n[cid] = h.deck.count(cid)
 	# the one that comes lies at the right, whole, with a slip under it; the Basics that may go lie at the left
-	area = Rect2(150, CARD_TOP + 20.0, 820, CARD_FOOT - CARD_TOP - 20.0)
+	area = Rect2(150, CARD_TOP, 820, CARD_FOOT - CARD_TOP - 56.0)
 	_deal(ids, func(k):
 		UiFeel.burn(ids[k])
 		picked.call(ids[k]), func(_c): return true, func(_c): return incoming, n)

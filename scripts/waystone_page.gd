@@ -26,7 +26,7 @@ static func things_of(rw: Dictionary) -> Array:
 		"mend": return [["medicine_3", 0.0, 6.0, 0.54]]
 		"raise": return [["rl_hour_candle", 0.0, 6.0, 1.25]]
 		"relic": return [[String(rw.relics[0]), 0.0, 6.0, 1.45]]
-		"relics": return [[String(rw.relics[0]), -24.0, -16.0, 1.15], [String(rw.relics[1]) if rw.relics.size() > 1 else "", 18.0, 22.0, 1.15]]
+		"relics": return [[String(rw.relics[0]), -24.0, -16.0, 1.15], [String(rw.relics[1]) if rw.relics.size() > 1 else "", 18.0, 20.0, 1.15]]
 	return []
 
 static func open(ui: RunUI) -> void:
@@ -45,7 +45,7 @@ static func open(ui: RunUI) -> void:
 	# the same place as the shrine's and the strongbox's: a room of this world, the stone in the middle, the company to both sides of it
 	var S := StopPage._place(ui, "waystone", "The %s Waystone" % NTH[n - 1] if n <= NTH.size() else "Waystone %d" % n, "next: %s" % String(wd.name),
 		"All the company holds is banked here, and nothing banked can be lost by going on.\n\nNext: %s, of %s and %s. %d layers. The foes there are fiercer." % [String(wd.name), String(wd.pair[0]), String(wd.pair[1]), Endless.LAYERS],
-		[] if gone.is_empty() else [["%s %s fallen" % [" and ".join(gone), "has" if gone.size() == 1 else "have"], 18, Color("ef8a74"), true]])
+		[] if gone.is_empty() else [["%s %s fallen" % [" and ".join(gone), "has" if gone.size() == 1 else "have"], 23, Color("ff9c84"), true]])
 	var c: CampScene = S.c
 	StopPage._stand(S, "waystone")
 	_note(S.hits, WrittenOn.box("waystone", Vector2(WrittenOn.things().waystone.at[0], WrittenOn.things().waystone.at[1])).grow(-10.0), "%s and %s behind the company.\n\n%s" % [SettingOutPages.plural(n, "world"), SettingOutPages.plural(int(e.rooms), "room"), "No vows sworn yet." if sworn.is_empty() else "Sworn so far\n" + "\n".join(sworn)])
@@ -106,21 +106,21 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var w := leaf.size.x
 	var h := leaf.size.y
 	var nm := String(v.name) + ("" if int(o.again) == 0 else ", again")        # on one line, however long
-	_line(f, nm, Rect2(0, 0, w, h * 0.36), mini(39, int(39.0 * (w - 22.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
-	_line(f, String(EndlessUi.WEIGHTS[int(Endless.WEIGHT[String(o.vow)])]).to_lower().trim_suffix("."), Rect2(0, h * 0.33, w, h * 0.17), 21, UiStyle.font_it, Color("6e4a34"))      # the wax says the same: the darker, the graver
-	_line(f, Endless.vow_text(String(o.vow)), Rect2(4, h * 0.49, w - 8, h * 0.51), 28, UiStyle.font_rm, INK)
+	_line(f, nm, Rect2(0, 0, w, h * 0.31), mini(37, int(37.0 * (w - 22.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
+	_line(f, String(EndlessUi.WEIGHTS[int(Endless.WEIGHT[String(o.vow)])]).to_lower().trim_suffix("."), Rect2(0, h * 0.295, w, h * 0.19), 25, UiStyle.font_it, Color("4a2a1c"))      # the wax says the same: the darker, the graver
+	_line(f, Endless.vow_text(String(o.vow)), Rect2(4, h * 0.505, w - 8, h * 0.495), 26, UiStyle.font_rm, INK)
 	# and under the penwork what is given for it, which lies there on the paper
 	var leaf2 := WrittenOn.leaf(nets, WrittenOn.net(T["vow_%d" % i].face2, c.far), 1.12)
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
-	var said := ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw)
+	var said := "\n".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw)
 	if said.length() >= 130:                                            # what stands in brackets is on the note
 		said = RegEx.create_from_string(" \\([^)]*\\)").sub(said, "", true)
 	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.25), mini(31, int(31.0 * (leaf2.size.x - 20.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
-	_line(f2, said, Rect2(2, leaf2.size.y * 0.25, leaf2.size.x - 4, leaf2.size.y * 0.73), 26, UiStyle.font_rm, INK)
+	_line(f2, said, Rect2(2, leaf2.size.y * 0.25, leaf2.size.x - 8, leaf2.size.y * 0.66), 24, UiStyle.font_rm, INK)
 	var laid: Array = []
 	var m: Array = T["vow_%d" % i].face2[36]                    # beside the words, above the seal
-	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-54, 4)
+	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-54, -16)
 	if String(rw.kind) == "legend":
 		var b := WrittenOn.thing("tome", tint)
 		b.position = at + Vector2(0, 8)
@@ -128,13 +128,13 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 		c.shadows.add_child(b)
 	if String(rw.kind) == "purse":
 		var b := WrittenOn.thing("purse", tint)
-		b.position = at + Vector2(0, 30)
-		b.scale = Vector2(0.74, 0.74)
+		b.position = at + Vector2(0, 26)
+		b.scale = Vector2(0.64, 0.64)
 		c.shadows.add_child(b)
 	for q in things_of(rw):
 		if q[0] != "":
 			var t := c.put(q[0], at + Vector2(q[1], q[2]), false, q[3])
-			var room := Vector2(100, 92) if not two else Vector2(74, 58)         # whatever it is, it stays in its own place: beside the words, on the sheet
+			var room := Vector2(100, 76) if not two else Vector2(70, 50)         # whatever it is, it stays in its own place: beside the words, on the sheet
 			var fit := minf(1.0, minf(room.x / (t.box.size.x * float(q[3])), room.y / (t.box.size.y * float(q[3]))))
 			var off := t.box.get_center() * float(q[3]) * fit                      # and in the middle of it, wherever its own point is
 			c.take(t)

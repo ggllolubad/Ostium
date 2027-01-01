@@ -125,17 +125,22 @@ static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30
 		if fs <= 15 or b.get_content_height() <= b.size.y:
 			break
 		fs -= 1
+	for k in [1.0, 0.8, 0.62, 0.46, 0.34]:              # as far apart as the page allows: a line that runs over must not look like the next one
+		b.text = ("[font_size=%d]\n\n[/font_size]" % maxi(3, int(fs * k))).join(lines.map(func(t): return _marked(String(t))))
+		if b.get_content_height() <= b.size.y:
+			break
+		b.text = ("[font_size=%d]\n\n[/font_size]" % maxi(3, int(fs * 0.24))).join(lines.map(func(t): return _marked(String(t))))
 	return fs
 
 ## A page lying there: its words, and pressed or pointed at it is held up to be read.
-static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Array, box: Rect2, head: String, lines: Array, left: bool, tall: float, short := 1.0, fs := 0) -> int:
+static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Array, box: Rect2, head: String, lines: Array, left: bool, tall: float, short := 1.0, fs := 0, place := Rect2(18, 470, 560, 0)) -> int:
 	var leaf := WrittenOn.leaf(nets, net, tall)
 	var f := WrittenOn.frame(words, leaf)
-	var came := write(f, Rect2(Vector2(4, 4), leaf.size - Vector2(10, 6) - Vector2(0, leaf.size.y * (1.0 - short))), head, news(lines), 30, fs)
+	var came := write(f, Rect2(Vector2(4, 4), leaf.size - Vector2(10, 6) - Vector2(0, leaf.size.y * (1.0 - short))), head, news(lines), 27, fs)
 	var up: Array = [null]
 	var show := func():
 		if up[0] == null or not is_instance_valid(up[0]):
-			up[0] = _hold_up(ui, head, lines, left)
+			up[0] = _hold_up(ui, head, lines, left, place)
 	var hide := func():
 		if up[0] != null and is_instance_valid(up[0]):
 			var g: Control = up[0]
@@ -161,7 +166,8 @@ static func size_for(ui: RunUI, net: Array, lines: Array, tall: float, short: fl
 	tmp.free()
 	return fs
 
-static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool) -> Control:
+## The sheet itself comes up, from where it lies: it covers its own place and nothing that is written elsewhere. (It had opened over the other half, across a hero and through that page's heading.) `place`: where the left one is held, and how wide; the right one its mirror.
+static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool, place: Rect2) -> Control:
 	var g := Control.new()
 	g.size = Vector2(1600, 1000)
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -169,16 +175,18 @@ static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool) -> Contr
 	g.set_meta("no_flair", true)
 	ui.screen.add_child(g)
 	var d: Dictionary = WrittenOn.things().held
-	var at := Vector2(1130 if left else 470, 400)                 # over the other half: the page itself stays in sight under the pointer
-	var k := minf(640.0 / float(d.w[0]), 730.0 / float(d.w[1]))
+	var k := place.size.x / float(d.w[0])
+	var at := Vector2(place.position.x + place.size.x * 0.5, place.position.y + float(d.w[1]) * k * 0.5)
+	if not left:
+		at.x = 1600.0 - at.x
 	var c := at - (Vector2(d.o[0], d.o[1]) + Vector2(d.w[0], d.w[1]) * 0.5) * k
 	var sh := Sprite2D.new()
 	sh.texture = load("res://assets/art/ui/shop/light.png")
 	sh.position = at + Vector2(14, 22)
-	sh.scale = Vector2(1250, 1240) / sh.texture.get_size()
-	sh.modulate = Color(0.0, 0.0, 0.0, 0.85)
+	sh.scale = Vector2(1.75, 1.7) * Vector2(d.w[0], d.w[1]) * k / sh.texture.get_size()
+	sh.modulate = Color(0.0, 0.0, 0.0, 0.72)
 	g.add_child(sh)
-	var t := WrittenOn.thing("held", Color(0.90, 0.90, 0.94), false)
+	var t := WrittenOn.thing("held", Color(0.93, 0.91, 0.90))
 	t.position = c
 	t.scale = Vector2(k, k)
 	g.add_child(t)
@@ -196,6 +204,9 @@ static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool) -> Contr
 	g.add_child(ink)
 	g.modulate.a = 0.0
 	g.create_tween().tween_property(g, "modulate:a", 1.0, 0.14)
+	if not UiStyle.reduced_motion():
+		g.position.y = 26.0
+		g.create_tween().tween_property(g, "position:y", 0.0, 0.16).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	Sfx.play("ui.press", {"vol_db": -8.0, "pitch": 1.2})
 	return g
 
@@ -227,9 +238,20 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 		t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		t.position = Vector2(q[0], q[1])
 		t.size = Vector2(q[2], q[3])
+		var bed := s.spot("pillow")
+		var much := minf(1.0, bed.size.x * 0.66 / t.size.x)          # however large the thing was below, the cushion is seen round it
+		if much < 1.0:
+			t.position += Vector2(t.size.x * 0.5, t.size.y * 0.80) * (1.0 - much)
+			t.size *= much
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t.set_meta("no_flair", true)
-		s.shine(s.spot("pillow"), 0.20)
+		s.shine(bed, 0.20)
+		var deep := Sprite2D.new()                       # it lies in the cushion: dark where it presses it down
+		deep.texture = load("res://assets/art/ui/shop/light.png")
+		deep.position = Vector2(t.position.x + t.size.x * 0.5, t.position.y + t.size.y * 0.80)
+		deep.scale = Vector2(t.size.x * 1.25, t.size.y * 0.52) / deep.texture.get_size()
+		deep.modulate = Color(0.05, 0.0, 0.0, 0.80)
+		s.table.add_child(deep)
 		s.table.add_child(t)
 		var n := String(Data.ENEMIES[thing].name) if Data.ENEMIES.has(thing) else String(Run.C.relics.get(thing, {}).get("name", ""))
 		SettingOutPages._note(s, s.spot("pillow").merge(Rect2(t.position, t.size)), "Taken from %s." % n if Data.ENEMIES.has(thing) else String(Run.shape().get("name", "")))
@@ -238,7 +260,11 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 	for i in mini(4, gone.size()):
 		var k: int = [1, 2, 0, 3][i]
 		s.piece("gone_%d" % k)
-		s.write("gone_%d" % k, [[first(gone[i]), 30, INK], ["fallen" if gone[i].get("lent", false) else "Shattered", 25, REDINK, true]], 1.0)
+		var fate := "fallen" if gone[i].get("lent", false) else "Shattered"
+		if k in [1, 2]:
+			s.write("gone_%d" % k, [[first(gone[i]), 28, INK], [fate, 23, REDINK, true]], 1.0)
+		else:                                              # a card of one line, on the strip behind the page
+			s.write("gone_%d" % k, [["%s, %s" % [first(gone[i]), fate], 22, REDINK, true]], 1.0)
 		var r := SettingOut.join(s.spot("gone_%d" % k), s.spot("wick_%d" % k), 0.0)
 		SettingOutPages._note(s, r, "%s fell below.%s" % [gone[i].name, "" if gone[i].get("lent", false) else "\nCarried home Shattered: Sister Wenna mends them while others go down."])
 		var w := s.spot("wick_%d" % k)
@@ -262,7 +288,7 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 	var at_home := WrittenOn.net(SettingOut.J.home.face.home, s.cam)
 	var at_opens := WrittenOn.net(SettingOut.J.home.face.opens, s.cam)
 	var fs := mini(size_for(ui, at_home, brief(e.home), 1.12, 0.86), size_for(ui, at_opens, opens, 1.12, 0.86) + 2)
-	_page(ui, s.words, s.nets, s.hits, at_home, _lies(SettingOut.J.home.face.home, s.cam), "Come home", brief(e.home), true, 1.12, 0.86, fs)
+	_page(ui, s.words, s.nets, s.hits, at_home, _lies(SettingOut.J.home.face.home, s.cam), "What comes home", brief(e.home), true, 1.12, 0.86, fs)
 	_page(ui, s.words, s.nets, s.hits, at_opens, _lies(SettingOut.J.home.face.opens, s.cam), "What it opens", opens, false, 1.12, 0.86, fs)
 	_way_on(ui, s, e)
 	s.end_words()
@@ -310,7 +336,7 @@ static func _lies(face: Array, cam: TableSet.Cam) -> Rect2:
 
 # ================================================================== they fell
 const CARRIED := [[-88.0, 674.0], [52.0, 672.0], [-50.0, 760.0], [80.0, 762.0]]
-const FOUND := [[-54.0, 776.0], [54.0, 776.0], [0.0, 712.0], [-98.0, 706.0], [98.0, 706.0], [0.0, 650.0]]
+const FOUND := [[1232.0, 462.0], [1346.0, 440.0], [352.0, 446.0], [1440.0, 474.0], [240.0, 470.0], [1290.0, 398.0]]
 
 static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	var hs: Array = Run.r.heroes
@@ -364,6 +390,9 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 		var fate := "comes home"
 		if dead:
 			fate = "fallen" if h.get("lent", false) else "Shattered"
+		if dead:                                            # who they were, until the candle is out and it says what became of them
+			WrittenOn.lay(words, nets, WrittenOn.net(T["tent_%d" % i].face, c.far, off), [[" ", 32, INK], [String(Data.HEROES[h.key].name), 23, INK, true]], 1.0, HORIZONTAL_ALIGNMENT_CENTER, "was")
+		var was: Array = [words.get_child(words.get_child_count() - 1).get_node_or_null("was_1")] if dead else []
 		var had: int = words.get_child_count()
 		WrittenOn.lay(words, nets, WrittenOn.net(T["tent_%d" % i].face, c.far, off), [[first(h), 32, INK], [fate, 23, REDINK if dead else INK, true]], 1.0, HORIZONTAL_ALIGNMENT_CENTER, "fate")
 		var verdict: Array = words.get_children().slice(had).map(func(q): return q.get_node_or_null("fate_1"))          # written only once the candle is out
@@ -375,6 +404,9 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 				lit.visible = false
 				glow.visible = false
 				c.shadows.add_child(Wisp.new().at(tip, 118.0, i))
+				for q in was:
+					if is_instance_valid(q):
+						q.create_tween().tween_property(q, "modulate:a", 0.0, 0.0 if still else 0.3)
 				for q in verdict:
 					if is_instance_valid(q) and q.modulate.a < 1.0:
 						q.create_tween().tween_property(q, "modulate:a", 1.0, 0.5)
@@ -396,11 +428,11 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	# --- the two pages
 	for i in 2:
 		c.shadows.add_child(WrittenOn.thing("fall_%d" % i, Color(1.0, 0.98, 0.96)))
-	var came: Array = ([] if e.lost.is_empty() else ["[b]%d Ostia[/b], %d in all." % [int(e.ostia), int(Run.meta.ostia)]]) + brief(e.home, true)
+	var came: Array = ([] if e.lost.is_empty() else ["[color=#84190f]%s left below, out of reach.[/color]" % SettingOutPages.plural(e.lost.size(), "find")]) + brief(e.home, true)
 	var opens: Array = e.opens if not e.opens.is_empty() else ["[i]Nothing this time. The door still stands open.[/i]"]
 	var fs := mini(size_for(ui, WrittenOn.net(T.fall_0.face, c.far), came, 1.12, 0.86), size_for(ui, WrittenOn.net(T.fall_1.face, c.far), opens, 1.12, 0.86) + 2)
-	_page(ui, words, nets, hits, WrittenOn.net(T.fall_0.face, c.far), _lies(T.fall_0.face, c.far), "What comes home", came, true, 1.12, 0.86, fs)
-	_page(ui, words, nets, hits, WrittenOn.net(T.fall_1.face, c.far), _lies(T.fall_1.face, c.far), "What it opens", opens, false, 1.12, 0.86, fs)
+	_page(ui, words, nets, hits, WrittenOn.net(T.fall_0.face, c.far), _lies(T.fall_0.face, c.far), "What comes home", came, true, 1.12, 0.86, fs, Rect2(34, 440, 612, 0))
+	_page(ui, words, nets, hits, WrittenOn.net(T.fall_1.face, c.far), _lies(T.fall_1.face, c.far), "What it opens", opens, false, 1.12, 0.86, fs, Rect2(34, 440, 612, 0))
 	var has_cards: bool = not e.fresh.is_empty()
 	var go := ui._btn("Open the new cards" if has_cards else "Return to the abbey", Vector2.ZERO, Vector2(376, 54), e.cards if has_cards else e.back, hits)
 	go.set_meta("key_first", true)
@@ -446,20 +478,16 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 		c.shadows.move_child(g, 0)                        # behind the candles and the names
 		WaystonePage._note(hits, WrittenOn.box("carry_" + k, g.position, z), "What %s carried. It is brought home with them." % first(h))
 		n += 1
-	if not lost.is_empty():                              # the last of the lantern's light lies on what is left there
-		var pool := SettingOut.glow_at(Rect2(560, 730, 480, 170))
-		pool.modulate.a = 0.62
-		c.shadows.add_child(pool)
 	n = 0
 	for q in lost:
 		var k := String(q.id) if q.has("id") else String(q.item.get("id", ""))
 		if n >= FOUND.size() or not CampThing.known(k, false):
 			continue
-		var at := Vector2(800.0 + FOUND[n][0], FOUND[n][1])
+		var at := Vector2(FOUND[n][0], FOUND[n][1])      # out there where they fell, past the blanket and the light: nobody can carry them
 		var t := c.put(k, at, false, 1.0, [-8.0, 6.0, 2.0, -4.0, 9.0, -3.0][n])
-		t.k = clampf(106.0 / maxf(t.box.size.x, t.box.size.y), 0.9, 2.1)      # a ring as large as a belt: each one is to be known again
+		t.k = clampf(98.0 / maxf(t.box.size.x, t.box.size.y), 0.8, 2.1)      # a ring as large as a belt: each one is to be known again
 		t.see(c.eye)
-		t.tint = Color(0.74, 0.78, 0.92)                  # no light falls on it any more, and if it was a flame it is a cold one
+		t.tint = Color(0.86, 0.90, 1.02)                  # no light falls on it any more, and if it was a flame it is a cold one
 		var b := WaystonePage._note(hits, Rect2(at - Vector2(50, 36), Vector2(100, 72)), "%s stays below." % q.name)
 		b.mouse_entered.connect(func(): t.raise(true))
 		b.mouse_exited.connect(func(): t.raise(false))
@@ -468,7 +496,7 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 	slip.position.y -= 22.0                              # clear of the way on
 	c.shadows.add_child(slip)
 	var d: Dictionary = WrittenOn.things().below
-	if lost.is_empty():                                  # nothing stayed there: what the descent paid stands in the middle
+	if true:                                            # what the descent paid stands in the middle
 		var all: Dictionary = Lighting._json(SettingOut.DIR + "heapcs.json")
 		var best := ""
 		for k in all:
@@ -487,14 +515,12 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 			t.modulate = Color(0.96, 0.92, 0.88)
 			var sh := Sprite2D.new()
 			sh.texture = load("res://assets/art/ui/shop/light.png")
-			sh.position = Vector2(794, 778)
-			sh.scale = Vector2(t.size.x * 1.7, 70) / sh.texture.get_size()
+			sh.position = Vector2(802, t.position.y + t.size.y - 34.0)        # right under the nearest stacks
+			sh.scale = Vector2(t.size.x * 1.45, 62) / sh.texture.get_size()
 			sh.modulate = Color(0.02, 0.012, 0.01, 0.8)
 			c.shadows.add_child(sh)
 			c.shadows.add_child(t)
-	WrittenOn.lay(words, nets, WrittenOn.net(d.face, c.far, Vector2(0, -22)), [["%s left below" % SettingOutPages.plural(lost.size(), "find"), 27, REDINK, true]] if not lost.is_empty() else [["%d Ostia" % int(e.ostia), 29, REDINK], ["%d in all" % int(Run.meta.ostia), 23, INK, true]], 1.05)
-	if not lost.is_empty():
-		WaystonePage._note(hits, WrittenOn.box("below", Vector2(d.at[0], d.at[1])), "Left below: %s." % ", ".join(lost.map(func(q): return String(q.name))))
+	WrittenOn.lay(words, nets, WrittenOn.net(d.face, c.far, Vector2(0, -22)), [["%d Ostia, %d in all" % [int(e.ostia), int(Run.meta.ostia)], 31, REDINK]], 1.05)
 
 ## A thread of smoke off a wick that has just gone out: thick at first, then a thin one that stays.
 class Wisp extends Node2D:

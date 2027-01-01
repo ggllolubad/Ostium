@@ -7,13 +7,14 @@ uniform vec2 eye = vec2(0.5, 0.46);
 uniform float strength : hint_range(0.0, 2.0) = 1.0;      // how far it has woken
 uniform float speed = 1.0;
 uniform float ahead = -1.0;                   // set by a film that lets it turn faster for a while: its own clock, seconds
+uniform float mist_from = 0.86;               // where the mist over its foot begins, of its height
 uniform vec3 foot = vec3(0.0);                // the floor it goes down into, as dark as it is there
 uniform sampler2D noise : repeat_enable, filter_linear_mipmap;
 uniform sampler2D worlds : repeat_disable, filter_linear_mipmap;      // art/abbey_mock/ink3/door_worlds.py: three across, five down
 const float N = 3.0;                          // arms
 const float WIND = 1.02;                      // how steeply they wind in
 const float LONG = 3.1;                       // a painting's width over its height
-const float CELL = 248.0;
+const float CELL = 372.0;
 
 float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
@@ -63,7 +64,7 @@ void fragment() {
 	float d0 = u * LONG;
 	float d1 = (u - 1.0) * LONG;
 	float tear = abs(d0) < abs(d1) ? d0 : d1;
-	c *= mix(0.30, 1.0, smoothstep(0.0, 0.34, abs(tear)));
+	c *= mix(0.42, 1.0, smoothstep(0.0, 0.16, abs(tear)));
 	c += vec3(0.60, 0.42, 0.90) * 0.38 * exp(-pow((tear - 0.055) / 0.030, 2.0));
 	c = mix(c, vec3(0.012, 0.007, 0.026), 1.0 - smoothstep(0.022, 0.022 + f * 1.6 + 0.006, abs(tear)));
 	// --- between the arms: ink, and the pale crest beside it, with light running down it
@@ -103,7 +104,7 @@ void fragment() {
 	c *= smoothstep(lip2 - 0.030, lip2 - 0.008, r);
 	float coil = 0.5 + 0.5 * sin(a * 3.0 + log(deep + 0.02) * 5.5 + t * 1.5 + n2 * 5.0);
 	c += vec3(0.20, 0.10, 0.42) * pow(coil, 3.0) * smoothstep(0.12, 0.62, deep) * (1.0 - smoothstep(0.80, 0.97, deep)) * 0.85;
-	float low = smoothstep(0.86, 1.0, UV.y + n2 * 0.16 + n3 * 0.10 + 0.030 * sin(UV.x * 17.0 + n1 * 8.0) + 0.018 * sin(UV.x * 41.0));                   // toward the threshold a mist of its own light lies over it, so that it ends in no line
+	float low = smoothstep(mist_from, mist_from + 0.14, UV.y + n2 * 0.16 + n3 * 0.10 + 0.030 * sin(UV.x * 17.0 + n1 * 8.0) + 0.018 * sin(UV.x * 41.0));                   // toward the threshold a mist of its own light lies over it, so that it ends in no line
 	c = mix(c * strength, foot, low * 0.86);
 	COLOR = vec4(c, 1.0);
 }

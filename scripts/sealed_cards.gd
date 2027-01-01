@@ -261,12 +261,24 @@ func _hold(i: int, cid: String) -> void:
 	cv.set_meta("cid", cid)
 	cv.set_meta("of", i)
 	up_card = cv
+	var c: CardLie = q[0]
+	c.z_index = 30                                   # the card that lies there comes up itself, out of its own light and over its shadow; then the real one stands in its place
+	if c.up >= 1.0 or UiStyle.reduced_motion():
+		c.raise(r, 0.01)
+	else:
+		cv.visible = false
+		c.raise(r, 0.15).tween_callback(func(): if is_instance_valid(cv) and up_card == cv: cv.visible = true)
 	if cid.ends_with("+"):
 		_tell(cid)
 
 func _lower() -> void:
 	if up_card != null and is_instance_valid(up_card):
+		var i := int(up_card.get_meta("of"))
+		up_card.visible = false
 		up_card.queue_free()
+		if i < lies.size() and is_instance_valid(lies[i][0]):
+			lies[i][0].raise(Rect2(), 0.17)
+			lies[i][0].z_index = 0
 	up_card = null
 
 func _leave(i: int) -> void:
@@ -328,6 +340,7 @@ class Wax extends Node2D:
 	var frame := -1
 	var going := false
 	var seed_ := 0
+	var low: Node2D = null
 	func whole(f: String, at: Vector2, r: float, s: int) -> Wax:
 		fin = f
 		rad = r
@@ -347,6 +360,11 @@ class Wax extends Node2D:
 		pic.texture = load(SealedCards.SEALS + "seal_%s_%02d.webp" % [fin, f])
 		pic.position = Vector2(q[0], q[1]) * rad
 		pic.scale = Vector2(q[2], q[3]) * rad / pic.texture.get_size()
+		if low != null and is_instance_valid(low):
+			var l: Sprite2D = low.get_child(0)
+			l.texture = pic.texture
+			l.position = pic.position
+			l.scale = pic.scale
 	## Pointed at, it takes a little more of the light.
 	func glint() -> void:
 		var t := create_tween()
@@ -378,12 +396,26 @@ class Wax extends Node2D:
 		for f in range(a + 1, n):
 			t.tween_callback(show_frame.bind(f))
 			t.tween_interval(1.0 / float(SealedCards.Q.fps))
-			if f == a + 8:
-				t.tween_callback(func(): reparent(under))
+			if f == a + 8:                                    # they are coming down: from here each is seen lying under the card as well, and what still flew over it is gone softly, not in one frame
+				t.tween_callback(_double.bind(under))
 		await t.finished
+		if is_instance_valid(low):
+			low.create_tween().tween_property(low, "modulate:a", 0.0, 1.1).set_delay(0.7)
 		var z := create_tween()                                  # and they do not stay: eight broken seals would strew the whole cloth
 		z.tween_property(self, "modulate:a", 0.0, 1.1).set_delay(0.7)
 		z.tween_callback(queue_free)
+	## The same pieces once more, under every card.
+	func _double(under: Node2D) -> void:
+		low = Node2D.new()
+		var q := pic.duplicate() as Sprite2D
+		low.add_child(q)
+		under.add_child(low)
+		low.global_transform = global_transform
+		tree_exiting.connect(low.queue_free)
+		create_tween().tween_property(pic, "modulate:a", 0.0, 0.26).set_delay(0.06)
+	func _process(_d: float) -> void:
+		if low != null and is_instance_valid(low):
+			low.transform = transform
 	func _twist(by: float, k: float, dur: float) -> void:
 		var t := create_tween().set_parallel()
 		t.tween_property(self, "rotation", by, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

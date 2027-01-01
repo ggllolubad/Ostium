@@ -94,7 +94,7 @@ static func _vows(s: SettingOut) -> void:
 	var vows: Array = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max())
 	if not vows.is_empty():
 		s.piece("vow")
-		s.shine(s.spot("slip_vow"), 0.42, s.table)               # the candle beside it reaches the slip as well
+		s.shine(s.spot("slip_vow").merge(s.spot("vow_0")), 0.16, s.glow)      # the candle beside them reaches both
 		var ns := []
 		var tip := ""
 		for a in Run.C.ascension:
@@ -145,7 +145,7 @@ static func endless(ui: RunUI) -> void:
 		s.write("road_%d" % i, [["world" if i % 2 == 0 else "waystone", 20, Color("4a2a1c"), true]], 1.0)
 		_note(s, s.spot("road_%d" % i).grow_individual(4, 62, 4, 6), stone if i % 2 else world)
 	var b := Endless.best()
-	var far := "no company has walked it"
+	var far := "no company has walked this road"
 	if int(b.get("worlds", 0)) > 0:
 		far = "the furthest yet: " + plural(int(b.worlds), "world")
 	elif int(b.get("rooms", 0)) > 0:
@@ -234,13 +234,16 @@ static func _shapes(ui: RunUI, s: SettingOut, chosen: String, board: Dictionary,
 		if on:
 			s.shine(r, 0.62)
 		var sg := ui._suggested("shape:" + k) if asks else ""
-		s.write("tag_" + k, [[String(sh.name), 20, REDINK if on else (INK if open else Color(INK, 0.5))]])
+		var says := [[String(sh.name), 20, REDINK if on else (INK if open else Color(INK, 0.5))]]
+		if board.has(k):                          # what the Prior pays for it, and his seal under it
+			says.append(["pays " + String(Data.SHAPES.board.bonuses[board[k]].text), 17, REDINK, true])
+		s.write("tag_" + k, says)
 		var tip: String = "%s\n%s\n%d layers. Best for: %s." % [sh.name, sh.text, Run.layers_of(k) if not asks else int(sh.layers), sh.focus]
 		if not String(sh.get("final_name", "")).is_empty() and k != "hunt":
 			tip += "\nEnds at %s. No ruler waits: the world is not cleared and no door opens." % sh.final_name
 		if board.has(k):
 			tip += "\n\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
-			_seal(s, s.spot("tag_" + k).end - Vector2(9, 5), String(Data.SHAPES.board.bonuses[board[k]].text))
+			_seal(s, s.spot("tag_" + k).end + Vector2(-3, 4), String(Data.SHAPES.board.bonuses[board[k]].text))
 		if sg != "":
 			tip += "\n" + sg
 			s.paint(sg.replace("Suggested by ", ""), Vector2(r.get_center().x, r.position.y - 14), 17, Color("ef8a74"), HORIZONTAL_ALIGNMENT_CENTER, true, 140)
@@ -329,7 +332,8 @@ static func threshold(ui: RunUI) -> void:
 	if worlds.size() > 1:
 		s.piece("doors")
 		var nx: String = worlds[(worlds.find(ui.thr_world) + 1) % worlds.size()]
-		s.write("slip_doors", [["another door", 24, INK]])
+		s.write("slip_doors", [["Another door", 25, INK]])
+		s.point_to("slip_doors")
 		var r := SettingOut.join(s.spot("key_drowned"), s.spot("key_foundry")).merge(s.spot("slip_doors"))
 		s.hand(ui._btn("Another door", r.position, r.size, func(): ui.thr_world = nx; ui.show_threshold(), s.hits, "%s stand open. The next key is %s's." % [plural(worlds.size(), "door"), String(Data.WORLDS[nx].name)]), r)
 	# --- the relic that waits
@@ -352,6 +356,7 @@ static func threshold(ui: RunUI) -> void:
 	s.piece("home")
 	s.lantern()
 	s.write("slip_home", [["Go home", 27, INK], ["with all of it", 21, INK, true]])
+	s.point_to("slip_home")
 	var hr := s.spot("home").merge(s.spot("slip_home"))
 	s.hand(ui._btn("Go home", hr.position, hr.size, ui.show_end, s.hits, "End here: the company climbs home with everything it has won."), hr)
 	_key(ui, s, "Press on", func():

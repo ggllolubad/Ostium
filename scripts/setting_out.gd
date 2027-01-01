@@ -18,7 +18,8 @@ const GLOW := {"drowned": "7ab8c0", "rime": "9ac8f0", "foundry": "ff8a3a", "bath
 const COMS := {"hunt": "hunt", "road": "road", "purge": "purge", "delve": "delve", "escort": "escort"}
 ## Where they stand, metres from the middle: who comes first stands nearest the door.
 const STAND := {1: [1], 2: [1, 2], 3: [1, 2, 0], 4: [0, 1, 2, 3]}
-const PLACE := [-2.10, -1.10, 1.14, 2.14]
+const PLACE := [-2.10, -1.10, 1.14, 2.14]       # as they are seen; they stand nearer than the door by DEEP
+const DEEP := 12.62                 # how far off, metres: near enough behind the table that it hides their shins (at 13 their soles ended on its far edge: figures on a shelf)
 const MIDDLE := -1.94
 static var _held := {}
 static var J := {}
@@ -44,6 +45,7 @@ static func has(w: String) -> bool:
 static func data() -> Dictionary:
 	if J.is_empty():
 		J = Lighting._json(DIR + "desk.json")
+		J.press.cut.home[1] = maxf(J.press.cut.home[1], J.press.cut.hero_3[3] + 6.0)      # the lantern's own bit of table begins under the last name, or it lay over its lower edge as a dark band
 		if ResourceLoader.exists(DIR + "desk_homes.webp"):
 			var H: Dictionary = Lighting._json(DIR + "desk_home.json")      # coming home: the same table, seen from the same place
 			J["home"] = H.home
@@ -227,7 +229,8 @@ static func seat(i: int, n: int) -> int:
 	return int(STAND[clampi(n, 1, 4)][i])
 
 func _stand(h: Dictionary, s: int) -> void:
-	var p := Vector3(MIDDLE + PLACE[s], 0.0, 13.0 + 0.10 * float(absf(PLACE[s]) > 1.2))
+	var far := cam.scale_at(Vector3(MIDDLE, 0.0, 13.0)) / cam.scale_at(Vector3(MIDDLE, 0.0, DEEP))      # they come nearer where they stand on the stage, not apart
+	var p := Vector3(MIDDLE + PLACE[s] * far, 0.0, DEEP + 0.08 * float(absf(PLACE[s]) > 1.2))
 	var foot := cam.see(p)
 	var key := String(h.key)
 	if String(h.get("subclass", "")) != "" and BoneRig.has_rig("%s__%s" % [h.key, h.subclass]):
@@ -250,7 +253,23 @@ func _stand(h: Dictionary, s: int) -> void:
 	m.set_shader_parameter("side", -1.0 if left else 1.0)
 	m.set_shader_parameter("feet", float(r.get_meta("feet")))
 	r.material = m
+	# the candles and the lamp on the table throw them back over the floor, toward the wall
+	cast(back, r, foot, clampf(PLACE[s] * 0.30, -0.62, 0.62), 0.34, 0.62)
 	back.add_child(r)
+
+## A figure's shadow on the floor: the same figure, lying down behind it and leaning away from the light. `r`: its sprite, in place already; `foot`: where it stands.
+static func cast(on: Node, r: Sprite2D, foot: Vector2, lean: float, long: float, deep: float) -> Sprite2D:
+	var f := Sprite2D.new()
+	f.centered = false
+	f.texture = r.texture
+	f.flip_h = r.flip_h
+	f.offset = Vector2(-(foot.x - r.position.x) / r.scale.x, -float(r.get_meta("feet")) * r.texture.get_size().y)
+	f.position = foot
+	f.scale = r.scale * Vector2(1.05, long)
+	f.skew = lean
+	f.modulate = Color(0.012, 0.010, 0.018, deep)
+	on.add_child(f)
+	return f
 
 ## A figure at ease, alive in a picture of its own (`on` holds that): its place is where its feet are. `k`: stage px for one px of its drawing.
 static func figure(u: RunUI, on: Node, key: String, id: String, k: float, turned: bool, attuned := 0) -> Sprite2D:
@@ -311,6 +330,16 @@ func write(name: String, lines: Array, tall := 1.0, al := HORIZONTAL_ALIGNMENT_C
 		return
 	WrittenOn.lay(words, nets, WrittenOn.net(f, cam), lines, tall, al, name)
 
+## A little inked hand at the left of what is written on a card that can be pressed: the same hand every way on has in this game. Cards without it only tell.
+func point_to(name: String) -> void:
+	var r := spot(name)
+	var h := Sprite2D.new()
+	h.texture = load("res://assets/art/ui/ink/hand_l.png")
+	h.scale = Vector2.ONE * 27.0 / h.texture.get_width()
+	h.position = Vector2(r.position.x + 21.0, r.get_center().y - r.size.y * 0.13)
+	h.modulate = Color("5a1710")
+	hits.add_child(h)
+
 ## Painted straight on the wood: a few words beside a thing.
 func paint(t: String, at: Vector2, fs: int, col := CREAM, al := HORIZONTAL_ALIGNMENT_LEFT, it := false, wide := 220.0) -> Label:
 	var l := UiStyle.label(t, fs, UiStyle.font_it if it else UiStyle.font_sc, col)
@@ -342,7 +371,7 @@ func glass(k: String, at: Vector2, frac: float, t: String) -> void:
 	hits.add_child(sh)
 	hits.add_child(g)
 	hits.add_child(InkBar.make(k, at, Vector2(100, 23), frac, false, false))
-	paint(t, at + Vector2(106, -4), 21, Color("fff3d8") if k == "hp" else Color("e2cdf6"))
+	paint(t if t != "0" else "none", at + Vector2(106, -4), 21 if t != "0" else 18, Color("fff3d8") if k == "hp" else Color("e2cdf6"))
 
 # ------------------------------------------------------------------ light and hands
 static func glow_at(r: Rect2) -> Sprite2D:
@@ -410,7 +439,7 @@ func heap(n: int, of := "heap") -> void:
 
 func lantern() -> void:
 	var h := spot("home")
-	shine(Rect2(h.get_center() - Vector2(210, 120), Vector2(420, 300)), 0.42, table)      # it lights the wood about it
+	shine(Rect2(h.get_center() - Vector2(210, 120), Vector2(420, 300)), 0.42, glow)      # it lights the wood about it, and the names there, all alike
 	var l := CampFire.new()
 	table.add_child(l)
 	l.setup(CampScene.table(), true)
@@ -470,7 +499,7 @@ func cards(order: Array, count: Dictionary, out := {}, leaf := false) -> void:
 		r.position.y = clampf(r.position.y, 20.0, 985.0 - r.size.y)
 		var tag := clampf(wide / 200.0, 0.62, 0.95)
 		if int(count[order[i]]) > 1:
-			WrittenOn.count(self, int(count[order[i]]), at + (Vector2(wide * 0.5 - 14.0, -wide * 0.68 - 2.0) if tags_in else Vector2(wide * 0.5 + 31.0 * tag, -wide * 0.52)), tag)      # both tags hang outside the card's right edge, one under the other
+			WrittenOn.count(self, int(count[order[i]]), at + (Vector2(wide * 0.5 - 8.0, -wide * 0.68 + 19.0) if tags_in else Vector2(wide * 0.5 + 31.0 * tag, -wide * 0.52)), tag)      # both tags hang outside the card's right edge, one under the other
 		var gone := int(out.get(order[i], 0))
 		if gone > 0:                                  # exhausted: the card lies darkened, or says how many of it are out
 			if gone >= int(count[order[i]]):

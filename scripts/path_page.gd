@@ -47,18 +47,18 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 	for i in mini(keys.size(), 3):
 		_stands(ui, c, h, String(keys[i]), i, keys[i] == sel)
 	# --- the board, and the hero's cloth with the paper before it
-	c.shadows.add_child(WrittenOn.thing("spread", Color(0.94, 0.94, 0.97), true, Color(CampScene.CLOTH.get(h.key, Color("51638f")), 1.0).darkened(0.30)))
+	c.shadows.add_child(WrittenOn.thing("spread", Color(0.94, 0.94, 0.97), true, Color((CampScene.CLOTH.get(h.key, Color("51638f")) as Color).lerp(Color("5a4a3c"), 0.42).darkened(0.34), 1.0)))
 	c.shadows.add_child(WrittenOn.thing("charter", Color(1.0, 0.98, 0.97)))
 	var g := WrittenOn.thing("sign", Color(0.86, 0.88, 0.95), false)
-	var high: Vector2 = StopPage.SIGN          # clear of a hat's feather or a banner under it
+	var high: Vector2 = StopPage.SIGN + Vector2(-36.0, -104.0)          # clear of a hat's feather or a banner under it: smaller than elsewhere, in the corner
 	g.position += high
-	g.scale = Vector2(0.84, 0.84)
+	g.scale = Vector2(0.72, 0.72)
 	c.shadows.add_child(g)
 	var words := WrittenOn.sheet(ui.screen)
 	var hits := WrittenOn.sheet(ui.screen)
 	var nets := []
 	var T := WrittenOn.things()
-	WrittenOn.lay(words, nets, WrittenOn.net(T.sign.face, c.far, high, Vector2(T.sign.at[0], T.sign.at[1]), 0.84), [["%s reaches level 4" % String(h.name).get_slice(" ", 0), 25, Color("f0dfb4")], ["who will they become?", 18, Color("d3bd8c"), true]], 1.0)
+	WrittenOn.lay(words, nets, WrittenOn.net(T.sign.face, c.far, high, Vector2(T.sign.at[0], T.sign.at[1]), 0.72), [["%s reaches level 4" % String(h.name).get_slice(" ", 0), 25, Color("f0dfb4")], ["who will they become?", 18, Color("d3bd8c"), true]], 1.0)
 	var leaf := WrittenOn.leaf(nets, WrittenOn.net(T.charter.face, c.far), 1.24)
 	_writ(WrittenOn.frame(words, leaf), Rect2(Vector2.ZERO, leaf.size), sel, String(subs[sel]), dp)
 	# --- three of its cards, leaning on the bedroll
@@ -70,8 +70,13 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 		var a := deg_to_rad([3.0, 0.0, -3.0][j])
 		var r := Vector3(cos(a), 0, sin(a)) * 0.186
 		var up := Vector3(0.0, 0.285, 0.340)
-		var m0 := Vector3(-1.010 + j * 0.394, 0.014, 1.835 + [0.015, 0.0, 0.015][j])
+		var m0 := Vector3(-0.990 + j * 0.374, 0.014, 1.835 + [0.015, 0.0, 0.015][j])
 		var q: Array = [m0 - r + up, m0 + r + up, m0 + r, m0 - r]
+		for w in [[0.10, 0.030, 0.20], [0.055, 0.012, 0.34]]:          # it leans there, and its shadow lies behind it and to the side the lantern does not reach
+			var sh := Polygon2D.new()
+			sh.polygon = PackedVector2Array([m0 - r * (1.0 + w[1] * 3.0), m0 + r * (1.0 + w[1] * 3.0), m0 + r * (1.0 + w[1]) + Vector3(-w[0], 0, 0.44 + w[0]), m0 - r * (1.0 + w[1] * 2.0) + Vector3(-w[0] * 1.6, 0, 0.44 + w[0])].map(func(z): return c.far.see(z + Vector3(-w[0] * 0.5, 0, -w[1]))))
+			sh.color = Color(0.02, 0.014, 0.012, w[2])
+			c.shadows.add_child(sh)
 		WrittenOn.card(c.shadows, ui.main, ids[j], q.map(func(z): return [z.x, z.y, z.z]), c.far, Color(1.0, 0.95, 0.86), true)
 		var b := Rect2(c.far.see(q[0]), Vector2.ZERO)
 		for z in q:
@@ -226,6 +231,11 @@ static func _stands(ui: RunUI, c: CampScene, h: Dictionary, path: String, i: int
 	s.position += foot
 	s.name = "who_%d" % i
 	s.modulate = Color(1.08, 1.03, 0.95) if lit else Color(0.84, 0.84, 0.88)
+	# the lantern stands beside them: it throws each one's shadow away from itself, back over the ground, and the place's own light lies on them
+	SettingOut.cast(c.ground, s, foot, clampf((foot.x - 590.0) / 620.0, -0.9, 0.9), 0.30, 0.55)
+	var air := c.room_light
+	var g_ := maxf(maxf(air.r, air.g), maxf(air.b, 0.01))
+	s.self_modulate = Color.WHITE.lerp(Color(air.r / g_, air.g / g_, air.b / g_), 0.38)
 	c.folk.add_child(s)
 
 ## Pointed at, a card is held up to be read.

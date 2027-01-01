@@ -71,7 +71,7 @@ static func lay(words: Control, nets: Array, S: Array, lines: Array, tall := 1.2
 		var nar := minf(1.0, w * 0.92 / wide)
 		b.scale = Vector2(nar, 1.0)
 		b.size = Vector2(w / nar, fs * 1.3)
-		b.position = Vector2(r.position.x, y - fs * 0.12 + (float(l[1]) - fs) * 0.5)
+		b.position = Vector2(r.position.x, y - fs * 0.02 + (float(l[1]) - fs) * 0.5)      # a line's capitals stand low in its height: a little higher and the first one touched the card's upper edge
 		y += float(l[1]) * 1.10
 
 ## What is written inside this never runs out over the rim of its thing.
@@ -210,6 +210,8 @@ static func shared(on: Control) -> Array:
 static func order(b: Button, tint := Color(0.92, 0.88, 0.82)) -> void:
 	if not known("tag") or b.get_parent() == null:
 		return
+	b.size.x += 26.0
+	b.position.x -= 13.0
 	var g := thing("tag", tint)
 	var d: Dictionary = things().tag
 	g.scale = Vector2((b.size.x + 30.0) / float(d.w[0]), (b.size.y + 20.0) / float(d.w[1]))
@@ -222,6 +224,20 @@ static func order(b: Button, tint := Color(0.92, 0.88, 0.82)) -> void:
 	b.add_theme_color_override("font_disabled_color", Color("2e1c14", 0.45))
 	b.add_theme_constant_override("outline_size", 0)
 	b.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	var in_ := StyleBoxEmpty.new()                 # the pointing hand says that it is pressed: a paper without one only tells
+	in_.content_margin_left = 24
+	for st in ["normal", "hover", "pressed", "disabled", "focus"]:
+		b.add_theme_stylebox_override(st, in_)
+	var hand := TextureRect.new()
+	hand.texture = load("res://assets/art/ui/ink/hand_l.png")
+	hand.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hand.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hand.size = Vector2(25, 14)
+	hand.position = Vector2(2, b.size.y * 0.5 - 7.0)
+	hand.modulate = Color("5a1710") if not b.disabled else Color("2e1c14", 0.4)
+	hand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hand.set_meta("no_flair", true)
+	b.add_child(hand)
 	b.mouse_entered.connect(func(): if not b.disabled and is_instance_valid(g): g.modulate = Color(1.14, 1.10, 1.02))
 	b.mouse_exited.connect(func(): if is_instance_valid(g): g.modulate = Color.WHITE)
 
@@ -254,12 +270,14 @@ static func red(b: Button, mid: Vector2, on: Control, k := 0.72, fs := 28.0) -> 
 	b.move_to_front()
 
 ## How many there are of a card, or something else said of it: a scrap of paper on its corner.
-static func count(on: Node, n: int, at: Vector2, k := 1.0, says := "") -> void:
+static func count(on: Node, n: int, at: Vector2, k := 1.0, says := "") -> Array:
+	var tag: Node2D = null
 	if known("count"):
 		var g := thing("count", Color(0.98, 0.95, 0.90))
 		g.position = at
 		g.scale = Vector2(k, k)
 		on.add_child(g)
+		tag = g
 	var l := UiStyle.label(says if says != "" else "\u00d7%d" % n, int((29 if says == "" else 22) * k), UiStyle.font_sc, Color("7c1a10"))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -267,6 +285,7 @@ static func count(on: Node, n: int, at: Vector2, k := 1.0, says := "") -> void:
 	on.add_child(l)
 	l.size = Vector2(70, 40) * k
 	l.position = at - l.size * Vector2(0.5, 0.54)
+	return [tag, l]
 
 ## A thing of the pages laid on a floor or a blanket seen from above.
 static func set_down(on: Node, id: String, at: Vector2, k := 1.0, turn := 0.0, tint := Color(0.92, 0.88, 0.82)) -> void:

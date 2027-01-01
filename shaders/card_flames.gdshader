@@ -57,7 +57,9 @@ void fragment() {
 		vec2 uv = on_card(vec2(at.x + sway, y));
 		vec2 e = min(uv, 1.0 - uv);
 		float lick = (lump(vec2(at.y / 19.0 + 3.0, clock * 6.0 + at.x / 60.0)) * 0.7 + lump(vec2(at.y / 8.0, clock * 9.0)) * 0.3) * 0.085;      // over the card's head it reaches up in tongues, no two of a length; at its sides hardly, and below not at all: it burns paper, not air
-		float there = smoothstep(-0.018, 0.012, min(min(e.x + lick * 0.40, uv.y + lick), 1.0 - uv.y + 0.006) - 0.012);
+		float bite = lump(vec2(y / 15.0 + 20.0, clock * 5.5)) * 0.060;            // at the sides and along the foot it ends in tongues too, longer and shorter, never in the card's own straight line
+		float gnaw = lump(vec2(at.x / 12.0 + 40.0, clock * 5.0)) * 0.060;
+		float there = smoothstep(-0.018, 0.012, min(min(e.x + lick * 0.75 - bite, uv.y + lick), 1.0 - uv.y + 0.012 - gnaw) - 0.012);
 		float m = line(uv);
 		float band = smoothstep(-0.034, -0.004, m) * (1.0 - smoothstep(0.010, 0.040, m)) * there;
 		heat = max(heat, band * (1.0 - 0.86 * pow(t, 0.8)));

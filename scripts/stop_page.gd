@@ -222,7 +222,7 @@ static func _found(S: Dictionary, gains: Array, from := Vector2(-1, -1), says :=
 		if gains.is_empty():
 			if S.has("token"):                         # nothing was found, something was done: its thing stands there
 				var tk: Node2D = S.token
-				tk.position = Vector2(800, WrittenOn.box(id, card.position).position.y + 10.0) - Vector2(WrittenOn.box("ask_2", Vector2.ZERO).get_center().x, WrittenOn.box("ask_2", Vector2.ZERO).end.y)
+				tk.position = Vector2(800, WrittenOn.box(id, card.position).position.y + 10.0) - Vector2(WrittenOn.box("ask_4", Vector2.ZERO).get_center().x, WrittenOn.box("ask_4", Vector2.ZERO).end.y)
 				c.shadows.add_child(tk)
 				c.shadows.move_child(tk, card.get_index())
 				late.append([tk, 0.42])
@@ -260,7 +260,7 @@ static func _lay_find(S: Dictionary, g: Dictionary, foot: Vector2, from: Vector2
 		box = q.box
 		c.laid.erase(q)                       # it lies where it is put here; the scene's eye does not move
 		t = q
-	k = minf(clampf(118.0 / maxf(box.size.x, box.size.y), 1.75, 2.5), minf(room.x / box.size.x, room.y / box.size.y))
+	k = minf(clampf((196.0 if icon.begins_with("rl_") or Run.C.relics.has(icon) else 150.0) / maxf(box.size.x, box.size.y), 1.75, 3.4), minf(room.x / box.size.x, room.y / box.size.y))
 	var at := foot - Vector2(box.get_center().x, box.end.y) * k
 	var shade: Node2D = t.shade if t is CampThing else null
 	var put := func(p: Vector2, s: float):
@@ -346,9 +346,9 @@ static func shrine(ui: RunUI) -> void:
 	ui._shrine_acts["leave"] = func(): ui._done_node("")
 	# the purse, and what is in it
 	var purse := WrittenOn.thing("purse")
-	purse.position = Vector2(1452, 668)
+	purse.position = Vector2(1494, 660)
 	c.shadows.add_child(purse)
-	S.gold = c.say("%d gold" % int(Run.r.gold), Vector2(1452, 700), 25, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 200.0)
+	S.gold = c.say("%d gold" % int(Run.r.gold), Vector2(1494, 694), 25, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 200.0)
 	_away(S, "Walk on", ui._shrine_acts.leave)
 	_ink(S)
 	S.away.move_to_front()
@@ -450,8 +450,13 @@ static func _act(S: Dictionary, k: String) -> void:
 			tw.parallel().tween_property(c, "position", to, 0.7).set_trans(Tween.TRANS_SINE)
 			tw.parallel().tween_callback(func(): _others(S, 0.0))
 			tw.tween_property(S.pics.font_eyes, "modulate:a", 1.0, 0.5)
-			tw.tween_interval(0.8)
-			tw.tween_property(S.pics.font_eyes, "modulate:a", 0.0, 0.5)
+			tw.tween_interval(0.8)                                   # the cold light stays in it: the place is not as it was
+			tw.parallel().tween_callback(func():
+				for f in S.flames:                          # and half the candles go out
+					if S.flames.find(f) % 2 == 0:
+						f.create_tween().tween_property(f, "scale", f.scale * Vector2(0.7, 0.05), 0.25)
+						f.create_tween().tween_property(f, "modulate:a", 0.0, 0.3)
+						c.ground.add_child(HomePage.Wisp.new().at(f.position, 52.0, S.flames.find(f))))
 			tw.tween_property(c, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_SINE)
 			tw.parallel().tween_property(c, "position", Vector2.ZERO, 0.6).set_trans(Tween.TRANS_SINE)
 			tw.parallel().tween_callback(func(): _others(S, 1.0))
@@ -459,7 +464,7 @@ static func _act(S: Dictionary, k: String) -> void:
 			Sfx.play("heal")
 			var D: Array = WrittenOn.things().shrine.marks.dish
 			var given := gold0 - int(Run.r.gold)
-			tw.tween_callback(func(): UiFeel.send(Vector2(1452, 610), Vector2(D[0], D[1]), given, {"on": ui.screen, "heard": true, "spread": Vector2(9, 3), "size": 15.0, "lift": 90.0}))
+			tw.tween_callback(func(): UiFeel.send(Vector2(1494, 602), Vector2(D[0], D[1]), given, {"on": ui.screen, "heard": true, "spread": Vector2(9, 3), "size": 15.0, "lift": 90.0}))
 			tw.tween_interval(0.36 + 0.1 * UiFeel.pieces(given))
 			tw.tween_property(S.pics.shrine_lit, "modulate:a", 0.35, 0.15)                   # they lie in the dish: the lit picture has them
 			tw.tween_method(func(v: float): S.gold.text = "%d gold" % int(round(v)), float(gold0), float(Run.r.gold), 0.5)
@@ -481,12 +486,12 @@ static func _act(S: Dictionary, k: String) -> void:
 			var healed := eff.any(func(e): return String(e.stat) == "hp" and int(e.after) > int(e.before))
 			var calmed := eff.any(func(e): return String(e.stat) == "stress" and int(e.after) < int(e.before))
 			text = "The coins are given, and every candle lit.\n" + ("Wounds close a little, and fear ebbs." if healed and calmed else "Wounds close a little." if healed else "Fear ebbs." if calmed else "The saint keeps what you gave.")
-			S.token = WrittenOn.thing("ask_2")
-			if WrittenOn.things().ask_2.has("marks"):
-				var wk: Array = WrittenOn.things().ask_2.marks.wick
+			S.token = WrittenOn.thing("ask_4")
+			if WrittenOn.things().ask_4.has("marks"):
+				var wk: Array = WrittenOn.things().ask_4.marks.wick
 				var fl := _flame(c, Vector2.ZERO, float(wk[2]))
 				fl.get_parent().remove_child(fl)
-				fl.position = Vector2(wk[0], wk[1]) - Vector2(WrittenOn.things().ask_2.at[0], WrittenOn.things().ask_2.at[1])
+				fl.position = Vector2(wk[0], wk[1]) - Vector2(WrittenOn.things().ask_4.at[0], WrittenOn.things().ask_4.at[1])
 				S.token.add_child(fl)
 		_found(S, gains, water, text)
 		_onward(S, 0.8))

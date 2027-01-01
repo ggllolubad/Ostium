@@ -57,12 +57,15 @@ void fragment() {
 	vec2 e = min(UV, 1.0 - UV) * size;
 	float d = min(e.x, e.y);
 	float cr = length(max(vec2(0.022) - e, 0.0)) / 0.022;
-	float n = texture(noise, UV * vec2(2.1, 2.8) + seed).r;
-	float n2 = texture(noise, UV * vec2(2.7, 3.6) + seed.yx).r;
-	float rub = smoothstep(0.0036, 0.0006, d - 0.0030 * (n2 - 0.35)) * smoothstep(0.35, 0.62, n + 0.35 * cr);
+	// smooth noise, and one pixel measured on the sheet itself: the grain of the noise picture is finer than a pixel here, and along a slanted side it showed as a row of teeth
+	float n = lumps(UV * vec2(11.0, 15.0) + seed * 31.0);
+	float n2 = lumps(UV * vec2(15.0, 20.0) + seed.yx * 31.0 + 5.0);
+	vec2 m_ = UV * size;
+	float px = max(max(length(vec2(dFdx(m_.x), dFdy(m_.x))), length(vec2(dFdx(m_.y), dFdy(m_.y)))), 0.00005);
+	float rub = smoothstep(0.0036 + px, 0.0006, d - 0.0030 * (n2 - 0.35)) * smoothstep(0.35, 0.62, n + 0.35 * cr);
 	c.rgb = mix(c.rgb, vec3(0.74, 0.67, 0.53) * (0.75 + 0.5 * n2), rub * 0.8 * c.a);
 	c.rgb *= 1.0 - 0.20 * smoothstep(0.02, 0.0, d) * n;
-	c.a *= smoothstep(0.0, max(fwidth(d) * 1.6, 0.0008), d - 0.0010 * smoothstep(0.60, 0.72, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
+	c.a *= smoothstep(0.0, max(px * 1.9, 0.0008), d - 0.0010 * smoothstep(0.56, 0.76, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
 	c.rgb *= mix(L, held * (1.02 - 0.12 * UV.y), up) * tint;
 	if (burn > 0.0) {
 		float m = line(UV);

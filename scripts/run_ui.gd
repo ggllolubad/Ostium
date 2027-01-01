@@ -467,11 +467,16 @@ func _toast(t: String) -> void:
 	var y := 690.0 if is_instance_valid(screen) and screen.has_meta("church_doors") else 956.0
 	p.position = Vector2(roundf(800.0 - p.size.x / 2.0), y + 10.0)
 	p.modulate.a = 0.0
+	while CardFate.plays():                       # a card is being struck or made better: what came of it is told once that is over
+		await get_tree().process_frame
+		if not is_instance_valid(p) or p.is_queued_for_deletion():
+			return
 	var tw := p.create_tween()
 	tw.tween_property(p, "modulate:a", 1.0, 0.18)
 	tw.parallel().tween_property(p, "position:y", y, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_interval(3.0)
-	tw.tween_property(p, "modulate:a", 0.0, 0.6)
+	tw.tween_property(p, "modulate:a", 0.0, 0.16)           # quickly: slowly, its words went first and left an empty box
+	tw.parallel().tween_property(p, "position:y", y + 12.0, 0.16)
 	tw.tween_callback(p.queue_free)
 
 ## The dark laid over a screen while a sheet asks something on top of it, coming up softly.

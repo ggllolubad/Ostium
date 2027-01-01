@@ -13,6 +13,9 @@ const W := 0.36                          # how wide the card lies there, metres
 const WAY := Vector3(0.3536, 0.7563, 0.5500)      # where the knife comes from
 static var _t := {}
 static var _streak_t: Texture2D
+static var _now: CardFate                # the one that plays
+const LIFT := 4                          # the hammer is drawn every so many degrees, from 0 (on the card) to HIGH
+const HIGH := 84
 
 var main: Node
 var cam := TableSet.Cam.new()
@@ -20,6 +23,18 @@ var mid := Vector3(0, 0.012, 2.87)
 var light := {}
 var dark: Sprite2D
 var ghost_from := Rect2()
+
+## What a blow did is told once it is over (RunUI._toast).
+static func plays() -> bool:
+	return is_instance_valid(_now) and _now.is_inside_tree() and not _now.is_queued_for_deletion() and not _now.get_parent().is_queued_for_deletion()
+
+## The hammer's pictures are read while the page that asks is looked at, or the first blow would wait for them.
+static func warm() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	for a in range(0, HIGH + 1, LIFT):
+		for e in [".webp", "_s.webp"]:
+			ResourceLoader.load_threaded_request(DIR + "hammer_%d%s" % [a, e])
 
 static func ready_for(m: Node) -> bool:
 	return m != null and is_instance_valid(m) and DisplayServer.get_name() != "headless" and ResourceLoader.exists(DIR + "knife.webp")
@@ -33,6 +48,7 @@ static func play(g: Node2D, m: Node, cid: String, from: Rect2, struck: bool) -> 
 		_t = Lighting._json(DIR + "fate.json")
 	f.cam.read(CampScene.table().near)
 	g.add_child(f)
+	_now = f
 	var lid := Control.new()                     # nothing under it answers to the pointer meanwhile (a hint of the merchant's table lay over the card)
 	lid.position = Vector2(-1000, -1000)
 	lid.size = Vector2(3600, 3000)
@@ -53,6 +69,11 @@ func _behind() -> void:
 	var still: Image = null if taken.is_empty() else root.get_texture().get_image()      # the screen with them: it stays for the two frames in which the card that plays here has no face yet
 	for q in taken:
 		q.visible = false
+		if q.has_meta("tags"):                       # one of a pile: the others lie there still (CampView._deal), and its tag says one fewer
+			for k in 2:
+				for l in q.get_meta("tags")[k]:
+					if is_instance_valid(l):
+						l.modulate.a = float(k)
 	if not taken.is_empty():
 		RenderingServer.force_draw(false)
 	var im := root.get_texture().get_image()
@@ -99,7 +120,7 @@ func _behind() -> void:
 		s.position = at0
 		s.z_index = 5
 		add_child(s)
-		var go := func(): if is_instance_valid(s): s.queue_free()
+		var go := func(): if is_instance_valid(s): s.create_tween().tween_property(s, "modulate:a", 0.0, 0.12).finished.connect(s.queue_free)      # the other card, and the sheet under it, go softly
 		get_tree().process_frame.connect(func(): get_tree().process_frame.connect(go, CONNECT_ONE_SHOT), CONNECT_ONE_SHOT)
 	light = {"lamp": Vector3(-0.35, 1.45, 3.45), "color": Color(1.0, 0.87, 0.70), "power": 1.42, "reach": 2.3, "fill": 0.34}
 
@@ -135,8 +156,9 @@ func _lay(cid: String, from: Rect2) -> CardLie:
 	c.lay(main, cid, {"cam": cam, "at": mid, "yaw": -0.03, "w": W, "light": light, "seed": hash(cid), "wear": 0.7})
 	if from.size.x > 40.0:
 		c._to = from
+		(c._shadow.material as ShaderMaterial).set_shader_parameter("held", 1.0)      # its shadow comes as it is laid down: it stood beside it as a black slab
 		c.up = 1.0
-		c.raise(Rect2(), 0.30)
+		c.create_tween().tween_property(c, "up", 0.0, 0.32).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	return c
 
 func _sprite(id: String, sh := false) -> Sprite2D:
@@ -242,7 +264,7 @@ func _flames(c: CardLie) -> Node2D:
 	m.set_shader_parameter("down", ((bl - tl) + (br - tr)) * 0.5)
 	m.set_shader_parameter("taper", ((br - bl).length() - (tr - tl).length()) / ((br - bl).length() + (tr - tl).length()) * 2.0)
 	q.material = m
-	q.polygon = PackedVector2Array([tl + Vector2(-90, -170), tr + Vector2(90, -170), br + Vector2(90, 60), bl + Vector2(-90, 60)])
+	q.polygon = PackedVector2Array([tl + Vector2(-150, -240), tr + Vector2(150, -240), br + Vector2(150, 90), bl + Vector2(-150, 90)])
 	add_child(q)
 	q.create_tween().tween_method(func(v: float): m.set_shader_parameter("clock", v), 0.0, 3.0, 3.0)
 	return q
@@ -320,9 +342,10 @@ func _strike(cid: String) -> void:
 	c.create_tween().tween_method(func(x: float):
 		mt.set_shader_parameter("burn", x)
 		(fire.material as ShaderMaterial).set_shader_parameter("burn", x)
-		lt.modulate.a = 0.55 * smoothstep(0.0, 0.3, x) * (1.0 - smoothstep(0.50, 0.97, x))      # the light is the fire's, and goes with it
+		lt.modulate.a = 0.34 * smoothstep(0.0, 0.3, x) * (1.0 - smoothstep(0.38, 0.80, x))      # the light is the fire's, and goes with it
 		for q_ in flakes.get_children():
-			q_.visible = x > float(q_.get_meta("when"))
+			if not q_.visible and x > float(q_.get_meta("when")):
+				_fly(q_)
 		var P := PackedVector2Array()
 		for i in 48:
 			var an := TAU * i / 48.0
@@ -344,41 +367,67 @@ func _strike(cid: String) -> void:
 	if await _pause(0.20):
 		_over()
 
-## What is left of it where it lay: thin black flakes, curled, a few still red at a rim; each is there once the fire has passed over it, and lifts a little as it cools.
+## What is left of it: thin black flakes. Each comes loose as the fire passes over it, is carried up by the heat, turning, and is gone before it comes down; a few stay where the card lay, and they are small.
 func _ash(c: CardLie) -> Node2D:
 	var g := Node2D.new()
 	add_child(g)
 	var r := RandomNumberGenerator.new()
 	r.seed = c._seed + 5
-	for i in 64:
-		var a := Vector2(r.randf_range(0.05, 0.95), r.randf_range(0.05, 0.95))
-		var k := r.randf_range(4.0, 15.0) * (1.0 if i % 5 else 1.7)
+	for i in 74:
+		var a := Vector2(r.randf_range(0.03, 0.97), r.randf_range(0.03, 0.97))
+		var k := r.randf_range(2.2, 6.5) * (1.0 if i % 6 else 1.6)
+		var n := 7
 		var P := PackedVector2Array()
-		for j in 9:
-			var an := TAU * j / 9.0
-			P.append(Vector2(cos(an) * k * r.randf_range(0.55, 1.15), sin(an) * k * 0.62 * r.randf_range(0.5, 1.15)))
+		var long := r.randf_range(0.34, 0.75)
+		for j in n:
+			var an := TAU * j / n
+			P.append(Vector2(cos(an) * k * r.randf_range(0.65, 1.2), sin(an) * k * long * r.randf_range(0.6, 1.15)))
 		var f := Polygon2D.new()
 		f.polygon = P
 		var v := r.randf_range(0.0, 1.0)
-		f.color = Color(0.050, 0.043, 0.042).lerp(Color(0.25, 0.235, 0.225), v * v)
+		f.color = Color(0.055, 0.047, 0.045).lerp(Color(0.21, 0.195, 0.185), v * v)
 		f.position = c._stage(a.x, a.y, 0.0)
-		f.rotation = r.randf_range(-0.6, 0.6)
-		var rim := Line2D.new()                       # its curled edge: grey, on a few still glowing
-		rim.points = P.slice(4, 8)
-		rim.width = 1.3
-		rim.default_color = Color(0.95, 0.36, 0.08) if i % 6 == 0 else Color(0.44, 0.41, 0.39, 0.8)
+		f.rotation = r.randf_range(-0.9, 0.9)
+		var rim := Line2D.new()                       # its edge, soft against what is behind it; on some it still glows
+		rim.points = P
+		rim.closed = true
+		rim.width = 1.6
+		rim.antialiased = true
+		rim.default_color = Color(0.98, 0.42, 0.10) if i % 4 == 0 else f.color
 		f.add_child(rim)
-		if i % 6 == 0:
-			rim.create_tween().tween_property(rim, "default_color", Color(0.30, 0.27, 0.26, 0.8), 1.0).set_delay(1.15 + r.randf() * 0.5)
-		f.set_meta("when", clampf(length_from(a) + 0.16, 0.05, 0.98))
+		f.set_meta("when", clampf(length_from(a) + 0.13, 0.05, 0.96))
+		f.set_meta("stays", i % 7 == 3)
+		f.set_meta("way", Vector2(r.randf_range(-46, 62), r.randf_range(-210, -70)))
+		f.set_meta("spin", r.randf_range(-3.2, 3.2))
+		f.set_meta("dur", r.randf_range(0.55, 0.95))
 		f.visible = false
 		g.add_child(f)
-		if not UiStyle.reduced_motion():
-			var t := f.create_tween()
-			t.tween_interval(0.7 + r.randf() * 0.5)
-			t.tween_property(f, "position", f.position + Vector2(r.randf_range(-10, 22), r.randf_range(-16, 2)), 1.4).set_trans(Tween.TRANS_SINE)
-			t.parallel().tween_property(f, "rotation", f.rotation + r.randf_range(-0.5, 0.5), 1.4)
 	return g
+
+## One flake comes loose.
+func _fly(f: Polygon2D) -> void:
+	f.visible = true
+	var rim: Line2D = f.get_child(0)
+	rim.create_tween().tween_property(rim, "default_color", f.color, 0.45)
+	var stays: bool = f.get_meta("stays")
+	if UiStyle.reduced_motion():
+		f.create_tween().tween_property(f, "modulate:a", 0.0, 0.6)
+		return
+	var way: Vector2 = f.get_meta("way")
+	var dur: float = f.get_meta("dur")
+	var at := f.position
+	var t := f.create_tween()
+	t.tween_method(func(x: float):
+		var sway := Vector2(sin(x * 7.0 + at.x) * 9.0 * x, 0.0)
+		if stays:                                    # it lifts, and sinks back beside where it was
+			f.position = at + Vector2(way.x * 0.35 * x, -22.0 * sin(x * PI)) + sway * 0.5
+		else:
+			f.position = at + Vector2(way.x * x, way.y * x * x) + sway
+		f.rotation = float(f.get_meta("spin")) * x * (0.3 if stays else 1.0)
+		f.scale = Vector2(1.0, 0.55 + 0.45 * absf(cos(x * 6.0 + at.y)))
+		f.modulate.a = 1.0 if stays else 1.0 - smoothstep(0.45, 1.0, x), 0.0, 1.0, dur)
+	if stays:
+		t.tween_property(f, "modulate:a", 0.0, 0.5)
 
 static func length_from(a: Vector2) -> float:
 	var s := Vector2(W, W * float(UiCard.H) / UiCard.W)
@@ -393,32 +442,47 @@ func _hone(cid: String) -> void:
 	if not await _pause(0.34):
 		return
 	var hit := cam.see(mid)
+	var under := get_child_count()               # what lights up under the blow lies under the hammer
 	var H := {}
-	for a in [72, 54, 36, 20, 8, 0]:
+	for a in range(0, HIGH + 1, LIFT):
 		H[a] = _holder("hammer_%d" % a)
 		_put(H[a], Vector3.ZERO)
-	var show := func(a: int):
+		H[a].visible = false
+		H[a].get_meta("shade").visible = false
+	var home: Vector2 = H[0].position
+	# `an`: how high it is raised, degrees; `off`: how far aside on the stage
+	var show := func(an: float, off := Vector2.ZERO):
+		var k := clampi(roundi(an / LIFT) * LIFT, 0, HIGH)
 		for q in H:
-			H[q].visible = q == a
-			H[q].get_meta("shade").visible = q == a
-			H[q].get_meta("shade").modulate.a = 1.0 / (1.0 + q * 0.03)
-	# it is swung up from beyond the edge, hangs a moment, and falls
-	show.call(54)
-	var home: Vector2 = H[54].position
-	var far := Vector2(820, 480)
-	H[54].position = home + far
-	H[54].get_meta("shade").visible = false
-	H[54].create_tween().tween_property(H[54], "position", home, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	if not await _pause(0.20):
+			var on: bool = q == k
+			H[q].visible = on
+			var g: Node2D = H[q].get_meta("shade")
+			g.visible = on
+			if on:
+				H[q].position = home + off
+				H[q].rotation = deg_to_rad(an - k) * 0.6
+				g.position = home + off
+				g.modulate.a = (1.0 - smoothstep(60.0, 420.0, off.length())) / (1.0 + an * 0.022)
+	var far := Vector2(860, 430)
+	# it is swung up from beyond the edge, hangs there a breath, and falls, faster and faster
+	var tw := create_tween()
+	tw.tween_method(func(t: float): show.call(lerpf(44.0, 78.0, t), far * (1.0 - t)), 0.0, 1.0, 0.28).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(t: float): show.call(78.0 + 6.0 * t), 0.0, 1.0, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_method(func(t: float): show.call(84.0 * (1.0 - t * t)), 0.0, 1.0, 0.20)
+	await tw.finished
+	if not (is_instance_valid(self) and is_inside_tree() and not is_queued_for_deletion()):
 		return
-	show.call(72)
-	if not await _pause(0.20):
-		return
-	for a in [54, 36, 20, 8]:
-		show.call(a)
-		if not await _pause(0.030):
-			return
-	show.call(0)
+	show.call(0.0)
+	var face := hit + Vector2(-12, 30)             # where its face meets the card
+	var press := Sprite2D.new()                    # and the dark line where it does
+	press.texture = load("res://assets/art/ui/shop/light.png")
+	press.position = face + Vector2(6, 2)
+	press.scale = Vector2(176, 62) / press.texture.get_size()
+	press.rotation = 0.24
+	press.modulate = Color(0.03, 0.015, 0.01, 0.95)
+	add_child(press)
+	move_child(press, under)
+	press.create_tween().tween_property(press, "modulate:a", 0.0, 0.12).set_delay(0.12)
 	c.visible = false
 	better.visible = true
 	Sfx.play("forge.upgrade", {"vol_db": -2.0})
@@ -427,26 +491,30 @@ func _hone(cid: String) -> void:
 	fl.create_tween().tween_property(fl, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	var puff := _bits(hit, 20, 0.7, Vector2(160, 380), Vector2(0, -30), Vector2(60, 150), [Color(0.56, 0.44, 0.30, 0.0), Color(0.50, 0.40, 0.29, 0.20), Color(0.40, 0.33, 0.27, 0.0)], 180.0, Vector2(150, 60))
 	move_child(puff, c.get_index())
-	var hot := _glow(hit, 210.0, Color(1.0, 0.86, 0.52, 1.0))
+	var hot := _glow(face, 250.0, Color(1.0, 0.86, 0.52, 1.0))
+	move_child(hot, under)
 	hot.create_tween().tween_property(hot, "modulate:a", 0.0, 0.22)
-	var sp := _bits(hit, 90, 0.75, Vector2(260, 860), Vector2(0, 900), Vector2(5, 15), [Color(1.0, 0.80, 0.36, 1), Color(1.0, 0.60, 0.18, 1), Color(0.8, 0.2, 0.03, 0)])
+	var sp := _bits(face, 96, 0.75, Vector2(300, 900), Vector2(0, 900), Vector2(5, 15), [Color(1.0, 0.80, 0.36, 1), Color(1.0, 0.60, 0.18, 1), Color(0.8, 0.2, 0.03, 0)])
 	sp.material = _add()
 	sp.texture = _streak()
 	sp.particle_flag_align_y = true
 	sp.scale_amount_min = 0.35
 	sp.scale_amount_max = 1.0
+	sp.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE      # from under its face, all round, and the hammer stands before them
+	sp.emission_rect_extents = Vector2(46, 10)
+	move_child(sp, under)
 	var mt: ShaderMaterial = better._face.material
 	better.create_tween().tween_method(func(x: float): mt.set_shader_parameter("tint", Vector3(1, 1, 1).lerp(Vector3(1.36, 1.06, 0.74), x)), 1.0, 0.0, 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	better.create_tween().tween_method(func(x: float): better.hop = x; better._build(), 0.035, 0.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	if not await _pause(0.13):
-		return
-	for a in [8, 20, 36, 54]:
-		show.call(a)
-		if not await _pause(0.045):
-			return
-	H[54].get_meta("shade").visible = false
-	H[54].create_tween().tween_property(H[54], "position", home + far, 0.20).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	if not await _pause(0.30):
+	# it springs back a little, settles, and is lifted away
+	var up_ := create_tween()
+	up_.tween_method(func(t: float): show.call(9.0 * sin(t * PI)), 0.0, 1.0, 0.20)
+	up_.tween_method(func(t: float): show.call(70.0 * t * t, far * pow(maxf(0.0, t - 0.25) / 0.75, 2.4)), 0.0, 1.0, 0.46)
+	up_.tween_callback(func():
+		for q in H:
+			H[q].visible = false
+			H[q].get_meta("shade").visible = false)
+	if not await _pause(0.60):
 		return
 	better.raise(Rect2(800 - UiCard.W * 1.1, 215, UiCard.W * 2.2, UiCard.H * 2.2), 0.24)
 	if not await _pause(0.70):

@@ -448,7 +448,7 @@ func _lay_rx() -> void:
 
 func _furnish() -> void:
 	var n: Dictionary = Run.node(Run.r.at)
-	_gloom(Vector2(230, 42), Vector2(900, 190), 0.88, true)      # the words lie on snow as well as on slate
+	_gloom(Vector2(140, 44), Vector2(760, 190), 0.74, true)      # the words lie on snow as well as on slate
 	_say(Run.world_name() + ("" if String(n.get("room_name", "")) == "" else "  ·  " + String(n.room_name)), Vector2(24, 14), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
 	var line := "The ruler is slain." if String(n.get("tier", "")) == "boss" else ("The guardian falls." if String(n.get("tier", "")) == "guardian" else "The room is won.")
 	if int(sum.get("xp", 0)) > 0:
@@ -616,6 +616,7 @@ func _company() -> void:
 		o.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var fm := ShaderMaterial.new()
 		fm.shader = load("res://shaders/foot_fade.gdshader")
+		fm.set_shader_parameter("side", 0.84)          # a door or a sword that runs out of the portrait goes into the dark, it is not cut
 		o.material = fm
 		o.set_meta("no_flair", true)
 		o.modulate = Color(0.30, 0.28, 0.28) if h.dead else Color(0.66, 0.64, 0.64)
@@ -628,7 +629,7 @@ func _company() -> void:
 		if h.dead:
 			_say("Fallen", Vector2(x + 112, 918), 24, UiStyle.font_bl, RED, HORIZONTAL_ALIGNMENT_LEFT, foot, 158.0)
 			continue
-		for b in [["hp", 921.0, float(h.hp) / h.max, "%d/%d" % [h.hp, h.max]], ["stress", 948.0, float(h.stress) / 200.0, str(int(h.stress))]]:
+		for b in [["hp", 921.0, float(h.hp) / h.max, "%d/%d" % [h.hp, h.max]], ["stress", 948.0, float(h.stress) / 200.0, str(int(h.stress)) if int(h.stress) > 0 else "none"]]:
 			var g := Panel.new()               # old glass, pale behind the liquid, as under the fighters
 			var sb := StyleBoxFlat.new()
 			sb.bg_color = Color(0.74, 0.68, 0.55, 0.42)
@@ -681,6 +682,8 @@ func step() -> bool:
 		_quiet_floor(true)
 		return false
 	_quiet_floor(false)
+	if floor_t.modulate != Color.WHITE and String(p.kind) != "talent":
+		_still_floor(false)
 	building = true
 	ui.next_who = ui._owner(Run.r.heroes[p.hero]) if p.has("hero") else 1
 	ui._screen("", "", "res://assets/art/paper.png", true)
@@ -706,6 +709,10 @@ func _late() -> void:
 	for i in ls.size():
 		if not loot.has(_key(ls[i])):
 			_lay_loot(ls[i], i, ls.size())
+
+## While something is chosen from it the floor steps back: darker, a little greyer, so that the things on it are what one sees.
+func _still_floor(on: bool) -> void:
+	floor_t.create_tween().tween_property(floor_t, "modulate", Color(0.66, 0.66, 0.68) if on else Color.WHITE, 0.25)
 
 func _quiet_floor(on: bool) -> void:
 	for n in [things, marks, lying, words, foot]:
@@ -756,17 +763,9 @@ func _offer(p: Dictionary) -> void:
 		cards.append(c)
 		var rar := String(Data.CARDS[cid].get("rarity", "C"))
 		var how := String({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""))
-		if road and WrittenOn.known("tag"):                 # on a scrap of paper that looks out from under the card's head
-			var td: Dictionary = WrittenOn.things().tag
-			var ta := at + Vector2(0, -216 * k + 22)
-			WrittenOn.set_down(ui.screen, "tag", ta, 0.80)
-			var tn := TableSet.Cam.new()
-			tn.read(CampScene.table().near)
-			var q := WrittenOn.shared(ui.screen)
-			WrittenOn.lay(q[0], q[1], WrittenOn.net(td.face, tn, ta - Vector2(td.at[0], td.at[1]), Vector2(td.at[0], td.at[1]), 0.80), [[how, 22, Color("84190f") if rar in ["R", "L", "X"] else Color("2e1c14"), true]], 1.0)
-		else:
-			_gloom(at + Vector2(0, -216 * k + 4), Vector2(300, 96))
-			_say(how, at + Vector2(0, -216 * k - 10), 20, UiStyle.font_sc, GILT if rar in ["R", "L"] else CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
+		# on the stone itself, as after a fight: on a scrap of paper it read as a button, and the buttons below as labels
+		_gloom(at + Vector2(0, -216 * k + 4), Vector2(300, 96))
+		_say(how, at + Vector2(0, -216 * k - 10), 20, UiStyle.font_sc, GILT if rar in ["R", "L"] else CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
 		# the real card stands ready where this one comes up to: it takes the pointer, and is seen once it is there
 		var sc := 1.75 * k
 		var r := Rect2(at + Vector2(-UiCard.W * sc * 0.5, -UiCard.H * sc * 0.5 - 4), Vector2(UiCard.W, UiCard.H) * sc)
@@ -883,11 +882,12 @@ const TALENT := {"tough": ["rope", 1.04], "grit": ["shield", 1.0], "iron_hide": 
 ## A level's three talents as things on the floor, each with a slip of paper before it (Cole, 2026-12-30). Pressed, it is taken.
 func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 	var small := 0.72 if ruler else 1.0
-	var top := 366.0 if ruler else 214.0
+	var top := 350.0 if ruler else 156.0
+	_still_floor(true)
 	var under := _purse_at(pan > 0.0).y + 108.0       # the figure close under the purse it counts
 	gold_g.position.y += under - gold_l.position.y
 	gold_l.position.y = under
-	WrittenOn.heading(ui.screen, "%s reaches level %d" % [h.name, int(p.level)], "+4 max HP, and one of these", Vector2(836, top), 0.56 if ruler else 0.72)
+	WrittenOn.heading(ui.screen, "%s reaches level %d" % [h.name, int(p.level)], "+4 max HP, and one of these", Vector2(836 if ruler else 856, top), 0.60 if ruler else 0.74)
 	var sheet := WrittenOn.shared(ui.screen)
 	var words: Control = sheet[0]
 	var nets: Array = sheet[1]
@@ -898,7 +898,7 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		var k: String = picks[i]
 		var t: Dictionary = Run.C.talents[k]
 		var w: Array = TALENT[k]
-		var x := 836.0 + (i - 1) * (322.0 if ruler else 404.0)
+		var x := (836.0 if ruler else 856.0) + (i - 1) * (322.0 if ruler else 398.0)
 		var at := Vector2(x, 496.0 if ruler else 404.0)
 		var c := lit(at).lerp(Color.WHITE, 0.08)                  # in the floor's own light
 		var glow := Sprite2D.new()
@@ -1097,12 +1097,12 @@ func _foot_buttons(p: Dictionary) -> void:
 	if ["card", "legendary"].has(String(p.kind)):
 		var h: Dictionary = Run.r.heroes[p.hero]
 		var picks: Array = p.picks
-		var nb := ui._btn("Take nothing", Vector2(1180, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
+		var nb := ui._btn("Take nothing", Vector2(1156, 850), Vector2(150, 34), func(): Telemetry.offer(h, String(p.kind), picks, ""); _next())
 		_word_button(nb, 22, true)
 		WrittenOn.order(nb)
 		if p.kind == "card":
 			var ok := Run.can_strike(h)
-			var sb := ui._btn("Strike one instead", Vector2(1372, 850), Vector2(190, 34), func():
+			var sb := ui._btn("Strike one instead", Vector2(1364, 850), Vector2(190, 34), func():
 				Run.r.pending[0] = {"kind": "remove", "hero": p.hero, "instead": picks}
 				Run.save()
 				ui.show_map(), null,

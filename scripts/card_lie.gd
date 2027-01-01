@@ -11,6 +11,7 @@ extends Node2D
 ##     c.raise(Rect2(...))          # it comes up to the eye, square, into that rect of the stage; raise(Rect2()) lays it down again
 ##     c.go(at, yaw, w, 0.4, true)  # it slides to another place; true: it turns over on the way, its back up at first
 ## "small": true   it will lie there no wider than a thumb: larger words on it, and no flavour (UiCard.small)
+## "twin": CardLie   the same card once more, under that one: it shows that one's face.
 ## "late": 3   prints the face three frames later (for a card that starts with its back up)
 ## "whose": Texture2D   the back carries this portrait.   "face": Control of UiCard's size   anything else printed on card (a talent)
 ## cam    anything with see(Vector3) -> stage point (TableSet.Cam). Metres; x right, y up, z away from the eye.
@@ -49,6 +50,7 @@ var _vp: SubViewport
 var _tw: Tween
 var _go_tw: Tween
 var _print_t: Texture2D
+var _twins: Array = []          # more of the same card, lying under this one ("twin")
 
 func lay(main: Node, cid: String, p: Dictionary) -> void:
 	card_id = cid
@@ -74,7 +76,10 @@ func lay(main: Node, cid: String, p: Dictionary) -> void:
 	(_shadow.material as ShaderMaterial).set_shader_parameter("half_size", Vector2(_w, _hh) * 0.5)
 	(_shadow.material as ShaderMaterial).set_shader_parameter("rim", RIM)
 	_face.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	if cid == "" and not p.has("whose") and not p.has("face"):
+	if p.has("twin"):                     # another of the same card, under it: one print does for both
+		_print_t = UiCard.BACK
+		(p.twin as CardLie)._twins.append(self)
+	elif cid == "" and not p.has("whose") and not p.has("face"):
 		_print_t = UiCard.BACK
 	elif int(p.get("late", 0)) > 0:       # its back is up at first: the face is printed some frames later, so that several cards are not all printed at once
 		_print_t = UiCard.BACK
@@ -139,6 +144,10 @@ func _print(main: Node) -> void:
 		c._halo.visible = false
 		_vp.add_child(c)
 	_print_t = _vp.get_texture()
+	for t in _twins:
+		if is_instance_valid(t):
+			t._print_t = _print_t
+			t._side()
 	_still.call_deferred()
 
 ## A card's back with the hero it waits for on it.

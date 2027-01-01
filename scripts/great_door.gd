@@ -9,6 +9,7 @@ extends Control
 
 const DIR := "res://assets/art/ui/setting_out/"
 const FILM := DIR + "unlock/"
+const LANDS := 16                       # the picture of the whole door in which the lock strikes the floor (great_door.py state: two beats after it sprang, and it falls for half a second)
 const AHEAD := 12                       # frames read ahead of the one shown; those behind are let go
 const FOOT := Color(0.22, 0.17, 0.40)          # the light that lies over the whirl's foot, where the floor is torn off
 static var _j := {}
@@ -30,7 +31,7 @@ static func waits() -> bool:
 	return DisplayServer.get_name() != "headless" and Endless.open() and drawn() and has_film() and not bool(Run.meta.get("endless_door", false))
 
 ## What turns behind it, for a doorway of this size.
-static func swirl(r: Rect2, strength := 1.0, foot := Color.BLACK) -> ColorRect:
+static func swirl(r: Rect2, strength := 1.0, foot := Color.BLACK, mist_from := 0.86) -> ColorRect:
 	var c := ColorRect.new()
 	c.position = r.position
 	c.size = r.size
@@ -42,6 +43,7 @@ static func swirl(r: Rect2, strength := 1.0, foot := Color.BLACK) -> ColorRect:
 	m.set_shader_parameter("worlds", load(DIR + "worlds.webp"))
 	m.set_shader_parameter("aspect", r.size.x / r.size.y)
 	m.set_shader_parameter("strength", strength)
+	m.set_shader_parameter("mist_from", mist_from)
 	m.set_shader_parameter("foot", Vector3(foot.r, foot.g, foot.b))
 	if UiStyle.reduced_motion():
 		m.set_shader_parameter("speed", 0.35)
@@ -278,7 +280,7 @@ func _process(dt: float) -> void:
 	# --- the whole door; s and p: pictures since it came
 	var s := shown - near
 	var p := at * fps - near
-	if s >= int(J.fall) + 2:
+	if s >= LANDS:
 		_once("lock", "hit.blunt", {"vol_db": -9.0, "pitch": 0.9})
 	if s >= int(J.fall) + 12:
 		_once("chains", "armor.break", {"vol_db": -7.0, "pitch": 0.75})
@@ -304,13 +306,16 @@ func _process(dt: float) -> void:
 	(turns.material as ShaderMaterial).set_shader_parameter("ahead", _turned)
 	(turns.material as ShaderMaterial).set_shader_parameter("strength", woken * 1.1)
 	(turns.material as ShaderMaterial).set_shader_parameter("foot", Vector3(FOOT.r, FOOT.g, FOOT.b) * woken)
+	_burn(p, pull)
+	if s >= LANDS:
+		_land()
 	if not UiStyle.reduced_motion():
 		var u := smoothstep(float(J.open) - 16.0, float(n) + 40.0, p)        # a step nearer as it opens
 		stage.scale = Vector2.ONE * lerpf(1.0, 1.34, u)
 		var shake := 0.0
-		for hit in [int(J.fall) + 18, int(J.fall) + 28]:
-			if s >= hit and s < hit + 5:
-				shake = [3.0, -2.5, 1.6, -0.9, 0.4][s - hit]
+		for hit in [[LANDS, 1.5], [35, 0.55], [43, 0.7]]:          # the lock, and then the heaviest of the chains, as each strikes the floor
+			if s >= hit[0] and s < hit[0] + 5:
+				shake = [3.0, -2.5, 1.6, -0.9, 0.4][s - hit[0]] * hit[1]
 		stage.position = Vector2(800, 520) * (1.0 - stage.scale.x) + Vector2(0, shake)
 	if p > n + 16.0:
 		_leave(0.9)
@@ -324,6 +329,63 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 	if ev.is_pressed() and not ev.is_echo() and at > -0.4:
 		get_viewport().set_input_as_handled()
 		_leave(0.4)
+
+var _fires: Array = []
+## The candles before the door: flames of the game's own, which lean toward the doorway while the whirl draws.
+func _burn(p: float, pull: float) -> void:
+	if not J.has("wicks") or not WrittenOn.known("wick"):
+		return
+	if _fires.is_empty():
+		for w in J.wicks:
+			var d: Dictionary = WrittenOn.things().wick
+			var f := WrittenOn.thing("wick", Color(1.12, 1.06, 1.0), false)
+			f.position = Vector2(w[0], w[1])
+			f.set_meta("k", float(w[2]) * 1.9 / float(d.w[1]))
+			stage.add_child(f)
+			_fires.append(f)
+	var drawn_ := smoothstep(pull, pull + 18.0, p) * (1.0 - smoothstep(float(J.n) - 14.0, float(J.n) + 6.0, p))
+	var still := UiStyle.reduced_motion()
+	for i in _fires.size():
+		var f: Node2D = _fires[i]
+		var t := 0.0 if still else at * (1.0 + 0.13 * (i % 3)) + i * 1.7
+		var k: float = f.get_meta("k")
+		f.scale = Vector2(1.0 + 0.07 * sin(t * 11.0), 1.0 + 0.10 * sin(t * 8.3) + 0.06 * sin(t * 17.0) - 0.22 * drawn_) * k
+		f.skew = 0.10 * sin(t * 3.1) + 0.05 * sin(t * 7.7)
+		f.rotation = signf(800.0 - f.position.x) * drawn_ * (0.85 + 0.16 * sin(t * 14.0))
+
+var _landed := false
+## Dust and splinters of ice where the lock comes down.
+func _land() -> void:
+	if _landed:
+		return
+	_landed = true
+	if UiStyle.reduced_motion():
+		return
+	for q in [[22, 0.75, Vector2(40, 150), Vector2(0, -12), Vector2(46, 110), Color(0.55, 0.60, 0.72, 0.30)], [26, 0.55, Vector2(120, 330), Vector2(0, 760), Vector2(3, 9), Color(0.82, 0.90, 1.0, 0.95)]]:
+		var c := CPUParticles2D.new()
+		c.position = Vector2(820, 905)
+		c.amount = q[0]
+		c.lifetime = q[1]
+		c.one_shot = true
+		c.explosiveness = 0.95
+		c.direction = Vector2(0, -1)
+		c.spread = 82.0
+		c.gravity = q[3]
+		c.initial_velocity_min = q[2].x
+		c.initial_velocity_max = q[2].y
+		c.damping_min = 60.0
+		c.damping_max = 120.0
+		c.texture = Vfx.DOT
+		c.scale_amount_min = q[4].x / Vfx.DOT.get_width()
+		c.scale_amount_max = q[4].y / Vfx.DOT.get_width()
+		c.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+		c.emission_rect_extents = Vector2(60, 8)
+		var g := Gradient.new()
+		g.set_color(0, q[5])
+		g.set_color(1, Color(q[5], 0.0))
+		c.color_ramp = g
+		stage.add_child(c)
+		c.emitting = true
 
 ## Seen, or passed over with a press: the church again, with its door open.
 func _leave(secs: float) -> void:
