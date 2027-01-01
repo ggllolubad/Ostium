@@ -396,7 +396,8 @@ def ex_hood(G,path):
     # its cape over the shoulders, torn along the hem
     up=lambda p:np.min([sd_cap(p,J['upperarm_'+s]+V(-4,-2,0),lerp(J['upperarm_'+s],J['forearm_'+s],.62),42,37) for s in 'nf'],0);T2=Trunk([380,440,480,505,520,535,552],[80,87,89,79,60,45,40],[56,60,59,51,43,37,35],x=[8,8,8,9,12,16,20],yaw=[12]*6+[30],ex=2.1)
     skirt(G,T2,548,lambda a:438+22*np.exp(-(np.angle(np.exp(1j*(a+.75)))/.85)**2)-15*np.exp(-((a-1.72)/.34)**2),BWOOL,'mantle',name='mantle',soft=1.6,off0=3,flare=10,n=11,depth=4.6,top=.10,seed=12,body=lambda p:np.minimum(TR.sd(p)-3,up(p)),ragged=24,lw=1.2,tb=-.12,steps=90,nu=200,nv=56,wrf=lambda X:-.6*ss(.8,1.,np.linspace(0,1,56))[:,None]+0*X[...,0])
-    S_=J['upperarm_n'];over_again(G,'mantle',lambda c:np.max([c[:,1]-S_[1]-46,14-c[:,2],(c-S_)@V(.54,.84,0)-39.5],0),'cape_n',9880,(S_+V(24,14,0),V(-.55,-.85,0),13),*[(S_+V(np.cos(q),np.sin(q),0)*12,-V(np.cos(q),np.sin(q),0),9) for q in np.radians((100,130,160))],(S_+V(-20,0,0),V(1,.12,0),14),(S_+V(-.86,-.5,0)*35,V(.86,.5,0),8));hang(G,'cape_n',S_,shades=True)   # its near half once more, over the arm: it goes up with it, a little behind, so the arm always comes out from under a hem. Behind and above the joint it is no wider than the rope is far, or it covers the rope when the arm goes back
+    S_=J['upperarm_n'];over_again(G,'mantle',lambda c:np.max([c[:,1]-S_[1]-46,14-c[:,2],(c-S_)@V(.54,.84,0)-27.],0),'cape_n',9880,(S_+V(24,14,0),V(-.55,-.85,0),13),*[(S_+V(np.cos(q),np.sin(q),0)*12,-V(np.cos(q),np.sin(q),0),9) for q in np.radians((100,130,160))],(S_+V(-20,0,0),V(1,.12,0),14),(S_+V(-.86,-.5,0)*35,V(.86,.5,0),8));hang(G,'cape_n',S_,shades=True);G.soft.append(('upperarm_n',None,S_+V(22.2,-3.3,0),-V(.3,.95,0),4.5,None))   # the bare arm's front corner thins out under the cape: raised, it looked over the cape's edge beside the rope as a speck of skin
+    # its near half once more, over the arm: it goes up with it, a little behind, so the arm always comes out from under a hem. Behind and above the joint it is no wider than the rope is far, or it covers the rope when the arm goes back
     G.ball(V(12,553,8),(31,31,35),BWOOL,'mantle',name='mantle',lw=1.,tb=-.22);coil(G,T2)   # what stands up into the hood: when he bows, its rim lifts at the nape and there was air under it
 FINE=True
 PARTS=dict(bladedancer=(bd_legs,bd_arms,bd_waist,bd_head,hands),bloodletter=(bl_body,bl_arms,head,hands),executioner=(ex_body,ex_arms,ex_hood))
@@ -428,7 +429,7 @@ def _into(w,after,new,whole=(),**k):
     for a,v in k.items(): R[a]=dict(R.get(a,{}),**v) if isinstance(v,dict) else list(R.get(a,()))+list(v)
 _SASH=[('12_sash_1','sash_1'),('12_sash_2','sash_2'),('12_sash_b','sash_b'),('12_knot','pelvis')]   # the tails come out from under the knot, the short one in front
 _TAILS=dict(sash_1=('pelvis','cloth'),sash_2=('sash_1','cloth',dict(g=.45,max=26.)),sash_b=('pelvis','cloth'))
-RIGS['duelist']['loose']=dict(scabbard=('pelvis','stiff'),**_TAILS);RIGS['executioner']['loose']=dict(apron=('thigh_n','cloth',dict(g=.22,z=.6,max=36.,i=.4,f=2.4)),hank_rope=('pelvis','weight'),coil_rope=('torso','stiff'),cape_n=('upperarm_n','cloth',CAPE_N),**_TAILS)
+RIGS['duelist']['loose']=dict(scabbard=('pelvis','stiff'),**_TAILS);RIGS['executioner']['loose']=dict(apron=('thigh_n','cloth',dict(g=.18,z=.6,max=14.,i=.4,f=5.5)),hank_rope=('pelvis','weight'),coil_rope=('torso','stiff'),cape_n=('upperarm_n','cloth',CAPE_N),**_TAILS)
 _into('duelist','06_pelvis',[('06_scabbard','scabbard')],whole=('06_scabbard',),soft_at=_ANK+_KN)
 _into('duelist','12_pelvis',_SASH,whole=[n for n,_ in _SASH[:3]],leave={'12_pelvis':('knot',)},pick={'12_knot':('knot',)})
 _into('executioner','07_torso',[('07_apron','apron')],whole=('07_apron',),soft_at=_ANK+_KN,as_is=[q[:2] for q in _KN])
@@ -436,7 +437,7 @@ _into('executioner','08_pelvis',_SASH+[('12_hank_rope','hank_rope')],whole=[n fo
 _into('executioner','05_forearm_f',[('13_coil_rope','coil_rope')],whole=('13_coil_rope',))
 _into('executioner','18_upperarm_n',[('18_cape_n','cape_n')],solid=('14_mantle','18_upperarm_n'),clear={'18_cape_n':(.9,('rope',))},z={'16_head':16,'19_forearm_n':17,'24_hand_n':18})   # the rope lies on the cape: its near half and the arm go up before it (it was drawn once more over both, and crossed the bare arm)
 RIGS['bladedancer']['loose']=dict(scabbard=('pelvis','stiff'),scabbard_2=('pelvis','stiff',dict(max=6.)),plume=('head','stiff',dict(g=.25,z=.4,max=12.,i=.8,f=2.)),**_TAILS)
-RIGS['bloodletter']['loose']=dict(smock=('pelvis','cloth',dict(g=.3,z=.55,max=6.,i=.5,f=2.4)),apron=('thigh_n','cloth',dict(g=.22,z=.6,max=36.,i=.4,f=2.4)),case=('pelvis','weight',dict(g=.5,z=.5,max=5.,i=.4,f=2.5)),**_TAILS)
+RIGS['bloodletter']['loose']=dict(smock=('pelvis','cloth',dict(g=.3,z=.55,max=6.,i=.5,f=2.4)),apron=('thigh_n','cloth',dict(g=.18,z=.6,max=14.,i=.4,f=5.5)),case=('pelvis','weight',dict(g=.5,z=.5,max=5.,i=.4,f=2.5)),**_TAILS)
 for _q in RIGS: RIGS[_q]['unseen']=True   # what other layers cover at rest is plain when a motion uncovers it (rig_out.unseen)
 RIGS['bloodletter']['line']={'hand_f':1.4}
 RIGS['bladedancer']['raised']={'01_shoulder_f':(16.,[([(-34,488),(-58,484),(-86,494)],2.6,.5),([(-36,478),(-52,472),(-72,474)],2.2,.5),([(-34,500),(-50,500),(-66,507)],2.,.42)])}   # the far sleeve when the arm goes up behind his head
