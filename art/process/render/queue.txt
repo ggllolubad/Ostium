@@ -8,8 +8,4 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd menusG_vk1600 bash art/process/render/menus_all.sh vulkan 1600x1000
-cmd menusG_gl1280 bash art/process/render/menus_all.sh opengl3 1280x800
-cmd menusG_wide bash art/process/render/menus_all.sh opengl3 2560x1080
-cmd menusG_films bash art/process/render/menus_all.sh opengl3 1600x1000 films
-cmd menusG_tests bash art/process/render/tests.sh menusG camp_test end_test endless_test merchant_table_test run_test shrine_test paths_test spoils_test ruler_spoils_test map_ways_test
+cmd menusG_tests2 bash art/process/render/tests.sh menusG2 1500 camp_test end_test endless_test merchant_table_test run_test shrine_test paths_test spoils_test ruler_spoils_test map_ways_test
