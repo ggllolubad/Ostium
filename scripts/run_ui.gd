@@ -3216,7 +3216,7 @@ func _shrine_act(k: String, c: Dictionary) -> void:
 	tw.tween_callback(func():
 		c.line.text = text
 		_shrine_settle(c.co, eff)
-		_spoils_row(gains, Vector2(1130, 300), 440.0, water, 226.0)
+		_finds(gains, Vector2(1410, 650) if gains.size() < 2 else Vector2(1360, 650), 300.0 if gains.size() < 2 else 220.0, water)
 		var go := _go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
 		go.modulate.a = 0.0
 		go.create_tween().tween_property(go, "modulate:a", 1.0, 0.3).set_delay(0.6))
@@ -3357,7 +3357,7 @@ func show_cache(n: Dictionary) -> void:
 	on_box.size /= s0
 	var sl := _stage_title("A Hidden Cache", "hidden", "Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it." if not opened else String(n.cache_spoils.text))
 	if opened:
-		_spoils_row(n.cache_spoils.gains, Vector2(440, 770), 720, Vector2(-1, -1), 190.0)
+		_finds(n.cache_spoils.gains, Vector2(790, 816), 300.0)
 		_go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
 		return
 	Tutor.offer.call_deferred("cache")
@@ -3462,7 +3462,7 @@ func _cache_pry(n: Dictionary, rig: Control, A: Dictionary, line: Label) -> void
 		fall.tween_property(bar, "modulate:a", 0.0, 0.5).set_delay(0.15))
 	tw.tween_interval(0.35)
 	tw.tween_callback(func():
-		_spoils_row(n.cache_spoils.gains, Vector2(440, 770), 720, at.call(A.mouth), 190.0)
+		_finds(n.cache_spoils.gains, Vector2(790, 816), 300.0, at.call(A.mouth))
 		var go := _go("Onward", Vector2(1210, 870), Vector2(290, 64), func(): _done_node(""))
 		go.modulate.a = 0.0
 		go.create_tween().tween_property(go, "modulate:a", 1.0, 0.3).set_delay(0.4 + 0.2 * n.cache_spoils.gains.size()))
@@ -3624,6 +3624,21 @@ func _cache_dust(a: Vector2, b: Vector2) -> void:
 	screen.add_child(p)
 	p.emitting = true
 	get_tree().create_timer(2.0).timeout.connect(p.queue_free)
+
+## What the cache or the shrine gave lies on the ground before it, as what an event gives does (Cole, 2026-12-31), its name and what it does lettered
+## below it; `from`: it comes out of there.
+func _finds(gains: Array, mid: Vector2, step: float, from := Vector2(-1, -1)) -> void:
+	if gains.is_empty():
+		return
+	var h := Control.new()
+	h.name = "Finds"
+	h.size = Vector2(1600, 1000)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(h)
+	var o := {"step": step, "told": true, "tint": Color("f0e0c8"), "big": 1.05, "low": 66.0}
+	if from.x >= 0.0:
+		o.from = from
+	EventPlace._laid(gains, mid, h, o)
 
 ## The things a stop handed over, laid out as objects (playtest 2026-12-16): each on its own parchment tile, its icon
 ## large, the name in small capitals and what it is or does beneath; hover a tile for its full text. Up to three a row.

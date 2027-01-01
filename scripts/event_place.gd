@@ -233,27 +233,65 @@ func _won(gains: Array) -> void:
 	add_child(in_)
 	var sh := Node2D.new()
 	in_.add_child(sh)
+	_laid(gains, Vector2(c[0], c[1]), self, {"in": in_, "shade": sh, "tint": tint, "big": big, "low": float(low.get(chosen, 62) if low is Dictionary else low)})
+
+## What was won, lying on the ground side by side round `mid`, each with its name below it. o: in (what the things stand in), shade (what their shadows
+## lie in), tint (the light there), big, low (how far below a thing its name is), step (from one to the next), from (they are flung from there, a beat
+## apart), told (what each does is written under its name).
+static func _laid(gains: Array, mid: Vector2, on: Control, o := {}) -> void:
+	var in_: Control = o.get("in", on)
+	var sh: Node2D = o.get("shade")
+	if sh == null:
+		sh = Node2D.new()
+		in_.add_child(sh)
+	var step := float(o.get("step", 190.0))
 	var n_ := gains.size()
 	for i in n_:
 		var g: Dictionary = gains[i]
-		var at := Vector2(c[0] + (i - (n_ - 1) * 0.5) * 190.0, c[1] + (14.0 if i % 2 else 0.0))
+		var at := mid + Vector2((i - (n_ - 1) * 0.5) * step, 14.0 if i % 2 else 0.0)
 		var glow := SettingOut.glow_at(Rect2(at - Vector2(150, 95), Vector2(300, 190)))
 		glow.modulate.a = 0.42
 		sh.add_child(glow)
 		var t := SpoilsThing.new()
 		var what := String(LOOKS.get(g.icon, g.icon))
-		t.lay(what, at, big * (1.0 if SpoilsThing.known(what) else 0.84), [-7.0, 5.0, -3.0][i % 3], tint, sh)
+		var k: float = float(o.get("big", 0.82)) * (1.0 if SpoilsThing.known(what) else 0.84)
+		t.lay(what, at, k, [-7.0, 5.0, -3.0][i % 3], o.get("tint", Color("f0ebe6")), sh)
 		in_.add_child(t)
 		var l := LaidInk.paint(UiStyle.label(String(g.name), 27, UiStyle.font_sc, COIN))
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		l.size = Vector2(240, 34)
-		l.position = at + Vector2(-120, float(low.get(chosen, 62) if low is Dictionary else low))
-		add_child(l)
+		l.position = at + Vector2(-120, float(o.get("low", 62.0)))
+		on.add_child(l)
+		var late: Array = [glow, l]
+		if o.get("told", false):
+			var d := LaidInk.paint(UiStyle.label(String(g.text), 20, UiStyle.font_it, PALE))
+			d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			d.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			d.custom_minimum_size = Vector2(step - 24.0, 0)
+			d.size = Vector2(step - 24.0, 60)
+			d.position = Vector2(at.x - (step - 24.0) / 2.0, l.position.y + 34.0)
+			on.add_child(d)
+			late.append(d)
 		var b := Control.new()
 		b.position = at - Vector2(80, 70)
 		b.size = Vector2(160, 170)
 		b.tooltip_text = "%s\n%s" % [g.name, g.text]
-		add_child(b)
+		on.add_child(b)
+		if o.has("from") and not TableView.still_eye():
+			for x in late:
+				var a0: float = x.modulate.a
+				x.modulate.a = 0.0
+				x.create_tween().tween_property(x, "modulate:a", a0, 0.3).set_delay(0.5 + 0.22 * i)
+			t.visible = false
+			t.shade.visible = false
+			var tw := t.create_tween()
+			tw.tween_interval(0.22 * i + 0.01)
+			tw.tween_callback(func():
+				Sfx.play("relic.gain", {"vol_db": -6.0}) if String(g.icon) != "gold" else UiFeel.money_sound(int(String(g.name)))
+				t.put(o.from, k * 0.35)
+				t.visible = true
+				t.shade.visible = true
+				t.glide(at, k, t.pic.modulate, 0.5, 7.0))
 
 func _go(t: String, cb: Callable) -> void:
 	var w := UiStyle.font_it.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x + 66.0
