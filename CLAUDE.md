@@ -4,6 +4,31 @@
 - Ostium ships for **Windows and macOS** (universal: Intel and Apple Silicon); every change must work on both (Cole, 2026-12-04). Before pushing anything players will run: no Windows-only paths, separators, keys or APIs without a macOS branch (`OS.has_feature("windows")` / `"macos"`; Cmd as well as Ctrl, e.g. `meta_pressed`); file paths through `SaveIO` / `path_join`; shaders and rendering checked on both the Forward+ (Vulkan/Metal) and Compatibility (OpenGL) renderers (`--rendering-driver vulkan` with lavapipe and `opengl3` in the container); and the playtest workflow's Windows and macOS exports must both pass. Player-facing text that names a download, a key or a folder says the Mac equivalent too.
 - Update notices send players back to where their copy came from (`UpdateCheck.detect_source()`): itch-app installs are updated by the itch app, itch downloads go to the itch page, everything else to the GitHub release. Never point an itch copy at GitHub.
 - Anything public about the game (devlogs, the itch page and its pictures, the cover, the README, Discord posts) follows `docs/PROMOTION.md`. Add new rules Cole sets for these there.
+## Every chat, any kind of work: stop in time and hand over (Cole, 2026-12-31)
+A long chat re-reads itself at every step and burns usage. So every working chat ends itself at a sensible point and gives Cole a message to paste into a new chat. **Do this without asking; no approval is needed.**
+- **Stop when** a batch or piece is finished, graded or its state written down, pushed, and nothing is running (renders, tests, graders), **and** one of these is true:
+  the conversation has been compacted (summarised) once; about three batches are done; or what comes next is a different kind of work that needs other files.
+  Compacted twice: stop at the next safe point, even inside a batch.
+- **Do not stop** with unpushed work, or when what is left is small: then finish the job and say it is finished. Short question-and-answer chats need none of this.
+- **Before stopping:** everything the next chat needs goes into the repository's handover file and the Hub item, never only into the chat. In the Hub item write `<this chat> handed over to <next chat>`.
+- **Then, as the last thing:** send a push notification if there is a tool for it ("Events 2 has reached its stopping point. Ready to migrate to Events 3."), and write a short reply: what is done, what is left,
+  what waits for Cole's answer, and the message below in a code block. Then stop. Do not open the next chat yourself, and start nothing new.
+- **Names count up:** `<Topic> <number>`, the next chat is this one's number plus one (Events 2, then Events 3). One topic, one chat at a time; work that is split off gets a topic of its own, starting at 1.
+  The name is the first line of the message. The running numbers are in the Project doc `claude/ostium/chat-migration.md`: update it when handing over.
+
+The message to paste:
+```
+<Topic> <number>
+This chat continues <Topic> <number minus 1>. Name this chat "<Topic> <number>".
+Repository ggllolubad/ostium, branch <branch>. Hub item: work/<id>.
+Set up: <command>. Read first: <files, in order>.
+Where it stands: <two or three lines>.
+Do next, in this order: 1. ... 2. ... 3. ...
+Waiting for my answer: <questions, or none>.
+Rules: <only those special to this work>. Never push to living-ink without my yes.
+When you reach a sensible stopping point, hand over the same way, to <Topic> <number plus 1>.
+```
+
 ## Art: the sharp-4k process is the default
 Applies to all new or changed art, including mockups.
 - Read first: art/process/NEW_SCREEN_GUIDE.md, ART_METHOD.md and GRADING.md. Rooms: ROOM_METHOD.md. Heroes: HERO_DESIGN_LESSONS.md. Current state: HANDOFF.md.
