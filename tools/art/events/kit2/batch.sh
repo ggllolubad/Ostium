@@ -8,4 +8,4 @@ $H/team/ship -m "$M
 Patch-Note: none
 
 Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" tools/art/events art/process/handover/events_as_places.md art/process/handover/events_grades | grep -v '^ *$'
-L=(); for i in "$@"; do L+=("cmd ${T}_$i bash -c 'cd tools/art/events && python3 kit2/place.py $i 2.4'"); done; $H/team/render "${L[@]}" | grep -v '^ *$' | cut -c1-120
+bash "$H/ostium/tools/art/events/kit2/queue.sh" "$T" "$@"
