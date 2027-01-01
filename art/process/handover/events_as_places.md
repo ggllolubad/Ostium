@@ -11,7 +11,7 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - **In the game:** `scripts/event_place.gd` shows every event as a place (`assets/art/events/places/<id>/`). `tests/event_words_test.gd` checks that every title and choice of all 68 stands whole in the picture, clear of the company's bars and the way out (in `tools/run_tests.sh`). `event_place_shot.gd` takes pictures of them.
 - **Words and winnings** are in `tools/art/events/places/<id>.json` (`words`, `won`). place.py copies them to `place.json` as `said` and `won`, so after changing them without drawing again, change both.
 - **Download size:** the pictures are imported lossy at 0.82 with mipmaps: about 226 MB in the pack. The browser demo leaves the other worlds' events out (`tools/web_demo_filter.py`, run it after adding an event).
-- **Grades (six gradings by reviewers who had not made them; the last two are reports G and H):** most pictures B+, about a third A-, some B, a few B-. A- throughout or nearly: fairy_ring, grave_goods, mire_hags_washing, garden_grafting_bench, silence_tongueless_bell, star_chart, collapsed_stair, frozen_campfire, barrow_quicklime_pit, gardeners_journal, cocooned_knight (befores). Round eleven (place11_*) mended the fourteen named lowest in report H and has not been graded.
+- **Grades (seven gradings by reviewers who had not made them, the newest for each event counted): 58 events, 183 pictures: 26 at A-, 79 at B+, 68 at B, 10 at B-.** So the goal of about A- is not reached. Not graded since they were mended and drawn full size: drowned_chapel, pilgrim_corpse, flooded_armory, abbess_ghost, tide_shrine, frozen_scout, abandoned_anvil, unburnt_relic, stopped_clock, pits_lamp_room. Best: fairy_ring (all A-), mire_hags_washing, garden_grafting_bench, star_chart, silence_tongueless_bell, grave_goods. Lowest (B-): bog_offering after the torc, corpse_cart looted, drowned_guest after him, lantern_keeper after blood, pyre_unfinished_saint before and after the plank, foundry_cooling_rack after the hot one.
 
 ## Faults known and not mended
 - foundry_cooling_rack: blades flat with blotches, the branded hand stiff. steam_vent: openings without depth, hard bedding. confession_fire: the kneeling body a tube, the boot round. spire_astronomers_supper: near man without a seat, the laughing one with a shut mouth.
@@ -35,3 +35,5 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 
 ## Other things of this work that wait
 Endless mode is finished and hidden (`Endless.LIVE` false); it goes out only on Cole's word, see immersive_menus.md. Loot screen errors that block a release belong to another chat (`loot-floor-id`).
+
+The last four reports, fault by fault with a repair for each: `events_grades/` (I is the newest, then H, G, F).
