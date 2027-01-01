@@ -327,130 +327,130 @@
     "t": 0.34,
     "e": "io",
     "b": {
-     "lamprey_1": -34,
+     "lamprey_1": -30,
      "lamprey_2": 20,
      "lamprey_8": 30,
      "lamprey_3": 24,
      "lamprey_4": -24,
-     "lamprey_5": 14,
-     "lamprey_6": -8
+     "lamprey_5": 10,
+     "lamprey_6": 0
     }
    },
    {
     "t": 0.44,
     "e": "lin",
     "b": {
-     "lamprey_1": -38,
+     "lamprey_1": -34,
      "lamprey_2": 24,
      "lamprey_8": 36,
      "lamprey_3": 28,
      "lamprey_4": -28,
-     "lamprey_5": 16,
-     "lamprey_6": -9
+     "lamprey_5": 12,
+     "lamprey_6": 0
     }
    },
    {
     "t": 0.52,
     "e": "snap",
     "b": {
-     "lamprey_1": 46,
-     "lamprey_2": 30,
-     "lamprey_8": 58,
-     "lamprey_3": 34,
-     "lamprey_4": 40,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 76,
+     "lamprey_2": -42,
+     "lamprey_8": -64,
+     "lamprey_3": 62,
+     "lamprey_4": -40,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.55,
     "e": "lin",
     "b": {
-     "lamprey_1": 44.0,
-     "lamprey_2": 34.7,
-     "lamprey_8": 63.3,
-     "lamprey_3": 33.1,
-     "lamprey_4": 32.7,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 76.0,
+     "lamprey_2": -35.3,
+     "lamprey_8": -56.7,
+     "lamprey_3": 63.1,
+     "lamprey_4": -45.3,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.58,
     "e": "lin",
     "b": {
-     "lamprey_1": 50.4,
-     "lamprey_2": 26.7,
-     "lamprey_8": 51.1,
-     "lamprey_3": 26.9,
-     "lamprey_4": 36.7,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 82.4,
+     "lamprey_2": -43.3,
+     "lamprey_8": -68.9,
+     "lamprey_3": 56.9,
+     "lamprey_4": -41.3,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.61,
     "e": "lin",
     "b": {
-     "lamprey_1": 38.7,
-     "lamprey_2": 22.9,
-     "lamprey_8": 50.9,
-     "lamprey_3": 39.5,
-     "lamprey_4": 44.6,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 70.7,
+     "lamprey_2": -47.1,
+     "lamprey_8": -69.1,
+     "lamprey_3": 69.5,
+     "lamprey_4": -33.4,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.64,
     "e": "lin",
     "b": {
-     "lamprey_1": 42.0,
-     "lamprey_2": 36.0,
-     "lamprey_8": 63.2,
-     "lamprey_3": 24.2,
-     "lamprey_4": 32.6,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 74.0,
+     "lamprey_2": -34.0,
+     "lamprey_8": -56.8,
+     "lamprey_3": 54.2,
+     "lamprey_4": -45.4,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.67,
     "e": "lin",
     "b": {
-     "lamprey_1": 50.9,
-     "lamprey_2": 22.4,
-     "lamprey_8": 57.8,
-     "lamprey_3": 37.9,
-     "lamprey_4": 36.8,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 82.9,
+     "lamprey_2": -47.6,
+     "lamprey_8": -62.2,
+     "lamprey_3": 67.9,
+     "lamprey_4": -41.2,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.7,
     "e": "lin",
     "b": {
-     "lamprey_1": 40.2,
-     "lamprey_2": 27.5,
-     "lamprey_8": 48.0,
-     "lamprey_3": 29.7,
-     "lamprey_4": 44.5,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 72.2,
+     "lamprey_2": -42.5,
+     "lamprey_8": -72.0,
+     "lamprey_3": 59.7,
+     "lamprey_4": -33.5,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {
     "t": 0.73,
     "e": "lin",
     "b": {
-     "lamprey_1": 40.2,
-     "lamprey_2": 34.3,
-     "lamprey_8": 57.9,
-     "lamprey_3": 30.0,
-     "lamprey_4": 32.6,
-     "lamprey_5": -14,
-     "lamprey_6": 12
+     "lamprey_1": 72.2,
+     "lamprey_2": -35.7,
+     "lamprey_8": -62.1,
+     "lamprey_3": 60.0,
+     "lamprey_4": -45.4,
+     "lamprey_5": -10,
+     "lamprey_6": 4
     }
    },
    {

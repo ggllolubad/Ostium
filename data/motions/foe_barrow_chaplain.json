@@ -316,37 +316,37 @@
     "t": 0.58,
     "e": "io",
     "b": {
-     "torso": -17.0,
+     "torso": 18,
      "head": 4.2,
-     "upperarm_f": 2.4,
-     "forearm_f": 8.5,
-     "hand_f": 22.4,
-     "upperarm_n": -38.8,
+     "upperarm_f": -6.6,
+     "forearm_f": -21.4,
+     "hand_f": 36.3,
+     "upperarm_n": -55.8,
      "forearm_n": 52.6
     },
     "pel": [
-     -15.5,
-     6.8
+     41.3,
+     15.1
     ],
-    "lean": -1
+    "lean": 3
    },
    {
     "t": 0.76,
     "e": "lin",
     "b": {
-     "torso": -17.0,
-     "head": 4.2,
-     "upperarm_f": 2.4,
-     "forearm_f": 8.5,
-     "hand_f": 22.4,
-     "upperarm_n": -37.9,
+     "torso": 18,
+     "head": 6.3,
+     "upperarm_f": -6.6,
+     "forearm_f": -21.4,
+     "hand_f": 36.3,
+     "upperarm_n": -54.8,
      "forearm_n": 52.6
     },
     "pel": [
-     -15.5,
-     6.8
+     41.3,
+     15.1
     ],
-    "lean": -1
+    "lean": 3
    },
    {
     "t": 0.95,

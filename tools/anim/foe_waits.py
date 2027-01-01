@@ -724,6 +724,33 @@ def build(key):
     return d
 
 
+def tread(key, d):
+    """A leg of one piece that taps the floor comes up off it, never through it: which way is up is measured on the drawing (the beetle's hind foot went 26 px into the floor on every second tap, and no key of any
+    move could reach it: it was the waiting, coming back in; 2026-12-31)."""
+    import numpy as np
+    from PIL import Image
+    j = json.load(open(os.path.join(RIGS, key + ".json"))); B = j["bones"]; pts = {}
+    for L in j["layers"]:
+        b = L["bone"]
+        if not b.startswith("leg_") or any(v["parent"] == b for v in B.values()): continue
+        f = os.path.join(HERE, "..", "..", "assets/art/rigs_li", key, L["name"] + ".webp")
+        if not os.path.exists(f): continue
+        im = np.asarray(Image.open(f).convert("RGBA"))[::3, ::3, 3]; y, x = np.nonzero(im > 120)
+        if len(y): pts.setdefault(b, []).append(np.stack([L["pos"][0] + (x + .5) / im.shape[1] * L["size"][0], L["pos"][1] + (y + .5) / im.shape[0] * L["size"][1]], 1))
+    def dip(b, a):      # how much lower its lowest point is when turned (a figure facing left: + is against the clock)
+        q = np.concatenate(pts[b]) - np.array(B[b]["pivot"]); r = math.radians(-a)
+        return float((q[:, 0] * math.sin(r) + q[:, 1] * math.cos(r)).max() - q[:, 1].max())
+    most = 0.005 * j["ground"]
+    for c in d.values():
+        for k in c.get("keys", []) if isinstance(c, dict) else []:
+            for b, a in k.get("b", {}).items():
+                if b not in pts or abs(a) < 0.5 or dip(b, a) <= most: continue
+                if abs(a) < 9 and dip(b, -a) <= most: k["b"][b] = -a; continue      # a tap: the other way is up
+                while abs(a) > 0.5 and dip(b, a) > most: a *= 0.8
+                k["b"][b] = round(a, 2)
+    return d
+
+
 if __name__ == "__main__":
     if "--who" in sys.argv:
         en = json.load(open(os.path.join(HERE, "..", "..", "data", "enemies.json")))
@@ -733,7 +760,7 @@ if __name__ == "__main__":
                 print(k, end=" ")
         print()
         sys.exit()
-    out = {k: build(k) for k in W}
+    out = {k: tread(k, build(k)) for k in W}
     with open(os.path.join(M, "waits.json"), "w") as f:      # a line for each figure, so that a change to one is a change to one
         f.write("{\n" + ",\n".join(f"{json.dumps(k)}: {json.dumps(v, separators=(',', ':'))}" for k, v in sorted(out.items())) + "\n}\n")
     print(len(out), "figures,", os.path.getsize(os.path.join(M, "waits.json")) // 1024, "KB")

@@ -171,7 +171,7 @@
      "upperarm_n": 180.7,
      "forearm_n": -36.9,
      "hand_n": -44.4,
-     "bell": 22,
+     "bell": 0,
      "drive": 0
     },
     "s": {
@@ -190,7 +190,7 @@
      "upperarm_n": 177.9,
      "forearm_n": -1.6,
      "hand_n": -102.9,
-     "bell": 15,
+     "bell": 0,
      "drive": 0
     },
     "s": {
@@ -209,7 +209,7 @@
      "upperarm_n": 177.9,
      "forearm_n": -1.6,
      "hand_n": -102.9,
-     "bell": -12,
+     "bell": 0,
      "drive": 0
     },
     "s": {
@@ -228,7 +228,7 @@
      "upperarm_n": 177.9,
      "forearm_n": -1.6,
      "hand_n": -102.9,
-     "bell": 9,
+     "bell": 0,
      "drive": 0
     },
     "s": {
@@ -247,7 +247,7 @@
      "upperarm_n": 177.9,
      "forearm_n": -1.6,
      "hand_n": -102.9,
-     "bell": -6,
+     "bell": 0,
      "drive": 0
     },
     "s": {
@@ -266,13 +266,32 @@
      "upperarm_n": 177.9,
      "forearm_n": -1.6,
      "hand_n": -102.9,
-     "bell": 3,
+     "bell": 0,
      "drive": 0
     },
     "s": {
      "counterweight": [
       0,
       10
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "snap",
+    "b": {
+     "torso": -8.4,
+     "head": 4.2,
+     "upperarm_n": 288.3,
+     "forearm_n": 16.6,
+     "hand_n": -16.1,
+     "bell": 0,
+     "drive": 0
+    },
+    "s": {
+     "counterweight": [
+      0,
+      6
      ]
     }
    },
@@ -287,7 +306,7 @@
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0,
-     "upperarm_n": 0,
+     "upperarm_n": 360,
      "forearm_n": 0,
      "hand_n": 0
     },
@@ -296,6 +315,13 @@
       0,
       0
      ]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "upperarm_n": 360.0
     }
    }
   ],
@@ -590,11 +616,11 @@
     "t": 0.48,
     "e": "snap",
     "b": {
-     "torso": 17.0,
-     "head": -12.6,
-     "upperarm_n": 149.9,
-     "forearm_n": -9.6,
-     "hand_n": -60.9,
+     "torso": 18,
+     "head": -8.4,
+     "upperarm_n": -159.5,
+     "forearm_n": -99.5,
+     "hand_n": 3.4,
      "bell": 0,
      "drive": 0
     },
@@ -609,11 +635,11 @@
     "t": 0.52,
     "e": "snap",
     "b": {
-     "torso": 17,
-     "head": -12.6,
-     "upperarm_n": 159.8,
-     "forearm_n": -31.8,
-     "hand_n": -40.6,
+     "torso": 25,
+     "head": -8.4,
+     "upperarm_n": -161.0,
+     "forearm_n": -99.5,
+     "hand_n": 16.0,
      "bell": 0,
      "drive": 0
     },
@@ -628,11 +654,11 @@
     "t": 0.7,
     "e": "lin",
     "b": {
-     "torso": 17.0,
-     "head": -12.6,
-     "upperarm_n": 159.5,
-     "forearm_n": -29.4,
-     "hand_n": -43.6,
+     "torso": 24,
+     "head": -8.4,
+     "upperarm_n": -160.2,
+     "forearm_n": -99.5,
+     "hand_n": 15.1,
      "bell": 0,
      "drive": 0
     },
@@ -640,6 +666,25 @@
      "counterweight": [
       0,
       -6
+     ]
+    }
+   },
+   {
+    "t": 0.79,
+    "e": "snap",
+    "b": {
+     "torso": -8.4,
+     "head": 4.2,
+     "upperarm_n": -71.7,
+     "forearm_n": 16.6,
+     "hand_n": -16.1,
+     "bell": 0,
+     "drive": 0
+    },
+    "s": {
+     "counterweight": [
+      0,
+      4
      ]
     }
    },
