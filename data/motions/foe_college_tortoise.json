@@ -589,26 +589,26 @@
      "neck": 4,
      "head": 3,
      "tail": 10,
-     "leg_fn_1": 30,
-     "leg_fn_2": -40,
-     "leg_ff_1": 30,
-     "leg_ff_2": -40,
-     "leg_hn_1": 30,
-     "leg_hn_2": -40,
-     "leg_hf_1": 30,
-     "leg_hf_2": -40
+     "leg_fn_1": 0,
+     "leg_fn_2": 0,
+     "leg_ff_1": 0,
+     "leg_ff_2": 0,
+     "leg_hn_1": 0,
+     "leg_hn_2": 0,
+     "leg_hf_1": 0,
+     "leg_hf_2": 0
     },
     "s": {
      "neck": [
-      -54,
+      -84,
       0
      ],
      "shell": [
       0,
-      14
+      20
      ],
      "head": [
-      -6,
+      -10,
       0
      ]
     }
@@ -621,26 +621,26 @@
      "neck": 4,
      "head": 3,
      "tail": 10,
-     "leg_fn_1": 30,
-     "leg_fn_2": -40,
-     "leg_ff_1": 30,
-     "leg_ff_2": -40,
-     "leg_hn_1": 30,
-     "leg_hn_2": -40,
-     "leg_hf_1": 30,
-     "leg_hf_2": -40
+     "leg_fn_1": 0,
+     "leg_fn_2": 0,
+     "leg_ff_1": 0,
+     "leg_ff_2": 0,
+     "leg_hn_1": 0,
+     "leg_hn_2": 0,
+     "leg_hf_1": 0,
+     "leg_hf_2": 0
     },
     "s": {
      "neck": [
-      -54,
+      -84,
       0
      ],
      "shell": [
       0,
-      18
+      26
      ],
      "head": [
-      -6,
+      -10,
       0
      ]
     }
@@ -653,26 +653,26 @@
      "neck": 4,
      "head": 3,
      "tail": 10,
-     "leg_fn_1": 30,
-     "leg_fn_2": -40,
-     "leg_ff_1": 30,
-     "leg_ff_2": -40,
-     "leg_hn_1": 30,
-     "leg_hn_2": -40,
-     "leg_hf_1": 30,
-     "leg_hf_2": -40
+     "leg_fn_1": 0,
+     "leg_fn_2": 0,
+     "leg_ff_1": 0,
+     "leg_ff_2": 0,
+     "leg_hn_1": 0,
+     "leg_hn_2": 0,
+     "leg_hf_1": 0,
+     "leg_hf_2": 0
     },
     "s": {
      "neck": [
-      -54,
+      -84,
       0
      ],
      "shell": [
       0,
-      17
+      25
      ],
      "head": [
-      -6,
+      -10,
       0
      ]
     }

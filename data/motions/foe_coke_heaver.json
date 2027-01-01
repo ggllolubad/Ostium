@@ -279,9 +279,9 @@
     "b": {
      "torso": 4,
      "head": 3,
-     "upperarm_f": 3.7,
+     "upperarm_f": -0.7,
      "forearm_f": -14.7,
-     "hand_f": 30.3
+     "hand_f": 18.6
     },
     "pel": [
      0,
@@ -292,35 +292,35 @@
     "t": 0.34,
     "e": "io",
     "b": {
-     "torso": -13,
-     "head": 5,
+     "torso": -10,
+     "head": 3,
      "basket": -3,
-     "upperarm_f": 45.8,
+     "upperarm_f": -17.5,
      "forearm_f": -14.7,
-     "hand_f": 199.1
+     "hand_f": -2.5
     },
     "pel": [
-     -14,
-     10
+     -12,
+     8
     ],
-    "lean": -4
+    "lean": -3
    },
    {
     "t": 0.43,
     "e": "lin",
     "b": {
-     "torso": -14,
-     "head": 5,
+     "torso": -11,
+     "head": 3,
      "basket": -3,
-     "upperarm_f": 48.1,
+     "upperarm_f": -17.2,
      "forearm_f": -14.7,
-     "hand_f": 191.8
+     "hand_f": -5.9
     },
     "pel": [
-     -15,
-     10
+     -13,
+     8
     ],
-    "lean": -4
+    "lean": -3
    },
    {
     "t": 0.52,
@@ -329,49 +329,49 @@
      "torso": 10,
      "head": -5,
      "basket": 4,
-     "upperarm_f": -53.3,
-     "forearm_f": 64.3,
-     "hand_f": 348.3
+     "upperarm_f": -38.4,
+     "forearm_f": 16.6,
+     "hand_f": 30.9
     },
     "pel": [
-     18,
-     14
+     13,
+     13
     ],
-    "lean": 5
+    "lean": 3
    },
    {
     "t": 0.58,
     "e": "out",
     "b": {
-     "torso": 14,
+     "torso": 13,
      "head": -6,
      "basket": 7,
-     "upperarm_f": -50.0,
-     "forearm_f": 56.9,
-     "hand_f": 376.3
+     "upperarm_f": -21.6,
+     "forearm_f": -14.7,
+     "hand_f": 60.5
     },
     "pel": [
-     20,
-     16
+     14,
+     15
     ],
-    "lean": 5
+    "lean": 3
    },
    {
     "t": 0.72,
     "e": "lin",
     "b": {
-     "torso": 13,
+     "torso": 12,
      "head": -5,
      "basket": 2,
-     "upperarm_f": -46.8,
-     "forearm_f": 53.1,
-     "hand_f": 375.9
+     "upperarm_f": -20.0,
+     "forearm_f": -14.7,
+     "hand_f": 57.9
     },
     "pel": [
-     18,
-     15
+     13,
+     14
     ],
-    "lean": 4
+    "lean": 3
    },
    {
     "t": 0.95,
@@ -381,7 +381,7 @@
      "head": 0,
      "upperarm_f": 0,
      "forearm_f": 0,
-     "hand_f": 360,
+     "hand_f": 0,
      "upperarm_n": 0,
      "forearm_n": 0,
      "hand_n": 0,
@@ -392,13 +392,6 @@
      0
     ],
     "lean": 0
-   },
-   {
-    "t": 1.0,
-    "e": "io",
-    "b": {
-     "hand_f": 360.0
-    }
    }
   ],
   "still": 1.0,

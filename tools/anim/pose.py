@@ -150,7 +150,7 @@ class Fig:
                 while top and self.B[top]["parent"]: top = self.B[top]["parent"]
                 if top: P["s"][top] = P["s"].get(top, np.zeros(2)) + P["pel"]
         self.short = []
-        if any(c.get("plant") for c, _, _ in clips):
+        if any(c.get("plant") for c, _, _ in clips) and not any(c.get("free") for c, _, _ in clips):
             for b in [b for b in self.B if b.startswith("leg") and b.endswith("_1")]:
                 l = (b, b[:-1] + "2", b[:-1] + "3")
                 if all(q in self.B for q in l): self.two_bone(*l, self.piv(l[2]), 0.0, P, side=0)

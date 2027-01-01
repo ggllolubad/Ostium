@@ -55,43 +55,43 @@
     "t": 0.46,
     "e": "in",
     "b": {
-     "torso": 24,
+     "torso": 9,
      "head": 12,
-     "yoke": 17
+     "yoke": 22
     },
     "pel": [
-     14,
-     26
+     4,
+     34
     ],
-    "lean": 6
+    "lean": 0
    },
    {
     "t": 0.52,
     "e": "out",
     "b": {
-     "torso": 27,
+     "torso": 11,
      "head": 14,
-     "yoke": 22
+     "yoke": 29
     },
     "pel": [
-     15,
-     30
+     4,
+     40
     ],
-    "lean": 6
+    "lean": 0
    },
    {
     "t": 0.74,
     "e": "lin",
     "b": {
-     "torso": 25,
+     "torso": 10,
      "head": 13,
-     "yoke": 20
+     "yoke": 27
     },
     "pel": [
-     14,
-     28
+     4,
+     38
     ],
-    "lean": 6
+    "lean": 0
    },
    {
     "t": 0.96,
@@ -579,21 +579,21 @@
     "b": {
      "torso": 24,
      "head": 15,
-     "yoke": 9
+     "yoke": -12
     },
     "pel": [
-     26,
-     20
+     28,
+     22
     ],
-    "lean": 11
+    "lean": 9
    },
    {
     "t": 0.53,
     "e": "snap",
     "b": {
-     "torso": 18,
-     "head": 4,
-     "yoke": 16
+     "torso": 20,
+     "head": 8,
+     "yoke": -18
     },
     "pel": [
      30,
@@ -605,9 +605,9 @@
     "t": 0.68,
     "e": "lin",
     "b": {
-     "torso": 15,
-     "head": 3,
-     "yoke": 8
+     "torso": 17,
+     "head": 6,
+     "yoke": -10
     },
     "pel": [
      26,

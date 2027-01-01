@@ -406,14 +406,15 @@
   "cues": [
    {
     "do": "send",
-    "on": "front",
+    "on": "arm_1",
     "t": 0.26,
     "at": [
-     120,
-     760
+     44,
+     896
     ],
     "what": "tether",
     "of": "linen",
+    "brings": true,
     "last": true,
     "high": 120.0,
     "hold": 0.95,
@@ -472,7 +473,7 @@
     "t": 0.13,
     "e": "io",
     "b": {
-     "front": 7.0
+     "front": 9.0
     }
    },
    {
@@ -491,35 +492,35 @@
     "t": 0.15,
     "e": "io",
     "b": {
-     "matron": 6.2
+     "matron": 7.9
     }
    },
    {
     "t": 0.17,
     "e": "io",
     "b": {
-     "patriarch": 5.3
+     "patriarch": 6.8
     }
    },
    {
     "t": 0.19,
     "e": "io",
     "b": {
-     "dowager": 4.5
+     "dowager": 5.8
     }
    },
    {
     "t": 0.27,
     "e": "lin",
     "b": {
-     "front": 9.0
+     "front": 12.0
     }
    },
    {
     "t": 0.29,
     "e": "lin",
     "b": {
-     "matron": 7.9
+     "matron": 10.6
     }
    },
    {
@@ -538,39 +539,39 @@
     "t": 0.31,
     "e": "lin",
     "b": {
-     "patriarch": 6.8
+     "patriarch": 9.1
     }
    },
    {
     "t": 0.33,
     "e": "lin",
     "b": {
-     "dowager": 5.8
+     "dowager": 7.7
     }
    },
    {
     "t": 0.38,
     "e": "in",
     "b": {
-     "front": -12.0
+     "front": -20.0
     }
    },
    {
     "t": 0.408,
     "e": "in",
     "b": {
-     "matron": -10.6
+     "matron": -17.6
     }
    },
    {
     "t": 0.41,
     "e": "in",
     "off": [
-     62,
+     130,
      0
     ],
     "b": {
-     "heap": -3.6,
+     "heap": -8,
      "p_head": 12
     }
    },
@@ -578,53 +579,53 @@
     "t": 0.436,
     "e": "in",
     "b": {
-     "patriarch": -9.1
+     "patriarch": -15.2
     }
    },
    {
     "t": 0.45,
     "e": "out",
     "off": [
-     70,
+     146,
      0
     ],
     "b": {
-     "heap": -3
+     "heap": -7
     }
    },
    {
     "t": 0.464,
     "e": "in",
     "b": {
-     "dowager": -7.7
+     "dowager": -12.8
     }
    },
    {
     "t": 0.5,
     "e": "io",
     "b": {
-     "front": -7.0
+     "front": -12.0
     }
    },
    {
     "t": 0.53,
     "e": "io",
     "b": {
-     "matron": -6.2
+     "matron": -10.6
     }
    },
    {
     "t": 0.56,
     "e": "io",
     "b": {
-     "patriarch": -5.3
+     "patriarch": -9.1
     }
    },
    {
     "t": 0.59,
     "e": "io",
     "b": {
-     "dowager": -4.5
+     "dowager": -7.7
     }
    },
    {
@@ -638,11 +639,11 @@
     "t": 0.62,
     "e": "lin",
     "off": [
-     66,
+     138,
      0
     ],
     "b": {
-     "heap": -2,
+     "heap": -5,
      "p_head": -4
     }
    },
@@ -884,7 +885,7 @@
     "e": "io",
     "b": {
      "patriarch": 3,
-     "arm_8": 16,
+     "arm_8": -18,
      "p_head": -6
     }
    },
@@ -907,7 +908,7 @@
     "e": "snap",
     "b": {
      "patriarch": -5,
-     "arm_8": -26,
+     "arm_8": 52,
      "p_head": 10
     }
    },
@@ -930,7 +931,7 @@
     "e": "lin",
     "b": {
      "patriarch": -5,
-     "arm_8": -24,
+     "arm_8": 47,
      "p_head": 9
     }
    },
@@ -979,32 +980,30 @@
     "go": 120
    },
    {
-    "do": "spurt",
-    "on": "arm_8",
-    "t": 0.555,
-    "at": [
-     285,
-     60
-    ],
-    "size": 240,
-    "way": [
-     1,
-     0.1
-    ],
-    "wet": "blood"
-   },
-   {
     "do": "send",
     "on": "arm_8",
     "t": 0.555,
     "at": [
-     285,
-     60
+     290,
+     95
     ],
-    "what": "water",
-    "hard": 0.5,
-    "high": 60.0,
-    "for": 0.24
+    "what": "molten",
+    "of": "wine",
+    "size": 110,
+    "high": 70.0,
+    "last": true,
+    "for": 0.26
+   },
+   {
+    "do": "splash",
+    "on": "foe",
+    "t": 0.655,
+    "at": [
+     0,
+     -100
+    ],
+    "size": 130,
+    "wet": "blood"
    }
   ]
  },
@@ -1636,14 +1635,14 @@
     "t": 0.45,
     "e": "snap",
     "b": {
-     "front": -10,
+     "front": -7,
      "matron": -5,
      "p_head": 14
     },
     "s": {
      "front": [
-      36,
-      6
+      128,
+      12
      ],
      "patriarch": [
       0,
@@ -1655,14 +1654,14 @@
     "t": 0.62,
     "e": "io",
     "b": {
-     "front": -4,
+     "front": -5,
      "matron": 2,
      "p_head": 16
     },
     "s": {
      "front": [
-      14,
-      0
+      136,
+      12
      ],
      "patriarch": [
       0,

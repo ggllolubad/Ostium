@@ -311,6 +311,11 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 | `tether: {"chain": {"to": "floor"}}` | the whole drawing keeps its place on the floor while its owner moves (the mastiff's block) |
 | `stride`, `step` in a clip | how long and how high it steps when it runs up |
 | slot `"pay"` of a hero | a card that costs her own blood; without one, `self` |
+| `"rim": y`, `"behind": True` on a cue | drawn only above that line of the figure; drawn behind the whole figure |
+| `cue("pour", t, lip, size=, way=)`, `send("molten", ..., of="bronze"/"wine")`, `send("flood", ...)`, `cue("grasp", ..., size=)` | `scripts/molten_fx.gd`: runs over a lip as long as it is tipped; one gout through the air; low along the floor under the whole line; five fingers of water close round them |
+| `tether` of `linen` | a wet cloth: gathered in the fist, folds, a torn end |
+| `free=True` in a clip | the legs go as the keys say; without it they are held where they are drawn |
+| `hide=[[from, to, [layer]]]` | a painted piece is away for that while (the stream of the Crucible while the pot swings) |
 | `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
 
 **Asking before filming.** `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player

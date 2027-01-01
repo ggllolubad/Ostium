@@ -825,7 +825,7 @@ func _hips_down() -> float:
 		var dx: float = float(l[0]) * facing + float(g[0]) + s.x
 		var reach: float = float(l[2]) * 0.985
 		geo = maxf(geo, float(l[1]) - float(g[1]) - s.y - sqrt(maxf(reach * reach - dx * dx, reach * reach * 0.30)))
-	return minf(geo, _leg * 0.30)
+	return minf(geo, _leg * (0.13 if legs.size() > 2 else 0.30))      # on four short legs the belly was on the floor at every step (the Midden Sow, 2026-12-31): a paw leaves the floor a little sooner instead
 
 ## Someone who walks a way of his own (the people in the Abbey's yard): whoever moves him says each frame how long the whole way is (rig px), in how many steps, and how far
 ## along it he is. {} : he stands.
@@ -3071,6 +3071,7 @@ func _slid_grip(rig: BoneRig, g: Dictionary, target: Vector2) -> Vector2:
 var _holds := {}      # clip -> {"turn": [...], "at": [...]} for this rig's one grip
 var _hold_was := NAN
 const HOLD_N := 48
+const GIVE := 45.0      # a shoulder that would have to give more than this to keep both hands on it does not: the blow would go somewhere else (the warden's halberd ended behind its own legs, 2026-12-31). In a blow of its own the second hand lets go for that part
 
 func _hold_of(n: String, u: float) -> Vector2:
 	var h: Dictionary = _holds.get(n, {})
@@ -3183,6 +3184,8 @@ func bake_holds(rig: BoneRig) -> Dictionary:
 			if sum < cost:
 				cost = sum
 				pick = turns
+		if facing < 0.0 and c.has("cues") and pick.any(func(x): return absf(x) > GIVE):
+			pick = pick.map(func(_x): return 0.0)
 		var w := clampi(roundi(0.075 / maxf(0.1, float(c.dur)) * HOLD_N), 1, 6)
 		var turn := _ease_over(pick, w, loop)
 		var at := []

@@ -447,9 +447,9 @@
     "e": "snap",
     "b": {
      "body": -3,
-     "head": -9,
-     "jaw": 26,
-     "throat": -4
+     "head": -7,
+     "jaw": 18,
+     "throat": 0
     },
     "s": {
      "body": [
@@ -463,9 +463,9 @@
     "e": "lin",
     "b": {
      "body": -3,
-     "head": -8,
-     "jaw": 24,
-     "throat": -4
+     "head": -6,
+     "jaw": 16,
+     "throat": 0
     },
     "s": {
      "body": [
@@ -655,15 +655,15 @@
     "t": 0.48,
     "e": "snap",
     "b": {
-     "body": -7,
-     "head": -20,
-     "jaw": 26,
-     "throat": -12
+     "body": 6,
+     "head": 4,
+     "jaw": 13,
+     "throat": 0
     },
     "s": {
      "body": [
-      10,
-      -6
+      16,
+      10
      ]
     }
    },
@@ -671,15 +671,15 @@
     "t": 0.7,
     "e": "lin",
     "b": {
-     "body": -6,
-     "head": -16,
-     "jaw": 20,
-     "throat": -10
+     "body": 5,
+     "head": 3,
+     "jaw": 10,
+     "throat": 0
     },
     "s": {
      "body": [
-      8,
-      -4
+      13,
+      9
      ]
     }
    },

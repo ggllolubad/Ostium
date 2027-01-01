@@ -241,9 +241,9 @@
      "torso": -12,
      "head": -4,
      "belly": -3,
-     "upperarm_n": -152.9,
-     "forearm_n": -64.7,
-     "hand_n": -13.3
+     "upperarm_n": 126.8,
+     "forearm_n": -105.6,
+     "hand_n": 123.9
     },
     "pel": [
      -14,
@@ -258,9 +258,9 @@
      "torso": -13,
      "head": -5,
      "belly": -3,
-     "upperarm_n": -152.8,
-     "forearm_n": -59.4,
-     "hand_n": -23.7
+     "upperarm_n": 136.0,
+     "forearm_n": -105.1,
+     "hand_n": 109.3
     },
     "pel": [
      -15,

@@ -10,6 +10,7 @@ extends RefCounted
 ## fume smoke dust), and "last": true for the last of the line only.
 
 const Tether := preload("res://scripts/tether_fx.gd")
+const Molten := preload("res://scripts/molten_fx.gd")
 
 static func at(v: UiUnit, c: Dictionary, foe: UiUnit = null) -> Vector2:
 	var on := String(c.get("on", "floor"))
@@ -106,6 +107,10 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 			Elements.splash(L, p, sz, way.x if absf(way.x) > 0.01 else v.facing, _wet(c), float(c.get("for", 0.92)))
 		"crown":      # something falls into water, or water onto the floor
 			Elements.crown(L, p if c.has("at") and String(c.get("on", "floor")) != "floor" else foot + Vector2(0, float((c.get("at", [0, 0]) as Array)[1]) * v.bone.ds), sz, 0.0, _wet(c))
+		"pour":      # over a lip, for "for" s, as thick as "size"; "of" bronze or wine (MoltenFx)
+			Molten.pour(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, fy, float(c.get("for", 0.5)), sz * v.bone.ds, way.x * 260.0 * hard, String(c.get("of", "bronze")))
+		"grasp":      # a hand of water comes up round them and shuts ("for" s)
+			Molten.grasp(L, foot, sz, float(c.get("for", 0.6)))
 		"drip":
 			for i in n:
 				Elements.drip(L, p + Vector2(randf_range(-0.5, 0.5) * sz, randf_range(-6, 6)), fy + randf_range(-3, 7), 0.05 * i + randf() * 0.05, _wet(c))
@@ -171,6 +176,11 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 				for j in 5:
 					var u := 0.2 + 0.15 * j
 					Elements.drip(L, from.lerp(to, u) + Vector2(0, 6), foot.y + randf_range(-4, 8), secs * u, kind)
+			"molten":      # one gout of it through the air; "of" bronze or wine
+				Molten.fling(L, from, to, secs, float(c.get("high", 60.0)), float(c.get("size", 60.0)) * v.bone.ds, String(c.get("of", "bronze")))
+			"flood":      # bronze along the floor, under the whole line
+				if i == line.size() - 1:
+					Molten.flood(L, Vector2(from.x, foot.y + 10.0), foot + Vector2(30.0 * v.facing, 10.0), secs, float(c.get("size", 130.0)) * v.bone.ds)
 			"frost":
 				var n := int(c.get("n", 6))
 				for j in n:

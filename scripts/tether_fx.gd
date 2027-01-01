@@ -4,7 +4,7 @@ extends Node2D
 const Self := preload("res://scripts/tether_fx.gd")
 const LOOK := {
 	"chain": [Color("6d6a66"), Color("a5a29b"), 13.0], "rope": [Color("7d6545"), Color("b39a70"), 9.0], "root": [Color("4d3a28"), Color("80664a"), 15.0], "cane": [Color("4b4a2a"), Color("7f8048"), 10.0],
-	"weed": [Color("2c3a24"), Color("55693d"), 12.0], "tongue": [Color("7a2f33"), Color("c2696a"), 24.0], "cable": [Color("6b3f24"), Color("c07a4a"), 11.0], "thread": [Color("3a3632"), Color("d8cfbd"), 3.0], "linen": [Color("a49b88"), Color("d9d1bd"), 22.0], "gut": [Color("6b2a2a"), Color("a85a50"), 11.0],
+	"weed": [Color("2c3a24"), Color("55693d"), 12.0], "tongue": [Color("7a2f33"), Color("c2696a"), 24.0], "cable": [Color("6b3f24"), Color("c07a4a"), 11.0], "thread": [Color("3a3632"), Color("d8cfbd"), 3.0], "linen": [Color("a49b88"), Color("d9d1bd"), 34.0], "gut": [Color("6b2a2a"), Color("a85a50"), 11.0],
 }
 var from: Callable
 var to: Callable
@@ -95,10 +95,16 @@ func _draw() -> void:
 	if kind == "weed":
 		_weed(pts, w, look)
 		return
+	if kind == "linen":
+		_cloth(pts, w, look)
+		return
 	for i in n:
 		var thin := lerpf(1.0, 0.45, float(i) / n) if kind in ["root", "cane", "weed", "tongue"] else 1.0
 		draw_line(pts[i], pts[i + 1], Color(0.07, 0.055, 0.045), w * thin + 3.0)
 		draw_circle(pts[i], (w * thin + 3.0) * 0.5, Color(0.07, 0.055, 0.045))
+	if kind == "linen":
+		_cloth(pts, w, look)
+		return
 	for i in n:
 		var thin := lerpf(1.0, 0.45, float(i) / n) if kind in ["root", "cane", "weed", "tongue"] else 1.0
 		var d := (pts[i + 1] - pts[i]).normalized()
@@ -113,6 +119,48 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([pts[i] - d * 3.0, pts[i] + d * 3.0, pts[i] + o * w * 1.3 - d * 3.0]), Color(0.16, 0.12, 0.07))
 		elif kind == "root" and i % 7 == 3:
 			draw_line(pts[i], pts[i] + s * w * (1.5 if i % 2 == 0 else -1.5) + d * 9.0, Color(0.13, 0.09, 0.06), 2.2)
+
+## A wet towel: flat, gathered in the fist, its folds running along it, its edges going in and out, torn at the far end.
+func _cloth(pts: PackedVector2Array, w: float, look: Array) -> void:
+	var n := pts.size() - 1
+	if n < 3:
+		return
+	var L := PackedVector2Array()
+	var R := PackedVector2Array()
+	for i in n + 1:
+		var u := float(i) / n
+		var s := (pts[mini(i + 1, n)] - pts[maxi(i - 1, 0)]).normalized().orthogonal()
+		var h := w * 0.5 * (0.30 + 0.85 * smoothstep(0.0, 0.25, u)) * (1.0 + 0.20 * sin(u * 13.0 + t * 7.0 + _seed))
+		var off := s * sin(u * 8.0 - t * 9.0 + _seed) * w * 0.16 * u
+		L.append(pts[i] + off - s * h)
+		R.append(pts[i] + off + s * h * (1.0 + 0.16 * sin(u * 19.0 - t * 5.0)))
+	var ink := Color(0.07, 0.055, 0.045)
+	for i in n:
+		var u := float(i) / n
+		var d := (pts[i + 1] - pts[i])
+		for f in 5:      # five breadths between the folds: turned to the light, turned from it
+			var k: float = [0.55, 0.95, 0.25, 0.80, 0.10][f] + 0.22 * sin(u * 9.0 + f * 1.9 + t * 4.0)
+			var c: Color = (look[0] as Color).darkened(0.28).lerp(look[1], clampf(k, 0.0, 1.0))
+			var q0 := L[i].lerp(R[i], f / 5.0)
+			var q1 := L[i + 1].lerp(R[i + 1], f / 5.0)
+			var q2 := L[i + 1].lerp(R[i + 1], (f + 1) / 5.0)
+			var q3 := L[i].lerp(R[i], (f + 1) / 5.0)
+			if absf((q2 - q0).cross(q3 - q1)) > 1.0:
+				draw_primitive(PackedVector2Array([q0, q1 + d * 0.06, q2 + d * 0.06, q3]), PackedColorArray([c, c, c, c]), PackedVector2Array())
+			if f in [2, 4]:
+				draw_line(q0, q1, Color(ink, 0.55), 1.4)
+		draw_line(L[i], L[i + 1], ink, 2.6)
+		draw_line(R[i], R[i + 1], ink, 2.6)
+	var way := (pts[n] - pts[n - 2]).normalized()
+	for f in 5:      # the torn end
+		var q0 := L[n].lerp(R[n], f / 5.0)
+		var q1 := L[n].lerp(R[n], (f + 1) / 5.0)
+		var tip_: Vector2 = q0.lerp(q1, 0.5) + way * w * float([0.55, 0.24, 0.70, 0.34, 0.50][f])
+		var c: Color = (look[0] as Color).lerp(look[1], [0.3, 0.8, 0.1, 0.7, 0.4][f])
+		if absf((q1 - q0).cross(tip_ - q0)) > 1.0:
+			draw_primitive(PackedVector2Array([q0, tip_, q1]), PackedColorArray([c, c, c]), PackedVector2Array())
+		draw_line(q0, tip_, ink, 2.0)
+		draw_line(tip_, q1, ink, 2.0)
 
 ## A hank of weed: flat, ragged, thick where it is held and a thread at its end, with leaves that lie back along it and stir.
 func _weed(pts: PackedVector2Array, w: float, look: Array) -> void:
