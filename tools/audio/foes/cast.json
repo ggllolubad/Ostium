@@ -17,17 +17,17 @@
  },
  "rat_king": {
   "name": "The Rat King",
-  "who": "Every rat in the barrow at once",
+  "who": "Many rats at once",
   "versions": [
    [
-    "polysq",
-    0.9,
-    "A knot of squealing"
+    "rats_a",
+    1.0,
+    "Forty rats squealing over each other"
    ],
    [
-    "sb_s240",
-    0.85,
-    "Rough, struggling shrieks"
+    "rats_b",
+    0.95,
+    "Forty bigger, uglier rats"
    ]
   ]
  },
@@ -113,17 +113,17 @@
  },
  "lamprey": {
   "name": "Lamprey Swarm",
-  "who": "A knot of mouths",
+  "who": "Small, and many mouths",
   "versions": [
    [
     "monbite",
-    1.0,
-    "Biting mouths"
+    1.7,
+    "Little bites"
    ],
    [
-    "tent",
-    1.1,
-    "Writhing"
+    "slime_l",
+    1.7,
+    "Small, quick and slippery"
    ]
   ]
  },
@@ -161,17 +161,17 @@
  },
  "ice_eel": {
   "name": "Ice Eel",
-  "who": "Thin and cold",
+  "who": "Cold and snapping",
   "versions": [
    [
-    "bbC",
-    1.0,
-    "A thin rasp"
+    "hiss16",
+    0.85,
+    "A cold hiss"
    ],
    [
-    "scrs12",
-    1.1,
-    "A cold screech"
+    "swamp",
+    1.25,
+    "The Shock Eel's snap, thinner"
    ]
   ]
  },
@@ -257,17 +257,17 @@
  },
  "brimstone_toad": {
   "name": "Brimstone Toad",
-  "who": "A bigger toad with fire in it",
+  "who": "A big croak, from the toad you kept",
   "versions": [
    [
-    "tongue",
-    0.75,
-    "A rolling, rattling croak"
+    "frogesm",
+    0.5,
+    "The Mire Toad's croak, bigger"
    ],
    [
-    "throaty",
-    0.68,
-    "Deep and throaty"
+    "burpS",
+    0.6,
+    "A real belch, slowed"
    ]
   ]
  },
@@ -545,17 +545,17 @@
  },
  "hive_queen": {
   "name": "The Hive Queen",
-  "who": "The biggest of them. Deep and droning",
+  "who": "The wasps you kept, made huge",
   "versions": [
    [
-    "hornet",
+    "bees",
     0.55,
-    "Hornets, slowed to a roar"
+    "Real bees, slowed to a roar"
    ],
    [
-    "beetle_ev",
-    0.6,
-    "Huge beetle wings"
+    "fly38",
+    0.4,
+    "A fly the size of a horse"
    ]
   ]
  },
@@ -577,17 +577,17 @@
  },
  "brood_mother": {
   "name": "Brood Mother",
-  "who": "A much bigger spider",
+  "who": "The spider you kept, much bigger",
   "versions": [
    [
-    "insct",
-    0.65,
-    "A trembling hiss, bigger"
+    "zb_hiss",
+    0.68,
+    "A sharp hiss, bigger"
    ],
    [
-    "scrs12",
-    0.7,
-    "A low screech"
+    "hiss11",
+    0.6,
+    "A deep hiss"
    ]
   ]
  },
@@ -788,14 +788,14 @@
   "who": "Soft and strong",
   "versions": [
    [
-    "tent",
-    0.85,
-    "Writhing"
+    "aqg",
+    0.8,
+    "A deep gurgle"
    ],
    [
-    "slime_l",
-    0.95,
-    "Slithering"
+    "mudsplat",
+    0.7,
+    "A heavy wet slap"
    ]
   ]
  },
@@ -804,14 +804,14 @@
   "who": "One giant hand, reaching up out of the sea",
   "versions": [
    [
-    "bz_water",
-    0.85,
-    "Something huge moving in water"
+    "bubdrown",
+    0.62,
+    "A mass of water moving"
    ],
    [
-    "subm",
-    0.62,
-    "Heavy water, falling off it"
+    "growlm",
+    0.55,
+    "Something enormous, straining"
    ]
   ]
  },
@@ -852,14 +852,14 @@
   "who": "It is under all of them",
   "versions": [
    [
-    "whale_m",
-    0.65,
-    "A whale, enormous"
+    "mem31",
+    0.68,
+    "A monstrous roar from below"
    ],
    [
-    "whale_c",
-    0.55,
-    "Two whales, enormous"
+    "seab",
+    0.7,
+    "A sea beast's cry"
    ]
   ]
  },
@@ -868,14 +868,14 @@
   "who": "It swims between the stars",
   "versions": [
    [
-    "whale_h",
-    0.6,
-    "A high call, slowed until it aches"
+    "mem20",
+    0.7,
+    "A roar from very far down"
    ],
    [
-    "groanm",
-    0.7,
-    "A long groan"
+    "raptor8",
+    0.55,
+    "A long, falling roar"
    ]
   ]
  },
@@ -892,6 +892,1222 @@
     "sb_g009",
     0.9,
     "A belching roar"
+   ]
+  ]
+ },
+ "barrow_draugr": {
+  "name": "Barrow Draugr",
+  "who": "Buried with its axe. Dry and hoarse",
+  "versions": [
+   [
+    "zA32",
+    0.9,
+    "A hoarse, angry dead man"
+   ],
+   [
+    "corr",
+    0.9,
+    "A rotten throat"
+   ]
+  ]
+ },
+ "mold_wight": {
+  "name": "Mould Wight",
+  "who": "Hungry and half-made",
+  "versions": [
+   [
+    "zPD",
+    1.0,
+    "A deep, sick groan"
+   ],
+   [
+    "ts3",
+    0.9,
+    "A long, wet moan"
+   ]
+  ]
+ },
+ "the_swollen": {
+  "name": "The Swollen",
+  "who": "A plague wife, still working",
+  "versions": [
+   [
+    "zBg",
+    1.05,
+    "A thick groan"
+   ],
+   [
+    "femrage",
+    0.95,
+    "A raging woman"
+   ]
+  ]
+ },
+ "barrow_king": {
+  "name": "The Barrow King",
+  "who": "Old, huge and buried",
+  "versions": [
+   [
+    "monv11",
+    0.8,
+    "A great rough voice"
+   ],
+   [
+    "rage13",
+    0.72,
+    "A slow roar"
+   ]
+  ]
+ },
+ "drowned_bosun": {
+  "name": "Drowned Bosun",
+  "who": "A dead sailor still giving orders",
+  "versions": [
+   [
+    "ts2",
+    0.95,
+    "A choked shout"
+   ],
+   [
+    "zidle",
+    0.95,
+    "A groan with water in it"
+   ]
+  ]
+ },
+ "drowned_drummer": {
+  "name": "Drowned Drummer",
+  "who": "His drum speaks for him",
+  "versions": [
+   [
+    "drum",
+    1.0,
+    "One beat of the drum"
+   ],
+   [
+    "zgen",
+    0.95,
+    "A dead man's groan"
+   ]
+  ]
+ },
+ "drowned_merchant": {
+  "name": "Drowned Merchant",
+  "who": "He will not let go",
+  "versions": [
+   [
+    "ts6",
+    0.9,
+    "A long, greedy groan"
+   ],
+   [
+    "bubbig",
+    0.9,
+    "Air leaving him under water"
+   ]
+  ]
+ },
+ "gibbeted_wrecker": {
+  "name": "The Gibbeted Wrecker",
+  "who": "A dead man hung in irons",
+  "versions": [
+   [
+    "barnchain",
+    0.8,
+    "The irons rattle"
+   ],
+   [
+    "zA34",
+    0.95,
+    "He is still angry"
+   ]
+  ]
+ },
+ "warden": {
+  "name": "Hollow Tidewarden",
+  "who": "A suit of armor with something living in it",
+  "versions": [
+   [
+    "moans04",
+    0.95,
+    "Hollow metal, groaning"
+   ],
+   [
+    "vhex",
+    0.62,
+    "A breath from inside"
+   ]
+  ]
+ },
+ "thrall": {
+  "name": "Drowned Thrall",
+  "who": "A big drowned sailor",
+  "versions": [
+   [
+    "zA02",
+    0.85,
+    "A heavy, wet snarl"
+   ],
+   [
+    "zBrat",
+    0.72,
+    "A dull groan"
+   ]
+  ]
+ },
+ "bellringer": {
+  "name": "Drowned Bell-Ringer",
+  "who": "A dead old man and his bell",
+  "versions": [
+   [
+    "handbell",
+    0.8,
+    "The bell"
+   ],
+   [
+    "ts4",
+    1.05,
+    "A cracked old groan"
+   ]
+  ]
+ },
+ "bloated": {
+  "name": "Bloated Corpse",
+  "who": "Full of gas",
+  "versions": [
+   [
+    "burpA",
+    0.85,
+    "Gas, let go"
+   ],
+   [
+    "flat",
+    0.8,
+    "Gas through a tear"
+   ]
+  ]
+ },
+ "choirboy": {
+  "name": "Drowned Choirboy",
+  "who": "He is still singing",
+  "versions": [
+   [
+    "angelic",
+    1.1,
+    "A thin, far-off voice"
+   ],
+   [
+    "whismus",
+    1.1,
+    "A whispering choir"
+   ]
+  ]
+ },
+ "drowned_king": {
+  "name": "The Drowned King",
+  "who": "The sea grew into him",
+  "versions": [
+   [
+    "groanm",
+    0.75,
+    "A long, deep groan"
+   ],
+   [
+    "twin",
+    0.8,
+    "A big, drowned roar"
+   ]
+  ]
+ },
+ "deck_hand": {
+  "name": "Drowned Deckhand",
+  "who": "Quick, for a dead man",
+  "versions": [
+   [
+    "cm_p1",
+    1.0,
+    "A rough cry"
+   ],
+   [
+    "cm_a9",
+    1.0,
+    "A hard snarl"
+   ]
+  ]
+ },
+ "bog_body": {
+  "name": "Bog Body",
+  "who": "Tanned to leather",
+  "versions": [
+   [
+    "basket",
+    0.8,
+    "Dry leather creaking"
+   ],
+   [
+    "m1b",
+    1.0,
+    "A dry breath"
+   ]
+  ]
+ },
+ "candle_wraith": {
+  "name": "Candle Wraith",
+  "who": "A skull in a black flame",
+  "versions": [
+   [
+    "fireburst",
+    1.1,
+    "The flame leaps"
+   ],
+   [
+    "ghexh",
+    1.05,
+    "A hostile breath"
+   ]
+  ]
+ },
+ "rime_thrall": {
+  "name": "Rimeburnt Thrall",
+  "who": "A miner, burnt and then frozen",
+  "versions": [
+   [
+    "orchit",
+    0.9,
+    "A pained shout"
+   ],
+   [
+    "thinice",
+    0.85,
+    "Ice cracking on him"
+   ]
+  ]
+ },
+ "sleeper_under_the_hold": {
+  "name": "The Sleeper Under the Hold",
+  "who": "A giant woman under a glacier",
+  "versions": [
+   [
+    "fgbreath",
+    0.55,
+    "She breathes"
+   ],
+   [
+    "iceberg",
+    0.8,
+    "The glacier breaks"
+   ]
+  ]
+ },
+ "hollow_wanderer": {
+  "name": "Hollow Wanderer",
+  "who": "Nobody in the hood",
+  "versions": [
+   [
+    "gwm3",
+    0.9,
+    "A man's voice, going by like wind"
+   ],
+   [
+    "gwm10",
+    0.9,
+    "The same, longer"
+   ]
+  ]
+ },
+ "frozen_saint": {
+  "name": "Frozen Saint",
+  "who": "Frozen in prayer",
+  "versions": [
+   [
+    "bowl",
+    1.25,
+    "A struck bowl"
+   ],
+   [
+    "mbreath",
+    0.85,
+    "A deep, cold breath"
+   ]
+  ]
+ },
+ "rime_shade": {
+  "name": "Rime Shade",
+  "who": "A shadow",
+  "versions": [
+   [
+    "ghshiv",
+    0.9,
+    "A shiver"
+   ],
+   [
+    "ghaura",
+    0.85,
+    "Something trembling"
+   ]
+  ]
+ },
+ "stopped_pilgrim": {
+  "name": "Stopped Pilgrim",
+  "who": "He has not blinked since",
+  "versions": [
+   [
+    "gaspO",
+    0.95,
+    "A gasp"
+   ],
+   [
+    "exdying",
+    0.9,
+    "A dying breath"
+   ]
+  ]
+ },
+ "boiled_brute": {
+  "name": "Boiled Brute",
+  "who": "Very soft and very strong",
+  "versions": [
+   [
+    "orc7",
+    0.82,
+    "A big brute's shout"
+   ],
+   [
+    "orcpain",
+    0.8,
+    "A bellow of pain"
+   ]
+  ]
+ },
+ "anchor_brute": {
+  "name": "Anchor Brute",
+  "who": "A chained giant",
+  "versions": [
+   [
+    "troll_h",
+    0.8,
+    "A deep, dull shout"
+   ],
+   [
+    "orc4",
+    0.72,
+    "A short, heavy grunt"
+   ]
+  ]
+ },
+ "bog_troll": {
+  "name": "Bog Troll",
+  "who": "Moss, mud and muscle",
+  "versions": [
+   [
+    "behem",
+    0.9,
+    "A huge, thick voice"
+   ],
+   [
+    "troll_g",
+    0.85,
+    "A long troll growl"
+   ]
+  ]
+ },
+ "powder_ogre": {
+  "name": "Powder Ogre",
+  "who": "He eats powder and burps fire",
+  "versions": [
+   [
+    "burpR",
+    0.65,
+    "Burps, much bigger"
+   ],
+   [
+    "orcesm",
+    0.85,
+    "A great orc's roar"
+   ]
+  ]
+ },
+ "jotun_thane": {
+  "name": "Jötun Thane",
+  "who": "A giant of the old ice",
+  "versions": [
+   [
+    "lm11",
+    0.68,
+    "A snapping, enormous roar"
+   ],
+   [
+    "roar5",
+    0.65,
+    "A roar from the chest"
+   ]
+  ]
+ },
+ "firstbreaker": {
+  "name": "The Firstbreaker",
+  "who": "The oldest giant, still climbing out",
+  "versions": [
+   [
+    "grwl24",
+    0.72,
+    "A slow, angry roar"
+   ],
+   [
+    "sb_d121",
+    0.72,
+    "A long groan"
+   ]
+  ]
+ },
+ "root_horror": {
+  "name": "Root Horror",
+  "who": "Roots with a mouth",
+  "versions": [
+   [
+    "treefall",
+    0.9,
+    "A tree tearing"
+   ],
+   [
+    "woodrum",
+    0.9,
+    "Wood cracking and rumbling"
+   ]
+  ]
+ },
+ "fungal_husk": {
+  "name": "Fungal Husk",
+  "who": "A gardener the mushrooms grew into",
+  "versions": [
+   [
+    "m9d10",
+    0.95,
+    "A choked cry"
+   ],
+   [
+    "mut_sm",
+    0.8,
+    "Something growing"
+   ]
+  ]
+ },
+ "blight_dryad": {
+  "name": "Blight Dryad",
+  "who": "A dead oak that isn't",
+  "versions": [
+   [
+    "woodtree",
+    0.7,
+    "A tree creaking"
+   ],
+   [
+    "fscralien",
+    0.85,
+    "A scream that isn't human"
+   ]
+  ]
+ },
+ "scarecrow": {
+  "name": "Scarecrow",
+  "who": "Straw, and something in it",
+  "versions": [
+   [
+    "bamboo",
+    1.0,
+    "Dry leaves shaken hard"
+   ],
+   [
+    "raven3",
+    0.9,
+    "The crow he carries"
+   ]
+  ]
+ },
+ "dead_cart": {
+  "name": "The Dead-Cart",
+  "who": "A cart full of the dead",
+  "versions": [
+   [
+    "mineshaft",
+    0.95,
+    "Old wood under too much weight"
+   ],
+   [
+    "chainwood",
+    0.85,
+    "Chains on wood"
+   ]
+  ]
+ },
+ "great_copper": {
+  "name": "The Great Copper",
+  "who": "A boiler the size of a house",
+  "versions": [
+   [
+    "steamlever",
+    0.9,
+    "A great valve"
+   ],
+   [
+    "boilpot",
+    0.95,
+    "It boils over"
+   ]
+  ]
+ },
+ "bell_below": {
+  "name": "The Bell Below",
+  "who": "A drowned church bell",
+  "versions": [
+   [
+    "millbell",
+    0.45,
+    "A real bell, made enormous"
+   ],
+   [
+    "gong",
+    0.85,
+    "A gong"
+   ]
+  ]
+ },
+ "the_broadside": {
+  "name": "The Broadside",
+  "who": "A ship frozen into the ice",
+  "versions": [
+   [
+    "cannon",
+    0.9,
+    "She fires"
+   ],
+   [
+    "wreck",
+    1.25,
+    "The hull groans"
+   ]
+  ]
+ },
+ "bronze_automaton": {
+  "name": "Bronze Automaton",
+  "who": "Wound by hand. It does not tire",
+  "versions": [
+   [
+    "smheavy",
+    0.9,
+    "A heavy iron stamp"
+   ],
+   [
+    "cylpress",
+    0.85,
+    "A steam press"
+   ]
+  ]
+ },
+ "talos_sentinel": {
+  "name": "Talos Sentinel",
+  "who": "Hollow bronze",
+  "versions": [
+   [
+    "geofon",
+    0.85,
+    "Struck, hollow metal"
+   ],
+   [
+    "cylpress",
+    1.1,
+    "A bronze press working"
+   ]
+  ]
+ },
+ "anvil_titan": {
+  "name": "The Anvil Titan",
+  "who": "It was built to strike an anvil",
+  "versions": [
+   [
+    "anvil5",
+    0.85,
+    "One great anvil blow"
+   ],
+   [
+    "smithy",
+    0.62,
+    "A smith's anvil, much bigger"
+   ]
+  ]
+ },
+ "crucible": {
+  "name": "The Crucible",
+  "who": "It has been pouring ever since",
+  "versions": [
+   [
+    "metspill",
+    0.9,
+    "Metal boiling over"
+   ],
+   [
+    "dryice",
+    0.7,
+    "A long, angry hiss"
+   ]
+  ]
+ },
+ "stilt_hall": {
+  "name": "The Stilt Hall",
+  "who": "A house on legs",
+  "versions": [
+   [
+    "treef4",
+    0.8,
+    "Timber giving way"
+   ],
+   [
+    "crdoor9",
+    0.72,
+    "Boards creaking"
+   ]
+  ]
+ },
+ "powder_mill": {
+  "name": "The Powder Mill",
+  "who": "Stone, and the mule that turns it",
+  "versions": [
+   [
+    "millclank",
+    0.9,
+    "A real old mill"
+   ],
+   [
+    "tomb",
+    1.2,
+    "Stone grinding on stone"
+   ]
+  ]
+ },
+ "wheel_of_thrones": {
+  "name": "The Wheel of Thrones",
+  "who": "A god's golden wheel",
+  "versions": [
+   [
+    "bowalien",
+    0.85,
+    "Bowed metal, turning"
+   ],
+   [
+    "bc2hml",
+    0.8,
+    "A deep golden ring"
+   ]
+  ]
+ },
+ "clock_sentry": {
+  "name": "Clock Sentry",
+  "who": "Tick, then tock",
+  "versions": [
+   [
+    "crank",
+    0.7,
+    "A cog slips"
+   ],
+   [
+    "antclock",
+    1.1,
+    "The works whirr"
+   ]
+  ]
+ },
+ "gear_spider": {
+  "name": "Gear Spider",
+  "who": "Small, busy brass",
+  "versions": [
+   [
+    "tgrot",
+    0.9,
+    "Tiny gears spinning"
+   ],
+   [
+    "seqss",
+    1.0,
+    "A little machine starting"
+   ]
+  ]
+ },
+ "clock_jack": {
+  "name": "Clock Jack",
+  "who": "He struck the hours",
+  "versions": [
+   [
+    "cuckoo",
+    0.55,
+    "A cuckoo clock's bell, lower"
+   ],
+   [
+    "cuckwind",
+    0.9,
+    "The spring winding"
+   ]
+  ]
+ },
+ "rime_colossus": {
+  "name": "Rime Colossus",
+  "who": "Someone wound up a statue",
+  "versions": [
+   [
+    "iceblock",
+    0.75,
+    "Ice blocks cracking"
+   ],
+   [
+    "icefreeze",
+    0.7,
+    "Ice cracking open"
+   ]
+  ]
+ },
+ "last_hour": {
+  "name": "The Last Hour",
+  "who": "The great clock",
+  "versions": [
+   [
+    "antclock",
+    0.6,
+    "Huge clockwork"
+   ],
+   [
+    "potgong",
+    1.0,
+    "It strikes"
+   ]
+  ]
+ },
+ "stilled_college": {
+  "name": "The Stilled College",
+  "who": "All of them, frozen together",
+  "versions": [
+   [
+    "hilo",
+    1.0,
+    "Many voices groaning"
+   ],
+   [
+    "agony",
+    0.75,
+    "A crowd, slowed"
+   ]
+  ]
+ },
+ "great_refractor": {
+  "name": "The Great Refractor",
+  "who": "A telescope that looks back",
+  "versions": [
+   [
+    "creak13",
+    0.65,
+    "Big brass creaking round"
+   ],
+   [
+    "chinab",
+    1.3,
+    "Metal screaming on metal"
+   ]
+  ]
+ },
+ "saint_unending": {
+  "name": "The Saint Unending",
+  "who": "She has been burning for nine hundred years",
+  "versions": [
+   [
+    "widow",
+    0.88,
+    "A woman weeping"
+   ],
+   [
+    "cryf4",
+    0.85,
+    "A sob"
+   ]
+  ]
+ },
+ "pyre_seraph": {
+  "name": "Pyre Seraph",
+  "who": "It went into the fire to look",
+  "versions": [
+   [
+    "gwf5",
+    0.9,
+    "A woman's voice, going by like wind"
+   ],
+   [
+    "firewh3",
+    0.95,
+    "Wings of fire"
+   ]
+  ]
+ },
+ "starless_eye": {
+  "name": "Starless Eye",
+  "who": "An eye from the black star",
+  "versions": [
+   [
+    "ethgrim",
+    0.8,
+    "A far, unhappy voice"
+   ],
+   [
+    "ghaura",
+    0.65,
+    "Something trembling, far away"
+   ]
+  ]
+ },
+ "cold_star": {
+  "name": "The Cold Star",
+  "who": "It came down to see",
+  "versions": [
+   [
+    "lfering",
+    0.8,
+    "A huge, dark pulse"
+   ],
+   [
+    "ethgrim",
+    0.55,
+    "Something unhappy, very slow"
+   ]
+  ]
+ },
+ "shattered_god": {
+  "name": "The Shattered God",
+  "who": "All that is left of her",
+  "versions": [
+   [
+    "angwall",
+    0.85,
+    "Voices behind a wall"
+   ],
+   [
+    "ebells",
+    0.6,
+    "A golden chime, slow and deep"
+   ]
+  ]
+ },
+ "fourfold_beast": {
+  "name": "The Fourfold Beast",
+  "who": "A golden lion with four faces",
+  "versions": [
+   [
+    "roar13",
+    0.75,
+    "A hollow golden roar"
+   ],
+   [
+    "dr_roar",
+    0.8,
+    "A dragon-sized roar"
+   ]
+  ]
+ },
+ "thunder_seraph": {
+  "name": "Thunder Seraph",
+  "who": "It holds the sky together",
+  "versions": [
+   [
+    "arcrev",
+    0.9,
+    "A crack of lightning"
+   ],
+   [
+    "thdrum",
+    1.0,
+    "Thunder"
+   ]
+  ]
+ },
+ "recording_angel": {
+  "name": "The Recording Angel",
+  "who": "It is crossing them out",
+  "versions": [
+   [
+    "mbreathS",
+    0.9,
+    "A long, cold breath"
+   ],
+   [
+    "gwf13",
+    0.85,
+    "A whisper going by"
+   ]
+  ]
+ },
+ "weigher_of_souls": {
+  "name": "The Weigher of Souls",
+  "who": "Scales, and no mercy",
+  "versions": [
+   [
+    "jingle",
+    0.5,
+    "The scales' chains"
+   ],
+   [
+    "bc17",
+    0.7,
+    "A low bowed ring"
+   ]
+  ]
+ },
+ "fallen_angel": {
+  "name": "Fallen Angel",
+  "who": "Still fighting",
+  "versions": [
+   [
+    "mwar2",
+    0.95,
+    "A warrior's shout"
+   ],
+   [
+    "david",
+    0.88,
+    "A roar of effort"
+   ]
+  ]
+ },
+ "choir_of_eyes": {
+  "name": "Choir of Eyes",
+  "who": "The dead god's last hymn",
+  "versions": [
+   [
+    "choir",
+    0.8,
+    "A church choir"
+   ],
+   [
+    "angelic",
+    0.75,
+    "Thin voices, lower"
+   ]
+  ]
+ },
+ "porter_of_heaven": {
+  "name": "Porter of Heaven",
+  "who": "Keeper of a gate that is gone",
+  "versions": [
+   [
+    "creepdr",
+    0.75,
+    "The gate"
+   ],
+   [
+    "mdsq3",
+    0.7,
+    "The gate, heavier"
+   ]
+  ]
+ },
+ "herald_of_heaven": {
+  "name": "Herald of Heaven",
+  "who": "He was sent to sound the end",
+  "versions": [
+   [
+    "horn5",
+    1.0,
+    "One blast of a horn"
+   ],
+   [
+    "whist12",
+    0.85,
+    "An Aztec death whistle"
+   ]
+  ]
+ },
+ "putto": {
+  "name": "Putto",
+  "who": "A little bronze cherub",
+  "versions": [
+   [
+    "belltree",
+    0.7,
+    "Small bells"
+   ],
+   [
+    "ebells",
+    1.1,
+    "A bright chime"
+   ]
+  ]
+ },
+ "steam_nymph": {
+  "name": "Steam Nymph",
+  "who": "Steam with a voice",
+  "versions": [
+   [
+    "steamhot",
+    1.0,
+    "Real steam"
+   ],
+   [
+    "steamsh",
+    0.85,
+    "A soft release"
+   ]
+  ]
+ },
+ "bellows_imp": {
+  "name": "Bellows Imp",
+  "who": "Small, winged and full of hot air",
+  "versions": [
+   [
+    "screech2",
+    1.1,
+    "A shrill screech"
+   ],
+   [
+    "abs",
+    1.05,
+    "A little rasp"
+   ]
+  ]
+ },
+ "salamander": {
+  "name": "Salamander",
+  "who": "A lizard that lives in the forge",
+  "versions": [
+   [
+    "sizzdrip",
+    0.9,
+    "A sizzle"
+   ],
+   [
+    "snarl2",
+    0.95,
+    "A hissing snarl"
+   ]
+  ]
+ },
+ "cyclops_smith": {
+  "name": "The Sparkblind Smith",
+  "who": "A huge, blind smith",
+  "versions": [
+   [
+    "mgr317",
+    0.72,
+    "A man's grunt, much bigger"
+   ],
+   [
+    "serial",
+    0.78,
+    "A lunge"
+   ]
+  ]
+ },
+ "storm_catcher": {
+  "name": "The Storm-Catcher",
+  "who": "He is still holding on",
+  "versions": [
+   [
+    "mpain132",
+    0.88,
+    "A man in agony"
+   ],
+   [
+    "arctrans",
+    0.8,
+    "The spire arcing"
+   ]
+  ]
+ },
+ "fuse_imp": {
+  "name": "Fuse Imp",
+  "who": "A small, gleeful idiot",
+  "versions": [
+   [
+    "cheeky",
+    1.1,
+    "Sneaky little noises"
+   ],
+   [
+    "tiny",
+    1.4,
+    "A tiny grumble"
+   ]
+  ]
+ },
+ "burning_lung": {
+  "name": "The Burning Lung",
+  "who": "A toad the size of a chapel",
+  "versions": [
+   [
+    "gravitas",
+    0.55,
+    "A croak from a huge chest"
+   ],
+   [
+    "firegrowl",
+    0.75,
+    "Fire breathed out"
+   ]
+  ]
+ },
+ "steam_wraith": {
+  "name": "Steam Wraith",
+  "who": "It remembers being a man",
+  "versions": [
+   [
+    "pansizz",
+    0.85,
+    "Water on hot iron"
+   ],
+   [
+    "steamsh",
+    0.6,
+    "Steam let go, lower"
+   ]
+  ]
+ },
+ "storm_shade": {
+  "name": "Storm Shade",
+  "who": "Lightning that forgot to stop",
+  "versions": [
+   [
+    "arcground",
+    1.0,
+    "An electric arc"
+   ],
+   [
+    "arcbass",
+    1.0,
+    "A deep electric buzz"
+   ]
+  ]
+ },
+ "votive_lamp": {
+  "name": "Votive Skull",
+  "who": "A candle-covered skull",
+  "versions": [
+   [
+    "marble",
+    1.1,
+    "Bones clattering"
+   ],
+   [
+    "fireburst",
+    1.3,
+    "The candles flare"
+   ]
+  ]
+ },
+ "spark_swarm": {
+  "name": "Spark Swarm",
+  "who": "A cracked coal and its sparks",
+  "versions": [
+   [
+    "acidh",
+    1.1,
+    "A spit of sparks"
+   ],
+   [
+    "acid2",
+    1.2,
+    "A harsh sizzle"
    ]
   ]
  }

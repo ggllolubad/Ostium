@@ -132,5 +132,247 @@
    "hurt": "A",
    "death": "A"
   }
+ },
+ "59": {
+  "charred_destrier": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "green_lion": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "crypt_rats": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "gallery_rats": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "lemming_drift": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "grave_worm": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "ossuary_grub": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "bath_leech": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "leech_swarm": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "blight_snails": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "shock_eel": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "eelkin": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "fissure_worm": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "mire_toad": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "pit_adder": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "rift_crawler": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "kings_hawk": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "storm_harpy": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "harpy_matron": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "storm_petrels": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "rime_gulls": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "pond_swan": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "old_heron": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "scorched_doves": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "belfry_bats": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "undercroft_bats": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "sexton_beetles": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "hypocaust_roaches": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "sea_lice": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "pit_crawler": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "road_centipede": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "venom_spider": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "galvanic_beetle": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "spire_termites": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "antlion": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "mantis_duelist": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "spire_wasps": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "hive_drone": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "lantern_gnats": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "aurora_moth": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "cicada_under_the_road": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "kettle_crab": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "tide_crab": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "crab": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "walrus_brute": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "ice_edge_orca": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  },
+  "thunder_whale": {
+   "attack": "AB",
+   "hurt": "A",
+   "death": "A"
+  },
+  "void_mammoth": {
+   "attack": "CD",
+   "hurt": "B",
+   "death": "B"
+  }
  }
 }

@@ -21,10 +21,13 @@ foes share a set of voices. `versions.json` says which takes make each version w
 Each row shows the foe's picture (Cole, 2026-12-31): `round.py` shrinks `assets/art/rigs_li/<foe>/full.webp` into one sheet a round. Look at the
 sheet before sending a round: it shows at once when a voice was cast for the wrong thing (the Kraken Arm is a giant human hand).
 
-Batches: **57** hounds and bears, **58** the other beasts: in the game, but for the Charred Destrier ("too high pitched like a child scream") and the
-Green Lion ("not animal sounding": use real animals for animals), redone in **59** with vermin, birds, insects and sea creatures (waiting for him). Then the
-dead, giants, machines, spirits and plants; human foes last (the library is thin on men's voices), with the Moth Witch, Frost Selkie, Rat-Catcher, Eel-Catcher,
-Frog-Catcher, Leech-Barber, Coven Mother, Hearth Grandmother and the Powder Monkey among them.
+**Small speakers.** `tame()` turns down what sits under 230 Hz until at most 40% of a take is down there: slowed recordings are otherwise nearly silent on a
+laptop. Batches judged before it existed (57 to 59) are left exactly as he heard them. `auto.py` never cuts a foe again once it is in `picks.json`.
+
+Batches: **57**, **58**, **59** (74 foes) are in the game. Ten of 59 were turned down and are redone at the top of **60** (Rat King: "sound like many at once",
+`rats.py`; Lamprey: "sound smaller"; the other eight without a note). **60** the dead, giants and plants, **61** machines, angels and spirits: waiting for him.
+Then human foes (the library is thin on men's voices), with the Automaton Tender, Moth Witch, Frost Selkie, Rat-Catcher, Eel-Catcher, Frog-Catcher,
+Leech-Barber, Coven Mother, Mire Mother, Mother of Brine, Hearth Grandmother, Antlered Mother, Frozen Whaler, Procession and Powder Monkey among them.
 
 Read the drawing notes at the top of `art/party/worlds/<foe>.js` before casting a foe. Names mislead: the Familiar is a burnt goat, the Powder
 Monkey is a drowned ship's boy (he goes with the human foes), the Silence Stag makes no sound at all, the Iron Bull is a machine with people in it.

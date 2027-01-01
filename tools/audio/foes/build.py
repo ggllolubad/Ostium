@@ -58,6 +58,26 @@ def single(y, most=10):
     return y
 
 
+def share(y, below):
+    X = (np.abs(np.fft.rfft(y.mean(0))) ** 2)
+    f = np.fft.rfftfreq(y.shape[1], 1 / SR)
+    return X[f < below].sum() / X.sum()
+
+
+def tame(y, most=0.4, at=230):
+    """Rumble that small speakers cannot play is turned down until at most `most` of the sound is under `at` Hz."""
+    if share(y, at) <= most:
+        return y
+    X = np.fft.rfft(y)
+    f = np.fft.rfftfreq(y.shape[1], 1 / SR)
+    lo = 1 / (1 + (f / at) ** 6)
+    a, b = 0.02, 1.0
+    for _ in range(18):
+        g = (a + b) / 2
+        a, b = (g, b) if share(np.fft.irfft(X * (1 - (1 - g) * lo), y.shape[1]), at) < most else (a, g)
+    return np.fft.irfft(X * (1 - (1 - a) * lo), y.shape[1])
+
+
 def cut(k, a, d, r=1.0, out=None, rise=None, lo=55, hi=11000):
     if k not in _c:
         x, _ = sf.read(os.path.join(SRC, k + ".flac"), always_2d=True)
@@ -84,6 +104,8 @@ def cut(k, a, d, r=1.0, out=None, rise=None, lo=55, hi=11000):
 
 # foe: (name, how it sounds, {sound: [(what it is, recording, second, length, speed, fade out, fade in)]})
 F = json.load(open(os.path.join(HERE, "foes.json")))
+# judged before tame() existed: these stay exactly as he heard them
+JUDGED = {h for r in ("57", "58", "59") for h in json.load(open(os.path.join(HERE, "picks.json"))).get(r, {})}
 
 
 def main():
@@ -98,6 +120,11 @@ def main():
                 if only and h not in only:
                     continue
                 y = cut(*t[1:])
+                if h not in JUDGED:
+                    y = tame(y)
+                    for q2 in (10, 20):
+                        if swells(y) > 1:
+                            y = single(y, q2)
                 n = y.shape[1] / SR
                 L = "ABCDEFGHIJKL"[i]
                 p = "%s_%s_%s.wav" % (h, s, L)

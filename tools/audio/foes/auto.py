@@ -63,7 +63,7 @@ def crop(c, most, lead=0.35):
     return min(s, c["t"] + c["d"] - most), most
 
 
-FLOW = {"slime_l", "sb_g164", "bz_crabat", "psit", "flam", "feed", "corm2", "corm1", "tent", "macaw_v"}   # a patter of tiny sounds: cut as one short run of them
+FLOW = {"slime_l", "sb_g164", "bz_crabat", "psit", "flam", "feed", "corm2", "corm1", "tent", "macaw_v", "tgrot", "seqss", "barnchain", "woodtree", "chainwood", "bubbig", "jingle", "icefreeze", "iceblock", "crank", "wreck", "cannon", "marble"}   # a patter of tiny sounds: cut as one short run of them
 
 
 def flow(k, r):
@@ -115,7 +115,10 @@ def version(k, r):
 def main():
     P = os.path.join(HERE, "foes.json")
     F = json.load(open(P))
+    picked = {h for r in json.load(open(os.path.join(HERE, "picks.json"))).values() for h in r}
     for h, q in json.load(open(os.path.join(HERE, "cast.json"))).items():
+        if h in picked:      # judged: its takes stay as he heard them
+            continue
         s = dict(attack=[], hurt=[], death=[])
         for i, (k, r, say) in enumerate(q["versions"]):
             A, u, d = version(k, r)

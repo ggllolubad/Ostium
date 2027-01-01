@@ -6041,5 +6041,870 @@
    "Sonniss GDC 2018/Articulated Sounds - Yeti Monster/MONSTER Yeti groan 21.wav"
   ],
   "synth": []
+ },
+ "voice.charred_destrier.attack": {
+  "sources": [
+   "Sonniss GDC 2017/G4F SFX - Horses/G4F SFX06 - HORSES - Snort 03.wav",
+   "Sonniss GDC 2017/Jack Powell - Shetland Pony Vox/Pony Blow_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.charred_destrier.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/G4F SFX - Horses/G4F SFX06 - HORSES - Snort 03.wav"
+  ],
+  "synth": []
+ },
+ "voice.charred_destrier.death": {
+  "sources": [
+   "Sonniss GDC 2017/G4F SFX - Horses/G4F SFX06 - HORSES - Snort 03.wav"
+  ],
+  "synth": []
+ },
+ "voice.green_lion.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Snarling 24 C.wav"
+  ],
+  "synth": []
+ },
+ "voice.green_lion.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Snarling 24 C.wav"
+  ],
+  "synth": []
+ },
+ "voice.green_lion.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 1of5/Coll Anderson - Dog/EFX INT Dog Snarling 24 C.wav"
+  ],
+  "synth": []
+ },
+ "voice.crypt_rats.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Sonic Bat - A Handful Of Birds/SBahob_Agapornis Single Call 013.wav"
+  ],
+  "synth": []
+ },
+ "voice.crypt_rats.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Sonic Bat - A Handful Of Birds/SBahob_Agapornis Single Call 013.wav"
+  ],
+  "synth": []
+ },
+ "voice.crypt_rats.death": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Sonic Bat - A Handful Of Birds/SBahob_Agapornis Single Call 013.wav"
+  ],
+  "synth": []
+ },
+ "voice.gallery_rats.attack": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants nestlings short sounds stereoM10.wav"
+  ],
+  "synth": []
+ },
+ "voice.gallery_rats.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants nestlings short sounds stereoM10.wav"
+  ],
+  "synth": []
+ },
+ "voice.gallery_rats.death": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants nestlings short sounds stereoM10.wav"
+  ],
+  "synth": []
+ },
+ "voice.lemming_drift.attack": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Farm Animals/BIRDFowl_Chick Squawks-02_MWSFX_FA.wav"
+  ],
+  "synth": []
+ },
+ "voice.lemming_drift.hurt": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Farm Animals/BIRDFowl_Chick Squawks-02_MWSFX_FA.wav"
+  ],
+  "synth": []
+ },
+ "voice.lemming_drift.death": {
+  "sources": [
+   "Sonniss GDC 2024/Mechanical Wave - Farm Animals/BIRDFowl_Chick Squawks-02_MWSFX_FA.wav"
+  ],
+  "synth": []
+ },
+ "voice.grave_worm.attack": {
+  "sources": [
+   "Sonniss GDC 2016/Soundiron - Sick 6/sick6_stinger_beast_15.wav"
+  ],
+  "synth": []
+ },
+ "voice.grave_worm.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/Soundiron - Sick 6/sick6_stinger_beast_15.wav"
+  ],
+  "synth": []
+ },
+ "voice.grave_worm.death": {
+  "sources": [
+   "Sonniss GDC 2016/Soundiron - Sick 6/sick6_stinger_beast_15.wav"
+  ],
+  "synth": []
+ },
+ "voice.ossuary_grub.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Long,Movement,Various19.wav"
+  ],
+  "synth": []
+ },
+ "voice.ossuary_grub.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Long,Movement,Various19.wav"
+  ],
+  "synth": []
+ },
+ "voice.ossuary_grub.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Long,Movement,Various19.wav"
+  ],
+  "synth": []
+ },
+ "voice.bath_leech.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.bath_leech.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.bath_leech.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.leech_swarm.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.leech_swarm.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.leech_swarm.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.blight_snails.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.blight_snails.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.blight_snails.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 3of5/Mattia Cellotto - The Borax Experiment/Gore,Slime,Creature,Meat,Blood,Short,Movement,Various13.wav"
+  ],
+  "synth": []
+ },
+ "voice.shock_eel.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Swamp Fish Creature Damage VO 08.wav"
+  ],
+  "synth": []
+ },
+ "voice.shock_eel.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Swamp Fish Creature Damage VO 08.wav"
+  ],
+  "synth": []
+ },
+ "voice.shock_eel.death": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Swamp Fish Creature Damage VO 08.wav"
+  ],
+  "synth": []
+ },
+ "voice.eelkin.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Swamp Fish Creature Damage VO 08.wav"
+  ],
+  "synth": []
+ },
+ "voice.eelkin.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Swamp Fish Creature Damage VO 08.wav"
+  ],
+  "synth": []
+ },
+ "voice.eelkin.death": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Swamp Fish Creature Damage VO 08.wav"
+  ],
+  "synth": []
+ },
+ "voice.fissure_worm.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GrowlMonster_Roar_26_96k.wav"
+  ],
+  "synth": []
+ },
+ "voice.fissure_worm.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GrowlMonster_Roar_26_96k.wav"
+  ],
+  "synth": []
+ },
+ "voice.fissure_worm.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/TheLibrarybyEmptySea - SeaMonsters 2/TheLibrarybyMTC_GrowlMonster_Roar_26_96k.wav"
+  ],
+  "synth": []
+ },
+ "voice.mire_toad.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav"
+  ],
+  "synth": []
+ },
+ "voice.mire_toad.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav"
+  ],
+  "synth": []
+ },
+ "voice.mire_toad.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle2of5/Epic Stock Media - Synthesized Nature Loops and Sounds/ANMLAmph_Animal Frog Echo Short Squished Frequency Formant 03_ESM_SNLS.wav"
+  ],
+  "synth": []
+ },
+ "voice.pit_adder.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/snake_hiss_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.pit_adder.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/snake_hiss_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.pit_adder.death": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/snake_hiss_03.wav"
+  ],
+  "synth": []
+ },
+ "voice.rift_crawler.attack": {
+  "sources": [
+   "Sonniss GDC 2017/MatiasMacSD - CREATURES ZONE/Creature_Alien_Death_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.rift_crawler.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/MatiasMacSD - CREATURES ZONE/Creature_Alien_Death_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.rift_crawler.death": {
+  "sources": [
+   "Sonniss GDC 2017/MatiasMacSD - CREATURES ZONE/Creature_Alien_Death_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.kings_hawk.attack": {
+  "sources": [
+   "Sonniss GDC 2019/Soundmind - Predatory Birds/PRB102 Harris Hawk (Heniek) - Call, Squawk Shriek, Harsh - Schoeps MF.wav"
+  ],
+  "synth": []
+ },
+ "voice.kings_hawk.hurt": {
+  "sources": [
+   "Sonniss GDC 2019/Soundmind - Predatory Birds/PRB102 Harris Hawk (Heniek) - Call, Squawk Shriek, Harsh - Schoeps MF.wav"
+  ],
+  "synth": []
+ },
+ "voice.kings_hawk.death": {
+  "sources": [
+   "Sonniss GDC 2019/Soundmind - Predatory Birds/PRB102 Harris Hawk (Heniek) - Call, Squawk Shriek, Harsh - Schoeps MF.wav"
+  ],
+  "synth": []
+ },
+ "voice.storm_harpy.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Fox Audio Post-Production - Dino - Roars & Growls/DRY_Pterodactyl_roar_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.storm_harpy.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Fox Audio Post-Production - Dino - Roars & Growls/DRY_Pterodactyl_roar_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.storm_harpy.death": {
+  "sources": [
+   "Sonniss GDC 2018/Fox Audio Post-Production - Dino - Roars & Growls/DRY_Pterodactyl_roar_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.harpy_matron.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Banshee Damage VO 07.wav"
+  ],
+  "synth": []
+ },
+ "voice.harpy_matron.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Banshee Damage VO 07.wav"
+  ],
+  "synth": []
+ },
+ "voice.harpy_matron.death": {
+  "sources": [
+   "Sonniss GDC 2020/Phase 4 Libraries - Monster Roars/MR - Banshee Damage VO 07.wav"
+  ],
+  "synth": []
+ },
+ "voice.storm_petrels.attack": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants nestlings short sounds stereoM10.wav"
+  ],
+  "synth": []
+ },
+ "voice.storm_petrels.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants nestlings short sounds stereoM10.wav"
+  ],
+  "synth": []
+ },
+ "voice.storm_petrels.death": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants nestlings short sounds stereoM10.wav"
+  ],
+  "synth": []
+ },
+ "voice.rime_gulls.attack": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants inside nest loud mono DPA4061.wav"
+  ],
+  "synth": []
+ },
+ "voice.rime_gulls.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants inside nest loud mono DPA4061.wav"
+  ],
+  "synth": []
+ },
+ "voice.rime_gulls.death": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Cormorants/animals cormorants inside nest loud mono DPA4061.wav"
+  ],
+  "synth": []
+ },
+ "voice.pond_swan.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Geese/BIRDFowl_Excited gaggle vocals, call response, close_344 Audio_Geese.wav"
+  ],
+  "synth": []
+ },
+ "voice.pond_swan.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Geese/BIRDFowl_Excited gaggle vocals, call response, close_344 Audio_Geese.wav"
+  ],
+  "synth": []
+ },
+ "voice.pond_swan.death": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle1of14/344 Audio - Geese/BIRDFowl_Excited gaggle vocals, call response, close_344 Audio_Geese.wav"
+  ],
+  "synth": []
+ },
+ "voice.old_heron.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Discover Oregon - Ravens and Robins/Ravens 2015 Medlock Raven Close Audio Extracted.wav"
+  ],
+  "synth": []
+ },
+ "voice.old_heron.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Discover Oregon - Ravens and Robins/Ravens 2015 Medlock Raven Close Audio Extracted.wav"
+  ],
+  "synth": []
+ },
+ "voice.old_heron.death": {
+  "sources": [
+   "Sonniss GDC 2018/Discover Oregon - Ravens and Robins/Ravens 2015 Medlock Raven Close Audio Extracted.wav"
+  ],
+  "synth": []
+ },
+ "voice.scorched_doves.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/bird_crow_call_caw_squawk_close_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.scorched_doves.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/bird_crow_call_caw_squawk_close_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.scorched_doves.death": {
+  "sources": [
+   "Sonniss GDC 2018/Gamemaster Audio - Animal Sounds/bird_crow_call_caw_squawk_close_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.belfry_bats.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Sonic Bat - A Handful Of Birds/SBahob_Psittacula Krameri Single Call 002.wav"
+  ],
+  "synth": []
+ },
+ "voice.belfry_bats.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Sonic Bat - A Handful Of Birds/SBahob_Psittacula Krameri Single Call 002.wav"
+  ],
+  "synth": []
+ },
+ "voice.belfry_bats.death": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle8of14/Sonic Bat - A Handful Of Birds/SBahob_Psittacula Krameri Single Call 002.wav"
+  ],
+  "synth": []
+ },
+ "voice.undercroft_bats.attack": {
+  "sources": [
+   "Sonniss GDC 2018/SoundMorph - Monster Within/Monster Within - Small Creature - Spawn_Up600_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.undercroft_bats.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/SoundMorph - Monster Within/Monster Within - Small Creature - Spawn_Up600_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.undercroft_bats.death": {
+  "sources": [
+   "Sonniss GDC 2018/SoundMorph - Monster Within/Monster Within - Small Creature - Spawn_Up600_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.sexton_beetles.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.sexton_beetles.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.sexton_beetles.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.hypocaust_roaches.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.hypocaust_roaches.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.hypocaust_roaches.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.sea_lice.attack": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/Hzandbits - Microbes/CREASmall_ Feeding Scratching_HZBIT_Microbes.Wav"
+  ],
+  "synth": []
+ },
+ "voice.sea_lice.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/Hzandbits - Microbes/CREASmall_ Feeding Scratching_HZBIT_Microbes.Wav"
+  ],
+  "synth": []
+ },
+ "voice.sea_lice.death": {
+  "sources": [
+   "Sonniss.com-GDC2023-GameAudioBundle2of14/Hzandbits - Microbes/CREASmall_ Feeding Scratching_HZBIT_Microbes.Wav"
+  ],
+  "synth": []
+ },
+ "voice.pit_crawler.attack": {
+  "sources": [
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.pit_crawler.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.pit_crawler.death": {
+  "sources": [
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.road_centipede.attack": {
+  "sources": [
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.road_centipede.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.road_centipede.death": {
+  "sources": [
+   "Sonniss GDC 2016/Game Audio Factory - GAFSFX01 - Dark Materials/GAF SFX01 - HORROR - DESIGNED - CorpseInsect_01.wav"
+  ],
+  "synth": []
+ },
+ "voice.venom_spider.attack": {
+  "sources": [
+   "Sonniss GDC 2019/Glitchedtones - Zombie/Zombie Subject B Hiss (1).wav"
+  ],
+  "synth": []
+ },
+ "voice.venom_spider.hurt": {
+  "sources": [
+   "Sonniss GDC 2019/Glitchedtones - Zombie/Zombie Subject B Hiss (1).wav"
+  ],
+  "synth": []
+ },
+ "voice.venom_spider.death": {
+  "sources": [
+   "Sonniss GDC 2019/Glitchedtones - Zombie/Zombie Subject B Hiss (1).wav"
+  ],
+  "synth": []
+ },
+ "voice.galvanic_beetle.attack": {
+  "sources": [
+   "Sonniss GDC 2018/Discover Oregon - Wilderness Crickets/Crickets 17 - Crickets Interlude.wav"
+  ],
+  "synth": []
+ },
+ "voice.galvanic_beetle.hurt": {
+  "sources": [
+   "Sonniss GDC 2018/Discover Oregon - Wilderness Crickets/Crickets 17 - Crickets Interlude.wav"
+  ],
+  "synth": []
+ },
+ "voice.galvanic_beetle.death": {
+  "sources": [
+   "Sonniss GDC 2018/Discover Oregon - Wilderness Crickets/Crickets 17 - Crickets Interlude.wav"
+  ],
+  "synth": []
+ },
+ "voice.spire_termites.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.spire_termites.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.spire_termites.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Natural Variety/Insect-Ants.wav"
+  ],
+  "synth": []
+ },
+ "voice.antlion.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.antlion.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.antlion.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.mantis_duelist.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.mantis_duelist.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.mantis_duelist.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_Raptor Flair_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.spire_wasps.attack": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Beehive/bees hive exterior landing zone very close stereo M10.wav"
+  ],
+  "synth": []
+ },
+ "voice.spire_wasps.hurt": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Beehive/bees hive exterior landing zone very close stereo M10.wav"
+  ],
+  "synth": []
+ },
+ "voice.spire_wasps.death": {
+  "sources": [
+   "Sonniss GDC 2017/SoundHolder -  Beehive/bees hive exterior landing zone very close stereo M10.wav"
+  ],
+  "synth": []
+ },
+ "voice.hive_drone.attack": {
+  "sources": [
+   "Sonniss GDC 2016/Audionym - The Fly/Insect, Fly - 31 - buzzing around, pass by, landing.wav"
+  ],
+  "synth": []
+ },
+ "voice.hive_drone.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/Audionym - The Fly/Insect, Fly - 31 - buzzing around, pass by, landing.wav"
+  ],
+  "synth": []
+ },
+ "voice.hive_drone.death": {
+  "sources": [
+   "Sonniss GDC 2016/Audionym - The Fly/Insect, Fly - 31 - buzzing around, pass by, landing.wav"
+  ],
+  "synth": []
+ },
+ "voice.lantern_gnats.attack": {
+  "sources": [
+   "Sonniss GDC 2016/Audionym - The Fly/Insect, Fly - 31 - buzzing around, pass by, landing.wav"
+  ],
+  "synth": []
+ },
+ "voice.lantern_gnats.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/Audionym - The Fly/Insect, Fly - 31 - buzzing around, pass by, landing.wav"
+  ],
+  "synth": []
+ },
+ "voice.lantern_gnats.death": {
+  "sources": [
+   "Sonniss GDC 2016/Audionym - The Fly/Insect, Fly - 31 - buzzing around, pass by, landing.wav"
+  ],
+  "synth": []
+ },
+ "voice.aurora_moth.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Submerged Tapes - Polystyrene Destruction/PD32,Polystyrene,Designed,Alien,Bug,Insect,Wing,Flapping,Squeaky,Weird.wav"
+  ],
+  "synth": []
+ },
+ "voice.aurora_moth.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Submerged Tapes - Polystyrene Destruction/PD32,Polystyrene,Designed,Alien,Bug,Insect,Wing,Flapping,Squeaky,Weird.wav"
+  ],
+  "synth": []
+ },
+ "voice.aurora_moth.death": {
+  "sources": [
+   "Sonniss GDC 2020/Submerged Tapes - Polystyrene Destruction/PD32,Polystyrene,Designed,Alien,Bug,Insect,Wing,Flapping,Squeaky,Weird.wav"
+  ],
+  "synth": []
+ },
+ "voice.cicada_under_the_road.attack": {
+  "sources": [
+   "Sonniss GDC 2020/justsoundeffects - Crickets and Cicadas/JSE_Single Cicada Noon Countryside Italy_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.cicada_under_the_road.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/justsoundeffects - Crickets and Cicadas/JSE_Single Cicada Noon Countryside Italy_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.cicada_under_the_road.death": {
+  "sources": [
+   "Sonniss GDC 2020/justsoundeffects - Crickets and Cicadas/JSE_Single Cicada Noon Countryside Italy_02.wav"
+  ],
+  "synth": []
+ },
+ "voice.kettle_crab.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_attack_impact_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.kettle_crab.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_attack_impact_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.kettle_crab.death": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_attack_impact_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.tide_crab.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_carapace_crack_squishy_003.wav"
+  ],
+  "synth": []
+ },
+ "voice.tide_crab.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_carapace_crack_squishy_003.wav"
+  ],
+  "synth": []
+ },
+ "voice.tide_crab.death": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_carapace_crack_squishy_003.wav"
+  ],
+  "synth": []
+ },
+ "voice.crab.attack": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_attack_impact_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.crab.hurt": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_attack_impact_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.crab.death": {
+  "sources": [
+   "Sonniss GDC 2020/Bluezone - Crab - Creature/Bluezone_BC0263_creature_crab_organic_texture_attack_impact_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.walrus_brute.attack": {
+  "sources": [
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Monsters/Monster_Roar_Growl_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.walrus_brute.hurt": {
+  "sources": [
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Monsters/Monster_Roar_Growl_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.walrus_brute.death": {
+  "sources": [
+   "Sonniss GDC 2016/SoundBits -  Screams & Shouts 2 - Monsters/Monster_Roar_Growl_009.wav"
+  ],
+  "synth": []
+ },
+ "voice.ice_edge_orca.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Underwater Whale/Whale Call Mid (echo) 8.wav"
+  ],
+  "synth": []
+ },
+ "voice.ice_edge_orca.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Underwater Whale/Whale Call Mid (echo) 8.wav"
+  ],
+  "synth": []
+ },
+ "voice.ice_edge_orca.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Underwater Whale/Whale Call Mid (echo) 8.wav"
+  ],
+  "synth": []
+ },
+ "voice.thunder_whale.attack": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Underwater Whale/Whale Call Low (echo) 9.wav"
+  ],
+  "synth": []
+ },
+ "voice.thunder_whale.hurt": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Underwater Whale/Whale Call Low (echo) 9.wav"
+  ],
+  "synth": []
+ },
+ "voice.thunder_whale.death": {
+  "sources": [
+   "Sonniss.com - GDC - Game Audio Bundle 5of5/Varazuvi - Underwater Whale/Whale Call Low (echo) 9.wav"
+  ],
+  "synth": []
+ },
+ "voice.void_mammoth.attack": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_T Rex_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.void_mammoth.hurt": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_T Rex_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
+ },
+ "voice.void_mammoth.death": {
+  "sources": [
+   "Sonniss.com-GDC2026-GameAudioBundle1of5/344 Audio - Dinosaurs Vol. 1/ANMLRept_T Rex_344 Audio_Dinosaurs.wav"
+  ],
+  "synth": []
  }
 }

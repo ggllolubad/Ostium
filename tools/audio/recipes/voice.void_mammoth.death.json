@@ -1,0 +1,13 @@
+{
+ "event": "voice.void_mammoth.death",
+ "bus": "voice",
+ "variants": 1,
+ "lufs": -17,
+ "layers": [],
+ "locked": true,
+ "kept": [
+  "death_01"
+ ],
+ "by": "foes",
+ "note": "Take B of tools/audio/foes (Listening Room round 59)."
+}

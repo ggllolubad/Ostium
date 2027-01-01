@@ -10,5 +10,17 @@
   "title": "Foe voices: rats to whales",
   "lead": "First the two you turned down, redone: the Charred Destrier without the scream, and the Green Lion made from real animals. Then fifty-six vermin, birds, insects and sea creatures. Crawling and flying things have no throats, so theirs are wings, legs and wet movement.",
   "foes": "charred_destrier green_lion crypt_rats gallery_rats lemming_drift rat_king grave_worm ossuary_grub bath_leech leech_swarm lamprey blight_snails shock_eel eelkin ice_eel fissure_worm mire_toad brimstone_toad pit_adder rift_crawler kings_hawk storm_harpy harpy_matron storm_petrels rime_gulls pond_swan old_heron scorched_doves belfry_bats undercroft_bats sexton_beetles hypocaust_roaches sea_lice pit_crawler road_centipede venom_spider brood_mother galvanic_beetle spire_termites antlion mantis_duelist spire_wasps hive_drone hive_queen lantern_gnats aurora_moth cicada_under_the_road kettle_crab tide_crab crab rock_octopus kraken_arm walrus_brute ice_edge_orca thunder_whale leviathan_ice rift_leviathan void_mammoth"
+ },
+ "60": {
+  "file": "r63",
+  "title": "Foe voices: the dead, giants and plants",
+  "foes": "brimstone_toad brood_mother hive_queen ice_eel kraken_arm lamprey leviathan_ice rat_king rift_leviathan rock_octopus barrow_draugr mold_wight the_swollen barrow_king drowned_bosun drowned_drummer drowned_merchant gibbeted_wrecker warden thrall bellringer bloated choirboy drowned_king deck_hand bog_body candle_wraith rime_thrall sleeper_under_the_hold hollow_wanderer frozen_saint rime_shade stopped_pilgrim boiled_brute anchor_brute bog_troll powder_ogre jotun_thane firstbreaker root_horror fungal_husk blight_dryad scarecrow",
+  "lead": "First the ten you turned down, redone: the Rat King is forty rats at once now, and the Lamprey Swarm is small. Then the dead, the giants and the plants. Round 61 (machines, angels and spirits) is ready too: choose it in the list below."
+ },
+ "61": {
+  "file": "r64",
+  "title": "Foe voices: machines, angels and spirits",
+  "foes": "dead_cart great_copper bell_below the_broadside bronze_automaton talos_sentinel anvil_titan crucible stilt_hall powder_mill wheel_of_thrones clock_sentry gear_spider clock_jack rime_colossus last_hour stilled_college great_refractor saint_unending pyre_seraph starless_eye cold_star shattered_god fourfold_beast thunder_seraph recording_angel weigher_of_souls fallen_angel choir_of_eyes porter_of_heaven herald_of_heaven putto steam_nymph bellows_imp salamander cyclops_smith storm_catcher fuse_imp burning_lung steam_wraith storm_shade votive_lamp spark_swarm",
+  "lead": "Machines speak in metal, wood and clockwork, not robot voices. Angels are bells, bowed metal, horns and breath. Spirits are fire, steam and lightning."
  }
 }

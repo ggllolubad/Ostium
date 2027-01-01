@@ -2865,63 +2865,61 @@
  },
  "rat_king": {
   "name": "The Rat King",
-  "who": "Every rat in the barrow at once",
+  "who": "Many rats at once",
   "say": [
-   "A knot of squealing",
-   "Rough, struggling shrieks"
+   "Forty rats squealing over each other",
+   "Forty bigger, uglier rats"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "polysq",
-     16.46,
-     0.27,
-     0.9,
-     0.15
+     "rats_a",
+     4.94,
+     0.55,
+     1.0,
+     0.27
     ],
     [
      "Second strike",
-     "polysq",
-     7.42,
+     "rats_a",
+     2.05,
      0.77,
-     0.9,
-     0.3,
-     0.05
+     1.0,
+     0.3
     ],
     [
      "Strike",
-     "sb_s240",
-     0.54,
-     0.35,
+     "rats_b",
+     0.42,
      0.85,
-     0.21
+     0.95,
+     0.3
     ],
     [
      "Second strike",
-     "sb_s240",
-     0.89,
-     0.4,
-     0.85,
-     0.24
+     "rats_b",
+     2.06,
+     0.76,
+     0.95,
+     0.3
     ]
    ],
    "hurt": [
     [
      "Hurt",
-     "polysq",
-     13.71,
-     0.34,
-     0.95,
-     0.16,
-     0.05
+     "rats_a",
+     3.66,
+     0.38,
+     1.06,
+     0.16
     ],
     [
      "Hurt",
-     "sb_s240",
-     0.2,
-     0.32,
-     0.9,
+     "rats_b",
+     3.68,
+     0.36,
+     1.01,
      0.16,
      0.05
     ]
@@ -2929,19 +2927,19 @@
    "death": [
     [
      "Dies",
-     "polysq",
-     8.39,
-     1.03,
-     0.67,
-     1.1
+     "rats_a",
+     0.4,
+     0.81,
+     0.74,
+     0.82
     ],
     [
      "Dies",
-     "sb_s240",
-     0.1,
-     0.42,
-     0.63,
-     0.5
+     "rats_b",
+     4.95,
+     0.79,
+     0.7,
+     0.84
     ]
    ]
   }
@@ -3360,10 +3358,10 @@
  },
  "lamprey": {
   "name": "Lamprey Swarm",
-  "who": "A knot of mouths",
+  "who": "Small, and many mouths",
   "say": [
-   "Biting mouths",
-   "Writhing"
+   "Little bites",
+   "Small, quick and slippery"
   ],
   "sounds": {
    "attack": [
@@ -3372,32 +3370,32 @@
      "monbite",
      0.03,
      0.62,
-     1.0,
-     0.3
+     1.7,
+     0.18
     ],
     [
      "Second strike",
      "monbite",
      0.03,
      0.62,
-     0.86,
-     0.3
+     1.46,
+     0.21
     ],
     [
      "Strike",
-     "tent",
-     0.4,
-     0.61,
-     1.1,
+     "slime_l",
+     0,
+     0.94,
+     1.7,
      0.2,
      0.02
     ],
     [
      "Second strike",
-     "tent",
-     0.38,
-     0.68,
-     0.92,
+     "slime_l",
+     0,
+     1.05,
+     1.43,
      0.25,
      0.02
     ]
@@ -3406,18 +3404,17 @@
     [
      "Hurt",
      "monbite",
-     0.16,
-     0.38,
-     1.06,
-     0.16,
-     0.05
+     0.03,
+     0.62,
+     1.8,
+     0.16
     ],
     [
      "Hurt",
-     "tent",
-     0,
-     0.35,
-     1.17,
+     "slime_l",
+     0.02,
+     0.54,
+     1.8,
      0.14,
      0.015
     ]
@@ -3428,15 +3425,15 @@
      "monbite",
      0.03,
      0.62,
-     0.74,
-     0.63
+     1.26,
+     0.37
     ],
     [
      "Dies",
-     "tent",
-     0.29,
-     1.04,
-     0.81,
+     "slime_l",
+     0,
+     1.61,
+     1.26,
      0.8,
      0.03
     ]
@@ -3607,64 +3604,63 @@
  },
  "ice_eel": {
   "name": "Ice Eel",
-  "who": "Thin and cold",
+  "who": "Cold and snapping",
   "say": [
-   "A thin rasp",
-   "A cold screech"
+   "A cold hiss",
+   "The Shock Eel's snap, thinner"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "bbC",
-     0.06,
-     0.82,
-     1.0,
+     "hiss16",
+     2.45,
+     0.54,
+     0.85,
      0.3
     ],
     [
      "Second strike",
-     "bbC",
-     0.06,
-     0.82,
-     0.86,
-     0.3
+     "hiss16",
+     1.27,
+     0.72,
+     0.85,
+     0.3,
+     0.05
     ],
     [
      "Strike",
-     "scrs12",
-     1.08,
-     0.99,
-     1.1,
-     0.3,
-     0.05
+     "swamp",
+     0.06,
+     0.65,
+     1.25,
+     0.26
     ],
     [
      "Second strike",
-     "scrs12",
-     1.1,
-     0.94,
-     0.95,
-     0.3,
-     0.05
+     "swamp",
+     0.06,
+     0.65,
+     1.07,
+     0.3
     ]
    ],
    "hurt": [
     [
      "Hurt",
-     "bbC",
-     0.31,
-     0.38,
-     1.06,
+     "hiss16",
+     0.69,
+     0.32,
+     0.9,
      0.16,
      0.05
     ],
     [
      "Hurt",
-     "scrs12",
-     1.32,
-     0.42,
-     1.17,
+     "swamp",
+     0.23,
+     0.47,
+     1.33,
      0.16,
      0.05
     ]
@@ -3672,20 +3668,20 @@
    "death": [
     [
      "Dies",
-     "bbC",
-     0.06,
-     0.82,
-     0.74,
-     0.83
+     "hiss16",
+     1.23,
+     0.98,
+     0.63,
+     1.1,
+     0.05
     ],
     [
      "Dies",
-     "scrs12",
-     1.05,
-     1.26,
-     0.81,
-     1.1,
-     0.05
+     "swamp",
+     0.06,
+     0.65,
+     0.93,
+     0.52
     ]
    ]
   }
@@ -4108,87 +4104,81 @@
  },
  "brimstone_toad": {
   "name": "Brimstone Toad",
-  "who": "A bigger toad with fire in it",
+  "who": "A big croak, from the toad you kept",
   "say": [
-   "A rolling, rattling croak",
-   "Deep and throaty"
+   "The Mire Toad's croak, bigger",
+   "A real belch, slowed"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "tongue",
-     25.14,
-     0.68,
-     0.75,
+     "frogesm",
+     0.0,
+     0.28,
+     0.5,
+     0.28
+    ],
+    [
+     "Second strike",
+     "frogesm",
+     0.0,
+     0.28,
+     0.43,
      0.3
     ],
     [
-     "Second strike",
-     "tongue",
-     5.66,
-     0.64,
-     0.75,
-     0.3,
-     0.05
-    ],
-    [
      "Strike",
-     "throaty",
-     13.69,
-     0.61,
-     0.68,
-     0.3,
-     0.05
+     "burpS",
+     3.81,
+     0.32,
+     0.6,
+     0.26
     ],
     [
      "Second strike",
-     "throaty",
-     7.0,
-     0.58,
-     0.68,
-     0.3,
-     0.05
+     "burpS",
+     0.1,
+     0.26,
+     0.6,
+     0.21
     ]
    ],
    "hurt": [
     [
      "Hurt",
-     "tongue",
-     23.62,
-     0.29,
-     0.8,
+     "frogesm",
+     0.09,
+     0.19,
+     0.53,
      0.16,
      0.05
     ],
     [
      "Hurt",
-     "throaty",
-     13.84,
-     0.26,
-     0.72,
-     0.16,
-     0.05
+     "burpS",
+     2.9,
+     0.23,
+     0.64,
+     0.16
     ]
    ],
    "death": [
     [
      "Dies",
-     "tongue",
-     5.63,
-     0.86,
-     0.55,
-     1.1,
-     0.05
+     "frogesm",
+     0.0,
+     0.28,
+     0.37,
+     0.57
     ],
     [
      "Dies",
-     "throaty",
-     6.97,
-     0.78,
-     0.5,
-     1.1,
-     0.05
+     "burpS",
+     0.1,
+     0.26,
+     0.44,
+     0.43
     ]
    ]
   }
@@ -5609,25 +5599,26 @@
  },
  "hive_queen": {
   "name": "The Hive Queen",
-  "who": "The biggest of them. Deep and droning",
+  "who": "The wasps you kept, made huge",
   "say": [
-   "Hornets, slowed to a roar",
-   "Huge beetle wings"
+   "Real bees, slowed to a roar",
+   "A fly the size of a horse"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "hornet",
-     18.26,
-     0.35,
+     "bees",
+     2.9,
+     0.5,
      0.55,
-     0.3
+     0.3,
+     0.05
     ],
     [
      "Second strike",
-     "hornet",
-     19.82,
+     "bees",
+     6.0,
      0.47,
      0.55,
      0.3,
@@ -5635,19 +5626,19 @@
     ],
     [
      "Strike",
-     "beetle_ev",
-     27.3,
-     0.54,
-     0.6,
+     "fly38",
+     12.14,
+     0.36,
+     0.4,
      0.3,
      0.05
     ],
     [
      "Second strike",
-     "beetle_ev",
-     2.78,
-     0.51,
-     0.6,
+     "fly38",
+     11.57,
+     0.34,
+     0.4,
      0.3,
      0.05
     ]
@@ -5655,8 +5646,8 @@
    "hurt": [
     [
      "Hurt",
-     "hornet",
-     21.91,
+     "bees",
+     13.47,
      0.21,
      0.58,
      0.16,
@@ -5664,10 +5655,10 @@
     ],
     [
      "Hurt",
-     "beetle_ev",
-     27.43,
-     0.23,
-     0.64,
+     "fly38",
+     10.77,
+     0.15,
+     0.42,
      0.16,
      0.05
     ]
@@ -5675,8 +5666,8 @@
    "death": [
     [
      "Dies",
-     "hornet",
-     15.94,
+     "bees",
+     5.97,
      0.63,
      0.41,
      1.1,
@@ -5684,12 +5675,11 @@
     ],
     [
      "Dies",
-     "beetle_ev",
-     2.75,
-     0.69,
-     0.44,
-     1.1,
-     0.05
+     "fly38",
+     0.06,
+     0.46,
+     0.3,
+     1.1
     ]
    ]
   }
@@ -5779,65 +5769,63 @@
  },
  "brood_mother": {
   "name": "Brood Mother",
-  "who": "A much bigger spider",
+  "who": "The spider you kept, much bigger",
   "say": [
-   "A trembling hiss, bigger",
-   "A low screech"
+   "A sharp hiss, bigger",
+   "A deep hiss"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "insct",
-     0.01,
-     0.42,
-     0.65,
+     "zb_hiss",
+     0.75,
+     0.61,
+     0.68,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "zb_hiss",
+     0.0,
+     0.41,
+     0.68,
+     0.3
+    ],
+    [
+     "Strike",
+     "hiss11",
+     0.45,
+     0.54,
+     0.6,
      0.3
     ],
     [
      "Second strike",
-     "insct",
-     1.18,
-     0.55,
-     0.65,
-     0.3,
-     0.05
-    ],
-    [
-     "Strike",
-     "scrs12",
-     1.2,
-     0.63,
-     0.7,
-     0.3,
-     0.05
-    ],
-    [
-     "Second strike",
-     "scrs12",
-     2.29,
-     0.56,
-     0.7,
-     0.3,
-     0.05
+     "hiss11",
+     0.21,
+     0.24,
+     0.6,
+     0.2
     ]
    ],
    "hurt": [
     [
      "Hurt",
-     "insct",
-     1.87,
-     0.25,
-     0.69,
+     "zb_hiss",
+     0.9,
+     0.26,
+     0.72,
      0.16,
      0.05
     ],
     [
      "Hurt",
-     "scrs12",
-     1.36,
-     0.27,
-     0.74,
+     "hiss11",
+     0.51,
+     0.23,
+     0.64,
      0.16,
      0.05
     ]
@@ -5845,21 +5833,20 @@
    "death": [
     [
      "Dies",
-     "insct",
-     1.07,
-     0.75,
-     0.48,
+     "zb_hiss",
+     0.73,
+     0.78,
+     0.5,
      1.1,
      0.05
     ],
     [
      "Dies",
-     "scrs12",
-     1.18,
-     0.8,
-     0.52,
-     1.1,
-     0.05
+     "hiss11",
+     0.45,
+     0.69,
+     0.44,
+     1.1
     ]
    ]
   }
@@ -6893,86 +6880,78 @@
   "name": "Rock Octopus",
   "who": "Soft and strong",
   "say": [
-   "Writhing",
-   "Slithering"
+   "A deep gurgle",
+   "A heavy wet slap"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "tent",
-     0.44,
-     0.47,
-     0.85,
-     0.2,
-     0.02
+     "aqg",
+     1.14,
+     0.46,
+     0.8,
+     0.28
     ],
     [
      "Second strike",
-     "tent",
-     0,
-     0.53,
-     0.85,
-     0.25,
-     0.02
+     "aqg",
+     1.59,
+     0.66,
+     0.8,
+     0.3
     ],
     [
      "Strike",
-     "slime_l",
-     0.03,
-     0.52,
-     0.95,
+     "mudsplat",
+     0.04,
      0.2,
-     0.02
+     0.7,
+     0.14
     ],
     [
      "Second strike",
-     "slime_l",
-     0.01,
-     0.59,
-     0.8,
-     0.25,
-     0.02
+     "mudsplat",
+     0.24,
+     0.34,
+     0.7,
+     0.24
     ]
    ],
    "hurt": [
     [
      "Hurt",
-     "tent",
-     0.49,
-     0.27,
-     0.9,
-     0.14,
-     0.015
+     "aqg",
+     3.21,
+     0.29,
+     0.85,
+     0.16
     ],
     [
      "Hurt",
-     "slime_l",
-     0.08,
-     0.3,
-     1.01,
-     0.14,
-     0.015
+     "mudsplat",
+     0.04,
+     0.2,
+     0.74,
+     0.13
     ]
    ],
    "death": [
     [
      "Dies",
-     "tent",
-     0,
-     0.81,
-     0.63,
-     0.8,
-     0.03
+     "aqg",
+     1.59,
+     0.66,
+     0.59,
+     0.84
     ],
     [
      "Dies",
-     "slime_l",
-     0,
-     0.9,
-     0.7,
-     0.8,
-     0.03
+     "mudsplat",
+     0.24,
+     0.34,
+     0.52,
+     0.49
     ]
    ]
   }
@@ -6981,42 +6960,42 @@
   "name": "The Grasping Deep",
   "who": "One giant hand, reaching up out of the sea",
   "say": [
-   "Something huge moving in water",
-   "Heavy water, falling off it"
+   "A mass of water moving",
+   "Something enormous, straining"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "bz_water",
-     0.1,
-     0.36,
-     0.85,
-     0.21
+     "bubdrown",
+     0.01,
+     0.56,
+     0.62,
+     0.3
     ],
     [
      "Second strike",
-     "bz_water",
-     0.72,
-     0.72,
-     0.85,
+     "bubdrown",
+     0.01,
+     0.53,
+     0.53,
      0.3
     ],
     [
      "Strike",
-     "subm",
-     4.06,
-     0.56,
-     0.62,
+     "growlm",
+     0.55,
+     0.5,
+     0.55,
      0.3,
      0.05
     ],
     [
      "Second strike",
-     "subm",
-     6.94,
-     0.53,
-     0.62,
+     "growlm",
+     1.22,
+     0.44,
+     0.55,
      0.3,
      0.05
     ]
@@ -7024,18 +7003,18 @@
    "hurt": [
     [
      "Hurt",
-     "bz_water",
-     0.47,
-     0.25,
-     0.9,
-     0.14
+     "bubdrown",
+     0.02,
+     0.24,
+     0.66,
+     0.16
     ],
     [
      "Hurt",
-     "subm",
-     7.97,
-     0.24,
-     0.66,
+     "growlm",
+     0.67,
+     0.21,
+     0.58,
      0.16,
      0.05
     ]
@@ -7043,18 +7022,18 @@
    "death": [
     [
      "Dies",
-     "bz_water",
-     0.72,
-     0.93,
-     0.63,
+     "bubdrown",
+     0.01,
+     0.71,
+     0.46,
      1.1
     ],
     [
      "Dies",
-     "subm",
-     6.91,
-     0.71,
-     0.46,
+     "growlm",
+     0.54,
+     0.63,
+     0.41,
      1.1,
      0.05
     ]
@@ -7241,44 +7220,44 @@
   "name": "The Leviathan in the Ice",
   "who": "It is under all of them",
   "say": [
-   "A whale, enormous",
-   "Two whales, enormous"
+   "A monstrous roar from below",
+   "A sea beast's cry"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "whale_m",
-     2.03,
-     0.59,
-     0.65,
+     "mem31",
+     1.68,
+     0.61,
+     0.68,
      0.3,
      0.05
     ],
     [
      "Second strike",
-     "whale_m",
-     0.44,
-     0.52,
-     0.65,
+     "mem31",
+     0.71,
+     0.54,
+     0.68,
      0.3,
      0.05
     ],
     [
      "Strike",
-     "whale_c",
-     1.92,
-     0.5,
-     0.55,
+     "seab",
+     0.29,
+     0.63,
+     0.7,
      0.3,
      0.05
     ],
     [
      "Second strike",
-     "whale_c",
-     5.59,
-     0.47,
-     0.55,
+     "seab",
+     1.26,
+     0.59,
+     0.7,
      0.3,
      0.05
     ]
@@ -7286,19 +7265,19 @@
    "hurt": [
     [
      "Hurt",
-     "whale_m",
-     2.17,
-     0.25,
-     0.69,
+     "mem31",
+     1.89,
+     0.26,
+     0.72,
      0.16,
      0.05
     ],
     [
      "Hurt",
-     "whale_c",
-     2.04,
-     0.21,
-     0.58,
+     "seab",
+     0.44,
+     0.27,
+     0.74,
      0.16,
      0.05
     ]
@@ -7306,19 +7285,19 @@
    "death": [
     [
      "Dies",
-     "whale_m",
-     2.01,
-     0.75,
-     0.48,
+     "mem31",
+     1.51,
+     0.78,
+     0.5,
      1.1,
      0.05
     ],
     [
      "Dies",
-     "whale_c",
-     5.57,
-     0.63,
-     0.41,
+     "seab",
+     1.23,
+     0.8,
+     0.52,
      1.1,
      0.05
     ]
@@ -7329,63 +7308,62 @@
   "name": "Rift Leviathan",
   "who": "It swims between the stars",
   "say": [
-   "A high call, slowed until it aches",
-   "A long groan"
+   "A roar from very far down",
+   "A long, falling roar"
   ],
   "sounds": {
    "attack": [
     [
      "Strike",
-     "whale_h",
-     1.67,
-     0.54,
-     0.6,
-     0.3,
-     0.05
+     "mem20",
+     0.47,
+     0.63,
+     0.7,
+     0.3
     ],
     [
      "Second strike",
-     "whale_h",
-     0.51,
-     0.48,
+     "mem20",
+     0.49,
+     0.59,
      0.6,
-     0.3,
-     0.05
+     0.3
     ],
     [
      "Strike",
-     "groanm",
-     2.47,
-     0.63,
-     0.7,
+     "raptor8",
+     1.03,
+     0.5,
+     0.55,
      0.3,
      0.05
     ],
     [
      "Second strike",
-     "groanm",
-     6.56,
-     0.59,
-     0.7,
-     0.3
+     "raptor8",
+     0.37,
+     0.44,
+     0.55,
+     0.3,
+     0.05
     ]
    ],
    "hurt": [
     [
      "Hurt",
-     "whale_h",
-     1.8,
-     0.23,
-     0.64,
+     "mem20",
+     0.63,
+     0.27,
+     0.74,
      0.16,
      0.05
     ],
     [
      "Hurt",
-     "groanm",
-     18.15,
-     0.27,
-     0.74,
+     "raptor8",
+     1.15,
+     0.21,
+     0.58,
      0.16,
      0.05
     ]
@@ -7393,20 +7371,20 @@
    "death": [
     [
      "Dies",
-     "whale_h",
-     1.65,
-     0.69,
-     0.44,
-     1.1,
-     0.05
+     "mem20",
+     0.47,
+     0.77,
+     0.52,
+     1.1
     ],
     [
      "Dies",
-     "groanm",
-     6.53,
-     0.8,
-     0.52,
-     1.1
+     "raptor8",
+     0.92,
+     0.63,
+     0.41,
+     1.1,
+     0.05
     ]
    ]
   }
@@ -7488,6 +7466,6410 @@
      1.03,
      0.67,
      1.1
+    ]
+   ]
+  }
+ },
+ "barrow_draugr": {
+  "name": "Barrow Draugr",
+  "who": "Buried with its axe. Dry and hoarse",
+  "say": [
+   "A hoarse, angry dead man",
+   "A rotten throat"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "zA32",
+     0.19,
+     0.43,
+     0.9,
+     0.24
+    ],
+    [
+     "Second strike",
+     "zA32",
+     5.09,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "corr",
+     0.31,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "corr",
+     1.65,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "zA32",
+     2.23,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "corr",
+     0.5,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "zA32",
+     3.27,
+     1.03,
+     0.67,
+     1.1
+    ],
+    [
+     "Dies",
+     "corr",
+     1.6,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "mold_wight": {
+  "name": "Mould Wight",
+  "who": "Hungry and half-made",
+  "say": [
+   "A deep, sick groan",
+   "A long, wet moan"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "zPD",
+     0.0,
+     0.9,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "zPD",
+     0.94,
+     0.32,
+     1.0,
+     0.16
+    ],
+    [
+     "Strike",
+     "ts3",
+     0.67,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "ts3",
+     1.91,
+     0.72,
+     0.9,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "zPD",
+     0.0,
+     0.38,
+     1.06,
+     0.16
+    ],
+    [
+     "Hurt",
+     "ts3",
+     0.86,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "zPD",
+     0.0,
+     0.94,
+     0.74,
+     0.95
+    ],
+    [
+     "Dies",
+     "ts3",
+     0.64,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "the_swollen": {
+  "name": "The Swollen",
+  "who": "A plague wife, still working",
+  "say": [
+   "A thick groan",
+   "A raging woman"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "zBg",
+     0.0,
+     0.95,
+     1.05,
+     0.3
+    ],
+    [
+     "Second strike",
+     "zBg",
+     0.0,
+     0.89,
+     0.9,
+     0.3
+    ],
+    [
+     "Strike",
+     "femrage",
+     4.43,
+     0.85,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "femrage",
+     1.67,
+     0.81,
+     0.95,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "zBg",
+     0.1,
+     0.4,
+     1.11,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "femrage",
+     0.43,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "zBg",
+     0.0,
+     1.21,
+     0.78,
+     1.1
+    ],
+    [
+     "Dies",
+     "femrage",
+     1.67,
+     1.09,
+     0.7,
+     1.1
+    ]
+   ]
+  }
+ },
+ "barrow_king": {
+  "name": "The Barrow King",
+  "who": "Old, huge and buried",
+  "say": [
+   "A great rough voice",
+   "A slow roar"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "monv11",
+     10.89,
+     0.48,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "monv11",
+     0.09,
+     0.68,
+     0.8,
+     0.3
+    ],
+    [
+     "Strike",
+     "rage13",
+     1.75,
+     0.65,
+     0.72,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "rage13",
+     2.55,
+     0.61,
+     0.72,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "monv11",
+     9.8,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "rage13",
+     1.91,
+     0.27,
+     0.76,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "monv11",
+     4.6,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "rage13",
+     0.38,
+     0.83,
+     0.53,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "drowned_bosun": {
+  "name": "Drowned Bosun",
+  "who": "A dead sailor still giving orders",
+  "say": [
+   "A choked shout",
+   "A groan with water in it"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "ts2",
+     0.1,
+     0.69,
+     0.95,
+     0.3
+    ],
+    [
+     "Second strike",
+     "ts2",
+     2.18,
+     0.54,
+     0.95,
+     0.28
+    ],
+    [
+     "Strike",
+     "zidle",
+     0.1,
+     0.85,
+     0.95,
+     0.3
+    ],
+    [
+     "Second strike",
+     "zidle",
+     0.1,
+     0.81,
+     0.82,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "ts2",
+     1.83,
+     0.35,
+     1.01,
+     0.16
+    ],
+    [
+     "Hurt",
+     "zidle",
+     0.24,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "ts2",
+     0.1,
+     0.69,
+     0.7,
+     0.74
+    ],
+    [
+     "Dies",
+     "zidle",
+     0.1,
+     1.09,
+     0.7,
+     1.1
+    ]
+   ]
+  }
+ },
+ "drowned_drummer": {
+  "name": "Drowned Drummer",
+  "who": "His drum speaks for him",
+  "say": [
+   "One beat of the drum",
+   "A dead man's groan"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "drum",
+     0.0,
+     0.9,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "drum",
+     2.21,
+     0.8,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "zgen",
+     19.37,
+     0.67,
+     0.95,
+     0.3
+    ],
+    [
+     "Second strike",
+     "zgen",
+     11.35,
+     0.81,
+     0.95,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "drum",
+     0.15,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "zgen",
+     8.28,
+     0.32,
+     1.01,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "drum",
+     0.0,
+     1.15,
+     0.74,
+     1.1
+    ],
+    [
+     "Dies",
+     "zgen",
+     11.35,
+     1.09,
+     0.7,
+     1.1
+    ]
+   ]
+  }
+ },
+ "drowned_merchant": {
+  "name": "Drowned Merchant",
+  "who": "He will not let go",
+  "say": [
+   "A long, greedy groan",
+   "Air leaving him under water"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "ts6",
+     0.99,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "ts6",
+     1.74,
+     0.72,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "bubbig",
+     0.68,
+     0.5,
+     0.9,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "bubbig",
+     1.21,
+     0.56,
+     0.9,
+     0.25,
+     0.02
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "ts6",
+     1.18,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "bubbig",
+     1.96,
+     0.29,
+     0.95,
+     0.14,
+     0.015
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "ts6",
+     0.96,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "bubbig",
+     1.14,
+     0.85,
+     0.67,
+     0.8,
+     0.03
+    ]
+   ]
+  }
+ },
+ "gibbeted_wrecker": {
+  "name": "The Gibbeted Wrecker",
+  "who": "A dead man hung in irons",
+  "say": [
+   "The irons rattle",
+   "He is still angry"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "barnchain",
+     1.21,
+     0.44,
+     0.8,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "barnchain",
+     0.31,
+     0.5,
+     0.8,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "zA34",
+     10.5,
+     0.85,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "zA34",
+     12.44,
+     0.81,
+     0.95,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "barnchain",
+     1.26,
+     0.26,
+     0.85,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "zA34",
+     14.07,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "barnchain",
+     0.25,
+     0.76,
+     0.59,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "zA34",
+     12.39,
+     1.09,
+     0.7,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "warden": {
+  "name": "Hollow Tidewarden",
+  "who": "A suit of armor with something living in it",
+  "say": [
+   "Hollow metal, groaning",
+   "A breath from inside"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "moans04",
+     1.0,
+     0.85,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "moans04",
+     2.91,
+     0.76,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "vhex",
+     0.0,
+     0.35,
+     0.62,
+     0.29
+    ],
+    [
+     "Second strike",
+     "vhex",
+     0.0,
+     0.35,
+     0.53,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "moans04",
+     1.21,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "vhex",
+     0.02,
+     0.24,
+     0.66,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "moans04",
+     0.97,
+     1.09,
+     0.7,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "vhex",
+     0.0,
+     0.35,
+     0.46,
+     0.58
+    ]
+   ]
+  }
+ },
+ "thrall": {
+  "name": "Drowned Thrall",
+  "who": "A big drowned sailor",
+  "say": [
+   "A heavy, wet snarl",
+   "A dull groan"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "zA02",
+     5.73,
+     0.5,
+     0.85,
+     0.29
+    ],
+    [
+     "Second strike",
+     "zA02",
+     5.37,
+     0.36,
+     0.85,
+     0.21
+    ],
+    [
+     "Strike",
+     "zBrat",
+     0.0,
+     0.65,
+     0.72,
+     0.3
+    ],
+    [
+     "Second strike",
+     "zBrat",
+     0.89,
+     0.61,
+     0.72,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "zA02",
+     4.79,
+     0.2,
+     0.9,
+     0.11
+    ],
+    [
+     "Hurt",
+     "zBrat",
+     0.2,
+     0.27,
+     0.76,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "zA02",
+     6.67,
+     0.98,
+     0.63,
+     1.1
+    ],
+    [
+     "Dies",
+     "zBrat",
+     0.8,
+     0.83,
+     0.53,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "bellringer": {
+  "name": "Drowned Bell-Ringer",
+  "who": "A dead old man and his bell",
+  "say": [
+   "The bell",
+   "A cracked old groan"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "handbell",
+     0.29,
+     0.48,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "handbell",
+     0.04,
+     0.25,
+     0.8,
+     0.16
+    ],
+    [
+     "Strike",
+     "ts4",
+     0.12,
+     0.95,
+     1.05,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "ts4",
+     0.14,
+     0.89,
+     0.9,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "handbell",
+     0.29,
+     0.3,
+     0.85,
+     0.16
+    ],
+    [
+     "Hurt",
+     "ts4",
+     0.36,
+     0.4,
+     1.11,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "handbell",
+     0.29,
+     0.48,
+     0.59,
+     0.61
+    ],
+    [
+     "Dies",
+     "ts4",
+     0.04,
+     1.03,
+     0.78,
+     0.99
+    ]
+   ]
+  }
+ },
+ "bloated": {
+  "name": "Bloated Corpse",
+  "who": "Full of gas",
+  "say": [
+   "Gas, let go",
+   "Gas through a tear"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "burpA",
+     10.93,
+     0.77,
+     0.85,
+     0.3
+    ],
+    [
+     "Second strike",
+     "burpA",
+     0.01,
+     0.72,
+     0.85,
+     0.3
+    ],
+    [
+     "Strike",
+     "flat",
+     1.48,
+     0.6,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "flat",
+     1.48,
+     0.6,
+     0.69,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "burpA",
+     7.21,
+     0.32,
+     0.9,
+     0.16
+    ],
+    [
+     "Hurt",
+     "flat",
+     1.17,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "burpA",
+     0.01,
+     0.98,
+     0.63,
+     1.1
+    ],
+    [
+     "Dies",
+     "flat",
+     1.48,
+     0.6,
+     0.59,
+     0.77
+    ]
+   ]
+  }
+ },
+ "choirboy": {
+  "name": "Drowned Choirboy",
+  "who": "He is still singing",
+  "say": [
+   "A thin, far-off voice",
+   "A whispering choir"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "angelic",
+     13.79,
+     0.99,
+     1.1,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "angelic",
+     14.79,
+     0.94,
+     1.1,
+     0.3
+    ],
+    [
+     "Strike",
+     "whismus",
+     20.04,
+     0.99,
+     1.1,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "whismus",
+     6.32,
+     0.94,
+     1.1,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "angelic",
+     16.4,
+     0.42,
+     1.17,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "whismus",
+     7.49,
+     0.38,
+     1.17,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "angelic",
+     14.79,
+     1.26,
+     0.81,
+     1.1
+    ],
+    [
+     "Dies",
+     "whismus",
+     12.47,
+     1.26,
+     0.81,
+     1.1
+    ]
+   ]
+  }
+ },
+ "drowned_king": {
+  "name": "The Drowned King",
+  "who": "The sea grew into him",
+  "say": [
+   "A long, deep groan",
+   "A big, drowned roar"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "groanm",
+     2.45,
+     0.68,
+     0.75,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "groanm",
+     6.54,
+     0.64,
+     0.75,
+     0.3
+    ],
+    [
+     "Strike",
+     "twin",
+     0.72,
+     0.72,
+     0.8,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "twin",
+     0.09,
+     0.64,
+     0.8,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "groanm",
+     18.14,
+     0.29,
+     0.8,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "twin",
+     0.89,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "groanm",
+     6.53,
+     0.86,
+     0.55,
+     1.1
+    ],
+    [
+     "Dies",
+     "twin",
+     0.69,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "deck_hand": {
+  "name": "Drowned Deckhand",
+  "who": "Quick, for a dead man",
+  "say": [
+   "A rough cry",
+   "A hard snarl"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "cm_p1",
+     0.01,
+     0.81,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "cm_p1",
+     0.01,
+     0.81,
+     0.86,
+     0.3
+    ],
+    [
+     "Strike",
+     "cm_a9",
+     0.0,
+     0.77,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "cm_a9",
+     0.0,
+     0.77,
+     0.86,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "cm_p1",
+     0.07,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "cm_a9",
+     0.15,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "cm_p1",
+     0.01,
+     0.81,
+     0.74,
+     0.82
+    ],
+    [
+     "Dies",
+     "cm_a9",
+     0.0,
+     0.77,
+     0.74,
+     0.78
+    ]
+   ]
+  }
+ },
+ "bog_body": {
+  "name": "Bog Body",
+  "who": "Tanned to leather",
+  "say": [
+   "Dry leather creaking",
+   "A dry breath"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "basket",
+     17.73,
+     0.49,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "basket",
+     17.43,
+     0.3,
+     0.8,
+     0.19
+    ],
+    [
+     "Strike",
+     "m1b",
+     0.07,
+     0.77,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "m1b",
+     0.07,
+     0.77,
+     0.86,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "basket",
+     24.66,
+     0.17,
+     0.85,
+     0.1
+    ],
+    [
+     "Hurt",
+     "m1b",
+     0.23,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "basket",
+     5.31,
+     0.77,
+     0.59,
+     0.98
+    ],
+    [
+     "Dies",
+     "m1b",
+     0.07,
+     0.77,
+     0.74,
+     0.78
+    ]
+   ]
+  }
+ },
+ "candle_wraith": {
+  "name": "Candle Wraith",
+  "who": "A skull in a black flame",
+  "say": [
+   "The flame leaps",
+   "A hostile breath"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "fireburst",
+     4.73,
+     0.89,
+     1.1,
+     0.3
+    ],
+    [
+     "Second strike",
+     "fireburst",
+     5.9,
+     0.52,
+     1.1,
+     0.24
+    ],
+    [
+     "Strike",
+     "ghexh",
+     1.07,
+     0.95,
+     1.05,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "ghexh",
+     2.23,
+     0.84,
+     1.05,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "fireburst",
+     5.62,
+     0.28,
+     1.17,
+     0.12
+    ],
+    [
+     "Hurt",
+     "ghexh",
+     1.3,
+     0.4,
+     1.11,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "fireburst",
+     1.98,
+     1.26,
+     0.81,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "ghexh",
+     1.04,
+     1.21,
+     0.78,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "rime_thrall": {
+  "name": "Rimeburnt Thrall",
+  "who": "A miner, burnt and then frozen",
+  "say": [
+   "A pained shout",
+   "Ice cracking on him"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "orchit",
+     0.06,
+     0.51,
+     0.9,
+     0.28
+    ],
+    [
+     "Second strike",
+     "orchit",
+     0.06,
+     0.51,
+     0.77,
+     0.3
+    ],
+    [
+     "Strike",
+     "thinice",
+     4.63,
+     0.33,
+     0.85,
+     0.19
+    ],
+    [
+     "Second strike",
+     "thinice",
+     0.85,
+     0.3,
+     0.85,
+     0.18
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "orchit",
+     0.17,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "thinice",
+     0.68,
+     0.17,
+     0.9,
+     0.09
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "orchit",
+     0.06,
+     0.51,
+     0.67,
+     0.57
+    ],
+    [
+     "Dies",
+     "thinice",
+     0.85,
+     0.3,
+     0.63,
+     0.36
+    ]
+   ]
+  }
+ },
+ "sleeper_under_the_hold": {
+  "name": "The Sleeper Under the Hold",
+  "who": "A giant woman under a glacier",
+  "say": [
+   "She breathes",
+   "The glacier breaks"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "fgbreath",
+     5.12,
+     0.5,
+     0.55,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "fgbreath",
+     2.54,
+     0.44,
+     0.55,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "iceberg",
+     0.1,
+     0.52,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "iceberg",
+     2.96,
+     0.68,
+     0.8,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "fgbreath",
+     5.24,
+     0.21,
+     0.58,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "iceberg",
+     1.45,
+     0.3,
+     0.85,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "fgbreath",
+     5.1,
+     0.63,
+     0.41,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "iceberg",
+     2.96,
+     0.92,
+     0.59,
+     1.1
+    ]
+   ]
+  }
+ },
+ "hollow_wanderer": {
+  "name": "Hollow Wanderer",
+  "who": "Nobody in the hood",
+  "say": [
+   "A man's voice, going by like wind",
+   "The same, longer"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "gwm3",
+     1.11,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "gwm3",
+     1.16,
+     0.77,
+     0.77,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "gwm10",
+     2.23,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "gwm10",
+     2.28,
+     0.77,
+     0.77,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "gwm3",
+     1.42,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "gwm10",
+     2.52,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "gwm3",
+     0.89,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "gwm10",
+     2.01,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "frozen_saint": {
+  "name": "Frozen Saint",
+  "who": "Frozen in prayer",
+  "say": [
+   "A struck bowl",
+   "A deep, cold breath"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "bowl",
+     10.43,
+     1.12,
+     1.25,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "bowl",
+     20.57,
+     1.0,
+     1.25,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "mbreath",
+     1.17,
+     0.49,
+     0.85,
+     0.29
+    ],
+    [
+     "Second strike",
+     "mbreath",
+     4.08,
+     0.35,
+     0.85,
+     0.2
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "bowl",
+     10.7,
+     0.47,
+     1.33,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "mbreath",
+     6.92,
+     0.32,
+     0.9,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "bowl",
+     10.39,
+     1.44,
+     0.93,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "mbreath",
+     0.24,
+     0.67,
+     0.63,
+     0.8
+    ]
+   ]
+  }
+ },
+ "rime_shade": {
+  "name": "Rime Shade",
+  "who": "A shadow",
+  "say": [
+   "A shiver",
+   "Something trembling"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "ghshiv",
+     3.06,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "ghshiv",
+     1.81,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "ghaura",
+     1.2,
+     0.43,
+     0.85,
+     0.26
+    ],
+    [
+     "Second strike",
+     "ghaura",
+     0.98,
+     0.21,
+     0.85,
+     0.12
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "ghshiv",
+     3.25,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "ghaura",
+     4.73,
+     0.21,
+     0.9,
+     0.11
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "ghshiv",
+     1.54,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "ghaura",
+     2.75,
+     0.47,
+     0.63,
+     0.55
+    ]
+   ]
+  }
+ },
+ "stopped_pilgrim": {
+  "name": "Stopped Pilgrim",
+  "who": "He has not blinked since",
+  "say": [
+   "A gasp",
+   "A dying breath"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "gaspO",
+     0.21,
+     0.27,
+     0.95,
+     0.14
+    ],
+    [
+     "Second strike",
+     "gaspO",
+     0.21,
+     0.27,
+     0.82,
+     0.17
+    ],
+    [
+     "Strike",
+     "exdying",
+     4.0,
+     0.58,
+     0.9,
+     0.3
+    ],
+    [
+     "Second strike",
+     "exdying",
+     1.32,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "gaspO",
+     0.21,
+     0.27,
+     1.01,
+     0.13
+    ],
+    [
+     "Hurt",
+     "exdying",
+     4.58,
+     0.15,
+     0.95,
+     0.08
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "gaspO",
+     0.21,
+     0.27,
+     0.7,
+     0.29
+    ],
+    [
+     "Dies",
+     "exdying",
+     1.28,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "boiled_brute": {
+  "name": "Boiled Brute",
+  "who": "Very soft and very strong",
+  "say": [
+   "A big brute's shout",
+   "A bellow of pain"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "orc7",
+     0.06,
+     0.61,
+     0.82,
+     0.3
+    ],
+    [
+     "Second strike",
+     "orc7",
+     0.06,
+     0.61,
+     0.71,
+     0.3
+    ],
+    [
+     "Strike",
+     "orcpain",
+     0.5,
+     0.72,
+     0.8,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "orcpain",
+     1.65,
+     0.68,
+     0.8,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "orc7",
+     0.24,
+     0.31,
+     0.87,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "orcpain",
+     2.37,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "orc7",
+     0.06,
+     0.61,
+     0.61,
+     0.75
+    ],
+    [
+     "Dies",
+     "orcpain",
+     0.3,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "anchor_brute": {
+  "name": "Anchor Brute",
+  "who": "A chained giant",
+  "say": [
+   "A deep, dull shout",
+   "A short, heavy grunt"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "troll_h",
+     0.0,
+     0.54,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "troll_h",
+     0.0,
+     0.54,
+     0.69,
+     0.3
+    ],
+    [
+     "Strike",
+     "orc4",
+     0.04,
+     0.39,
+     0.72,
+     0.27
+    ],
+    [
+     "Second strike",
+     "orc4",
+     0.04,
+     0.39,
+     0.62,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "troll_h",
+     0.17,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "orc4",
+     0.15,
+     0.27,
+     0.76,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "troll_h",
+     0.0,
+     0.54,
+     0.59,
+     0.68
+    ],
+    [
+     "Dies",
+     "orc4",
+     0.04,
+     0.39,
+     0.53,
+     0.55
+    ]
+   ]
+  }
+ },
+ "bog_troll": {
+  "name": "Bog Troll",
+  "who": "Moss, mud and muscle",
+  "say": [
+   "A huge, thick voice",
+   "A long troll growl"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "behem",
+     0.27,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "behem",
+     0.28,
+     0.77,
+     0.77,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "troll_g",
+     0.62,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "troll_g",
+     2.68,
+     0.68,
+     0.85,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "behem",
+     0.46,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "troll_g",
+     0.8,
+     0.32,
+     0.9,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "behem",
+     0.24,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "troll_g",
+     0.59,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "powder_ogre": {
+  "name": "Powder Ogre",
+  "who": "He eats powder and burps fire",
+  "say": [
+   "Burps, much bigger",
+   "A great orc's roar"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "burpR",
+     22.18,
+     0.46,
+     0.65,
+     0.3
+    ],
+    [
+     "Second strike",
+     "burpR",
+     19.6,
+     0.55,
+     0.65,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "orcesm",
+     0.31,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "orcesm",
+     1.73,
+     0.68,
+     0.85,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "burpR",
+     5.1,
+     0.25,
+     0.69,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "orcesm",
+     0.5,
+     0.32,
+     0.9,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "burpR",
+     19.41,
+     0.75,
+     0.48,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "orcesm",
+     0.29,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "jotun_thane": {
+  "name": "Jötun Thane",
+  "who": "A giant of the old ice",
+  "say": [
+   "A snapping, enormous roar",
+   "A roar from the chest"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "lm11",
+     0.07,
+     0.61,
+     0.68,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "lm11",
+     0.11,
+     0.58,
+     0.58,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "roar5",
+     0.21,
+     0.59,
+     0.65,
+     0.3
+    ],
+    [
+     "Second strike",
+     "roar5",
+     0.21,
+     0.55,
+     0.56,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "lm11",
+     0.43,
+     0.26,
+     0.72,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "roar5",
+     0.28,
+     0.25,
+     0.69,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "lm11",
+     0.01,
+     0.67,
+     0.5,
+     1.0
+    ],
+    [
+     "Dies",
+     "roar5",
+     0.21,
+     0.75,
+     0.48,
+     1.1
+    ]
+   ]
+  }
+ },
+ "firstbreaker": {
+  "name": "The Firstbreaker",
+  "who": "The oldest giant, still climbing out",
+  "say": [
+   "A slow, angry roar",
+   "A long groan"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "grwl24",
+     1.09,
+     0.65,
+     0.72,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "grwl24",
+     0.12,
+     0.58,
+     0.72,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "sb_d121",
+     0.04,
+     0.65,
+     0.72,
+     0.3
+    ],
+    [
+     "Second strike",
+     "sb_d121",
+     0.04,
+     0.61,
+     0.62,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "grwl24",
+     1.25,
+     0.27,
+     0.76,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "sb_d121",
+     0.04,
+     0.27,
+     0.76,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "grwl24",
+     1.07,
+     0.83,
+     0.53,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "sb_d121",
+     0.04,
+     0.83,
+     0.53,
+     1.1
+    ]
+   ]
+  }
+ },
+ "root_horror": {
+  "name": "Root Horror",
+  "who": "Roots with a mouth",
+  "say": [
+   "A tree tearing",
+   "Wood cracking and rumbling"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "treefall",
+     2.17,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "treefall",
+     0.34,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "woodrum",
+     0.66,
+     0.53,
+     0.9,
+     0.29
+    ],
+    [
+     "Second strike",
+     "woodrum",
+     1.8,
+     0.28,
+     0.9,
+     0.16
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "treefall",
+     2.36,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "woodrum",
+     1.46,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "treefall",
+     0.29,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "woodrum",
+     0.66,
+     0.53,
+     0.67,
+     0.6
+    ]
+   ]
+  }
+ },
+ "fungal_husk": {
+  "name": "Fungal Husk",
+  "who": "A gardener the mushrooms grew into",
+  "say": [
+   "A choked cry",
+   "Something growing"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "m9d10",
+     0.08,
+     0.85,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "m9d10",
+     0.13,
+     0.81,
+     0.82,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "mut_sm",
+     11.41,
+     0.26,
+     0.8,
+     0.16
+    ],
+    [
+     "Second strike",
+     "mut_sm",
+     0.25,
+     0.68,
+     0.8,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "m9d10",
+     0.48,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "mut_sm",
+     18.11,
+     0.22,
+     0.85,
+     0.13
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "m9d10",
+     0.05,
+     0.89,
+     0.7,
+     0.94
+    ],
+    [
+     "Dies",
+     "mut_sm",
+     21.66,
+     0.85,
+     0.59,
+     1.08
+    ]
+   ]
+  }
+ },
+ "blight_dryad": {
+  "name": "Blight Dryad",
+  "who": "A dead oak that isn't",
+  "say": [
+   "A tree creaking",
+   "A scream that isn't human"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "woodtree",
+     2.44,
+     0.39,
+     0.7,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "woodtree",
+     1.39,
+     0.43,
+     0.7,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "fscralien",
+     2.55,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "fscralien",
+     0.32,
+     0.68,
+     0.85,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "woodtree",
+     2.05,
+     0.22,
+     0.74,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "fscralien",
+     2.94,
+     0.32,
+     0.9,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "woodtree",
+     1.33,
+     0.66,
+     0.52,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "fscralien",
+     2.34,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "scarecrow": {
+  "name": "Scarecrow",
+  "who": "Straw, and something in it",
+  "say": [
+   "Dry leaves shaken hard",
+   "The crow he carries"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "bamboo",
+     23.62,
+     0.83,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "bamboo",
+     21.86,
+     0.55,
+     1.0,
+     0.27
+    ],
+    [
+     "Strike",
+     "raven3",
+     0.24,
+     0.2,
+     0.9,
+     0.11
+    ],
+    [
+     "Second strike",
+     "raven3",
+     0.5,
+     0.42,
+     0.9,
+     0.24
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "bamboo",
+     2.54,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "raven3",
+     4.83,
+     0.15,
+     0.95,
+     0.08
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "bamboo",
+     19.71,
+     0.73,
+     0.74,
+     0.74
+    ],
+    [
+     "Dies",
+     "raven3",
+     4.25,
+     0.56,
+     0.67,
+     0.63
+    ]
+   ]
+  }
+ },
+ "dead_cart": {
+  "name": "The Dead-Cart",
+  "who": "A cart full of the dead",
+  "say": [
+   "Old wood under too much weight",
+   "Chains on wood"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "mineshaft",
+     5.66,
+     0.85,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "mineshaft",
+     2.5,
+     0.81,
+     0.95,
+     0.3
+    ],
+    [
+     "Strike",
+     "chainwood",
+     0.73,
+     0.47,
+     0.85,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "chainwood",
+     2.4,
+     0.53,
+     0.85,
+     0.25,
+     0.02
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "mineshaft",
+     5.86,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "chainwood",
+     0.49,
+     0.27,
+     0.9,
+     0.14,
+     0.015
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "mineshaft",
+     16.4,
+     1.09,
+     0.7,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "chainwood",
+     2.33,
+     0.81,
+     0.63,
+     0.8,
+     0.03
+    ]
+   ]
+  }
+ },
+ "great_copper": {
+  "name": "The Great Copper",
+  "who": "A boiler the size of a house",
+  "say": [
+   "A great valve",
+   "It boils over"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "steamlever",
+     0.41,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "steamlever",
+     0.0,
+     0.35,
+     0.9,
+     0.2
+    ],
+    [
+     "Strike",
+     "boilpot",
+     20.84,
+     0.46,
+     0.95,
+     0.24
+    ],
+    [
+     "Second strike",
+     "boilpot",
+     21.3,
+     0.81,
+     0.95,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "steamlever",
+     0.61,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "boilpot",
+     20.38,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "steamlever",
+     0.38,
+     1.03,
+     0.67,
+     1.1
+    ],
+    [
+     "Dies",
+     "boilpot",
+     22.4,
+     1.09,
+     0.7,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "bell_below": {
+  "name": "The Bell Below",
+  "who": "A drowned church bell",
+  "say": [
+   "A real bell, made enormous",
+   "A gong"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "millbell",
+     10.6,
+     0.41,
+     0.45,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "millbell",
+     8.98,
+     0.38,
+     0.45,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "gong",
+     0.1,
+     0.77,
+     0.85,
+     0.3
+    ],
+    [
+     "Second strike",
+     "gong",
+     2.71,
+     0.68,
+     0.85,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "millbell",
+     8.52,
+     0.17,
+     0.48,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "gong",
+     0.13,
+     0.32,
+     0.9,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "millbell",
+     8.96,
+     0.52,
+     0.33,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "gong",
+     0.1,
+     0.98,
+     0.63,
+     1.1
+    ]
+   ]
+  }
+ },
+ "the_broadside": {
+  "name": "The Broadside",
+  "who": "A ship frozen into the ice",
+  "say": [
+   "She fires",
+   "The hull groans"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "cannon",
+     0,
+     0.5,
+     0.9,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "cannon",
+     0.6,
+     0.56,
+     0.9,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "wreck",
+     0.41,
+     0.69,
+     1.25,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "wreck",
+     2.93,
+     0.78,
+     1.25,
+     0.25,
+     0.02
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "cannon",
+     1.46,
+     0.29,
+     0.95,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "wreck",
+     3.77,
+     0.4,
+     1.33,
+     0.14,
+     0.015
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "cannon",
+     0.53,
+     0.85,
+     0.67,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "wreck",
+     2.83,
+     1.19,
+     0.93,
+     0.8,
+     0.03
+    ]
+   ]
+  }
+ },
+ "bronze_automaton": {
+  "name": "Bronze Automaton",
+  "who": "Wound by hand. It does not tire",
+  "say": [
+   "A heavy iron stamp",
+   "A steam press"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "smheavy",
+     0.04,
+     0.3,
+     0.9,
+     0.17
+    ],
+    [
+     "Second strike",
+     "smheavy",
+     0.04,
+     0.3,
+     0.77,
+     0.2
+    ],
+    [
+     "Strike",
+     "cylpress",
+     1.38,
+     0.28,
+     0.85,
+     0.16
+    ],
+    [
+     "Second strike",
+     "cylpress",
+     6.67,
+     0.31,
+     0.85,
+     0.18
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "smheavy",
+     0.04,
+     0.3,
+     0.95,
+     0.16
+    ],
+    [
+     "Hurt",
+     "cylpress",
+     5.09,
+     0.16,
+     0.9,
+     0.09
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "smheavy",
+     0.04,
+     0.3,
+     0.67,
+     0.34
+    ],
+    [
+     "Dies",
+     "cylpress",
+     0.16,
+     0.67,
+     0.63,
+     0.79
+    ]
+   ]
+  }
+ },
+ "talos_sentinel": {
+  "name": "Talos Sentinel",
+  "who": "Hollow bronze",
+  "say": [
+   "Struck, hollow metal",
+   "A bronze press working"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "geofon",
+     0.0,
+     0.77,
+     0.85,
+     0.3
+    ],
+    [
+     "Second strike",
+     "geofon",
+     0.0,
+     0.72,
+     0.73,
+     0.3
+    ],
+    [
+     "Strike",
+     "cylpress",
+     1.38,
+     0.28,
+     1.1,
+     0.12
+    ],
+    [
+     "Second strike",
+     "cylpress",
+     6.67,
+     0.31,
+     1.1,
+     0.14
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "geofon",
+     0.0,
+     0.32,
+     0.9,
+     0.16
+    ],
+    [
+     "Hurt",
+     "cylpress",
+     5.09,
+     0.16,
+     1.17,
+     0.07
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "geofon",
+     0.0,
+     0.98,
+     0.63,
+     1.1
+    ],
+    [
+     "Dies",
+     "cylpress",
+     0.16,
+     0.67,
+     0.81,
+     0.61
+    ]
+   ]
+  }
+ },
+ "anvil_titan": {
+  "name": "The Anvil Titan",
+  "who": "It was built to strike an anvil",
+  "say": [
+   "One great anvil blow",
+   "A smith's anvil, much bigger"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "anvil5",
+     0.0,
+     0.77,
+     0.85,
+     0.3
+    ],
+    [
+     "Second strike",
+     "anvil5",
+     1.82,
+     0.68,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "smithy",
+     0.86,
+     0.36,
+     0.62,
+     0.29
+    ],
+    [
+     "Second strike",
+     "smithy",
+     0.32,
+     0.35,
+     0.62,
+     0.28
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "anvil5",
+     0.0,
+     0.32,
+     0.9,
+     0.16
+    ],
+    [
+     "Hurt",
+     "smithy",
+     1.35,
+     0.24,
+     0.66,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "anvil5",
+     0.0,
+     0.98,
+     0.63,
+     1.1
+    ],
+    [
+     "Dies",
+     "smithy",
+     1.35,
+     0.41,
+     0.46,
+     0.66
+    ]
+   ]
+  }
+ },
+ "crucible": {
+  "name": "The Crucible",
+  "who": "It has been pouring ever since",
+  "say": [
+   "Metal boiling over",
+   "A long, angry hiss"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "metspill",
+     0.24,
+     0.38,
+     0.9,
+     0.21
+    ],
+    [
+     "Second strike",
+     "metspill",
+     0.24,
+     0.38,
+     0.77,
+     0.24
+    ],
+    [
+     "Strike",
+     "dryice",
+     0.11,
+     0.63,
+     0.7,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "dryice",
+     1.21,
+     0.56,
+     0.7,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "metspill",
+     0.24,
+     0.34,
+     0.95,
+     0.16
+    ],
+    [
+     "Hurt",
+     "dryice",
+     0.27,
+     0.27,
+     0.74,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "metspill",
+     0.24,
+     0.38,
+     0.67,
+     0.42
+    ],
+    [
+     "Dies",
+     "dryice",
+     0.09,
+     0.8,
+     0.52,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "stilt_hall": {
+  "name": "The Stilt Hall",
+  "who": "A house on legs",
+  "say": [
+   "Timber giving way",
+   "Boards creaking"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "treef4",
+     8.53,
+     0.29,
+     0.8,
+     0.18
+    ],
+    [
+     "Second strike",
+     "treef4",
+     5.52,
+     0.68,
+     0.8,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "crdoor9",
+     4.78,
+     0.32,
+     0.72,
+     0.22
+    ],
+    [
+     "Second strike",
+     "crdoor9",
+     0.76,
+     0.61,
+     0.72,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "treef4",
+     8.82,
+     0.3,
+     0.85,
+     0.16
+    ],
+    [
+     "Hurt",
+     "crdoor9",
+     4.63,
+     0.14,
+     0.76,
+     0.09
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "treef4",
+     5.48,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "crdoor9",
+     0.76,
+     0.67,
+     0.53,
+     0.94
+    ]
+   ]
+  }
+ },
+ "powder_mill": {
+  "name": "The Powder Mill",
+  "who": "Stone, and the mule that turns it",
+  "say": [
+   "A real old mill",
+   "Stone grinding on stone"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "millclank",
+     8.45,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "millclank",
+     6.99,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "tomb",
+     15.75,
+     0.3,
+     1.2,
+     0.12
+    ],
+    [
+     "Second strike",
+     "tomb",
+     20.98,
+     0.8,
+     1.2,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "millclank",
+     23.8,
+     0.34,
+     0.95,
+     0.16
+    ],
+    [
+     "Hurt",
+     "tomb",
+     1.52,
+     0.28,
+     1.27,
+     0.11
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "millclank",
+     6.71,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "tomb",
+     11.0,
+     1.38,
+     0.89,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "wheel_of_thrones": {
+  "name": "The Wheel of Thrones",
+  "who": "A god's golden wheel",
+  "say": [
+   "Bowed metal, turning",
+   "A deep golden ring"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "bowalien",
+     1.48,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "bowalien",
+     2.56,
+     0.72,
+     0.85,
+     0.3
+    ],
+    [
+     "Strike",
+     "bc2hml",
+     0.19,
+     0.72,
+     0.8,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "bc2hml",
+     2.09,
+     0.64,
+     0.8,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "bowalien",
+     2.24,
+     0.32,
+     0.9,
+     0.16
+    ],
+    [
+     "Hurt",
+     "bc2hml",
+     0.37,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "bowalien",
+     1.26,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "bc2hml",
+     0.17,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "clock_sentry": {
+  "name": "Clock Sentry",
+  "who": "Tick, then tock",
+  "say": [
+   "A cog slips",
+   "The works whirr"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "crank",
+     0.17,
+     0.39,
+     0.7,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "crank",
+     1.03,
+     0.43,
+     0.7,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "antclock",
+     2.73,
+     0.99,
+     1.1,
+     0.3
+    ],
+    [
+     "Second strike",
+     "antclock",
+     7.72,
+     0.94,
+     1.1,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "crank",
+     1.96,
+     0.22,
+     0.74,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "antclock",
+     2.78,
+     0.42,
+     1.17,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "crank",
+     0.97,
+     0.66,
+     0.52,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "antclock",
+     7.72,
+     1.26,
+     0.81,
+     1.1
+    ]
+   ]
+  }
+ },
+ "gear_spider": {
+  "name": "Gear Spider",
+  "who": "Small, busy brass",
+  "say": [
+   "Tiny gears spinning",
+   "A little machine starting"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "tgrot",
+     18.11,
+     0.5,
+     0.9,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "tgrot",
+     14.18,
+     0.56,
+     0.9,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "seqss",
+     0,
+     0.55,
+     1.0,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "seqss",
+     0,
+     0.62,
+     0.84,
+     0.25,
+     0.02
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "tgrot",
+     22.86,
+     0.29,
+     0.95,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "seqss",
+     0.04,
+     0.32,
+     1.06,
+     0.14,
+     0.015
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "tgrot",
+     14.1,
+     0.85,
+     0.67,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "seqss",
+     0,
+     0.95,
+     0.74,
+     0.8,
+     0.03
+    ]
+   ]
+  }
+ },
+ "clock_jack": {
+  "name": "Clock Jack",
+  "who": "He struck the hours",
+  "say": [
+   "A cuckoo clock's bell, lower",
+   "The spring winding"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "cuckoo",
+     15.22,
+     0.21,
+     0.55,
+     0.2
+    ],
+    [
+     "Second strike",
+     "cuckoo",
+     8.66,
+     0.47,
+     0.55,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "cuckwind",
+     2.2,
+     0.81,
+     0.9,
+     0.3
+    ],
+    [
+     "Second strike",
+     "cuckwind",
+     17.38,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "cuckoo",
+     4.76,
+     0.21,
+     0.58,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "cuckwind",
+     8.92,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "cuckoo",
+     22.52,
+     0.63,
+     0.41,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "cuckwind",
+     15.98,
+     1.03,
+     0.67,
+     1.1
+    ]
+   ]
+  }
+ },
+ "rime_colossus": {
+  "name": "Rime Colossus",
+  "who": "Someone wound up a statue",
+  "say": [
+   "Ice blocks cracking",
+   "Ice cracking open"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "iceblock",
+     0.66,
+     0.41,
+     0.75,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "iceblock",
+     1.15,
+     0.46,
+     0.75,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "icefreeze",
+     0.77,
+     0.39,
+     0.7,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "icefreeze",
+     0.76,
+     0.43,
+     0.59,
+     0.25,
+     0.02
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "iceblock",
+     1.03,
+     0.24,
+     0.8,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "icefreeze",
+     1.29,
+     0.22,
+     0.74,
+     0.14,
+     0.015
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "iceblock",
+     1.09,
+     0.71,
+     0.55,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "icefreeze",
+     0.7,
+     0.66,
+     0.52,
+     0.8,
+     0.03
+    ]
+   ]
+  }
+ },
+ "last_hour": {
+  "name": "The Last Hour",
+  "who": "The great clock",
+  "say": [
+   "Huge clockwork",
+   "It strikes"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "antclock",
+     2.73,
+     0.54,
+     0.6,
+     0.3
+    ],
+    [
+     "Second strike",
+     "antclock",
+     7.72,
+     0.51,
+     0.6,
+     0.3
+    ],
+    [
+     "Strike",
+     "potgong",
+     1.36,
+     0.9,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "potgong",
+     7.13,
+     0.8,
+     1.0,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "antclock",
+     2.82,
+     0.23,
+     0.64,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "potgong",
+     1.58,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "antclock",
+     7.72,
+     0.69,
+     0.44,
+     1.1
+    ],
+    [
+     "Dies",
+     "potgong",
+     1.33,
+     1.15,
+     0.74,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "stilled_college": {
+  "name": "The Stilled College",
+  "who": "All of them, frozen together",
+  "say": [
+   "Many voices groaning",
+   "A crowd, slowed"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "hilo",
+     9.58,
+     0.9,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "hilo",
+     12.75,
+     0.85,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "agony",
+     2.23,
+     0.68,
+     0.75,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "agony",
+     7.33,
+     0.64,
+     0.75,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "hilo",
+     9.8,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "agony",
+     2.39,
+     0.29,
+     0.8,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "hilo",
+     12.71,
+     1.15,
+     0.74,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "agony",
+     7.29,
+     0.86,
+     0.55,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "great_refractor": {
+  "name": "The Great Refractor",
+  "who": "A telescope that looks back",
+  "say": [
+   "Big brass creaking round",
+   "Metal screaming on metal"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "creak13",
+     0.41,
+     0.59,
+     0.65,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "creak13",
+     3.59,
+     0.55,
+     0.65,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "chinab",
+     0.19,
+     1.17,
+     1.3,
+     0.3
+    ],
+    [
+     "Second strike",
+     "chinab",
+     0.19,
+     1.1,
+     1.12,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "creak13",
+     3.25,
+     0.18,
+     0.69,
+     0.13
+    ],
+    [
+     "Hurt",
+     "chinab",
+     0.34,
+     0.49,
+     1.38,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "creak13",
+     0.3,
+     0.75,
+     0.48,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "chinab",
+     0.19,
+     1.49,
+     0.96,
+     1.1
+    ]
+   ]
+  }
+ },
+ "saint_unending": {
+  "name": "The Saint Unending",
+  "who": "She has been burning for nine hundred years",
+  "say": [
+   "A woman weeping",
+   "A sob"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "widow",
+     6.38,
+     0.29,
+     0.88,
+     0.16
+    ],
+    [
+     "Second strike",
+     "widow",
+     5.88,
+     0.45,
+     0.88,
+     0.25
+    ],
+    [
+     "Strike",
+     "cryf4",
+     1.46,
+     0.34,
+     0.85,
+     0.2
+    ],
+    [
+     "Second strike",
+     "cryf4",
+     3.23,
+     0.2,
+     0.85,
+     0.12
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "widow",
+     10.76,
+     0.33,
+     0.93,
+     0.16
+    ],
+    [
+     "Hurt",
+     "cryf4",
+     0.03,
+     0.18,
+     0.9,
+     0.1
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "widow",
+     3.79,
+     0.73,
+     0.65,
+     0.84
+    ],
+    [
+     "Dies",
+     "cryf4",
+     0.21,
+     0.26,
+     0.63,
+     0.31
+    ]
+   ]
+  }
+ },
+ "pyre_seraph": {
+  "name": "Pyre Seraph",
+  "who": "It went into the fire to look",
+  "say": [
+   "A woman's voice, going by like wind",
+   "Wings of fire"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "gwf5",
+     0.55,
+     0.73,
+     0.9,
+     0.3
+    ],
+    [
+     "Second strike",
+     "gwf5",
+     0.55,
+     0.73,
+     0.77,
+     0.3
+    ],
+    [
+     "Strike",
+     "firewh3",
+     0.47,
+     0.63,
+     0.95,
+     0.3
+    ],
+    [
+     "Second strike",
+     "firewh3",
+     0.47,
+     0.63,
+     0.82,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "gwf5",
+     2.14,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "firewh3",
+     0.69,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "gwf5",
+     1.9,
+     0.58,
+     0.67,
+     0.66
+    ],
+    [
+     "Dies",
+     "firewh3",
+     0.47,
+     0.63,
+     0.7,
+     0.67
+    ]
+   ]
+  }
+ },
+ "starless_eye": {
+  "name": "Starless Eye",
+  "who": "An eye from the black star",
+  "say": [
+   "A far, unhappy voice",
+   "Something trembling, far away"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "ethgrim",
+     0.36,
+     0.3,
+     0.8,
+     0.19
+    ],
+    [
+     "Second strike",
+     "ethgrim",
+     0.0,
+     0.36,
+     0.8,
+     0.23
+    ],
+    [
+     "Strike",
+     "ghaura",
+     1.2,
+     0.43,
+     0.65,
+     0.3
+    ],
+    [
+     "Second strike",
+     "ghaura",
+     0.98,
+     0.21,
+     0.65,
+     0.16
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "ethgrim",
+     1.28,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "ghaura",
+     4.73,
+     0.21,
+     0.69,
+     0.15
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "ethgrim",
+     0.91,
+     0.68,
+     0.59,
+     0.86
+    ],
+    [
+     "Dies",
+     "ghaura",
+     2.75,
+     0.47,
+     0.48,
+     0.73
+    ]
+   ]
+  }
+ },
+ "cold_star": {
+  "name": "The Cold Star",
+  "who": "It came down to see",
+  "say": [
+   "A huge, dark pulse",
+   "Something unhappy, very slow"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "lfering",
+     6.11,
+     0.72,
+     0.8,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "lfering",
+     8.02,
+     0.68,
+     0.8,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "ethgrim",
+     0.36,
+     0.3,
+     0.55,
+     0.27
+    ],
+    [
+     "Second strike",
+     "ethgrim",
+     0.0,
+     0.36,
+     0.55,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "lfering",
+     6.29,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "ethgrim",
+     1.36,
+     0.21,
+     0.58,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "lfering",
+     7.98,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "ethgrim",
+     0.95,
+     0.63,
+     0.41,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "shattered_god": {
+  "name": "The Shattered God",
+  "who": "All that is left of her",
+  "say": [
+   "Voices behind a wall",
+   "A golden chime, slow and deep"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "angwall",
+     3.34,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "angwall",
+     16.09,
+     0.72,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "ebells",
+     7.33,
+     0.54,
+     0.6,
+     0.3
+    ],
+    [
+     "Second strike",
+     "ebells",
+     6.79,
+     0.51,
+     0.6,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "angwall",
+     10.02,
+     0.23,
+     0.9,
+     0.12
+    ],
+    [
+     "Hurt",
+     "ebells",
+     18.04,
+     0.23,
+     0.64,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "angwall",
+     16.05,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "ebells",
+     6.61,
+     0.69,
+     0.44,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "fourfold_beast": {
+  "name": "The Fourfold Beast",
+  "who": "A golden lion with four faces",
+  "say": [
+   "A hollow golden roar",
+   "A dragon-sized roar"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "roar13",
+     0.62,
+     0.68,
+     0.75,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "roar13",
+     0.64,
+     0.64,
+     0.65,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "dr_roar",
+     3.94,
+     0.72,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "dr_roar",
+     2.14,
+     0.68,
+     0.8,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "roar13",
+     0.79,
+     0.29,
+     0.8,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "dr_roar",
+     3.96,
+     0.3,
+     0.85,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "roar13",
+     0.6,
+     0.86,
+     0.55,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "dr_roar",
+     2.1,
+     0.92,
+     0.59,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "thunder_seraph": {
+  "name": "Thunder Seraph",
+  "who": "It holds the sky together",
+  "say": [
+   "A crack of lightning",
+   "Thunder"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "arcrev",
+     0.94,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "arcrev",
+     1.96,
+     0.77,
+     0.9,
+     0.3
+    ],
+    [
+     "Strike",
+     "thdrum",
+     0.45,
+     0.9,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "thdrum",
+     1.52,
+     0.85,
+     1.0,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "arcrev",
+     3.14,
+     0.33,
+     0.95,
+     0.16
+    ],
+    [
+     "Hurt",
+     "thdrum",
+     0.67,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "arcrev",
+     1.96,
+     1.03,
+     0.67,
+     1.1
+    ],
+    [
+     "Dies",
+     "thdrum",
+     1.47,
+     1.15,
+     0.74,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "recording_angel": {
+  "name": "The Recording Angel",
+  "who": "It is crossing them out",
+  "say": [
+   "A long, cold breath",
+   "A whisper going by"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "mbreathS",
+     9.29,
+     0.81,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "mbreathS",
+     16.72,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "gwf13",
+     1.73,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "gwf13",
+     1.74,
+     0.72,
+     0.73,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "mbreathS",
+     9.49,
+     0.34,
+     0.95,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "gwf13",
+     1.91,
+     0.32,
+     0.9,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "mbreathS",
+     11.46,
+     1.03,
+     0.67,
+     1.1
+    ],
+    [
+     "Dies",
+     "gwf13",
+     1.53,
+     0.97,
+     0.63,
+     1.1
+    ]
+   ]
+  }
+ },
+ "weigher_of_souls": {
+  "name": "The Weigher of Souls",
+  "who": "Scales, and no mercy",
+  "say": [
+   "The scales' chains",
+   "A low bowed ring"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "jingle",
+     7.66,
+     0.28,
+     0.5,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "jingle",
+     5.04,
+     0.31,
+     0.5,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "bc17",
+     0.96,
+     0.63,
+     0.7,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "bc17",
+     2.94,
+     0.56,
+     0.7,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "jingle",
+     5.53,
+     0.16,
+     0.53,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "bc17",
+     1.12,
+     0.27,
+     0.74,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "jingle",
+     5.0,
+     0.47,
+     0.37,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "bc17",
+     0.94,
+     0.8,
+     0.52,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "fallen_angel": {
+  "name": "Fallen Angel",
+  "who": "Still fighting",
+  "say": [
+   "A warrior's shout",
+   "A roar of effort"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "mwar2",
+     0.14,
+     0.85,
+     0.95,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "mwar2",
+     0.16,
+     0.81,
+     0.82,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "david",
+     0.64,
+     0.79,
+     0.88,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "david",
+     0.69,
+     0.75,
+     0.76,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "mwar2",
+     0.35,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "david",
+     1.1,
+     0.33,
+     0.93,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "mwar2",
+     0.05,
+     1.07,
+     0.7,
+     1.1
+    ],
+    [
+     "Dies",
+     "david",
+     0.42,
+     1.01,
+     0.65,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "choir_of_eyes": {
+  "name": "Choir of Eyes",
+  "who": "The dead god's last hymn",
+  "say": [
+   "A church choir",
+   "Thin voices, lower"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "choir",
+     0.01,
+     0.72,
+     0.8,
+     0.3
+    ],
+    [
+     "Second strike",
+     "choir",
+     0.01,
+     0.68,
+     0.69,
+     0.3
+    ],
+    [
+     "Strike",
+     "angelic",
+     14.11,
+     0.68,
+     0.75,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "angelic",
+     14.79,
+     0.64,
+     0.75,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "choir",
+     0.06,
+     0.3,
+     0.85,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "angelic",
+     16.43,
+     0.29,
+     0.8,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "choir",
+     0.01,
+     0.92,
+     0.59,
+     1.1
+    ],
+    [
+     "Dies",
+     "angelic",
+     14.79,
+     0.86,
+     0.55,
+     1.1
+    ]
+   ]
+  }
+ },
+ "porter_of_heaven": {
+  "name": "Porter of Heaven",
+  "who": "Keeper of a gate that is gone",
+  "say": [
+   "The gate",
+   "The gate, heavier"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "creepdr",
+     0.12,
+     0.68,
+     0.75,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "creepdr",
+     2.3,
+     0.6,
+     0.75,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "mdsq3",
+     1.48,
+     0.63,
+     0.7,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "mdsq3",
+     3.54,
+     0.59,
+     0.7,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "creepdr",
+     0.29,
+     0.29,
+     0.8,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "mdsq3",
+     1.63,
+     0.27,
+     0.74,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "creepdr",
+     0.1,
+     0.86,
+     0.55,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "mdsq3",
+     1.46,
+     0.8,
+     0.52,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "herald_of_heaven": {
+  "name": "Herald of Heaven",
+  "who": "He was sent to sound the end",
+  "say": [
+   "One blast of a horn",
+   "An Aztec death whistle"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "horn5",
+     0.27,
+     0.9,
+     1.0,
+     0.3
+    ],
+    [
+     "Second strike",
+     "horn5",
+     4.69,
+     0.85,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "whist12",
+     0.65,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "whist12",
+     0.69,
+     0.72,
+     0.73,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "horn5",
+     0.41,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "whist12",
+     0.98,
+     0.32,
+     0.9,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "horn5",
+     4.64,
+     1.15,
+     0.74,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "whist12",
+     0.44,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "putto": {
+  "name": "Putto",
+  "who": "A little bronze cherub",
+  "say": [
+   "Small bells",
+   "A bright chime"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "belltree",
+     1.19,
+     0.63,
+     0.7,
+     0.3
+    ],
+    [
+     "Second strike",
+     "belltree",
+     22.41,
+     0.59,
+     0.7,
+     0.3
+    ],
+    [
+     "Strike",
+     "ebells",
+     7.3,
+     0.99,
+     1.1,
+     0.3
+    ],
+    [
+     "Second strike",
+     "ebells",
+     6.37,
+     0.94,
+     1.1,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "belltree",
+     22.14,
+     0.27,
+     0.74,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "ebells",
+     17.86,
+     0.42,
+     1.17,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "belltree",
+     11.46,
+     0.8,
+     0.52,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "ebells",
+     6.04,
+     1.26,
+     0.81,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "steam_nymph": {
+  "name": "Steam Nymph",
+  "who": "Steam with a voice",
+  "say": [
+   "Real steam",
+   "A soft release"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "steamhot",
+     3.21,
+     0.9,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "steamhot",
+     16.72,
+     0.85,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "steamsh",
+     7.22,
+     0.74,
+     0.85,
+     0.3
+    ],
+    [
+     "Second strike",
+     "steamsh",
+     4.82,
+     0.72,
+     0.85,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "steamhot",
+     3.42,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "steamsh",
+     7.22,
+     0.32,
+     0.9,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "steamhot",
+     12.57,
+     1.15,
+     0.74,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "steamsh",
+     2.38,
+     0.98,
+     0.63,
+     1.1
+    ]
+   ]
+  }
+ },
+ "bellows_imp": {
+  "name": "Bellows Imp",
+  "who": "Small, winged and full of hot air",
+  "say": [
+   "A shrill screech",
+   "A little rasp"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "screech2",
+     0.05,
+     0.77,
+     1.1,
+     0.3
+    ],
+    [
+     "Second strike",
+     "screech2",
+     0.05,
+     0.77,
+     0.95,
+     0.3
+    ],
+    [
+     "Strike",
+     "abs",
+     0.62,
+     0.38,
+     1.05,
+     0.18
+    ],
+    [
+     "Second strike",
+     "abs",
+     1.0,
+     0.34,
+     1.05,
+     0.16
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "screech2",
+     0.32,
+     0.42,
+     1.17,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "abs",
+     0.26,
+     0.26,
+     1.11,
+     0.11
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "screech2",
+     0.05,
+     0.77,
+     0.81,
+     0.7
+    ],
+    [
+     "Dies",
+     "abs",
+     2.31,
+     0.71,
+     0.78,
+     0.69
+    ]
+   ]
+  }
+ },
+ "salamander": {
+  "name": "Salamander",
+  "who": "A lizard that lives in the forge",
+  "say": [
+   "A sizzle",
+   "A hissing snarl"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "sizzdrip",
+     0.15,
+     0.81,
+     0.9,
+     0.3
+    ],
+    [
+     "Second strike",
+     "sizzdrip",
+     2.12,
+     0.77,
+     0.9,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "snarl2",
+     0.14,
+     0.85,
+     0.95,
+     0.3
+    ],
+    [
+     "Second strike",
+     "snarl2",
+     0.14,
+     0.81,
+     0.82,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "sizzdrip",
+     0.01,
+     0.14,
+     0.95,
+     0.08
+    ],
+    [
+     "Hurt",
+     "snarl2",
+     0.28,
+     0.36,
+     1.01,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "sizzdrip",
+     2.08,
+     1.03,
+     0.67,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "snarl2",
+     0.14,
+     1.09,
+     0.7,
+     1.1
+    ]
+   ]
+  }
+ },
+ "cyclops_smith": {
+  "name": "The Sparkblind Smith",
+  "who": "A huge, blind smith",
+  "say": [
+   "A man's grunt, much bigger",
+   "A lunge"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "mgr317",
+     0.18,
+     0.64,
+     0.72,
+     0.3
+    ],
+    [
+     "Second strike",
+     "mgr317",
+     0.21,
+     0.61,
+     0.62,
+     0.3
+    ],
+    [
+     "Strike",
+     "serial",
+     0.01,
+     0.57,
+     0.78,
+     0.3
+    ],
+    [
+     "Second strike",
+     "serial",
+     0.01,
+     0.57,
+     0.67,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "mgr317",
+     0.55,
+     0.27,
+     0.76,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "serial",
+     0.12,
+     0.3,
+     0.83,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "mgr317",
+     0.18,
+     0.64,
+     0.53,
+     0.89
+    ],
+    [
+     "Dies",
+     "serial",
+     0.01,
+     0.57,
+     0.58,
+     0.73
+    ]
+   ]
+  }
+ },
+ "storm_catcher": {
+  "name": "The Storm-Catcher",
+  "who": "He is still holding on",
+  "say": [
+   "A man in agony",
+   "The spire arcing"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "mpain132",
+     0.03,
+     0.73,
+     0.88,
+     0.3
+    ],
+    [
+     "Second strike",
+     "mpain132",
+     0.03,
+     0.73,
+     0.76,
+     0.3
+    ],
+    [
+     "Strike",
+     "arctrans",
+     5.09,
+     0.36,
+     0.8,
+     0.23
+    ],
+    [
+     "Second strike",
+     "arctrans",
+     1.12,
+     0.51,
+     0.8,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "mpain132",
+     0.06,
+     0.33,
+     0.93,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "arctrans",
+     14.87,
+     0.17,
+     0.85,
+     0.1
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "mpain132",
+     0.03,
+     0.73,
+     0.65,
+     0.84
+    ],
+    [
+     "Dies",
+     "arctrans",
+     12.56,
+     0.87,
+     0.59,
+     1.1
+    ]
+   ]
+  }
+ },
+ "fuse_imp": {
+  "name": "Fuse Imp",
+  "who": "A small, gleeful idiot",
+  "say": [
+   "Sneaky little noises",
+   "A tiny grumble"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "cheeky",
+     0.03,
+     0.51,
+     1.1,
+     0.23
+    ],
+    [
+     "Second strike",
+     "cheeky",
+     0.03,
+     0.51,
+     0.95,
+     0.27
+    ],
+    [
+     "Strike",
+     "tiny",
+     2.32,
+     0.58,
+     1.4,
+     0.21
+    ],
+    [
+     "Second strike",
+     "tiny",
+     1.78,
+     0.55,
+     1.4,
+     0.19
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "cheeky",
+     0.12,
+     0.42,
+     1.17,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "tiny",
+     1.14,
+     0.31,
+     1.48,
+     0.1
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "cheeky",
+     0.03,
+     0.51,
+     0.81,
+     0.47
+    ],
+    [
+     "Dies",
+     "tiny",
+     2.91,
+     0.58,
+     1.04,
+     0.42
+    ]
+   ]
+  }
+ },
+ "burning_lung": {
+  "name": "The Burning Lung",
+  "who": "A toad the size of a chapel",
+  "say": [
+   "A croak from a huge chest",
+   "Fire breathed out"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "gravitas",
+     1.8,
+     0.5,
+     0.55,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "gravitas",
+     4.4,
+     0.44,
+     0.55,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "firegrowl",
+     0.19,
+     0.49,
+     0.75,
+     0.3
+    ],
+    [
+     "Second strike",
+     "firegrowl",
+     0.68,
+     0.64,
+     0.75,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "gravitas",
+     1.92,
+     0.21,
+     0.58,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "firegrowl",
+     0.39,
+     0.29,
+     0.8,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "gravitas",
+     1.79,
+     0.63,
+     0.41,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "firegrowl",
+     0.68,
+     0.78,
+     0.55,
+     1.05
+    ]
+   ]
+  }
+ },
+ "steam_wraith": {
+  "name": "Steam Wraith",
+  "who": "It remembers being a man",
+  "say": [
+   "Water on hot iron",
+   "Steam let go, lower"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "pansizz",
+     0.3,
+     0.77,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "pansizz",
+     14.76,
+     0.68,
+     0.85,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "steamsh",
+     7.22,
+     0.54,
+     0.6,
+     0.3
+    ],
+    [
+     "Second strike",
+     "steamsh",
+     4.82,
+     0.51,
+     0.6,
+     0.3
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "pansizz",
+     0.48,
+     0.32,
+     0.9,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "steamsh",
+     7.24,
+     0.23,
+     0.64,
+     0.16
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "pansizz",
+     0.27,
+     0.98,
+     0.63,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "steamsh",
+     2.38,
+     0.69,
+     0.44,
+     1.1
+    ]
+   ]
+  }
+ },
+ "storm_shade": {
+  "name": "Storm Shade",
+  "who": "Lightning that forgot to stop",
+  "say": [
+   "An electric arc",
+   "A deep electric buzz"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "arcground",
+     18.09,
+     0.9,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "arcground",
+     0.15,
+     0.8,
+     1.0,
+     0.3,
+     0.05
+    ],
+    [
+     "Strike",
+     "arcbass",
+     7.77,
+     0.28,
+     1.0,
+     0.14
+    ],
+    [
+     "Second strike",
+     "arcbass",
+     6.86,
+     0.58,
+     1.0,
+     0.29
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "arcground",
+     18.32,
+     0.38,
+     1.06,
+     0.16,
+     0.05
+    ],
+    [
+     "Hurt",
+     "arcbass",
+     7.45,
+     0.32,
+     1.06,
+     0.15
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "arcground",
+     18.07,
+     1.15,
+     0.74,
+     1.1,
+     0.05
+    ],
+    [
+     "Dies",
+     "arcbass",
+     5.05,
+     0.66,
+     0.74,
+     0.67
+    ]
+   ]
+  }
+ },
+ "votive_lamp": {
+  "name": "Votive Skull",
+  "who": "A candle-covered skull",
+  "say": [
+   "Bones clattering",
+   "The candles flare"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "marble",
+     0.21,
+     0.61,
+     1.1,
+     0.2,
+     0.02
+    ],
+    [
+     "Second strike",
+     "marble",
+     0.19,
+     0.68,
+     0.92,
+     0.25,
+     0.02
+    ],
+    [
+     "Strike",
+     "fireburst",
+     4.73,
+     0.89,
+     1.3,
+     0.3
+    ],
+    [
+     "Second strike",
+     "fireburst",
+     5.9,
+     0.52,
+     1.3,
+     0.2
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "marble",
+     0.28,
+     0.35,
+     1.17,
+     0.14,
+     0.015
+    ],
+    [
+     "Hurt",
+     "fireburst",
+     5.62,
+     0.28,
+     1.38,
+     0.1
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "marble",
+     0.1,
+     1.04,
+     0.81,
+     0.8,
+     0.03
+    ],
+    [
+     "Dies",
+     "fireburst",
+     1.91,
+     1.49,
+     0.96,
+     1.1,
+     0.05
+    ]
+   ]
+  }
+ },
+ "spark_swarm": {
+  "name": "Spark Swarm",
+  "who": "A cracked coal and its sparks",
+  "say": [
+   "A spit of sparks",
+   "A harsh sizzle"
+  ],
+  "sounds": {
+   "attack": [
+    [
+     "Strike",
+     "acidh",
+     0.18,
+     0.24,
+     1.1,
+     0.11
+    ],
+    [
+     "Second strike",
+     "acidh",
+     0.18,
+     0.24,
+     0.95,
+     0.13
+    ],
+    [
+     "Strike",
+     "acid2",
+     0.24,
+     1.08,
+     1.2,
+     0.3,
+     0.05
+    ],
+    [
+     "Second strike",
+     "acid2",
+     0.26,
+     1.02,
+     1.03,
+     0.3,
+     0.05
+    ]
+   ],
+   "hurt": [
+    [
+     "Hurt",
+     "acidh",
+     0.18,
+     0.24,
+     1.17,
+     0.11
+    ],
+    [
+     "Hurt",
+     "acid2",
+     0.51,
+     0.46,
+     1.27,
+     0.16,
+     0.05
+    ]
+   ],
+   "death": [
+    [
+     "Dies",
+     "acidh",
+     0.18,
+     0.24,
+     0.81,
+     0.23
+    ],
+    [
+     "Dies",
+     "acid2",
+     0.21,
+     1.38,
+     0.89,
+     1.1,
+     0.05
     ]
    ]
   }

@@ -499,12 +499,12 @@
   "plague_wolf": "plague_wolf",
   "frostbit_leper": "human_male",
   "mold_wight": "undead",
-  "grave_worm": "vermin",
+  "grave_worm": "grave_worm",
   "gravedigger": "human_male",
   "the_swollen": "undead",
   "court_fool": "human_male",
-  "kings_hawk": "bird",
-  "sexton_beetles": "insect",
+  "kings_hawk": "kings_hawk",
+  "sexton_beetles": "sexton_beetles",
   "barrow_mason": "human_male",
   "rat_catcher": "vermin",
   "barrow_thane": "human_male",
@@ -515,16 +515,16 @@
   "rat_king": "vermin",
   "dead_cart": "construct",
   "scalded_attendant": "human_male",
-  "kettle_crab": "aquatic",
+  "kettle_crab": "kettle_crab",
   "boiled_brute": "giant",
   "steam_nymph": "elemental",
-  "bath_leech": "vermin",
+  "bath_leech": "bath_leech",
   "hypocaust_stoker": "human_male",
   "votive_pilgrim": "human_male",
   "physic_of_the_waters": "human_male",
   "lustral_priest": "human_male",
   "lapdog": "lapdog",
-  "hypocaust_roaches": "insect",
+  "hypocaust_roaches": "hypocaust_roaches",
   "pump_mule": "pump_mule",
   "bath_mistress": "human_female",
   "cauldron_bearer": "human_male",
@@ -534,22 +534,22 @@
   "best_families": "human_male",
   "great_copper": "construct",
   "wrecker": "human_male",
-  "shock_eel": "vermin",
-  "storm_harpy": "bird",
-  "tide_crab": "aquatic",
+  "shock_eel": "shock_eel",
+  "storm_harpy": "storm_harpy",
+  "tide_crab": "tide_crab",
   "drowned_bosun": "undead",
   "lantern_cow": "lantern_cow",
   "ship_breaker": "human_male",
-  "storm_petrels": "bird",
+  "storm_petrels": "storm_petrels",
   "rock_octopus": "aquatic",
   "drowned_drummer": "undead",
   "cragsman": "human_male",
   "drowned_merchant": "undead",
   "lighthouse_keeper": "human_male",
-  "harpy_matron": "bird",
+  "harpy_matron": "harpy_matron",
   "gibbeted_wrecker": "undead",
   "strand_wife": "human_female",
-  "thunder_whale": "aquatic",
+  "thunder_whale": "thunder_whale",
   "last_prize": "human_male",
   "wind_seller": "human_male",
   "warden": "undead",
@@ -558,7 +558,7 @@
   "pearl_diver": "human_male",
   "thrall": "undead",
   "siren": "human_female",
-  "eelkin": "vermin",
+  "eelkin": "eelkin",
   "bellringer": "undead",
   "barnacle_knight": "human_male",
   "lamprey": "insect",
@@ -566,23 +566,23 @@
   "hookline": "human_male",
   "weeping_nun": "human_female",
   "anchor_brute": "giant",
-  "crab": "aquatic",
+  "crab": "crab",
   "choirboy": "undead",
   "drowned_king": "undead",
   "bell_below": "construct",
   "mother_of_brine": "insect",
   "frozen_whaler": "aquatic",
-  "rime_gulls": "bird",
+  "rime_gulls": "rime_gulls",
   "ice_eel": "vermin",
   "deck_hand": "undead",
-  "walrus_brute": "aquatic",
+  "walrus_brute": "walrus_brute",
   "powder_monkey": "beast",
-  "sea_lice": "insect",
+  "sea_lice": "sea_lice",
   "capstan_gang": "human_male",
   "sailmaker": "human_male",
   "fleet_marine": "human_male",
   "galley_cook": "human_male",
-  "ice_edge_orca": "aquatic",
+  "ice_edge_orca": "ice_edge_orca",
   "icewed_captain": "human_male",
   "frost_selkie": "aquatic",
   "white_bear": "white_bear",
@@ -613,7 +613,7 @@
   "antlered_mother": "insect",
   "flower_strewer": "human_female",
   "lady_of_the_bower": "human_female",
-  "green_lion": "beast",
+  "green_lion": "green_lion",
   "fungal_husk": "fungal",
   "the_gardener": "human_male",
   "blight_dryad": "fungal",
@@ -623,40 +623,40 @@
   "thorn_knight": "human_male",
   "moth_witch": "insect",
   "scarecrow": "fungal",
-  "blight_snails": "vermin",
+  "blight_snails": "blight_snails",
   "mole_catcher": "human_male",
-  "pond_swan": "bird",
+  "pond_swan": "pond_swan",
   "orchard_picker": "human_male",
   "beekeeper": "human_male",
-  "spire_wasps": "insect",
-  "venom_spider": "insect",
+  "spire_wasps": "spire_wasps",
+  "venom_spider": "venom_spider",
   "puppet_host": "human_male",
-  "galvanic_beetle": "insect",
-  "hive_drone": "insect",
+  "galvanic_beetle": "galvanic_beetle",
+  "hive_drone": "hive_drone",
   "dowser": "human_male",
   "struck_shepherd": "human_male",
   "highwayman": "human_male",
   "tinker": "human_male",
   "road_warden": "human_male",
-  "spire_termites": "insect",
-  "antlion": "insect",
-  "mantis_duelist": "insect",
+  "spire_termites": "spire_termites",
+  "antlion": "antlion",
+  "mantis_duelist": "mantis_duelist",
   "brood_mother": "insect",
   "courier": "human_male",
-  "road_centipede": "insect",
+  "road_centipede": "road_centipede",
   "hive_queen": "insect",
   "procession": "insect",
-  "cicada_under_the_road": "insect",
+  "cicada_under_the_road": "cicada_under_the_road",
   "bog_body": "undead",
   "fen_hag": "human_female",
-  "mire_toad": "vermin",
-  "leech_swarm": "insect",
+  "mire_toad": "mire_toad",
+  "leech_swarm": "leech_swarm",
   "fen_lurker": "human_male",
   "eel_catcher": "vermin",
   "stilt_fowler": "human_male",
   "turf_wife": "human_female",
   "frog_catcher": "vermin",
-  "lantern_gnats": "insect",
+  "lantern_gnats": "lantern_gnats",
   "sin_eater": "human_male",
   "leech_barber": "vermin",
   "bog_troll": "giant",
@@ -665,16 +665,16 @@
   "midden_sow": "midden_sow",
   "mire_mother": "insect",
   "stilt_hall": "construct",
-  "old_heron": "bird",
+  "old_heron": "old_heron",
   "gas_miner": "human_male",
   "brimstone_toad": "vermin",
   "fuse_imp": "elemental",
-  "pit_crawler": "vermin",
+  "pit_crawler": "pit_crawler",
   "canary_priest": "human_male",
   "gas_burner": "human_male",
   "pit_boy": "human_male",
   "timberman": "human_male",
-  "gallery_rats": "vermin",
+  "gallery_rats": "gallery_rats",
   "weighman": "human_male",
   "lamp_room_girl": "human_female",
   "tub_hurrier": "human_male",
@@ -698,23 +698,23 @@
   "censer_deacon": "human_male",
   "candle_wraith": "undead",
   "pyre_knight": "human_male",
-  "belfry_bats": "bird",
+  "belfry_bats": "belfry_bats",
   "familiar": "familiar",
   "faggot_bearer": "human_male",
   "scold": "human_female",
   "ash_pardoner": "human_male",
-  "charred_destrier": "beast",
+  "charred_destrier": "charred_destrier",
   "rime_thrall": "undead",
   "magma_hound": "magma_hound",
   "obsidian_maiden": "human_female",
   "steam_wraith": "elemental",
-  "fissure_worm": "vermin",
+  "fissure_worm": "fissure_worm",
   "fire_setter": "human_male",
   "skald": "human_male",
   "mead_bearer": "human_male",
   "ore_hauler": "human_male",
   "snow_hare": "snow_hare",
-  "pit_adder": "vermin",
+  "pit_adder": "pit_adder",
   "glacier_wolverine": "glacier_wolverine",
   "jotun_thane": "giant",
   "twin_seeress": "human_female",
@@ -730,13 +730,13 @@
   "rime_shade": "undead",
   "ice_fisher": "human_male",
   "hush_child": "human_male",
-  "lemming_drift": "vermin",
+  "lemming_drift": "lemming_drift",
   "lead_dog": "lead_dog",
   "sledge_hauler": "human_male",
   "silent_singers": "human_male",
   "snow_house_builder": "human_male",
   "pale_hunter": "human_male",
-  "void_mammoth": "insect",
+  "void_mammoth": "void_mammoth",
   "drum_seer": "human_male",
   "voiceless_chief": "human_male",
   "cold_star": "celestial",
@@ -757,14 +757,14 @@
   "porter_of_heaven": "celestial",
   "herald_of_heaven": "celestial",
   "putto": "celestial",
-  "scorched_doves": "bird",
+  "scorched_doves": "scorched_doves",
   "throne_lion": "throne_lion",
-  "rift_crawler": "vermin",
+  "rift_crawler": "rift_crawler",
   "star_lighter": "human_male",
   "stopped_pilgrim": "undead",
   "clock_sentry": "construct",
   "gear_spider": "construct",
-  "aurora_moth": "insect",
+  "aurora_moth": "aurora_moth",
   "frozen_halberdier": "human_male",
   "ephemeris_clerk": "human_male",
   "college_tortoise": "college_tortoise",
@@ -780,9 +780,9 @@
   "last_hour": "construct",
   "stilled_college": "construct",
   "great_refractor": "construct",
-  "crypt_rats": "vermin",
-  "ossuary_grub": "insect",
-  "undercroft_bats": "bird",
+  "crypt_rats": "crypt_rats",
+  "ossuary_grub": "ossuary_grub",
+  "undercroft_bats": "undercroft_bats",
   "votive_lamp": "elemental",
   "old_sexton": "human_male"
  },
@@ -33308,6 +33308,2790 @@
    "fallback": "voice.beast.death",
    "status": "final",
    "recipe_hash": "0aa2bf1463"
+  },
+  "voice.charred_destrier.attack": {
+   "bus": "Voice",
+   "desc": "Charred Destrier strikes",
+   "tier": 2,
+   "files": [
+    "voice/charred_destrier/attack/attack_01.wav",
+    "voice/charred_destrier/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.attack",
+   "status": "final",
+   "recipe_hash": "39f288b10d"
+  },
+  "voice.charred_destrier.hurt": {
+   "bus": "Voice",
+   "desc": "Charred Destrier is hurt",
+   "tier": 2,
+   "files": [
+    "voice/charred_destrier/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.hurt",
+   "status": "final",
+   "recipe_hash": "5411116c3e"
+  },
+  "voice.charred_destrier.death": {
+   "bus": "Voice",
+   "desc": "Charred Destrier dies",
+   "tier": 2,
+   "files": [
+    "voice/charred_destrier/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.death",
+   "status": "final",
+   "recipe_hash": "4d5e7b598c"
+  },
+  "voice.green_lion.attack": {
+   "bus": "Voice",
+   "desc": "Green Lion strikes",
+   "tier": 2,
+   "files": [
+    "voice/green_lion/attack/attack_01.wav",
+    "voice/green_lion/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.attack",
+   "status": "final",
+   "recipe_hash": "e580e456e8"
+  },
+  "voice.green_lion.hurt": {
+   "bus": "Voice",
+   "desc": "Green Lion is hurt",
+   "tier": 2,
+   "files": [
+    "voice/green_lion/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.hurt",
+   "status": "final",
+   "recipe_hash": "db2bcb5644"
+  },
+  "voice.green_lion.death": {
+   "bus": "Voice",
+   "desc": "Green Lion dies",
+   "tier": 2,
+   "files": [
+    "voice/green_lion/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.beast.death",
+   "status": "final",
+   "recipe_hash": "a9d36a6784"
+  },
+  "voice.crypt_rats.attack": {
+   "bus": "Voice",
+   "desc": "Crypt Rats strikes",
+   "tier": 2,
+   "files": [
+    "voice/crypt_rats/attack/attack_01.wav",
+    "voice/crypt_rats/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "80b800206c"
+  },
+  "voice.crypt_rats.hurt": {
+   "bus": "Voice",
+   "desc": "Crypt Rats is hurt",
+   "tier": 2,
+   "files": [
+    "voice/crypt_rats/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "500c8dcefd"
+  },
+  "voice.crypt_rats.death": {
+   "bus": "Voice",
+   "desc": "Crypt Rats dies",
+   "tier": 2,
+   "files": [
+    "voice/crypt_rats/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "3546e72c7b"
+  },
+  "voice.gallery_rats.attack": {
+   "bus": "Voice",
+   "desc": "Gallery Rats strikes",
+   "tier": 2,
+   "files": [
+    "voice/gallery_rats/attack/attack_01.wav",
+    "voice/gallery_rats/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "56182601ca"
+  },
+  "voice.gallery_rats.hurt": {
+   "bus": "Voice",
+   "desc": "Gallery Rats is hurt",
+   "tier": 2,
+   "files": [
+    "voice/gallery_rats/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "fa43e2b806"
+  },
+  "voice.gallery_rats.death": {
+   "bus": "Voice",
+   "desc": "Gallery Rats dies",
+   "tier": 2,
+   "files": [
+    "voice/gallery_rats/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "741b3f6edb"
+  },
+  "voice.lemming_drift.attack": {
+   "bus": "Voice",
+   "desc": "Lemming Drift strikes",
+   "tier": 2,
+   "files": [
+    "voice/lemming_drift/attack/attack_01.wav",
+    "voice/lemming_drift/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "373897c3ef"
+  },
+  "voice.lemming_drift.hurt": {
+   "bus": "Voice",
+   "desc": "Lemming Drift is hurt",
+   "tier": 2,
+   "files": [
+    "voice/lemming_drift/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "69e88ea0b9"
+  },
+  "voice.lemming_drift.death": {
+   "bus": "Voice",
+   "desc": "Lemming Drift dies",
+   "tier": 2,
+   "files": [
+    "voice/lemming_drift/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "f3b7220870"
+  },
+  "voice.grave_worm.attack": {
+   "bus": "Voice",
+   "desc": "Grave Worm strikes",
+   "tier": 2,
+   "files": [
+    "voice/grave_worm/attack/attack_01.wav",
+    "voice/grave_worm/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "f3164ae581"
+  },
+  "voice.grave_worm.hurt": {
+   "bus": "Voice",
+   "desc": "Grave Worm is hurt",
+   "tier": 2,
+   "files": [
+    "voice/grave_worm/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "8999c77bca"
+  },
+  "voice.grave_worm.death": {
+   "bus": "Voice",
+   "desc": "Grave Worm dies",
+   "tier": 2,
+   "files": [
+    "voice/grave_worm/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "711cfaf32d"
+  },
+  "voice.ossuary_grub.attack": {
+   "bus": "Voice",
+   "desc": "Ossuary Grub strikes",
+   "tier": 2,
+   "files": [
+    "voice/ossuary_grub/attack/attack_01.wav",
+    "voice/ossuary_grub/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "d232ad87c1"
+  },
+  "voice.ossuary_grub.hurt": {
+   "bus": "Voice",
+   "desc": "Ossuary Grub is hurt",
+   "tier": 2,
+   "files": [
+    "voice/ossuary_grub/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "2284571374"
+  },
+  "voice.ossuary_grub.death": {
+   "bus": "Voice",
+   "desc": "Ossuary Grub dies",
+   "tier": 2,
+   "files": [
+    "voice/ossuary_grub/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "e0f28c39f1"
+  },
+  "voice.bath_leech.attack": {
+   "bus": "Voice",
+   "desc": "Bath Leech strikes",
+   "tier": 2,
+   "files": [
+    "voice/bath_leech/attack/attack_01.wav",
+    "voice/bath_leech/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "961a295df6"
+  },
+  "voice.bath_leech.hurt": {
+   "bus": "Voice",
+   "desc": "Bath Leech is hurt",
+   "tier": 2,
+   "files": [
+    "voice/bath_leech/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "7f783a67a2"
+  },
+  "voice.bath_leech.death": {
+   "bus": "Voice",
+   "desc": "Bath Leech dies",
+   "tier": 2,
+   "files": [
+    "voice/bath_leech/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "13580be10b"
+  },
+  "voice.leech_swarm.attack": {
+   "bus": "Voice",
+   "desc": "Leech Swarm strikes",
+   "tier": 2,
+   "files": [
+    "voice/leech_swarm/attack/attack_01.wav",
+    "voice/leech_swarm/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "018ad450ab"
+  },
+  "voice.leech_swarm.hurt": {
+   "bus": "Voice",
+   "desc": "Leech Swarm is hurt",
+   "tier": 2,
+   "files": [
+    "voice/leech_swarm/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "72d9081a08"
+  },
+  "voice.leech_swarm.death": {
+   "bus": "Voice",
+   "desc": "Leech Swarm dies",
+   "tier": 2,
+   "files": [
+    "voice/leech_swarm/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "c54af9fc03"
+  },
+  "voice.blight_snails.attack": {
+   "bus": "Voice",
+   "desc": "Blight Snails strikes",
+   "tier": 2,
+   "files": [
+    "voice/blight_snails/attack/attack_01.wav",
+    "voice/blight_snails/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "b8cd66d2d9"
+  },
+  "voice.blight_snails.hurt": {
+   "bus": "Voice",
+   "desc": "Blight Snails is hurt",
+   "tier": 2,
+   "files": [
+    "voice/blight_snails/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "c1bc7bdd30"
+  },
+  "voice.blight_snails.death": {
+   "bus": "Voice",
+   "desc": "Blight Snails dies",
+   "tier": 2,
+   "files": [
+    "voice/blight_snails/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "f0033d48eb"
+  },
+  "voice.shock_eel.attack": {
+   "bus": "Voice",
+   "desc": "Shock Eel strikes",
+   "tier": 2,
+   "files": [
+    "voice/shock_eel/attack/attack_01.wav",
+    "voice/shock_eel/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "b5c50f0af9"
+  },
+  "voice.shock_eel.hurt": {
+   "bus": "Voice",
+   "desc": "Shock Eel is hurt",
+   "tier": 2,
+   "files": [
+    "voice/shock_eel/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "24b55365f3"
+  },
+  "voice.shock_eel.death": {
+   "bus": "Voice",
+   "desc": "Shock Eel dies",
+   "tier": 2,
+   "files": [
+    "voice/shock_eel/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "827f1227f1"
+  },
+  "voice.eelkin.attack": {
+   "bus": "Voice",
+   "desc": "Eel-kin Biter strikes",
+   "tier": 2,
+   "files": [
+    "voice/eelkin/attack/attack_01.wav",
+    "voice/eelkin/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "a0d2cde7be"
+  },
+  "voice.eelkin.hurt": {
+   "bus": "Voice",
+   "desc": "Eel-kin Biter is hurt",
+   "tier": 2,
+   "files": [
+    "voice/eelkin/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "8fe541d62a"
+  },
+  "voice.eelkin.death": {
+   "bus": "Voice",
+   "desc": "Eel-kin Biter dies",
+   "tier": 2,
+   "files": [
+    "voice/eelkin/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "0425f13867"
+  },
+  "voice.fissure_worm.attack": {
+   "bus": "Voice",
+   "desc": "Fissure Worm strikes",
+   "tier": 2,
+   "files": [
+    "voice/fissure_worm/attack/attack_01.wav",
+    "voice/fissure_worm/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "3ad1e34b0b"
+  },
+  "voice.fissure_worm.hurt": {
+   "bus": "Voice",
+   "desc": "Fissure Worm is hurt",
+   "tier": 2,
+   "files": [
+    "voice/fissure_worm/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "196db75935"
+  },
+  "voice.fissure_worm.death": {
+   "bus": "Voice",
+   "desc": "Fissure Worm dies",
+   "tier": 2,
+   "files": [
+    "voice/fissure_worm/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "a6b8222e5f"
+  },
+  "voice.mire_toad.attack": {
+   "bus": "Voice",
+   "desc": "Mire Toad strikes",
+   "tier": 2,
+   "files": [
+    "voice/mire_toad/attack/attack_01.wav",
+    "voice/mire_toad/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "323a43261e"
+  },
+  "voice.mire_toad.hurt": {
+   "bus": "Voice",
+   "desc": "Mire Toad is hurt",
+   "tier": 2,
+   "files": [
+    "voice/mire_toad/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "d85aa70090"
+  },
+  "voice.mire_toad.death": {
+   "bus": "Voice",
+   "desc": "Mire Toad dies",
+   "tier": 2,
+   "files": [
+    "voice/mire_toad/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "95dfd19f20"
+  },
+  "voice.pit_adder.attack": {
+   "bus": "Voice",
+   "desc": "Pit Adder strikes",
+   "tier": 2,
+   "files": [
+    "voice/pit_adder/attack/attack_01.wav",
+    "voice/pit_adder/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "1b90560586"
+  },
+  "voice.pit_adder.hurt": {
+   "bus": "Voice",
+   "desc": "Pit Adder is hurt",
+   "tier": 2,
+   "files": [
+    "voice/pit_adder/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "9bf22c7c9d"
+  },
+  "voice.pit_adder.death": {
+   "bus": "Voice",
+   "desc": "Pit Adder dies",
+   "tier": 2,
+   "files": [
+    "voice/pit_adder/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "c5e09146d7"
+  },
+  "voice.rift_crawler.attack": {
+   "bus": "Voice",
+   "desc": "Rift Crawler strikes",
+   "tier": 2,
+   "files": [
+    "voice/rift_crawler/attack/attack_01.wav",
+    "voice/rift_crawler/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "6a6f1c6a90"
+  },
+  "voice.rift_crawler.hurt": {
+   "bus": "Voice",
+   "desc": "Rift Crawler is hurt",
+   "tier": 2,
+   "files": [
+    "voice/rift_crawler/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "8dd41d2b6e"
+  },
+  "voice.rift_crawler.death": {
+   "bus": "Voice",
+   "desc": "Rift Crawler dies",
+   "tier": 2,
+   "files": [
+    "voice/rift_crawler/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "a43163061d"
+  },
+  "voice.kings_hawk.attack": {
+   "bus": "Voice",
+   "desc": "The King's Hawk strikes",
+   "tier": 2,
+   "files": [
+    "voice/kings_hawk/attack/attack_01.wav",
+    "voice/kings_hawk/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "74ec7496b9"
+  },
+  "voice.kings_hawk.hurt": {
+   "bus": "Voice",
+   "desc": "The King's Hawk is hurt",
+   "tier": 2,
+   "files": [
+    "voice/kings_hawk/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "a137736603"
+  },
+  "voice.kings_hawk.death": {
+   "bus": "Voice",
+   "desc": "The King's Hawk dies",
+   "tier": 2,
+   "files": [
+    "voice/kings_hawk/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "7b6162ea13"
+  },
+  "voice.storm_harpy.attack": {
+   "bus": "Voice",
+   "desc": "Storm Harpy strikes",
+   "tier": 2,
+   "files": [
+    "voice/storm_harpy/attack/attack_01.wav",
+    "voice/storm_harpy/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "4adfc4d9c2"
+  },
+  "voice.storm_harpy.hurt": {
+   "bus": "Voice",
+   "desc": "Storm Harpy is hurt",
+   "tier": 2,
+   "files": [
+    "voice/storm_harpy/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "647f2865ed"
+  },
+  "voice.storm_harpy.death": {
+   "bus": "Voice",
+   "desc": "Storm Harpy dies",
+   "tier": 2,
+   "files": [
+    "voice/storm_harpy/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "7f8b2c1131"
+  },
+  "voice.harpy_matron.attack": {
+   "bus": "Voice",
+   "desc": "Harpy Matron strikes",
+   "tier": 2,
+   "files": [
+    "voice/harpy_matron/attack/attack_01.wav",
+    "voice/harpy_matron/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "c219d991be"
+  },
+  "voice.harpy_matron.hurt": {
+   "bus": "Voice",
+   "desc": "Harpy Matron is hurt",
+   "tier": 2,
+   "files": [
+    "voice/harpy_matron/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "9fdf5e21bb"
+  },
+  "voice.harpy_matron.death": {
+   "bus": "Voice",
+   "desc": "Harpy Matron dies",
+   "tier": 2,
+   "files": [
+    "voice/harpy_matron/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "89da9da1fd"
+  },
+  "voice.storm_petrels.attack": {
+   "bus": "Voice",
+   "desc": "Storm Petrels strikes",
+   "tier": 2,
+   "files": [
+    "voice/storm_petrels/attack/attack_01.wav",
+    "voice/storm_petrels/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "c94855e431"
+  },
+  "voice.storm_petrels.hurt": {
+   "bus": "Voice",
+   "desc": "Storm Petrels is hurt",
+   "tier": 2,
+   "files": [
+    "voice/storm_petrels/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "3cd1c9930d"
+  },
+  "voice.storm_petrels.death": {
+   "bus": "Voice",
+   "desc": "Storm Petrels dies",
+   "tier": 2,
+   "files": [
+    "voice/storm_petrels/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "75001bd6d3"
+  },
+  "voice.rime_gulls.attack": {
+   "bus": "Voice",
+   "desc": "Rime Gulls strikes",
+   "tier": 2,
+   "files": [
+    "voice/rime_gulls/attack/attack_01.wav",
+    "voice/rime_gulls/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "08b7268b1a"
+  },
+  "voice.rime_gulls.hurt": {
+   "bus": "Voice",
+   "desc": "Rime Gulls is hurt",
+   "tier": 2,
+   "files": [
+    "voice/rime_gulls/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "5272520c38"
+  },
+  "voice.rime_gulls.death": {
+   "bus": "Voice",
+   "desc": "Rime Gulls dies",
+   "tier": 2,
+   "files": [
+    "voice/rime_gulls/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "6d6992b609"
+  },
+  "voice.pond_swan.attack": {
+   "bus": "Voice",
+   "desc": "Pond Swan strikes",
+   "tier": 2,
+   "files": [
+    "voice/pond_swan/attack/attack_01.wav",
+    "voice/pond_swan/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "8841914475"
+  },
+  "voice.pond_swan.hurt": {
+   "bus": "Voice",
+   "desc": "Pond Swan is hurt",
+   "tier": 2,
+   "files": [
+    "voice/pond_swan/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "26e36ce353"
+  },
+  "voice.pond_swan.death": {
+   "bus": "Voice",
+   "desc": "Pond Swan dies",
+   "tier": 2,
+   "files": [
+    "voice/pond_swan/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "742be59c88"
+  },
+  "voice.old_heron.attack": {
+   "bus": "Voice",
+   "desc": "The Old Heron strikes",
+   "tier": 2,
+   "files": [
+    "voice/old_heron/attack/attack_01.wav",
+    "voice/old_heron/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "f5cf782c0c"
+  },
+  "voice.old_heron.hurt": {
+   "bus": "Voice",
+   "desc": "The Old Heron is hurt",
+   "tier": 2,
+   "files": [
+    "voice/old_heron/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "acfb5c148c"
+  },
+  "voice.old_heron.death": {
+   "bus": "Voice",
+   "desc": "The Old Heron dies",
+   "tier": 2,
+   "files": [
+    "voice/old_heron/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "b078e229c9"
+  },
+  "voice.scorched_doves.attack": {
+   "bus": "Voice",
+   "desc": "Scorched Doves strikes",
+   "tier": 2,
+   "files": [
+    "voice/scorched_doves/attack/attack_01.wav",
+    "voice/scorched_doves/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "71ec8482ef"
+  },
+  "voice.scorched_doves.hurt": {
+   "bus": "Voice",
+   "desc": "Scorched Doves is hurt",
+   "tier": 2,
+   "files": [
+    "voice/scorched_doves/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "a2a73b3b97"
+  },
+  "voice.scorched_doves.death": {
+   "bus": "Voice",
+   "desc": "Scorched Doves dies",
+   "tier": 2,
+   "files": [
+    "voice/scorched_doves/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "bcae196805"
+  },
+  "voice.belfry_bats.attack": {
+   "bus": "Voice",
+   "desc": "Belfry Bats strikes",
+   "tier": 2,
+   "files": [
+    "voice/belfry_bats/attack/attack_01.wav",
+    "voice/belfry_bats/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "e273f2003c"
+  },
+  "voice.belfry_bats.hurt": {
+   "bus": "Voice",
+   "desc": "Belfry Bats is hurt",
+   "tier": 2,
+   "files": [
+    "voice/belfry_bats/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "099e84fc85"
+  },
+  "voice.belfry_bats.death": {
+   "bus": "Voice",
+   "desc": "Belfry Bats dies",
+   "tier": 2,
+   "files": [
+    "voice/belfry_bats/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "077a307682"
+  },
+  "voice.undercroft_bats.attack": {
+   "bus": "Voice",
+   "desc": "Undercroft Bats strikes",
+   "tier": 2,
+   "files": [
+    "voice/undercroft_bats/attack/attack_01.wav",
+    "voice/undercroft_bats/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.attack",
+   "status": "final",
+   "recipe_hash": "1f178fcd39"
+  },
+  "voice.undercroft_bats.hurt": {
+   "bus": "Voice",
+   "desc": "Undercroft Bats is hurt",
+   "tier": 2,
+   "files": [
+    "voice/undercroft_bats/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.hurt",
+   "status": "final",
+   "recipe_hash": "82708f7d55"
+  },
+  "voice.undercroft_bats.death": {
+   "bus": "Voice",
+   "desc": "Undercroft Bats dies",
+   "tier": 2,
+   "files": [
+    "voice/undercroft_bats/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.bird.death",
+   "status": "final",
+   "recipe_hash": "4df8a4581d"
+  },
+  "voice.sexton_beetles.attack": {
+   "bus": "Voice",
+   "desc": "Sexton Beetles strikes",
+   "tier": 2,
+   "files": [
+    "voice/sexton_beetles/attack/attack_01.wav",
+    "voice/sexton_beetles/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "f6534086ed"
+  },
+  "voice.sexton_beetles.hurt": {
+   "bus": "Voice",
+   "desc": "Sexton Beetles is hurt",
+   "tier": 2,
+   "files": [
+    "voice/sexton_beetles/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "15ee4b345a"
+  },
+  "voice.sexton_beetles.death": {
+   "bus": "Voice",
+   "desc": "Sexton Beetles dies",
+   "tier": 2,
+   "files": [
+    "voice/sexton_beetles/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "c620898883"
+  },
+  "voice.hypocaust_roaches.attack": {
+   "bus": "Voice",
+   "desc": "Hypocaust Roaches strikes",
+   "tier": 2,
+   "files": [
+    "voice/hypocaust_roaches/attack/attack_01.wav",
+    "voice/hypocaust_roaches/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "a207209639"
+  },
+  "voice.hypocaust_roaches.hurt": {
+   "bus": "Voice",
+   "desc": "Hypocaust Roaches is hurt",
+   "tier": 2,
+   "files": [
+    "voice/hypocaust_roaches/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "ad56e4402f"
+  },
+  "voice.hypocaust_roaches.death": {
+   "bus": "Voice",
+   "desc": "Hypocaust Roaches dies",
+   "tier": 2,
+   "files": [
+    "voice/hypocaust_roaches/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "5ec21b8fd8"
+  },
+  "voice.sea_lice.attack": {
+   "bus": "Voice",
+   "desc": "Sea Lice strikes",
+   "tier": 2,
+   "files": [
+    "voice/sea_lice/attack/attack_01.wav",
+    "voice/sea_lice/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "38a1f5d83d"
+  },
+  "voice.sea_lice.hurt": {
+   "bus": "Voice",
+   "desc": "Sea Lice is hurt",
+   "tier": 2,
+   "files": [
+    "voice/sea_lice/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "94b8b65490"
+  },
+  "voice.sea_lice.death": {
+   "bus": "Voice",
+   "desc": "Sea Lice dies",
+   "tier": 2,
+   "files": [
+    "voice/sea_lice/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "0e457f144e"
+  },
+  "voice.pit_crawler.attack": {
+   "bus": "Voice",
+   "desc": "Pit Crawler strikes",
+   "tier": 2,
+   "files": [
+    "voice/pit_crawler/attack/attack_01.wav",
+    "voice/pit_crawler/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.attack",
+   "status": "final",
+   "recipe_hash": "d4a9dd8fb0"
+  },
+  "voice.pit_crawler.hurt": {
+   "bus": "Voice",
+   "desc": "Pit Crawler is hurt",
+   "tier": 2,
+   "files": [
+    "voice/pit_crawler/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.hurt",
+   "status": "final",
+   "recipe_hash": "acd3d41d1d"
+  },
+  "voice.pit_crawler.death": {
+   "bus": "Voice",
+   "desc": "Pit Crawler dies",
+   "tier": 2,
+   "files": [
+    "voice/pit_crawler/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.vermin.death",
+   "status": "final",
+   "recipe_hash": "ace79e7709"
+  },
+  "voice.road_centipede.attack": {
+   "bus": "Voice",
+   "desc": "Road Centipede strikes",
+   "tier": 2,
+   "files": [
+    "voice/road_centipede/attack/attack_01.wav",
+    "voice/road_centipede/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "9c73d80c25"
+  },
+  "voice.road_centipede.hurt": {
+   "bus": "Voice",
+   "desc": "Road Centipede is hurt",
+   "tier": 2,
+   "files": [
+    "voice/road_centipede/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "e3c36786a3"
+  },
+  "voice.road_centipede.death": {
+   "bus": "Voice",
+   "desc": "Road Centipede dies",
+   "tier": 2,
+   "files": [
+    "voice/road_centipede/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "069ae6d930"
+  },
+  "voice.venom_spider.attack": {
+   "bus": "Voice",
+   "desc": "Venom Spider strikes",
+   "tier": 2,
+   "files": [
+    "voice/venom_spider/attack/attack_01.wav",
+    "voice/venom_spider/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "5062e1ace0"
+  },
+  "voice.venom_spider.hurt": {
+   "bus": "Voice",
+   "desc": "Venom Spider is hurt",
+   "tier": 2,
+   "files": [
+    "voice/venom_spider/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "5c2f34c340"
+  },
+  "voice.venom_spider.death": {
+   "bus": "Voice",
+   "desc": "Venom Spider dies",
+   "tier": 2,
+   "files": [
+    "voice/venom_spider/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "0d290ea0d3"
+  },
+  "voice.galvanic_beetle.attack": {
+   "bus": "Voice",
+   "desc": "Galvanic Beetle strikes",
+   "tier": 2,
+   "files": [
+    "voice/galvanic_beetle/attack/attack_01.wav",
+    "voice/galvanic_beetle/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "7fd4f18889"
+  },
+  "voice.galvanic_beetle.hurt": {
+   "bus": "Voice",
+   "desc": "Galvanic Beetle is hurt",
+   "tier": 2,
+   "files": [
+    "voice/galvanic_beetle/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "ef6e6c075d"
+  },
+  "voice.galvanic_beetle.death": {
+   "bus": "Voice",
+   "desc": "Galvanic Beetle dies",
+   "tier": 2,
+   "files": [
+    "voice/galvanic_beetle/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "2a749ec2c1"
+  },
+  "voice.spire_termites.attack": {
+   "bus": "Voice",
+   "desc": "Spire Termites strikes",
+   "tier": 2,
+   "files": [
+    "voice/spire_termites/attack/attack_01.wav",
+    "voice/spire_termites/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "80a5aa8582"
+  },
+  "voice.spire_termites.hurt": {
+   "bus": "Voice",
+   "desc": "Spire Termites is hurt",
+   "tier": 2,
+   "files": [
+    "voice/spire_termites/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "8d8ad9cbfc"
+  },
+  "voice.spire_termites.death": {
+   "bus": "Voice",
+   "desc": "Spire Termites dies",
+   "tier": 2,
+   "files": [
+    "voice/spire_termites/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "5b9f1d16f8"
+  },
+  "voice.antlion.attack": {
+   "bus": "Voice",
+   "desc": "Antlion strikes",
+   "tier": 2,
+   "files": [
+    "voice/antlion/attack/attack_01.wav",
+    "voice/antlion/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "05447362ac"
+  },
+  "voice.antlion.hurt": {
+   "bus": "Voice",
+   "desc": "Antlion is hurt",
+   "tier": 2,
+   "files": [
+    "voice/antlion/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "c84321b18b"
+  },
+  "voice.antlion.death": {
+   "bus": "Voice",
+   "desc": "Antlion dies",
+   "tier": 2,
+   "files": [
+    "voice/antlion/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "4f3f1c9678"
+  },
+  "voice.mantis_duelist.attack": {
+   "bus": "Voice",
+   "desc": "Mantis Duelist strikes",
+   "tier": 2,
+   "files": [
+    "voice/mantis_duelist/attack/attack_01.wav",
+    "voice/mantis_duelist/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "cbb6f58c15"
+  },
+  "voice.mantis_duelist.hurt": {
+   "bus": "Voice",
+   "desc": "Mantis Duelist is hurt",
+   "tier": 2,
+   "files": [
+    "voice/mantis_duelist/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "93385b8c5a"
+  },
+  "voice.mantis_duelist.death": {
+   "bus": "Voice",
+   "desc": "Mantis Duelist dies",
+   "tier": 2,
+   "files": [
+    "voice/mantis_duelist/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "6a79821be4"
+  },
+  "voice.spire_wasps.attack": {
+   "bus": "Voice",
+   "desc": "Spire Wasps strikes",
+   "tier": 2,
+   "files": [
+    "voice/spire_wasps/attack/attack_01.wav",
+    "voice/spire_wasps/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "c0c21f26c2"
+  },
+  "voice.spire_wasps.hurt": {
+   "bus": "Voice",
+   "desc": "Spire Wasps is hurt",
+   "tier": 2,
+   "files": [
+    "voice/spire_wasps/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "2ac57300e9"
+  },
+  "voice.spire_wasps.death": {
+   "bus": "Voice",
+   "desc": "Spire Wasps dies",
+   "tier": 2,
+   "files": [
+    "voice/spire_wasps/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "c724b5aa1a"
+  },
+  "voice.hive_drone.attack": {
+   "bus": "Voice",
+   "desc": "Hive Drone strikes",
+   "tier": 2,
+   "files": [
+    "voice/hive_drone/attack/attack_01.wav",
+    "voice/hive_drone/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "1e39907672"
+  },
+  "voice.hive_drone.hurt": {
+   "bus": "Voice",
+   "desc": "Hive Drone is hurt",
+   "tier": 2,
+   "files": [
+    "voice/hive_drone/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "f7b9a1e11c"
+  },
+  "voice.hive_drone.death": {
+   "bus": "Voice",
+   "desc": "Hive Drone dies",
+   "tier": 2,
+   "files": [
+    "voice/hive_drone/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "83ff390a4e"
+  },
+  "voice.lantern_gnats.attack": {
+   "bus": "Voice",
+   "desc": "Lantern Gnats strikes",
+   "tier": 2,
+   "files": [
+    "voice/lantern_gnats/attack/attack_01.wav",
+    "voice/lantern_gnats/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "88cf7df44c"
+  },
+  "voice.lantern_gnats.hurt": {
+   "bus": "Voice",
+   "desc": "Lantern Gnats is hurt",
+   "tier": 2,
+   "files": [
+    "voice/lantern_gnats/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "c75b8bf8b0"
+  },
+  "voice.lantern_gnats.death": {
+   "bus": "Voice",
+   "desc": "Lantern Gnats dies",
+   "tier": 2,
+   "files": [
+    "voice/lantern_gnats/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "c55d314994"
+  },
+  "voice.aurora_moth.attack": {
+   "bus": "Voice",
+   "desc": "Aurora Moth strikes",
+   "tier": 2,
+   "files": [
+    "voice/aurora_moth/attack/attack_01.wav",
+    "voice/aurora_moth/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "d825ef542b"
+  },
+  "voice.aurora_moth.hurt": {
+   "bus": "Voice",
+   "desc": "Aurora Moth is hurt",
+   "tier": 2,
+   "files": [
+    "voice/aurora_moth/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "565d3e47a3"
+  },
+  "voice.aurora_moth.death": {
+   "bus": "Voice",
+   "desc": "Aurora Moth dies",
+   "tier": 2,
+   "files": [
+    "voice/aurora_moth/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "e870c0cba4"
+  },
+  "voice.cicada_under_the_road.attack": {
+   "bus": "Voice",
+   "desc": "The Cicada Under the Road strikes",
+   "tier": 2,
+   "files": [
+    "voice/cicada_under_the_road/attack/attack_01.wav",
+    "voice/cicada_under_the_road/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "d7b15b9458"
+  },
+  "voice.cicada_under_the_road.hurt": {
+   "bus": "Voice",
+   "desc": "The Cicada Under the Road is hurt",
+   "tier": 2,
+   "files": [
+    "voice/cicada_under_the_road/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "b63d6b8458"
+  },
+  "voice.cicada_under_the_road.death": {
+   "bus": "Voice",
+   "desc": "The Cicada Under the Road dies",
+   "tier": 2,
+   "files": [
+    "voice/cicada_under_the_road/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "cdecfac0d2"
+  },
+  "voice.kettle_crab.attack": {
+   "bus": "Voice",
+   "desc": "Kettle Crab strikes",
+   "tier": 2,
+   "files": [
+    "voice/kettle_crab/attack/attack_01.wav",
+    "voice/kettle_crab/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.attack",
+   "status": "final",
+   "recipe_hash": "e7e6bb3e95"
+  },
+  "voice.kettle_crab.hurt": {
+   "bus": "Voice",
+   "desc": "Kettle Crab is hurt",
+   "tier": 2,
+   "files": [
+    "voice/kettle_crab/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.hurt",
+   "status": "final",
+   "recipe_hash": "6c2b9d09e7"
+  },
+  "voice.kettle_crab.death": {
+   "bus": "Voice",
+   "desc": "Kettle Crab dies",
+   "tier": 2,
+   "files": [
+    "voice/kettle_crab/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.death",
+   "status": "final",
+   "recipe_hash": "de0581cb47"
+  },
+  "voice.tide_crab.attack": {
+   "bus": "Voice",
+   "desc": "Tide Crab strikes",
+   "tier": 2,
+   "files": [
+    "voice/tide_crab/attack/attack_01.wav",
+    "voice/tide_crab/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.attack",
+   "status": "final",
+   "recipe_hash": "d05669daaa"
+  },
+  "voice.tide_crab.hurt": {
+   "bus": "Voice",
+   "desc": "Tide Crab is hurt",
+   "tier": 2,
+   "files": [
+    "voice/tide_crab/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.hurt",
+   "status": "final",
+   "recipe_hash": "b189fc9741"
+  },
+  "voice.tide_crab.death": {
+   "bus": "Voice",
+   "desc": "Tide Crab dies",
+   "tier": 2,
+   "files": [
+    "voice/tide_crab/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.death",
+   "status": "final",
+   "recipe_hash": "5bc438c5cf"
+  },
+  "voice.crab.attack": {
+   "bus": "Voice",
+   "desc": "Wreck Crab strikes",
+   "tier": 2,
+   "files": [
+    "voice/crab/attack/attack_01.wav",
+    "voice/crab/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.attack",
+   "status": "final",
+   "recipe_hash": "3d7f759af7"
+  },
+  "voice.crab.hurt": {
+   "bus": "Voice",
+   "desc": "Wreck Crab is hurt",
+   "tier": 2,
+   "files": [
+    "voice/crab/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.hurt",
+   "status": "final",
+   "recipe_hash": "cc76863004"
+  },
+  "voice.crab.death": {
+   "bus": "Voice",
+   "desc": "Wreck Crab dies",
+   "tier": 2,
+   "files": [
+    "voice/crab/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.death",
+   "status": "final",
+   "recipe_hash": "3557278c1b"
+  },
+  "voice.walrus_brute.attack": {
+   "bus": "Voice",
+   "desc": "Walrus Brute strikes",
+   "tier": 2,
+   "files": [
+    "voice/walrus_brute/attack/attack_01.wav",
+    "voice/walrus_brute/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.attack",
+   "status": "final",
+   "recipe_hash": "6f04115bcd"
+  },
+  "voice.walrus_brute.hurt": {
+   "bus": "Voice",
+   "desc": "Walrus Brute is hurt",
+   "tier": 2,
+   "files": [
+    "voice/walrus_brute/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.hurt",
+   "status": "final",
+   "recipe_hash": "069d7f6ef8"
+  },
+  "voice.walrus_brute.death": {
+   "bus": "Voice",
+   "desc": "Walrus Brute dies",
+   "tier": 2,
+   "files": [
+    "voice/walrus_brute/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.death",
+   "status": "final",
+   "recipe_hash": "5615eba106"
+  },
+  "voice.ice_edge_orca.attack": {
+   "bus": "Voice",
+   "desc": "Ice-Edge Orca strikes",
+   "tier": 2,
+   "files": [
+    "voice/ice_edge_orca/attack/attack_01.wav",
+    "voice/ice_edge_orca/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.attack",
+   "status": "final",
+   "recipe_hash": "a6fd110805"
+  },
+  "voice.ice_edge_orca.hurt": {
+   "bus": "Voice",
+   "desc": "Ice-Edge Orca is hurt",
+   "tier": 2,
+   "files": [
+    "voice/ice_edge_orca/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.hurt",
+   "status": "final",
+   "recipe_hash": "e574a70ec4"
+  },
+  "voice.ice_edge_orca.death": {
+   "bus": "Voice",
+   "desc": "Ice-Edge Orca dies",
+   "tier": 2,
+   "files": [
+    "voice/ice_edge_orca/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.death",
+   "status": "final",
+   "recipe_hash": "cda3aec774"
+  },
+  "voice.thunder_whale.attack": {
+   "bus": "Voice",
+   "desc": "The Thunder Whale strikes",
+   "tier": 2,
+   "files": [
+    "voice/thunder_whale/attack/attack_01.wav",
+    "voice/thunder_whale/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.attack",
+   "status": "final",
+   "recipe_hash": "6233db7e75"
+  },
+  "voice.thunder_whale.hurt": {
+   "bus": "Voice",
+   "desc": "The Thunder Whale is hurt",
+   "tier": 2,
+   "files": [
+    "voice/thunder_whale/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.hurt",
+   "status": "final",
+   "recipe_hash": "6d6e34ed16"
+  },
+  "voice.thunder_whale.death": {
+   "bus": "Voice",
+   "desc": "The Thunder Whale dies",
+   "tier": 2,
+   "files": [
+    "voice/thunder_whale/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.aquatic.death",
+   "status": "final",
+   "recipe_hash": "6aee92f3ae"
+  },
+  "voice.void_mammoth.attack": {
+   "bus": "Voice",
+   "desc": "Void Mammoth strikes",
+   "tier": 2,
+   "files": [
+    "voice/void_mammoth/attack/attack_01.wav",
+    "voice/void_mammoth/attack/attack_02.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.attack",
+   "status": "final",
+   "recipe_hash": "830aa249a4"
+  },
+  "voice.void_mammoth.hurt": {
+   "bus": "Voice",
+   "desc": "Void Mammoth is hurt",
+   "tier": 2,
+   "files": [
+    "voice/void_mammoth/hurt/hurt_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.hurt",
+   "status": "final",
+   "recipe_hash": "48c19a1e35"
+  },
+  "voice.void_mammoth.death": {
+   "bus": "Voice",
+   "desc": "Void Mammoth dies",
+   "tier": 2,
+   "files": [
+    "voice/void_mammoth/death/death_01.wav"
+   ],
+   "vol_db": -2.0,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "vol_jitter_db": 1.0,
+   "max_poly": 4,
+   "cooldown": 0.03,
+   "fallback": "voice.insect.death",
+   "status": "final",
+   "recipe_hash": "67d795e73a"
   }
  },
  "hero_voices": {
