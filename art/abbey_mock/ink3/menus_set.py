@@ -39,7 +39,11 @@ def shoot_(S, sc, spp): return S.shot(sc, W, spp=spp).astype(np.float32)
 def hall(world, sc, spp):
     swap(world); cam = dict(FRONT, cx=0.) if world == 'great' else FRONT
     if world == 'great': __import__('great_door').opened()
-    S = church(tc.Cam(**cam)); lights(S, world, x=0. if world == 'great' else CX)
+    out_ = 1.42 if world == 'great' else -2.53; cd = pr.candle                                        # the candle on the flags whose flame came out of a ruler's frame, or of a hero's knee (round 4)
+    pr.candle = lambda S, x, y, z, *a, **k: None if abs(x - out_) < .13 and z > RZ - .6 and y < .1 else cd(S, x, y, z, *a, **k)
+    try: S = church(tc.Cam(**cam))
+    finally: pr.candle = cd
+    lights(S, world, x=0. if world == 'great' else CX); S.gone.append((out_ - .22, out_ + .22, -.1, .5, RZ - .55, RZ - .2)); S.lamps = [l for l in S.lamps if not (abs(l['p'][0] - out_) < .05 and l['p'][1] < .5)]
     if world == 'great': S.lamp((0, 1.5, RZ - .6), '#8f7dff', 1.5, .5, 8, .35)
     im = shoot_(S, sc, spp)
     if world == 'great':
@@ -104,7 +108,8 @@ def desk(sc, spp):
     global slip
     flat = slip; M.slip = slip = M.placecard; P = {}; J = dict(top=H, box=list(W))        # on this table every name stands up to be read
     for what in ('bare', 'full', 'door', 'press', 'road'):
-        SPOTS.clear(); FACE.clear(); S = church(FRONT); table_lights(S, what == 'door'); (endless_bare if what == 'road' else bare)(S, CX); (laid if what == 'full' else pressed if what == 'press' else lambda *a: 0)(S, CX)
+        SPOTS.clear(); FACE.clear(); geo._pid[0] = 1; S = church(FRONT); table_lights(S, what == 'door');      # the count of parts starts anew, or every table gets wood of its own (round 4: patched boards)
+        (endless_bare if what == 'road' else bare)(S, CX); (laid if what == 'full' else pressed if what == 'press' else lambda *a: 0)(S, CX)
         P[what] = shoot_(S, sc, spp); al = solid(S, sc); cs = cuts(CUT if what == 'full' else CUTP if what == 'press' else {})
         if what == 'door': d = cv2.GaussianBlur(np.clip(P['door'] - P['bare'], 0, 1), (0, 0), 2.2 * sc) * al[..., None]; d *= np.clip((np.arange(len(d)) / sc + W[1] - 577) / 26, 0, 1)[:, None, None]; save(cv2.resize(d, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA), 'desk_door', None, 88); continue
         o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_' + what, al)
@@ -132,7 +137,7 @@ def calm_road():
     """the endless table's wood is the other tables' wood away from the road: the things laid on it (supplies, decks) bring their own ground along, and it showed as a darker square"""
     rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGBA'), np.float32) / 255; a, b = rd('desk_road'), rd('desk_bare'); R = json.load(open(os.path.join(OUT, 'desk.json')))['road']['spots']; k = a.shape[1] / (W[2] - W[0])
     yy, xx = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32); m = np.zeros(a.shape[:2], np.float32)
-    for r in (R['road'], R['road_best'], [470, 600, 1130, 745]):                       # the last: where the bare table still has its board of commissions
+    for r in (R['road'], R['road_best'], [470, 600, 1130, 790]):                       # the last: where the bare table still has its board of commissions
         r = [(r[0] - 26 - W[0]) * k, (r[1] - 26 - W[1]) * k, (r[2] + 26 - W[0]) * k, (r[3] + 22 - W[1]) * k]; d = np.hypot(np.maximum(np.maximum(r[0] - xx, xx - r[2]), 0), np.maximum(np.maximum(r[1] - yy, yy - r[3]), 0)) / k; m = np.maximum(m, 1 - np.clip(d / 70, 0, 1))
     m = (m * m * (3 - 2 * m))[..., None]; save((a * m + b * (1 - m))[..., :3], 'desk_road', a[..., 3])
 
@@ -156,7 +161,10 @@ def calm(only=''):
         a = rd('pack_' + w); k = a.shape[1] / (W[2] - W[0]); y0 = int((852 - W[1]) * k); r = a[y0:, :, :3]; L = r.mean(-1); lo = cv2.blur(cv2.erode(cv2.GaussianBlur(L, (0, 0), 1.2 * k), np.ones((max(3, int(26 * k)), 3), np.uint8)), (int(260 * k), int(40 * k))); f = np.minimum(1, lo * 1.42 / np.maximum(L, 1e-3)); f = np.where(r[..., 0] > r[..., 2] * 1.25, f, 1); 
         if w == 'bare': was = r.copy()
         else: thing_ = cv2.dilate((np.abs(r - was).max(-1) > .13).astype(np.uint8), np.ones((3, 3), np.uint8)); thing_ = cv2.morphologyEx(thing_, cv2.MORPH_OPEN, np.ones((int(5 * k),) * 2, np.uint8)); f = np.where(cv2.dilate(thing_, np.ones((3, 3), np.uint8)) > 0, 1, f)
-        f = cv2.GaussianBlur(f, (0, 0), .8 * k); e = np.clip(np.arange(len(f)) / (14 * k), 0, 1)[:, None]; a[y0:, :, :3] = r * (1 - e * (1 - f))[..., None]; save(a[..., :3], 'pack_' + w)
+        f = cv2.GaussianBlur(f, (0, 0), .8 * k); e = np.clip(np.arange(len(f)) / (14 * k), 0, 1)[:, None]; a[y0:, :, :3] = r * (1 - e * (1 - f))[..., None]
+        if w == 'bare': calmed = a[y0:, :, :3].copy()
+        else: q = cv2.GaussianBlur((cv2.dilate((cv2.GaussianBlur(np.abs(r - was).max(-1), (0, 0), 1.0 * k) > .022).astype(np.uint8), np.ones((3, 3), np.uint8), iterations=max(1, round(2 * k)))).astype(np.float32), (0, 0), 2.5 * k)[..., None]; a[y0:, :, :3] = a[y0:, :, :3] * q + calmed * (1 - q)      # where nothing lies and no shadow falls it is the bare board, calmed once for all
+        save(a[..., :3], 'pack_' + w)
     if only in ('', 'hall'):
         a = rd('hall_great'); k = a.shape[1] / (W[2] - W[0]); x0, _, x1, y1 = json.load(open(os.path.join(OUT, 'hall_great.json')))['swirl']; u = lambda v, o: int(round((v - o) * k)); X = slice(u(x0, W[0]) - 1, u(x1, W[0]) + 2); Y = slice(u(y1, W[1]) - 1, u(y1 + 26, W[1])); r = a[Y, X, :3]; t = np.linspace(0, 1, r.shape[0])[:, None, None]; g = r.mean(-1, keepdims=True); a[Y, X, :3] = g * A((.80, .74, 1.30), np.float32) * (.10 + .90 * t) * (1 - t) + r * t; save(a[..., :3], 'hall_great', a[..., 3])
     hn = 'heapc' if only == 'heapc' else 'heap'; H_ = json.load(open(os.path.join(OUT, hn + 's.json')))
@@ -193,7 +201,7 @@ def packs(sc, spp):
     """the same table seen from over it: a hero's starting decks. Their cloth and a sheet of paper; the packs tied, and each of them untied; what an elementalist begins attuned to"""
     J = {}; cam = SCENES['pack']['cam']
     for what in ('bare', 'tied', 'open'):
-        SPOTS.clear(); FACE.clear(); S = church(cam); lights(S, 'drowned'); S.moonl = None; P = lambda x, y: S.cam.at(x, y, H); pr.table(S, CX - 1.62, CX + 1.62, 10.05, 11.62, H, .06, 4, 4, ('#5e4028', '#3a2718'), worn=0.); a, b_ = P(372, 850), P(1548, 118); hero_cloth(S, a[0], b_[0], a[2], b_[2], H, DYE)
+        SPOTS.clear(); FACE.clear(); geo._pid[0] = 1; S = church(cam); lights(S, 'drowned'); S.moonl = None; P = lambda x, y: S.cam.at(x, y, H); pr.table(S, CX - 1.62, CX + 1.62, 10.05, 11.62, H, .06, 4, 4, ('#5e4028', '#3a2718'), worn=0.); a, b_ = P(372, 850), P(1548, 118); hero_cloth(S, a[0], b_[0], a[2], b_[2], H, DYE)
         p, q = P(956, 178), P(1430, 178); y0, y1 = P(956, 230), P(956, 128); slip(S, 'sheet', p[0], (y0[2] + y1[2]) / 2, 2 * (q[0] - p[0]), y1[2] - y0[2], 0, 71, y=H + .021)
         if what != 'bare':
             for i in range(4): p = P(196, 214 + i * 182); deck(S, p[0], H, p[2], DYE, (-5, 6, -4, 5)[i], name='pack_%d' % i, seed=i + 5, w=.128, tied=what == 'tied', n=12 if what == 'tied' else 1); q = P(196, 214 + i * 182 + 92); slip(S, 'note_%d' % i, q[0], q[2], .30, .058, (2, -2, 1, -2)[i], 60 + i)
@@ -209,9 +217,9 @@ HEAPS = (8, 24, 48, 80, 120, 170, 230, 300, 400, 520)
 def heap(sc, spp, hx=CX - .96, hz=10.545, nm='heap', base=None):
     base = base or (lambda S: bare(S, CX))
     """the same table with so many Ostia on it, cut out round them"""
-    S = church(FRONT); table_lights(S, False); base(S); B = shoot_(S, sc, spp); J = {}
+    geo._pid[0] = 1; S = church(FRONT); table_lights(S, False); base(S); B = shoot_(S, sc, spp); J = {}
     for n in HEAPS:
-        S = church(FRONT); table_lights(S, False); base(S); wafers(S, n, hx, hz); q = SPOTS['won']; b = [int(q[0]) - 20, int(q[1]) - 16, int(q[2]) + 26, int(q[3]) + 16]; im = shoot_(S, sc, spp); settle(im, B, np.ones(im.shape[:2], np.float32), dict(h=b), sc); k = lambda v: round(v * sc); im = im[k(b[1] - W[1]):k(b[3] - W[1]), k(b[0] - W[0]):k(b[2] - W[0])]
+        geo._pid[0] = 1; S = church(FRONT); table_lights(S, False); base(S); wafers(S, n, hx, hz); q = SPOTS['won']; b = [int(q[0]) - 20, int(q[1]) - 16, int(q[2]) + 26, int(q[3]) + 16]; im = shoot_(S, sc, spp); settle(im, B, np.ones(im.shape[:2], np.float32), dict(h=b), sc); k = lambda v: round(v * sc); im = im[k(b[1] - W[1]):k(b[3] - W[1]), k(b[0] - W[0]):k(b[2] - W[0])]
         save(im, '%s_%d' % (nm, n)); J[n] = b
     json.dump(J, open(os.path.join(OUT, nm + 's.json'), 'w'))
 
@@ -228,12 +236,13 @@ def home(sc, spp):
     base = home_base
     def more(S):
         MH.packet(S, cx + .315, 10.875, 9, w=.14); b_ = SPOTS['packet']; K_ = M.KT; M.KT = 0.; great_key(S, cx - .275, H + .004, 10.70, None, .19, 112, 'key'); M.KT = K_; M.placecard(S, 'won', cx + .185, 10.550, .225, .090, -3, 52)
-        for i, x in enumerate((-.80, -.40, .36, .76)): MH.wick(S, cx + x + .125, 11.385, (.12, .15, .14, .11)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + .125 + a, H + h, 11.385] for a in (-.045, .045) for h in (0, .16)])))]; M.placecard(S, 'gone_%d' % i, cx + x - .060, 11.30, .300, .172, (3, 2, -2, -3)[i], 60 + i)
+        # the first two stand before the cushion's corners, whole on the table; more than two: beside the candles, on the free strip behind the pages, on a card of one line. (At the far edge they stood half over it, before the heroes' legs: round 4)
+        for i, (x, z_, wd, d_, wx, wz) in enumerate(((-.80, 11.33, .250, .052, .190, 11.36), (-.425, 11.085, .225, .100, .165, 11.19), (.415, 11.085, .225, .100, -.165, 11.19), (.80, 11.33, .250, .052, -.190, 11.36))): MH.wick(S, cx + x + wx, wz, (.085, .12, .11, .08)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + wx + a, H + h, wz] for a in (-.045, .045) for h in (0, (.09, .13, .12, .085)[i])])))]; M.placecard(S, 'gone_%d' % i, cx + x, z_, wd, d_, (3, 2, -2, -3)[i], 60 + i)
     for what in ('bare', 'full'):
-        SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); (more(S) if what == 'full' else None); P[what] = shoot_(S, sc, spp); al = solid(S, sc)
+        SPOTS.clear(); FACE.clear(); MH.GRID.clear(); geo._pid[0] = 1; S = church(FRONT); table_lights(S, False); base(S); (more(S) if what == 'full' else None); P[what] = shoot_(S, sc, spp); al = solid(S, sc)
         cs = cuts(dict(packet=['packet'], key=['key'], won=['won'], **{'gone_%d' % i: ['gone_%d' % i, 'wick_%d' % i] for i in range(4)})) if what == 'full' else {}
         o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_home' if what == 'bare' else 'desk_homes', al)
-    keep = (dict(SPOTS), dict(FACE), dict(MH.GRID)); cs_ = cs; SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); M.placecard(S, 'lost', cx + .335, 10.80, .215, .066, 4, 58)          # they turned back: a slip for what stayed below, where the new cards would lie
+    keep = (dict(SPOTS), dict(FACE), dict(MH.GRID)); cs_ = cs; SPOTS.clear(); FACE.clear(); MH.GRID.clear(); geo._pid[0] = 1; S = church(FRONT); table_lights(S, False); base(S); M.placecard(S, 'lost', cx + .335, 10.80, .215, .066, 4, 58)          # they turned back: a slip for what stayed below, where the new cards would lie
     q = shoot_(S, sc, spp); al = solid(S, sc); c3 = cuts(dict(lost=['lost'])); settle(q, P['bare'], al, c3, sc); save(q, 'desk_turned', al); J['turned'] = dict(spots=dict(lost=SPOTS['lost']), face=dict(lost=FACE['lost']), cut=c3); SPOTS.clear(); FACE.clear(); MH.GRID.clear(); SPOTS.update(keep[0]); FACE.update(keep[1]); MH.GRID.update(keep[2]); cs = cs_
     J['cam'] = {k: float(v) for k, v in S.cam.items()}; J['home'] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face={**FACE, **MH.GRID}, cut=cs); json.dump(J, open(os.path.join(OUT, 'desk_home.json'), 'w'), separators=(',', ':'), default=float); M.slip = flat
 

@@ -14,12 +14,24 @@ def scroll(S, name, x, z, w, d, ry=0., seed=1, seal=1, y=None, sx=.33, face=44.,
     """a writ on the table, let go of and half rolled up again, the order's seal at its foot"""
     M.S_[0] = S; b = kit.B(); y = H if y is None else y; r = rng(seed); d2 = d + far; O = [(-w / 2, -d2 / 2), (w / 2, -d2 / 2), (w / 2, d2 / 2), (-w / 2, d2 / 2)]; P = tk.ragged(O, .010, .0018, 60 + seed); rise = lambda u, v: .0016 * (1 + geo.fbm(np.stack([u * 9, v * 9, 0 * u + seed], -1), 6, 3)) + .0026 * np.exp(-((v - .02 - .006 * np.sin(u * 9)) / .007) ** 2)
     b.add(tk.sheet(P, 0, .0014, rise, .0065, 5 + seed, .001), 'sheet', '#dccca2', '#a48f63', (0, 0, 0, .55), shine=.04); sx = w * sx
-    MT.stamped(b, w * .385, -d2 / 2 + .070, .034, seal)
+    MT.stamped(b, w * .380, -d2 / 2 + .078, .042, 0)
     bend, to = MT.curl(d2, face=face, near=.07, lip=lip, far=far); MT.turn(b, bend); f = lambda m: m.rot('y', ry).move(x, y + .003, z); q = (-w * .455, w * .455, d2 / 2 - far - .024, -d2 / 2 + .045); f = f if quad is None else MT.aside(f, MT.square(MT.lines(to, f, *q), S.cam, quad)); GRID[name] = MT.lines(to, f, *q) if quad is None else MT.even(to, f, *q, S.cam); MT.turn(b, f); put(S, b, name)
+
+
+CARDS = True
+def tied(S, x, z, ry, w, y):
+    """the cards the descent has unsealed, as they come out of the Ledger: a pack of them with their leather backs up, pushed a little apart so that every one is seen, a red cord round them and the order's wax on the knot. (In blue paper with a ribbon they were a birthday present: round 4)"""
+    import talent_things as TT; b = kit.B(); r = rng(12); n = 7; th = .0052
+    for i in range(n):
+        q = kit.B(); TT.card_(q, lambda m: m, ('#4e2f20', '#2a170f'), th=th); k = w / .118; a, dx, dz = (float(r.normal() * 2.2), float(r.normal() * .0022), float(r.normal() * .0022)) if i < n - 2 else ((-9., -.012, -.004) if i == n - 2 else (2., .003, .002)); MT.turn(q, lambda m: m.scale(k, 1.0, k).rot('y', a).move(dx, i * (th + .0006), dz)); b.parts += q.parts
+    t = n * (th + .0006); d = w * 1.40
+    b.cord(add([tube([(-w / 2 - .012, .001, 0), (-w / 2 - .006, t + .003, .002), (0, t + .005, 0), (w / 2 + .004, t + .003, -.002), (w / 2 + .006, .001, 0)], .0042, 7, smooth=4), tube([(.002, .001, -d / 2 - .006), (.001, t + .003, -d / 2 - .001), (0, t + .005, 0), (-.001, t + .003, d / 2 + .001), (-.002, .001, d / 2 + .004)], .0042, 7, smooth=4)]), ('#cc4638', '#7a2018'))
+    MT.stamped(b, 0, 0, .0215, 1, up=t + .004); MT.turn(b, lambda m: m.rot('y', ry).move(x, y, z)); put(S, b, 'packet')
 
 
 def packet(S, x, z, ry=6, n=9, w=.125, y=None):
     """the cards the descent has unsealed, in a wrapper of blue paper under the order's wax"""
+    if CARDS: return tied(S, x, z, ry, w, H if y is None else y)
     b = kit.B(); y = H if y is None else y; h = .0042 * n + .012; d = w * 1.46; b.add(roughen(box(-w / 2, w / 2, 0, h, -d / 2, d / 2, .005, (8, 2, 10), .0008, 3), .0010, 26, 4), 'hide', '#2c3f68', '#17233c', shine=.12); b.cloth(add([box(-.010, .010, -.001, h + .0022, -d / 2 - .002, d / 2 + .002, .001), box(-w / 2 - .002, w / 2 + .002, -.001, h + .0016, -.010, .010, .001)]), ('#b8a272', '#6e5c36'), 900, .05)
     k = kit.B(); MT.wax(k, 0, 0, .030, 0); [q[0].rot('x', 90) for q in k.parts]; up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1; [(q[0].rot('x', 180) if s_ < 0 else 0, q[0].move(0, h + .002, 0)) for q in k.parts]; b.parts += k.parts; MT.turn(b, lambda m: m.rot('y', ry).move(x, y, z)); put(S, b, 'packet')
 

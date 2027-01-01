@@ -10,7 +10,7 @@ R=$(git -C "$(dirname "$0")" rev-parse --show-toplevel); H=${OST_HOME:-/home/cla
 [ "$R" = $H/ostium ] || { [ -e $H/ostium ] || ln -s "$R" $H/ostium; }
 cd $H/ostium; U=$(git remote get-url origin); HEAD=$(git rev-parse HEAD)
 git config status.renames false; git config diff.renames false
-[ -d $H/push/.git ] || { git clone -q --no-hardlinks -b sharp-4k $H/ostium $H/push && git -C $H/push remote set-url origin "$U"; }
+[ -d $H/push/.git ] || { git clone -q --filter=blob:none --single-branch -b sharp-4k "$U" $H/push && git -C $H/push config remote.origin.fetch '+refs/heads/*:refs/remotes/origin/*'; }      # from GitHub, whole history, no old pictures (a minute): cloned from a shallow clone it fetched the old history for half an hour or broke off
 git -C $H/push config user.name Claude; git -C $H/push config user.email noreply@anthropic.com; git -C $H/push config diff.renames false; git -C $H/push fetch -q origin sharp-4k art-hand-over
 T=$H/team; mkdir -p $T/{slots,sheets,shots,tmp,bank,notes}; cp -rn art/process/team/. $T/ ; rm -rf $T/__pycache__; mkdir -p $T/tmp/motionB && cp -rn art/process/team/motion_mini $T/tmp/motionB/mini; chmod +x $T/{ship,render,look,strip,r,poses} $T/*.py
 echo $HEAD > $T/base; echo $HEAD > $T/base0; : > $T/synced; touch $T/shipped; echo 3 > $T/slots/n

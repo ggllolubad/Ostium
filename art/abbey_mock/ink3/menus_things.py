@@ -160,19 +160,23 @@ def vow3(i):
     b.stone(roughen(ball(.075, .050, .055, 18, .004, i, .3), .006, 14, i, 2).move(.02, .035, .115), ('#6c706e', '#4a4e4e')); return turn(b, lambda m: m.rot('y', (9, -4, 7)[i]).move((-.62, 0, .62)[i], .014, 2.80))
 TAB = {}
 GX = (-.65, -.01, .52, .76)          # where the gifts lie before the vows
+def pattee(r):
+    """the order's cross as one outline, its arms a little broader where they meet the rim. The same cross stands on every Ostia. (A door in a ring read as an eye or a mouth, seen so flat: round 4)"""
+    k, e = r * .125, r * .215; q = [(k, k), (e, r), (-e, r)]; return np.concatenate([A(q, float) @ A([[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]]) for t in np.arange(4) * np.pi / 2])
+
+
 def wax(b, X, Y, R_, seal, z=0.):
-    """the order's seal, its face toward -z: a door in a ring, and in the door one stroke for a light vow, two for a hard one, three for a grievous one, whose wax is the darkest"""
+    """the order's seal, its face toward -z: its cross from rim to rim; a grievous vow's wax is the darkest"""
     c = ('#b83a2c', '#94241f', '#571419')[seal]; a = np.linspace(0, 6.283, 90)[:-1]; q = R_ * (1 + .055 * np.sin(a * 3 + seal * 2) + .035 * np.sin(a * 7 + seal) + .02 * np.sin(a * 12)); put = lambda m: b.wax(m.move(X, Y, z), c, 9, 0, shine=.22)
     put(plate(np.stack([np.cos(a) * q, np.sin(a) * q], 1), .015, .0065).move(0, 0, -.021)); put(tube([(np.cos(t) * R_ * .74, np.sin(t) * R_ * .74, -.0205) for t in np.linspace(0, 6.283, 41)[:-1]], .0034, 7, closed=True)); [put(ball(.0060, .0085, .0034, 10).move(np.cos(t) * R_ * 1.02, np.sin(t) * R_ * 1.02, -.014)) for t in (3.9, 5.3)]
-    t = np.linspace(0, np.pi, 14); w_, h_ = R_ * .72, R_ * 1.02; P = np.concatenate([[(-w_ / 2, -h_ * .45), (w_ / 2, -h_ * .45)], np.stack([np.cos(t) * w_ / 2, h_ * .55 - w_ / 2 + np.sin(t) * w_ / 2], 1)]); put(tube(np.c_[P, np.full(16, -.0212)], .0024, 6, closed=True)); [put(tube([(v, -R_ * .40, -.0214), (v, R_ * .22, -.0214)], .0026, 6)) for v in A(((0,), (-.0085, .0085), (-.0125, 0, .0125))[seal]) * R_ / .066]
+    put(plate(pattee(R_ * .76), .0070, .0026).move(0, 0, -.0205))
 
 
 def stamped(b, x, s_, R_, seal, up=.0022):
-    """the order's wax pressed on a sheet that lies flat (x, its length s): a round of wax run out a little, a thick rim, and in it the door standing up. (It had hung on two ends of linen: reviewers saw a little man with two legs)"""
+    """the order's wax pressed on a sheet that lies flat (x, its length s): a round of wax run out a little, a thick rim, and in it the order's cross standing up. (It had hung on two ends of linen: reviewers saw a little man with two legs)"""
     c = ('#b83a2c', '#96251f', '#641820')[seal]; a = np.linspace(0, 6.283, 90)[:-1]; r = rng(60 + seal); q = R_ * (1.02 + .060 * np.sin(a * 2 + seal * 2) + .040 * np.sin(a * 3 + seal) + .018 * np.sin(a * 9)); put = lambda m, sh=.20, k=1.: b.wax(m.move(x, up, s_), c, 9, 0, shine=sh, ink=k)
     put(plate(np.stack([np.cos(a) * q, np.sin(a) * q], 1)[::-1], .0085, .0040).rot('x', 90).move(0, .0085, 0)); T = np.linspace(0, 6.283, 61)[:-1]; put(tube(np.stack([np.cos(T) * R_ * .86, 0 * T + .0100 + .0010 * np.sin(T * 4 + seal), np.sin(T) * R_ * .86], 1), .0062 + .0012 * np.sin(T * 5 + 1), 12, closed=True), .34)
-    w_, h_ = R_ * .36, R_ * .52; t = np.linspace(0, np.pi, 14); P = np.concatenate([[(-w_, -h_)], [(-w_, h_ * .22)], np.stack([-np.cos(t) * w_, h_ * .22 + np.sin(t) * w_ * 1.05], 1)[1:-1], [(w_, h_ * .22)], [(w_, -h_)]]); put(tube(np.stack([P[:, 0], 0 * P[:, 0] + .0102, P[:, 1]], 1), .0036, 8, closed=True), .34)
-    for v in ((0,), (-.34, .34), (-.5, 0, .5))[seal]: put(tube([(v * w_, .0098, -h_), (v * w_, .0098, h_ * .22 + w_ * (1 - v * v) ** .5 * .9)], .0024, 7), .30, .8)
+    put(plate(pattee(R_ * .80)[::-1], .0062, .0026).rot('x', 90).rot('y', 8).move(0, .0140, 0), .34)
 
 
 VX = (-.84, 0.0, .84)
@@ -256,7 +260,7 @@ def held():
     turn(b, bend); f = lambda m: m.move(MID[0], .06, MID[1]); a = w * .44; g = Mesh(A([[-a + 2 * a * i / 8, .005, d * .455 - d * .91 * j / 12] for j in range(13) for i in range(9)]), np.zeros((0, 3), int)); TAB['held'] = f(bend(g)).V.round(5).tolist(); return turn(b, f)
 STEP = (.22, .66, 1.10)
 import table_kit as tk
-T = dict(waystone=(LAMP, waystone), knife=(OVER, knife)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note)}); T.update({'fall_%d' % i: (LAMP, lambda i=i: page(i)) for i in (0, 1)}); T.update({'lit_%d' % i: (LAMP, lambda i=i: taper(i, True)) for i in range(4)}); T.update({'out_%d' % i: (LAMP, lambda i=i: taper(i, False)) for i in range(4)}); T.update({'tent_%d' % i: (LAMP, lambda i=i: tent(i)) for i in range(4)}); T['below'] = (LAMP, below); T.update({'carry_' + k: (LAMP, 'hand_' + k) for k in CARRY}); T['held'] = (OVER, held); T['tome'] = (LAMP, tome); import talent_things as TT; T.update({n: (OVER, lambda f=f: turn(f(), lambda m: m.move(MID[0], .0135, MID[1]))) for n, f in TT.ALL.items()}); T['heading'] = (OVER, heading); T.update({'slip_%d' % i: (OVER, lambda i=i: slip_of(i, .335, .128, 'slip_%d' % i)) for i in range(3)}); T['tag'] = (OVER, lambda: slip_of(4, .205, .060, 'tag')); T['count'] = (OVER, lambda: slip_of(5, .070, .052, 'count')); T['knife_lie'] = (OVER, knife_lie); T['hammer_lie'] = (OVER, hammer_lie); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
+T = dict(waystone=(LAMP, waystone), knife=(OVER, knife)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note)}); T.update({'fall_%d' % i: (LAMP, lambda i=i: page(i)) for i in (0, 1)}); T.update({'lit_%d' % i: (LAMP, lambda i=i: taper(i, True)) for i in range(4)}); T.update({'out_%d' % i: (LAMP, lambda i=i: taper(i, False)) for i in range(4)}); T.update({'tent_%d' % i: (LAMP, lambda i=i: tent(i)) for i in range(4)}); T['below'] = (LAMP, below); T.update({'carry_' + k: (LAMP, 'hand_' + k) for k in CARRY}); T['held'] = (OVER, held); T['tome'] = (LAMP, tome); import talent_things as TT; T.update({n: (OVER, lambda f=f: turn(f(), lambda m: m.move(MID[0], .0135, MID[1]))) for n, f in TT.ALL.items()}); T['heading'] = (OVER, heading); T.update({'slip_%d' % i: (OVER, lambda i=i: slip_of(i, .335, .128, 'slip_%d' % i)) for i in range(3)}); T['tag'] = (OVER, lambda: slip_of(4, .205, .060, 'tag')); T['count'] = (OVER, lambda: slip_of(5, .070, .052, 'count')); T['knife_lie'] = (OVER, knife_lie); T['hammer_lie'] = (OVER, hammer_lie); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in range(0, 88, 4)})      # every four degrees: with six positions it jumped from one to the next (round 4)
 
 
 def one(a):

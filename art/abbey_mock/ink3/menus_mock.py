@@ -101,7 +101,7 @@ def slip(S, name, x, z, w, d, ry=0., seed=1, c=('#d8c8a0', '#a28d62'), y=None):
 
 def placecard(S, name, x, z, w, d, ry=0., seed=1, c=('#d8c8a0', '#a28d62'), y=None):
     """a place card in slip()'s stead: a strip of stiff paper folded over and stood up, its face turned to the eye, so that what is on it is read as a page is and not lying down (Cole, 2026-12-30, of the paths' names; the review's first point of all these tables)"""
-    S_[0] = S; y = (H if y is None else y) + .0008; two = d > .08; h = .124 if d > .15 else .094 if two else .056 if d > .055 else .050; w = w * (1.24 if d > .15 else 1.10 if two else 1.08 if d > .055 else 1.12); an = 30; r = rng(seed + 300)
+    S_[0] = S; y = (H if y is None else y) + .0008; two = d > .08; h = .124 if d > .15 else .094 if two else .073 if d > .065 else .056 if d > .055 else .050; w = w * (1.24 if d > .15 else 1.10 if two else 1.08 if d > .055 else 1.12); an = 30; r = rng(seed + 300)
     P = tk.ragged([(-w / 2, 0), (w / 2, 0), (w / 2, h), (-w / 2, h)], .006, .0011, 160 + seed); bow = lambda u, v: .0030 * np.sin(u / w * 3.1 + seed) * (v / h) + .0050 * np.clip(np.abs(u) / (w / 2) + np.abs(v / h - .5) * 2 - 1.55, 0, 1)
     b = kit.B(); q = tk.sheet(P, .0005, .0014, bow, .008, seed, .001); V = q.V.copy(); q.V = np.stack([V[:, 0], V[:, 2], -V[:, 1]], 1); b.add(q, 'sheet', c[0], c[1], (0, 0, 0, .45), shine=.04)
     lean = lambda m: m.rot('x', an); [lean(m) for m, *_ in b.parts]; t = np.radians(an); top = (h * np.cos(t), h * np.sin(t)); k = h * .92                             # the leaf behind it, folded down from its upper edge
@@ -166,8 +166,8 @@ def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1,
 
 
 COM = [('hunt', 'com_hunt', .235), ('road', 'com_road', .225), ('purge', 'com_purge', .225), ('delve', 'com_delve', .225), ('escort', 'com_escort', .225)]        # things of their own (commission_things.py), no relic a player can own
-SUP = [('food_2', .785, 10.680, .172), ('light_2', 1.015, 10.690, .170), ('fl_heal', 1.240, 10.655, .100), ('tools', .760, 10.440, .180), ('medicine', 1.010, 10.440, .135)]
-SN = [(0, -.105), (0, -.110), (0, -.105), (-.01, -.105), (0, -.100)]
+SUP = [('food_2', .785, 10.655, .146), ('light_2', 1.015, 10.662, .148), ('fl_heal', 1.240, 10.632, .100), ('tools', .760, 10.428, .176), ('medicine', 1.010, 10.428, .135)]      # clear of the last names' vials, which lie behind them
+SN = [(0, -.098), (0, -.103), (0, -.098), (-.01, -.105), (0, -.100)]
 DX = (-1.425, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
 PARTY = [('elementalist', -1.82, False, ('#3f7f98', '#1f4654')), ('duelist', -1.04, False, ('#98403c', '#541e1c')), ('bulwark', 1.10, True, ('#6478a4', '#323c56')), ('vessel', 1.92, True, ('#b3a588', '#6d6248'))]
 
@@ -242,7 +242,7 @@ def sworn(x, y, z, ry=7):
     b.paint(add([tube([(x0 + (x1 - x0) * t, float(rise(A([x0 + (x1 - x0) * t]), A([v]))[0]) + .0042 + 0 * t, v + .0012 * np.sin(t * 40 + v * 90)) for t in np.linspace(0, 1, 30)], .0013, 4) for x0, x1, v in W_]), '#4a3020', ink=0); MT.stamped(b, .046, -.040, .036, 1, .0045)
     for m, *_ in b.parts: m.rot('y', ry).move(x, y, z)
     return b
-def slates(S, x, z): put(S, sworn(x + .02, H, z + .012), 'vow_0'); slip(S, 'slip_vow', x - .03, z - .215, .215, .080, 3, 9)      # the vow sworn for this descent: the order's wax on two strips of linen
+def slates(S, x, z): put(S, sworn(x + .02, H, z + .012), 'vow_0'); slip(S, 'slip_vow', x + .01, z - .190, .225, .085, 3, 9)      # the vow sworn for this descent: the order's wax on two strips of linen
 
 
 def pillow(S, x, z, w=.32, c=('#2c4470', '#16233e')):
@@ -279,7 +279,7 @@ def hero_place(S, cx, i, p): deck(S, cx + DX[i], H, 11.17, p[3], (-7, 4, -3, 6)[
 def commissions(S, cx, z=10.84):
     import commission_things
     cloth(S, cx - .67, cx + .67, z - .165, z + .14, H, ('#4a2320', '#2c1412'))
-    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030 + (.030 if slip is placecard else 0), w, 'com_' + n); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .058, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)
+    for i, (n, id, w) in enumerate(COM): thing(S, id, cx + (i - 2) * .268, H + .006, z + .030 + (.040 if slip is placecard else 0), w, 'com_' + n); slip(S, 'tag_' + n, cx + (i - 2) * .268 + (-.01, 0, 0, .012, 0)[i], z - .108, .232, .070, (2, -2, 1, -1, 3)[i], 20 + i, y=H + .006)      # room for a second line: what the Prior pays for it
 
 
 def where(S, cx): hanging(S, cx - 1.29, 2.015, 11.0); S.lamp((cx - 1.1, 2.25, 10.1), '#ffcf9a', .34, .1, 5, .5)
@@ -377,7 +377,7 @@ def road(S, x0, x1, z, best=3):
         zz = float(f(x)) + .010; g = lambda m, ry=float(r.uniform(-7, 7)): m.rot('y', ry).move(x, y, zz)
         if i % 2 == 0:                                                                   # a world
             w_, h_ = .074, .128; lit = i == 0; b.stone(g(plate(arch(w_, h_, .021), .040, .004, [arch(w_, h_) + (0, .014)])), ('#8d8b85', '#5e5b57')); b.stone(g(box(-.066, .066, 0, .010, -.012, .052, .003)), ('#7d7b76', '#54524e'))
-            if lit: b.glow(g(plate(arch(w_ * 1.1, h_ * 1.06) + (0, .004), .003).move(0, 0, .034)), '#7c6ae0', .85, ink=.2); S.lamp((x, H + .07, zz - .06), '#8f7dff', .22, .02, 4, 2.6)
+            if lit: b.glow(g(plate(arch(w_ * 1.16, h_ * 1.10), .003).move(0, 0, .034)), '#33246e', .55, ink=.2); [b.glow(g(tube([(np.cos(t + k_ * 2.094) * .0066 * t ** 1.25, .066 + np.sin(t + k_ * 2.094) * .0092 * t ** 1.25, .030) for t in np.linspace(.35, 4.6, 26)], np.linspace(.0012, .0062, 26), 6)), c_, p_, ink=.25) for k_, c_, p_ in ((0, '#a48cff', .95), (1, '#5f8fd0', .85), (2, '#c07a5a', .80))]; S.lamp((x, H + .07, zz - .06), '#8f7dff', .16, .02, 4, 2.6)      # what turns behind the great door, small: a flat violet square in a round arch before (round 4)
             else:
                 lf_ = lambda u0, u1: A([(u0, .0)] + [(u1, .0)] + [(u_, h_ - w_ / 2 + (max(0, (w_ / 2) ** 2 - u_ ** 2)) ** .5) for u_ in np.linspace(u1, u0, 5)])
                 for q_ in range(3): e0 = -w_ / 2 + w_ / 3 * q_; m_ = plate(lf_(e0 + .0008, e0 + w_ / 3 - .0008), .008, .0012).move(0, 0, .012); m_.T = m_.V[:, [1, 0, 2]].copy(); b.wood(g(m_), ('#7c5636', '#46301c'), 2.0, .3)      # three upright boards
@@ -385,8 +385,7 @@ def road(S, x0, x1, z, best=3):
         else:                                                                            # a waystone, a light on its shoulder
             O = [(-.031, 0), (.033, 0), (.029, .062), (.020, .083), (.002, .091), (-.018, .084), (-.028, .060)]; b.stone(g(roughen(plate(A(O), .024, .004), .0010, 60, i, 2)), ('#a8a9a2', '#70726e')); b.paint(g(add([plate(A([(q, .030), (q + .0028, .030), (q + .0028, .042), (q, .042)]), .001).move(0, 0, -.0022) for q in np.linspace(-.016, .012, 5)] + [plate(arch(.016, .022) + (0, .050), .001).move(0, 0, -.0022)])), '#2a2826', ink=0); b.flame(tuple(g(Mesh(A([[.012, .088, .010]]), np.zeros((0, 3), int))).V[0]), .026)
         q = S.stage(A((x, H, zz - .03))); SPOTS['road_%d' % i] = [float(q[0]), float(q[1])]
-    x = X[best * 2 - 1] + .030; zz = float(f(x)) - .012; b.iron(tube([(x, y, zz), (x + .002, y + .172, zz)], .0026, 7), 0, ('#8a6a3a', '#5a4020')); b.cloth(tk_flag(x + .002, y + .170, zz), ('#a82f26', '#5e1a16')); q = S.stage(A((x + .03, y + .17, zz))); SPOTS['best'] = [float(q[0]), float(q[1])]
-    put(S, b, 'road'); S_[0] = S; [face('road_%d' % i, [[X[j] - .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .110], [X[j] - .10, H + .0065, z - .110]]) for i, j in ((q, q) for q in range(7))]; placecard(S, 'road_best', X[best * 2 - 1] + .02, z - .215, .36, .064, -2, 44)
+    put(S, b, 'road'); S_[0] = S; [face('road_%d' % i, [[X[j] - .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .110], [X[j] - .10, H + .0065, z - .110]]) for i, j in ((q, q) for q in range(7))]; placecard(S, 'road_best', (x0 + x1) / 2 - .50, z - .315, .40, .064, 2, 44)      # how far anyone has come, on a card of its own beside the cushion; a flag at the third stone said nothing (round 4)
 def tk_flag(x, y, z): g = grid(lambda u, v: (x + u * .052, y - v * (.040 - .0 * u) - .004 * np.sin(u * 5), z + .008 * np.sin(u * 6.5)), 14, 6); g2 = g.copy(); g2.F = g2.F[:, ::-1]; g2.V = g2.V + (0, 0, .0012); return add([g, g2])
 
 

@@ -753,7 +753,7 @@ def door(S, R, w, x, y, o):
     S.add(P(em.move(sx, sy + 0.008, 0.070)), 'brass' if gold else 'plain', '#b8923e' if gold else mixc(GLOW[w], 0.55), '#5e4422', (0.0,), shine=0.7, tag=tg, ink=0.8)
     grown(S, R, r, w, x, y, o, P, tg, t, top, up)
     # the world's light on our stones and floor
-    S.lamp((x + 0.10, y + 1.15, RZ + 0.50), GLOW[w], (4.6 if not up else 4.2) * min(1, 0.36 / (np.array(col(GLOW[w])) @ [.35, .5, .15])) ** .8, 0.10, 4, 0.85, gi=not up)
+    S.lamp((x + (0.10 if w != 'foundry' else -0.24), y + (1.15 if w != 'foundry' else 0.70), RZ + (0.50 if w != 'foundry' else 0.95)), GLOW[w], (4.6 if not up else 4.2) * (1 if w != 'foundry' else 1.05) * min(1, 0.36 / (np.array(col(GLOW[w])) @ [.35, .5, .15])) ** .8, 0.10, 4, 0.85, gi=not up)
     S.lamp((x, y + 0.5, RZ - 0.30), GLOW[w], 0.16 if not up else 0.30, 0.10, 2, 1.6, gi=False)
 
 
@@ -770,8 +770,8 @@ def passage(w, x, y):
         # the far end small and bright, the walls and floor of the passage taking its light less and less
         du, dv = (u - 0.52) / 0.5, (v - 0.60) / 0.5
         e = np.maximum(np.abs(du) / 0.55, np.abs(dv))
-        q = 0.055 * np.exp(-3.2 * np.clip(e - 0.22, 0, 2)) + 0.05 * np.clip(1 - np.hypot(du * 1.4, dv) * 2.6, 0, 1)
-        q *= np.where(v > 0.60 + 0.30 * np.abs(du), 1.5, 1.0)
+        # no more than a glow that lies on its floor and climbs a little way: a bright far end with a floor cut out below it read as a paper cone in every doorway (round 4)
+        q = 0.050 * np.exp(-(1 - v) / 0.20) * (1 - 0.45 * np.clip(np.abs(du), 0, 1)) + 0.016 * np.exp(-1.6 * np.hypot(du * 1.1, dv * 0.8))
         n = 1 + 0.20 * noise(np.stack([u * 9, v * 22, 0 * u + x], -1), 5)
         o = out[a:b, c:d]
         o[:] = np.where(m[a:b, c:d, None], (np.array(col(GLOW[w])) * (q * n)[..., None]).astype(np.float32), o)
@@ -881,9 +881,10 @@ def grown(S, R, r, w, x, y, o, P, tg, t, top, up):
         G = []
         for k in range(12):
             s = 0.06 + 0.88 * k / 11
-            a_ = [out(s + 0.012 * r.normal(), q) for q in (0.01, 0.05, 0.09, 0.128)]
-            G.append(tube([(p[0], p[1], 0.0525) for p in a_], [0.0075, 0.005, 0.006, 0.002], 5))
-        S.add(P(add(G)), 'emit', '#8a4cff', p=(1.5,), tag=tg, shadow=False, ink=0.5)
+            d_, e_ = 0.010 * r.normal(), 0.0035 * r.normal()                       # one crack each, run a little aside as it goes outward and ending in nothing: bent four times they read as letters, N and V (round 4)
+            a_ = [out(s + d_ * q * 7 + e_ * np.sin(q * 46), q) for q in np.linspace(0.006, 0.080 + 0.050 * r.random(), 7)]
+            G.append(tube([(p[0], p[1], 0.0525) for p in a_], np.array([0.0062, 0.0056, 0.0046, 0.0036, 0.0026, 0.0016, 0.0004]), 5))
+        S.add(P(add(G)), 'emit', '#7a48d8', p=(0.9,), tag=tg, shadow=False, ink=0.3)
     if w == 'hive':
         C = []
         for k in range(15):
@@ -932,7 +933,12 @@ def sealed_door(S, R, o):
             B.append(box(x0 + .003, x1 - .003, 0.02, h, -0.30, -0.22, 0.010, (2, 14, 1), 0.006, k * 7 + s + 5, long='y'))
     S.add(P(add(B)), 'wood', '#2c2320', '#201c1e', (1, 0.0, 0.5, 0.1))
     S.add(P(box(-0.9, 0.9, 0, 3.0, -0.40, -0.32)), 'plain', '#0a0c10', ink=0)
-    S.add(P(add([box(-0.0045, 0.0045, 0.03, 2.94, -0.235, -0.225), box(-0.80, 0.80, 0.008, 0.022, -0.235, -0.225)])), 'emit', '#9ad0ff', p=(1.3,), shadow=False, ink=0)
+    # the cold light in the gap between them: it comes and goes with the planks' edges and dies toward the head; ruled from top to bottom it read as a white pole (round 4)
+    sl = []
+    for y0, y1, k in ((.04, .36, 1.0), (.47, .98, .9), (1.02, 1.22, .6), (1.52, 1.97, .55), (2.20, 2.38, .4)):
+        yy = np.linspace(y0, y1, 24); e_ = np.sin(np.linspace(0, np.pi, 24)) ** .5; g_ = e_ * k * (0.0007 + 0.0034 * np.clip(0.5 + geo.fbm(np.stack([yy * 5, 0 * yy, 0 * yy + 4], -1), 4, 3), 0, 1)); w_ = 0.0018 * geo.fbm(np.stack([yy * 6, 0 * yy, 0 * yy + 9], -1), 5, 2); sl.append(plate(np.concatenate([np.c_[w_ - g_, yy], np.c_[w_ + g_, yy][::-1]]), 0.004, 0.0).scale(1, 1, -1).move(0, 0, -0.232))
+    xx = np.linspace(-0.79, 0.79, 70); h_ = 0.0015 + 0.0075 * np.clip(0.5 + 0.9 * geo.fbm(np.stack([xx * 5, 0 * xx, 0 * xx + 2], -1), 6, 3), 0, 1)
+    S.add(P(add([*sl, plate(np.concatenate([np.c_[xx, 0 * xx + 0.008], np.c_[xx, 0.008 + h_][::-1]]), 0.004, 0.0).scale(1, 1, -1).move(0, 0, -0.232)])), 'emit', '#86b4e0', p=(0.46,), shadow=False, ink=0)
     I = []
     for y in (0.42, 1.30, 2.12):
         for s in (-1, 1):
@@ -978,6 +984,16 @@ def sealed_door(S, R, o):
         ic.append(lathe([(0.0001, -l), (0.007, -l * .6), (0.018, 0), (0.0001, 0.01)], 7).move(x, yt - 0.0, -0.05 + 0.05 * rr.random()))
     S.add(P(add(ic)), 'glass', '#b0cce4', p=(0.14,), shine=0.9, ink=0.7)
     S.add(grid(lambda u, v: ((u - .5) * 2.7, 0.006 + 0.022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + 0.7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - 0.012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > 0.72 + 0.3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - 0.95 + v * 1.0), 44, 26), 'sheet', '#74889e', '#566f8c', (0, 0, 0, 0.7), shine=0.5, ink=0.35)
+    # the sheet of ice before it ends in feathers, and is cracked where it was walked on: one flat light shape with a cut edge read as spilt milk (round 4)
+    fl, rf = [], rng(41)
+    for k in range(150):
+        a = rf.random() * 6.2832; d = rf.uniform(.66, 1.06) if k % 5 else rf.uniform(0, .6); q = A((np.cos(a) * 1.32 * d, RZ - .45 + np.sin(a) * .49 * d)); l = rf.uniform(.035, .105); a0 = a + rf.normal() * .5
+        if q[1] > RZ - .03: continue
+        for j in range(3 + int(rf.integers(3))):
+            t_ = a0 + (j - 2) * .36; e = q + A((np.cos(t_), np.sin(t_) * .8)) * l * rf.uniform(.6, 1.1); nx = A((-np.sin(t_), np.cos(t_))) * l * .085; m = (q + e) / 2
+            fl.append(Mesh([(q[0], .034, q[1]), (m[0] + nx[0], .041, m[1] + nx[1]), (e[0], .030, e[1]), (m[0] - nx[0], .041, m[1] - nx[1])], [[0, 1, 2], [0, 2, 3]], crease=-1))
+    fl = add(fl); fl.one(); S.add(fl, 'sheet', '#9ab0c8', '#6c88a8', (0, 0, 0, .6), shine=.5, ink=.40)
+    S.add(add([tube(smooth_path([(x0, .032, z0), (x0 + dx * .4 + .03, .033, z0 + dz * .5), (x0 + dx, .032, z0 + dz)], 6), .0022, 4) for x0, z0, dx, dz in ((-.25, RZ - .30, -.46, -.26), (-.42, RZ - .47, .05, -.24), (.10, RZ - .25, .52, -.34), (.36, RZ - .42, .34, .10), (-.02, RZ - .50, .18, -.30))]), 'plain', '#3a4c60', shadow=False, ink=.3)
     # the old eye in the keystone, cut long ago and rubbed nearly out
     k = add([plate([(-0.15, 0), (-0.07, 0.055), (0, 0.07), (0.07, 0.055), (0.15, 0), (0.07, -0.055), (0, -0.07), (-0.07, -0.055)], 0.02, 0.006).scale(1, 1, -1).move(0, 3.13, 0.118), ball(0.032, 0.032, 0.02, 12).move(0, 3.13, 0.118)])
     S.add(P(k), 'stone', '#787c88', '#565a66', (0.2, 0.4, 0))
