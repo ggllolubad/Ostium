@@ -8,6 +8,7 @@ future, and have that be applied every time we work on animations." Modelled on 
 > **Ruling above all others (Cole, 2026-12-31, of the Thrall's beard and hair and the Elementalist's cloak): no warping.** "I definitely do not want just warping of things unnaturally, because
 > you can see the textures get stretched. It's one thing to just like shift it, but it's like another thing when it's starting to just completely stretch the textures." A drawing is moved and
 > turned whole or not at all. What is painted on a bigger part does not move until the 3D figure has it as a piece of its own. `BoneRig.BENDS` is off and stays off until he says otherwise.
+> void can do some bending and warping (Cole, 2027-01-01)
 
 ## The loop: every figure, every time
 

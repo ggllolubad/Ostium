@@ -143,7 +143,7 @@ Grades, fault by fault, with second and the one change: `docs/grades/figures_rul
 Graders are kept for the whole chat and get only this for a new round: "Next round, the same brief, the same words; grade each whole piece again, every move. Film ..., column 0 ..., 1 .... Ledger in the same form: ..., with every fault. Keep the cost down: about two sheets a foe (three a ruler). Answer with one line a foe and nothing else." Never what was mended.
 
 **Checks last run (2027-01-01, 13:16):** the whole gate passes (exit 0). The new chain, round shot and frost lance use no new shader; they were not compared on Vulkan.
-**Waiting for Cole:** the void effect bends the picture behind it, heroes and Bulwark's door too. Does his ruling "no drawing is ever bent" cover that? (Asked in the Hub, effects item as well.)
+void can do some bending and warping (Cole, 2027-01-01)
 
 ### Toolkit (figures)
 Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first import; let it finish). Model of the chat, its makers and its graders: claude-opus-5-6; the effort was not shown to the chat. All output goes to `$DESK` (default `/tmp/ostium_desk`), never into the repository.

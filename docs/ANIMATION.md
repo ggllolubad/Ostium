@@ -275,6 +275,7 @@ strays more than 12 px in 28 clips of 14 rigs (eel_catcher, hypocaust_stoker, st
 **Nothing bends the air.** A lens over a heavy blow was tried and taken out: it bent the fighters and their shields with the room, and that alone made them look like rubber. Weight is shown by the
 gathering, a clean frame or two of contact, the body giving, dust and a short shake; blood comes a moment after contact, sized by the wound (`BlowFx.land`), and goes with the body it is on.
 "heave" is the ease of a heavy fall: slow first, fastest as it lands; the hips and back get a key of their own before the arm. `"through": true` is a run past the whole line, each cut as he reaches them.
+void can do some bending and warping (Cole, 2027-01-01)
 
 **Before a set is done:** `python3 tools/anim/lint.py`, `tests/motion_touch.gd`, `motion_jitter.gd` on the rig, `tests/motion_sheet.gd` (nine moments of each clip with the stroke) looked over
 for elbows, knees, blades through faces and feet, then a filmed fight (`tests/revamp_film.gd`), then a reviewer who did not make it.
