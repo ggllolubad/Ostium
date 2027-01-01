@@ -2,26 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cudnc30ud8cr0"
-path="res://.godot/imported/13_back_a_v.webp-804c094ded0ced24637a9f6e49bb6b40.ctex"
+uid="uid://bsm42kotkn6g0"
+path="res://.godot/imported/03_skirt_b_n.webp-6fd184dcb63a553bdbc67b5d2ba30259.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/elementalist__prismatic/13_back_a_v.webp"
-dest_files=["res://.godot/imported/13_back_a_v.webp-804c094ded0ced24637a9f6e49bb6b40.ctex"]
+source_file="res://assets/art/rigs_li/elementalist__prismatic/03_skirt_b_n.webp"
+dest_files=["res://.godot/imported/03_skirt_b_n.webp-6fd184dcb63a553bdbc67b5d2ba30259.ctex"]
 
 [params]
 
-compress/mode=1
+compress/mode=0
 compress/high_quality=false
-compress/lossy_quality=0.92
+compress/lossy_quality=0.7
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=true
+mipmaps/generate=false
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

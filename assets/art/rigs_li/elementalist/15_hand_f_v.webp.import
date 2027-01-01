@@ -2,26 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0y7ehd3mlj7d"
-path="res://.godot/imported/08_skirt_f_n.webp-db060be0b53af94f262a3c419d1c03c6.ctex"
+uid="uid://c7rlmlai7addk"
+path="res://.godot/imported/15_hand_f_v.webp-d39a3c2dc8297e32524472acb86472c1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/elementalist__accumulator/08_skirt_f_n.webp"
-dest_files=["res://.godot/imported/08_skirt_f_n.webp-db060be0b53af94f262a3c419d1c03c6.ctex"]
+source_file="res://assets/art/rigs_li/elementalist/15_hand_f_v.webp"
+dest_files=["res://.godot/imported/15_hand_f_v.webp-d39a3c2dc8297e32524472acb86472c1.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.92
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

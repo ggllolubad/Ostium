@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qy6a8b05dx1q"
-path="res://.godot/imported/07_plumb.webp-d5b72c087b64defe7b31add54465297c.ctex"
+uid="uid://dvoqvkwtc4amh"
+path="res://.godot/imported/00_skirt_b.webp-201d25f1386329d0844050d5ced38af1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/elementalist__prismatic/07_plumb.webp"
-dest_files=["res://.godot/imported/07_plumb.webp-d5b72c087b64defe7b31add54465297c.ctex"]
+source_file="res://assets/art/rigs_li/elementalist/00_skirt_b.webp"
+dest_files=["res://.godot/imported/00_skirt_b.webp-201d25f1386329d0844050d5ced38af1.ctex"]
 
 [params]
 

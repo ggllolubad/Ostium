@@ -43,10 +43,10 @@ static f ST[400][8];static int nST=0; void stains(int n,const f*a){nST=n>400?400
 // people (people.py): 26 27 28 living skin (tan, fair, brown), 29 black leather, 30 black wool, 31 32 33 hair (black, brown, grey), 34 the white of an eye,
 // 35 grey-green wool, 36 velvet, 37 white linen and feather, 38 sinew: lips, wet flesh, 39 brown boot leather, 40 raw linen.
 // On leather wr is rubbing (+: edges, toes, the ridges of creases), on cloth and velvet fading or sheen on the ridges (+) and ground-in dirt (-). On skin the vertex number wr is blood under it (+) or stubble (-).
-#define FLESH ((m>=26&&m<=28)||m==38||(m>=49&&m<=54))   // 49 to 54: skin with one of the six inks in it
+#define FLESH ((m>=26&&m<=28)||m==38||(m>=49&&m<=54)||(m>=60&&m<=66)||m==68)   // 49 to 54: skin with one of the six inks in it; 60 to 65 the same, dark in itself; 66 weathered tan, 68 the paler heart of a line of lightning
 #define HAIRY (m>=31&&m<=33)
 #define LTHR (m==29||m==39)
-#define WOOLLY (m==30||m==35||m==37||m==40||m==41||m==42||m==44||m==48||(m>=55&&m<=59))   // 55 to 58: wools dark in themselves; 59 faded violet
+#define WOOLLY (m==30||m==35||m==37||m==40||m==41||m==42||m==44||m==48||(m>=55&&m<=59)||m==67)   // 55 to 58: wools dark in themselves; 59 faded violet
 // The unlit picture for the game (rig_out.py): BK gets ten numbers a pixel: own colour (rgb, as at the second lightest tone), what the stuff adds to
 // the tone, how dark it must be for a pen stroke to be laid here (0..1, 1 never), openness, the normal with its small dents, metal or not.
 #define LT0 .62f
@@ -106,7 +106,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
    f hl=ss(.90f,.965f,R0*L->key[0]+R1*L->key[1]+R2*L->key[2])*sh;tn+=(env*lp(.35f,1,sh)*lp(.3f,1,ao)+(BK?0:hl*.40f))*1.f*(m==18?.55f:(m==23||m==45||m==46)?.8f:1.f);tn-=wr*.10f+(m==17?.13f:.04f);tn-=.30f*ss(.62f,.25f,ao);}
   if(BK){f*g=BK+10*i;g[3]=m==24?1.f:tn-LT0;g[5]=ao;g[6]=N[0];g[7]=N[1];g[8]=N[2];g[9]=METAL?1:0;}
   const f HK=FLESH?0.f:HAIRY||m==34?0.f:m==36?.25f:m==37?.14f:LTHR?.50f:m==30||m==35?.7f:1.f;
-  f hd=ss(.50f,.18f,tn)*L->hatch*HK*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1);
+  f hd=ss(.50f,.18f,tn)*L->hatch*HK*(OB[4*o+3]<0&&!FLESH?1+OB[4*o+3]:1)*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1);
   if(BK)tn=.74f;
   // --- colour
   const f*R=RAMP+15*m;f c[3];if(m==24)tn=1.1f;f soft=m==9?.035f:m==0?.03f:FLESH?.034f:.022f;ramp(R,tn,soft+.6f/ (L->px*12),c);
@@ -125,7 +125,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
   if(FLESH){ // blood under it, the shadow of a shaved beard, weather
     f z=cl(.30f+tn*.95f,.25f,1.2f);if(wr>0){f k=cl(wr,0,1)*(.75f+.5f*(nf+.5f));mixc(c,c[0]*1.02f,c[1]*.74f,c[2]*.68f,k);}
     if(wr<0){f k=cl(-wr,0,1);mixc(c,c[0]*.60f,c[1]*.62f,c[2]*.68f,k*.75f);f g=1.9f;i32 X=(i32)floorf(rx/g),Y=(i32)floorf(ry/g),Z=(i32)floorf(rz/g);f px=(X+.5f+.6f*(h1(X,Y,Z)-.5f))*g-rx,py=(Y+.5f+.6f*(h1(X,Y,Z+91)-.5f))*g-ry;f q=1-ss(.30f,.62f,sqrtf(px*px*2.2f+py*py*.6f));mixc(c,.10f,.085f,.085f,q*k*.62f);}
-    f n1=fb(rx*.05f,ry*.05f,rz*.05f+12);mixc(c,.33f*z,.21f*z,.15f*z,ss(.60f,.70f,n1)*.22f*(1-OB[4*o+3]));   /* OB[3] (Build.add 'plain'): 1, a skin without weather's brown patches */
+    f n1=fb(rx*.05f,ry*.05f,rz*.05f+12);mixc(c,.33f*z,.21f*z,.15f*z,ss(.60f,.70f,n1)*.22f*(1-fabsf(OB[4*o+3])));   /* OB[3] (Build.add 'plain'): 1, a skin without weather's brown patches */
     f G_=2.1f;i32 X=(i32)floorf(rx/G_),Y=(i32)floorf(ry/G_),Z=(i32)floorf(rz/G_);if(h1(X,Y,Z+700)>.982f){f px=(X+.5f)*G_-rx,py=(Y+.5f)*G_-ry;mixc(c,.30f*z,.16f*z,.12f*z,(1-ss(.20f,.45f,sqrtf(px*px+py*py)))*.35f);}}
   if(LTHR){ // rubbed: the paler hide comes through where it bends and knocks (wr), never in patches of its own
     f X_=.8f*rx+.6f*ry,Y_=-.48f*rx+.64f*ry+.6f*rz,Z_=.36f*rx-.48f*ry+.8f*rz;f n=vn(X_*.10f+rnd*5,Y_*.10f,Z_*.10f)*.62f+vn(Y_*.27f+3,Z_*.27f,X_*.27f)*.38f;f k=ss(.49f,.60f,n*.55f+wr*.62f);f z=cl(.34f+tn*.95f,.28f,1.25f);mixc(c,(m==39?.66f:.50f)*z,(m==39?.50f:.40f)*z,(m==39?.35f:.31f)*z,k*.55f);
@@ -144,7 +144,7 @@ void shade(int W,int H,const i32*tri,const f*b1,const f*b2,const i32*F,const f*A
   if(bk>0){f k=mx(1-ss(.72f,.76f,bd),bs);f z=cl(.30f+tn*.95f,.22f,1.3f);f rim=ss(.62f,.71f,bd);mixc(c,lp(.36f,.20f,rim)*z,lp(.050f,.030f,rim)*z,lp(.042f,.030f,rim)*z,k*bk*.93f);}
   if(METAL||m==22||m==7||LTHR){f k=ss(.66f,.30f,ao+(fb(rx*.09f,ry*.09f,rz*.09f)-.5f)*.5f)*.55f;f z=cl(.35f+tn,.25f,1.1f);mixc(c,.20f*z,.155f*z,.12f*z,k);}
   // hatching: strokes across the form, in the dark tones only, broken like a pen's
-  if(BK){f hk=L->hatch*HK*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1),H=1;
+  if(BK){f hk=L->hatch*HK*(m==8||m==12||m==13||m==9||m==15||m==24?0:METAL?.38f:m==20?.16f:m==4?.45f:1)*(FLESH?1:1-fabsf(OB[4*o+3])),H=1;   /* plain on cloth: no pen strokes (a lining: its own folds are enough); below nought: the same, and none in the large picture either */
    if(hk>.01f){if(METAL)ha+=1.5708f;f ca=cosf(ha),sa=sinf(ha);f s=(u*ca+v*sa),q=(v*ca-u*sa);f sc=3.3f*GH;s+=1.3f*GH*(vn(q*.06f,s*.05f/GH,rnd*40)-.5f)*2;f k=s/sc;f id=floorf(k);f e=fabsf(k-id-.5f)*2;f br=vn(q*.045f+h1(id,3,5)*40,id*1.7f,1);H=cl(e/(hk*.62f*ss(.30f,.5f,br)+1e-3f),0,1);}
    BK[10*i+4]=H;}
   else if(hd>.01f){if(METAL)ha+=1.5708f;f ca=cosf(ha),sa=sinf(ha);f s=(u*ca+v*sa),q=(v*ca-u*sa);f sc=3.3f*GH;s+=1.3f*GH*(vn(q*.06f,s*.05f/GH,rnd*40)-.5f)*2;f k=s/sc;f id=floorf(k);f e=fabsf(k-id-.5f)*2;f br=vn(q*.045f+h1(id,3,5)*40,id*1.7f,1);f wd=hd*.62f*ss(.30f,.5f,br);ink=mx(ink,(1-ss(wd-.18f,wd+.12f,e))*ss(0,.12f,wd)*.72f);}

@@ -2,26 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://divyishyfyxr5"
-path="res://.godot/imported/07_plumb_n.webp-67fba8725933d9857fc80f6d879bc48d.ctex"
+uid="uid://c58sbg3nnlmnt"
+path="res://.godot/imported/10_tail_b3.webp-55554b838e087cd6db5ca62416ca1e19.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/elementalist__prismatic/07_plumb_n.webp"
-dest_files=["res://.godot/imported/07_plumb_n.webp-67fba8725933d9857fc80f6d879bc48d.ctex"]
+source_file="res://assets/art/rigs_li/elementalist__catalyst/10_tail_b3.webp"
+dest_files=["res://.godot/imported/10_tail_b3.webp-55554b838e087cd6db5ca62416ca1e19.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.92
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

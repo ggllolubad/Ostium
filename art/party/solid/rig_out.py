@@ -66,7 +66,7 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,
         if seam is not None and lg.any(): jm|=dl(np.isin(seam,np.unique(M['G'][lg])),6.)&np.isin(gp,M['G'][lg])
         jm&=(tri>=0)&np.isin(gp,gs)&~np.isin(gp,list(whole_))
         for (ex,ey),r_ in spare: yy,xx=np.mgrid[0:H,0:W].astype(np.float32);jm&=np.hypot((xx+.5)/S+x0-ex,y1-(yy+.5)/S-ey)>r_
-        src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&(mat[np.maximum(tri,0)]>=49)&(mat[np.maximum(tri,0)]<=54);jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
+        src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&np.isin(mat[np.maximum(tri,0)],(49,50,51,52,53,54,60,61,62,63,64,65,68));jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
         if jm.any() and src.any():
             d,lab=cv2.distanceTransformWithLabels((~src).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(src);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;J_=ix[lab];w_=(cv2.GaussianBlur(jm.astype(np.float32),(0,0),1.5*S)*jm)[...,None]
             def go(a): e=np.where((jm|(tri<0))[...,None],a.reshape(H*W,-1)[J_],a).astype(np.float32);return (a*(1-w_)+np.dstack([cv2.GaussianBlur(e[...,i],(0,0),2.2*S) for i in range(e.shape[2])])*w_).astype(np.float32)
