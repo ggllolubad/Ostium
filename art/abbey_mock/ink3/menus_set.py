@@ -49,7 +49,8 @@ def hall(world, sc, spp):
 
 def solid(S, sc):
     """what is the table and lies on it, against the church behind"""
-    z = S.Z + S.cam['cz']; h, w = z.shape; y = S.cam['E'] - ((np.arange(h) / sc + W[1]) - S.cam['HZ'])[:, None] / S.cam['FL'] * S.Z; m = ((z < FAR) & (y > .012)).astype(np.uint8); m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=max(1, round(sc * .9))); return cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55)
+    z = S.Z + S.cam['cz']; h, w = z.shape; y = S.cam['E'] - ((np.arange(h) / sc + W[1]) - S.cam['HZ'])[:, None] / S.cam['FL'] * S.Z; m = ((z < FAR) & (y > .012)).astype(np.uint8); X_ = np.arange(w)[None, :] / sc + W[0]; Y_ = np.arange(h)[:, None] / sc + W[1]; m[(X_ < -200) & (Y_ < 994 - .85 * (X_ + 287))] = 0      # the church's near wall stands there, not the table: in wide windows it lay over the lit one as a dark strip
+    m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=max(1, round(sc * .9))); return cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55)
 
 
 def laid(S, cx):

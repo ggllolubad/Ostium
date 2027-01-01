@@ -45,6 +45,12 @@ Learned:
 - A lamp inside a doorway needs `shadow=False`, or the jambs leave the inner boards black.
 - A node whose shader writes its own COLOR cannot be faded by `modulate`: `CardFate._over()` fades a picture of the last frame instead.
 - A chain or a tube gets the grain of its path as stripes: set `m.T = m.V.copy()`.
+- **Two GitHub jobs that write the same `things.json`:** the later fetch wipes the other's entries. Fetch one, merge by hand (or `--ship` the smaller one here), then the other.
+- A piece cut out of a table picture (`cut` in `desk.json`) brings its own wood along: two cuts that touch show as a line, and a cut that ends inside a name card melts its edge. `cuts()` keeps the names whole; `calm_decks` brings the wood beside them back to the bare table's.
+- A real card held up over lying ones takes `CardLie.HELD`, or it turns white among cards in lamp light. The same number lives in `card_lie.gdshader` (`held`).
+- `RenderingServer.force_draw()` also fires `frame_post_draw`: a film that saves on that signal gets a picture nobody sees (`fate_shot.gd` skips it).
+- A relic or a find is sized by its longest side, never by one number for all: a ring and a psalter are not drawn to one scale.
+- The pointer stands in the middle of the window in the shot scripts and raises whatever lies there: park it (`root.warp_mouse`).
 
 ## Toolkit (Cole, 2026-12-31: nothing lives in only one chat)
 Everything here runs from the repository's root on a fresh machine after `bash art/process/team/setup_here.sh` (branch `sharp-4k`, a clone with push access). If its second clone (`/home/claude/push`) fails with "unresolved deltas", the first clone was partial: delete `/home/claude/push`, run `git clone --filter=blob:none -b sharp-4k https://github.com/ggllolubad/ostium /home/claude/push`, and run the setup again.
@@ -57,6 +63,11 @@ Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened;
 | What moves, as film and frames | `... menus_all.sh opengl3 1600x1000 films` | knife, hammer, seals, the great door: mp4 and every second frame |
 | Bring pictures home | `python3 art/process/render/fetch.py --wait menusX`; `--list` says how far a run is | |
 | One screen, here | `/home/claude/team/look tests/<x>_shot.gd <folder> <page> ...` once the test copy has been imported (setup starts that; about half an hour); each script's head lists its pages | |
+| The worlds' covers of snow, ash and moss on shrine, font, chest, waystone | `stop_things.py` makes them itself after the things (`wear()`; names `<thing>_snow`, `_ash`, `_moss`); which world wears which: `StopPage.WEAR`. On GitHub the line needs `pip install -q trimesh embreex scipy` before it, inside `bash -c "..."` | `assets/art/ui/stop` |
+| The things of the blow (knife, hammer) | `python3 art/abbey_mock/ink3/menus_things.py <folder> --fate --ship` | `assets/art/ui/fate` |
+| A thing with its cover over it, to look at | `python3 art/abbey_mock/ink3/see_cover.py` (head says how) | a picture |
+| After a table was drawn | `menus_set.py desk` runs `calm_road` and `calm_decks` itself. After `heap`, `homeheap`, `packs`: `calm_heap`, `calm_heapc`, `calm_packs`, each **once on the fresh files, never twice** | wood that is alike under everything; heaps cut free |
+| The seals in parts | four GitHub lines with a range each, then here `python3 art/abbey_mock/ink3/seals.py merge` | the frames in one table |
 | One thing, drawn here | `menus_things.py <folder> <names>`; into the game: `--ship` | png, shadow, `things.json` |
 | The table, the church, heaps, decks, homecoming, seals' cloth | `menus_set.py <desk, hall <world>, heap, packs, home, homeheap, sealed, church>` on GitHub, e.g. `render 'cmd desk_a bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py desk 1.6 .7"'`, then `calm` as its head says | `assets/art/ui/setting_out` |
 | Shrine, hidden cache, purse, red ribbon | `python3 art/abbey_mock/ink3/stop_things.py <folder> [names] [--px 1.6] [--ship]` (names in its head; none: all) | `assets/art/ui/stop`; placed by `scripts/stop_page.gd` |
