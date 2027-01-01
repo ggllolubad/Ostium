@@ -140,6 +140,8 @@ If the marks and the redraw test disagree by more than one step, look again: usu
 ## 4. Caps: one of these limits the grade whatever the marks say
 - **D:** reads as something else at the size it is played; an unfinished end or cut-off edge shows; a part floats, clips
   or is missing; it carries a hate symbol; it mirrors **American slavery or lynching directly** (see below).
+  The first of these is about the piece itself or its main thing. **One small object in it that misreads is one fault** (Cole, 2027-01-01): it keeps
+  the piece below A-, and no lower than its other faults do.
 - **C:** a flat single-colour shape or bare primitive over about a tenth of the picture; a cartoon face or eye.
 - **B:** the same drawing repeated side by side; a ring or oval that reads as an eye by accident; a hard ruled floor edge.
 

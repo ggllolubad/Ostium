@@ -168,7 +168,7 @@ def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1,
 COM = [('hunt', 'com_hunt', .235), ('road', 'com_road', .225), ('purge', 'com_purge', .225), ('delve', 'com_delve', .225), ('escort', 'com_escort', .225)]        # things of their own (commission_things.py), no relic a player can own
 SUP = [('food_2', .785, 10.680, .172), ('light_2', 1.015, 10.690, .170), ('fl_heal', 1.240, 10.655, .100), ('tools', .760, 10.440, .180), ('medicine', 1.010, 10.440, .135)]
 SN = [(0, -.105), (0, -.110), (0, -.105), (-.01, -.105), (0, -.100)]
-DX = (-1.40, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
+DX = (-1.425, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
 PARTY = [('elementalist', -1.82, False, ('#3f7f98', '#1f4654')), ('duelist', -1.04, False, ('#98403c', '#541e1c')), ('bulwark', 1.10, True, ('#6478a4', '#323c56')), ('vessel', 1.92, True, ('#b3a588', '#6d6248'))]
 
 
@@ -385,9 +385,9 @@ def road(S, x0, x1, z, best=3):
         else:                                                                            # a waystone, a light on its shoulder
             O = [(-.031, 0), (.033, 0), (.029, .062), (.020, .083), (.002, .091), (-.018, .084), (-.028, .060)]; b.stone(g(roughen(plate(A(O), .024, .004), .0010, 60, i, 2)), ('#a8a9a2', '#70726e')); b.paint(g(add([plate(A([(q, .030), (q + .0028, .030), (q + .0028, .042), (q, .042)]), .001).move(0, 0, -.0022) for q in np.linspace(-.016, .012, 5)] + [plate(arch(.016, .022) + (0, .050), .001).move(0, 0, -.0022)])), '#2a2826', ink=0); b.flame(tuple(g(Mesh(A([[.012, .088, .010]]), np.zeros((0, 3), int))).V[0]), .026)
         q = S.stage(A((x, H, zz - .03))); SPOTS['road_%d' % i] = [float(q[0]), float(q[1])]
-    x = X[best * 2 - 1] + .030; zz = float(f(x)) - .055; b.iron(tube([(x, y, zz), (x + .002, y + .150, zz)], .0026, 7), 0, ('#8a6a3a', '#5a4020')); b.cloth(tk_flag(x + .002, y + .148, zz), ('#a82f26', '#5e1a16')); q = S.stage(A((x + .03, y + .15, zz))); SPOTS['best'] = [float(q[0]), float(q[1])]
+    x = X[best * 2 - 1] + .030; zz = float(f(x)) - .012; b.iron(tube([(x, y, zz), (x + .002, y + .172, zz)], .0026, 7), 0, ('#8a6a3a', '#5a4020')); b.cloth(tk_flag(x + .002, y + .170, zz), ('#a82f26', '#5e1a16')); q = S.stage(A((x + .03, y + .17, zz))); SPOTS['best'] = [float(q[0]), float(q[1])]
     put(S, b, 'road'); S_[0] = S; [face('road_%d' % i, [[X[j] - .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .040], [X[j] + .10, H + .0065, z - .110], [X[j] - .10, H + .0065, z - .110]]) for i, j in ((q, q) for q in range(7))]; placecard(S, 'road_best', X[best * 2 - 1] + .02, z - .215, .36, .064, -2, 44)
-def tk_flag(x, y, z): g = grid(lambda u, v: (x + u * .066, y - v * (.040 - .0 * u) - .004 * np.sin(u * 5), z + .008 * np.sin(u * 6.5)), 14, 6); g2 = g.copy(); g2.F = g2.F[:, ::-1]; g2.V = g2.V + (0, 0, .0012); return add([g, g2])
+def tk_flag(x, y, z): g = grid(lambda u, v: (x + u * .052, y - v * (.040 - .0 * u) - .004 * np.sin(u * 5), z + .008 * np.sin(u * 6.5)), 14, 6); g2 = g.copy(); g2.F = g2.F[:, ::-1]; g2.V = g2.V + (0, 0, .0012); return add([g, g2])
 
 
 def dusk(S, k=.12):

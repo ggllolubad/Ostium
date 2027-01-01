@@ -80,7 +80,6 @@ def cuts(names):
     if 'hero_0' in R: R['hero_1'][0] -= 12.0                                            # the second name's near corner comes closer than the halving allows, its edge would melt
     for h in ('hero_0', 'hero_1', 'hero_2', 'hero_3'):
         if h in R: R[h][3] = max(R[h][3], 731.0)                                       # nor may what lies before a name take its lower edge
-    if 'hero_2' in R: R['hero_2'][2] = max(R['hero_2'][2], R['hero_3'][0] + 9.0)
     return R
 
 
@@ -110,7 +109,16 @@ def desk(sc, spp):
         o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_' + what, al)
         if what in ('full', 'press', 'road'):
             J['cam'] = {k: float(v) for k, v in S.cam.items()}; J[what] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face=dict(FACE), cut=cs)
-    json.dump(J, open(os.path.join(OUT, 'desk.json'), 'w'), separators=(',', ':')); M.slip = slip = flat
+    json.dump(J, open(os.path.join(OUT, 'desk.json'), 'w'), separators=(',', ':')); M.slip = slip = flat; calm_road()
+
+
+def calm_road():
+    """the endless table's wood is the other tables' wood away from the road: the things laid on it (supplies, decks) bring their own ground along, and it showed as a darker square"""
+    rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGBA'), np.float32) / 255; a, b = rd('desk_road'), rd('desk_bare'); R = json.load(open(os.path.join(OUT, 'desk.json')))['road']['spots']; k = a.shape[1] / (W[2] - W[0])
+    yy, xx = np.mgrid[:a.shape[0], :a.shape[1]].astype(np.float32); m = np.zeros(a.shape[:2], np.float32)
+    for r in (R['road'], R['road_best'], [470, 600, 1130, 745]):                       # the last: where the bare table still has its board of commissions
+        r = [(r[0] - 26 - W[0]) * k, (r[1] - 26 - W[1]) * k, (r[2] + 26 - W[0]) * k, (r[3] + 22 - W[1]) * k]; d = np.hypot(np.maximum(np.maximum(r[0] - xx, xx - r[2]), 0), np.maximum(np.maximum(r[1] - yy, yy - r[3]), 0)) / k; m = np.maximum(m, 1 - np.clip(d / 70, 0, 1))
+    m = (m * m * (3 - 2 * m))[..., None]; save((a * m + b * (1 - m))[..., :3], 'desk_road', a[..., 3])
 
 
 def church_door(sc, spp):
@@ -239,4 +247,4 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'spoil': spoil(a[1:]); sys.exit()
     f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs')}[a[0]]()
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm_road': calm_road, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs')}[a[0]]()
