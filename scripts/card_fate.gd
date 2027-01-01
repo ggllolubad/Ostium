@@ -50,6 +50,7 @@ static func play(g: Node2D, m: Node, cid: String, from: Rect2, struck: bool) -> 
 func _behind() -> void:
 	var root := get_tree().root
 	var taken := get_tree().get_nodes_in_group("fate_takes").filter(func(q): return q is CanvasItem and q.is_visible_in_tree())
+	var still: Image = null if taken.is_empty() else root.get_texture().get_image()      # the screen with them: it stays for the two frames in which the card that plays here has no face yet
 	for q in taken:
 		q.visible = false
 	if not taken.is_empty():
@@ -90,6 +91,16 @@ func _behind() -> void:
 			if i == 1:
 				add_child(g2)
 			g2.create_tween().tween_property(g2, "modulate:a", 0.96, 0.3)
+	if still != null and not still.is_empty():
+		var s := Sprite2D.new()
+		s.centered = false
+		s.texture = ImageTexture.create_from_image(still)
+		s.scale = vis / Vector2(still.get_size())
+		s.position = at0
+		s.z_index = 5
+		add_child(s)
+		var go := func(): if is_instance_valid(s): s.queue_free()
+		get_tree().process_frame.connect(func(): get_tree().process_frame.connect(go, CONNECT_ONE_SHOT), CONNECT_ONE_SHOT)
 	light = {"lamp": Vector3(-0.35, 1.45, 3.45), "color": Color(1.0, 0.87, 0.70), "power": 1.42, "reach": 2.3, "fill": 0.34}
 
 ## The last picture of it, whole, gives way to the next screen. (Its parts cannot be faded by themselves: the dark behind and the cards have shaders of their own, which know nothing of `modulate`.)
@@ -110,7 +121,9 @@ func _over() -> void:
 	position = Vector2.ZERO
 	s.position = root.canvas_transform.affine_inverse() * Vector2.ZERO
 	add_child(s)
-	s.create_tween().tween_property(s, "modulate:a", 0.0, FADE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var tw := s.create_tween()                    # first into the dark, then the next screen out of it: the two were seen through each other
+	tw.tween_property(s, "modulate", Color(0.02, 0.012, 0.008, 1.0), FADE_S * 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tw.tween_property(s, "modulate:a", 0.0, FADE_S * 0.62).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _pause(s: float) -> bool:
 	await get_tree().create_timer(s).timeout

@@ -109,7 +109,22 @@ def desk(sc, spp):
         o = P[what].copy(); settle(o, P['bare'], al, cs, sc) if cs else None; save(o, 'desk_' + what, al)
         if what in ('full', 'press', 'road'):
             J['cam'] = {k: float(v) for k, v in S.cam.items()}; J[what] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face=dict(FACE), cut=cs)
-    json.dump(J, open(os.path.join(OUT, 'desk.json'), 'w'), separators=(',', ':')); M.slip = slip = flat; calm_road()
+    json.dump(J, open(os.path.join(OUT, 'desk.json'), 'w'), separators=(',', ':')); M.slip = slip = flat; calm_road(); calm_decks()
+
+
+def calm_decks():
+    """right of each hero's deck the table is the bare one again well before its piece ends: the deck's pale edge lights the wood a little, and the piece's end showed as a line"""
+    rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGBA'), np.float32) / 255; b = rd('desk_bare'); D = json.load(open(os.path.join(OUT, 'desk.json'))); k = b.shape[1] / (W[2] - W[0])
+    for w in ('full', 'press'):
+        a = rd('desk_' + w)
+        for i in range(4):
+            c = D[w]['cut']['hero_%d' % i]; x = max(D[w]['spots']['deck_%d' % i][2] + 3, D[w]['spots']['slip_%d' % i][2] + 24); X = np.arange(int((x - W[0]) * k), int((c[2] - W[0]) * k)); Y = slice(int((c[1] - W[1]) * k), int((c[3] - W[1]) * k))
+            if len(X) > 2: m = np.clip((X - X[0]) / (7 * k), 0, 1)[None, :, None]; a[Y, X[0]:X[-1] + 1, :3] = a[Y, X[0]:X[-1] + 1, :3] * (1 - m) + b[Y, X[0]:X[-1] + 1, :3] * m
+            dk, sl = D[w]['spots']['deck_%d' % i], D[w]['spots']['slip_%d' % i]                      # and left of it, where no shadow falls
+            for x1, y0, y1, r_ in ((dk[0] - 14, c[1], sl[1] - 9, 16), (sl[0] - (5 if i < 2 else 28), sl[1] - 9, c[3], 5)):
+                X = np.arange(int((c[0] - W[0]) * k), int((x1 - W[0]) * k)); Y = slice(int((y0 - W[1]) * k), int((y1 - W[1]) * k))
+                if len(X) > 2 and i: m = np.clip((X[-1] - X) / (r_ * k), 0, 1)[None, :, None]; a[Y, X[0]:X[-1] + 1, :3] = a[Y, X[0]:X[-1] + 1, :3] * (1 - m) + b[Y, X[0]:X[-1] + 1, :3] * m
+        save(a[..., :3], 'desk_' + w, a[..., 3])
 
 
 def calm_road():
@@ -247,4 +262,4 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'spoil': spoil(a[1:]); sys.exit()
     f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm_road': calm_road, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs')}[a[0]]()
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm_road': calm_road, 'calm_decks': calm_decks, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs')}[a[0]]()

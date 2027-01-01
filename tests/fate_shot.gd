@@ -5,6 +5,7 @@ var m: Node
 var out := ""
 var clip := ""
 var n := 0
+var drawn := -1
 var rolling := false
 
 func _initialize() -> void:
@@ -20,6 +21,9 @@ func _initialize() -> void:
 	UiStyle.settings["camp_view"] = true
 	RenderingServer.frame_post_draw.connect(func():
 		if rolling:
+			if Engine.get_process_frames() == drawn:     # CardFate draws the screen once for itself: nobody sees that one, the frame after it counts
+				n -= 1
+			drawn = Engine.get_process_frames()
 			root.get_texture().get_image().save_jpg("%s/%s_%04d.jpg" % [out, clip, n], 0.92)
 			n += 1)
 	for c in a.slice(1):
