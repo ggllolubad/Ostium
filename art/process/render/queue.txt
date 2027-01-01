@@ -8,9 +8,10 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place12_pyre_unfinished_saint bash -c 'cd tools/art/events && python3 kit2/place.py pyre_unfinished_saint 2.4'
-cmd place12_bog_offering bash -c 'cd tools/art/events && python3 kit2/place.py bog_offering 2.4'
-cmd place12_corpse_cart bash -c 'cd tools/art/events && python3 kit2/place.py corpse_cart 2.4'
-cmd place12_drowned_guest bash -c 'cd tools/art/events && python3 kit2/place.py drowned_guest 2.4'
-cmd place12_lantern_keeper bash -c 'cd tools/art/events && python3 kit2/place.py lantern_keeper 2.4'
-cmd place12_foundry_cooling_rack bash -c 'cd tools/art/events && python3 kit2/place.py foundry_cooling_rack 2.4'
+cmd place13_pyre_ash_reader bash -c 'cd tools/art/events && python3 kit2/place.py pyre_ash_reader 2.4'
+cmd place13_pits_yellow_seam bash -c 'cd tools/art/events && python3 kit2/place.py pits_yellow_seam 2.4'
+cmd place13_star_chart bash -c 'cd tools/art/events && python3 kit2/place.py star_chart 2.4'
+cmd place13_starving_survivor bash -c 'cd tools/art/events && python3 kit2/place.py starving_survivor 2.4'
+cmd place13_storm_capacitor bash -c 'cd tools/art/events && python3 kit2/place.py storm_capacitor 2.4'
+cmd place13_confession_fire bash -c 'cd tools/art/events && python3 kit2/place.py confession_fire 2.4'
+cmd place13_frozen_campfire bash -c 'cd tools/art/events && python3 kit2/place.py frozen_campfire 2.4'
