@@ -26,19 +26,23 @@ State (2026-12-30, night): the first pass is in the game on `sharp-4k`; see "In 
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
 
-## Where the A- round stands (2027-01-01, end of Menus 2)
-Hub item `work/screens-a-minus`. Grades: `art/process/grades/menus/round1.md` (all 17 screens, before any change), `round2.md` and `round3.md` (the first batch of six).
+## Where the A- round stands (2027-01-01, end of Menus 3)
+Hub item `work/screens-a-minus`. Grades: `art/process/grades/menus/round1.md` to `round4.md`. **Round 4 (four new graders, all 17 screens after every one had been gone over): none at A-.** Starting deck B+, fifteen at B, the shrine C by the cap for a cartoon eye (B without it). `round4.md` opens with the table and with **"One mend, several screens"**: start there, it clears faults on up to five screens at once.
 
-| Screen | Round 1 | Round 2 | Round 3 (a new grader) | What is left to do, shortest first |
-|---|---|---|---|---|
-| New cards | B- | B+ | B+ | one fault: the broken pieces must keep a thin remnant of the seal's own metal. Round 2 wanted less of it, round 3 misses it: in `seals.py build()` the lip's `th` is 9 once it is in the air; try about .9 |
-| Strike | B- | B+ | B | hide the blurred knife on the blanket while the same knife stands in the card; flames not past the card's edge where nothing burns (`lick` in `card_flames.gdshader` is .115: halve it); the torn flap; ash at the end |
-| Upgrade | B | B+ | B | the same with the hammer; the raised card leaves its own place empty; the finished card stays in the lamp's light instead of going flat and white |
-| Shrine | B- | B+ | B | a shadow on the floor under shrine and font; the thing on the font's rim; moss away and snow or soot on in Rime and Foundry; the mirrored room at 21:9. "Give the saint a face" goes against the text (a saint with no face): the struck-off face must read as struck off |
-| Cache | B | B+ | B | the rune's picture larger and readable; a shadow under the chest; a heap that fits the gold on the card; stones or a niche, so that it is hidden |
-| Great door, unlocking | B- | B | B | the wrist turns with the hand (a black gap in pictures 68 to 86: `arm()` in `great_door.py`); chains that lean on nothing in 114 to 135 (`simulate()`); the lock one colour in both shots; the whirl less glossy, its foot less straight |
+Cole's rulings (2027-01-01): one small object that misreads is one fault (GRADING.md section 4); graders need not stay on one menu, hand them out as it suits.
+**Open question to Cole** (asked at the end of Menus 3): four rounds, each with new graders, each naming other faults, and the grade stands still. Until he answers: mend by the lists, do not call a fifth full round.
 
-The other eleven have not been touched since round 1: waystone, defeat, homecoming, great door standing (it did get the new whirl and threshold), endless table, path choice, level-up, event cards, starting deck, press on, prepare. Parts already made that they can use: `WrittenOn.ribbon` and `red`, the purse, the sign raised clear of the heroes (`StopPage.SIGN`), the heading held by pebbles, the mended card edges, phials full to their tip, `_deck_cloth`, the dark line at the foot of wide windows (gone in `camp_scene._into_the_dark`).
+What Menus 3 made, so that it is not made again: the shrine, cache and waystone as solids with covers for snow, ash and moss; the saint's face struck off on purpose; the glove with a gauntlet; seals that break into pieces with their metal; one knife and one hammer; fire kept to the card; each fallen one's things behind their candle; homecoming and defeat with pages of one text size; words under the endless road; real small doors on it; red cloth ribbons for every way on; a relic that stands clear of its name.
+
+Cheap mends left, by place in the code:
+- `scripts/card_lie.gd`: the slanted edge of a card has no soft rim (`_face`, `_edge` are polygons): a feathered outer pixel in `card_lie.gdshader` mends four screens.
+- `scripts/card_fate.gd` `_strike` and `_behind`: of a pile of three one burns; the pile and its tag (now one fewer) stay in the picture behind.
+- `assets/art/ui/setting_out/hall_*`, `church_great`: one rebuild (`menus_set.py hall <world>`, 15 pictures on GitHub) for the yellow patch, the light cones, the purple strokes and the white line together.
+- `scripts/setting_out.gd` (`PLACE`, the company's feet): a soft shadow and feet a little under the table's edge.
+- `scripts/home_page.gd`: the heap's shadow; the name card's place and its left edge; where the held-up sheet opens.
+- `scripts/waystone_page.gd`: the weight line, the picture clear of the seal, one text size.
+- `art/abbey_mock/ink3/stop_things.py`: the crowbar's claw, the lining of the open chest, the rune lying down, the font's eyes as a reflection.
+- `art/abbey_mock/ink3/great_door.py`: frames 153 and 165 (frost is there in the doors' own pictures and not in the film's), the whirl's foot and light.
 
 Learned:
 - **Two graders do not see the same faults.** Round 2 gave five of six a B+ and named a few last mends; they were all made, and a fresh grader then gave five of six a B for other things. So: go over a piece with all lists (rounds 1 to 3) before sending it, and send several pieces at once.
@@ -54,7 +58,7 @@ Learned:
 
 ## Toolkit (Cole, 2026-12-31: nothing lives in only one chat)
 Everything here runs from the repository's root on a fresh machine after `bash art/process/team/setup_here.sh` (branch `sharp-4k`, a clone with push access). If its second clone (`/home/claude/push`) fails with "unresolved deltas", the first clone was partial: delete `/home/claude/push`, run `git clone --filter=blob:none -b sharp-4k https://github.com/ggllolubad/ostium /home/claude/push`, and run the setup again.
-Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; graders: one agent on Opus 5.6 for rounds 1 and 2, a new one on Opus 5.6 for round 3, both with the words of `art/process/GRADER_BRIEF.md` and `grades/menus/LIST.md`.
+Model and effort: Menus 3 ran on Claude Opus 5.6 as the chat was opened; its graders were four agents on Opus 5.6 at the usual effort. Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; graders: one agent on Opus 5.6 for rounds 1 and 2, a new one on Opus 5.6 for round 3, both with the words of `art/process/GRADER_BRIEF.md` and `grades/menus/LIST.md`.
 
 | For | Command | What comes out |
 |---|---|---|
@@ -80,7 +84,8 @@ Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened;
 | Film one thing here; the other renderer | `FPS=24 /home/claude/team/look tests/fate_shot.gd /home/claude/team/shots/fa strike`; `DRV=vulkan ...`. The folder must be an absolute path | every frame as jpg |
 | Co-op at the camp | `camp_coop_test.gd` needs two at once: `-- host` and, a second later, `-- client` | `FAILS: 0` twice |
 | Publish | `/home/claude/team/ship -m "message" <paths>` : rebases, pushes to sharp-4k, refuses files another chat has changed | |
-| Grading | `art/process/GRADER_BRIEF.md`, word for word; lists and answers in `art/process/grades/menus/` | |
+| Grading | `python3 art/process/render/grader_briefs.py <folder> "A=Prepare for descent,Starting deck" "B=..."` fills `GRADER_BRIEF.md` in from `grades/menus/LIST.md`; its head holds the words each grader was given besides. Lists and answers in `art/process/grades/menus/` | one brief a grader |
+| One page in a wide window, here | `SCREEN=2560x1080 SIZE=2560x1080 SHOT_SIZE=2560x1080 /home/claude/team/look tests/<x>_shot.gd <folder> <page>` (without `SCREEN` the window is cut to 1920 and the shapes lie) | |
 
 ## In the game (2026-12-30, night)
 | Page | Code | Pictures |

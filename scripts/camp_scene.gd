@@ -144,6 +144,12 @@ func _into_the_dark(down := 0.0) -> void:
 		t.size = q[0].size
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t.set_meta("no_flair", true)
+		if q[5] == blanket:                          # it comes in from above softly: where it began there was a ruled line across the ground
+			var sh := Shader.new()
+			sh.code = "shader_type canvas_item; void fragment() { COLOR.a *= smoothstep(0.0, 0.34, UV.y); }"
+			var mt := ShaderMaterial.new()
+			mt.shader = sh
+			t.material = mt
 		q[5].add_child(t)
 
 ## How this room lies under them: {z, foot, x, floor} (data/lantern_rooms.json, only the few that need their own).
