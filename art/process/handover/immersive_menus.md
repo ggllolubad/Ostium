@@ -26,6 +26,22 @@ State (2026-12-30, night): the first pass is in the game on `sharp-4k`; see "In 
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
 
+## Toolkit (Cole, 2026-12-31: nothing lives in only one chat)
+Everything here runs from the repository's root on a fresh machine after `bash art/process/team/setup_here.sh` (branch `sharp-4k`, a clone with push access). If its second clone (`/home/claude/push`) fails with "unresolved deltas", the first clone was partial: delete `/home/claude/push`, run `git clone --filter=blob:none -b sharp-4k https://github.com/ggllolubad/ostium /home/claude/push`, and run the setup again.
+Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; grader: one agent, Opus 5.6, high effort, kept for all rounds, with the words of `art/process/GRADER_BRIEF.md`.
+
+| For | Command | What comes out |
+|---|---|---|
+| **The reference check, before new work** | `python3 art/abbey_mock/ink3/menus_things.py /home/claude/team/tmp/ref knife_lie book heading name_1`, then `python3 art/process/render/same.py /home/claude/team/tmp/ref assets/art/ui/page /home/claude/team/sheets/ref.jpg knife_lie book heading name_1` | about a minute; each "apart" under 1 (2026-12-31: 0, 0.39, 0, 0). More than 2: stop and tell Cole |
+| Every listed screen as the game shows it | `/home/claude/team/render 'cmd menusX_gl1600 bash art/process/render/menus_all.sh opengl3 1600x1000'`; the same with `1280x800`, `2560x1080`, and `vulkan 1600x1000`. A new name each time | `art/process/shots/menus_all/<driver>-<size>/` (git ignores it) |
+| What moves, as film and frames | `... menus_all.sh opengl3 1600x1000 films` | knife, hammer, seals, the great door: mp4 and every second frame |
+| Bring pictures home | `python3 art/process/render/fetch.py --wait menusX`; `--list` says how far a run is | |
+| One screen, here | `/home/claude/team/look tests/<x>_shot.gd <folder> <page> ...` once the test copy has been imported (setup starts that; about half an hour); each script's head lists its pages | |
+| One thing, drawn here | `menus_things.py <folder> <names>`; into the game: `--ship` | png, shadow, `things.json` |
+| The table, the church, heaps, decks, homecoming, seals' cloth | `menus_set.py <desk, hall <world>, heap, packs, home, homeheap, sealed, church>` on GitHub, e.g. `render 'cmd desk_a bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py desk 1.6 .7"'`, then `calm` as its head says | `assets/art/ui/setting_out` |
+| Publish | `/home/claude/team/ship -m "message" <paths>` : rebases, pushes to sharp-4k, refuses files another chat has changed | |
+| Grading | `art/process/GRADER_BRIEF.md`, word for word; lists and answers in `art/process/grades/menus/` | |
+
 ## In the game (2026-12-30, night)
 | Page | Code | Pictures |
 |---|---|---|
