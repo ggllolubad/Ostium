@@ -8,29 +8,4 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd stopA_1 python3 art/abbey_mock/ink3/stop_things.py /tmp/st --px 2 --ship
-cmd sealsB_plain python3 art/abbey_mock/ink3/seals.py x plain --ship
-cmd sealsB_copper python3 art/abbey_mock/ink3/seals.py x copper --ship
-cmd sealsB_silver python3 art/abbey_mock/ink3/seals.py x silver --ship
-cmd sealsB_gold python3 art/abbey_mock/ink3/seals.py x gold --ship
-cmd sealsB_black python3 art/abbey_mock/ink3/seals.py x black --ship
-cmd doorB_n0 python3 art/abbey_mock/ink3/great_door.py ship near 0 9 1.25 .6
-cmd doorB_n9 python3 art/abbey_mock/ink3/great_door.py ship near 9 18 1.25 .6
-cmd doorB_n18 python3 art/abbey_mock/ink3/great_door.py ship near 18 27 1.25 .6
-cmd doorB_n27 python3 art/abbey_mock/ink3/great_door.py ship near 27 36 1.25 .6
-cmd doorB_n36 python3 art/abbey_mock/ink3/great_door.py ship near 36 45 1.25 .6
-cmd doorB_n45 python3 art/abbey_mock/ink3/great_door.py ship near 45 54 1.25 .6
-cmd doorB_n54 python3 art/abbey_mock/ink3/great_door.py ship near 54 63 1.25 .6
-cmd doorB_n63 python3 art/abbey_mock/ink3/great_door.py ship near 63 72 1.25 .6
-cmd doorB_w0 python3 art/abbey_mock/ink3/great_door.py ship wide 0 12 1.25 .6
-cmd doorB_w12 python3 art/abbey_mock/ink3/great_door.py ship wide 12 24 1.25 .6
-cmd doorB_w24 python3 art/abbey_mock/ink3/great_door.py ship wide 24 36 1.25 .6
-cmd doorB_w36 python3 art/abbey_mock/ink3/great_door.py ship wide 36 48 1.25 .6
-cmd doorB_w48 python3 art/abbey_mock/ink3/great_door.py ship wide 48 60 1.25 .6
-cmd doorB_w60 python3 art/abbey_mock/ink3/great_door.py ship wide 60 72 1.25 .6
-cmd doorB_w72 python3 art/abbey_mock/ink3/great_door.py ship wide 72 84 1.25 .6
-cmd doorB_w84 python3 art/abbey_mock/ink3/great_door.py ship wide 84 96 1.25 .6
-cmd doorB_w96 python3 art/abbey_mock/ink3/great_door.py ship wide 96 108 1.25 .6
-cmd doorB_w108 python3 art/abbey_mock/ink3/great_door.py ship wide 108 120 1.25 .6
-cmd doorB_w120 python3 art/abbey_mock/ink3/great_door.py ship wide 120 132 1.25 .6
-cmd doorB_w132 python3 art/abbey_mock/ink3/great_door.py ship wide 132 144 1.25 .6
+cmd stopB_1 bash -c "pip install -q trimesh embreex scipy; python3 art/abbey_mock/ink3/stop_things.py /tmp/st --px 2 --ship"
