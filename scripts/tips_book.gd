@@ -26,7 +26,7 @@ const RUBRIC := Color("8a2015")
 const AZURE := Color("2f4f78")
 const VOL := RUBRIC
 const PEN := Color("38220f")
-const GREY := Color("65573f")                   # ink that has all but gone: what is not known yet
+const GREY := Color("4e4029")                   # ink that has all but gone: what is not known yet
 const CONJ := {   # what each Conjunction does with its power p: [the rule in words, HP lost per power or 0]
 	"fire+toxin": ["3 damage per power.", 3], "fire+water": ["2 damage per power, and Vulnerable for 1 round.", 2],
 	"fire+lightning": ["2 damage per power. Half the power as Burn on each foe beside it.", 2],
@@ -163,7 +163,7 @@ func refresh() -> void:
 			_text(body, sp[side * 2], Vector2(x, TOP - 63), W, 33, UiStyle.font_bl, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 		(sp[side * 2 + 1] as Callable).call(x)
 	if n > 1:
-		_text(body, "leaf %d of %d" % [spread + 1, n], Vector2(COL[0], FOOT + 6), W, 17, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_CENTER)
+		_text(body, "leaf %d of %d" % [spread + 1, n], Vector2(COL[0], FOOT + 3), W, 20, UiStyle.font_it, PEN, HORIZONTAL_ALIGNMENT_CENTER)
 	if spread > 0:
 		_leaf("turn back", false)
 	if spread < n - 1:
@@ -538,6 +538,16 @@ func _figure(k: String, foot: Vector2, h: float) -> void:
 	t.material = m
 	body.add_child(t)
 
+## The ground a drawn figure stands on: a few strokes of the pen under the feet, closer on the side away from the light.
+func _ground(foot: Vector2, wide: float) -> void:
+	_ink(Rect2(foot - Vector2(wide, 12), Vector2(wide * 2.0, 24)), func(c: Control):
+		for i in 15:
+			var a := fposmod(sin(i * 12.9898) * 43758.5453, 1.0)
+			var b := fposmod(sin(i * 78.233) * 12543.123, 1.0)
+			var l := wide * (0.16 + 0.34 * a)
+			var m := Vector2(wide * (1.06 + 0.52 * (b - 0.5) * 2.0 * (1.0 - 0.3 * a)), 7.0 + 9.0 * fposmod(i * 0.618, 1.0))
+			c.draw_polyline(PackedVector2Array([m - Vector2(l * 0.5, 0), m + Vector2(-l * 0.1, 0.9), m + Vector2(l * 0.5, -0.5)]), Color(PEN, 0.34 + 0.36 * a), 1.3, true))
+
 ## A small picture painted on the leaf, thinned until the vellum shows.
 func _painted(on: Control, tx: Texture2D, r: Rect2, part := Rect2(0, 0, 1, 1)) -> TextureRect:
 	var at := AtlasTexture.new()
@@ -652,11 +662,12 @@ func _hybrids(x: float, h: Dictionary) -> void:
 		if known:
 			y += _say(q[1], Vector2(x + 24, y), W - 24.0, fs) + 12.0
 		else:
-			_text(body, "not yet walked", Vector2(x + 24, y), W - 24.0, 18, UiStyle.font_it, GREY)
+			_text(body, "not yet walked", Vector2(x + 24, y), W - 24.0, 20, UiStyle.font_it, GREY)
 			y += 36.0
 	var left := FOOT - 14.0 - y                      # and who walks them, drawn at the foot where there is room
 	if left > 96.0:
-		_figure(String(h.key), Vector2(x + W * 0.5, FOOT - 14.0), minf(left - 8.0, 178.0))
+		_figure(String(h.key), Vector2(x + W * 0.5, FOOT - 14.0), minf(left - 2.0, 230.0))
+		_ground(Vector2(x + W * 0.5, FOOT - 14.0), 120.0)
 
 func _red(t: String) -> String:
 	return "[color=#%s]%s[/color]" % [RUBRIC.to_html(false), t]
@@ -716,7 +727,7 @@ func _stops(x: float) -> void:
 	for i in 3:
 		_text(body, heads[i][1], Vector2(x + gx[i] - 45, TOP - 4), 90, 19, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
 	var rows := [["A physical hit", [true, true, false], "HP"], ["A magical hit", [false, true, false], "HP"],
-		["Burn, Static, Conjunctions", [false, true, false], "HP"], ["Bleed", [false, false, false], "HP"], ["Course stacks", [false, false, true], "land"]]
+		["Burn, Static, Conjunctions", [false, true, false], "HP"], ["Bleed", [false, false, false], "HP"], ["Course stacks", [false, false, true], "they land"]]
 	var y := TOP + 26.0
 	for r in rows:
 		_text(body, r[0], Vector2(x, y + (2.0 if String(r[0]).length() > 18 else 14.0)), 160, 19)
@@ -728,8 +739,8 @@ func _stops(x: float) -> void:
 					arrow(c, Vector2(from, 28), Vector2(gx[i] - 164.0 - 21.0, 28), 2.4, PEN, first, first)
 					from = gx[i] - 164.0 + 25.0
 					first = false
-			arrow(c, Vector2(from, 28), Vector2(300, 28), 2.4, PEN, first, first)
-			word(c, r[2], Vector2(325, 34), 20))
+			arrow(c, Vector2(from, 28), Vector2(300 if r[2] == "HP" else 282, 28), 2.4, PEN, first, first)
+			word(c, r[2], Vector2(325, 34), 20) if r[2] == "HP" else word(c, r[2], Vector2(319, 34), 18, PEN, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.font_rm))
 		for i in 3:
 			if r[1][i]:
 				_icon(heads[i][0], Vector2(x + gx[i] - 25, y + 3), 50)
@@ -743,6 +754,7 @@ func _stops(x: float) -> void:
 	y += 58.0
 	_say("Each point of Armor soaks %d, so 4 Armor soaks the first %d damage of the round. Next round it soaks %d again. Block is used up as it stops hits and is gone when the next round opens. Ward is used up a stack at a time and stops no damage. Toxin wears Armor by 1 a stack." % [k, 4 * k, 4 * k], Vector2(x, y), W, 18)
 	_figure("bulwark", Vector2(x + W / 2.0, FOOT - 8.0), 118.0)
+	_ground(Vector2(x + W / 2.0, FOOT - 8.0), 100.0)
 
 func _hit(x: float) -> void:
 	var y := TOP + 8.0

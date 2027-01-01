@@ -8,6 +8,7 @@ const ART := "res://assets/art/ui/chronicle/"
 const MOST := 400                  # lines of the fight that are kept in it
 const FS := 19
 const HEAD := 44.0
+const AIR := 14.0                  # above a round that begins under another's lines
 
 var _pages: Array = []             # what has happened, a leaf each: [[words, is it a round's head, (continued)], ...]
 
@@ -60,7 +61,7 @@ func _cut() -> void:
 	for k in range(log.size() - 1, -1, -1):
 		var t := String(log[k])
 		var head := t.begins_with("\u2014")
-		var high := HEAD if head else _high(t, W - 22.0, FS) + 6.0
+		var high := HEAD + AIR if head else _high(t, W - 22.0, FS) + 6.0
 		if y + high > room and not _pages[0].is_empty():
 			_pages.push_front([])
 			y = 0.0
@@ -81,12 +82,18 @@ func _past(x: float, i: int) -> void:
 	var y := TOP - 4.0
 	for q in _pages[i]:
 		if q[1]:
+			if y > TOP:
+				y += AIR
 			_text(body, String(q[0]).replace("\u2014", "").strip_edges(), Vector2(x, y + 4.0), W, 26, UiStyle.font_bl, RUBRIC)
 			if q.size() > 2:
-				_text(body, q[2], Vector2(x, y + 3.0), W, 19, UiStyle.font_it, NOTE_C, HORIZONTAL_ALIGNMENT_RIGHT)
+				_text(body, q[2], Vector2(x, y + 2.0), W, 22, UiStyle.font_it, PEN, HORIZONTAL_ALIGNMENT_RIGHT)
 			y += HEAD
 		else:
 			y += _say(q[0], Vector2(x + 22, y), W - 22.0, FS) + 6.0
+	if _pages[i].all(func(q): return q[1]):          # the round has only begun: the leaf says so, and who keeps the book is drawn under it
+		_text(body, "Nothing is written yet.", Vector2(x + 22, y), W - 22.0, 22, UiStyle.font_it, NOTE_C)
+		_figure("keeper_lucan", Vector2(x + W * 0.5, FOOT - 14.0), 190.0)
+		_ground(Vector2(x + W * 0.5, FOOT - 14.0), 120.0)
 
 ## What this round's Ordo will do, and what the foes still do after it (main.gd plan_told).
 func _plan(x: float) -> void:

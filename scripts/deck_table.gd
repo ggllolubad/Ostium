@@ -7,12 +7,17 @@ extends Control
 var host: Node
 var hero := -1
 var on_close: Callable
+var leaf := 0
+var leaves := 1
 
-static func open(h: Node, id: int, close_: Callable) -> DeckTable:
+const LEAF := 18                   # cards on the cloth at once: more than these lie under them, and the deck is turned like a book
+
+static func open(h: Node, id: int, close_: Callable, at_leaf := 0) -> DeckTable:
 	var d := DeckTable.new()
 	d.host = h
 	d.hero = id
 	d.on_close = close_
+	d.leaf = at_leaf
 	d.z_index = 60
 	h.add_child(d)
 	return d
@@ -66,8 +71,21 @@ func _ready() -> void:
 		n += int(q.n)
 		gone += int(q.out)
 	s.write("sheet", [["%s's deck" % h.name, 30, SettingOut.REDINK], ["%d cards, in the order of their names.%s" % [n, " %d exhausted: out of this fight, and back after it." % gone if gone > 0 else ""], 20, SettingOut.INK, true]], 1.0)
-	s.cards(order, count, out)
+	leaves = maxi(1, ceili(order.size() / float(LEAF)))
+	leaf = clampi(leaf, 0, leaves - 1)
+	s.cards(order.slice(leaf * LEAF, (leaf + 1) * LEAF), count, out, leaves > 1)
 	s.end_words()
+	if leaves > 1:
+		var l := UiStyle.label("leaf %d of %d" % [leaf + 1, leaves], 24, UiStyle.font_it, SettingOut.CREAM)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		l.size = Vector2(200, 34)
+		l.position = Vector2(860, 880)
+		add_child(l)
+		if leaf > 0:
+			_turner("the cards before", -1)
+		if leaf < leaves - 1:
+			_turner("the cards after", 1)
 	var b2 := Button.new()
 	b2.text = "Put them away"
 	b2.add_theme_font_size_override("font_size", 24)
@@ -80,14 +98,37 @@ func _ready() -> void:
 	UiFlair.appear(self)
 	Sfx.play("ui.open")
 
+func _turner(t: String, d: int) -> void:
+	var b := Button.new()
+	b.text = t
+	b.add_theme_font_size_override("font_size", 24)
+	b.add_theme_font_override("font", UiStyle.font_it)
+	b.tooltip_text = "The wheel and the arrow keys turn them too."
+	b.set_meta("leaf", d)
+	add_child(b)
+	Ink.link(b, true, true, d > 0)
+	b.position = Vector2(1130 if d > 0 else 560, 878)
+	b.pressed.connect(func(): turn(d))
+
+## The next of a long deck's leaves, or the one before. The sheet is laid again in its place.
+func turn(d: int) -> void:
+	if leaf + d >= 0 and leaf + d < leaves:
+		Sfx.play("ui.press")
+		host.turn_deck(hero, leaf + d)
+
 func close() -> void:
 	if on_close.is_valid():
 		on_close.call()
 
 func _gui_input(ev: InputEvent) -> void:
-	if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and not Rect2(360, 100, 1200, 760).has_point(ev.position):
+	if ev is InputEventMouseButton and ev.pressed and ev.button_index in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+		turn(1 if ev.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
+		accept_event()
+	elif ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT and not Rect2(360, 100, 1200, 760).has_point(ev.position) and not (leaves > 1 and Rect2(540, 860, 860, 70).has_point(ev.position)):
 		close()
 
 func _unhandled_key_input(ev: InputEvent) -> void:
+	if ev is InputEventKey and ev.pressed and ev.keycode in [KEY_RIGHT, KEY_PAGEDOWN, KEY_LEFT, KEY_PAGEUP]:
+		turn(1 if ev.keycode in [KEY_RIGHT, KEY_PAGEDOWN] else -1)
 	if ev is InputEventKey and ev.pressed and ev.keycode != KEY_ESCAPE and not Keys.pressed(ev, "deck"):
 		get_viewport().set_input_as_handled()        # no key reaches the fight under it

@@ -2914,10 +2914,10 @@ func _toggle_deck() -> void:
 	deck_sheet = DeckTable.open(self, int(h.id) if not h.is_empty() else int(s.heroes[0].id), _toggle_deck)
 
 ## The deck sheet turned to another hero.
-func turn_deck(id: int) -> void:
+func turn_deck(id: int, at_leaf := 0) -> void:
 	if deck_sheet != null and is_instance_valid(deck_sheet):
 		deck_sheet.queue_free()
-	deck_sheet = DeckTable.open(self, id, _toggle_deck)
+	deck_sheet = DeckTable.open(self, id, _toggle_deck, at_leaf)
 
 func _input(ev: InputEvent) -> void:
 	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):

@@ -42,7 +42,7 @@ func _initialize() -> void:
 			"paths": m._toggle_paths()
 			"deck":
 				m._toggle_deck()
-				m.turn_deck(int(m.s.heroes[1].id))
+				m.turn_deck(int(m.s.heroes[1].id), int(OS.get_environment("LEAF")))
 			"record": m._toggle_log()
 			"tips": m._toggle_glossary()
 		if w == "paths":

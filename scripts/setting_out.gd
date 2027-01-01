@@ -439,13 +439,14 @@ func dyed_ground(c: Color) -> void:
 	t.material = m
 
 ## The deck's cards lie on the cloth, one of each, with how many there are of it.
-func cards(order: Array, count: Dictionary, out := {}) -> void:
-	var rows := 2 if order.size() <= 12 else 3 if order.size() <= 24 else 4       # a deck of a whole descent takes more rows (out: how many of a card are out of this fight)
-	var cols := maxi(4, ceili(order.size() / float(rows)))
-	var gap := 262.0 if cols == 4 else 1090.0 / cols
-	var wide: float = [0.0, 0.0, 190.0 if cols == 4 else gap - 26.0, minf(gap - 20.0, 134.0), minf(gap - 18.0, 94.0)][rows]
-	var step: float = [0.0, 0.0, 296.0, 195.0, 148.0][rows]
-	var first: float = [0.0, 0.0, 392.0, 338.0, 318.0][rows]
+## out: how many of a card are out of this fight. leaf: one leaf of a long deck, always three rows of six (DeckTable.LEAF), so that a card keeps its size and place.
+func cards(order: Array, count: Dictionary, out := {}, leaf := false) -> void:
+	var rows := 3 if leaf or order.size() > 12 else 2
+	var cols := 6 if leaf else 3 if order.size() in [5, 6] else maxi(4, ceili(order.size() / float(rows)))
+	var gap := 262.0 if cols <= 4 else 1090.0 / cols
+	var wide := minf(gap - 26.0, 184.0) if rows == 2 else minf(gap - 20.0, 128.0)      # the last row ends above the sewn border (y 800)
+	var step := 262.0 if rows == 2 else 180.0
+	var first := 386.0 if rows == 2 else 338.0
 	var light := {"lamp": Vector3(MIDDLE, 1.95, 10.75), "color": Color(1.0, 0.88, 0.72), "power": 1.25, "reach": 2.0, "fill": 0.34}
 	for i in order.size():
 		var at := Vector2(960.0 + (i % cols - (cols - 1) * 0.5) * gap, first + int(i / cols) * step)
@@ -459,12 +460,12 @@ func cards(order: Array, count: Dictionary, out := {}) -> void:
 		r.position.y = clampf(r.position.y, 20.0, 985.0 - r.size.y)
 		var tag := clampf(wide / 200.0, 0.62, 0.95)
 		if int(count[order[i]]) > 1:
-			WrittenOn.count(self, int(count[order[i]]), at + Vector2(wide * 0.5 - 8, -wide * 0.68), tag)
+			WrittenOn.count(self, int(count[order[i]]), at + Vector2(wide * 0.5 + 31.0 * tag, -wide * 0.52), tag)      # both tags hang outside the card's right edge, one under the other
 		var gone := int(out.get(order[i], 0))
 		if gone > 0:                                  # exhausted: the card lies darkened, or says how many of it are out
 			if gone >= int(count[order[i]]):
 				c.modulate = Color(0.42, 0.38, 0.36)
-			WrittenOn.count(self, gone, at + Vector2(wide * 0.5 - 6, -wide * 0.26), tag, "out" if gone >= int(count[order[i]]) else "%d out" % gone)
+			WrittenOn.count(self, gone, at + Vector2(wide * 0.5 + 31.0 * tag, -wide * 0.52 + 46.0 * tag), tag, "out" if gone >= int(count[order[i]]) else "%d out" % gone)
 		_held_up(order[i], c, r, sc, Rect2(at - Vector2(wide, wide * 1.36) * 0.5, Vector2(wide, wide * 1.36)))
 
 ## Pointed at, a card comes up to be read; once it is there its real face stands in its place and answers for its words.

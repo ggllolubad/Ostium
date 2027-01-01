@@ -13,14 +13,14 @@ def blanket(S):
     f = lambda x, z: -.004 + .0075 * np.sin(x * 8.1 + 1.7 * np.sin(z * 3.3) + .6) * np.clip((np.abs(x) - .30) * 7, 0, 1) + .0030 * np.sin(z * 9 + 2.2 * np.sin(x * 2.1)) * np.clip((np.abs(z + .0) - .36) * 9, 0, 1) + .0016 * noise(np.stack([x * 9, 0 * x, z * 9], -1), 5) + .0006 * noise(np.stack([x * 60, 0 * x, z * 60], -1), 6)
     up = lambda x: 1 + 1.6 * (lambda t: t * t * (3 - 2 * t))(np.clip((np.abs(x) - .30) / .22, 0, 1))
     g = lambda u, v: (-1.35 + 2.75 * np.asarray(u), f(-1.35 + 2.75 * np.asarray(u), -.84 + 1.68 * np.asarray(v)) * up(-1.35 + 2.75 * np.asarray(u)) - .0006, -.84 + 1.68 * np.asarray(v))
-    m = grid(lambda u, v: tuple(np.stack([np.asarray(q, float).ravel() for q in np.broadcast_arrays(*g(np.ravel(u), np.ravel(v)))])), 240, 150); S.add(m, 'cloth', '#4b504c', '#2c302f', (0, 420, 0, .09), shine=.0)
+    m = grid(lambda u, v: tuple(np.stack([np.asarray(q, float).ravel() for q in np.broadcast_arrays(*g(np.ravel(u), np.ravel(v)))])), 240, 150); S.add(m, 'cloth', '#4b504c', '#2c302f', (0, 420, 0, 0), shine=.0)
     for z, c, w in ((.2235, '#6d3026', .0085), (.2345, '#8d8262', .0028), (.2120, '#8d8262', .0028)):
         m = grid(lambda u, v, z=z, w=w: tuple(np.stack([np.asarray(q, float).ravel() for q in np.broadcast_arrays(-1.35 + 2.75 * np.ravel(u), f(-1.35 + 2.75 * np.ravel(u), z + w * (np.ravel(v) - .5)) * up(-1.35 + 2.75 * np.ravel(u)) + .0006, z + w * (np.ravel(v) - .5))])), 240, 3); S.add(m, 'cloth', c, c, (0, 420, 0, .09), shine=0, shadow=False, ink=.3)
 
 
 def thong(S):
     """the thong it is tied with: out from under the right board, over the wool in two slack bends, its end split and knotted"""
-    q = smooth_path([(.318, .010, -.020), (.345, .009, -.024), (.385, .007, -.060), (.408, .007, -.130), (.400, .008, -.160), (.382, .008, -.184), (.366, .008, -.176)], 14); n = len(q); t = np.gradient(q, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; s = np.stack([-t[:, 2], 0 * t[:, 0], t[:, 0]], 1) * .0042
+    q = smooth_path([(.318, .010, -.020), (.345, .009, -.020), (.383, .007, -.036), (.404, .007, -.078), (.398, .008, -.104), (.380, .008, -.120), (.364, .008, -.112)], 14); n = len(q); t = np.gradient(q, axis=0); t /= np.linalg.norm(t, axis=1)[:, None]; s = np.stack([-t[:, 2], 0 * t[:, 0], t[:, 0]], 1) * .0042
     V = np.concatenate([q - s, q + s]); i = np.arange(n - 1); S.add(thick(Mesh(V, np.concatenate([np.stack([i, i + 1, i + n + 1], 1), np.stack([i, i + n + 1, i + n], 1)]), crease=-1), .0018), 'leather', '#4a3426', '#2c1e15', shine=.08, ink=.7)
     e = q[-1]; S.add(add([ball(.0062, .0046, .0055, 12).move(*(e + (0, .001, 0))), tube(smooth_path([e, e + (-.012, -.001, .010), e + (-.024, -.002, .010)], 6), .0017, 6), tube(smooth_path([e, e + (-.012, -.001, -.008), e + (-.022, -.002, -.018)], 6), .0017, 6)]), 'leather', '#4a3426', '#2c1e15', shine=.08, ink=.7)
 

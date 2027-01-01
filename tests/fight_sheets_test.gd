@@ -50,6 +50,22 @@ func _initialize() -> void:
 	m.turn_deck(int(h.id))
 	await fr()
 	ok(m.deck_sheet.get_node("Table").get_children().filter(func(c): return c is UiCard).size() == rows.size(), "a card to each kind in it")
+	var was: Array = h.draw.duplicate()               # the deck of a whole descent lies in leaves, and every card is on one of them
+	h.draw.append_array(Data.CARDS.keys().filter(func(c): return String(Data.CARDS[c].get("cls", "")) == String(h.key) and not String(c).ends_with("+")).slice(0, 30))
+	var kinds: int = FightSheets.deck_of(h).size()
+	var seen := 0
+	m.turn_deck(int(h.id))
+	var n_leaves: int = m.deck_sheet.leaves
+	for i in n_leaves:
+		await create_timer(0.2).timeout
+		ok(m.deck_sheet.leaf == i, "leaf %d of %d lies open" % [i + 1, n_leaves])
+		seen += m.deck_sheet.get_node("Table").get_children().filter(func(c): return c is UiCard).size()
+		m.deck_sheet.turn(1)
+	ok(n_leaves == ceili(kinds / float(DeckTable.LEAF)) and n_leaves > 1 and seen == kinds, "a long deck is turned like a book, and each of its %d kinds is found once" % kinds)
+	ok(m.deck_sheet.leaf == n_leaves - 1, "it does not turn past its last leaf")
+	h.draw = was
+	m.turn_deck(int(h.id))
+	await create_timer(0.2).timeout
 	await key(KEY_ESCAPE)
 	ok(not up(m.deck_sheet) and not up(m.settings_sheet), "Esc closes it, and only it")
 	await key(KEY_D)
