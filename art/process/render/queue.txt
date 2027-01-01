@@ -8,11 +8,11 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place14_eel_nest bash -c 'cd tools/art/events && python3 kit2/place.py eel_nest 2.4'
-cmd place14_coast_wreckers_table bash -c 'cd tools/art/events && python3 kit2/place.py coast_wreckers_table 2.4'
-cmd place14_hive_stung_man bash -c 'cd tools/art/events && python3 kit2/place.py hive_stung_man 2.4'
-cmd place14_barrow_quicklime_pit bash -c 'cd tools/art/events && python3 kit2/place.py barrow_quicklime_pit 2.4'
-cmd place14_foundry_shift_bell bash -c 'cd tools/art/events && python3 kit2/place.py foundry_shift_bell 2.4'
-cmd place14_hive_queens_portion bash -c 'cd tools/art/events && python3 kit2/place.py hive_queens_portion 2.4'
-cmd place14_mire_punt bash -c 'cd tools/art/events && python3 kit2/place.py mire_punt 2.4'
-cmd place14_rime_meltwater_font bash -c 'cd tools/art/events && python3 kit2/place.py rime_meltwater_font 2.4'
+cmd place15_steam_vent bash -c 'cd tools/art/events && python3 kit2/place.py steam_vent 2.4'
+cmd place15_spire_astronomers_supper bash -c 'cd tools/art/events && python3 kit2/place.py spire_astronomers_supper 2.4'
+cmd place15_ships_galley bash -c 'cd tools/art/events && python3 kit2/place.py ships_galley 2.4'
+cmd place15_powder_cache bash -c 'cd tools/art/events && python3 kit2/place.py powder_cache 2.4'
+cmd place15_wreck_hold bash -c 'cd tools/art/events && python3 kit2/place.py wreck_hold 2.4'
+cmd place15_sky_scales bash -c 'cd tools/art/events && python3 kit2/place.py sky_scales 2.4'
+cmd place15_silence_warm_place bash -c 'cd tools/art/events && python3 kit2/place.py silence_warm_place 2.4'
+cmd place15_canary_cage bash -c 'cd tools/art/events && python3 kit2/place.py canary_cage 2.4'
