@@ -53,7 +53,7 @@ Touch-ups: a sash a shade too bright, one fold that hangs a little stiff.
 
 ### What a grade looks like
 `<piece>: <grade> | seen: <in game / film / size> | faults: <what, where> or none | touch-ups: <two at most> | not seen: <...>`
-A grade without these is not a grade.
+A grade without these is not a grade. Every grader gets the same words: `GRADER_BRIEF.md`.
 
 ## 0a. "A- for now": when only the 3D figure can cure it (Cole, 2026-12-31)
 The flat figures are being replaced by 3D ones, after the coming update. Until then a flat figure's **motion** may pass as **A- for now** where its old drawing stands in the way.
