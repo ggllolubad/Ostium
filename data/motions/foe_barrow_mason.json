@@ -1036,6 +1036,17 @@
    "bone": "none"
   },
   "top": 0.16,
+  "z": [
+   [
+    0.04,
+    0.46,
+    {
+     "@upperarm_n": 18.5,
+     "@forearm_n": 18.53,
+     "@hand_n": 18.56
+    }
+   ]
+  ],
   "cues": [
    {
     "do": "stamp",
@@ -1249,6 +1260,17 @@
   "plant": true,
   "impact": 0.42,
   "fx": "ward",
+  "z": [
+   [
+    0.04,
+    0.34,
+    {
+     "@upperarm_n": 18.5,
+     "@forearm_n": 18.53,
+     "@hand_n": 18.56
+    }
+   ]
+  ],
   "cues": [
    {
     "do": "stamp",

@@ -1240,5 +1240,9 @@
     ]
    }
   ]
- }
+ },
+ "stays": true,
+ "burrows": [
+  "spade"
+ ]
 }

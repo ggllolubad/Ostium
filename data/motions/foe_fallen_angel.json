@@ -176,6 +176,18 @@
   "impact": 0.52,
   "fx": "melee",
   "big": true,
+  "z": [
+   [
+    0.17,
+    0.5,
+    {
+     "@sword": 43.5,
+     "@upperarm_n": 43.53,
+     "@forearm_n": 43.56,
+     "@hand_n": 43.59
+    }
+   ]
+  ],
   "top": 0.43,
   "cues": [
    {
@@ -406,8 +418,8 @@
   "big": true,
   "z": [
    [
-    0.2,
-    0.5,
+    0.17,
+    0.52,
     {
      "@sword": 43.5,
      "@upperarm_n": 43.53,
@@ -535,9 +547,9 @@
     "b": {
      "torso": 8.4,
      "head": 14.0,
-     "upperarm_n": 14.0,
-     "forearm_n": 12.4,
-     "hand_n": -34.4,
+     "upperarm_n": -3.3,
+     "forearm_n": 32.9,
+     "hand_n": -15.6,
      "wing_n_1": -6,
      "wing_f_1": 4.8,
      "wing_n_2": -2.4,
@@ -554,9 +566,9 @@
     "b": {
      "torso": -8.4,
      "head": -4.2,
-     "upperarm_n": -50.5,
-     "forearm_n": 88.8,
-     "hand_n": -19.4,
+     "upperarm_n": -66.6,
+     "forearm_n": 126.5,
+     "hand_n": -19.1,
      "upperarm_f": -19.9,
      "forearm_f": 17.2,
      "wing_n_1": 14,

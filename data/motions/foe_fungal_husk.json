@@ -320,7 +320,7 @@
      "torso": -17,
      "head": -18,
      "crown": -20,
-     "upperarm_f": 40,
+     "upperarm_f": -24,
      "upperarm_n": -38
     },
     "pel": [
@@ -335,7 +335,7 @@
      "torso": -20,
      "head": -20,
      "crown": -14,
-     "upperarm_f": 70,
+     "upperarm_f": -34,
      "upperarm_n": -62
     },
     "pel": [
@@ -350,7 +350,7 @@
      "torso": -18,
      "head": -18,
      "crown": -10,
-     "upperarm_f": 64,
+     "upperarm_f": -30,
      "upperarm_n": -57
     },
     "pel": [
