@@ -336,8 +336,8 @@ func point_to(name: String) -> void:
 	var h := Sprite2D.new()
 	h.texture = load("res://assets/art/ui/ink/hand_l.png")
 	h.scale = Vector2.ONE * 27.0 / h.texture.get_width()
-	h.position = Vector2(r.position.x + 21.0, r.get_center().y - r.size.y * 0.13)
-	h.modulate = Color("5a1710")
+	h.position = Vector2(r.position.x - 17.0, r.get_center().y + 2.0)        # on the wood before the card, as before every other way out
+	h.modulate = CREAM
 	hits.add_child(h)
 
 ## Painted straight on the wood: a few words beside a thing.

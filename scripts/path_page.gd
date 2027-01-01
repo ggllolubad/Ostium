@@ -50,7 +50,7 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 	c.shadows.add_child(WrittenOn.thing("spread", Color(0.94, 0.94, 0.97), true, Color((CampScene.CLOTH.get(h.key, Color("51638f")) as Color).lerp(Color("5a4a3c"), 0.42).darkened(0.34), 1.0)))
 	c.shadows.add_child(WrittenOn.thing("charter", Color(1.0, 0.98, 0.97)))
 	var g := WrittenOn.thing("sign", Color(0.86, 0.88, 0.95), false)
-	var high: Vector2 = StopPage.SIGN + Vector2(-36.0, -104.0)          # clear of a hat's feather or a banner under it: smaller than elsewhere, in the corner
+	var high: Vector2 = StopPage.SIGN + Vector2(-36.0, -46.0)          # clear of a hat's feather or a banner under it: smaller than elsewhere, in the corner
 	g.position += high
 	g.scale = Vector2(0.72, 0.72)
 	c.shadows.add_child(g)

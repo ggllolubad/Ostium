@@ -243,7 +243,7 @@ static func _shapes(ui: RunUI, s: SettingOut, chosen: String, board: Dictionary,
 			tip += "\nEnds at %s. No ruler waits: the world is not cleared and no door opens." % sh.final_name
 		if board.has(k):
 			tip += "\n\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
-			_seal(s, s.spot("tag_" + k).end + Vector2(-3, 4), String(Data.SHAPES.board.bonuses[board[k]].text))
+			_seal(s, s.spot("tag_" + k).end + Vector2(5, 9), String(Data.SHAPES.board.bonuses[board[k]].text))
 		if sg != "":
 			tip += "\n" + sg
 			s.paint(sg.replace("Suggested by ", ""), Vector2(r.get_center().x, r.position.y - 14), 17, Color("ef8a74"), HORIZONTAL_ALIGNMENT_CENTER, true, 140)

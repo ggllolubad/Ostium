@@ -406,10 +406,10 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 				c.shadows.add_child(Wisp.new().at(tip, 118.0, i))
 				for q in was:
 					if is_instance_valid(q):
-						q.create_tween().tween_property(q, "modulate:a", 0.0, 0.0 if still else 0.3)
+						q.create_tween().tween_property(q, "modulate:a", 0.0, 0.0 if still else 0.16)
 				for q in verdict:
 					if is_instance_valid(q) and q.modulate.a < 1.0:
-						q.create_tween().tween_property(q, "modulate:a", 1.0, 0.5)
+						q.create_tween().tween_property(q, "modulate:a", 1.0, 0.3).set_delay(0.17)      # never one word through the other
 			if still:
 				gone.call()
 			else:
