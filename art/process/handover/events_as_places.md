@@ -18,7 +18,7 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - **First, the 17 events with a picture at B:** rime_meltwater_font, starving_survivor, singing_well, baths_anointing_room, pyre_unfinished_saint, barrow_paid_mourner (tomb), cocooned_knight (him), baths_scalding_font (water), corpse_cart (crawler), figurehead (tears), garden_sleeper (ground), hag_kettle (kettle), steam_vent (bed), abbess_ghost (abbess), bone_scribe (candle), towel_cupboard (linen), fairy_ring (ring).
 - **Then the B+ ones that are one fault short:** listed at the end of reports L, M and N. Report O names everything that keeps each of its pictures from A- (that is the form to ask for from now on: up to four repairs, worst first).
 - **Then the rest of the B+ ones.** Those last graded in F to I were graded at most at two faults and before the new bar: have them graded again in the form of report O first.
-- ships_galley is drawn once more (place21: no hard edge of lantern light over the ice); fetch and ship it.
+- ships_galley was drawn once more after its grade (no hard edge of lantern light over the ice) and is not graded since.
 
 ## Faults known and not mended
 - confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.
