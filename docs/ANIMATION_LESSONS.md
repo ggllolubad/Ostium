@@ -193,6 +193,10 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 143 | Every rope, chain and post is followed with a finger from one end to the other before the room is filmed | grader: a rope that ended in mid-air, cages on no chain | each was put in for the look of it | | sentence; `room_hung.py` shows a room with all that hangs, in a second | 6 |
 | 144 | In the model each material answers for itself | me: a beam with a slit in it | one shape gave the nearest of three materials, and when that one was left out the other two went with it | | sentence, in `foundry_roof.cpp` | 1 |
 | 145 | Cloth is drawn anew for each step of a wave, as the wheel is; each length goes at its own pace | Cole, 2027-01-01: "cloth can ripple"; grader: "stiff boards" | whole pieces could only swing | | tool: `room_cloth.py`, `CLOTH_T` in `stone.h` | 1 |
+| 146 | Before a grader sees a room, its `moves_map.py` is looked at: what hangs, grows, burns or smokes and is black on the map is a fault already found | grader, 26 rooms, none at A-: in 14 of them weed, roses, ropes or cages stood still beside things that swing | each room got what had been named in it, and nobody asked what else hangs there | look of the map before every round |
+| 147 | A disc in the sky (sun, moon) is named to the sky tool; it is neither cloud nor "odd" | me, the Pyre's sun: an empty ring | with the frozen zone round it gone, the tool took the disc out as painted cloud | `sun=` in `room_sky.py` |
+| 148 | What winds, runs: a rope on a drum moves by what the drum winds | grader, foundry, round after: "the rope does not move one point" | I had reckoned it at under 2 points and left it | |
+| 149 | A light is followed from its wick or lens outward: no gap, nothing beside it | grader, the lighthouse's beam dark behind the glass, candle flames beside their wicks | the beam was laid on sky only; the flame was rooted in the middle of its box | |
 | 138 | Do not mend a script while it runs | mine, one film lost its list of times | bash reads a script line by line as it goes | | copy, or wait | 1 |
 | 139 | Nothing of him goes through the floor, and nothing hovers: how high he lies is measured, not keyed | three graders, round two: "sinks as through a trapdoor", "legs 30 px in the air", 36 falls | the height was guessed, one number for four drawings | | `grounded()` in `hero_a.py` asks the drawing 48 times in the clip | 36 |
 | 140 | A robe has no knees: it goes over its hem | grader, Plaguewright, Inquisitor, Oracle, Vessel: "cut off straight at the floor" | they were made to kneel inside cloth that does not fold | who shows his legs | `fall` and not `fall_man` | 17 |
@@ -345,6 +349,8 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Gift to a friend | C- to B (six courses) | 3 | fire, frost, lightning B+; void B; water, venom B- before the last change, not graded after | 0 |
 | Room animation 4, by the old bar: clouds in 19 skies | C+ to B- | 4 | B+ | 0 |
 | The same, by the new bar (A-), 23 pieces | | 1 | 6 at A- (five skies, a lantern), 7 at B+, 10 lower | 17 below |
+| Room animation 5, eight rooms, 18 then 19 pieces (2027-01-01) | 4 at A-, 10 at B+, 4 at B | 2, each by a new grader | 6 at A-, 7 at B+, 6 at B | 13 |
+| Room animation 5, 26 other rooms, whole rooms | none at A- | 1 | 9 at B+, 13 at B, 4 at B- | all, by cause in ANIMATION_HANDOFF |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

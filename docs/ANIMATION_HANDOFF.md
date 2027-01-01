@@ -35,10 +35,10 @@ All 70 are built from models, so everything is asked of the model. For a room th
 | Rain, snow, dust, sparks. 40 rooms. They were painted in from a list; the tool takes them off exactly | `room_weather.py`; `rooms_fast.py` no longer paints them | `room_weather.gd` behind and before the fighters, hidden by what stands nearer |
 | Fires. 11 rooms: the painted flames are taken out and what stands behind them drawn in (10 s a room) | `room_plate.py`, `room_fires.json` | `fire_bed.gd`; the camp fire is one too |
 | **The sea**, four coast rooms. Rebuilt in the third chat: wave behind wave, each a line of crests of its own; a breaker at the slip and on the beach, and the wash it sends up the shore. The painted sea is covered, not bent | `room_sea.py` (`SEAS` holds every number, explained above it; after changing one only: `room_sea.py settings`, a second). `room_seas.json`, `<room>_sea.webp` the room without it, `<room>_seaz.webp` how far off all else is: must stay lossless | `room_sea.gd` (spray), `room_sea.gdshader` (`wave`, `look`, `wash`) |
-| **What hangs**, 101 things in 21 rooms: taken off the wall whole, turned about their peg by gravity, wind and the fight's blows (`RoomHang.jolt`, from `Vfx.shake`). A chain is `links` lengths; `kin`: a row that goes together | `room_hang.py` (`HANGS`: a box in the room's space, a peg; `room_hangs.json`). What something else stood before: `room_hang.py alone <room> <names> [id that hid it] [wall]` draws it again by itself. What hangs before the fighters: `room_hang.py near` | `room_hang.gd` (`front`), `room_hang.gdshader`; `CampScene` hangs them still |
+| **What hangs**, 140 things in 25 rooms: taken off the wall whole, turned about their peg by gravity, wind and the fight's blows (`RoomHang.jolt`, from `Vfx.shake`). A chain is `links` lengths; `kin`: a row that goes together | `room_hang.py` (`HANGS`: a box in the room's space, a peg; `room_hangs.json`). What something else stood before: `room_hang.py alone <room> <names> [id that hid it] [wall]` draws it again by itself. What hangs before the fighters: `room_hang.py near` | `room_hang.gd` (`front`), `room_hang.gdshader`; `CampScene` hangs them still |
 | **What glows**: coals, molten rock, the Burning Lung (it breathes), the vents | `HOT` and `hot=` in `room_move.py` | `room_move.gdshaderinc` |
 | **Lamps in still water**: the painter's picture of them is taken out by the model, broken light put there | `lamps=[ids]` in `room_move.py` (map b) | `lying()` in `room_move.gdshaderinc` |
-| **Clouds**, 19 skies. The painting stays; its light is changed by the difference between the clouds where they were painted and where the wind has carried them. Fast on the coast, slow elsewhere | `room_sky.py` (`CLOUDS`: the noise out of each room's .cpp, `wind`); a minute a room with MOVE_KEEP. It says how much of the painted light and dark its clouds explain | `room_sky.gdshaderinc`, `_clouds` in `room_alive.gd` |
+| **Clouds**, 20 skies. The painting stays; its light is changed by the difference between the clouds where they were painted and where the wind has carried them. Fast on the coast, slow elsewhere | `room_sky.py` (`CLOUDS`: the noise out of each room's .cpp, `wind`); a minute a room with MOVE_KEEP. It says how much of the painted light and dark its clouds explain | `room_sky.gdshaderinc`, `_clouds` in `room_alive.gd` |
 | **The treadwheel** on the foundry roof rocks; its hook swings | `room_wheel.py` (the model draws it for each half degree: WHEEL_A), `room_hang.py` | `wheel_turned` in `room_fx.gdshader`, `_rock_wheel` in `room_alive.gd` |
 | **The cloths** over the king's dais: seven, rippling; the model draws them in 16 places (`CLOTH_T`), ink in the valleys, light on the ridges | `room_cloth.py` | `cloth_moved` in `room_fx.gdshader`, `_hang_cloth` in `room_alive.gd`; the camp shows the first |
 | **Smoke** over the stakes: painted columns out of the model (`WITH_SMOKE`), three columns drawn anew | `SMOKE` in `room_move.py` | `room_smoke.gd`, `room_smoke.gdshader` |
@@ -69,6 +69,7 @@ A tool that is not in this table does not exist for the next chat: add it the da
 | `tools/art/room_wheel.py` | the treadwheel in 27 places | `MOVE_KEEP=/tmp/keep python3 tools/art/room_wheel.py foundry_roof`, 15 minutes; delete the kept pictures after a change to the model | `foundry_roof_wheel.webp` |
 | `tools/art/room_hang.py` and its words | `add <room>`: things newly written in `HANGS`; `near <room>`: what hangs before the fighters (`NEAR`); `tune <room>`: wind, reach, wire, lamp, a second; `drop <room>`: taken away (`DROP`); `alone`: drawn whole by itself; `rope <room> <name> a b end`: one clean rope; `iron <room> <name>`: ink, light and shade; `dark <room>`: chains before a dark wall; `longer`, `tidy` | `python3 tools/art/room_hang.py add pits_chapel` | `<room>_hang.webp`, `room_hangs.json`, `_move.json`. **Never two at a time:** they all write `room_hangs.json` |
 | `tools/art/room_hung.py` | a room with all that hangs, at rest: quickest look at a new thing | `python3 tools/art/room_hung.py <room> out.png x0 y0 x1 y1 [scale] [names]` | one picture |
+| `tools/art/room_piece.py` | one hanging thing out of its sheet, large, on grey | `python3 tools/art/room_piece.py foundry_roof hook out.jpg` | one picture |
 | `tools/art/room_plate.py --candles` | small flames, each by itself, taken out of the painting and burnt in the game | `python3 tools/art/room_plate.py --candles <room>`, then `room_move.py <room>` | `room_fires.json`, `_far.webp` |
 | `tools/anim/film/rooms_all.sh` | many rooms, 90 pictures each at 15 a second | `bash tools/anim/film/rooms_all.sh <name> <room,room,...>` in the background, a minute and a half a room | `<name>_1.mp4` ...; the log says where each room begins |
 | `tools/anim/film/moves_map.py` | what moves in a film of a room and what stands still; run it BEFORE the grader does | `python3 tools/anim/film/moves_map.py film.mp4 /tmp/sheet` | a map a room |
@@ -86,40 +87,43 @@ A tool that is not in this table does not exist for the next chat: add it the da
 3. Rooms: see "NEXT for the rooms".
 4. Not measured: frame rate on a graphics card (the sea is the heaviest shader, up to 15 waves asked at a point, five times where a crest crosses it; if it is slow, ask fewer there first), a real Mac, a real Windows machine.
 
-## NEXT for the rooms (Room animation 4 handed over to Room animation 5, 2027-01-01)
-The list of the third chat is done: dashes on the beach, lead on the roof, the chapel's longest chain, the gap between gift and ring, the played card, clouds, cloths, treadwheel. Seen on Vulkan: coast_boss, coast_cove, mire_boss, pits_vent, pits_chapel, pyre_nave; then foundry_roof, throne, coast_light, coast_cliffs, fleet_deck, mire_bog.
+## NEXT for the rooms (Room animation 5 handed over to Room animation 6, 2027-01-01)
 **The fight shows only the middle of a room:** a point x, y of the painting stands at 1.74 x - 488, 1.704 y - 40 of the 1600 x 1000 screen, so x 280 to 1200.
-### Grades of the rooms, 2027-01-01, against the new bar (A-; GRADING.md section 0). The grader had `GRADER_BRIEF.md`; he had graded earlier rounds, so **the next round goes to someone new**
-Film `rooms.sh r6 "foundry_roof,coast_light,coast_cliffs,coast_boss,pits_chapel,throne,fleet_deck,mire_bog,mire_boss" wards`, six seconds a room. Places are points of the 1600 x 1000 screen.
-| Piece | Grade | Faults (touch-ups left out) | Way in |
+Three rounds were graded on 2027-01-01 against A-, each by someone new: `docs/grades/rooms_r7_*.md` (before the mending), **`rooms_r9_*.md` (the eight mended rooms as they stand)**, **`rooms_r8_*.md` (26 other rooms, none at A-)**. Every fault has its place, its pictures and its cure there; here only what to do first.
+**At A- (leave alone):** clouds of coast_cliffs, foundry_roof, mire_boss, mire_bog, fleet_deck; the chain of coast_boss; the foundry's hook; the lighthouse's bell; the lantern on fleet_deck.
+### The eight mended rooms: 13 pieces still below (r9)
+| Piece | Grade | Mend first | Way in |
 |---|---|---|---|
-| Clouds: coast_cliffs, coast_boss, fleet_deck, mire_bog, mire_boss; lantern on fleet_deck | **A-** | none | done |
-| foundry_roof, clouds | B+ | a mottled bright patch stands still at 1170-1350, 150-290 while smooth cloud slides past | painted glow with grain of its own: smooth it in the painting (`room_sky.py`, `flat`), or let the noise of the strip carry the grain |
-| foundry_roof, treadwheel | B+ | ragged pale and black strip right of the lower upright, 1085-1097, 395-445 | the model's ink between two posts 4 px apart: look at `foundry_roof_wheel.webp` there |
-| foundry_roof, hook | B | the second rope ends in mid-air at 1083, 378; the hook hardly joins its ball and reads as a "5" | both in `foundry_roof.cpp` (`hook()`, the rope to the wheel): run the rope to the wheel's axle, give the hook a shank; then wheel, hang, far picture |
-| coast_light, clouds | B+ | a pale bar right of the tower, 1040-1340, 225-262, stands still with a blunt end | painted, not from the noise: take it out as `_skyr` does, stronger there |
-| coast_cliffs, beach | B | the spar lies still with a thick outline and never lifts; ribs end in level cuts at y 580; the broken wave is a flat slab; before it breaks "a pipe"; spray brownish, like smoke | `room_sea.gdshader`: foam needs depth and ink as the slip's has; the spar could go out of the painting |
-| coast_boss, sea at the slip | B- | foam at the right a flat slab with peaks ("snowy mountains", 683-719); claws on the crest ("fangs"); old foam sinks as a hard lump; ink lines tangle at 1370-1440, 530-565 | the same foam in the same shader: mend once for both rooms |
-| coast_boss, chain | B | flat pale grey, no light side, no ink; its hook "a power button" | redraw in the model, or ink and shade its sheet |
-| pits_chapel | B | the pale cage at 565, 270 hangs on a chain that fades out at y 164; cage at 965, 155 ragged, no chain; cage at 1170, 165 no chain to be seen; they all swing too much (**calmed since: wind .18, at most 4 degrees; not graded**) | `room_hang.py longer` for the two others |
-| throne, cloths | B+ | each swings as a stiff board, no fold moves | follows from the rule that nothing is bent: **Cole's word is needed** (cloth drawn by the model in several poses, as the wheel is, would not be bending) |
-| mire_boss, water | B+ | the post's reflection, 50-90, 560-627, has ruler-straight sides while ripples cross it | take it out like the lamps' (`lamps=` in `room_move.py`) |
-| mire_boss, what hangs | B+ | the lanterns on the posts never move: 1112, 265; 55, 370; 80, 430 | add them to `HANGS` |
-| Wards to a friend | fire B, frost B+, venom B, lightning, water, void B- | the handful turns into part of a ring in one frame; ends as a thin wire; no light on the man. **Mended since (each swells from a thread, tears at the end, more light; lightning uneven), not graded.** Still open: what is thrown back flies forward first and over the thrower's head; water's handful "a jellyfish"; the void's hole stays in his hand while smoke flies; frost's shards bunch | now the chat "Spell effects" (Hub `effects-a-minus`) |
-| A played card | not graded at A- yet (it turns its edge, 1 to 2 frames are a line) | | `rooms.sh ... card` |
-**All rooms not in this table passed at B+ or were never graded, so they are open:** the grotto, the cistern and its fall, baths, foundry floor, shaft and mould, the Burning Lung, hearths and fires in 11 rooms, the camp fire, vents, black fire, all other hanging things (bells, washing, masks, fish, censer, lanterns), rain and snow, the skies of sky_throne, garden_*, barrow_*, hive_*, coast_cove, fleet_boss, fleet_ice, mire_drown, mire_hut.
+| coast_boss and coast_cliffs, sea | B | the foam reads as torn paper: pure white with dark chips and a hard edge | `billows`, `heapd`, `lace` in `room_sea.gdshader`: several greys, a soft wet lower edge, spray that thins; the lip falls from the crest (a lump appears in the face now); rain rings off the wave's face; the wash one thin sheet. Third method in three rounds: if noise fails again, draw the breaker in the model in so many places of its way, as wheel and cloth are |
+| coast_cliffs, the wreck's posts | (in the above) | feet cut off above low water, 785-925, 545-560 | longer posts in `coast_cliffs.cpp`, `room_redraw.py`, `room_sea.py mend` |
+| coast_boss, sky | B+ | the bright break stands still in a gale | `room_sky.py`: what the clouds do not explain there; speed as at the cliffs. It had A- in r7: two graders differ |
+| foundry_roof, treadwheel | B+ | the rope on the drum does not run when the drum turns | the rope's twist moved by what the drum winds, in the model (`WHEEL_A` in `rope()`), then `room_redraw.py`, `room_wheel.py` |
+| coast_light, sky and beam | B+ | the beam is dark between lens and glass | `beam` in `room_sky.gdshaderinc` is only laid on sky: it must go on inside the cage |
+| pits_chapel, what hangs | B+ | the unlit lantern on the right pier with pale strips under it: "a box with papers" | light it in the model (`i != 1`), its strips hang with it |
+| pits_chapel, candles | B+ | flames 2 to 3 points right of their wicks; dark tips on a pale wall | `_light_fire`, `candle`; no dark tip on a light ground (the same in baths_furnace and foundry_boss) |
+| mire_boss, water | B | a zigzag thread, 250-262, 700-775 | the same thread as under the Bulwark's door in many rooms, see below |
+| mire_boss, what hangs | B | the lantern on the great post has no ring to hang by, 1112, 249; leftovers of the cut at 0-62, 200-204 and 347, 454 | `hook=` and `room_hang.py tune`; clean `_far` and `_fore` there; hang the last lantern, 1385, 411 |
+| throne, cloths | B | "satin ribbon, not old velvet"; edges of the second and fifth melt away | `CLOTH` in `throne.cpp`: duller and darker, weave, stains, ink in the folds, no bright ridge; the outline whole; then `room_cloth.py` |
+| pyre_stake, smoke | B+ | a ladder in the middle column: the church's ink shows through | `room_smoke.gdshader`: denser before the church |
+| pyre_stake, black fires | B | flat neon violet, a thin line, cut level below | `fx_fire.gdshader`, `hue` 1: more steps from black to violet, a dull glow on the ground, roots behind the logs |
+| pyre_stake, sky | B+ | the sun is a hard-edged egg; the haze at its foot stands still | `SUN_*` in `pyre_stake.cpp`: round, smaller, its lower edge lost in haze |
+### The other rooms (r8): what many share. Mend by cause, not by room
+1. **What hangs or grows is still** (brine_grotto, ossuary, stair, mire_bog, mire_drown, pits_shaft, coast_cove, garden_boss, garden_hedge, garden_walk, hive_boss, hive_brood, hive_road, hive_spires): boxes into `HANGS`, `room_hang.py add`. Weed and tufts are swung whole about their root. Run `moves_map.py` first: it shows them all.
+2. **Violet lightning that never flickers** (hive_boss, hive_comb, hive_road, hive_spires): take it out (`room_redraw.py` with the model without it), let short arcs jump.
+3. **Painted steam, smoke and flame that stand still:** baths_boss, baths_pool (spring), baths_furnace, hive_boss, hive_brood.
+4. **Skies that stand still:** coast_cove, garden_grove, garden_boss (haze), hive_comb, hive_spires.
+5. **A zigzag thread on the floor** below the Bulwark's door, 780-792, 680-790: the door's bright rim mirrored and shaken by one even wave. In ossuary, baths_boss, foundry_boss, hive_boss, hive_comb, mire_boss. One cure in the mirror's shader for all.
+6. Single ones: the fall in the cistern, the heart in garden_heart, light on the steps in stair, petals in garden_walk, patches in the pool of pits_vent and mire_drown.
+**Mended since r8 and not graded (film r9b):** candles in crypt_stair and crypt_vault; ropes in belfry, lamp in nave, hook in foundry_floor (its old shape, a ring with a bar: take `loadHook()` of `things.h`), yoke in foundry_mould, board in pits_boss, near lantern in mire_hut and crypt_vault.
+**Never graded at A-:** belfry, nave, foundry_floor, foundry_mould, pits_boss, barrow_*, pyre_* but the stakes, rime_*, fleet_*, silence_*, sky_*, spire_*; rain and snow.
+Seen on Vulkan this time: coast_boss, pyre_stake, throne, crypt_vault, mire_boss, coast_light.
 Still, and why:
 | What | Why, and the way in |
 |---|---|
-| **The smoke over the Pyre's stakes** (pyre_stake) | painted columns. Take them out as the fires were (`room_plate.py`), let smoke of `gas_sim.py` rise there, then give that sky its clouds (they are left out now: drifting clouds behind frozen smoke are worse than both still) |
 | The great clouds of the sky world (sky_ruins, sky_gate, sky_boss) | bodies in the model, lit. They could drift whole, a few units, drawn alone as the cages were |
-| The mirror in the water of the wheel, the cloths, the clouds | the painter's mirror stands still under the ripples; nobody has named it yet |
+| The mirror in the water of the wheel, the cloths, the clouds | the painter's mirror stands still under the ripples |
 | Clouds and smoke plume of rime_glacier, the skies of the Silence (silence_*) | not looked at; the Silence may be meant to stand still: read the lore first |
-| Reeds | would have to bend |
 | The aurora on the spire | on purpose: it is the stopped aurora of the Stilled Spire |
-| Coast: the rain falls to the left, the Siren's hair streams right | the figures' chat |
-**Quick looks without the game:** `bash tools/anim/rig/rig.sh sea|room <room> <from> <step> <frames>` (clouds too, not the wheel) draws a frame in under a second, also while the first import is still going.
-The figures are another chat's: see below.
 
 ## The figures: rulers and the other enemies (chats "Enemy animation 4" and "5"; 5 handed over to "Enemy animation 6", 2027-01-01)
 Hub: work item "Animations and VFX: full revamp" (`nmy6ijmyb`). Heroes, the Abbey's people, spell and hit effects, and the rooms are other chats' now.
