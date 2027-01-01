@@ -149,8 +149,7 @@ func _card_at(cid: String, at: Vector2, wide: float, i: int, light: Dictionary) 
 	var fin := finish(cid)
 	var wax: Wax = null
 	if was:
-		var left := Wax.new().whole(fin, at, wide * 0.262, i)
-		left.gone(crumbs)
+		pass                                     # what was left of its wax has been swept away
 	else:
 		wax = Wax.new().whole(fin, at, wide * 0.262, i)
 	lies.append([c, at, wide, cid, wax, yaw, p])
@@ -381,6 +380,9 @@ class Wax extends Node2D:
 			if f == a + 8:
 				t.tween_callback(func(): reparent(under))
 		await t.finished
+		var z := create_tween()                                  # and they do not stay: eight broken seals would strew the whole cloth
+		z.tween_property(self, "modulate:a", 0.0, 1.1).set_delay(0.7)
+		z.tween_callback(queue_free)
 	func _twist(by: float, k: float, dur: float) -> void:
 		var t := create_tween().set_parallel()
 		t.tween_property(self, "rotation", by, dur).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)

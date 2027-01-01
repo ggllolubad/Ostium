@@ -9,6 +9,7 @@ uniform vec2 seed = vec2(0.0);
 uniform vec2 corner = vec2(0.0);          // the card's upper left corner on the stage, and its two sides
 uniform vec2 side = vec2(300.0, 0.0);
 uniform vec2 down = vec2(0.0, 400.0);
+uniform float taper = 0.0;              // how much wider the card's near edge is than its far one, of its middle width
 uniform float tall = 92.0;                // how high a tongue may stand, stage px
 uniform float clock = 0.0;
 varying vec2 at;
@@ -20,7 +21,9 @@ void vertex() {
 vec2 on_card(vec2 p) {
 	vec2 q = p - corner;
 	float k = side.x * down.y - side.y * down.x;
-	return vec2(q.x * down.y - q.y * down.x, side.x * q.y - side.y * q.x) / k;
+	vec2 uv = vec2(q.x * down.y - q.y * down.x, side.x * q.y - side.y * q.x) / k;
+	uv.x = 0.5 + (uv.x - 0.5) / (1.0 + taper * (uv.y - 0.5));
+	return uv;
 }
 
 // smooth noise of our own: the game's noise picture has a grain that shows as loose pixels along a line
@@ -53,7 +56,8 @@ void fragment() {
 		float sway = (lumps(vec2(0.13 + at.x / 90.0, y / 54.0 + clock * 5.0)) - 0.5) * 46.0 * t;
 		vec2 uv = on_card(vec2(at.x + sway, y));
 		vec2 e = min(uv, 1.0 - uv);
-		float there = smoothstep(-0.02, 0.01, min(e.x, e.y));
+		float lick = (lump(vec2(at.y / 19.0 + 3.0, clock * 6.0 + at.x / 60.0)) * 0.7 + lump(vec2(at.y / 8.0, clock * 9.0)) * 0.3) * 0.115;      // past the card's edge it reaches out in tongues, no two of a length: never a straight side
+		float there = smoothstep(-0.018, 0.012, min(e.x, e.y) + lick - 0.012);
 		float m = line(uv);
 		float band = smoothstep(-0.050, -0.004, m) * (1.0 - smoothstep(0.010, 0.040, m)) * there;
 		heat = max(heat, band * (1.0 - 0.86 * pow(t, 0.8)));

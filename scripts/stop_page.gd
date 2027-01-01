@@ -11,7 +11,7 @@ const CREAM := Color("f3e8cb")
 ## Where they sit, so that the middle is clear: for the shrine (the font at its left) and for the box.
 const ROUND := {"shrine": [Vector2(140, 446), Vector2(380, 436), Vector2(1196, 436), Vector2(1446, 446)], "chest": [Vector2(130, 446), Vector2(330, 436), Vector2(1216, 436), Vector2(1452, 446)]}
 const TAKEN := [[], [2], [0, 2], [0, 2, 3], [0, 1, 2, 3]]
-const LAMP := {"shrine": Vector2(1016, 492), "chest": Vector2(1022, 490)}
+const LAMP := {"shrine": Vector2(986, 496), "chest": Vector2(990, 497)}
 
 static func on() -> bool:
 	return WrittenOn.known("shrine") and CampScene.table().has("blanket_wide") and not OS.get_cmdline_user_args().has("--old-stops")
@@ -80,7 +80,7 @@ static func _company(S: Dictionary, hs: Array) -> Dictionary:
 	var X := []                                        # where each begins and how wide it is; neighbours never touch
 	for i in hs.size():
 		var w0 := minf(120.0, UiStyle.font_sc.get_string_size(String(hs[i].name).get_slice(" ", 0), HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 4.0) + 172.0
-		X.append([clampf(c.middle_of(i) - w0 * 0.5, 12.0 if c.middle_of(i) < 800.0 else 1062.0, 1588.0 - w0), w0, i])
+		X.append([clampf(c.middle_of(i) - w0 * 0.5, 12.0 if c.middle_of(i) < 800.0 else 1048.0, 1588.0 - w0), w0, i])
 	X.sort_custom(func(a, b): return a[0] < b[0])
 	for k in range(1, X.size()):
 		var over_: float = X[k - 1][0] + X[k - 1][1] + 14.0 - X[k][0]
@@ -107,8 +107,13 @@ static func _company(S: Dictionary, hs: Array) -> Dictionary:
 		ui.screen.add_child(g)
 		c.say(said, Vector2(x + w, 447), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, ui.screen, w).clip_text = true
 		var a := c.ampoules(h, Vector2(x + w + 8.0, 444), ui.screen)
-		var dl := c.say("", Vector2(x + all * 0.5, 496), 20, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 320.0)
-		out[String(h.key) + str(i)] = {"h": h, "key": String(h.key), "hp": a[0].get_meta("bar"), "st": a[1].get_meta("bar"), "hpl": a[0], "stl": a[1], "dl": dl}
+		var gd := g.duplicate() as Sprite2D                 # what becomes of them is written wholly on the blanket, in a shade of its own, not across its hem
+		gd.position = Vector2(x + all * 0.5, 535)
+		gd.scale = Vector2(all * 1.15, 74) / g.texture.get_size()
+		gd.visible = false
+		ui.screen.add_child(gd)
+		var dl := c.say("", Vector2(x + all * 0.5, 516), 24, UiStyle.font_it, CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen, 320.0)
+		out[String(h.key) + str(i)] = {"h": h, "key": String(h.key), "hp": a[0].get_meta("bar"), "st": a[1].get_meta("bar"), "hpl": a[0], "stl": a[1], "dl": dl, "gd": gd}
 	return out
 
 ## Something that may be done: the thing on the blanket, the card before it, and the button over both. Returns {nodes, b, glow}.
@@ -381,6 +386,7 @@ static func _foresee(S: Dictionary, k: String, _cost: int) -> void:
 		q.hp.set_value(float(h.hp) / mx, hp1, false)
 		q.st.set_value(clampf(float(h.stress) / 200.0, 0.0, 1.0), st1, false)
 		q.dl.text = t
+		q.gd.visible = t != ""
 		q.dl.add_theme_color_override("font_color", col)
 
 ## An act: the rules first (saved; the room is resolved, so a reload goes on to the map), then it is played out on the shrine, then the place as it now stands.
@@ -427,8 +433,9 @@ static func _act(S: Dictionary, k: String) -> void:
 			Sfx.play("heal")
 			var D: Array = WrittenOn.things().shrine.marks.dish
 			var given := gold0 - int(Run.r.gold)
-			tw.tween_callback(func(): UiFeel.send(Vector2(1452, 610), Vector2(D[0], D[1]), given, {"on": ui.screen, "keep": true, "heard": true, "spread": Vector2(9, 3), "size": 15.0, "lift": 90.0}))
+			tw.tween_callback(func(): UiFeel.send(Vector2(1452, 610), Vector2(D[0], D[1]), given, {"on": ui.screen, "heard": true, "spread": Vector2(9, 3), "size": 15.0, "lift": 90.0}))
 			tw.tween_interval(0.36 + 0.1 * UiFeel.pieces(given))
+			tw.tween_property(S.pics.shrine_lit, "modulate:a", 0.35, 0.15)                   # they lie in the dish: the lit picture has them
 			tw.tween_method(func(v: float): S.gold.text = "%d gold" % int(round(v)), float(gold0), float(Run.r.gold), 0.5)
 			UiFeel.seen("gold", int(Run.r.gold))      # counted over here: the map does not roll it again
 			for f in S.dark:
@@ -514,6 +521,7 @@ static func _settle(S: Dictionary, eff: Array) -> void:
 					elif col == CREAM:
 						col = Color("b4dca6")
 		q.dl.text = ", ".join(parts)
+		q.gd.visible = not parts.is_empty()
 		q.dl.add_theme_color_override("font_color", col)
 		q.dl.modulate.a = 0.0
 		q.dl.create_tween().tween_property(q.dl, "modulate:a", 1.0, 0.3)

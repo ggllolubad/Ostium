@@ -288,6 +288,10 @@ static func cover(tree: SceneTree, dur := 0.28) -> void:
 	_wipe_tw = _wipe_rect.create_tween()
 	_wipe_tw.tween_method(_wipe_set, 1.0, 0.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 
+## True while the ink is draining off a screen that has just come.
+static func wiping() -> bool:
+	return _wipe_tw != null and _wipe_tw.is_valid() and _wipe_rect != null and is_instance_valid(_wipe_rect) and _wipe_rect.visible
+
 ## True while the ink covers the whole screen.
 static func covered() -> bool:
 	return _wipe_rect != null and is_instance_valid(_wipe_rect) and _wipe_rect.visible \

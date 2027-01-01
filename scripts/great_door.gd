@@ -198,10 +198,13 @@ func _ready() -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
 	Stage.bleed(veil)
-	modulate.a = 0.0                             # first wholly dark, then the lock out of the dark: never both at once
-	var t := create_tween()
-	t.tween_property(self, "modulate:a", 1.0, 0.35)
-	t.tween_property(veil, "color:a", 0.0, 0.6)
+	if UiFlair.wiping():                         # the ink is running off the screen: it runs off the lock itself, and nothing opens twice
+		veil.color.a = 0.0
+	else:
+		modulate.a = 0.0                         # first wholly dark, then the lock out of the dark: never both at once
+		var t := create_tween()
+		t.tween_property(self, "modulate:a", 1.0, 0.35)
+		t.tween_property(veil, "color:a", 0.0, 0.6)
 	_read(0)
 	_show(0)
 

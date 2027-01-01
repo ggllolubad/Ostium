@@ -125,7 +125,7 @@ func _into_the_dark(down := 0.0) -> void:
 	for c in ground.get_children():
 		if c is MeshInstance2D and c.modulate.r < 0.5:
 			c.modulate = Color(0.80, 0.80, 0.82)
-	for q in [[Rect2(1560, -130, 460, 1260), Vector2(0, 0), Vector2(1, 0), 0.94], [Rect2(-420, -130, 460, 1260), Vector2(1, 0), Vector2(0, 0), 0.94], [Rect2(-420, 440 + down, 2440, 126), Vector2(0, 0), Vector2(0, 1), 1.0]]:
+	for q in [[Rect2(1560, -130, 460, 1260), Vector2(0, 0), Vector2(1, 0), 0.94], [Rect2(-420, -130, 460, 1260), Vector2(1, 0), Vector2(0, 0), 0.94], [Rect2(-420, 440 + down, 2440, 150), Vector2(0, 0), Vector2(0, 0.84), 1.0]]:
 		var gr := Gradient.new()
 		gr.set_color(0, Color(0.02, 0.018, 0.02, 0.0))
 		gr.set_color(1, Color(0.02, 0.018, 0.02, q[3]))

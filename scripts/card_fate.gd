@@ -8,6 +8,7 @@ extends Node2D
 const DIR := "res://assets/art/ui/fate/"
 const STRIKE_S := 3.7                    # the last of them is a fade: the group lives a little longer than it needs, or the page would change with a jerk
 const HONE_S := 3.3
+const FADE_S := 0.42
 const W := 0.36                          # how wide the card lies there, metres
 const WAY := Vector3(0.3536, 0.7563, 0.5500)      # where the knife comes from
 static var _t := {}
@@ -83,8 +84,25 @@ func _behind() -> void:
 			g2.create_tween().tween_property(g2, "modulate:a", 0.96, 0.3)
 	light = {"lamp": Vector3(-0.35, 1.45, 3.45), "color": Color(1.0, 0.87, 0.70), "power": 1.42, "reach": 2.3, "fill": 0.34}
 
+## The last picture of it, whole, gives way to the next screen. (Its parts cannot be faded by themselves: the dark behind and the cards have shaders of their own, which know nothing of `modulate`.)
 func _over() -> void:
-	create_tween().tween_property(self, "modulate:a", 0.0, 0.26)
+	var root := get_tree().root
+	var im := root.get_texture().get_image()
+	if im == null or im.is_empty():
+		return
+	var s := Sprite2D.new()
+	s.centered = false
+	s.texture = ImageTexture.create_from_image(im)
+	s.scale = root.get_visible_rect().size / Vector2(im.get_size())
+	for c in get_children():
+		if c is Control:
+			c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		elif c is CanvasItem:
+			c.visible = false
+	position = Vector2.ZERO
+	s.position = root.canvas_transform.affine_inverse() * Vector2.ZERO
+	add_child(s)
+	s.create_tween().tween_property(s, "modulate:a", 0.0, FADE_S).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _pause(s: float) -> bool:
 	await get_tree().create_timer(s).timeout
@@ -201,8 +219,9 @@ func _flames(c: CardLie) -> Node2D:
 	m.set_shader_parameter("corner", tl)
 	m.set_shader_parameter("side", ((tr - tl) + (br - bl)) * 0.5)
 	m.set_shader_parameter("down", ((bl - tl) + (br - tr)) * 0.5)
+	m.set_shader_parameter("taper", ((br - bl).length() - (tr - tl).length()) / ((br - bl).length() + (tr - tl).length()) * 2.0)
 	q.material = m
-	q.polygon = PackedVector2Array([tl + Vector2(-60, -150), tr + Vector2(60, -150), br + Vector2(60, 30), bl + Vector2(-60, 30)])
+	q.polygon = PackedVector2Array([tl + Vector2(-90, -170), tr + Vector2(90, -170), br + Vector2(90, 60), bl + Vector2(-90, 60)])
 	add_child(q)
 	q.create_tween().tween_method(func(v: float): m.set_shader_parameter("clock", v), 0.0, 3.0, 3.0)
 	return q
