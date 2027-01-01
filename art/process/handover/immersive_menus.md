@@ -26,13 +26,33 @@ State (2026-12-30, night): the first pass is in the game on `sharp-4k`; see "In 
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
 
+## Where the A- round stands (2027-01-01, end of Menus 2)
+Hub item `work/screens-a-minus`. Grades: `art/process/grades/menus/round1.md` (all 17 screens, before any change), `round2.md` and `round3.md` (the first batch of six).
+
+| Screen | Round 1 | Round 2 | Round 3 (a new grader) | What is left to do, shortest first |
+|---|---|---|---|---|
+| New cards | B- | B+ | B+ | one fault: the broken pieces must keep a thin remnant of the seal's own metal. Round 2 wanted less of it, round 3 misses it: in `seals.py build()` the lip's `th` is 9 once it is in the air; try about .9 |
+| Strike | B- | B+ | B | hide the blurred knife on the blanket while the same knife stands in the card; flames not past the card's edge where nothing burns (`lick` in `card_flames.gdshader` is .115: halve it); the torn flap; ash at the end |
+| Upgrade | B | B+ | B | the same with the hammer; the raised card leaves its own place empty; the finished card stays in the lamp's light instead of going flat and white |
+| Shrine | B- | B+ | B | a shadow on the floor under shrine and font; the thing on the font's rim; moss away and snow or soot on in Rime and Foundry; the mirrored room at 21:9. "Give the saint a face" goes against the text (a saint with no face): the struck-off face must read as struck off |
+| Cache | B | B+ | B | the rune's picture larger and readable; a shadow under the chest; a heap that fits the gold on the card; stones or a niche, so that it is hidden |
+| Great door, unlocking | B- | B | B | the wrist turns with the hand (a black gap in pictures 68 to 86: `arm()` in `great_door.py`); chains that lean on nothing in 114 to 135 (`simulate()`); the lock one colour in both shots; the whirl less glossy, its foot less straight |
+
+The other eleven have not been touched since round 1: waystone, defeat, homecoming, great door standing (it did get the new whirl and threshold), endless table, path choice, level-up, event cards, starting deck, press on, prepare. Parts already made that they can use: `WrittenOn.ribbon` and `red`, the purse, the sign raised clear of the heroes (`StopPage.SIGN`), the heading held by pebbles, the mended card edges, phials full to their tip, `_deck_cloth`, the dark line at the foot of wide windows (gone in `camp_scene._into_the_dark`).
+
+Learned:
+- **Two graders do not see the same faults.** Round 2 gave five of six a B+ and named a few last mends; they were all made, and a fresh grader then gave five of six a B for other things. So: go over a piece with all lists (rounds 1 to 3) before sending it, and send several pieces at once.
+- A lamp inside a doorway needs `shadow=False`, or the jambs leave the inner boards black.
+- A node whose shader writes its own COLOR cannot be faded by `modulate`: `CardFate._over()` fades a picture of the last frame instead.
+- A chain or a tube gets the grain of its path as stripes: set `m.T = m.V.copy()`.
+
 ## Toolkit (Cole, 2026-12-31: nothing lives in only one chat)
 Everything here runs from the repository's root on a fresh machine after `bash art/process/team/setup_here.sh` (branch `sharp-4k`, a clone with push access). If its second clone (`/home/claude/push`) fails with "unresolved deltas", the first clone was partial: delete `/home/claude/push`, run `git clone --filter=blob:none -b sharp-4k https://github.com/ggllolubad/ostium /home/claude/push`, and run the setup again.
-Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; grader: one agent, Opus 5.6, high effort, kept for all rounds, with the words of `art/process/GRADER_BRIEF.md`.
+Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; graders: one agent on Opus 5.6 for rounds 1 and 2, a new one on Opus 5.6 for round 3, both with the words of `art/process/GRADER_BRIEF.md` and `grades/menus/LIST.md`.
 
 | For | Command | What comes out |
 |---|---|---|
-| **The reference check, before new work** | `python3 art/abbey_mock/ink3/menus_things.py /home/claude/team/tmp/ref knife_lie book heading name_1`, then `python3 art/process/render/same.py /home/claude/team/tmp/ref assets/art/ui/page /home/claude/team/sheets/ref.jpg knife_lie book heading name_1` | about a minute; each "apart" under 1 (2026-12-31: 0, 0.39, 0, 0). More than 2: stop and tell Cole |
+| **The reference check, before new work** (the reference piece that has passed is the deck opened in a fight: `menus_all/.../anchor/deck`) | `python3 art/abbey_mock/ink3/menus_things.py /home/claude/team/tmp/ref knife_lie book heading name_1`, then `python3 art/process/render/same.py /home/claude/team/tmp/ref assets/art/ui/page /home/claude/team/sheets/ref.jpg knife_lie book heading name_1` | about a minute; each "apart" under 1 (2026-12-31: 0, 0.39, 0, 0). More than 2: stop and tell Cole |
 | Every listed screen as the game shows it | `/home/claude/team/render 'cmd menusX_gl1600 bash art/process/render/menus_all.sh opengl3 1600x1000'`; the same with `1280x800`, `2560x1080`, and `vulkan 1600x1000`. A new name each time | `art/process/shots/menus_all/<driver>-<size>/` (git ignores it) |
 | What moves, as film and frames | `... menus_all.sh opengl3 1600x1000 films` | knife, hammer, seals, the great door: mp4 and every second frame |
 | Bring pictures home | `python3 art/process/render/fetch.py --wait menusX`; `--list` says how far a run is | |
@@ -43,7 +63,7 @@ Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened;
 | Several drawn things on one sheet | `python3 art/abbey_mock/ink3/see_things.py` (its head says how) | a picture to look at |
 | Wax seals, 100 frames | `python3 art/abbey_mock/ink3/seals.py x --ship` (about 20 minutes here) | `assets/art/ui/seals` |
 | The cloth under a deck that is laid out | `python3 tools/art/camp_set.py deck` | `assets/art/camp/set/cloth_deck.webp`, `set.json` |
-| The great door's unlocking, two shots | look: `cd art/abbey_mock/ink3 && python3 great_door.py one <near\|wide> <frame> out.png 1 [x0,y0,x1,y1]` (40 s). Whole, on GitHub: lines `cmd doorN_0 python3 art/abbey_mock/ink3/great_door.py ship near 0 9 1.25 .6` for 0..72 by 9 and `... ship wide 0 12 1.25 .6` for 0..152 by 12 (under half an hour) | `assets/art/ui/setting_out/unlock`: `n_*`, `u_*`, `near`, `first`, `last`, `unlock.json` |
+| The great door's unlocking, two shots | look: `cd art/abbey_mock/ink3 && python3 great_door.py one <near\|wide> <frame> out.png 1 [x0,y0,x1,y1]` (40 s). Whole, on GitHub: lines `cmd doorN_0 python3 art/abbey_mock/ink3/great_door.py ship near 0 9 1.25 .6` for 0..72 by 9 and `... ship wide 0 12 1.25 .6` for 0..142 by 12 (under half an hour) | `assets/art/ui/setting_out/unlock`: `n_*`, `u_*`, `near`, `first`, `last`, `unlock.json` |
 | A film's frames on one sheet | `python3 art/process/render/strip.py <folder> <name> <out.jpg> <from> <to> <step> [--crop x0,y0,x1,y1] [--cols 5] [--w 400]` | |
 | Before and after, for Cole | `python3 art/process/render/before_after.py <before folder> <after folder> <out.jpg> <picture> ...` | one row a picture |
 | Film one thing here; the other renderer | `FPS=24 /home/claude/team/look tests/fate_shot.gd /home/claude/team/shots/fa strike`; `DRV=vulkan ...`. The folder must be an absolute path | every frame as jpg |
