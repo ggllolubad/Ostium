@@ -137,7 +137,7 @@
    },
    {
     "t": 0.49,
-    "e": "in",
+    "e": "lin",
     "b": {
      "torso": 16,
      "head": -14,
@@ -148,7 +148,7 @@
      "ear_f": 14,
      "upperarm_n": -89.8,
      "forearm_n": 92.4,
-     "hand_n": 235.5
+     "hand_n": -124.5
     },
     "pel": [
      14,
@@ -173,7 +173,7 @@
      "ear_f": 10,
      "upperarm_n": -59.3,
      "forearm_n": 92.4,
-     "hand_n": 169.1
+     "hand_n": -190.9
     },
     "pel": [
      18,
@@ -194,7 +194,7 @@
      "ear_f": -14,
      "upperarm_n": -26.2,
      "forearm_n": 15.5,
-     "hand_n": 330.9
+     "hand_n": -29.1
     },
     "pel": [
      0,
@@ -218,7 +218,7 @@
      "ear_f": 8,
      "upperarm_n": -18.8,
      "forearm_n": 0.3,
-     "hand_n": 328.6
+     "hand_n": -31.4
     },
     "pel": [
      0,
@@ -238,7 +238,7 @@
      "ear_f": -14,
      "upperarm_n": -26.2,
      "forearm_n": 15.5,
-     "hand_n": 330.9
+     "hand_n": -29.1
     },
     "pel": [
      0,
@@ -262,11 +262,34 @@
      "ear_f": 6,
      "upperarm_n": -16.1,
      "forearm_n": 1.5,
-     "hand_n": 325.7
+     "hand_n": -34.3
     },
     "pel": [
      0,
      7
+    ]
+   },
+   {
+    "t": 0.87,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "tail_1": 0,
+     "tail_2": 0,
+     "tail_3": 0,
+     "ear_n": 0,
+     "ear_f": 0,
+     "upperarm_n": 0,
+     "forearm_n": 0,
+     "hand_n": 0,
+     "upperarm_f": 0,
+     "forearm_f": 0,
+     "hand_f": 0
+    },
+    "pel": [
+     0,
+     3
     ]
    },
    {
@@ -282,7 +305,7 @@
      "ear_f": 0,
      "upperarm_n": 0,
      "forearm_n": 0,
-     "hand_n": 0.0,
+     "hand_n": 0,
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0
@@ -759,7 +782,7 @@
      "ear_f": 0,
      "upperarm_n": 0,
      "forearm_n": 0,
-     "hand_n": 0.0,
+     "hand_n": 0,
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0
@@ -1147,7 +1170,7 @@
      "ear_f": 0,
      "upperarm_n": 0,
      "forearm_n": 0,
-     "hand_n": 0.0,
+     "hand_n": 0,
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0

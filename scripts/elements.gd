@@ -755,7 +755,7 @@ static func gout(layer: Node, from: Vector2, to: Vector2, dur: float, tall: floa
 	tw.tween_callback(r.queue_free)
 
 ## A burning body flung across.
-static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: float) -> void:
+static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: float, black := false) -> void:
 	if not ok(layer):
 		return
 	var size := Vector2(128, 320) * wide / 62.0
@@ -765,10 +765,13 @@ static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: 
 	m.set_shader_parameter("root_v", 0.86)
 	m.set_shader_parameter("gain", 2.3)
 	m.set_shader_parameter("smoke", 0.9)
+	if black:      # the heretics' fire: an orange ball left a black pyre
+		m.set_shader_parameter("hue", 1.0)
+		m.set_shader_parameter("crisp", 0.8)
 	var f0 := randf() * 24.0
 	var mid := (from + to) * 0.5 + Vector2(0, -36.0)
 	var id := "ball%d" % r.get_instance_id()
-	var puffs := [0]
+	var puffs := [2]      # the first puff a third of the way out
 	var tw := r.create_tween()
 	tw.tween_method(func(u: float) -> void:
 		var x := u * u * (1.5 - 0.5 * u)            # it leaves heavily and arrives fast
@@ -779,14 +782,18 @@ static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: 
 			d = to - mid
 		r.rotation = d.angle() - PI / 2.0
 		r.position = p - r.pivot_offset
-		r.scale = Vector2(lerpf(0.55, 1.0, smoothstep(0.0, 0.35, u)), lerpf(0.35, 1.0, smoothstep(0.0, 0.5, u)))
+		# the tail is no longer than the way it has come, and black only once it is away: it lay over the face it came from (graded five times, 2026-12-31)
+		var come := clampf((p.distance_to(from) + wide * 0.55) / (size.y * 0.86), 0.16, 1.0)
+		r.scale = Vector2(lerpf(0.55, 1.0, smoothstep(0.0, 0.35, u)), minf(lerpf(0.35, 1.0, smoothstep(0.0, 0.5, u)), come))
+		m.set_shader_parameter("smoke", 0.9 * smoothstep(0.25, 0.6, u))
 		m.set_shader_parameter("frame", f0 + u * dur * 34.0)
 		if u * 7.0 > puffs[0]:
 			puffs[0] += 1
 			smoke(layer, p, wide * 1.5, 0.8, SOOT, {"from": 8.0, "thick": 0.5, "rise": Vector2(0, -34)})
-			embers(layer, p, 5, 0.35, -d.normalized(), 50.0)
+			if not black:
+				embers(layer, p, 5, 0.35, -d.normalized(), 50.0)
 		if RoomLight.active:
-			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, glow_of("fire"), 1.9 * wide / 60.0 * randf_range(0.88, 1.12), 560.0), 0.0, 1.0, dur)
+			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, glow_of("lightning" if black else "fire"), 1.9 * wide / 60.0 * randf_range(0.88, 1.12), 560.0), 0.0, 1.0, dur)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))
 	tw.tween_callback(r.queue_free)
 	r.tree_exiting.connect(func(): RoomLight.fx_clear(id))

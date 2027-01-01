@@ -179,7 +179,7 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 		var foot: Vector2 = t.position + t.floor_point()
 		match String(c.what):
 			"fire":
-				Elements.fireball(L, from, to, secs, 58.0 * k)
+				Elements.fireball(L, from, to, secs, 58.0 * k, bool(c.get("black", false)))
 			"water", "venom":
 				var kind: Dictionary = _wet(c) if c.has("wet") else Elements.CLEAR if String(c.what) == "water" else Elements.VENOM
 				for j in 4:

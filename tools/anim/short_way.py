@@ -2,7 +2,7 @@
 come out a whole turn off). Three quarters of a turn is the line: an axe lifted over the head from the floor in front turns two thirds, and means to."""
 MOST = 270.0
 # these took the long way through their own legs: for them half a turn is the line
-SHORT = {"gravedigger": ["edge_"], "nail_wife": ["tap"], "hookline": ["net"], "barrow_mason": ["wall", "lay"], "pest_house_watchman": ["chain", "bar"]}
+SHORT = {"fuse_imp": ["throw"], "gravedigger": ["edge_"], "nail_wife": ["tap"], "hookline": ["net"], "barrow_mason": ["wall", "lay"], "pest_house_watchman": ["chain", "bar"]}
 
 
 def mend(d, B, key=""):

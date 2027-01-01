@@ -939,18 +939,8 @@
     "till": 0.74,
     "every": 0.018,
     "black": true,
-    "size": 170
-   },
-   {
-    "do": "burst",
-    "on": "hand",
-    "t": 0.4,
-    "at": [
-     330,
-     760
-    ],
-    "black": true,
-    "size": 240
+    "size": 170,
+    "behind": true
    },
    {
     "do": "light",
@@ -983,7 +973,8 @@
     "till": 0.74,
     "every": 0.02,
     "black": true,
-    "size": 170
+    "size": 170,
+    "behind": true
    },
    {
     "do": "flame",
@@ -996,7 +987,8 @@
     "till": 0.74,
     "every": 0.02,
     "black": true,
-    "size": 200
+    "size": 200,
+    "behind": true
    },
    {
     "do": "flame",
@@ -1009,7 +1001,8 @@
     "till": 0.74,
     "every": 0.03,
     "black": true,
-    "size": 140
+    "size": 140,
+    "behind": true
    },
    {
     "do": "flame",
@@ -1022,7 +1015,8 @@
     "till": 0.74,
     "every": 0.03,
     "black": true,
-    "size": 140
+    "size": 140,
+    "behind": true
    },
    {
     "do": "smoke",
@@ -1035,6 +1029,7 @@
     "till": 0.76,
     "every": 0.02,
     "size": 260,
+    "behind": true,
     "way": [
      0.3,
      -1
@@ -1486,7 +1481,8 @@
     "till": 0.7,
     "every": 0.04,
     "black": true,
-    "size": 90
+    "size": 90,
+    "behind": true
    },
    {
     "do": "embers",
@@ -1696,6 +1692,7 @@
     "what": "fire",
     "for": 0.18,
     "hard": 1.0,
+    "black": true,
     "t": 0.42
    },
    {

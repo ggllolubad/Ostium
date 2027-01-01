@@ -1808,6 +1808,7 @@ def write(key):
             for q in c.get("keys", []) if isinstance(c, dict) else []:
                 if "pel" in q: q["pel"] = [round(max(-30 * m, min(30 * m, q["pel"][0])), 1), round(max(-26 * m, min(10 * m, q["pel"][1])), 1)]
     import short_way; short_way.mend(d, B_["bones"], key)
+    import soft; soft.mend(d, key)
     was = j.get("intents", {})
     for g in set(was.values()) - set(d["intents"].values()):      # the clip a move had before, if nothing else plays it
         if g not in ("strike", "heavy", "sweep", "hex", "guard", "protect", "rouse", "aid") and not any(g in v for v in j.get("slots", {}).values()):
