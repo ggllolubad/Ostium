@@ -221,3 +221,132 @@ All eight read at once in every room I saw. No drawing fault shows at that size.
  - Both aprons follow the thigh.
 
 After those, only the Bladedancer's far arm in the new stab is left as an S.
+
+---
+
+## Closing check of the eight men after the last round (re11)
+
+**Verdict**
+- All eight are A+ at rest. The Bloodletter is back from A.
+- No fault of the drawing that a player sees at fight size (S) is left in either motion set.
+- Six men are A+ in both sets. The Last Bastion and the Executioner are A in both: each has one place I can still pick out at twice fight size.
+
+**How I looked**
+- I compared re10 and re11 by computer for all 24 joint sheets of each man, then looked at the changed places large: up to two per body area in every motion. Smaller changes beyond those two I did not view one by one.
+- I read whole again: 4 sheets per set for the Executioner and the Bulwark. The other men's sheets I read whole last round only.
+- I cropped nearly every place on my list again. Not cropped again: the Last Bastion's short dashed line at the hem.
+- I also saw all eight rest pictures, the changed cells of the loose sheets (the Bulwark's and the Executioner's whole), and about a third of the old motions in the engine.
+- Fights: four, all Bulwark and Duelist, and both are clean in all four rooms. A fifth (Thornguard and Bladedancer, room 53) came as I finished, and I did not open it. **The other six men are not checked in a fight this round.**
+
+Cells are "sheet number motion (x,y)" on the 1440-wide sheets. All faults left are C (seen only large).
+
+---
+
+## 1. BULWARK: rest A+, old A+, new A+
+- Black tuft at the thigh: **gone** (old knee_n 5, 9, 16; new 12, 13).
+- Nib at the pauldron: **gone** (new 11, 17).
+- White wedge at the skirt's limit: **gone**.
+- Pale rim behind the pouch: **still there**, old belt 5 (62,565), 16 (1140,1285), and pouch -12. Small, like a bit of wire.
+- Broken: nothing. Breast, rivets and mail run on evenly where the arm lifts.
+
+## 2. THORNGUARD: rest A+, old A+, new A+
+- Chain and lock over the door: **gone** in old 3, 4 and new 6, 7. Your lock's edge (new neck 6 (520,680)): I could not find it as a fault. What is there reads as one of the door's spikes.
+- Black nicks under the elbow: **gone**. One tiny dark notch is left in new elbow_n 14, 15, 19, 20.
+- Blood patch behind the scourge: **gone** in old belt 9 and 17, the two I cropped.
+- Broken: nothing. The far knee plate is better than before, with its big dark patch now a small rust stain.
+
+## 3. IRONWARDEN: rest A+, old A+, new A+
+- Black hook by the toggle: **gone**. What is left there reads as a scale of the coat.
+- Fur ticks on the shoulder plate: **still there**, new shoulder_n 8 (1150,550). They read as fur tips lying on the plate.
+- **New, tiny:** two or three loose specks above the far knee plate's rim, for example new knee_f 13 (220,1190). They are what is left of an older spike. The Last Bastion has the same in new knee_f 21 (240,1900).
+- The far thigh is lighter than before and now matches its plates.
+
+## 4. LAST BASTION: rest A+, old A, new A
+- Waist fold: **smaller**. The dots are gone, but the line still stops in mid-cloth, and a short stub starts again above the buckle.
+- Where: old elbow_f 10, 11, 12, 14, 15 (806,1340), 17; new 2 (440,235), 4, 14, 15, 16, 19, 20. New 16 is a stance he holds.
+- It can be seen at twice fight size. Cure: wipe the stub.
+- Torn belt edge: **gone** (old belt 9, 16).
+- Cream tooth behind the hem: **gone**. It now reads as the coat's own corner with mail behind it.
+- Ragged coat corner: **smaller**, old knee_f 13 (155,1315).
+- Broken: nothing. Bared plate and cloth keep their tone.
+
+## 5. DUELIST: rest A+, old A+, new A+
+- Dark patch at the far elbow: **gone**.
+- Your faint light line and the gap in the line: **real but small**, new elbow_f 9 (200,860), 11, 15, 17 (200,1578), 20, 21. I cannot pick them out at twice fight size, but 9 and 17 are held.
+- Shin whisker: **still there**, new foot_n 8 (1290,548). Tiny.
+- Red speck at the collar: **gone** in old neck 5. I did not crop old 11 again.
+- **New, tiny:** a few pale streaks on the jerkin beside the cape, new shoulder_n 10 (446,988) and 13. They read as leather.
+
+## 6. BLADEDANCER: rest A+, old A+, new A+
+- Claw under the raised arm: **gone** (new 15).
+- Far arm in the stab: **mended**. New 5 now has folds and reads as a sleeve.
+- Zigzag at the shirt front: **smaller**. It is now a thin doubled line, new neck 9 (268,1000) and 17.
+- Nick in the top line of the far elbow, new elbow_f 9 (240,859), 11, 17. I had not listed it before.
+- Still there, all tiny:
+- Shin whisker, new foot_n 8 (1290,540).
+- White rim at the near elbow, new hand_f 14 (598,1215).
+- Collar smear, old neck 2 (640,225).
+- Boxy shirt corner, old belt 5 (235,470).
+- White dot under the beard, old neck 4 (1312,257).
+- Grey patch at the far armpit: **smaller**, old 10, 12, 16.
+
+## 7. BLOODLETTER: rest A+, old A+, new A+
+- Far ankle: **gone** in every cell of both sets, and at rest.
+- Thigh beside the apron: **gone**. The apron rides on the thigh in new 8 and 7.
+- Near elbow: **gone**. The outline closes and only soft shading is left.
+- Far wrist: **smaller**. The line closes, with a little haze at the blood, old hand_f 1 (170,165), new 5 (175,560).
+- Dark spots in the far sleeve: **still there**, old shoulder_f 12 (1220,920), 16; new 13. They can look like two small holes.
+- Far elbow in the stab: a small hard-edged dark patch, new elbow_f 5 (172,541). Softer than before.
+- Near wrist, which I had not listed before: the outline fades between hand and arm in death, old hand_n 4 (1270,180), new 7 (910,560). It was the same in re10.
+- Lace end: **still there**, new foot_n 8. Tiny.
+
+## 8. EXECUTIONER: rest A+, old A, new A
+Rest is better: the dark hatching above the far boot is gone.
+- Rope across the bare arm: **gone**. It now slips under a fold of the cape.
+- **What is left:** in raised-arm poses both strands end at that fold and do not come out again. Small skin-coloured specks show at the end, old elbow_f 16 (1200,1165), new shoulder_n 15 (900,1210).
+- Where: old 6, 8, 11, 12, 13, 15, 16; new 3, 8, 11, 15, 16, 20, 21. Hardest in old 15 and new 15.
+- It reads as tucked in, but Cole could ask where the rope goes. Cure: cloth colour behind the rope, and let the rope's far end show at the cape's front edge.
+- Thigh beside the apron: **mended**. Only a thin strip of leg shows behind it, which is right.
+- Far ankle: **smaller, still there**. You are right about the dark cap.
+- Where: old foot_f 3, 4 (1250,160), 6, 7, 11; new 3, 5, 6 (530,520), 7 (890,515), 8, 11, 13, 14, 17, 18, 20, 21.
+- It shows faintly at twice fight size, and 17 and 18 are held. Cure: boot colour in that wedge.
+- Hatched band at the far knee: **gone**. A plain, slightly flatter cap is left with two short ticks, knee_f new 9, 11. Natural enough.
+- Still there, tiny:
+- Shin line, new foot_n 8 (1290,550).
+- Nick in the cape, old neck 2, new 9.
+- Gap in the elbow's outline, new elbow_n 20.
+- Cape at its limits: the skin-coloured nick at -18 and the brown gap at +18 are **still there**, at the limit only.
+
+---
+
+## Table
+| Man | Rest | Old motions | New motions | Might be spotted on the large sheets |
+|---|---|---|---|---|
+| Bulwark | A+ | A+ | A+ | Pale rim by the pouch |
+| Thornguard | A+ | A+ | A+ | Nothing I would expect |
+| Ironwarden | A+ | A+ | A+ | Fur ticks on the plate |
+| Last Bastion | A+ | **A** | **A** | Waist fold that stops and restarts |
+| Duelist | A+ | A+ | A+ | Far elbow line |
+| Bladedancer | A+ | A+ | A+ | Nick at the far elbow, doubled shirt line |
+| Bloodletter | A+ | A+ | A+ | Two dark spots in the far sleeve |
+| Executioner | A+ | **A** | **A** | Rope's end, dark cap at the heel |
+
+## Faults left, worst first
+1. Executioner: the rope ends at the cape fold, with skin specks.
+2. Executioner: dark cap at the back of the far ankle.
+3. Last Bastion: stub of the waist fold above the belt.
+4. Bloodletter: two dark spots in the far sleeve; dark patch at the far elbow in the new stab.
+5. Duelist and Bladedancer: far elbow line in the held stances, new 9 and 17.
+6. Bulwark: pale rim behind the pouch.
+7. Bladedancer: doubled shirt line, white rim, collar smear, boxy corner.
+8. Ironwarden: fur ticks; specks over the far knee rim (also Last Bastion).
+9. Shin whisker on the Duelist, Bladedancer and Executioner in the new dodge.
+10. Bloodletter: near wrist outline in death.
+
+**If you mend anything more,** mend 1 to 3. They are small, and they are all that keeps two men at A. I would leave the rest.
+
+**For the animators (not counted):** in the engine's old set the doors of all four Bulwarks go well under the floor in death (3, 4), overhead (9) and wide swing (16). The Duelist's and Bladedancer's blades do so in death (4).
+
+**Still to do before anyone calls it closed:** make the new-set engine sheets again with a working copy, and look once at the other six men in a fight.
+
+**Director:** agreed. Its points 1 to 3 (Executioner, Last Bastion) get one short mend; the rest stays as it is. The doors and blades that go under the floor are for the animation chat.
