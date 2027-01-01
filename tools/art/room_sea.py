@@ -18,8 +18,8 @@ Image.MAX_IMAGE_PIXELS = None; ART = rm.R + "assets/art/rooms/"; S = 3.5; BOOK =
 # metre out, seconds from one to the next. tall: how high they are as a part of that way, near and out there, and where the one goes over into the other. breaker: how high it stands up, where it
 # falls (z), from which x on, over how many metres it rises there. wild: the lower, the more of them fall white out at sea. awash: metres of a rock's foot under surf. melt: where it goes over into painted water
 SEAS = {
-    "coast_boss": dict(rows=[196, 466], level=-.42, swell=[7, 4.2, .22, 6.5], tall=[.03, .13, 9.5, 17], slant=.03, breaker=[1.5, 8.9, -.6, 6.5], runup=[.50, 5.2, 4.6, 0], wild=.55, awash=7, far=120, airz=[14, 60, .55], bright=[.27, .30, 1.5]),
-    "coast_cliffs": dict(rows=[270, 440], level=-.24, swell=[9.5, 4, .2, 6], tall=[.03, .12, 11, 18], slant=-.03, breaker=[.62, 11.6, -2.6, 2.0], runup=[.26, 8.6, 4.4, 1], wild=.5, far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
+    "coast_boss": dict(rows=[196, 466], level=-.42, swell=[7, 4.2, .22, 6.5], tall=[.03, .13, 9.5, 17], slant=.03, breaker=[1.5, 8.9, -.6, 6.5], runup=[.62, 5.0, 5.0, 0], wild=.55, awash=7, far=120, airz=[14, 60, .55], bright=[.27, .30, 1.5]),
+    "coast_cliffs": dict(rows=[270, 440], level=-.24, swell=[9.5, 4, .2, 6], tall=[.03, .12, 11, 18], slant=-.03, breaker=[.62, 11.6, -2.6, 2.0], runup=[.46, 7.9, 4.8, 1], wild=.5, far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
     "coast_cove": dict(rows=[262, 392], level=-.35, swell=[9.8, 2.6, .2, 4.6], tall=[.075, .10, 13, 24], slant=.03, wild=.8, froth=.8, pen=.45, glitter=1., melt=[13.5, 15.6], under=[800, 962], shade=[.16, .22, .22], far=90, airz=[14, 60, .6], bright=[-.12, .5, 1.0]),
     "coast_light": dict(rows=[284, 624], level=-30., swell=[52, 26, .10, 5.5], tall=[.13, .13, 60, 100], slant=.35, ragged=.3, wild=.52, far=206, airz=[80, 400, .5], bright=[0, .4, .25], plate=False, tone=dict(white=[.72, .79, .82], thin=[.16, .23, .26], deep=[.045, .068, .082])),
 }

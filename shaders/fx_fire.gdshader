@@ -64,10 +64,14 @@ void fragment() {
 	float a = clamp(sm + (hue > 0.5 && hue < 1.5 ? smoothstep(0.02, mix(0.75, 0.16, crisp), I) * mix(0.80, 0.96, crisp) : mix(I * 0.55, smoothstep(0.0, 0.22, I) * 0.97, crisp)), 0.0, 1.0);
 	vec4 o = vec4(e + soot * sm * (1.0 - I), a);
 	if (hue > 0.5 && hue < 1.5 && crisp > 0.0) {      // in the painted rooms it stands as the painter had it: a black body, whole to the tip of every tongue, and round it one thin violet edge, as wide at the foot as at the tip
-		I0 *= hold; float g_ = length(vec2(dFdx(I0), dFdy(I0))) + 0.0015, d_ = (I0 - 0.085) / g_, body = smoothstep(-0.7, 0.7, d_), rim = smoothstep(3.6, 1.3, d_);
-		float vein = smoothstep(0.66, 0.90, s.g) * smoothstep(0.50, 0.68, fnoise(vec2(UV.x * 16.0, UV.y * 7.0 + frame * 0.10))) * 0.30;
-		vec3 vi = vec3(0.50, 0.25, 1.0), b_ = mix(vec3(0.012, 0.008, 0.030), vi * (0.62 + 0.38 * fnoise(UV * vec2(12.0, 9.0) - vec2(0.0, frame * 0.2))), clamp(rim + vein, 0.0, 1.0));
-		o = vec4(b_ * body + vi * 0.26 * smoothstep(0.0, 0.085, I0) * (1.0 - body), body * 0.97);
+		// (its body is one shape, not the lace the simulation has inside: looked at a little blurred, so that only the tongues themselves have an edge)
+		float Ib = I0 * 2.0; vec2 gr = vec2(0.0);
+		for (int k = 0; k < 8; k++) { float an = float(k) * 0.7854; vec2 o_ = vec2(cos(an), sin(an) * 1.2) * (k % 2 == 0 ? 0.022 : 0.013); vec3 q_ = mix(cell(clamp(uv + o_, 0.0, 1.0), f0), cell(clamp(uv + o_, 0.0, 1.0), f0 + 1.0), frame - f0); float v_ = q_.r * q_.r * r_; Ib += v_; gr += v_ * o_ / dot(o_, o_); }
+		Ib *= 0.1 * hold; gr *= 0.25 * hold * fwidth(UV);      // how fast it changes from one line of the screen to the next: from the taps themselves, or the edge is a row of little steps
+		float d_ = (Ib - 0.060) / (length(gr) + 0.004), body = smoothstep(-0.6, 0.6, d_), rim = smoothstep(2.4, 0.8, d_) * smoothstep(0.005, 0.05, up);
+		float vein = smoothstep(0.72, 0.95, s.g) * smoothstep(0.55, 0.70, fnoise(vec2(UV.x * 16.0, UV.y * 7.0 + frame * 0.10))) * 0.22;
+		vec3 vi = vec3(0.47, 0.24, 0.95), b_ = mix(vec3(0.012, 0.008, 0.030), vi * (0.62 + 0.38 * fnoise(UV * vec2(12.0, 9.0) - vec2(0.0, frame * 0.2))), clamp(rim + vein, 0.0, 1.0));
+		o = vec4(b_ * body + vi * 0.16 * smoothstep(0.0, 0.060, Ib) * (1.0 - body), body * 0.97);
 	}
 	COLOR = o * COLOR.a * clear;
 }

@@ -103,6 +103,13 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 54 | After a blow of a two-handed figure is written, its holds are worked out again | grader: mole-catcher, eel-catcher, gravedigger, gardener: a hand off the haft | the step was known (`bake_holds.gd`) and forgotten | | check: `blow_check.gd` HAFT | 4 |
 | 55 | What burns in a shaft, a vat or a hearth is hidden by its near wall | grader, Firstbreaker, three times | effects are drawn over the whole figure | | tool: `"rim": y` on a cue | 3 |
 | 56 | What a grader names on three figures is asked of all of them by the game, before the next film | me: 30 foes went out with four faults a machine can see | the drawn sheets know nothing of planted feet, second hands and lifted bodies | | check: `tests/blow_check.gd` | 1 |
+| 57 | Look at a room as the fight shows it, before working on any part of it: the fight shows only about x 300 to 1180 of the painting's 1480 | me, lighthouse: two rounds and a C- on a sea nobody can see in a fight | I worked from the whole painting | rooms shown whole elsewhere | sentence: first a film frame, then the list | 1 |
+| 58 | A sea seen from a man's height is drawn as an inker draws it, wave behind wave, each crest a line of its own; never as a surface followed ray by ray | grader, three rounds: "combed", "white block", "torn rows" | seen that low, one line of the picture covers metres of water | looked down on from high up | tool: `wave()` in `room_sea.gdshader` | 3 |
+| 59 | Water that falls on a shore goes somewhere: it slides up, goes round what stands there, drains, and leaves it wet | grader, slip and beach: "never runs up the beach" | the wave ended where the painted sea ended | | tool: `wash()` and `runup` | 1 |
+| 60 | Never multiply the running clock by something that differs from place to place (`now * (1 + w.fall)`): after half a minute it is combed to hair. Add an offset instead | me, the fallen breaker | the longer the room is open the worse it gets, so a film of its first seconds hides it | | sentence: film a room from second 20 on | 1 |
+| 61 | What is hung in the game's hands is drawn by itself, with all else taken away, never cut out of the painting | grader, pot and cages, twice: "ragged black scrap", "starts in mid-air" | something always stood before it | | tool: `room_hang.py alone` | 3 |
+| 62 | A shape that is set up before its first step is invisible until then | grader: a whole ring at his feet for one frame | a shader's own default is "all of it" | | sentence: start `reach` and `fade` at 0; look at every frame of the start | 1 |
+| 63 | Ask what a pattern looks like before how it moves: cells on a cone are a giraffe, patches are a leopard, a stack of bars is a window blind | grader and me, vent, lamps in the water | noise has no meaning of its own | | sentence: take it from what happens there (lava runs down in channels; a lamp in stirred water is a broken trail) | 3 |
 
 ## 3. Log
 
@@ -184,6 +191,13 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Gate Mastiff, grader, *missed*: its block of wood hung in the air when it leaned. The chain and the block are one drawing on the dog's neck: a tether can now be made fast to the "floor".
 - 2026-12-31, Sleeper, grader, *known*, third time: her head leaves the neck. I had taken the turn out of her blows but not out of her waiting. A set can now lock a part (`locked`). **A fault in a pose is looked for in every layer that moves the part: waiting, small acts, being struck, blows.**
 - 2026-12-31, water on every hero, *mine*, seen while looking at the King's film at full size: a splash cut off in a straight line. It had been in every film of the day, and two graders and I had passed it at reduced size. **Look at one frame of each effect at full size.**
+- 2026-12-31, third rooms chat, lighthouse, *mine*, found in the first film of the new sea: nothing of it is in the picture a fight shows. Rule 57. The C- of the round before was for water that could not be seen.
+- 2026-12-31, sea, grader, *known* three rounds running: the method was changed (rule 58), as the log had asked for since the drawn water. First grade of the new one C+ to B- (foam like snow with a tree line, a snowbank that sinks straight down, a dead-straight seam in the cove, no wash), second round below.
+- 2026-12-31, wards of water and venom, grader, *missed*: a ring at his feet for one frame, and "a hose". I had looked at frames 10 apart. Now a clear sheet with a thick lip and a dripping hem, and a dark sagging rope.
+- 2026-12-31, pot, cages, grader, *known* (rule 39): mended by hand twice. Now drawn alone by the model; the wall behind the cages drawn again in one go (patch by patch it kept every edge).
+- 2026-12-31, black fire, grader: "a purple fire with dark holes". The violet was where the fire is thin, and a fire forty points high is thin everywhere. Now an edge is so many points of the SCREEN wide, whatever the fire does.
+- 2026-12-31, rain before the shed, grader, *missed*: I faded each stroke where something dry lies behind it, so strokes changed along their length. What a drop does is decided for the whole drop.
+- 2026-12-31, the aurora on the spire, *mine*, before work began: in the lore it is "the stopped aurora" of the Stilled Spire. It stands still on purpose. **Read what a place is before making it move.**
 
 ## 4. Scoreboard
 

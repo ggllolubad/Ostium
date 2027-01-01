@@ -171,7 +171,7 @@ vec4 look(vec2 at_, vec4 pl, float unit, out float edge) {
 			float tongue = 0.75 * hump(vec2(tx * 0.8 + w.id * 3.0, now * 0.12), 0.0) + 0.52 * hump(vec2(tx * 2.1 + w.id, now * 0.18 + yw * 0.5), 0.0) + 0.30 * hump(vec2(tx * 4.6 + w.id * 2.0, yw * 2.2 - now * 0.5), 0.0) + 0.16 * hump(vec2(tx * 10.0, yw * 5.0 - now * 0.9), 0.0);
 			float lip = w.h * (0.10 * smoothstep(0.0, 0.5, w.broke) + 1.15 * smoothstep(0.05, 0.85, w.fall)) + 0.34 * breaker.x * tongue * smoothstep(0.0, 0.6, w.broke) * smoothstep(0.0, 0.35, v + w.fall);
 			foam = max(foam * (1.0 - on), on * smoothstep(0.09, -0.07, below - lip));
-			vec2 lp = vec2(w.x + 0.25 * hump(vec2(w.x * 1.3, yw * 1.4 + now * 0.3), 0.0), yw * 1.0 + now * (0.45 + 0.75 * w.fall));      // heaped like cauliflower: round heads, dark clefts
+			vec2 lp = vec2(w.x + 0.25 * hump(vec2(w.x * 1.3, yw * 1.4 + now * 0.3), 0.0), yw * 1.0 + now * 0.55 + 1.6 * w.fall);      // heaped like cauliflower: round heads, dark clefts
 			float lump = 0.58 + 0.50 * hump(lp * 1.6, 0.0) + 0.34 * hump(lp * 3.7 + 3.0, 0.0) + 0.24 * hump(lp * 8.0 + 7.0, 0.0) + 0.16 * hump(lp * 19.0, 0.0);
 			float rim = smoothstep(0.30, 0.0, lip - below);      // its lower edge hangs over: it is thin there, and in its own shade
 			fc = mix(fc, mix(mix(thin, pale, 0.45), white, clamp(lump * 0.85 + 0.22 * smoothstep(0.25, 0.0, below) - 0.38 * rim * (1.0 - w.fall), 0.0, 1.0)), on);
@@ -205,8 +205,10 @@ vec4 wash(vec2 at_, vec4 under_, float unit) {
 	vec2 ray = vec2((at_.x - 740.0) / 652.0, (300.0 - at_.y) / 652.0); ivec2 n = textureSize(depth, 0); vec2 g = (at_ - box.xy) / box.zw * vec2(n) - 0.5; ivec2 i0 = ivec2(floor(g)); vec2 f = fract(g);
 	float z = mix(mix(far_at(i0, n), far_at(i0 + ivec2(1, 0), n), f.x), mix(far_at(i0 + ivec2(0, 1), n), far_at(i0 + ivec2(1, 1), n), f.x), f.y);
 	if (z > breaker.y + 2.0) { return under_; }
-	vec2 p = vec2(ray.x * z, z); float y = 1.2 + ray.y * z, on = smoothstep(breaker.z + 0.3 * breaker.w, breaker.z + breaker.w, p.x);
+	vec2 p = vec2(ray.x * z, z); float y = 1.2 + ray.y * z, on = smoothstep(breaker.z + 0.15 * breaker.w, breaker.z + 0.6 * breaker.w, p.x);
 	if (on <= 0.0) { return under_; }
+	float z_up = far_at(i0 + ivec2(0, -3), n), z_dn = far_at(i0 + ivec2(0, 4), n), step_ = 7.0 * box.w / float(n.y) * z * z / (652.0 * max(1.2 - y, 0.2));      // how much nearer the floor comes from one line to another lower one: a chest's side does not, and no water lies on it
+	on *= smoothstep(0.22, 0.45, (z_up - z_dn) / step_); if (on <= 0.0) { return under_; }
 	float ub = log(1.0 + swell.z * (breaker.y - swell.x) / swell.y) / swell.z, turn = now / swell.w + ub, wet = 0.0, film = 0.0, edge = 0.0, foam = 0.0;
 	for (int i = 0; i < 2; i++) {
 		float id = floor(turn) - float(i), s = (turn - id) * swell.w - 1.5 * hump(vec2(p.x * 0.16 + id * 4.4, id * 3.3), 0.0) / (gap(breaker.y) / swell.w) * 0.8 - 0.35;      // seconds since it fell here
@@ -217,12 +219,12 @@ vec4 wash(vec2 at_, vec4 under_, float unit) {
 		float low = smoothstep(lift + 0.05, lift - 0.02, y + 0.03 * hump(vec2(p.x * 2.0, now * 0.3), 0.0)), in_ = low * smoothstep(-0.03, 0.05, z - front) * smoothstep(0.02, 0.10, k);
 		film = max(film, in_ * on);
 		edge = max(edge, low * on * smoothstep(0.20, 0.03, abs(z - front - 0.06)) * smoothstep(0.02, 0.25, k) * (1.0 - 0.65 * down));
-		foam = max(foam, in_ * on * net(vec2(p.x, z - 0.9 * k) * 1.5 + vec2(id * 3.0, 0.0), mix(0.80, 0.30, smoothstep(0.1, 0.8, s / runup.z)) * mix(1.0, 0.55, smoothstep(front + 1.2, front, z) * 0.0), z * z / (652.0 * 1.2) * 4.0));
+		foam = max(foam, in_ * on * net(vec2(p.x, z - 0.9 * k) * 1.5 + vec2(id * 3.0, 0.0), mix(0.98, 0.28, smoothstep(0.04, 0.75, s / runup.z)), z * z / (652.0 * 1.2) * 4.0));
 		wet = max(wet, smoothstep(level + runup.x + 0.05, level + runup.x - 0.03, y) * on * smoothstep(-0.05, 0.08, z - most) * smoothstep(2.4 * runup.z, 0.9 * runup.z, s));
 	}
 	if (wet <= 0.0 && film <= 0.0) { return under_; }
 	float sk = hump(vec2(p.x * 0.8, z * 1.6 + now * 0.5), 0.0) + 0.5 * hump(vec2(p.x * 2.1 + 3.0, z * 3.9 + now * 0.9), 0.0);
-	vec3 skin_ = mix(deep, mix(thin, pale, 0.45), 0.42 + 0.30 * sk), white_ = white * (0.70 + 0.22 * sk); float solid = 1.0 - under_.a;
+	vec3 skin_ = mix(deep, mix(thin, pale, 0.45), 0.42 + 0.30 * sk), white_ = white * (0.84 + 0.16 * sk); float solid = 1.0 - under_.a;
 	float a = film * 0.50, w_ = clamp(max(foam * 0.85, edge * 0.80), 0.0, 1.0);
 	vec4 o = vec4(vec3(0.0), 0.30 * wet * (1.0 - film));      // wet sand, wet stone: only darker
 	o = vec4(mix(o.rgb, skin_, a), max(o.a, a)); o = vec4(mix(o.a > 0.0 ? o.rgb : white_, white_, w_), max(o.a, w_));

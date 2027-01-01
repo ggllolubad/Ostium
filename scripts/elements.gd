@@ -1057,7 +1057,7 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 				var m: ShaderMaterial = r.material
 				var in_ := smoothstep(0.76, 1.0, u)
 				m.set_shader_parameter("now", t0 + u * dur)
-				m.set_shader_parameter("reach", 0.10 + smoothstep(0.0, 0.40, u) * (1.14 if e in ["water", "toxin"] else 1.02))
+				m.set_shader_parameter("reach", 0.10 + smoothstep(-0.10, 0.40, u) * (1.14 if e in ["water", "toxin"] else 1.02))
 				m.set_shader_parameter("ab", Vector2(R, R * 0.21) * (1.0 - 0.42 * in_))
 				m.set_shader_parameter("fade", 1.0 - smoothstep(0.84, 1.0, u))
 				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset, 0.0, 1.0, dur + 0.15)
