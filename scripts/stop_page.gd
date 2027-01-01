@@ -9,9 +9,9 @@ const INK := Color("2e1c14")
 const REDINK := Color("84190f")
 const CREAM := Color("f3e8cb")
 ## Where they sit, so that the middle is clear: for the shrine (the font at its left) and for the box.
-const ROUND := {"shrine": [Vector2(140, 446), Vector2(380, 436), Vector2(1196, 436), Vector2(1446, 446)], "chest": [Vector2(130, 446), Vector2(330, 436), Vector2(1216, 436), Vector2(1452, 446)]}
+const ROUND := {"shrine": [Vector2(140, 446), Vector2(380, 436), Vector2(1196, 436), Vector2(1446, 446)], "chest": [Vector2(130, 446), Vector2(330, 436), Vector2(1216, 436), Vector2(1452, 446)], "waystone": [Vector2(130, 446), Vector2(372, 436), Vector2(1212, 436), Vector2(1456, 446)]}
 const TAKEN := [[], [2], [0, 2], [0, 2, 3], [0, 1, 2, 3]]
-const LAMP := {"shrine": Vector2(986, 496), "chest": Vector2(990, 497)}
+const LAMP := {"shrine": Vector2(986, 496), "chest": Vector2(990, 497), "waystone": Vector2(1002, 497)}
 
 ## What a world has laid on its stones (stop_things.py `wear`): snow, ash, moss; the others leave them bare. A room can differ from its world.
 const WEAR := {"rime": "snow", "silence": "snow", "fleet_ice": "snow", "foundry": "ash", "pyre": "ash", "pits": "ash", "drowned": "moss", "mire": "moss", "garden": "moss", "barrow": "moss", "coast": "moss", "baths": "moss"}
@@ -21,7 +21,7 @@ static func on() -> bool:
 
 # ================================================================== the place
 ## {ui, c: CampScene, words, nets, hits, co: {hero key: {h, hp, st, hpl, stl, dl, at}}, pics: {name: Node2D}}
-static func _place(ui: RunUI, what: String, title: String, sub: String, tip: String) -> Dictionary:
+static func _place(ui: RunUI, what: String, title: String, sub: String, tip: String, more := []) -> Dictionary:
 	ui._screen("", "", "res://assets/art/paper.png", true)
 	ui.screen.theme = CampView._note_theme()
 	UiFlair.wipe(ui.get_tree(), "%s:%s" % [what, Run.r.get("at", "")])
@@ -47,7 +47,7 @@ static func _place(ui: RunUI, what: String, title: String, sub: String, tip: Str
 	g.position += SIGN
 	g.scale = Vector2(0.84, 0.84)
 	c.shadows.add_child(g)
-	WrittenOn.lay(S.words, S.nets, WrittenOn.net(T.sign.face, c.far, SIGN, Vector2(T.sign.at[0], T.sign.at[1]), 0.84), [[title, 27, Color("f0dfb4")], [sub, 19, Color("d3bd8c"), true]], 1.0)
+	WrittenOn.lay(S.words, S.nets, WrittenOn.net(T.sign.face, c.far, SIGN, Vector2(T.sign.at[0], T.sign.at[1]), 0.84), [[title, 27, Color("f0dfb4")], [sub, 19, Color("d3bd8c"), true]] + more, 1.0)
 	WaystonePage._note(S.hits, WrittenOn.box("sign", g.position, 0.84), tip)
 	S.co = _company(S, hs)
 	S.first = S.nets.size()
@@ -260,7 +260,7 @@ static func _lay_find(S: Dictionary, g: Dictionary, foot: Vector2, from: Vector2
 		box = q.box
 		c.laid.erase(q)                       # it lies where it is put here; the scene's eye does not move
 		t = q
-	k = minf(1.75, minf(room.x / box.size.x, room.y / box.size.y))
+	k = minf(clampf(118.0 / maxf(box.size.x, box.size.y), 1.75, 2.5), minf(room.x / box.size.x, room.y / box.size.y))
 	var at := foot - Vector2(box.get_center().x, box.end.y) * k
 	var shade: Node2D = t.shade if t is CampThing else null
 	var put := func(p: Vector2, s: float):
@@ -575,6 +575,7 @@ static func cache(ui: RunUI, n: Dictionary) -> void:
 		_pry(S, n)
 	ui._cache_pry_cb = pry
 	var t := WrittenOn.thing("ask_3")
+	t.position.y -= 26.0                   # the bar lies nearest to us: clear of the card before it
 	S.asks = [_ask(S, 1, t, "Pry it open", ("the Pry-Bar Tip needs no tools" if bar else "for 1 of your %d tools" % tools if tools > 1 else "for your last tool") + ":\n" + holds + " inside" if ok else "you have no tools", "Pry it open (1 tool): %s" % holds, pry, ok,
 		"" if ok else "The company has no tools. Merchants and the camp's market sell them.")]
 	if ok:                                            # the box itself can be pressed as well; it warms a little under the pointer

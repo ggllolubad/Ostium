@@ -18,7 +18,7 @@ static func on() -> bool:
 ## What lies there for a reward: [thing of the camp's set, how far to the side, how far down, size].
 static func things_of(rw: Dictionary) -> Array:
 	match String(rw.kind):
-		"purse": return [["purse_open", 0.0, 6.0, 0.80]]
+		"purse": return []                         # the full purse of stop_things.py
 		"larder": return [["food_3", 0.0, 6.0, 0.56]]
 		"whet": return [["whetstone", 0.0, 4.0, 0.72]]
 		"gear": return [["a_hauberk", 14.0, -8.0, 0.80], ["w_notched_rapier", -4.0, 18.0, 0.74]]
@@ -37,44 +37,27 @@ static func open(ui: RunUI) -> void:
 	if _of != id:
 		_of = id
 		_sel = -1
-	var place := "waystone:" + id
-	ui._next_place = place
-	ui._screen("", "", "res://assets/art/paper.png", true)
-	ui.screen.theme = CampView._note_theme()
-	UiFlair.wipe(ui.get_tree(), place)
-	var c := CampScene.new()
-	ui.screen.add_child(c)
-	c.pitch_lantern(BagView.here())
-	c._into_the_dark(86.0)
-	var hs := Run.living()
-	c.sit(hs)
-	var T := WrittenOn.things()
-	# --- the stone, and what is behind the company
-	var stone := WrittenOn.thing("waystone", Color(0.96, 0.97, 1.0), false)
-	c.ground.add_child(stone)
-	var g := WrittenOn.thing("sign", Color(0.86, 0.88, 0.95), false)
-	var high := Vector2(-34, -62)
-	g.position += high
-	g.scale = Vector2(0.84, 0.84)
-	c.shadows.add_child(g)
-	var words := WrittenOn.sheet(ui.screen)
-	var hits := WrittenOn.sheet(ui.screen)
-	var nets := []
+	ui._next_place = "waystone:" + id
 	var next := String(e.road[0])
 	var wd: Dictionary = Data.WORLDS[next]
 	var gone: Array = r.heroes.filter(func(h): return h.get("dead", false)).map(func(h): return String(h.name).get_slice(" ", 0))
-	WrittenOn.lay(words, nets, WrittenOn.net(T.sign.face, c.far, high, Vector2(T.sign.at[0], T.sign.at[1]), 0.84),
-		[["The %s Waystone" % NTH[n - 1] if n <= NTH.size() else "Waystone %d" % n, 25, Color("f0dfb4")], ["next: %s" % String(wd.name), 18, Color("d3bd8c"), true]] + ([] if gone.is_empty() else [["%s %s fallen" % [" and ".join(gone), "has" if gone.size() == 1 else "have"], 18, Color("ef8a74"), true]]), 1.0)
-	_note(hits, WrittenOn.box("sign", g.position, 0.84), "All the company holds is banked here, and nothing banked can be lost by going on.\n\nNext: %s, of %s and %s. %d layers. The foes there are fiercer." % [String(wd.name), String(wd.pair[0]), String(wd.pair[1]), Endless.LAYERS])
 	var sworn := Endless.sworn().map(func(o): return "%s%s: %s" % [String(Endless.vow(o[0]).name), "" if o[1] == 1 else " \u00d7%d" % o[1], Endless.vow_text(o[0])])
-	_note(hits, WrittenOn.box("waystone", stone.position).grow(-10.0), "%s and %s behind the company.\n\n%s" % [SettingOutPages.plural(n, "world"), SettingOutPages.plural(int(e.rooms), "room"), "No vows sworn yet." if sworn.is_empty() else "Sworn so far\n" + "\n".join(sworn)])
-	_under_them(ui, c, hs)
+	# the same place as the shrine's and the strongbox's: a room of this world, the stone in the middle, the company to both sides of it
+	var S := StopPage._place(ui, "waystone", "The %s Waystone" % NTH[n - 1] if n <= NTH.size() else "Waystone %d" % n, "next: %s" % String(wd.name),
+		"All the company holds is banked here, and nothing banked can be lost by going on.\n\nNext: %s, of %s and %s. %d layers. The foes there are fiercer." % [String(wd.name), String(wd.pair[0]), String(wd.pair[1]), Endless.LAYERS],
+		[] if gone.is_empty() else [["%s %s fallen" % [" and ".join(gone), "has" if gone.size() == 1 else "have"], 18, Color("ef8a74"), true]])
+	var c: CampScene = S.c
+	StopPage._stand(S, "waystone")
+	_note(S.hits, WrittenOn.box("waystone", Vector2(WrittenOn.things().waystone.at[0], WrittenOn.things().waystone.at[1])).grow(-10.0), "%s and %s behind the company.\n\n%s" % [SettingOutPages.plural(n, "world"), SettingOutPages.plural(int(e.rooms), "room"), "No vows sworn yet." if sworn.is_empty() else "Sworn so far\n" + "\n".join(sworn)])
+	var words: Control = S.words
+	var hits: Control = S.hits
+	var nets: Array = S.nets
 	# --- three vows, each with what is given for it before it
 	for i in mini(3, e.offer.size()):
 		_vow(ui, c, words, hits, nets, i, e.offer[i])
 	# --- on, or home
 	var k := _sel
-	var go := ui._go("Swear it and go on" if k >= 0 else "Choose a vow", Vector2(1212, 924), Vector2(344, 54), func():
+	var go := ui._btn("Swear it and go on" if k >= 0 else "Choose a vow", Vector2.ZERO, Vector2(344, 60), func():
 		var err := Endless.go_on(k)
 		if err != "":
 			ui._toast(err)
@@ -84,22 +67,17 @@ static func open(ui: RunUI) -> void:
 		WorldMap.warm(String(Run.r.world))
 		UiFeel.seal(104.0, Vector2(-1, -1), 0.06)
 		Sfx.play("door.open")
-		ui.show_map())
-	go.add_theme_font_size_override("font_size", 26)
+		ui.show_map(), hits)
 	go.disabled = go.disabled or k < 0
+	go.set_meta("key_first", true)
+	WrittenOn.ribbon(go, Vector2(1368, 916), c.shadows, words, nets, c.far, 0.80, 30.0)
 	var up := int(round((Endless.raise(int(e.rooms), n) - 1.0) * 100))
 	var home := ui._btn("Climb home with %d Ostia" % Endless.worth_now(), Vector2(40, 936), Vector2(420, 42), ui.show_end, null,
 		"End here. The company climbs home with everything it holds, and nobody is Shattered for it.\n\n+%d%% Ostia for the rooms and worlds behind%s." % [up, "" if r.asc.is_empty() else ", +%d%% for vows" % int(round((Run.vow_mult("ostia") - 1.0) * 100))])
 	home.add_theme_font_size_override("font_size", 27)
 	Ink.link(home, true, true)
 	home.size.x = home.get_combined_minimum_size().x + 16
-	var ink := LaidInk.new().setup(ui.screen, [words])
-	ink.fine = 1.6
-	ink.anew = true
-	ink.nets = nets
-	ui.screen.add_child(ink)
-	hits.move_to_front()
-	go.move_to_front()
+	StopPage._ink(S)
 	home.move_to_front()
 
 static func _note(on: Control, r: Rect2, tip: String) -> Control:
@@ -128,22 +106,30 @@ static func _vow(ui: RunUI, c: CampScene, words: Control, hits: Control, nets: A
 	var w := leaf.size.x
 	var h := leaf.size.y
 	var nm := String(v.name) + ("" if int(o.again) == 0 else ", again")        # on one line, however long
-	_line(f, nm, Rect2(0, 0, w, h * 0.42), mini(39, int(39.0 * (w - 22.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
-	_line(f, Endless.vow_text(String(o.vow)), Rect2(4, h * 0.40, w - 8, h * 0.60), 28, UiStyle.font_rm, INK)
+	_line(f, nm, Rect2(0, 0, w, h * 0.36), mini(39, int(39.0 * (w - 22.0) / maxf(1.0, UiStyle.font_sc.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 39).x))), UiStyle.font_sc, REDINK)
+	_line(f, String(EndlessUi.WEIGHTS[int(Endless.WEIGHT[String(o.vow)])]).to_lower().trim_suffix("."), Rect2(0, h * 0.33, w, h * 0.17), 21, UiStyle.font_it, Color("6e4a34"))      # the wax says the same: the darker, the graver
+	_line(f, Endless.vow_text(String(o.vow)), Rect2(4, h * 0.49, w - 8, h * 0.51), 28, UiStyle.font_rm, INK)
 	# and under the penwork what is given for it, which lies there on the paper
 	var leaf2 := WrittenOn.leaf(nets, WrittenOn.net(T["vow_%d" % i].face2, c.far), 1.12)
 	var f2 := WrittenOn.frame(words, leaf2)
 	var two: bool = String(rw.kind) == "relics"
-	var short: bool = two or Endless.reward_text(rw).length() < 70          # a longer one starts higher, and ends above the seal
-	_line(f2, _for(rw), Rect2(0, 0.0 if short else -leaf2.size.y * 0.03, leaf2.size.x, leaf2.size.y * (0.34 if short else 0.27)), mini(31 if short else 24, int(31.0 * (leaf2.size.x - 26.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
-	_line(f2, ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else (Endless.reward_text(rw) if Endless.reward_text(rw).length() < 105 else RegEx.create_from_string(" \\([^)]*\\)").sub(Endless.reward_text(rw), "", true)), Rect2(2, leaf2.size.y * (0.32 if short else (0.25 if Endless.reward_text(rw).length() < 105 else 0.205)), leaf2.size.x - 4, leaf2.size.y * (0.46 if short else 0.48)), 22 if two else 26, UiStyle.font_rm, INK)
+	var said := ", ".join(rw.relics.map(func(q): return String(Run.C.relics[q].name))) if two else Endless.reward_text(rw)
+	if said.length() >= 130:                                            # what stands in brackets is on the note
+		said = RegEx.create_from_string(" \\([^)]*\\)").sub(said, "", true)
+	_line(f2, _for(rw), Rect2(0, 0, leaf2.size.x, leaf2.size.y * 0.25), mini(31, int(31.0 * (leaf2.size.x - 20.0) / maxf(1.0, UiStyle.font_sc.get_string_size(_for(rw), HORIZONTAL_ALIGNMENT_LEFT, -1, 31).x))), UiStyle.font_sc, REDINK)
+	_line(f2, said, Rect2(2, leaf2.size.y * 0.25, leaf2.size.x - 4, leaf2.size.y * 0.73), 26, UiStyle.font_rm, INK)
 	var laid: Array = []
-	var m: Array = T["vow_%d" % i].face2[54]                    # beside the words, half way down
-	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-56, 12)
+	var m: Array = T["vow_%d" % i].face2[36]                    # beside the words, above the seal
+	var at := c.far.see(Vector3(m[0], m[1], m[2])) + Vector2(-54, 4)
 	if String(rw.kind) == "legend":
 		var b := WrittenOn.thing("tome", tint)
 		b.position = at + Vector2(0, 8)
 		b.scale = Vector2(0.62, 0.62)
+		c.shadows.add_child(b)
+	if String(rw.kind) == "purse":
+		var b := WrittenOn.thing("purse", tint)
+		b.position = at + Vector2(0, 30)
+		b.scale = Vector2(0.74, 0.74)
 		c.shadows.add_child(b)
 	for q in things_of(rw):
 		if q[0] != "":
@@ -195,22 +181,3 @@ static func _line(on: Control, t: String, r: Rect2, most: int, font: Font, col: 
 	var l := PathPage._hand(on, t, r, most, col, font)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-
-## Names and ampoules under those who sit there. The fallen are named on the board.
-static func _under_them(ui: RunUI, c: CampScene, hs: Array) -> void:
-	for i in hs.size():
-		var h: Dictionary = hs[i]
-		var said := String(h.name).get_slice(" ", 0)
-		var w := minf(146.0, UiStyle.font_sc.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x + 4.0)
-		var all := w + 172.0
-		var x := clampf(c.middle_of(i) - all * 0.5, 10.0, 1590.0 - all)
-		if absf(x + all * 0.5 - 800.0) < all * 0.5 + 118.0:
-			x = 682.0 - all if c.place_of(i).x < 800.0 else 918.0
-		var g := Sprite2D.new()
-		g.texture = load("res://assets/art/ui/shop/light.png")
-		g.position = Vector2(x + all * 0.5, 472)
-		g.scale = Vector2(all * 1.7, 112) / g.texture.get_size()
-		g.modulate = Color(0.02, 0.018, 0.022, 0.80)
-		ui.screen.add_child(g)
-		c.say(said, Vector2(x + w, 447), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, ui.screen, w).clip_text = true
-		c.ampoules(h, Vector2(x + w + 8.0, 444), ui.screen)

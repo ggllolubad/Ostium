@@ -77,6 +77,10 @@ def cuts(names):
         for b in K[i + 1:]:
             A_, B = R[a], R[b]; dx, dy = min(A_[2], B[2]) - max(A_[0], B[0]), min(A_[3], B[3]) - max(A_[1], B[1])
             if dx > 0 and dy > 0: k = 0 if dx < dy else 1; lo, hi = (A_, B) if A_[k] < B[k] else (B, A_); m = round((lo[k + 2] + hi[k]) / 2, 1); lo[k + 2] = hi[k] = m
+    if 'hero_0' in R: R['hero_1'][0] -= 12.0                                            # the second name's near corner comes closer than the halving allows, its edge would melt
+    for h in ('hero_0', 'hero_1', 'hero_2', 'hero_3'):
+        if h in R: R[h][3] = max(R[h][3], 731.0)                                       # nor may what lies before a name take its lower edge
+    if 'hero_2' in R: R['hero_2'][2] = max(R['hero_2'][2], R['hero_3'][0] + 9.0)
     return R
 
 
@@ -138,6 +142,8 @@ def calm(only=''):
             x, y, w, h = cv2.boundingRect(q)
             if cv2.contourArea(q) > 14 * k * k and w < .97 * w_ and h < .97 * h_ or min(w, h) > 12 * k: cv2.drawContours(m, [q], -1, 1, -1)
         m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (max(3, int(11 * k)),) * 2))          # the wood's own bright grain is thin: it neither stays nor ties a stack to the edge
+        _, lb, st, _ = cv2.connectedComponentsWithStats(m, connectivity=8)
+        if len(st) > 1: m = (lb == 1 + int(np.argmax(st[1:, 4]))).astype(np.uint8)                     # a corner of the slip or a name beside it is no Ostia
         m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=max(1, round(1.6 * k))); al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55 * k); sh = cv2.warpAffine(m.astype(np.float32), np.float32([[1, 0, 7 * k], [0, 1, 5 * k]]), (w_, h_)); sh = cv2.GaussianBlur(sh, (0, 0), 5 * k) * .62; o = al + sh * (1 - al); save(c * al[..., None] / np.maximum(o, 1e-3)[..., None], hn + '_' + n, np.clip(o, 0, 1))
 
 

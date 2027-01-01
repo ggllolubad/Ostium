@@ -94,6 +94,7 @@ static func _vows(s: SettingOut) -> void:
 	var vows: Array = Run.meta.vows.filter(func(v): return Abbey._vow_index(v) < Run.asc_max())
 	if not vows.is_empty():
 		s.piece("vow")
+		s.shine(s.spot("slip_vow"), 0.42, s.table)               # the candle beside it reaches the slip as well
 		var ns := []
 		var tip := ""
 		for a in Run.C.ascension:
@@ -140,7 +141,7 @@ static func endless(ui: RunUI) -> void:
 		_seat(ui, s, party[i], SettingOut.seat(i, party.size()))
 	var world := "Each world is %d layers long, and a ruler waits at its end." % Endless.LAYERS
 	var stone := "Every ruler slain opens a waystone: a save point. The company rests, and all it holds is banked.\nFrom there it may climb home with everything, or swear one of three vows, take the reward beside it and enter the next world. Vows last to the end of the run."
-	for i in 4:
+	for i in 7:
 		s.write("road_%d" % i, [["world" if i % 2 == 0 else "waystone", 20, Color("4a2a1c"), true]], 1.0)
 		_note(s, s.spot("road_%d" % i).grow_individual(4, 62, 4, 6), stone if i % 2 else world)
 	var b := Endless.best()
@@ -149,8 +150,8 @@ static func endless(ui: RunUI) -> void:
 		far = "the furthest yet: " + plural(int(b.worlds), "world")
 	elif int(b.get("rooms", 0)) > 0:
 		far = "the furthest yet: " + plural(int(b.rooms), "room")
-	s.write("road_best", [[far, 20, REDINK, true]], 1.0)
-	_note(s, s.spot("road_best").grow_individual(4, 62, 60, 6), "No company has walked it." if int(b.get("rooms", 0)) == 0 and int(b.get("worlds", 0)) == 0 else "The furthest yet: %s and %s cleared, over %s." % [plural(int(b.worlds), "world"), plural(int(b.rooms), "room"), plural(maxi(1, int(b.get("runs", 0))), "descent")])
+	s.write("road_best", [[far, 23, REDINK, true]], 1.0)
+	_note(s, s.spot("road_best").grow(4), "No company has walked it." if int(b.get("rooms", 0)) == 0 and int(b.get("worlds", 0)) == 0 else "The furthest yet: %s and %s cleared, over %s." % [plural(int(b.worlds), "world"), plural(int(b.rooms), "room"), plural(maxi(1, int(b.get("runs", 0))), "descent")])
 	_vows(s)
 	_carried(s, Endless.SHAPE)
 	_descend(ui, s, party)
@@ -233,13 +234,13 @@ static func _shapes(ui: RunUI, s: SettingOut, chosen: String, board: Dictionary,
 		if on:
 			s.shine(r, 0.62)
 		var sg := ui._suggested("shape:" + k) if asks else ""
-		s.write("tag_" + k, [[String(sh.name), 22, REDINK if on else (INK if open else Color(INK, 0.5))]])
+		s.write("tag_" + k, [[String(sh.name), 20, REDINK if on else (INK if open else Color(INK, 0.5))]])
 		var tip: String = "%s\n%s\n%d layers. Best for: %s." % [sh.name, sh.text, Run.layers_of(k) if not asks else int(sh.layers), sh.focus]
 		if not String(sh.get("final_name", "")).is_empty() and k != "hunt":
 			tip += "\nEnds at %s. No ruler waits: the world is not cleared and no door opens." % sh.final_name
 		if board.has(k):
 			tip += "\n\nPosted by the Prior: " + String(Data.SHAPES.board.bonuses[board[k]].long)
-			_seal(s, Vector2(s.spot("tag_" + k).end.x - 2, s.spot("tag_" + k).position.y - 7), String(Data.SHAPES.board.bonuses[board[k]].text))
+			_seal(s, s.spot("tag_" + k).end - Vector2(9, 5), String(Data.SHAPES.board.bonuses[board[k]].text))
 		if sg != "":
 			tip += "\n" + sg
 			s.paint(sg.replace("Suggested by ", ""), Vector2(r.get_center().x, r.position.y - 14), 17, Color("ef8a74"), HORIZONTAL_ALIGNMENT_CENTER, true, 140)
@@ -257,7 +258,7 @@ static func _seal(s: SettingOut, at: Vector2, _t: String) -> void:
 	var g := Sprite2D.new()
 	g.texture = load("res://assets/art/ui/seal_door.png")
 	g.position = at
-	g.scale = Vector2(27, 20) / g.texture.get_size()
+	g.scale = Vector2(33, 27) / g.texture.get_size()         # on the corner of the card it belongs to
 	g.rotation = -0.2
 	g.modulate = Color(0.92, 0.80, 0.72)
 	s.table.add_child(g)
@@ -272,7 +273,7 @@ static func _rulers(ui: RunUI, s: SettingOut, coms: Array, chosen: String, pick:
 		var r := SettingOut.join(s.spot("ruler_%d" % k), s.spot("plate_%d" % k), 2.0)
 		if on:
 			s.shine(r, 0.46)
-		s.write("plate_%d" % k, [[String(c.name).trim_prefix("The "), 18, REDINK if on else Color("2a1608")]], 1.0)
+		s.write("plate_%d" % k, [[String(c.name).trim_prefix("The "), 16, REDINK if on else Color("2a1608")]], 1.0)
 		var sg := ui._suggested("ruler:" + String(c.ruler)) if asks else ""
 		if asks:
 			ui.sugg_key = "ruler:" + String(c.ruler)
@@ -340,6 +341,10 @@ static func threshold(ui: RunUI) -> void:
 		var t := SpoilsThing.new()
 		s.table.add_child(t)
 		t.lay(gift, Vector2(g[0], g[1]), 0.80, 0.0, Color(1.0, 0.92, 0.80), s.table)
+		if SpoilsThing.known(gift):                     # however tall it is, it stands behind its slip and clear of the name written there
+			var bx: Dictionary = SpoilsThing._map[gift]
+			var tall := minf(0.80, 104.0 / maxf(float(bx.w[1]), float(bx.w[0]) * 0.72))
+			t.put(Vector2(s.spot("slip_gift").get_center().x - (float(bx.o[0]) + float(bx.w[0]) * 0.5) * tall, s.spot("slip_gift").position.y + 8.0 - (float(bx.o[1]) + float(bx.w[1])) * tall), tall)
 		s.table.move_child(t, -1)
 		s.write("slip_gift", [[String(rd.name), 23, INK], ["yours if you press on", 20, INK, true]])
 		_note(s, Rect2(g[0] - 70, g[1] - 90, 140, 120).merge(s.spot("slip_gift")), "%s\n%s\n\nTaken up only by pressing on. It is lost if the company falls." % [rd.name, rd.text])
@@ -388,7 +393,8 @@ static func decks(ui: RunUI) -> bool:
 	ui.setting = s
 	ui.screen.add_child(s)
 	var dye := Color(String(Data.HEROES[h.key].get("color", "808080")))
-	s.dyed_ground(dye)
+	s.dyed_ground(dye.lerp(Color(0.40, 0.36, 0.34), 0.45))      # a worn cloth, quieter than the cards on it
+	s.tags_in = true
 	s.begin_words()
 	for i in mini(ids.size(), 4):
 		var id: String = ids[i]
@@ -397,7 +403,7 @@ static func decks(ui: RunUI) -> bool:
 		var r := SettingOut.join(s.spot("pack_%d" % i, "tied"), s.spot("note_%d" % i, "tied"), 2.0)
 		if on:
 			s.shine(r, 0.34)
-		s.write("note_%d" % i, [[StarterDecks.name_of(id) + (", brought" if id == now else ""), 21, REDINK if on else INK]], 1.0)
+		s.write("note_%d" % i, [[StarterDecks.name_of(id) + (", chosen" if id == now else ""), 21, REDINK if on else INK]], 1.0)
 		var b := Button.new()
 		b.text = StarterDecks.name_of(id)
 		b.focus_mode = Control.FOCUS_NONE
@@ -413,12 +419,12 @@ static func decks(ui: RunUI) -> bool:
 		var pn := String(Paths.path(walk).get("name", walk))
 		if dp == "" or dp == walk:
 			var md: Dictionary = Paths.path(walk).get("mastery", {})
-			lines.append(["Matches the path of the %s: its passive runs a tier ahead, and level 10 brings %s." % [pn, md.get("name", "")], 17, INK])
+			lines.append(["Matches the path of the %s: its passive runs a tier ahead, and level 10 brings %s." % [pn, md.get("name", "")], 20, INK, true])
 			_note(s, s.spot("sheet", "bare"), "%s\n%s" % [md.get("name", ""), md.get("text", "")])
 		else:
 			var hk := dp + ">" + walk
 			var seen: bool = Run.meta.get("hybrids_seen", []).has(hk)
-			lines.append([("Crosses the path of the %s: %s" % [pn, Paths.hybrid_text(hk)]) if seen else "Crosses the path of the %s: a hybrid passive, found by walking it." % pn, 17, INK])
+			lines.append([("Crosses the path of the %s: %s" % [pn, Paths.hybrid_text(hk)]) if seen else "Crosses the path of the %s: a hybrid passive, found by walking it." % pn, 20, INK, true])
 	s.write("sheet", lines, 1.0)
 	# its cards, laid out on the hero's cloth
 	var cards: Array = StarterDecks.deck(sel).get("cards", []) if sel != "" else Data.HEROES[h.key].deck

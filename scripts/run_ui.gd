@@ -4973,7 +4973,7 @@ func show_end() -> void:
 		var seen0 := fresh.duplicate()
 		var why0: Dictionary = Run.r.get("new_card_why", {})
 		var e := {"won": won, "turned": turned, "ostia": o, "home": home, "opens": opens, "fresh": fresh, "why": why0, "lost": lost,
-			"title": "The Door Closes Behind You" if won else ("The Company Turns Back" if turned else "The Deep Keeps Them"),
+			"title": "Home Again" if won else ("The Company Turns Back" if turned else "No One Walks Home" if Run.r.heroes.all(func(h): return h.get("dead", false)) else "The Descent Is Lost"),
 			"sub": ("%s, cleared" % Run.world_name()) if won and Run.shape_id() == "hunt" else "%s, layer %d of %d" % [Run.world_name(), depth, Run.layers()],
 			"said": "%s, depth %d of %d. %s won." % [Run.shape().name, depth, Run.layers(), SettingOutPages.plural(int(Run.r.elites_won), "elite")],
 			"back": func(): Run.r = {}; main._show_menu(), "cards": func(): Run.r = {}; show_unlocks(seen0, why0, 0)}

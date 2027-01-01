@@ -50,7 +50,7 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 	c.shadows.add_child(WrittenOn.thing("spread", Color(0.94, 0.94, 0.97), true, Color(CampScene.CLOTH.get(h.key, Color("51638f")), 1.0).darkened(0.30)))
 	c.shadows.add_child(WrittenOn.thing("charter", Color(1.0, 0.98, 0.97)))
 	var g := WrittenOn.thing("sign", Color(0.86, 0.88, 0.95), false)
-	var high := Vector2(-34, -62)               # a little smaller and farther up than at the waystone: a banner may stand under it
+	var high: Vector2 = StopPage.SIGN          # clear of a hat's feather or a banner under it
 	g.position += high
 	g.scale = Vector2(0.84, 0.84)
 	c.shadows.add_child(g)
@@ -72,7 +72,7 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 		var up := Vector3(0.0, 0.285, 0.340)
 		var m0 := Vector3(-1.010 + j * 0.394, 0.014, 1.835 + [0.015, 0.0, 0.015][j])
 		var q: Array = [m0 - r + up, m0 + r + up, m0 + r, m0 - r]
-		WrittenOn.card(c.shadows, ui.main, ids[j], q.map(func(z): return [z.x, z.y, z.z]), c.far, Color(1.0, 0.95, 0.86))
+		WrittenOn.card(c.shadows, ui.main, ids[j], q.map(func(z): return [z.x, z.y, z.z]), c.far, Color(1.0, 0.95, 0.86), true)
 		var b := Rect2(c.far.see(q[0]), Vector2.ZERO)
 		for z in q:
 			b = b.expand(c.far.see(z))
@@ -89,23 +89,23 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 			b.focus_mode = Control.FOCUS_NONE
 			CampView._clear(b)
 			var fig: Node = c.folk.get_node_or_null("who_%d" % i)
-			b.mouse_entered.connect(func(): if fig != null: fig.create_tween().tween_property(fig, "modulate", Color(0.86, 0.85, 0.86), 0.14))
-			b.mouse_exited.connect(func(): if fig != null: fig.create_tween().tween_property(fig, "modulate", Color(0.58, 0.58, 0.63), 0.2))
-	var go := ui._go("Become " + String(subs[sel]), Vector2(292, 902), Vector2(376, 58), func():
+			b.mouse_entered.connect(func(): if fig != null: fig.create_tween().tween_property(fig, "modulate", Color(1.0, 0.98, 0.95), 0.14))
+			b.mouse_exited.connect(func(): if fig != null: fig.create_tween().tween_property(fig, "modulate", Color(0.84, 0.84, 0.88), 0.2))
+	var go := ui._btn("Become " + String(subs[sel]), Vector2.ZERO, Vector2(376, 58), func():
 		_sel.erase(id)
 		UiFeel.seal(0.0, Vector2(-1, -1), 0.06)
 		Sfx.play("levelup")
 		h.subclass = sel
 		Run.path_taken(h)
-		next.call())
-	go.add_theme_font_size_override("font_size", 26)
+		next.call(), hits)
+	go.set_meta("key_first", true)
+	WrittenOn.ribbon(go, Vector2(474, 926), c.shadows, words, nets, c.far, 0.86, 32.0)
 	var ink := LaidInk.new().setup(ui.screen, [words])
 	ink.fine = 1.6
 	ink.anew = true
 	ink.nets = nets
 	ui.screen.add_child(ink)
 	hits.move_to_front()
-	go.move_to_front()
 
 ## The writ itself, in the clear sheet's rectangle `r`: a great red initial, the path's name, its three steps by their numerals, and under the penwork what it writes on its cards and what the last step brings.
 static func _writ(words: Control, r: Rect2, path: String, name: String, dp: String) -> void:
@@ -129,20 +129,21 @@ static func _writ(words: Control, r: Rect2, path: String, name: String, dp: Stri
 	var all := range(3).map(func(i): return brief(String(tx[i])) + ".")
 	var wide3 := r.size.x - iw - 20.0
 	var fs := 37                                   # one size for the three, as large as all of them allow
-	while fs > 15 and _deep(all, wide3, fs) > line - top - 4.0:
+	while fs > 15 and _deep(all, wide3, fs) > line - top - 13.0:
 		fs -= 1
-	var gap := clampf((line - top - 4.0 - _deep(all, wide3, fs)) / 3.0, 0.0, 12.0)
+	var gap := clampf((line - top - 13.0 - _deep(all, wide3, fs)) / 3.0, 0.0, 12.0)
 	var y3 := top
 	for i in 3:
 		var n := WrittenOn.pen(words, ["iv", "vii", "x"][i], 36, UiStyle.font_bl, REDINK)
-		n.position = Vector2(x + iw - 2.0 - UiStyle.font_bl.get_string_size(n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x, y3 + 3.0 - (36 - fs) * 0.55)
+		n.position = Vector2(x + iw - 2.0 - UiStyle.font_bl.get_string_size(n.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 36).x, y3 + UiStyle.font_pen.get_ascent(fs) - UiStyle.font_bl.get_ascent(36) + 9.0)          # on the same line as what it stands for
+
 		var hi := _deep([all[i]], wide3, fs)
 		_hand(words, all[i], Rect2(x + iw + 12.0, y3, wide3, hi + 2.0), fs, INK)
 		y3 += hi + gap
 	# what it writes on its cards, and the last step
 	var low := line + 14.0
 	var room := r.end.y - low
-	var wide := r.size.x - 170.0                    # the seal hangs at the right
+	var wide := r.size.x - 152.0                    # the seal is at the right
 	var two := [["On every card of the path", String(pd.get("rider", {}).get("text", "")), r.size.x - 30.0]]
 	if dp == "" or dp == path:
 		var md: Dictionary = pd.get("mastery", {})
@@ -166,7 +167,7 @@ static func _deep(ts: Array, wide: float, fs: int) -> float:
 		out += UiStyle.font_pen.get_multiline_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, wide, fs).y * 0.94
 	return out
 
-const MID := 0.594
+const MID := 0.563
 const BROWN := Color("6a4630")
 
 ## Words in the scribe's hand, as large as their place allows.
@@ -211,20 +212,20 @@ static func _stands(ui: RunUI, c: CampScene, h: Dictionary, path: String, i: int
 	g.scale = Vector2(470, 92) / g.texture.get_size()
 	g.modulate = Color(0.01, 0.01, 0.02, 0.85)
 	c.ground.add_child(g)
-	if lit:
+	if true:                                       # each of the three stands in some light, to be compared; the one looked at in the most
 		var w := Sprite2D.new()
 		w.texture = g.texture
 		w.material = SettingOut._add()
 		w.position = foot + Vector2(0, -150)
 		w.scale = Vector2(640, 800) / w.texture.get_size()
-		w.modulate = Color(1.0, 0.68, 0.32, 0.36)
+		w.modulate = Color(1.0, 0.68, 0.32, 0.36 if lit else 0.17)
 		c.ground.add_child(w)
 	if DisplayServer.get_name() == "headless" or not BoneRig.has_rig(key):
 		return
 	var s := SettingOut.figure(ui, c, key, str(h.get("id", h.name)), 0.905, i == 2, int(h.get("attuned", 0)))
 	s.position += foot
 	s.name = "who_%d" % i
-	s.modulate = Color(1.08, 1.03, 0.95) if lit else Color(0.60, 0.60, 0.65)
+	s.modulate = Color(1.08, 1.03, 0.95) if lit else Color(0.84, 0.84, 0.88)
 	c.folk.add_child(s)
 
 ## Pointed at, a card is held up to be read.

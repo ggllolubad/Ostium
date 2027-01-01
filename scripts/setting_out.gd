@@ -18,7 +18,7 @@ const GLOW := {"drowned": "7ab8c0", "rime": "9ac8f0", "foundry": "ff8a3a", "bath
 const COMS := {"hunt": "hunt", "road": "road", "purge": "purge", "delve": "delve", "escort": "escort"}
 ## Where they stand, metres from the middle: who comes first stands nearest the door.
 const STAND := {1: [1], 2: [1, 2], 3: [1, 2, 0], 4: [0, 1, 2, 3]}
-const PLACE := [-1.82, -1.04, 1.10, 1.92]
+const PLACE := [-2.10, -1.10, 1.14, 2.14]
 const MIDDLE := -1.94
 static var _held := {}
 static var J := {}
@@ -334,6 +334,12 @@ func glass(k: String, at: Vector2, frac: float, t: String) -> void:
 	g.size = Vector2(63, 13)
 	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	g.set_meta("no_flair", true)
+	var sh := Sprite2D.new()                       # it lies on the wood: its shadow under it
+	sh.texture = load("res://assets/art/ui/shop/light.png")
+	sh.position = at + Vector2(54, 19)
+	sh.scale = Vector2(190, 34) / sh.texture.get_size()
+	sh.modulate = Color(0.02, 0.01, 0.008, 0.85)
+	hits.add_child(sh)
 	hits.add_child(g)
 	hits.add_child(InkBar.make(k, at, Vector2(100, 23), frac, false, false))
 	paint(t, at + Vector2(106, -4), 21, Color("fff3d8") if k == "hp" else Color("e2cdf6"))
@@ -392,9 +398,12 @@ func heap(n: int, of := "heap") -> void:
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.stretch_mode = TextureRect.STRETCH_SCALE
 	var full := Vector2(b[2] - b[0], b[3] - b[1])
-	var z := 0.76 if of == "heap" else 0.70
+	var z := 0.76 if of == "heap" else 0.74
+	var right := (spot("won").position.x if of == "heapc" else 0.0) - 4.0                    # coming home it stands beside its slip, and never on what is written there
+	if of == "heapc":
+		z = minf(z, 168.0 / full.x)
 	t.size = full * z                             # it stands clear of the names behind it
-	t.position = Vector2(b[0] + full.x * (1.0 - z) * (0.5 if of == "heap" else 0.62), b[3] - t.size.y - (14.0 if of == "heap" else 20.0))
+	t.position = Vector2(b[0] + full.x * (1.0 - z) * 0.5 if of == "heap" else right - t.size.x, b[3] - t.size.y - (14.0 if of == "heap" else 20.0))
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	t.set_meta("no_flair", true)
 	table.add_child(t)
@@ -430,6 +439,7 @@ func setup_packs(u: RunUI) -> SettingOut:
 	return self
 
 var packs := false
+var tags_in := false             # how many there are of a card stands on its own corner, not beside it: its neighbour would lie on it
 func dyed_ground(c: Color) -> void:
 	var t := _whole(table, "pack_bare")
 	var m := ShaderMaterial.new()
@@ -460,7 +470,7 @@ func cards(order: Array, count: Dictionary, out := {}, leaf := false) -> void:
 		r.position.y = clampf(r.position.y, 20.0, 985.0 - r.size.y)
 		var tag := clampf(wide / 200.0, 0.62, 0.95)
 		if int(count[order[i]]) > 1:
-			WrittenOn.count(self, int(count[order[i]]), at + Vector2(wide * 0.5 + 31.0 * tag, -wide * 0.52), tag)      # both tags hang outside the card's right edge, one under the other
+			WrittenOn.count(self, int(count[order[i]]), at + (Vector2(wide * 0.5 - 14.0, -wide * 0.68 - 2.0) if tags_in else Vector2(wide * 0.5 + 31.0 * tag, -wide * 0.52)), tag)      # both tags hang outside the card's right edge, one under the other
 		var gone := int(out.get(order[i], 0))
 		if gone > 0:                                  # exhausted: the card lies darkened, or says how many of it are out
 			if gone >= int(count[order[i]]):

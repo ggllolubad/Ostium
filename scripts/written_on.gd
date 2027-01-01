@@ -149,7 +149,7 @@ static func box(id: String, at: Vector2, k := 1.0) -> Rect2:
 	return Rect2(at + Vector2(d.o[0], d.o[1]) * k, Vector2(d.w[0], d.w[1]) * k)
 
 ## A card that stands or leans in a scene: its face is drawn once into a picture and laid on these four corners (metres).
-static func card(on: Node, main: Node, cid: String, corners: Array, cam: TableSet.Cam, tint := Color.WHITE) -> void:
+static func card(on: Node, main: Node, cid: String, corners: Array, cam: TableSet.Cam, tint := Color.WHITE, small := false) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
 	var vp := SubViewport.new()
@@ -160,6 +160,7 @@ static func card(on: Node, main: Node, cid: String, corners: Array, cam: TableSe
 	vp.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	on.add_child(vp)
 	var u := UiCard.new()
+	u.small = small                       # larger words, and no flavour: it is only to be recognised here
 	u.setup(main, -1, -1, cid)
 	u.scale = Vector2(3, 3)
 	vp.add_child(u)

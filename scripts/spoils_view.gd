@@ -449,7 +449,7 @@ func _lay_rx() -> void:
 func _furnish() -> void:
 	var n: Dictionary = Run.node(Run.r.at)
 	_gloom(Vector2(230, 42), Vector2(900, 190), 0.88, true)      # the words lie on snow as well as on slate
-	_say("Of %s  ·  %s" % [Run.world_name(), String(n.get("room_name", ""))], Vector2(24, 14), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
+	_say(Run.world_name() + ("" if String(n.get("room_name", "")) == "" else "  ·  " + String(n.room_name)), Vector2(24, 14), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_LEFT, null, 900.0)
 	var line := "The ruler is slain." if String(n.get("tier", "")) == "boss" else ("The guardian falls." if String(n.get("tier", "")) == "guardian" else "The room is won.")
 	if int(sum.get("xp", 0)) > 0:
 		line += "   +%d experience" % int(sum.xp)
@@ -461,6 +461,8 @@ func _furnish() -> void:
 	_company()
 	var up := Vector2(0, pan - (120.0 if ruler else 0.0))
 	purse = _thing("purse_open", _purse_at(pan > 0.0), NEARER if pan > 0.0 else 1.0, 32.0)
+	if pan > 0.0:
+		up.y -= 116.0                          # the figure stands close under the purse it counts
 	gold_g = _gloom(Vector2(PILE.x, 789) + up, Vector2(300, 110), 0.88, true)
 	gold_l = _down(_say("", Vector2(PILE.x, 772) + up, 30, UiStyle.font_sc, GILT))
 	if paid:
@@ -468,6 +470,11 @@ func _furnish() -> void:
 		UiFeel.count(gold_l, "gold", int(Run.r.gold), "%d gold")
 	else:
 		_spill(int(sum.get("gold", 0)))
+	if road:                                   # no gold has changed hands here
+		for q in [purse, gold_g, gold_l]:
+			q.visible = false
+		if purse.shade != null:
+			purse.shade.visible = false
 	# the cards of those who choose, face down, each hero's own
 	var left := []
 	for p in Run.r.pending:
@@ -734,6 +741,8 @@ func _offer(p: Dictionary) -> void:
 	_move_up()
 	var bs := Run.basics(h)
 	var bust: Vector2 = busts.get(int(p.hero), Vector2(70, 930))
+	if road and WrittenOn.known("heading"):
+		WrittenOn.heading(ui.screen, "A card for %s" % said(String(h.name), 32, 300.0), "Press the one that joins the deck. %s" % ("It may take the place of a Basic." if not bs.is_empty() else "You may also take nothing."), Vector2(_x(1, 3), 150), 0.72)
 	for i in n:
 		var cid: String = picks[i]
 		var at := Vector2(_x(i, n), CARD_Y + [2.0, 12.0, -2.0, 8.0][i % 4])
@@ -746,8 +755,18 @@ func _offer(p: Dictionary) -> void:
 			c.go(_spot(at) + Vector3(0, 0.002, 0), yaw, CARD_W * k, 0.42, true, 0.07 * i)
 		cards.append(c)
 		var rar := String(Data.CARDS[cid].get("rarity", "C"))
-		_gloom(at + Vector2(0, -216 * k + 4), Vector2(300, 96))
-		_say({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""), at + Vector2(0, -216 * k - 10), 20, UiStyle.font_sc, GILT if rar in ["R", "L"] else CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
+		var how := String({"C": "common", "U": "uncommon", "R": "rare", "L": "legendary", "X": "path card", "N": "neutral", "W": "of this world"}.get(rar, ""))
+		if road and WrittenOn.known("tag"):                 # on a scrap of paper that looks out from under the card's head
+			var td: Dictionary = WrittenOn.things().tag
+			var ta := at + Vector2(0, -216 * k + 22)
+			WrittenOn.set_down(ui.screen, "tag", ta, 0.80)
+			var tn := TableSet.Cam.new()
+			tn.read(CampScene.table().near)
+			var q := WrittenOn.shared(ui.screen)
+			WrittenOn.lay(q[0], q[1], WrittenOn.net(td.face, tn, ta - Vector2(td.at[0], td.at[1]), Vector2(td.at[0], td.at[1]), 0.80), [[how, 22, Color("84190f") if rar in ["R", "L", "X"] else Color("2e1c14"), true]], 1.0)
+		else:
+			_gloom(at + Vector2(0, -216 * k + 4), Vector2(300, 96))
+			_say(how, at + Vector2(0, -216 * k - 10), 20, UiStyle.font_sc, GILT if rar in ["R", "L"] else CREAM, HORIZONTAL_ALIGNMENT_CENTER, ui.screen)
 		# the real card stands ready where this one comes up to: it takes the pointer, and is seen once it is there
 		var sc := 1.75 * k
 		var r := Rect2(at + Vector2(-UiCard.W * sc * 0.5, -UiCard.H * sc * 0.5 - 4), Vector2(UiCard.W, UiCard.H) * sc)
@@ -865,6 +884,9 @@ const TALENT := {"tough": ["rope", 1.04], "grit": ["shield", 1.0], "iron_hide": 
 func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 	var small := 0.72 if ruler else 1.0
 	var top := 366.0 if ruler else 214.0
+	var under := _purse_at(pan > 0.0).y + 108.0       # the figure close under the purse it counts
+	gold_g.position.y += under - gold_l.position.y
+	gold_l.position.y = under
 	WrittenOn.heading(ui.screen, "%s reaches level %d" % [h.name, int(p.level)], "+4 max HP, and one of these", Vector2(836, top), 0.56 if ruler else 0.72)
 	var sheet := WrittenOn.shared(ui.screen)
 	var words: Control = sheet[0]
@@ -878,7 +900,7 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		var w: Array = TALENT[k]
 		var x := 836.0 + (i - 1) * (322.0 if ruler else 404.0)
 		var at := Vector2(x, 496.0 if ruler else 404.0)
-		var c := lit(at).lerp(Color.WHITE, 0.25)
+		var c := lit(at).lerp(Color.WHITE, 0.08)                  # in the floor's own light
 		var glow := Sprite2D.new()
 		glow.texture = load("res://assets/art/ui/shop/light.png")
 		glow.material = SettingOut._add()
@@ -887,6 +909,12 @@ func _talent_things(p: Dictionary, h: Dictionary, picks: Array) -> void:
 		glow.modulate = Color(1.0, 0.70, 0.34, 0.0)
 		ui.screen.add_child(glow)
 		_gloom(at + Vector2(10, 40), Vector2(400, 260) * small, 0.7)
+		if w[0] == "still_light":                                    # it burns: the floor round it is lit
+			var fl := glow.duplicate() as Sprite2D
+			fl.position = at + Vector2(0, 30)
+			fl.scale *= 1.25
+			fl.modulate.a = 0.30
+			ui.screen.add_child(fl)
 		var g := WrittenOn.thing(w[0], c)
 		var td: Dictionary = WrittenOn.things()[w[0]]                # as large as its place allows, its middle over the slip
 		var tk := minf(372.0 / float(td.w[0]), (268.0 if ruler else 300.0) / float(td.w[1])) * float(w[1]) * small

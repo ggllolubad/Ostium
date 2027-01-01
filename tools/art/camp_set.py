@@ -56,7 +56,7 @@ def blanket(S, Z1=Z1, BX=BX, Z0=Z0):
             if r.random() < .07: continue
             l = r.uniform(.055, .105); q = r.normal() * .016; P = [(s * (BX - .015), .016, z), (s * (BX + l * .4), .013, z + q * .4), (s * (BX + l), .006, z + q)]; L.append(tube(smooth_path(P, 4), np.linspace(.0062, .0040, 9), 6)); L.append(ball(.0085, n=8).move(s * (BX + l * .38), .014, z + q * .4))
         S.add(add(L), 'straw', '#8a7550', '#5c4c34', shine=.04, ink=.7)
-    for q, c, sd in (((-1.00, 2.98, -.56, 3.27), ('#66543c', '#46382a'), 3),):      # patches, sewn on
+    for q, c, sd in ():      # patches, sewn on
         P = tk.ragged(rect(*q) @ A([[1, .07], [-.05, 1]]) + (0, .02), .03, .004, sd); S.add(tk.sheet(P, .0135, .0018, rise, .02, sd), 'cloth', *c, (0, 640, .2, .12), shine=.02); mid = P.mean(0); S.add(tk.stitches(np.concatenate([P, P[:1]]) * .93 + mid * .07, .0172, .020, .013, .0021, rise=rise), 'straw', '#a9966a', '#7a6a48', ink=.7)
     for x, z, a, l in ():      # darns
         S.add(tk.stitches(A([(x - np.cos(a) * l / 2, z - np.sin(a) * l / 2), (x + np.cos(a) * l / 2, z + np.sin(a) * l / 2)]), .0165, .012, .008, .0018, rise=rise), 'straw', '#8a7a58', '#5a4c34', ink=.6)

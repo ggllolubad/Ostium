@@ -51,7 +51,7 @@ static func swirl(r: Rect2, strength := 1.0, foot := Color.BLACK) -> ColorRect:
 ## What spills over the threshold: a low mist in the same light, so that nothing ends there in a straight line.
 static func mist(r: Rect2) -> Node2D:
 	var g := Node2D.new()
-	for q in [[0.96, 1.30, 0.20, 0.62], [1.02, 1.75, 0.13, 0.50], [1.00, 0.85, 0.09, 0.55]]:       # how far down, how wide, how high, how bright
+	for q in [[0.97, 1.20, 0.16, 0.36], [1.03, 1.60, 0.11, 0.30], [1.00, 0.80, 0.07, 0.30]]:       # how far down, how wide, how high, how bright
 		var s := Sprite2D.new()
 		s.texture = load("res://assets/art/ui/shop/light.png")
 		s.material = SettingOut._add()

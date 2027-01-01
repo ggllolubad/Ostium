@@ -56,7 +56,7 @@ void fragment() {
 	float yy = dot(c, vec3(0.3, 0.55, 0.15));
 	float sq = yy * 5.0 + n3 * 0.4;                    // tones laid like ink wash: soft steps, no hard edge in them
 	float st = (floor(sq) + smoothstep(0.18, 0.82, fract(sq))) / 5.0;
-	c *= mix(1.0, (st + 0.03) / (yy + 0.03), 0.40);
+	c *= mix(1.0, (st + 0.03) / (yy + 0.03), 0.62);
 	float round_ = smoothstep(0.0, 0.30, v) * smoothstep(1.0, 0.72, v);
 	c *= 0.36 + 0.86 * round_;
 	// where one world ends the next shows through it: a ragged tear, slanted with the turn, an ink line down it and a thin lit lip
@@ -72,10 +72,14 @@ void fragment() {
 	float crest = v + rag - 0.052;
 	float run = pow(0.5 + 0.5 * sin(along * 2.1 - t * 1.9 + arm * 2.4), 6.0);
 	float lip = exp(-pow(crest / 0.026, 2.0));
-	c = mix(c, mix(vec3(0.46, 0.34, 0.86), vec3(1.0, 0.90, 1.0), run), lip * (0.62 + 0.38 * run));
-	c += vec3(0.42, 0.24, 0.85) * exp(-max(crest, 0.0) / 0.10) * smoothstep(-0.03, 0.0, crest) * (0.16 + 0.62 * run);
+	c = mix(c, mix(vec3(0.46, 0.34, 0.86), vec3(0.80, 0.70, 0.90), run), lip * (0.40 + 0.26 * run));
+	c += vec3(0.42, 0.24, 0.85) * exp(-max(crest, 0.0) / 0.10) * smoothstep(-0.03, 0.0, crest) * (0.08 + 0.26 * run);
 	c = mix(c, vec3(0.010, 0.006, 0.020), 1.0 - smoothstep(0.020, 0.020 + f * 1.6 + 0.004, abs(e)));
 	c = mix(c, vec3(0.010, 0.006, 0.020), (1.0 - smoothstep(0.006, 0.006 + f * 1.5, abs(crest - 0.045))) * 0.85);
+	// painted, not polished: the brightest places held down, and the tooth of the paper in all of it, as on the stones round it
+	c = c * 1.10 / (1.0 + 0.62 * dot(c, vec3(0.3, 0.55, 0.15)) + 0.20 * c);
+	float tooth = textureLod(noise, UV * vec2(aspect, 1.0) * 3.1, 0.0).r - 0.5;
+	c *= 1.0 + 0.34 * tooth;
 	// --- sparks drawn in, each with its tail
 	for (int k = 0; k < 2; k++) {
 		float m = float(k);
@@ -85,7 +89,7 @@ void fragment() {
 		float h = hash(cl + m * 31.0);
 		vec2 d = fract(q) - vec2(0.2 + 0.6 * hash(cl + 7.0), 0.25 + 0.3 * hash(cl + 3.0));
 		float spark = exp(-pow(d.x / 0.050, 2.0)) * (d.y < 0.0 ? exp(-pow(d.y / 0.045, 2.0)) : exp(-d.y / 0.22));
-		c += mix(vec3(0.70, 0.60, 1.0), vec3(1.0, 0.78, 0.45), step(0.6, hash(cl + 11.0))) * spark * step(0.66, h) * smoothstep(0.14, 0.40, r) * 1.25;
+		c += mix(vec3(0.70, 0.60, 1.0), vec3(1.0, 0.78, 0.45), step(0.6, hash(cl + 11.0))) * spark * step(0.72, h) * smoothstep(0.14, 0.40, r) * 0.85;
 	}
 	// --- the eye: everything falls into the dark there; a ring burns about it, and breathes
 	float claw = pow(0.5 + 0.5 * cos((turn - floor(turn)) * 6.28318 - 0.5), 1.5);        // each arm reaches in, and between them it is torn open: no ring round a dark middle, that is an eye
@@ -93,13 +97,13 @@ void fragment() {
 	c *= mix(0.10, 1.0, smoothstep(lip2 - 0.03, 0.46, r));
 	c *= mix(1.28, 0.74, smoothstep(0.45, 1.25, r));
 	float ray = 0.5 + 0.5 * sin(a * 7.0 + l * 6.0 + t * 0.9 + n1 * 6.0);
-	c += vec3(0.78, 0.56, 1.0) * exp(-pow((r - lip2) / 0.011, 2.0)) * claw * 0.55;
+	c += vec3(0.78, 0.56, 1.0) * exp(-pow((r - lip2) / 0.011, 2.0)) * claw * 0.34;
 	c += vec3(0.46, 0.22, 0.95) * exp(-max(r - lip2, 0.0) / 0.085) * smoothstep(lip2 - 0.012, lip2, r) * (0.22 + 0.40 * ray) * (0.35 + 0.65 * claw);
 	float deep = r / lip2;
 	c *= smoothstep(lip2 - 0.030, lip2 - 0.008, r);
 	float coil = 0.5 + 0.5 * sin(a * 3.0 + log(deep + 0.02) * 5.5 + t * 1.5 + n2 * 5.0);
 	c += vec3(0.20, 0.10, 0.42) * pow(coil, 3.0) * smoothstep(0.12, 0.62, deep) * (1.0 - smoothstep(0.80, 0.97, deep)) * 0.85;
-	float low = smoothstep(0.80, 1.0, UV.y + n2 * 0.12 + n1 * 0.06);                   // toward the threshold a mist of its own light lies over it, so that it ends in no line
+	float low = smoothstep(0.86, 1.0, UV.y + n2 * 0.16 + n3 * 0.10 + 0.030 * sin(UV.x * 17.0 + n1 * 8.0) + 0.018 * sin(UV.x * 41.0));                   // toward the threshold a mist of its own light lies over it, so that it ends in no line
 	c = mix(c * strength, foot, low * 0.86);
 	COLOR = vec4(c, 1.0);
 }

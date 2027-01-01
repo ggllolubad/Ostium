@@ -98,7 +98,7 @@ static func _list(a: Array) -> String:
 	return String(a[0]) if a.size() == 1 else ", ".join(a.slice(0, a.size() - 1)) + " and " + String(a[-1])
 
 ## A page's words in the clear sheet's rectangle `r`: its head in red, then each line, as large as the page allows. -> how small they had to be written
-static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30) -> int:
+static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30, top_at := 0) -> int:
 	var h := WrittenOn.pen(on_, head, int(most * 1.45), UiStyle.font_sc, REDINK)
 	h.position = r.position + Vector2(4, -4)
 	var top := most * 1.62
@@ -115,7 +115,7 @@ static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30
 	on_.add_child(b)
 	b.position = r.position + Vector2(6, top)
 	b.size = Vector2(r.size.x - 12.0, r.size.y - top)
-	var fs := most
+	var fs := most if top_at <= 0 else mini(most, top_at)
 	while true:
 		for k in ["normal_font_size", "bold_font_size", "italics_font_size"]:
 			b.add_theme_font_size_override(k, fs)
@@ -128,10 +128,10 @@ static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30
 	return fs
 
 ## A page lying there: its words, and pressed or pointed at it is held up to be read.
-static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Array, box: Rect2, head: String, lines: Array, left: bool, tall: float, short := 1.0) -> void:
+static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Array, box: Rect2, head: String, lines: Array, left: bool, tall: float, short := 1.0, fs := 0) -> int:
 	var leaf := WrittenOn.leaf(nets, net, tall)
 	var f := WrittenOn.frame(words, leaf)
-	write(f, Rect2(Vector2(4, 4), leaf.size - Vector2(10, 6) - Vector2(0, leaf.size.y * (1.0 - short))), head, news(lines))
+	var came := write(f, Rect2(Vector2(4, 4), leaf.size - Vector2(10, 6) - Vector2(0, leaf.size.y * (1.0 - short))), head, news(lines), 30, fs)
 	var up: Array = [null]
 	var show := func():
 		if up[0] == null or not is_instance_valid(up[0]):
@@ -150,6 +150,16 @@ static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Ar
 	b.mouse_exited.connect(hide)
 	b.focus_exited.connect(hide)
 	b.tree_exiting.connect(func(): if up[0] != null and is_instance_valid(up[0]): up[0].queue_free())
+	return came
+
+## How large a page's words can be: both pages are written in one size, or they look like two documents.
+static func size_for(ui: RunUI, net: Array, lines: Array, tall: float, short: float) -> int:
+	var r := WrittenOn.leaf([], net, tall)
+	var tmp := Control.new()
+	ui.screen.add_child(tmp)
+	var fs := write(tmp, Rect2(Vector2(4, 4), r.size - Vector2(10, 6) - Vector2(0, r.size.y * (1.0 - short))), "x", news(lines))
+	tmp.free()
+	return fs
 
 static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool) -> Control:
 	var g := Control.new()
@@ -159,8 +169,8 @@ static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool) -> Contr
 	g.set_meta("no_flair", true)
 	ui.screen.add_child(g)
 	var d: Dictionary = WrittenOn.things().held
-	var at := Vector2(1090 if left else 510, 420)                 # over the other half: the page itself stays in sight under the pointer
-	var k := minf(700.0 / float(d.w[0]), 800.0 / float(d.w[1]))
+	var at := Vector2(1130 if left else 470, 400)                 # over the other half: the page itself stays in sight under the pointer
+	var k := minf(640.0 / float(d.w[0]), 730.0 / float(d.w[1]))
 	var c := at - (Vector2(d.o[0], d.o[1]) + Vector2(d.w[0], d.w[1]) * 0.5) * k
 	var sh := Sprite2D.new()
 	sh.texture = load("res://assets/art/ui/shop/light.png")
@@ -168,7 +178,7 @@ static func _hold_up(ui: RunUI, head: String, lines: Array, left: bool) -> Contr
 	sh.scale = Vector2(1250, 1240) / sh.texture.get_size()
 	sh.modulate = Color(0.0, 0.0, 0.0, 0.85)
 	g.add_child(sh)
-	var t := WrittenOn.thing("held", Color(1.0, 0.97, 0.92), false)
+	var t := WrittenOn.thing("held", Color(0.90, 0.90, 0.94), false)
 	t.position = c
 	t.scale = Vector2(k, k)
 	g.add_child(t)
@@ -206,6 +216,8 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 		thing = String(Run.r.get("commission", "")) if Run.shape_id() == "hunt" or Endless.on() else String(SHAPE_THING.get(Run.shape_id(), ""))
 		if Endless.on():
 			thing = _last_ruler()
+			if thing == "":
+				thing = String(Run.r.get("commission", ""))
 	var T: Dictionary = Lighting._json(SettingOut.DIR + "trophies.json")
 	if T.has(thing):
 		var q: Array = T[thing]
@@ -246,33 +258,21 @@ static func _table(ui: RunUI, e: Dictionary) -> void:
 	if e.turned:
 		_missing(s, e.get("lost", []))
 	# --- the two pages
-	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.home, s.cam), _lies(SettingOut.J.home.face.home, s.cam), "Come home", brief(e.home), true, 1.12, 0.83)
-	_page(ui, s.words, s.nets, s.hits, WrittenOn.net(SettingOut.J.home.face.opens, s.cam), _lies(SettingOut.J.home.face.opens, s.cam), "What it opens", e.opens if not e.opens.is_empty() else ["[i]Nothing new this time. Every descent is written in Lucan\u2019s Ledger.[/i]"], false, 1.12, 0.83)
+	var opens: Array = e.opens if not e.opens.is_empty() else ["[i]Nothing new this time. Every descent is written in Lucan\u2019s Ledger.[/i]"]
+	var at_home := WrittenOn.net(SettingOut.J.home.face.home, s.cam)
+	var at_opens := WrittenOn.net(SettingOut.J.home.face.opens, s.cam)
+	var fs := mini(size_for(ui, at_home, brief(e.home), 1.12, 0.86), size_for(ui, at_opens, opens, 1.12, 0.86) + 2)
+	_page(ui, s.words, s.nets, s.hits, at_home, _lies(SettingOut.J.home.face.home, s.cam), "Come home", brief(e.home), true, 1.12, 0.86, fs)
+	_page(ui, s.words, s.nets, s.hits, at_opens, _lies(SettingOut.J.home.face.opens, s.cam), "What it opens", opens, false, 1.12, 0.86, fs)
 	_way_on(ui, s, e)
 	s.end_words()
 
-## They turned back: what they had found and left there is only drawn, in chalk, round the empty cushion.
+## They turned back: the cushion is empty, and a slip beside it says how much they left there (pointed at: what).
 static func _missing(s: SettingOut, lost: Array) -> void:
 	var known := lost.filter(func(q): return SpoilsThing.known(_id_of(q)) or UiStyle.icon(_id_of(q)) != null)
 	if known.is_empty():
 		return
-	var mid := s.spot("pillow").get_center()
-	var most := mini(4, known.size())
 	s.piece("lost", "turned")
-	var mat := ShaderMaterial.new()
-	mat.shader = preload("res://shaders/chalk_line.gdshader")
-	for i in most:
-		var id := _id_of(known[i])
-		var t: Texture2D = load(SpoilsThing.DIR + id + ".webp") if SpoilsThing.known(id) else UiStyle.icon(id)
-		var k := minf(78.0 / t.get_width(), 58.0 / (t.get_height() * 0.84))
-		var p := Sprite2D.new()
-		p.texture = t
-		p.material = mat
-		p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		p.scale = Vector2(k, k * 0.84)
-		p.rotation = [-0.16, 0.12, 0.08, -0.10][i]
-		p.position = mid + (Vector2((i - (most - 1) * 0.5) * 74.0, -16.0) if most < 4 else Vector2((i - 1.5) * 60.0, -16.0))
-		s.table.add_child(p)
 	s.write("lost", [["%s left below" % SettingOutPages.plural(lost.size(), "find"), 24, REDINK, true]], 1.0, HORIZONTAL_ALIGNMENT_CENTER, "turned")
 	SettingOutPages._note(s, s.spot("pillow").merge(s.spot("lost", "turned")), "Left below: %s." % ", ".join(lost.map(func(q): return String(q.name))))
 
@@ -310,7 +310,7 @@ static func _lies(face: Array, cam: TableSet.Cam) -> Rect2:
 
 # ================================================================== they fell
 const CARRIED := [[-88.0, 674.0], [52.0, 672.0], [-50.0, 760.0], [80.0, 762.0]]
-const FOUND := [[-46.0, 812.0], [46.0, 812.0], [-132.0, 806.0], [132.0, 806.0], [0.0, 806.0], [90.0, 780.0]]
+const FOUND := [[-54.0, 776.0], [54.0, 776.0], [0.0, 712.0], [-98.0, 706.0], [98.0, 706.0], [0.0, 650.0]]
 
 static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	var hs: Array = Run.r.heroes
@@ -325,13 +325,15 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	c.pitch_lantern(BagView.here())
 	c._into_the_dark(86.0)
 	c.ground.modulate = Color(0.62, 0.66, 0.78)
+	if hs.size() % 2 == 1:                           # between two of their things, not before the middle one
+		c.fire.position.x = 931.0
 	var T := WrittenOn.things()
 	var words := WrittenOn.sheet(ui.screen)
 	var hits := WrittenOn.sheet(ui.screen)
 	var nets := []
 	# --- where it was
 	var g := WrittenOn.thing("sign", Color(0.86, 0.88, 0.95), false)
-	var high := Vector2(-34, -62)
+	var high: Vector2 = StopPage.SIGN
 	g.position += high
 	g.scale = Vector2(0.84, 0.84)
 	c.shadows.add_child(g)
@@ -362,7 +364,9 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 		var fate := "comes home"
 		if dead:
 			fate = "fallen" if h.get("lent", false) else "Shattered"
-		WrittenOn.lay(words, nets, WrittenOn.net(T["tent_%d" % i].face, c.far, off), [[first(h), 32, INK], [fate, 23, REDINK if dead else INK, true]], 1.0)
+		var had: int = words.get_child_count()
+		WrittenOn.lay(words, nets, WrittenOn.net(T["tent_%d" % i].face, c.far, off), [[first(h), 32, INK], [fate, 23, REDINK if dead else INK, true]], 1.0, HORIZONTAL_ALIGNMENT_CENTER, "fate")
+		var verdict: Array = words.get_children().slice(had).map(func(q): return q.get_node_or_null("fate_1"))          # written only once the candle is out
 		WaystonePage._note(hits, WrittenOn.box("tent_%d" % i, card.position).merge(b), "%s, %s of level %d.\n%s" % [h.name, String(Data.HEROES[h.key].name), int(h.level),
 			("A warden of the abbey, lent by the Prior." if h.get("lent", false) else "Fell below, and is carried home Shattered. Sister Wenna mends them while others go down.") if dead else "Walks home."])
 		if dead:
@@ -371,9 +375,15 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 				lit.visible = false
 				glow.visible = false
 				c.shadows.add_child(Wisp.new().at(tip, 118.0, i))
+				for q in verdict:
+					if is_instance_valid(q) and q.modulate.a < 1.0:
+						q.create_tween().tween_property(q, "modulate:a", 1.0, 0.5)
 			if still:
 				gone.call()
 			else:
+				for q in verdict:
+					if q != null:
+						q.modulate.a = 0.0
 				var t := lit.create_tween()
 				t.tween_interval(1.1 + out * 0.62)
 				t.tween_callback(func(): Sfx.play("ui.press", {"vol_db": -14.0, "pitch": 0.6}))
@@ -382,17 +392,19 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 				t.tween_callback(gone)
 			out += 1
 	# --- what stays there, or what they carried
-	_pile(ui, c, words, nets, hits, hs, e.lost)
+	_pile(ui, c, words, nets, hits, hs, e.lost, dx, e)
 	# --- the two pages
 	for i in 2:
 		c.shadows.add_child(WrittenOn.thing("fall_%d" % i, Color(1.0, 0.98, 0.96)))
-	var came: Array = ["[b]%d Ostia[/b], %d in all." % [int(e.ostia), int(Run.meta.ostia)]] + brief(e.home, true)
-	_page(ui, words, nets, hits, WrittenOn.net(T.fall_0.face, c.far), _lies(T.fall_0.face, c.far), "What comes home", came, true, 1.12, 0.83)
-	_page(ui, words, nets, hits, WrittenOn.net(T.fall_1.face, c.far), _lies(T.fall_1.face, c.far), "What it opens", e.opens if not e.opens.is_empty() else ["[i]Nothing this time. The door still stands open.[/i]"], false, 1.12, 0.86)
+	var came: Array = ([] if e.lost.is_empty() else ["[b]%d Ostia[/b], %d in all." % [int(e.ostia), int(Run.meta.ostia)]]) + brief(e.home, true)
+	var opens: Array = e.opens if not e.opens.is_empty() else ["[i]Nothing this time. The door still stands open.[/i]"]
+	var fs := mini(size_for(ui, WrittenOn.net(T.fall_0.face, c.far), came, 1.12, 0.86), size_for(ui, WrittenOn.net(T.fall_1.face, c.far), opens, 1.12, 0.86) + 2)
+	_page(ui, words, nets, hits, WrittenOn.net(T.fall_0.face, c.far), _lies(T.fall_0.face, c.far), "What comes home", came, true, 1.12, 0.86, fs)
+	_page(ui, words, nets, hits, WrittenOn.net(T.fall_1.face, c.far), _lies(T.fall_1.face, c.far), "What it opens", opens, false, 1.12, 0.86, fs)
 	var has_cards: bool = not e.fresh.is_empty()
-	var go := ui._go("Open the new cards" if has_cards else "Return to the abbey", Vector2(612, 932), Vector2(376, 54), e.cards if has_cards else e.back)
-	go.add_theme_font_size_override("font_size", 26)
+	var go := ui._btn("Open the new cards" if has_cards else "Return to the abbey", Vector2.ZERO, Vector2(376, 54), e.cards if has_cards else e.back, hits)
 	go.set_meta("key_first", true)
+	WrittenOn.ribbon(go, Vector2(800, 938), c.shadows, words, nets, c.far, 0.80, 30.0)
 	var links := []
 	if has_cards:
 		links.append(["Return to the abbey", Vector2(40, 948), e.back, "The new cards can be found from now on, seen or not."])
@@ -409,12 +421,14 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	ink.nets = nets
 	ui.screen.add_child(ink)
 	hits.move_to_front()
-	go.move_to_front()
 
-static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Control, hs: Array, lost: Array) -> void:
+## Where each one's own things lie: on the floor behind their candle, beside the lantern.
+static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Control, hs: Array, lost: Array, dx: float, e: Dictionary) -> void:
 	var n := 0
+	var who := -1
 	for h in hs:                                        # what each of them carried lies where it was dropped
-		if not (h.get("dead", false) or h.get("routed", false)) or n >= CARRIED.size():
+		who += 1
+		if not (h.get("dead", false) or h.get("routed", false)) or who > 3:
 			continue
 		var k := String(h.key)
 		if k == "elementalist":
@@ -422,11 +436,14 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 		if not WrittenOn.known("carry_" + k):
 			continue
 		var d0: Dictionary = WrittenOn.things()["carry_" + k]
-		var g := WrittenOn.thing("carry_" + k, Color(0.92, 0.90, 0.90))
-		var z := (1.24 if lost.is_empty() else 0.80) * minf(1.0, 132.0 / float(d0.w[1]))
-		g.position = Vector2(800.0 + CARRIED[n][0], CARRIED[n][1] - (0.0 if lost.is_empty() else 14.0 + 0.32 * (CARRIED[n][1] - 670.0)))
+		var g := WrittenOn.thing("carry_" + k, Color(0.84, 0.86, 0.94))
+		var z := minf(1.12, minf(168.0 / float(d0.w[0]), 118.0 / float(d0.w[1])))
+		var tb := WrittenOn.box("tent_%d" % who, Vector2(WrittenOn.things()["tent_%d" % who].at[0] + dx, 0))
+		var x := tb.get_center().x + 6.0
+		g.position = Vector2(x, 524.0) - Vector2(float(d0.o[0]) + float(d0.w[0]) * 0.5, float(d0.o[1]) + float(d0.w[1])) * z
 		g.scale = Vector2(z, z)
 		c.shadows.add_child(g)
+		c.shadows.move_child(g, 0)                        # behind the candles and the names
 		WaystonePage._note(hits, WrittenOn.box("carry_" + k, g.position, z), "What %s carried. It is brought home with them." % first(h))
 		n += 1
 	if not lost.is_empty():                              # the last of the lantern's light lies on what is left there
@@ -439,14 +456,43 @@ static func _pile(ui: RunUI, c: CampScene, words: Control, nets: Array, hits: Co
 		if n >= FOUND.size() or not CampThing.known(k, false):
 			continue
 		var at := Vector2(800.0 + FOUND[n][0], FOUND[n][1])
-		var t := c.put(k, at, false, 1.75 if k.begins_with("rl_") or q.get("kind", "") == "rune" else 1.25, [-8.0, 6.0, 2.0, -4.0, 9.0, -3.0][n])
+		var t := c.put(k, at, false, 1.0, [-8.0, 6.0, 2.0, -4.0, 9.0, -3.0][n])
+		t.k = clampf(106.0 / maxf(t.box.size.x, t.box.size.y), 0.9, 2.1)      # a ring as large as a belt: each one is to be known again
+		t.see(c.eye)
+		t.tint = Color(0.74, 0.78, 0.92)                  # no light falls on it any more, and if it was a flame it is a cold one
 		var b := WaystonePage._note(hits, Rect2(at - Vector2(50, 36), Vector2(100, 72)), "%s stays below." % q.name)
 		b.mouse_entered.connect(func(): t.raise(true))
 		b.mouse_exited.connect(func(): t.raise(false))
 		n += 1
-	c.shadows.add_child(WrittenOn.thing("below", Color(0.96, 0.94, 0.90)))
+	var slip := WrittenOn.thing("below", Color(0.96, 0.94, 0.90))
+	slip.position.y -= 22.0                              # clear of the way on
+	c.shadows.add_child(slip)
 	var d: Dictionary = WrittenOn.things().below
-	WrittenOn.lay(words, nets, WrittenOn.net(d.face, c.far), [["%s left below" % SettingOutPages.plural(lost.size(), "find") if not lost.is_empty() else "what they carried", 27, REDINK if not lost.is_empty() else INK, true]], 1.05)
+	if lost.is_empty():                                  # nothing stayed there: what the descent paid stands in the middle
+		var all: Dictionary = Lighting._json(SettingOut.DIR + "heapcs.json")
+		var best := ""
+		for k in all:
+			if best == "" or absf(log(float(k)) - log(maxf(1.0, e.ostia))) < absf(log(float(best)) - log(maxf(1.0, e.ostia))):
+				best = k
+		if best != "" and int(e.ostia) > 0:
+			var b: Array = all[best]
+			var t := TextureRect.new()
+			t.texture = load(SettingOut.DIR + "heapc_%s.webp" % best)
+			t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			t.size = Vector2(b[2] - b[0], b[3] - b[1])
+			t.position = Vector2(800.0 - t.size.x * 0.5, 792.0 - t.size.y)
+			t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			t.set_meta("no_flair", true)
+			t.modulate = Color(0.96, 0.92, 0.88)
+			var sh := Sprite2D.new()
+			sh.texture = load("res://assets/art/ui/shop/light.png")
+			sh.position = Vector2(794, 778)
+			sh.scale = Vector2(t.size.x * 1.7, 70) / sh.texture.get_size()
+			sh.modulate = Color(0.02, 0.012, 0.01, 0.8)
+			c.shadows.add_child(sh)
+			c.shadows.add_child(t)
+	WrittenOn.lay(words, nets, WrittenOn.net(d.face, c.far, Vector2(0, -22)), [["%s left below" % SettingOutPages.plural(lost.size(), "find"), 27, REDINK, true]] if not lost.is_empty() else [["%d Ostia" % int(e.ostia), 29, REDINK], ["%d in all" % int(Run.meta.ostia), 23, INK, true]], 1.05)
 	if not lost.is_empty():
 		WaystonePage._note(hits, WrittenOn.box("below", Vector2(d.at[0], d.at[1])), "Left below: %s." % ", ".join(lost.map(func(q): return String(q.name))))
 

@@ -25,6 +25,7 @@ func _initialize() -> void:
 		m.hub.title_ui = null
 	m.hub.visible = false
 	for w in what:
+		root.warp_mouse(Vector2(2, root.size.y - 2))           # no note of whatever lies under the middle of the window
 		var k: String = String(w).get_slice(":", 0)
 		var v: String = String(w).get_slice(":", 1) if String(w).contains(":") else ""
 		if k in ["album", "desk", "icons"]:
