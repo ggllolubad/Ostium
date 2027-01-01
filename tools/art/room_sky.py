@@ -42,7 +42,7 @@ CLOUDS = {
     "barrow_mound": dict(e=1, wind=.007, n="""float h = fbm(V(X * 1.8f, e * 12.f, 2), 5) + .6f * fbm(V(X * .8f + 3, e * 4.f, 5), 4); b[0] = ss(.02f, .26f, h) * ss(.03f, .16f, e); b[1] = ss(.0f, .12f, h) - ss(.10f, .30f, h);"""),
     "hive_road": dict(e=1, wind=.008, n="""float n = fbm(V(X * 2.1f + .8f * e, e * 6.5f, 2), 5), m = fbm(V(X * .9f, e * 3.f, 7), 4), n2 = fbm(V(X * 2.1f + .8f * e + .05f, e * 6.5f + .09f, 2), 5); b[0] = sat((n2 - n) * 3.4f + .35f) * ss(.03f, .16f, e); b[1] = ss(.085f + .03f * m, .02f, e);"""),
     "hive_spires": dict(e=1, wind=.008, n="""float n = fbm(V(X * 1.9f + .9f * e, e * 6.5f, 2), 5), m = fbm(V(X * .8f, e * 3.f, 7), 4), n2 = fbm(V(X * 1.9f + .9f * e, e * 6.5f - .10f, 2), 5), ed = .135f + .05f * m + .025f * n; b[0] = sat((n2 - n) * 3.2f + .4f) * ss(.45f, .10f, e); b[1] = ss(ed + .035f, ed - .05f, e);"""),
-    "pyre_stake": dict(e=1, wind=-.010, odd=9, n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
+    "pyre_stake": dict(e=1, wind=-.010, odd=9, sun=[335.7, 146, 29], n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
     "foundry_roof": dict(e=0, id="SKYI", odd=.5, gain=1.6, fit=((700, .3),), calm=3.2, wind=.013, n="""float x = X * 44, y = 1.2f + e * 44, n = fbm(V(x * .085f + 4, y * .16f, 1), 5), m = fbm(V(x * .03f + 2, y * .09f, 6), 3); b[0] = sat(.5f + .9f * n); b[1] = sat(.5f + .9f * m);"""),
 }
 SRC = """#define main main_
@@ -93,6 +93,7 @@ def go(room, look=None):
     far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB").resize((1480, 480), Image.BOX), np.float32) / 255; M = cv2.resize(m, (1480, 480), interpolation=cv2.INTER_AREA)
     if "beam" in c: q_ = c["beam"]; gy_, gx_ = np.mgrid[0:480, 0:1480] + .5; far = far - (M * np.exp(-((gy_ - q_[0]) / (q_[1] + q_[2] * np.abs(gx_ - q_[3]))) ** 2))[..., None].astype(np.float32) * np.float32(q_[4:])      # a lamp's beam stands before the clouds: it is no part of them
     M_ = cv2.erode(M, np.ones((7, 7)))
+    if "sun" in c: gy_, gx_ = np.mgrid[0:480, 0:1480] + .5; M_ = M_ * (np.hypot(gx_ - c["sun"][0], gy_ - c["sun"][1]) > c["sun"][2])      # (x, y, how far: a disc in the sky is no cloud: it stays as painted, and the clouds go over it)
     # what each number does to the colour, place by place: the nearest fit over a stretch of sky, leaning on a wider one where the stretch says little
     # (the slow glow of the sky is taken from both first, or the fit gives the clouds the credit for it)
     wide = lambda a: cv2.GaussianBlur(a * M_[..., None], (0, 0), 42) / np.maximum(cv2.GaussianBlur(M_, (0, 0), 42), 1e-3)[..., None]; fh = (far - wide(far)).astype(np.float64); D = (B0 - wide(B0)).astype(np.float64); sm = lambda a, sg: cv2.GaussianBlur(a, (0, 0), sg / 4, borderType=cv2.BORDER_CONSTANT); N3 = 3
