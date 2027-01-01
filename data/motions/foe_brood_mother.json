@@ -788,7 +788,7 @@
     "t": 0.16,
     "e": "io",
     "b": {
-     "body": -3,
+     "body": 0,
      "abdomen": -8,
      "brood": 0,
      "eggs": 2.4,
@@ -796,18 +796,18 @@
      "chelicera_f": -7.2,
      "palp_n": 4,
      "palp_f": -4,
-     "leg_n1": 0,
-     "leg_n2": 0,
-     "leg_n3": 0,
-     "leg_n4": 0,
-     "leg_f1": 0,
-     "leg_f2": 0,
-     "leg_f3": 0,
-     "leg_f4": 0
+     "leg_n1": -2,
+     "leg_n2": -2,
+     "leg_n3": 2,
+     "leg_n4": 2,
+     "leg_f1": -2,
+     "leg_f2": -3,
+     "leg_f3": 3,
+     "leg_f4": 2
     },
     "s": {
      "body": [
-      -4,
+      0,
       4
      ],
      "abdomen": [
@@ -820,9 +820,41 @@
     "t": 0.36,
     "e": "io",
     "b": {
-     "body": 6,
-     "abdomen": 26,
+     "body": 1,
+     "abdomen": 30,
      "brood": 0,
+     "eggs": -9.0,
+     "chelicera_n": -20,
+     "chelicera_f": -18.0,
+     "palp_n": 8,
+     "palp_f": -8,
+     "leg_n1": -5,
+     "leg_n2": -7,
+     "leg_n3": 6,
+     "leg_n4": 4,
+     "leg_f1": -6,
+     "leg_f2": -9,
+     "leg_f3": 10,
+     "leg_f4": 5
+    },
+    "s": {
+     "body": [
+      0,
+      14
+     ],
+     "abdomen": [
+      0,
+      -10
+     ]
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "lin",
+    "b": {
+     "body": 1,
+     "abdomen": 26,
+     "brood": -6,
      "eggs": -7.8,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
@@ -839,39 +871,7 @@
     },
     "s": {
      "body": [
-      6,
-      14
-     ],
-     "abdomen": [
       0,
-      -10
-     ]
-    }
-   },
-   {
-    "t": 0.4,
-    "e": "lin",
-    "b": {
-     "body": 6,
-     "abdomen": 22,
-     "brood": -6,
-     "eggs": -6.6,
-     "chelicera_n": -20,
-     "chelicera_f": -18.0,
-     "palp_n": 8,
-     "palp_f": -8,
-     "leg_n1": -5,
-     "leg_n2": -7,
-     "leg_n3": 6,
-     "leg_n4": 4,
-     "leg_f1": -6,
-     "leg_f2": -9,
-     "leg_f3": 10,
-     "leg_f4": 5
-    },
-    "s": {
-     "body": [
-      6,
       14
      ],
      "abdomen": [
@@ -884,10 +884,10 @@
     "t": 0.43,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 30,
+     "body": 1,
+     "abdomen": 34,
      "brood": 6,
-     "eggs": -9.0,
+     "eggs": -10.2,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -903,7 +903,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -916,10 +916,10 @@
     "t": 0.46,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 22,
+     "body": 1,
+     "abdomen": 26,
      "brood": -6,
-     "eggs": -6.6,
+     "eggs": -7.8,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -935,7 +935,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -948,10 +948,10 @@
     "t": 0.49,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 30,
+     "body": 1,
+     "abdomen": 34,
      "brood": 6,
-     "eggs": -9.0,
+     "eggs": -10.2,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -967,7 +967,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -980,10 +980,10 @@
     "t": 0.52,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 22,
+     "body": 1,
+     "abdomen": 26,
      "brood": -6,
-     "eggs": -6.6,
+     "eggs": -7.8,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -999,7 +999,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -1012,10 +1012,10 @@
     "t": 0.55,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 30,
+     "body": 1,
+     "abdomen": 34,
      "brood": 6,
-     "eggs": -9.0,
+     "eggs": -10.2,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -1031,7 +1031,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -1044,10 +1044,10 @@
     "t": 0.58,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 22,
+     "body": 1,
+     "abdomen": 26,
      "brood": -6,
-     "eggs": -6.6,
+     "eggs": -7.8,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -1063,7 +1063,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -1076,10 +1076,10 @@
     "t": 0.61,
     "e": "lin",
     "b": {
-     "body": 6,
-     "abdomen": 30,
+     "body": 1,
+     "abdomen": 34,
      "brood": 6,
-     "eggs": -9.0,
+     "eggs": -10.2,
      "chelicera_n": -20,
      "chelicera_f": -18.0,
      "palp_n": 8,
@@ -1095,7 +1095,7 @@
     },
     "s": {
      "body": [
-      6,
+      0,
       14
      ],
      "abdomen": [
@@ -1108,7 +1108,7 @@
     "t": 0.68,
     "e": "in",
     "b": {
-     "body": 2,
+     "body": 0,
      "abdomen": -6,
      "brood": 0,
      "eggs": 1.8,
@@ -1132,7 +1132,7 @@
      ],
      "abdomen": [
       0,
-      10
+      -16
      ]
     }
    },
@@ -1140,7 +1140,7 @@
     "t": 0.79,
     "e": "lin",
     "b": {
-     "body": 2,
+     "body": 0,
      "abdomen": -4,
      "brood": 0,
      "eggs": 1.2,
@@ -1164,7 +1164,7 @@
      ],
      "abdomen": [
       0,
-      6
+      -14
      ]
     }
    },

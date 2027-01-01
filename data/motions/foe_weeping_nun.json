@@ -557,6 +557,18 @@
   ],
   "still": 1.0,
   "plant": true,
+  "hide": [
+   [
+    0.47,
+    0.88,
+    [
+     "@foot_f",
+     "@shin_f",
+     "@foot_n",
+     "@shin_n"
+    ]
+   ]
+  ],
   "impact": 0.53,
   "fx": "crush",
   "over": [

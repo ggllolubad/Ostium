@@ -41,8 +41,8 @@ def choirboy():
     notes = lambda t, till, z=54, go=130, way=(1, -0.2): cue("breath", t, "head", LIPS, till=till, every=0.03, size=z, way=list(way), go=go, col="23202a")
     s.move("Silent Hymn", "hymn", 2.3, [K(0.20, "io", b=P(8, 12, (160, 388), (148, 362)), pel=[0, 3]), K(0.40, "io", b=P(-9, -14, (132, 356), (120, 334)), pel=[-2, 0]), K(0.52, "io", b=P(-11, -15, (128, 352), (116, 330)), pel=[-2, 0]), K(0.64, "io", b=P(-9, -14, (132, 358), (120, 336)), pel=[-2, 0]), K(0.79, "lin", b=P(-11, -15, (128, 354), (116, 332)), pel=[-2, 0]), END(REST)],
         [notes(0.40, 0.72, 50, 90, (0.3, -1)), cue("light", 0.44, "hymnal", (135, 350), size=300, e="void", hard=1.3, **{"for": 0.9}), cue("crown", 0.54, "floor", (0, 4), size=200)], impact=0.54, fx="ward", top=0.14)
-    wail = [K(round(0.48 + 0.035 * i, 3), "lin", b=P(18 + (1.2 if i % 2 else -1.2), -14 + (4 if i % 2 else -4), (196, 404), (178, 392)), pel=[5, 2]) for i in range(8)]
-    s.move("Endless Wail", "wail", 2.3, [K(0.20, "io", b=P(-9, 8, (168, 372), (158, 346)), pel=[-4, 0]), K(0.36, "io", b=P(-14, 10, (172, 366), (162, 340)), pel=[-6, 0]), K(0.42, "lin", b=P(-15, 10, (172, 366), (162, 340)), pel=[-6, 0]), K(0.46, "snap", b=P(18, -14, (196, 402), (178, 390)), pel=[5, 2])] + wail + [K(0.80, "io", b=P(14, -8, (192, 400), (174, 386)), pel=[4, 2]), END(REST)],
+    wail = [K(round(0.48 + 0.035 * i, 3), "lin", b=P(18 + (1.2 if i % 2 else -1.2), -14 + (4 if i % 2 else -4), (196, 404), (190, 378)), pel=[5, 2]) for i in range(8)]
+    s.move("Endless Wail", "wail", 2.3, [K(0.20, "io", b=P(-9, 8, (168, 372), (158, 346)), pel=[-4, 0]), K(0.36, "io", b=P(-14, 10, (172, 366), (162, 340)), pel=[-6, 0]), K(0.42, "lin", b=P(-15, 10, (172, 366), (162, 340)), pel=[-6, 0]), K(0.46, "snap", b=P(18, -14, (196, 402), (190, 376)), pel=[5, 2])] + wail + [K(0.80, "io", b=P(14, -8, (192, 400), (186, 374)), pel=[4, 2]), END(REST)],
         [cue("drawn", 0.26, "head", LIPS, size=70, n=7, hard=0.6), *[cue("breath", round(0.46 + 0.03 * i, 3), "head", LIPS, size=60 + 13 * i, way=[1, 0.02], go=260, col="2b2733", **{"for": 0.7}) for i in range(9)], at(0.47, send("gust", "head", LIPS, 0.15, of="void", hard=1.3, last=True)), cue("shake", 0.47, size=4, **{"for": 0.7})], impact=0.62, fx="hex", top=0.16, **NO)
     # one note, and he holds the page for it
     s.move("Void Note", "note", 1.9, [K(0.18, "io", b=P(6, 10, (164, 384), (153, 357)), pel=[0, 3]), K(0.36, "io", b=P(-10, 2, (176, 352), (165, 325)), pel=[-4, 0]), K(0.44, "lin", b=P(-11, 2, (177, 350), (166, 323)), pel=[-4, 0]), K(0.50, "snap", b=P(8, -6, (122, 372), (111, 345)), pel=[5, 2]), K(0.72, "lin", b=P(8, -6, (122, 374), (111, 347)), pel=[5, 2]), END(REST, 0.95)],
@@ -183,7 +183,7 @@ def rime_shade():
     """It lay down in the snow and the snow kept the shape. Rules: it is flat till it wants you; the hands are longer than the arms; there is snow on its back and it falls off when it gets up. Fault to expect: a man in
     a black cloak."""
     s = Foe("rime_shade", runs=False)
-    P = lambda s2, h, f1=0, f2=0, n1=0, n2=0, s1=0: dict(shade_1=round(s2 * 0.55 + s1, 1), shade_2=round(s2 * 0.45, 1),      # it leans from the foot, both halves together
+    P = lambda s2, h, f1=0, f2=0, n1=0, n2=0, s1=0: dict(shade_1=round(s2 * 0.78 + s1, 1), shade_2=round(s2 * 0.22, 1),      # it leans from the foot, both halves together
                                                                      head=h, arm_f_1=f1, arm_f_2=f2, arm_n_1=n1, arm_n_2=n2)
     REST, O = P(0, 0), {"shade_2": [0, 0]}
     BACK, CLAW_F, CLAW_N = (290, 380), (100, 140), (40, 290)
@@ -209,7 +209,7 @@ def old_sexton():
     def N(t, h, a=(91, 254), way=92, f=None, **k): return (lambda q: s.to(q, "f", f) if f else q)(s.to(B(t, h, **k), "n", a, "spade", way))
     REST, BLADE = dict(B(), rat=0, hood=0, **ZERO), (72, 440)
     s.move("Spade Swing", "spade_", 1.9, [K(0.16, "io", b=N(6, 6, (100, 276), 84), pel=[0, 9]), K(0.36, "io", b=N(-12, 3, (196, 262), 166), pel=[-6, 5], lean=-2), K(0.45, "lin", b=N(-13, 3, (200, 258), 170), pel=[-7, 5], lean=-2), K(0.53, "heave", b=N(11, -4, (66, 262), 18), pel=[6, 8], lean=2), K(0.58, "out", b=N(15, 0, (60, 250), -4), pel=[8, 9], lean=2), K(0.73, "lin", b=N(14, 0, (62, 256), 2), pel=[7, 9], lean=2), END(REST)],
-        [cue("gust", 0.51, "foe", (40, -80), size=200, n=6), *thud(0.535, 200, 7, 8), cue("shards", 0.535, "foe", (0, -90), n=8, col="4a3b2c"), blood(0.54, -90, 110, (0.6, -0.5)), bits(0.44, "spade", BLADE, "4a3b2c", 6, 0.5, (0, 1))], impact=0.53, fx="crush", big=True, edge={"bone": "spade", "at": [72, 450]})
+        [cue("gust", 0.51, "foe", (40, -80), size=200, n=6), *thud(0.535, 200, 7, 8), cue("shards", 0.535, "foe", (0, -90), n=8, col="4a3b2c"), blood(0.54, -90, 110, (0.6, -0.5)), bits(0.44, "spade", BLADE, "4a3b2c", 6, 0.5, (0, 1))], stand=True, impact=0.53, fx="crush", big=True, edge={"bone": "spade", "at": [72, 450]})
     # three on the stone, the way you would for a dog; and the cage
     knock = [k for t in (0.26, 0.36, 0.46) for k in (K(t - 0.05, "io", b=N(2, 6, (92, 232), 91), pel=[0, 1], s={"spade": [0, 0]}), K(t, "in", b=N(5, 9, (91, 256), 92), pel=[1, 5]))]
     s.move("Call the Rats", "rats", 2.4, [K(0.14, "io", b=N(-3, -4), pel=[0, 0])] + knock + [K(0.60, "io", b=N(-8, -4, (92, 250), 92, (322, 262), rat=-7), pel=[-3, 0]), K(0.79, "lin", b=N(-8, -4, (92, 250), 92, (324, 258), rat=-8), pel=[-3, 0]), END(REST)],

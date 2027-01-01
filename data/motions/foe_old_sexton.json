@@ -131,6 +131,7 @@
   ],
   "still": 1.0,
   "plant": true,
+  "stand": true,
   "impact": 0.53,
   "fx": "crush",
   "big": true,

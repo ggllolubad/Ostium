@@ -485,6 +485,7 @@
   ],
   "still": 1.0,
   "plant": true,
+  "stand": true,
   "impact": 0.55,
   "fx": "crush",
   "big": true,
