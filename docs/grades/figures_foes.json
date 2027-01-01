@@ -1,9 +1,10 @@
 {
  "barrow_draugr": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Stand Its Ground 3.2-3.8: far forearm across the mouth. Change: hold it at chest height.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault; the axe is out of the ground for nearly the whole hold. Touch-ups: Stand Its Ground 5.1-5.95 s (154-178) the blade hangs 13 px over the floor, then slides slowly down to 8 px under it: set it on the floor line at once and keep it there. The near hand is always open: over the fist in Stand, and in Cold Grip 3.1-3.8 s (92-114) it never closes: turn the wrist so that the fingers point down over what it takes.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "plague_wolf": {
   "grade": "A-",
@@ -18,10 +19,11 @@
   "waits": "keys"
  },
  "mold_wight": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Fur Over 7.5-7.9: forearm across the face. Change: fold the arms on the chest.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Grave Chill 3.6-4.5 s (109-135), both arms out in front is near to the way it always stands: lower the near arm or lean 5 degrees more. Smothering Claw 6.1-6.3 s (184-188), both knees give at once on the way back: let the rear leg take the step.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "grave_worm": {
   "grade": "A-",
@@ -30,10 +32,11 @@
   "waits": ""
  },
  "gravedigger": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "3.2-5.7 the boot hangs 12 px over the heap. Change: set it down.",
-  "waits": "keys"
+  "left": "FAULT Spade's Edge 3.1-3.6 s (94-106): the near hand lies on his thigh, the spade sits behind his body with no hand to be seen on it, then goes over from behind him to the front, about 160 degrees in five pictures, blade up behind his head at 104. Change: wind up in front of the body, low at the hip, both hands on the haft. FAULT Dig a Grave 1.0 and 1.5 s (30, 45), Frozen Clods 4.8-5.1 s (145-153): the haft runs in at his mouth and comes out behind his cap, as if through the head. Change: take the hands a hand's breadth further out so the haft passes before the brow, or lean the head back. FAULT Frozen Clods 5.2-5.7 s (155-171): the near fist is above the haft, not round it. Change: bake the holds again.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "the_swollen": {
   "grade": "B+",
@@ -60,10 +63,11 @@
   "waits": "keys"
  },
  "barrow_mason": {
-  "grade": "B+",
-  "pass": false,
-  "left": "2.6, 3.7, 5.5-6.0 fist and forearm over the face. Change: work at chest height.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Wall Them In 3.0 and 3.3 s (91, 98) and Lay a Stone 6.0 s (181), one picture each: the hand that goes behind the head shows its knuckles in front of brow and nose, like a growth; let it come forward lower, at the height of the collar. With the arm up (82-90, 99-110, 163-178) the snow of the shoulder hangs on its underside: lift the elbow less. Mallet is good.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "rat_catcher": {
   "grade": "A-",
@@ -78,10 +82,11 @@
   "waits": "keys"
  },
  "rot_witch": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Embalm (hit 11.5) 82% waiting. Change: stoop to the ground with the salt.",
-  "waits": "keys"
+  "left": "FAULT Frost Nail 9.4-9.9 s (282-298) and Embalm 11.0-12.4 s (330-371): when she bends low a dark square corner stands out of her back above the snow, the cut end of the skirt or cloak behind it (DRAWING). Change: bend from the hips 8 degrees less, or round that corner off the layer. FAULT Plague Salts 1.5-2.1 s (46-64) and Embalm are the same picture at the hold: bent, green hand at the far rim; Nail is close to both. Change: Salts straight out at arm's length at the foe, Embalm down at the floor or at a friend. FAULT Wasting Curse 6.1-7.8 s (184-234): she means to lift the bowl and blow across it; the bowl stays a forearm below her chin and the free hand hangs. Change: bowl up to just under the lips, head forward over it.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "barrow_chaplain": {
   "grade": "A-",
@@ -90,10 +95,11 @@
   "waits": ""
  },
  "pest_house_watchman": {
-  "grade": "B+",
-  "pass": false,
-  "left": "3.5 bar, 3.7 sleeve over the face. Change: lift the bar outside the head.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Padlock and Chain 6.4 s (193-194), the arm comes forward over the whole face and helmet for one or two pictures: lead it under the chin. Door-Bar 0.9 and 1.4 s (26, 42), the bar passes before the eyes: one hand's breadth further out. Both hits are clear of the face, box and feet good.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "scalded_attendant": {
   "grade": "A-",
@@ -177,8 +183,9 @@
  "bath_mistress": {
   "grade": "B+",
   "pass": false,
-  "left": "8.3 a dark leg and boot come out through the skirt front. Change: take out the step.",
-  "waits": "keys"
+  "left": "FAULT Scrubbing Brush 7.8-8.5 s (236-256): as before, the far fist is shut on nothing 15-25 px above the shaft, and she holds the full ladle by its very end with one hand. I see no change in this film; if something was changed, the cause is not where it was looked for (lessons 70 and 88). The same figure shows the cure: in Attend 5.5-6.1 s (164-184) both hands are on the level shaft, side by side. Change: take that arm pose and its grip over into the brush move and make the strokes with trunk, shoulder and hips only, so that the far hand need not reach further. Strokes, back and timing are right. Touch-up: Ladleful 1.5-2.0 s (44-60), the bowl stays level and full after the throw: tip it.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "cauldron_bearer": {
   "grade": "A-",
@@ -199,10 +206,11 @@
   "waits": "keys"
  },
  "wrecker": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Wrecking Hook 4.8-5.2: the club stops over the head and never falls. Change: bring it down.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Touch-ups: Wrecking Hook 4.8-5.1 s (145-154) the far fist is close against his brow: 10 px further forward. Hook 5.43-5.53 s (163-166) the club goes from behind, under and out to the front in three pictures, hidden by his body: one or two pictures more.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "shock_eel": {
   "grade": "B+",
@@ -224,10 +232,11 @@
   "waits": ""
  },
  "tide_crab": {
-  "grade": "B+",
-  "pass": false,
-  "left": "0.9-1.1, 3.1-3.6 the pulley is 13 px under the floor while the claw is held. Change: lift its bone.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Brine Spray 3.0-3.6 s (89-106) and Shell Up 4.5-5.4 s (134-162) hold nearly the same gesture, netted arm out low and near claw up at the lantern (outlines 62 % the same, so no fail): in Shell Up draw the netted arm in to the body. Brine Spray 2.9 s (87-89), the netted arm comes from the lantern to full reach in two pictures: one more between. The claws are clear of each other in both holds.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "drowned_bosun": {
   "grade": "B+",
@@ -323,22 +332,25 @@
   "waits": "keys"
  },
  "warden": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "7.7-8.3 gauntlet over the visor. Change: stop the hand beside the helm.",
-  "waits": "keys"
+  "left": "FAULT Halberd Sweep 1.1-2.2 s (34-66) and Halberd Cut 3.9-4.5 s (116-135): both blows land with one hand; the near hand rests at his hip by the sword and the shaft slides past it, in the Cut across his chest and shoulder. He is the soldier who strikes with both. Change: near hand on the lower shaft from wind-up to hold, and turn the trunk so that it reaches. FAULT Shut the Visor 7.6-8.4 s (229-252): the arm lies across the whole face and the hand ends behind the helmet, then over the crown; no visor shuts, he scratches his head. Change: two fingers to the visor's front edge, a short pull down, head nods with it. FAULT Hold the Door 5.2-6.1 s (157-184): the halberd goes up a hand and down again in the waiting stance; nothing is held. Change: a wide low stance, shaft slanted across the body, held for half a second.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "abbess": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Silent Sermon (hit 2.5) 87% waiting at the hit. Change: open both arms wide.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Silent Sermon 1.5-2.1 s (46-62) and Salt the Wound 4.0-4.4 s (120-131), the far half of the cloak swings out as stiff as a board: limit 12 degrees. Salt the Wound 4.1-4.3 s (124-130), a dark bit of shoe or leg shows behind the cloak and before the hem as she sets off: smaller glide or hide the feet for it. The crook is clear of the face in every move.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "kraken_arm": {
-  "grade": "B+",
-  "pass": false,
-  "left": "1.7-2.0 the wreck tips and its cut underside goes 20 px under the floor. Change: pin the wreck.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Slam 1.7-2.3 s (50-70) and Grab 4.1-4.4 s (124-133), one tuft of weed, and at picture 66 the lower edge of the wrist, hang a few px under the planks: limit the tuft / sink the arm less. Slam: only the thumb comes down to floor height, the palm stays a little above: 3-4 degrees more at the wrist.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "pearl_diver": {
   "grade": "C+",
@@ -404,17 +416,11 @@
   "waits": ""
  },
  "bloated": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Burst (hit 6.2): square scrap of cloth on the belly. Change: erase it.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Burst",
-   "drawing": "square scrap of cloth on the belly",
-   "needs": "shirt and belly as separate layers",
-   "way_round": "mend: erase the scrap",
-   "catches_eye": false
-  }
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Touch-ups: Burst 6.2-6.4 s (picture 185-192): under the lifted belly the rim painted on the trunk shows as a second purple edge; lift the belly 4-5 px less. Burst, same pictures: the near hand lies over its own collar; 10 degrees less at the elbow.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "hookline": {
   "grade": "B+",
@@ -498,16 +504,18 @@
   "waits": "keys"
  },
  "powder_monkey": {
-  "grade": "B+",
-  "pass": false,
-  "left": "0.7-0.9 the keg covers nose and chin. Change: wind up with the keg at the hip.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Run a Cartridge 1.0-1.2 s (30-36), the sleeve still touches the underside of the chin, the mouth is free: 5 degrees less at the shoulder. Duck 4.9-5.2 s (146-157), the chin sinks into the barrel's rim.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "sea_lice": {
   "grade": "B+",
   "pass": false,
-  "left": "1.5, 2.2, 4.0, 4.6 the string of lice floats up to 8 px off the floor. Change: hold it on the floor line.",
-  "waits": "keys"
+  "left": "FAULT both moves, Strip to the Bone 1.2-2.5 s (36-76) and worst Surge Over the Legs 3.9-4.7 s (118-142): the swarm is three stiff lumps that slide apart with bare floor between them and back again in the same shape; it reads as three stones pushed along, not as a heap that runs. Seen in play. Change: never let the lumps part (each keeps overlapping the one before it, a third of its width at least), let the heap sink and spread as the edge goes out, and fill the way between with loose lice. 3D needs: many single lice or a dozen small clumps. Not for now: it catches the eye, and overlapping has to be tried first. Touch-up: Surge leaves over two pictures (117-119) with no pile tipping first.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "capstan_gang": {
   "grade": "B+",
@@ -522,10 +530,11 @@
   "waits": "keys"
  },
  "fleet_marine": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Bayonet Ready 2.9-3.0: rifle over the mouth. Change: bring it up in front of the chest.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault; the front hand stays on the rifle through all three moves. Touch-ups: Bayonet Lunge 5.2-5.35 s (pictures 156-160, c_20) the rear boot hangs about 13 px over the floor while he is stretched out: toe down. Close Order 0.5-1.35 s (15-40) its first position is close to Bayonet Ready's: a little more upright.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "galley_cook": {
   "grade": "B+",
@@ -639,16 +648,18 @@
   }
  },
  "guild_warden": {
-  "grade": "B+",
-  "pass": false,
-  "left": "1.0-1.3, 3.6 the near hand is beside the rod, not on it. Change: tie the hand to the rod.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Fine 2.7-3.4 s (82-88, 94, 102), he leans so far that the rod stands at his nose and runs on behind brow and cap: 4-5 degrees less in the trunk, so that he looks at the mark and does not touch it. Guild Mark 1.2 s (36-40), the butt of the rod goes about 30 px under the floor on its way past. The raps now come with the elbow behind the rod. Withdrawn: the near hand in waiting. Seen at 1.6 times the film's size, the back of the hand lies over the rod and the fingers close round its front edge; that is a grip, and I was wrong to call it a fault.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "automaton_tender": {
   "grade": "B+",
   "pass": false,
-  "left": "7.7-7.8 pole and arm jump within two frames. Change: add three frames between.",
-  "waits": "keys"
+  "left": "FAULT Wind the Machine 0.8-1.9 s (24-58): much better, the hand leads now, but the head of the key is not fast: with each stroke it goes up by 13 px and back by 12 px while the hand goes 33 px, and the strokes follow each other every eight pictures without a stop. So it still reads as a heavy club being heaved, not as a key sitting in something. Change: hold the head within 2-3 px of one spot (work the shaft's angle out from the hand's place for every key, and between the keys too), and stop for three or four pictures after each stroke; three strokes are enough. That the key does not turn about its own length lies in the drawing and is not counted here. Touch-ups: 2.0 s (59-61), the key whips from level to upright in two or three pictures, along the cheek; Wind It Back Up 3.5-3.8 s (106, 114), its head cuts the floor line.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "hearth_cat": {
   "grade": "B",
@@ -663,10 +674,11 @@
   "waits": ""
  },
  "talos_sentinel": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Stomp (hit 6.2) 87% like Round Shield (hit 1.3). Change: lift the knee high and lower the shield.",
-  "waits": "keys"
+  "left": "Stomp 6.0-6.7 s (181-201): the spear's blade lies across his own cheek for the whole hold: spear hand down at the hip, point level. | Round Shield 1.3-2.2 s (40-66), Thrust 3.5-3.8 s (104-113), Stomp, Ichor, Plug: the round shield turns in the picture's plane until it lies flat like a tray, its device on its side: no more than 15 degrees, move it up, down and forward instead. | Round Shield: it covers his belt and thigh, head and breast are open: shield up to the eyes. | Plug the Vein 10.3-11.5 s (310-345): the free hand never goes to the heel: kneel and touch it.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "wire_drawer": {
   "grade": "B+",
@@ -681,17 +693,11 @@
   "waits": "keys"
  },
  "root_horror": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Root Grasp (hit 2.0): dark pointed end 20 px under the soil. Change: shorten or hide that root.",
+  "left": "Root Grasp 1.75-2.2 s (53-66): the only thing that reaches is the rear branch, and it goes down and back, away from the foe, into the ground behind; nothing grasps towards the foe: near and lower branch out to the front, tip last, and closed. | Root Grasp 1.3-1.6 s (38-48), Thorn Ring 6.35-7.1 s (190-213): twigs of the near branch lie across ring and teeth: 15 degrees less, or draw it behind the ring. | Thorn Ring 5.5-6.2 s (165-186): a hard-edged navy disc opens in the trunk where the lower branch leaves it, smaller also at 40-66: fill it in the drawing, or turn that branch 8 degrees less. | 2.3-2.6, 5.3-6.2 s (70-80, 160-186) and waiting: the basket sinks into the earth, at 180 all but its handle: shorter strap or hang it 30 px further up the branch.",
   "waits": "keys",
-  "for_now": {
-   "move": "Root Grasp",
-   "drawing": "dark pointed root end",
-   "needs": "roots that go into the soil",
-   "way_round": "cover: lay the soil heap over it",
-   "catches_eye": true
-  }
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "flower_strewer": {
   "grade": "A-",
@@ -700,10 +706,11 @@
   "waits": ""
  },
  "fungal_husk": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Spore Burst (hit 3.7) 86% waiting. Change: throw the arms wide and the chest out.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Touch-ups: Spore Burst 3.2-3.5 and 4.1-4.3 s (96-106, 124-128) the trowel's blade lies over the far hand: that arm 10 degrees higher. Lurch 0.8-1.2 s (24-36) the trowel arm goes behind his back and out again in a third of a second: half as far back.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "the_gardener": {
   "grade": "B+",
@@ -761,23 +768,18 @@
   "waits": ""
  },
  "blight_snails": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Into the Shell (hit 6.3): 87-89% waiting, the snails cannot go in. Change: lower them behind the shells' rims.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Into the Shell",
-   "drawing": "snails and shells are one piece",
-   "needs": "snails that draw back into their shells",
-   "way_round": "move: lower the snails behind the shells' rims",
-   "catches_eye": true
-  }
+  "left": "Slime Trail 3.3-5.3 s (98-160): next to nothing happens, the jar leans a degree or two: send the snails out one after another along a line and hold them there. | Slide Over 1.3-2.7 s (40-80): the slab of moss walks out with the snails as if it were one: leave the moss lying. | Into the Shell 5.8-6.2 and 7.0-7.3 s (173-184, 208-217): snails sweep through the air and across the outside of the jar in two or three pictures, not over the rim: along the jar's back to the rim, then down behind the lip, 8-10 pictures each. | Slide Over: 300 px in under a second is a dash, not a snail's pull: fewer, shorter pulls.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "mole_catcher": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Mole Trap (hit 3.0) 82% waiting. Change: kneel to set the trap.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Spade Stab 0.8-1.0 s (24-31), the upper fist and haft stand right at nose and eye: a hand's breadth further out. The same move 0.9-1.5 s (28-46), the kneeling shin slides over the floor while only the front foot steps. Ground, blade in the earth and moles are right.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "pond_swan": {
   "grade": "A-",
@@ -799,17 +801,11 @@
   }
  },
  "beekeeper": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "5.2, 6.0 loose straw shows behind the veil. Change: turn the head less, or erase the straw.",
-  "waits": "keys",
-  "for_now": {
-   "move": "5.2, 6.0",
-   "drawing": "loose straw behind the veil",
-   "needs": "hat and veil whole all round",
-   "way_round": "mend: erase the straw",
-   "catches_eye": false
-  }
+  "left": "Honey Knife 5.2-5.5 s (157-166): no knife; it stays painted at the belt and the hive is pushed forward, so the named act does not happen: strike with something really in a hand (the burning torch, thrust out past the hive), or cut the knife out as a piece of its own. | Smoking Torch 2.8-3.9 s (85-115): only the torch arm swings about 20 degrees, trunk and legs wait: lean the trunk out over the front foot and carry the torch to arm's length, low, and hold. | Thump and Knife share the hive pushed forward (1.6 s and 5.3 s): keep that pose for Thump alone. | 3D needs: a knife and a hand free for it.",
+  "waits": "drawing",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "spire_wasps": {
   "grade": "A-",
@@ -830,10 +826,11 @@
   "waits": "keys"
  },
  "galvanic_beetle": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Release the Charge (hit 5.9) 86% waiting. Change: open the wing cases and lift the horn.",
-  "waits": "keys"
+  "left": "Release the Charge 5.7-6.7 s (172-200): nothing opens; the head goes back as at the end of Charged Horn (3.5-3.9 s, 106-118) and the shell stays one closed piece: crouch, then the whole shell up 12 degrees from its rear hinge, held. | Charged Horn 3.2-3.5 s (97-105): it shoots 200 px forward with all feet in one pose, sliding: short steps by threes. | Horn and Release: the two horns cross and read as one hook: head back 8 degrees less. | 3D needs: wing cases that part.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "hive_drone": {
   "grade": "A-",
@@ -921,10 +918,11 @@
   }
  },
  "fen_hag": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "1.6-1.9 and 6.1-6.6: fist over the nose. Change: lower the wrist below the chin.",
-  "waits": "keys"
+  "left": "Fen Curse 3.5-4.2 s (104-126) is the same pose as Foul Mud's throw 1.1-1.4 s (35-42), outlines 87 % alike: curse low and close, bent round the staff with the far hand pointing level at the foe. | Bog Brew 7.3-7.6, 8.1-8.5 s (220-228, 243-255): the muck stays a hand's breadth from her mouth, behind the staff; nothing is stirred or tasted: bring the far hand to the lips once. | Bowed in Mud, Curse, Poison 0.7-1.0, 1.5-1.9, 2.8-3.3, 5.5-6.6 s (21-30, 45-56, 84-98, 166-198): the staff fist lies over her mouth and chin: slide the grip 20 px down the staff or bow 10 degrees less.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "mire_toad": {
   "grade": "B",
@@ -941,15 +939,9 @@
  "fen_lurker": {
   "grade": "B",
   "pass": false,
-  "left": "Ambush (hit 1.7), Sink (hit 6.1): round cut tail stump shows. Change: hide the tail piece outside Death Roll.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Ambush, Sink",
-   "drawing": "round cut tail stump",
-   "needs": "a tail whole to its tip",
-   "way_round": "move: hide the tail piece outside Death Roll",
-   "catches_eye": true
-  }
+  "left": "Ambush, Sink 0.8 and 5.6 s (23-25, 168-172): the snout reaches past the painted water and is cut flat on bare ground: draw the strip of water on to the snout's length, or draw the body back 40 px before it sinks. | Death Roll 4.3-4.6 s (128-136): head cut off at the floor line through the eye, no water before it; reads as a stump with an eye: keep the snout at the water, or the longer strip. | Death Roll 3.9-4.2 s (118-127): body and belly hang clear above the water, held: pivot on the tail half, hind part stays under. | Death Roll does not roll, it rears and ducks: throw the head hard left-down, right-down twice with the jaws shut. | Sunk: brown scraps show below the strip (45, 170-195): sink 20 px further.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "eel_catcher": {
   "grade": "A-",
@@ -958,10 +950,11 @@
   "waits": ""
  },
  "stilt_fowler": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Decoy 3.6-4.1: net over the eye. Change: hold the net a hand lower.",
-  "waits": "keys"
+  "left": "FAULT Sling Stone 2.8-4.1 s (85-123): the far hand drops, comes up behind net and pole and is hidden there at the throw; no sling turns and nobody sees a stone go. Change: swing the far arm up over the head, clear of the net, and open the hand in front. FAULT the same move 3.6-4.0 s (108-120), and Decoy's start 5.3-5.5 s (160-165): the net stands before brow and eye. Change: lean the pole 8 degrees further out. FAULT Clap-Net 1.5-2.1 s (46-63): a pole longer than he is, swung with the near hand alone, the far fist empty at his chin. Change: second hand on the shaft to the hit. FAULT Decoy 4.9-6.3 s (147-190): at fight size he only leans back; the duck's shake cannot be seen. Change: take the duck in the far hand and shake it out in front. Touch-up: the smudge of shadow of the pole's foot stays on the floor while the pole is in the air (46-66).",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "turf_wife": {
   "grade": "B+",
@@ -976,23 +969,18 @@
   "waits": "keys"
  },
  "lantern_gnats": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Pour off the Lantern (hit 1.6): the cloud comes over as one picture with the lantern's hole in it. Change: fill the cloud.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Pour off the Lantern",
-   "drawing": "the lantern's shape is a hole in the cloud",
-   "needs": "a cloud of single gnats",
-   "way_round": "mend: fill the hole with gnats",
-   "catches_eye": true
-  }
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault found. Touch-ups: Pour off the Lantern 1.5-2.3 s (pict. 44-68): at the foe the cloud stays a near perfect ball; let it string out for a few pictures. Blisters 3.73-3.77 s (112/113): the cloud's tail whips down about 75 px in one picture; give it three. Stake never moves, the lantern swings as they leave, the two moves are unlike each other and unlike waiting (outlines 34-50 % the same). NOT SEEN: effects, the fight itself, being struck, falling.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "sin_eater": {
   "grade": "B+",
   "pass": false,
-  "left": "Eat the Sin (hit 1.4) and Funeral Feast (hit 4.1) 91% alike. Change: end Feast with the loaf held high.",
-  "waits": "keys"
+  "left": "Lurching Bite 5.95-6.25 s (178-187): chin out and loaf aside read as a lunge now, but the mouth stays shut, so he butts and does not bite: paint one open mouth as a layer of its own and show it from 176 to 188. | Touch-ups: Funeral Feast 4.6-4.9 s (138-146) ends in the same bow over the loaf as Eat the Sin 1.5-1.8 s (44-54), outlines 88 % alike: eat this one upright. Feast 3.5-4.4 s (104-132) ragged strokes of the near sleeve stand before his lips.",
+  "waits": "drawing",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "leech_barber": {
   "grade": "B+",
@@ -1068,16 +1056,18 @@
   "waits": "keys"
  },
  "pit_boy": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Burning Ore 1.7-1.9: arm over chin and mouth. Change: throw from below the chin.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault; the sack now takes nine pictures (43-52) and the patch under the hand is gone. Touch-ups: Hitch the Sack 5.03-5.13 s (151-154) the sack drops back in three or four pictures together with his back: two or three pictures later than he. Burning Ore 1.07-1.3 s (32-39) the wrist lies over his mouth where he blows: hand 8 px further out.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "timberman": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "3.3-4.0 the beam covers the mouth. Change: carry it at shoulder height, behind the head.",
-  "waits": "keys"
+  "left": "Set a Prop 3.2-4.3 s (95-128): the foot of the beam never comes to the floor, it hangs at knee height, and the mallet knocks behind it on air: tip the beam till its iron foot stands on the floor line, then two knocks on it. | Timber Maul 5.7-6.1 s (170-183): the maul comes down short, behind the beam's own end, which is nearer the foe: raise the beam's front end out of the way first and bring the maul out past it at full arm. | 5.4-5.8 s (161-174): the maul's head is hidden behind beam and hand in the wind-up, so the blow is not told.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "gallery_rats": {
   "grade": "B",
@@ -1098,16 +1088,18 @@
   "waits": "keys"
  },
  "tub_hurrier": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Drag the Burning Tub (hit 2.2): rear boot over the front wheel; chain short of the hook. Change: step behind the wheel; end the chain on the hook.",
-  "waits": "keys"
+  "left": "Drag 2.1-2.6 s (63-78) and Heave 4.0-4.5 s (120-135): the chain's end hangs in the air, 20-30 px short of the tub's hook: tether its far end to the hook. | Rest 5.7-6.8 s (170-205): the chain runs past the hook over the wheel; same cure. | Drag 1.8-2.0 s (54-61): his rear boot lies over the hook and the tub's front: shorter back step, or the tub 30 px further behind. | Drag 1.8 s (54-56): both feet off the floor, he flies while hauling four times his weight: keep one foot planted.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "powder_ogre": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Eat Powder (hit 7.1) 86% waiting. Change: throw the head back and tip the keg up.",
-  "waits": "keys"
+  "left": "Eat Powder 6.2-7.5 s (186-226): the keg is held with its closed lid at his mouth and the open end with the powder pointing down and away; mouth and hand hidden behind it: turn the keg over so that the open end is at the lips, or eat out of the hand. | Keg Bash 9.7-10.3 s (290-308): the keg is hugged before the breast, its end not past the belly: near arm out, the keg end a forearm's length ahead. | The Keg Goes Off 11.7-12.1 s (350-363): the match hand lies across the near hand and the keg in a tangle of arms: match to the powder from above, far hand clear. | Keg raised (186-226, 290-308): bare brown curves on the side where the keg was painted over; touch-up.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "miasma_matriarch": {
   "grade": "A-",
@@ -1116,10 +1108,11 @@
   "waits": ""
  },
  "mounted_overseer": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Drive the Shift (hit 5.4) 84% waiting. Change: whip arm right up, pony rearing.",
-  "waits": "keys"
+  "left": "Cudgel 7.2-7.7 s (216-231): no cudgel; the whip is held out again as in the Lash, and the arm lies over his mouth: whip back over the shoulder, strike with the butt, arm clear of the face. | Lash 1.35-1.6 s (40-48), Drive 4.8 s (144): the whip is two or three stiff bows with a sharp kink between, in Drive a closed loop with a point on top; otherwise it stands over him like a question mark of wire (88-112, 211): bend every joint a little, tip last, no joint over 25 degrees. | Pony Barges 3.0-3.5 s (90-106): a trot there and back, no shove and nothing held at the foe: shoulder down and into it, held a quarter second. | 3D needs: a whip of many pieces.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "shrine_bearer": {
   "grade": "B+",
@@ -1196,10 +1189,11 @@
   "waits": ""
  },
  "pyre_knight": {
-  "grade": "B+",
-  "pass": false,
-  "left": "4.1-4.5 the mace ends behind the own torch and shield. Change: land it past the shield.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault; the mace is in sight through the whole Guard and the first step of Shield Torch no longer sinks. Touch-ups: the shield's foot still dips under the floor for a moment in Black Mace, 10 px at 2.95-3.1 s (88-94) and 15 px at 4.4 s (132-133), and 10 px at 7.0-7.35 s (211, 216-220) going home: the same lift as at 5.4 s. Guard 1.4-2.3 s (42-68) the flame touches the edge of the visor: 8 px less lean.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "belfry_bats": {
   "grade": "B",
@@ -1215,17 +1209,11 @@
   }
  },
  "familiar": {
-  "grade": "B-",
+  "grade": "B",
   "pass": false,
-  "left": "Rearing Butt (hit 1.2): foreleg stump over the shoulder (drawing); the log sinks through the floor. Change: tip less; lay the log on the floor.",
+  "left": "Stamp 2.6-3.2 s (78-96): no hoof stamps; the forehooves stay folded at the chest: rear, then bring forelegs and trunk down and hold (or one hind hoof lifted high and set down hard). | Butt, Stamp, Horns 1.3-1.6, 3.0, 4.2 s (40-50, 90, 126): the rope's upper end stands up in the air behind the neck, stiff as a rod, tied to nothing: pin its top to the collar (tether). | 2.8-3.2, 4.0-4.6 s (84-95, 118-138): a round black hole at the near armpit: fill it in the drawing or turn that foreleg less. | Rope and log slide along in one piece with every run.",
   "waits": "keys",
-  "for_now": {
-   "move": "Rearing Butt",
-   "drawing": "foreleg stump over the shoulder",
-   "needs": "a foreleg under the shoulder",
-   "way_round": "move: tip less",
-   "catches_eye": true
-  }
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "faggot_bearer": {
   "grade": "B+",
@@ -1246,17 +1234,11 @@
   "waits": ""
  },
  "charred_destrier": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Head Toss (hit 4.9): the raised foreleg shows its flat cut top. Change: raise the body less, so the cloth covers it.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Head Toss",
-   "drawing": "flat cut top of the foreleg",
-   "needs": "a foreleg under the cloth",
-   "way_round": "move: raise the body less, so the cloth covers it",
-   "catches_eye": true
-  }
+  "left": "Every move, and even the waiting after them: Forehooves 1.0-1.4 s (29-42), Way 2.8 s (85), Toss 5.0-5.5 s (150-165), 6.0-7.5 s (180-225): the reins stand upright in the air, their top 10-60 px away from the bit: tether the top to the bit, lower end left lying. | All the time: a round black hole at the root of the neck, largest when it rears (42): fill it in the drawing. | Both Forehooves 1.2-1.4 s (37-42): a small hop, hooves hardly above the knee, no rearing for a horse whose act that is: trunk 15 degrees more on planted hind legs, held, then down.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "rime_thrall": {
   "grade": "A-",
@@ -1290,17 +1272,11 @@
   "waits": ""
  },
  "fissure_worm": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "Burst from the Ice (hit 1.9), Burrow (hit 6.4): the mouth lies beside the pipe; the ring looks like a closed dome. Change: open the ring's top and come out of it.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Burst from the Ice, Burrow",
-   "drawing": "a ring drawn closed, no open pipe",
-   "needs": "an ice pipe open at the top",
-   "way_round": "mend: open the ring's top",
-   "catches_eye": true
-  }
+  "left": "Burst 0.9-1.1, 1.6 s, Burrow 6.2-6.4, 7.7 s (26-32, 48-50, 186-192, 230): it goes down and comes up beside and behind the brown mound, not through it, and the mound stays shut with a round top: shift it along the hole's own middle (body straightened first) and draw an open mouth of the hole behind it. | Gnaw 4.1-4.7 s (123-142) is the end pose of Burst (1.9-2.4 s) again, mouth hanging to the floor beside its own hole: gnaw stretched forward with the ring towards the foe, three short pulls. | Away for 1 s (200-228) with nothing but the mound: a tremor in the ice blocks.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "fire_setter": {
   "grade": "A-",
@@ -1359,10 +1335,11 @@
   }
  },
  "jotun_thane": {
-  "grade": "B+",
+  "grade": "B",
   "pass": false,
-  "left": "4.5-5.1, 7.3-8.0, 9.6-10.3: far fist held over the mouth. Change: keep that fist at the belt.",
-  "waits": "keys"
+  "left": "Glacier Club 1.1-1.7 s (32-50): the near arm disappears behind head and hump; the club first grows out of his cap with no hand, then a fist sticks out of the back, a smooth bare patch where the shoulder was: swing up in front, hand beside the cap and in sight, elbow no higher than the shoulder. | Quake 4.4-5.3 s (133-158) and Roar 7.1-8.0 s (212-240): the far fist is held over mouth and nose; a roar with the mouth covered: fist down at the breast. | Quake 4.4 s (133): the club only swings down beside the foot, no lift over the knee and no stop: lift it upright, butt down, hold. | 3D needs: a near shoulder and arm that can go overhead.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "twin_seeress": {
   "grade": "B+",
@@ -1389,49 +1366,39 @@
   "waits": "keys"
  },
  "silence_stag": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Silent Charge (hit 1.5): small dark ring under the belly. Change: erase it.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Silent Charge",
-   "drawing": "stray dark ring under the belly",
-   "needs": "nothing but the clean body",
-   "way_round": "mend: erase the ring",
-   "catches_eye": false
-  }
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Touch-ups: all three runs 1.2-1.4, 3.5, 5.7 s (36-42, 104-107, 170-172): a small dark tuft hangs free under the belly when the hind leg goes back; rub it out of the layer. Going home 1.8 s (55): the body dips a little low on bent knees.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "starless_eye": {
-  "grade": "B+",
+  "grade": "B-",
   "pass": false,
-  "left": "Blink (hit 3.5), Cold Ray (hit 6.1): grey socket stands up behind the closing lids. Change: never close the lids fully.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Blink, Cold Ray",
-   "drawing": "grey socket behind the lids",
-   "needs": "lids that close over a round eye",
-   "way_round": "move: never close the lids fully",
-   "catches_eye": true
-  }
+  "left": "Blink 3.2-3.8 s (96-114): it never shuts; the lids slide over the ball and leave a second grey rim and a piece of ball standing outside them, so it reads as a broken copy of itself; seen in play: do not move the lids over the ball: let the iris roll up and the whole eye leave, or hide the rim layer and the ball behind lids that meet. | Cold Ray 5.9-6.7 s (178-200): the Stare's pose again, smaller: draw the whole eye back, lids narrowed, then thrust it forward along the ray. | 3D needs: lids that close over a ball.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "frozen_saint": {
-  "grade": "B+",
-  "pass": false,
-  "left": "From 4.2 the cape end is 15 px under the floor. Change: lift the cape's bone.",
-  "waits": "keys"
- },
- "rime_shade": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Long Shadow (hit 5.5): the lower body's round top shows behind the back. Change: bend less.",
+  "grade": "A- for now",
+  "pass": true,
+  "left": "The drawing: the forearm's sleeve ends in a round dark cap at the elbow that lies on the upper arm whenever the arm is out: Cold Absolution 3.6-5.1 s (110-153), Cold Blessing 6.1-7.4 s (184-222), Frozen Touch 9.0-9.5 s (270-286). At fight size it reads as a fold of the sleeve. The face is free in every move now. Touch-up: Absolution and Blessing hold nearly the same gesture (79-83 % the same, just under the limit): lower the arm in Blessing by 15 degrees.",
   "waits": "3D",
   "for_now": {
-   "move": "Long Shadow",
-   "drawing": "round top of the lower body",
-   "needs": "a waist",
-   "way_round": "move: bend less",
-   "catches_eye": true
-  }
+   "move": "Cold Absolution, Cold Blessing, Frozen Touch",
+   "drawing": "the forearm ends in a round dark cap at the elbow, there is no sleeve that runs through from shoulder to wrist",
+   "needs": "one sleeve over a bending elbow, inner side of the arm included",
+   "way_round": "Enemy animation 5 confirms three: the arm lower and under the face, the arm held less straight, and the whole arm drawn behind the beard (back=)",
+   "catches_eye": false
+  },
+  "graded": "2027-01-01, Enemy animation 5"
+ },
+ "rime_shade": {
+  "grade": "B",
+  "pass": false,
+  "left": "Long Shadow 4.6-4.8, 5.4, 5.9-6.3 s (139-144, 163, 178-188): goes straight down like a lift, body cut off flat at the floor, the shadow on the floor gone with it; it is meant to lie down: fold the trunk forward to the floor over the shadow first, and let the strip of shadow stay and cross the floor. | 4.8-5.3 s (145-160): nobody there for half a second. | Envelop 1.0-1.4 s (30-42): figure and floor shadow lift 10 px off the ground: no lift. | Same pictures: a torn grey stump and a spike stand out at the near elbow: 20 degrees less. | Peel 3.4 s (102): the near hand whips up beside the face and its snow edge cuts across the mouth for a picture or two: keep the hand below the chin.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "ice_fisher": {
   "grade": "B",
@@ -1468,15 +1435,9 @@
  "lead_dog": {
   "grade": "B+",
   "pass": false,
-  "left": "1.0, 2.4 loose spikes of fur stand behind the haunch. Change: erase them from the cut-out.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Lunge and Bite, Drag",
-   "drawing": "stray spikes of fur behind the haunch",
-   "needs": "a haunch whole under the harness",
-   "way_round": "mend: erase the spikes",
-   "catches_eye": false
-  }
+  "left": "Lunge and Bite 0.93-1.0 s (pictures 28-30, c_22) and Drag 2.33-2.4 s (70-72): with the hind leg stretched back, the top of the lower leg stands on the knee as a round ball with its own black outline, like a doll's joint, and a small dark tuft stands up beside it; the same as in the round before. Seen only close, three pictures each time, not in play. Change: rub out the ball's upper outline and the tuft in the lower leg's layer; if that is not enough, a hind stride a quarter shorter. | Everything else is clean: in Lean into the Harness all paws now stand on the floor (128-185). | Touch-up: in Lean the trace behind hangs as slack as in waiting. | Section 0a: the cause is in the drawing, it does not catch the eye in play and all else is A-, but the second condition does not hold as far as I can see: the stride and the outline are as they were, only the loose spikes were rubbed out. Once both ways are tried and it still shows, it can be 'A- for now'; the 3D figure needs a hind leg whose thigh and shin are one skin over the knee.",
+  "waits": "drawing",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "sledge_hauler": {
   "grade": "B+",
@@ -1572,10 +1533,11 @@
   "waits": ""
  },
  "fallen_angel": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Smite 3.0-3.2: hilt and fist over the eyes. Change: wind up behind the head.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: on the way behind the head, 0.9, 2.8 and 3.3 s (26, 84, 100), one picture each, the end of the hilt sticks out before the lips and the blade stands on the crown like a horn: take the arm out a little wider. Broken Guard is the calmest of the three and close to waiting: sink 10 px deeper.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "storm_shade": {
   "grade": "A-",
@@ -1703,8 +1665,9 @@
  "patroness": {
   "grade": "B+",
   "pass": false,
-  "left": "Through the Spyglass (hit 1.7) is near waiting. Change: step back, then lean far into the glass.",
-  "waits": "keys"
+  "left": "Silver Cane 8.1-8.3 s (244-250): one boot stands out of the hem on the left and the other beside the train, and again 8.7-8.9 s (262-266): hide the boots in this move (ROBED glide). | Same 8.1-8.3 s: the spyglass stands upright before her face: 15 px further out. | Silver Cane 8.5-8.9 s (255-268): there is no cane, she dips the spyglass with its eyepiece at her throat; not read as a stroke: draw the glass back over the shoulder by its thin end and bring the heavy end down past the knee.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "patroness_monkey": {
   "grade": "B",
@@ -1722,8 +1685,9 @@
  "speculum_bearer": {
   "grade": "B+",
   "pass": false,
-  "left": "The Mirror Flashes (hit 6.7) 83% waiting. Change: lift the mirror over the head.",
-  "waits": "keys"
+  "left": "Mirror Wall 1.5-2.5 s (44-75) and Edge-First 4.2-4.6 s (126-138) end in the same tilt of the glass (82 % alike), and in the Wall he kneels in front of the mirror, which covers nobody: Wall: glass upright before him, he behind it to the boots (draw it over him for this move); keep the tilt for Edge-First. | Edge-First 4.1-4.2 s (122-126): the glass, all his weight, turns over in four pictures: eight.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "clock_jack": {
   "grade": "B+",
@@ -1751,10 +1715,11 @@
   "waits": "keys"
  },
  "rime_colossus": {
-  "grade": "B+",
+  "grade": "B-",
   "pass": false,
-  "left": "Rewinding (hit 9.5) 88% waiting. Change: turn the whole body back against the blow.",
-  "waits": "keys"
+  "left": "Fist 1.1-2.2 s, Grip 3.5-4.7 s (33-66, 105-142): plinth and snow slide the whole way with him, under his heel: the plinth stays (\"stays\": true) or he does not leave it. | All moves: the key does not turn on its shank, it wanders round his back, above the shoulder (26, 360), at the elbow (282), and is gone altogether (36-40, 264-272), also in Rewinding, whose whole act it is: fix its root between the shoulders, turn 15 degrees to and fro, narrower instead of round. | Fist 1.2-1.5 s (36-46): the upper arm goes across mouth and beard, out of a shoulder plate turned upside down: wind up no higher than the shoulder. | After the Fist 2.5-2.7 s (75-82) the arm goes round backwards over his head, as stiff as a windmill: take it back the way it came. | Freezing Grip 3.9-4.6 s (118-138): the hand is before his own face, not out at the foe: arm level, 40 px further. | 3D needs: key and near shoulder.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "gin_ox": {
   "grade": "A-",
@@ -1771,15 +1736,9 @@
  "crypt_rats": {
   "grade": "B+",
   "pass": false,
-  "left": "3.2-3.8 grey lump under the front rat; 1.8 a rat hides the candle. Change: erase the lump; send that rat lower.",
-  "waits": "3D",
-  "for_now": {
-   "move": "Gnaw",
-   "drawing": "grey lump under the front rat",
-   "needs": "each rat whole, with its own legs",
-   "way_round": "mend: erase the lump",
-   "catches_eye": false
-  }
+  "left": "FAULT Nip and Bite 1.3-1.6 s (40-48): now that the black rat is out alone it can be seen that it never lands: for nine pictures it hangs in its curled pose, its lowest paw about 30 px above the floor, with no shadow under it. Seen in play. Change: bring it 30 px lower at the hit and hold (forepaws on the floor line, haunches down), for three or four pictures at least, then the way home as it is. The two moves are now well apart, and Gnaw reads. Touch-up: Gnaw (95-113), a tail tip hangs about 10 px under the floor.",
+  "waits": "keys",
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "ossuary_grub": {
   "grade": "B",
@@ -1788,10 +1747,11 @@
   "waits": "keys"
  },
  "undercroft_bats": {
-  "grade": "B+",
-  "pass": false,
-  "left": "1.6-1.7 the bats pile through each other. Change: spread the heap.",
-  "waits": "keys"
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-ups: Swirl Past 1.5-2.0 s (46-60), the small ones bunch up into one brown clump behind the big one: 30 px more between their paths. On the way back (58-68) they go tail first: turn them 15-20 degrees further into the curve.",
+  "waits": null,
+  "graded": "2027-01-01, Enemy animation 5"
  },
  "votive_lamp": {
   "grade": "A-",
