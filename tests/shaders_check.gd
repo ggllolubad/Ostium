@@ -10,4 +10,4 @@ func _initialize() -> void:
 		var s: Shader = load("res://shaders/" + f)
 		var m := ShaderMaterial.new(); m.shader = s
 		s.get_shader_uniform_list(); n += 1
-	print("shaders ", n, " compiled: passed unless SHADER ERROR stands above"); quit(0)
+	print("shaders ", n, " compiled: passed (a shader that fails prints its own error above, and the gate looks for that)"); quit(0)

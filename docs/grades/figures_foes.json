@@ -1,27 +1,27 @@
 {
  "barrow_draugr": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Stand Its Ground 3.2-3.8: far forearm across the mouth. Change: hold it at chest height.",
+  "waits": "keys"
  },
  "plague_wolf": {
-  "grade": "",
-  "pass": false,
+  "grade": "A-",
+  "pass": true,
   "left": "",
   "waits": ""
  },
  "frostbit_leper": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Unclean Touch 2.1-2.2, The Rot Spreads 2.7: the planted stick goes 20 px through the floor and back under the body. Change: keep its foot planted.",
+  "waits": "keys"
  },
  "mold_wight": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Fur Over 7.5-7.9: forearm across the face. Change: fold the arms on the chest.",
+  "waits": "keys"
  },
  "grave_worm": {
   "grade": "A-",
@@ -30,58 +30,58 @@
   "waits": ""
  },
  "gravedigger": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "3.2-5.7 the boot hangs 12 px over the heap. Change: set it down.",
+  "waits": "keys"
  },
  "the_swollen": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "The Bubo Creaks (hit 5.5) near waiting; the bat stands 12 px in the floor while held still, 3.2-3.7, 5.4-6.0. Change: double over the sore; rest the bat on the floor line.",
+  "waits": "keys"
  },
  "court_fool": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "The marotte covers the face, 0.8-1.1, 2.0-2.3, 3.2-3.4; The Only Joke (hit 1.0) 91% waiting. Change: hold it out in front.",
+  "waits": "keys"
  },
  "kings_hawk": {
   "grade": "A-",
   "pass": true,
-  "left": "no leash drawn",
+  "left": "",
   "waits": ""
  },
  "sexton_beetles": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Bury (hit 2.3) 92% like Pour Over the Feet (hit 1.0). Change: send Bury up and over the hand.",
+  "waits": "keys"
  },
  "barrow_mason": {
   "grade": "B+",
   "pass": false,
-  "left": "fist and forearm over his face in three moves",
+  "left": "2.6, 3.7, 5.5-6.0 fist and forearm over the face. Change: work at chest height.",
   "waits": "keys"
  },
  "rat_catcher": {
   "grade": "A-",
   "pass": true,
-  "left": "",
+  "left": "Touch-up: rats cross the face for two frames at 1.2.",
   "waits": ""
  },
  "barrow_thane": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Flail of Chains (hit 1.2), Rotting Cut (hit 2.3) and Frozen Weights (hit 3.6) end in one arm-out pose; arm over the helm 0.8-1.1. Change: make one end low and one sideways.",
+  "waits": "keys"
  },
  "rot_witch": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Embalm (hit 11.5) 82% waiting. Change: stoop to the ground with the salt.",
+  "waits": "keys"
  },
  "barrow_chaplain": {
   "grade": "A-",
@@ -90,10 +90,10 @@
   "waits": ""
  },
  "pest_house_watchman": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "3.5 bar, 3.7 sleeve over the face. Change: lift the bar outside the head.",
+  "waits": "keys"
  },
  "scalded_attendant": {
   "grade": "A-",
@@ -110,8 +110,15 @@
  "boiled_brute": {
   "grade": "B",
   "pass": false,
-  "left": "forearm shows its round cut top at the elbow, Marble Club",
-  "waits": "3D"
+  "left": "Marble Club (hit 1.5): the forearm shows its round cut top at the elbow. Change: open the elbow.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Marble Club",
+   "drawing": "round cut top of the forearm",
+   "needs": "a closed elbow",
+   "way_round": "move: open the elbow, arm outside the body",
+   "catches_eye": true
+  }
  },
  "steam_nymph": {
   "grade": "A-",
@@ -128,14 +135,14 @@
  "hypocaust_stoker": {
   "grade": "B+",
   "pass": false,
-  "left": "far elbow in front of the brow; folds to a stump in Rake",
+  "left": "1.4-1.7 far elbow before the brow; 3.1-3.6 folds to a stump. Change: keep that arm straight and low.",
   "waits": "keys"
  },
  "votive_pilgrim": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Temple Water (hit 3.5) and Warding Rite (hit 10.0) 86% alike. Change: pour low for the first.",
+  "waits": "keys"
  },
  "physic_of_the_waters": {
   "grade": "A-",
@@ -150,28 +157,28 @@
   "waits": ""
  },
  "lapdog": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Barking Fit (hit 2.2) and Her Dog (hit 3.5) 84-85% waiting, moves up to 91% alike; belly and stick under the floor at 1.2. Change: bounce on the forepaws to bark; land on the feet.",
+  "waits": "keys"
  },
  "hypocaust_roaches": {
   "grade": "B",
   "pass": false,
-  "left": "heap never changes; only the grate tips and runners slide",
+  "left": "Up the Legs (hit 1.6), Scatter (hit 3.5): the heap never changes. Change: let its edge spill and close again.",
   "waits": "keys"
  },
  "pump_mule": {
   "grade": "B",
   "pass": false,
-  "left": "Double Kick: hind feet stand still, forefeet hang in the air",
+  "left": "Double Kick 1.4-1.8: hind feet stand still, forefeet hang. Change: plant the front, throw the hind pair.",
   "waits": "keys"
  },
  "bath_mistress": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "8.3 a dark leg and boot come out through the skirt front. Change: take out the step.",
+  "waits": "keys"
  },
  "cauldron_bearer": {
   "grade": "A-",
@@ -180,28 +187,35 @@
   "waits": ""
  },
  "strigil_master": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Long Scrape 0.8-1.1: fist and hook over the face. Change: wind up outside the head.",
+  "waits": "keys"
  },
  "invalid_countess": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no bottle drawn in her hand",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Ram the Pole (hit 1.7), Bottle of Boiling Water (hit 4.2), Ring for the Dog (hit 6.7), Medicine (hit 9.3) 88-92% waiting, 85-91% alike. Change: tip the chair for the ram, arm high for the bell, head back for the medicine.",
+  "waits": "keys"
  },
  "wrecker": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Wrecking Hook 4.8-5.2: the club stops over the head and never falls. Change: bring it down.",
+  "waits": "keys"
  },
  "shock_eel": {
   "grade": "B+",
   "pass": false,
-  "left": "back fin splits into open slits when it bends",
-  "waits": "3D"
+  "left": "Discharge (hit 4.4), Bite (hit 6.5): the back fin splits into open slits. Change: a dark strip behind the fin.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Discharge, Bite",
+   "drawing": "nothing behind the fin's folds",
+   "needs": "one fin along the back",
+   "way_round": "mend: a dark strip behind the fin",
+   "catches_eye": true
+  }
  },
  "storm_harpy": {
   "grade": "A-",
@@ -210,46 +224,67 @@
   "waits": ""
  },
  "tide_crab": {
-  "grade": "A-",
-  "pass": true,
-  "left": "pulley and float dip about 13 px under the floor",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "0.9-1.1, 3.1-3.6 the pulley is 13 px under the floor while the claw is held. Change: lift its bone.",
+  "waits": "keys"
  },
  "drowned_bosun": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Silver Whistle (hit 1.4) and Haul Away (hit 5.4) hold the same arm-out pose. Change: lean back and haul with the axe arm in the second.",
+  "waits": "keys"
  },
  "lantern_cow": {
   "grade": "B+",
   "pass": false,
-  "left": "foreleg crosses the muzzle and shows its blurred top edge",
-  "waits": "keys"
+  "left": "Lumbering Butt (hit 4.1): foreleg crosses the muzzle and shows its blurred top edge. Change: lift it less.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Lumbering Butt",
+   "drawing": "blurred top edge of the foreleg",
+   "needs": "a foreleg that runs up into the shoulder",
+   "way_round": "move: lift the leg less, so the lantern and hide cover the edge",
+   "catches_eye": false
+  }
  },
  "ship_breaker": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Oak Knee 2.1-2.8: forearm over nose and mouth; Strip the Hull (hit 3.4) 91% waiting. Change: drop that arm to the belt; pull the plank right back in Strip.",
+  "waits": "keys"
  },
  "storm_petrels": {
-  "grade": "A-",
-  "pass": true,
-  "left": "wings are one drawing each; pale halo round the birds",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "The Flock Pours Over (hit 1.5): no wing beats; a pale halo round each bird. Change: trim the halo; cut the wings loose onto bones.",
+  "waits": "3D",
+  "for_now": {
+   "move": "all moves",
+   "drawing": "each bird is one picture; pale halo round it",
+   "needs": "birds with two wings that beat",
+   "way_round": "mend: trim the halo and cut the wings loose onto bones",
+   "catches_eye": true
+  }
  },
  "rock_octopus": {
-  "grade": "A-",
-  "pass": true,
-  "left": "mantle tips back but does not swell",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Swell (hit 5.9): the mantle does not swell. Change: rise whole on the arms and spread them.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Swell",
+   "drawing": "the mantle is one stiff piece",
+   "needs": "a mantle that can swell",
+   "way_round": "move: rise whole on the arms and spread them",
+   "catches_eye": true
+  }
  },
  "drowned_drummer": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Beat to Quarters (hit 1.0), The Crew Still Come (hit 2.8): the sticks beat the air, not the skin; the two are 87% alike. Change: bring the sticks down onto the drum.",
+  "waits": "keys"
  },
  "cragsman": {
   "grade": "A-",
@@ -258,10 +293,10 @@
   "waits": ""
  },
  "drowned_merchant": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Hug the Strongbox (hit 0.7), Shield the Goods (hit 1.6) 82-87% waiting; Ram 2.7-2.9 the far hand leaves the box. Change: crouch right round the box in Hug; keep both hands on it.",
+  "waits": "keys"
  },
  "lighthouse_keeper": {
   "grade": "A-",
@@ -276,68 +311,89 @@
   "waits": ""
  },
  "gibbeted_wrecker": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Rattle the Cage (hit 2.2) 85% waiting; Creak in the Wind (hit 3.8) 89% like The Gibbet Is Struck (hit 5.5). Change: shake the cage hard side to side; one slow wide swing for Creak.",
+  "waits": "keys"
  },
  "strand_wife": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Ringed Fist (hit 0.8), Heavy Fist (hit 1.9), Go Through the Pockets (hit 4.2) are one push (83%). Change: bring Heavy Fist down from above; stoop for Pockets.",
+  "waits": "keys"
  },
  "warden": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "7.7-8.3 gauntlet over the visor. Change: stop the hand beside the helm.",
+  "waits": "keys"
  },
  "abbess": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Silent Sermon (hit 2.5) 87% waiting at the hit. Change: open both arms wide.",
+  "waits": "keys"
  },
  "kraken_arm": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.7-2.0 the wreck tips and its cut underside goes 20 px under the floor. Change: pin the wreck.",
+  "waits": "keys"
  },
  "pearl_diver": {
   "grade": "C+",
   "pass": false,
-  "left": "flat-cut piece behind the legs; foot through the floor",
-  "waits": "3D"
+  "left": "Leap the Line (hit 3.5): flat-cut piece behind the legs (drawing); foot through the floor. Change: erase the piece; land on the floor line.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Leap the Line",
+   "drawing": "flat-cut piece behind the legs",
+   "needs": "two whole legs",
+   "way_round": "mend: erase the piece",
+   "catches_eye": true
+  }
  },
  "thrall": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Waterlogged 4.3, 4.7: pole over the face. Black hole at the near wrist 1.3, 2.7-3.0, 4.6 (drawing). Change: hold the pole lower; fill the wrist.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Grasp, Boat Hook, Waterlogged",
+   "drawing": "black hole at the near wrist",
+   "needs": "a wrist in the cuff",
+   "way_round": "mend: fill the hole",
+   "catches_eye": true
+  }
  },
  "siren": {
-  "grade": "",
-  "pass": false,
+  "grade": "A-",
+  "pass": true,
   "left": "",
   "waits": ""
  },
  "eelkin": {
   "grade": "C+",
   "pass": false,
-  "left": "breeches split into two lumps at every running step",
-  "waits": "3D"
+  "left": "Latching Bite (hit 1.1), Tail Lash (hit 2.4): the breeches split into two lumps at each running step. Change: one leap, whole, legs still.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Latching Bite, Tail Lash",
+   "drawing": "breeches in two halves with no middle",
+   "needs": "hips and breeches in one",
+   "way_round": "move: one leap, whole, legs still",
+   "catches_eye": true
+  }
  },
  "bellringer": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Toll (hit 0.8) 88% and Dirge (hit 2.2) 80% waiting. Change: swing the whole bell wide and lean against it.",
+  "waits": "keys"
  },
  "barnacle_knight": {
-  "grade": "",
-  "pass": false,
+  "grade": "A-",
+  "pass": true,
   "left": "",
   "waits": ""
  },
@@ -350,110 +406,145 @@
  "bloated": {
   "grade": "B+",
   "pass": false,
-  "left": "square scrap of cloth on the belly in Burst",
-  "waits": "3D"
+  "left": "Burst (hit 6.2): square scrap of cloth on the belly. Change: erase it.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Burst",
+   "drawing": "square scrap of cloth on the belly",
+   "needs": "shirt and belly as separate layers",
+   "way_round": "mend: erase the scrap",
+   "catches_eye": false
+  }
  },
  "hookline": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no net drawn",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Gaff 3.0-3.4: the hook drags through the floor behind the own feet. Change: end the swing in front.",
+  "waits": "keys"
  },
  "weeping_nun": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Salt Tears (hit 1.7) and Warding Rite (hit 10.1) 86% alike; the far hand is a grey blob 1.7-2.2. Change: hold the hands out in the Rite; keep the far hand behind the veil.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Salt Tears",
+   "drawing": "the far hand is a grey blob",
+   "needs": "a finished far hand",
+   "way_round": "move: keep the hand behind the veil",
+   "catches_eye": true
+  }
  },
  "anchor_brute": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Drag to the Front (hit 4.3) ends in the pose of Anchor Swing (hit 1.7). Change: lean back and pull the anchor in along the floor.",
+  "waits": "keys"
  },
  "crab": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Hull Shell (hit 3.2) 82% waiting, 84% like Claw Crush (hit 1.4). Change: drop flat with both claws shut in front.",
+  "waits": "keys"
  },
  "choirboy": {
-  "grade": "A-",
-  "pass": true,
-  "left": "far hand's dark cut edge shows close up, Endless Wail",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "4.0-4.3 the far hand lies on the robe with no arm. Change: keep it behind the book.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Endless Wail",
+   "drawing": "a far hand with no arm",
+   "needs": "a far arm inside its sleeve",
+   "way_round": "move: keep the hand behind the book",
+   "catches_eye": true
+  }
  },
  "frozen_whaler": {
   "grade": "B-",
   "pass": false,
-  "left": "blue patch at the armpit; arm folds out of his chest",
-  "waits": "3D"
+  "left": "Harpoon on a Line (hit 1.5): blue patch at the armpit, arm folds out of the chest. Change: fill the patch; throw with the elbow lower.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Harpoon on a Line",
+   "drawing": "blue patch at the armpit",
+   "needs": "armpit and side under the arm",
+   "way_round": "mend: fill the patch in the coat's colour",
+   "catches_eye": true
+  }
  },
  "rime_gulls": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "2.1, 4.0 two gulls lie over each other as one shape. Change: part their paths.",
+  "waits": "keys"
  },
  "ice_eel": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "6.1-6.3 goes down beside the hole, body cut flat at the floor. Change: move the dive over the hole.",
+  "waits": "keys"
  },
  "deck_hand": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Cutlass 1.3-1.6: the sleeve stands up as an empty lump at the shoulder while the forearm comes out of the chest. Change: point the upper arm forward at the blow.",
+  "waits": "keys"
  },
  "walrus_brute": {
-  "grade": "A-",
-  "pass": true,
-  "left": "tusks cross for a moment in Cutlass Tusk",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "4.0-4.5 the tusks cross each other; 86% like Wall of Blubber (hit 1.5). Change: turn both tusks with the head.",
+  "waits": "keys"
  },
  "powder_monkey": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "0.7-0.9 the keg covers nose and chin. Change: wind up with the keg at the hip.",
+  "waits": "keys"
  },
  "sea_lice": {
-  "grade": "A-",
-  "pass": true,
-  "left": "strip still bobs about 8 px round the floor line",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.5, 2.2, 4.0, 4.6 the string of lice floats up to 8 px off the floor. Change: hold it on the floor line.",
+  "waits": "keys"
  },
  "capstan_gang": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.9-2.1 the cable end stands up like a rod; Brace the Bars (hit 7.1) 82% waiting. Change: keep the end on the floor; dig the feet in for Brace.",
+  "waits": "keys"
  },
  "sailmaker": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Sew Them Shut (hit 5.6) is near waiting and the same small push as Stitch in Place (hit 1.5). Change: draw the thread out long and high.",
+  "waits": "keys"
  },
  "fleet_marine": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Bayonet Ready 2.9-3.0: rifle over the mouth. Change: bring it up in front of the chest.",
+  "waits": "keys"
  },
  "galley_cook": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "What Is in the Broth (hit 4.0) and Ladle Out (hit 6.0) are one pose, near waiting. Change: bend over the pot in one, throw the ladle arm out in the other.",
+  "waits": "keys"
  },
  "ice_edge_orca": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.7-2.0, 3.8-4.0 the tail stem ends flat and hangs clear of the hole. Change: move it less, so the cut stays in the water.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Slide and Bite, Snap",
+   "drawing": "the tail stem ends in a flat cut",
+   "needs": "a tail that goes on under the water",
+   "way_round": "move: slide less, so the cut stays in the hole",
+   "catches_eye": true
+  }
  },
  "icewed_captain": {
   "grade": "A-",
@@ -464,25 +555,32 @@
  "frost_selkie": {
   "grade": "B+",
   "pass": false,
-  "left": "grey hip lump behind the cloak; two songs share one pose",
-  "waits": "keys"
+  "left": "3.8-4.1, 8.7 grey hip lump behind the cloak (drawing); Sealskin Song (hit 2.0) and Sing Louder (hit 8.3) one pose. Change: throw the head back in Louder; erase the lump.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Lunge and Bite",
+   "drawing": "grey hip lump behind the cloak",
+   "needs": "hip and tail under the cloak",
+   "way_round": "mend: erase the lump",
+   "catches_eye": true
+  }
  },
  "white_bear": {
   "grade": "B+",
   "pass": false,
-  "left": "Forepaw folds back under the jaw and never lands",
+  "left": "Forepaw 3.7-4.0: the paw folds back under the jaw and never lands. Change: put it down.",
   "waits": "keys"
  },
  "ships_surgeon": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Bow Saw 1.0-1.3, Take the Arm 8.6-9.1: the blue sleeve stands up as a lump at the neck while the forearm comes out of the chest; saw over the brow 0.8. Change: point the upper arm down and forward at the blow.",
+  "waits": "keys"
  },
  "slag_slave": {
   "grade": "B",
   "pass": false,
-  "left": "chain pokes through the floor; Drag the Chain barely moves",
+  "left": "Chain Swing 1.5-1.9: chain through the floor, no hand on it; Drag the Chain (hit 5.7) barely moves. Change: lean back and haul, and let the ball follow.",
   "waits": "keys"
  },
  "bronze_automaton": {
@@ -530,26 +628,33 @@
  "nail_wife": {
   "grade": "B-",
   "pass": false,
-  "left": "cut boot top outside the skirt; hammer hidden behind her head",
-  "waits": "keys"
+  "left": "Cut boot top outside the skirt (drawing); Hammer a Nail (hit 4.3): hammer hidden behind the head. Change: take out the step; lift the hammer in front.",
+  "waits": "keys",
+  "for_now": {
+   "move": "steps",
+   "drawing": "cut boot top outside the skirt",
+   "needs": "legs under the skirt",
+   "way_round": "move: take out the step",
+   "catches_eye": true
+  }
  },
  "guild_warden": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.0-1.3, 3.6 the near hand is beside the rod, not on it. Change: tie the hand to the rod.",
+  "waits": "keys"
  },
  "automaton_tender": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "7.7-7.8 pole and arm jump within two frames. Change: add three frames between.",
+  "waits": "keys"
  },
  "hearth_cat": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Spitting Leap (hit 0.9) never leaves the floor, 89% waiting; Arch the Back (hit 2.2) 85% like it. Change: make it jump, whole.",
+  "waits": "keys"
  },
  "cyclops_smith": {
   "grade": "A-",
@@ -558,28 +663,35 @@
   "waits": ""
  },
  "talos_sentinel": {
-  "grade": "A-",
-  "pass": true,
-  "left": "Stomp's hold is 87% like Round Shield",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Stomp (hit 6.2) 87% like Round Shield (hit 1.3). Change: lift the knee high and lower the shield.",
+  "waits": "keys"
  },
  "wire_drawer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Longer Wire (hit 3.4) and Wire to the Back (hit 6.0) 84% alike. Change: send the second over the head.",
+  "waits": "keys"
  },
  "dray_horse": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Sparks Across the Rank (hit 4.2) 87% waiting; Rear and Crash (hit 1.7) and Trample (hit 6.5) 85% alike. Change: kick out with a hoof for Sparks.",
+  "waits": "keys"
  },
  "root_horror": {
   "grade": "B+",
   "pass": false,
-  "left": "dark pointed end about 20 px under the soil",
-  "waits": "keys"
+  "left": "Root Grasp (hit 2.0): dark pointed end 20 px under the soil. Change: shorten or hide that root.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Root Grasp",
+   "drawing": "dark pointed root end",
+   "needs": "roots that go into the soil",
+   "way_round": "cover: lay the soil heap over it",
+   "catches_eye": true
+  }
  },
  "flower_strewer": {
   "grade": "A-",
@@ -588,40 +700,47 @@
   "waits": ""
  },
  "fungal_husk": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Spore Burst (hit 3.7) 86% waiting. Change: throw the arms wide and the chest out.",
+  "waits": "keys"
  },
  "the_gardener": {
   "grade": "B+",
   "pass": false,
-  "left": "far hand comes off the shears' handle",
+  "left": "1.6, 2.6-4.2 far hand off the shears. Change: tie it to the handle.",
   "waits": "keys"
  },
  "blight_dryad": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.9-2.3 the near arm lies on the own belly at the blow. Change: reach past the body.",
+  "waits": "keys"
  },
  "ladys_fool": {
   "grade": "A-",
   "pass": true,
-  "left": "",
+  "left": "Touch-up: the near shoulder rides up over the cheek for two frames at 4.0.",
   "waits": ""
  },
  "truffle_boar": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Root for Truffles (hit 9.1) 96% waiting; Tusking Charge (hit 1.6) and Trample (hit 6.2) 93% alike. Change: push the snout into the ground; rear for Trample.",
+  "waits": "keys"
  },
  "spore_deer": {
   "grade": "B-",
   "pass": false,
-  "left": "thigh ends in a flat cut edge; Bolt is a hop",
-  "waits": "3D"
+  "left": "Antler Rake (hit 1.4): the thigh ends in a flat cut edge (drawing); Bolt (hit 5.6) is a hop. Change: fur over the edge; a real bound for Bolt.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Antler Rake",
+   "drawing": "flat cut edge of the thigh",
+   "needs": "a thigh that runs up into the rump",
+   "way_round": "mend: fill the edge with fur",
+   "catches_eye": true
+  }
  },
  "thorn_knight": {
   "grade": "A-",
@@ -644,14 +763,21 @@
  "blight_snails": {
   "grade": "B+",
   "pass": false,
-  "left": "Into the Shell hardly happens, 87-89% waiting",
-  "waits": "3D"
+  "left": "Into the Shell (hit 6.3): 87-89% waiting, the snails cannot go in. Change: lower them behind the shells' rims.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Into the Shell",
+   "drawing": "snails and shells are one piece",
+   "needs": "snails that draw back into their shells",
+   "way_round": "move: lower the snails behind the shells' rims",
+   "catches_eye": true
+  }
  },
  "mole_catcher": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Mole Trap (hit 3.0) 82% waiting. Change: kneel to set the trap.",
+  "waits": "keys"
  },
  "pond_swan": {
   "grade": "A-",
@@ -662,38 +788,52 @@
  "orchard_picker": {
   "grade": "B",
   "pass": false,
-  "left": "dark patch round the throwing hand in the cut-out",
-  "waits": "3D"
+  "left": "Rotten Fruit (hit 1.6): dark patch round the throwing hand. Change: clean the cut-out.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Rotten Fruit",
+   "drawing": "dark patch round the throwing hand",
+   "needs": "a clean hand with the fruit in it",
+   "way_round": "mend: clean the cut-out",
+   "catches_eye": true
+  }
  },
  "beekeeper": {
-  "grade": "A-",
-  "pass": true,
-  "left": "loose straw behind the veil; no knife drawn in hand",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "5.2, 6.0 loose straw shows behind the veil. Change: turn the head less, or erase the straw.",
+  "waits": "keys",
+  "for_now": {
+   "move": "5.2, 6.0",
+   "drawing": "loose straw behind the veil",
+   "needs": "hat and veil whole all round",
+   "way_round": "mend: erase the straw",
+   "catches_eye": false
+  }
  },
  "spire_wasps": {
-  "grade": "",
-  "pass": false,
-  "left": "",
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-up: the swarm is one clump at 1.2.",
   "waits": ""
  },
  "venom_spider": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Drop and Bite (hit 0.9) and Paralysing Bite (hit 2.9) are one swing. Change: drop from above in the first.",
+  "waits": "keys"
  },
  "puppet_host": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Jerking Staff 0.8-1.0 arm over the eye; Spores (hit 1.8) 80% waiting; staff foot under the floor 3.6-3.8. Change: lift the staff outside the head.",
+  "waits": "keys"
  },
  "galvanic_beetle": {
-  "grade": "A-",
-  "pass": true,
-  "left": "Release is 82% like Charged Horn",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Release the Charge (hit 5.9) 86% waiting. Change: open the wing cases and lift the horn.",
+  "waits": "keys"
  },
  "hive_drone": {
   "grade": "A-",
@@ -702,22 +842,22 @@
   "waits": ""
  },
  "dowser": {
-  "grade": "",
-  "pass": false,
-  "left": "",
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-up: the pendulum swings up loose, 2.1-3.0.",
   "waits": ""
  },
  "struck_shepherd": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Sling Stone (hit 4.0) is Crook Hook again; Herd the Flock (hit 1.6) and Cracked Bell (hit 2.7) hardly move. Change: give Sling Stone an overhand throw and the other two a full body turn.",
+  "waits": "keys"
  },
  "highwayman": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Crossbow Bolt (hit 1.2) 83% waiting, Twitching Trigger (hit 2.9) the same shot; front boot hangs in the air 4.4. Change: real kick-back to the first; keep the boot down.",
+  "waits": "keys"
  },
  "tinker": {
   "grade": "A-",
@@ -728,38 +868,38 @@
  "road_warden": {
   "grade": "A-",
   "pass": true,
-  "left": "irons stay on the belt (drawing)",
+  "left": "",
   "waits": ""
  },
  "spire_termites": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Venom Spray (hit 1.6) 94%, Soldier Bite (hit 6.0) 88% waiting. Change: tip the heap back and throw it forward.",
+  "waits": "keys"
  },
  "antlion": {
-  "grade": "A-",
-  "pass": true,
-  "left": "legs pop back in one or two frames; feet briefly under sand",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "2.8, 7.4 legs pop in and out. Change: lower them under the sand over four frames.",
+  "waits": "keys"
  },
  "mantis_duelist": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Scythes over the eyes in the wind-ups, 0.6, 1.7-1.9, 2.6. Change: cock them outside the head.",
+  "waits": "keys"
  },
  "brood_mother": {
   "grade": "B+",
   "pass": false,
-  "left": "Hatch is 86-90% waiting throughout",
+  "left": "Hatch (hit 5.5) moves now, but is the belly lift of Spiderlings (hit 3.4) again (87%); Brood Bite (hit 0.8) 88% waiting. Change: shake the belly low, side to side; lunge in the bite.",
   "waits": "keys"
  },
  "courier": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "The Broken Seal (hit 2.5) 83% waiting; Riding Crop 0.8-0.9 stops on the own horse's head. Change: swing the crop past the horse; lift the letter high.",
+  "waits": "keys"
  },
  "road_centipede": {
   "grade": "A-",
@@ -770,20 +910,27 @@
  "bog_body": {
   "grade": "B+",
   "pass": false,
-  "left": "square brown slab stands up behind the back when leaning",
-  "waits": "3D"
+  "left": "Peat Claw (hit 1.2), Drag Under (hit 3.3): brown slab stands up behind the back. Change: erase or trim it.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Peat Claw, Drag Under",
+   "drawing": "brown slab behind the back",
+   "needs": "a back of its own",
+   "way_round": "mend: trim or erase the slab",
+   "catches_eye": true
+  }
  },
  "fen_hag": {
-  "grade": "A-",
-  "pass": true,
-  "left": "nose touches her wrist in Poison the Water",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.6-1.9 and 6.1-6.6: fist over the nose. Change: lower the wrist below the chin.",
+  "waits": "keys"
  },
  "mire_toad": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no tongue drawn",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Tongue (hit 1.4) 91%, Poison Spit (hit 3.6) 92% waiting, 95% alike. Change: a hop forward for one, head back and throw for the other.",
+  "waits": "keys"
  },
  "leech_swarm": {
   "grade": "A-",
@@ -794,8 +941,15 @@
  "fen_lurker": {
   "grade": "B",
   "pass": false,
-  "left": "round cut tail stump shows as it settles",
-  "waits": "3D"
+  "left": "Ambush (hit 1.7), Sink (hit 6.1): round cut tail stump shows. Change: hide the tail piece outside Death Roll.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Ambush, Sink",
+   "drawing": "round cut tail stump",
+   "needs": "a tail whole to its tip",
+   "way_round": "move: hide the tail piece outside Death Roll",
+   "catches_eye": true
+  }
  },
  "eel_catcher": {
   "grade": "A-",
@@ -804,52 +958,66 @@
   "waits": ""
  },
  "stilt_fowler": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no sling drawn",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Decoy 3.6-4.1: net over the eye. Change: hold the net a hand lower.",
+  "waits": "keys"
  },
  "turf_wife": {
   "grade": "B+",
   "pass": false,
-  "left": "staff's top lies on her mouth between moves",
+  "left": "The staff's top lies on the mouth between moves. Change: carry the staff a hand lower.",
   "waits": "keys"
  },
  "frog_catcher": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Empty the Sack (hit 4.6) near waiting; the sack is never emptied. Change: swing the sack over the shoulder to the front.",
+  "waits": "keys"
  },
  "lantern_gnats": {
   "grade": "B+",
   "pass": false,
-  "left": "cloud comes over as one picture with the lantern's hole",
-  "waits": "keys"
+  "left": "Pour off the Lantern (hit 1.6): the cloud comes over as one picture with the lantern's hole in it. Change: fill the cloud.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Pour off the Lantern",
+   "drawing": "the lantern's shape is a hole in the cloud",
+   "needs": "a cloud of single gnats",
+   "way_round": "mend: fill the hole with gnats",
+   "catches_eye": true
+  }
  },
  "sin_eater": {
-  "grade": "A-",
-  "pass": true,
-  "left": "the ale is still the loaf (drawing)",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Eat the Sin (hit 1.4) and Funeral Feast (hit 4.1) 91% alike. Change: end Feast with the loaf held high.",
+  "waits": "keys"
  },
  "leech_barber": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no razor drawn",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Let Blood (hit 3.1) 84% and Feed the Leeches (hit 6.5) 86% waiting. Change: reach right out in the first, bend low over the jar in the second.",
+  "waits": "keys"
  },
  "bog_troll": {
-  "grade": "below A-",
+  "grade": "B",
   "pass": false,
-  "left": "elbows end in round cut stumps, Smash and Peat Slabs",
-  "waits": "3D"
+  "left": "Overhead Smash (hit 1.8) 1.1-1.6, Shrug Off (hit 8.6): shoulders and elbows end in round cut caps, clear of the body. Change: lift the arms less and turn the caps behind the turf.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Overhead Smash, Shrug Off",
+   "drawing": "round cut caps at shoulders and elbows",
+   "needs": "arms joined under the moss",
+   "way_round": "move: lift the arms less, caps behind the turf",
+   "catches_eye": true
+  }
  },
  "coven_mother": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Knot the Cord (hit 4.2) and Tend the Coven (hit 6.5) are the same bow. Change: lift both hands with the cord in the first.",
+  "waits": "keys"
  },
  "tithe_reeve": {
   "grade": "A-",
@@ -858,10 +1026,10 @@
   "waits": ""
  },
  "midden_sow": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Charge (hit 1.6) and Gore (hit 6.2) 89% alike; Trample (hit 3.9) 85%, Wallow (hit 8.4) 87% waiting. Change: Gore tosses the head up; Wallow goes down on its side.",
+  "waits": "keys"
  },
  "gas_miner": {
   "grade": "A-",
@@ -870,10 +1038,10 @@
   "waits": ""
  },
  "brimstone_toad": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no tongue drawn",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Tongue (hit 1.4), Burning Slime (hit 3.8), Brimstone Sweat (hit 6.2) 90-95% waiting, 87-93% alike. Change: a hop, a head-back spit, and a low swell.",
+  "waits": "keys"
  },
  "fuse_imp": {
   "grade": "A-",
@@ -882,39 +1050,39 @@
   "waits": ""
  },
  "pit_crawler": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Coil 3.2-3.8: the head folds under until the jaws stand over the own back; feelers through the floor. Change: stop the head turn half-way.",
+  "waits": "keys"
  },
  "canary_priest": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Warding Rite 10.8-11.4: a dark knee stands out before the robe with no leg under it. Change: kneel less.",
+  "waits": "keys"
  },
  "gas_burner": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Shuffle Forward (hit 2.8) 84% like Pole Jab (hit 4.7), and nothing shuffles. Change: move the whole figure forward on the knee.",
+  "waits": "keys"
  },
  "pit_boy": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Burning Ore 1.7-1.9: arm over chin and mouth. Change: throw from below the chin.",
+  "waits": "keys"
  },
  "timberman": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "3.3-4.0 the beam covers the mouth. Change: carry it at shoulder height, behind the head.",
+  "waits": "keys"
  },
  "gallery_rats": {
   "grade": "B",
   "pass": false,
-  "left": "rats hang in the air stiff; heap lifts off the box",
+  "left": "Pour Over 1.2-1.9, 3.3: stiff rats hang in the air, the heap lifts off the box. Change: drop them along the slope, touching.",
   "waits": "keys"
  },
  "weighman": {
@@ -924,22 +1092,22 @@
   "waits": ""
  },
  "lamp_room_girl": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Everyone Takes One (hit 3.3) and Thrown Lamp (hit 5.2) 87% alike. Change: throw the second overhand.",
+  "waits": "keys"
  },
  "tub_hurrier": {
   "grade": "B+",
   "pass": false,
-  "left": "rear boot over the front wheel; chain short of the hook",
+  "left": "Drag the Burning Tub (hit 2.2): rear boot over the front wheel; chain short of the hook. Change: step behind the wheel; end the chain on the hook.",
   "waits": "keys"
  },
  "powder_ogre": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Eat Powder (hit 7.1) 86% waiting. Change: throw the head back and tip the keg up.",
+  "waits": "keys"
  },
  "miasma_matriarch": {
   "grade": "A-",
@@ -948,16 +1116,16 @@
   "waits": ""
  },
  "mounted_overseer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no cudgel drawn; whip shows a corner when stretched",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Drive the Shift (hit 5.4) 84% waiting. Change: whip arm right up, pony rearing.",
+  "waits": "keys"
  },
  "shrine_bearer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Bless the Gas (hit 1.9), Holy Smoke (hit 7.0), Warding Rite (hit 14.5) are one lean back; staff foot under the floor 8.9. Change: raise the staff in one and kneel in another.",
+  "waits": "keys"
  },
  "recanter": {
   "grade": "A-",
@@ -980,13 +1148,20 @@
  "questioner": {
   "grade": "B",
   "pass": false,
-  "left": "far arm ends in an open black hole; two moves alike",
-  "waits": "3D"
+  "left": "Every Iron in the Fire (hit 4.1), The Tongs (hit 6.7): the far arm ends in an open black hole (drawing); two moves alike. Change: fill the end; bring the Tongs down from above.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Every Iron in the Fire, The Tongs",
+   "drawing": "open black end of the far arm",
+   "needs": "a far arm with its shoulder",
+   "way_round": "mend: fill the end with the sleeve's colour",
+   "catches_eye": true
+  }
  },
  "bellows_sister": {
   "grade": "B",
   "pass": false,
-  "left": "Fire-Iron matches Hard Pump; Feed the Fire close to waiting",
+  "left": "Fire-Iron (hit 6.2) matches Hard Pump (hit 1.7); Feed the Fire (hit 4.2) near waiting. Change: thrust low in one, stoop and throw in the other.",
   "waits": "keys"
  },
  "ash_penitent": {
@@ -998,8 +1173,15 @@
  "cinder_hound": {
   "grade": "B+",
   "pass": false,
-  "left": "thigh's square top edge shows over the ribs",
-  "waits": "3D"
+  "left": "Ember Bite (hit 2.8), Cinder Maul (hit 4.3): the thigh's square top edge over the ribs. Change: cover it with fur.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Ember Bite, Cinder Maul",
+   "drawing": "square top edge of the thigh",
+   "needs": "a thigh under the coat",
+   "way_round": "mend: fur over the edge",
+   "catches_eye": true
+  }
  },
  "censer_deacon": {
   "grade": "A-",
@@ -1014,28 +1196,42 @@
   "waits": ""
  },
  "pyre_knight": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "4.1-4.5 the mace ends behind the own torch and shield. Change: land it past the shield.",
+  "waits": "keys"
  },
  "belfry_bats": {
   "grade": "B",
   "pass": false,
-  "left": "each bat is one stiff picture; they pile into a heap",
-  "waits": "3D"
+  "left": "The Swirl Dives (hit 1.5): each bat one stiff picture; they pile into a heap. Change: cut the wings onto bones; spread the heap.",
+  "waits": "3D",
+  "for_now": {
+   "move": "both moves",
+   "drawing": "each bat is one picture, wings drawn on",
+   "needs": "bats with two wings that beat",
+   "way_round": "mend: cut the wings loose onto bones",
+   "catches_eye": true
+  }
  },
  "familiar": {
   "grade": "B-",
   "pass": false,
-  "left": "log sinks through the floor; foreleg stump over the shoulder",
-  "waits": "3D"
+  "left": "Rearing Butt (hit 1.2): foreleg stump over the shoulder (drawing); the log sinks through the floor. Change: tip less; lay the log on the floor.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Rearing Butt",
+   "drawing": "foreleg stump over the shoulder",
+   "needs": "a foreleg under the shoulder",
+   "way_round": "move: tip less",
+   "catches_eye": true
+  }
  },
  "faggot_bearer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "hatchet stays on the belt (drawing)",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Shoulder the Load (hit 4.1) is near waiting for a whole second. Change: sink under the load, then heave it up.",
+  "waits": "keys"
  },
  "scold": {
   "grade": "A-",
@@ -1052,8 +1248,15 @@
  "charred_destrier": {
   "grade": "B+",
   "pass": false,
-  "left": "raised foreleg shows its flat cut top in Head Toss",
-  "waits": "3D"
+  "left": "Head Toss (hit 4.9): the raised foreleg shows its flat cut top. Change: raise the body less, so the cloth covers it.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Head Toss",
+   "drawing": "flat cut top of the foreleg",
+   "needs": "a foreleg under the cloth",
+   "way_round": "move: raise the body less, so the cloth covers it",
+   "catches_eye": true
+  }
  },
  "rime_thrall": {
   "grade": "A-",
@@ -1064,8 +1267,15 @@
  "magma_hound": {
   "grade": "C+",
   "pass": false,
-  "left": "black shard at belly and rump; haunch opens dark",
-  "waits": "3D"
+  "left": "Burning Bite (hit 1.2), Lunge (hit 2.7): black shard at belly and rump, haunch opens dark. Change: erase the shard; whole-figure leap, legs still.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Burning Bite, Lunge",
+   "drawing": "black shard at belly and rump",
+   "needs": "belly and haunches whole",
+   "way_round": "mend: erase the shard, then leap whole with the legs still",
+   "catches_eye": true
+  }
  },
  "obsidian_maiden": {
   "grade": "A-",
@@ -1082,37 +1292,51 @@
  "fissure_worm": {
   "grade": "B+",
   "pass": false,
-  "left": "mouth lies beside the pipe; ring looks like a closed dome",
-  "waits": "3D"
+  "left": "Burst from the Ice (hit 1.9), Burrow (hit 6.4): the mouth lies beside the pipe; the ring looks like a closed dome. Change: open the ring's top and come out of it.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Burst from the Ice, Burrow",
+   "drawing": "a ring drawn closed, no open pipe",
+   "needs": "an ice pipe open at the top",
+   "way_round": "mend: open the ring's top",
+   "catches_eye": true
+  }
  },
  "fire_setter": {
-  "grade": "",
-  "pass": false,
-  "left": "",
+  "grade": "A-",
+  "pass": true,
+  "left": "Touch-up: the bucket stays in the hand after the throw.",
   "waits": ""
  },
  "skald": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Another Verse (hit 0.9), The Last Verse (hit 2.3), Warding Rite (hit 4.3) 82-92% alike, 84-89% waiting. Change: Last Verse with the head thrown back and an arm up; Ward crouched.",
+  "waits": "keys"
  },
  "mead_bearer": {
   "grade": "B-",
   "pass": false,
-  "left": "cut sleeve end at the elbow; thigh through the skirt",
-  "waits": "keys"
+  "left": "Fill the Horns (hit 3.8): cut sleeve end at the elbow (drawing); thigh through the skirt. Change: open the elbow; step shorter.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Fill the Horns",
+   "drawing": "cut sleeve end at the elbow",
+   "needs": "a whole sleeve",
+   "way_round": "move: open the elbow",
+   "catches_eye": true
+  }
  },
  "ore_hauler": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Lean into the Harness (hit 1.5) near waiting, Heave the Sledge Round (hit 4.6) much the same. Change: throw the body right forward in Lean; swing round in Heave.",
+  "waits": "keys"
  },
  "snow_hare": {
   "grade": "B",
   "pass": false,
-  "left": "Hind Kick has no kick; feet under the floor",
+  "left": "Hind Kick 4.2-4.4 has no kick; feet under the floor 2.4, 3.8-4.1. Change: throw both hind feet out.",
   "waits": "keys"
  },
  "pit_adder": {
@@ -1124,20 +1348,27 @@
  "glacier_wolverine": {
   "grade": "B",
   "pass": false,
-  "left": "dark foreleg stump over the white fur",
-  "waits": "3D"
+  "left": "Tearing Bite (hit 1.1), Lunge (hit 2.7): dark foreleg stump over white fur. Change: put white fur over it.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Tearing Bite, Lunge",
+   "drawing": "dark stump of the foreleg",
+   "needs": "a foreleg under the fur",
+   "way_round": "mend: white fur over the stump",
+   "catches_eye": true
+  }
  },
  "jotun_thane": {
-  "grade": "A-",
-  "pass": true,
-  "left": "fist crosses the face for three frames of the downswing",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "4.5-5.1, 7.3-8.0, 9.6-10.3: far fist held over the mouth. Change: keep that fist at the belt.",
+  "waits": "keys"
  },
  "twin_seeress": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Rime Face 1.7-1.9, Two Voices 3.7-4.1: the ice staff swings across the own neck. Change: swing it in front, below the chin.",
+  "waits": "keys"
  },
  "berserker": {
   "grade": "A-",
@@ -1146,106 +1377,155 @@
   "waits": ""
  },
  "musk_ox": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Horn-Boss Charge (hit 1.6) and Stampede (hit 3.9) 84% alike; Close the Herd (hit 6.2), Shake the Ice (hit 9.3) 83-87% waiting. Change: toss the horns up in one, a wide shake in the last.",
+  "waits": "keys"
  },
  "hollow_wanderer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "5.1-5.6: crook held back to front, then whips through the legs. Change: bring it round in front.",
+  "waits": "keys"
  },
  "silence_stag": {
   "grade": "B+",
   "pass": false,
-  "left": "small dark ring floats under the belly; erase from the cut-out",
-  "waits": "3D"
+  "left": "Silent Charge (hit 1.5): small dark ring under the belly. Change: erase it.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Silent Charge",
+   "drawing": "stray dark ring under the belly",
+   "needs": "nothing but the clean body",
+   "way_round": "mend: erase the ring",
+   "catches_eye": false
+  }
  },
  "starless_eye": {
   "grade": "B+",
   "pass": false,
-  "left": "grey socket stands up behind the closing lids",
-  "waits": "3D"
+  "left": "Blink (hit 3.5), Cold Ray (hit 6.1): grey socket stands up behind the closing lids. Change: never close the lids fully.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Blink, Cold Ray",
+   "drawing": "grey socket behind the lids",
+   "needs": "lids that close over a round eye",
+   "way_round": "move: never close the lids fully",
+   "catches_eye": true
+  }
  },
  "frozen_saint": {
-  "grade": "A-",
-  "pass": true,
-  "left": "cape end hangs about 15 px under the floor",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "From 4.2 the cape end is 15 px under the floor. Change: lift the cape's bone.",
+  "waits": "keys"
  },
  "rime_shade": {
   "grade": "B+",
   "pass": false,
-  "left": "lower body's round top shows behind the back",
-  "waits": "3D"
+  "left": "Long Shadow (hit 5.5): the lower body's round top shows behind the back. Change: bend less.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Long Shadow",
+   "drawing": "round top of the lower body",
+   "needs": "a waist",
+   "way_round": "move: bend less",
+   "catches_eye": true
+  }
  },
  "ice_fisher": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "0.7 and 1.6: steps while sitting, boot in the hole; Jigging Stick (hit 2.8) 89-92% waiting. Black hole at the far cuff (drawing). Change: keep the boots still and lift the rod high.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Jerk the Line",
+   "drawing": "black hole at the far cuff",
+   "needs": "a wrist in the cuff",
+   "way_round": "mend: fill the hole",
+   "catches_eye": true
+  }
  },
  "hush_child": {
-  "grade": "A-",
-  "pass": true,
-  "left": "low corner hangs about 10 px above the floor",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "4.2, 6.3 the whole board tips 10 px or more off the snow. Change: tilt the child, not the board.",
+  "waits": "keys"
  },
  "lemming_drift": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "0.9-1.1, 2.1-2.4: the heap shifts as plates, background shows through its holes (drawing); Gnaw (hit 0.8) 88% waiting. Change: move the heap whole; push it well forward in Gnaw.",
+  "waits": "keys",
+  "for_now": {
+   "move": "both moves",
+   "drawing": "holes in the heap show dark backing and background",
+   "needs": "single lemmings",
+   "way_round": "mend: fill the holes with fur",
+   "catches_eye": true
+  }
  },
  "lead_dog": {
-  "grade": "A-",
-  "pass": true,
-  "left": "loose spikes of fur show behind the haunch",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.0, 2.4 loose spikes of fur stand behind the haunch. Change: erase them from the cut-out.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Lunge and Bite, Drag",
+   "drawing": "stray spikes of fur behind the haunch",
+   "needs": "a haunch whole under the harness",
+   "way_round": "mend: erase the spikes",
+   "catches_eye": false
+  }
  },
  "sledge_hauler": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Slip Back 2.4-2.5 both snowshoes off the ground; 1.3 foot under the tipped sledge. Change: keep one shoe down.",
+  "waits": "keys"
  },
  "silent_singers": {
-  "grade": "",
+  "grade": "B-",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "A Song No One Hears (hit 0.9), Full Voice (hit 2.2), Rocking (hit 3.3) 90-96% waiting and alike. Change: give each its own big pose, heads back, bowed low, leaning side to side.",
+  "waits": "keys"
  },
  "snow_house_builder": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Bring It Down 1.9-2.4: the block covers the face and never comes down. Change: lift it over the head, then drop it.",
+  "waits": "keys"
  },
  "pale_hunter": {
   "grade": "C+",
   "pass": false,
-  "left": "drawing arm folds wrongly behind the shoulder; no spear drawn",
-  "waits": "3D"
+  "left": "Arrow at the Warm (hit 1.7): the drawing arm folds wrongly behind the shoulder; no spear for Hunting Spear (hit 4.3). Change: keep the arm near its drawn pose.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Arrow at the Warm, Hunting Spear",
+   "drawing": "an arm that only fits its drawn pose; no spear",
+   "needs": "a far shoulder and elbow; a spear",
+   "way_round": "move: keep the arm near its drawn pose, and lean the body",
+   "catches_eye": true
+  }
  },
  "void_mammoth": {
-  "grade": "A-",
-  "pass": true,
-  "left": "single frames of Shake It Off still 81-88% waiting",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Trample (hit 1.2) 89%, Shake It Off (hit 3.4) 86% waiting. Change: rear for one, swing the head wide for the other.",
+  "waits": "keys"
  },
  "drum_seer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "6.8-7.1 the beater flips over between two frames. Change: turn it over four frames or more.",
+  "waits": "keys"
  },
  "voiceless_chief": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "The Baton Points (hit 1.7) and Baton Strike (hit 8.9) 84% alike. Change: bring Strike down from above.",
+  "waits": "keys"
  },
  "rift_hound": {
   "grade": "A-",
@@ -1260,16 +1540,30 @@
   "waits": ""
  },
  "rift_leviathan": {
-  "grade": "A-",
-  "pass": true,
-  "left": "dark tip of the back loop shows below the neck",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.7-2.0, 6.9-7.3 a loose loop end shows behind the neck (drawing); Tear the Sky (hit 4.5) 84% waiting. Change: keep the neck over the loop; open the jaws and rear for Tear.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Lunge, Gold Teeth",
+   "drawing": "a back loop with a loose end",
+   "needs": "one unbroken neck and body",
+   "way_round": "move: keep the neck in front of the loop end",
+   "catches_eye": true
+  }
  },
  "recording_angel": {
-  "grade": "A-",
-  "pass": true,
-  "left": "the book never closes (drawing)",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Close the Book (hit 8.9): the book never closes. Change: turn the whole book down against the chest.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Close the Book",
+   "drawing": "the open book is one piece",
+   "needs": "a book with two covers on a hinge",
+   "way_round": "move: turn the whole book down against the chest, out of sight",
+   "catches_eye": true
+  }
  },
  "weigher_of_souls": {
   "grade": "A-",
@@ -1278,10 +1572,10 @@
   "waits": ""
  },
  "fallen_angel": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Smite 3.0-3.2: hilt and fist over the eyes. Change: wind up behind the head.",
+  "waits": "keys"
  },
  "storm_shade": {
   "grade": "A-",
@@ -1296,10 +1590,17 @@
   "waits": ""
  },
  "skywreck_knight": {
-  "grade": "below A-",
+  "grade": "B",
   "pass": false,
-  "left": "far forearm joined to nothing in Aegis",
-  "waits": "3D"
+  "left": "Aegis 1.0-2.0: the far forearm stands before the shield, joined to nothing. Change: keep it behind the shield.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Aegis",
+   "drawing": "far forearm with no upper arm",
+   "needs": "a whole shield arm",
+   "way_round": "move: keep the forearm behind the shield",
+   "catches_eye": true
+  }
  },
  "porter_of_heaven": {
   "grade": "A-",
@@ -1320,16 +1621,30 @@
   "waits": ""
  },
  "scorched_doves": {
-  "grade": "A-",
-  "pass": true,
-  "left": "wings are one drawing each",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "The Flock Dives (hit 1.5): each bird is one stiff picture, no wing beats. Change: cut the wings loose onto bones.",
+  "waits": "3D",
+  "for_now": {
+   "move": "all moves",
+   "drawing": "each bird is one picture, wings drawn on",
+   "needs": "birds with two wings that beat",
+   "way_round": "mend: cut the wings loose onto bones",
+   "catches_eye": true
+  }
  },
  "throne_lion": {
-  "grade": "A-",
-  "pass": true,
-  "left": "Haunches Resettle is 81-82% waiting",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.6-1.9, 3.7 the hind leg parts from the haunch (drawing); The Haunches Resettle (hit 3.8) 81-82% waiting. Change: lift the leg less; sit down lower for Resettle.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Pounce, The Haunches Resettle",
+   "drawing": "nothing between hind leg and haunch",
+   "needs": "a hind leg joined to the haunch",
+   "way_round": "move: lift the leg less",
+   "catches_eye": true
+  }
  },
  "rift_crawler": {
   "grade": "A-",
@@ -1340,18 +1655,18 @@
  "star_lighter": {
   "grade": "A-",
   "pass": true,
-  "left": "",
+  "left": "Touch-up: the staff lies across the throat, 6.0-7.2.",
   "waits": ""
  },
  "stopped_pilgrim": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Staff Blow 1.9-2.1: the staff head lies over the own face. Change: wind up behind the shoulder.",
+  "waits": "keys"
  },
  "clock_sentry": {
-  "grade": "",
-  "pass": false,
+  "grade": "A-",
+  "pass": true,
   "left": "",
   "waits": ""
  },
@@ -1368,64 +1683,78 @@
   "waits": ""
  },
  "frozen_halberdier": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "0.7, 4.5, 5.8, 6.7: the halberd crosses the face on every return and wind-up. Change: carry it back on the far side of the helm.",
+  "waits": "keys"
  },
  "ephemeris_clerk": {
-  "grade": "",
+  "grade": "B",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Write into the Table (hit 1.0) and The Long Sums (hit 3.1) 94-96% alike, near waiting; the quill floats off the hand 1.6-1.8. Change: run the quill down the long page in Sums; keep the quill in the fingers.",
+  "waits": "keys"
  },
  "college_tortoise": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Slow Crushing Bite (hit 1.9), Into the Shell (hit 3.7), The Long Pause (hit 6.9) 89-93% waiting. Change: neck right out in the bite; head and legs right in for the shell.",
+  "waits": "keys"
  },
  "patroness": {
-  "grade": "A-",
-  "pass": true,
-  "left": "no cane drawn",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Through the Spyglass (hit 1.7) is near waiting. Change: step back, then lean far into the glass.",
+  "waits": "keys"
  },
  "patroness_monkey": {
   "grade": "B",
   "pass": false,
-  "left": "Leap is the sitting figure lifted whole; legs never open",
-  "waits": "3D"
+  "left": "Leap and Bite (hit 1.0): the sitting figure is lifted whole, legs never open. Change: a calmer scuttle forward.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Leap and Bite",
+   "drawing": "both legs in one piece with the seat",
+   "needs": "two free legs",
+   "way_round": "move: a calmer scuttle forward",
+   "catches_eye": true
+  }
  },
  "speculum_bearer": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "The Mirror Flashes (hit 6.7) 83% waiting. Change: lift the mirror over the head.",
+  "waits": "keys"
  },
  "clock_jack": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Hold the Hammer (hit 5.7) 84-85% like both other moves. Change: hold the hammer low across the body.",
+  "waits": "keys"
  },
  "gate_mastiff": {
   "grade": "B+",
   "pass": false,
-  "left": "hind paw through the chain block; brown wedge under the belly",
-  "waits": "3D"
+  "left": "Chain-Length Bite (hit 1.2): brown wedge under the belly (drawing); hind paw through the chain block. Change: erase the wedge; keep the paw off the block.",
+  "waits": "keys",
+  "for_now": {
+   "move": "Chain-Length Bite, Lunge",
+   "drawing": "brown wedge under the belly",
+   "needs": "a clean belly and chain",
+   "way_round": "mend: erase the wedge",
+   "catches_eye": true
+  }
  },
  "horologist": {
-  "grade": "",
+  "grade": "B-",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "Click of the Watch (hit 1.0), Wind the Watch (hit 2.3), Rewind (hit 3.7), Turn Back the Hands (hit 5.2) 84-96% alike and waiting; the spheres never turn. Change: give Wind and Turn Back their own clip, and turn the spheres.",
+  "waits": "keys"
  },
  "rime_colossus": {
-  "grade": "A-",
-  "pass": true,
-  "left": "Rewinding is 81% waiting",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "Rewinding (hit 9.5) 88% waiting. Change: turn the whole body back against the blow.",
+  "waits": "keys"
  },
  "gin_ox": {
   "grade": "A-",
@@ -1434,28 +1763,35 @@
   "waits": ""
  },
  "rodwarden": {
-  "grade": "",
+  "grade": "B+",
   "pass": false,
-  "left": "",
-  "waits": ""
+  "left": "The Strike Comes Down 2.0-2.6: the pole is only held up, nothing strikes; its foot goes back through the legs 1.3-1.5. Change: bring the pole down.",
+  "waits": "keys"
  },
  "crypt_rats": {
-  "grade": "A-",
-  "pass": true,
-  "left": "grey lump under the front rat in Gnaw",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "3.2-3.8 grey lump under the front rat; 1.8 a rat hides the candle. Change: erase the lump; send that rat lower.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Gnaw",
+   "drawing": "grey lump under the front rat",
+   "needs": "each rat whole, with its own legs",
+   "way_round": "mend: erase the lump",
+   "catches_eye": false
+  }
  },
  "ossuary_grub": {
-  "grade": "A-",
-  "pass": true,
-  "left": "both moves end down the hole with the same outline",
-  "waits": ""
+  "grade": "B",
+  "pass": false,
+  "left": "Burrow Under (hit 2.0) and Sink into the Bones (hit 4.0) 90-100% alike. Change: come up again in front for the first.",
+  "waits": "keys"
  },
  "undercroft_bats": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.6-1.7 the bats pile through each other. Change: spread the heap.",
+  "waits": "keys"
  },
  "votive_lamp": {
   "grade": "A-",
@@ -1464,9 +1800,16 @@
   "waits": ""
  },
  "old_sexton": {
-  "grade": "A-",
-  "pass": true,
-  "left": "",
-  "waits": ""
+  "grade": "B+",
+  "pass": false,
+  "left": "1.1-1.3 the near arm folds to a round cut end. Change: wind up lower.",
+  "waits": "3D",
+  "for_now": {
+   "move": "Spade Swing",
+   "drawing": "round cut end of the near upper arm",
+   "needs": "shoulder and elbow that close at any angle",
+   "way_round": "move: wind up lower",
+   "catches_eye": true
+  }
  }
 }

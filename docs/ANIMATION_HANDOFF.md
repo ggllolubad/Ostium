@@ -63,7 +63,7 @@ Not looked at: the played card that is grey glass for two frames (from the secon
 **Quick looks without the game:** `bash tools/anim/rig/rig.sh sea|room <room> <from> <step> <frames>` draws a frame in under a second, also while the first import is still going.
 The figures are another chat's: see below.
 
-## The figures: rulers and the other enemies (Figures 4, 2026-12-31 to 2027-01-01)
+## The figures: rulers and the other enemies (chat "Enemy animation 4", 2026-12-31 to 2027-01-01)
 Hub: work item "Animations and VFX: full revamp" (`nmy6ijmyb`). Heroes, the Abbey's people, spell and hit effects, and the rooms are other chats' now.
 
 **Every one of the 290 enemies has a blow of its own for every move it names.** They are written by `tools/anim/revamp_*.py`, a function a figure: rulers in `revamp_rulers.py`, the others by temper (`common`, `flying`, `steady`, `stately`, `rooted`, `drifting`, `frail`, `skittering`, `slithering`).
@@ -74,7 +74,7 @@ Grades, fault by fault, with second and the one change: `docs/grades/figures_rul
 | What | By the new bar |
 |---|---|
 | Rulers (45) | 23 looked at: figure A- for 6 (Bell Below, Mother of Brine, Sleeper, Anvil Titan, Crucible, Simmering Matron), effects A- for none. 22 never graded: their films stand in the queue below |
-| Other enemies (245) | 164 passed by the old reading of A-; being gone through again by the new one. 35 graded for the first time now. See `figures_foes.json` |
+| Other enemies (245) | figure: **76 pass, 169 do not** (137 need keys, 32 a mended drawing or 3D). Every fault with second and the one change: `figures_foes.json`, field `left`; 49 have `for_now` (what is missing in the drawing, the likeliest way round, whether it catches the eye). None has been granted "A- for now" yet |
 
 **Mended after those grades, not looked at again by a grader:** the shared causes in `scripts/motion_cues.gd` and `main.gd` (breath and smoke that widen on their way instead of a ball before the face; fire and bolts that go over those they are not meant for, and from one to the next;
 chains behind the front heroes; broken stone and glowing metal instead of pebbles; one front of fire along the floor; ice in clumps, and behind the one it strikes; no dark puff on itself); the Stilled College's mace, the Refractor's astronomer, the Last Hour's hammer, the Ice Leviathan,
@@ -83,11 +83,17 @@ the Broadside, the Firstbreaker's three pulls, the Lung's tongue, the Bull's wei
 **Next, in this order**
 1. Grade those again. Then the rulers' own lists in `figures_rulers.json`, those with the fewest faults first, five at a time.
 2. First films and grades of the 22 rulers: the_shrouds, barrow_king, rat_king, dead_cart, cold_star, unspoken_bear, hearth_grandmother, thunder_whale, last_prize, wind_seller, hive_queen, procession, cicada_under_the_road, shattered_god, wheel_of_thrones, fourfold_beast, mire_mother, stilt_hall, old_heron, antlered_mother, lady_of_the_bower, green_lion.
-3. The fails in `figures_foes.json`: keys first; what waits for the drawing gets two ways round, then "A- for now" and a line on the Hub item `waits-for-3d`.
+3. The fails in `figures_foes.json`. What lies behind them, largest first: the hit looks like the waiting pose, or two moves end alike (about 65: one new end pose each, seldom a new clip); something over the face in a wind-up or hold (about 25: wind up outside the head, hold at the chest);
+   cut ends, holes and stray marks in the drawing (49); planted things that leave or pierce the ground (about 20); a raised sleeve that stays up while the forearm comes out of the chest (deck_hand, ships_surgeon).
+   Cheapest first: five stray marks to erase (lead_dog, silence_stag: done, import and look again; bloated, crypt_rats, beekeeper), then one-bone mends (kraken_arm, tide_crab, frozen_saint, guild_warden, gravedigger, sea_lice, bath_mistress).
+   What waits for the drawing gets two ways round, then "A- for now" from a grader, then a line on the Hub item `waits-for-3d` (`for_now.needs` has the words). None is on that list by grade yet.
+   Ten of them were worked round after the grader's films (named above): film and grade those first.
 4. The shared causes that lie in the hit itself (S1 yellow balls and beads, S6 water as a slab, S10 a second burst at the feet, S11 the void that bends what is behind it) belong to the effects chat (Hub `effects-a-minus`): see that they are done before rulers are closed.
 5. Never looked at for any ruler: waiting, being struck, dying, and in its own room.
 
-**Checks last run:** `blow_check.gd` on each changed figure; `anim_check.gd -- everyone` on 2026-12-31 (passes; a joint that jumps in some clip 29, a weapon against its own arm 6, one hand on a long weapon 7). **Not run on this state: the gate (`tools/run_tests.sh`), and the new effects on Vulkan.**
+**Checks last run (2027-01-01, 01:00):** the gate passes but for two that were mended and passed alone afterwards: `shaders_check` tripped over its own wording, `room_alive_test` ran before the new room pictures were imported (after a merge with new pictures: `godot --headless --path . --import` first). The Bull's Bellow looks the same on Vulkan and OpenGL; the other new
+effects (chain behind the row, bolt from one to the next, hurled stone and coals, floor fire, ice clumps) were not compared on Vulkan. `anim_check.gd -- everyone` on 2026-12-31: a joint that jumps in some clip 29, a weapon against its own arm 6, one hand on a long weapon 7.
+**Waiting for Cole:** the void effect bends the picture behind it, heroes and Bulwark's door too. Does his ruling "no drawing is ever bent" cover that? (Asked in the Hub, effects item as well.)
 
 ### Toolkit (figures)
 Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first import; let it finish). Model of the chat, its makers and its graders: claude-opus-5-6; the effort was not shown to the chat. All output goes to `$DESK` (default `/tmp/ostium_desk`), never into the repository.
