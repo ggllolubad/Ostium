@@ -322,7 +322,9 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 | `"on": "root"` on a cue | the figure's own middle on the floor |
 | `tether: {"cable_f": {"to": "root", "end": [x, y]}}`, `loose=[from, to]` in a clip | that end stays at a place of the picture that never moves, the rest turns with the hand and slides through it; loose: torn off for that while |
 | `gait: {"glide": 1}` | what is its own in how it goes: here no steps are seen |
-| `burrows=[bones]` in a set | of these nothing is drawn below the floor |
+| `burrows=[bones]` in a set, `burrow_at=-26` | of these nothing is drawn below the floor; or below a line so many px under it (less than nothing: over it, where a heap in front ends higher) |
+| `off=[x, y]` on a planted beast | it steps there (with `pel` alone it only leans); `feet={"leg_fn_1": [[t0, t1, x, y]]}` lifts a hoof |
+| `feet_up(key)` in `tools/anim/feet_up.py` | for a leg of one piece: which way, and how far, it turns to lift its foot so many px |
 | `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
 
 **Asking before filming.** `tools/anim/apart.py <foe> ...`: IDLE (what it holds is the way it waits), ALIKE (two moves of one figure are one pose). `godot --headless --script res://tests/shaders_check.gd`: every shader compiles. `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player

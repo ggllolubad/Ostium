@@ -135,6 +135,14 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 86 | The wings carry the body: down with them and up it goes | grader, the Putto: it was the other way about | | | | 1 |
 | 87 | What a hand holds keeps its way in the world unless it is meant to turn | grader, arrows that whirl, a noose that spins round | the arm's turning was added to it | | give `way`, or set the hand back by what the arm turned (the Putto) | 3 |
 | 88 | If a mend changes nothing at the same second of the film, it was never the keys | grader, three foes mended twice for nothing | the fault lay in the run-up: the steps sank the hips, a boot drawn on a heap was carried along at its height | | trace the feet frame by frame before the second mend; `short`, `runs=False` | 4 |
+| 89 | A planted beast steps by the shift of the whole figure (`off`), never by the hips (`pel`) | trace, the Gin Ox: "Keep Walking" and not one step | `_step_feet` asks where the whole figure is | | key a walk with `off`, lift the hooves with `feet` | 1 |
+| 90 | What waits is mixed in at both ends of every move, so its faults show in the move | grader, the Beetle three times: a hind foot 11 px under | half of an insect's taps pushed the foot down instead of up | | `tread()` in `foe_waits.py` measures on the drawing which way is up; `tools/anim/feet_up.py` says it for any one-piece leg | 7 |
+| 91 | A thing drawn at a slant cannot be spun: no more than about 15 degrees | grader, the Ice-Wed Captain's wheel lay flat like a table | the turn is in the picture's plane, the wheel is not | | look for wheels and shields before keying; grip the rim, not the post | 2 |
+| 92 | The mouth counts as the face | grader, five of twelve held a hand or flame over it | the check asked for the whole face | | `blow_check.gd` counts the mouth by itself | 5 |
+| 93 | What is one thing turns as one: teeth with their ring, a hoop with its board, a bell-post that stands, hands on a bar | grader, seven in one round | each was a bone, so I keyed each | | before keying a bone ask what it is fastened to; `hold()` in `revamp_rooted.py` keeps two hands on a bar while the back turns | 7 |
+| 94 | In a crew a part named whole was moved once more for every figure of it | trace, a rat 1100 px away | `_resolve_legs_and_crew` takes any two `x_head` for a crew and added the same name again each time | | mended in `motion_player.gd`; the Shrouds, the Broadside and the Confessor had it too | 4 |
+| 95 | A clip must not bear the name of a setting (`belly`) or begin like an order of the film tool (`hit`) | trace, grader | the set's clips and settings lie in one drawer | | `crush_`, `drop`; the film tool now asks for the whole word | 2 |
+| 96 | A figure in a long coat with boots of their own does not stride | grader, the Sexton, the Tithe Reeve: a boot ahead of its leg | the boot is cut where the coat hid it | | hips 3 px or none; the joint waits for 3D | 2 |
 
 ## 3. Log
 
