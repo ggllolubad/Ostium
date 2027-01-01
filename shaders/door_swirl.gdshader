@@ -54,8 +54,9 @@ void fragment() {
 	float y = dot(c, vec3(0.3, 0.55, 0.15));
 	c = mix(vec3(0.075, 0.045, 0.16) * (0.4 + y * 2.0), c, smoothstep(0.02, 0.34, y));
 	float yy = dot(c, vec3(0.3, 0.55, 0.15));
-	float st = floor(yy * 6.0 + 0.5 + n3 * 0.5) / 6.0;
-	c *= mix(1.0, (st + 0.03) / (yy + 0.03), 0.55);
+	float sq = yy * 5.0 + n3 * 0.4;                    // tones laid like ink wash: soft steps, no hard edge in them
+	float st = (floor(sq) + smoothstep(0.18, 0.82, fract(sq))) / 5.0;
+	c *= mix(1.0, (st + 0.03) / (yy + 0.03), 0.40);
 	float round_ = smoothstep(0.0, 0.30, v) * smoothstep(1.0, 0.72, v);
 	c *= 0.36 + 0.86 * round_;
 	// where one world ends the next shows through it: a ragged tear, slanted with the turn, an ink line down it and a thin lit lip
@@ -98,6 +99,7 @@ void fragment() {
 	c *= smoothstep(lip2 - 0.030, lip2 - 0.008, r);
 	float coil = 0.5 + 0.5 * sin(a * 3.0 + log(deep + 0.02) * 5.5 + t * 1.5 + n2 * 5.0);
 	c += vec3(0.20, 0.10, 0.42) * pow(coil, 3.0) * smoothstep(0.12, 0.62, deep) * (1.0 - smoothstep(0.80, 0.97, deep)) * 0.85;
-	c = mix(c * strength, foot, smoothstep(0.76, 0.97, UV.y + n2 * 0.10 + n1 * 0.05));                     // toward the threshold it sinks into the floor's own dark, and ends in no line
+	float low = smoothstep(0.80, 1.0, UV.y + n2 * 0.12 + n1 * 0.06);                   // toward the threshold a mist of its own light lies over it, so that it ends in no line
+	c = mix(c * strength, foot, low * 0.86);
 	COLOR = vec4(c, 1.0);
 }

@@ -24,6 +24,8 @@ else
   run end_shot end home home_loss turned fell fell_second cards cards_open cards_one
   HOLD=1 WORLD=pyre run end_shot end_pyre home fell
   run stops_shot finds cache cache:open shrine shrine:blood shrine:fear shrine:prayer
+  for w in rime foundry; do WORLD=$w run stops_shot finds_$w cache shrine; done
+  run fight_sheets_shot anchor deck                        # the piece that holds the mark (A-): a deck opened in a fight
   FPS="--fixed-fps 24" run great_door_shot door 24
   for f in $(find $B -name "*.png"); do ffmpeg -loglevel error -y -i "$f" -q:v 2 "${f%.png}.jpg" && rm "$f"; done
 fi
