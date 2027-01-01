@@ -181,11 +181,11 @@
   "waits": "keys"
  },
  "bath_mistress": {
-  "grade": "B+",
-  "pass": false,
-  "left": "FAULT Scrubbing Brush 7.8-8.5 s (236-256): as before, the far fist is shut on nothing 15-25 px above the shaft, and she holds the full ladle by its very end with one hand. I see no change in this film; if something was changed, the cause is not where it was looked for (lessons 70 and 88). The same figure shows the cure: in Attend 5.5-6.1 s (164-184) both hands are on the level shaft, side by side. Change: take that arm pose and its grip over into the brush move and make the strokes with trunk, shoulder and hips only, so that the far hand need not reach further. Strokes, back and timing are right. Touch-up: Ladleful 1.5-2.0 s (44-60), the bowl stays level and full after the throw: tip it.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. All four moves looked at: both fists are on the shaft throughout; in Attend (165-190) the shaft now stops about 10 degrees above level and the water no longer stands upright; Scold's wag reads; the strokes of the brush move (237-254) come from trunk and shoulder; back, hem and feet are right; moves well apart (outline over waiting 42-46 %). Touch-ups: (1) Attend 5.7-6.3 s (170-190) and Scrubbing Brush 7.9-8.3 s (237-250): the painted steam still turns with the bowl and leans about 45-50 degrees, and the water's face slants with it; in play it passes as steam drifting, close it shows. Stop the shaft at 20 degrees instead of 10, as in Ladleful, or hang the steam plumb as a layer of its own. (2) Ladleful 1.6-1.9 s (47-56): the bowl is as full after the throw as before.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "cauldron_bearer": {
   "grade": "A-",
@@ -655,11 +655,11 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "automaton_tender": {
-  "grade": "B+",
-  "pass": false,
-  "left": "FAULT Wind the Machine 0.8-1.9 s (24-58): much better, the hand leads now, but the head of the key is not fast: with each stroke it goes up by 13 px and back by 12 px while the hand goes 33 px, and the strokes follow each other every eight pictures without a stop. So it still reads as a heavy club being heaved, not as a key sitting in something. Change: hold the head within 2-3 px of one spot (work the shaft's angle out from the hand's place for every key, and between the keys too), and stop for three or four pictures after each stroke; three strokes are enough. That the key does not turn about its own length lies in the drawing and is not counted here. Touch-ups: 2.0 s (59-61), the key whips from level to upright in two or three pictures, along the cheek; Wind It Back Up 3.5-3.8 s (106, 114), its head cuts the floor line.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Crank Key: near arm and key stay in front through the whole wind-up (224-241), shoulder whole, the key is laid far back over the shoulder while she leans away, then comes over and down. Oil the Joints: elbow low and closed (172-209), she bends to it, the can is tipped over the spout and held (194-205), then set level. Wind the Machine: the head stands on one spot, three strokes with stops. Wind It Back Up is right. Moves well apart (outline over waiting 21-56 %). Touch-ups: (1) Wind the Machine (28, 54) and Crank Key (246-248): the handle's end stands up against her jaw for a few pictures; fist 10 px lower or further out. (2) Crank Key 8.07 s (242): the shaft goes across nose and mouth in one picture; fist 20 px further out as it passes upright.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "hearth_cat": {
   "grade": "B",
@@ -1433,11 +1433,11 @@
   }
  },
  "lead_dog": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Lunge and Bite 0.93-1.0 s (pictures 28-30, c_22) and Drag 2.33-2.4 s (70-72): with the hind leg stretched back, the top of the lower leg stands on the knee as a round ball with its own black outline, like a doll's joint, and a small dark tuft stands up beside it; the same as in the round before. Seen only close, three pictures each time, not in play. Change: rub out the ball's upper outline and the tuft in the lower leg's layer; if that is not enough, a hind stride a quarter shorter. | Everything else is clean: in Lean into the Harness all paws now stand on the floor (128-185). | Touch-up: in Lean the trace behind hangs as slack as in waiting. | Section 0a: the cause is in the drawing, it does not catch the eye in play and all else is A-, but the second condition does not hold as far as I can see: the stride and the outline are as they were, only the loose spikes were rubbed out. Once both ways are tried and it still shows, it can be 'A- for now'; the 3D figure needs a hind leg whose thigh and shin are one skin over the knee.",
-  "waits": "drawing",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Lean into the Harness 4.45-5.35 s (134-160): the jaw is shut on bared teeth, the muzzle points forward over the paw, neck and shoulders go down; it reads as straining, all paws on the floor (outline over waiting 63-65 %). Lunge and Bite and Drag: leap, bite, shake and the steps back are right; the hind knee is one line, a slight bump at 30 and 72 only. Touch-ups: (1) Lean: the trace behind hangs as slack as in waiting; draw it straight on the two pulls. (2) Lean (138-142, 154-157): the icicles of the beard still lie over the near foreleg; muzzle 10 px further forward.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "sledge_hauler": {
   "grade": "B+",
@@ -1734,11 +1734,11 @@
   "waits": "keys"
  },
  "crypt_rats": {
-  "grade": "B+",
-  "pass": false,
-  "left": "FAULT Nip and Bite 1.3-1.6 s (40-48): now that the black rat is out alone it can be seen that it never lands: for nine pictures it hangs in its curled pose, its lowest paw about 30 px above the floor, with no shadow under it. Seen in play. Change: bring it 30 px lower at the hit and hold (forepaws on the floor line, haunches down), for three or four pictures at least, then the way home as it is. The two moves are now well apart, and Gnaw reads. Touch-up: Gnaw (95-113), a tail tip hangs about 10 px under the floor.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Nip and Bite: the black rat leaps clear of the box, is down at 1.3-1.57 s (39-47), bites twice and springs home. Gnaw: two go, the black one over the brown one's back; the moves are well apart (outline over waiting 72 % and 68 %). Touch-ups: (1) Nip 1.3-1.57 s (39-47), only close: forepaws stand 3-5 px and the hind paw about 10 px above the floor line, no shadow under it; set it 6 px lower and turn the body back 3-4 degrees. (2) Gnaw 3.3-3.9 s (99-117), the black rat is nearly hidden behind the brown one, only spines, an ear and a tail show; set it 40 px further out so that its snout and jaw stay seen. (Only enlarged, not counted: the dark rat's tail tip at the right dips a few px under the floor, 37-41.)",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "ossuary_grub": {
   "grade": "B",
