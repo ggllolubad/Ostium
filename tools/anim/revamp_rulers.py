@@ -971,7 +971,7 @@ def great_refractor():
 def leviathan_ice():
     """There is a head, and a mile of the rest under the ice. The head is a door: two rows of teeth on one hinge. It has all the time there is, it hangs its little light out, and when it shuts it shuts once.
     Rules here: weight of water, the ice breaks wherever it moves, the light bobs plumb. Fault to expect: jaws that chatter."""
-    s = Ruler("leviathan_ice", auto_dyn=False)
+    s = Ruler("leviathan_ice", auto_dyn=False, burrows=["back", "skull", "jaw", "eye", "lure", "plates"])
     b = lambda j, l=0, e=0, **k: dict(dict(jaw=j, lure=l, eye=e), **k)
     P = lambda sx, sy, bx=0, by=0, px=0, py=0: {"skull": [sx, sy], "back": [bx, by], "plates": [px, py]}
     Z, O = dict(b(0), skull=0, back=0), P(0, 0)
@@ -1125,7 +1125,7 @@ def barrow_king():
 def rat_king():
     """There are four hundred of them and one appetite. It has no arms: what it does it does by leaning, and whatever is on that side goes over. Never still, never together: each part of it a beat after the
     last. Rules here: a wave runs through it from the far side; the knot in the middle turns before anything else does. Fault to expect: a heap that slides about like one stone."""
-    s = Ruler("rat_king", auto_dyn=False)
+    s = Ruler("rat_king", auto_dyn=False, burrows=["mound", "crest", "mass_front", "core", "front_1", "front_2", "front_3", "front_4"])
     F = ("front_1", "front_2", "front_3", "front_4")
     def P(m, c=0, k=0, f=0, **q):
         # the knot turns a little way, the top leans a little: further and the dark behind them shows. The near ones never leave the floor
@@ -1306,7 +1306,7 @@ def hearth_grandmother():
 def thunder_whale():
     """The storm is its song. It is as big as the bay and it does nothing quickly except come up. Eleven harpoons in its back, and every one of them has drawn lightning. Rules here: it goes under before it does
     anything, and the water it moves arrives after it; ropes and barrels last. Fault to expect: a whale that hops."""
-    s = Ruler("thunder_whale", auto_dyn=False, dyn={"ropes": {"g": 0.35, "max": 9.0}})
+    s = Ruler("thunder_whale", auto_dyn=False, burrows=["body", "jaw", "fin"], dyn={"ropes": {"g": 0.35, "max": 9.0}})
     P = lambda b, j=0, f=0, **k: dict(dict(body=b, jaw=j, fin=f), **k)
     S = lambda x, y, **k: dict(dict(body=[x, round(y * 0.52) if y > 0 else y]), **k)      # no deeper than the near water hides
     Z, O = P(0, 0, 0, arcs=0), S(0, 0)
@@ -1486,7 +1486,7 @@ def procession():
 def cicada_under_the_road():
     """It went down soft and it has come up hard. The husk is still in the road, with the paving on its back; what came out of it stands on top and has not finished unfolding. Two animals: the old one digs, the
     new one sings. Rules here: the husk moves like stone, the new one like something still wet; its song is the wings, shivering, not flapping. Fault to expect: both of them nodding together."""
-    s = Ruler("cicada_under_the_road", auto_dyn=False)
+    s = Ruler("cicada_under_the_road", auto_dyn=False, burrows=["foreleg_n", "foreleg_f", "shell"])
     P = lambda sh=0, ad=0, h=0, wn=0, wf=0, an=0, af=0, fn=0, ff=0, **k: dict(dict(shell=sh, adult=ad, adult_head=h, wing_n=wn, wing_f=wf, aleg_n=an, aleg_f=af, foreleg_n=fn, foreleg_f=ff), **k)
     Z, O = P(shell_lip=0), {b: [0, 0] for b in ("shell", "adult", "stones")}
     BEAK, WING, CLAW = (262, 590), (640, 620), (110, 1420)
@@ -1517,7 +1517,7 @@ def cicada_under_the_road():
 def shattered_god():
     """She held all six courses, once. The pieces still know where they go; they hang there, each a little late, and only being looked at holds them together. She has no weight and enormous gravity. Rules here:
     no piece moves with another, the head last; between the pieces it is dark, and the dark comes out. Fault to expect: a puppet on one string."""
-    s = Ruler("shattered_god", auto_dyn=False)
+    s = Ruler("shattered_god", auto_dyn=False, burrows=["mantle", "chips", "arm_n"])
     B = ("head", "chest", "nimbus", "arm_n", "hand_f", "mantle", "chips", "tooth", "lap")
     Z, O = {b: 0 for b in B}, {b: [0, 0] for b in B}
     S = lambda **k: {b: list(v) for b, v in k.items()}
@@ -1550,7 +1550,7 @@ def shattered_god():
 def wheel_of_thrones():
     """It carried the god's seat. It has eyes all round and they are all still looking for it. A thing this heavy starts badly and stops worse: it rocks back before it rolls, and it runs over the place and
     returns. Rules here: one mass; the inner wheel turns against the outer; the reins swing last. Fault to expect: a coin spinning."""
-    s = Ruler("wheel_of_thrones", auto_dyn=False, dyn={"traces": {"g": 0.4, "max": 9.0}})
+    s = Ruler("wheel_of_thrones", auto_dyn=False, burrows=["outer", "inner"], dyn={"traces": {"g": 0.4, "max": 9.0}})
     W = lambda a, i=0, o=0, **k: dict(dict(wheel=a, inner=i, outer=o), **k)
     P = lambda x, y=0, **k: dict({"wheel": [x, y]}, **k)
     Z, O = dict(W(0), hub_eye=0), dict(P(0), hub_eye=[0, 0])
@@ -1613,7 +1613,7 @@ def fourfold_beast():
 def mire_mother():
     """The oldest of the drowned, and still growing. Only the head shows; nobody has asked after the rest. She has the manners of a grandmother and the appetite of a bog. Everything about her takes a long time
     except the mouth. Rules here: water first, then she; the lids are a beat behind whatever she feels; the lanterns swing plumb. Fault to expect: a head on a spring."""
-    s = Ruler("mire_mother", auto_dyn=False, dyn={"lantern_1": "hang", "lantern_2": "hang", "lantern_3": "hang", "noose_end": "hang"})
+    s = Ruler("mire_mother", auto_dyn=False, burrows=["head", "jaw"], dyn={"lantern_1": "hang", "lantern_2": "hang", "lantern_3": "hang", "noose_end": "hang"})
     R = lambda a: dict(reed_1=a * 0.8, reed_2=a, reed_3=a * 1.2, reed_4=a)
     P = lambda h=0, j=0, ln=0, reeds=0, **k: dict(dict(head=h, jaw=j), **dict(R(reeds), **k))
     Q = lambda x, y, lid=0: {"head": [x, max(y, -8)], "lid_n": [0, lid], "lid_f": [0, lid]}

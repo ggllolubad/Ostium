@@ -744,9 +744,9 @@
     "t": 0.42,
     "e": "snap",
     "b": {
-     "soldier_1": -58,
-     "soldier_2": -50,
-     "soldier_3": -62,
+     "soldier_1": -34,
+     "soldier_2": -30,
+     "soldier_3": -38,
      "swarm": 9,
      "alate": -30,
      "column": 0,
@@ -754,16 +754,16 @@
     },
     "s": {
      "soldier_1": [
-      46,
-      -40
+      4,
+      -6
      ],
      "soldier_2": [
-      40,
-      -30
+      4,
+      -6
      ],
      "soldier_3": [
-      60,
-      -46
+      6,
+      -10
      ],
      "swarm": [
       0,
@@ -783,9 +783,9 @@
     "t": 0.72,
     "e": "lin",
     "b": {
-     "soldier_1": -54,
-     "soldier_2": -46,
-     "soldier_3": -58,
+     "soldier_1": -32,
+     "soldier_2": -28,
+     "soldier_3": -36,
      "swarm": 8,
      "alate": -26,
      "column": 0,
@@ -793,16 +793,16 @@
     },
     "s": {
      "soldier_1": [
-      46,
-      -40
+      4,
+      -6
      ],
      "soldier_2": [
-      40,
-      -30
+      4,
+      -6
      ],
      "soldier_3": [
-      60,
-      -46
+      6,
+      -10
      ],
      "swarm": [
       0,

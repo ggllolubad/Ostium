@@ -2434,5 +2434,13 @@
     "n": 6
    }
   ]
- }
+ },
+ "burrows": [
+  "back",
+  "skull",
+  "jaw",
+  "eye",
+  "lure",
+  "plates"
+ ]
 }

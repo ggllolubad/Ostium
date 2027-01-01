@@ -2537,5 +2537,9 @@
     "wet": "venom"
    }
   ]
- }
+ },
+ "burrows": [
+  "head",
+  "jaw"
+ ]
 }

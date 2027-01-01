@@ -385,6 +385,7 @@ static func front_of(p: Dictionary, y: float) -> float:
 
 ## A blade that has gone in is not drawn past where it goes in: bone -> [point on it (grid px), the way toward its tip]: nothing beyond is drawn.
 var sunk := {}
+var floor_stays := false      # the layers on no bone lie on the floor for good (the salamander's plank)
 func _draw_cut(lt: Array, at: Vector2, way: Vector2) -> void:
 	var a: Vector2 = lt[1]
 	var s: Vector2 = lt[2]
@@ -643,7 +644,8 @@ func _draw() -> void:
 	var root := _root()
 	# a layer on no bone is the contact shadow on the floor: it follows the figure across the floor but never leans,
 	# squashes or leaves the floor with it
-	var floor_xf := Transform2D(0.0, Vector2(offset.x, base_offset.y)) * Transform2D(0.0, Vector2(ds, ds), 0.0, Vector2.ZERO)
+	# (or, where it is a plank or rubble it lies on, it stays where it is: a set's "stays")
+	var floor_xf := Transform2D(0.0, Vector2(base_offset.x if floor_stays else offset.x, base_offset.y)) * Transform2D(0.0, Vector2(ds, ds), 0.0, Vector2.ZERO)
 	var cache := {}
 	for l in order:
 		var lt: Array = layer_tex.get(l.name, [])

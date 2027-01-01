@@ -4774,5 +4774,15 @@
     "t": 0.5263
    }
   ]
- }
+ },
+ "burrows": [
+  "mound",
+  "crest",
+  "mass_front",
+  "core",
+  "front_1",
+  "front_2",
+  "front_3",
+  "front_4"
+ ]
 }

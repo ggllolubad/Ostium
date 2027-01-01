@@ -2123,6 +2123,7 @@ var _stands := false
 ## What goes into the ground has the ground in front of it: of the parts in the set's "burrows" nothing is drawn below the floor (a worm laid over the floor, 2026-12-31);
 ## "burrow_at": how far under the floor line (less than nothing: over it, where a heap in front ends higher: a grub's belly showed along the lower edge of its bones).
 func _burrow(rig: BoneRig) -> void:
+	rig.floor_stays = bool(set_d.get("stays", false))
 	for b in set_d.get("burrows", []):
 		if not rig.bones().has(b):
 			continue

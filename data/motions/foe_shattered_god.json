@@ -2240,5 +2240,10 @@
     "for": 0.5
    }
   ]
- }
+ },
+ "burrows": [
+  "mantle",
+  "chips",
+  "arm_n"
+ ]
 }

@@ -2243,5 +2243,10 @@
     "size": 300
    }
   ]
- }
+ },
+ "burrows": [
+  "foreleg_n",
+  "foreleg_f",
+  "shell"
+ ]
 }
