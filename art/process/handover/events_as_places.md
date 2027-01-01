@@ -1,5 +1,5 @@
-# Events as places: handover (2026-12-31, afternoon)
-The job: all 68 event pictures fill the screen, the choices are things in them, and every picture is raised to about **A-**. **All 68 are converted in source**; what is left is drawing them full size, grading, mending and shipping the pictures. Hub item: `event-screens` (doing). Branch: sharp-4k. Never push to living-ink without asking Cole.
+# Events as places: handover (2026-12-31, evening)
+All 68 event pictures fill the screen, the choices are things in them, and all are in the game on **sharp-4k**. Not on living-ink: that waits for Cole's yes. Hub item: `event-screens`. What is left is raising the weaker pictures toward **A-**.
 
 ## What Cole has said
 - 12-30, 23:42: "i like the new mini healing event where the options are physical in the event art so for example with the event with the dead dude and you can search is hand or is backpack ... clickable objects/ body parts that let you decide for events"
@@ -8,10 +8,16 @@ The job: all 68 event pictures fill the screen, the choices are things in them, 
 - So he has said yes to the look, to the three on sharp-4k, and to all the rest. No more mockups are needed for each event; show him batches as they are done.
 
 ## Where it stands
-- **In the game:** `scripts/event_place.gd` shows an event as a place when `assets/art/events/places/<id>/` is there; the others keep the parchment. No code is needed for an event. Tested in the game with several: names, bars, "It cost 1 Light.", winnings and leaving link right, no price before the click.
-- **Source:** every event has `tools/art/events/places/<id>.json` and its things as `part("name")` / `GONE("name")` in its scene. The head of each scene says what is pressed and what it leaves.
-- **Full size:** see `art/process/render/queue.txt` (place3_*: the first 38; place4_*: the last 27 and everything mended since). A picture belongs on sharp-4k as an asset only with its `.import` files (from a Godot copy that has imported them).
-- **Grades so far:** a reviewer who had not made them gave the first 18 mostly B (nearest A-: abandoned_anvil, abbess_ghost, bone_scribe, eel_nest, storm_capacitor). Nearly every fault named has been mended since. All 68 must be graded again from the full-size pictures.
+- **In the game:** `scripts/event_place.gd` shows every event as a place (`assets/art/events/places/<id>/`). `tests/event_words_test.gd` checks that every title and choice of all 68 stands whole in the picture, clear of the company's bars and the way out (in `tools/run_tests.sh`). `event_place_shot.gd` takes pictures of them.
+- **Words and winnings** are in `tools/art/events/places/<id>.json` (`words`, `won`). place.py copies them to `place.json` as `said` and `won`, so after changing them without drawing again, change both.
+- **Download size:** the pictures are imported lossy at 0.82 with mipmaps: about 226 MB in the pack. The browser demo leaves the other worlds' events out (`tools/web_demo_filter.py`, run it after adding an event).
+- **Grades (six gradings by reviewers who had not made them; the last two are reports G and H):** most pictures B+, about a third A-, some B, a few B-. A- throughout or nearly: fairy_ring, grave_goods, mire_hags_washing, garden_grafting_bench, silence_tongueless_bell, star_chart, collapsed_stair, frozen_campfire, barrow_quicklime_pit, gardeners_journal, cocooned_knight (befores). Round eleven (place11_*) mended the fourteen named lowest in report H and has not been graded.
+
+## Faults known and not mended
+- foundry_cooling_rack: blades flat with blotches, the branded hand stiff. steam_vent: openings without depth, hard bedding. confession_fire: the kneeling body a tube, the boot round. spire_astronomers_supper: near man without a seat, the laughing one with a shut mouth.
+- rime_meltwater_font: the frozen spill is a row of lumps. fleet_paymaster: ball shoulders on the men behind. honey_cell: filled cells flat. frozen_campfire: clean logs in the hole. barrow_quicklime_pit, lime: only a glare. eel_nest, oil: the big burnt ring. hive_queens_portion, seal: reads as an eye.
+- silence_warm_place: the sleeper hard to find. wreck_hold: the sailor's elbow through the wall, ropes off the bales. canary_cage: the bird a smooth balloon. star_chart: dividers hover, paper candles. mire_punt: lens shapes where pools of light cross.
+- Shared (`kit2/people.h`): shoulders like balls set on the coat; bodies smooth from cape to belt. Mended there: bare feet (toes, the ankle one skin with the leg: pass the leg's `f` to `bareFoot`), wrists bent hard keep no ball.
 
 ## Tools (tools/art/events/kit2)
 - `q.sh <id> ...` queues small previews one after another (needs its paths set for your folder), `pv.py <id>` draws one: before and after every choice with the real words, a ruler in stage px and the company's strip and leaving link marked, in /tmp/pv/<id>.jpg, 1 to 3 minutes each. `sheet.py <ids>`: two previews a row.
