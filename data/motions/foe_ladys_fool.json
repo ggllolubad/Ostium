@@ -904,7 +904,7 @@
      "head": 9,
      "upperarm_n": 280.8,
      "forearm_n": -36.1,
-     "hand_n": 96.3
+     "hand_n": -263.7
     },
     "pel": [
      20,
@@ -920,7 +920,7 @@
      "head": 0,
      "upperarm_n": 272.4,
      "forearm_n": -39.7,
-     "hand_n": 114.3
+     "hand_n": -245.7
     },
     "pel": [
      18,
@@ -936,7 +936,7 @@
      "head": -14,
      "upperarm_n": 275.0,
      "forearm_n": -38.4,
-     "hand_n": 113.4
+     "hand_n": -246.6
     },
     "pel": [
      14,
@@ -955,7 +955,7 @@
      "hand_f": 0,
      "upperarm_n": 360,
      "forearm_n": 0,
-     "hand_n": 0,
+     "hand_n": -360.0,
      "slapstick": 0
     },
     "pel": [

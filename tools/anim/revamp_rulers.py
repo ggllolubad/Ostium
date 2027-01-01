@@ -386,7 +386,8 @@ def firstbreaker():
         send("along", "floor", (300, 0), 0.34, of="fire", hard=1.2), cue("flame", 0.70, "foe", (0, 4), size=120), cue("embers", 0.70, "foe", (0, -10), n=14)], impact=0.69, fx="quake", back=(0.24, 0.49, "n"))
     for c in s.d.values():      # his fire is in the shaft: the near timbers hide the foot of it
         for q in c.get("cues", []) if isinstance(c, dict) else []:
-            if q.get("on") == "shaft" and q["do"] in ("flame", "embers"): q["rim"] = 672
+            if q.get("on") == "shaft" and q["do"] == "flame": q["behind"] = True; q["at"] = [q["at"][0], 700]; q["size"] = round(q["size"] * 2.3)
+            if q.get("on") == "shaft" and q["do"] == "embers": q["at"] = [q["at"][0], 690]
             if q.get("on") == "shaft" and q["do"] == "flame": q["smoke"] = 0.2
     return s.d
 
@@ -443,20 +444,20 @@ def anvil_titan():
 def crucible():
     """It hangs, and it is full. Nothing about it is quick: it is tipped by three dead men on a bar and it comes back by itself. All its harm is what it spills. Rules here: hang from the chains, what is
     molten falls. Fault to expect: the pot turns like a wheel instead of swinging on its chains. The men go with the bar and their legs swing late."""
-    s = Ruler("crucible")
+    s = Ruler("crucible", auto_dyn=False)
     P = lambda sw, pot, bar=0, legs=0, **k: dict(swing=sw, pot=pot, pour=round(-0.9 * (sw + pot), 1), bar=bar, legs_1=legs, legs_2=round(legs * 1.15, 1), legs_3=round(legs * 0.9, 1), **k)
     Z = P(0, 0, 0, 0, pourer_1=0, pourer_2=0, pourer_3=0)
     SPOUT = (570, 850)
     lips = lambda t, till, every=0.04, n=3: cue("embers", t, "pot", SPOUT, till=till, every=every, n=n, hard=0.5, way=[0.2, -0.3])
     # the three of them let go of the ground together and hang on the bar: it tips, it goes over, and a wave of bronze is on the floor
     s.move("Wave of Bronze", "pour", 2.4, [
-        K(0.16, "io", b=P(4.5, -8, 2, -9)), K(0.23, "lin", b=P(4.8, -9, 2, -10)), K(0.37, "in", b=P(-10, 17, -3, 15)), K(0.42, "out", b=P(-13, 23, -4, 12)), K(0.56, "lin", b=P(-12, 22, -4, -3)), K(0.72, "io", b=P(4, -2, 1, -8)), K(0.86, "io", b=P(-1.6, 1, 0, 4)), K(0.98, "io", b=Z),
-    ], [lips(0.05, 0.3), cue("burst", 0.37, "pot", (400, 900), size=150), cue("flame", 0.36, "pot", (420, 830), till=0.60, every=0.014, size=150, way=[1, 0.4]), cue("embers", 0.36, "pot", (440, 850), till=0.60, every=0.02, n=7, hard=1.0, way=[1, -0.2]), cue("stamp", 0.41, "floor", (260, 0), size=420, n=6, col="ff9a3a"), cue("embers", 0.41, "floor", (280, -20), n=50, hard=1.5, way=[0.8, -1]),
-        cue("shake", 0.41, size=7, **{"for": 0.5}), cue("smoke", 0.44, "floor", (330, -40), till=0.62, every=0.06, size=130, go=90), send("along", "floor", (300, 0), 0.36, of="fire", hard=1.5), send("hurl", "floor", (300, -40), 0.34, col="ff9a3a", n=6, high=70.0), cue("burst", 0.595, "foe", (0, -40), size=190)], impact=0.59, fx="crush", big=True, edge={"bone": "none"})
+        K(0.16, "io", b=P(4.5, -8, 2, -9)), K(0.23, "lin", b=P(4.8, -9, 2, -10)), K(0.37, "in", b=P(-6, 27, -3, 15)), K(0.42, "out", b=P(-7, 36, -4, 12)), K(0.56, "lin", b=P(-6, 34, -4, -3)), K(0.72, "io", b=P(4, -2, 1, -8)), K(0.86, "io", b=P(-1.6, 1, 0, 4)), K(0.98, "io", b=Z),
+    ], [lips(0.05, 0.3), cue("splash", 0.345, "pot", (330, 800), till=0.56, every=0.035, size=250, way=[1, 0.5], wet="bronze"), cue("light", 0.37, "pot", (400, 860), size=900, e="fire", hard=2.2, **{"for": 0.9}), cue("crown", 0.40, "floor", (300, 4), till=0.6, every=0.05, size=170, wet="bronze"), send("water", "pot", (330, 820), 0.20, wet="bronze", hard=1.5, high=20.0), cue("embers", 0.36, "pot", (440, 850), till=0.60, every=0.02, n=7, hard=1.0, way=[1, -0.2]), cue("stamp", 0.41, "floor", (260, 0), size=420, n=6, col="ff9a3a"), cue("embers", 0.41, "floor", (280, -20), n=50, hard=1.5, way=[0.8, -1]),
+        cue("shake", 0.41, size=7, **{"for": 0.5}), cue("smoke", 0.44, "floor", (330, -40), till=0.62, every=0.06, size=130, go=90), send("along", "floor", (300, 0), 0.36, of="fire", hard=1.5), cue("burst", 0.595, "foe", (0, -40), size=190)], impact=0.59, fx="crush", big=True, edge={"bone": "none"})
     # the ladle that hangs from its lip is dipped, comes up full, and is flung the length of the room
     s.move("Skimming Rod", "rod", 1.9, [
         K(0.20, "io", b=P(3.4, -11, 2, -8, bucket=-16)), K(0.32, "lin", b=P(3.8, -12, 2, -9, bucket=-20)), K(0.41, "in", b=P(-5, 13, -2, 13, bucket=34)), K(0.46, "out", b=P(-6.4, 16, -3, 10, bucket=48)), K(0.62, "io", b=P(2.4, -4, 1, -8, bucket=-14)), K(0.78, "io", b=P(-1.2, 2, 0, 4, bucket=8)), K(0.97, "io", b=dict(Z, bucket=0)),
-    ], [lips(0.18, 0.5), cue("embers", 0.42, "pot", (30, 740), n=24, hard=1.2, way=[1, -0.8]), cue("light", 0.42, "pot", (30, 740), size=600, e="fire", hard=2.0), send("fire", "pot", (20, 740), 0.40, hard=0.9, last=True), send("hurl", "pot", (20, 740), 0.40, col="ffae4a", n=5, high=170.0, last=True), cue("burst", 0.63, "foe", (0, -80), size=170)], impact=0.625, fx="crush", edge={"bone": "none"})
+    ], [lips(0.18, 0.5), cue("embers", 0.42, "pot", (30, 740), n=24, hard=1.2, way=[1, -0.8]), cue("light", 0.42, "pot", (30, 740), size=600, e="fire", hard=2.0), send("water", "pot", (20, 740), 0.40, wet="bronze", hard=0.9, high=230.0, last=True), cue("splash", 0.625, "foe", (0, -80), size=190, wet="bronze"), cue("embers", 0.63, "foe", (0, -80), n=20)], impact=0.625, fx="crush", edge={"bone": "none"})
     # it swings. That is all; but it is as big as a house, and you may not come near it
     s.move("Swing on the Chains", "rock", 2.6, [K(0.14, "io", b=P(5.0, -5, 0, -10)), K(0.32, "io", b=P(-7.4, 7, 0, 14)), K(0.50, "io", b=P(6.2, -6, 0, -12)), K(0.68, "io", b=P(-3.8, 4, 0, 8)), K(0.84, "io", b=P(1.6, -2, 0, -4)), K(0.98, "io", b=Z)],
         [cue("sparks", 0.30, "chains", (500, 20), n=12, way=[0, 1]), cue("sparks", 0.48, "chains", (500, 20), n=12, way=[0, 1]), cue("embers", 0.30, "pot", SPOUT, n=16, way=[1, -0.4]), cue("embers", 0.48, "pot", SPOUT, n=16, way=[-1, -0.4]), cue("shake", 0.32, size=3), cue("shake", 0.50, size=3)], impact=0.34, fx="ward")
@@ -466,11 +467,11 @@ def crucible():
         impact=0.56, fx="crush", edge={"bone": "none"}, top=0.12)
     # the storm that fused its chains is still in them. It wakes at the top and comes down link by link
     s.move("The Fused Chains Spark", "chains", 2.2, [K(round(0.10 + 0.035 * i, 3), "lin", b=P((0.35 if i % 2 else -0.35) * (1 + i / 9), (0.8 if i % 2 else -0.8) * (1 + i / 9), 0, (2 if i % 2 else -2))) for i in range(13)] + [K(0.60, "snap", b=P(-1.0, 5, -2, 9)), K(0.76, "io", b=P(0.6, -2, 0, -5)), K(0.96, "io", b=Z)],
-        [cue("arc", 0.08, "chains", (500, -20), till=0.60, every=0.03, to=[530, 300], to_on="chains"), cue("arc", 0.30, "pot", (530, 300), till=0.64, every=0.035, to=[300, 640], to_on="pot"), cue("arc", 0.36, "pot", (540, 400), till=0.64, every=0.05, to=[1000, 380], to_on="pot"), cue("sparks", 0.40, "pot", (520, 420), till=0.6, every=0.06, n=10), cue("shake", 0.58, size=6), send("lightning", "pot", (250, 640), 0.08, hard=1.3)], impact=0.62, fx="hex_all", top=0.135)
+        [cue("arc", 0.08, "chains", (500, -520), till=0.60, every=0.03, to=[530, 300], to_on="chains"), cue("arc", 0.30, "pot", (530, 300), till=0.64, every=0.035, to=[300, 640], to_on="pot"), cue("arc", 0.36, "pot", (540, 400), till=0.64, every=0.05, to=[1000, 380], to_on="pot"), cue("sparks", 0.40, "pot", (520, 420), till=0.6, every=0.06, n=10), cue("shake", 0.58, size=6), send("lightning", "pot", (250, 640), 0.08, hard=1.3)], impact=0.62, fx="hex_all", top=0.135)
     # under it stands the bell it is casting, and it is let down on that, once. It is not finished; it does not sound right
     s.move("The Bell Rings", "bell", 2.4, [
-        K(0.18, "io", b=P(0.5, -3, 0, -5), s={"pot": [0, -54]}), K(0.30, "lin", b=P(0.5, -3, 0, -5), s={"pot": [0, -60]}), K(0.37, "in", b=P(-0.2, 3, -1, 6), s={"pot": [0, 66]}), K(0.41, "out", b=P(0, -1, 0, 8), s={"pot": [0, 26]}), K(0.52, "io", b=P(-0.3, 2, 0, -6), s={"pot": [0, 0]}), K(0.70, "io", b=P(0.2, -1, 0, 4)), K(0.96, "io", b=Z, s={"pot": [0, 0]}),
-    ], [cue("stamp", 0.37, "floor", (40, 0), size=620, n=16), cue("sparks", 0.37, "pour", (640, 1080), n=50, way=[0, -1], hard=1.7), cue("burst", 0.37, "pour", (640, 1060), size=230), cue("shake", 0.37, size=12, **{"for": 0.8}), cue("dust", 0.46, "floor", (0, 0), size=820), cue("dust", 0.56, "floor", (0, 0), size=1000), send("along", "floor", (200, 0), 0.34, of="dust", hard=0.8)], impact=0.56, fx="hex_all")
+        K(0.18, "io", b=P(0.5, -3, 0, -5), s={"pot": [0, -54]}), K(0.30, "lin", b=P(0.5, -3, 0, -5), s={"pot": [0, -60]}), K(0.37, "in", b=P(-0.2, 3, -1, 6), s={"pot": [0, 150]}), K(0.41, "out", b=P(0, -1, 0, 8), s={"pot": [0, 128]}), K(0.54, "io", b=P(-0.3, 2, 0, -6), s={"pot": [0, 0]}), K(0.70, "io", b=P(0.2, -1, 0, 4)), K(0.96, "io", b=Z, s={"pot": [0, 0]}),
+    ], [cue("stamp", 0.37, "floor", (40, 0), size=620, n=16), cue("sparks", 0.37, "pour", (640, 1080), n=50, way=[0, -1], hard=1.7), cue("embers", 0.37, "floor", (30, -200), n=40, hard=1.5, way=[0, -1]), cue("shake", 0.37, size=12, **{"for": 0.8}), cue("dust", 0.46, "floor", (0, 0), size=820), cue("dust", 0.56, "floor", (0, 0), size=1000), send("along", "floor", (200, 0), 0.34, of="dust", hard=0.8)], impact=0.56, fx="hex_all")
     return s.d
 
 
@@ -493,29 +494,29 @@ def storm_catcher():
     through = lambda t, till, e=0.04: [cue("arc", t, "hand_f", (125, 218), till=till, every=e, to=[480, 590], to_on="torso"), cue("arc", t, "hand_n", (935, 203), till=till, every=e, to=[500, 590], to_on="torso")]
     # it draws itself on him, from the breast outward, like frost on a window; and what is drawn on him is drawn on one of you
     s.move("Fern the Skin", "fern", 1.9, [
-        K(0.10, "snap", b=B(-3, -7, 12)), K(0.16, "snap", b=B(2, 6, 4)), K(0.22, "snap", b=B(-3, -8, 14)), K(0.34, "io", b=B(6, 15, 2, 14, 14)), K(0.44, "lin", b=B(6, 16, 2, 15, 15)), K(0.50, "snap", b=B(-5, -12, 20, -4, -4)), K(0.66, "lin", b=B(-5, -11, 18, -4, -4)), K(0.94, "io", b=Z),
-    ], [cue("arc", 0.08, "torso", (480, 590), till=0.50, every=0.03, to=[440, 850], to_on="torso"), cue("arc", 0.12, "torso", (490, 600), till=0.50, every=0.05, to=[585, 760], to_on="torso"), send("lightning", "torso", (480, 590), 0.06, hard=0.9), cue("shake", 0.50, size=3)], impact=0.54, fx="hex")
+        K(0.10, "snap", b=B(-3, -7, 12)), K(0.16, "snap", b=B(2, 6, 4)), K(0.22, "snap", b=B(-3, -8, 14)), K(0.34, "io", b=B(6, 15, 2, 5, 5)), K(0.44, "lin", b=B(6, 16, 2, 5, 5)), K(0.50, "snap", b=B(-5, -12, 20, -4, -4)), K(0.66, "lin", b=B(-5, -11, 18, -4, -4)), K(0.94, "io", b=Z),
+    ], [*[cue("arc", round(0.08 + 0.045 * i, 3), "torso", (490, 600), to=[490 + round((60 + 22 * i) * math.cos(1.9 * i)), 640 + round((70 + 24 * i) * math.sin(1.9 * i))], to_on="torso", w=0.8, **{"for": 0.5}) for i in range(9)], send("lightning", "torso", (480, 590), 0.06, hard=0.9), cue("shake", 0.50, size=3)], impact=0.54, fx="hex")
     # feet against the spire, and he hauls: his whole back, his knees, his teeth; and it comes, all of it at once, down both arms and out of him
     s.move("Heave on the Cables", "heave", 2.4, [
-        K(0.14, "io", pel=[4, -10], b=B(-5, -8, 6, -8, -8)), K(0.36, "io", pel=[-6, 42], b=B(9, 17, 2, 52, 52)), K(0.46, "lin", pel=[-6, 48], b=B(10, 19, 1, 58, 58)), K(0.50, "snap", pel=[0, -6], b=B(-8, -20, 26, -12, -12)), K(0.53, "snap", b=B(-3, -10, 18, -4, -4)), K(0.56, "snap", b=B(-9, -20, 28, -12, -12)), K(0.70, "lin", pel=[0, -6], b=B(-8, -18, 26, -12, -12)), K(0.94, "io", pel=[0, 0], b=Z),
-    ], down(0.22, 0.60) + through(0.44, 0.64) + [cue("shake", 0.50, size=11, **{"for": 0.5}), cue("light", 0.49, "torso", (500, 400), size=1100, e="lightning", hard=3.2, **{"for": 0.4}), send("lightning", "torso", (480, 590), 0.06, hard=1.4), cue("stamp", 0.50, "floor", (0, 0), size=420, n=8), cue("smoke", 0.52, "torso", (560, 420), till=0.72, every=0.04, size=120, go=80)], impact=0.56, fx="quake", plant=True)
+        K(0.14, "io", pel=[4, -10], b=B(-5, -8, 6, -3, -3)), K(0.36, "io", pel=[-6, 42], b=B(7, 17, 2, 6, 6)), K(0.46, "lin", pel=[-6, 48], b=B(8, 19, 1, 8, 8)), K(0.50, "snap", pel=[0, -6], b=B(-8, -20, 26, -3, -3)), K(0.53, "snap", b=B(-3, -10, 18, -4, -4)), K(0.56, "snap", b=B(-9, -20, 28, -3, -3)), K(0.70, "lin", pel=[0, -6], b=B(-8, -18, 26, -3, -3)), K(0.94, "io", pel=[0, 0], b=Z),
+    ], down(0.22, 0.60) + through(0.44, 0.64) + [cue("shake", 0.50, size=11, **{"for": 0.5}), cue("light", 0.49, "torso", (500, 400), size=1100, e="lightning", hard=3.2, **{"for": 0.4}), send("lightning", "torso", (480, 590), 0.06, hard=1.4), cue("stamp", 0.50, "floor", (0, 0), size=420, n=8), cue("smoke", 0.54, "torso", (560, 640), till=0.64, every=0.05, size=70, go=60)], impact=0.56, fx="quake", plant=True)
     # one cable shaken like a rein. You can see it come down
     s.move("Spark Down the Cable", "spark", 1.7, [
-        K(0.18, "io", b=B(-4, 5, 0, 0, -14)), K(0.28, "lin", b=B(-4, 5, 0, 0, -16)), K(0.35, "snap", b=B(6, 9, 4, 0, 40)), K(0.46, "io", b=B(3, 2, 0, 0, 8)), K(0.53, "snap", b=B(7, -9, 18, 0, 26)), K(0.68, "lin", b=B(6, -8, 15, 0, 22)), K(0.94, "io", b=Z),
-    ], [cue("arc", 0.34, "root", (268, 20), to=[230, 80], to_on="root"), cue("arc", 0.38, "root", (240, 60), to=[190, 130], to_on="root"), cue("arc", 0.42, "root", (200, 120), to=[150, 190], to_on="root"), cue("sparks", 0.36, "root", (268, 20), till=0.52, every=0.04, n=8, way=[0, 1]), cue("light", 0.50, "hand_f", size=700, e="lightning", hard=2.4), send("lightning", "hand_f", (110, 200), 0.06, hard=1.5, last=True), send("fire", "hand_f", (110, 200), 0.10, hard=0.7, last=True), cue("shake", 0.55, size=5)],
+        K(0.18, "io", b=B(-4, 5, 0, 0, -4)), K(0.28, "lin", b=B(-4, 5, 0, 0, -4)), K(0.35, "snap", b=B(6, 9, 4, 0, 10)), K(0.46, "io", b=B(3, 2, 0, 0, 8)), K(0.53, "snap", b=B(7, -9, 18, 0, 8)), K(0.68, "lin", b=B(6, -8, 15, 0, 7)), K(0.94, "io", b=Z),
+    ], [*[q for i in range(6) for q in (cue("arc", round(0.32 + 0.032 * i, 3), "root", (268 - 24 * i, 20 + 33 * i), to=[268 - 24 * (i + 1), 20 + 33 * (i + 1)], to_on="root", w=3.2, **{"for": 0.12}), cue("light", round(0.32 + 0.032 * i, 3), "root", (256 - 24 * i, 36 + 33 * i), size=260, e="lightning", hard=2.0, **{"for": 0.14}))], cue("sparks", 0.36, "root", (268, 20), till=0.52, every=0.04, n=8, way=[0, 1]), cue("light", 0.50, "hand_f", size=700, e="lightning", hard=2.4), send("lightning", "hand_f", (110, 200), 0.06, hard=1.5, last=True), send("fire", "hand_f", (110, 200), 0.10, hard=0.7, last=True), cue("shake", 0.55, size=5)],
         impact=0.57, fx="pierce", big=True, edge={"bone": "none"})
     # he lets his weight go into the straps, and it goes to ground down him: heels, iron, floor
     s.move("Lean Back", "lean", 2.1, [
-        K(0.24, "io", pel=[-10, 10], lean=-1, b=B(-10, -13, 5, 22, 6)), K(0.34, "lin", pel=[-12, 12], lean=-1, b=B(-11, -15, 6, 24, 8)), K(0.42, "io", pel=[-12, 14], b=B(-10, -8, 0, 24, 8)), K(0.78, "lin", pel=[-12, 14], b=B(-10, -7, 0, 24, 8)), K(0.96, "io", pel=[0, 0], lean=0, b=Z),
+        K(0.24, "io", pel=[-10, 10], lean=-1, b=B(-8, -13, 5, 5, 3)), K(0.34, "lin", pel=[-12, 12], lean=-1, b=B(-9, -15, 6, 6, 3)), K(0.42, "io", pel=[-12, 14], b=B(-8, -8, 0, 6, 3)), K(0.78, "lin", pel=[-12, 14], b=B(-8, -7, 0, 6, 3)), K(0.96, "io", pel=[0, 0], lean=0, b=Z),
     ], down(0.16, 0.5, 0.05) + [cue("arc", 0.30, "torso", (520, 700), till=0.72, every=0.04, to=[300, 1420], to_on="root"), cue("arc", 0.33, "torso", (540, 720), till=0.72, every=0.05, to=[640, 1430], to_on="root"), cue("sparks", 0.36, "floor", (190, -30), till=0.7, every=0.07, n=10), cue("sparks", 0.38, "floor", (-140, -30), till=0.7, every=0.07, n=10)], impact=0.38, fx="ward", plant=True)
     # the note they give when the storm is directly over it: his mouth opens and it comes out of there too
     s.move("The Cables Sing", "sing", 2.3, [K(0.16, "io", b=B(-6, -16, 10))] + [K(round(0.20 + 0.022 * i, 3), "lin", b=B(-7 + (0.7 if i % 2 else -0.7), -19 + (1.6 if i % 2 else -1.6), 26 + (3 if i % 2 else -3), 3 if i % 2 else -3, -3 if i % 2 else 3)) for i in range(21)] + [K(0.76, "io", b=B(2, 6, 4)), K(0.95, "io", b=Z)],
         [cue("arc", 0.18, "hand_f", (125, 218), till=0.64, every=0.035, to=[935, 203], to_on="hand_n"), cue("arc", 0.26, "head", (480, 390), till=0.64, every=0.05, to=[560, 120], to_on="root"), cue("shake", 0.30, size=3, **{"for": 0.9})] + down(0.2, 0.62, 0.05) + [send("lightning", "head", (470, 390), 0.08, hard=1.1)], impact=0.58, fx="hex_all", top=0.16)
     # his hands open. The cables come off their hooks with him, and for as long as he can stand it he has the storm by two tails
     WH = s.to(s.to(dict(torso=17, head=-10, jaw=26), "f", (16, 690)), "n", (92, 470))
-    s.move("He Lets Go", "let_go", 2.6, [
+    s.move("He Lets Go", "let_go", 3.0, [
         K(0.12, "snap", b=B(-6, -12, 14)), K(0.17, "snap", b=B(4, 8, 4)), K(0.22, "snap", b=B(-7, -14, 18)), K(0.36, "io", pel=[-8, -4], b=B(-13, -18, 26, -26, -26)), K(0.45, "lin", pel=[-8, -4], b=B(-14, -20, 28, -28, -28)), K(0.54, "in", pel=[14, 26], lean=3, b=dict(WH, cable_f=-46, cable_n=-62)), K(0.58, "out", pel=[16, 32], lean=3, b=dict(WH, cable_f=30, cable_n=10)),
-        K(0.70, "lin", pel=[16, 32], lean=3, b=dict(WH, cable_f=22, cable_n=6)), K(0.86, "io", pel=[0, 4], lean=0, b=B(-4, 4, 6)), K(0.90, "snap", b=B(-6, -9, 12)), K(0.97, "io", pel=[0, 0], b=dict(Z, cable_f=0, cable_n=0)),
+        K(0.70, "lin", pel=[16, 32], lean=3, b=dict(WH, cable_f=22, cable_n=6)), K(0.86, "io", pel=[0, 4], lean=0, b=dict(B(-4, 4, 6), cable_f=12, cable_n=5)), K(0.97, "io", pel=[0, 0], b=dict(Z, cable_f=0, cable_n=0)),
     ], down(0.10, 0.46, 0.03) + [cue("light", 0.44, "torso", (500, 300), size=1400, e="lightning", hard=4.0, **{"for": 0.5}), cue("arc", 0.52, "hand_f", till=0.72, every=0.03, to=[60, -30], to_on="floor"), cue("arc", 0.52, "hand_n", till=0.72, every=0.03, to=[240, -20], to_on="floor"), cue("stamp", 0.565, "floor", (200, 0), size=480, n=14), cue("shake", 0.56, size=14, **{"for": 0.6}), send("lightning", "hand_f", None, 0.06, hard=1.7), send("fire", "hand_n", None, 0.18, hard=0.9), send("along", "floor", (240, 0), 0.22, of="fire", hard=0.8)],
         impact=0.62, fx="quake", plant=True)
     return s.d
@@ -1825,6 +1826,7 @@ def write(key):
     p = os.path.join(OUT, f"foe_{key}.json")
     old = json.load(open(p))
     new = SETS[key]()
+    import short_way; short_way.mend(new, json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["bones"], key)
     en = json.load(open(os.path.join(OUT, "..", "enemies.json")))[key]
     lacks = [i["name"] for i in en["intents"].values() if i["name"] not in new["intents"]]
     if lacks:

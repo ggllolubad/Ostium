@@ -762,7 +762,7 @@
      "head": 0,
      "upperarm_f": 360,
      "forearm_f": 0,
-     "hand_f": 0,
+     "hand_f": -360.0,
      "upperarm_n": 0,
      "forearm_n": 0,
      "hand_n": 0
@@ -1038,7 +1038,7 @@
      "head": 0,
      "upperarm_f": 360,
      "forearm_f": 0,
-     "hand_f": 0,
+     "hand_f": -360.0,
      "upperarm_n": 0,
      "forearm_n": 0,
      "hand_n": 0

@@ -1584,7 +1584,7 @@
      "head": 0,
      "upperarm_n": 0,
      "forearm_n": 0,
-     "hand_n": 0
+     "hand_n": -360.0
     },
     "s": {
      "child_1": [

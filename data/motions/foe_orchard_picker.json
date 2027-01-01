@@ -92,7 +92,7 @@
      "head": -8,
      "upperarm_n": 290.8,
      "forearm_n": 1.2,
-     "hand_n": 33.1
+     "hand_n": -326.9
     },
     "pel": [
      16,
@@ -108,7 +108,7 @@
      "head": -6,
      "upperarm_n": 304.0,
      "forearm_n": -1.1,
-     "hand_n": 33.2
+     "hand_n": -326.8
     },
     "pel": [
      15,
@@ -127,7 +127,7 @@
      "hand_f": 0,
      "upperarm_n": 360,
      "forearm_n": 0,
-     "hand_n": 0,
+     "hand_n": -360.0,
      "ladder": 0
     },
     "pel": [

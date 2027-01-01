@@ -55,12 +55,24 @@ static func _inside(v: UiUnit, L: Node, rim: float) -> Node:
 	wall.get_tree().create_timer(4.0).timeout.connect(func(): if is_instance_valid(wall): wall.queue_free())
 	return in_
 
+## A place to draw in behind the whole figure ("behind": true), in the room's own px: what comes up out of the ground at his back (the Firstbreaker's shaft).
+static func _behind(v: UiUnit, L: Node) -> Node:
+	var at_ := v.bone.get_parent()
+	var n := Node2D.new()
+	at_.add_child(n)
+	at_.move_child(n, 0)
+	n.global_transform = (L as CanvasItem).get_global_transform()
+	n.get_tree().create_timer(4.0).timeout.connect(func(): if is_instance_valid(n): n.queue_free())
+	return n
+
 static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 	var L: Node = v.main.fx_layer
 	if not is_instance_valid(L) or p == Vector2.INF:
 		return
 	if c.has("rim"):
 		L = _inside(v, L, float(c.rim))
+	elif c.get("behind", false):
+		L = _behind(v, L)
 	var sz := float(c.get("size", 100.0))
 	var n := int(c.get("n", 8))
 	var w: Array = c.get("way", [0.0, -1.0])
@@ -153,7 +165,7 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 			"fire":
 				Elements.fireball(L, from, to, secs, 58.0 * k)
 			"water", "venom":
-				var kind: Dictionary = Elements.CLEAR if String(c.what) == "water" else Elements.VENOM
+				var kind: Dictionary = _wet(c) if c.has("wet") else Elements.CLEAR if String(c.what) == "water" else Elements.VENOM
 				for j in 4:
 					Elements.gout(L, from, to + Vector2(0, randf_range(-14, 14) * minf(j, 1.0)), secs, [78.0, 66.0, 54.0, 42.0][j] * k, kind, float(c.get("high", 34.0)) + [0.0, 16.0, -14.0, 14.0][j], 0.035 * j)
 				for j in 5:
@@ -264,10 +276,11 @@ static func _along(L: Node, from: Vector2, to: Vector2, secs: float, of: String,
 			return
 
 ## What runs out of a comb: dark, thick, and gold where it is thin.
+const BRONZE := {"eats": Vector3(0.1, 0.9, 5.0), "milk": Color(2.6, 1.15, 0.22, 0.94), "smooth_": 0.9}      # molten: it gives its own light
 const HONEY := {"eats": Vector3(0.5, 2.1, 7.0), "milk": Color(0.42, 0.24, 0.04, 0.5), "smooth_": 0.8}
 
 static func _wet(c: Dictionary) -> Dictionary:
-	return {"clear": Elements.CLEAR, "venom": Elements.VENOM, "blood": Elements.BLOOD, "honey": HONEY}.get(String(c.get("wet", "clear")), Elements.CLEAR)
+	return {"clear": Elements.CLEAR, "venom": Elements.VENOM, "blood": Elements.BLOOD, "honey": HONEY, "bronze": BRONZE}.get(String(c.get("wet", "clear")), Elements.CLEAR)
 
 ## A piece that is its own (a god's broken-off hand, a man who lets go of a rope) goes over to whoever it is meant for and is there when it lands: from "t" to "there", held till "stay", home
 ## by "home". What the keys do with it goes on on top of that; "at": where from the foe's feet its pivot comes to stand.

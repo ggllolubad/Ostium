@@ -99,6 +99,10 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 50 | Nothing of a body goes under the floor | grader, six swift foes | poses were checked on sheets without a floor line | what a hand holds may cut a little on its way past (Cole, 2026-12-30) | check: `tests/blow_check.gd` | 2 |
 | 51 | A splash thins before its picture ends | me, the King: water cut off in a straight upright line, in every film of the day | the right edge of the simulated pictures is half full; two graders and I had looked at reduced size | | tool: `fx_water.gdshader` fades the last 7 %; look at one frame of each effect at full size | 1 |
 | 52 | A fault in a pose is looked for in every layer that moves the part: waiting, small acts, being struck, blows | grader, Sleeper's head, three times | the turn was taken out of her blows, not out of her waiting | | tool: `locked` in a set | 3 |
+| 53 | A knee that reaches the floor ends the crouch; it does not lift the man off both feet | grader: sailmaker, marine, wire-drawer; the check found more | the floor lifted the whole figure for a shin | a leap | tool: `_knee` in `motion_player.gd`; check: `blow_check.gd` FLOAT | 3 |
+| 54 | After a blow of a two-handed figure is written, its holds are worked out again | grader: mole-catcher, eel-catcher, gravedigger, gardener: a hand off the haft | the step was known (`bake_holds.gd`) and forgotten | | check: `blow_check.gd` HAFT | 4 |
+| 55 | What burns in a shaft, a vat or a hearth is hidden by its near wall | grader, Firstbreaker, three times | effects are drawn over the whole figure | | tool: `"rim": y` on a cue | 3 |
+| 56 | What a grader names on three figures is asked of all of them by the game, before the next film | me: 30 foes went out with four faults a machine can see | the drawn sheets know nothing of planted feet, second hands and lifted bodies | | check: `tests/blow_check.gd` | 1 |
 
 ## 3. Log
 

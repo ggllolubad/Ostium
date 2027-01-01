@@ -14,12 +14,12 @@
      "torso": -5,
      "head": -8,
      "jaw": 6,
-     "upperarm_n": 5.0,
-     "forearm_n": 5.9,
-     "hand_n": -6.0,
-     "upperarm_f": -3.5,
+     "upperarm_n": 4.1,
+     "forearm_n": 6.7,
+     "hand_n": -5.8,
+     "upperarm_f": -3.0,
      "forearm_f": 19.4,
-     "hand_f": -10.8
+     "hand_f": -11.4
     }
    },
    {
@@ -30,15 +30,15 @@
      42
     ],
     "b": {
-     "torso": 9,
+     "torso": 7,
      "head": 17,
      "jaw": 2,
-     "upperarm_n": -8.8,
+     "upperarm_n": -1.1,
      "forearm_n": -19.2,
-     "hand_n": 19.0,
-     "upperarm_f": 4.0,
-     "forearm_f": -20.5,
-     "hand_f": 7.4
+     "hand_n": 13.3,
+     "upperarm_f": -0.9,
+     "forearm_f": -16.1,
+     "hand_f": 10.0
     }
    },
    {
@@ -49,15 +49,15 @@
      48
     ],
     "b": {
-     "torso": 10,
+     "torso": 8,
      "head": 19,
      "jaw": 1,
-     "upperarm_n": -10.7,
+     "upperarm_n": -2.6,
      "forearm_n": -19.2,
-     "hand_n": 20.0,
-     "upperarm_f": 4.1,
-     "forearm_f": -21.9,
-     "hand_f": 7.8
+     "hand_n": 13.8,
+     "upperarm_f": -1.2,
+     "forearm_f": -17.8,
+     "hand_f": 11.0
     }
    },
    {
@@ -71,12 +71,12 @@
      "torso": -8,
      "head": -20,
      "jaw": 26,
-     "upperarm_n": 8.7,
-     "forearm_n": 7.9,
-     "hand_n": -8.6,
-     "upperarm_f": -0.3,
+     "upperarm_n": 7.0,
+     "forearm_n": 9.4,
+     "hand_n": -8.4,
+     "upperarm_f": 0.6,
      "forearm_f": 19.4,
-     "hand_f": -11.0
+     "hand_f": -12.0
     }
    },
    {
@@ -101,12 +101,12 @@
      "torso": -9,
      "head": -20,
      "jaw": 28,
-     "upperarm_n": 9.7,
-     "forearm_n": 8.6,
-     "hand_n": -9.4,
-     "upperarm_f": 0.8,
+     "upperarm_n": 8.0,
+     "forearm_n": 10.2,
+     "hand_n": -9.2,
+     "upperarm_f": 1.8,
      "forearm_f": 19.4,
-     "hand_f": -11.2
+     "hand_f": -12.2
     }
    },
    {
@@ -120,12 +120,12 @@
      "torso": -8,
      "head": -18,
      "jaw": 26,
-     "upperarm_n": 8.7,
-     "forearm_n": 7.9,
-     "hand_n": -8.6,
-     "upperarm_f": -0.3,
+     "upperarm_n": 7.0,
+     "forearm_n": 9.4,
+     "hand_n": -8.4,
+     "upperarm_f": 0.6,
      "forearm_f": 19.4,
-     "hand_f": -11.0
+     "hand_f": -12.0
     }
    },
    {
@@ -252,19 +252,6 @@
     "n": 8
    },
    {
-    "do": "smoke",
-    "on": "torso",
-    "t": 0.52,
-    "at": [
-     560,
-     420
-    ],
-    "till": 0.72,
-    "every": 0.04,
-    "size": 120,
-    "go": 80
-   },
-   {
     "do": "send",
     "on": "torso",
     "at": [
@@ -275,6 +262,19 @@
     "for": 0.06,
     "hard": 1.4,
     "t": 0.54
+   },
+   {
+    "do": "smoke",
+    "on": "torso",
+    "t": 0.54,
+    "at": [
+     560,
+     640
+    ],
+    "till": 0.64,
+    "every": 0.05,
+    "size": 70,
+    "go": 60
    }
   ]
  },
@@ -291,9 +291,9 @@
      "upperarm_n": 2.7,
      "forearm_n": 6.0,
      "hand_n": -4.7,
-     "upperarm_f": -5.4,
+     "upperarm_f": -4.3,
      "forearm_f": 19.4,
-     "hand_f": -9.9
+     "hand_f": -11.1
     }
    },
    {
@@ -306,9 +306,9 @@
      "upperarm_n": 2.7,
      "forearm_n": 6.0,
      "hand_n": -4.7,
-     "upperarm_f": -5.7,
+     "upperarm_f": -4.3,
      "forearm_f": 19.4,
-     "hand_f": -9.7
+     "hand_f": -11.1
     }
    },
    {
@@ -321,9 +321,9 @@
      "upperarm_n": 0.9,
      "forearm_n": -19.2,
      "hand_n": 12.3,
-     "upperarm_f": 4.1,
-     "forearm_f": -15.4,
-     "hand_f": 5.3
+     "upperarm_f": 0.2,
+     "forearm_f": -14.6,
+     "hand_f": 8.4
     }
    },
    {
@@ -351,9 +351,9 @@
      "upperarm_n": -0.4,
      "forearm_n": -19.2,
      "hand_n": 12.6,
-     "upperarm_f": 1.9,
-     "forearm_f": -16.9,
-     "hand_f": 8.1
+     "upperarm_f": -0.6,
+     "forearm_f": -16.2,
+     "hand_f": 9.8
     }
    },
    {
@@ -366,9 +366,9 @@
      "upperarm_n": 0.9,
      "forearm_n": -19.2,
      "hand_n": 12.3,
-     "upperarm_f": 1.9,
-     "forearm_f": -15.1,
-     "hand_f": 7.2
+     "upperarm_f": -0.2,
+     "forearm_f": -14.4,
+     "hand_f": 8.7
     }
    },
    {
@@ -401,16 +401,60 @@
    {
     "do": "arc",
     "on": "root",
-    "t": 0.34,
+    "t": 0.32,
     "at": [
      268,
      20
     ],
     "to": [
-     230,
-     80
+     244,
+     53
     ],
-    "to_on": "root"
+    "to_on": "root",
+    "w": 3.2,
+    "for": 0.12
+   },
+   {
+    "do": "light",
+    "on": "root",
+    "t": 0.32,
+    "at": [
+     256,
+     36
+    ],
+    "size": 260,
+    "e": "lightning",
+    "hard": 2.0,
+    "for": 0.14
+   },
+   {
+    "do": "arc",
+    "on": "root",
+    "t": 0.352,
+    "at": [
+     244,
+     53
+    ],
+    "to": [
+     220,
+     86
+    ],
+    "to_on": "root",
+    "w": 3.2,
+    "for": 0.12
+   },
+   {
+    "do": "light",
+    "on": "root",
+    "t": 0.352,
+    "at": [
+     232,
+     69
+    ],
+    "size": 260,
+    "e": "lightning",
+    "hard": 2.0,
+    "for": 0.14
    },
    {
     "do": "sparks",
@@ -431,30 +475,118 @@
    {
     "do": "arc",
     "on": "root",
-    "t": 0.38,
+    "t": 0.384,
     "at": [
-     240,
-     60
+     220,
+     86
     ],
     "to": [
-     190,
-     130
+     196,
+     119
     ],
-    "to_on": "root"
+    "to_on": "root",
+    "w": 3.2,
+    "for": 0.12
+   },
+   {
+    "do": "light",
+    "on": "root",
+    "t": 0.384,
+    "at": [
+     208,
+     102
+    ],
+    "size": 260,
+    "e": "lightning",
+    "hard": 2.0,
+    "for": 0.14
    },
    {
     "do": "arc",
     "on": "root",
-    "t": 0.42,
+    "t": 0.416,
     "at": [
-     200,
-     120
+     196,
+     119
     ],
     "to": [
-     150,
-     190
+     172,
+     152
     ],
-    "to_on": "root"
+    "to_on": "root",
+    "w": 3.2,
+    "for": 0.12
+   },
+   {
+    "do": "light",
+    "on": "root",
+    "t": 0.416,
+    "at": [
+     184,
+     135
+    ],
+    "size": 260,
+    "e": "lightning",
+    "hard": 2.0,
+    "for": 0.14
+   },
+   {
+    "do": "arc",
+    "on": "root",
+    "t": 0.448,
+    "at": [
+     172,
+     152
+    ],
+    "to": [
+     148,
+     185
+    ],
+    "to_on": "root",
+    "w": 3.2,
+    "for": 0.12
+   },
+   {
+    "do": "light",
+    "on": "root",
+    "t": 0.448,
+    "at": [
+     160,
+     168
+    ],
+    "size": 260,
+    "e": "lightning",
+    "hard": 2.0,
+    "for": 0.14
+   },
+   {
+    "do": "arc",
+    "on": "root",
+    "t": 0.48,
+    "at": [
+     148,
+     185
+    ],
+    "to": [
+     124,
+     218
+    ],
+    "to_on": "root",
+    "w": 3.2,
+    "for": 0.12
+   },
+   {
+    "do": "light",
+    "on": "root",
+    "t": 0.48,
+    "at": [
+     136,
+     201
+    ],
+    "size": 260,
+    "e": "lightning",
+    "hard": 2.0,
+    "for": 0.14
    },
    {
     "do": "light",
@@ -510,15 +642,15 @@
     ],
     "lean": -1,
     "b": {
-     "torso": -10,
+     "torso": -8,
      "head": -13,
      "jaw": 5,
-     "upperarm_n": 4.7,
-     "forearm_n": 14.1,
-     "hand_n": -8.8,
-     "upperarm_f": 4.0,
+     "upperarm_n": 5.5,
+     "forearm_n": 10.6,
+     "hand_n": -8.1,
+     "upperarm_f": 1.3,
      "forearm_f": 19.4,
-     "hand_f": -13.4
+     "hand_f": -12.7
     }
    },
    {
@@ -530,15 +662,15 @@
     ],
     "lean": -1,
     "b": {
-     "torso": -11,
+     "torso": -9,
      "head": -15,
      "jaw": 6,
-     "upperarm_n": 5.4,
-     "forearm_n": 15.0,
-     "hand_n": -9.4,
-     "upperarm_f": 5.4,
+     "upperarm_n": 6.4,
+     "forearm_n": 11.5,
+     "hand_n": -8.8,
+     "upperarm_f": 2.5,
      "forearm_f": 19.4,
-     "hand_f": -13.8
+     "hand_f": -12.9
     }
    },
    {
@@ -549,15 +681,15 @@
      14
     ],
     "b": {
-     "torso": -10,
+     "torso": -8,
      "head": -8,
      "jaw": 0,
-     "upperarm_n": 4.3,
-     "forearm_n": 14.3,
-     "hand_n": -8.7,
-     "upperarm_f": 4.2,
+     "upperarm_n": 5.3,
+     "forearm_n": 10.7,
+     "hand_n": -8.1,
+     "upperarm_f": 1.3,
      "forearm_f": 19.4,
-     "hand_f": -13.6
+     "hand_f": -12.7
     }
    },
    {
@@ -568,15 +700,15 @@
      14
     ],
     "b": {
-     "torso": -10,
+     "torso": -8,
      "head": -7,
      "jaw": 0,
-     "upperarm_n": 4.3,
-     "forearm_n": 14.3,
-     "hand_n": -8.7,
-     "upperarm_f": 4.2,
+     "upperarm_n": 5.3,
+     "forearm_n": 10.7,
+     "hand_n": -8.1,
+     "upperarm_f": 1.3,
      "forearm_f": 19.4,
-     "hand_f": -13.6
+     "hand_f": -12.7
     }
    },
    {
@@ -1155,7 +1287,7 @@
   ]
  },
  "let_go": {
-  "dur": 2.6,
+  "dur": 3.0,
   "keys": [
    {
     "t": 0.12,
@@ -1317,22 +1449,9 @@
      "hand_n": -4.7,
      "upperarm_f": -3.9,
      "forearm_f": 19.4,
-     "hand_f": -11.5
-    }
-   },
-   {
-    "t": 0.9,
-    "e": "snap",
-    "b": {
-     "torso": -6,
-     "head": -9,
-     "jaw": 12,
-     "upperarm_n": 4.5,
-     "forearm_n": 8.2,
-     "hand_n": -6.6,
-     "upperarm_f": -1.4,
-     "forearm_f": 19.4,
-     "hand_f": -12.0
+     "hand_f": -11.5,
+     "cable_f": 12,
+     "cable_n": 5
     }
    },
    {
@@ -1435,6 +1554,13 @@
     "to_on": "floor"
    },
    {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.56,
+    "size": 14,
+    "for": 0.6
+   },
+   {
     "do": "send",
     "on": "floor",
     "at": [
@@ -1445,22 +1571,7 @@
     "for": 0.22,
     "of": "fire",
     "hard": 0.8,
-    "t": 0.5523
-   },
-   {
-    "do": "shake",
-    "on": "floor",
-    "t": 0.56,
-    "size": 14,
-    "for": 0.6
-   },
-   {
-    "do": "send",
-    "on": "hand_n",
-    "what": "fire",
-    "for": 0.18,
-    "hard": 0.9,
-    "t": 0.5646
+    "t": 0.5613
    },
    {
     "do": "stamp",
@@ -1475,11 +1586,19 @@
    },
    {
     "do": "send",
+    "on": "hand_n",
+    "what": "fire",
+    "for": 0.18,
+    "hard": 0.9,
+    "t": 0.572
+   },
+   {
+    "do": "send",
     "on": "hand_f",
     "what": "lightning",
     "for": 0.06,
     "hard": 1.7,
-    "t": 0.6015
+    "t": 0.604
    }
   ]
  },
@@ -1547,12 +1666,12 @@
      "torso": 6,
      "head": 15,
      "jaw": 2,
-     "upperarm_n": -0.7,
+     "upperarm_n": 0.4,
      "forearm_n": -19.2,
-     "hand_n": 13.9,
-     "upperarm_f": 0.8,
-     "forearm_f": -14.8,
-     "hand_f": 8.0
+     "hand_n": 12.9,
+     "upperarm_f": -0.5,
+     "forearm_f": -14.3,
+     "hand_f": 8.8
     }
    },
    {
@@ -1562,12 +1681,12 @@
      "torso": 6,
      "head": 16,
      "jaw": 2,
-     "upperarm_n": -0.8,
+     "upperarm_n": 0.4,
      "forearm_n": -19.2,
-     "hand_n": 14.0,
-     "upperarm_f": 0.9,
-     "forearm_f": -14.8,
-     "hand_f": 7.9
+     "hand_n": 12.9,
+     "upperarm_f": -0.5,
+     "forearm_f": -14.3,
+     "hand_f": 8.8
     }
    },
    {
@@ -1628,32 +1747,144 @@
     "on": "torso",
     "t": 0.08,
     "at": [
-     480,
-     590
+     490,
+     600
     ],
-    "till": 0.5,
-    "every": 0.03,
     "to": [
-     440,
-     850
+     550,
+     640
     ],
-    "to_on": "torso"
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
    },
    {
     "do": "arc",
     "on": "torso",
-    "t": 0.12,
+    "t": 0.125,
     "at": [
      490,
      600
     ],
-    "till": 0.5,
-    "every": 0.05,
     "to": [
-     585,
-     760
+     463,
+     729
     ],
-    "to_on": "torso"
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.17,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     408,
+     568
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.215,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     595,
+     562
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.26,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     527,
+     801
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.305,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     320,
+     626
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.35,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     566,
+     443
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.395,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     649,
+     799
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
+   },
+   {
+    "do": "arc",
+    "on": "torso",
+    "t": 0.44,
+    "at": [
+     490,
+     600
+    ],
+    "to": [
+     284,
+     767
+    ],
+    "to_on": "torso",
+    "w": 0.8,
+    "for": 0.5
    },
    {
     "do": "shake",

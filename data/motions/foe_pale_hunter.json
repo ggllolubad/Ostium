@@ -1527,7 +1527,7 @@
      "hand_f": 0,
      "upperarm_n": 360,
      "forearm_n": 0,
-     "hand_n": 0
+     "hand_n": -360.0
     },
     "pel": [
      0,

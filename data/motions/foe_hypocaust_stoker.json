@@ -991,32 +991,32 @@
    },
    {
     "t": 0.54,
-    "e": "snap",
+    "e": "heave",
     "b": {
-     "torso": -10,
-     "head": -10,
-     "upperarm_n": -48.9,
-     "forearm_n": 67.1,
-     "hand_n": -45.5
+     "torso": 12,
+     "head": 4,
+     "upperarm_n": 60.0,
+     "forearm_n": -40.6,
+     "hand_n": -54.7
     },
     "pel": [
-     20,
-     -4
+     -22,
+     8
     ]
    },
    {
     "t": 0.72,
     "e": "lin",
     "b": {
-     "torso": -9,
-     "head": -10,
-     "upperarm_n": -48.0,
-     "forearm_n": 67.1,
-     "hand_n": -45.4
+     "torso": 11,
+     "head": 3,
+     "upperarm_n": 58.2,
+     "forearm_n": -38.9,
+     "hand_n": -53.6
     },
     "pel": [
-     18,
-     -3
+     -20,
+     8
     ]
    },
    {
