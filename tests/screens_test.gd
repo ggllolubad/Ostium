@@ -58,7 +58,7 @@ func _initialize() -> void:
 	m._toggle_log()
 	m._show_menu()
 	await frames(3)
-	ok(not m.room_root.is_visible_in_tree() and not m.hand_layer.is_visible_in_tree() and not m.log_panel.is_visible_in_tree(), "left for the abbey, nothing of it is drawn, its open Chronicle neither")
+	ok(not m.room_root.is_visible_in_tree() and not m.hand_layer.is_visible_in_tree() and not m._up(m.chronicle), "left for the abbey, nothing of it is drawn, its open Chronicle neither")
 	var r0: int = m.s.round
 	key(KEY_ENTER)
 	key(KEY_P)

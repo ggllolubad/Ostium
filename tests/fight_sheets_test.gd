@@ -49,12 +49,46 @@ func _initialize() -> void:
 	ok(up(m.deck_sheet), "D opens the deck")
 	m.turn_deck(int(h.id))
 	await fr()
-	ok(m.deck_sheet.get_children().filter(func(c): return c is UiCard).size() == rows.size(), "a card to each kind in it")
+	ok(m.deck_sheet.get_node("Table").get_children().filter(func(c): return c is UiCard).size() == rows.size(), "a card to each kind in it")
 	await key(KEY_ESCAPE)
 	ok(not up(m.deck_sheet) and not up(m.settings_sheet), "Esc closes it, and only it")
 	await key(KEY_D)
 	await key(KEY_D)
 	ok(not up(m.deck_sheet), "D closes it too")
+	# the Chronicle, a book of its own: it opens at the newest leaf, older ones are turned back to, and nothing runs off a leaf
+	for k in 130:
+		m.s.log.append("\u2014 Round %d \u2014" % (k / 10 + 2) if k % 10 == 0 else "%s uses Mace Blow, and Barrow Draugr takes %d with a good many words after it to fill the line." % [h.name, k])
+	await key(KEY_L)
+	ok(up(m.chronicle), "L opens the Chronicle")
+	var b: ChronicleBook = m.chronicle
+	ok(b._pages.size() > 2 and b.spread == b._spreads().size() - 1, "at its newest leaves (%d)" % b._pages.size())
+	var lines: Array = []
+	for g in b._pages:
+		lines.append_array(g.filter(func(q): return q.size() < 3))
+	ok(lines.size() == m.s.log.size(), "with every line of the fight in it")
+	var off := []
+	for i in b._spreads().size():
+		b.spread = i
+		b.refresh()
+		await fr(1)
+		for c in b.body.get_children():
+			if (c is RichTextLabel and c.position.y + c.get_content_height() > TipsBook.FOOT + 4.0):
+				off.append(String(c.text).left(30))
+	ok(off.is_empty(), "no line runs off a leaf %s" % [off])
+	await key(KEY_P)
+	ok(up(m.chronicle) and not up(m.glossary), "no other key reaches the fight under it")
+	await key(KEY_L)
+	ok(not up(m.chronicle), "L closes it")
+	await key(KEY_P)
+	ok(up(m.glossary) and m.glossary.sec == "paths" and m.glossary._spreads().size() == 3, "P opens the Tips book at the paths, a spread to each calling")
+	await key(KEY_G)
+	ok(not up(m.glossary), "G closes it")
+	await key(KEY_G)
+	ok(up(m.glossary) and m.glossary.sec != "paths", "and opens it where it was left")
+	await key(KEY_P)
+	ok(m.glossary.sec == "paths", "P turns to the paths")
+	await key(KEY_P)
+	ok(not up(m.glossary), "and closes the book from there")
 	m.coop.players = [{"slot": 1, "name": "Nell", "peer": 1}]
 	m.coop.in_fight = true
 	m._coop_build_ui()

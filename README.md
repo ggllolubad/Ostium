@@ -138,7 +138,7 @@ Or download the latest build directly:
 | **1 to 4** | Choose a hero in combat |
 | **Enter / Space** | Play the Ordo |
 | **Backspace / Ctrl+Z** (Cmd+Z on Mac) | Take back the last card |
-| **G / L** | Conjunctions / Chronicle |
+| **G / P / L / D** | Tips / Paths / Chronicle / decks |
 | **Esc** | Close a panel; in the courtyard, back to the title |
 | **F11 / Alt+Enter** (Cmd+Ctrl+F on Mac) | Fullscreen or windowed (downloaded game; in the browser, use itch's fullscreen button) |
 

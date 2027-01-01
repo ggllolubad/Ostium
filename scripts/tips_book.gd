@@ -13,9 +13,9 @@ const A := "res://assets/art/ui/tips/"
 const MINIATURE := preload("res://shaders/codex_miniature.gdshader")
 const SEPIA := preload("res://shaders/codex_sepia.gdshader")
 const WIDE := Rect2(-400, -125, 2400, 1250)     # what the picture of the book shows, in stage px
-const OPEN := Rect2(1300, 120, 240, 656)        # and the picture of its tongues drawn out
-const TAB := Vector2(1326, 150)                 # the first tongue, the way to the next, and their size
-const TAB_STEP := 106.0
+const OPEN := Rect2(1300, 120, 240, 727)        # and the picture of its tongues drawn out
+const TAB := Vector2(1326, 146)                 # the first tongue, the way to the next, and their size
+const TAB_STEP := 101.0
 const TAB_SIZE := Vector2(142, 74)
 const COL := [156.0, 776.0]                     # where each leaf's column starts, and how wide it is
 const W := 508.0
@@ -26,6 +26,7 @@ const RUBRIC := Color("8a2015")
 const AZURE := Color("2f4f78")
 const VOL := RUBRIC
 const PEN := Color("38220f")
+const GREY := Color("65573f")                   # ink that has all but gone: what is not known yet
 const CONJ := {   # what each Conjunction does with its power p: [the rule in words, HP lost per power or 0]
 	"fire+toxin": ["3 damage per power.", 3], "fire+water": ["2 damage per power, and Vulnerable for 1 round.", 2],
 	"fire+lightning": ["2 damage per power. Half the power as Burn on each foe beside it.", 2],
@@ -40,10 +41,13 @@ const CONJ := {   # what each Conjunction does with its power p: [the rule in wo
 	"lightning+toxin": ["Its next action loses its extra effects.", 0], "frost+lightning": ["It acts last this round.", 0],
 	"void+water": ["Its next action is only a basic attack.", 0], "toxin+void": ["No healing and no Block for 2 rounds.", 0]}
 
-static var last := "combat"        # the tab it was left at
+static var last := "combat"        # the tab it was left at; the Paths are asked for by their own key and do not count
 static var pick := ["fire", "toxin"]
 static var tried := {"on": {"toxin": 8}, "e": "fire", "n": 3, "vol": true, "how": "", "armor": 0, "ward": 0}
 
+var art := A                       # the pictures of this book (the Chronicle has its own: scripts/chronicle_book.gd)
+var key := "glossary"              # the key that opens and closes it
+var start := ""
 var host: Node                     # the fight (main.gd), for its company; may be null
 var on_close: Callable
 var sec := ""
@@ -59,8 +63,7 @@ static func open(h: Node, close: Callable, at := "") -> TipsBook:
 	var b := TipsBook.new()
 	b.host = h
 	b.on_close = close
-	if at != "":
-		last = at
+	b.start = at
 	b.z_index = 60
 	h.add_child(b)
 	return b
@@ -72,6 +75,7 @@ func sections() -> Array:
 		["courses", "Courses", [["Each Course Alone", _alone.bind(0), "", _alone.bind(1)], ["How Many Land", _land, "How Long They Stay", _stay]]],
 		["conj", "Conjunctions", [["When Two Courses Meet", _meet, "Power", _power], ["The Fifteen", _wheel, "", _pair], ["Those That Harm", _list.bind(0), "Those That Hinder", _list.bind(1)]]],
 		["turns", "Worked turns", _turn_spreads()],
+		["paths", "Paths", _path_spreads()],
 		["syn", "Synergies", [["What Your Company Lays", _company, "What It Can Set Off", _can], ["One Thing, Then Another", _then.bind(0), "", _then.bind(1)]]],
 		["try", "Try it", [["Set the Foe and the Card", _try, "What Happens", _tried]]]]
 
@@ -85,10 +89,10 @@ func _ready() -> void:
 	add_child(dark)
 	Stage.bleed(dark, Stage.ALL)
 	_pic("book.webp", WIDE)
-	drawn = _pic("open.webp", Rect2())
+	drawn = _pic("open.webp", Rect2()) if ResourceLoader.exists(art + "open.webp") else null
 	tabs_c = _layer(self)
 	body = _layer(self)
-	var laid: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(A + "laid.json"))
+	var laid: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(art + "laid.json"))
 	ink = LaidInk.new().setup(self, [body, tabs_c], 1 << 19)
 	ink.nets = laid.c
 	add_child(ink)
@@ -96,18 +100,22 @@ func _ready() -> void:
 	b.text = "Close the book"
 	b.add_theme_font_size_override("font_size", 24)
 	b.add_theme_font_override("font", UiStyle.font_it)
-	b.tooltip_text = "Esc or %s. A click beside the book closes it too." % Keys.name_of("glossary")
+	b.tooltip_text = "Esc or %s. A click beside the book closes it too." % Keys.name_of(key)
 	add_child(b)
 	Ink.link(b, true, true)
 	b.position = Vector2(300, 934)
 	b.pressed.connect(close)
-	show_tab(last if sections().any(func(s): return s[0] == last) else "combat", 0, false)
+	_open_at()
 	UiFlair.appear(self)
 	Sfx.play("ui.open")
 
+func _open_at() -> void:
+	var to := start if start != "" else last
+	show_tab(to if sections().any(func(s): return s[0] == to) else "combat", 0, false)
+
 func _pic(f: String, r: Rect2) -> TextureRect:
 	var t := TextureRect.new()
-	t.texture = load(A + f)
+	t.texture = load(art + f)
 	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	t.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	t.position = r.position
@@ -121,7 +129,8 @@ func show_tab(id: String, at := 0, sound := true) -> void:
 		UiFlair.pass_over(self, 0.2)
 		Sfx.play("ui.tab")
 	sec = id
-	last = id
+	if id != "paths":
+		last = id
 	spread = at
 	_tabs()
 	refresh()
@@ -212,9 +221,13 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_RIGHT, KEY_PAGEDOWN: turn(1)
 		KEY_LEFT, KEY_PAGEUP: turn(-1)
 		_:
-			if ev.keycode == KEY_ESCAPE or Keys.pressed(ev, "glossary"):
+			if ev.keycode == KEY_ESCAPE or Keys.pressed(ev, key) or _lets(ev):
 				return   # the fight closes the book; no other key reaches the fight under it
 	get_viewport().set_input_as_handled()
+
+## The key of the Paths turns to them, and closes the book when they lie open (main.gd _toggle_paths).
+func _lets(ev: InputEvent) -> bool:
+	return Keys.pressed(ev, "paths")
 
 # ------------------------------------------------------------------ the book's own parts
 func _layer(on: Control) -> Control:
@@ -550,6 +563,111 @@ func _put_down() -> void:
 	if big != null and is_instance_valid(big):
 		big.queue_free()
 	big = null
+
+# ------------------------------------------------------------------ Paths
+## A spread for each calling in the fight (Cole, 2026-12-09; in the book since 2026-12-31): its three paths with what each writes on its cards and what the
+## tenth level brings, and across from them its six hybrids: those walked once are written out, the rest stand in grey.
+func _path_spreads() -> Array:
+	var out := []
+	for h in _callings():
+		out.append(["Paths of the " + String(Data.HEROES[h.key].name), _paths.bind(h), "Hybrids", _hybrids.bind(h)])
+	return out if not out.is_empty() else [["Paths", func(_x): pass, "", func(_x): pass]]
+
+func _callings() -> Array:
+	var out := []
+	var had := {}
+	for h in (host.s.get("heroes", []) if host != null and "s" in host else []):
+		if Data.HEROES.has(String(h.get("key", ""))) and not had.has(h.key):
+			had[h.key] = true
+			out.append(h)
+	return out
+
+## Whose leaves these are, along the head: press a name to turn to it.
+func _names(x: float, h: Dictionary) -> void:
+	var all := _callings()
+	if all.size() < 2:
+		return
+	var wide := W / all.size()
+	for i in all.size():
+		var on: bool = all[i].key == h.key
+		var t := String(Data.HEROES[all[i].key].name)
+		if on:
+			_text(body, t, Vector2(x + i * wide, TOP - 12), wide, 20, UiStyle.font_sc, RUBRIC, HORIZONTAL_ALIGNMENT_CENTER)
+			var w := UiStyle.font_sc.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+			_rule(Vector2(x + (i + 0.5) * wide - w / 2.0, TOP + 15), w)
+			continue
+		var b := Button.new()
+		b.text = t
+		b.add_theme_font_size_override("font_size", 20)
+		b.add_theme_font_override("font", UiStyle.font_sc)
+		b.set_meta("calling", i)
+		body.add_child(b)
+		Ink.link(b, true, false, i > spread)         # the hand points the way the leaves turn
+		b.position = Vector2(x + (i + 0.5) * wide - b.get_combined_minimum_size().x / 2.0, TOP - 16)
+		b.tooltip_text = "The paths of the %s." % t
+		b.pressed.connect(func(): turn(i - spread))
+
+func _paths(x: float, h: Dictionary) -> void:
+	_names(x, h)
+	var hd: Dictionary = Data.HEROES[h.key]
+	var walks := String(h.get("sub", ""))
+	var all := []
+	for sk in hd.subclasses:
+		var pd := Paths.path(sk)
+		var md: Dictionary = pd.get("mastery", {})
+		all.append([String(hd.subclasses[sk]), FightSheets._upper(String(pd.get("rider", {}).get("text", ""))), "[i]%s[/i] %s" % [_red("At the tenth, %s:" % md.get("name", "")), FightSheets._upper(String(md.get("text", "")))], sk == walks])
+	var top := TOP + 36.0
+	var fs := 20
+	var tall := func(f: int) -> float: return all.reduce(func(t, q): return t + 40.0 + _high(q[1], W, f) + _high(q[2], W - 24.0, f - 1) + 22.0, 0.0)
+	while fs > 15 and top + float(tall.call(fs)) > FOOT - 6.0:
+		fs -= 1
+	var y := top
+	for q in all:
+		_text(body, q[0], Vector2(x, y), W, 28, UiStyle.font_bl, RUBRIC)
+		if q[3]:
+			_text(body, "walked now", Vector2(x, y + 7), W, 20, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+		y += 38.0
+		y += _say(q[1], Vector2(x, y), W, fs) + 2.0
+		y += _say(q[2], Vector2(x + 24, y), W - 24.0, fs - 1) + 22.0
+
+func _hybrids(x: float, h: Dictionary) -> void:
+	var hd: Dictionary = Data.HEROES[h.key]
+	var seen: Array = Run.meta.get("hybrids_seen", []) if not Run.meta.is_empty() else []
+	var y := TOP - 8.0
+	y += _say("[i]A deck of one path, walked as another, gives a hybrid. Each is written here once you have walked it.[/i]", Vector2(x, y), W, 19) + 14.0
+	var all := []
+	for a in hd.subclasses:
+		for b in hd.subclasses:
+			if a != b:
+				var hk := "%s>%s" % [a, b]
+				all.append(["%s deck, %s path" % [hd.subclasses[a], hd.subclasses[b]], Paths.hybrid_text(hk) if seen.has(hk) else ""])
+	var fs := 19
+	var tall := func(f: int) -> float: return all.reduce(func(t, q): return t + 28.0 + (_high(q[1], W - 24.0, f) if q[1] != "" else 24.0) + 12.0, 0.0)
+	while fs > 14 and y + float(tall.call(fs)) > FOOT - 6.0:
+		fs -= 1
+	for q in all:
+		var known: bool = q[1] != ""
+		_text(body, q[0], Vector2(x, y), W, 21, UiStyle.font_sc, RUBRIC if known else GREY)
+		y += 28.0
+		if known:
+			y += _say(q[1], Vector2(x + 24, y), W - 24.0, fs) + 12.0
+		else:
+			_text(body, "not yet walked", Vector2(x + 24, y), W - 24.0, 18, UiStyle.font_it, GREY)
+			y += 36.0
+	var left := FOOT - 14.0 - y                      # and who walks them, drawn at the foot where there is room
+	if left > 96.0:
+		_figure(String(h.key), Vector2(x + W * 0.5, FOOT - 14.0), minf(left - 8.0, 178.0))
+
+func _red(t: String) -> String:
+	return "[color=#%s]%s[/color]" % [RUBRIC.to_html(false), t]
+
+## How tall these words will stand.
+func _high(t: String, w: float, fs: int) -> float:
+	var r := FightSheets._rich(body, t, Vector2.ZERO, w, fs)
+	var h := r.size.y
+	body.remove_child(r)
+	r.free()
+	return h
 
 # ------------------------------------------------------------------ Combat
 const NUM := ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]

@@ -10,7 +10,7 @@ import table_cam as tc, table_kit as tk, table_book as tb
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../../tools/art/items3d'))
 import kit
 OUT = os.path.join(HERE, '../../../assets/art/ui/tips')
-PAGE = dict(L=(104, 112, 612, 760), R=(728, 112, 612, 760)); GX = 722; TABS = 6; TAB = dict(x=1338, y=150, step=106, h=74, w=150, on=166)
+PAGE = dict(L=(104, 112, 612, 760), R=(728, 112, 612, 760)); GX = 722; TABS = 7; TAB = dict(x=1338, y=146, step=101, h=74, w=150, on=166)
 PPM = 2000.; WP, HP = 616 / PPM, 768 / PPM
 from scipy.optimize import least_squares
 _mk = lambda p: tc.Cam(cx=(800 - GX) / PPM, cz=p[0], E=p[1], ph=1.47, FL=1900)

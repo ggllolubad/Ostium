@@ -215,14 +215,14 @@ static func order(b: Button, tint := Color(0.92, 0.88, 0.82)) -> void:
 	b.mouse_entered.connect(func(): if not b.disabled and is_instance_valid(g): g.modulate = Color(1.14, 1.10, 1.02))
 	b.mouse_exited.connect(func(): if is_instance_valid(g): g.modulate = Color.WHITE)
 
-## How many there are of a card: a scrap of paper on its corner.
-static func count(on: Node, n: int, at: Vector2, k := 1.0) -> void:
+## How many there are of a card, or something else said of it: a scrap of paper on its corner.
+static func count(on: Node, n: int, at: Vector2, k := 1.0, says := "") -> void:
 	if known("count"):
 		var g := thing("count", Color(0.98, 0.95, 0.90))
 		g.position = at
 		g.scale = Vector2(k, k)
 		on.add_child(g)
-	var l := UiStyle.label("\u00d7%d" % n, int(29 * k), UiStyle.font_sc, Color("7c1a10"))
+	var l := UiStyle.label(says if says != "" else "\u00d7%d" % n, int((29 if says == "" else 22) * k), UiStyle.font_sc, Color("7c1a10"))
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.set_meta("no_flair", true)

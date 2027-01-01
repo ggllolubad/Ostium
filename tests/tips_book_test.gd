@@ -79,7 +79,7 @@ func _initialize() -> void:
 		# where a thing is pressed is where it is seen: the tongues and a course on the wheel
 		b.show_tab("conj", 1, false)
 		await process_frame
-		ok(b.sections().size() == 6 and b.tabs_c.get_child_count() == 6, "six tongues")
+		ok(b.sections().size() == 7 and b.tabs_c.get_child_count() == 7, "seven tongues")
 		# keys: nothing reaches the fight, Esc closes the book and only the book
 		var ev := InputEventKey.new()
 		ev.keycode = KEY_D

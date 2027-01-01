@@ -74,13 +74,10 @@ var settings_sheet: SettingsPanel   # the settings sheet opened over the fight (
 var hint_l: Label
 var title_l: Label
 var round_l: Label
-var log_panel: PanelContainer
-var log_r: RichTextLabel
 var overlay: Control
 var deck_l: Label
-var summary_panel: PanelContainer
 ## The open hand's draw deck and exhausted cards, as two piles in the bottom-right corner where the order summary
-## stood (Cole, 2026-12-11). The summary is read beside the Chronicle now (_toggle_log).
+## stood (Cole, 2026-12-11). The summary is read in the Chronicle now (_toggle_log).
 var pile_draw: UiPile
 var pile_exhaust: UiPile
 var pile_cap: Label
@@ -98,7 +95,7 @@ var belt_open := false
 var _belt_cards: Array = []
 var _belt_away := 0.0
 const BELT_SCALE := 0.58
-var summary_r: RichTextLabel
+var plan_told := {}                # what the whole Ordo will do, for the Chronicle: vigour, mine (lines), foes (lines); empty while no card is set
 var slot_detail: PanelContainer
 var slot_detail_r: RichTextLabel
 var hovered_card: UiCard = null
@@ -354,20 +351,6 @@ func _build_static() -> void:
 	party_box = VBoxContainer.new()   # kept for older callers; the headshot row replaces it
 	party_box.visible = false
 	add_child(party_box)
-	# order summary: what the whole Ordo will do (Cole, 2026-11-25)
-	summary_panel = PanelContainer.new()
-	summary_panel.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 22)))
-	summary_panel.z_index = 60
-	summary_panel.position = Vector2(1190, 606)
-	summary_panel.size = Vector2(394, 186)
-	summary_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(summary_panel)
-	summary_r = UiStyle.rich(14)
-	summary_r.custom_minimum_size = Vector2(374, 172)
-	summary_r.fit_content = false
-	summary_r.scroll_active = true
-	summary_r.mouse_filter = Control.MOUSE_FILTER_PASS
-	summary_panel.add_child(summary_r)
 	# the two piles, each with a few words to its right: whose deck and how long it lasts; what the other pile is
 	pile_draw = UiPile.new("draw", PILE_K)
 	add_child(pile_draw)
@@ -440,20 +423,6 @@ func _build_static() -> void:
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	board.add_child(fx_layer)
 	near_death = UiFlair.death_vignette(board)
-	# log panel
-	log_panel = PanelContainer.new()
-	log_panel.add_theme_stylebox_override("panel", UiStyle.tex_box("btn_parch", 14, Vector2(26, 22)))
-	log_panel.z_index = 60   # over the chips above the fighters' heads
-	log_panel.position = Vector2(1060, 80)
-	log_panel.size = Vector2(480, 500)
-	log_panel.visible = false
-	add_child(log_panel)
-	log_r = UiStyle.rich(15)
-	log_r.fit_content = false
-	log_r.scroll_active = true
-	log_r.scroll_following = true
-	log_r.custom_minimum_size = Vector2(460, 480)
-	log_panel.add_child(log_r)
 	_layout_overlay(tl)
 	ordo_strip = tl
 	_gather_fight()
@@ -473,7 +442,10 @@ func _gather_fight() -> void:
 	StageLight.mark(fight_root)
 	for c in parts:
 		c.reparent(fight_root, false)
-	board.visibility_changed.connect(func(): fight_root.visible = board.visible)
+	board.visibility_changed.connect(func():
+		fight_root.visible = board.visible
+		if not board.visible:
+			put_away())
 	board.visible = false
 
 ## The fight is what the player sees and plays: its keys answer only then. `s` keeps the last fight after it is over.
@@ -498,26 +470,6 @@ func _layout_overlay(tl: Panel) -> void:
 		if c is Label and c.text.begins_with("then"):
 			c.position = Vector2(950, 14)
 	timeline_enemy.position = Vector2(1014, 8)
-	# the order summary is read beside the Chronicle (Cole, 2026-12-11: few read it every round, and its corner now
-	# holds the two piles); _toggle_log shows the two together
-	# The two stand side by side, centred across the screen and in the height between the Ordo strip (its foot at
-	# y 114) and the heroes' and foes' plates (their tops at y 645), covering neither (Cole, 2026-12-11: they are not
-	# up for long, so they may take most of that space).
-	var pw := 610.0
-	var ph := 500.0
-	var gap := 20.0
-	var px := (1600.0 - (pw * 2.0 + gap)) / 2.0
-	var py := 114.0 + (645.0 - 114.0 - ph) / 2.0
-	for pair in [[summary_panel, summary_r, px], [log_panel, log_r, px + pw + gap]]:
-		var pn: PanelContainer = pair[0]
-		var sb: StyleBox = pn.get_theme_stylebox("panel")
-		(pair[1] as Control).custom_minimum_size = Vector2(pw, ph) - sb.get_minimum_size()
-		pn.position = Vector2(float(pair[2]), py)
-		pn.reset_size()
-	for nm in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
-		summary_r.add_theme_font_size_override(nm, 15)   # the Chronicle's size, now that they are read side by side
-	summary_panel.visible = false
-	move_child(summary_panel, log_panel.get_index())
 	# the piles: each bottom card's foot at y 888, just above the vigour disc; a full pile's top card rises to the
 	# foot of the flask belt's row (y 762)
 	# three piles in a row: the belt, the open hand's draw deck, its exhausted cards (Cole, 2026-12-11). Each bottom
@@ -1156,7 +1108,6 @@ func _begin_fight(e: Dictionary, fresh := true) -> void:
 	Sfx.music(mus)
 	if fresh:
 		Sfx.play("card.draw")
-	log_r.text = ""
 	_layout_units(false)
 	refresh_all()
 	_tutor_combat.call_deferred()
@@ -1437,8 +1388,8 @@ func refresh_all() -> void:
 	commit_btn.disabled = resolving
 	leave_btn.disabled = resolving
 	coop_refresh_ready()
-	var log_lines: Array = s.log.slice(max(0, s.log.size() - 160))
-	log_r.text = "\n".join(log_lines)
+	if _up(chronicle) and not resolving:
+		(chronicle as ChronicleBook).again()
 	if targeting.is_empty() and not resolving:
 		_say("")
 
@@ -2193,17 +2144,11 @@ func _diff_lines(a: Dictionary, b: Dictionary) -> Array:
 	return out
 
 func _rebuild_summary() -> void:
+	plan_told = {}
 	if plan.is_empty():
-		summary_r.text = "[i]The order summary appears here: what your whole Ordo does, then what the foes still do.[/i]"
 		return
 	var mine: Dictionary = Combat.simulate(s, plan, false).state
-	var lines := _diff_lines(s, mine)
-	var t := "[b]Your Ordo[/b] · %d of %d vigour\n" % [s.energy - energy_left(), s.energy]
-	t += "\n".join(lines) if not lines.is_empty() else "[i]no effect yet[/i]"
-	var after: Array = _diff_lines(mine, preview.state)
-	var heroes_only := after.filter(func(l): return true)
-	t += "\n[b]Then the foes[/b]\n" + ("\n".join(heroes_only) if not heroes_only.is_empty() else "[i]nothing lands[/i]")
-	summary_r.text = t
+	plan_told = {"vigour": "%d of %d vigour." % [s.energy - energy_left(), s.energy], "mine": _diff_lines(s, mine), "foes": _diff_lines(mine, preview.state)}
 
 ## The headline of one Ordo step for its compact slot: the first change it makes, without markup ("Knight -8 HP").
 func _main_effect(i: int) -> String:
@@ -2910,15 +2855,30 @@ func _hint(t: String, sfx := "card.invalid") -> void:
 		if sfx == "card.invalid":
 			UiFeel.card_denied()
 
-## The Chronicle (what has happened) opens with the order summary beside it (what this round's Ordo will do and what
-## the foes still do after it): the summary left the fight screen's corner on 2026-12-11.
+## The Chronicle (what has happened, and beside it what this round's Ordo will do and what the foes still do after it): a book of its own
+## (Cole, 2026-12-31), scripts/chronicle_book.gd. The summary left the fight screen's corner on 2026-12-11.
+var chronicle: Control = null
 func _toggle_log() -> void:
-	log_panel.visible = not log_panel.visible
-	summary_panel.visible = log_panel.visible
-	if log_panel.visible:
-		FightSheets.record(summary_panel, summary_r, log_panel, log_r)
-		UiFlair.appear(log_panel)
-		UiFlair.appear(summary_panel)
+	if _up(chronicle):
+		chronicle.queue_free()
+		chronicle = null
+		return
+	if s.is_empty():
+		return
+	cancel_targeting()
+	chronicle = ChronicleBook.lay(self, _toggle_log)
+
+func _up(n: Variant) -> bool:
+	return n != null and is_instance_valid(n) and not n.is_queued_for_deletion()
+
+## Whatever is open to be read over the fight is put away: the round is seen, not read over, and nothing stays open when the fight is left.
+func put_away() -> void:
+	if _up(chronicle):
+		_toggle_log()
+	if _up(deck_sheet):
+		_toggle_deck()
+	if _up(glossary):
+		_toggle_glossary()
 
 ## The Tips book (Cole, 2026-12-30; it was the Conjunction glossary): scripts/tips_book.gd, open in a fight.
 var glossary: Control = null
@@ -2930,15 +2890,15 @@ func _toggle_glossary() -> void:
 	glossary = TipsBook.open(self, _toggle_glossary)
 	Tutor.event("tips_open")
 
-## The paths glossary (Cole, 2026-12-09): for each calling in the fight, its paths' riders and masteries, shown from
-## the start, and its six hybrids, each hidden until that deck-into-path pairing has been walked once.
-var paths_sheet: Control = null
+## The paths (Cole, 2026-12-09) are a part of the Tips book since 2026-12-31: their key opens it there, turns to them, or closes it when they lie open.
 func _toggle_paths() -> void:
-	if paths_sheet != null and is_instance_valid(paths_sheet):
-		paths_sheet.queue_free()
-		paths_sheet = null
+	if not _up(glossary):
+		glossary = TipsBook.open(self, _toggle_glossary, "paths")
 		return
-	paths_sheet = FightSheets.paths(self, s.get("heroes", []), _toggle_paths)
+	if (glossary as TipsBook).sec == "paths":
+		_toggle_glossary()
+	else:
+		(glossary as TipsBook).show_tab("paths")
 
 ## A hero's whole deck (Cole, 2026-12-29): the hero whose hand is open first, the others by their portraits.
 var deck_sheet: Control = null
@@ -2951,13 +2911,13 @@ func _toggle_deck() -> void:
 		return
 	cancel_targeting()
 	var h := pile_hero()
-	deck_sheet = FightSheets.deck(self, int(h.id) if not h.is_empty() else int(s.heroes[0].id), _toggle_deck)
+	deck_sheet = DeckTable.open(self, int(h.id) if not h.is_empty() else int(s.heroes[0].id), _toggle_deck)
 
 ## The deck sheet turned to another hero.
 func turn_deck(id: int) -> void:
 	if deck_sheet != null and is_instance_valid(deck_sheet):
 		deck_sheet.queue_free()
-	deck_sheet = FightSheets.deck(self, id, _toggle_deck)
+	deck_sheet = DeckTable.open(self, id, _toggle_deck)
 
 func _input(ev: InputEvent) -> void:
 	if entering_fight and (ev is InputEventKey or ev is InputEventMouseButton):
@@ -2982,7 +2942,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if not fight_on_show():
 		return   # a fight that is over or left answers no key in the abbey, the church or on the chart (Cole, 2026-12-29)
 	if ev is InputEventKey and ev.pressed and not ev.echo and not s.is_empty() and overlay == null and ev.keycode == KEY_ESCAPE \
-			and (glossary == null or not is_instance_valid(glossary)) and (deck_sheet == null or not is_instance_valid(deck_sheet)) and targeting.is_empty():
+			and (glossary == null or not is_instance_valid(glossary)) and (deck_sheet == null or not is_instance_valid(deck_sheet)) and not _up(chronicle) and targeting.is_empty():
 		_open_settings()   # Esc with nothing to close or cancel opens the settings
 		get_viewport().set_input_as_handled()
 		return
@@ -2999,8 +2959,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 		elif ev.keycode == KEY_ESCAPE:
 			if glossary != null and is_instance_valid(glossary):
 				_toggle_glossary()
-			if paths_sheet != null and is_instance_valid(paths_sheet):
-				_toggle_paths()
+			if _up(chronicle):
+				_toggle_log()
 			if deck_sheet != null and is_instance_valid(deck_sheet):
 				_toggle_deck()
 			cancel_targeting()
@@ -3031,8 +2991,7 @@ func _commit() -> void:
 		coop.toggle_ready()   # co-op: Ready; the round plays when every player is ready
 		return
 	cancel_targeting()
-	if deck_sheet != null and is_instance_valid(deck_sheet):
-		_toggle_deck()   # the round is seen, not read over
+	put_away()   # the round is seen, not read over
 	if run_mode:
 		Run.save_fight(encounter_idx, s.duplicate(true), plan.duplicate(true))
 	resolving = true
@@ -3193,7 +3152,6 @@ func _sync_views() -> void:
 		unit_views[id].selected = false
 		unit_views[id].target_mode = 0
 	_layout_units()
-	log_r.text = "\n".join(s.log.slice(max(0, s.log.size() - 160)))
 
 func _play_events() -> void:
 	var evs: Array = s.events.duplicate()

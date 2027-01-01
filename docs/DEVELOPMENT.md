@@ -135,6 +135,14 @@ Every hero's hand rests as a small tight fan under its hero (`REST_SCALE` 0.5). 
 - The book is drawn: `art/abbey_mock/ink3/table_tips.py still` (about a minute here) writes `assets/art/ui/tips/book.webp`, `open.webp` (the tongues drawn out) and `nets` writes `laid.json`. The pages are written flat and lie on the leaves through `scripts/laid_ink.gd`, as on the keepers' tables.
 - Everything on a page is pen work: marks (`assets/art/ui/tips/marks`, made by `tools/art/ui/page_marks.py`), tally strokes for amounts, ruled lines, rubrics, card pictures as miniatures, heroes in brown ink. No boxes, bars, lit rings or framed icons.
 
+- **Paths** (P) are a part of this book since 2026-12-31: a spread for each calling in the fight, its hybrids across from its paths, those not yet walked in grey (Cole).
+
+## The Chronicle and the decks in a fight (2026-12-31)
+
+- The Chronicle (L) is a book of its own (Cole): `scripts/chronicle_book.gd`, made from the Tips book, on its own picture (`art/abbey_mock/ink3/table_chronicle.py`, to `assets/art/ui/chronicle`). Left: the Ordo as it stands (`main.gd plan_told`). Right: the newest of the fight's log; turn back for the rest.
+- A hero's deck (D) lies on that hero's cloth: `scripts/deck_table.gd`, on the starting decks' table (`SettingOut.setup_packs`). Two rows up to 12 kinds of card, three up to 24, then four; a card pointed at comes up to be read.
+- `main.gd put_away()` closes whatever is open when the Ordo is played or the fight is left. Pictures: `tests/fight_sheets_shot.gd`; checks: `tests/fight_sheets_test.gd`.
+
 ## Settings, keys and controllers (2026-12-10)
 
 The settings sheet (`scripts/settings_panel.gd`) has four pages: Display, Sound, Game and Controls. Everything is saved in `settings.json` through `UiStyle.settings`.
@@ -193,7 +201,7 @@ The bottom-right corner of a fight holds three piles (`scripts/ui_pile.gd`), eac
 
 A pile shows one edge for every card in it, up to ten. No pile says which cards it holds, only how many. The card backs come from `tools/art/ui/marks.py`.
 
-The order summary left this corner: the Chronicle button opens it beside the fight's record, the two centred between the Ordo strip and the plates.
+The order summary left this corner: it is the left leaf of the Chronicle.
 
 ## Prime (2026-12-11)
 

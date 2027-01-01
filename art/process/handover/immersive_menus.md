@@ -95,3 +95,6 @@ Cole: "i like the new mini healing event where the options are physical in the e
 - **Every reward a waystone can offer has been looked at on its sheet** (`tests/vow_rewards_shot.gd`, 168 of them): the thing is fitted into its own place whatever its size, long texts start higher and drop what stands in brackets (the tooltip has it all). Run it again after any change to that sheet, to a relic's words or to a relic's picture.
 - Five commissions have things of their own (`ink3/commission_things.py`). Vows and the path's cards: headings on one line, small print one size, nothing over the seal.
 - Turned back with finds left below: drawn in chalk on the cushion, with a slip of its own (`desk_turned`, cut `turned` in `desk_home.json`).
+
+## The last parchment (2026-12-31, evening)
+Cole, 15:50: the sheets opened in a fight and the finds of the hidden cache and the shrine are to go the same way; the welcome sheet and the patch notes stay as they are. 17:51: "chronicle as a book of its own. list un walked hybrids as grey". Done on sharp-4k: finds lie on the ground (`run_ui.gd _finds`); Paths are a part of the Tips book; `chronicle_book.gd`; `deck_table.gd`. See docs/DEVELOPMENT.md. Grades by someone else, before the last mends: Chronicle B+, Paths B+, a long deck B (cards too small, tag over words; both mended since, not graded again).
