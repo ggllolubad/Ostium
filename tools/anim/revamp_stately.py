@@ -120,7 +120,7 @@ def bath_mistress():
     s.move("Attend", "attend", 2.1, [K(0.20, "io", b=N(-4, -4, (300, 430), -66), pel=[-3, 0]), K(0.40, "io", b=N(15, 12, (276, 440), 2), pel=[8, 10], lean=2), K(0.52, "io", b=N(17, 14, (276, 430), 30), pel=[9, 12], lean=2), K(0.70, "lin", b=N(17, 14, (276, 430), 34), pel=[9, 12], lean=2), END(REST)],
         [cue("steam", 0.24, "ladle", BOWL, till=0.68, every=0.06, size=80, go=50), cue("drip", 0.46, "ladle", BOWL, till=0.68, every=0.03, n=2, size=70), cue("steam", 0.56, "foe", (0, -40), till=0.72, every=0.05, size=110, go=50)], impact=0.56, fx="aid", top=0.16)
     # you have missed a place
-    s.move("Scrubbing Brush", "scrub", 1.8, [K(0.16, "io", b=N(6, 5, (300, 456), -46), pel=[0, 9]), K(0.35, "io", b=N(-9, 4, (322, 424), -52), pel=[-4, 5]), K(0.44, "lin", b=N(-10, 4, (326, 422), -54), pel=[-4, 5]), K(0.53, "in", b=N(15, 9, (236, 462), 12), pel=[6, 12]), K(0.59, "io", b=N(11, 8, (300, 470), 14), pel=[2, 11]), K(0.65, "io", b=N(16, 9, (232, 466), 12), pel=[6, 12]), K(0.71, "io", b=N(11, 8, (300, 470), 14), pel=[2, 11]), K(0.77, "io", b=N(16, 9, (232, 466), 12), pel=[6, 12]), END(REST)],
+    s.move("Scrubbing Brush", "scrub", 1.8, [K(0.16, "io", b=N(6, 5, (300, 456), -46), pel=[0, 9]), K(0.35, "io", b=N(-9, 4, (322, 424), -52), pel=[-4, 5]), K(0.44, "lin", b=N(-10, 4, (326, 422), -54), pel=[-4, 5]), K(0.53, "in", b=s.to(N(19, 9, (236, 470), 12), "f", (160, 478)), pel=[8, 14]), K(0.59, "io", b=s.to(N(3, 6, (346, 462), 12), "f", (262, 472)), pel=[-4, 10]), K(0.65, "io", b=s.to(N(20, 9, (232, 472), 12), "f", (156, 480)), pel=[8, 14]), K(0.71, "io", b=s.to(N(3, 6, (346, 462), 12), "f", (262, 472)), pel=[-4, 10]), K(0.77, "io", b=s.to(N(20, 9, (232, 472), 12), "f", (156, 480)), pel=[8, 14]), END(REST)],
         [*thud(0.535, 230, 8, 7), cue("splash", 0.535, "foe", (0, -100), size=170), bits(0.69, "foe", (0, -80), "b9a98c", 8, 0.8), cue("shake", 0.69, size=3), cue("steam", 0.55, "foe", (0, -90), size=130)], stand=True, impact=0.53, fx="crush", **at_("ladle", *BOWL))
     return s.d
 
@@ -149,8 +149,8 @@ def abbess():
 
 def guild_warden():
     """He measures what you are and finds you under size. Rules: the rod stands beside him unless it is being used; he looks at the mark, then at you; nothing he does is angry. Fault to expect: a spearman."""
-    s = Foe("guild_warden", ("rod",), lift_in=["mark_", "measure"], planted={"rod": [103, 474]}, grips=[{"prop": "rod", "side": "n", "at": [103, 285], "slide": True, "in": ["fine_", "mark_", "measure"]}], dyn={"ledger": {"g": 0.4, "max": 12.0}, "skirt": {"g": 0.3, "max": 7.0}})
-    F = lambda t, h, a, way=-90, **k: s.to(s.to(B(t, h, **k), "f", a, "rod", way), "n", (round(a[0] + 56 * math.cos(math.radians(way))), round(a[1] - 56 * math.sin(math.radians(way)))))
+    s = Foe("guild_warden", ("rod",), lift_in=["mark_", "measure"], planted={"rod": [103, 474]}, grips=[], dyn={"ledger": {"g": 0.4, "max": 12.0}, "skirt": {"g": 0.3, "max": 7.0}})
+    F = lambda t, h, a, way=-90, **k: s.to(s.to(B(t, h, **k), "f", a, "rod", way), "n", (196, 300))      # the near fist was drawn shut beside the rod and never round it (graded three times): it rests at the belt
     REST = dict(B(), **ZERO)
     STAMP = (104, 86)
     s.move("Guild Mark", "mark_", 1.8, [K(0.16, "io", b=F(4, 5, (104, 216), -84), pel=[0, 7]), K(0.35, "io", b=F(-6, 5, (138, 246), -58), pel=[-9, 7], lean=-2), K(0.44, "lin", b=F(-7, 5, (141, 248), -56), pel=[-10, 7], lean=-2), K(0.52, "in", b=F(10, -4, (66, 234), -16), pel=[12, 9], lean=3), K(0.56, "snap", b=F(12, -5, (58, 236), -12), pel=[14, 10], lean=3), K(0.69, "lin", b=F(10, -4, (62, 236), -14), pel=[12, 9], lean=3), K(0.80, "io", b=F(-1, 3, (108, 230), -60), pel=[0, 4], lean=0), END(REST)],

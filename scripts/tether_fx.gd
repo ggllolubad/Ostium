@@ -14,6 +14,7 @@ var hold := 0.5        # s it stays
 var home := 0.25       # s to go back
 var bow := -60.0       # how high it goes on its way out
 var fat := 1.0
+var over := false        # there are friends of his in between: it stays over their heads while it holds (it went straight through three of them, graders, 2027-01-01)
 var brings := false        # it comes back with something in it
 var t := 0.0
 var _seed := 0.0
@@ -28,6 +29,7 @@ static func cast(layer: Node, from_: Callable, to_: Callable, k: String, times: 
 	n.home = times[2]
 	n.bow = float(o.get("bow", -60.0))
 	n.fat = float(o.get("fat", 1.0))
+	n.over = bool(o.get("over", false))
 	n.brings = bool(o.get("brings", false))
 	n._seed = randf() * 9.0
 	n.z_index = 5
@@ -52,11 +54,11 @@ func _draw() -> void:
 		slack = bow
 	elif t < out + hold:
 		var u := (t - out) / maxf(hold, 0.01)
-		slack = lerpf(bow, 0.0, smoothstep(0.0, 0.22, u)) + 26.0 * smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.12, 0.35, u))      # it drops, and is pulled straight
+		slack = lerpf(bow, minf(-95.0, bow * 0.7) if over else 0.0, smoothstep(0.0, 0.22, u)) + (0.0 if over else 26.0) * smoothstep(0.0, 0.1, u) * (1.0 - smoothstep(0.12, 0.35, u))      # it drops, and is pulled straight
 	else:
 		var u := (t - out - hold) / home
 		reach = 1.0 - u * u
-		slack = 46.0 * sin(u * PI)
+		slack = 46.0 * sin(u * PI) + (lerpf(minf(-95.0, bow * 0.7), 0.0, u) if over else 0.0)
 	var tip := a.lerp(b, reach)
 	var mid := a.lerp(tip, 0.5) + Vector2(0, slack * 2.0 * minf(1.0, a.distance_to(tip) / 300.0))
 	var pts := PackedVector2Array()
@@ -80,6 +82,16 @@ func _draw() -> void:
 			else:
 				draw_line(p - d * 3.5, q + d * 3.5, Color(0.07, 0.06, 0.05), w * 0.52)
 				draw_line(p - d * 3.0, q + d * 3.0, look[0], w * 0.30)
+		var e := pts[n]      # the hook it catches with
+		var f := (pts[n] - pts[n - 1]).normalized()
+		var g := f.orthogonal() * (1.0 if f.orthogonal().y > 0.0 else -1.0)
+		var hook := PackedVector2Array([e, e + f * w * 0.9])
+		for m in 9:
+			var a_ := PI * 1.15 * m / 8.0
+			hook.append(e + f * w * (0.9 + 0.85 * sin(a_)) + g * w * 0.85 * (1.0 - cos(a_)))
+		draw_polyline(hook, Color(0.07, 0.06, 0.05), w * 0.62)
+		draw_polyline(hook, look[0], w * 0.38)
+		draw_polyline(hook.slice(1, 7), look[1], w * 0.12)
 		return
 	if brings and t > out + hold:      # what it tore off comes back with it
 		for k in 7:      # tatters, cloth and worse, that hang from it and trail behind (until 2026-12-31 a flat red stone with an outline)

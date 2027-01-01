@@ -361,11 +361,11 @@
     "t": 0.48,
     "e": "snap",
     "b": {
-     "torso": 12,
-     "head": -8,
-     "upperarm_n": -114.6,
+     "torso": 3,
+     "head": -12,
+     "upperarm_n": -105.0,
      "forearm_n": 114.5,
-     "hand_n": 2.2
+     "hand_n": -0.5
     },
     "pel": [
      16,
@@ -377,11 +377,11 @@
     "t": 0.62,
     "e": "lin",
     "b": {
-     "torso": 12,
-     "head": -8,
-     "upperarm_n": -114.6,
+     "torso": 3,
+     "head": -12,
+     "upperarm_n": -105.0,
      "forearm_n": 114.5,
-     "hand_n": 2.2
+     "hand_n": -0.5
     },
     "pel": [
      16,

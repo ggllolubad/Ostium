@@ -31,9 +31,9 @@
     "b": {
      "torso": -9,
      "head": 5,
-     "upperarm_n": 202.9,
-     "forearm_n": 21.8,
-     "hand_n": -124.1
+     "upperarm_n": 196.0,
+     "forearm_n": -22.3,
+     "hand_n": -63.0
     }
    },
    {
@@ -42,9 +42,9 @@
     "b": {
      "torso": -10,
      "head": 5,
-     "upperarm_n": 201.8,
-     "forearm_n": 25.8,
-     "hand_n": -132.0
+     "upperarm_n": 197.6,
+     "forearm_n": -19.5,
+     "hand_n": -72.5
     }
    },
    {

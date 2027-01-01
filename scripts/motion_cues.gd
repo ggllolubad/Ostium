@@ -236,9 +236,11 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 					Molten.flood(L, Vector2(from.x, foot.y + 10.0), foot + Vector2(30.0 * v.facing, 10.0), secs, float(c.get("size", 130.0)) * v.bone.ds)
 			"frost":
 				var n := int(c.get("n", 6))
+				var top_ := _over(v, t, from, to)      # over the heads of those it is not meant for
+				var lift := 0.0 if top_ == Vector2.INF else minf(0.0, 2.2 * (top_.y - minf(from.y, to.y)))
 				for j in n:
 					var s := (float(j) / maxf(n - 1, 1.0) - 0.5) * 2.0
-					Elements.lance(L, from, to + Vector2(randf_range(-12, 12), s * 34.0), secs, randf_range(46.0, 78.0) * k, s * 74.0 + float(c.get("high", -20.0)), 0.014 * j)
+					Elements.lance(L, from, to + Vector2(randf_range(-12, 12), s * 34.0), secs, randf_range(46.0, 78.0) * k, s * (74.0 if lift == 0.0 else 30.0) + minf(float(c.get("high", -20.0)), lift), 0.014 * j)
 			"lightning":
 				Elements.light(L, from.lerp(to, 0.5), "lightning", 2.4 * k, 1100.0, 0.22)
 				# from one to the next, as lightning takes a row, and over whoever it is not meant for; one thick bar went through all four (2026-12-31)
@@ -259,7 +261,7 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 			"tether":      # "of" (TetherFx.LOOK), stays "hold" s, goes back in "home" s
 				var me := func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF
 				var it := func() -> Vector2: return t.core_point() + Vector2(0, float(c.get("low", 0.0))) if is_instance_valid(t) else Vector2.INF
-				Tether.cast(L if _between(v, t).is_empty() else _behind_row(v, t.side, L, secs + float(c.get("hold", 0.5)) + float(c.get("home", 0.25)) + 0.5), me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k, "brings": c.get("brings", false)})
+				Tether.cast(L if _between(v, t).is_empty() else _behind_row(v, t.side, L, secs + float(c.get("hold", 0.5)) + float(c.get("home", 0.25)) + 0.5), me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k, "over": not _between(v, t).is_empty(), "brings": c.get("brings", false)})
 			"along":
 				if i == line.size() - 1:      # one thing runs down the whole line
 					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
@@ -292,6 +294,21 @@ static func _hurl(L: Node, from: Vector2, to: Vector2, secs: float, c: Dictionar
 				l.gradient = Elements.ramp([Color(q[2], 0.0), Color(q[2], (q[2] as Color).a * 0.35), q[2]])
 				l.material = add
 				P.add_child(l)
+		elif bool(c.get("ball", false)):      # shot is round iron: one dark ball with a little light on it, and the streak of its own speed (flat slates, graders, 2027-01-01)
+			var rr := s * 1.05
+			var streak := Line2D.new()
+			streak.points = PackedVector2Array([Vector2(-rr * 7.0, 0), Vector2.ZERO])
+			streak.width = rr * 1.7
+			streak.gradient = Elements.ramp([Color(0.12, 0.12, 0.13, 0.0), Color(0.12, 0.12, 0.13, 0.42)])
+			P.add_child(streak)
+			for q in [[rr, Color(0.06, 0.06, 0.07), Vector2.ZERO], [rr * 0.84, col, Vector2.ZERO], [rr * 0.42, col.lightened(0.28), Vector2(-rr * 0.2, -rr * 0.34)]]:
+				var disc := Polygon2D.new()
+				var ring := PackedVector2Array()
+				for m in 20:
+					ring.append(Vector2.from_angle(TAU * m / 20.0) * float(q[0]) + (q[2] as Vector2))
+				disc.polygon = ring
+				disc.color = q[1]
+				P.add_child(disc)
 		else:      # broken, no two alike: long or flat, three faces, a dark edge only on the side away from the light. Six even corners and a black outline were pebbles and wooden nuts (six rulers, 2026-12-31)
 			var m := randi_range(4, 6)
 			var slim := Vector2(randf_range(1.0, 1.75) * float(c.get("long", 1.0)), randf_range(0.5, 0.85))
@@ -326,7 +343,7 @@ static func _hurl(L: Node, from: Vector2, to: Vector2, secs: float, c: Dictionar
 		tw.tween_callback(P.show)
 		tw.tween_method(func(u: float) -> void:
 			P.position = a.lerp(b, u) - Vector2(0, 4.0 * up * u * (1.0 - u))
-			P.rotation = ((b - a) - Vector2(0, 4.0 * up * (1.0 - 2.0 * u))).angle() if hot else spin * u * secs * 2.0, 0.0, 1.0, maxf(0.05, secs - late))      # those that leave late fly faster: all of it arrives with the blow
+			P.rotation = ((b - a) - Vector2(0, 4.0 * up * (1.0 - 2.0 * u))).angle() if hot or bool(c.get("ball", false)) else spin * u * secs * 2.0, 0.0, 1.0, maxf(0.05, secs - late))      # those that leave late fly faster: all of it arrives with the blow
 		tw.tween_callback(func() -> void:
 			if hot:
 				Elements.sparks(L, b, 5, b.y + 60.0, 0.6, Vector2(0, -1), Color("ffb060"))
@@ -342,7 +359,7 @@ static func _gust(L: Node, from: Vector2, to: Vector2, secs: float, of: String, 
 	for i in 15:
 		var u := i / 14.0
 		var side := way.orthogonal().normalized() * randf_range(-40.0, 40.0) * (0.15 + u) * k
-		Elements.smoke(L, from + side * 0.15, lerpf(44.0, 168.0, pow(u, 1.3)) * k * randf_range(0.8, 1.2), secs * 2.2 + 0.5, Color(col, col.a * lerpf(0.9, 0.62, u)), {"delay": secs * 0.6 * u, "rise": (way * randf_range(0.70, 1.28) + side) / (secs * 2.2 + 0.5) * 1.35, "from": 1.0 + 3.0 * u, "thick": 0.6, "flat": 0.72})
+		Elements.smoke(L, from + side * 0.15, lerpf(26.0, 168.0, pow(u, 1.2)) * lerpf(minf(k, 1.0), k, u) * randf_range(0.8, 1.2), secs * 2.2 + 0.5, Color(col, col.a * lerpf(0.5, 0.66, u)), {"delay": secs * 0.6 * u, "rise": (way * randf_range(0.70, 1.28) + side) / (secs * 2.2 + 0.5) * 1.35, "from": 1.0 + 3.0 * u, "thick": 0.6, "flat": 0.72})
 
 ## Something runs over the floor from its foot to theirs, and is under each of them as it passes.
 static func _along(L: Node, from: Vector2, to: Vector2, secs: float, of: String, k: float, c: Dictionary) -> void:

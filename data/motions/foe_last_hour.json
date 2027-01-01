@@ -39,6 +39,8 @@
      "gear_1": 0,
      "gear_2": -0.0,
      "gear_3": -0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hand_sec": 0
     }
    },
@@ -49,6 +51,8 @@
      "gear_1": 3.5,
      "gear_2": -12.2,
      "gear_3": -14.4,
+     "gear_2b": 20.2,
+     "gear_3b": 23.3,
      "hand_sec": -24
     }
    },
@@ -66,6 +70,8 @@
      "gear_1": 0,
      "gear_2": -12.2,
      "gear_3": -14.4,
+     "gear_2b": 20.2,
+     "gear_3b": 23.3,
      "hand_sec": -24
     }
    },
@@ -76,6 +82,8 @@
      "gear_1": 3.5,
      "gear_2": -24.3,
      "gear_3": -28.8,
+     "gear_2b": 40.3,
+     "gear_3b": 46.6,
      "hand_sec": -48
     }
    },
@@ -93,6 +101,8 @@
      "gear_1": 0,
      "gear_2": -24.3,
      "gear_3": -28.8,
+     "gear_2b": 40.3,
+     "gear_3b": 46.6,
      "hand_sec": -48
     }
    },
@@ -103,6 +113,8 @@
      "gear_1": 3.5,
      "gear_2": -36.5,
      "gear_3": -43.2,
+     "gear_2b": 60.5,
+     "gear_3b": 69.9,
      "hand_sec": -72
     }
    },
@@ -120,6 +132,8 @@
      "gear_1": 0,
      "gear_2": -36.5,
      "gear_3": -43.2,
+     "gear_2b": 60.5,
+     "gear_3b": 69.9,
      "hand_sec": -72
     }
    },
@@ -130,6 +144,8 @@
      "gear_1": 3.5,
      "gear_2": -48.6,
      "gear_3": -57.6,
+     "gear_2b": 80.6,
+     "gear_3b": 93.2,
      "hand_sec": -96
     }
    },
@@ -147,6 +163,8 @@
      "gear_1": 0,
      "gear_2": -48.6,
      "gear_3": -57.6,
+     "gear_2b": 80.6,
+     "gear_3b": 93.2,
      "hand_sec": -96
     }
    },
@@ -157,6 +175,8 @@
      "gear_1": 3.5,
      "gear_2": -60.8,
      "gear_3": -72.0,
+     "gear_2b": 100.8,
+     "gear_3b": 116.5,
      "hand_sec": -120
     }
    },
@@ -174,6 +194,8 @@
      "gear_1": 0,
      "gear_2": -60.8,
      "gear_3": -72.0,
+     "gear_2b": 100.8,
+     "gear_3b": 116.5,
      "hand_sec": -120
     }
    },
@@ -195,7 +217,7 @@
     "t": 0.46,
     "e": "in",
     "b": {
-     "hammer": -33,
+     "hammer": -46,
      "bell": 0
     }
    },
@@ -231,6 +253,8 @@
      "gear_1": 0,
      "gear_2": -60.8,
      "gear_3": -72.0,
+     "gear_2b": 100.8,
+     "gear_3b": 116.5,
      "hand_sec": -120
     }
    },
@@ -256,6 +280,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hammer": 0,
      "bell": 0,
      "pendulum": 0,
@@ -374,21 +400,6 @@
     "t": 0.4806
    },
    {
-    "do": "send",
-    "on": "bell",
-    "at": [
-     870,
-     210
-    ],
-    "what": "hurl",
-    "for": 0.24,
-    "col": "c8dbe8",
-    "n": 5,
-    "high": 30.0,
-    "long": 1.6,
-    "t": 0.4806
-   },
-   {
     "do": "spikes",
     "on": "foe",
     "t": 0.56,
@@ -411,6 +422,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hand_sec": 0
     }
    },
@@ -421,6 +434,8 @@
      "gear_1": 3.5,
      "gear_2": -6.8,
      "gear_3": -8.0,
+     "gear_2b": 11.2,
+     "gear_3b": 12.9,
      "hand_sec": -24
     }
    },
@@ -445,6 +460,8 @@
      "gear_1": 0,
      "gear_2": -6.8,
      "gear_3": -8.0,
+     "gear_2b": 11.2,
+     "gear_3b": 12.9,
      "hand_sec": -24
     }
    },
@@ -455,6 +472,8 @@
      "gear_1": 3.5,
      "gear_2": -13.5,
      "gear_3": -16.0,
+     "gear_2b": 22.4,
+     "gear_3b": 25.9,
      "hand_sec": -48
     }
    },
@@ -472,6 +491,8 @@
      "gear_1": 0,
      "gear_2": -13.5,
      "gear_3": -16.0,
+     "gear_2b": 22.4,
+     "gear_3b": 25.9,
      "hand_sec": -48
     }
    },
@@ -482,6 +503,8 @@
      "gear_1": 3.5,
      "gear_2": -20.2,
      "gear_3": -24.0,
+     "gear_2b": 33.6,
+     "gear_3b": 38.8,
      "hand_sec": -72
     }
    },
@@ -506,6 +529,8 @@
      "gear_1": 0,
      "gear_2": -20.2,
      "gear_3": -24.0,
+     "gear_2b": 33.6,
+     "gear_3b": 38.8,
      "hand_sec": -72
     }
    },
@@ -516,6 +541,8 @@
      "gear_1": 3.5,
      "gear_2": -27.0,
      "gear_3": -32.0,
+     "gear_2b": 44.8,
+     "gear_3b": 51.8,
      "hand_sec": -96
     }
    },
@@ -575,6 +602,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hammer": 0,
      "bell": 0,
      "pendulum": 0,
@@ -676,7 +705,9 @@
      "sunmoon": 0,
      "gear_1": 0,
      "gear_2": 0.0,
-     "gear_3": 0.0
+     "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0
     }
    },
    {
@@ -688,7 +719,9 @@
      "sunmoon": -30,
      "gear_1": 0,
      "gear_2": -27.0,
-     "gear_3": -32.0
+     "gear_3": -32.0,
+     "gear_2b": 44.8,
+     "gear_3b": 51.8
     }
    },
    {
@@ -700,7 +733,9 @@
      "sunmoon": -60,
      "gear_1": 0,
      "gear_2": -54.0,
-     "gear_3": -64.0
+     "gear_3": -64.0,
+     "gear_2b": 89.6,
+     "gear_3b": 103.6
     }
    },
    {
@@ -712,7 +747,9 @@
      "sunmoon": -90,
      "gear_1": 0,
      "gear_2": -81.0,
-     "gear_3": -96.0
+     "gear_3": -96.0,
+     "gear_2b": 134.4,
+     "gear_3b": 155.4
     }
    },
    {
@@ -724,7 +761,9 @@
      "sunmoon": -120,
      "gear_1": 0,
      "gear_2": -108.0,
-     "gear_3": -128.0
+     "gear_3": -128.0,
+     "gear_2b": 179.2,
+     "gear_3b": 207.2
     }
    },
    {
@@ -736,7 +775,9 @@
      "sunmoon": -150,
      "gear_1": 0,
      "gear_2": -135.0,
-     "gear_3": -160.0
+     "gear_3": -160.0,
+     "gear_2b": 224.0,
+     "gear_3b": 259.0
     }
    },
    {
@@ -748,7 +789,9 @@
      "sunmoon": -180,
      "gear_1": 0,
      "gear_2": -162.0,
-     "gear_3": -192.0
+     "gear_3": -192.0,
+     "gear_2b": 268.8,
+     "gear_3b": 310.8
     }
    },
    {
@@ -760,7 +803,9 @@
      "sunmoon": -210,
      "gear_1": 0,
      "gear_2": -189.0,
-     "gear_3": -224.0
+     "gear_3": -224.0,
+     "gear_2b": 313.6,
+     "gear_3b": 362.6
     }
    },
    {
@@ -772,7 +817,9 @@
      "sunmoon": -240,
      "gear_1": 0,
      "gear_2": -216.0,
-     "gear_3": -256.0
+     "gear_3": -256.0,
+     "gear_2b": 358.4,
+     "gear_3b": 414.4
     }
    },
    {
@@ -811,7 +858,7 @@
     "t": 0.55,
     "e": "in",
     "b": {
-     "hammer": -33,
+     "hammer": -46,
      "bell": 0
     }
    },
@@ -850,7 +897,7 @@
     "t": 0.66,
     "e": "in",
     "b": {
-     "hammer": -33,
+     "hammer": -46,
      "bell": 0
     }
    },
@@ -890,7 +937,9 @@
      "astro_head": 10,
      "gear_1": 0,
      "gear_2": -216.0,
-     "gear_3": -256.0
+     "gear_3": -256.0,
+     "gear_2b": 358.4,
+     "gear_3b": 414.4
     }
    },
    {
@@ -915,6 +964,8 @@
      "gear_1": 0,
      "gear_2": -360,
      "gear_3": -360,
+     "gear_2b": 360,
+     "gear_3b": 360,
      "hammer": 0,
      "bell": 0,
      "pendulum": 0,
@@ -940,7 +991,9 @@
      "hand_hour": -360.0,
      "sunmoon": -360.0,
      "gear_2": -360.0,
-     "gear_3": -360.0
+     "gear_3": -360.0,
+     "gear_2b": 360.0,
+     "gear_3b": 360.0
     }
    }
   ],
@@ -1152,17 +1205,17 @@
     "on": "case",
     "t": 0.66,
     "at": [
-     180,
-     560
+     110,
+     330
     ],
     "till": 0.78,
-    "every": 0.016,
-    "size": 126,
+    "every": 0.02,
+    "size": 110,
     "way": [
      1,
-     0.12
+     0.3
     ],
-    "go": 460,
+    "go": 480,
     "for": 1.7
    },
    {
@@ -1233,6 +1286,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hand_min": 0,
      "hand_sec": 0,
      "hand_hour": 0,
@@ -1247,6 +1302,8 @@
      "gear_1": 0,
      "gear_2": -45.9,
      "gear_3": -54.4,
+     "gear_2b": 76.2,
+     "gear_3b": 88.1,
      "hand_min": -110,
      "hand_sec": -150,
      "hand_hour": -24,
@@ -1261,6 +1318,8 @@
      "gear_1": 0,
      "gear_2": -91.8,
      "gear_3": -108.8,
+     "gear_2b": 152.3,
+     "gear_3b": 176.1,
      "hand_min": -220,
      "hand_sec": -300,
      "hand_hour": -48,
@@ -1275,6 +1334,8 @@
      "gear_1": 0,
      "gear_2": -137.7,
      "gear_3": -163.2,
+     "gear_2b": 228.5,
+     "gear_3b": 264.2,
      "hand_min": -330,
      "hand_sec": -450,
      "hand_hour": -72,
@@ -1289,6 +1350,8 @@
      "gear_1": 0,
      "gear_2": -183.6,
      "gear_3": -217.6,
+     "gear_2b": 304.6,
+     "gear_3b": 352.2,
      "hand_min": -440,
      "hand_sec": -600,
      "hand_hour": -96,
@@ -1303,6 +1366,8 @@
      "gear_1": 0,
      "gear_2": -229.5,
      "gear_3": -272.0,
+     "gear_2b": 380.8,
+     "gear_3b": 440.3,
      "hand_min": -550,
      "hand_sec": -750,
      "hand_hour": -120,
@@ -1317,6 +1382,8 @@
      "gear_1": 0,
      "gear_2": -275.4,
      "gear_3": -326.4,
+     "gear_2b": 457.0,
+     "gear_3b": 528.4,
      "hand_min": -660,
      "hand_sec": -900,
      "hand_hour": -144,
@@ -1339,6 +1406,8 @@
      "gear_1": 0,
      "gear_2": -321.3,
      "gear_3": -380.8,
+     "gear_2b": 533.1,
+     "gear_3b": 616.4,
      "hand_min": -770,
      "hand_sec": -1050,
      "hand_hour": -168,
@@ -1364,6 +1433,8 @@
      "gear_1": 0,
      "gear_2": -332.1,
      "gear_3": -393.6,
+     "gear_2b": 551.0,
+     "gear_3b": 637.1,
      "hand_min": -780,
      "hand_sec": -1064,
      "hand_hour": -170,
@@ -1392,6 +1463,8 @@
      "gear_1": 0,
      "gear_2": -332.1,
      "gear_3": -393.6,
+     "gear_2b": 551.0,
+     "gear_3b": 637.1,
      "hand_min": -780,
      "hand_sec": -1064,
      "hand_hour": -170,
@@ -1410,6 +1483,8 @@
      "gear_1": 0,
      "gear_2": -360,
      "gear_3": -360,
+     "gear_2b": 720,
+     "gear_3b": 720,
      "hammer": 0,
      "bell": 0,
      "pendulum": 0,
@@ -1436,7 +1511,9 @@
      "sunmoon": -360.0,
      "gear_1": 0,
      "gear_2": -360.0,
-     "gear_3": -360.0
+     "gear_3": -360.0,
+     "gear_2b": 720.0,
+     "gear_3b": 720.0
     }
    }
   ],
@@ -1510,17 +1587,17 @@
     "on": "case",
     "t": 0.47,
     "at": [
-     190,
-     560
+     120,
+     330
     ],
     "till": 0.58,
-    "every": 0.016,
-    "size": 102,
+    "every": 0.02,
+    "size": 100,
     "way": [
      1,
-     0.15
+     0.35
     ],
-    "go": 330,
+    "go": 380,
     "for": 1.6
    },
    {
@@ -1617,6 +1694,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hand_sec": 0
     }
    },
@@ -1627,6 +1706,8 @@
      "gear_1": 3.5,
      "gear_2": -5.4,
      "gear_3": -6.4,
+     "gear_2b": 9.0,
+     "gear_3b": 10.4,
      "hand_sec": -24
     }
    },
@@ -1651,6 +1732,8 @@
      "gear_1": 0,
      "gear_2": -5.4,
      "gear_3": -6.4,
+     "gear_2b": 9.0,
+     "gear_3b": 10.4,
      "hand_sec": -24
     }
    },
@@ -1661,6 +1744,8 @@
      "gear_1": 3.5,
      "gear_2": -10.8,
      "gear_3": -12.8,
+     "gear_2b": 17.9,
+     "gear_3b": 20.7,
      "hand_sec": -48
     }
    },
@@ -1682,7 +1767,7 @@
     "t": 0.2,
     "e": "in",
     "b": {
-     "hammer": -33,
+     "hammer": -46,
      "bell": 0
     }
    },
@@ -1693,6 +1778,8 @@
      "gear_1": 0,
      "gear_2": -10.8,
      "gear_3": -12.8,
+     "gear_2b": 17.9,
+     "gear_3b": 20.7,
      "hand_sec": -48
     }
    },
@@ -1712,6 +1799,8 @@
      "gear_1": 3.5,
      "gear_2": -16.2,
      "gear_3": -19.2,
+     "gear_2b": 26.9,
+     "gear_3b": 31.1,
      "hand_sec": -72
     }
    },
@@ -1730,6 +1819,16 @@
     }
    },
    {
+    "t": 0.26,
+    "e": "snap",
+    "b": {
+     "sunmoon": -40,
+     "hand_min": -90,
+     "astro_head": -11,
+     "astronomer": -5
+    }
+   },
+   {
     "t": 0.27,
     "e": "io",
     "b": {
@@ -1744,6 +1843,8 @@
      "gear_1": 0,
      "gear_2": -16.2,
      "gear_3": -19.2,
+     "gear_2b": 26.9,
+     "gear_3b": 31.1,
      "hand_sec": -72
     }
    },
@@ -1761,6 +1862,8 @@
      "gear_1": 3.5,
      "gear_2": -21.6,
      "gear_3": -25.6,
+     "gear_2b": 35.8,
+     "gear_3b": 41.4,
      "hand_sec": -96
     }
    },
@@ -1775,7 +1878,7 @@
     "t": 0.33,
     "e": "in",
     "b": {
-     "hammer": -33,
+     "hammer": -46,
      "bell": 0
     }
    },
@@ -1795,6 +1898,8 @@
      "gear_1": 0,
      "gear_2": -21.6,
      "gear_3": -25.6,
+     "gear_2b": 35.8,
+     "gear_3b": 41.4,
      "hand_sec": -96
     }
    },
@@ -1805,6 +1910,8 @@
      "gear_1": 3.5,
      "gear_2": -27.0,
      "gear_3": -32.0,
+     "gear_2b": 44.8,
+     "gear_3b": 51.8,
      "hand_sec": -120
     }
    },
@@ -1820,6 +1927,16 @@
     "e": "io",
     "b": {
      "hammer": 19.3
+    }
+   },
+   {
+    "t": 0.39,
+    "e": "snap",
+    "b": {
+     "sunmoon": -80,
+     "hand_min": -180,
+     "astro_head": 9,
+     "astronomer": 4
     }
    },
    {
@@ -1844,6 +1961,8 @@
      "gear_1": 0,
      "gear_2": -27.0,
      "gear_3": -32.0,
+     "gear_2b": 44.8,
+     "gear_3b": 51.8,
      "hand_sec": -120
     }
    },
@@ -1854,6 +1973,8 @@
      "gear_1": 3.5,
      "gear_2": -32.4,
      "gear_3": -38.4,
+     "gear_2b": 53.8,
+     "gear_3b": 62.2,
      "hand_sec": -144
     }
    },
@@ -1861,7 +1982,7 @@
     "t": 0.46,
     "e": "in",
     "b": {
-     "hammer": -33,
+     "hammer": -46,
      "bell": 0
     }
    },
@@ -1888,7 +2009,19 @@
      "gear_1": 0,
      "gear_2": -32.4,
      "gear_3": -38.4,
+     "gear_2b": 53.8,
+     "gear_3b": 62.2,
      "hand_sec": -144
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "sunmoon": -120,
+     "hand_min": -270,
+     "astro_head": -11,
+     "astronomer": -5
     }
    },
    {
@@ -1915,10 +2048,12 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hammer": 0,
      "bell": 0,
      "pendulum": 0,
-     "hand_min": 0,
+     "hand_min": -360,
      "hand_hour": 0,
      "hand_sec": 0,
      "sunmoon": 0,
@@ -1930,6 +2065,13 @@
      "upperarm_fa": 0,
      "forearm_fa": 0,
      "case": 0
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "hand_min": -360.0
     }
    }
   ],
@@ -2145,10 +2287,10 @@
     "t": 0.16,
     "e": "io",
     "b": {
-     "upperarm_na": 12,
-     "forearm_na": -18,
-     "astronomer": -2,
-     "astro_head": -2
+     "upperarm_na": 24,
+     "forearm_na": -30,
+     "astronomer": -6,
+     "astro_head": -6
     }
    },
    {
@@ -2172,6 +2314,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 0.0,
+     "gear_3b": 0.0,
      "hand_sec": 0
     }
    },
@@ -2182,6 +2326,8 @@
      "gear_1": 3.5,
      "gear_2": -18.9,
      "gear_3": -22.4,
+     "gear_2b": 31.4,
+     "gear_3b": 36.3,
      "hand_sec": -24
     }
    },
@@ -2196,10 +2342,10 @@
     "t": 0.23,
     "e": "io",
     "b": {
-     "upperarm_na": -20,
-     "forearm_na": 26,
-     "astronomer": 4,
-     "astro_head": 3
+     "upperarm_na": -46,
+     "forearm_na": 40,
+     "astronomer": 9,
+     "astro_head": 8
     }
    },
    {
@@ -2209,6 +2355,8 @@
      "gear_1": 0,
      "gear_2": -18.9,
      "gear_3": -22.4,
+     "gear_2b": 31.4,
+     "gear_3b": 36.3,
      "hand_sec": -24
     }
    },
@@ -2219,6 +2367,8 @@
      "gear_1": 3.5,
      "gear_2": -37.8,
      "gear_3": -44.8,
+     "gear_2b": 62.7,
+     "gear_3b": 72.5,
      "hand_sec": -48
     }
    },
@@ -2233,10 +2383,10 @@
     "t": 0.3,
     "e": "io",
     "b": {
-     "upperarm_na": 12,
-     "forearm_na": -18,
-     "astronomer": -2,
-     "astro_head": -2
+     "upperarm_na": 24,
+     "forearm_na": -30,
+     "astronomer": -6,
+     "astro_head": -6
     }
    },
    {
@@ -2246,6 +2396,8 @@
      "gear_1": 0,
      "gear_2": -37.8,
      "gear_3": -44.8,
+     "gear_2b": 62.7,
+     "gear_3b": 72.5,
      "hand_sec": -48
     }
    },
@@ -2256,6 +2408,8 @@
      "gear_1": 3.5,
      "gear_2": -56.7,
      "gear_3": -67.2,
+     "gear_2b": 94.1,
+     "gear_3b": 108.8,
      "hand_sec": -72
     }
    },
@@ -2270,10 +2424,10 @@
     "t": 0.37,
     "e": "io",
     "b": {
-     "upperarm_na": -20,
-     "forearm_na": 26,
-     "astronomer": 4,
-     "astro_head": 3
+     "upperarm_na": -46,
+     "forearm_na": 40,
+     "astronomer": 9,
+     "astro_head": 8
     }
    },
    {
@@ -2283,6 +2437,8 @@
      "gear_1": 0,
      "gear_2": -56.7,
      "gear_3": -67.2,
+     "gear_2b": 94.1,
+     "gear_3b": 108.8,
      "hand_sec": -72
     }
    },
@@ -2293,6 +2449,8 @@
      "gear_1": 3.5,
      "gear_2": -75.6,
      "gear_3": -89.6,
+     "gear_2b": 125.4,
+     "gear_3b": 145.0,
      "hand_sec": -96
     }
    },
@@ -2307,10 +2465,10 @@
     "t": 0.44,
     "e": "io",
     "b": {
-     "upperarm_na": 12,
-     "forearm_na": -18,
-     "astronomer": -2,
-     "astro_head": -2
+     "upperarm_na": 24,
+     "forearm_na": -30,
+     "astronomer": -6,
+     "astro_head": -6
     }
    },
    {
@@ -2320,6 +2478,8 @@
      "gear_1": 0,
      "gear_2": -75.6,
      "gear_3": -89.6,
+     "gear_2b": 125.4,
+     "gear_3b": 145.0,
      "hand_sec": -96
     }
    },
@@ -2330,6 +2490,8 @@
      "gear_1": 3.5,
      "gear_2": -94.5,
      "gear_3": -112.0,
+     "gear_2b": 156.8,
+     "gear_3b": 181.3,
      "hand_sec": -120
     }
    },
@@ -2337,10 +2499,10 @@
     "t": 0.51,
     "e": "io",
     "b": {
-     "upperarm_na": -20,
-     "forearm_na": 26,
-     "astronomer": 4,
-     "astro_head": 3
+     "upperarm_na": -46,
+     "forearm_na": 40,
+     "astronomer": 9,
+     "astro_head": 8
     }
    },
    {
@@ -2357,6 +2519,8 @@
      "gear_1": 0,
      "gear_2": -94.5,
      "gear_3": -112.0,
+     "gear_2b": 156.8,
+     "gear_3b": 181.3,
      "hand_sec": -120
     }
    },
@@ -2367,6 +2531,8 @@
      "gear_1": 3.5,
      "gear_2": -113.4,
      "gear_3": -134.4,
+     "gear_2b": 188.2,
+     "gear_3b": 217.6,
      "hand_sec": -144
     }
    },
@@ -2374,10 +2540,10 @@
     "t": 0.58,
     "e": "io",
     "b": {
-     "upperarm_na": 12,
-     "forearm_na": -18,
-     "astronomer": -2,
-     "astro_head": -2
+     "upperarm_na": 24,
+     "forearm_na": -30,
+     "astronomer": -6,
+     "astro_head": -6
     }
    },
    {
@@ -2394,6 +2560,8 @@
      "gear_1": 0,
      "gear_2": -113.4,
      "gear_3": -134.4,
+     "gear_2b": 188.2,
+     "gear_3b": 217.6,
      "hand_sec": -144
     }
    },
@@ -2404,6 +2572,8 @@
      "gear_1": 3.5,
      "gear_2": -132.3,
      "gear_3": -156.8,
+     "gear_2b": 219.5,
+     "gear_3b": 253.8,
      "hand_sec": -168
     }
    },
@@ -2411,10 +2581,10 @@
     "t": 0.65,
     "e": "io",
     "b": {
-     "upperarm_na": -20,
-     "forearm_na": 26,
-     "astronomer": 4,
-     "astro_head": 3
+     "upperarm_na": -46,
+     "forearm_na": 40,
+     "astronomer": 9,
+     "astro_head": 8
     }
    },
    {
@@ -2431,6 +2601,8 @@
      "gear_1": 0,
      "gear_2": -132.3,
      "gear_3": -156.8,
+     "gear_2b": 219.5,
+     "gear_3b": 253.8,
      "hand_sec": -168
     }
    },
@@ -2469,6 +2641,8 @@
      "gear_1": 0,
      "gear_2": 0.0,
      "gear_3": 0.0,
+     "gear_2b": 360.0,
+     "gear_3b": 360.0,
      "hammer": 0,
      "bell": 0,
      "pendulum": 0,
@@ -2494,6 +2668,14 @@
       0,
       0
      ]
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "io",
+    "b": {
+     "gear_2b": 360.0,
+     "gear_3b": 360.0
     }
    }
   ],

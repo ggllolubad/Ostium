@@ -151,3 +151,33 @@ if im.getpixel((round(im.width * 0.70), round(im.height * 0.70)))[3] < 100:     
     low.alpha_composite(im)
     low.save(p, lossless=True)
     print("a grip for the dagger")
+# last_hour (2027-01-01): two cogs were painted on each of two layers and turned about the big one's axle, so the small one wandered across the works (graded so). Each is a piece of its own;
+# what the big one hides of the small one is filled from the small one itself, turned by its spokes.
+k = "last_hour"
+j = json.load(open(rig(k)))
+if "gear_3b" not in j["bones"]:
+    import numpy as np
+    d = os.path.join(R, "assets", "art", "rigs_li", k)
+    for name, bone, big, rb, small, rs, spokes in (("02_gear_2", "gear_2", (156.5, 113.5), 118.0, (72.0, 165.0), 71.0, 6), ("03_gear_3", "gear_3", (98.0, 98.5), 97.5, (218.5, 156.0), 60.0, 6)):
+        i = [n for n, l in enumerate(j["layers"]) if l["name"] == name][0]; l = j["layers"][i]
+        sc = Image.open(os.path.join(d, name + ".webp")).width / l["size"][0]
+        pad = 6; x0, y0, x1, y1 = [round(v) for v in (small[0] - rs - pad, small[1] - rs - pad, small[0] + rs + pad, small[1] + rs + pad)]
+        A = np.array(Image.open(os.path.join(d, name + ".webp")).convert("RGBA")); H, W = A.shape[:2]
+        yy, xx = np.mgrid[0:H, 0:W]; inbig = np.hypot(xx - big[0], yy - big[1]) <= rb + 1.0; insm = np.hypot(xx - small[0], yy - small[1]) <= rs + 2.0
+        for suf in ("", "_s"):
+            im = Image.open(os.path.join(d, name + suf + ".webp")); a = np.array(im.convert("RGBA")) if suf == "" else np.array(im.convert("RGB"))
+            mine = insm & ~inbig & (A[..., 3] > 0)
+            own = np.zeros((H, W, 4), "uint8"); own[..., :3] = a[..., :3]; own[..., 3] = np.where(mine, A[..., 3] if suf == "" else 255, 0)
+            src = Image.fromarray(own, "RGBA"); out = Image.new("RGBA", (x1 - x0, y1 - y0)); base = src.crop((x0, y0, x1, y1))
+            for n in range(spokes - 1, 0, -1):
+                out.alpha_composite(base.rotate(360.0 * n / spokes, resample=Image.BICUBIC, center=(small[0] - x0, small[1] - y0)))
+            out.alpha_composite(base)
+            (out if suf == "" else out.convert("RGB")).save(os.path.join(d, name + "b" + suf + ".webp"), lossless=True)
+            if suf == "":
+                b = a.copy(); b[..., 3] = np.where(inbig, a[..., 3], 0); Image.fromarray(b).save(os.path.join(d, name + ".webp"), lossless=True, exact=True)
+        at = [round(l["pos"][0] + small[0] / sc, 1), round(l["pos"][1] + small[1] / sc, 1)]
+        j["layers"].insert(i, dict(l, name=name + "b", bone=bone + "b", z=round(l["z"] - 0.1, 2), pos=[round(l["pos"][0] + x0 / sc, 2), round(l["pos"][1] + y0 / sc, 2)], size=[round((x1 - x0) / sc, 2), round((y1 - y0) / sc, 2)]))
+        j["bones"][bone + "b"] = {"pivot": at, "parent": "case"}
+        j["bones"][bone]["pivot"] = [round(l["pos"][0] + big[0] / sc, 1), round(l["pos"][1] + big[1] / sc, 1)]
+        print(k, bone, j["bones"][bone], j["bones"][bone + "b"])
+    save(k, j)
