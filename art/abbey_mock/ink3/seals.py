@@ -26,8 +26,13 @@ def shape():
 
 
 def fine(m, s):
-    """the same in small faces"""
-    import trimesh; V, F = trimesh.remesh.subdivide_to_size(m.V, m.F, s, max_iter=12); V, i = np.unique(np.round(V, 7), axis=0, return_inverse=True); return Mesh(V, i.reshape(-1)[F])
+    """the same in small faces: each cut in four until no side is longer than s"""
+    V, F = np.asarray(m.V, float), np.asarray(m.F)
+    while True:
+        L = max(np.linalg.norm(V[F[:, i]] - V[F[:, j]], axis=1).max() for i, j in ((0, 1), (1, 2), (2, 0)))
+        if L < s or len(F) > 60000: break
+        n = len(V); E = np.sort(np.concatenate([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]]), 1); U, k = np.unique(E, axis=0, return_inverse=True); k = k.reshape(-1) + n; f = len(F); a, b, c = k[:f], k[f:2 * f], k[2 * f:]; V = np.concatenate([V, V[U].mean(1)]); F = np.concatenate([np.stack(q, 1) for q in ((F[:, 0], a, c), (a, F[:, 1], b), (c, b, F[:, 2]), (a, b, c))])
+    return Mesh(V, F)
 
 
 def raised():
