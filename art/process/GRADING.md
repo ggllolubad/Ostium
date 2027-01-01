@@ -6,7 +6,7 @@ is quoted from them; everything is graded again on this scale.
 
 ## 0. The pass mark is A- for everything (Cole, 2026-12-31)
 It holds for pictures, rooms, events, menus, screens, cards, icons, animation, effects and room movement, and replaces every older pass mark (B+) in any
-handover, note or chat prompt. A piece that passed at B+ has not passed. Two things stand apart: figures of the 3D pass (section 0b), and sound, which has no
+handover, note or chat prompt. A piece that passed at B+ has not passed. Three things stand apart: figures of the 3D pass (section 0b), flat figures whose fault only 3D can cure (section 0a), and sound, which has no
 letter grade: Cole's picks decide.
 
 ### What A- means
@@ -54,6 +54,24 @@ Touch-ups: a sash a shade too bright, one fold that hangs a little stiff.
 ### What a grade looks like
 `<piece>: <grade> | seen: <in game / film / size> | faults: <what, where> or none | touch-ups: <two at most> | not seen: <...>`
 A grade without these is not a grade.
+
+## 0a. "A- for now": when only the 3D figure can cure it (Cole, 2026-12-31)
+The flat figures are being replaced by 3D ones, after the coming update. Until then a flat figure's **motion** may pass as **A- for now** where its old drawing stands in the way.
+It counts as passed for the update. It is a loan: it ends the day that figure's 3D version is in the game. How the old drawing itself looks is not graded; that is the 3D pass's job.
+
+**All five must be true:**
+1. **The cause is in the drawing:** a part that was never drawn, a limb that ends in a flat edge, two things drawn as one piece. Timing, weight, a slack pose, a hand off its weapon,
+   an effect in the wrong place or a dull idea never count: those can be cured now.
+2. **It was worked round first, in at least two different ways.** In this order: a small mend of the old drawing (fill the hole, take the stray mark away); a move that keeps the spot out of sight
+   (turn less, lead with the other side, let the whole figure leap); cover it with what is really there (cloak, shield, dust, the effect). Nothing is bent or stretched.
+3. **It does not catch the eye in play,** at fight size and full speed. If it does, take a calmer move: a plain move that looks right beats a bold one that shows a hole.
+   If even that shows it, it has not passed: it goes to Cole with a picture.
+4. **Everything else about it is A-.** Grade it as if that one spot were not there.
+5. **Someone other than the maker says so,** and it is on the list: Ostium Hub, item `waits-for-3d`.
+
+Write it so: `<figure>, <move>: A- for now | the drawing: <what is missing> | tried: <two ways> | 3D needs: <the piece>`
+
+This is for flat figures in motion only: never for menus, events, rooms, spell effects or sound.
 
 ## 0b. Figures of the 3D pass: A, heroes and their paths A+ (Cole, 2026-12-30; branch `art-3d`)
 Their own, higher bar. The list to grade by is `ART_STANDARD_3D.md`. Everything in section 0 holds for them too, and on top of it:

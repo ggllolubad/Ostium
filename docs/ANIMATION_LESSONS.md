@@ -23,7 +23,7 @@ future, and have that be applied every time we work on animations." Modelled on 
    - `tests/close_film.gd`: every clip and ten seconds of waiting, large. Look at frames 2 apart at every blow, every taking hold and every letting go.
    - `tests/revamp_film.gd`: the same in a fight, at the size players see.
    - Write down the grade you expect and the three faults you expect to be named.
-5. **Someone else grades,** from films, with frames. A- for everything: figures, effects, rooms (`art/process/GRADING.md`, section 0: what A- means, what is always a fault).
+5. **Someone else grades,** from films, with frames. A- for everything: figures, effects, rooms (`art/process/GRADING.md`, section 0: what A- means, what is always a fault). Where only the 3D figure can cure it: "A- for now", section 0a, and on the Hub's list `waits-for-3d`.
 6. **Sort every fault, his and Cole's, in section 3:** **seen** (you had named it: why was it handed over?), **missed** (which look, at what size, would have shown it? that look goes into
    step 4), **known** (it was in section 2: the rule failed as a rule, make it stronger), **new** (find the cause before the cure, then the rule, then where the rule does not hold).
 7. **A written rule is the weakest form.** First time a sentence, second time a tool or a default for everyone, third time a question in `anim_check.gd`.
