@@ -257,8 +257,8 @@ def scene(f):
     S.lamps = [l for l in S.lamps if not (abs(abs(l['p'][0]) - 1.06) < .1 and 1.2 < l['p'][1] < 1.6)]; S.glows = [q for q in S.glows if not (abs(q[0][0]) < 1.6 and q[0][1] > .8 and q[0][2] < RZ - 1.2 and q[0][1] < 2)]; S.gone = [(-1.6, 1.6, -.1, 2.2, RZ - 2.0, RZ - 1.25)]
     S.lamp((-1.5, 2.3, RZ - 3.2), '#ffc48a', 1.5, .10, 8, .42); S.lamp((1.7, .5, RZ - 1.9), '#ffb060', .6, .06, 6, .7); S.amb = (.013, .016, .026); S.expo, S.vig, S.focus = 1.42, .8, (0, .04)
     if o:
-        o_ = o ** .5; S.lamp((0, 1.5, RZ + .35), '#cdbcff', 1.3 * o_, .2, 5, .8); S.lamp((0, 1.7, RZ - 1.3), '#b9a4ff', 1.5 * o_ * (1 - .6 * o), .3, 7, .5)            # the leaves' faces and edges as they swing
-        for z_, y_, k_ in ((.55, .75, 1.3), (.9, 2.2, 1.6), (2.2, 1.6, 7.), (4.6, 1.6, 9.)): S.lamp((0, y_, RZ + z_), '#cdbcff', k_ * o, .2, 5, .8)            # what is drawn in is lit from before it, all the way down; and the floor inside the doorway
+        o_ = o ** .5; S.lamp((0, 1.0, RZ + .30), '#cdbcff', 4.5 * o_ * (1 - .7 * o), .2, 5, .8, False); S.lamp((0, 2.3, RZ + .30), '#cdbcff', 3.5 * o_ * (1 - .7 * o), .2, 5, .8, False); S.lamp((0, 1.7, RZ - 1.3), '#b9a4ff', 1.5 * o_ * (1 - .6 * o), .3, 7, .5)            # (these throw no shadows: the jambs' would leave the inner boards black) the leaves' faces and edges as they swing
+        for z_, y_, k_ in ((.55, .75, 1.3), (.9, 2.2, 1.6), (2.2, 1.6, 7.), (4.6, 1.6, 9.)): S.lamp((0, y_, RZ + z_), '#cdbcff', k_ * o, .2, 5, .8, False)            # what is drawn in is lit from before it, all the way down; and the floor inside the doorway
     if o: S.lamp((0, 1.4, RZ - .5), SWIRL, 2.3 * o, .5, 8, .30); S.lamp((0, 2.1, RZ - .05), '#c9b8ff', 1.3 * o, .3, 9, .8); S.lamp((.4, 1.3, RZ + 2.6), '#b9a4ff', 2.0 * o, .3, 8, .8)
     return S
 def clear(S, sc, win, spp):
