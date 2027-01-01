@@ -6,7 +6,11 @@
 | 2 | loose pieces and new joints (1 h 40 min, medium), then the whole list of round 1 (4 h, high); graded by a new grader on high, rest / motion | A- / B+ | A- / B+ | B+ / B | A- / B |
 | 3 | the whole list of round 2 (4 h 15 min), then the closing mends (3 h 25 min); rest / motion | A- / A- | A- / A- | **A / A** | **A** / A- |
 
-**State, 2026-12-31, 22:00: three rounds used, none at A+. They wait for Cole with pictures.** Open, in this order: Accumulator, the far edge of the apron reads as a stick; both capes, corners when the arm lifts and a step in the hem in the death; Elementalist, sign of void on the shoulder (an eye); Accumulator, red hollow behind the moustache; Elementalist, far index finger too thin; Catalyst, lightning all violet where Cole's ruling asks for a heart near white. The rest is small; whole list at the end of this file. Cole has looked, 2026-12-31, 23:00: cape version A (one whole cape at rest), "fix the five points". The five, and nothing else, with what is decided on each:
+| five points | Cole's five points (2 h 28 min), then one mend of the cape (1 h); rest / motion, 2027-01-01 | **A / A** | **A / A** | **A / A** | **A** / A- |
+
+**State, 2027-01-01, 03:00: all five points gone (grader's word and the director's look, `refs/3d/elementalist_five_points.jpg`). None at A+. They wait for Cole.** What the grader still names is small (C) and stands at the end of this file under "Closing check of the five points". Checked: see there.
+
+State before that, 2026-12-31, 22:00: three rounds used, none at A+. Open, in this order: Accumulator, the far edge of the apron reads as a stick; both capes, corners when the arm lifts and a step in the hem in the death; Elementalist, sign of void on the shoulder (an eye); Accumulator, red hollow behind the moustache; Elementalist, far index finger too thin; Catalyst, lightning all violet where Cole's ruling asks for a heart near white. The rest is small; whole list at the end of this file. Cole has looked, 2026-12-31, 23:00: cape version A (one whole cape at rest), "fix the five points". The five, and nothing else, with what is decided on each:
 1. *Accumulator, far edge of the apron (a stick):* real leather: a hand's breadth of the apron's far half is seen behind the edge, with its plates at the hem, a round lower corner, and it ends inside the robe's outline, in every motion. If one honest try does not read as an apron: take the far edge away and leave the robe plain there.
 2. *Both capes when the arm lifts:* the grader's five cures, in his order (closing round, "The cape question"). At rest nothing may change.
 3. *Sign of void:* the shoulder stays bare. Six signs belong together: void goes to the hem among the others, in a broken ring like theirs, with a mark that is neither ball nor letter (a narrow solid wedge, point down). Tried first at 250 pixels tall.
@@ -739,3 +743,26 @@ One short mend, without a new round: the stick, the cape corners and hem steps, 
 - The earlier cape I saw on both men's near-shoulder sheets in the new set, plus one old-set cell on the Prismatic. I did not open its other zones.
 - The angles file covers three men, not the Prismatic, and the game's set only.
 - I rendered nothing, edited nothing and committed nothing. Notes and crops: `/tmp/claude-0/-home-claude-ostium/2a9f88b9-f140-5f3a-9ae7-7c76e816dfa6/scratchpad/r4/`, notes in `notes.md`.
+
+---
+# Closing check of the five points, 2027-01-01 (same grader, high effort)
+| | Standing | Moving |
+|---|---|---|
+| Elementalist | A (low) | A (low), after the cape was mended once more |
+| Accumulator | A | A (low) |
+| Catalyst | A | A (low) |
+| Prismatic | A | A- (high) |
+
+`o3` = cell 3 of the game's motions, `n3` = cell 3 of the coming ones.
+1. **Apron's far edge: gone as a stick.** At rest the apron's far side, same leather, its plates carry on the row. In wide steps (o7, n10, n11, n12, n17) a thin flap with a rounded, plated end, clearly the same apron. Keep it.
+2. **Sharp cape corners: gone on both,** one whole cape at rest. The first mend cut the Elementalist's sleeve in two (n2, n16) and gave the cape a second hem in the death (o5, n8): both mended, the fold now takes the cape's own hem with it. At rest 89 pixels differ, none to be seen.
+3. **Eye on the shoulder: gone,** shoulder bare, void on the hem as a wedge in a broken ring.
+4. **Red behind the moustache: gone** in every cell.
+5. **Lightning: white heart, blue-violet edge,** in green, pale and ice rooms. In the orange room it turns pinkish with the room's light.
+
+**Left, all small (C).** *Elementalist:* a small nick in the hem in the deaths (o4, o5, n7, n8); lower corner of the fold a little square (n2, n16, o8); a strip of the cape's back under the sleeve (o9, n12); void's sign is a little like an exclamation mark; far elbow square when straight (o14, n19); loose ticks beside the eye; far index finger thin; heel plate juts out. *Accumulator:* plate of the flap peeps out under the near corner (o2, n18); a small tab under the plates at the seam; a dark scrap under the robe's hem (n12, n17); fine rings on the far cuff. *Catalyst:* in the crook of the bent elbow the lightning stops as two separate hooks (n1, n9, n15, n17), louder now that it is white: **the next thing Cole could name;** a square hook on the raised upper arm (n6, n11, n13, n14, n18); a brown stub under the sash. *Prismatic:* a tongue of the cape without a line over the sleeve (dark on dark), a faint arc inside the cape in the deaths, no stitching on the round edge; the Elementalist's cure was tried on him and brought the corner back, because his hem slants across the arm; far elbow notch (n19, o14).
+
+**For later motions:** the Accumulator's front panel breaks beyond about 14 degrees of swing (the game reached 12.5).
+
+**Checked by machine:** the eight finished men came out the same with the kit of before and of the five points, every layer (`same.sh kit`); after the last change inside `lifted()`, which only these two capes use, the Duelist once more: same; the game's files of all four come out of the committed code (`same.sh files`). All four stood in a fight on Vulkan and OpenGL (the green hall): the same picture.
+**Not checked:** whole-man pictures in the coming motions after the five points (joints only; the check out of the engine was made before them); a Mac (Metal); a fight played in the coming motions; front view and black outlines after round 2.

@@ -29,6 +29,7 @@ bash art/process/solid/setup.sh
 | `SOLID_FIGURES.md` | how to build one: units, kit, stuffs, order of steps, known faults |
 | `CAST_3D.md` | what Cole has ruled on each hero and path, and the order |
 | `solid/BRIEFS.md` | the instructions for the builder and for the grader, ready to use |
+| `NEXT_CHAT_3_HEXWEAVER.md` | the next job, when Cole starts it |
 | `grades/solid_*` | every grade so far and what was named |
 | `refs/3d/` | the closed figures as pictures: the finish to match |
 
@@ -44,13 +45,20 @@ bash art/process/solid/setup.sh
 9. **Take the figure off the Hub's list `waits-for-3d`** once its motions have been graded again on the new figure. Its "A- for now" (GRADING.md section 0a) ends here.
 10. **Commit and push to `art-3d`** (`Patch-Note:` trailer, see CLAUDE.md), bring the Ostium Hub item up to date. Never push to living-ink without asking Cole.
 
-## Tools
+## Toolkit
+What is not listed here does not exist for the next chat. All commands run from the repository's root; `OUT` is a scratch folder of your own.
+**Model and effort (2026-12-31):** chat, makers and graders on Opus 5.6, effort `high`, started with the Agent tool. Their instructions: `solid/BRIEFS.md` (a closing look after a mend: its section 3, with the folders before and after and the list of points). Two makers at most, one grader who made none of it.
+**Reference piece, first thing in a new chat:** `OUT=<scratch> bash art/process/solid/same.sh files catalyst` (about 4 minutes). It builds the Catalyst from his file and compares with what lies in the game: it must say `same`. Then look at `refs/3d/`: the Bulwarks and Duelists there are the finish to reach (A+), the Elementalists are A.
+
 | Tool | What for |
 |---|---|
 | `solid/setup.sh` | a fresh machine made ready |
 | `solid/make.sh rough / full / fights` | model to sheets in one command |
 | `solid/look.sh fight / rooms / walk / motions / poses / loose` | pictures out of the running game |
 | `solid/motions_in.sh <game copy> <out> <rig key>…` | the same figures with the motions of ANOTHER copy (the animation branch); prints what differs after copying: it must be 0 for each |
+| `solid/same.sh kit <commit> <figure> ...` | `OUT=<dir>`: has a change of the shared kit changed a finished figure? Builds and exports each with the kit of that commit and with yours, compares solids, big picture, every layer. Must say `same`. 5 minutes a figure. Before every push that touches the kit, two finished figures at least |
+| `solid/same.sh files <figure> ...` | `OUT=<dir>`: do the game's files come out of the code as it stands? After the last export of a figure, and as the reference piece. Must say `same` |
+| `solid/sync.sh setup / in / out "message" <files>` | all git traffic through a second, light clone: for a working copy whose fetch or push hangs, or two chats on one branch. Merges what others changed, adds the trailers |
 | `solid/sheet.py` | a calling side by side, as black shapes, and in four rooms |
 | `solid/order.py`, `solid/figs.py` | which layer goes over which; which file a figure lives in |
 | `art/party/solid/gamezones.py` | **every joint, large, in every motion, as the game draws it: judge joints here** (`make.sh full` writes it to `game_<figure>/`; `FINE=1.8` on a rough pkl touches no game file) |
