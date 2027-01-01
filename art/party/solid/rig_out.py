@@ -122,8 +122,8 @@ def scraps(cov,ik,fold,hid,S):
     core=cv2.morphologyEx(u8(col),cv2.MORPH_OPEN,el(.7));near=cv2.dilate(core,el(2.6))>0;drop=hid&(al>0)&~near
     n_,lab,st,_=cv2.connectedComponentsWithStats(u8((al>.3)&~drop),connectivity=8);isl=(st[:,4]<240*S*S)&(np.bincount(lab[~hid],minlength=n_)==0)&(st[:,4]<.2*st[1:,4].max(initial=1));isl[0]=False;drop|=cv2.dilate(u8(isl[lab]),el(.8)).astype(bool)&hid
     if drop.any(): k=cv2.GaussianBlur(drop.astype(np.float32),(0,0),.45*S);al=al*np.clip(1.4-1.9*k,0,1)*(~drop)
-    ed=cv2.distanceTransform(u8(al>.5),cv2.DIST_L2,5);out=ed<1.7*S;I=(ik>.3)&~out;n_,lab,st,_=cv2.connectedComponentsWithStats(u8(I),connectivity=8);k=np.bincount(lab.ravel(),minlength=n_).astype(float);vs=np.bincount(lab[~hid],minlength=n_);seen=(vs>0)&((np.hypot(st[:,2],st[:,3])>=40*S)|(vs>.35*k));tch=np.bincount(lab[ed<2.4*S],minlength=n_)>0;fd=np.bincount(lab.ravel(),fold.ravel(),n_)>.1*k
-    go=~seen&((fd)|((np.hypot(st[:,2],st[:,3])<24*S)&~tch));go[0]=False;m=cv2.dilate(u8(go[lab]),el(.9)).astype(bool)&~(out&~go[lab])&hid;return al.astype(np.float32),np.where(m,0,ik).astype(np.float32),cov
+    ed=cv2.distanceTransform(u8(al>.5),cv2.DIST_L2,5);out=ed<1.7*S;I=(ik>.3)&~out;n_,lab,st,_=cv2.connectedComponentsWithStats(u8(I),connectivity=8);k=np.bincount(lab.ravel(),minlength=n_).astype(float);vs=np.bincount(lab[~hid],minlength=n_);seen=(vs>0)&((np.hypot(st[:,2],st[:,3])>=40*S)|(vs>.35*k));tch=np.bincount(lab[ed<2.4*S],minlength=n_)>0;fs=np.bincount(lab.ravel(),fold.ravel(),n_);fd=fs>.1*k
+    go=~seen&((fd)|((np.hypot(st[:,2],st[:,3])<24*S)&~tch&(fs>0)));go[0]=False;m=cv2.dilate(u8(go[lab]),el(.9)).astype(bool)&~(out&~go[lab])&hid;return al.astype(np.float32),np.where(m,0,ik).astype(np.float32),cov
 def covered(M,b,ORDER_,sel,WH,solid,SO,px,box,ss):
     """{layer: mask of what the layers over it cover at rest}, roughly and before anything is baked"""
     W,H=WH;S=px*ss;x0,x1,y0,y1=box;Vv=M['V'];k=DIST/(DIST-Vv[:,2]);sx=((Vv[:,0]*k-x0)*S).astype(np.float32);sy=((y1-(HCAM+(Vv[:,1]-HCAM)*k))*S).astype(np.float32);iz=(k/DIST).astype(np.float32);un=np.full((H,W),1e6,np.float32);cv=[]
