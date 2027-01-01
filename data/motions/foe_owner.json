@@ -700,9 +700,9 @@
      "torso": 3,
      "head": 8,
      "coat": -3,
-     "upperarm_n": -90.3,
-     "forearm_n": 8.7,
-     "hand_n": -46
+     "upperarm_n": -74.6,
+     "forearm_n": -62.5,
+     "hand_n": -30
     }
    },
    {
@@ -712,9 +712,9 @@
      "torso": 4,
      "head": 10,
      "coat": -3,
-     "upperarm_n": -93.3,
-     "forearm_n": 9.8,
-     "hand_n": -46
+     "upperarm_n": -77.9,
+     "forearm_n": -61.3,
+     "hand_n": -30
     }
    },
    {
@@ -742,7 +742,7 @@
   "z": [
    [
     0.24,
-    0.86,
+    0.46,
     {
      "@upperarm_n": 5.5,
      "@forearm_n": 5.53,
@@ -778,12 +778,17 @@
     "do": "send",
     "on": "hand_n",
     "t": 0.355,
+    "at": [
+     520,
+     925
+    ],
     "what": "tether",
     "of": "chain",
-    "high": 10.0,
+    "high": 230.0,
     "hold": 0.55,
     "home": 0.3,
     "hard": 1.0,
+    "brings": true,
     "for": 0.1
    },
    {
@@ -815,20 +820,17 @@
     "size": 110
    },
    {
-    "do": "flame",
+    "do": "light",
     "on": "torso",
     "t": 0.46,
     "at": [
-     400,
-     400
+     330,
+     300
     ],
-    "till": 0.76,
-    "every": 0.03,
-    "size": 100,
-    "way": [
-     0.4,
-     1
-    ]
+    "size": 420,
+    "e": "fire",
+    "hard": 1.6,
+    "for": 1.0
    },
    {
     "do": "embers",
@@ -841,6 +843,22 @@
     "till": 0.64,
     "every": 0.04,
     "n": 5
+   },
+   {
+    "do": "embers",
+    "on": "torso",
+    "t": 0.48,
+    "at": [
+     380,
+     400
+    ],
+    "till": 0.74,
+    "every": 0.05,
+    "n": 2,
+    "way": [
+     0.4,
+     1
+    ]
    },
    {
     "do": "light",
@@ -905,24 +923,35 @@
     }
    },
    {
-    "t": 0.555,
+    "t": 0.6,
     "e": "out",
     "b": {
-     "torso": -14,
-     "head": -11,
-     "coat": 8,
-     "upperarm_n": -53.9,
+     "torso": -29,
+     "head": -13,
+     "coat": 10,
+     "upperarm_n": -65.4,
      "forearm_n": 58.6
     }
    },
    {
-    "t": 0.66,
+    "t": 0.64,
+    "e": "out",
+    "b": {
+     "torso": -31,
+     "head": -12,
+     "coat": 11,
+     "upperarm_n": -66.1,
+     "forearm_n": 58.6
+    }
+   },
+   {
+    "t": 0.72,
     "e": "io",
     "b": {
-     "torso": -10,
+     "torso": -14,
      "head": -6,
      "coat": 3,
-     "upperarm_n": -51.7,
+     "upperarm_n": -52.2,
      "forearm_n": 58.6
     }
    },
@@ -1195,8 +1224,8 @@
      "torso": 2,
      "head": 6,
      "coat": 0,
-     "upperarm_n": 37.7,
-     "forearm_n": -67.1
+     "upperarm_n": 23.7,
+     "forearm_n": -15.8
     }
    },
    {
@@ -1206,8 +1235,8 @@
      "torso": 2,
      "head": 7,
      "coat": 0,
-     "upperarm_n": 42.6,
-     "forearm_n": -69.2
+     "upperarm_n": 25.1,
+     "forearm_n": -16.9
     }
    },
    {
@@ -1217,8 +1246,8 @@
      "torso": 1,
      "head": 14,
      "coat": 0,
-     "upperarm_n": 55.7,
-     "forearm_n": -73.5
+     "upperarm_n": 31.7,
+     "forearm_n": -20.4
     }
    },
    {
@@ -1228,8 +1257,8 @@
      "torso": 1,
      "head": 14,
      "coat": 0,
-     "upperarm_n": 55.7,
-     "forearm_n": -73.5
+     "upperarm_n": 31.7,
+     "forearm_n": -20.4
     }
    },
    {
@@ -1291,44 +1320,44 @@
   "cues": [
    {
     "do": "fume",
-    "on": "torso",
-    "t": 0.52,
+    "on": "hand_n",
+    "t": 0.56,
     "at": [
-     430,
-     300
+     530,
+     930
     ],
     "till": 0.76,
-    "every": 0.018,
-    "size": 230,
+    "every": 0.022,
+    "size": 130,
     "way": [
      1,
-     1.0
+     0.15
     ],
-    "go": 260,
-    "for": 1.8
+    "go": 300,
+    "for": 1.4
    },
    {
     "do": "embers",
-    "on": "torso",
-    "t": 0.56,
+    "on": "hand_n",
+    "t": 0.58,
     "at": [
-     420,
-     380
+     530,
+     930
     ],
     "till": 0.74,
     "every": 0.04,
     "n": 4,
     "way": [
-     0.6,
-     1
+     1,
+     0.1
     ]
    },
    {
     "do": "send",
-    "on": "torso",
+    "on": "hand_n",
     "at": [
-     400,
-     420
+     530,
+     930
     ],
     "what": "gust",
     "for": 0.42,
@@ -1468,7 +1497,7 @@
   "hide": [
    [
     0.462,
-    0.9,
+    0.8,
     [
      "@lamp"
     ]
@@ -1537,6 +1566,20 @@
      -10
     ],
     "n": 16
+   },
+   {
+    "do": "fume",
+    "on": "hand_f",
+    "t": 0.74,
+    "at": [
+     195,
+     850
+    ],
+    "till": 0.84,
+    "every": 0.012,
+    "size": 150,
+    "go": 30,
+    "for": 0.8
    }
   ]
  }

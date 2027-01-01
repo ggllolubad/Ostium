@@ -1036,10 +1036,10 @@
      "shin_f": 0.0,
      "upperarm_f": 48.8,
      "forearm_f": -63.6,
-     "upperarm_n": 81.2,
-     "forearm_n": -2.1,
+     "upperarm_n": 85.0,
+     "forearm_n": 23.4,
      "hand_f": 5.1,
-     "hand_n": -70.0
+     "hand_n": -93.4
     },
     "off": [
      0,
@@ -1060,12 +1060,12 @@
      "thigh_f": 9.8,
      "shin_n": -20,
      "shin_f": -16.0,
-     "upperarm_f": 1.6,
+     "upperarm_f": 19.4,
      "forearm_f": 10.3,
-     "upperarm_n": -15.0,
-     "forearm_n": -30.0,
-     "hand_f": 2.2,
-     "hand_n": 47.8
+     "upperarm_n": 47.7,
+     "forearm_n": -8.4,
+     "hand_f": -12.0,
+     "hand_n": -19.7
     },
     "off": [
      -10,
@@ -1086,12 +1086,12 @@
      "thigh_f": 11.2,
      "shin_n": -24,
      "shin_f": -19.2,
-     "upperarm_f": 3.4,
+     "upperarm_f": 21.7,
      "forearm_f": 10.3,
-     "upperarm_n": -11.3,
-     "forearm_n": -36.9,
-     "hand_f": 2.5,
-     "hand_n": 52.0
+     "upperarm_n": 47.1,
+     "forearm_n": -8.3,
+     "hand_f": -12.2,
+     "hand_n": -17.6
     },
     "off": [
      -12,
@@ -1211,7 +1211,7 @@
   "hide": [
    [
     0.505,
-    0.86,
+    0.9,
     [
      "55_arrow",
      "52_string"
@@ -1336,10 +1336,10 @@
      "shin_f": -6.4,
      "upperarm_f": 3.2,
      "forearm_f": 10.3,
-     "upperarm_n": -142.7,
+     "upperarm_n": -29.4,
      "forearm_n": 23.4,
      "hand_f": -14.2,
-     "hand_n": 92.1
+     "hand_n": 1.4
     },
     "off": [
      0,
@@ -1388,10 +1388,10 @@
      "shin_f": -6.4,
      "upperarm_f": -6.4,
      "forearm_f": 10.3,
-     "upperarm_n": -142.7,
-     "forearm_n": 23.4,
+     "upperarm_n": -17.0,
+     "forearm_n": 9.4,
      "hand_f": -6.5,
-     "hand_n": 92.1
+     "hand_n": 2.7
     },
     "off": [
      -8,
@@ -1440,10 +1440,10 @@
      "shin_f": -6.4,
      "upperarm_f": -15.6,
      "forearm_f": 10.3,
-     "upperarm_n": -142.7,
-     "forearm_n": 23.4,
+     "upperarm_n": -2.8,
+     "forearm_n": -5.7,
      "hand_f": 0.9,
-     "hand_n": 92.1
+     "hand_n": 3.4
     },
     "off": [
      -16,
@@ -1575,8 +1575,24 @@
   "stand": true,
   "hide": [
    [
+    0.26,
+    0.335,
+    [
+     "55_arrow",
+     "52_string"
+    ]
+   ],
+   [
+    0.4,
+    0.475,
+    [
+     "55_arrow",
+     "52_string"
+    ]
+   ],
+   [
     0.54,
-    0.84,
+    0.9,
     [
      "55_arrow",
      "52_string"
@@ -1917,6 +1933,16 @@
   "impact": 0.34,
   "fx": "ward",
   "top": 0.12,
+  "hide": [
+   [
+    0.06,
+    0.9,
+    [
+     "55_arrow",
+     "52_string"
+    ]
+   ]
+  ],
   "cues": [
    {
     "do": "gust",
