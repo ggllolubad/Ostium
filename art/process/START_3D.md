@@ -52,6 +52,7 @@ bash art/process/solid/setup.sh
 | `solid/sheet.py` | a calling side by side, as black shapes, and in four rooms |
 | `solid/order.py`, `solid/figs.py` | which layer goes over which; which file a figure lives in |
 | `art/party/solid/gamezones.py` | **every joint, large, in every motion, as the game draws it: judge joints here** (`make.sh full` writes it to `game_<figure>/`; `FINE=1.8` on a rough pkl touches no game file) |
+| `art/party/solid/rest.py` | the whole figure at rest, large, from the game's own layers, all side by side. The large still draws a line round every piece; this is what a player gets, and what Cole is shown |
 | `solid/newset.sh` | `OUT=<dir> bash art/process/solid/newset.sh <figure> ...`: every joint in the motions the animation chat is making (branch `motion-revamp`), before they are in the game. Judge both sets |
 | `art/party/solid/swing.py` | every loose piece at both its limits, then all together |
 | `art/party/solid/hidden.py` | what each layer has where others cover it at rest (ink, blood, dark, cut shade), found by itself: look before a swing or a bend bares it. RIGS `unseen=True` makes that part plain (SOLID_FIGURES.md, loose things, 7): on for every new figure |
