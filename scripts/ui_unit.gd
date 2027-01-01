@@ -822,6 +822,10 @@ func _pose() -> void:
 		_blade_in()
 		_habits(dt)
 		MotionCues.run(self, dt)
+		# a hand that comes down on someone in front of it lies on him, not behind his door (a clip's "over": [from, to])
+		var ov: Array = mp.act.clip.get("over", []) if not mp.act.is_empty() else []
+		var q := float(mp.act.t) / float(mp.act.clip.dur) if not ov.is_empty() else -1.0
+		z_index = 2 if q >= 0.0 and q >= float(ov[0]) and q <= float(ov[1]) else 0
 		_steps()
 		_tick_course(dt)
 		_feed_trail(dt)

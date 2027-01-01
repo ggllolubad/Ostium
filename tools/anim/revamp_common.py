@@ -1093,7 +1093,251 @@ def slag_slave():
     return s.d
 
 
-SETS = {f.__name__: f for f in (the_swollen, barrow_mason, pest_house_watchman, boiled_brute, cauldron_bearer, pump_mule, lantern_cow, warden, anchor_brute, white_bear, coke_heaver, cyclops_smith, dray_horse, truffle_boar, galvanic_beetle, crab, mire_toad, brimstone_toad, bog_troll, midden_sow, powder_ogre, shrine_bearer, pyre_knight, faggot_bearer, ore_hauler, jotun_thane, musk_ox, skywreck_knight, college_tortoise, speculum_bearer, gin_ox, lapdog, eelkin, powder_monkey, flower_strewer, ladys_fool, pond_swan, cinder_hound, magma_hound, lead_dog, berserker, glacier_wolverine, charred_destrier, snow_hare, rift_hound, storm_shade, patroness_monkey, gate_mastiff, barrow_draugr, mold_wight, rot_witch, scalded_attendant, drowned_bosun, bloated, deck_hand, slag_slave)}
+def fungal_husk():
+    """The gardener is the pot. The caps on his head lean toward whoever is warm and he goes after them. Rules: the crown moves first and the man is pulled along by it; his arms hang. Fault to expect: a man with a trowel."""
+    s = Foe("fungal_husk", dyn={"skirt": {"g": 0.2, "max": 7.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "trowel", way)
+    REST = dict(HUM("trowel"), crown=0); CAPS, MOUTH = (120, 50), (150, 145)
+    C = lambda t, h, c, **k: dict(B(t, h, crown=c), **k)
+    puff = lambda t, on="crown", at=CAPS, z=110, way=(0, -1), **k: cue("breath", t, on, at, size=z, way=way, go=70, col="b3a568", **k)
+    s.move("Lurch", "lurch", 1.7, [K(0.18, "io", b=C(-6, -4, -10, upperarm_f=8, upperarm_n=-8), pel=[-8, 4], lean=-2), K(0.32, "io", b=N(C(-8, 4, 12), (262, 250), 130), pel=[-12, 8], lean=-3), K(0.46, "io", b=N(C(10, 6, 16), (150, 250), 20), pel=[14, 12], lean=5), K(0.52, "in", b=N(C(22, 8, 6), (100, 240), 8), pel=[24, 20], lean=9), K(0.57, "snap", b=N(C(24, -4, -14), (104, 262), 22), pel=[26, 24], lean=9), K(0.74, "lin", b=N(C(22, 2, -4), (106, 262), 22), pel=[24, 23], lean=8), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [puff(0.33), blood(0.52, -90, 120, (0.6, -0.6)), puff(0.53, z=150, way=(0.5, -0.5)), cue("shake", 0.52, size=5), cue("dust", 0.52, "foe", size=130)], impact=0.515, fx="pierce", big=True, edge={"bone": "trowel"})
+    # he holds quite still, and the caps open
+    s.move("Spore Burst", "burst_", 2.0, [K(0.18, "io", b=C(8, 14, 6), pel=[0, 14])] + [K(round(0.24 + 0.03 * i, 3), "lin", b=C(8, 15, (9 if i % 2 else 3)), pel=[(1.5 if i % 2 else -1.5), 15]) for i in range(7)] + [K(0.50, "snap", b=C(-8, -12, -12, upperarm_f=22, upperarm_n=-20), pel=[0, -6]), K(0.58, "io", b=C(-4, -4, 8, upperarm_f=12, upperarm_n=-10), pel=[0, 0]), K(0.76, "lin", b=C(-2, 0, -2), pel=[0, 2]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("shards", 0.50, "crown", CAPS, n=10, col="d8c98a", hard=0.8, big=4.0)] + [puff(0.495 + 0.012 * i, "crown", (90 + 24 * (i % 4), 40 + 20 * (i % 3)), 190, ((-1) ** i * 0.8, -0.3)) for i in range(8)] + [cue("breath", 0.51, "torso", (210, 220), size=150, way=[-0.8, -0.3], go=70, col="b3a568"), send("gust", "crown", CAPS, 0.26, of="spores", hard=1.5), cue("shake", 0.50, size=3)], impact=0.63, fx="hex_all", stand=True, top=0.18)
+    COUGH = [k for i, t in enumerate((0.34, 0.43, 0.52)) for k in (K(t - 0.045, "io", b=C(-5, -8, -6), pel=[-5, 2]), K(t, "snap", b=C(12 + 3 * i, 12 + 3 * i, 12), pel=[9, 10 + 3 * i]))]
+    s.move("Spore Cough", "cough", 1.8, [K(0.16, "io", b=s.to(C(2, 6, 4), "f", (120, 210)), pel=[0, 4])] + COUGH + [K(0.72, "lin", b=C(16, 16, 4), pel=[8, 14]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [puff(t, "head", MOUTH, 110 + 20 * i, (1, -0.1), **{"for": 0.9}) for i, t in enumerate((0.34, 0.43, 0.52))] + [send("gust", "head", MOUTH, 0.16, of="spores", hard=0.9), cue("shards", 0.60, "foe", (0, -110), n=8, col="d8c98a", hard=0.6, big=4.0), cue("drip", 0.52, "head", MOUTH, n=4, size=20, wet="venom")], impact=0.60, fx="pierce", stand=True, edge={"bone": "none"})
+    return s.d
+
+
+def spore_deer():
+    """What was a deer is the part below the neck. The antlers decide. Rules: the head is dragged about by what grows on it, the legs follow a step behind; it is still shy. Fault to expect: a healthy stag."""
+    s, P, REST, CROUCH, FLY = hound("spore_deer", dyn={"ear": {"g": 0.2, "max": 12.0}, "antler_n": {"g": 0.05, "max": 3.0}, "antler_f": {"g": 0.05, "max": 3.0}})
+    TREE, MOUTH = (100, 190), (100, 450)
+    spore = lambda t, z=150, on="antler_n", at=TREE, way=(0, -1), **k: cue("breath", t, on, at, size=z, way=way, go=70, col="c9a2a8", **k)
+    s.move("Antler Rake", "rake", 1.7, [K(0.18, "io", b=P(2, 3, 12, 10), pel=[-8, 8]), K(0.34, "io", b=dict(P(3, 5, 24, 26), **CROUCH), pel=[-20, 16]), K(0.42, "lin", b=dict(P(3, 5, 25, 28), **CROUCH), pel=[-22, 16]), K(0.51, "in", b=P(-3, -2, 12, 8), pel=[28, 2]), K(0.56, "snap", b=P(-6, -6, -18, -22), pel=[28, -6]), K(0.66, "io", b=P(0, 2, 10, 14), pel=[20, 4]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [cue("dust", 0.36, "floor", size=170), spore(0.42, 120), blood(0.515, -80, 130, (0.4, -1)), blood(0.55, -130, 130, (0.2, -1)), cue("shards", 0.52, "foe", (0, -110), n=8, col="a8697a", hard=0.9), cue("shake", 0.515, size=6), spore(0.56, 160, way=(0.6, -0.6))], impact=0.51, fx="melee", big=True, **at_("antler_n", 60, 200))
+    SH = [K(round(0.24 + 0.045 * i, 3), "lin", b=P((1 if i % 2 else -1), (3 if i % 2 else -3), (11 if i % 2 else -9), (17 if i % 2 else -15)), pel=[(3 if i % 2 else -3), 2]) for i in range(10)]
+    s.move("Shake the Spores", "shake", 2.0, [K(0.16, "io", b=P(1, 3, 14, 16), pel=[0, 8])] + SH + [K(0.80, "io", b=P(-1, -2, -6, -8, 10), pel=[0, 0]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [spore(0.25 + 0.045 * i, 170, at=(80 + 30 * (i % 4), 130 + 40 * (i % 3)), way=((-1) ** i * 0.9, -0.4)) for i in range(10)] + [cue("shards", 0.30, "antler_n", TREE, n=8, col="d9b7bf", hard=0.7, big=4.0), cue("shards", 0.48, "antler_n", TREE, n=8, col="d9b7bf", hard=0.7, big=4.0), send("gust", "antler_n", TREE, 0.30, of="spores", hard=1.5), cue("dust", 0.40, "floor", size=130)], impact=0.60, fx="hex_all", stand=True, top=0.16)
+    # an ear, and every leg at once
+    s.move("Bolt", "bolt_", 1.7, [K(0.10, "snap", b=dict(P(-1, -2, -14, -12), ear=-20), pel=[0, -2]), K(0.24, "lin", b=dict(P(-1, -2, -14, -12), ear=-20), pel=[0, -2]), K(0.32, "io", b=dict(P(3, 4, 2, 2), **CROUCH), pel=[8, 16]), K(0.42, "out", b=dict(P(-6, -4, -12, -10), **FLY), pel=[-24, -26], off=[-20, -18]), K(0.52, "in", b=dict(P(3, 4, 4, 2), **CROUCH), pel=[-28, 14], off=[-44, 0]), K(0.60, "io", b=dict(P(-1, -2, -12, -10), ear=-16), pel=[-20, 0], off=[-44, 0]), K(0.76, "lin", b=dict(P(-1, -2, -12, -10), ear=12), pel=[-20, 0], off=[-44, 0]), K(0.96, "io", b=dict(REST, ear=0), pel=[0, 0], off=[0, 0])],
+        [cue("breath", 0.12, "head", MOUTH, size=70, way=[1, -0.2], go=50), cue("dust", 0.34, "floor", size=200), spore(0.42, 130), cue("dust", 0.52, "floor", (-60, 0), size=190), bits(0.34, "floor", (0, -6), "4a3b28", 8, 0.8)], impact=0.40, fx="ward", plant=True)
+    return s.d
+
+
+def bog_body():
+    """Leather over sticks. He was held under, and he is very patient with others. Rules: the joints give in the wrong order, hand, elbow, shoulder; the noose swings last. Fault to expect: a lively zombie."""
+    s = Foe("bog_body", dyn={"noose": {"g": 0.5, "max": 20.0}, "loin": {"g": 0.3, "max": 10.0}})
+    A = lambda t, h, f=None, n=None: (lambda p: s.to(p, "n", n) if n else p)(s.to(B(t, h), "f", f) if f else B(t, h))
+    REST = HUM()
+    peat = lambda t, n=6, way=(0, 1): bits(t, "hand_f", (30, 200), "2e2318", n, 0.5, way)
+    s.move("Peat Claw", "claw", 1.6, [K(0.18, "io", b=A(-4, 6, (90, 140), (250, 330)), pel=[-6, 6]), K(0.34, "io", b=A(-12, 8, (120, 90), (262, 320)), pel=[-12, 8], lean=-3), K(0.42, "lin", b=A(-13, 8, (122, 88), (264, 318)), pel=[-13, 8], lean=-3), K(0.50, "in", b=A(14, -4, (26, 190), (210, 340)), pel=[18, 16], lean=6), K(0.55, "out", b=A(21, 2, (50, 280), (190, 350)), pel=[20, 24], lean=7), K(0.72, "lin", b=A(20, 4, (52, 284), (190, 350)), pel=[20, 24], lean=7), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [peat(0.20), peat(0.50, 9, (1, 0.2)), blood(0.50, -120, 110, (0.8, 0.3)), blood(0.515, -105, 100, (0.8, 0.5)), blood(0.53, -90, 90, (0.7, 0.7)), cue("shake", 0.50, size=4)], impact=0.495, fx="melee", edge={"bone": "hand_f"}, strike={"bone": "hand_f", "at": [26, 200]})
+    # both hands on them, and his whole weight, which is nothing, going down
+    s.move("Drag Under", "under", 2.0, [K(0.20, "io", b=A(4, 4, (60, 220), (110, 250)), pel=[2, 8], lean=1), K(0.34, "in", b=A(14, -4, (34, 180), (66, 210)), pel=[20, 12], lean=6), K(0.42, "lin", b=A(15, -4, (34, 182), (66, 212)), pel=[20, 13], lean=6), K(0.58, "heave", b=A(30, 14, (60, 320), (90, 340)), pel=[14, 62], lean=6), K(0.64, "io", b=A(28, 10, (62, 312), (92, 334)), pel=[14, 54], lean=6), K(0.72, "heave", b=A(32, 16, (62, 326), (92, 346)), pel=[14, 66], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("crown", 0.44, "foe", (0, 6), size=90), cue("crown", 0.56, "foe", (-10, 6), size=150), cue("splash", 0.57, "foe", (0, -20), size=200, way=[0.3, -1]), cue("crown", 0.71, "foe", (20, 6), size=130), cue("stamp", 0.58, "foe", (0, 0), size=150, n=7, col="3a2d1e"), cue("shake", 0.58, size=5)], impact=0.575, fx="crush", strike={"bone": "hand_f", "at": [40, 210]}, edge={"bone": "none"})
+    # no knees in it. He tips forward and has arrived
+    s.move("Stiff Lunge", "lunge", 1.5, [K(0.18, "snap", b=A(-4, -8, (70, 190), (150, 230)), pel=[-6, 0], lean=-3), K(0.38, "lin", b=A(-5, -9, (60, 180), (120, 200)), pel=[-9, 0], lean=-5), K(0.50, "in", b=A(6, -12, (14, 190), (44, 200)), pel=[26, 8], lean=17), K(0.54, "snap", b=A(9, 8, (20, 206), (50, 214)), pel=[28, 12], lean=16), K(0.72, "lin", b=A(8, 6, (20, 206), (50, 214)), pel=[28, 12], lean=15), K(0.84, "snap", b=A(-2, 4), pel=[4, 4], lean=-2), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [peat(0.19, 5), blood(0.50, -110, 120, (1, -0.2)), peat(0.505, 9, (1, 0)), cue("shake", 0.50, size=4), cue("dust", 0.50, "foe", size=100)], impact=0.495, fx="pierce", strike={"bone": "hand_f", "at": [14, 205]}, edge={"bone": "none"})
+    return s.d
+
+
+def sin_eater():
+    """He eats what they did so that they need not answer for it, and he is never full. Rules: eating is work, small quick bites with the shoulders round it; he looks up between, as a dog does. Fault to expect: a monk with bread."""
+    s = Foe("sin_eater", grips=[{"prop": "loaf", "side": "f"}], dyn={"cloak": {"g": 0.0, "z": 0.9, "max": 1.0, "i": 0.0, "f": 4.0}, "bowl": {"g": 0.3, "max": 10.0}, "coins": {"g": 0.3, "max": 10.0}})
+    N = lambda p, at, turn=0: s.to(p, "n", at, turn=turn)
+    REST = HUM("loaf"); MOUTH, TABLE = (128, 200), (124, 320)
+    crumb = lambda t, n=4: cue("shards", t, "head", MOUTH, n=n, col="c9a66a", hard=0.35, way=[0.2, 1], big=4.0)
+    sin = lambda t, on="head", at=MOUTH, z=70, way=(1, 0), **k: cue("fume", t, on, at, size=z, way=way, go=60, col="3c3348", **k)
+    BITE = lambda ts: [k for t in ts for k in (K(t - 0.035, "io", b=N(B(6, 4), (118, 262))), K(t, "snap", b=N(B(12, 20), (122, 252))))]
+    # it comes off the other one as a dark thread, into the bread, and the bread into him
+    s.move("Eat the Sin", "sin", 2.1, [K(0.18, "io", b=N(B(-3, -8), (84, 236)), pel=[2, 2]), K(0.36, "lin", b=N(B(-3, -8), (82, 234)), pel=[2, 2])] + BITE((0.46, 0.54, 0.62)) + [K(0.72, "io", b=N(B(-10, -18), (128, 272)), pel=[-4, 0], lean=-2), K(0.82, "lin", b=N(B(-10, -18), (128, 272)), pel=[-4, 0], lean=-2), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("drawn", 0.20, "loaf", (80, 220), till=0.36, every=0.06, size=90, n=8, hard=0.6), sin(0.22, "loaf", (80, 220), 90, (0, -0.3), till=0.42, every=0.04)] + [crumb(t) for t in (0.46, 0.54, 0.62)] + [sin(0.74, z=90, way=(0.6, -0.5))], impact=0.46, fx="heal")
+    s.move("Funeral Feast", "feast", 2.2, [K(0.18, "io", b=N(B(8, 12), TABLE), pel=[0, 12]), K(0.34, "io", b=N(B(-8, -14), (84, 170)), pel=[0, -6]), K(0.52, "lin", b=N(B(-9, -15), (82, 164)), pel=[0, -7]), K(0.57, "snap", b=N(B(6, 4), (100, 250)), pel=[2, 8])] + BITE((0.66, 0.74)) + [K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("light", 0.34, "loaf", (80, 220), size=420, e="fire", hard=1.2, **{"for": 0.8})] + [sin(0.36 + 0.05 * i, "floor", ((-1) ** i * 70, -60), 120, ((-1) ** i * 0.4, -0.8)) for i in range(5)] + [cue("shards", 0.57, "loaf", (80, 230), n=12, col="c9a66a", hard=0.8, way=[-0.3, -0.5], big=5.0), crumb(0.66), crumb(0.74)], impact=0.57, fx="heal")
+    # he has forgotten it is not bread
+    s.move("Lurching Bite", "bite", 1.6, [K(0.18, "io", b=N(B(-5, -6), (140, 290)), pel=[-8, 4], lean=-2), K(0.34, "lin", b=N(B(-7, -8), (150, 300)), pel=[-12, 4], lean=-3), K(0.46, "in", b=N(B(24, -12), (134, 330)), pel=[24, 18], lean=10), K(0.49, "snap", b=N(B(28, 12), (134, 336)), pel=[28, 20], lean=11), K(0.55, "snap", b=N(B(24, -6), (134, 334)), pel=[26, 20], lean=10), K(0.60, "snap", b=N(B(28, 14), (134, 336)), pel=[27, 20], lean=11), K(0.68, "snap", b=N(B(8, -16), (134, 312)), pel=[10, 8], lean=3), K(0.80, "io", b=N(B(6, 10), (126, 290)), pel=[2, 6], lean=0), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [blood(0.49, -130, 110, (0.6, -0.5)), blood(0.60, -125, 90, (-0.5, -0.5)), blood(0.68, -130, 110, (-1, -0.2)), cue("drip", 0.68, "head", MOUTH, till=0.84, every=0.04, n=1, size=20, wet="blood"), cue("shake", 0.49, size=4)], impact=0.485, fx="pierce", big=True, strike={"bone": "head", "at": [110, 210]}, edge={"bone": "none"})
+    s.move("Funeral Ale", "ale", 2.0, [K(0.20, "io", b=N(B(-4, -6), (110, 270)), pel=[0, 2]), K(0.34, "io", b=N(B(-14, -24), (116, 236), -10), pel=[-4, 0], lean=-3)] + [K(round(0.40 + 0.055 * i, 3), "io", b=N(B(-15, (-29 if i % 2 else -25)), (116, (230 if i % 2 else 238)), -12), pel=[-4, (1 if i % 2 else -1)], lean=-3) for i in range(5)] + [K(0.70, "snap", b=N(B(6, 10), (124, 300)), pel=[2, 12], lean=1), K(0.76, "snap", b=N(B(-2, -6), (124, 292)), pel=[0, 4]), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("drip", 0.36, "head", MOUTH, till=0.66, every=0.03, n=1, size=26, wet="honey"), cue("breath", 0.76, "head", MOUTH, size=90, way=[1, -0.4], go=80, **{"for": 0.8}), cue("stamp", 0.70, "floor", size=110, n=4)], impact=0.50, fx="heal")
+    return s.d
+
+
+def ash_penitent():
+    """One for him, one for you. Rules: the chain always passes over his own back on its way; he nods at each. Nothing he does is angry. Fault to expect: a slave-driver."""
+    s = Foe("ash_penitent", dyn={"tails": {"g": 1.0, "z": 0.5, "max": 180.0, "i": 0.45, "f": 9.0, "free": True}, "skirt": {"g": 0.25, "max": 9.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "flagellum", way)
+    REST = HUM("flagellum"); BACK, TAIL = (190, 200), (210, 200)
+    OWN = lambda t, h: N(B(t, h), (214, 120), 150)      # down across his own shoulders
+    YOU = lambda t, h: N(B(t, h), (40, 190), 10)
+    own = lambda t: [cue("spurt", t, "torso", BACK, size=70, way=[-0.6, -0.8]), cue("embers", t, "torso", BACK, n=5, hard=0.4), cue("shake", t, size=2)]
+    s.move("Chain Flail", "flail", 2.0, [K(0.13, "io", b=N(B(-6, 2), (170, 92), -110), pel=[-4, 2], lean=-1), K(0.19, "snap", b=OWN(6, 12), pel=[0, 10]), K(0.27, "io", b=N(B(-6, 0), (140, 84), -100), pel=[-4, 2], lean=-2), K(0.345, "in", b=YOU(18, 2), pel=[18, 14], lean=6), K(0.39, "io", b=N(B(6, 4), (130, 100), -80), pel=[6, 6], lean=1), K(0.45, "snap", b=OWN(8, 14), pel=[4, 12], lean=1), K(0.53, "io", b=N(B(-8, 0), (140, 82), -104), pel=[0, 2], lean=-2), K(0.605, "in", b=YOU(22, 4), pel=[22, 18], lean=7), K(0.64, "out", b=N(B(24, 8), (50, 250), 40), pel=[22, 22], lean=7), K(0.78, "lin", b=N(B(22, 12), (56, 252), 42), pel=[20, 20], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [*own(0.195), *own(0.455), blood(0.345, -120, 110, (0.9, -0.4)), cue("sparks", 0.345, "foe", (0, -110), n=8), cue("shake", 0.345, size=4), blood(0.605, -110, 130, (0.8, 0.2)), cue("sparks", 0.605, "foe", (0, -100), n=10), cue("shake", 0.605, size=5)], impact=0.60, hits=[0.34, 0.60], fx="melee", strike={"bone": "flagellum", "at": [188, 65]}, edge={"bone": "tails"})
+    # three, all for him; and they feel them
+    PEN = [k for t in (0.24, 0.38, 0.52) for k in (K(t - 0.06, "io", b=N(B(-4, 0), (160, 90), -106), pel=[0, 20]), K(t, "snap", b=OWN(10, 18), pel=[0, 32]))]
+    s.move("Penance", "penance", 2.2, [K(0.12, "io", b=N(B(2, 6), (150, 100), -120), pel=[0, 18])] + PEN + [K(0.64, "io", b=N(B(-4, -18), (150, 140), -100), pel=[0, 26]), K(0.80, "lin", b=N(B(-4, -20), (150, 142), -100), pel=[0, 26]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [q for t in (0.245, 0.385, 0.525) for q in own(t)] + [cue("fume", 0.54, "torso", BACK, till=0.68, every=0.03, size=90, way=[0.3, -1], go=70, col="4a4040"), send("gust", "torso", (150, 220), 0.24, of="smoke", hard=0.8, last=True), cue("spurt", 0.64, "foe", (0, -110), size=80, way=[-0.6, -0.7])], impact=0.64, fx="hex", stand=True, top=0.18)
+    s.move("Scourge", "scourge", 1.7, [K(0.14, "io", b=N(B(-6, 2), (180, 100), -130), pel=[-6, 6], lean=-1), K(0.34, "io", b=N(B(-14, 4), (230, 150), 176), pel=[-14, 10], lean=-4), K(0.42, "lin", b=N(B(-15, 4), (232, 154), 172), pel=[-15, 10], lean=-4), K(0.50, "in", b=N(B(10, -2), (60, 180), -10), pel=[14, 14], lean=5), K(0.56, "out", b=N(B(20, 2), (40, 250), 24), pel=[20, 20], lean=7), K(0.74, "lin", b=N(B(18, 4), (44, 252), 26), pel=[19, 19], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [blood(0.50, -115, 130, (1, 0)), blood(0.55, -100, 110, (1, 0.2)), cue("sparks", 0.50, "foe", (0, -105), n=10), cue("embers", 0.45, "tails", TAIL, till=0.58, every=0.02, n=3, hard=0.4), cue("shake", 0.50, size=5)], impact=0.495, fx="melee", big=True, strike={"bone": "flagellum", "at": [188, 65]}, edge={"bone": "tails"})
+    return s.d
+
+
+def rime_thrall():
+    """Half of him froze at the same blow that burnt the other half. He is still on shift. Rules: a miner's swing, from the boots; ice off the joints each time they bend. Fault to expect: a soldier with a pick."""
+    s = Foe("rime_thrall", dyn={"rope": {"g": 0.3, "max": 10.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "pick", way)
+    G = lambda p, at: s.to(p, "f", at)
+    REST = HUM("pick"); CHEST = (190, 230)
+    ice = lambda t, n=4: cue("chips", t, "torso", CHEST, n=n, hard=0.4, way=[0, 1])
+    s.move("Ice Pick", "pick_", 1.6, [K(0.18, "io", b=N(B(-4, 6), (180, 220), -140), pel=[-4, 8]), K(0.34, "io", b=G(N(B(-14, 8), (214, 130), -160), (200, 170)), pel=[-12, 4], lean=-3), K(0.43, "lin", b=G(N(B(-15, 8), (216, 126), -164), (200, 168)), pel=[-13, 4], lean=-3), K(0.525, "in", b=G(N(B(20, -4), (100, 230), 4), (120, 270)), pel=[18, 18], lean=7), K(0.565, "out", b=G(N(B(25, 2), (104, 270), 30), (124, 300)), pel=[20, 26], lean=8), K(0.72, "lin", b=G(N(B(24, 2), (106, 270), 30), (126, 300)), pel=[20, 25], lean=8), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [ice(0.20), ice(0.36, 6), *thud(0.527, 190, 7, 7), blood(0.527, -115, 140, (0.5, -0.9)), cue("chips", 0.527, "foe", (0, -110), n=14, hard=1.1)], impact=0.522, fx="pierce", big=True, edge={"bone": "pick"}, back=(0.24, 0.49, "n"))
+    # short ones, in the same place
+    CH = [k for i, t in enumerate((0.30, 0.42, 0.54)) for k in (K(t - 0.05, "io", b=N(B(6, 2), (150, 190), -120), pel=[10, 8], lean=3), K(t, "in", b=N(B(16, 4), (92, 226), -24), pel=[15, 13], lean=5))]
+    s.move("Chip Away", "chip", 1.8, [K(0.16, "io", b=N(B(2, 6), (150, 220), -130), pel=[2, 8])] + CH + [K(0.66, "io", b=N(B(18, 14), (104, 236), -30), pel=[14, 14], lean=5), K(0.76, "lin", b=N(B(18, 16), (104, 236), -30), pel=[14, 14], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [q for t in (0.30, 0.42, 0.54) for q in (cue("sparks", t, "foe", (-10, -100), n=7), cue("chips", t, "foe", (-10, -100), n=9, hard=0.9), cue("shake", t, size=3))] + [blood(0.54, -100, 90, (0.5, -0.6))], impact=0.535, fx="pierce", edge={"bone": "pick"})
+    SHV = [K(round(0.26 + 0.028 * i, 3), "lin", b=dict(G(B(12, (18 if i % 2 else 13)), (150, 230)), upperarm_n=(3 if i % 2 else -2)), pel=[(2.2 if i % 2 else -2.2), 15]) for i in range(13)]
+    s.move("Shiver", "shiver", 2.0, [K(0.18, "io", b=G(B(11, 15), (150, 232)), pel=[0, 14])] + SHV + [K(0.68, "snap", b=B(-6, -14), pel=[0, 0]), K(0.80, "lin", b=B(-5, -13), pel=[0, 0]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("chips", 0.28, "torso", CHEST, till=0.62, every=0.04, n=3, hard=0.4, way=[0.3, 1]), cue("cold", 0.28, "torso", CHEST, till=0.66, every=0.04, size=130, way=[0.6, -0.1], go=90), cue("breath", 0.68, "head", (140, 160), size=110, way=[1, -0.1], go=160), send("gust", "head", (140, 160), 0.20, of="cold", hard=0.8, last=True), cue("spikes", 0.66, "foe", (0, 4), size=60, n=5)], impact=0.655, fx="hex", stand=True, top=0.18)
+    return s.d
+
+
+def hollow_wanderer():
+    """There is a hood and there is nobody looking out of it. Rules: slow, upright, weather-beaten; the crook is walked with first and only then swung; the hood turns to you and stays. Fault to expect: a shepherd."""
+    s = Foe("hollow_wanderer", dyn={"lasso": {"g": 0.3, "max": 14.0}, "skirt": {"g": 0.2, "max": 7.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "crook", way)
+    REST = HUM("crook"); VOID = (100, 155)
+    s.move("Crook Blow", "blow", 1.7, [K(0.18, "io", b=N(B(-4, 4), (120, 220), -110), pel=[-6, 6], lean=-1), K(0.36, "io", b=N(B(-13, 6), (180, 140), -142), pel=[-14, 6], lean=-3), K(0.44, "lin", b=N(B(-14, 6), (184, 136), -146), pel=[-15, 6], lean=-3), K(0.525, "in", b=N(B(14, -4), (80, 200), -14), pel=[18, 14], lean=6), K(0.565, "out", b=N(B(20, 0), (80, 250), 12), pel=[20, 20], lean=7), K(0.74, "lin", b=N(B(18, -2), (82, 250), 12), pel=[19, 19], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("cold", 0.40, "crook", (80, 40), till=0.56, every=0.02, size=60, way=[0, 0], go=10), cue("dust", 0.526, "foe", (0, -130), size=150), cue("chips", 0.526, "foe", (0, -140), n=12), cue("shake", 0.526, size=5)], impact=0.52, fx="crush", big=True, edge={"bone": "crook"}, back=(0.24, 0.49, "n"))
+    # it only looks. It has come a long way to
+    s.move("Emptiness", "empty", 2.2, [K(0.20, "io", b=B(2, 10), pel=[2, 4]), K(0.34, "io", b=N(B(6, -6), (70, 240), -90), pel=[8, 4], lean=2), K(0.50, "io", b=N(B(12, -2), (64, 244), -92), pel=[14, 8], lean=4), K(0.78, "lin", b=N(B(13, 0), (64, 244), -92), pel=[15, 9], lean=4), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("drawn", 0.34, "ruff", VOID, till=0.74, every=0.05, size=110, n=12, hard=0.9), cue("fume", 0.36, "ruff", VOID, till=0.76, every=0.03, size=80, way=[0.5, 0.2], go=40, col="120c18"), cue("cold", 0.44, "foe", (0, -130), till=0.72, every=0.04, size=110, way=[-1, -0.1], go=260), cue("light", 0.44, "ruff", VOID, size=380, e="void", hard=1.4, **{"for": 0.9})], impact=0.56, fx="hex", stand=True, top=0.30)
+    s.move("Crook Sweep", "sweep_", 1.8, [K(0.16, "io", b=N(B(6, 6), (110, 260), -100), pel=[0, 10]), K(0.34, "io", b=N(B(-10, 6), (190, 250), 168), pel=[-12, 12], lean=-3), K(0.43, "lin", b=N(B(-12, 6), (194, 250), 164), pel=[-13, 12], lean=-3), K(0.49, "in", b=N(B(6, 0), (130, 280), 90), pel=[4, 16], lean=2), K(0.545, "lin", b=N(B(18, -2), (76, 270), 30), pel=[18, 18], lean=6), K(0.59, "out", b=N(B(18, -6), (62, 220), -10), pel=[20, 16], lean=6), K(0.76, "lin", b=N(B(16, -6), (64, 222), -12), pel=[19, 15], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("dust", 0.49, "floor", (20, 0), size=190, col="cfdbe0"), cue("chips", 0.50, "floor", (40, -6), n=14, hard=0.9, way=[1, -0.5]), cue("chips", 0.545, "foe", (0, -50), n=12), cue("dust", 0.545, "foe", size=170, col="cfdbe0"), cue("shake", 0.545, size=5)], impact=0.54, fx="melee", edge={"bone": "crook"})
+    return s.d
+
+
+# ================================================================== skulking
+def rat_catcher():
+    """Paid by the tail. He shows you them as a grocer does. Rules: bent at the hips, one shoulder first; the pole is a shop sign till it comes over; the dog sits. Fault to expect: a pikeman."""
+    s = Foe("rat_catcher", dyn={"trap": "plumb", "trap_cage": {"g": 0.3, "max": 14.0}, **{f"rope_rat_{i}": {"g": 0.9, "z": 0.5, "max": 150.0, "i": 0.4, "f": 6.0} for i in (1, 2, 3, 4)}})
+    N = lambda p, at, way: s.to(p, "n", at, "pole", way)
+    F = lambda p, at, turn=0: s.to(p, "f", at, turn=turn)
+    REST = dict(HUM("pole"), hood=0); TAILS, CAGE = (300, 190), (86, 400)
+    s.move("Rat Pole", "pole_", 1.7, [K(0.18, "io", b=N(B(6, 10), (110, 290), -140), pel=[2, 14]), K(0.36, "io", b=N(B(-10, 4), (150, 210), -128), pel=[-12, 8], lean=-3), K(0.44, "lin", b=N(B(-11, 4), (152, 206), -126), pel=[-13, 8], lean=-3), K(0.525, "in", b=N(B(16, -4), (76, 250), -24), pel=[18, 16], lean=6), K(0.57, "out", b=N(B(21, 2), (80, 290), 4), pel=[20, 24], lean=7), K(0.74, "lin", b=N(B(19, -2), (82, 288), 2), pel=[19, 22], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [bits(0.53, "foe", (0, -130), "5a4c40", 9, 0.9), cue("fume", 0.53, "foe", (0, -110), till=0.68, every=0.05, size=110, way=[0, -0.5], go=40, col="7c8a3c"), blood(0.526, -125, 70, (0.6, -0.6)), cue("dust", 0.526, "foe", (0, -120), size=130), cue("shake", 0.526, size=4)], impact=0.522, fx="melee", big=True, edge={"bone": "pole"})
+    # the lid off it, a look in, and the whole of what is in it
+    s.move("Poison Pot", "pot", 1.7, [K(0.18, "io", b=F(B(8, 14), (110, 290)), pel=[0, 12]), K(0.30, "io", b=F(B(9, 18), (114, 280)), pel=[0, 14]), K(0.42, "io", b=F(B(-10, 0), (196, 330)), pel=[-10, 8], lean=-3), K(0.51, "snap", b=F(B(14, -8), (36, 260), 40), pel=[14, 10], lean=5), K(0.72, "lin", b=F(B(13, -8), (40, 264), 36), pel=[13, 10], lean=5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("fume", 0.20, "trap", CAGE, till=0.50, every=0.05, size=60, way=[0, -1], go=50, col="7c8a3c"), send("venom", "trap", CAGE, 0.24, hard=0.9, high=120.0, last=True), cue("splash", 0.655, "foe", (0, -110), size=150, way=[0.6, -0.5], wet="venom"), cue("fume", 0.66, "foe", (0, -60), till=0.78, every=0.04, size=130, way=[0, -1], go=40, col="7c8a3c")], impact=0.65, fx="hex", stand=True, top=0.42)
+    s.move("Cage-Trap", "cage", 1.6, [K(0.18, "io", b=F(B(10, 8), (120, 330)), pel=[-4, 18], lean=1), K(0.34, "lin", b=F(B(12, 8), (150, 330)), pel=[-10, 24], lean=1), K(0.46, "in", b=F(B(18, -4), (30, 320)), pel=[18, 22], lean=6), K(0.52, "in", b=F(B(25, 4), (36, 350)), pel=[22, 36], lean=7), K(0.55, "snap", b=F(B(22, 2), (44, 340)), pel=[20, 30], lean=6), K(0.70, "lin", b=F(B(21, 0), (46, 338)), pel=[19, 28], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("sparks", 0.525, "foe", (0, -30), n=16), cue("chips", 0.525, "foe", (0, -20), n=5), blood(0.53, -40, 110, (-0.4, -0.9)), cue("dust", 0.525, "foe", size=130), cue("shake", 0.525, size=6), cue("sparks", 0.55, "foe", (0, -40), n=8)], impact=0.522, fx="crush", strike={"bone": "hand_f", "at": [86, 400]}, edge={"bone": "none"})
+    return s.d
+
+
+def hypocaust_stoker():
+    """Flat as a lizard and as hot as the floor. He has not stood up in a hundred years. Rules: the spine stays down; the hook does the reaching; he draws everything toward himself. Fault to expect: a man who stands."""
+    s = Foe("hypocaust_stoker", turned=("hook",), grips=[{"prop": "hook", "side": "f", "slide": True}], dyn={"flap": {"g": 0.3, "max": 12.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "hook", way)
+    REST = dict(HUM("hook"), flap=0); IRON, PAN = (30, 455), (400, 430)
+    s.move("Fire-Hook", "hook_", 2.0, [K(0.16, "io", b=N(B(6, 4), (160, 430), 14), pel=[-10, 4]), K(0.26, "lin", b=N(B(7, 4), (166, 430), 14), pel=[-12, 4]), K(0.33, "snap", b=N(B(-6, -8), (84, 400), 2), pel=[16, 0]), K(0.44, "lin", b=N(B(-6, -8), (86, 402), 2), pel=[16, 0])] + [k for i in range(2) for k in (K(round(0.53 + 0.14 * i, 3), "heave", b=N(B(8, 6), (170, 426), 10), pel=[-16, 6]), K(round(0.60 + 0.14 * i, 3), "io", b=N(B(2, 0), (130, 424), 8), pel=[-4, 2]))] + [K(0.95, "io", b=REST, pel=[0, 0])],
+        [cue("embers", 0.16, "hook", IRON, till=0.33, every=0.03, n=2, hard=0.3), cue("send", 0.315, "hook", IRON, what="tether", of="chain", last=True, high=40.0, hold=0.72, home=0.3, hard=0.8, **{"for": 0.18}), cue("sparks", 0.405, "foe", (0, -60), n=12), cue("flame", 0.41, "foe", (0, -20), size=90), blood(0.405, -70, 70, (-0.6, -0.6)), cue("dust", 0.53, "foe", size=120), cue("dust", 0.67, "foe", size=120)], impact=0.40, fx="pierce", stand=True, edge={"bone": "none"})
+    # he draws the coals out from under the floor, toward you, and then over you
+    s.move("Rake", "rake", 1.8, [K(0.16, "io", b=N(B(-6, -6), (90, 396), 10), pel=[10, -2]), K(0.24, "in", b=N(B(2, 0), (88, 428), 20), pel=[10, 4]), K(0.40, "heave", b=N(B(10, 6), (184, 430), 12), pel=[-18, 6]), K(0.46, "lin", b=N(B(10, 6), (186, 430), 12), pel=[-18, 6]), K(0.54, "snap", b=N(B(-10, -10), (74, 386), -8), pel=[20, -4]), K(0.72, "lin", b=N(B(-9, -10), (78, 390), -6), pel=[18, -3]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [cue("sparks", 0.245, "hook", IRON, n=10, way=[-0.6, -0.5]), cue("embers", 0.26, "hook", IRON, till=0.42, every=0.02, n=4, hard=0.4), cue("flame", 0.30, "hook", IRON, till=0.42, every=0.04, size=50), cue("embers", 0.53, "hook", IRON, n=24, hard=1.3, way=[1, -0.5]), send("along", "floor", (200, 0), 0.10, of="fire", hard=0.9), blood(0.60, -60, 90, (0.7, -0.5)), cue("flame", 0.60, "foe", (0, 2), size=120), cue("embers", 0.60, "foe", (0, -30), n=16), cue("shake", 0.60, size=4)], impact=0.595, fx="melee", stand=True, edge={"bone": "none"})
+    s.move("Bank the Fire", "bank", 2.1, [K(0.18, "io", b=N(B(-8, -14), (150, 400), 30), pel=[-8, 0]), K(0.32, "io", b=B(-12, -20, ashpan=-8), pel=[-14, -2])] + [K(round(0.38 + 0.06 * i, 3), "io", b=B((-9 if i % 2 else -13), (-14 if i % 2 else -22), ashpan=(6 if i % 2 else -8)), pel=[-14, (4 if i % 2 else -2)]) for i in range(6)] + [K(0.78, "io", b=B(2, 4, ashpan=0), pel=[0, 4]), K(0.96, "io", b=dict(REST, ashpan=0), pel=[0, 0])],
+        [cue("flame", 0.36, "ashpan", PAN, till=0.76, every=0.035, size=100, smoke=0.3), cue("embers", 0.38, "ashpan", PAN, till=0.74, every=0.05, n=6, hard=0.9), cue("light", 0.40, "ashpan", PAN, size=700, e="fire", hard=2.0, **{"for": 1.0}), cue("breath", 0.38, "head", (150, 380), till=0.7, every=0.12, size=80, way=[-1, 0.1], go=160)], impact=0.44, fx="buff")
+    return s.d
+
+
+def wrecker():
+    """He shows a light where there is no harbour. Patient, and kind to look at until you are near. Rules: the lamp is the last thing to move and never goes out; the cudgel stays out of its light. Fault to expect: a brawler."""
+    s = Foe("wrecker", dyn={"lantern": "plumb"})
+    C = lambda p, at, way: s.to(p, "f", at, "cudgel", way)
+    N = lambda p, at: s.to(p, "n", at)
+    REST = HUM("cudgel"); LAMP = (136, 300)
+    s.move("Wave the False Lamp", "lamp", 2.4, [K(0.14, "io", b=N(B(-6, -8), (98, 216)), pel=[0, -6]), K(0.28, "io", b=N(B(2, -4), (74, 216)), pel=[6, -4]), K(0.42, "io", b=N(B(-4, -6), (122, 234)), pel=[-4, -6]), K(0.56, "io", b=N(B(2, -4), (74, 214)), pel=[6, -4]), K(0.70, "io", b=N(B(-6, 8), (150, 250)), pel=[-8, 2]), K(0.80, "lin", b=N(B(-7, 9), (152, 254)), pel=[-9, 3]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("light", t, "lantern", LAMP, size=760, e="fire", hard=2.2, **{"for": 0.5}) for t in (0.14, 0.28, 0.42, 0.56)] + [cue("cold", 0.30, "floor", (120, -30), till=0.60, every=0.06, size=170, way=[0.6, -0.1], go=70), cue("light", 0.58, "foe", (0, -130), size=420, e="fire", hard=1.6, **{"for": 0.6})], impact=0.58, fx="hex", stand=True, top=0.14)
+    s.move("Cosh", "cosh", 1.5, [K(0.18, "io", b=C(B(6, 8), (270, 200), -160), pel=[-4, 10]), K(0.34, "io", b=C(B(-12, 2), (290, 150), -130), pel=[-12, 6], lean=-3), K(0.41, "lin", b=C(B(-13, 2), (292, 146), -128), pel=[-13, 6], lean=-3), K(0.50, "in", b=C(B(16, -4), (150, 200), -10), pel=[18, 14], lean=6), K(0.545, "out", b=C(B(22, 2), (146, 250), 24), pel=[20, 22], lean=7), K(0.72, "lin", b=C(B(20, 4), (150, 252), 24), pel=[19, 21], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [*thud(0.502, 220, 7, 8), blood(0.502, -140, 130, (0.4, -0.9)), bits(0.502, "foe", (0, -140), "6a4a34", 5), cue("dust", 0.502, "foe", (0, -130), size=110)], impact=0.50, fx="crush", big=True, edge={"bone": "cudgel"})
+    s.move("Wrecking Hook", "hook", 1.9, [K(0.16, "io", b=C(B(-10, 4), (280, 190), -140), pel=[-8, 4], lean=-2), K(0.25, "lin", b=C(B(-11, 4), (282, 186), -138), pel=[-9, 4], lean=-2), K(0.32, "snap", b=C(B(14, -6), (140, 190), -16), pel=[14, 10], lean=5), K(0.44, "lin", b=C(B(14, -6), (142, 192), -16), pel=[14, 10], lean=5), K(0.55, "heave", b=C(B(-12, 6), (250, 220), -60), pel=[-16, 14], lean=-5), K(0.72, "lin", b=C(B(-12, 7), (252, 222), -60), pel=[-16, 14], lean=-5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("send", 0.305, "cudgel", (395, 125), what="tether", of="rope", high=80.0, hold=0.50, home=0.3, **{"for": 0.18}), cue("sparks", 0.40, "foe", (0, -80), n=6), blood(0.40, -80, 90, (-0.5, -0.6)), cue("splash", 0.55, "foe", (0, -60), size=170, way=[-0.8, -0.5]), cue("crown", 0.57, "foe", (0, 6), size=100), cue("dust", 0.55, "foe", size=100), cue("shake", 0.55, size=4)], impact=0.40, fx="pierce", stand=True, edge={"bone": "none"})
+    return s.d
+
+
+def pearl_diver():
+    """He held his breath so long that he stopped needing it. Rules: everything starts from the squat and comes back to it; no sound, no haste until the knife; the stone hangs straight down always. Fault to expect: a frog."""
+    s = Foe("pearl_diver", dyn={"weight": "plumb", "loincloth": {"g": 0.3, "max": 10.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "knife", way)
+    F = lambda p, at, turn=0: s.to(p, "f", at, turn=turn)
+    REST = HUM("knife"); POINT, STONE, MOUTH = (190, 645), (75, 720), (150, 500)
+    bub = lambda t, n=3: cue("drip", t, "head", MOUTH, n=n, size=40)
+    JAB = lambda ts: [k for i, t in enumerate(ts) for k in (K(t - 0.05, "io", b=N(B(-2, 2), (330, 600), 0), pel=[6, -10]), K(t, "snap", b=N(B(12, -6), (110, 560 + 16 * i), -6), pel=[40, 10], lean=5))]
+    s.move("Shucking Knife", "shuck", 1.9, [K(0.16, "io", b=N(B(6, 4), (380, 640), 10), pel=[-14, 20]), K(0.26, "lin", b=N(B(7, 4), (386, 640), 10), pel=[-18, 24])] + JAB((0.36, 0.47, 0.58)) + [K(0.64, "io", b=N(B(10, 2), (150, 560), -60), pel=[34, 8], lean=4), K(0.74, "lin", b=N(B(9, 4), (160, 566), -64), pel=[30, 8], lean=3), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [blood(0.362, -110, 90, (0.8, -0.3)), blood(0.472, -100, 90, (0.8, 0)), blood(0.582, -90, 130, (0.4, -0.8)), cue("shards", 0.60, "foe", (0, -90), n=5, col="e6e2d6", hard=0.5, big=4.0), cue("shake", 0.582, size=4), bub(0.20)], impact=0.577, hits=[0.357, 0.467, 0.577], fx="pierce", edge={"bone": "none"}, top=0.22, strike={"bone": "knife", "at": [190, 645]})
+    # over all their heads, and down with both heels and the knife
+    s.move("Leap the Line", "leap", 1.9, [K(0.16, "io", b=N(B(10, 8), (380, 660), 20), pel=[-10, 50]), K(0.32, "lin", b=N(B(13, 8), (390, 668), 24), pel=[-16, 66]), K(0.42, "out", b=N(F(B(-16, -10), (100, 380)), (380, 420), -60), pel=[30, -130], lean=-4), K(0.49, "lin", b=N(F(B(-6, 0), (110, 400)), (360, 420), -50), pel=[50, -120], lean=4), K(0.56, "in", b=N(F(B(22, 6), (130, 560)), (170, 640), 50), pel=[60, 50], lean=8), K(0.60, "out", b=N(F(B(26, 10), (130, 580)), (176, 664), 60), pel=[60, 68], lean=8), K(0.74, "lin", b=N(F(B(22, 6), (134, 570)), (180, 656), 56), pel=[54, 58], lean=7), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("splash", 0.38, "floor", (-60, -10), size=260, way=[-0.4, -1]), cue("drip", 0.42, "torso", (380, 560), till=0.58, every=0.025, n=2, size=200), *thud(0.562, 300, 11, 10), blood(0.562, -120, 170, (0.4, -1)), cue("splash", 0.565, "foe", (0, -30), size=220, way=[0.4, -1])], impact=0.558, fx="pierce", big=True, plant=False, strike={"bone": "knife", "at": [190, 645]}, edge={"bone": "knife"})
+    s.move("Stone Weight", "stone", 2.0, [K(0.16, "io", b=F(B(-10, 4), (190, 430)), pel=[-14, 10], lean=-3), K(0.26, "lin", b=F(B(-11, 4), (196, 424)), pel=[-15, 10], lean=-3), K(0.34, "snap", b=F(B(10, -8), (62, 440), -30), pel=[18, 6], lean=5), K(0.44, "lin", b=F(B(10, -8), (62, 444), -30), pel=[18, 6], lean=5), K(0.56, "heave", b=F(B(-12, 6), (190, 560)), pel=[-20, 30], lean=-5), K(0.72, "lin", b=F(B(-12, 7), (194, 564)), pel=[-20, 32], lean=-5), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("send", 0.325, "hand_f", (74, 523), what="tether", of="rope", last=True, high=130.0, hold=0.55, home=0.3, hard=1.1, **{"for": 0.20}), cue("splash", 0.43, "foe", (0, -80), size=190, way=[0.5, -0.7]), cue("dust", 0.43, "foe", (0, -60), size=100), cue("crown", 0.57, "foe", (0, 6), size=120), cue("dust", 0.56, "foe", size=110), cue("shake", 0.43, size=4)], impact=0.425, fx="crush", stand=True, edge={"bone": "none"})
+    s.move("Sink from Sight", "sink", 2.1, [K(0.18, "io", b=F(B(-4, -10), (110, 480)), pel=[0, -10]), K(0.40, "io", b=N(F(B(20, 16), (150, 620)), (300, 700), 10), pel=[0, 110]), K(0.74, "lin", b=N(F(B(22, 18), (150, 626)), (300, 704), 10), pel=[0, 118]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [bub(0.20, 5)] + [cue("crown", 0.26 + 0.05 * i, "floor", ((-1) ** i * (40 + 22 * i), 4), size=150 - 8 * i) for i in range(7)] + [cue("cold", 0.34, "floor", (0, -40), till=0.72, every=0.05, size=260, way=[0.3, -0.1], go=40), cue("drip", 0.80, "torso", (380, 560), till=0.94, every=0.03, n=2, size=200)], impact=0.38, fx="ward")
+    return s.d
+
+
+def frost_selkie():
+    """It is his coat now and she does not like it. Rules: the skin goes where she goes, a moment after; she sings with the head back and looks at them out of the side of her eyes; the long hand is always out first. Fault to
+    expect: a mermaid."""
+    s = Foe("frost_selkie", dyn={"hair": {"g": 0.15, "max": 8.0}, "cloak_train": {"g": 0.1, "max": 5.0}})
+    N = lambda p, at, turn=0: s.to(p, "n", at, turn=turn)
+    REST = dict(HUM(), jaw=0, cloak=0); J = lambda t, h, j=0, c=0: B(t, h, jaw=j, cloak=c)
+    MOUTH, NAILS = (200, 410), (40, 500)
+    air = lambda t, till, z=130, e=0.025: cue("cold", t, "head", MOUTH, till=till, every=e, size=z, way=[1, -0.1], go=240, **{"for": 1.2})
+    s.move("Sealskin Song", "song", 2.5, [K(0.16, "io", b=N(J(4, 8), (190, 560)), pel=[0, 8]), K(0.32, "io", b=N(J(-8, -12, 12, -3), (120, 430), -20), pel=[-4, -2])] + [K(round(0.40 + 0.09 * i, 3), "io", b=N(J((-11 if i % 2 else -6), (-17 if i % 2 else -11), (20 if i % 2 else 13), (-5 if i % 2 else 2)), (116 + 20 * (i % 2), 420 - 16 * (i % 2)), -24), pel=[(-6 if i % 2 else 3), -3]) for i in range(5)] + [K(0.96, "io", b=REST, pel=[0, 0])],
+        [air(0.34, 0.76), send("gust", "head", MOUTH, 0.34, of="cold", hard=1.4), cue("light", 0.36, "head", MOUTH, size=520, e="frost", hard=1.6, **{"for": 1.0})] + [cue("chips", 0.40 + 0.09 * i, "cloak", (430, 600), n=4, hard=0.4, way=[0, 1]) for i in range(4)], impact=0.62, fx="hex_all", stand=True, top=0.32)
+    s.move("Lunge and Bite", "bite", 1.7, [K(0.18, "io", b=N(J(6, 2, 0, 3), (230, 560)), pel=[-14, 20], lean=-1), K(0.34, "lin", b=N(J(8, 0, 6, 4), (240, 566)), pel=[-20, 30], lean=-1), K(0.45, "in", b=N(J(20, -16, 26, -6), (70, 520)), pel=[44, 24], lean=9), K(0.49, "snap", b=N(J(25, 4, -4, -8), (80, 540)), pel=[50, 28], lean=10), K(0.57, "snap", b=N(J(20, -10, -4, -4), (84, 536)), pel=[46, 26], lean=9), K(0.63, "snap", b=N(J(25, 6, -4, -6), (84, 542)), pel=[46, 28], lean=9), K(0.70, "snap", b=N(J(8, -16, 10, 4), (110, 500)), pel=[20, 12], lean=3), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("chips", 0.36, "floor", (40, -6), n=10, hard=0.7), blood(0.49, -150, 140, (0.5, -0.7)), blood(0.62, -145, 110, (-0.6, -0.6)), blood(0.70, -150, 130, (-1, -0.3)), cue("drip", 0.70, "head", MOUTH, till=0.86, every=0.03, n=1, size=40, wet="blood"), cue("shake", 0.49, size=5)], impact=0.487, fx="pierce", big=True, strike={"bone": "jaw", "at": [190, 420]}, edge={"bone": "none"})
+    # the skin round her and the face of it up; whoever it is now is not hurt
+    s.move("Slip the Skin", "slip", 2.2, [K(0.18, "io", b=N(J(-4, -6, 0, -4), (150, 470)), pel=[-4, -2]), K(0.34, "io", b=N(J(18, 20, 0, 16), (250, 560)), pel=[0, 50]), K(0.52, "lin", b=N(J(20, 23, 0, 18), (254, 566)), pel=[0, 56]), K(0.62, "snap", b=N(J(-10, -14, 8, -8), (96, 440), -10), pel=[0, -6]), K(0.78, "lin", b=N(J(-9, -12, 4, -6), (100, 446), -10), pel=[0, -4]), K(0.96, "io", b=REST, pel=[0, 0])],
+        [cue("cold", 0.30, "cloak", (400, 560), till=0.60, every=0.03, size=220, way=[0, -0.5], go=60), cue("chips", 0.35, "cloak", (400, 560), n=14, hard=0.6, way=[0, 1]), cue("splash", 0.61, "cloak", (400, 560), size=260, way=[-0.6, -0.7]), cue("chips", 0.62, "cloak", (400, 560), n=20, hard=1.3, way=[0, -1], spread=1.5), cue("light", 0.62, "torso", (320, 500), size=520, e="frost", hard=1.8, **{"for": 0.5})], impact=0.62, fx="heal")
+    s.move("Sing Louder", "louder", 2.2, [K(0.18, "io", b=N(J(10, 12, 0, 4), (200, 560)), pel=[0, 14]), K(0.32, "io", b=N(J(-4, -4, 10, 0), (80, 480), -10), pel=[6, 4], lean=1), K(0.40, "snap", b=N(J(10, -14, 28, -8), (40, 470), -14), pel=[18, 6], lean=5)] + [K(round(0.43 + 0.03 * i, 3), "lin", b=N(J(10, (-17 if i % 2 else -12), (31 if i % 2 else 24), (-9 if i % 2 else -5)), (40, 470), -14), pel=[18, 6], lean=5) for i in range(9)] + [K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("cold", 0.40, "head", MOUTH, till=0.70, every=0.01, size=160, way=[1, 0], go=460, **{"for": 1.1}), send("gust", "head", MOUTH, 0.18, of="cold", hard=1.3), send("frost", "head", MOUTH, 0.16, hard=0.7, n=3), cue("chips", 0.56, "foe", (0, -140), n=12), cue("spurt", 0.57, "foe", (0, -150), size=60, way=[-0.4, -0.5]), cue("shake", 0.42, size=3, **{"for": 0.8})], impact=0.56, fx="hex", stand=True, top=0.32)
+    return s.d
+
+
+def mole_catcher():
+    """He listens to the ground, and it has begun to answer. Rules: one knee stays down; the spade goes in straight and comes out with something on it; the moles on his back are not still. Fault to expect: a digger."""
+    s = Foe("mole_catcher", grips=[{"prop": "spade", "side": "f", "slide": True}], dyn={"hat": {"g": 0.1, "max": 5.0}})
+    N = lambda p, at, way: s.to(p, "n", at, "spade", way)
+    REST = dict(HUM("spade"), moles=0); BLADE, STRING = (105, 440), (300, 350)
+    soil = lambda t, on="spade", at=BLADE, n=10, way=(1, -0.8), hard=1.0: bits(t, on, at, "4a3626", n, hard, way)
+    s.move("Spade Stab", "stab", 1.6, [K(0.18, "io", b=N(B(-4, 4), (130, 290), 70), pel=[-6, 2], lean=-1), K(0.34, "io", b=N(B(-9, 4), (126, 296), 62), pel=[-16, 4], lean=-3), K(0.42, "lin", b=N(B(-10, 4), (130, 296), 60), pel=[-18, 4], lean=-3), K(0.495, "in", b=N(B(14, -6), (70, 280), 6), pel=[22, 10], lean=7), K(0.56, "io", b=N(B(18, -2), (58, 270), -8), pel=[28, 10], lean=8), K(0.72, "lin", b=N(B(16, -2), (64, 272), -8), pel=[26, 10], lean=7), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [soil(0.20, n=6, way=(0, 1), hard=0.5), blood(0.497, -90, 130, (1, -0.2)), soil(0.50, "foe", (0, -80), 8), cue("dust", 0.56, "foe", size=130), cue("shake", 0.497, size=5)], impact=0.493, fx="pierce", big=True, edge={"bone": "spade"})
+    # he presses his ear to the handle; a click, a long way over there
+    s.move("Mole Trap", "trap", 2.0, [K(0.16, "io", b=N(B(4, 6), (104, 270), 90), pel=[0, 2]), K(0.24, "in", b=N(B(12, 8), (102, 340), 90), pel=[2, 22]), K(0.36, "io", b=N(B(14, 20), (102, 342), 90), pel=[2, 24]), K(0.48, "lin", b=N(B(14, 21), (102, 342), 90), pel=[2, 24]), K(0.54, "snap", b=N(B(6, -12), (102, 330), 90), pel=[0, 12]), K(0.76, "lin", b=N(B(6, -12), (102, 330), 90), pel=[0, 12]), K(0.95, "io", b=REST, pel=[0, 0])],
+        [soil(0.245, n=12), cue("stamp", 0.245, "floor", (90, 0), size=130, n=5), send("along", "floor", (110, 0), 0.34, of="dust", hard=0.7), cue("sparks", 0.57, "foe", (0, -16), n=14), cue("stamp", 0.57, "foe", (0, 0), size=150, n=8, col="4a3626"), blood(0.575, -24, 100, (0.2, -1)), cue("shake", 0.57, size=4)], impact=0.565, fx="pierce", stand=True, edge={"bone": "none"})
+    s.move("String of Moles", "string", 1.9, [K(0.16, "io", b=dict(B(-6, 2), moles=12), pel=[-8, 2], lean=-2), K(0.24, "snap", b=dict(B(4, 4), moles=-14), pel=[2, 8]), K(0.30, "snap", b=dict(B(-2, 4), moles=16), pel=[-2, 6]), K(0.36, "snap", b=dict(B(4, 4), moles=-18), pel=[2, 8]), K(0.46, "in", b=dict(B(22, 2), moles=-34), pel=[18, 14], lean=7), K(0.52, "out", b=dict(B(24, 6), moles=-20), pel=[20, 18], lean=7), K(0.70, "lin", b=dict(B(21, 4), moles=-8), pel=[18, 16], lean=6), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [bits(0.25, "moles", STRING, "3a3238", 5, 0.5, (0, 1)), bits(0.36, "moles", STRING, "3a3238", 6, 0.6, (0, 1)), send("hurl", "moles", STRING, 0.20, col="3a3238", n=7, high=110.0, big=2.0), blood(0.575, -130, 70, (0.6, -0.5)), blood(0.61, -80, 70, (-0.6, -0.4)), blood(0.65, -50, 70, (0.5, -0.5)), cue("dust", 0.57, "foe", (0, -80), size=130), cue("shake", 0.572, size=4)], impact=0.57, fx="melee", stand=True, edge={"bone": "none"})
+    return s.d
+
+
+def highwayman():
+    """Something behind his eyes pulls the trigger. Rules: dead still at the stock, and then the twitch: a shoulder, the head, the finger; he looks surprised. Fault to expect: a marksman."""
+    s = Foe("highwayman", grips=[{"prop": "crossbow", "side": "f"}], dyn={"quiver": {"g": 0.3, "max": 10.0}}, carries_bow=True)
+    N = lambda p, at, way: s.to(p, "n", at, "crossbow", way)
+    REST = dict(HUM("crossbow"), cape=0)
+    AIM = lambda t, h, y=0, w=-2: N(B(t, h), (158, 284 + y), w)
+    TW = lambda t: [K(t, "snap", b=B(3, -16)), K(t + 0.03, "snap", b=B(-1, 6)), K(t + 0.06, "snap", b=B(0, 0))]
+    s.move("Crossbow Bolt", "bolt", 1.6, [K(0.16, "io", b=AIM(3, 8), pel=[0, 4])] + TW(0.24) + [K(0.34, "io", b=AIM(3, 9), pel=[0, 4]), K(0.47, "lin", b=AIM(3, 9), pel=[0, 4]), K(0.50, "snap", b=N(B(-9, -4), (176, 264), -14), pel=[-10, 2], lean=-3), K(0.58, "io", b=N(B(-4, -8), (166, 276), -6), pel=[-5, 2], lean=-1), K(0.78, "lin", b=N(B(-3, -8), (164, 280), -4), pel=[-4, 2], lean=-1), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("dust", 0.50, "crossbow", (60, 268), size=50), cue("shake", 0.50, size=2)], impact=0.56, release=0.495, fx="bolt_big", stand=True, edge={"bone": "none"}, top=0.34)
+    s.move("Twitching Trigger", "twitch", 1.9, [K(0.14, "io", b=AIM(3, 8), pel=[0, 4])] + TW(0.22) + TW(0.32) + [K(0.43, "io", b=AIM(3, 8), pel=[0, 4]), K(0.46, "snap", b=N(B(-10, -18), (180, 258), -18), pel=[-10, 0], lean=-3), K(0.54, "snap", b=N(B(6, 12), (150, 292), 6), pel=[2, 6]), K(0.60, "snap", b=N(B(-10, -16), (180, 262), -16), pel=[-10, 0], lean=-3), K(0.70, "snap", b=N(B(-2, -12), (162, 282), -4), pel=[-2, 2]), K(0.82, "lin", b=N(B(-2, -12), (162, 282), -4), pel=[-2, 2]), K(0.95, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("dust", 0.46, "crossbow", (60, 268), size=50), send("hurl", "crossbow", (70, 270), 0.13, col="5a4630", n=1, high=6.0, big=1.0), cue("dust", 0.60, "crossbow", (60, 268), size=50), blood(0.655, -110, 90, (1, -0.2)), blood(0.52, -130, 90, (1, -0.2))], impact=0.52, release=0.455, hits=[0.52, 0.655], fx="bolt", stand=True, edge={"bone": "none"}, top=0.14)
+    s.move("Span the Bow", "span", 2.0, [K(0.16, "io", b=N(B(8, 12), (150, 320), 50), pel=[0, 14]), K(0.28, "in", b=N(B(16, 16), (136, 360), 84), pel=[2, 26]), K(0.40, "heave", b=N(B(-6, 6), (146, 340), 84), pel=[-4, 8], lean=-2), K(0.46, "lin", b=N(B(-7, 6), (146, 338), 84), pel=[-4, 8], lean=-2), K(0.49, "snap", b=N(B(-2, 8), (146, 344), 82), pel=[-2, 10])] + TW(0.58) + [K(0.76, "io", b=AIM(2, 4), pel=[0, 3]), K(0.96, "io", b=REST, pel=[0, 0], lean=0)],
+        [cue("dust", 0.29, "floor", (70, 0), size=90), cue("sparks", 0.49, "crossbow", (110, 268), n=6), cue("shake", 0.49, size=1.5)], impact=0.49, fx="buff")
+    return s.d
+
+
+SETS = {f.__name__: f for f in (the_swollen, barrow_mason, pest_house_watchman, boiled_brute, cauldron_bearer, pump_mule, lantern_cow, warden, anchor_brute, white_bear, coke_heaver, cyclops_smith, dray_horse, truffle_boar, galvanic_beetle, crab, mire_toad, brimstone_toad, bog_troll, midden_sow, powder_ogre, shrine_bearer, pyre_knight, faggot_bearer, ore_hauler, jotun_thane, musk_ox, skywreck_knight, college_tortoise, speculum_bearer, gin_ox, lapdog, eelkin, powder_monkey, flower_strewer, ladys_fool, pond_swan, cinder_hound, magma_hound, lead_dog, berserker, glacier_wolverine, charred_destrier, snow_hare, rift_hound, storm_shade, patroness_monkey, gate_mastiff, barrow_draugr, mold_wight, rot_witch, scalded_attendant, drowned_bosun, bloated, deck_hand, slag_slave, fungal_husk, spore_deer, bog_body, sin_eater, ash_penitent, rime_thrall, hollow_wanderer, rat_catcher, hypocaust_stoker, wrecker, pearl_diver, frost_selkie, mole_catcher, highwayman)}
 
 
 def write(key):
