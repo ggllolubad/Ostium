@@ -102,7 +102,7 @@ func _plan(x: float) -> void:
 	if t.is_empty():
 		_begin("No card is set yet. Once you set one, what your whole Ordo will do is written here, and under it what the foes still do.", Vector2(x, y), W)
 		return
-	y += _say("[i]%s[/i]" % t.vigour, Vector2(x, y), W, 19) + 12.0
+	y += _say("[i]%s[/i]" % t.vigour, Vector2(x, y), W, 22) + 12.0
 	var mine: Array = t.mine if not t.mine.is_empty() else ["[i]It changes nothing yet.[/i]"]
 	var foes: Array = t.foes if not t.foes.is_empty() else ["[i]Nothing lands.[/i]"]
 	var fs := 20

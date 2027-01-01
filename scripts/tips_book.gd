@@ -540,7 +540,7 @@ func _figure(k: String, foot: Vector2, h: float) -> void:
 
 ## The ground a drawn figure stands on: a few strokes of the pen under the feet, closer on the side away from the light.
 func _ground(foot: Vector2, wide: float) -> void:
-	_ink(Rect2(foot - Vector2(wide, 12), Vector2(wide * 2.0, 24)), func(c: Control):
+	_ink(Rect2(foot - Vector2(wide, 16), Vector2(wide * 2.0, 24)), func(c: Control):
 		for i in 15:
 			var a := fposmod(sin(i * 12.9898) * 43758.5453, 1.0)
 			var b := fposmod(sin(i * 78.233) * 12543.123, 1.0)
@@ -635,7 +635,7 @@ func _paths(x: float, h: Dictionary) -> void:
 	for q in all:
 		_text(body, q[0], Vector2(x, y), W, 28, UiStyle.font_bl, RUBRIC)
 		if q[3]:
-			_text(body, "walked now", Vector2(x, y + 7), W, 20, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+			_text(body, "walked now", Vector2(x, y + 4), W, 24, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
 		y += 38.0
 		y += _say(q[1], Vector2(x, y), W, fs) + 2.0
 		y += _say(q[2], Vector2(x + 24, y), W - 24.0, fs - 1) + 22.0
