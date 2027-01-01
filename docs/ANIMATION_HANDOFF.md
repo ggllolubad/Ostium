@@ -49,11 +49,11 @@ Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room a
 4. Not measured: frame rate on a graphics card (the sea is the heaviest shader, up to 15 waves asked at a point, five times where a crest crosses it; if it is slow, ask fewer there first), a real Mac, a real Windows machine.
 
 ## NEXT for the rooms (after the third chat, 2026-12-31; grades from someone other than the maker, the bar is B+)
-At B+ now: the slip (open sea, breaker and wash), the cove, the Mere and its lamps, the foundry roof (water, rain), the cistern fall and stream, vent cone, flame and sparks, black fire, cages, chandelier, pot, masks, fish, censer, the wards in water and venom.
+At B+ now: the beach, the slip (open sea, breaker and wash), the cove, the Mere and its lamps, the foundry roof (water, rain), the cistern fall and stream, vent cone, flame and sparks, black fire, cages, chandelier, pot, masks, fish, censer, the wards in water and venom.
 **The fight shows only the middle of a room:** a point x, y of the painting stands at 1.74 x - 488, 1.704 y - 40 of the 1600 x 1000 screen, so x 280 to 1200. The sea at the lighthouse lies outside that; it moves, but nobody sees it in a fight.
 | What | Grade | What the grader still saw | Way in |
 |---|---|---|---|
-| Surf on the beach | B | in the gap beside the roped bundle the sea faded in and out over the rock; mended after that (`awash` 40), **not graded again** | look first |
+| Surf on the beach | B+, just | short pale level dashes on the wave's face, in one place, where stumps stand hidden in it; a broken rib near 870, 510 of the screen is a scatter of specks | the line of foam round what stands in the water (`foot` in `look()`) asked also through a wave; the rib is so in the picture of distances |
 | Roof | B+ | one pale shard at the right of the Bulwark's health bar | `room_tone.py` leaves pieces narrower than a hand |
 | Wards | B+ | an empty frame between the handful and the first piece of the ring | start `embrace` two frames before `gift` ends |
 | Chapel | B+ | the leftmost chain begins partway up the rock | its vault is there in the model; the chain has to go on up |

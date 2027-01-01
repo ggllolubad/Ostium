@@ -221,7 +221,7 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Light, sand, crossbow bolt | bar of light "worst on screen" | 2 | B+ each | 3 |
 | Foes waiting (five looked at of 284) | D+ to B+ | 2 | B- to B | 3 |
 | Foes ready to strike | not to be told, B- | 3 | Abbess, Draugr A-, crab B, wolf B-, harpy C+ | 2 |
-| Rooms, third chat: the sea, rebuilt | C+ to B- | 4 | slip: open sea B+, breaker B+; cove B+; beach B, last mending after the grade; lighthouse: no sea is seen in a fight | 1 |
+| Rooms, third chat: the sea, rebuilt | C+ to B- | 4 (beach 6) | slip: open sea B+, breaker B+; cove B+; beach B+, just; lighthouse: no sea is seen in a fight | 1 |
 | Rooms, third chat: late fixes | pot, black fire, vent cone B-, cages, wards of water and venom C+ | 2 to 4 | all B+, chandelier, masks, fish, vent flame too | 0 |
 | Rooms, third chat: still water, lamps in it, roof rain, cistern fall | B, C+, B, B- | 2 to 4 | all B+ | 2 (one pale shard on the roof; the lamps now and then a neat stack) |
 | Sea, four coast rooms | C+, C, C, C- | 3 | coast_boss B-, cliffs B-, cove C+, lighthouse C- | 1 |
