@@ -8,10 +8,4 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd deskC bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py desk 2 .7"
-cmd homeC bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py home 1.6 .7"
-cmd heapC bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py heap 2 .7"
-cmd hheapC bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py homeheap 2 .7"
-cmd packsC bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py packs 2 .7"
-cmd wayC bash -c "pip install -q trimesh embreex scipy; cd art/abbey_mock/ink3 && python3 stop_things.py /tmp/st waystone waystone_snow waystone_ash waystone_moss ask_2 --px 2 --ship"
-cmd writC bash -c "cd art/abbey_mock/ink3 && python3 menus_things.py /tmp/wr vow_0 vow_1 vow_2 fall_0 fall_1 charter --ship"
+cmd deskD bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py desk 2 .7"
