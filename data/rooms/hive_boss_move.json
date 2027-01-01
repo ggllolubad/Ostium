@@ -1,1 +1,1 @@
-{"room":"hive_boss","made_by":"tools/art/room_move.py","falling":[{"n":190,"box":[2,7,0.1,7,8.5,13.5],"fall":[0.01,-0.02,0],"w":0.012,"col":"#e6def4","a":0.7,"seed":3}]}
+{"room":"hive_boss","made_by":"tools/art/room_move.py","falling":[{"n":190,"box":[2,7,0.1,7,8.5,13.5],"fall":[0.01,-0.02,0],"w":0.012,"col":"#e6def4","a":0.7,"seed":3}],"mist":[{"rows":[0,345],"top":[735,985],"foot":[895,1135],"z":12.0,"way":[9,12],"grain":[70,110],"kind":0,"much":0.5,"soft":[0.25,0.25,0.02,0.2],"pale":[0.521,0.485,0.571],"dark":[0.323,0.301,0.357]}]}

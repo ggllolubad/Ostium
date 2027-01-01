@@ -12,7 +12,7 @@ if [ "$kind" = fx ]; then
   cp "$REPO/tools/anim/rig/fx.gd.txt" "$RIG/fx.gd"; D="$RIG/fx"; mkdir -p "$D"; rm -f "$D"/*.jpg
   xvfb-run -a -s "-screen 0 1600x1000x24" ${GODOT:-godot} --path "$RIG" --rendering-driver opengl3 --script res://fx.gd -- "$(realpath "$2")" "$4" "$(realpath "$3")" "$D" 2>&1 | grep -E "SHADER|SCRIPT|^:[0-9]+|rror|made" | head; exit 0
 fi
-cp "$REPO/scripts/room_foam.gd" "$RIG/room_foam.gd"
+cp "$REPO/scripts/room_foam.gd" "$REPO/scripts/room_mist.gd" "$RIG/"
 for s in sea room smoke; do sed "s#@REPO@#$REPO#g; s#@RIG@#$RIG#g" "$REPO/tools/anim/rig/$s.gd.txt" > "$RIG/$s.gd"; done
 python3 - "$REPO" "$RIG" "$room" <<'P'
 import sys; from PIL import Image

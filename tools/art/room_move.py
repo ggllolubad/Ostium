@@ -255,7 +255,7 @@ def bake(room, look=None):
     if room in fires: d["fires"] = fires[room]
     if room in hangs: d["hangs"] = hangs[room]
     was = f"{R}data/rooms/{room}_move.json"; was = json.load(open(was)) if os.path.exists(was) else {}
-    for k in ("sky", "wheel", "cloth"):      # made by room_sky.py, room_wheel.py and room_cloth.py
+    for k in ("sky", "wheel", "cloth", "mist"):      # made by room_sky.py, room_wheel.py, room_cloth.py and room_mist.py
         if k in was: d[k] = was[k]
     if room in SMOKE: d["smoke"] = SMOKE[room]
     if room in seas: d["sea"] = seas[room]

@@ -21,6 +21,8 @@ var _rings: Array = []      # {at, t, k}
 ## Towers where lightning has struck: the painted burns keep a charge that runs along them now and then (room_fx.gdshader, scars)
 const BURNT := ["hive_road", "hive_boss", "hive_comb", "hive_spires"]
 var _scar: ShaderMaterial
+const MIST := preload("res://scripts/room_mist.gd")
+var _mist: Node2D
 const CANDLE := preload("res://scripts/candle_flame.gd")
 var _fires: Array[FireBed] = []
 var _sea: RoomSea
@@ -58,6 +60,9 @@ func set_room(room: String, layers: Array) -> void:
 	if _sea != null:
 		_sea.queue_free()
 		_sea = null
+	if _mist != null:
+		_mist.queue_free()
+		_mist = null
 	if _hang != null:
 		_hang.queue_free()
 		_hang = null
@@ -71,7 +76,7 @@ func set_room(room: String, layers: Array) -> void:
 	if not FileAccess.file_exists(path) or OS.get_environment("OSTIUM_FLAT") != "" or OS.get_environment("OSTIUM_STILL") != "":
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not d is Dictionary or not (d.has("sky") or d.has("cloth") or d.has("hangs") or ResourceLoader.exists(pic)):
+	if not d is Dictionary or not (d.has("sky") or d.has("cloth") or d.has("hangs") or d.has("mist") or ResourceLoader.exists(pic)):
 		return
 	data = d
 	visible = true
@@ -92,6 +97,10 @@ func set_room(room: String, layers: Array) -> void:
 		if _smoke != null:
 			add_child(_smoke)
 			move_child(_smoke, 0)
+	if d.has("mist"):
+		_mist = MIST.new().build(d.mist, map)
+		add_child(_mist)
+		move_child(_mist, 0)
 	if d.has("hangs"):
 		_hang = RoomHang.of(room, d.hangs, map)
 		if _hang != null:
@@ -373,6 +382,8 @@ func _push(dt := 0.0) -> void:
 	before.tick(_t)
 	if _cloth != null:
 		_cloth.set_shader_parameter("cloth_now", _t)
+	if _mist != null:
+		_mist.tick(_t)
 	if _scar != null:
 		_scar.set_shader_parameter("scar_now", _t)
 	if _wheel != null:

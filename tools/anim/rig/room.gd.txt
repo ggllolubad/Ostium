@@ -63,7 +63,11 @@ func _initialize() -> void:
 			box.append(Vector4(f.x[0], f.x[1], f.y[0], f.y[1])); how.append(Vector4(float(f.z) / 652.0, float(d.fall.speed), float(d.fall.white), 0.0))
 		m.set_shader_parameter("falls", box.size()); box.resize(4); how.resize(4); m.set_shader_parameter("fall", box); m.set_shader_parameter("fall_k", how)
 		root.add_child(r)
+	var mist = null
+	if d.has("mist"):
+		mist = load("res://room_mist.gd").new().build(d.mist, map); mist.scale = Vector2.ONE; root.add_child(mist)
 	for i in int(a[3]):
+		if mist: mist.tick(float(a[1]) + float(a[2]) * i)
 		for m in ms: m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i); m.set_shader_parameter("scar_now", float(a[1]) + float(a[2]) * i); m.set_shader_parameter("sky_gone", (float(a[1]) + float(a[2]) * i) * float(d.get("sky", {}).get("wind", 0.0)))
 		await process_frame
 		await RenderingServer.frame_post_draw

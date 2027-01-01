@@ -1,1 +1,1 @@
-{"room":"garden_grove","made_by":"tools/art/room_move.py","falling":[{"n":160,"box":[-7,7,0.4,5,7,18],"fall":[0.008,-0.006,0],"w":0.014,"col":"#fff4c0","a":0.7,"seed":3}]}
+{"room":"garden_grove","made_by":"tools/art/room_move.py","falling":[{"n":160,"box":[-7,7,0.4,5,7,18],"fall":[0.008,-0.006,0],"w":0.014,"col":"#fff4c0","a":0.7,"seed":3}],"mist":[{"rows":[0,330],"top":[0,1480],"foot":[0,1480],"z":24.0,"way":[13,0],"grain":[190,48],"kind":0,"much":0.34,"soft":[0.02,0.02,0.02,0.3],"pale":[0.984,0.894,0.63],"dark":[0.407,0.35,0.266]}]}
