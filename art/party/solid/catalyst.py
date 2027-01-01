@@ -71,10 +71,17 @@ def under_wrist(G):
     """the forearm goes on a little under the hand, so that its faded end is never at the wrist's own edge"""
     for s in 'nf':
         E,W=J['forearm_'+s],J['hand_'+s];m=nrm(V(.93,.34,-.16) if s=='n' else V(.95,.16,.20));a=lerp(E,W,.90);b=W+m*5;G.sdf(lambda p:smin(sd_cap(p,a,W,8.8,8.4),sd_cap(p,W,b,8.4,7.5),4),np.minimum(a,b)-16,np.maximum(a,b)+16,1.3,SKN,'forearm_'+s,name='arm',lw=1.,tint=.04,rnd=.5,grp=9700+BONES.index('hand_'+s)%2,wr=.10)
+def hot_finger(G,q,H,mats,seed):
+    """along the fingertip that lightning stained runs its near white heart (69), its blue-violet left standing on both sides"""
+    for p,c,m in zip(q,list(H['chains'])+[H['thumb']],mats):
+        if m!='lightning': continue
+        (a,_),(b,R)=c[-2],c[-1];d=nrm(b-a);s=nrm(np.cross(d,V(0,0,1)));n=np.cross(s,d);n=n if n[2]>0 else -n;t=p['V']@d;t0,t1=t.min(),t.max()
+        inlay(G,p,lambda v:np.maximum(np.abs((v-b)@s-.16*R*np.sin(v@d*1.1+seed))-.40*R*ss(t0+.3,t0+3.,v@d)*ss(t1-.2,t1-2.5,v@d),.1-(v-b)@n),69,tb=.25,name='heart',lift=.3)
 def stained(G,H,n,mats,l,seed,fade=()):
     """the mark all four carry: only the last joint, dull, years old, some fingers nearly worn clean"""
     k=len(G.B.P);ink_tips(G,H,n,mats=mats,l=l,seed=seed,nails=False);q=[p for p in G.B.P[k:] if p['name']=='ink']
     for i,p in enumerate(q): p['tb']=p['tb']-.31-.05*np.sin(i*2.1+seed);p['wr']=p['wr']*0
+    hot_finger(G,q,H,mats,seed)
     for i in sorted(fade,reverse=True): r=q[i];c=r['V'].mean(0);G.B.P.remove(r)
     for p in G.B.P[n:k]:
         if p['name']=='nail': p['tb']=p['tb']-.22
@@ -165,21 +172,21 @@ def conduits(G,s,H,lines,seed):
         C=[picture(p) for p,_ in ch[f]];put(Seen([fing[f]]),run_(C[::-1],40),**dict(k,bold=bold*.55),amp=.5)   # finger, hand, forearm, upper arm: each piece's line begins on the one before it, and there it swings hardly at all: one line
         put(palm,run_([fo(Lf-7,wr_),fo(Lf-1,wr_)]+[ha(x,o) for x,o in hand_]+([C[0],C[1]] if len(hand_)<3 else []),60),**dict(k,bold=bold*.85,seed=seed+q*7+1),amp=.6,calm=((6.,13.,.97),))
         rho=2*abs(el)+6;ps=np.linspace(2/rho,15./rho,6);cc=E2+nf*(el-rho);tail=[cc+rho*(nf*np.cos(x)-uf*np.sin(x)) for x in ps] if el>1.5 else []
-        P=run_([fo(Lf+9,wr_),fo(Lf+2,wr_)]+[fo(Lf*x,o) for x,o in mid]+[fo(Lf*.12,el),fo(0.,el)]+tail,90);l=float(np.linalg.norm(np.diff(P,axis=0),axis=1).sum());put(fore,P,scars=scars,calm=((9.,15.,.97),(l-(12. if tail else 0.),14.,.95)),**k)
+        P=run_([fo(Lf+9,wr_),fo(Lf+2,wr_)]+[fo(Lf*x,o) for x,o in mid]+[fo(Lf*.12,el),fo(0.,el)]+([fo(-8.,el)] if el<-1 else tail),90);l=float(np.linalg.norm(np.diff(P,axis=0),axis=1).sum());put(fore,P,scars=scars,calm=((9.,15.,.97),(l-(12. if tail else 0.),14.,.95)),**k)
         for w_,g_ in scars: # an old cut across the line, healed pale: there it is broken, nowhere else
             cl=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))];i_=int(np.clip(np.searchsorted(cl,w_*cl[-1]),3,len(P)-4));m=P[i_];t_=nrm(P[i_+3]-P[i_-3]);n_=nrm(np.array([-t_[1],t_[0]])+t_*.45);x=np.linspace(-1,1,20);brushed(G,fore,[(m+np.outer(x*6.5,n_)+np.outer(1.2*x**2,t_),1.3*(1-x**2)**.5+.15)],SKN,tb=.06,lift=.5,name='scar')
-        bow=[E2+el*(nu*np.cos(x)-uu*np.sin(x)) for x in np.radians(np.linspace(112,8,9))] if el>1.5 else [E2]
-        P=run_(bow+[up(0.,el)][:len(bow)-1]+[up(Lu*x,o) for x,o in ua],90);put(uppr,P,calm=((12. if el>1.5 else 0.,16.,.95),),**k)
+        bow=[E2+el*(nu*np.cos(x)-uu*np.sin(x)) for x in np.radians(np.linspace(112,8,9))] if el>1.5 else [up(-7.,el),up(0.,el)] if el<-1 else [E2]   # el below nought: on the inside of the bend both halves keep that distance, straight they are one line, bent they meet in the crook
+        P=run_(bow+([up(0.,el)][:len(bow)-1] if el>-1 else [])+[up(Lu*x,o) for x,o in ua],90);put(uppr,P,calm=((12. if el>1.5 else 0.,16.,.95),),**k)
 TBI=dict(fire=-.20,frost=-.42,lightning=-.44,water=-.26,toxin=-.26,void=-.36)
 def inked(G,S_,c,P,lift=.35,**a):
     """one line of a course, as old ink: darker or paler by the year it was cut; lightning has a pale heart in its dark edge"""
     o=brushed(G,S_,course_line(c,P,**a),INKS[c],tb=TBI[c],lift=lift)
     for i,p in enumerate(o): x,y,z=p['V'].T;p['tb']=p['tb']+.09*np.sin(x*.11+y*.08+i+a.get('seed',0))*np.sin(y*.13-z*.09+i*2);p['wr']=p['wr']*0
-    if c=='lightning': brushed(G,S_,course_line(c,P,**dict(a,bold=a.get('bold',1.)*.30)),68,tb=0.,lift=lift+.06,sub=2)
+    if c=='lightning': brushed(G,S_,course_line(c,P,**dict(a,bold=a.get('bold',1.)*.39)),69,tb=.18,lift=lift+.06,sub=2,name='heart')   # near white (Cole), and broad enough to be white at fight size
 FLAME=[spline(np.array(q,float),16) for q in ([(-.50,-.50),(-.66,-.12),(-.42,.22),(-.52,.52)],[(-.04,-.62),(-.20,-.10),(.10,.30),(.0,.86)],[(.44,-.50),(.34,-.16),(.60,.12),(.46,.40)])]   # three licks side by side: the closed sign read as a letter B on his breast
 def runes(G):
     """old ink in the skin, made over years by the man himself; every course has its own hand"""
-    conduits(G,'n',G.HN,(('lightning',2,((10,-7),(22,-8)),-5.5,((.72,-7.5),(.45,-10),(.25,-8)),0.,((.16,-4),(.34,-13),(.50,-34)),1.15,()),
+    conduits(G,'n',G.HN,(('lightning',2,((10,-7),(22,-8)),-5.5,((.72,-7.5),(.45,-10),(.25,-9)),-8.,((.16,-9),(.34,-14),(.50,-34)),1.40,()),
                          ('fire',0,((12,2),(24,4)),0.,((.75,.5),(.5,1.),(.28,2.5)),4.5,((.22,5),(.46,-7),(.68,-34)),1.1,()),
                          ('water',3,((10,5.5),(22,8),(34,14)),5.,((.74,6.5),(.48,10.5),(.28,12.5)),12.5,((.25,13.5),(.52,7),(.76,-12),(.90,-36)),1.1,((.50,6.),))),3)
     conduits(G,'f',G.HF,(('frost',0,((10,-5),(22,-6)),-5.5,((.75,-9),(.5,-10),(.25,-6)),0.,((.2,-4),(.5,-8),(.95,-4)),1.15,()),
@@ -190,6 +197,7 @@ def runes(G):
     pol=lambda r_,t:np.array([r_*np.cos(t),r_*np.sin(t)]);far_={120:(-40,40),180:(-46,8),240:(-36,-40),60:(40,40),0:(46,6),300:(36,-40)}
     for i,(c,d) in enumerate((('lightning',120),('fire',180),('water',240),('frost',60),('toxin',0),('void',300))):
         t=np.radians(d+5*np.sin(i*2.3));z=np.linspace(1.04,0.,24);w=1.2*np.sin(z*5+i)*z*(1-z)*4;m=pol(1.,t);n=np.array([-m[1],m[0]]);brushed(G,S_,[(np.outer(z*R,m)+np.outer(w,n),2.*(1+.18*np.sin(z*9+i*2))*np.interp(z,[0,.12,1],[.5,1,1]))],INKS[c],tb=TBI[c],lift=.40+.01*i)
+        if c=='lightning': brushed(G,S_,[(np.outer(z*R,m)+np.outer(w,n),1.05*np.interp(z,[0,.12,1],[.5,1,1]))],69,tb=.18,lift=.47,name='heart',sub=2)
         e=np.array(far_[d],float);q=pol(R*1.03,t);inked(G,S_,c,run_([e,(e+q)/2+m[::-1]*2,q],30),.42+.02*i,seed=70+i,bold=1.0,amp=.7);b_=np.radians(d-30);brushed(G,S_,[(pol(R*1.72,b_)+np.asarray(l)*8.4,1.0) for l in (SIGNS[c] if c!='fire' else FLAME)],INKS[c],tb=TBI[c],lift=.42)
     for x0,x1 in ((-1.35,.62),(.74,2.60),(2.70,4.80)): x=np.linspace(x0,x1,60);brushed(G,S_,[(np.stack([R*np.cos(x),R*np.sin(x)],1)*(1+.03*np.sin(x*3+.5)+.012*np.sin(x*11))[:,None],2.6*(1+.12*np.sin(x*5))*np.clip(np.minimum(x-x0,x1-x)*12+.5,0,1))],INKS['void'],tb=-.44,lift=.38)
     inked(G,S_,'void',run_([(0,-R-24),(1.5,-62),(-.5,-84),(0,-104)],60),.36,seed=81,bold=.85,end=46.,scars=())

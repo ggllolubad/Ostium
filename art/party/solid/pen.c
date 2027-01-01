@@ -43,7 +43,7 @@ static f ST[400][8];static int nST=0; void stains(int n,const f*a){nST=n>400?400
 // people (people.py): 26 27 28 living skin (tan, fair, brown), 29 black leather, 30 black wool, 31 32 33 hair (black, brown, grey), 34 the white of an eye,
 // 35 grey-green wool, 36 velvet, 37 white linen and feather, 38 sinew: lips, wet flesh, 39 brown boot leather, 40 raw linen.
 // On leather wr is rubbing (+: edges, toes, the ridges of creases), on cloth and velvet fading or sheen on the ridges (+) and ground-in dirt (-). On skin the vertex number wr is blood under it (+) or stubble (-).
-#define FLESH ((m>=26&&m<=28)||m==38||(m>=49&&m<=54)||(m>=60&&m<=66)||m==68)   // 49 to 54: skin with one of the six inks in it; 60 to 65 the same, dark in itself; 66 weathered tan, 68 the paler heart of a line of lightning
+#define FLESH ((m>=26&&m<=28)||m==38||(m>=49&&m<=54)||(m>=60&&m<=66)||m==68||m==69)   // 49 to 54: skin with one of the six inks in it; 60 to 65 the same, dark in itself; 66 weathered tan, 68 the paler heart of a line of lightning, 69 its near white one
 #define HAIRY (m>=31&&m<=33)
 #define LTHR (m==29||m==39)
 #define WOOLLY (m==30||m==35||m==37||m==40||m==41||m==42||m==44||m==48||(m>=55&&m<=59)||m==67)   // 55 to 58: wools dark in themselves; 59 faded violet

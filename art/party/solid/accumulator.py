@@ -11,6 +11,7 @@ Sizes: vessel 0.66 m high, 0.32 across (a brewer's copper of some 45 litres); pa
 import sys,time
 from people import *
 from studio import run
+from show import DIST,HCAM
 COPPER,VERDI,FLEECE,VIOLET,TWOOL,DWOOL=45,46,47,48,41,57
 BONES=['root','pelvis','seat','torso','neck','head','back','hose','cap','upperarm_f','forearm_f','hand_f','thumb_f','book','upperarm_n','forearm_n','hand_n','thigh_f','shin_f','foot_f','thigh_n','shin_n','foot_n','skirt','skirt_n','skirt_f','coat_a','coat_b','flask','key']
 SKN=TAN
@@ -185,7 +186,40 @@ def skirts(G):
         if p['W'][:,i].mean()<.5: continue
         if p['name'] in ('skirt','hem') and p['V'][:,2].max()>40: x,y=p['V'][:,0],p['V'][:,1];xl=np.interp(y,[112,300,350],[80,60,48]);xm=np.interp(y,[100,200,300,350],[128,124,92,60]);p['V']=p['V'].copy();p['V'][:,0]=np.where(x>40,40+(x-40)*(xl-40)/(np.maximum(xm,xl+1)-40),x)
         else: p['F']=p['F'][p['V'][p['F']].mean(1)[:,0]<30]
+    import solid as _s
+    st_=_s.rng.bit_generator.state;far_apron(G);_s.rng.bit_generator.state=st_   # its pieces take their chance tints apart, so that every piece made after them keeps the one it had
     for a_,h_,r_,k in ((1.5,250,24,.35),(2.4,225,26,.4),(1.1,205,18,.35),(1.9,320,16,.3)): G.stain(TS.pt(np.array(a_),np.array(float(h_)),18.),r_,.9,k,1 if h_<240 else 2)
+def far_apron(G):
+    """the far half of the apron as one sees it past its edge: a hand's breadth of leather lying on the robe's front, on the same bone as that, a round lower corner, plates at the hem; it ends in the robe's own outline. (Its bare edge alone was a stick down the robe, in the death a cane.) Laid out in the picture, each point carried back along the line of sight onto the robe"""
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    import trimesh
+    from scipy.ndimage import gaussian_filter as gf2
+    i=BONES.index('skirt_f');a_=BONES.index('coat_a')
+    for p in G.B.P:
+        if p['W'][:,i].mean()>.5 and p['mat']!=DWOOL: p['F']=p['F'][:0]
+    eye=V(0,HCAM,DIST);pic=lambda v:(lambda k:np.stack([v[:,0]*k,HCAM+(v[:,1]-HCAM)*k],1))(DIST/(DIST-v[:,2]))
+    R=[p for p in G.B.P if p['W'][:,i].mean()>.5 and p['name']=='skirt' and len(p['F'])][-1];I=RayMeshIntersector(trimesh.Trimesh(R['V'],R['F'],process=False));hs=np.arange(170.,356.,6.)
+    def rim(v): q=pic(v);r=np.array([q[np.abs(q[:,1]-h)<5.,0].max() if (np.abs(q[:,1]-h)<5.).any() else np.nan for h in hs]);ok=~np.isnan(r);return gf2(np.interp(hs,hs[ok],r[ok]),1.2,mode='nearest')
+    C=[p for p in G.B.P if p['W'][:,a_].mean()>.5 and p['name']=='coat panel'][-1];far,near=rim(R['V'][np.unique(R['F'])]),rim(C['V']);f=lambda h:np.interp(h,hs,far);e=lambda h:f(h)-.80*np.maximum(f(h)-np.interp(h,hs,near),4.)
+    r=12.;nu,nv=34,90;v=np.linspace(0,1,nv)**.8;u=np.linspace(0,1,nu);hem=lambda u:187.+7.*u**2;S=np.zeros((nv,nu,2))
+    for j,q in enumerate(v):
+        h=348+(hem(u)-348)*q;d=h[0]-hem(0.);x0=e(h[0])+(r-np.sqrt(max(r*r-(r-d)**2,0.)) if d<r else 0.);x1=f(h[-1]);S[j]=np.stack([x0+(x1+.5-x0)*u,h],1)
+    def back(s,up=0.): # picture -> on the robe, `up` towards us
+        s=np.asarray(s,float).reshape(-1,2);c=np.c_[np.minimum(s[:,0],f(s[:,1])-1.4),s[:,1],0*s[:,0]];D=nrm(c-eye);loc,ray,_=I.intersects_location(np.broadcast_to(eye,c.shape),D,multiple_hits=False);z=np.full(len(s),np.nan);z[ray]=loc[:,2];return z
+    Z=back(S).reshape(nv,nu);k_=np.arange(nu);Z=np.array([np.interp(k_,k_[~np.isnan(q)],q[~np.isnan(q)]) if (~np.isnan(q)).any() else q*0 for q in Z]);Z=np.maximum(gf2(Z,(3.,2.),mode='nearest'),Z)
+    from scipy.interpolate import LinearNDInterpolator,NearestNDInterpolator
+    lz=NearestNDInterpolator(S.reshape(-1,2),Z.ravel());ln=LinearNDInterpolator(S.reshape(-1,2),Z.ravel())
+    def at(s,up=0.): s=np.asarray(s,float);q=s.reshape(-1,2);z=ln(q);z=np.where(np.isnan(z),lz(q),z)+up;k=(DIST-z)/DIST;return np.stack([q[:,0]*k,HCAM+(q[:,1]-HCAM)*k,z],1).reshape(s.shape[:-1]+(3,))
+    k_=ss(178.,200.,R['V'][:,1])*ss(-30.,-4.,R['V'][:,0]*DIST/(DIST-R['V'][:,2])-f(R['V'][:,1]));R['V']=R['V']-np.outer(k_*6.,V(1,0,0))   # under the leather the robe stands back a little: one outline there and not two
+    X=at(S,3.4);w_=.5*ss(.90,1.,v)[:,None]+.35*np.exp(-(u/.10)**2)[None]-.2*ss(.5,.8,v)[:,None]*ss(1.,.9,v)[:,None];toward=lambda p:V(.35,.05,1.)+0*p
+    cloth(G,X,2.,BOOTL,'skirt_f',toward,name='coat panel',lw=1.2,up=2,tb=-.02,wrg=w_)
+    b_=np.vstack([S[:,0],S[-1,1:-3]]);G.tube(gf2(at(b_,4.6),(1.2,0),mode='nearest'),1.7,BOOTL,'skirt_f',m=8,name='hem',lw=.6,tb=.06,wr=.5)
+    x0=e(192.)+7.
+    for x,wd,ht,m_,tb in ((x0,12.,14.,BRASS,-.14),(x0+13.2,7.,9.5,COPPER,-.10)): # two of its plates, lying flat; what would stand past the outline is bent back with the leather
+        bt=lambda x_:hem(np.clip((x_-x0)/(f(192.)-x0),0,1))+3.2
+        pl=lambda a,b:(lambda h:np.stack([np.minimum(x+wd*a,f(h)-2.2-(1-a)*1.5),h],-1))(bt(x+wd*a)+ht*b)
+        G.sheet(lambda U,V_:at(pl(U,1-V_),6.),9,9,1.3,m_,'skirt_f',out=toward,name='plate',lw=.8,tb=tb,wr=.2)
+        for a,b in (((.16,.16),(.84,.16),(.16,.84),(.80,.84)) if wd>10 else ((.45,.2),(.45,.8))): G.ball(at(pl(np.array(a),np.array(b)),7.4),(1.3,1.3,1.),IRON,'skirt_f',nu=10,nv=6,lw=.35,name='rivet',tb=.1)
 def seam_(G,at,uv,out,bone,mat=BOOTL,tb=-.10,two=True):
     P=at(uv[:,0],uv[:,1]);o=nrm(out(P)*V(1,.2,1));G.tube(P+o*.7,1.2,mat,bone,rb=.9,up=o,m=7,lw=.5,name='seam',tb=tb,wr=.4);s=nrm(np.cross(np.gradient(P,axis=0),o))
     for sg in ((1,-1) if two else (1,)):
@@ -273,10 +307,17 @@ def arm_gear(G):
     for i in range(6,36,3): G.ring(Q[i],nrm(Q[i+1]-Q[i-1]),4.7,4.7,.9,COPPER,'upperarm_n',n=18,m=6,name='wire',lw=.4)
     swivel(G,E+Z*(ez+2),'forearm_n',8.5);t=nrm(W-E);G.tube(spline(np.array([E+Z*(ez+8),E+Z*(ez+9)+t*9,lerp(E,W,.36)+Z*(ez+6),lerp(E,W,.545)+Z*24.5,lerp(E,W,.575)+Z*24]),18),3.4,COPPER,'forearm_n',m=12,name='pipe',lw=.85,tb=-.05)
     for t_,x,y_,r_,k in ((.72,4,4,9,.45),(.86,2,8,6,.40),(1.12,4,2,6,.18)): G.stain(lerp(E,W,t_)+V(x,y_,18),r_,.3,k,2)   # scorched where he casts
+def hot_finger(G,q,H,mats,seed):
+    """along the fingertip that lightning stained runs its near white heart (69), its blue-violet left standing on both sides"""
+    for p,c,m in zip(q,list(H['chains'])+[H['thumb']],mats):
+        if m!='lightning': continue
+        (a,_),(b,R)=c[-2],c[-1];d=nrm(b-a);s=nrm(np.cross(d,V(0,0,1)));n=np.cross(s,d);n=n if n[2]>0 else -n;t=p['V']@d;t0,t1=t.min(),t.max()
+        inlay(G,p,lambda v:np.maximum(np.abs((v-b)@s-.16*R*np.sin(v@d*1.1+seed))-.40*R*ss(t0+.3,t0+3.,v@d)*ss(t1-.2,t1-2.5,v@d),.1-(v-b)@n),69,tb=.25,name='heart',lift=.3)
 def stained(G,H,n,mats,l,seed,fade=()):
     """the mark all four carry: only the last joint, dull, years old, some fingers nearly worn clean"""
     k=len(G.B.P);ink_tips(G,H,n,mats=mats,l=l,seed=seed,nails=False);q=[p for p in G.B.P[k:] if p['name']=='ink']
     for i,p in enumerate(q): p['tb']=p['tb']-.31-.05*np.sin(i*2.1+seed);p['wr']=p['wr']*0
+    hot_finger(G,q,H,mats,seed)
     for p in G.B.P[n:k]:
         if p['name']=='nail': p['tb']=p['tb']-.22
 def one_skin(G,n,bone):
@@ -325,8 +366,10 @@ def nape(G):
 def lips(H):
     """what the moustache leaves to be seen of the mouth is skin, no red notch"""
     p=next(q for q in reversed(H.G.B.P) if q['name']=='face');x,y,z=H.loc(p['V']).T;p['wr']=p['wr']-np.maximum(p['wr'],0)*np.exp(-((y+30)/8)**4-((x-36)/12)**4)
+    # between the wing of the nose, the moustache and the cheek the skin lies even, turned as the cheek is, and a little lit: the fold there, its line and the moustache's shade together were an open red mouth
+    m=(np.exp(-((y+27.5)/8.5)**4-((x-32)/9.5)**4)*(np.abs(z)>4))[:,None];n=nrm(V(.35,.05,0)+np.outer(np.sign(z),V(0,0,1)))@H.A;p['N']=nrm(p['N']*(1-.85*m)+n*.85*m);p['tb']=p['tb']+.04*m[:,0]
 def head(G):
-    H=Head(G,V(114,536,14),yaw=30,pitch=4,sc=.97,skin=SKN,age=.80,frown=.45,open=.78,nose=1.12,nose_w=1.45,hump=-.1,crook=.4,jaw=1.24,chin=.92,brow=1.05,cheek=1.08,hollow=.15,lips=1.05,mouth=.15,neck=1.42);H.meshed(1.15,beard=.42,neck=TR.c(474.)+f_c*4,r=25.);neck_apart(G,H,lambda q:q[:,1]+.30*q[:,0]+38-1.*np.maximum(-5-q[:,0],0),J['head'],TR.c(474.)+f_c*4,25.);nape(G);calm_face(H,60);H.eyes(look=(-5,1),iris=HBROWN);H.lines(eyes=0.,mouth=0.);[H.stroke([(27.5,y0,z*23.),(23,y1,z*26.3),(17.5,y2,z*28.4)],.55,-.05,off=.6) for z in (1,-1) for y0,y1,y2 in ((-1.,1.2,4.6),(-3.2,-4.6,-5.4))];lips(H);H.brows(HGREY,w=1.55,lift=.6,n=15);H.ears(tb=-.02)
+    H=Head(G,V(114,536,14),yaw=30,pitch=4,sc=.97,skin=SKN,age=.80,frown=.45,open=.78,nose=1.12,nose_w=1.45,hump=-.1,crook=.4,jaw=1.24,chin=.92,brow=1.05,cheek=1.08,hollow=.15,lips=1.05,mouth=.15,neck=1.42);H.meshed(1.15,beard=.42,neck=TR.c(474.)+f_c*4,r=25.);neck_apart(G,H,lambda q:q[:,1]+.30*q[:,0]+38-1.*np.maximum(-5-q[:,0],0),J['head'],TR.c(474.)+f_c*4,25.);nape(G);calm_face(H,60);H.eyes(look=(-5,1),iris=HBROWN);k_=len(G.B.P);H.lines(eyes=0.,mouth=0.);G.B.P[k_:]=[p for p in G.B.P[k_:] if H.loc(p['V'].mean(0))[1]>-15];[H.stroke([(27.5,y0,z*23.),(23,y1,z*26.3),(17.5,y2,z*28.4)],.55,-.05,off=.6) for z in (1,-1) for y0,y1,y2 in ((-1.,1.2,4.6),(-3.2,-4.6,-5.4))];lips(H);H.brows(HGREY,w=1.55,lift=.6,n=15);H.ears(tb=-.02)
     # a heavy grey moustache that hides the upper lip; the fringe of his hair below the cap
     r=np.random.default_rng(3)
     for z in (1,-1): # two wings that part under the nose, lie on the upper lip and come down past the mouth's corners; nothing of them stands out before the lip (it did, and was a tongue)
@@ -371,7 +414,7 @@ def make(name='accumulator'):
     for p in G.B.P:
         if p['mat'] in (SKN,*INKS.values()): p['plain']=1.
         elif p['name'] in ('sleeve','sleeve joint','shoulder sleeve'): p['plain']=-1.
-    M=G.B.pack();shadeless(G,M);unshaded(M,('key','flask','coat_a','coat_b','skirt_n','skirt_f'));M['SOFT']=G.soft;M['ST0']=G.st;M['ST']=np.array(G.st or [[0,0,-900,0,1,0,0,0]],np.float32);M['J']={k:v.copy() for k,v in J.items()};limb_light(G,M,flat=True);M['PIV']={'sign':G.PALM+UP*32,**G.PIV};M['BOX']=(-200,280,-20,670);print(name,'tris',len(M['F']),round(time.time()-T,1),flush=True);return M
+    M=G.B.pack();shadeless(G,M);unshaded(M,('key','flask','coat_a','coat_b','skirt_n','skirt_f'));M['nc']=M['nc']|np.isin(M['obj'],[i for i,q in enumerate(M['name']) if q=='moustache']);M['SOFT']=G.soft;M['ST0']=G.st;M['ST']=np.array(G.st or [[0,0,-900,0,1,0,0,0]],np.float32);M['J']={k:v.copy() for k,v in J.items()};limb_light(G,M,flat=True);M['PIV']={'sign':G.PALM+UP*32,**G.PIV};M['BOX']=(-200,280,-20,670);print(name,'tris',len(M['F']),round(time.time()-T,1),flush=True);return M
 RIGS={'accumulator':dict(unseen=dict(calm=True,ways=('upperarm_f','forearm_f')),key='elementalist__accumulator',courses=True,seams=True,hair=0.,tidy=220.,mend=('sleeve','skirt'),feather=6.,soft_at=[('upperarm_n','torso','upperarm_n',22.),('shin_n','foot_n','foot_n',10.),('shin_f','foot_f','foot_f',10.)],spare={('upperarm_n','torso'):50.,('forearm_n','upperarm_n'):34.,('forearm_f','upperarm_f'):40.},soft=dict(upperarm_n=0.,forearm_n=24.,upperarm_f=0.,forearm_f=16.),plain=('neck','head'),one=('neck','head'),crook=dict(forearm_n=7.,forearm_f=26.),floor=dict(head=(('sash',),(900.,899.),.55,.0),torso=(('shoulder sleeve',),(900.,899.),.50,.0),upperarm_n=(('sleeve','sleeve joint'),(900.,899.),.55,.02),neck=(('neck','sash'),(900.,899.),.80,.0),coat_b=(('coat panel','plate'),(900.,899.),.62,.13),skirt=(('coat panel','plate','skirt','hem'),(900.,899.),.55,.09),skirt_n=(('skirt leg','hem leg'),(900.,899.),.55,.09),skirt_f=(('coat panel','plate','skirt','hem'),(900.,899.),.55,.09),forearm_f=(('sleeve','sleeve joint'),(900.,899.),.60,.0),upperarm_f=(('sleeve','sleeve joint'),(900.,899.),.62,.03)),loose=dict(skirt_n=('thigh_n','cloth',dict(g=.2,max=4.,i=.15,z=.6)),skirt_f=('thigh_f','cloth',dict(g=.10,max=40.,i=.03,z=.6)),coat_a=('skirt','cloth',dict(g=.75,max=13.,i=.5)),coat_b=('skirt','cloth',dict(g=.75,max=11.,i=.45)),flask=('pelvis','weight'),key=('pelvis','chain',dict(max=22.))),whole=('13_head','09_skirt_f','08_skirt_n','09_skirt','09_skirt_b','09_skirt_a','12_flask','12_key','00_back','01_upperarm_f','14_forearm_f','18_forearm_n','14_thumb_f','15_book','16_hand_f'),rigbone=dict(hose='back',thumb_f='hand_f',cap='torso',seat='pelvis',neck='head'),group=dict(neck='body',skirt='body',cap='body',seat='body',hose='body',thumb_f='far',book='far',upperarm_f='far up'),free={'far leg':1.,'near leg':1.,'far':.35,'far up':.35},moves={'near leg':(['near leg'],['thigh_n','shin_n']),'far leg':(['far leg'],['thigh_f','shin_f']),'far':(['far'],['upperarm_f','forearm_f']),'far up':(['far up'],['upperarm_f','forearm_f'])},
   order=[('00_back','back'),('01_pelvis','seat'),('02_foot_f','foot_f'),('04_thigh_f','thigh_f'),('05_shin_f','shin_f'),('01_upperarm_f','upperarm_f'),('14_forearm_f','forearm_f'),('14_thumb_f','thumb_f'),('15_book','book'),('16_hand_f','hand_f'),('03_foot_n','foot_n'),('07_thigh_n','thigh_n'),('08_shin_n','shin_n'),('08_skirt_n','skirt_n'),('09_skirt','skirt'),('09_skirt_f','skirt_f'),('09_skirt_b','coat_b'),('09_skirt_a','coat_a'),('10_neck','neck'),('11_torso','torso'),('12_pelvis','pelvis'),('12_key','key'),('12_flask','flask'),('13_head','head'),('17_upperarm_n','upperarm_n'),('19_torso','cap'),('23_hand_n','hand_n'),('18_forearm_n','forearm_n'),('20_hose','hose')])}
 if __name__=='__main__': run(make,sys.argv)

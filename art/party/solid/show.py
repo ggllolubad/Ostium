@@ -19,7 +19,9 @@ PAL={0:['#dbe1d2','#abb4a6','#7c877e','#4c5856','#272f32'],1:['#c9ad96','#8d7060
  59:['#9d93a0','#766b7a','#574e5c','#3a343f','#1f1b23'],
  # old ink dark in itself (a tone pushed down left a pale halo round every line, and paled with the skin in a bright room): fire, frost, lightning, water, toxin, void; then weathered tan skin, half a step under 26; linen gone grey with wear
  60:['#96503c','#7a3a2a','#5a2c22','#3b211d','#201413'],61:['#64808c','#48616e','#34495a','#26343f','#161d24'],62:['#6c60cc','#5043b4','#3b3288','#29235a','#15132e'],63:['#47668e','#30507a','#25405f','#1b2e46','#111822'],64:['#62743f','#4a5b2f','#374524','#272f1c','#161a12'],65:['#614b69','#48344f','#36283d','#261d2c','#151118'],
- 66:['#d3a780','#b28160','#875745','#57382e','#2a1c19'],67:['#cabfa6','#a3977f','#776d5c','#4c4439','#262220'],68:['#8278d4','#6c61c6','#4c429c','#322b6a','#1a1738']}
+ 66:['#d3a780','#b28160','#875745','#57382e','#2a1c19'],67:['#cabfa6','#a3977f','#776d5c','#4c4439','#262220'],68:['#8278d4','#6c61c6','#4c429c','#322b6a','#1a1738'],
+ # the near white heart of lightning (Cole, 2026-12-31: blue-violet with a heart near white), always with 51 or 62 left standing on both sides of it: on skin, cloth and glass alike
+ 69:['#f8f6ff','#e6e1fc','#c2bbe8','#8d85bd','#4a4372']}
 NM=max(PAL)+1
 RAMP=np.array([[c for h in reversed(PAL[m]) for c in hx(h)] for m in range(NM)],np.float32)
 class Lt(ctypes.Structure): _fields_=[('K',ctypes.c_float*18),('key',ctypes.c_float*3),('kcol',ctypes.c_float*3),('kk',ctypes.c_float),('amb',ctypes.c_float),('gain',ctypes.c_float),('sm_o',ctypes.c_float*3),('sm_u',ctypes.c_float*3),('sm_v',ctypes.c_float*3),('sm_w',ctypes.c_float*3),('sm_s',ctypes.c_float),('sm_n',ctypes.c_int),('sm_bias',ctypes.c_float),('px',ctypes.c_float),('hatch',ctypes.c_float),('grade',ctypes.c_float),('time',ctypes.c_float)]

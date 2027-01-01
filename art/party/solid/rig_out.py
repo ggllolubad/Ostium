@@ -70,7 +70,7 @@ def bake(M,keep,px,box,mp,ss=2,ink=.85,sil=1.25,under=None,alone=None,seam=None,
         if seam is not None and lg.any(): jm|=dl(np.isin(seam,np.unique(M['G'][lg])),6.)&np.isin(gp,M['G'][lg])
         jm&=(tri>=0)&np.isin(gp,gs)&~np.isin(gp,list(whole_))
         for (ex,ey),r_ in spare: yy,xx=np.mgrid[0:H,0:W].astype(np.float32);jm&=np.hypot((xx+.5)/S+x0-ex,y1-(yy+.5)/S-ey)>r_
-        src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&np.isin(mat[np.maximum(tri,0)],(49,50,51,52,53,54,60,61,62,63,64,65,68));jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
+        src=(tri>=0)&np.isin(gp,gs)&~jm;ik_=(tri>=0)&np.isin(mat[np.maximum(tri,0)],(49,50,51,52,53,54,60,61,62,63,64,65,68,69));jm&=~ik_;src&=~ik_   # ink in the skin is neither smeared over the joint nor wiped off it
         if jm.any() and src.any():
             d,lab=cv2.distanceTransformWithLabels((~src).astype(np.uint8),cv2.DIST_L2,3,labelType=cv2.DIST_LABEL_PIXEL);ys,xs=np.nonzero(src);ix=np.zeros(lab.max()+1,np.int64);ix[lab[ys,xs]]=ys*W+xs;J_=ix[lab];w_=(cv2.GaussianBlur(jm.astype(np.float32),(0,0),1.5*S)*jm)[...,None]
             def go(a): e=np.where((jm|(tri<0))[...,None],a.reshape(H*W,-1)[J_],a).astype(np.float32);return (a*(1-w_)+np.dstack([cv2.GaussianBlur(e[...,i],(0,0),2.2*S) for i in range(e.shape[2])])*w_).astype(np.float32)
@@ -161,6 +161,23 @@ def unseen(Z,ZS,px,calm=False):
         if j2 is not None and c.shape[2]>12: o[...,12:16]=o[...,12:16]*(1-j2[...,None])+v*j2[...,None]   # what is seen by the joint at rest keeps its shade there, and loses it as the joint opens (the shader goes from one to the other)
         R[name]=o
     return R
+def lifted(C,get,J,px,box):
+    """RIGS lifted=dict(..): a cape's piece over the near arm that is the cape itself at rest and a fold with a round hem when the arm goes up. All of it is taken out of the finished picture of the cape, so at rest nothing is seen of it: no line, no other tone. Needs unseen with the fold's bones.
+    cape, fold, under, arm: names of the layers of the cape, of the fold (after the arm; own=True: what is sewn on the fold's own layer, stars, stays), of its outline (before the cape: the line shows only where the arm carries it past the cape's edge), and of the upper arm. strip, bone: name and bone of a new layer between arm and fold: the cape's hem before and behind the fold, staying
+    with the body, so that the hem runs on when the arm goes down or back. cap: corners (units down the arm, units across, + in front) of the fold; inset: how far it stays inside the cape's edge; round: the smallest round of its corners (the grader's "hand's breadth"). front: ((down, across), (down, across)) the strip's front edge; rear: how far behind. cut: (down, across, a, b, length): the arm's top corner behind thins out under the cape.
+    The fold's line is drawn in the second half of its light only: it comes with the turn of the arm. -> {layer: channels}"""
+    from solid import spline
+    S=np.asarray(J['upperarm_n'],float)[:2];E=np.asarray(J['forearm_n'],float)[:2];d=(E-S)/np.linalg.norm(E-S);e=np.array([-d[1],d[0]]);e=e if e[0]>0 else -e;cape=get(C['cape']);H,W=cape.shape[:2];sm=lambda a,b,v:(lambda q:q*q*(3-2*q))(np.clip((v-a)/(b-a),0,1));cl=lambda q:np.clip(q*px+.5,0,1)
+    xx=((np.arange(W)+.5)/px+box[0]).astype(np.float32)[None]+np.zeros((H,1),np.float32);yy=(box[3]-(np.arange(H)+.5)/px).astype(np.float32)[:,None]+np.zeros((1,W),np.float32);s_=(xx-S[0])*d[0]+(yy-S[1])*d[1];t_=(xx-S[0])*e[0]+(yy-S[1])*e[1]
+    f=int(np.ceil(3.8/px));k=px*f;P_=spline(np.array([[*(S+d*a+e*b),0.] for a,b in C['cap']]),160)[:,:2];m=np.zeros((H*f,W*f),np.uint8);cv2.fillPoly(m,[np.round(np.c_[(P_[:,0]-box[0])*k,(box[3]-P_[:,1])*k]*16).astype(np.int32)],1,cv2.LINE_8,4)
+    A=(cv2.resize(cape[...,3],(W*f,H*f),interpolation=cv2.INTER_LINEAR)>.5).astype(np.uint8);m&=(cv2.distanceTransform(A,cv2.DIST_L2,5)/k>C['inset']).astype(np.uint8);m=cv2.morphologyEx(m,cv2.MORPH_OPEN,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(2*int(C['round']*k)+1,)*2));m=(cv2.GaussianBlur(m.astype(np.float32),(0,0),2.2*k)>.5).astype(np.uint8);_,lab,st,_=cv2.connectedComponentsWithStats(m);m=(lab==1+st[1:,4].argmax()).astype(np.uint8)
+    sd=cv2.resize(np.where(m>0,-cv2.distanceTransform(m,cv2.DIST_L2,5),cv2.distanceTransform(1-m,cv2.DIST_L2,5)).astype(np.float32)/k,(W,H),interpolation=cv2.INTER_AREA)
+    ch=over_(cape.copy(),get(C['fold'])) if C.get('own') else cape.copy();ch[...,3]*=cl(-sd);a=(cape[...,3]>.5).astype(np.float32);bl=lambda q:cv2.GaussianBlur(q,(0,0),18*px);n=np.maximum(bl(a),1e-4);w=C.get('line',2.6)*np.where(t_<0,sm(26,44,s_),sm(-6,14,s_))*sm(-46,-34,t_);ln=cl(w+sd)*(w>.15)*(sd<.3)
+    for i in range(12,16): ch[...,i]=bl(ch[...,i-4]*a)/n*(1-ln)
+    u=ch.copy();u[...,3]=cl(1.9-sd);k_=cl(sd)[...,None];u[...,:3]=u[...,:3]*(1-k_)+INK*k_;u[...,4:8]=u[...,4:8]*(1-k_)+np.float32([0,0,0,.47])*k_;u[...,8:]=u[...,8:]*(1-k_)+k_
+    (s0,t0),(s1,t1)=C['front'];h=cape.copy();h[...,3]*=cl(t0+(t1-t0)*(s_-s0)/(s1-s0)-t_)*cl(np.where(t_>20,s_-22,s_-4-18*sm(C['rear'],C['rear']-7,t_)));o={C['fold']:ch,C['under']:u,C['strip']:h}
+    if C.get('cut'): s1,t1,a1,b1,l1=C['cut'];z=get(C['arm']);z[...,3]*=sm(-l1,0,((s_-s1)*a1+(t_-t1)*b1)/np.hypot(a1,b1));o[C['arm']]=z
+    return {q:v.astype(np.float32) for q,v in o.items()}
 def bone_of(M,prefer=('shin_f','shin_n','forearm_n','forearm_f')):
     """each object's bone: the one that holds most of it; a joint's plate goes with the lower bone"""
     b=list(M['bones']);n=len(M['G']);w=np.zeros((n,len(b)));vo=np.zeros(len(M['V']),int);vo[M['F'].ravel()]=np.repeat(M['obj'],3);np.add.at(w,vo,M['W']);w+=np.array([1e-3*w.sum(1).max() if q in prefer else 0 for q in b])*(w>0);return np.array(b)[w.argmax(1)]
@@ -197,6 +214,7 @@ def exact(f):
 # wipe={layer: [(x from, x to, height from, height to)]}: a fold's line there thins out between the two heights (rig units, as the figure stands) and is gone below.
 # line={bone: units}: with feather; its outline thins out over so much only (a wrist whose line broke into haze).
 # raised={layer: (units, [(points, width, depth), ...])}: with unseen; the layer's light when its limb has moved far (the second half of _v): evened over so many units, and folds drawn into it as shade, at their place in the rest pose. Nothing of it is seen at rest.
+# lifted=dict(..): a cape over a raised arm, one with the cape at rest: see lifted() above (the Elementalist, the Prismatic).
 # opened={layer: [(x, y, radius), ...]}: with unseen; round these places of the rest pose the layer stands in open light in both halves of _v: for the crook of an arm, whose shade at rest stays behind as a blot when the forearm goes down a little. Look at the rest pose: nothing may be seen to change there.
 # courses=True: the six courses are kept in the rig without pictures (Elementalists). Layer names stay those of the old drawing where held weapons or motions name them.
 DYN=dict(cloth=dict(g=.55,z=.38,max=30.,i=.9,f=1.6),strand=dict(g=.7,z=.36,max=32.,i=.9,f=1.5),chain=dict(g=1.,z=.32,max=70.,i=.7,f=1.1),weight=dict(g=.85,z=.42,max=32.,i=.6,f=1.4),stiff=dict(g=.35,z=.5,max=9.,i=.5,f=3.))
@@ -250,7 +268,7 @@ def openness(M,keep,n=36,dist=110.):
 def write(M,w,px=.9,ss=3,root=G,check=None):
     """px: picture pixels a rig unit (.6 stored units: .9 is one and a half a stored unit, as the old layers)"""
     show.lib.stains(len(M['ST']),P(np.ascontiguousarray(M['ST'],np.float32)));mp=maps(M);b=bone_of(M)[M['obj']];R_=RIGS[w];ORDER_=R_['order'];OX,GY=R_.get('canvas',(270.,790.));RIGBONE=R_.get('rigbone',{});GROUP={**GROUP0,**{q:'body' for q in R_.get('loose',{})},**R_.get('group',{})};MOVES=dict(MOVES0,**R_.get('moves',{}));box=R_.get('box',(-270.,390.,-30.,790.));key=R_['key'];D=root+f'assets/art/rigs_li/{key}/';J=json.load(open(G+f'data/rigs_li/{key}.json'));old=set(os.listdir(D));new=set();L=[];C=None;Amax=0.
-    enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
+    LF={};enc=lambda a:np.clip(a*255+.5,0,255).astype(np.uint8)
     H=int(round((box[3]-box[2])*px))*ss;W=int(round((box[1]-box[0])*px))*ss;under=np.full((H,W),1e6,np.float32)
     SO=joints(M,R_,b);pair={q:set() for q in list(R_.get('soft',{}))+[e for t in SO for e in t[:2] if e]};[pair[t[0]].add(t[1]) for t in SO if t[1]];gr=np.array([GROUP[q] for q in b]);had=[None,None];sm=seams(M,b,px,box,ss,own=[e for _,e in ORDER_] if R_.get('feather') or SO else None,only=None if R_.get('feather') else pair or None,pair=pair,one=R_.get('one',()));ZS=R_.get('z',{})
     for q_,c_ in R_.get('crook',{}).items(): # past the joint the piece on top has its line again: in the crook at rest, and along its edge when the arm opens
@@ -265,7 +283,7 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         t_=np.ascontiguousarray(q[...,6],np.float32);b_=cv2.bilateralFilter(t_,0,.09,7.*px/.9);d_=t_-b_;k_=np.clip((np.abs(d_)-.02)/.03,0,1);q[...,6]=cv2.GaussianBlur(b_,(0,0),1.2)+d_*k_*k_*(3-2*k_)   # weave and grain fainter than a tone's edge push an evenly lit cloth to and fro over it: patches like camouflage. Marks that are meant to show are stronger and stay
         im=np.dstack([q[...,2],q[...,1],q[...,0],q[...,3]]);n=np.dstack([q[...,6]*.5+.5,q[...,5]*.5+.5,q[...,4]*.5+.5,np.maximum(q[...,7],.03)]);v=np.dstack([q[...,10],q[...,9],q[...,8],np.maximum(q[...,11],.03)])   # never quite 0: a picture's colours are thrown away where its alpha is nothing
         if q.shape[2]>12: v=np.hstack([v,np.dstack([q[...,14],q[...,13],q[...,12],np.maximum(q[...,15],.03)])])   # beside it: without the limb that moves
-        for e,i,Q in (('',im,92),('_n',n,101),('_v',v,80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')   # 101: without loss. The tone lies in blue, which a lossy picture keeps worst, and five hard tones show every error
+        for e,i,Q in (('',im,101 if name in LF else 92),('_n',n,101),('_v',v,95 if name in LF else 80)): cv2.imwrite(D+name+e+'.webp',enc(i),[cv2.IMWRITE_WEBP_QUALITY,Q]);new.add(name+e+'.webp')   # 101: without loss. The tone lies in blue, which a lossy picture keeps worst, and five hard tones show every error
         exact(D+name+'_n.webp.import')
         s=RS/px;L.append(dict(name=name,bone=RIGBONE.get(bone,bone),z=ZS.get(name,z),pos=[round((x0/px+box[0]+OX)*RS,2),round((y0/px+GY-box[3])*RS,2)],size=[round(w_*s,2),round(h_*s,2)],**({'shade':MOVES[GROUP[bone]][1]} if GROUP[bone] in MOVES else {})))
     UN=R_.get('unseen');UN={} if UN is True else UN;U_=UN is not None and UN is not False;UN=dict(UN or {},on=1) if U_ else None;Z=[]
@@ -306,7 +324,12 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
         for name,sp_ in R_.get('opened',{}).items(): # a blot of shade that lay under a limb at rest, where that limb uncovers it
             q=R[name];(y0,x0)=next(t[2] for t in Z if t[0]==name);yy,xx=np.mgrid[0:q.shape[0],0:q.shape[1]].astype(np.float32);xx=(xx+x0+.5)/px+box[0];yy=box[3]-(yy+y0+.5)/px
             for ex,ey,r_ in sp_: w_=np.clip((1.35*r_-np.hypot(xx-ex,yy-ey))/(.35*r_),0,1)[...,None]*.93;q[...,8:]=np.maximum(q[...,8:],w_)
-        for z,(name,bone) in enumerate(ORDER_): (y0,x0),q=next((t[2],R[name]) for t in Z if t[0]==name);ch=np.zeros((H//ss,W//ss,q.shape[2]),np.float32);ch[...,7]=.47;ch[y0:y0+q.shape[0],x0:x0+q.shape[1]]=q;put(ch,name,bone,z)
+        def whole_of(name): (y0,x0),q=next((t[2],R[name]) for t in Z if t[0]==name);ch=np.zeros((H//ss,W//ss,q.shape[2]),np.float32);ch[...,7]=.47;ch[y0:y0+q.shape[0],x0:x0+q.shape[1]]=q;return ch
+        SH={};LF.update(lifted(R_['lifted'],whole_of,M['J'],px,box) if R_.get('lifted') else {})   # these are written without loss: a copy must be the very same as what it lies on
+        if LF: nm_=R_['lifted'];i_=[n for n,_ in ORDER_].index(nm_['fold']);ORDER_=list(ORDER_[:i_])+[(nm_['strip'],nm_['bone'])]+list(ORDER_[i_:]);SH={nm_[q]:['upperarm_n'] for q in ('fold','under','strip')}
+        for z,(name,bone) in enumerate(ORDER_):
+            put(LF[name] if name in LF else whole_of(name),name,bone,z)
+            if name in SH: L[-1]['shade']=SH[name]
     if R_.get('loose'): # what dangles: a bone of its own, set where the thing hangs (M['J'] or M['PIV'] has the place)
         for q in J.get('loose',{}): J['bones'].pop(q,None)
         for q,(par,kind,*own) in R_['loose'].items(): p_={**M['J'],**M.get('PIV',{})}[q];dy=dyn_of(kind,*own);J['bones'][q]=dict(pivot=[round((OX+p_[0])*RS,2),round((GY-p_[1])*RS,2)],parent=par,**({} if dy is None else dict(dyn=dy)))
