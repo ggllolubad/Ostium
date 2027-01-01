@@ -152,7 +152,7 @@ func _initialize() -> void:
 	# --- an event
 	var n: Dictionary = Run.node(Run.next_nodes()[0])
 	Run.r.gold = 200
-	n.event = Run.C.events.filter(func(e): return not e.has("place") and e.get("world", Run.r.world) == Run.r.world)[0].id      # one that is a page; the place comes after it
+	n.event = Run.C.events.filter(func(e): return not e.has("place") and e.get("world", Run.r.world) == Run.r.world)[0].id      # since 2026-12-31 every event is a place
 	ui.show_event(n)
 	await _wait(1.8)
 	kw._let_go()
@@ -164,7 +164,7 @@ func _initialize() -> void:
 	await _tab()
 	await _key(KEY_ENTER)
 	await _wait(1.8)
-	ok(kw.on and _text() in ["Onward", "Fight"], "event: Enter chooses, and the keys stand on the way on (%s)" % _text())
+	ok(kw.on and _text() in ["Onward", "Walk on", "Fight"], "event: Enter chooses, and the keys stand on the way on (%s)" % _text())
 	# --- an event that is a place: two things are taken with the keys alone, the bottle given to a hero, and then the way on
 	for h in Run.living():
 		h.hp = 5
