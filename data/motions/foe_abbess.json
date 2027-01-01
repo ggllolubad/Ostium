@@ -978,5 +978,10 @@
  "floor_lift": false,
  "gait": {
   "glide": 1.0
- }
+ },
+ "burrows": [
+  "pelvis",
+  "veil",
+  "cope"
+ ]
 }

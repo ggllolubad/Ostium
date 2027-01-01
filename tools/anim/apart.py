@@ -9,7 +9,7 @@ import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pose
 from cover import masks
-SC, IDLE, ALIKE = 0.2, 20, 20
+SC, IDLE, ALIKE = 0.2, 21, 21
 
 
 def outline(f, P):

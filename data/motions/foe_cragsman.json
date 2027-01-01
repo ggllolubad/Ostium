@@ -1194,40 +1194,40 @@
     "t": 0.5,
     "e": "snap",
     "b": {
-     "torso": 1.7,
-     "head": -8.4,
-     "upperarm_f": 5.2,
+     "torso": -14.3,
+     "head": -14.0,
+     "upperarm_f": -4.5,
      "forearm_f": -31.6,
-     "hand_f": 56.1,
-     "rope": -12,
-     "thigh_n": 4.2,
-     "thigh_f": 6.0,
-     "shin_n": 3.6,
-     "shin_f": 4.8
+     "hand_f": 29.8,
+     "rope": -8,
+     "thigh_n": 2.8,
+     "thigh_f": 4.0,
+     "shin_n": 2.4,
+     "shin_f": 3.2
     },
     "pel": [
-     33.7,
-     -19.7
+     22.9,
+     -12.4
     ]
    },
    {
     "t": 0.58,
     "e": "lin",
     "b": {
-     "torso": 3.2,
-     "head": -8.4,
-     "upperarm_f": 3.9,
+     "torso": -14.3,
+     "head": -14.0,
+     "upperarm_f": -4.5,
      "forearm_f": -31.6,
-     "hand_f": 57.9,
-     "rope": -10,
-     "thigh_n": 3.5,
-     "thigh_f": 5.0,
-     "shin_n": 3.0,
-     "shin_f": 4.0
+     "hand_f": 31.8,
+     "rope": -8,
+     "thigh_n": 2.8,
+     "thigh_f": 4.0,
+     "shin_n": 2.4,
+     "shin_f": 3.2
     },
     "pel": [
-     28.4,
-     -16.0
+     22.9,
+     -12.4
     ]
    },
    {
@@ -1316,7 +1316,7 @@
     "of": "rope",
     "hold": 0.1,
     "home": 0.16,
-    "high": 70.0,
+    "high": 190.0,
     "hard": 0.8,
     "last": true,
     "t": 0.49

@@ -1172,9 +1172,9 @@
     "b": {
      "torso": 17.0,
      "head": 6.3,
-     "upperarm_n": -21.5,
-     "forearm_n": 9.0,
-     "hand_n": 26.1
+     "upperarm_n": -12.1,
+     "forearm_n": -2.8,
+     "hand_n": 28.6
     },
     "pel": [
      29.3,
@@ -1188,9 +1188,9 @@
     "b": {
      "torso": 17.0,
      "head": 12.6,
-     "upperarm_n": -23.7,
-     "forearm_n": 16.8,
-     "hand_n": 38.5
+     "upperarm_n": -11.0,
+     "forearm_n": -1.7,
+     "hand_n": 42.3
     },
     "pel": [
      33.8,
@@ -1220,9 +1220,9 @@
     "b": {
      "torso": 17.0,
      "head": 12.6,
-     "upperarm_n": -24.2,
-     "forearm_n": 18.4,
-     "hand_n": 37.4
+     "upperarm_n": -11.3,
+     "forearm_n": -0.3,
+     "hand_n": 41.3
     },
     "pel": [
      33.8,
@@ -1345,5 +1345,9 @@
  },
  "gait": {
   "glide": 1.0
- }
+ },
+ "burrows": [
+  "pelvis",
+  "skirt"
+ ]
 }

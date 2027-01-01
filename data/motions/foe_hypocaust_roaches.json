@@ -6,13 +6,19 @@
    {
     "t": 0.2,
     "e": "snap",
-    "off": [-0.0, 0],
+    "off": [
+     -0.0,
+     0
+    ],
     "sq": 1.06
    },
    {
     "t": 1.0,
     "e": "in",
-    "off": [0.0, 0],
+    "off": [
+     0.0,
+     0
+    ],
     "sq": 0.78,
     "g": {
      "reach": 20.0,
@@ -22,5 +28,1788 @@
   ],
   "hold": true,
   "still": 1.0
- }
+ },
+ "runs": false,
+ "intents": {
+  "Up the Legs": "legs",
+  "Scatter": "scatter"
+ },
+ "legs": {
+  "dur": 2.1,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "snap",
+    "b": {
+     "grate": -7,
+     "crest": 5,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      -3,
+      -4
+     ],
+     "crest": [
+      0,
+      -5
+     ]
+    }
+   },
+   {
+    "t": 0.18000000000000002,
+    "e": "io",
+    "b": {
+     "grate": 2,
+     "crest": -1,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      0,
+      0
+     ],
+     "crest": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.22,
+    "e": "snap",
+    "b": {
+     "grate": -10,
+     "crest": 5,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      -3,
+      -7
+     ],
+     "crest": [
+      0,
+      -5
+     ]
+    }
+   },
+   {
+    "t": 0.26,
+    "e": "io",
+    "b": {
+     "grate": 2,
+     "crest": -1,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      0,
+      0
+     ],
+     "crest": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "snap",
+    "b": {
+     "grate": -13,
+     "crest": 5,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      -3,
+      -10
+     ],
+     "crest": [
+      0,
+      -5
+     ]
+    }
+   },
+   {
+    "t": 0.33999999999999997,
+    "e": "io",
+    "b": {
+     "grate": 2,
+     "crest": -1,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      0,
+      0
+     ],
+     "crest": [
+      0,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "snap",
+    "b": {
+     "grate": -26,
+     "crest": 10,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      -14,
+      -22
+     ],
+     "crest": [
+      10,
+      -8
+     ]
+    }
+   },
+   {
+    "t": 0.42,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      0,
+      0
+     ],
+     "spill_2": [
+      0,
+      0
+     ],
+     "runner_1": [
+      0,
+      0
+     ],
+     "runner_3": [
+      0,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      33,
+      0
+     ],
+     "spill_2": [
+      60,
+      0
+     ],
+     "runner_1": [
+      63,
+      0
+     ],
+     "runner_3": [
+      54,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      66,
+      0
+     ],
+     "spill_2": [
+      120,
+      0
+     ],
+     "runner_1": [
+      126,
+      0
+     ],
+     "runner_3": [
+      108,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.51,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      99,
+      0
+     ],
+     "spill_2": [
+      180,
+      0
+     ],
+     "runner_1": [
+      189,
+      0
+     ],
+     "runner_3": [
+      162,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      132,
+      0
+     ],
+     "spill_2": [
+      240,
+      0
+     ],
+     "runner_1": [
+      252,
+      0
+     ],
+     "runner_3": [
+      216,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.57,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      165,
+      0
+     ],
+     "spill_2": [
+      300,
+      0
+     ],
+     "runner_1": [
+      315,
+      0
+     ],
+     "runner_3": [
+      270,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.6,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      165,
+      0
+     ],
+     "spill_2": [
+      300,
+      0
+     ],
+     "runner_1": [
+      315,
+      0
+     ],
+     "runner_3": [
+      270,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.63,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      165,
+      0
+     ],
+     "spill_2": [
+      300,
+      0
+     ],
+     "runner_1": [
+      315,
+      0
+     ],
+     "runner_3": [
+      270,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      165,
+      0
+     ],
+     "spill_2": [
+      300,
+      0
+     ],
+     "runner_1": [
+      315,
+      0
+     ],
+     "runner_3": [
+      270,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.69,
+    "e": "lin",
+    "b": {
+     "grate": -24,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      165,
+      0
+     ],
+     "spill_2": [
+      300,
+      0
+     ],
+     "runner_1": [
+      315,
+      0
+     ],
+     "runner_3": [
+      270,
+      0
+     ],
+     "grate": [
+      -12,
+      -18
+     ],
+     "crest": [
+      8,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      165,
+      0
+     ],
+     "spill_2": [
+      300,
+      0
+     ],
+     "runner_1": [
+      315,
+      0
+     ],
+     "runner_3": [
+      270,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.77,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      138,
+      0
+     ],
+     "spill_2": [
+      250,
+      0
+     ],
+     "runner_1": [
+      262,
+      0
+     ],
+     "runner_3": [
+      225,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      110,
+      0
+     ],
+     "spill_2": [
+      200,
+      0
+     ],
+     "runner_1": [
+      210,
+      0
+     ],
+     "runner_3": [
+      180,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.83,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      82,
+      0
+     ],
+     "spill_2": [
+      150,
+      0
+     ],
+     "runner_1": [
+      158,
+      0
+     ],
+     "runner_3": [
+      135,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      55,
+      0
+     ],
+     "spill_2": [
+      100,
+      0
+     ],
+     "runner_1": [
+      105,
+      0
+     ],
+     "runner_3": [
+      90,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.89,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      27,
+      0
+     ],
+     "spill_2": [
+      50,
+      0
+     ],
+     "runner_1": [
+      52,
+      0
+     ],
+     "runner_3": [
+      45,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.92,
+    "e": "lin",
+    "b": {
+     "grate": -8,
+     "crest": 2,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      0,
+      0
+     ],
+     "spill_2": [
+      0,
+      0
+     ],
+     "runner_1": [
+      0,
+      0
+     ],
+     "runner_3": [
+      0,
+      0
+     ],
+     "grate": [
+      -4,
+      -4
+     ],
+     "crest": [
+      2,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "grate": 0,
+     "crest": 0,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "spill_1": [
+      0,
+      0
+     ],
+     "spill_2": [
+      0,
+      0
+     ],
+     "runner_1": [
+      0,
+      0
+     ],
+     "runner_3": [
+      0,
+      0
+     ],
+     "runner_2": [
+      0,
+      0
+     ],
+     "grate": [
+      0,
+      0
+     ],
+     "crest": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.57,
+  "hits": [
+   0.57,
+   0.63
+  ],
+  "fx": "melee",
+  "stand": true,
+  "over": [
+   0.44,
+   0.84
+  ],
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.42,
+  "cues": [
+   {
+    "do": "sparks",
+    "on": "grate",
+    "t": 0.14,
+    "at": [
+     190,
+     390
+    ],
+    "n": 4,
+    "hard": 0.4
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.14,
+    "size": 1.5
+   },
+   {
+    "do": "sparks",
+    "on": "grate",
+    "t": 0.22,
+    "at": [
+     190,
+     390
+    ],
+    "n": 4,
+    "hard": 0.4
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.22,
+    "size": 1.5
+   },
+   {
+    "do": "sparks",
+    "on": "grate",
+    "t": 0.3,
+    "at": [
+     190,
+     390
+    ],
+    "n": 4,
+    "hard": 0.4
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.3,
+    "size": 1.5
+   },
+   {
+    "do": "shards",
+    "on": "heap",
+    "t": 0.4,
+    "at": [
+     120,
+     440
+    ],
+    "n": 14,
+    "col": "6a1f14",
+    "hard": 0.9,
+    "way": [
+     0.8,
+     -0.5
+    ]
+   },
+   {
+    "do": "dust",
+    "on": "floor",
+    "t": 0.4,
+    "at": [
+     60,
+     0
+    ],
+    "size": 130
+   },
+   {
+    "do": "send",
+    "on": "heap",
+    "at": [
+     100,
+     440
+    ],
+    "what": "hurl",
+    "for": 0.14,
+    "col": "6a1f14",
+    "n": 9,
+    "high": 6.0,
+    "big": 0.5,
+    "last": true,
+    "t": 0.42
+   },
+   {
+    "do": "shards",
+    "on": "foe",
+    "t": 0.56,
+    "at": [
+     0,
+     -10
+    ],
+    "n": 12,
+    "col": "6a1f14",
+    "hard": 0.8,
+    "way": [
+     0.2,
+     -1
+    ]
+   },
+   {
+    "do": "embers",
+    "on": "foe",
+    "t": 0.57,
+    "at": [
+     0,
+     -60
+    ],
+    "till": 0.7,
+    "every": 0.03,
+    "n": 3,
+    "hard": 0.6
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.57,
+    "size": 4
+   },
+   {
+    "do": "light",
+    "on": "foe",
+    "t": 0.58,
+    "at": [
+     0,
+     -60
+    ],
+    "size": 380,
+    "e": "fire",
+    "hard": 1.8,
+    "for": 0.5
+   },
+   {
+    "do": "shards",
+    "on": "foe",
+    "t": 0.61,
+    "at": [
+     0,
+     -60
+    ],
+    "n": 12,
+    "col": "6a1f14",
+    "hard": 0.8,
+    "way": [
+     -0.3,
+     -1
+    ]
+   },
+   {
+    "do": "shards",
+    "on": "foe",
+    "t": 0.66,
+    "at": [
+     0,
+     -110
+    ],
+    "n": 12,
+    "col": "6a1f14",
+    "hard": 0.7,
+    "way": [
+     0.3,
+     -1
+    ]
+   }
+  ]
+ },
+ "scatter": {
+  "dur": 1.9,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "grate": 6,
+     "crest": -4,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      2,
+      0
+     ],
+     "crest": [
+      0,
+      5
+     ]
+    }
+   },
+   {
+    "t": 0.28,
+    "e": "lin",
+    "b": {
+     "grate": 7,
+     "crest": -4,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      2,
+      0
+     ],
+     "crest": [
+      0,
+      6
+     ]
+    }
+   },
+   {
+    "t": 0.36,
+    "e": "snap",
+    "b": {
+     "grate": 34,
+     "crest": 14,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -6,
+      -14
+     ]
+    }
+   },
+   {
+    "t": 0.38,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      0,
+      0
+     ],
+     "spill_2": [
+      0,
+      0
+     ],
+     "runner_1": [
+      0,
+      0
+     ],
+     "runner_2": [
+      0,
+      0
+     ],
+     "runner_3": [
+      0,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.415,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      14,
+      0
+     ],
+     "spill_2": [
+      38,
+      0
+     ],
+     "runner_1": [
+      52,
+      0
+     ],
+     "runner_2": [
+      -30,
+      0
+     ],
+     "runner_3": [
+      -12,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      28,
+      0
+     ],
+     "spill_2": [
+      76,
+      0
+     ],
+     "runner_1": [
+      104,
+      0
+     ],
+     "runner_2": [
+      -60,
+      0
+     ],
+     "runner_3": [
+      -24,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.485,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      42,
+      0
+     ],
+     "spill_2": [
+      114,
+      0
+     ],
+     "runner_1": [
+      156,
+      0
+     ],
+     "runner_2": [
+      -90,
+      0
+     ],
+     "runner_3": [
+      -36,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      56,
+      0
+     ],
+     "spill_2": [
+      152,
+      0
+     ],
+     "runner_1": [
+      208,
+      0
+     ],
+     "runner_2": [
+      -120,
+      0
+     ],
+     "runner_3": [
+      -48,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.555,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      70,
+      0
+     ],
+     "spill_2": [
+      190,
+      0
+     ],
+     "runner_1": [
+      260,
+      0
+     ],
+     "runner_2": [
+      -150,
+      0
+     ],
+     "runner_3": [
+      -60,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.59,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      70,
+      0
+     ],
+     "spill_2": [
+      190,
+      0
+     ],
+     "runner_1": [
+      260,
+      0
+     ],
+     "runner_2": [
+      -150,
+      0
+     ],
+     "runner_3": [
+      -60,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.625,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      70,
+      0
+     ],
+     "spill_2": [
+      190,
+      0
+     ],
+     "runner_1": [
+      260,
+      0
+     ],
+     "runner_2": [
+      -150,
+      0
+     ],
+     "runner_3": [
+      -60,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      70,
+      0
+     ],
+     "spill_2": [
+      190,
+      0
+     ],
+     "runner_1": [
+      260,
+      0
+     ],
+     "runner_2": [
+      -150,
+      0
+     ],
+     "runner_3": [
+      -60,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.695,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": 7,
+     "spill_2": -7,
+     "runner_1": 7,
+     "runner_2": 7,
+     "runner_3": -7
+    },
+    "s": {
+     "spill_1": [
+      70,
+      0
+     ],
+     "spill_2": [
+      190,
+      0
+     ],
+     "runner_1": [
+      260,
+      0
+     ],
+     "runner_2": [
+      -150,
+      0
+     ],
+     "runner_3": [
+      -60,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.73,
+    "e": "lin",
+    "b": {
+     "grate": 33,
+     "crest": 8,
+     "spill_1": -7,
+     "spill_2": 7,
+     "runner_1": -7,
+     "runner_2": -7,
+     "runner_3": 7
+    },
+    "s": {
+     "spill_1": [
+      70,
+      0
+     ],
+     "spill_2": [
+      190,
+      0
+     ],
+     "runner_1": [
+      260,
+      0
+     ],
+     "runner_2": [
+      -150,
+      0
+     ],
+     "runner_3": [
+      -60,
+      0
+     ],
+     "grate": [
+      22,
+      6
+     ],
+     "crest": [
+      -4,
+      -6
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "grate": 0,
+     "crest": 0,
+     "spill_1": 0,
+     "spill_2": 0,
+     "runner_1": 0,
+     "runner_2": 0,
+     "runner_3": 0
+    },
+    "s": {
+     "spill_1": [
+      0,
+      0
+     ],
+     "spill_2": [
+      0,
+      0
+     ],
+     "runner_1": [
+      0,
+      0
+     ],
+     "runner_3": [
+      0,
+      0
+     ],
+     "runner_2": [
+      0,
+      0
+     ],
+     "grate": [
+      0,
+      0
+     ],
+     "crest": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.53,
+  "fx": "melee",
+  "stand": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.28,
+  "cues": [
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.36,
+    "at": [
+     30,
+     0
+    ],
+    "size": 170,
+    "n": 5
+   },
+   {
+    "do": "sparks",
+    "on": "grate",
+    "t": 0.36,
+    "at": [
+     190,
+     390
+    ],
+    "n": 10
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.36,
+    "size": 5
+   },
+   {
+    "do": "shards",
+    "on": "heap",
+    "t": 0.36,
+    "at": [
+     120,
+     440
+    ],
+    "n": 20,
+    "col": "6a1f14",
+    "hard": 1.5,
+    "way": [
+     0.5,
+     -1
+    ]
+   },
+   {
+    "do": "steam",
+    "on": "heap",
+    "t": 0.38,
+    "at": [
+     190,
+     420
+    ],
+    "till": 0.54,
+    "every": 0.04,
+    "size": 70,
+    "way": [
+     0,
+     -1
+    ],
+    "go": 60
+   },
+   {
+    "do": "send",
+    "on": "heap",
+    "at": [
+     100,
+     430
+    ],
+    "what": "hurl",
+    "for": 0.12,
+    "col": "6a1f14",
+    "n": 7,
+    "high": 60.0,
+    "big": 0.5,
+    "last": true,
+    "t": 0.4
+   },
+   {
+    "do": "shards",
+    "on": "foe",
+    "t": 0.53,
+    "at": [
+     0,
+     -60
+    ],
+    "n": 14,
+    "col": "6a1f14",
+    "hard": 1.1,
+    "way": [
+     0.1,
+     -1
+    ]
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     0,
+     -70
+    ],
+    "size": 90,
+    "way": [
+     0.6,
+     -0.5
+    ]
+   }
+  ]
+ },
+ "burrows": [
+  "spill_1",
+  "spill_2",
+  "runner_1",
+  "runner_2",
+  "runner_3"
+ ]
 }

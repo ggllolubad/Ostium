@@ -219,11 +219,8 @@
     "b": {
      "spine_1": 0,
      "spine_2": 0,
-     "neck": -4,
-     "head": -4,
-     "leg_fn_1": -5.5,
-     "leg_fn_2": 14.4,
-     "leg_fn_3": 8.0
+     "neck": -6,
+     "head": -6
     }
    },
    {
@@ -232,11 +229,8 @@
     "b": {
      "spine_1": 0,
      "spine_2": -1,
-     "neck": -16,
-     "head": -12,
-     "leg_fn_1": -38.5,
-     "leg_fn_2": 66.0,
-     "leg_fn_3": 12.0
+     "neck": -18,
+     "head": -14
     }
    },
    {
@@ -245,11 +239,8 @@
     "b": {
      "spine_1": 0,
      "spine_2": -1,
-     "neck": -17,
-     "head": -13,
-     "leg_fn_1": -40.7,
-     "leg_fn_2": 69.6,
-     "leg_fn_3": 12.0
+     "neck": -19,
+     "head": -15
     }
    },
    {
@@ -259,10 +250,7 @@
      "spine_1": 0,
      "spine_2": 0,
      "neck": 14,
-     "head": 16,
-     "leg_fn_1": 0.0,
-     "leg_fn_2": 0.0,
-     "leg_fn_3": 0.0
+     "head": 16
     }
    },
    {
@@ -272,10 +260,7 @@
      "spine_1": 0,
      "spine_2": 0,
      "neck": 15,
-     "head": 17,
-     "leg_fn_1": 0.0,
-     "leg_fn_2": 0.0,
-     "leg_fn_3": 0.0
+     "head": 17
     }
    },
    {
@@ -310,9 +295,16 @@
   "plant": true,
   "impact": 0.56,
   "fx": "crush",
-  "free": [
-   "leg_fn"
-  ],
+  "feet": {
+   "leg_fn_1": [
+    [
+     0.14,
+     0.5,
+     26,
+     -120
+    ]
+   ]
+  },
   "strike": {
    "bone": "leg_fn_3",
    "at": [

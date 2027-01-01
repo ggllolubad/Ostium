@@ -564,5 +564,10 @@
  },
  "gait": {
   "glide": 1.0
- }
+ },
+ "burrows": [
+  "pelvis",
+  "train",
+  "skirt"
+ ]
 }

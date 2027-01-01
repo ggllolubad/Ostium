@@ -1,0 +1,617 @@
+{
+ "runs": false,
+ "intents": {
+  "Latch": "latch",
+  "Feeding Knot": "knot"
+ },
+ "latch": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "io",
+    "b": {
+     "lamprey_1": 6,
+     "lamprey_2": -5,
+     "lamprey_8": 4,
+     "lamprey_3": 8,
+     "lamprey_4": -6,
+     "lamprey_5": 4,
+     "lamprey_6": 3
+    }
+   },
+   {
+    "t": 0.26,
+    "e": "io",
+    "b": {
+     "lamprey_1": -18,
+     "lamprey_2": -12,
+     "lamprey_8": -10,
+     "lamprey_3": -14,
+     "lamprey_4": -12,
+     "lamprey_5": 6,
+     "lamprey_6": -4
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "lin",
+    "b": {
+     "lamprey_1": -22,
+     "lamprey_2": -16,
+     "lamprey_8": -14,
+     "lamprey_3": -18,
+     "lamprey_4": -15,
+     "lamprey_5": 8,
+     "lamprey_6": -5
+    }
+   },
+   {
+    "t": 0.47,
+    "e": "in",
+    "b": {
+     "lamprey_1": 26,
+     "lamprey_2": 16,
+     "lamprey_8": 30,
+     "lamprey_3": 14,
+     "lamprey_4": 20,
+     "lamprey_5": -6,
+     "lamprey_6": 6
+    }
+   },
+   {
+    "t": 0.51,
+    "e": "snap",
+    "b": {
+     "lamprey_1": 34,
+     "lamprey_2": 24,
+     "lamprey_8": 42,
+     "lamprey_3": 20,
+     "lamprey_4": 26,
+     "lamprey_5": -8,
+     "lamprey_6": 8
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 30,
+     "lamprey_2": 26,
+     "lamprey_8": 41,
+     "lamprey_3": 15,
+     "lamprey_4": 26,
+     "lamprey_5": -8,
+     "lamprey_6": 8
+    }
+   },
+   {
+    "t": 0.59,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 36,
+     "lamprey_2": 20,
+     "lamprey_8": 41,
+     "lamprey_3": 23,
+     "lamprey_4": 26,
+     "lamprey_5": -8,
+     "lamprey_6": 8
+    }
+   },
+   {
+    "t": 0.63,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 30,
+     "lamprey_2": 26,
+     "lamprey_8": 41,
+     "lamprey_3": 15,
+     "lamprey_4": 26,
+     "lamprey_5": -8,
+     "lamprey_6": 8
+    }
+   },
+   {
+    "t": 0.67,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 36,
+     "lamprey_2": 20,
+     "lamprey_8": 41,
+     "lamprey_3": 23,
+     "lamprey_4": 26,
+     "lamprey_5": -8,
+     "lamprey_6": 8
+    }
+   },
+   {
+    "t": 0.71,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 30,
+     "lamprey_2": 26,
+     "lamprey_8": 41,
+     "lamprey_3": 15,
+     "lamprey_4": 26,
+     "lamprey_5": -8,
+     "lamprey_6": 8
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "lamprey_1": -8,
+     "lamprey_2": -6,
+     "lamprey_8": 4,
+     "lamprey_3": -6,
+     "lamprey_4": -4,
+     "lamprey_5": 2,
+     "lamprey_6": 0
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "lamprey_1": 0,
+     "lamprey_2": 0,
+     "lamprey_8": 0,
+     "lamprey_3": 0,
+     "lamprey_4": 0,
+     "lamprey_5": 0,
+     "lamprey_6": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.515,
+  "fx": "pierce",
+  "stand": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.4,
+  "cues": [
+   {
+    "do": "drip",
+    "on": "lamprey_3",
+    "t": 0.3,
+    "at": [
+     58,
+     245
+    ],
+    "n": 3,
+    "size": 30,
+    "wet": "venom"
+   },
+   {
+    "do": "drip",
+    "on": "lamprey_1",
+    "t": 0.36,
+    "at": [
+     112,
+     168
+    ],
+    "n": 3,
+    "size": 30,
+    "wet": "venom"
+   },
+   {
+    "do": "send",
+    "on": "lamprey_3",
+    "at": [
+     58,
+     245
+    ],
+    "what": "tether",
+    "for": 0.06,
+    "of": "gut",
+    "hold": 0.22,
+    "home": 0.1,
+    "hard": 1.1,
+    "last": true,
+    "t": 0.45
+   },
+   {
+    "do": "send",
+    "on": "lamprey_1",
+    "at": [
+     112,
+     168
+    ],
+    "what": "tether",
+    "for": 0.06,
+    "of": "gut",
+    "hold": 0.2,
+    "home": 0.1,
+    "high": 60.0,
+    "hard": 1.0,
+    "last": true,
+    "t": 0.46
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.515,
+    "at": [
+     0,
+     -120
+    ],
+    "size": 130,
+    "way": [
+     0.7,
+     -0.4
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.515,
+    "size": 5
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.525,
+    "at": [
+     0,
+     -70
+    ],
+    "size": 100,
+    "way": [
+     0.8,
+     0.1
+    ]
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.59,
+    "at": [
+     0,
+     -95
+    ],
+    "size": 70,
+    "way": [
+     0.9,
+     -0.1
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.59,
+    "size": 2
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.67,
+    "at": [
+     0,
+     -95
+    ],
+    "size": 70,
+    "way": [
+     0.9,
+     -0.1
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.67,
+    "size": 2
+   }
+  ]
+ },
+ "knot": {
+  "dur": 2.2,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "lamprey_1": -6,
+     "lamprey_2": 5,
+     "lamprey_8": -4,
+     "lamprey_3": -5,
+     "lamprey_4": 4,
+     "lamprey_5": -3,
+     "lamprey_6": 2
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "lamprey_1": -34,
+     "lamprey_2": 20,
+     "lamprey_8": 30,
+     "lamprey_3": 24,
+     "lamprey_4": -24,
+     "lamprey_5": 14,
+     "lamprey_6": -8
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "lamprey_1": -38,
+     "lamprey_2": 24,
+     "lamprey_8": 36,
+     "lamprey_3": 28,
+     "lamprey_4": -28,
+     "lamprey_5": 16,
+     "lamprey_6": -9
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "lamprey_1": 46,
+     "lamprey_2": 30,
+     "lamprey_8": 58,
+     "lamprey_3": 34,
+     "lamprey_4": 40,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 44.0,
+     "lamprey_2": 34.7,
+     "lamprey_8": 63.3,
+     "lamprey_3": 33.1,
+     "lamprey_4": 32.7,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 50.4,
+     "lamprey_2": 26.7,
+     "lamprey_8": 51.1,
+     "lamprey_3": 26.9,
+     "lamprey_4": 36.7,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.61,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 38.7,
+     "lamprey_2": 22.9,
+     "lamprey_8": 50.9,
+     "lamprey_3": 39.5,
+     "lamprey_4": 44.6,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.64,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 42.0,
+     "lamprey_2": 36.0,
+     "lamprey_8": 63.2,
+     "lamprey_3": 24.2,
+     "lamprey_4": 32.6,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.67,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 50.9,
+     "lamprey_2": 22.4,
+     "lamprey_8": 57.8,
+     "lamprey_3": 37.9,
+     "lamprey_4": 36.8,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 40.2,
+     "lamprey_2": 27.5,
+     "lamprey_8": 48.0,
+     "lamprey_3": 29.7,
+     "lamprey_4": 44.5,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.73,
+    "e": "lin",
+    "b": {
+     "lamprey_1": 40.2,
+     "lamprey_2": 34.3,
+     "lamprey_8": 57.9,
+     "lamprey_3": 30.0,
+     "lamprey_4": 32.6,
+     "lamprey_5": -14,
+     "lamprey_6": 12
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "lamprey_1": 0,
+     "lamprey_2": 0,
+     "lamprey_8": 0,
+     "lamprey_3": 0,
+     "lamprey_4": 0,
+     "lamprey_5": 0,
+     "lamprey_6": 0
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.55,
+  "hits": [
+   0.55,
+   0.6,
+   0.65,
+   0.7
+  ],
+  "fx": "melee",
+  "stand": true,
+  "big": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.44,
+  "cues": [
+   {
+    "do": "drip",
+    "on": "lamprey_3",
+    "t": 0.34,
+    "at": [
+     58,
+     245
+    ],
+    "n": 3,
+    "size": 30,
+    "wet": "venom"
+   },
+   {
+    "do": "drip",
+    "on": "lamprey_1",
+    "t": 0.4,
+    "at": [
+     112,
+     168
+    ],
+    "n": 5,
+    "size": 30,
+    "wet": "venom"
+   },
+   {
+    "do": "send",
+    "on": "lamprey_1",
+    "at": [
+     112,
+     168
+    ],
+    "what": "gust",
+    "for": 0.05,
+    "of": "fume",
+    "hard": 1.1,
+    "t": 0.5
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.55,
+    "at": [
+     0,
+     -50
+    ],
+    "size": 110,
+    "way": [
+     0.8,
+     -0.4
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.55,
+    "size": 4
+   },
+   {
+    "do": "splash",
+    "on": "foe",
+    "t": 0.56,
+    "at": [
+     0,
+     -80
+    ],
+    "size": 150,
+    "wet": "venom"
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.6,
+    "at": [
+     0,
+     -78
+    ],
+    "size": 110,
+    "way": [
+     -0.8,
+     -0.4
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.6,
+    "size": 4
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.65,
+    "at": [
+     0,
+     -106
+    ],
+    "size": 110,
+    "way": [
+     0.8,
+     -0.4
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.65,
+    "size": 4
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.7,
+    "at": [
+     0,
+     -134
+    ],
+    "size": 110,
+    "way": [
+     -0.8,
+     -0.4
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.7,
+    "size": 4
+   }
+  ]
+ }
+}

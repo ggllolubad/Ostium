@@ -321,9 +321,9 @@
      "upperarm_f": 12.1,
      "forearm_f": -50.3,
      "hand_f": 67.8,
-     "upperarm_n": -87.0,
-     "forearm_n": 17.9,
-     "hand_n": 65.1
+     "upperarm_n": 165.2,
+     "forearm_n": -11.6,
+     "hand_n": -157.6
     },
     "pel": [
      -4,
@@ -339,9 +339,9 @@
      "upperarm_f": -161.0,
      "forearm_f": -61.1,
      "hand_f": 319.6,
-     "upperarm_n": -76.1,
-     "forearm_n": 57.4,
-     "hand_n": 30.6
+     "upperarm_n": 218.9,
+     "forearm_n": -11.6,
+     "hand_n": -195.2
     },
     "pel": [
      -14,
@@ -358,9 +358,9 @@
      "upperarm_f": -164.2,
      "forearm_f": -56.2,
      "hand_f": 320.9,
-     "upperarm_n": -75.6,
-     "forearm_n": 61.5,
-     "hand_n": 27.1
+     "upperarm_n": 223.2,
+     "forearm_n": -11.6,
+     "hand_n": -198.6
     },
     "pel": [
      -16,
@@ -377,9 +377,9 @@
      "upperarm_f": -98.5,
      "forearm_f": 35.0,
      "hand_f": 145.0,
-     "upperarm_n": -142.5,
-     "forearm_n": 44.0,
-     "hand_n": 82.5
+     "upperarm_n": 176.1,
+     "forearm_n": 25.5,
+     "hand_n": -217.6
     },
     "pel": [
      24,
@@ -396,9 +396,9 @@
      "upperarm_f": -88.3,
      "forearm_f": 15.8,
      "hand_f": 155.0,
-     "upperarm_n": -140.6,
-     "forearm_n": 43.1,
-     "hand_n": 82.5
+     "upperarm_n": 176.9,
+     "forearm_n": 24.2,
+     "hand_n": -216.1
     },
     "pel": [
      23,
@@ -414,7 +414,10 @@
      "head": 2,
      "upperarm_f": 5.7,
      "forearm_f": -95.1,
-     "hand_f": 164.9
+     "hand_f": 164.9,
+     "upperarm_n": 203.0,
+     "forearm_n": -11.6,
+     "hand_n": -189.3
     },
     "pel": [
      0,
@@ -431,9 +434,9 @@
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0.0,
-     "upperarm_n": 0,
+     "upperarm_n": 360,
      "forearm_n": 0,
-     "hand_n": 0,
+     "hand_n": -360,
      "spear": 0,
      "sack": 0,
      "pouch": 0
@@ -448,7 +451,9 @@
     "t": 1.0,
     "e": "io",
     "b": {
-     "hand_f": 0.0
+     "hand_f": 0.0,
+     "upperarm_n": 360.0,
+     "hand_n": -360.0
     }
    }
   ],

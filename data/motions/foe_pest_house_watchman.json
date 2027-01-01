@@ -737,8 +737,8 @@
     "t": 0.16,
     "e": "io",
     "b": {
-     "torso": 9,
-     "head": 12,
+     "torso": 20,
+     "head": 14,
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0,
@@ -757,8 +757,8 @@
     "t": 0.24,
     "e": "lin",
     "b": {
-     "torso": 9,
-     "head": 12,
+     "torso": 20,
+     "head": 14,
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0,
@@ -777,8 +777,8 @@
     "t": 0.28,
     "e": "snap",
     "b": {
-     "box": 6,
-     "torso": 13
+     "box": 8,
+     "torso": 24
     }
    },
    {
@@ -786,15 +786,15 @@
     "e": "io",
     "b": {
      "box": -2,
-     "torso": 7
+     "torso": 15
     }
    },
    {
     "t": 0.36,
     "e": "snap",
     "b": {
-     "box": 6,
-     "torso": 13
+     "box": 8,
+     "torso": 24
     }
    },
    {
@@ -802,15 +802,15 @@
     "e": "io",
     "b": {
      "box": -2,
-     "torso": 7
+     "torso": 15
     }
    },
    {
     "t": 0.48,
     "e": "snap",
     "b": {
-     "box": 6,
-     "torso": 13
+     "box": 8,
+     "torso": 24
     }
    },
    {
@@ -818,15 +818,15 @@
     "e": "io",
     "b": {
      "box": -2,
-     "torso": 7
+     "torso": 15
     }
    },
    {
     "t": 0.55,
     "e": "snap",
     "b": {
-     "box": 6,
-     "torso": 13
+     "box": 8,
+     "torso": 24
     }
    },
    {
@@ -834,15 +834,15 @@
     "e": "io",
     "b": {
      "box": -2,
-     "torso": 7
+     "torso": 15
     }
    },
    {
     "t": 0.62,
     "e": "snap",
     "b": {
-     "box": 6,
-     "torso": 13
+     "box": 8,
+     "torso": 24
     }
    },
    {
@@ -850,26 +850,26 @@
     "e": "io",
     "b": {
      "box": -2,
-     "torso": 7
+     "torso": 15
     }
    },
    {
     "t": 0.76,
     "e": "lin",
     "b": {
-     "torso": -13,
-     "head": -10,
+     "torso": -24,
+     "head": -14,
      "upperarm_f": 0,
      "forearm_f": 0,
      "hand_f": 0,
      "upperarm_n": 0,
      "forearm_n": 0,
      "hand_n": 0,
-     "box": 7,
+     "box": 10,
      "hat": 0
     },
     "pel": [
-     -14,
+     -20,
      3
     ]
    },
