@@ -7,7 +7,7 @@
 #include "fleet.h"
 void build() {
   const bool dug = GONE("ice"), drunk = GONE("rum");
-  camera({-.62f, 1.46f, -1.72f}, {.18f, 1.12f, .55f}, 52); lamp({-.62f, 1.33f, .02f}, 0xffbe72, 3.6f, 3.4f, 1, 2.2f); lamp({.95f, 1.15f, 1.02f}, 0x8fc4e8, 2.2f, 2.2f, 0); lamp({-2.2f, 2.0f, -.6f}, 0x9cc0ee, 1.3f, 4.5f, 1, 1.6f); look("\"near\":1.8,\"amb\":\"#24324a\",\"ambk\":0.6,\"air\":\"#142030\",\"airz\":[2.3,5],\"airk\":0.75,\"fill\":\"#7fa6cc\",\"fillk\":0.26,\"bg\":\"#0e1622\",\"sheen\":1.0");
+  camera({-.62f, 1.46f, -1.72f}, {.18f, 1.12f, .55f}, 52); lamp({-.49f, 1.36f, .11f}, 0xffbe72, 3.6f, 3.4f, 1, 2.2f); lamp({.95f, 1.15f, 1.02f}, 0x8fc4e8, 2.2f, 2.2f, 0); lamp({-2.2f, 2.0f, -.6f}, 0x9cc0ee, 1.3f, 4.5f, 1, 1.6f); look("\"near\":1.8,\"amb\":\"#24324a\",\"ambk\":0.6,\"air\":\"#142030\",\"airz\":[2.3,5],\"airk\":0.75,\"fill\":\"#7fa6cc\",\"fillk\":0.26,\"bg\":\"#0e1622\",\"sheen\":1.0");
   at({0, 0, 0}, roll(5), [&] { // she lies over a little
     deck(); at({0, 0, 1.75f}, [&] { side(.75f); }); at({-1.95f, 0, 0}, yaw(-90), [&] { side(.75f); }); beam({-2.4f, 2.16f, .05f}, {2.6f, 2.16f, .05f}, 3, .20f); beam({-2.4f, 2.16f, 1.15f}, {2.6f, 2.16f, 1.15f}, 7, .16f); add({0, 2.34f, 0}, 1e6f, FDARK(), [](v3 p) { return 2.30f - p.y; }).shad = false;
     // ---- the larder: a doorway in a plank bulkhead, post to post and floor to beam, and the ice fills it flush like a pane a yard thick
