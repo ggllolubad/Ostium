@@ -28,7 +28,7 @@ Drawing runs on GitHub, not in the chat's container: a line in `art/process/rend
 3. Lay out in metres. Build with the parts above. One warm lamp that is really in the picture, dark corners.
 4. Put words on few, short lines. A choice is a thing you press, with its name and one line under it; the rest shows when you point at it. No panels of text, no plain rectangles as buttons, no bars or grids of numbers.
 5. Lay the real game screen's size over it: 1600 x 1000, also 1280 x 800 and 21:9.
-6. Look at it at 1:1 with the list below. Then somebody who did not draw it grades it on `GRADING.md` (figures A-, all else B+), beside a finished screen.
+6. Look at it at 1:1 with the list below. Then somebody who did not draw it grades it on `GRADING.md` (A- for everything, section 0), beside a finished screen.
 7. Two or three ways as pictures, with questions, to Cole. Build only what he picks.
 
 ## Look for these first (Cole found them in work that had passed)

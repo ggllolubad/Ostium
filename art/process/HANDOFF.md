@@ -5,7 +5,7 @@ New screen of any kind: `art/process/NEW_SCREEN_GUIDE.md`. Then read this page, 
 
 ## Rules that never change (all Cole's)
 - **Never push to `living-ink` without asking him.** Work on `sharp-4k`; pull before you push: the card chat works in the same branch (heroes' modules, `dirAC*.js`, cards and shared kits are its files).
-- Up to 10 helpers, all Opus at high effort. **Nothing drawn or modelled is done until someone other than its maker has graded it** (figures A-, all else B+). Every hand: complete, thumb joined, right side, real grip.
+- Up to 10 helpers, all Opus at high effort. **Nothing drawn or modelled is done until someone other than its maker has graded it** (A- for everything, GRADING.md section 0). Every hand: complete, thumb joined, right side, real grip.
 - New screens: mockups and questions first, he picks. Eyes go to the lower middle: the most important thing there. Things look like real things, no icons, no parchment.
 - Works on Windows and Mac, both renderers. Release, new cover, GIF, banner (all nine heroes) and store pictures go up together, only on his word.
 - He reads on his phone: plain short answers, pictures attached and in his viewer page https://claude.ai/artifact/699ouT8gpY3JWz2RkMkmQK (slug 29a1126f-53df-4e92-b426-6a55b07882d0, source `handover/viewer/index.html`; its pictures are in the page itself).
@@ -58,7 +58,7 @@ pass over in 0.15 to 0.3 s (model: `show_hub`, `UiFlair._stood_here`); one short
 The light on the characters: "so much better, this needs to be done for everything" (fights, crypt, Abbey rooms, yard, any screen with a live figure). Mire Mother without her rope and the Cragsman on his own crag: fine.
 
 ## What Cole decided (2026-12-22)
-- Old grades are void. **Characters A-, backgrounds B+**, on GRADING.md. The redraw test decides: "if I drew this again, what
+- Old grades are void. **A- for everything** (since 2026-12-31), on GRADING.md section 0. The redraw test decides: "if I drew this again, what
   would change, and how much?" Nothing is perfect: every piece, the newest heroes included, gets at least one improvement.
 - There is a visible gap between Opus 5.5 and Opus 5.6 work. The heroes and all their paths need a touch-up too.
 - **Order:** heroes and paths; everything in the Abbey and the hub; the Drowned Kingdom; then each world in the order players
