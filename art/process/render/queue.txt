@@ -8,6 +8,8 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place19_corpse_cart bash -c 'cd tools/art/events && python3 kit2/place.py corpse_cart 2.4'
-cmd place19_drowned_guest bash -c 'cd tools/art/events && python3 kit2/place.py drowned_guest 2.4'
-cmd place19_eel_nest bash -c 'cd tools/art/events && python3 kit2/place.py eel_nest 2.4'
+cmd place20_cocooned_knight bash -c 'cd tools/art/events && python3 kit2/place.py cocooned_knight 2.4'
+cmd place20_garden_sleeper bash -c 'cd tools/art/events && python3 kit2/place.py garden_sleeper 2.4'
+cmd place20_fairy_ring bash -c 'cd tools/art/events && python3 kit2/place.py fairy_ring 2.4'
+cmd place20_barrow_paid_mourner bash -c 'cd tools/art/events && python3 kit2/place.py barrow_paid_mourner 2.4'
+cmd place20_hag_kettle bash -c 'cd tools/art/events && python3 kit2/place.py hag_kettle 2.4'
