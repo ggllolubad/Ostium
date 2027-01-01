@@ -74,7 +74,8 @@ def _door(S, R, o):
     if C: pr.iron(S, P(add(C)), .12, ('#5a5c66', '#54392c'), .4, ink=.75, hs=26) if not SET['near'] else S.add(P(add(C)), 'iron', '#666a76', '#4c3a30', (.05, 5, .55), shine=.55, gloss=11, ink=.8)
     L = SET['lock'] or dict(at=LOCK, rot=(0, 0, 0), up=0.)
     if L != 'gone':
-        g = lambda m: P(m.scale(*(L.get('k', 1.),) * 3).rot('z', L.get('roll', 0.)).rot('x', L['rot'][0]).rot('z', L['rot'][1]).rot('y', L['rot'][2]).move(*L['at'])); body, rim, esc, hole = padlock(L['up']); pr.iron(S, g(body), .10, ('#4c4e58', '#4a3628'), .45); pr.iron(S, g(rim), .04, ('#6a6c76', '#54402e'), .8); S.add(g(esc), 'brass', '#b98a3a', '#5e4420', (.0,), shine=.9, gloss=12); S.add(g(hole), 'plain', '#050406', ink=.5)
+        g = lambda m: P(m.scale(*(L.get('k', 1.),) * 3).rot('z', L.get('roll', 0.)).rot('x', L['rot'][0]).rot('z', L['rot'][1]).rot('y', L['rot'][2]).move(*L['at'])); body, rim, esc, hole = padlock(L['up']); # the warm lamp before the whole door would make it bronze: it is colder there
+        c_ = (('#4c4e58', '#4a3628'), ('#6a6c76', '#54402e')) if SET['near'] else (('#434a5c', '#3c3434'), ('#5e6678', '#443a38')); pr.iron(S, g(body), .10, c_[0], .45); pr.iron(S, g(rim), .04, c_[1], .8); S.add(g(esc), 'brass', '#b98a3a', '#5e4420', (.0,), shine=.9, gloss=12); S.add(g(hole), 'plain', '#050406', ink=.5)
         if SET['key'] is not None: great_key(S, g, *SET['key'])
     if SET['arm']: SET['arm'](S, P)
     if SET.get('bits'): S.add(P(add(SET['bits'])), 'glass', '#b0cce4', p=(.14,), shine=.9, ink=.7)
@@ -105,13 +106,13 @@ def frost(S, P, th, hinge):
     for k in range(64):
         an = rr.random() * np.pi; d = .84 + abs(rr.normal()) * .16; q = A((-np.cos(an) * d, max(.03, np.sin(an) * 2.9 * (.62 + .4 * d)))); up_ = False
         if rr.random() < .45: q = A(((rr.random() - .5) * 2.2, .03 + abs(rr.normal()) * .05)); up_ = True
-        g = on(q); F_ = []; a0 = np.pi / 2 if up_ else np.arctan2(1.3 - q[1], -q[0]) + np.pi * (g > 0) * (rr.random() < .5); big = .05 + .13 * rr.random() ** 1.8
-        for j in range(1 + int(rr.integers(3))): F_ += fern(q, a0 + rr.normal() * .7, big * (.6 + .6 * rr.random()), g, .0055, 1 if big > .07 else 0)
+        g = on(q); F_ = []; a0 = np.pi / 2 if up_ else np.arctan2(1.3 - q[1], -q[0]) + np.pi * (g > 0) * (rr.random() < .5); big = .04 + .10 * rr.random() ** 2.2
+        for j in range(1 + int(rr.integers(3))): F_ += fern(q, a0 + rr.normal() * 1.1, big * (.4 + .9 * rr.random()), g, .0034, 2 if big > .09 else 1)
         for j in range(int(rr.integers(5))): e = q + rr.normal(size=2) * .03; r_ = .003 + .005 * rr.random(); F_.append(ball(r_, r_, .003, 6).move(*e, g))
         if g > 0: fr += F_
         else: lf[1 if q[0] > 0 else -1] += F_                                            # what grew on the leaves goes with them
-    fm = add(fr); fm.one(); S.add(P(fm), 'plain', '#a4bed8', '#86a2c2', shine=.3, ink=0)
-    for s_, F_ in lf.items(): fm = add(F_); fm.one(); S.add(hinge(fm, s_), 'plain', '#a4bed8', '#86a2c2', shine=.3, ink=0)
+    fm = add(fr); fm.one(); S.add(P(fm), 'plain', '#748aa2', '#5c7189', shine=.25, ink=0)
+    for s_, F_ in lf.items(): fm = add(F_); fm.one(); S.add(hinge(fm, s_), 'plain', '#748aa2', '#5c7189', shine=.25, ink=0)
     for k in range(15): x = (k / 14 - .5) * 1.5; yt = 2.95 - (abs(x) / .8) ** 1.7 * 1.12; l = .08 + .26 * rr.random() ** 2; ic.append(lathe([(.0001, -l), (.007, -l * .6), (.018, 0), (.0001, .01)], 7).move(x, yt, -.05 + .05 * rr.random()))
     S.add(P(add(ic)), 'glass', '#b0cce4', p=(.14,), shine=.9, ink=.7)
     S.add(grid(lambda u, v: ((u - .5) * 2.7, .006 + .022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + .7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - .012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > .72 + .3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - .95 + v * 1.0), 44, 26), 'sheet', '#74889e', '#566f8c', (0, 0, 0, .7), shine=.5, ink=.35)
@@ -141,10 +142,10 @@ def simulate():
             t = f / FPS + sub * dt
             if t < 3 / FPS: continue                                                    # the lock first
             for i, h in enumerate(H):
-                pin = t < let[i] + 3 / FPS; v = (h - O[i]) * .9985; O[i] = h.copy(); h += v + A((0, -9.8, 0)) * dt * dt
+                pin = t < let[i] + 3 / FPS; v = (h - O[i]) * A((.9915, .9985, .992)); O[i] = h.copy(); h += v + A((0, -9.8, 0)) * dt * dt
                 for it in range(14):
                     if pin: h[0] = O[i][0] if False else A((*ENDS[i // 2][i % 2], .135)) + (0, -.04, 0)
-                    d = h[1:] - h[:-1]; l = np.linalg.norm(d, axis=1); c = d * ((l - seg[i]) / np.maximum(l, 1e-6) * .5)[:, None]; h[:-1] += c; h[1:] -= c
+                    d = h[1:] - h[:-1]; l = np.linalg.norm(d, axis=1); e_ = np.maximum(l - seg[i], 0) + np.minimum(l - seg[i] * .62, 0); c = d * (e_ / np.maximum(l, 1e-6) * .5)[:, None]; h[:-1] += c; h[1:] -= c            # a chain is pulled, never pushed: let go, it folds up where it falls
                     h[:, 0] = np.clip(h[:, 0], -1.30, 1.30)                     # they fall before their own door, not over its neighbours
                     h[:, 2] = np.clip(h[:, 2], .115 + .02 * (np.arange(len(h)) % 2), .75); lo = h[:, 1] < .045; h[lo, 1] = .045
                     if lo.any(): O[i][lo] = h[lo] - (h[lo] - O[i][lo]) * A((.25, 0, .25)); push = r.normal(size=(lo.sum(), 3)) * A((.0005, 0, .0005)); h[lo] += push; h[lo, 2] += np.where(h[lo, 2] < .16, .0010 * r.random(lo.sum()), 0)
@@ -177,7 +178,7 @@ def pulled():
                 v = (h - O[i]) * .990; O[i] = h.copy(); inn = h[:, 2] < .10; a = np.where(inn[:, None], (EYE(0) - h) * A((2., 2., 0)) + A((0, 0, -14.)), A((0, -5., -3.) if 1 else 0)); a[inn] += np.stack([-(h[inn, 1] - 1.6), h[inn, 0], 0 * h[inn, 0]], 1) * 9; h += v + a * dt * dt
                 for it in range(16):
                     h[0] = way(P0[i], min(w, 1.), 0) if w < 1 else h[0] + A((0, 0, -.02))
-                    d = h[1:] - h[:-1]; l = np.linalg.norm(d, axis=1); c = d * ((l - seg[i]) / np.maximum(l, 1e-6) * .5)[:, None]; h[:-1] += c; h[1:] -= c
+                    d = h[1:] - h[:-1]; l = np.linalg.norm(d, axis=1); e_ = np.maximum(l - seg[i], 0) + np.minimum(l - seg[i] * .62, 0); c = d * (e_ / np.maximum(l, 1e-6) * .5)[:, None]; h[:-1] += c; h[1:] -= c
                     door = (h[:, 2] < .16) & (h[:, 2] > -1.05); h[door, 0] = np.clip(h[door, 0], -.66, .66); out_ = h[:, 2] >= .16; h[out_, 1] = np.maximum(h[out_, 1], .045); h[door, 1] = np.maximum(h[door, 1], .06); near = out_ & (np.abs(h[:, 0]) > .70); h[near, 2] = np.maximum(h[near, 2], .17)
     _pul = fr; return fr
 def splinters(t):
@@ -223,16 +224,19 @@ def arm(d, turn, away=0., far=0., op=0.):
     import table_kit as tk
     def f(S, P):
         sc = 1.18; c0 = A((LOCK[0], LOCK[1] + .012, LOCK[2] + .052 + d + KL - .078)) + A((.62, -.62, .62)) * away + IN * far; el = A((.37, 1.00, 1.00)) + A((.50, -.55, .45)) * away + IN * far * .8
-        g, F, T_ = grip(op); tl = np.radians(7); lay = lambda m: m.scale(sc).rot('x', 12).rot('z', turn).move(*c0); m = sdf(g, (-.060, -.085, -.070), (.075, .060, .165), .0021); S.add(P(lay(m)), 'leather', '#54463f', '#473a35', shine=.16, gloss=6, ink=.95)
+        g, F, T_ = grip(op); tl = np.radians(7); lay = lambda m: m.scale(sc).rot('x', 12).rot('z', turn).move(*c0); m = sdf(g, (-.060, -.085, -.070), (.075, .060, .165), .0021); S.add(P(lay(m)), 'leather', '#4b4145', '#383034', shine=.07, gloss=6, ink=.95)
         def seam(a, b, up, r_, n=7):                                                                 # stitches down the back of a finger
             a, b, up = A(a), A(b), A(up, float); return [tube([a + (b - a) * (k + .15) / n + up * r_, a + (b - a) * (k + .65) / n + up * r_], .0009, 5) for k in range(n)]
         St = []
         for P_, r in F[:3]: St += seam(P_[0], P_[1], (.95, .25, 0), r * 1.16 + .0020, 8)
         St += seam(T_[1], T_[2], (-.92, .38, 0), .0166, 7); S.add(P(lay(add(St))), 'straw', '#a8926a', '#74623f', ink=.3)
-        w = lay(Mesh(A([[.0195, -.018, .140]]), np.zeros((0, 3), int))).V[0]; B = type('B', (), {})(); B.add = lambda m, *a, **k: S.add(P(m), *a, **k); sh = el + A((.85, .04, .52)); tk.sleeve(B, w, el, sh, ('#5c4a52', '#3a2e38'), 4, (.056, .084, .120)); c = el - w; c /= np.linalg.norm(c)
+        w = lay(Mesh(A([[.0195, -.018, .140]]), np.zeros((0, 3), int))).V[0]; B = type('B', (), {})(); B.add = lambda m, *a, **k: S.add(P(m), *a, **k); sh = el + A((.85, .04, .52)); c = el - w; c /= np.linalg.norm(c); tk.sleeve(B, w + c * .072, el, sh, ('#5c4a52', '#3a2e38'), 4, (.056, .080, .120))
         a = np.linspace(0, 2 * np.pi, 41)[:-1]; s_ = np.cross(c, (0, 1, 0)); s_ /= np.linalg.norm(s_); u_ = np.cross(s_, c); ring = lambda o, r_: [w + c * o + (s_ * np.sin(k)) * r_ + u_ * np.cos(k) * r_ * (.84 if np.cos(k) > 0 else 1.15) for k in a]
-        for o, r_ in ((.002, .0625), (.030, .0625)): S.add(P(tube(ring(o, r_), .0052, 8, closed=True)), 'cloth', '#8a6a3c', '#5a4426', (0, 300, 0, .1), shine=.1, ink=.7)         # two rows of braid at its hem
-        S.add(P(lathe([(.0001, 0), (.0560, 0), (.0560, .006), (.0001, .006)], 30).place(w + c * .010, s_, c, np.cross(s_, c))), 'cloth', '#2c242a', '#1d171c', (0, 300, 0, .1), shine=.02, ink=.3)          # its lining, drawn close about the wrist: no gap to look into
+        q_ = np.linspace(0, 1, 15); W_ = [tuple(w + c * (-.050 + .150 * k)) for k in q_]; R_ = np.interp(q_, [0, .18, .36, .62, 1], [.0385, .0410, .0480, .0640, .0850]) * (1 + .018 * np.sin(q_ * 17))
+        cf = tube(W_, R_, 30); roughen(cf, .0022, 14, 6, 3); cf.T = cf.V.copy(); S.add(P(cf), 'leather', '#4b4145', '#383034', shine=.10, gloss=6, ink=.95)                                     # the glove's own cuff, wide, over the sleeve's end: however the hand turns, nothing is open there
+        ring = lambda o, r_: [w + c * o + (s_ * np.sin(k)) * r_ + u_ * np.cos(k) * r_ for k in a]
+        S.add(P(tube(ring(.100, .0852), .0050, 8, closed=True)), 'leather', '#6a4a30', '#4a321f', shine=.2, ink=.8); S.add(P(tube(ring(-.006, .0440), .0046, 8, closed=True)), 'leather', '#6a4a30', '#4a321f', shine=.2, ink=.8)
+        S.add(P(add([tube([tuple(ring(.088, .0822)[k]), tuple(ring(.088, .0822)[(k + 1) % 40])], .0011, 5) for k in range(0, 40, 2)])), 'straw', '#a8926a', '#74623f', ink=.3)
     return f
 
 

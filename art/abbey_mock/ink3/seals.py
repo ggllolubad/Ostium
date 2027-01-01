@@ -1,7 +1,8 @@
 """The order's seal on a card that has not been seen yet, and how it breaks (Cole, 2026-12-30: "can I see the breaking animation?"; "some waxes get a like dry brushing of a color so maybe have the rarity be dry brushed glittery stuff on it").
 Red wax with a door in a ring. A brush nearly dry was dragged over it, so that metal took only on what stands up: none for a common card, copper, silver, gold for a path's, and gold on black wax for a legendary.
 Pressed, it cracks from the middle, springs into pieces with a little of its metal, and they lie there. Seen from over the table (menus_home.cards).
-    python3 seals.py <out dir> [finish ...] [--frames a b] [--ship]         -> seal_<finish>_<frame>.webp and seals.json in assets/art/ui/seals"""
+    python3 seals.py <out dir> [finish ...] [--frames a b] [--ship]         -> seal_<finish>_<frame>.webp and seals.json in assets/art/ui/seals
+    python3 seals.py merge      after finishes drawn one by one on GitHub: puts seals_<finish>.json into seals.json"""
 import json, os, sys
 import numpy as np, shapely, shapely.geometry as sg
 from multiprocessing import get_context
@@ -78,7 +79,7 @@ def build(fin, f):
         for (m, kd) in P_:
             if met is None: b.wax(m, wx, 9, 0, shine=.03 if kd == 'w' else .30, ink=.8); continue
             Q = Mesh(m.V.copy(), m.F); W0 = [None]
-            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = ((.20 if t == 0 else 9.) if kd == 'l' else .12 if kd == 'r' else .0 if kd == 'd' else 9.) + .66 * min(1, fl * 3)
+            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = (.20 if kd == 'l' else .12 if kd == 'r' else .0 if kd == 'd' else 9.) + (.22 if kd == 'l' else .30) * min(1, fl * 2)
             hi = lambda V, K=key, MV=m.V, kd=kd, th=th: metal(V, K, MV, kd, th)
             bare_, gilt = split(m, hi)
             if bare_ is not None and len(bare_.F): b.wax(bare_, wx, 9, 0, shine=.03 if kd == 'w' else .30, ink=.8)
@@ -99,7 +100,7 @@ def aside(V, K, MV, kd):
     """> 0 on the side of a rim that is turned to the lamp (from the left, above): the metal is darker on the other"""
     if len(V) != len(MV) or not np.allclose(V[:4], MV[:4]):
         from scipy.spatial import cKDTree; K = K[cKDTree(MV).query(V)[1]]
-    a = np.arctan2(K[:, 2], K[:, 0]); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; mid = .90 + .03 * np.sin(a * 3 + 1) if kd == 'l' else .70; w = .10 if kd == 'l' else .05; return np.clip((r_ - mid) / w, -1, 1) * (-.78 * np.cos(a) + .62 * np.sin(a)) + .30 + .10 * noi(np.stack([K[:, 0] * 160, K[:, 2] * 160, 0 * a], 1), 12)
+    a = np.arctan2(K[:, 2], K[:, 0]); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; mid = .90 + .03 * np.sin(a * 3 + 1) if kd == 'l' else .70; w = .10 if kd == 'l' else .05; return np.clip((r_ - mid) / w, -1, 1) * (-.78 * np.cos(a) + .62 * np.sin(a)) + .10 + .10 * noi(np.stack([K[:, 0] * 160, K[:, 2] * 160, 0 * a], 1), 12)
 def metal(V, K, MV, kd, th):
     """> 0 where the metal took. V may be new points on a cut edge: they take the nearest known place"""
     if len(V) != len(MV) or not np.allclose(V[:4], MV[:4]):
@@ -117,6 +118,12 @@ UNIT = 2200. / 1.90 * R0          # stage px of the seal's radius there: the rec
 
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'merge':                                   # drawn finish by finish on GitHub: their parts of seals.json put together
+        D_ = os.path.join(ROOT, 'assets/art/ui/seals'); J = json.load(open(D_ + '/seals.json'))
+        for q in WAX:
+            f_ = D_ + '/seals_%s.json' % q
+            if os.path.exists(f_): J['rect'].update(json.load(open(f_))['rect']); os.remove(f_)
+        json.dump(J, open(D_ + '/seals.json', 'w'), separators=(',', ':')); print('merged', len(J['rect'])); sys.exit()
     a = sys.argv[1:]; out = a[0]; fins = [q for q in a[1:] if q in WAX] or list(WAX); fr = list(range(N)); px = 2.0
     if '--frames' in a: i = a.index('--frames'); fr = [int(v) for v in a[i + 1].split(',')]
     if '--ship' in a: out = os.path.join(ROOT, 'assets/art/ui/seals')

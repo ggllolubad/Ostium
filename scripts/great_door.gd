@@ -312,7 +312,7 @@ func _process(dt: float) -> void:
 			if s >= hit and s < hit + 5:
 				shake = [3.0, -2.5, 1.6, -0.9, 0.4][s - hit]
 		stage.position = Vector2(800, 520) * (1.0 - stage.scale.x) + Vector2(0, shake)
-	if p > n + 40.0:
+	if p > n + 16.0:
 		_leave(0.9)
 
 func _gui_input(ev: InputEvent) -> void:
