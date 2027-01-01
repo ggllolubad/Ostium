@@ -8,15 +8,9 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd doorX_44 python3 art/abbey_mock/ink3/great_door.py ship wide 44 53 1.25 .6
-cmd doorX_53 python3 art/abbey_mock/ink3/great_door.py ship wide 53 62 1.25 .6
-cmd doorX_62 python3 art/abbey_mock/ink3/great_door.py ship wide 62 71 1.25 .6
-cmd doorX_71 python3 art/abbey_mock/ink3/great_door.py ship wide 71 80 1.25 .6
-cmd doorX_80 python3 art/abbey_mock/ink3/great_door.py ship wide 80 89 1.25 .6
-cmd doorX_89 python3 art/abbey_mock/ink3/great_door.py ship wide 89 98 1.25 .6
-cmd doorX_98 python3 art/abbey_mock/ink3/great_door.py ship wide 98 107 1.25 .6
-cmd doorX_107 python3 art/abbey_mock/ink3/great_door.py ship wide 107 116 1.25 .6
-cmd doorX_116 python3 art/abbey_mock/ink3/great_door.py ship wide 116 125 1.25 .6
-cmd doorX_125 python3 art/abbey_mock/ink3/great_door.py ship wide 125 134 1.25 .6
-cmd doorX_134 python3 art/abbey_mock/ink3/great_door.py ship wide 134 143 1.25 .6
-cmd doorX_143 python3 art/abbey_mock/ink3/great_door.py ship wide 143 152 1.25 .6
+cmd menusB_gl1600 bash art/process/render/menus_all.sh opengl3 1600x1000
+cmd menusB_gl1280 bash art/process/render/menus_all.sh opengl3 1280x800
+cmd menusB_gl2560 bash art/process/render/menus_all.sh opengl3 2560x1080
+cmd menusB_vk1600 bash art/process/render/menus_all.sh vulkan 1600x1000
+cmd menusB_films bash art/process/render/menus_all.sh opengl3 1600x1000 films
+cmd menusB_tests bash art/process/render/tests.sh menusB 900 tips_shot refresh_shot ui_tour abandon_test camp_test end_test merchant_test
