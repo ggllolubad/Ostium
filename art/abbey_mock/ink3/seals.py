@@ -25,14 +25,19 @@ def shape():
     a = np.linspace(0, TAU, 120)[:-1]; q = R0 * (1 + .045 * np.sin(a * 3 + 1) + .035 * np.sin(a * 5 + 2.2) + .015 * np.sin(a * 11)); return sg.Polygon(np.stack([np.cos(a) * q, np.sin(a) * q], 1))
 
 
+def fine(m, s):
+    """the same in small faces"""
+    import trimesh; V, F = trimesh.remesh.subdivide_to_size(m.V, m.F, s, max_iter=12); V, i = np.unique(np.round(V, 7), axis=0, return_inverse=True); return Mesh(V, i.reshape(-1)[F])
+
+
 def raised():
     """what stands up on it: the lip where the die pressed the wax aside, the ring, the door with its handle"""
     y = .0150; T = np.linspace(0, TAU, 361)[:-1]; out = []
     out.append(tube(np.stack([np.cos(T) * R0 * (.90 + .03 * np.sin(T * 3 + 1)), y - .0012 + .0010 * np.sin(T * 4), np.sin(T) * R0 * (.90 + .03 * np.sin(T * 3 + 1))], 1), .0052 + .0012 * np.sin(T * 5 + 1), 26, closed=True))
     out.append(tube(np.stack([np.cos(T) * R0 * .70, 0 * T + y, np.sin(T) * R0 * .70], 1), .0025, 14, closed=True))
     w, h = R0 * .335, R0 * .50; t = np.linspace(0, np.pi, 16); P = np.concatenate([[(-w, -h)], [(-w, h * .25)], np.stack([-np.cos(t) * w, h * .25 + np.sin(t) * w * 1.05], 1)[1:-1], [(w, h * .25)], [(w, -h)]]); P = np.concatenate([P, P[:1]]); s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = np.linspace(0, s_[-1], 160)[:-1]; P = np.stack([np.interp(u, s_, P[:, 0]), np.interp(u, s_, P[:, 1])], 1); out.append(tube(np.stack([P[:, 0], 0 * P[:, 0] + y, P[:, 1]], 1), .0034, 14, closed=True))
-    m = plate(P[::-1] * .90, .0040, .0006).rot('x', 90); m.move(0, y - .0012 - m.V[:, 1].max(), 0); out.append(m)                                   # the leaf of the door itself stands up too, so that the brush takes it
-    for x in (-w * .34, w * .34): out.append(tube([(x, y - .0004, -h), (x, y - .0004, h * .25 + w * .90)], .0015, 7))
+    m = plate(P[::-1] * .90, .0040, .0006).rot('x', 90); m.move(0, y - .0012 - m.V[:, 1].max(), 0); m = fine(m, .0024); out.append(m)                                   # the leaf of the door itself stands up too, so that the brush takes it
+    for x in (-w * .34, w * .34): zz = np.linspace(-h, h * .25 + w * .90, 44); out.append(tube(np.stack([0 * zz + x, 0 * zz + y - .0004, zz], 1), .0015, 7))          # in short lengths, as the leaf in small faces: in one length each, the crack lost them or left a hook of them
     out.append(ball(.0042, .0034, .0042, 12).move(w * .62, y + .0006, -h * .08))
     for k in range(12): an = k * TAU / 12 + .26; out.append(ball(.0021, .0018, .0021, 9).move(np.cos(an) * R0 * .800, y - .0002, np.sin(an) * R0 * .800))
     return out
