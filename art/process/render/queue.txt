@@ -8,9 +8,23 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd menusB_gl1600 bash art/process/render/menus_all.sh opengl3 1600x1000
-cmd menusB_gl1280 bash art/process/render/menus_all.sh opengl3 1280x800
-cmd menusB_gl2560 bash art/process/render/menus_all.sh opengl3 2560x1080
-cmd menusB_vk1600 bash art/process/render/menus_all.sh vulkan 1600x1000
-cmd menusB_films bash art/process/render/menus_all.sh opengl3 1600x1000 films
-cmd menusB_tests bash art/process/render/tests.sh menusB 900 tips_shot refresh_shot ui_tour abandon_test camp_test end_test merchant_test
+cmd doorP_0 python3 art/abbey_mock/ink3/great_door.py ship near 0 9 1.25 .6
+cmd doorP_9 python3 art/abbey_mock/ink3/great_door.py ship near 9 18 1.25 .6
+cmd doorP_18 python3 art/abbey_mock/ink3/great_door.py ship near 18 27 1.25 .6
+cmd doorP_27 python3 art/abbey_mock/ink3/great_door.py ship near 27 36 1.25 .6
+cmd doorP_36 python3 art/abbey_mock/ink3/great_door.py ship near 36 45 1.25 .6
+cmd doorP_45 python3 art/abbey_mock/ink3/great_door.py ship near 45 54 1.25 .6
+cmd doorP_54 python3 art/abbey_mock/ink3/great_door.py ship near 54 63 1.25 .6
+cmd doorP_63 python3 art/abbey_mock/ink3/great_door.py ship near 63 72 1.25 .6
+cmd doorQ_0 python3 art/abbey_mock/ink3/great_door.py ship wide 0 12 1.25 .6
+cmd doorQ_12 python3 art/abbey_mock/ink3/great_door.py ship wide 12 24 1.25 .6
+cmd doorQ_24 python3 art/abbey_mock/ink3/great_door.py ship wide 24 36 1.25 .6
+cmd doorQ_36 python3 art/abbey_mock/ink3/great_door.py ship wide 36 48 1.25 .6
+cmd doorQ_48 python3 art/abbey_mock/ink3/great_door.py ship wide 48 60 1.25 .6
+cmd doorQ_60 python3 art/abbey_mock/ink3/great_door.py ship wide 60 72 1.25 .6
+cmd doorQ_72 python3 art/abbey_mock/ink3/great_door.py ship wide 72 84 1.25 .6
+cmd doorQ_84 python3 art/abbey_mock/ink3/great_door.py ship wide 84 96 1.25 .6
+cmd doorQ_96 python3 art/abbey_mock/ink3/great_door.py ship wide 96 108 1.25 .6
+cmd doorQ_108 python3 art/abbey_mock/ink3/great_door.py ship wide 108 120 1.25 .6
+cmd doorQ_120 python3 art/abbey_mock/ink3/great_door.py ship wide 120 132 1.25 .6
+cmd doorQ_132 python3 art/abbey_mock/ink3/great_door.py ship wide 132 144 1.25 .6
