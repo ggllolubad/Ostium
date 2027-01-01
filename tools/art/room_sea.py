@@ -16,10 +16,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move
 Image.MAX_IMAGE_PIXELS = None; ART = rm.R + "assets/art/rooms/"; S = 3.5; BOOK = rm.R + "tools/art/room_seas.json"
 # rows: the part of the picture a wave can reach. level: how high the water lies, as in the room's .cpp. swell: the nearest wave (z), from it to the next there, how much farther apart with every
 # metre out, seconds from one to the next. tall: how high they are as a part of that way, near and out there, and where the one goes over into the other. breaker: how high it stands up, where it
-# falls (z), from which x on, over how many metres it rises there. wild: the lower, the more of them fall white out at sea. awash: metres of a rock's foot under surf. melt: where it goes over into painted water
+# falls (z), from which x on, over how many metres it rises there. wild: the lower, the more of them fall white out at sea. awash: metres of a rock's foot under surf. melt: where it goes over into painted water.
+# along: between which x (at one metre off) the breaker sheds foam, handfuls: how many (shaders/room_foam.gdshader)
 SEAS = {
-    "coast_boss": dict(rows=[196, 466], level=-.42, swell=[7, 4.2, .22, 6.5], tall=[.03, .13, 9.5, 17], slant=.03, breaker=[1.5, 8.9, -.6, 6.5], runup=[.62, 5.0, 5.0, 0], wild=.60, awash=7, far=120, airz=[14, 60, .55], bright=[.27, .30, 1.5]),
-    "coast_cliffs": dict(rows=[270, 440], level=-.24, swell=[9.5, 4, .2, 6], tall=[.03, .12, 11, 18], slant=-.03, breaker=[.62, 11.6, -1.5, 1.7], runup=[.46, 7.9, 4.8, 1], wild=.5, awash=40, far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
+    "coast_boss": dict(rows=[196, 466], level=-.42, swell=[7, 4.2, .22, 6.5], tall=[.03, .13, 9.5, 17], slant=.03, breaker=[1.5, 8.9, -.6, 6.5], runup=[.62, 5.0, 5.0, 0], along=[0, 1.15], handfuls=26000, wild=.60, awash=7, far=120, airz=[14, 60, .55], bright=[.27, .30, 1.5]),
+    "coast_cliffs": dict(rows=[270, 440], level=-.24, swell=[9.5, 4, .2, 6], tall=[.03, .12, 11, 18], slant=-.03, breaker=[.62, 11.6, -1.5, 1.7], runup=[.46, 7.9, 4.8, 1], along=[-.3, 1.05], handfuls=46000, wild=.5, awash=40, far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
     "coast_cove": dict(rows=[262, 392], level=-.35, swell=[9.8, 2.6, .2, 4.6], tall=[.075, .10, 13, 24], slant=.03, wild=.8, froth=.8, pen=.45, glitter=1., melt=[13.5, 15.6], under=[800, 962], shade=[.16, .22, .22], far=90, airz=[14, 60, .6], bright=[-.12, .5, 1.0]),
     "coast_light": dict(rows=[284, 624], level=-30., swell=[52, 26, .10, 5.5], tall=[.13, .13, 60, 100], slant=.35, ragged=.3, wild=.52, far=206, airz=[80, 400, .5], bright=[0, .4, .25], plate=False, tone=dict(white=[.72, .79, .82], thin=[.16, .23, .26], deep=[.045, .068, .082])),
 }
@@ -50,7 +51,7 @@ MEND = {"coast_cliffs": [[780.5, 314, 786, 334], [788, 337, 800, 352]]}
 
 
 POSTS = {"coast_cliffs": [[560, 286, 1000, 396]]}
-SPARS = {}      # a spar that lies out over the water: x0 y0 x1 y1, how far off it is (from, to), and where the water takes it to be, so that a wave that falls there goes over it (the beach's two planks are gone since 2027-01-01)
+SPARS = {"coast_cliffs": [[700, 300, 727, 380, 11.2, 12.1, 12.7], [756, 336, 782, 380, 10.9, 12.5, 13.0]]}      # (the great post on the left: its foot stood nearer than the rest of it, and stayed behind when the wave covered the post.) A spar that lies out over the water: x0 y0 x1 y1, how far off it is (from, to), and where the water takes it to be, so that a wave that falls there goes over it (the beach's two planks are gone since 2027-01-01)
 
 
 def mend(room):
@@ -83,6 +84,13 @@ def mend(room):
     Image.fromarray(np.dstack([q >> 8, q & 255, q * 0]).astype(np.uint8)).save(zp, lossless=True, quality=100, method=6, exact=True); Image.fromarray((pl + .5).clip(0, 255).astype(np.uint8)).save(sp, quality=92, method=5, exact=True)
 
 
+def spars(room):
+    """Only SPARS, on the depth as it stands."""
+    zp = f"{ART}{room}_seaz.webp"; q = np.array(Image.open(zp).convert("RGB")).astype(np.int32); q = q[..., 0] * 256 + q[..., 1]; y0 = SEAS[room]["rows"][0]; k = q.shape[1] / 1480
+    for a, b, c, d, z0, z1, z2 in SPARS[room]: s_ = np.s_[int((b - y0) * k) if b > y0 else 0:int((d - y0) * k), int(a * k):int(c * k)]; m = 2 * 2 ** (q[s_] / 65535 * 6.4); q[s_] = np.where((m > z0) & (m < z1), int(np.log2(z2 / 2) / 6.4 * 65535), q[s_])
+    Image.fromarray(np.dstack([q >> 8, q & 255, q * 0]).astype(np.uint8)).save(zp, lossless=True, quality=100, method=6, exact=True)
+
+
 def settings():
     """Only the settings above are written anew (book and data/rooms/<room>_move.json); the pictures and the measured colours stay."""
     book = json.load(open(BOOK))
@@ -94,6 +102,7 @@ def settings():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["settings"]: settings()
+    elif sys.argv[1:2] == ["spars"]: [spars(r) for r in sys.argv[2:] or SPARS]
     elif sys.argv[1:2] == ["mend"]: [mend(r) for r in sys.argv[2:] or MEND]
     else:
         for r in sys.argv[1:] or SEAS: go(r)

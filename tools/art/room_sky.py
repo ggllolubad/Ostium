@@ -33,7 +33,7 @@ C = lambda lit, wind: dict(e=0, per=[1., .40], n=COAST, lit=lit, wind=wind)
 # least: no cloud that comes by gets darker than this, or the sails and masts that stand before the sky are gone in it
 # left out on purpose: sky_ruins, sky_gate and sky_boss (their great clouds are bodies in the model, or hardly any sky is seen)
 CLOUDS = {
-    "coast_boss": C([.27, .12], .020), "coast_cliffs": C([.55, .16], .020), "coast_cove": C([-.12, .10], .012), "coast_light": dict(C([0, .30], .020), gain=1.5, beam=[166, 18, .048, 740, .28, .24, .15]),
+    "coast_boss": dict(C([.27, .12], .040), gain=1.5), "coast_cliffs": C([.55, .16], .020), "coast_cove": C([-.12, .10], .012), "coast_light": dict(C([0, .30], .020), gain=1.5, beam=[166, 18, .048, 740, .28, .24, .15]),
     "fleet_boss": dict(C([.34, .17], .014), least=[.19, .22, .25]), "fleet_deck": dict(C([-.417, .315], .013), least=[.29, .345, .43]), "fleet_ice": C([.05, .12], .013),
     "mire_boss": dict(e=1, per=[1., .16], n=FEN, wind=.034), "mire_bog": dict(e=1, per=[1., .16], n=FEN, wind=.030), "mire_drown": dict(e=1, per=[1., .16], n=FEN, wind=.030), "mire_hut": dict(e=1, per=[1., .16], n=FEN, wind=.030),
     "garden_hedge": dict(e=1, n=PALE % (9, 9), wind=.006), "garden_walk": dict(e=1, n=PALE % (3, 3), wind=.006),
@@ -42,7 +42,7 @@ CLOUDS = {
     "barrow_mound": dict(e=1, wind=.007, n="""float h = fbm(V(X * 1.8f, e * 12.f, 2), 5) + .6f * fbm(V(X * .8f + 3, e * 4.f, 5), 4); b[0] = ss(.02f, .26f, h) * ss(.03f, .16f, e); b[1] = ss(.0f, .12f, h) - ss(.10f, .30f, h);"""),
     "hive_road": dict(e=1, wind=.008, n="""float n = fbm(V(X * 2.1f + .8f * e, e * 6.5f, 2), 5), m = fbm(V(X * .9f, e * 3.f, 7), 4), n2 = fbm(V(X * 2.1f + .8f * e + .05f, e * 6.5f + .09f, 2), 5); b[0] = sat((n2 - n) * 3.4f + .35f) * ss(.03f, .16f, e); b[1] = ss(.085f + .03f * m, .02f, e);"""),
     "hive_spires": dict(e=1, wind=.008, n="""float n = fbm(V(X * 1.9f + .9f * e, e * 6.5f, 2), 5), m = fbm(V(X * .8f, e * 3.f, 7), 4), n2 = fbm(V(X * 1.9f + .9f * e, e * 6.5f - .10f, 2), 5), ed = .135f + .05f * m + .025f * n; b[0] = sat((n2 - n) * 3.2f + .4f) * ss(.45f, .10f, e); b[1] = ss(ed + .035f, ed - .05f, e);"""),
-    "pyre_stake": dict(e=1, wind=-.010, odd=9, sun=[335.7, 146, 29], n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
+    "pyre_stake": dict(e=1, wind=-.010, odd=9, sun=[335.8, 155.3, 22], n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
     "foundry_roof": dict(e=0, id="SKYI", odd=.5, gain=1.6, fit=((700, .3),), calm=3.2, wind=.013, n="""float x = X * 44, y = 1.2f + e * 44, n = fbm(V(x * .085f + 4, y * .16f, 1), 5), m = fbm(V(x * .03f + 2, y * .09f, 6), 3); b[0] = sat(.5f + .9f * n); b[1] = sat(.5f + .9f * m);"""),
 }
 SRC = """#define main main_

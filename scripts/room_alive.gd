@@ -18,6 +18,7 @@ var _mats: Array[ShaderMaterial] = []
 var _t := 0.0
 var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: seconds it has been falling (< 0: not yet)}
 var _rings: Array = []      # {at, t, k}
+const CANDLE := preload("res://scripts/candle_flame.gd")
 var _fires: Array[FireBed] = []
 var _sea: RoomSea
 var _hang: RoomHang
@@ -73,6 +74,10 @@ func set_room(room: String, layers: Array) -> void:
 	var map: Texture2D = load(pic) if ResourceLoader.exists(pic) else null      # (a room where nothing but the clouds moves has none)
 	behind.set_falls(d.get("falling", []), map)
 	before.set_falls(d.get("falling", []), map)
+	if d.has("sea") and d.sea.has("breaker"):
+		var b: Array = d.sea.breaker
+		for w in [behind, before]:
+			w.no_rings(Vector3(float(b[2]), float(b[1]) - 1.6, 99.0))
 	if d.has("sea"):
 		_sea = RoomSea.of(room, d.sea)
 		if _sea != null:
@@ -243,6 +248,12 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 	rng.seed = int(x0 * 7.0) + 3
 	var fl := []
 	var hue := 1.0 if black else 0.0
+	if (h < 14.0 or f.has("candle")) and not black:
+		var w := CANDLE.new().stand(Vector2(0.5 * (x0 + float(f.x[1])), (float(f.y) + 0.8) * 470.0 / 480.0), h, map, float(f.z))
+		w.calm = UiStyle.reduced_motion()
+		add_child(w)
+		_fires.append(w)
+		return
 	if h < 14.0 or f.has("candle"):
 		var c := FireBed.new().setup([{"at": Vector2(x0 + wide * 0.5, (float(f.y) + 0.5) * 470.0 / 480.0), "tall": h * 1.5, "wide": 0.62, "soft": 0.0, "crisp": 1.0, "gain": 4.0, "smoke": 0.0, "rate": 17.0, "hue": hue}], int(x0))
 		c.calm = UiStyle.reduced_motion()

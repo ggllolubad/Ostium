@@ -5,10 +5,11 @@ extends ColorRect
 
 const SH := preload("res://shaders/room_sea.gdshader")
 const RIPPLES := preload("res://assets/fx/ripples.png")
+const FOAM := preload("res://scripts/room_foam.gd")
+const FOAM_SH := preload("res://shaders/room_foam.gdshader")
 var data := {}
 var _m: ShaderMaterial
-var _noise: Image
-var _fell := {}      # which wave was last seen to fall at each place along the shore
+var _foam: SubViewport      # the breaker's white water, in a picture of its own
 
 static func of(room: String, d: Dictionary) -> RoomSea:
 	var z := "res://assets/art/rooms/%s_seaz.webp" % room
@@ -42,9 +43,11 @@ static func of(room: String, d: Dictionary) -> RoomSea:
 		if d.has(k):
 			s._m.set_shader_parameter(k, Vector2(d[k][0], d[k][1]))
 	if d.has("breaker"):
-		s._noise = RIPPLES.get_image()
-		if s._noise != null and s._noise.is_compressed():
-			s._noise.decompress()
+		s._foam = FOAM.new()
+		s._foam.build(d, FOAM_SH, RIPPLES, Gfx.particles(int(d.get("handfuls", 26000))))
+		s.add_child(s._foam)
+		s._m.set_shader_parameter("heaps", s._foam.get_texture())
+		s._m.set_shader_parameter("foamy", 1.0)
 	return s
 
 static func _v4(a: Array) -> Vector4:
@@ -55,96 +58,7 @@ static func _clear() -> Texture2D:
 	im.fill(Color(0, 0, 0, 0))
 	return ImageTexture.create_from_image(im)
 
-## Where the wave stands that is `u` waves out, and the shader's own noise: both as in room_sea.gdshader, or the spray flies where nothing falls.
-func _far_of(u: float) -> float:
-	var w: Array = data.swell
-	return float(w[0]) + float(w[1]) * (exp(float(w[2]) * u) - 1.0) / float(w[2])
-
-func _hump(x: float, y: float) -> float:
-	if _noise == null:
-		return 0.0
-	var n := _noise.get_size()
-	return _noise.get_pixel(posmod(int(x / 7.0 * n.x), n.x), posmod(int(y / 7.0 * n.y), n.y)).b * 2.0 - 1.0
-
 func tick(t: float) -> void:
 	_m.set_shader_parameter("now", t)
-	if not data.has("breaker"):
-		return
-	# where the breaker falls, spray stands over it and hangs
-	var b: Array = data.breaker
-	var turn := t / float(data.swell[3])
-	var first := maxf(float(b[2]) + 0.8 * float(b[3]), -5.0)
-	for i in 4:
-		var id := floorf(turn) + i
-		var z := _far_of(i - fposmod(turn, 1.0))
-		if z - float(b[1]) > 2.5 or z < float(b[1]) - 2.5:
-			continue
-		for j in 7:
-			var x := first + 1.15 * j
-			var d := z - float(b[1]) + 1.5 * _hump(x * 0.11 + id * 4.4, id * 3.3)
-			if d > 0.55 or float(_fell.get(j, -1.0)) >= id:
-				continue
-			_fell[j] = id
-			if d < -0.6:      # (it had fallen before anyone looked)
-				continue
-			var k := 652.0 / z * clampf(float(b[0]) / 1.5, 0.4, 1.0)      # as large as the wave that throws it
-			var at := RoomAlive.seen(x + randf_range(-0.3, 0.3), float(data.level) + 0.72 * float(b[0]), z)
-			_spray(at - position, k)
-			_fine(at - position, k)
-
-## Drops thrown up where it breaks: they go up with it, hang and come down.
-func _spray(at: Vector2, k: float) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	var p := CPUParticles2D.new()
-	p.position = at
-	p.amount = Gfx.particles(34)
-	p.one_shot = true
-	p.explosiveness = 0.72
-	p.lifetime = 1.0
-	p.lifetime_randomness = 0.4
-	p.texture = Elements.streak()
-	p.particle_flag_align_y = true
-	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = Vector2(0.55 * k, 0.12 * k)
-	p.direction = Vector2(-0.12, -1.0)
-	p.spread = 26.0
-	p.initial_velocity_min = 1.2 * k
-	p.initial_velocity_max = 4.3 * k
-	p.gravity = Vector2(-0.5 * k, 8.6 * k)      # metres and seconds, as everything here
-	p.scale_amount_min = 0.10
-	p.scale_amount_max = 0.28
-	var w := Color(0.80, 0.87, 0.88)
-	p.color_ramp = Elements.ramp([Color(w, 0.0), Color(w, 0.85), Color(w, 0.75), Color(w, 0.0)])
-	add_child(p)
-	p.emitting = true
-	Elements._free(p, 1.8)
-
-
-## And a fine white dust of it that is thrown higher, hangs a moment longer and blows off with the wind. (A puff of smoke stood for it: it took the colour of the sand, and was read as smoke.)
-func _fine(at: Vector2, k: float) -> void:
-	if DisplayServer.get_name() == "headless":
-		return
-	var p := CPUParticles2D.new()
-	p.position = at
-	p.amount = Gfx.particles(70)
-	p.one_shot = true
-	p.explosiveness = 0.5
-	p.lifetime = 0.9
-	p.lifetime_randomness = 0.5
-	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = Vector2(0.75 * k, 0.10 * k)
-	p.direction = Vector2(-0.2, -1.0)
-	p.spread = 34.0
-	p.initial_velocity_min = 0.8 * k
-	p.initial_velocity_max = 3.4 * k
-	p.damping_min = 0.8 * k
-	p.damping_max = 1.6 * k
-	p.gravity = Vector2(-0.9 * k, 7.5 * k)
-	p.scale_amount_min = 0.5
-	p.scale_amount_max = 1.2
-	var w := Color(0.88, 0.94, 0.95)
-	p.color_ramp = Elements.ramp([Color(w, 0.0), Color(w, 0.8), Color(w, 0.5), Color(w, 0.0)])
-	add_child(p)
-	p.emitting = true
-	Elements._free(p, 2.6)
+	if _foam != null:
+		_foam.tick(t)

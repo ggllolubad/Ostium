@@ -44,7 +44,7 @@ HANGS = {
     "brine_grotto": wash(),
     # II, the Mere: hardly a breath
     "mire_boss": [dict(name=f"gate{i}", box=[x - .40, x + .40, 5.95 - l - .72, 5.93, 12.9, 13.7], ids=["ROPEM"] + (["BUND"], ["HORN", "IRON"], ["ANTL"])[i % 3], peg=[x, 5.95, 13.3], heavy=1.2, wind=.42, most=7, **({"lamp": [x, 5.95 - l - .32, 13.3]} if i % 3 == 1 else {})) for i, (x, l) in enumerate(GATE)]
-        + [lan(n, x, y, z, .6 if n[0] == "g" else .72, "HORN", 1.0, most=9) for n, x, y, z in MERE],
+        + [lan(n, x, y, z, .6 if n[0] == "g" else .72, "HORN", 1.0, most=9, hook=3.4 if n[0] == "g" else 2.) for n, x, y, z in MERE],
     "mire_bog": [lan(f"pole{i}", x + .5 * d, h - .10, z, .85, "HORN", .5) for i, (x, z, h, d) in enumerate([(-5.75, 9.3, 2.45, 1), (5.0, 9.0, 2.30, -1), (-3.45, 12.2, 2.75, 1), (1.35, 15.6, 2.6, -1)])],
     "mire_hut": [lan("door", 5.3, 2.95, 11.25, .8, "HORN", .5)],
     # III, V: draughts only; a blow in the fight shakes them
@@ -57,7 +57,7 @@ HANGS = {
     # the canaries' cages under the chapel's vault
     "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], body=[.026, .165, y + .24], peg=[x, top - .05, z], heavy=.8, wind=.18, most=4) for i, (x, y, z, top) in enumerate(CAGES)]
         + [dict(name="crown", box=[-.95, .95, 2.85, 4.56, 10.45, 12.35], ids=["IRON", "WAX", "FLAME"], peg=[0, 4.56, 11.4], heavy=2.5, wind=.45, most=5)]
-        + [lan("pierR", 3.21, 1.62, 6.45, 1, "HORN", .3, lit=False, most=4), lan("pierL", -3.21, 1.72, 6.45, 1, "HORN", .3, most=4), lan("farL", -3.21, 1.80, 9.35, 1, "HORN", .3, most=4), lan("farR", 3.21, 1.75, 9.35, 1, "HORN", .3, most=4)],
+        + [lan("pierR", 3.21, 1.62, 6.45, 1, "HORN", .3, most=4), lan("pierL", -3.21, 1.72, 6.45, 1, "HORN", .3, most=4), lan("farL", -3.21, 1.80, 9.35, 1, "HORN", .3, most=4), lan("farR", 3.21, 1.75, 9.35, 1, "HORN", .3, most=4)],
     "pits_boss": [lan("lantern", -3.52, 3.15, 9.42, .70, "HORN", .4), dict(name="board", box=[-6.02, -4.58, 2.90, 4.76, 9.35, 9.75], ids=["BOARD", "IRON"], peg=[-5.3, 4.8, 9.6], heavy=2, wind=.45, most=2.5)],
     # the cold rooms
     "rime_crevasse": [dict(name="bucket", box=[.45, 1.45, 3.35, 12.5, 13.0, 14.0], ids=["IRON"], peg=[.95, 9.5, 13.5], heavy=1.6, wind=.6, most=3)],
@@ -179,6 +179,7 @@ CAGE_W = [.029, .051, .064, .086, .104, .115, .125, .131, .135, .137, .138, .137
 def trim(room):
     book = json.load(open(BOOK)); L = {t["name"]: t for t in HANGS[room]}; p = f"{ART}{room}_hang.webp"; sh = np.array(Image.open(p).convert("RGBA")).astype(np.float32); q = np.arange(len(CAGE_W)) * .02 + .01
     for e in book[room]:
+        if e["name"] not in L: continue
         c = e["cut"]; t = L[e["name"]]; kk = 652 / t["peg"][2]; al = sh[c[1]:c[1] + c[3], c[0]:c[0] + c[2], 3]
         if "body" in t:
             gy, gx = np.mgrid[0:c[3], 0:c[2]]; u = np.abs((gx + .5) / S + e["at"][0] - e["peg"][0]) / kk; v = ((gy + .5) / S + e["at"][1] - 300 + (t["body"][2] - 1.2) * kk) / kk
@@ -320,8 +321,8 @@ def drop(room):
 
 # what hangs in the near frame, before the fighters: there it stands alone in the picture already. rect: the part of the near picture it fills (the painting's units); z: how far off, as in the model
 NEAR = {
-    "mire_boss": [dict(name="near0", rect=[245, 52, 317, 141], rects=[[275, 52, 291, 78], [245, 76, 317, 141]], peg=[283, 51], z=4.1, heavy=1.1, wind=.6, most=7), dict(name="near1", rect=[406, 50, 434, 94], peg=[418, 47], z=4.4, heavy=.8, wind=.7, most=8),
-        dict(name="near2", rect=[517, 35, 564, 118], rects=[[531, 35, 545, 58], [517, 56, 564, 118]], peg=[538, 33], z=4.6, heavy=1.1, wind=.6, most=7)],
+    "mire_boss": [dict(name="near0", rect=[250, 53.5, 320, 146], rects=[[277, 53.5, 295, 78], [250, 76.5, 320, 146]], peg=[283, 51], z=4.1, heavy=1.1, wind=.6, most=7), dict(name="near1", rect=[406, 50.5, 436, 96], peg=[418, 47], z=4.4, heavy=.8, wind=.7, most=8),
+        dict(name="near2", rect=[515, 36.8, 566, 120], rects=[[532, 36.8, 549, 58], [515, 57.5, 566, 120]], peg=[538, 33], z=4.6, heavy=1.1, wind=.6, most=7)],
     "pits_chapel": [dict(name=f"near{i}", rect=r, peg=p, z=z, heavy=.9, wind=.40, most=7) for i, (r, p, z) in enumerate([([1055, 0, 1115, 106], [1085.5, -60], 4.0), ([1157, 0, 1221, 156], [1189, -75], 3.7), ([1221, 0, 1284, 218], [1250, -70], 3.9)])],
     "crypt_vault": [dict(name="near", rect=[1154, 84, 1209, 201], rects=[[1174, 84, 1186, 141], [1154, 140, 1209, 201]], peg=[1180.5, 78], z=3.58, heavy=1.2, wind=.35, most=5)],
     "mire_hut": [dict(name="near", rect=[305, 109, 371, 183], rects=[[333, 109, 346, 119], [305, 118, 371, 183]], peg=[339, 108], z=3.9, heavy=1.1, wind=.45, most=7)],

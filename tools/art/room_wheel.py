@@ -13,7 +13,7 @@ import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm, room_hang as rh
 ART = rm.R + "assets/art/rooms/"; S = 3.5
-WHEELS = {"foundry_roof": dict(box=[796, 170, 980, 370], step=.75, n=13)}      # part of the picture, degrees from one to the next, how many to each side; slits: here a gap between two posts, a few points wide, is closed with shade (the pen's two lines and a hair of sky between them came out as a ragged strip)
+WHEELS = {"foundry_roof": dict(box=[796, 104, 980, 370], step=.75, n=13)}      # part of the picture, degrees from one to the next, how many to each side; slits: here a gap between two posts, a few points wide, is closed with shade (the pen's two lines and a hair of sky between them came out as a ragged strip)
 
 
 def go(room):

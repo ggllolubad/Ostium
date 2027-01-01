@@ -160,8 +160,9 @@ void fragment() {
 	// wet floor
 	if (wetness > 0.05 && rp.y > feet_room_y - 1.0) {
 		float dy = rp.y - feet_room_y;
-		float wob = sin(rp.y * 2.1 + rp.x * 0.05) * 0.5 + sin(rp.y * 0.9) * 0.5;
-		vec4 m = fig(vec2(rp.x + wob * dy * 0.05, feet_room_y - dy - 1.2));
+		// rows of uneven height, each pushed by as much as it likes, and softer the farther down: one even wave drew every bright edge of a figure (the Bulwark's door) out into a zigzag thread, read as a stitched seam
+		float row = rp.y / (2.3 + 0.9 * nse(vec2(rp.y * 0.11, 4.0))) + 0.8 * nse(vec2(rp.x * 0.045, rp.y * 0.07)), push = (nse(vec2(row, 1.7)) - 0.5) * 0.15 + (nse(vec2(row * 0.37, 8.3)) - 0.5) * 0.10, soft = 0.5 + 0.055 * dy; vec4 m = vec4(0.0);
+		for (int i = -2; i < 3; i++) { m += fig(vec2(rp.x + push * dy + float(i) * soft, feet_room_y - dy - 1.2 + 0.35 * float(i) * soft)) * (i == 0 ? 0.28 : (abs(i) == 1 ? 0.22 : 0.14)); }
 		float w = smoothstep(0.1, 0.8, wetness) * mirror_k * exp(-dy * 0.03);
 		vec3 mc = clamp((m.rgb - 0.03 * m.a) * 1.15, 0.0, 1.0);
 		add = add * (1.0 - w * m.a * 0.6) + mc * w;

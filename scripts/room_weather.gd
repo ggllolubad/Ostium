@@ -83,6 +83,11 @@ func _add(n: int, map: Texture2D, q: Dictionary, kind: int) -> ShaderMaterial:
 	_mats.append(m)
 	return m
 
+## Where a breaker stands up no drop draws its ring: it would lie on the upright face of the wave.
+func no_rings(surf: Vector3) -> void:
+	for m in _mats:
+		m.set_shader_parameter("surf", surf)
+
 func tick(t: float) -> void:
 	for m in _mats:
 		m.set_shader_parameter("now", t)

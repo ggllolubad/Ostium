@@ -19,6 +19,7 @@ uniform sampler2D move_map : filter_linear, repeat_disable;     // a: how far of
 uniform bool roofed = false;        // what the rain comes down on is known (tools/art/room_move.py, struck()): under a roof none falls
 uniform sampler2D on_map : filter_nearest, repeat_disable;      // r: how high the first thing stands that a drop meets which would come down at this place of the floor
 uniform vec4 on_at = vec4(0.0);     // x0, x1, z0, z1
+uniform vec3 surf = vec3(0.0);      // where a breaker stands up: from which x on, and from z to z. No ring lies on the face of a wave
 varying vec3 at;        // along, across, how strong
 varying vec2 room;
 varying float depth;
@@ -48,6 +49,7 @@ void vertex() {
 		float z = mix(1.0 / max(lo.z, 2.4), 1.0 / hi.z, chance(vec2(n * 0.113, r.y))); z = 1.0 / z;      // as many near as far, on the picture
 		a = vec3(mix(lo.x, hi.x, chance(vec2(r.z, n * 0.171))), 0.0, z);
 		if (roofed) { a.y = struck(a.xz); a.x -= fall.x / (abs(fall.y) + 1e-4) * a.y; if (a.y < -1.0) { strong = 0.0; } }      // on the roof, the bench, the anvil, wherever it is stopped
+		if (surf.z > 0.0 && a.x > surf.x && a.z > surf.y && a.z < surf.z) { strong = 0.0; }
 		b = a; cool = step(0.06, a.y);      // (on something that stands there it only spatters: a ring lies on the floor)
 		strong *= (1.0 - u); at.z = u; thick = 0.16 + 0.14 * u; strong *= 1.6;
 	} else {

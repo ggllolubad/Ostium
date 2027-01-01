@@ -40,6 +40,7 @@ void fragment() {
 		float lim = log2(max(z - 0.3, 0.05) * 0.5) / 5.3, clear = 0.0;
 		for (int k = 0; k < 4; k++) { clear += 0.25 * step(min(lim, 0.985), texture(move_map, (rp + vec2(float(k & 1), float(k >> 1)) * 0.8 - 0.4) / vec2(1480.0, 624.0)).a); }
 		float a = (1.0 - exp(-way[i].w * 2.0 * r * body / (1.0 + 0.02 * t / r0))) * smoothstep(0.0, 1.1 * r0, t) * clear * smoothstep(0.0, 0.45, body);
+		a = max(a, 0.985 * smoothstep(0.30, 0.72, body) * smoothstep(0.5 * r0, 2.0 * r0, t) * smoothstep(26.0, 9.0, t / r0) * clear * smoothstep(0.8, 1.2, way[i].w));      // (black smoke hides what stands behind it: the church's ink came through as a ladder. Only the three at the stakes, and thinner the higher they are)
 		vec3 s = mix(dark, lit, 0.60 * smoothstep(0.35, 0.95, l) * smoothstep(0.0, 1.2, h)); s *= 0.86 + 0.24 * smoothstep(0.35, 0.75, e);
 		c += s * a * T; T *= 1.0 - a;
 	}

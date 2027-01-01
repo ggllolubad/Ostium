@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move
 ART = rm.R + "assets/art/rooms/"; S = 3.5
 # box: the part of the picture (even numbers). cuts: world x between one length and the next, at the distance z. k: how hard the air moves it. off: names in room_hangs.json that it replaces
 CLOTHS = {
-    "throne": dict(box=[676, 184, 904, 294], n=16, k=1.0, pace=4.6, z=19.6, cuts=[1.5 - 2.82 + .94 * (i + .5) for i in range(6)], off="cloth"),
+    "throne": dict(id="CLOTH", box=[676, 184, 904, 294], n=16, k=1.0, pace=4.6, z=19.6, cuts=[1.5 - 2.82 + .94 * (i + .5) for i in range(6)], off="cloth"),
 }
 
 
@@ -29,7 +29,9 @@ def go(room, look=None):
             s.run([sys.executable, rm.R + "tools/art/rooms_fast.py", room, "2.6", *map(str, c["box"])], check=True, stdout=s.DEVNULL, env=dict(os.environ, FT=T + "/", RK3_DEF=f"-DUNITE=1 -DCLOTH_T={i / n:.6f}f -DCLOTH_K={c['k']:.3f}f{gone}")); F.append(np.array(Image.open(f"{T}/{room}_far.webp").convert("RGB")).astype(np.float32)); keep and np.save(f, F[-1]); print(i, end=" ", flush=True)
     F = np.stack(F); h, w = F.shape[1] // 2 * 2, F.shape[2] // 2 * 2; F = F[:, :h, :w]; ox, oy = int(round(x0 * S)), int(round(y0 * S)); was = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB")).astype(np.float32)[oy:oy + h, ox:ox + w]
     # the painting's own tone, asked where nothing moves (the wall); there the painting itself stays
-    still = (F.max(0) - F.min(0)).max(-1); wall = (still < 4).astype(np.float32); wall = cv2.erode(wall, np.ones((5, 5))); out = wall * (np.abs(was - F[0]).max(-1) < 50); bl = lambda v, k: cv2.GaussianBlur(v, (0, 0), k); tone = bl((was - F[0]) * out[..., None], 24) / np.maximum(bl(out, 24), .02)[..., None]; a = bl(wall, 1.5)[..., None]
+    with tempfile.TemporaryDirectory() as T:      # and once without any cloth: the wall is where no drawing differs from that. (Where nothing moved was taken for wall: dark places in the cloth were cut out of it, and it melted at its edges)
+        s.run([sys.executable, rm.R + "tools/art/rooms_fast.py", room, "2.6", *map(str, c["box"])], check=True, stdout=s.DEVNULL, env=dict(os.environ, FT=T + "/", RK3_DEF=f"-DUNITE=1 -DSKIP_ID={I[c['id']]}{gone}")); bare = np.array(Image.open(f"{T}/{room}_far.webp").convert("RGB")).astype(np.float32)[:h, :w]
+    still = cv2.GaussianBlur(np.abs(F - bare).max(0).astype(np.float32), (0, 0), .8).max(-1); wall = (still < 4).astype(np.float32); wall = 1 - cv2.morphologyEx(1 - wall, cv2.MORPH_CLOSE, np.ones((9, 9))); wall = cv2.erode(wall, np.ones((5, 5))); out = wall * (np.abs(was - F[0]).max(-1) < 50); bl = lambda v, k: cv2.GaussianBlur(v, (0, 0), k); tone = bl((was - F[0]) * out[..., None], 24) / np.maximum(bl(out, 24), .02)[..., None]; a = bl(wall, 1.5)[..., None]
     F = (F + tone) * (1 - a) + was * a; cols = int(np.ceil(np.sqrt(n * h / w))); rows = -(-n // cols); sh = np.zeros((rows * h, cols * w, 3), np.float32)
     for i, q in enumerate(F): r, k = divmod(i, cols); sh[r * h:r * h + h, k * w:k * w + w] = q
     Image.fromarray((sh + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_cloth.webp", quality=90, method=5)
