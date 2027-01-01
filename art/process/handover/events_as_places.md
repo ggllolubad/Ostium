@@ -11,19 +11,33 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - **In the game:** `scripts/event_place.gd` shows every event as a place (`assets/art/events/places/<id>/`). `tests/event_words_test.gd` checks that every title and choice of all 68 stands whole in the picture, clear of the company's bars and the way out (in `tools/run_tests.sh`). `event_place_shot.gd` takes pictures of them.
 - **Words and winnings** are in `tools/art/events/places/<id>.json` (`words`, `won`). place.py copies them to `place.json` as `said` and `won`, so after changing them without drawing again, change both.
 - **Download size:** the pictures are imported lossy at 0.82 with mipmaps: about 226 MB in the pack. The browser demo leaves the other worlds' events out (`tools/web_demo_filter.py`, run it after adding an event).
-- **Grades (seven gradings by reviewers who had not made them, the newest for each event counted): 58 events, 183 pictures: 26 at A-, 79 at B+, 68 at B, 10 at B-.** So the goal of about A- is not reached. Not graded since they were mended and drawn full size: drowned_chapel, pilgrim_corpse, flooded_armory, abbess_ghost, tide_shrine, frozen_scout, abandoned_anvil, unburnt_relic, stopped_clock, pits_lamp_room. Best: fairy_ring (all A-), mire_hags_washing, garden_grafting_bench, star_chart, silence_tongueless_bell, grave_goods. Lowest (B-): bog_offering after the torc, corpse_cart looted, drowned_guest after him, lantern_keeper after blood, pyre_unfinished_saint before and after the plank, foundry_cooling_rack after the hot one.
+- **Grades:** `python3 tools/art/events/kit2/grades.py` reads every report and prints the newest grade of every picture, weakest first. All 68 events have one (reports F to N; `report_L_screens.md` is the Chronicle, Paths, decks and Tips). Pictures drawn after their last grade: see "Waiting" below.
+
+## Waiting (2026-12-31, night)
+- **Drawn again, not graded since:** batch 6 (ships_galley, rime_meltwater_font, spire_astronomers_supper, starving_survivor, coast_wreckers_table, powder_cache, sky_scales, steam_vent, frozen_campfire, barrow_quicklime_pit, hive_stung_man, hive_queens_portion, corpse_cart, drowned_guest, eel_nest: render tags place18, place19) and batch 7 (cocooned_knight, garden_sleeper, fairy_ring, barrow_paid_mourner, hag_kettle: place20). Fetch, look, ship, have them graded (`tiles.py`).
+- **Still at B, not touched:** singing_well (hands, and the coin after needs a gift to be seen), baths_anointing_room and baths_scalding_font (the used flask, water that does not boil), figurehead (the sea is paving), towel_cupboard after linen, pyre_unfinished_saint (the burnt legs), abbess_ghost after abbess (the fist), bone_scribe after candle.
+- **One fault from A-:** listed at the end of reports L, M and N.
 
 ## Faults known and not mended
-- foundry_cooling_rack: blades flat with blotches, the branded hand stiff. steam_vent: openings without depth, hard bedding. confession_fire: the kneeling body a tube, the boot round. spire_astronomers_supper: near man without a seat, the laughing one with a shut mouth.
-- rime_meltwater_font: the frozen spill is a row of lumps. fleet_paymaster: ball shoulders on the men behind. honey_cell: filled cells flat. frozen_campfire: clean logs in the hole. barrow_quicklime_pit, lime: only a glare. eel_nest, oil: the big burnt ring. hive_queens_portion, seal: reads as an eye.
-- silence_warm_place: the sleeper hard to find. wreck_hold: the sailor's elbow through the wall, ropes off the bales. canary_cage: the bird a smooth balloon. star_chart: dividers hover, paper candles. mire_punt: lens shapes where pools of light cross.
-- Shared (`kit2/people.h`): shoulders like balls set on the coat; bodies smooth from cape to belt. Mended there: bare feet (toes, the ankle one skin with the leg: pass the leg's `f` to `bareFoot`), wrists bent hard keep no ball.
+- confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.
+- Shared (`kit2/people.h`): bodies smooth from cape to belt. Every picture with people in it that was drawn before batch 3 would gain from being drawn again: hair, ears and sleeves were mended there.
 
 ## Tools (tools/art/events/kit2)
 - `q.sh <id> ...` queues small previews one after another (needs its paths set for your folder), `pv.py <id>` draws one: before and after every choice with the real words, a ruler in stage px and the company's strip and leaving link marked, in /tmp/pv/<id>.jpg, 1 to 3 minutes each. `sheet.py <ids>`: two previews a row.
 - `proj.py <id> "x,y,z"`: where a point of the scene lies on the stage. `wide.py <ids>`: the old wide drafts.
 - `place.py <id> 2.4`: the game's files. `full.py <tile px> out.jpg <ids>`: those files put together as the game does, a row for each event: this is what to send Cole and the reviewer. (The after pictures hold rubbish colours where they are see-through; look at them laid over the ground only.)
 - `skin("name", obj, c, r, region)`: a region of one thing pressed by itself (a page of a book, a seal on a wax cell, the ground beside a man). `always([&]{...})`: what is only there in one state, outside a part. `dimFar(comb, c, r0, r1, k)` in scenes/hive.h: takes the lit comb down away from the middle, so that words can be read.
+
+- `grades.py`: see above. `tiles.py <dir> <ids>`: every state as a file of its own, for the reviewer. `what.py <id> "X,Y" ...`: which object stands at a point of the stage (EV_GONE=a,b for a later state): the way to find a stray plate or a cut-off end.
+
+## Lessons of batches 1 to 7
+- Two see-through things never lie one behind the other: the front one hides what is under the second. Water ends where the ice on it begins.
+- Steam and smoke are `air()`, never glass sheets. A hard step in a glow or a shadow: look for the lamp's own base casting it, or soften the lamp (last number of `lamp`, 2 is soft).
+- Ruled patterns (voro nets on earth, squares on char) read as paving and scales. Break them with noise, lower the ink, and lay real leaves, flakes and splinters over them.
+- What was taken or given must be seen: a casket where the purse stood, the stores on the floor, brew over the coals. "Only gone" was graded B every time.
+- A heightfield cannot make a cliff or a hole in a wall (it hangs like curtains): use a solid with a hole cut out of it.
+- Ropes, drips and pegs: carry them into the thing that holds them, and give them a neck or a knot there.
+- `hair()` must come before anything that uses `OB.back()`. A sleeve of the coat's own colour shares its id (`Person.cid`). `handArm` with a `HandG` bent by hand for broken or slack fingers.
 
 ## Lessons of these 65
 - **Words need dark, calm ground.** Every pale scene (snow, sky, garden) was turned to dusk with our own lantern as the warm light: sun .3 to .6, amb about #2e3c54 (snow), #372e54 (sky), #342c44 (garden), air and bg to match. It made every one of them better, not only readable.
@@ -36,4 +50,4 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 ## Other things of this work that wait
 Endless mode is finished and hidden (`Endless.LIVE` false); it goes out only on Cole's word, see immersive_menus.md. Loot screen errors that block a release belong to another chat (`loot-floor-id`).
 
-The last four reports, fault by fault with a repair for each: `events_grades/` (I is the newest, then H, G, F).
+The reports, fault by fault with a repair for each: `events_grades/` (N and M are the newest).
