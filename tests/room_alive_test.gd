@@ -47,6 +47,10 @@ func _initialize() -> void:
 			ok(alive._sky == far.material and float(d.sky.wide) > 2.0 and absf(float(d.sky.wind)) > 0.001, "%s: its clouds stand still" % r)
 			for k in ["", "k", "m", "r"]:
 				ok(ResourceLoader.exists("res://assets/art/rooms/%s_sky%s.webp" % [r, k]), "%s: no _sky%s" % [r, k])
+		for k in d.get("cloth", []):
+			ok(alive._cloth == far.material, "%s: its cloth does not ripple" % r)
+			var cs: Texture2D = load("res://assets/art/rooms/%s_cloth.webp" % r)
+			ok(cs != null and absf(cs.get_width() / float(k.sheet[0]) / 3.5 - float(k.at[2])) < 0.5 and int(k.n) <= int(k.sheet[0]) * int(k.sheet[1]), "%s: the cloth's sheet does not fit its box" % r)
 		if d.has("wheel"):
 			ok(alive._wheel == far.material, "%s: its wheel does not turn" % r)
 			var wh: Image = (load("res://assets/art/rooms/%s_wheel.webp" % r) as Texture2D).get_image()

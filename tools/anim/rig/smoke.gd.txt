@@ -1,0 +1,21 @@
+extends SceneTree
+# room t0 dt n out : the far picture with its smoke (shaders/room_smoke.gdshader), and nothing else
+const A := "@REPO@/assets/art/rooms/"
+func tex(p: String) -> Texture2D: return ImageTexture.create_from_image(Image.load_from_file(p))
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	root.size = Vector2i(1480, 624)
+	var bg := TextureRect.new(); bg.texture = tex("@RIG@/%s.png" % a[0]); root.add_child(bg)
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("@REPO@/data/rooms/%s_move.json" % a[0]))
+	var r := ColorRect.new(); r.size = Vector2(1480, 330); var m := ShaderMaterial.new(); var sh := Shader.new()
+	sh.code = FileAccess.get_file_as_string("res://shaders/room_smoke.gdshader"); m.shader = sh; r.material = m; root.add_child(r)
+	var foot := PackedVector4Array(); var way := PackedVector4Array()
+	for q in d.smoke: foot.append(Vector4(q[0], q[1], q[2], q[3])); way.append(Vector4(q[4], q[5], q[6], q[7]))
+	m.set_shader_parameter("n", foot.size()); foot.resize(8); way.resize(8); m.set_shader_parameter("foot", foot); m.set_shader_parameter("way", way)
+	m.set_shader_parameter("move_map", tex(A + a[0] + "_move.webp"))
+	for i in int(a[3]):
+		m.set_shader_parameter("now", 40.0 + float(a[1]) + float(a[2]) * i)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_jpg("%s/%03d.jpg" % [a[4], i], 0.93)
+	quit()

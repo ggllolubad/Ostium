@@ -23,6 +23,15 @@ uniform vec4 wheel_at = vec4(0.0);       // x, y, wide, high: the painting's uni
 uniform vec4 wheel_how = vec4(1.0);      // pictures across, down, how many, which of them is the painted one
 uniform float wheel_now = 0.0;           // which of them it stands at (between two: both)
 
+// cloth that ripples (tools/art/room_cloth.py): the model drew it at so many places of one wave's way, all on one sheet
+uniform bool cloth_on = false;
+uniform sampler2D cloth : filter_linear, repeat_disable;
+uniform vec4 cloth_at = vec4(0.0);       // x, y, wide, high: the painting's units
+uniform vec4 cloth_how = vec4(1.0);      // pictures across, down, how many, seconds a wave
+uniform float cloth_cut[12];             // where one length ends and the next begins, shares of the width
+uniform int cloth_cuts = 0;
+uniform float cloth_now = 0.0;
+
 varying float row;
 
 #include "res://shaders/room_move.gdshaderinc"
@@ -39,6 +48,16 @@ vec3 wheel_turned(vec3 c, vec2 rp) {
 	vec4 a = mix(wheel_pic(q, floor(i)), wheel_pic(q, floor(i) + 1.0), fract(i));
 	if (sky_on) { a.rgb = room_sky(a.rgb, rp, a.a); }      // (between its spokes the same clouds go by)
 	return mix(c, a.rgb, smoothstep(0.6, 3.6, min(e.x, e.y)));
+}
+
+vec3 cloth_pic(vec2 q, float i) { return textureLod(cloth, (vec2(mod(i, cloth_how.x), floor(i / cloth_how.x)) + q) / cloth_how.xy, 0.0).rgb; }
+vec3 cloth_moved(vec3 c, vec2 rp) {
+	vec2 q = (rp - cloth_at.xy) / cloth_at.zw, e = min(q, 1.0 - q) * cloth_at.zw;
+	if (min(e.x, e.y) < 0.6) { return c; }
+	float id = 0.0; for (int k = 0; k < cloth_cuts; k++) { id += step(cloth_cut[k], q.x); }
+	// each length at its own place on the way and at its own pace, now a little faster, now a little slower, as the air comes
+	float u = cloth_now / cloth_how.w, i = fract(u * (0.84 + 0.32 * chance(vec2(id, 5.0))) + chance(vec2(id, 9.0)) + 0.16 * sin(u * 1.3 + id * 1.9) + 0.07 * sin(u * 3.1 + id * 4.0)) * cloth_how.z, a = floor(i);
+	return mix(c, mix(cloth_pic(q, a), cloth_pic(q, mod(a + 1.0, cloth_how.z)), i - a), smoothstep(0.6, 3.6, min(e.x, e.y)));
 }
 
 void vertex() {
@@ -65,6 +84,9 @@ void fragment() {
 	}
 	if (wheel_on) {
 		a.rgb = wheel_turned(a.rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));
+	}
+	if (cloth_on) {
+		a.rgb = cloth_moved(a.rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));
 	}
 	if (move_on) {
 		a.rgb = room_move(a.rgb, textureLod(TEXTURE, UV, 5.0).rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));

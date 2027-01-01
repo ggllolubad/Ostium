@@ -13,7 +13,7 @@ elsewhere), is measured from the painting itself. Writes
   <room>_skym.webp   where there is sky
   data/rooms/<room>_move.json   "sky": how the strip lies over the picture, how fast it goes
 scripts/room_alive.gd plays it, shaders/room_fx.gdshader draws it (room_sky.gdshaderinc)."""
-import json, os, re, subprocess as s, sys, tempfile
+import hashlib, json, os, re, subprocess as s, sys, tempfile
 import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm, room_hang as rh
@@ -29,10 +29,11 @@ STORM = """float y = fmaxf(e, 0); v3 q = V(X * %s, 1.6f * %s / (y + .30f), %s); 
 storm = lambda sc, cover, dx, dy, seed: STORM % tuple(f"{float(v)}f" for v in (sc, sc, seed, dx, dy, cover))
 PALE = """float y = fmaxf(e, 0), n = fbm(V(X * 1.3f, y * 7.f, %d), 5), n2 = fbm(V(X * 1.3f, y * 7.f + .3f, %d), 5); b[0] = ss(-.02f, .30f, n); b[1] = b[0] * sat(.5f + (n - n2) * 2.6f);"""
 C = lambda lit, wind: dict(e=0, per=[1., .40], n=COAST, lit=lit, wind=wind)
+# beam: a lamp's beam in the air before the clouds: its height in the picture, half as wide as, wider with every unit from this x, and the light it adds (measured on the painting)
 # least: no cloud that comes by gets darker than this, or the sails and masts that stand before the sky are gone in it
-# left out on purpose: pyre_stake (its smoke is painted, and would stand still before clouds that move), sky_ruins, sky_gate and sky_boss (their great clouds are bodies in the model, or hardly any sky is seen)
+# left out on purpose: sky_ruins, sky_gate and sky_boss (their great clouds are bodies in the model, or hardly any sky is seen)
 CLOUDS = {
-    "coast_boss": C([.27, .12], .020), "coast_cliffs": C([.55, .16], .020), "coast_cove": C([-.12, .10], .012), "coast_light": dict(C([0, .30], .020), fit=((700, .3),), flat=(260, 5), gain=1.5),
+    "coast_boss": C([.27, .12], .020), "coast_cliffs": C([.55, .16], .020), "coast_cove": C([-.12, .10], .012), "coast_light": dict(C([0, .30], .020), gain=1.5, beam=[166, 18, .048, 740, .28, .24, .15]),
     "fleet_boss": dict(C([.34, .17], .014), least=[.19, .22, .25]), "fleet_deck": dict(C([-.417, .315], .013), least=[.29, .345, .43]), "fleet_ice": C([.05, .12], .013),
     "mire_boss": dict(e=1, per=[1., .16], n=FEN, wind=.034), "mire_bog": dict(e=1, per=[1., .16], n=FEN, wind=.030), "mire_drown": dict(e=1, per=[1., .16], n=FEN, wind=.030), "mire_hut": dict(e=1, per=[1., .16], n=FEN, wind=.030),
     "garden_hedge": dict(e=1, n=PALE % (9, 9), wind=.006), "garden_walk": dict(e=1, n=PALE % (3, 3), wind=.006),
@@ -41,7 +42,8 @@ CLOUDS = {
     "barrow_mound": dict(e=1, wind=.007, n="""float h = fbm(V(X * 1.8f, e * 12.f, 2), 5) + .6f * fbm(V(X * .8f + 3, e * 4.f, 5), 4); b[0] = ss(.02f, .26f, h) * ss(.03f, .16f, e); b[1] = ss(.0f, .12f, h) - ss(.10f, .30f, h);"""),
     "hive_road": dict(e=1, wind=.008, n="""float n = fbm(V(X * 2.1f + .8f * e, e * 6.5f, 2), 5), m = fbm(V(X * .9f, e * 3.f, 7), 4), n2 = fbm(V(X * 2.1f + .8f * e + .05f, e * 6.5f + .09f, 2), 5); b[0] = sat((n2 - n) * 3.4f + .35f) * ss(.03f, .16f, e); b[1] = ss(.085f + .03f * m, .02f, e);"""),
     "hive_spires": dict(e=1, wind=.008, n="""float n = fbm(V(X * 1.9f + .9f * e, e * 6.5f, 2), 5), m = fbm(V(X * .8f, e * 3.f, 7), 4), n2 = fbm(V(X * 1.9f + .9f * e, e * 6.5f - .10f, 2), 5), ed = .135f + .05f * m + .025f * n; b[0] = sat((n2 - n) * 3.2f + .4f) * ss(.45f, .10f, e); b[1] = ss(ed + .035f, ed - .05f, e);"""),
-    "foundry_roof": dict(e=0, id="SKYI", odd=.5, gain=1.6, wind=.013, n="""float x = X * 44, y = 1.2f + e * 44, n = fbm(V(x * .085f + 4, y * .16f, 1), 5), m = fbm(V(x * .03f + 2, y * .09f, 6), 3); b[0] = sat(.5f + .9f * n); b[1] = sat(.5f + .9f * m);"""),
+    "pyre_stake": dict(e=1, wind=-.010, odd=9, n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
+    "foundry_roof": dict(e=0, id="SKYI", odd=.5, gain=1.6, fit=((700, .3),), calm=3.2, wind=.013, n="""float x = X * 44, y = 1.2f + e * 44, n = fbm(V(x * .085f + 4, y * .16f, 1), 5), m = fbm(V(x * .03f + 2, y * .09f, 6), 3); b[0] = sat(.5f + .9f * n); b[1] = sat(.5f + .9f * m);"""),
 }
 SRC = """#define main main_
 #include "%s"
@@ -83,8 +85,14 @@ def go(room, look=None):
     P = round(2 * span * 1.18, 3); W = int(min(2560, max(1024, P / (pk / (e1 + pa) if pa else 1) * 652 * .62))); H = 300
     with tempfile.TemporaryDirectory() as T:
         B = noise(room, T, 0, 1480, 480, P, e1, pk, pa, ang=c["e"]); t = noise(room, T, 1, W, H, P, e1, pk, pa); t2 = noise(room, T, 2, W, H, P, e1, pk, pa)
+    if "calm" in c and not json.load(open(f"{rm.R}data/rooms/{room}_move.json")).get("sky", {}).get("calm"):      # the painted sky's grain (points, as wide as `calm`): it stood still while the clouds went by under it. Smoothed in the painting, once; not beside what stands before the sky
+        p_ = f"{ART}{room}_far.webp"; im = np.array(Image.open(p_).convert("RGB")).astype(np.float32); mm = cv2.resize(m, (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LINEAR); in_ = cv2.erode((mm > .99).astype(np.float32), np.ones((15, 15))); sg = c["calm"] * 3.5; bl = cv2.GaussianBlur(im * in_[..., None], (0, 0), sg) / np.maximum(cv2.GaussianBlur(in_, (0, 0), sg), 1e-3)[..., None]; a_ = cv2.GaussianBlur(cv2.erode(in_, np.ones((5, 5))), (0, 0), 2.5)[..., None]; im = im * (1 - a_) + bl * a_; Image.fromarray((im + .5).clip(0, 255).astype(np.uint8)).save(p_, quality=92, method=5)
+        mk = rm.R + "tools/art/room_weather_done.json"; dn = json.load(open(mk))
+        if room in dn: dn[room] = hashlib.md5(open(p_, "rb").read()).hexdigest(); json.dump(dn, open(mk, "w"), indent=0, sort_keys=True)
     B0 = rimmed(c, B) if "lit" in c else B
-    far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB").resize((1480, 480), Image.BOX), np.float32) / 255; M = cv2.resize(m, (1480, 480), interpolation=cv2.INTER_AREA); M_ = cv2.erode(M, np.ones((7, 7)))
+    far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB").resize((1480, 480), Image.BOX), np.float32) / 255; M = cv2.resize(m, (1480, 480), interpolation=cv2.INTER_AREA)
+    if "beam" in c: q_ = c["beam"]; gy_, gx_ = np.mgrid[0:480, 0:1480] + .5; far = far - (M * np.exp(-((gy_ - q_[0]) / (q_[1] + q_[2] * np.abs(gx_ - q_[3]))) ** 2))[..., None].astype(np.float32) * np.float32(q_[4:])      # a lamp's beam stands before the clouds: it is no part of them
+    M_ = cv2.erode(M, np.ones((7, 7)))
     # what each number does to the colour, place by place: the nearest fit over a stretch of sky, leaning on a wider one where the stretch says little
     # (the slow glow of the sky is taken from both first, or the fit gives the clouds the credit for it)
     wide = lambda a: cv2.GaussianBlur(a * M_[..., None], (0, 0), 42) / np.maximum(cv2.GaussianBlur(M_, (0, 0), 42), 1e-3)[..., None]; fh = (far - wide(far)).astype(np.float64); D = (B0 - wide(B0)).astype(np.float64); sm = lambda a, sg: cv2.GaussianBlur(a, (0, 0), sg / 4, borderType=cv2.BORDER_CONSTANT); N3 = 3
@@ -104,7 +112,7 @@ def go(room, look=None):
     S = np.vstack([enc(cv2.resize(A[:, :, i + 1].astype(np.float32), (370, 120))) for i in range(3)]); Image.fromarray((np.clip(cv2.resize(rest.astype(np.float32), (740, 240), interpolation=cv2.INTER_AREA) * 2 + .5, 0, 1) * 255 + .5).astype(np.uint8)).save(f"{ART}{room}_skyr.webp", quality=92, method=6)
     gain = c.get("gain", 1.); mean = B0[ok].mean(0); mean2 = t2.mean((0, 1)); mean2[2] = mean[2] if "lit" in c else mean2[2]; shift = mean - gain * .5 * (mean + mean2)      # (not much more cloud, nor less, than was painted)
     Image.fromarray((np.clip(np.vstack([t2, t]), 0, 1) * 255 + .5).astype(np.uint8)).save(f"{ART}{room}_sky.webp", quality=92, method=6); Image.fromarray((S * 255 + .5).astype(np.uint8)).save(f"{ART}{room}_skyk.webp", lossless=True, method=6); Image.fromarray((M2 * 255 + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_skym.webp", quality=88, method=6)
-    f = f"{rm.R}data/rooms/{room}_move.json"; j = json.load(open(f)) if os.path.exists(f) else dict(room=room, made_by="tools/art/room_sky.py"); j["sky"] = dict(wide=P, top=round(e1, 5), per=[pk, pa], angle=c["e"], amp=amp, wind=c["wind"], gain=gain, shift=[round(float(v), 4) for v in shift], least=c.get("least") or [round(float(v), 3) for v in np.percentile(far[ok], 1., 0)], most=[round(float(v), 3) for v in np.percentile(far[ok], 98.5, 0)], **({"lit": c["lit"]} if "lit" in c else {})); json.dump(j, open(f, "w"), separators=(",", ":"))
+    f = f"{rm.R}data/rooms/{room}_move.json"; j = json.load(open(f)) if os.path.exists(f) else dict(room=room, made_by="tools/art/room_sky.py"); j["sky"] = dict(wide=P, top=round(e1, 5), per=[pk, pa], angle=c["e"], amp=amp, wind=c["wind"], gain=gain, shift=[round(float(v), 4) for v in shift], least=c.get("least") or [round(float(v), 3) for v in np.percentile(far[ok], 1., 0)], most=[round(float(v), 3) for v in np.percentile(far[ok], 98.5, 0)], **({"lit": c["lit"]} if "lit" in c else {}), **({"calm": 1} if "calm" in c else {}), **({"beam": c["beam"]} if "beam" in c else {})); json.dump(j, open(f, "w"), separators=(",", ":"))
     if look:
         os.makedirs(look, exist_ok=True); out = [far]; az = (np.arange(1480) + .5 - 740) / 652; v = (300 - (np.arange(480) + .5)) / 652; AZ, V = np.meshgrid(az, v); e = V / np.sqrt(1 + AZ ** 2) if c["e"] else V; per = pk / (np.maximum(e, 0) + pa) if pa else 1.
         get = lambda sec, t: cv2.remap(np.hstack([t, t, t]), (((AZ * per + c["wind"] * sec) / P + .5) % 1 * W + W - .5).astype(np.float32), ((1 - e / e1) * H - .5).astype(np.float32), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); st = lambda q: rimmed(c, q) if "lit" in c else q; b0 = st(get(0., t))

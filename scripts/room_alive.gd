@@ -24,6 +24,8 @@ var _hang: RoomHang
 var _sky: ShaderMaterial      # the upper layer, if its clouds go by
 var _blown := 0.0
 var _wheel: ShaderMaterial      # the layer a wheel is painted on that rocks in the wind
+var _smoke: RoomSmoke
+var _cloth: ShaderMaterial      # the layer cloth is painted on that ripples
 var _wheel_at := Vector4.ZERO   # where it stands (degrees), how fast, which picture is the painted one, degrees from one picture to the next
 var _was := false
 var _boil := 0.0
@@ -47,12 +49,16 @@ func set_room(room: String, layers: Array) -> void:
 	_fires.clear()
 	_sky = null
 	_wheel = null
+	_cloth = null
 	if _sea != null:
 		_sea.queue_free()
 		_sea = null
 	if _hang != null:
 		_hang.queue_free()
 		_hang = null
+	if _smoke != null:
+		_smoke.queue_free()
+		_smoke = null
 	behind.set_falls([], null)
 	before.set_falls([], null)
 	var path := "res://data/rooms/%s_move.json" % room
@@ -60,7 +66,7 @@ func set_room(room: String, layers: Array) -> void:
 	if not FileAccess.file_exists(path) or OS.get_environment("OSTIUM_FLAT") != "" or OS.get_environment("OSTIUM_STILL") != "":
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not d is Dictionary or not (d.has("sky") or ResourceLoader.exists(pic)):
+	if not d is Dictionary or not (d.has("sky") or d.has("cloth") or ResourceLoader.exists(pic)):
 		return
 	data = d
 	visible = true
@@ -72,6 +78,11 @@ func set_room(room: String, layers: Array) -> void:
 		if _sea != null:
 			add_child(_sea)
 			move_child(_sea, 0)
+	if d.has("smoke"):
+		_smoke = RoomSmoke.of(d.smoke, map)
+		if _smoke != null:
+			add_child(_smoke)
+			move_child(_smoke, 0)
 	if d.has("hangs"):
 		_hang = RoomHang.of(room, d.hangs, map)
 		if _hang != null:
@@ -91,6 +102,8 @@ func set_room(room: String, layers: Array) -> void:
 				lm.set_shader_parameter("deep_on", true)
 	if d.has("sky"):
 		_clouds(room, d.sky, layers[0][0])
+	for k in d.get("cloth", []):
+		_hang_cloth(room, k, layers[0][0])
 	if d.has("wheel"):
 		_hang_wheel(room, d.wheel, layers[0][0])
 	if flow == null and not d.has("hot") and _fires.is_empty():      # no water here, and nothing that glows
@@ -121,6 +134,17 @@ func set_room(room: String, layers: Array) -> void:
 		for k in ["pale", "white", "lamp"]:
 			if d.has(k):
 				m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
+		if d.has("posts"):
+			var ps := PackedVector4Array()
+			var pc := PackedVector3Array()
+			for q in d.posts.slice(0, 16):
+				ps.append(Vector4(q[0], q[1], q[2], q[3]))
+				pc.append(Vector3(q[4], q[5], q[6]))
+			m.set_shader_parameter("posts", ps.size())
+			ps.resize(16)
+			pc.resize(16)
+			m.set_shader_parameter("post", ps)
+			m.set_shader_parameter("post_c", pc)
 		if d.has("still_from"):
 			m.set_shader_parameter("still_from", Vector2(d.still_from[0], d.still_from[1]))
 		if d.has("rain_at"):
@@ -160,11 +184,32 @@ func _clouds(room: String, k: Dictionary, upper: TextureRect) -> void:
 		m.set_shader_parameter("sky_lit", Vector2(k.lit[0], k.lit[1]))
 	m.set_shader_parameter("sky_shift", Vector3(k.shift[0], k.shift[1], k.shift[2]))
 	m.set_shader_parameter("sky_gain", float(k.gain))
+	if k.has("beam"):
+		m.set_shader_parameter("sky_beam", Vector4(k.beam[0], k.beam[1], k.beam[2], k.beam[3]))
+		m.set_shader_parameter("sky_beam_c", Vector3(k.beam[4], k.beam[5], k.beam[6]))
 	m.set_shader_parameter("sky_least", Vector3(k.least[0], k.least[1], k.least[2]))
 	m.set_shader_parameter("sky_most", Vector3(k.most[0], k.most[1], k.most[2]))
 	m.set_shader_parameter("sky_on", true)
 	_sky = m
 	_blown = float(k.wind)
+
+## Cloth that ripples: the model drew it at so many places of a wave's way through it (tools/art/room_cloth.py), the shader shows them one after the other, each length at its own pace.
+func _hang_cloth(room: String, k: Dictionary, on: TextureRect) -> void:
+	var m := on.material as ShaderMaterial
+	var at := "res://assets/art/rooms/%s_cloth.webp" % room
+	if m == null or not ResourceLoader.exists(at):
+		return
+	m.set_shader_parameter("cloth", load(at))
+	m.set_shader_parameter("cloth_at", Vector4(k.at[0], k.at[1], k.at[2], k.at[3]))
+	m.set_shader_parameter("cloth_how", Vector4(k.sheet[0], k.sheet[1], k.n, k.pace))
+	var cuts := PackedFloat32Array()
+	for q in k.cuts.slice(0, 12):
+		cuts.append(float(q))
+	m.set_shader_parameter("cloth_cuts", cuts.size())
+	cuts.resize(12)
+	m.set_shader_parameter("cloth_cut", cuts)
+	m.set_shader_parameter("cloth_on", true)
+	_cloth = m
 
 ## A great wheel on its axle, no brake on it (the treadwheel on the foundry roof): heavier on one side, so it rocks, slowly, as the wind leans on it. Its pictures: tools/art/room_wheel.py.
 func _hang_wheel(room: String, k: Dictionary, on: TextureRect) -> void:
@@ -198,7 +243,7 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 	rng.seed = int(x0 * 7.0) + 3
 	var fl := []
 	var hue := 1.0 if black else 0.0
-	if h < 14.0:      # a candle
+	if h < 14.0 or f.has("candle"):
 		var c := FireBed.new().setup([{"at": Vector2(x0 + wide * 0.5, (float(f.y) + 0.5) * 470.0 / 480.0), "tall": h * 1.5, "wide": 0.62, "soft": 0.0, "crisp": 1.0, "gain": 4.0, "smoke": 0.0, "rate": 17.0, "hue": hue}], int(x0))
 		c.calm = UiStyle.reduced_motion()
 		c.in_room(map, float(f.z))
@@ -299,12 +344,16 @@ func _push(dt := 0.0) -> void:
 	v.resize(RINGS)
 	if _sea != null:
 		_sea.tick(_t)
+	if _smoke != null:
+		_smoke.tick(_t)
 	if _hang != null:
 		_hang.tick(dt)
 	behind.tick(_t)
 	for b in _fires:
 		b.tick(dt, _t)
 	before.tick(_t)
+	if _cloth != null:
+		_cloth.set_shader_parameter("cloth_now", _t)
 	if _wheel != null:
 		_rock_wheel(dt)
 	if _sky != null:

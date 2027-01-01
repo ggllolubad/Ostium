@@ -73,6 +73,12 @@ void fragment() {
 		float d_ = (Ib - 0.060) / (length(gr) + 0.004), body = smoothstep(-0.6, 0.6, d_), rim = smoothstep(2.4, 0.8, d_) * smoothstep(0.005, 0.05, up);
 		float vein = smoothstep(0.72, 0.95, s.g) * smoothstep(0.55, 0.70, fnoise(vec2(UV.x * 16.0, UV.y * 7.0 + frame * 0.10))) * 0.22;
 		vec3 vi = vec3(0.47, 0.24, 0.95), b_ = mix(vec3(0.012, 0.008, 0.030), vi * (0.62 + 0.38 * fnoise(UV * vec2(12.0, 9.0) - vec2(0.0, frame * 0.2))), clamp(rim + vein, 0.0, 1.0));
+		if (ragged <= 0.0) {      // (a grader, 2027-01-01: "black paper cut out, with a neon line". Its line is thick where a tongue leans out and gone where it turns in, its heart glows deep down, and what licks up goes through the black)
+			float lick = fnoise(vec2(uv.x * 7.0 + 1.2 * sin(uv.y * 8.0 + frame * 0.11), uv.y * 5.0 + frame * 0.19)), turn_ = fnoise(vec2(uv.x * 5.0 + 3.0, uv.y * 4.0 + frame * 0.13)), heart = smoothstep(0.25, 0.95, s.g) * smoothstep(0.85, 0.10, up);
+			vec3 deep_ = vec3(0.016, 0.010, 0.036) + vec3(0.150, 0.060, 0.330) * smoothstep(0.40, 0.80, lick) * (0.35 + 0.65 * smoothstep(0.1, 0.8, s.g)) + vec3(0.34, 0.15, 0.62) * heart * smoothstep(0.35, 0.75, lick + 0.2 * turn_);
+			float line_ = smoothstep(3.4 - 2.6 * smoothstep(0.35, 0.75, turn_), 0.5, d_) * smoothstep(0.005, 0.05, up) * (0.25 + 0.75 * smoothstep(0.30, 0.62, turn_));
+			b_ = mix(deep_, vi * (0.55 + 0.55 * lick), line_); body *= mix(1.0, smoothstep(-0.4, 5.0, d_ + 3.5 * lick), smoothstep(0.25, 0.85, up));
+		}
 		if (ragged > 0.0) {      // depth in it: folds of plum going up through the black; light only where a tongue turns
 			float fold_ = fnoise(vec2(uv.x * 9.0 + 1.6 * sin(uv.y * 9.0 + frame * 0.14), uv.y * 7.0 + frame * 0.22)), lit_ = smoothstep(0.42, 0.78, fnoise(vec2(uv.x * 6.0 + 7.0, uv.y * 5.0 + frame * 0.17)));
 			vec3 in2 = vec3(0.010, 0.006, 0.022) + vec3(0.105, 0.050, 0.215) * smoothstep(0.50, 0.85, fold_) * smoothstep(0.1, 0.8, s.g) + vi * vein * 0.6;

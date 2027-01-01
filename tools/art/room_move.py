@@ -20,6 +20,7 @@ W, H, TOP = 1480, 624, 300; MW, MH = 370, 162
 # still: a pool, its surface stirred a little by the air. stream: "from" and "to" are places on the floor (metres x, z; "to" one number: over its whole width at that z) where it comes in and where it leaves; "speed" m/s.
 # chop: how steep the ripples are (1 plain). glint: how bright the light on them. shimmer: light thrown up on the walls. fall: how fast falling water falls, m/s, and how white it is.
 # gust: wind that goes over still water in patches. rain: how thick (0 to 1); rain_at: only there: x, z, metres round it, and what share falls elsewhere.
+# lamps: what shines and is mirrored in still water. mirror: what else of the painted mirror is taken out with them. stand: posts in it, x, z, height, radius (metres): the game draws their mirror itself, broken by the ripples
 # simmer: rate a second, box x0 x1 z0 z1: it breaks at the top here and there, boiling or marsh gas.
 # drips: [x, z, height it falls from, seconds between]. foam: how much the water carries. steam, mist: [x, y, z, width] in metres
 ROOMS = {
@@ -36,7 +37,7 @@ ROOMS = {
     "ossuary": dict(chop=.45, glint=.9, shimmer=.2, drips=[[-.9, 4.5, 4.4, 3.7], [.3, 9.8, 5.0, 5.2]]),
     "nave": dict(chop=.45, glint=.9, drips=[[.0, 4.0, 7.5, 4.4]]),
     # II, the Rotmire: water that hardly moves, and then a breath of wind goes over it
-    "mire_boss": dict(lamps=["HORN"], chop=1.0, glint=.7, gust=1.0, simmer=dict(rate=.5, box=[-4, 4, 3.6, 14])),
+    "mire_boss": dict(lamps=["HORN"], mirror=["OAKM", "ROPEM", "IRON", "BUND"], stand=[[-9.8, 15.2, 3.3, .20], [-6.9, 17.8, 2.3, .16], [-4.9, 20.2, 3.0, .18], [-2.2, 22.8, 2.0, .16], [.4, 24.2, 3.4, .20], [3.2, 25.6, 2.4, .17], [6.4, 26.2, 3.0, .19], [9.6, 26.0, 2.2, .16], [12.8, 24.6, 3.3, .19], [15.4, 21.6, 2.5, .17], [-11.6, 12.4, 2.4, .18]], chop=1.0, glint=.7, gust=1.0, simmer=dict(rate=.5, box=[-4, 4, 3.6, 14])),
     "mire_drown": dict(chop=.9, glint=.6, gust=1.0, simmer=dict(rate=.45, box=[-3, 3, 3.0, 12])),
     "mire_hut": dict(chop=1.0, glint=.6, gust=1.0),
     "mire_bog": dict(chop=.8, glint=.6, gust=.8, simmer=dict(rate=.5, box=[-2.5, 3.5, 3.5, 11])),
@@ -64,6 +65,11 @@ HOT = {
     "rime_breach": dict(k=.9, warm=.36, way=[0, 6], box=[790, 1480, 0, 624]),
     "rime_crevasse": dict(k=.7, warm=.36, way=[0, 4]),
     "rime_hall": dict(k=.9, warm=.42, way=[-5, 3], box=[0, 420, 330, 624]),
+}
+
+# Smoke that rises where the painter's columns stood (their smokeC is taken out of the .cpp): x, y, z of its foot, how thick there, wider and leaning with every metre up, seed, how dense; the nearest first
+SMOKE = {
+    "pyre_stake": [[6.4, 1.0, 12.1, .28, .10, .50, 3, 1.0], [-5.7, .9, 12.5, .28, .10, .55, 2, 1.0], [1.4, .8, 18.1, .36, .10, .50, 4, 1.9], [-15., .8, 34., .5, .12, .5, 5, .5], [20.5, .8, 40., .6, .13, .44, 6, .5], [24.5, 24., 124., 3.2, .16, .42, 1, .16]],
 }
 
 
@@ -203,6 +209,7 @@ def bake(room, look=None):
         h_ = np.zeros(wet.shape, np.float32)
         if gone:      # and whatever hangs in the game's hands now: its painted mirror would stay behind
             q = np.abs(A_[..., 0] - F[..., 0]) > .02; yy, xx = np.nonzero(q); zz = A_[..., 0][q]; row = 600 + 2 * 1.2 * 652 / zz - y[yy]; ok = (row > 300) & (row < H); h_[(row[ok] * k).astype(int), xx[ok]] = 1
+        if c.get("mirror"): q = np.isin(A_[..., 1].astype(int) % 1000, [I[n] for n in c["mirror"]]) & (A_[..., 1] < 1000); yy, xx = np.nonzero(q); zz = A_[..., 0][q]; row = 600 + 2 * 1.2 * 652 / zz - y[yy]; ok = (row > 300) & (row < H); h_[(row[ok] * k).astype(int), xx[ok]] = 1
         m = nd.binary_closing(m > 0, iterations=2); lab, nl = nd.label(nd.binary_dilation(m, iterations=int(2 * k))); col = np.zeros(wet.shape, np.float32)
         for i, sl_ in enumerate(nd.find_objects(lab)):
             hy, hx = [(v.stop - v.start) / k for v in sl_]; b_ = np.zeros(wet.shape, np.float32); b_[sl_] = lab[sl_] == i + 1; b_ = cv2.GaussianBlur(cv2.dilate(b_, np.ones((int(hy * .9 * k) | 1, int(hx * .8 * k) | 1), np.float32)), (0, 0), sigmaX=max(hx * .30, .8) * k, sigmaY=max(hy * .85, 1.5) * k); b_ /= max(b_.max(), 1e-3); down = sl_[0].stop + int(hy * 2.2 * k); tail = cv2.GaussianBlur(np.pad(b_, ((int(hy * .9 * k), 0), (0, 0)))[:b_.shape[0]], (0, 0), sigmaX=max(hx * .34, .8) * k, sigmaY=max(hy * 1.3, 2) * k); tail /= max(tail.max(), 1e-3); col = np.maximum(col, np.maximum(b_, .74 * tail))      # (its trail comes toward us)
@@ -233,6 +240,11 @@ def bake(room, look=None):
     if (cov > .9).sum() > 50: d["pale"] = top(cov > .9, 97)
     if hot and not fall.any(): d["hot"] = {"k": hot["k"], "way": hot["way"], "beat": hot.get("beat", 0), **{k_: hot[k_] for k_ in ("crust", "mouth") if k_ in hot}}; fal = fal * 0
     if c.get("lamps"): d["lamp"] = c.get("lamp", [1.0, .74, .38])
+    if c.get("stand"):
+        d["posts"] = []
+        for px_, pz_, ph_, pr_ in c["stand"]:
+            x_, w_, f_ = 740 + px_ * 652 / pz_, pr_ * 652 / pz_, 300 + 1.2 * 652 / pz_; e_ = f_ + ph_ * 652 / pz_; q = pic[max(int(f_ - .45 * ph_ * 652 / pz_), 0):int(f_) - 2, max(int(x_ - .6 * w_), 0):max(int(x_ + .6 * w_), 1)]
+            if 0 < x_ < W and q.size: d["posts"].append([round(x_, 1), round(w_, 1), round(f_, 1), round(e_, 1)] + [round(float(v) * .80, 3) for v in np.median(q.reshape(-1, 3), 0)])
     if fal.max() > .2: d["white"] = top(fal > .6, 90)
     if fal.max() > .2:      # the falling water: how far off it is (a metre there is 652 / z units), its top and foot
         ys, xs_ = np.nonzero(fal > .3); lab, nl = nd.label(nd.binary_dilation(fal > .3, iterations=5)); d["falls"] = []
@@ -243,12 +255,13 @@ def bake(room, look=None):
     if room in fires: d["fires"] = fires[room]
     if room in hangs: d["hangs"] = hangs[room]
     was = f"{R}data/rooms/{room}_move.json"; was = json.load(open(was)) if os.path.exists(was) else {}
-    for k in ("sky", "wheel"):      # made by room_sky.py and room_wheel.py
+    for k in ("sky", "wheel", "cloth"):      # made by room_sky.py, room_wheel.py and room_cloth.py
         if k in was: d[k] = was[k]
+    if room in SMOKE: d["smoke"] = SMOKE[room]
     if room in seas: d["sea"] = seas[room]
     ip = f"{R}assets/art/rooms/{room}_move.webp.import"
     if not os.path.exists(ip): open(ip, "w").write(IMPORT % room)
-    d.update({k_: v for k_, v in c.items() if k_ not in ("water", "falls", "hot", "lamps")}); json.dump(d, open(f"{R}data/rooms/{room}_move.json", "w"), separators=(",", ":"))
+    d.update({k_: v for k_, v in c.items() if k_ not in ("water", "falls", "hot", "lamps", "mirror", "stand")}); json.dump(d, open(f"{R}data/rooms/{room}_move.json", "w"), separators=(",", ":"))
     print(f"{room}: water {100 * cov.mean():.1f}% of the picture, falling {100 * fal.mean():.2f}%, falls {d.get('falls')}, file {os.path.getsize(f'{R}data/rooms/{room}_move.json') // 1024} KB, map {os.path.getsize(f'{R}assets/art/rooms/{room}_move.webp') // 1024} KB")
     if look:
         os.makedirs(look, exist_ok=True); up = lambda v: cv2.resize(v.astype(np.float32), (W, H - TOP)); a, b = up(A), up(B); q = np.dstack([np.modf(a * 2)[0] % 1, np.modf(b * 4)[0] % 1, up(run)]) * (cov[TOP:, :, None] > .3); Image.fromarray(np.vstack([(out[TOP:, :, :3] * 255 + out[TOP:, :, 3:] * [90, 90, 0]), q * 255]).clip(0, 255).astype(np.uint8)).save(f"{look}/{room}_move.png")

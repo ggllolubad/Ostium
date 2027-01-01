@@ -36,7 +36,7 @@ static func paths(room: String, units: Array, cards: Array = []) -> Array:
 				if ResourceLoader.exists(ep):
 					out.append(ep)
 	var ext := "webp" if ResourceLoader.exists("res://assets/art/rooms/%s_far.webp" % room) else "png"
-	for part in ["far", "mid", "fore", "low", "move", "hang", "sea", "seaz", "sky", "skyk", "skym", "skyr", "wheel"]:
+	for part in ["far", "mid", "fore", "low", "move", "hang", "sea", "seaz", "sky", "skyk", "skym", "skyr", "wheel", "cloth"]:
 		var p := "res://assets/art/rooms/%s_%s.%s" % [room, part, ext]
 		if ResourceLoader.exists(p):
 			out.append(p)

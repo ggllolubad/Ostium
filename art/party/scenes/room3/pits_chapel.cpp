@@ -5,7 +5,7 @@
 // in the niche over it, and before it the lamp-crown on its chains. Under the vault the yellow gas has pooled, and listens.
 #include "surf.h"
 #include "things.h"
-enum { ROCK = 1, FLOOR, STEPS, OAK, IRON, CAGE, BIRD, WAX, FLAME, GILT, CLOTHA, ALTAR, HORN, PAPER, SULPH };
+enum { ROCK = 1, FLOOR, STEPS, OAK, IRON, CAGE, BIRD, WAX, FLAME, GILT, CLOTHA, ALTAR, HORN, PAPER, SULPH, STAPLE };
 #define NEARZ 2.6f
 #define MIDRECT 360, 0, 1260, 420
 #define FARZ 24.f
@@ -53,6 +53,9 @@ static H map(v3 p) { H h = {99, 0};
       put(h, fminf(box(q - V(0, 1.27f, .05f), V(.020f, .26f, .016f), .004f), box(q - V(0, 1.36f, .05f), V(.13f, .018f, .014f), .004f)), GILT);
       { v3 k = p - V(0, 2.37f, 17.42f); float bd = len(k - V(0, .35f, 0)) - .6f; if (bd > .2f) put(h, bd, GILT); else { float b = cone(k, V(0, .03f, 0), V(0, .46f, 0), .125f, .075f); b = smin(b, len(k - V(0, .62f, 0)) - .068f, .03f); b = smin(b, cone(k, V(-.09f, .40f, 0), V(.02f, .33f, -.12f), .035f, .028f), .03f); b = smin(b, cone(k, V(.09f, .40f, 0), V(.0f, .33f, -.12f), .035f, .028f), .03f); b += .006f * sinf(atan2f(k.z, k.x) * 14) * ss(.4f, .1f, k.y); b = fminf(b, fmaxf(fabsf(len2(k.x, k.y - .63f) - .115f) - .012f, fabsf(k.z - .05f) - .008f)); put(h, b * .85f, GILT); } }
       for (auto &c : CN) { v3 k = p - c.p; float b = len(k) - .28f; if (b > .15f) { put(h, b, WAX); continue; } int pt; float d = candle(k, c.h, .026f, c.p.x * 9, pt); put(h, d, pt ? FLAME : WAX); } for (float x : {-.62f, .62f}) { v3 k = q - V(x, .99f, .05f); if (len(k) < .7f) { int pt; float d = candle(k, .30f, .030f, x * 5, pt); put(h, d, pt ? FLAME : WAX); } } }
+    // what each chain hangs from: an iron rose let into the vault, and an eye under it. (Without one a chain began halfway up a lit wall, in nothing.) The cages not named here are no longer hung: room_hang.py, DROP
+    if (p.y > 3.6f) { static const int N[] = {3, 4, 5, 6, 11, 12, 15, 19, 20, 25, 26, 27, 29, 33, 34, 37}; for (int i : N) { if (i >= (int)CG.size()) continue; auto &c = CG[i]; float top = VC + sqrtf(VR * VR - c.p.x * c.p.x), sl = c.p.x / VR; v3 q = rotZ(p - V(c.p.x, top, c.p.z), -asinf(clampf(sl, -.95f, .95f))); if (len(q) > .4f) { put(h, len(q) - .25f, STAPLE); continue; }
+        float r = len2(q.x, q.z), d = fmaxf(r - .088f - .010f * cosf(atan2f(q.z, q.x) * 6.f), fabsf(q.y + .012f) - .026f); v3 k = p - V(c.p.x, top, c.p.z); d = fminf(d, len2(len2(k.x, k.y + .072f) - .040f, k.z) - .012f); put(h, d * .8f, STAPLE); } }
     // floor: rock trodden flat, flagged down the middle; three steps to the chancel
     if (p.y > .9f) put(h, p.y - .65f, FLOOR); else { Block f = paving(p.x, p.z, .80f, 1.0f, .85f, 6); float ax = fabsf(p.x); float r = .03f * ns(V(p.x * 1.4f, 1, p.z * 1.4f)) + .012f * ns(V(p.x * 5, 1, p.z * 5)) + .02f; put(h, (p.y - (ax < 2.5f ? f.out - .03f * ss(1.f, .2f, ax) : r)) * .82f, FLOOR); for (int i = 0; i < 3; i++) { float y = FY * (i + 1) / 3, z0 = CZ - .75f + .34f * i; put(h, (smax(z0 - p.z + .02f * ns(V(p.x * 3, i, 1)), p.y - y + .025f * ss(.8f, .1f, ax), .03f) - .006f * ns(p * 8.f)) * .85f, STEPS); } }
     // offerings on the piers: lamps on nails, prayer slips
@@ -84,7 +87,7 @@ static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p; float n1 = n
     case FLOOR: { if (fabsf(p.x) < 2.5f) stoneSurf(s, paving(p.x, p.z, .80f, 1.0f, .85f, 6), p, hex(0x544a3a), hex(0x7a6c54), hex(0x6e5636), -9, 0, -9); else { s.al = mix3(hex(0x4c4232), hex(0x6e604a), .5f + .6f * n2); s.wet = .2f; } s.al = mix3(s.al, hex(0xa8923a), .4f * ss(.35f, .7f, ns(V(p.x, 6, p.z)))); break; }
     case STEPS: case ALTAR: stoneSurf(s, Block{0, 9, .7f, .3f, 0, 0}, p, hex(0x665a46), hex(0x8e7e62), hex(0x74583a), -9, 0, -9); break;
     case OAK: woodSurf(s, p.x, p.z + p.y, hex(0x43341f), hex(0x6e573a), 0); break;
-    case IRON: blackIron(s, .7f); break;
+    case IRON: case STAPLE: blackIron(s, .7f); break;
     case CAGE: s.al = mix3(hex(0x6a5a30), hex(0xa8904c), .5f + .5f * ns(p * 14.f)); s.wet = .6f; break;
     case BIRD: s.al = mix3(hex(0xb09a3a), hex(0xdcc65a), .5f + .5f * ns(p * 30.f)); break;
     case WAX: waxSurf(s); s.gv = V(.28f, .16f, .05f); break;

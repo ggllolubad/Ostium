@@ -13,7 +13,7 @@ import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm, room_hang as rh
 ART = rm.R + "assets/art/rooms/"; S = 3.5
-WHEELS = {"foundry_roof": dict(box=[796, 170, 980, 370], step=.75, n=13)}      # part of the picture, degrees from one to the next, how many to each side
+WHEELS = {"foundry_roof": dict(box=[796, 170, 980, 370], step=.75, n=13)}      # part of the picture, degrees from one to the next, how many to each side; slits: here a gap between two posts, a few points wide, is closed with shade (the pen's two lines and a hair of sky between them came out as a ragged strip)
 
 
 def go(room):
@@ -28,6 +28,11 @@ def go(room):
     was = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB")).astype(np.float32)[oy:oy + F.shape[1], ox:ox + F.shape[2]]; tone = cv2.GaussianBlur(was - F[c["n"]], (0, 0), 14)
     # where sky shows between its spokes: sky in the model without the wheel, and here not the brown of wood nor the black of the pen
     G = rm.walk(room, 2.0, gone=gone, extra=("-DNO_WHEEL",)); free = cv2.resize((G[y0 * 2:y1 * 2, x0 * 2:x1 * 2, 1].astype(int) % 1000 == I["SKYI"]).astype(np.float32), (F.shape[2], F.shape[1]), interpolation=cv2.INTER_LINEAR)
+    if "slits" in c:
+        u0, v0, u1, v1 = [int(round(v * S)) for v in (c["slits"][0] - x0, c["slits"][1] - y0, c["slits"][2] - x0, c["slits"][3] - y0)]
+        for q in F:
+            v = q[v0:v1, u0:u1]; hsv = v.max(-1) - v.min(-1); pale = ((v[..., 2] > v[..., 0] - 4) | (v.mean(-1) < 34)).astype(np.uint8); wide = cv2.morphologyEx(pale, cv2.MORPH_OPEN, np.ones((15, 15), np.uint8)); a_ = cv2.dilate(cv2.morphologyEx(((pale > 0) & (cv2.dilate(wide, np.ones((7, 7), np.uint8)) == 0)).astype(np.uint8), cv2.MORPH_OPEN, np.ones((9, 1), np.uint8)), np.ones((1, 3), np.uint8))
+            a_ = cv2.GaussianBlur(a_.astype(np.float32), (0, 0), .7)[..., None]; q[v0:v1, u0:u1] = v * (1 - a_) + np.float32([27, 24, 20]) * a_
     for i, q in enumerate(F): r, k = divmod(i, cols); g = cv2.GaussianBlur(q, (0, 0), .7); sky = np.clip((g[..., 2] - g[..., 0] - 3) / 9, 0, 1) * np.clip((g.mean(-1) - 52) / 22, 0, 1) * free; sh[r * h:r * h + h, k * w:k * w + w] = np.dstack([q + tone, 64 + sky * 191])[b:f, a:e]
     Image.fromarray((sh + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_wheel.webp", quality=92, method=5, exact=True)
     p = f"{rm.R}data/rooms/{room}_move.json"; j = json.load(open(p)); j["wheel"] = dict(at=[round(float(v), 3) for v in (x0 + a / S, y0 + b / S, w / S, h / S)], sheet=[cols, rows], n=len(F), still=c["n"], step=c["step"]); json.dump(j, open(p, "w"), separators=(",", ":")); print(room, j["wheel"], sh.shape)

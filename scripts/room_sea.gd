@@ -81,7 +81,7 @@ func tick(t: float) -> void:
 			continue
 		for j in 7:
 			var x := first + 1.15 * j
-			var d := z - float(b[1]) + 1.5 * _hump(x * 0.16 + id * 4.4, id * 3.3)
+			var d := z - float(b[1]) + 1.5 * _hump(x * 0.11 + id * 4.4, id * 3.3)
 			if d > 0.55 or float(_fell.get(j, -1.0)) >= id:
 				continue
 			_fell[j] = id
@@ -90,7 +90,7 @@ func tick(t: float) -> void:
 			var k := 652.0 / z * clampf(float(b[0]) / 1.5, 0.4, 1.0)      # as large as the wave that throws it
 			var at := RoomAlive.seen(x + randf_range(-0.3, 0.3), float(data.level) + 0.72 * float(b[0]), z)
 			_spray(at - position, k)
-			Elements.smoke(self, at - position, 1.9 * k, 1.5, Color(0.86, 0.91, 0.92, 0.42), {"rise": Vector2(randf_range(-6.0, 6.0), -26.0), "from": 3.0})
+			_fine(at - position, k)
 
 ## Drops thrown up where it breaks: they go up with it, hang and come down.
 func _spray(at: Vector2, k: float) -> void:
@@ -119,3 +119,32 @@ func _spray(at: Vector2, k: float) -> void:
 	add_child(p)
 	p.emitting = true
 	Elements._free(p, 1.8)
+
+
+## And a fine white dust of it that is thrown higher, hangs a moment longer and blows off with the wind. (A puff of smoke stood for it: it took the colour of the sand, and was read as smoke.)
+func _fine(at: Vector2, k: float) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
+	var p := CPUParticles2D.new()
+	p.position = at
+	p.amount = Gfx.particles(70)
+	p.one_shot = true
+	p.explosiveness = 0.5
+	p.lifetime = 0.9
+	p.lifetime_randomness = 0.5
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = Vector2(0.75 * k, 0.10 * k)
+	p.direction = Vector2(-0.2, -1.0)
+	p.spread = 34.0
+	p.initial_velocity_min = 0.8 * k
+	p.initial_velocity_max = 3.4 * k
+	p.damping_min = 0.8 * k
+	p.damping_max = 1.6 * k
+	p.gravity = Vector2(-0.9 * k, 7.5 * k)
+	p.scale_amount_min = 0.5
+	p.scale_amount_max = 1.2
+	var w := Color(0.88, 0.94, 0.95)
+	p.color_ramp = Elements.ramp([Color(w, 0.0), Color(w, 0.8), Color(w, 0.5), Color(w, 0.0)])
+	add_child(p)
+	p.emitting = true
+	Elements._free(p, 2.6)

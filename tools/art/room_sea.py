@@ -50,7 +50,7 @@ MEND = {"coast_cliffs": [[780.5, 314, 786, 334], [788, 337, 800, 352]]}
 
 
 POSTS = {"coast_cliffs": [[560, 286, 1000, 396]]}
-SPARS = {"coast_cliffs": [[600, 348, 760, 372, 10.2, 12.3, 12.7]]}      # a spar that lies out over the water: x0 y0 x1 y1, how far off it is (from, to), and where the water takes it to be, so that a wave that falls there goes over it
+SPARS = {}      # a spar that lies out over the water: x0 y0 x1 y1, how far off it is (from, to), and where the water takes it to be, so that a wave that falls there goes over it (the beach's two planks are gone since 2027-01-01)
 
 
 def mend(room):

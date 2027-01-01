@@ -34,6 +34,7 @@ func _initialize() -> void:
 			m.set_shader_parameter("sky_lie", Vector4(k.wide, k.top, k.per[0], k.per[1])); m.set_shader_parameter("sky_how", Vector4(float(k.angle), float(k.amp), 0.0, 1.0 if k.has("lit") else 0.0))
 			if k.has("lit"): m.set_shader_parameter("sky_lit", Vector2(k.lit[0], k.lit[1]))
 			m.set_shader_parameter("sky_shift", Vector3(k.shift[0], k.shift[1], k.shift[2])); m.set_shader_parameter("sky_gain", float(k.gain))
+			if k.has("beam"): m.set_shader_parameter("sky_beam", Vector4(k.beam[0], k.beam[1], k.beam[2], k.beam[3])); m.set_shader_parameter("sky_beam_c", Vector3(k.beam[4], k.beam[5], k.beam[6]))
 			m.set_shader_parameter("sky_least", Vector3(k.least[0], k.least[1], k.least[2])); m.set_shader_parameter("sky_most", Vector3(k.most[0], k.most[1], k.most[2])); m.set_shader_parameter("sky_on", true)
 		m.set_shader_parameter("move_map", map); m.set_shader_parameter("flow_map", flow); m.set_shader_parameter("ripples", rip)
 		m.set_shader_parameter("rows", Vector2(l[1], l[2]))
@@ -44,6 +45,17 @@ func _initialize() -> void:
 			if d.has(k): m.set_shader_parameter(k, float(d[k]))
 		for k in ["pale", "white", "lamp"]:
 			if d.has(k): m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
+		if d.has("posts"):
+			var ps := PackedVector4Array()
+			var pc := PackedVector3Array()
+			for q in d.posts.slice(0, 16):
+				ps.append(Vector4(q[0], q[1], q[2], q[3]))
+				pc.append(Vector3(q[4], q[5], q[6]))
+			m.set_shader_parameter("posts", ps.size())
+			ps.resize(16)
+			pc.resize(16)
+			m.set_shader_parameter("post", ps)
+			m.set_shader_parameter("post_c", pc)
 		if d.has("rain_at"): m.set_shader_parameter("rain_at", Vector4(d.rain_at[0], d.rain_at[1], d.rain_at[2], d.rain_at[3]))
 		var box := PackedVector4Array(); var how := PackedVector4Array()
 		for f in d.get("falls", []).slice(0, 4):

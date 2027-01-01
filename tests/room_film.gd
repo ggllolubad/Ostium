@@ -40,6 +40,6 @@ func _initialize() -> void:
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().save_jpg("%s/%s_%d.jpg" % [OS.get_environment("OUT"), room, k], 0.92)
 			continue
-		for k in int(float(a[0]) * 30.0):
+		for k in int(float(a[0]) * float(OS.get_environment("FPS") if OS.get_environment("FPS") != "" else "30")):
 			await process_frame
 	quit()

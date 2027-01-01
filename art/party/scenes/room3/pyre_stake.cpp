@@ -60,7 +60,11 @@ static H map(v3 p) { H h = {99, 0};
   }
   return h; }
 static float smokeC(v3 p, v3 c, float r0, float grow, float lean, float seed) { float t = p.y - c.y; if (t < 0) return 0; float cx = c.x + lean * t + .02f * lean * t * t, r = r0 + grow * t; float d = len2(p.x - cx, p.z - c.z) / r; if (d > 1.7f) return 0; float n = fbm(V(p.x / r0 * .5f, p.y / r0 * .4f, seed), 4); return ss(1.15f + .9f * n, .35f + .9f * n, d) / (1 + .02f * t / r0); }
-static v3 volume(v3 p, float &k) { k = .0022f * ss(9.f, .0f, p.y); v3 c = V(.62f, .53f, .38f); float a = 0; if (p.z > 100) a = .16f * smokeC(p, V(24.5f, 24.f, 124.f), 3.2f, .16f, .42f, 1); else { a += 1.0f * smokeC(p, V(-5.7f, .9f, 12.5f), .28f, .10f, .55f, 2) + 1.0f * smokeC(p, V(6.4f, 1.0f, 12.1f), .28f, .10f, .5f, 3) + .9f * smokeC(p, V(1.4f, .8f, 18.1f), .3f, .09f, .5f, 4); if (p.z > 26) a += .5f * smokeC(p, V(-15.f, .8f, 34.f), .5f, .12f, .5f, 5) + .5f * smokeC(p, V(17.f, .8f, 40.f), .6f, .13f, .5f, 6); } if (a > .002f) { k += a; c = V(.085f, .075f, .085f) + V(.10f, .08f, .055f) * sat(.4f + .6f * ns(p * .3f)); } return c; }
+static v3 volume(v3 p, float &k) { k = .0022f * ss(9.f, .0f, p.y); v3 c = V(.62f, .53f, .38f); float a = 0;
+  #ifdef WITH_SMOKE      // (the game lets it rise itself since 2027-01-01: SMOKE in tools/art/room_move.py, shaders/room_smoke.gdshader)
+  if (p.z > 100) a = .16f * smokeC(p, V(24.5f, 24.f, 124.f), 3.2f, .16f, .42f, 1); else { a += 1.0f * smokeC(p, V(-5.7f, .9f, 12.5f), .28f, .10f, .55f, 2) + 1.0f * smokeC(p, V(6.4f, 1.0f, 12.1f), .28f, .10f, .5f, 3) + .9f * smokeC(p, V(1.4f, .8f, 18.1f), .3f, .09f, .5f, 4); if (p.z > 26) a += .5f * smokeC(p, V(-15.f, .8f, 34.f), .5f, .12f, .5f, 5) + .5f * smokeC(p, V(17.f, .8f, 40.f), .6f, .13f, .5f, 6); }
+  #endif
+  if (a > .002f) { k += a; c = V(.085f, .075f, .085f) + V(.10f, .08f, .055f) * sat(.4f + .6f * ns(p * .3f)); } return c; }
 static const Lamp LAMPS[] = { {{-6.f, 14.f, 2.f}, {.56f, .54f, .66f}, 1.5f, 60, 0}, {{-26.f, 9.f, 34.f}, {1.f, .80f, .48f}, 5.0f, 70, 0} };
 #define NLAMP 2
 static void surf(Sf &s) { int id0 = s.id; s.id %= 1000; v3 p = s.p;

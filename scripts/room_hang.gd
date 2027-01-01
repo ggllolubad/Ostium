@@ -90,12 +90,21 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 static func pieces(room: String) -> Array:
 	var path := "res://assets/art/rooms/%s_hang.webp" % room
 	var d = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms/%s_move.json" % room)) if FileAccess.file_exists("res://data/rooms/%s_move.json" % room) else null
-	if not d is Dictionary or not d.has("hangs") or not ResourceLoader.exists(path):
+	if not d is Dictionary:
 		return []
+	var out := []
+	var sheet := "res://assets/art/rooms/%s_cloth.webp" % room
+	if d.has("cloth") and ResourceLoader.exists(sheet):      # cloth that ripples in a fight (room_cloth.py): its first picture, as far off as the wall
+		var all := (load(sheet) as Texture2D).get_image()
+		for k in d.cloth:
+			var c := all.get_region(Rect2i(0, 0, all.get_width() / int(k.sheet[0]), all.get_height() / int(k.sheet[1])))
+			c.generate_mipmaps()
+			out.append({"tex": ImageTexture.create_from_image(c), "at": Rect2(k.at[0], k.at[1], k.at[2], k.at[3])})
+	if not d.has("hangs") or not ResourceLoader.exists(path):
+		return out
 	var im: Image = (load(path) as Texture2D).get_image()
 	var list: Array = d.hangs.duplicate()
 	list.sort_custom(func(a, b): return float(a.z) > float(b.z))
-	var out := []
 	for q in list:
 		if q.has("fore"):      # (not in the painting behind them, and not in the camp)
 			continue

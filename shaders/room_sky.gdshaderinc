@@ -16,6 +16,8 @@ uniform float sky_gone = 0.0;                                    // how far the 
 
 uniform vec3 sky_shift = vec3(0.0);                              // so that there is not more cloud on the whole than was painted; and how much stronger than painted they are (the foundry's sky is all but blank)
 uniform float sky_gain = 1.0;
+uniform vec4 sky_beam = vec4(0.0);                               // a lamp's beam that stands in the air before the clouds: its height in the picture, half as wide as, wider with every unit from, this x
+uniform vec3 sky_beam_c = vec3(0.0);                             // and how much light it adds
 
 vec3 sky_ask(vec2 d, float gone, float which) {      // which: 0 the clouds that drift, 1 those of the painting      // d: the direction one looks in, x / z and y / z
 	float e = sky_how.x > 0.5 ? d.y / sqrt(1.0 + d.x * d.x) : d.y, per = sky_lie.w > 0.0 ? sky_lie.z / (max(e, 0.0) + sky_lie.w) : 1.0;
@@ -34,10 +36,15 @@ vec3 sky_soft(vec3 v, vec3 lo, vec3 hi) {      // kept between the two without a
 vec3 room_sky(vec3 col, vec2 rp, float m) {      // rp: the painting's units; m: how much of this point is sky, under 0: ask the painting's own mask
 	if (rp.y > 478.0) { return col; }
 	vec2 uv = rp / vec2(1480.0, 480.0); if (m < 0.0) { m = textureLod(sky_mask, uv, 0.0).r; }
-	if (m < 0.01) { return col; }
+	vec3 haze = vec3(0.0); if (sky_beam.y > 0.0) {      // the beam as it is now: from the lens out through the cage, before its bars too; it thins with the way, and the wet air that goes through it is now thicker, now thinner
+		float dx = abs(rp.x - sky_beam.w), w_ = sky_beam.y + sky_beam.z * dx, q_ = (rp.y - sky_beam.x) / w_, g_ = 60.0 * sky_gone, mist = 0.5 + 0.24 * sin(rp.x * 0.0105 - g_ * 0.55 + 1.4 * sin(rp.x * 0.0041 + g_ * 0.21)) + 0.20 * sin(rp.x * 0.0230 + rp.y * 0.021 - g_ * 0.90 + 1.9 * sin(rp.x * 0.0073 - g_ * 0.33));
+		haze = sky_beam_c * exp(-q_ * q_) * smoothstep(66.0, 104.0, dx) * mix(1.0, smoothstep(470.0, 120.0, dx) * 0.9 + 0.30, 0.75) * (0.62 + 0.80 * mist) * max(m, smoothstep(215.0, 175.0, dx) * 0.55);
+	}
+	if (m < 0.01) { return clamp(col + haze * (1.0 - col), 0.0, 1.0); }
 	vec2 d = vec2(rp.x - 740.0, 300.0 - rp.y) / 652.0; vec3 b = sky_gain * sky_at(d, sky_gone, 0.0) + sky_shift - sky_at(d, 0.0, 1.0), c = vec3(0.0); float y = clamp(uv.y, 0.006, 0.994);
 	vec3 rest = (textureLod(sky_rest, uv, 0.0).rgb - 0.50196) * 0.5;      // painted clouds that the strips do not account for: taken out, or they stand still behind the others
 	for (int i = 0; i < 3; i++) { c += (textureLod(sky_does, vec2(uv.x, (y + float(i)) / 3.0), 0.0).rgb - 0.50196) * 2.0 * sky_how.y * b[i]; }
-	vec3 lo = min(col, sky_least), hi = max(col, sky_most);
-	return clamp(col + sky_soft(col + m * (c - rest), lo, hi) - sky_soft(col, lo, hi), 0.0, 1.0);
+	vec3 beam = vec3(0.0); if (sky_beam.y > 0.0) { float w_ = sky_beam.y + sky_beam.z * abs(rp.x - sky_beam.w), q_ = (rp.y - sky_beam.x) / w_; beam = m * sky_beam_c * exp(-q_ * q_); }      // (taken out first and laid over the clouds again: left in, it was too bright for any cloud to change it, and stood there as a pale bar with a blunt end)
+	vec3 v = max(col - beam, vec3(0.0)) - m * rest, lo = min(v, sky_least), hi = max(v, sky_most);      // (first, and whole: taken out together with the rest of the change, a bright place kept two thirds of its painted mottling, and it stood still)
+	return clamp(v + sky_soft(v + m * c, lo, hi) - sky_soft(v, lo, hi) + haze, 0.0, 1.0);
 }

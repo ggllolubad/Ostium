@@ -46,9 +46,38 @@ vec2 rained(vec2 fl) {
 	return s;
 }
 
+uniform int posts = 0;             // posts that stand in still water: their painted mirror is taken out like the lamps' (room_move.py), and this one is broken by the ripples. It had sides as straight as a ruler
+uniform vec4 post[16];             // where each stands (the painting's x), half as wide as, the row of its foot, the row its mirror ends
+uniform vec3 post_c[16];
+
+// The mirror of a post: slices that lie flat, each pushed to one side, a little under the foot and more the nearer they come to us; some are open water
+vec3 mirrored(vec3 c, vec2 rp) {
+	for (int i = 0; i < posts; i++) {
+		vec4 p = post[i]; float t = rp.y - p.z; if (t < -2.0 || rp.y > p.w + 4.0 || abs(rp.x - p.x) > p.y * 2.0 + 14.0) { continue; }
+		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), loose = smoothstep(0.0, 26.0 * (0.4 + near_), t), y_ = rp.y / (4.4 * sqrt(near_)) + 0.7 * (texture(ripples, vec2(rp.x / (60.0 * near_) + now * 0.03, now * 0.05 + float(i) * 0.31)).b - 0.5) - now * 0.26, r_ = floor(y_), f_ = fract(y_);
+		float a_ = chance(vec2(r_, 3.0 + float(i))), b_ = chance(vec2(r_, 7.0 + float(i))), a2 = chance(vec2(r_ + 1.0, 3.0 + float(i))), b2 = chance(vec2(r_ + 1.0, 7.0 + float(i))), k_ = smoothstep(0.80, 1.0, f_);
+		float push = mix((a_ - 0.5) * 2.0 + 0.5 * sin(now * (0.8 + b_) + a_ * 40.0), (a2 - 0.5) * 2.0 + 0.5 * sin(now * (0.8 + b2) + a2 * 40.0), k_) * (0.30 + 1.25 * loose) * (1.8 + 0.66 * p.y);
+		float wide = p.y * (1.0 - 0.30 * loose * mix(b_, b2, k_)), side = smoothstep(0.9, -0.9, abs(rp.x + push - p.x) - wide), open_ = smoothstep(0.30 * loose + 0.02, 0.30 * loose - 0.10, abs(f_ - 0.5) * 2.0 * (0.35 + 0.65 * b_)) * step(0.02, loose);
+		float a = side * (1.0 - 0.85 * open_) * smoothstep(-1.0, 0.5, t) * smoothstep(p.w + 3.0, p.w - 0.25 * (p.w - p.z), rp.y) * mix(0.92, 0.62, loose);
+		c = mix(c, post_c[i] * (0.86 + 0.28 * smoothstep(-1.0, 1.0, (rp.x + push - p.x) / p.y)), a);
+	}
+	return c;
+}
+
+vec3 footed(vec3 c, vec2 rp) {      // and where each goes in: a dark wet rim, and a broken line of light that rides up and down round it
+	for (int i = 0; i < posts; i++) {
+		vec4 p = post[i]; float u = (rp.x - p.x) / (p.y * 1.55); if (abs(u) > 1.0 || abs(rp.y - p.z) > 12.0) { continue; }
+		float curve = p.z + 0.30 * p.y * sqrt(max(1.0 - u * u, 0.0)) - 0.06 * p.y + 0.5 * sin(now * 1.3 + float(i)), y = rp.y - curve, k = clamp(p.y / 9.0, 0.35, 1.0);
+		c = mix(c, c * 0.45, 0.8 * smoothstep(2.6 * k, 0.0, abs(y + 1.2 * k)) * smoothstep(0.72, 0.60, abs(u)));
+		c = mix(c, max(c, pale * 0.9), 0.75 * smoothstep(1.1 * k, 0.3 * k, abs(y - 0.9 * k)) * smoothstep(0.42, 0.60, texture(ripples, vec2(rp.x / 40.0 + now * 0.05, 0.37 * float(i) + now * 0.03)).b) * smoothstep(1.0, 0.7, abs(u)));
+	}
+	return c;
+}
+
 vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
 	vec3 was = c; bool lamps = lamp.r > 0.0;
 	if (lamps) { c = mix(c, calm * 0.80, smoothstep(0.18, 0.31, lit)); }      // the painter's still picture of the lamp is out of the water
+	if (posts > 0) { c = mirrored(c, rp); }
 	float z = 1.2 * 652.0 / max(rp.y - 300.0, 4.0);
 	vec2 fl = vec2((rp.x - 740.0) * z / 652.0, z);
 	vec4 f = textureLod(flow_map, vec2(rp.x / 1480.0, (rp.y - 300.0) / 324.0), 0.0);
@@ -115,7 +144,7 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
 	// the water draws back from the mud and comes over it again: a wet dark line along the shore
 	float lap = smoothstep(0.075 + 0.03 * sin(q.y * 2.3 + q.x * 3.0 + now * 1.4), 0.0, f.b);
 	w *= 1.0 - 0.20 * lap;
-	return mix(was, w, smoothstep(0.15, 0.85, cov));
+	return posts > 0 ? footed(mix(was, w, smoothstep(0.15, 0.85, cov)), rp) : mix(was, w, smoothstep(0.15, 0.85, cov));
 }
 
 float is_fall(vec2 rp) { return texture(move_map, rp / vec2(1480.0, 624.0)).g; }

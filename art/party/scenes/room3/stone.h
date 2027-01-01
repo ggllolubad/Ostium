@@ -36,7 +36,19 @@ static float timber(v3 p, v3 a, v3 b, float w, float h, float snapA, float snapB
     auto tri = [](float u) { return 1 - fabsf(fr(u) - .5f) * 2; }; auto sp1 = [&](float u, float n, int k) { return powf(tri(u * n + .13f * k), 1.15f) * (.35f + .65f * h1((int)floorf(u * n + .13f * k), k, (int)(seed * 7))); }; float k = .62f * sp1(y / h + 9 + .25f * z / w, 2.3f, 3) + .30f * sp1(z / w + 9, 1.8f, 5) + .20f * sp1(y / h + z / w * .6f + 9, 5.2f, 7); float c = 1.15f * (1 - fminf(k, 1)); e0 += snapA * h * 1.5f * c; e1 += snapB * h * 1.5f * c; }
   float fx = fmaxf(e0, e1); fx *= (fx == e0 ? snapA : snapB) > 0 ? .22f : .55f; float fy = fabsf(y) - h * .5f + adze + .02f * ss(.35f, .5f, fabsf(z) / w), fz = fabsf(z) - w * .5f + adze + chk + .02f * ss(.35f, .5f, fabsf(y) / h); return sqrtf(sq(fmaxf(fx, 0)) + sq(fmaxf(fy, 0)) + sq(fmaxf(fz, 0))) + fminf(fmaxf(fx, fmaxf(fy, fz)), 0); }
 // A heavy hanging seen in its own space: x across from the middle, y down from its rail (negative), z out. Deep folds from the top, a rotten hem.
-static float hanging(v3 p, float hw, float l, float fold, float rag, float seed, float &f) { float t = sat(-p.y / l), n = 6.2832f * fmaxf(1.f, floorf(hw * 2 / .28f)) / (hw * 2); f = fold * (.45f + .55f * t) * (sinf(p.x * n + seed + .5f * t * sinf(seed * 3)) * .7f + .35f * sinf(p.x * n * .53f + seed * 2)) + .05f * t * sinf(-p.y * 1.7f + seed);
+// CLOTH_T, 0 to 1: how far the air has gone through it (Cole, 2027-01-01: cloth can ripple; tools/art/room_cloth.py draws it at so many places of the way, and the last goes over into the first). Waves run down
+// it, larger toward the hem, and its foot goes to and fro. CLOTH_K: how hard.
+#ifdef CLOTH_T
+#ifndef CLOTH_K
+#define CLOTH_K 1.f
+#endif
+static float clothX(float down, float t, float seed) { const float T = 6.2832f * CLOTH_T; return CLOTH_K * (.050f * t * t * sinf(T + seed * 1.9f) + .058f * t * sinf(down * 3.6f - T + seed)); }
+static float clothZ(float x, float down, float t, float seed) { const float T = 6.2832f * CLOTH_T; return CLOTH_K * powf(t, 1.2f) * (.050f * sinf(down * 3.6f - T + x * 2.2f + seed + 1.57f) + .014f * sinf(down * 6.3f - 2 * T - x * 5.f + seed) + .05f * sinf(T + seed * 1.9f + 1.1f)); }
+#else
+static float clothX(float, float, float) { return 0; }
+static float clothZ(float, float, float, float) { return 0; }
+#endif
+static float hanging(v3 p, float hw, float l, float fold, float rag, float seed, float &f) { float t = sat(-p.y / l); p.x -= clothX(-p.y, t, seed); float n = 6.2832f * fmaxf(1.f, floorf(hw * 2 / .28f)) / (hw * 2); f = fold * (.45f + .55f * t) * (sinf(p.x * n + seed + .5f * t * sinf(seed * 3)) * .7f + .35f * sinf(p.x * n * .53f + seed * 2)) + .05f * t * sinf(-p.y * 1.7f + seed) + clothZ(p.x, -p.y, t, seed);
   float hem = rag * (.5f * ns(V(p.x * 5, seed, 0)) + .35f * ns(V(p.x * 17, seed, 3)) + .5f * fabsf(ns(V(p.x * 2.1f, seed, 7)))), a = fabsf(p.x) - hw * (1 - .06f * t) + .02f * ns(V(p.y * 6, seed, 1)) * rag * 3; float hole = rag > .15f ? .10f - (ns(V(p.x * 3.1f, p.y * 2.3f, seed)) - .45f - .1f * (1 - t)) * -.25f : 1; (void)hole;
   float b = fmaxf(p.y, -p.y - l + hem); return fmaxf(fmaxf(fabsf(p.z - f) - .011f, a), b) * .55f; }
 // ---- what the sea leaves
