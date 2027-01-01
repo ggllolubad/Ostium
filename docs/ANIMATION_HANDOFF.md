@@ -93,7 +93,7 @@ lining is one stiff board; the Pursuivant's head cannot come down to the stock (
    places on the haft their arm can reach, in rig px: Warden n [168, 300], Rodwarden f [113, 440], Road-Warden f [122, 610], Hollow Wanderer f [72, 235], Skywreck Knight f [170, 350], Stopped Pilgrim f [113, 270], Puppet Host f [80, 250].
 4. A joint that still turns too fast, 20 clips (check JUMP), chiefly crabs' and the Familiar's legs as they step back; a weapon against its own arm, 6 (check ARM).
 5. The 27 path figures were seen only through their heroes' new idles, not one by one.
-6. Final elbow and grip polish waits for each figure's 3D version on `art-3d`. Skip the Thorn Knight. Do not rename joints, or tie a motion to layer names or picture sizes.
+6. What only a 3D figure can cure passes as **"A- for now"** under the five conditions of `art/process/GRADING.md` section 0a, and goes on the Hub's list `waits-for-3d`. Final elbow and grip polish waits for each figure's 3D version on `art-3d`. Skip the Thorn Knight. Do not rename joints, or tie a motion to layer names or picture sizes.
 
 First import on a fresh machine: about 50 minutes for 30,000 files, and it begins again if it is stopped. Let it run (no time limit) before anything else; afterwards an import takes 15 seconds.
 
