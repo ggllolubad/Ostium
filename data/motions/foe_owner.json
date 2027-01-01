@@ -697,11 +697,11 @@
     "t": 0.58,
     "e": "io",
     "b": {
-     "torso": 3,
-     "head": 8,
-     "coat": -3,
-     "upperarm_n": -78.9,
-     "forearm_n": 58.6,
+     "torso": -8,
+     "head": -8,
+     "coat": 3,
+     "upperarm_n": -41.4,
+     "forearm_n": 32.4,
      "hand_n": -30
     }
    },
@@ -709,11 +709,11 @@
     "t": 0.74,
     "e": "lin",
     "b": {
-     "torso": 4,
-     "head": 10,
-     "coat": -3,
-     "upperarm_n": -80.8,
-     "forearm_n": 58.6,
+     "torso": -8,
+     "head": -8,
+     "coat": 3,
+     "upperarm_n": -39.0,
+     "forearm_n": 27.0,
      "hand_n": -30
     }
    },

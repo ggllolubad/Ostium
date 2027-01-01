@@ -1157,6 +1157,7 @@
   ],
   "still": 1.0,
   "plant": true,
+  "stand": true,
   "impact": 0.435,
   "fx": "melee",
   "strike": {

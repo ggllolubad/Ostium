@@ -670,6 +670,7 @@
   ],
   "still": 1.0,
   "plant": true,
+  "stand": true,
   "impact": 0.52,
   "fx": "crush",
   "strike": {

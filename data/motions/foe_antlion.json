@@ -182,6 +182,16 @@
   ],
   "still": 1.0,
   "plant": true,
+  "hide": [
+   [
+    0.22,
+    0.88,
+    [
+     "@leg_n1",
+     "@leg_n2"
+    ]
+   ]
+  ],
   "impact": 0.56,
   "fx": "crush",
   "stand": true,
@@ -675,6 +685,16 @@
   ],
   "still": 1.0,
   "plant": true,
+  "hide": [
+   [
+    0.22,
+    0.88,
+    [
+     "@leg_n1",
+     "@leg_n2"
+    ]
+   ]
+  ],
   "impact": 0.44,
   "fx": "ward",
   "top": 0.16,
