@@ -917,6 +917,21 @@ def grown(S, R, r, w, x, y, o, P, tg, t, top, up):
         S.stains.append((x, y + 0.3, RZ, 1.0, 0.45, '#26301f'))
 
 
+def ice(S):
+    """the sheet of ice that has run out from under the great door over the flags"""
+    S.add(grid(lambda u, v: ((u - .5) * 2.7, 0.006 + 0.022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + 0.7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - 0.012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > 0.72 + 0.3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - 0.95 + v * 1.0), 44, 26), 'sheet', '#74889e', '#566f8c', (0, 0, 0, 0.7), shine=0.5, ink=0.35)
+    # the sheet of ice before it ends in feathers, and is cracked where it was walked on: one flat light shape with a cut edge read as spilt milk (round 4)
+    fl, rf = [], rng(41)
+    for k in range(150):
+        a = rf.random() * 6.2832; d = rf.uniform(.66, 1.06) if k % 5 else rf.uniform(0, .6); q = A((np.cos(a) * 1.32 * d, RZ - .45 + np.sin(a) * .49 * d)); l = rf.uniform(.035, .105); a0 = a + rf.normal() * .5
+        if q[1] > RZ - .03: continue
+        for j in range(3 + int(rf.integers(3))):
+            t_ = a0 + (j - 2) * .36; e = q + A((np.cos(t_), np.sin(t_) * .8)) * l * rf.uniform(.6, 1.1); nx = A((-np.sin(t_), np.cos(t_))) * l * .085; m = (q + e) / 2
+            fl.append(Mesh([(q[0], .034, q[1]), (m[0] + nx[0], .041, m[1] + nx[1]), (e[0], .030, e[1]), (m[0] - nx[0], .041, m[1] - nx[1])], [[0, 1, 2], [0, 2, 3]], crease=-1))
+    fl = add(fl); fl.one(); S.add(fl, 'sheet', '#9ab0c8', '#6c88a8', (0, 0, 0, .6), shine=.5, ink=.40)
+    S.add(add([tube(smooth_path([(x0, .032, z0), (x0 + dx * .4 + .03, .033, z0 + dz * .5), (x0 + dx, .032, z0 + dz)], 6), .0022, 4) for x0, z0, dx, dz in ((-.25, RZ - .30, -.46, -.26), (-.42, RZ - .47, .05, -.24), (.10, RZ - .25, .52, -.34), (.36, RZ - .42, .34, .10), (-.02, RZ - .50, .18, -.30))]), 'plain', '#3a4c60', shadow=False, ink=.3)
+
+
 def sealed_door(S, R, o):
     F = face_place()
     P = lambda m: m.place(*F)
@@ -983,17 +998,7 @@ def sealed_door(S, R, o):
         l = 0.08 + 0.26 * rr.random() ** 2
         ic.append(lathe([(0.0001, -l), (0.007, -l * .6), (0.018, 0), (0.0001, 0.01)], 7).move(x, yt - 0.0, -0.05 + 0.05 * rr.random()))
     S.add(P(add(ic)), 'glass', '#b0cce4', p=(0.14,), shine=0.9, ink=0.7)
-    S.add(grid(lambda u, v: ((u - .5) * 2.7, 0.006 + 0.022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + 0.7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - 0.012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > 0.72 + 0.3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - 0.95 + v * 1.0), 44, 26), 'sheet', '#74889e', '#566f8c', (0, 0, 0, 0.7), shine=0.5, ink=0.35)
-    # the sheet of ice before it ends in feathers, and is cracked where it was walked on: one flat light shape with a cut edge read as spilt milk (round 4)
-    fl, rf = [], rng(41)
-    for k in range(150):
-        a = rf.random() * 6.2832; d = rf.uniform(.66, 1.06) if k % 5 else rf.uniform(0, .6); q = A((np.cos(a) * 1.32 * d, RZ - .45 + np.sin(a) * .49 * d)); l = rf.uniform(.035, .105); a0 = a + rf.normal() * .5
-        if q[1] > RZ - .03: continue
-        for j in range(3 + int(rf.integers(3))):
-            t_ = a0 + (j - 2) * .36; e = q + A((np.cos(t_), np.sin(t_) * .8)) * l * rf.uniform(.6, 1.1); nx = A((-np.sin(t_), np.cos(t_))) * l * .085; m = (q + e) / 2
-            fl.append(Mesh([(q[0], .034, q[1]), (m[0] + nx[0], .041, m[1] + nx[1]), (e[0], .030, e[1]), (m[0] - nx[0], .041, m[1] - nx[1])], [[0, 1, 2], [0, 2, 3]], crease=-1))
-    fl = add(fl); fl.one(); S.add(fl, 'sheet', '#9ab0c8', '#6c88a8', (0, 0, 0, .6), shine=.5, ink=.40)
-    S.add(add([tube(smooth_path([(x0, .032, z0), (x0 + dx * .4 + .03, .033, z0 + dz * .5), (x0 + dx, .032, z0 + dz)], 6), .0022, 4) for x0, z0, dx, dz in ((-.25, RZ - .30, -.46, -.26), (-.42, RZ - .47, .05, -.24), (.10, RZ - .25, .52, -.34), (.36, RZ - .42, .34, .10), (-.02, RZ - .50, .18, -.30))]), 'plain', '#3a4c60', shadow=False, ink=.3)
+    ice(S)
     # the old eye in the keystone, cut long ago and rubbed nearly out
     k = add([plate([(-0.15, 0), (-0.07, 0.055), (0, 0.07), (0.07, 0.055), (0.15, 0), (0.07, -0.055), (0, -0.07), (-0.07, -0.055)], 0.02, 0.006).scale(1, 1, -1).move(0, 3.13, 0.118), ball(0.032, 0.032, 0.02, 12).move(0, 3.13, 0.118)])
     S.add(P(k), 'stone', '#787c88', '#565a66', (0.2, 0.4, 0))

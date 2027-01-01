@@ -3,8 +3,8 @@
 import json, os
 import numpy as np
 from PIL import Image, ImageFilter
-ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..')); W, H = 768, 248
-PICK = dict(drowned=0, mire=0, baths=0, pits=1, foundry=0, coast=0, fleet=0, rime=0, barrow=0, hive=0, spire=0, silence=0, pyre=1, garden=0, sky=1)      # which of its rooms says most of it
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../..')); W, H = 1152, 372
+PICK = dict(drowned=0, mire=0, baths=0, pits=1, foundry=0, coast=0, fleet=0, rime=0, barrow=0, hive=0, spire=0, silence=2, pyre=0, garden=0, sky=2)      # which of its rooms says most of it; none with a black sun, a great eye or a moon in it: bent round the turn they were ovals that read as eyes (round 4)
 if __name__ == '__main__':
     J = json.load(open(ROOT + '/data/worlds.json')); J = J.get('worlds', J); order = json.load(open(ROOT + '/data/story.json'))['order']; S = Image.new('RGB', (W * 3, H * 5))
     for i, w in enumerate(order):

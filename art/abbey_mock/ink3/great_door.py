@@ -70,7 +70,10 @@ def _door(S, R, o):
         S.add(P(sill_floor()), 'stone', '#4c4e5c', '#363846', (.5, .4, .5))
         S.add(P(box(-.9, .9, 0, 3.0, -.40, -.32)), 'plain', '#0a0c10', ink=0); ys = np.linspace(.03, 2.94, 90); w_ = .0016 + .0052 * np.clip(noise(np.stack([ys * 3.1, 0 * ys, 0 * ys], -1), 4) * .5 + .5 + .25 * np.sin(ys * 2.1), 0, 1) ** 1.6 * (1 - .6 * np.abs(ys / 1.5 - 1) ** 2); S.add(P(add([plate(np.concatenate([np.stack([-w_, ys], 1), np.stack([w_ * .8, ys], 1)[::-1]]), .006).move(0, 0, -.230), box(-.80, .80, .008, .018, -.235, -.225)])), 'emit', SET.get('seam', '#9ad0ff'), p=(SET.get('glow', 1.3),), shadow=False, ink=0)
     C = [links(p, k, None, True) if not isinstance(p, tuple) else links(p[0], k, p[1], True) for k, p in enumerate(SET['chains'] if SET['chains'] is not None else [hung(k) for k in range(6)])]; C = [c for c in C if c is not None]
-    for e in [q for ab in ENDS for q in ab] if SET['bolts'] else []: C += [lathe([(.052, 0), (.055, .012), (.030, .020), (.018, .03)], 12).rot('x', 90).move(*e, .098), tube([(e[0] + np.cos(q) * .042, e[1] + np.sin(q) * .042, .135) for q in np.linspace(0, 6.28, 13)[:-1]], .011, 6, closed=True)]; C[-1].T = C[-1].V.copy()
+    for i_, e in enumerate([q for ab in ENDS for q in ab] if SET['bolts'] else []):
+        C += [lathe([(.052, 0), (.055, .012), (.030, .020), (.018, .03)], 12).rot('x', 90).move(*e, .098)]
+        if SET.get('torn') and SET['torn'][i_]: C += [tube([(e[0] - .004, e[1] - .002, .120), (e[0] + .010, e[1] - .016, .148)], .0105, 6)]; continue      # the ring has gone with its chain, its pin is snapped
+        C += [tube([(e[0] + np.cos(q) * .042, e[1] + np.sin(q) * .042, .135) for q in np.linspace(0, 6.28, 13)[:-1]], .011, 6, closed=True)]; C[-1].T = C[-1].V.copy()
     if C: pr.iron(S, P(add(C)), .12, ('#5a5c66', '#54392c'), .4, ink=.75, hs=26) if not SET['near'] else S.add(P(add(C)), 'iron', '#666a76', '#4c3a30', (.05, 5, .55), shine=.55, gloss=11, ink=.8)
     L = SET['lock'] or dict(at=LOCK, rot=(0, 0, 0), up=0.)
     if L != 'gone':
@@ -113,15 +116,15 @@ def frost(S, P, th, hinge):
         else: lf[1 if q[0] > 0 else -1] += F_                                            # what grew on the leaves goes with them
     fm = add(fr); fm.one(); S.add(P(fm), 'plain', '#748aa2', '#5c7189', shine=.25, ink=0)
     for s_, F_ in lf.items(): fm = add(F_); fm.one(); S.add(hinge(fm, s_), 'plain', '#748aa2', '#5c7189', shine=.25, ink=0)
-    for k in range(15): x = (k / 14 - .5) * 1.5; yt = 2.95 - (abs(x) / .8) ** 1.7 * 1.12; l = .08 + .26 * rr.random() ** 2; ic.append(lathe([(.0001, -l), (.007, -l * .6), (.018, 0), (.0001, .01)], 7).move(x, yt, -.05 + .05 * rr.random()))
-    S.add(P(add(ic)), 'glass', '#b0cce4', p=(.14,), shine=.9, ink=.7)
-    S.add(grid(lambda u, v: ((u - .5) * 2.7, .006 + .022 * np.sin(np.pi * u) * np.sin(np.pi * v) * (1 + .7 * noise(np.stack([u * 14, v * 9, 0 * u], -1), 2)) - .012 * ((2 * u - 1) ** 2 + (2 * v - 1) ** 2 > .72 + .3 * noise(np.stack([u * 6, v * 5, 0 * u + 3], -1), 5)) * 2, RZ - .95 + v * 1.0), 44, 26), 'sheet', '#74889e', '#566f8c', (0, 0, 0, .7), shine=.5, ink=.35)
+    for k in range(0 if SET['near'] else 15): x = (k / 14 - .5) * 1.5; yt = 2.95 - (abs(x) / .8) ** 1.7 * 1.12; l = .08 + .26 * rr.random() ** 2; ic.append(lathe([(.0001, -l), (.007, -l * .6), (.018, 0), (.0001, .01)], 7).move(x, yt, -.05 + .05 * rr.random()))
+    if ic: S.add(P(add(ic)), 'glass', '#b0cce4', p=(.14,), shine=.9, ink=.7)      # (so near, one hung before a jamb with nothing over it)
+    RC.ice(S)
     k = add([plate([(-.15, 0), (-.07, .055), (0, .07), (.07, .055), (.15, 0), (.07, -.055), (0, -.07), (-.07, -.055)], .02, .006).scale(1, 1, -1).move(0, 3.13, .118), ball(.032, .032, .02, 12).move(0, 3.13, .118)]); S.add(P(k), 'stone', '#787c88', '#565a66', (.2, .4, 0))
     c, u = SET.get('light', ('#a8d4ff', 1.)); S.lamp((0, .35, RZ - .35), c, .55 * u, .12, 4, .7); S.lamp((0, 2.2, RZ - .45), c, .28 * u, .12, 3, .7); S.glows.append(((0, 1.35, RZ - .3), .8, SET.get('air', '#7ab0e8'), .06))
 
 
 SWIRL = '#8f7dff'
-def put(**k): SET.update(dict(open=0., lock=None, chains=None, key=None, bolts=True, bits=None, near=False, air='#7ab0e8', light=('#a8d4ff', 1.), glow=1.3, seam='#9ad0ff')); SET.update(k); RC.sealed_door = door
+def put(**k): SET.update(dict(open=0., lock=None, chains=None, key=None, bolts=True, bits=None, near=False, air='#7ab0e8', light=('#a8d4ff', 1.), glow=1.3, seam='#9ad0ff', torn=None)); SET.update(k); RC.sealed_door = door
 def opened(**k): put(**{**dict(open=1., lock='gone', chains=[], air=SWIRL, light=(SWIRL, 1.6)), **k})
 
 
@@ -258,12 +261,13 @@ def state(f):
     q = dict()
     s = max(min(f, PULL) - SPRING, 1.); up = .055; t = max(0, s - 2) / FPS; y = LOCK[1] - 4.9 * t * t; z = LOCK[2] + .55 * t; T = (2 * (LOCK[1] - REST) / 9.8) ** .5
     floor = REST; yy = max(y, floor); bounce = 0 if t < T else .07 * abs(np.sin((t - T) * 11)) * np.exp(-(t - T) * 8); tl = min(t / T, 1); roll = 0 if t < T else 9 * np.sin((t - T) * 11) * np.exp(-(t - T) * 8)                # it lands on its back, the key still in it
-    at = (.10 * tl, yy + bounce, min(z, LOCK[2] + .27) + .10 * tl); rot = (-46 * tl + roll, 0, -14 * tl); turn_ = 74 * tl
+    at = (.10 * tl, yy + bounce, min(z, LOCK[2] + .27) + .10 * tl); rot = (-74 * tl + roll, 0, -14 * tl); turn_ = 74 * tl
+    let_ = [.55, .72, .95, .62, .84, 1.02]; q['torn'] = [(min(f, PULL) - SPRING) / FPS >= l_ + 3 / FPS for l_ in let_]
     q['lock'] = dict(at=at, rot=rot, up=up, roll=turn_); q['key'] = (0., -90.); q['chains'] = simulate()[int(round(2 * max(0, min(f, PULL) - SPRING)))] if f < PULL else pulled()[int(round(2 * (f - PULL)))]
     if f >= PULL:                                                                        # the lock goes first: it skids to the sill, is off the floor, and tumbles in
         w = (f - PULL) / 17.
         if w >= 1: q['lock'] = 'gone'
-        else: a_ = way(at, w, 0, .95); a_[1] = max(a_[1], REST + .06 * min(1, w * 3)) if a_[2] > -1.2 else a_[1]; q['lock'] = dict(at=tuple(a_), rot=(-46 - 300 * w ** 2.2, 200 * w ** 2.0, -14 - 120 * w), roll=turn_, up=up, k=FADE(a_[2]))
+        else: a_ = way(at, w, 0, .95); a_[1] = max(a_[1], REST + .06 * min(1, w * 3)) if a_[2] > -1.2 else a_[1]; q['lock'] = dict(at=tuple(a_), rot=(-74 - 300 * w ** 2.2, 200 * w ** 2.0, -14 - 120 * w), roll=turn_, up=up, k=FADE(a_[2]))
         q['bits'] = splinters(f - PULL)
     v = min(1, max(0, f - FALL) / 14.); q['glow'] = 1.3 + 1.2 * v; q['seam'] = RC.mixc('#9ad0ff', 1 - .15 * v); m_ = float(ease((f - OPEN + 7) / 12.))      # the light behind it turns from the frost's to the swirl's before it opens, not at one stroke
     o_ = float(ease((f - OPEN + 1) / (SHUT - OPEN + 1.)) ** 1.15) if f >= OPEN else 0.; q['light'] = (geo_mix('#a8d4ff', SWIRL, m_), 1. - .35 * m_ + 1.1 * o_); q['air'] = geo_mix('#7ab0e8', SWIRL, m_); q['swirl'] = o_
@@ -271,6 +275,9 @@ def state(f):
     return q
 CAM = tc.Cam(cx=0., cz=9.75, E=1.55, HZ=520., FL=960., th=0., ph=0.)
 NCAM = tc.Cam(cx=-.50, cz=14.0 - 1.42, E=1.70, HZ=490., FL=1230., th=np.arctan2(.55, 1.26), ph=.235)
+def wicks_():
+    """where the candles of the last scene burn on the stage: x, y, how high a flame, stage px"""
+    return [[*(round(float(v), 1) for v in CAM.stage(A(p, float))), round(float(h * CAM.scale(A(p, float))), 1)] for p, h in WICKS if p[1] < 1. and p[2] > RZ - 2.5]
 def near_scene(n, bare=False):
     """bare: the lock as it hangs, no key and no hand: what the near frames are laid over"""
     import menus_mock as mm
@@ -279,9 +286,13 @@ def near_scene(n, bare=False):
     put(near=True, **q_); S = mm.church(NCAM); S.moonl = None; S.gone = [(-1.6, 1.6, -.1, 2.2, RZ - 2.6, RZ - .95)]
     S.lamps = [l for l in S.lamps if not (abs(abs(l['p'][0]) - 1.06) < .1 and 1.2 < l['p'][1] < 1.6)]; S.glows = []; S.lamps = [l for l in S.lamps if abs(l['p'][0]) < 1.3 and l['p'][2] > RZ - 1.]
     S.lamp((-.75, 2.05, RZ - 1.35), '#ffc48a', 1.0, .06, 8, .42); S.lamp((.95, 1.75, RZ - 1.0), '#ffb060', .20, .06, 6, .7); S.lamp((.25, .5, RZ - .75), '#7fb4ff', .16, .06, 6, .7); S.amb = (.016, .019, .030); S.expo, S.vig, S.focus = 1.42, .8, (0, .04); return S
+WICKS = []
 def scene(f):
     import menus_mock as mm
-    f = B0 + f / 2; q_ = state(f); geo._pid[0] = 1; put(**q_); S = mm.church(CAM); o = SET['open']; S.moonl = None                    # whatever state() makes of its own is made before the count begins
+    f = B0 + f / 2; q_ = state(f); geo._pid[0] = 1; put(**q_); WICKS.clear(); fl = pr.flame; pr.flame = lambda S, p, h=.04, *a, **k: WICKS.append((tuple(p), float(h)))      # the game sets its own flames, that burn
+    try: S = mm.church(CAM)
+    finally: pr.flame = fl
+    o = SET['open']; S.moonl = None                    # whatever state() makes of its own is made before the count begins
     S.lamps = [l for l in S.lamps if not (abs(abs(l['p'][0]) - 1.06) < .1 and 1.2 < l['p'][1] < 1.6)]; S.glows = [q for q in S.glows if not (abs(q[0][0]) < 1.6 and q[0][1] > .8 and q[0][2] < RZ - 1.2 and q[0][1] < 2)]; S.gone = [(-1.6, 1.6, -.1, 2.2, RZ - 2.0, RZ - 1.25)]
     S.lamp((-1.5, 2.3, RZ - 3.2), '#ffc48a', 1.5, .10, 8, .42); S.lamp((1.7, .5, RZ - 1.9), '#ffb060', .6, .06, 6, .7); S.amb = (.013, .016, .026); S.expo, S.vig, S.focus = 1.42, .8, (0, .04)
     if o:
@@ -316,8 +327,9 @@ def ship(which, f0, f1, sc=1.25, spp=.6):
             d = np.minimum(np.minimum(x, w - 1 - x) / 1.7, np.minimum(y, h - 1 - y)) / (46 * sc); e = np.clip(d, 0, 1); al = al * e * e * (3 - 2 * e)
             if f < STILL: al = al * apart(im, still, sc)
         save(im, al, os.path.join(O, ('n_%02d' if near else 'u_%03d') % f + '.webp'))
+    if near and os.path.exists(os.path.join(O, 'unlock.json')): return          # the wide shot's jobs write it: they know where the candles burn
     b = lambda w: [w[0], w[1], w[2] - w[0], w[3] - w[1]]; k = lambda v: (v - B0) * 2
-    json.dump(dict(fps=24, near=NN, n=N, nbox=b(NWIN), box=b(WINDOW), swirl=[632, 232, 336, 572], into=37, turn=43, spring=53, fall=k(FALL), open=k(OPEN), wide=k(SHUT), pull=k(PULL)), open(os.path.join(O, 'unlock.json'), 'w'))
+    json.dump(dict(fps=24, near=NN, n=N, nbox=b(NWIN), box=b(WINDOW), swirl=[632, 232, 336, 572], into=37, turn=43, spring=53, fall=k(FALL), open=k(OPEN), wide=k(SHUT), pull=k(PULL), **(dict(wicks=wicks_()) if WICKS else {})), open(os.path.join(O, 'unlock.json'), 'w'))
 
 
 if __name__ == '__main__':
