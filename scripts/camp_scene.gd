@@ -54,6 +54,8 @@ var fire: CampFire
 var fire_at := Vector3.ZERO
 var seats: Array = []                   # CampSeat, one for each of those who sit there, in their order
 var spots: Array = []                   # and which of SEATS each has
+var chairs: Array = []                  # other places than SEATS, when something else stands in the middle (StopPage)
+var taken: Array = []                   # and which of them are taken, in place of FILL
 var laid: Array = []                    # CampThing
 var cloths := {}
 var ground: Node2D
@@ -309,9 +311,9 @@ func sit(hs: Array) -> void:
 			s.shade.queue_free()
 		s.queue_free()
 	seats = []
-	spots = places_for(hs)
+	spots = places_for(hs, taken)
 	for i in hs.size():
-		var at: Vector2 = SEATS[spots[i]]
+		var at: Vector2 = chair(spots[i])
 		var s := CampSeat.new()
 		folk.add_child(s)
 		var f := far.see(fire_at)
@@ -321,6 +323,9 @@ func sit(hs: Array) -> void:
 		seats.append(s)
 		_cast(s, at, f)
 	see(u)
+
+func chair(k: int) -> Vector2:
+	return chairs[k] if k < chairs.size() else SEATS[k]
 
 ## The soft shadow someone throws on the ground, away from the light.
 func _cast(s: CampSeat, at: Vector2, light: Vector2) -> void:
@@ -335,9 +340,9 @@ func _cast(s: CampSeat, at: Vector2, light: Vector2) -> void:
 	s.shade = t
 	ground.add_child(t)
 
-static func places_for(hs: Array) -> Array:
+static func places_for(hs: Array, only := []) -> Array:
 	var n := mini(hs.size(), 4)
-	var open: Array = FILL[n]
+	var open: Array = FILL[n] if only.is_empty() else only
 	var best: Array = open.duplicate()
 	var low := 1e9
 	for p in _orders(open):
@@ -370,14 +375,14 @@ static func _orders(a: Array) -> Array:
 
 ## The middle of someone as they sit there (their place is where the figure's own canvas has its middle).
 func middle_of(i: int) -> float:
-	return SEATS[spots[i]].x + (seats[i].wide.y - seats[i].wide.x) * 0.5
+	return chair(spots[i]).x + (seats[i].wide.y - seats[i].wide.x) * 0.5
 
 func place_of(i: int) -> Vector2:
-	return SEATS[spots[i]] - Vector2(0, lift)
+	return chair(spots[i]) - Vector2(0, lift)
 
 ## The hero's own cloth before them, in their calling's colour; `over`: the one the eye leans over (cloth_near).
-func spread(i: int, over := false) -> void:
-	var id := "cloth_near" if over else "cloth_%d" % spots[i]
+func spread(i: int, over := false, wide_ := false) -> void:            # wide_: spread out for a whole deck to lie on
+	var id := ("cloth_deck" if wide_ else "cloth_near") if over else "cloth_%d" % spots[i]
 	clear_cloth(id)
 	if not table().has(id):
 		return
@@ -387,7 +392,8 @@ func spread(i: int, over := false) -> void:
 	if lamp:                              # without a fire's red over them the dyes are duller, and darker
 		var g := c.get_luminance()
 		c = c.lerp(Color(g, g, g), 0.30) * 0.80
-	m.self_modulate = Color(c.r * 1.55, c.g * 1.55, c.b * 1.55)
+	var hi := 1.55 if not wide_ else 1.22                  # under so many cards it stays back
+	m.self_modulate = Color(c.r * hi, c.g * hi, c.b * hi)
 	m.set_meta("over", over)
 	cloths[id] = m
 	_light_on_top()

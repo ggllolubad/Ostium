@@ -11,13 +11,13 @@ from menus_mock import *
 import cv2
 from kit import split
 TAU = 2 * np.pi; R0 = .052; N = 20; FPS = 24; CRACK = 5
-WAX = {'plain': ('#b83a2c', None), 'copper': ('#6a2418', ('#ff9d58', '#a4501f')), 'silver': ('#a02c26', ('#e6ecf6', '#8a93a4')), 'gold': ('#98241f', ('#f6cc58', '#94691e')), 'black': ('#2a2028', ('#ffd45c', '#9c6c1a'))}
+WAX = {'plain': ('#b83a2c', None), 'copper': ('#6a2418', ('#ee8a48', '#8c4218')), 'silver': ('#a02c26', ('#d4dce8', '#747d90')), 'gold': ('#98241f', ('#eab53c', '#855a16')), 'black': ('#221a22', ('#f0bd44', '#8a5e14'))}
 noi = lambda P, s: geo.noise(np.asarray(P, float), s)
 
 
 def streak(V, seed, an=.62):
     """how much metal the dry brush left here: long thin runs along its stroke, broken where it lifted"""
-    c, s = np.cos(an), np.sin(an); a, b = V[:, 0] * c + V[:, 2] * s, -V[:, 0] * s + V[:, 2] * c; return .95 * noi(np.stack([a * 30, b * 620, 0 * a + seed], 1), 3) + .60 * noi(np.stack([a * 95, b * 1300, 0 * a + 5], 1), 4) + .50 * noi(np.stack([a * 26, b * 30, 0 * a + 9], 1), 7)
+    c, s = np.cos(an), np.sin(an); a, b = V[:, 0] * c + V[:, 2] * s, -V[:, 0] * s + V[:, 2] * c; return .80 * noi(np.stack([a * 34, b * 260, 0 * a + seed], 1), 3) + .40 * noi(np.stack([a * 90, b * 520, 0 * a + 5], 1), 4) + .55 * noi(np.stack([a * 30, b * 36, 0 * a + 9], 1), 7)
 
 
 def shape():
@@ -28,11 +28,12 @@ def raised():
     """what stands up on it: the lip where the die pressed the wax aside, the ring, the door with its handle"""
     y = .0150; T = np.linspace(0, TAU, 361)[:-1]; out = []
     out.append(tube(np.stack([np.cos(T) * R0 * (.90 + .03 * np.sin(T * 3 + 1)), y - .0012 + .0010 * np.sin(T * 4), np.sin(T) * R0 * (.90 + .03 * np.sin(T * 3 + 1))], 1), .0052 + .0012 * np.sin(T * 5 + 1), 26, closed=True))
-    out.append(tube(np.stack([np.cos(T) * R0 * .665, 0 * T + y, np.sin(T) * R0 * .665], 1), .0021, 14, closed=True))
-    w, h = R0 * .30, R0 * .46; t = np.linspace(0, np.pi, 16); P = np.concatenate([[(-w, -h)], [(-w, h * .25)], np.stack([-np.cos(t) * w, h * .25 + np.sin(t) * w * 1.05], 1)[1:-1], [(w, h * .25)], [(w, -h)]]); P = np.concatenate([P, P[:1]]); s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = np.linspace(0, s_[-1], 160)[:-1]; P = np.stack([np.interp(u, s_, P[:, 0]), np.interp(u, s_, P[:, 1])], 1); out.append(tube(np.stack([P[:, 0], 0 * P[:, 0] + y, P[:, 1]], 1), .0026, 14, closed=True))
-    for x in (-w * .34, w * .34): out.append(tube([(x, y - .0004, -h), (x, y - .0004, h * .25 + w * .90)], .0011, 6))
-    out.append(ball(.0030, .0026, .0030, 12).move(w * .62, y + .0006, -h * .08))
-    for k in range(12): an = k * TAU / 12 + .26; out.append(ball(.0017, .0015, .0017, 8).move(np.cos(an) * R0 * .775, y - .0002, np.sin(an) * R0 * .775))
+    out.append(tube(np.stack([np.cos(T) * R0 * .70, 0 * T + y, np.sin(T) * R0 * .70], 1), .0025, 14, closed=True))
+    w, h = R0 * .335, R0 * .50; t = np.linspace(0, np.pi, 16); P = np.concatenate([[(-w, -h)], [(-w, h * .25)], np.stack([-np.cos(t) * w, h * .25 + np.sin(t) * w * 1.05], 1)[1:-1], [(w, h * .25)], [(w, -h)]]); P = np.concatenate([P, P[:1]]); s_ = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; u = np.linspace(0, s_[-1], 160)[:-1]; P = np.stack([np.interp(u, s_, P[:, 0]), np.interp(u, s_, P[:, 1])], 1); out.append(tube(np.stack([P[:, 0], 0 * P[:, 0] + y, P[:, 1]], 1), .0034, 14, closed=True))
+    m = plate(P[::-1] * .90, .0040, .0006).rot('x', 90); m.move(0, y - .0012 - m.V[:, 1].max(), 0); out.append(m)                                   # the leaf of the door itself stands up too, so that the brush takes it
+    for x in (-w * .34, w * .34): out.append(tube([(x, y - .0004, -h), (x, y - .0004, h * .25 + w * .90)], .0015, 7))
+    out.append(ball(.0042, .0034, .0042, 12).move(w * .62, y + .0006, -h * .08))
+    for k in range(12): an = k * TAU / 12 + .26; out.append(ball(.0021, .0018, .0021, 9).move(np.cos(an) * R0 * .800, y - .0002, np.sin(an) * R0 * .800))
     return out
 
 
@@ -63,9 +64,9 @@ def build(fin, f):
             if not whole:
                 m = split(m, member(i))[0]
                 if m is None or not len(m.F): continue
-            P_.append((m, 'r' if mi < 2 or mi > 5 else 'd'))
-        c0 = A((*C[i], 0))[[0, 2, 1]] if not whole else A((0, 0, 0.)); d = c0 / max(np.linalg.norm(c0), 1e-6) if i else A((-.62, 0, -.78)); q_ = rng(40 + i); v = d * q_.uniform(.46, .70) + A((q_.normal() * .05, 0, q_.normal() * .05)); vy = q_.uniform(.95, 1.30); g = 7.5; T = 2 * vy / g; spin = q_.normal(size=3) * A((260, 200, 260)); s = min(t, T); u = max(0, t - T); slide = (1 - np.exp(-u * 14)) / 14; y = vy * s - .5 * g * s * s if t < T else .010 * abs(np.sin(u * 30)) * np.exp(-u * 16)
-        off = v * (s + slide * .7) + d * .0016 * k * (0 if whole else 1); fl = float(np.clip(t / T, 0, 1)); land = A((q_.uniform(-9, 9), 0, q_.uniform(-9, 9))) + (A((180, 0, 0)) if q_.random() < .22 else 0); rot = spin * s; rot = rot * (1 - fl ** 3) + land * fl ** 3 if t > 0 else A((0., 0, 0))
+            P_.append((m, 'l' if mi == 0 else 'r' if mi < 2 or mi > 6 else 'd'))
+        c0 = A((*C[i], 0))[[0, 2, 1]] if not whole else A((0, 0, 0.)); d = c0 / max(np.linalg.norm(c0), 1e-6) if i else A((-.62, 0, -.78)); q_ = rng(40 + i); v = d * q_.uniform(.26, .44) + A((q_.normal() * .05, 0, q_.normal() * .05)); vy = q_.uniform(1.05, 1.45); g = 8.5; T = 2 * vy / g; spin = q_.normal(size=3) * A((260, 200, 260)); s = min(t, T); u = max(0, t - T); slide = (1 - np.exp(-u * 14)) / 14; y = vy * s - .5 * g * s * s if t < T else .010 * abs(np.sin(u * 30)) * np.exp(-u * 16)
+        off = v * (s + slide * .7) + d * .0016 * k * (0 if whole else 1); fl = float(np.clip(t / T, 0, 1)); land = A((q_.uniform(-9, 9), 0, q_.uniform(-9, 9))) + (A((180, 0, 0)) if q_.random() < .60 else 0); rot = spin * s; rot = rot * (1 - fl ** 3) + land * fl ** 3 if t > 0 else A((0., 0, 0))
         lo = [None]
         def pose(m):
             m.move(*(-c0)).rot('y', float(rot[1])).rot('x', float(rot[0])).rot('z', float(rot[2])); return m
@@ -76,12 +77,12 @@ def build(fin, f):
         for (m, kd) in P_:
             if met is None: b.wax(m, wx, 9, 0, shine=.30, ink=.8); continue
             Q = Mesh(m.V.copy(), m.F); W0 = [None]
-            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = .20 if kd == 'r' else .62 if kd == 'd' else .74
+            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = .62 if kd == 'l' else .12 if kd == 'r' else .0 if kd == 'd' else .74
             hi = lambda V, K=key, MV=m.V, kd=kd, th=th: metal(V, K, MV, kd, th)
             bare_, gilt = split(m, hi)
             if bare_ is not None and len(bare_.F): b.wax(bare_, wx, 9, 0, shine=.30, ink=.8)
             if gilt is not None and len(gilt.F):                                   # and where the brush pressed hardest it is bright
-                ref = m.V.copy(); lo_, hi_ = split(gilt, lambda V, K=key, MV=ref, kd=kd, th=th: metal(V, K, MV, kd, th + 1.05))
+                ref = m.V.copy(); lo_, hi_ = split(gilt, lambda V, K=key, MV=ref, kd=kd, th=th: metal(V, K, MV, kd, th + 1.02))
                 if lo_ is not None and len(lo_.F): b.brass(lo_, 0, met, shine=1.8, gloss=26, ink=.25)
                 if hi_ is not None and len(hi_.F): b.brass(hi_, 0, (kit.mix(met[0], '#ffffff', .34), met[0]), shine=2.6, gloss=34, ink=0)
     b.whole = True
@@ -97,7 +98,7 @@ def metal(V, K, MV, kd, th):
     """> 0 where the metal took. V may be new points on a cut edge: they take the nearest known place"""
     if len(V) != len(MV) or not np.allclose(V[:4], MV[:4]):
         from scipy.spatial import cKDTree; K = K[cKDTree(MV).query(V)[1]]
-    st = streak(K, 1); top = np.clip((K[:, 1] - (.0150 if kd != 'w' else .0128)) / .0022, -1, 1); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; return st * 1.25 + (.62 * top - th if kd != 'w' else -.62 + .30 * np.clip((r_ - .62) / .3, 0, 1) + (-9 if True else 0) * (K[:, 1] < .0118))
+    st = streak(K, 1); top = np.clip((K[:, 1] - (.0150 if kd != 'w' else .0128)) / .0022, -1, 1); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; return st * .62 + (.55 * top + .48 - th if kd != 'w' else -.66 + .16 * np.clip((r_ - .62) / .3, 0, 1) + (-9 if True else 0) * (K[:, 1] < .0118))      # leaf on everything the die raised, broken where the brush lifted; of the flat wax only a fleck here and there
 
 
 CAM = dict(cx=0., cz=0.); LIGHT = dict(lamps=[[[-.75, 1.9, .55], '#ffc88a', 2.2, .07, .8], [[.8, 2.0, -.5], '#aebcd8', .55, .3, .5]], amb=[.085, .08, .08], expo=1.35, vig=0.0, focus=[0, 0])

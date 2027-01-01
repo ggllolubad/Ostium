@@ -17,11 +17,11 @@ void vertex() {
 
 void fragment() {
 	vec3 L = mapped ? texture(map, (at - map_rect.xy) / map_rect.zw).rgb : plain;
-	float ply = 0.5 + 0.5 * sin(UV.y * 25.0 + sin(UV.x * 90.0) * 0.8);
+	float px = max(fwidth(UV.y), 0.001);                                             // how much of the edge one pixel covers: single sheets are seen only where there is room for them
+	float ply = mix(0.5, 0.5 + 0.5 * sin(UV.y * 25.0 + sin(UV.x * 90.0) * 0.8), 1.0 - smoothstep(0.05, 0.13, px));
 	vec3 c = mix(vec3(0.44, 0.37, 0.27), vec3(0.80, 0.73, 0.58), 0.35 + 0.65 * ply);
 	float s = -dot(side.rg * 2.0 - 1.0, normalize(dir + vec2(1e-4)));
 	c *= (0.40 + 0.60 * L) * (0.74 + 0.34 * s);
-	c *= 1.0 - 0.75 * smoothstep(0.62, 1.0, UV.y);
-	c *= 1.0 - 0.55 * smoothstep(0.14, 0.0, UV.y);
-	COLOR = vec4(c * tint, side.a * smoothstep(1.0, 0.86, UV.y) * smoothstep(0.7, 2.4, 1.0 / max(fwidth(UV.y), 0.001)));      // thinner than a pixel or two it is no edge but a row of teeth: it fades
+	c *= 1.0 - 0.80 * smoothstep(0.30, 1.0, UV.y);
+	COLOR = vec4(c * tint, side.a * smoothstep(1.0, 1.0 - max(0.14, px * 1.5), UV.y) * smoothstep(0.7, 2.4, 1.0 / px));      // thinner than a pixel or two it is no edge but a row of teeth: it fades
 }

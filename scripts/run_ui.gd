@@ -3005,6 +3005,9 @@ var _shrine_busy := false
 func show_shrine() -> void:
 	Telemetry.where("descent: shrine")
 	_place_music("shrine")
+	if StopPage.on():
+		StopPage.shrine(self)
+		return
 	_screen("", "", STAGE_GROUND, true)
 	UiFlair.wipe(get_tree(), "shrine:%s" % Run.r.get("at", ""))
 	_shrine_busy = false
@@ -3321,6 +3324,9 @@ var _cache_pry_cb := Callable()          # the pry, for tests and shots
 func show_cache(n: Dictionary) -> void:
 	Telemetry.where("descent: cache")
 	_place_music("event")
+	if StopPage.on():
+		StopPage.cache(self, n)
+		return
 	var opened := n.has("cache_spoils")
 	_screen("", "", STAGE_GROUND, true)
 	UiFlair.wipe(get_tree(), "cache:%s" % Run.r.get("at", ""))
@@ -4556,7 +4562,7 @@ func show_reward() -> void:
 						Run.save()
 						show_reward())
 			else:
-				_strike_pick(h, "Cull the Deck", "Remove one card from %s's deck." % h.name,
+				_strike_pick(h, "Strike a Card", "Remove one card from %s's deck." % h.name,
 					func(cc): Telemetry.removed(h, cc, "cull"); next.call(), "Keep them all", next)
 		_:
 			next.call()

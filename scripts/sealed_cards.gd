@@ -149,10 +149,10 @@ func _card_at(cid: String, at: Vector2, wide: float, i: int, light: Dictionary) 
 	var fin := finish(cid)
 	var wax: Wax = null
 	if was:
-		var left := Wax.new().whole(fin, at, wide * 0.205, i)
+		var left := Wax.new().whole(fin, at, wide * 0.262, i)
 		left.gone(crumbs)
 	else:
-		wax = Wax.new().whole(fin, at, wide * 0.205, i)
+		wax = Wax.new().whole(fin, at, wide * 0.262, i)
 	lies.append([c, at, wide, cid, wax, yaw, p])
 	var r := Rect2(at - Vector2(wide, wide * 1.36) * 0.5, Vector2(wide, wide * 1.36))
 	var b := ui._btn("A sealed card" if not was else String(Data.CARDS[cid].name), r.position, r.size, func(): press(i), hits, "")
@@ -244,10 +244,13 @@ func _point(i: int) -> void:
 func _hold(i: int, cid: String) -> void:
 	_lower()
 	var q: Array = lies[i]
-	var sc := 1.95
+	var rows := lies.size() > 4                     # held up it leaves the other row in sight: what is still sealed there can be seen and pressed
+	var sc := 1.95 if not rows else 404.0 / UiCard.H
 	var r := Rect2(q[1] - Vector2(UiCard.W, UiCard.H) * sc * 0.5, Vector2(UiCard.W, UiCard.H) * sc)
 	r.position.x = clampf(r.position.x, 30.0, 1570.0 - r.size.x)
 	r.position.y = clampf(r.position.y, 122.0, 846.0 - r.size.y)          # under the title
+	if rows:
+		r.position.y = 118.0 if q[1].y < 480.0 else 850.0 - r.size.y
 	var cv: UiCard = ui._card(cid, r.position, sc)
 	cv.get_parent().remove_child(cv)
 	add_child(cv)
@@ -267,6 +270,8 @@ func _lower() -> void:
 	up_card = null
 
 func _leave(i: int) -> void:
+	if lies[i][4] != null and not lies[i][4].going:
+		lies[i][4].dull()
 	if up_card != null and is_instance_valid(up_card) and int(up_card.get_meta("of")) == i:
 		_lower()
 
@@ -322,7 +327,6 @@ class Wax extends Node2D:
 	var pic: Sprite2D
 	var frame := -1
 	var going := false
-	var _glints: Array = []
 	var seed_ := 0
 	func whole(f: String, at: Vector2, r: float, s: int) -> Wax:
 		fin = f
@@ -334,9 +338,6 @@ class Wax extends Node2D:
 		pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		add_child(pic)
 		show_frame(0)
-		if fin != "plain":
-			for i in 5:
-				_glints.append([Vector2.from_angle(s * 1.7 + i * 1.26) * r * [0.88, 0.66, 0.92, 0.5, 0.80][i], randf() * 5.0, 2.6 + randf() * 2.4])
 		return self
 	func show_frame(f: int) -> void:
 		if f == frame:
@@ -346,34 +347,13 @@ class Wax extends Node2D:
 		pic.texture = load(SealedCards.SEALS + "seal_%s_%02d.webp" % [fin, f])
 		pic.position = Vector2(q[0], q[1]) * rad
 		pic.scale = Vector2(q[2], q[3]) * rad / pic.texture.get_size()
-	## The metal catches the light of the candle, here and there.
-	func _process(dt: float) -> void:
-		if _glints.is_empty() or UiStyle.reduced_motion():
-			return
-		for g in _glints:
-			g[1] += dt
-			if g[1] > g[2]:
-				g[1] = 0.0
-		queue_redraw()
+	## Pointed at, it takes a little more of the light.
 	func glint() -> void:
-		for i in _glints.size():
-			_glints[i][1] = -0.07 * i
-	func _draw() -> void:
-		if frame > 5 or UiStyle.reduced_motion():
-			return
-		for g in _glints:
-			var t: float = g[1] / 0.42
-			if t > 0.0 and t < 1.0:
-				_star(g[0], rad * 0.30 * sin(t * PI), Color(1.0, 0.95, 0.80, sin(t * PI)))
-	func _star(p: Vector2, r: float, c: Color) -> void:
-		if r < 0.5:                                             # too small to be a shape
-			return
-		for a in [0.0, PI * 0.5]:
-			var d := Vector2.from_angle(a + 0.12)
-			var n := d.orthogonal()
-			var k: float = 1.0 if a == 0.0 else 0.72
-			draw_colored_polygon(PackedVector2Array([p - d * r * k, p + n * r * 0.075, p + d * r * k, p - n * r * 0.075]), c)
-		draw_circle(p, r * 0.13, c)
+		var t := create_tween()
+		t.tween_property(pic, "modulate", Color(1.22, 1.18, 1.10), 0.12)
+		t.tween_property(pic, "modulate", Color(1.08, 1.06, 1.03), 0.35)
+	func dull() -> void:
+		create_tween().tween_property(pic, "modulate", Color.WHITE, 0.2)
 	## To the end of the cracking: it gapes, and holds for a breath.
 	func crack() -> void:
 		var n := int(SealedCards.Q.crack)
@@ -391,8 +371,6 @@ class Wax extends Node2D:
 	func fly(under: Node2D) -> void:
 		var n := int(SealedCards.Q.n)
 		var a := int(SealedCards.Q.crack)
-		if fin != "plain" and not UiStyle.reduced_motion():
-			get_parent().add_child(Glitter.new().burst(position, rad, fin))
 		var r := RandomNumberGenerator.new()                    # no two of them fall alike
 		r.seed = hash(seed_ * 7919 + int(position.x) * 31 + int(position.y))
 		_twist(r.randf_range(-1.25, 1.25), r.randf_range(0.84, 0.97), (n - a) / float(SealedCards.Q.fps) * 0.62)
@@ -416,35 +394,3 @@ class Wax extends Node2D:
 		show_frame(int(SealedCards.Q.n) - 1)
 		going = true
 		under.add_child(self)
-
-## The brushed metal's dust, bright for a moment.
-class Glitter extends Node2D:
-	const TINT := {"copper": Color("ffb486"), "silver": Color("eef4ff"), "gold": Color("ffdc78"), "black": Color("ffd45c")}
-	var bits: Array = []
-	var age := 0.0
-	var col := Color.WHITE
-	func burst(at: Vector2, r: float, fin: String) -> Glitter:
-		position = at
-		col = TINT.get(fin, Color.WHITE)
-		material = SettingOut._add()
-		for i in {"copper": 26, "silver": 38, "gold": 46, "black": 64}.get(fin, 30):
-			var a := randf() * TAU
-			bits.append([Vector2.from_angle(a) * r * randf_range(0.2, 0.9), Vector2.from_angle(a) * r * randf_range(1.2, 6.5), randf_range(0.45, 1.15), randf() * TAU, randf_range(0.05, 0.13) * r])
-		return self
-	func _process(dt: float) -> void:
-		age += dt
-		if age > 1.25:
-			queue_free()
-		queue_redraw()
-	func _draw() -> void:
-		for b in bits:
-			var t: float = age / b[2]
-			if t >= 1.0:
-				continue
-			var p: Vector2 = b[0] + b[1] * (1.0 - pow(1.0 - t, 2.4)) * 0.62 + Vector2(0, 26.0 * t * t)
-			var k := (0.55 + 0.45 * sin(age * 26.0 + b[3])) * (1.0 - t)
-			var s: float = b[4] * (0.7 + 0.6 * k)
-			if s < 0.3:
-				continue
-			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -s * 1.5), p + Vector2(s * 0.45, 0), p + Vector2(0, s * 1.5), p + Vector2(-s * 0.45, 0)]), Color(col, k))
-			draw_colored_polygon(PackedVector2Array([p + Vector2(-s, 0), p + Vector2(0, s * 0.3), p + Vector2(s, 0), p + Vector2(0, -s * 0.3)]), Color(col, k * 0.8))

@@ -259,7 +259,9 @@ func _build() -> void:
 		# only the sides that are turned to the eye: seen from above, the far ones are under the face
 		var seen := (foot - top).dot(Vector2(n.x, -n.y)) > 0.0
 		var col := Color(n.x * 0.5 + 0.5, n.y * 0.5 + 0.5, 0, 1.0 if seen else 0.0)
-		V.append(_stage(lerpf(g[0], 0.5, 0.008), lerpf(g[1], 0.5, 0.006), h + thick))
+		if (g[0] == 0.0 or g[0] == 1.0) and (g[1] == 0.0 or g[1] == 1.0):      # the corners are round, and so is the edge under them
+			foot = _stage(lerpf(g[0], 0.5, 0.030), lerpf(g[1], 0.5, 0.022), h)
+		V.append(_stage(lerpf(g[0], 0.5, 0.034), lerpf(g[1], 0.5, 0.025), h + thick))      # well under the face, so that no gap shows between them
 		V.append(foot)
 		U.append(Vector2(run, 0))
 		U.append(Vector2(run, 1))

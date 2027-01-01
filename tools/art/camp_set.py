@@ -256,6 +256,15 @@ def cloth(S, view, x):
     S.add(tk.sheet(tk.ragged(q, .02, .005, x), .019, .005, g, .02, 7, .005), 'cloth', '#a8a29a', '#77716a', (0, 620, .2, .06), shine=.02); mid = q.mean(0); P = q * .95 + mid * .05; S.add(tk.stitches(np.concatenate([P, P[:1]]), .0245, .014, .012, .0016, rise=g), 'straw', '#8c867c', '#5e5850', ink=.6)
 
 
+def deck_cloth(S):
+    """the same cloth spread wide under a deck that is laid out (leaned over): it was carried folded, the creases stay; a hem sewn in pale thread, a woven band inside it"""
+    C = S.cam; q = tk.lay(C, [(72, 858), (1528, 858), (1508, 158), (92, 158)], 0.0); x0, x1, z0, z1 = q[:, 0].min(), q[:, 0].max(), q[:, 1].min(), q[:, 1].max(); w, d, cx, cz = x1 - x0, z1 - z0, (x0 + x1) / 2, (z0 + z1) / 2; R_ = lambda t, k: np.exp(-(t / k) ** 2)
+    g = lambda a, b: rise(a, b) * .8 + .002 + .0062 * R_(a - cx - .008 * np.sin(b * 11), .008) + .0050 * R_(a - cx + w * .25 + .006 * np.sin(b * 9), .008) + .0050 * R_(a - cx - w * .25 + .005 * np.sin(b * 8 + 1), .008) + .0056 * R_(b - cz - .006 * np.sin(a * 7), .008)
+    S.add(tk.sheet(tk.ragged(q, .02, .0045, 3), .019, .005, g, .012, 7, .004), 'cloth', '#a8a29a', '#6f6962', (0, 620, .25, .10), shine=.02); mid = q.mean(0); half = np.abs(q - mid).max(0)
+    for k, r, c, st in ((.020, .0017, ('#cfc6b4', '#8a8272'), (.016, .009)), (.046, .0011, ('#3c3834', '#262320'), (.010, .002)), (.062, .0011, ('#3c3834', '#262320'), (.010, .002)), (.054, .0016, ('#d8cfba', '#938a76'), (.022, .016))):
+        P = mid + (q - mid) * (1 - k / half); S.add(tk.stitches(np.concatenate([P, P[:1]]), .0250, st[0], st[1], r, rise=g), 'straw', *c, ink=.5)
+
+
 # id, stage px of its middle, metres wide, propped up toward us
 PLACES = {'bedroll': (396, 716, .50, 0), 'rl_field_kettle': (668, 706, .335, 0), 'whetstone': (936, 726, .42, -10), 'tools_3': (1206, 728, .36, -12), 'food': (172, 850, .19, -8), 'food_2': (172, 850, .23, -8), 'food_3': (172, 850, .26, -8), 'tools': (1428, 806, .17, -10),
           'medicine_3': (800, 722, .40, -8), 'anvil': (520, 706, .34, 0), 'cull': (1078, 728, .33, -12), 'lamp': (1330, 704, .42, 0), 'satchel': (258, 726, .33, 0), 'r_wrath': (418, 772, .085, -12), 'r_iron': (468, 790, .085, -12), 'purse_open': (1470, 850, .20, 0), 'medicine': (1428, 800, .15, 0)}
@@ -273,7 +282,8 @@ def one(id):
 
 def flat(job):
     k, view, x = job; cam, L = (FAR, LIGHT) if view == 'far' else (NEAR, LNEAR); win = (-400, -126, 2000, 1210) if view == 'far' else (-400, -126, 2000, 1126); S = scene(cam, L)
-    if k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74, x or BX, .98 if x else Z0); name = 'blanket_' + ('wide' if x else view)
+    if k == 'deck': deck_cloth(S); name = 'cloth_deck'
+    elif k == 'blanket': blanket(S, Z1 if view == 'far' else 3.74, x or BX, .98 if x else Z0); name = 'blanket_' + ('wide' if x else view)
     else: cloth(S, view, x); name = 'cloth_' + (str(SEATS.index(x)) if view == 'far' else 'near'); win = (x - 240, 500, x + 240, 860) if view == 'far' else win
     p, r = crop(cut_out(S, PX, win), win, PX); save(p, name + '.webp'); print(name, r, flush=True); return name, r
 
@@ -287,7 +297,7 @@ def ring(part):
 
 if __name__ == '__main__':
     f = os.path.join(OUT, 'set.json'); T = json.load(open(f)) if os.path.exists(f) else {}; T.update(far=FAR, near=NEAR, fire=FIRE); want = ARGS or ['blanket', 'hearth', 'lantern', 'cloths', 'things', 'carried']; n = int(os.environ.get('JOBS', '1'))
-    flats = ([('blanket', v, x) for v, x in (('far', 0), ('near', 0), ('far', 2.14))] if 'blanket' in want else []) + ([('cloth', 'far', x) for x in SEATS] + [('cloth', 'near', 0)] if 'cloths' in want else []); ids = [i for i in (*PLACES, *OVER) if i in want or 'things' in want] + (sorted(i for i in carried() if 'carried' in want or i in want) if any(i.startswith(('far_', 'carried')) for i in want) else [])
+    flats = ([('blanket', v, x) for v, x in (('far', 0), ('near', 0), ('far', 2.14))] if 'blanket' in want else []) + ([('cloth', 'far', x) for x in SEATS] + [('cloth', 'near', 0)] if 'cloths' in want else []) + ([('deck', 'near', 0)] if 'cloths' in want or 'deck' in want else []); ids = [i for i in (*PLACES, *OVER) if i in want or 'things' in want] + (sorted(i for i in carried() if 'carried' in want or i in want) if any(i.startswith(('far_', 'carried')) for i in want) else [])
     with get_context('fork').Pool(n) as p:
         T.update(dict(p.map(flat, flats, 1))); T.update(dict(p.map(ring, (['back', 'front'] if 'hearth' in want else []) + (['lantern'] if 'lantern' in want else []), 1))); T.update(dict(p.map(one, ids, 1)))
     json.dump(T, open(f, 'w'), separators=(',', ':'), sort_keys=True)

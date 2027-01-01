@@ -45,7 +45,7 @@ func _initialize() -> void:
 			await process_frame
 			continue
 		m.run_ui.visible = true
-		m.run_ui.hub_world = v if k == "map" else "drowned"
+		m.run_ui.hub_world = v if k == "map" else (OS.get_environment("WORLD") if OS.get_environment("WORLD") != "" else "drowned")
 		SaveIO.remove(Run.meta_path())
 		Run.meta_load()
 		var coms: Array = Data.COMMISSIONS.get(m.run_ui.hub_world, [])
@@ -76,7 +76,7 @@ func _initialize() -> void:
 				if v != "":
 					await process_frame
 					ui._shrine_acts[v].call()
-					await create_timer(1.6 if v == "fear" else 3.4).timeout
+					await create_timer(5.2).timeout
 			"cache":
 				Run.r.supplies.tools = 2
 				n.type = "hidden"

@@ -6,12 +6,11 @@ extends Node2D
 ## Its things: art/abbey_mock/ink3/menus_things.py (`fate`), assets/art/ui/fate. One eye for all: the one that leans over the camp's mat.
 
 const DIR := "res://assets/art/ui/fate/"
-const STRIKE_S := 3.0
-const HONE_S := 2.5
+const STRIKE_S := 3.7                    # the last of them is a fade: the group lives a little longer than it needs, or the page would change with a jerk
+const HONE_S := 3.3
 const W := 0.36                          # how wide the card lies there, metres
 const WAY := Vector3(0.3536, 0.7563, 0.5500)      # where the knife comes from
 static var _t := {}
-static var _tongue_t: Texture2D
 static var _streak_t: Texture2D
 
 var main: Node
@@ -33,6 +32,11 @@ static func play(g: Node2D, m: Node, cid: String, from: Rect2, struck: bool) -> 
 		_t = Lighting._json(DIR + "fate.json")
 	f.cam.read(CampScene.table().near)
 	g.add_child(f)
+	var lid := Control.new()                     # nothing under it answers to the pointer meanwhile (a hint of the merchant's table lay over the card)
+	lid.position = Vector2(-1000, -1000)
+	lid.size = Vector2(3600, 3000)
+	lid.mouse_filter = Control.MOUSE_FILTER_STOP
+	f.add_child(lid)
 	f._behind()
 	if struck:
 		f._strike(cid)
@@ -58,7 +62,25 @@ func _behind() -> void:
 	m.shader = load("res://shaders/fate_behind.gdshader")
 	dark.material = m
 	add_child(dark)
-	create_tween().tween_method(func(v: float): m.set_shader_parameter("deep", v), 0.0, 1.0, 0.28)
+	var at0 := dark.position
+	var k0 := dark.scale
+	var wide := Vector2(im.get_size()) * k0 if im != null and not im.is_empty() else Vector2.ZERO
+	create_tween().tween_method(func(v: float):
+		m.set_shader_parameter("deep", v)
+		dark.scale = k0 * (1.0 + 0.045 * v)              # it goes back a little way, and its rim stays outside the picture when the blow shakes it
+		dark.position = at0 - wide * 0.0225 * v, 0.0, 1.0, 0.28)
+	if ghost_from.size.x > 40.0:                           # where the card lay there is none now
+		var gone := Sprite2D.new()
+		gone.texture = load("res://assets/art/ui/shop/light.png")
+		gone.position = ghost_from.get_center()
+		gone.scale = ghost_from.size * 2.1 / gone.texture.get_size()
+		gone.modulate = Color(0.035, 0.018, 0.010, 0.0)
+		add_child(gone)
+		for i in 2:
+			var g2 := gone if i == 0 else gone.duplicate() as Sprite2D
+			if i == 1:
+				add_child(g2)
+			g2.create_tween().tween_property(g2, "modulate:a", 0.96, 0.3)
 	light = {"lamp": Vector3(-0.35, 1.45, 3.45), "color": Color(1.0, 0.87, 0.70), "power": 1.42, "reach": 2.3, "fill": 0.34}
 
 func _over() -> void:
@@ -151,22 +173,6 @@ func _bits(p: Vector2, amount: int, life: float, v: Vector2, grav: Vector2, size
 	add_child(q)
 	return q
 
-## A tongue of flame as the game draws them: a dark line, orange, a yellow heart.
-static func _tongue() -> Texture2D:
-	if _tongue_t == null:
-		var im := Image.create(48, 96, false, Image.FORMAT_RGBA8)
-		for y in 96:
-			for x in 48:
-				var v := (y + 0.5) / 96.0
-				var w := 0.46 * pow(sin(PI * pow(v, 1.7)), 0.85) * (1.0 if v < 0.98 else 0.0)
-				var d := w - absf((x + 0.5) / 48.0 - 0.5 - 0.10 * sin(v * 5.0 + 0.6) * (1.0 - v))
-				var c := Color(0.16, 0.04, 0.02).lerp(Color(1.0, 0.44, 0.08), smoothstep(0.045, 0.075, d)).lerp(Color(1.0, 0.84, 0.36), smoothstep(0.17, 0.21, d) * smoothstep(0.30, 0.5, v))
-				c.a = smoothstep(0.0, 0.03, d)
-				im.set_pixel(x, y, c)
-		im.generate_mipmaps()
-		_tongue_t = ImageTexture.create_from_image(im)
-	return _tongue_t
-
 static func _streak() -> Texture2D:
 	if _streak_t == null:
 		var im := Image.create(8, 64, false, Image.FORMAT_RGBA8)
@@ -180,6 +186,26 @@ func _shake(k: float) -> void:
 	var tw := create_tween()
 	for v in [Vector2(-0.4, 1.0), Vector2(0.5, -0.6), Vector2(-0.3, 0.35), Vector2(0.15, -0.15), Vector2.ZERO]:
 		tw.tween_property(self, "position", v * k, 0.034)
+
+## The fire that runs over the card `c`, drawn over it: where it stands the shader knows from the card's own corners.
+func _flames(c: CardLie) -> Node2D:
+	var q := Polygon2D.new()
+	var tl := c._stage(0.0, 1.0, c.thick)
+	var tr := c._stage(1.0, 1.0, c.thick)
+	var bl := c._stage(0.0, 0.0, c.thick)
+	var br := c._stage(1.0, 0.0, c.thick)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/card_flames.gdshader")
+	m.set_shader_parameter("seed", Vector2(c._seed % 97, c._seed % 89) / 97.0)
+	m.set_shader_parameter("size", Vector2(c._w, c._hh))
+	m.set_shader_parameter("corner", tl)
+	m.set_shader_parameter("side", ((tr - tl) + (br - bl)) * 0.5)
+	m.set_shader_parameter("down", ((bl - tl) + (br - tr)) * 0.5)
+	q.material = m
+	q.polygon = PackedVector2Array([tl + Vector2(-60, -150), tr + Vector2(60, -150), br + Vector2(60, 30), bl + Vector2(-60, 30)])
+	add_child(q)
+	q.create_tween().tween_method(func(v: float): m.set_shader_parameter("clock", v), 0.0, 3.0, 3.0)
+	return q
 
 # ------------------------------------------------------------------ struck
 func _strike(cid: String) -> void:
@@ -196,6 +222,8 @@ func _strike(cid: String) -> void:
 	tw.tween_method(func(t: float): _put(h, WAY * lerpf(0.72, 0.0, t)), 0.0, 1.0, 0.10).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	if not await _pause(0.40):
 		return
+	h.get_meta("shade").visible = false
+	h.visible = false
 	h.get_meta("shade").queue_free()
 	h.queue_free()
 	Sfx.play("hit.blade", {"vol_db": -5.0, "pitch": 0.8})
@@ -234,53 +262,44 @@ func _strike(cid: String) -> void:
 	Sfx.play("camp.rest", {"vol_db": -6.0, "pitch": 1.25})
 	var lt := _glow(wound, 620.0, Color(1.0, 0.52, 0.18, 0.0))
 	lt.create_tween().tween_property(lt, "modulate:a", 0.55, 0.35)
-	var fire := _bits(wound, 84, 0.15, Vector2(0, 30), Vector2(0, -60), Vector2(10, 24), [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 0.8, 0.7, 0.0)], 20.0, Vector2(6, 4), false)
-	fire.texture = _tongue()
-	fire.scale_amount_min = 0.34
-	fire.scale_amount_max = 0.86
-	var ks := Curve.new()
-	for kp in [[0.0, 0.3], [0.3, 1.0], [1.0, 0.25]]:
-		ks.add_point(Vector2(kp[0], kp[1]))
-	fire.scale_amount_curve = ks
-	fire.angle_min = -20.0
-	fire.angle_max = 20.0
+	var fire := _flames(c)
+	# it is drawn out as the fire catches: nothing is left that it could stand in
+	var up := h.create_tween()
+	up.tween_interval(0.10)
+	up.tween_method(func(q_: float): _put(h, WAY * q_ * 0.62), 0.0, 1.0, 0.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	up.parallel().tween_property(h, "modulate:a", 0.0, 0.10).set_delay(0.18)
+	up.parallel().tween_property(h.get_meta("shade"), "modulate:a", 0.0, 0.16)
+	slit.create_tween().tween_property(slit, "modulate:a", 0.0, 0.25)
 	move_child(h, -1)
 	var ash := _bits(wound, 46, 1.3, Vector2(20, 130), Vector2(14, -150), Vector2(3, 8), [Color(1.0, 0.62, 0.22, 1), Color(0.9, 0.25, 0.05, 1), Color(0.07, 0.05, 0.05, 0.9), Color(0.05, 0.04, 0.04, 0)], 60.0, Vector2(20, 20), false)
 	for l in lips:
 		l.create_tween().tween_property(l, "modulate", Color(0.1, 0.05, 0.03, 0.0), 0.16).set_delay(0.06)
 	var mt: ShaderMaterial = c._face.material
 	mt.set_shader_parameter("wound", Vector2(0.5, 0.5))
-	for pt in [fire, ash]:
-		pt.emission_shape = CPUParticles2D.EMISSION_SHAPE_POINTS
-		pt.emission_points = PackedVector2Array([Vector2.ZERO])
+	ash.emission_shape = CPUParticles2D.EMISSION_SHAPE_POINTS
+	ash.emission_points = PackedVector2Array([Vector2.ZERO])
 	c.create_tween().tween_method(func(x: float):
 		mt.set_shader_parameter("burn", x)
+		(fire.material as ShaderMaterial).set_shader_parameter("burn", x)
 		var P := PackedVector2Array()
 		for i in 48:
 			var an := TAU * i / 48.0
 			var e := Vector2(cos(an), sin(an)) * (x * 545.0 + 8.0)
 			if absf(e.x) < 156.0 and absf(e.y) < 196.0:
 				P.append(e)
-		fire.emitting = x < 0.33
 		if P.size() > 0:
-			fire.emission_points = P
 			ash.emission_points = P
 		(c._edge.material as ShaderMaterial).set_shader_parameter("tint", Vector3.ONE * lerpf(1.0, 0.1, smoothstep(0.25, 0.6, x)))
 		c._edge.visible = x < 0.40
 		(c._shadow.material as ShaderMaterial).set_shader_parameter("burn", x), 0.0, 1.0, 1.05).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	if not await _pause(0.85):
 		return
-	fire.emitting = false
 	ash.emitting = false
 	lt.create_tween().tween_property(lt, "modulate:a", 0.0, 0.5)
 	if not await _pause(0.36):
 		return
 	c.visible = false
-	var up := h.create_tween()
-	up.tween_method(func(t: float): _put(h, WAY * t * 0.5), 0.0, 1.0, 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	up.parallel().tween_property(h, "modulate:a", 0.0, 0.10).set_delay(0.16)
-	up.parallel().tween_property(h.get_meta("shade"), "modulate:a", 0.0, 0.2)
-	up.parallel().tween_property(slit, "modulate:a", 0.0, 0.3)
+	fire.visible = false
 	if await _pause(0.20):
 		_over()
 
@@ -325,15 +344,18 @@ func _hone(cid: String) -> void:
 	_shake(15.0)
 	var fl := _glow(hit, 1100.0, Color(1.0, 0.74, 0.40, 0.55))
 	fl.create_tween().tween_property(fl, "modulate:a", 0.0, 0.55).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	var sp := _bits(hit, 90, 0.75, Vector2(260, 860), Vector2(0, 900), Vector2(5, 15), [Color(1.0, 0.95, 0.75, 1), Color(1.0, 0.66, 0.22, 1), Color(0.8, 0.2, 0.03, 0)])
+	var puff := _bits(hit, 20, 0.7, Vector2(160, 380), Vector2(0, -30), Vector2(60, 150), [Color(0.56, 0.44, 0.30, 0.0), Color(0.50, 0.40, 0.29, 0.20), Color(0.40, 0.33, 0.27, 0.0)], 180.0, Vector2(150, 60))
+	move_child(puff, c.get_index())
+	var hot := _glow(hit, 210.0, Color(1.0, 0.86, 0.52, 1.0))
+	hot.create_tween().tween_property(hot, "modulate:a", 0.0, 0.22)
+	var sp := _bits(hit, 90, 0.75, Vector2(260, 860), Vector2(0, 900), Vector2(5, 15), [Color(1.0, 0.80, 0.36, 1), Color(1.0, 0.60, 0.18, 1), Color(0.8, 0.2, 0.03, 0)])
 	sp.material = _add()
 	sp.texture = _streak()
 	sp.particle_flag_align_y = true
 	sp.scale_amount_min = 0.35
 	sp.scale_amount_max = 1.0
-	_bits(hit, 26, 0.7, Vector2(80, 300), Vector2(0, -30), Vector2(60, 170), [Color(0.50, 0.42, 0.33, 0.30), Color(0.40, 0.33, 0.27, 0.0)], 180.0, Vector2(80, 40))
 	var mt: ShaderMaterial = better._face.material
-	better.create_tween().tween_method(func(x: float): mt.set_shader_parameter("tint", Vector3(1, 1, 1).lerp(Vector3(1.55, 1.08, 0.62), x)), 1.0, 0.0, 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	better.create_tween().tween_method(func(x: float): mt.set_shader_parameter("tint", Vector3(1, 1, 1).lerp(Vector3(1.36, 1.06, 0.74), x)), 1.0, 0.0, 0.95).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	better.create_tween().tween_method(func(x: float): better.hop = x; better._build(), 0.035, 0.0, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	if not await _pause(0.13):
 		return

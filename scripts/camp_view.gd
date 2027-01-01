@@ -488,7 +488,7 @@ func _slip(t: String, at: Vector2, k := 0.82) -> void:
 	var q := WrittenOn.shared(ui.screen)
 	WrittenOn.lay(q[0], q[1], WrittenOn.net(note.face, near, at - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), k), [[t, 28, Color("2e1c14")]], 1.0)
 
-func _company_foot(pick := Callable(), tip := "") -> void:
+func _company_foot(pick := Callable(), tip := "", faces := true) -> void:
 	vials = []
 	var hs := Run.living()
 	var step := 268.0
@@ -509,6 +509,9 @@ func _company_foot(pick := Callable(), tip := "") -> void:
 		o.set_meta("no_flair", true)
 		o.modulate = Color.WHITE if mine else Color(0.58, 0.56, 0.56)
 		ui.screen.add_child(o)
+		if not faces:                          # with a deck laid out: names and ampoules only
+			o.visible = false
+			x -= 88.0
 		var nm := _w(SpoilsView.said(String(h.name), 21, 150.0), Vector2(x + 112, 890), 21, UiStyle.font_sc, GILT if mine else CREAM, HORIZONTAL_ALIGNMENT_LEFT, 150.0)
 		nm.clip_text = true
 		vials.append(ampoules(h, Vector2(x + 110, 919), ui.screen))
@@ -772,7 +775,7 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 	var w: float = g[1]
 	var up := 1.56
 	if _light.is_empty():
-		_light = {"lamp": fire_at + Vector3(0, 1.0, -0.1), "color": Color(1.0, 0.86, 0.68).lerp(tone, 0.25), "power": 1.25, "reach": 2.1, "fill": 0.30}
+		_light = {"lamp": fire_at + Vector3(0, 1.0, -0.1), "color": Color(1.0, 0.88, 0.72).lerp(tone, 0.25), "power": 1.55, "reach": 2.3, "fill": 0.40}
 	for i in ids.size():
 		var cid: String = ids[i]
 		var r := RandomNumberGenerator.new()
@@ -857,12 +860,22 @@ func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) 
 func _turn_to(h: Dictionary) -> void:
 	sel = maxi(0, Run.living().find(h))
 
+## Their own cloth, spread wide for the deck to lie on.
+func _deck_cloth() -> void:
+	clear_cloth("cloth_near")
+	clear_cloth("cloth_deck")
+	if table().has("cloth_deck") and sel < seats.size():
+		spread(sel, true, true)
+		for f in _flats:                       # the blanket under it stays in the background
+			if f[0].get_parent() == blanket and f[0] != cloths.cloth_deck:
+				f[0].self_modulate = Color(0.66, 0.66, 0.72)
+
 ## Hone (RunUI._pick_upgrade): every copy in the deck is laid out; one is made better.
 func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 	_turn_to(h)
 	_step(ui._owner(h))
 	take_all(true)
-	clear_cloth("cloth_near")
+	_deck_cloth()
 	var order := range(h.deck.size())
 	order.sort_custom(func(a, b):
 		var ua := ui._upgradable(String(h.deck[a]))
@@ -871,8 +884,8 @@ func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 			return ua
 		return String(Data.CARDS[h.deck[a]].name) < String(Data.CARDS[h.deck[b]].name) if String(Data.CARDS[h.deck[a]].name) != String(Data.CARDS[h.deck[b]].name) else a < b)
 	var can: int = h.deck.filter(func(c): return ui._upgradable(String(c))).size()
-	_head("Hone", "%s: one card is made better. Point at a card to see how.  %s" % [h.name, "%d of %d can be." % [can, h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_0")
-	_company_foot()
+	_head("Hone", "Press the card of %s's that is to be made better; point at one to see how.  %s" % [h.name, "%d of %d can be." % [can, h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_0")
+	_company_foot(Callable(), "", false)
 	_deal(order.map(func(i): return String(h.deck[i])), func(k): ui._confirm_upgrade(h, order[k], after, cost, back), func(c): return ui._upgradable(c), func(c): return c + "+" if ui._upgradable(c) else "",
 		{}, func(c): return "Already honed." if String(c).ends_with("+") else "This card has no better form.")
 	if cost > 0:
@@ -890,18 +903,33 @@ func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable, cost :=
 	_step(ui._owner(h))
 	take_all(true)
 	_head("Hone %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name, 40.0, "hammer_0")
-	_company_foot()
+	_company_foot(Callable(), "", false)
 	var sc := 2.05
 	var w: float = UiCard.W * sc
 	var y := 168.0
-	for q in [[cid, 800.0 - w - 78.0], [cid + "+", 878.0]]:
-		_gloom(Vector2(q[1] + w * 0.5 + 10.0, y + UiCard.H * sc * 0.5 + 16.0), Vector2(w, UiCard.H * sc) * 1.34, 0.75)
-		ui._card(q[0], Vector2(q[1], y), sc)
-	_w("→", Vector2(800, y + UiCard.H * sc * 0.5 - 34.0), 50, UiStyle.font_sc, GILT, HORIZONTAL_ALIGNMENT_CENTER, 80.0)
-	var diff := ui._upgrade_diff(cid)
-	if diff != "":
-		_w(diff, Vector2(800, y + UiCard.H * sc + 12.0), 19, UiStyle.font_it, GILT, HORIZONTAL_ALIGNMENT_CENTER, 800.0)
-	var go := ui._go("Hone it" if cost <= 0 else "Hone it for %d gold" % cost, Vector2(641 if cost <= 0 else 601, 796), Vector2(318 if cost <= 0 else 398, 56), func():
+	_deck_cloth()
+	if _light.is_empty():
+		_light = {"lamp": fire_at + Vector3(0, 1.0, -0.1), "color": Color(1.0, 0.88, 0.72).lerp(tone, 0.25), "power": 1.55, "reach": 2.3, "fill": 0.40}
+	for q in [[cid, 800.0 - w - 78.0, -0.022], [cid + "+", 878.0, 0.018]]:
+		var at := Vector2(float(q[1]) + w * 0.5, y + UiCard.H * sc * 0.5)
+		var spot := near.at(at, 0.016)
+		var c := CardLie.new()
+		above.add_child(c)
+		c.lay(ui.main, q[0], {"cam": near, "at": spot, "yaw": q[2], "w": w / near.scale_at(spot), "light": _light, "seed": hash(q[0]), "wear": 0.35})
+		cards.append(c)
+		var cv := ui._card(q[0], Vector2(q[1], y), sc)      # only to answer for its words
+		cv.modulate.a = 0.0
+		cv.set_meta("no_flair", true)
+	var diff := changes(cid)
+	if diff == "":
+		diff = ui._upgrade_diff(cid).trim_prefix("Upgrade: ").trim_suffix(".")
+	if diff != "" and WrittenOn.known("heading"):
+		var d: Dictionary = WrittenOn.things().heading
+		var at2 := Vector2(800, 752)
+		WrittenOn.set_down(ui.screen, "heading", at2, 0.52)
+		var q2 := WrittenOn.shared(ui.screen)
+		WrittenOn.lay(q2[0], q2[1], WrittenOn.net(d.face, near, at2 - Vector2(d.at[0], d.at[1]), Vector2(d.at[0], d.at[1]), 0.52), [[diff, 31, Color("84190f")]], 1.0)
+	var go := ui._btn("Hone it" if cost <= 0 else "Hone it for %d gold" % cost, Vector2(641 if cost <= 0 else 601, 826), Vector2(318 if cost <= 0 else 398, 56), func():
 		if cost > 0:
 			if Run.r.gold < cost:
 				ui._no_gold()
@@ -913,19 +941,52 @@ func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable, cost :=
 			UiFeel.honed(cid + "+", Rect2(Vector2(878.0, y), Vector2(UiCard.W, UiCard.H) * sc), Vector2(-1, -1), Rect2(Vector2(800.0 - w - 78.0, y), Vector2(UiCard.W, UiCard.H) * sc))
 		Run.save()
 		after.call())
-	go.add_theme_font_size_override("font_size", 26)
+	WrittenOn.red(go, Vector2(800, 868), ui.screen)
 	_link("Another card", Vector2(1310, 924), func(): ui._pick_upgrade(h, after, cost, back))
 	_go(1.0)
+
+## What the better card says otherwise, in a few words: "Block 6 becomes 8", and the sentences it has more.
+static func changes(cid: String) -> String:
+	var a: Dictionary = Data.CARDS[cid]
+	var b: Dictionary = Data.CARDS[cid + "+"]
+	var tag := RegEx.create_from_string("\\[[^\\]]*\\]|[{}*_]")
+	var out := []
+	if int(a.cost) != int(b.cost):
+		out.append("costs %s instead of %s" % ["X" if int(b.cost) < 0 else str(b.cost), "X" if int(a.cost) < 0 else str(a.cost)])
+	var num := RegEx.create_from_string("[0-9]+")
+	var sa := Array(tag.sub(String(a.text), "", true).split(". ", false)).map(func(s): return String(s).strip_edges().trim_suffix("."))
+	var sb := Array(tag.sub(String(b.text), "", true).split(". ", false)).map(func(s): return String(s).strip_edges().trim_suffix("."))
+	for s in sb:
+		if sa.has(s):
+			continue
+		var twin := ""
+		for t in sa:
+			if num.sub(t, "#", true) == num.sub(s, "#", true):
+				twin = t
+		if twin == "":
+			out.append("now: " + s)
+			continue
+		var wa := twin.split(" ", false)
+		var wb := String(s).split(" ", false)
+		for i in wb.size():
+			if wa[i] != wb[i]:
+				var noun := wb[i + 1].trim_suffix(",") if i + 1 < wb.size() and wb[i + 1].trim_suffix(",").length() > 2 else (wb[i - 1] if i > 0 else "")
+				out.append("%s %s becomes %s" % [noun, wa[i].trim_suffix(","), wb[i].trim_suffix(",")])
+	for s in sa:
+		if not sb.has(s) and not sb.any(func(t): return num.sub(t, "#", true) == num.sub(s, "#", true)) and not out.any(func(o): return String(o).begins_with("now: ")):
+			out.append("no longer: " + String(s))
+	var said := ", ".join(out)
+	return said if said.length() <= 92 else ", ".join(out.slice(0, 1)) if String(out[0]).length() <= 92 else ""
 
 ## Mend the Kit (RunUI._strike_pick): one of each card; the one pressed goes into the fire.
 func strike(h: Dictionary, title: String, sub: String, picked: Callable, pass_label: String, pass_cb: Callable) -> void:
 	_turn_to(h)
 	_step(ui._owner(h))
 	take_all(true)
-	clear_cloth("cloth_near")
+	_deck_cloth()
 	var c := _copies(h)
-	_head(title, "%s  %d cards in the deck." % [sub, h.deck.size()], 40.0, "knife_lie")
-	_company_foot()
+	_head(title, "Press the card that %s is to lose.  %d cards in the deck." % [String(h.name).get_slice(" ", 0), h.deck.size()], 40.0, "knife_lie")
+	_company_foot(Callable(), "", false)
 	var ids: Array = c[0]
 	_deal(ids, func(k):
 		var cc: String = ids[k]
@@ -941,9 +1002,9 @@ func make_room(h: Dictionary, incoming: String, picked: Callable, back: Callable
 	_turn_to(h)
 	_step(ui._owner(h))
 	take_all(true)
-	clear_cloth("cloth_near")
+	_deck_cloth()
 	_head("Make Room", "%s takes the place of one Basic card. %s's deck stays at %d." % [Data.CARDS[incoming].name, h.name, h.deck.size()], 40.0)
-	_company_foot()
+	_company_foot(Callable(), "", false)
 	beside_words = ["this one goes", "this one comes"]
 	var ids: Array = Run.basics(h)
 	var n := {}
@@ -991,10 +1052,10 @@ func cull(cost: int, back: Callable, who_i: int) -> void:
 	var h: Dictionary = hs[sel]
 	_step(1)
 	take_all(true)
-	clear_cloth("cloth_near")
+	_deck_cloth()
 	var gold := int(Run.r.gold)
-	_head("Strike a Card", "One card out of %s's deck, for %d gold.  %s" % [h.name, cost, "You have %d." % gold if gold >= cost else "You have only %d." % gold], 40.0, "knife_lie")
-	_company_foot(func(i): ui._pick_removal(cost, back, i), "Their deck")
+	_head("Strike a Card", "Press a card of %s's deck to strike it, for %d gold.  %s" % [h.name, cost, "You have %d." % gold if gold >= cost else "You have only %d." % gold], 40.0, "knife_lie")
+	_company_foot(func(i): ui._pick_removal(cost, back, i), "Their deck", false)
 	var c := _copies(h)
 	var ids: Array = c[0]
 	_deal(ids, func(k):

@@ -4,6 +4,7 @@ extends RefCounted
 ## `lay` puts labels on a flat sheet and gives LaidInk the net through which they lie on that thing's face.
 
 const DIR := "res://assets/art/ui/page/"
+const STOP := "res://assets/art/ui/stop/"
 const NX := 8
 const NY := 6
 static var T := {}
@@ -104,10 +105,18 @@ static func sheet(on: Control) -> Control:
 static func things() -> Dictionary:
 	if T.is_empty() and FileAccess.file_exists(DIR + "things.json") or T.is_empty() and ResourceLoader.exists(DIR + "sign.webp"):
 		T = Lighting._json(DIR + "things.json")
+		if FileAccess.file_exists(STOP + "things.json") or ResourceLoader.exists(STOP + "shrine.webp"):      # the shrine, the strongbox and what is offered there (stop_things.py)
+			var S: Dictionary = Lighting._json(STOP + "things.json")
+			for k in S:
+				T[k] = S[k]
+				T[k]["dir"] = STOP
 	return T
 
+static func file(id: String) -> String:
+	return String(things()[id].get("dir", DIR)) + id
+
 static func known(id: String) -> bool:
-	return things().has(id) and ResourceLoader.exists(DIR + id + ".webp")
+	return things().has(id) and ResourceLoader.exists(file(id) + ".webp")
 
 ## A thing at its own place (its scale 1 is the size it was drawn for), its shadow under it.
 static func thing(id: String, tint := Color.WHITE, shaded := true, dye := Color(0, 0, 0, 0)) -> Node2D:
@@ -116,14 +125,14 @@ static func thing(id: String, tint := Color.WHITE, shaded := true, dye := Color(
 	g.position = Vector2(d.at[0], d.at[1])
 	if shaded:
 		var s := Sprite2D.new()
-		SpoilsThing._sprite(s, load(DIR + id + "_s.webp"), d.so, d.sw)
+		SpoilsThing._sprite(s, load(file(id) + "_s.webp"), d.so, d.sw)
 		var mt := ShaderMaterial.new()
 		mt.shader = CampThing.SHADE
 		s.material = mt
 		s.name = "shade"
 		g.add_child(s)
 	var p := Sprite2D.new()
-	SpoilsThing._sprite(p, load(DIR + id + ".webp"), d.o, d.w)
+	SpoilsThing._sprite(p, load(file(id) + ".webp"), d.o, d.w)
 	p.modulate = tint
 	p.name = "pic"
 	if dye.a > 0.0:
@@ -214,6 +223,34 @@ static func order(b: Button, tint := Color(0.92, 0.88, 0.82)) -> void:
 	b.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
 	b.mouse_entered.connect(func(): if not b.disabled and is_instance_valid(g): g.modulate = Color(1.14, 1.10, 1.02))
 	b.mouse_exited.connect(func(): if is_instance_valid(g): g.modulate = Color.WHITE)
+
+## The way on, on a page that lies on the company's blanket: RunUI's button becomes the red ribbon of the church's table, its words sewn on it in pale thread. `mid`: the middle of it on the stage.
+static func ribbon(b: Button, mid: Vector2, on: Node, words: Control, nets: Array, cam: TableSet.Cam, k := 0.82, fs := 30.0) -> Node2D:
+	var d: Dictionary = things().go
+	var home := Vector2(d.at[0], d.at[1])
+	var g := thing("go", Color(0.84, 0.80, 0.80) if not b.disabled else Color(0.50, 0.46, 0.46))
+	g.position = mid
+	g.scale = Vector2(k, k)
+	on.add_child(g)
+	lay(words, nets, net(d.face, cam, mid - home, home, k), [[b.text, fs, Color("f6e7c4") if not b.disabled else Color("b3a68e")]], 1.0, HORIZONTAL_ALIGNMENT_CENTER, "go")
+	CampView._clear(b)
+	b.position = mid + Vector2(d.o[0], d.o[1]) * k - Vector2(0, 6)
+	b.size = Vector2(d.w[0], d.w[1]) * k + Vector2(0, 12)
+	if b.disabled:
+		b.mouse_default_cursor_shape = Control.CURSOR_ARROW
+	b.mouse_entered.connect(func(): if not b.disabled and is_instance_valid(g): g.modulate = Color(1.24, 1.18, 1.12))
+	b.mouse_exited.connect(func(): if is_instance_valid(g): g.modulate = Color.WHITE)
+	return g
+
+## The same ribbon on any page whose words are on the shared sheet (heading, set_down).
+static func red(b: Button, mid: Vector2, on: Control, k := 0.72, fs := 28.0) -> void:
+	if not known("go"):
+		return
+	var far := TableSet.Cam.new()
+	far.read(CampScene.table().far)
+	var q := shared(on)
+	ribbon(b, mid, on, q[0], q[1], far, k, fs)
+	b.move_to_front()
 
 ## How many there are of a card, or something else said of it: a scrap of paper on its corner.
 static func count(on: Node, n: int, at: Vector2, k := 1.0, says := "") -> void:

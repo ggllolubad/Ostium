@@ -23,6 +23,24 @@ void vertex() {
 	bent = COLOR;
 }
 
+// smooth noise of our own: the game's noise picture has a grain that shows as loose pixels along a line
+float lump(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = p - i;
+	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)), dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7)))) * 43758.5453);
+	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+}
+float lumps(vec2 p) {
+	return lump(p) * 0.57 + lump(p * 2.1 + 7.3) * 0.28 + lump(p * 4.3 + 3.1) * 0.15;
+}
+
+// Where the card is burning (the same in card_lie.gdshader and card_flames.gdshader): 0 on the line, more where it is still whole.
+float line(vec2 uv) {
+	float r = length((uv - wound) * size) / length(size);
+	return r + 0.24 * (lumps(uv * vec2(4.2, 5.6) + seed * 31.0) - 0.5) - burn * 1.06 + 0.07;
+}
+
 void fragment() {
 	vec4 c = texture(TEXTURE, UV);
 	vec2 tilt = bent.rg * 2.0 - 1.0;
@@ -46,15 +64,15 @@ void fragment() {
 	c.a *= smoothstep(0.0, max(fwidth(d) * 1.6, 0.0008), d - 0.0010 * smoothstep(0.60, 0.72, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
 	c.rgb *= mix(L, vec3(1.0), up) * tint;
 	if (burn > 0.0) {
-		float r = length((UV - wound) * size) / length(size);
-		float m = r + 0.20 * (texture(noise, UV * vec2(1.1, 1.5) + seed).g - 0.5) + 0.05 * (texture(noise, UV * vec2(4.1, 5.5) + seed).r - 0.5) - burn * 1.02 + 0.06;
+		float m = line(UV);
 		float brown = 1.0 - smoothstep(0.03, 0.13, m);
 		float black = 1.0 - smoothstep(0.012, 0.045, m);
-		float ember = smoothstep(-0.004, 0.002, m) * (1.0 - smoothstep(0.005, 0.017, m));
+		float pen = max(fwidth(m), 0.0015);
+		float ember = 1.0 - smoothstep(0.006, 0.006 + pen * 2.0 + 0.006, m);
 		c.rgb = mix(c.rgb, c.rgb * vec3(0.52, 0.33, 0.18), brown);
 		c.rgb = mix(c.rgb, vec3(0.045, 0.028, 0.022), black * 0.94);
-		c.rgb = mix(c.rgb, mix(vec3(0.95, 0.24, 0.04), vec3(1.0, 0.80, 0.36), 0.5 + 0.5 * sin(TIME * 9.0 + r * 60.0)), ember);
-		c.a *= smoothstep(-0.006, 0.0, m);
+		c.rgb = mix(c.rgb, mix(vec3(0.95, 0.24, 0.04), vec3(1.0, 0.80, 0.36), 0.5 + 0.5 * sin(TIME * 9.0 + UV.y * 40.0)), ember);
+		c.a *= smoothstep(-pen, pen, m);
 	}
 	COLOR = c;
 }

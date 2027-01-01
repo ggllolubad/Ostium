@@ -1,0 +1,75 @@
+// The fire on a struck card (scripts/card_fate.gd): it stands on the line where the card is burning (the same line as in card_lie.gdshader, `line` below) and licks upward from it.
+// Every point looks down along a swaying path for that line: near it the heart, higher up the tongues, torn by the draught. Flat steps of colour, as the game's own fire has them. One quad over the card; VERTEX is stage px.
+shader_type canvas_item;
+render_mode blend_premul_alpha;
+uniform float burn = 0.0;
+uniform vec2 wound = vec2(0.5);
+uniform vec2 size = vec2(0.36, 0.49);     // the card, metres
+uniform vec2 seed = vec2(0.0);
+uniform vec2 corner = vec2(0.0);          // the card's upper left corner on the stage, and its two sides
+uniform vec2 side = vec2(300.0, 0.0);
+uniform vec2 down = vec2(0.0, 400.0);
+uniform float tall = 92.0;                // how high a tongue may stand, stage px
+uniform float clock = 0.0;
+varying vec2 at;
+
+void vertex() {
+	at = VERTEX;
+}
+
+vec2 on_card(vec2 p) {
+	vec2 q = p - corner;
+	float k = side.x * down.y - side.y * down.x;
+	return vec2(q.x * down.y - q.y * down.x, side.x * q.y - side.y * q.x) / k;
+}
+
+// smooth noise of our own: the game's noise picture has a grain that shows as loose pixels along a line
+float lump(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = p - i;
+	f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)), dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + vec2(1.0, 1.0), vec2(127.1, 311.7)))) * 43758.5453);
+	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+}
+float lumps(vec2 p) {
+	return lump(p) * 0.57 + lump(p * 2.1 + 7.3) * 0.28 + lump(p * 4.3 + 3.1) * 0.15;
+}
+
+// Where the card is burning (the same in card_lie.gdshader and card_flames.gdshader): 0 on the line, more where it is still whole.
+float line(vec2 uv) {
+	float r = length((uv - wound) * size) / length(size);
+	return r + 0.24 * (lumps(uv * vec2(4.2, 5.6) + seed * 31.0) - 0.5) - burn * 1.06 + 0.07;
+}
+
+void fragment() {
+	float heat = 0.0;
+	float reek = 0.0;
+	float col = lumps(vec2(at.x / 44.0, clock * 2.4));
+	float col2 = lump(vec2(at.x / 15.0 + 9.7, clock * 5.0));
+	float h = tall * (0.25 + 1.15 * col * (0.45 + 0.9 * col2));
+	for (int k = 0; k < 34; k++) {
+		float t = float(k) / 33.0;
+		float y = at.y + t * h;
+		float sway = (lumps(vec2(0.13 + at.x / 90.0, y / 54.0 + clock * 5.0)) - 0.5) * 46.0 * t;
+		vec2 uv = on_card(vec2(at.x + sway, y));
+		vec2 e = min(uv, 1.0 - uv);
+		float there = smoothstep(-0.02, 0.01, min(e.x, e.y));
+		float m = line(uv);
+		float band = smoothstep(-0.050, -0.004, m) * (1.0 - smoothstep(0.010, 0.040, m)) * there;
+		heat = max(heat, band * (1.0 - 0.86 * pow(t, 0.8)));
+		reek = max(reek, band * t * (1.0 - t) * 2.0);
+	}
+	float torn = lumps(vec2(at.x / 21.0, at.y / 36.0 + clock * 7.0));
+	heat -= 0.70 * (1.0 - torn) * (1.0 - 0.6 * smoothstep(0.55, 0.95, heat));
+	float aa = max(fwidth(heat), 0.012);
+	float skin = smoothstep(0.13 - aa, 0.13 + aa, heat);
+	float body = smoothstep(0.27 - aa, 0.27 + aa, heat);
+	float heart = smoothstep(0.47 - aa, 0.47 + aa, heat);
+	float white = smoothstep(0.70 - aa, 0.70 + aa, heat);
+	vec3 c = mix(vec3(0.62, 0.13, 0.03), vec3(0.95, 0.40, 0.07), body);
+	c = mix(c, vec3(1.0, 0.72, 0.22), heart);
+	c = mix(c, vec3(1.0, 0.93, 0.66), white);
+	float a = skin * mix(0.80, 1.0, body);
+	float s = clamp(reek * 0.30 * torn, 0.0, 0.22) * (1.0 - a);
+	COLOR = vec4(c * a + vec3(0.05, 0.04, 0.035) * s, a * 0.94 + s);
+}

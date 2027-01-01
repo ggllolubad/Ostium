@@ -200,7 +200,7 @@ def knife_lie():
 def heading():
     """a long strip of paper laid along the head of the blanket: what is done here, written large"""
     b = kit.B(); w, d = 1.30, .150; r = rng(8); P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .010, .0016, 210); ris = lambda u, v: .012 * np.clip(np.abs(u) / (w / 2) - .86, 0, 1) * 5 + .0020 * (1 + geo.fbm(np.stack([u * 8, v * 9, 0 * u], -1), 6, 3)) + sum(.0036 * np.exp(-((u - c - .1 * v) / .008) ** 2) for c in (-.31, .02, .34)); b.add(tk.sheet(P, .002, .0014, ris, .009, 9, .001), 'sheet', '#d9caa1', '#a08a5e', (0, 0, 0, .5), shine=.04)
-    for s_ in (-1, 1): b.iron(ball(.0085, .0060, .0085, 12).move(s_ * (w / 2 - .030), .012, .046 * s_), .2)
+    for s_, x_, z_, k_ in ((-1, .016, .034, .030), (1, .012, -.030, .034), (1, .020, .046, .021)): b.stone(roughen(ball(k_, k_ * .46, k_ * .80, 20, .002, int(k_ * 999), .2), k_ * .07, 30, 5, 2).rot('y', k_ * 2000).move(s_ * (w / 2 - x_), .012 + k_ * .30, z_), ('#7f817d', '#55585a'))      # held down by three flat pebbles: nothing is nailed to a blanket or a floor
     f = lambda m: m.rot('y', .4).move(MID[0], .0135, MID[1]); a, e = w * .465, d * .46; TAB['heading'] = f(Mesh(A([[-a, .004, e], [a, .004, e], [a, .004, -e], [-a, .004, -e]]), np.zeros((0, 3), int))).V.tolist(); return turn(b, f)
 
 

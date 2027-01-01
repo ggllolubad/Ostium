@@ -224,7 +224,7 @@ def lay_shadow(im, sh, w, px, dark):
 
 def sealed(sc, spp):
     """the unsealed cards, seen from over the same table: a dark red cloth, the slips for what is said, the ribbon; the cards and their wax are the game's (scripts/sealed_cards.gd) -> pack_sealed.webp, sealed.json"""
-    import menus_home as MH; SPOTS.clear(); FACE.clear(); cam = M.over(600, 1075, 6); S = church(cam); lights(S, 'drowned'); S.moonl = None; board(S, CX, 1.95, 11.80, 0.); P = lambda x, y: S.cam.at(x, y, H); a, b_ = P(150, 842), P(1450, 118); cloth(S, a[0], b_[0], a[2], b_[2], H, ('#4a2320', '#2c1412'), 9, .010); p = P(-60, 330); S.lamp((p[0], H + .30, p[2]), '#ffb45c', 1.05, .03, 5, .9)
+    import menus_home as MH; SPOTS.clear(); FACE.clear(); cam = M.over(600, 1075, 6); S = church(cam); lights(S, 'drowned'); S.moonl = None; board(S, CX, 1.95, 11.80, 0.); P = lambda x, y: S.cam.at(x, y, H); a, b_ = P(150, 842), P(1450, 118); hero_cloth(S, a[0], b_[0], a[2], b_[2], H, ('#5c2825', '#351513')); p = P(-60, 330); S.lamp((p[0], H + .30, p[2]), '#ffb45c', 1.05, .03, 5, .9)
     for i, (nm, x, y, w_, h_, r_) in enumerate((('head', 800, 72, 620, 84, .6), ('why', 800, 906, 620, 112, -.8), ('all', 262, 908, 270, 58, 1.6))): a, b_ = P(x - w_ / 2, y + h_ / 2), P(x + w_ / 2, y - h_ / 2); MH.FLAT(S, nm, (a[0] + b_[0]) / 2, (a[2] + b_[2]) / 2, b_[0] - a[0], b_[2] - a[2], r_, 70 + i)
     a, b_ = P(1150, 944), P(1526, 874); ribbon(S, (a[0] + b_[0]) / 2, (a[2] + b_[2]) / 2, b_[0] - a[0], b_[2] - a[2]); save(shoot_(S, sc, spp), 'pack_sealed'); json.dump(dict(cam={k: float(v) for k, v in S.cam.items()}, top=H, spots=dict(SPOTS), face=dict(FACE)), open(os.path.join(OUT, 'sealed.json'), 'w'), separators=(',', ':'), default=float)
 

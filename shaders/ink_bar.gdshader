@@ -259,6 +259,9 @@ void fragment() {
 		fill_end = b1 + r * 0.4;
 	}
 	float inner = body + wall + wob;                      // the space the liquid can fill
+	if (vessel == 0) {                                    // a full one is full to the tip of its neck, so that it is seen to be full (2027-01-01)
+		inner = min(inner, min(neck + min(wall, neck_r * 0.45), tip + min(wall, tip_r * 0.30)) + wob);
+	}
 	float yn = clamp((p.y - cyc) / rloc, -1.0, 1.0);      // -1 top .. 1 bottom
 	float cyl = sqrt(max(0.0, 1.0 - yn * yn));
 	float a_glass = 1.0 - smoothstep(-aa, aa, shape);
@@ -276,11 +279,13 @@ void fragment() {
 	glass = mix(glass, vec3(0.3, 0.24, 0.15), grime * 0.6);
 	col = vec4(glass, a_glass * (mix(0.5, 0.16, cyl) + grime * 0.26));
 
-	// the length the liquid fills: the body only; the neck and tip stay empty, as an ampoule's head does
+	// the length the liquid fills: the body; the neck and the tip only when nothing is missing
 	float span0 = bx0 - r + wall;
 	float span1 = fill_end;
 	float t = TIME;
 	float end = mix(span0, span1, frac);
+	float brim = vessel == 0 ? smoothstep(0.985, 0.9995, frac) : 0.0;
+	end = mix(end, box.x + r, brim);
 	// the front rocks back and forth, harder for a moment after a change
 	float rock = sin(t * 2.1) * 0.6 + sin(t * 3.7 + 1.3) * 0.4;
 	end += rock * min(h * 0.22, 2.2) * (0.6 + slosh * 2.2) * step(0.001, frac) * step(frac, 0.999);
@@ -297,7 +302,7 @@ void fragment() {
 	filled *= mix(1.0, below, step(6.0, h));
 
 	// the pale stain the liquid leaves on the glass as it drops, draining after a loss
-	float lsurf = mix(span0, span1, lag) - (1.0 - cyl) * min(h * 0.45, 5.0);
+	float lsurf = mix(mix(span0, span1, lag), box.x + r, vessel == 0 ? smoothstep(0.985, 0.9995, lag) : 0.0) - (1.0 - cyl) * min(h * 0.45, 5.0);
 	float stain = (1.0 - smoothstep(lsurf - aa, lsurf + aa, p.x)) * a_in * (1.0 - filled);
 	stain *= 0.5 + 0.5 * texture(noise, p / 14.0).g;
 	col.rgb = mix(col.rgb, mix(col_a.rgb, vec3(0.85, 0.72, 0.62), 0.3), stain * 0.75);
