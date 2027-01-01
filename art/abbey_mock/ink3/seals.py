@@ -38,7 +38,7 @@ def raised():
 
 
 def cells(seed=5):
-    r = rng(seed); P = [(0.10 * R0, -.06 * R0)] + [(np.cos(t) * R0 * k, np.sin(t) * R0 * k) for t, k in [(TAU * (i + r.uniform(-.22, .22)) / 6 + .4, r.uniform(.55, .80)) for i in range(6)]] + [(np.cos(t) * R0 * .98, np.sin(t) * R0 * .98) for t in (1.0, 2.9, 5.1)]; return A(P)
+    r = rng(seed); P = [(0.10 * R0, -.06 * R0)] + [(np.cos(t) * R0 * k, np.sin(t) * R0 * k) for t, k in [(TAU * (i + r.uniform(-.22, .22)) / 6 + .4, r.uniform(.55, .80)) for i in range(6)]] + [(np.cos(t) * R0 * .98, np.sin(t) * R0 * .98) for t in (2.9,)]; return A(P)
 
 
 def build(fin, f):
@@ -61,6 +61,7 @@ def build(fin, f):
         P_ = []; body = kit.slab(p, H0, dome=.0008, rough=.0007, cell=.0019, seed=3, bevel=.0034 if whole else .0016); P_.append((body, 'w'))
         for mi, m in enumerate(raised()):
             m = m.copy()
+            if t > 0 and (mi == 1 or mi > 3): continue                                      # of a piece in the air only the lip and the door are left: the ring and its dots beside them read as stripes
             if not whole:
                 m = split(m, member(i))[0]
                 if m is None or not len(m.F): continue
@@ -75,16 +76,16 @@ def build(fin, f):
             m.move(*(c0 + off)); m.move(0, float(max(y, 0) + up_ * (1 if t > 0 else 0)), 0); lo[0] = m
         # the metal is where the brush met something high; found on the unmoved seal, so that it goes with its piece
         for (m, kd) in P_:
-            if met is None: b.wax(m, wx, 9, 0, shine=.30, ink=.8); continue
+            if met is None: b.wax(m, wx, 9, 0, shine=.03 if kd == 'w' else .30, ink=.8); continue
             Q = Mesh(m.V.copy(), m.F); W0 = [None]
-            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = .62 if kd == 'l' else .12 if kd == 'r' else .0 if kd == 'd' else .74
+            inv = m.V - A((0, float(max(y, 0) + up_), 0)) - (c0 + off); V0 = unrot(inv, rot) + c0; key = V0.copy(); th = ((.20 if t == 0 else 9.) if kd == 'l' else .12 if kd == 'r' else .0 if kd == 'd' else 9.) + .66 * min(1, fl * 3)
             hi = lambda V, K=key, MV=m.V, kd=kd, th=th: metal(V, K, MV, kd, th)
             bare_, gilt = split(m, hi)
-            if bare_ is not None and len(bare_.F): b.wax(bare_, wx, 9, 0, shine=.30, ink=.8)
-            if gilt is not None and len(gilt.F):                                   # and where the brush pressed hardest it is bright
-                ref = m.V.copy(); lo_, hi_ = split(gilt, lambda V, K=key, MV=ref, kd=kd, th=th: metal(V, K, MV, kd, th + 1.02))
-                if lo_ is not None and len(lo_.F): b.brass(lo_, 0, met, shine=1.8, gloss=26, ink=.25)
-                if hi_ is not None and len(hi_.F): b.brass(hi_, 0, (kit.mix(met[0], '#ffffff', .34), met[0]), shine=2.6, gloss=34, ink=0)
+            if bare_ is not None and len(bare_.F): b.wax(bare_, wx, 9, 0, shine=.03 if kd == 'w' else .30, ink=.8)
+            if gilt is not None and len(gilt.F):                                   # one metal, smooth: its light and shade are the form's own (speckles of a second tone read as sand)
+                ref = m.V.copy(); dk, br = split(gilt, lambda V, K=key, MV=ref, kd=kd: aside(V, K, MV, kd)) if kd in 'lr' and t == 0 else (None, gilt)
+                if br is not None and len(br.F): b.brass(br, 0, met, shine=1.9, gloss=22, ink=.35)
+                if dk is not None and len(dk.F): b.brass(dk, 0, (kit.mix(met[0], met[1], .62), met[1]), shine=.5, gloss=22, ink=.2)
     b.whole = True
     if met and f > CRACK:                                                                # flakes of it that sprang off
         q_ = rng(77)
@@ -94,16 +95,21 @@ def build(fin, f):
 
 def unrot(V, rot):
     I = Mesh(np.eye(3), np.zeros((0, 3), int)); I.rot('y', float(rot[1])).rot('x', float(rot[0])).rot('z', float(rot[2])); return V @ np.linalg.inv(I.V)
+def aside(V, K, MV, kd):
+    """> 0 on the side of a rim that is turned to the lamp (from the left, above): the metal is darker on the other"""
+    if len(V) != len(MV) or not np.allclose(V[:4], MV[:4]):
+        from scipy.spatial import cKDTree; K = K[cKDTree(MV).query(V)[1]]
+    a = np.arctan2(K[:, 2], K[:, 0]); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; mid = .90 + .03 * np.sin(a * 3 + 1) if kd == 'l' else .70; w = .10 if kd == 'l' else .05; return np.clip((r_ - mid) / w, -1, 1) * (-.78 * np.cos(a) + .62 * np.sin(a)) + .30 + .10 * noi(np.stack([K[:, 0] * 160, K[:, 2] * 160, 0 * a], 1), 12)
 def metal(V, K, MV, kd, th):
     """> 0 where the metal took. V may be new points on a cut edge: they take the nearest known place"""
     if len(V) != len(MV) or not np.allclose(V[:4], MV[:4]):
         from scipy.spatial import cKDTree; K = K[cKDTree(MV).query(V)[1]]
-    st = streak(K, 1); top = np.clip((K[:, 1] - (.0150 if kd != 'w' else .0128)) / .0022, -1, 1); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; return st * .62 + (.55 * top + .48 - th if kd != 'w' else -.66 + .16 * np.clip((r_ - .62) / .3, 0, 1) + (-9 if True else 0) * (K[:, 1] < .0118))      # leaf on everything the die raised, broken where the brush lifted; of the flat wax only a fleck here and there
+    st = streak(K, 1); top = np.clip((K[:, 1] - (.0150 if kd != 'w' else .0128)) / .0022, -1, 1); r_ = np.hypot(K[:, 0], K[:, 2]) / R0; return st * (.34 if kd == 'l' else .62) + (.55 * top + .48 - th if kd != 'w' else -.66 + .16 * np.clip((r_ - .62) / .3, 0, 1) + (-9 if True else 0) * (K[:, 1] < .0118))      # leaf on everything the die raised, broken where the brush lifted; of the flat wax only a fleck here and there
 
 
 CAM = dict(cx=0., cz=0.); LIGHT = dict(lamps=[[[-.75, 1.9, .55], '#ffc88a', 2.2, .07, .8], [[.8, 2.0, -.5], '#aebcd8', .55, .3, .5]], amb=[.085, .08, .08], expo=1.35, vig=0.0, focus=[0, 0])
 def one(a):
-    fin, f, out, px = a; cam = dict(cx=0., cz=-.12, E=1.90, HZ=500., FL=2200., th=0., ph=float(np.pi / 2 - .06)); J = dict(camera=cam, light=LIGHT); c = tc.Cam(**cam); at = c.stage(A((0, 0, 0.))); b = build(fin, f); pl = dict(at=[float(at[0]), float(at[1])], y=0.0, ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, px)
+    fin, f, out, px = a; px = px * 1.8 if f <= CRACK else px; cam = dict(cx=0., cz=-.12, E=1.90, HZ=500., FL=2200., th=0., ph=float(np.pi / 2 - .06)); J = dict(camera=cam, light=LIGHT); c = tc.Cam(**cam); at = c.stage(A((0, 0, 0.))); b = build(fin, f); pl = dict(at=[float(at[0]), float(at[1])], y=0.0, ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, px)
     im = im.astype(np.float32) / 255; h, wd = im.shape[:2]; o, sz, so, sw = w['o'], w['w'], w['so'], w['sw']; X0, Y0, X1, Y1 = so[0], so[1], so[0] + sw[0], so[1] + sw[1]; W_, H_ = int((X1 - X0) * px), int((Y1 - Y0) * px); s = cv2.resize(1 - sh[..., 0].astype(np.float32) / 255, (W_, H_), interpolation=cv2.INTER_LINEAR) * .80; A4 = np.zeros((H_, W_, 4), np.float32); A4[..., 3] = s; x, y = int(round((o[0] - X0) * px)), int(round((o[1] - Y0) * px)); q = A4[y:y + h, x:x + wd]; hh, ww = q.shape[:2]; i = im[:hh, :ww]; al = i[..., 3:] + q[..., 3:] * (1 - i[..., 3:]); q[..., :3] = i[..., :3] * i[..., 3:] / np.maximum(al, 1e-4); q[..., 3:] = al
     ys, xs = np.nonzero(A4[..., 3] > .01); a0, b0, a1, b1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; Image.fromarray((np.clip(A4[b0:b1, a0:a1], 0, 1) * 255 + .5).astype(np.uint8)).save(os.path.join(out, 'seal_%s_%02d.webp' % (fin, f)), quality=80, method=6, alpha_quality=80)
     return '%s_%02d' % (fin, f), [round((X0 + a0 / px) / UNIT, 4), round((Y0 + b0 / px) / UNIT, 4), round((a1 - a0) / px / UNIT, 4), round((b1 - b0) / px / UNIT, 4)]

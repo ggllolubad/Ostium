@@ -39,6 +39,15 @@ Model and effort: Menus 2 ran on Claude Opus 5.6, effort as the chat was opened;
 | One screen, here | `/home/claude/team/look tests/<x>_shot.gd <folder> <page> ...` once the test copy has been imported (setup starts that; about half an hour); each script's head lists its pages | |
 | One thing, drawn here | `menus_things.py <folder> <names>`; into the game: `--ship` | png, shadow, `things.json` |
 | The table, the church, heaps, decks, homecoming, seals' cloth | `menus_set.py <desk, hall <world>, heap, packs, home, homeheap, sealed, church>` on GitHub, e.g. `render 'cmd desk_a bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py desk 1.6 .7"'`, then `calm` as its head says | `assets/art/ui/setting_out` |
+| Shrine, hidden cache, purse, red ribbon | `python3 art/abbey_mock/ink3/stop_things.py <folder> [names] [--px 1.6] [--ship]` (names in its head; none: all) | `assets/art/ui/stop`; placed by `scripts/stop_page.gd` |
+| Several drawn things on one sheet | `python3 art/abbey_mock/ink3/see_things.py` (its head says how) | a picture to look at |
+| Wax seals, 100 frames | `python3 art/abbey_mock/ink3/seals.py x --ship` (about 20 minutes here) | `assets/art/ui/seals` |
+| The cloth under a deck that is laid out | `python3 tools/art/camp_set.py deck` | `assets/art/camp/set/cloth_deck.webp`, `set.json` |
+| The great door's unlocking, two shots | look: `cd art/abbey_mock/ink3 && python3 great_door.py one <near\|wide> <frame> out.png 1 [x0,y0,x1,y1]` (40 s). Whole, on GitHub: lines `cmd doorN_0 python3 art/abbey_mock/ink3/great_door.py ship near 0 9 1.25 .6` for 0..72 by 9 and `... ship wide 0 12 1.25 .6` for 0..152 by 12 (under half an hour) | `assets/art/ui/setting_out/unlock`: `n_*`, `u_*`, `near`, `first`, `last`, `unlock.json` |
+| A film's frames on one sheet | `python3 art/process/render/strip.py <folder> <name> <out.jpg> <from> <to> <step> [--crop x0,y0,x1,y1] [--cols 5] [--w 400]` | |
+| Before and after, for Cole | `python3 art/process/render/before_after.py <before folder> <after folder> <out.jpg> <picture> ...` | one row a picture |
+| Film one thing here; the other renderer | `FPS=24 /home/claude/team/look tests/fate_shot.gd /home/claude/team/shots/fa strike`; `DRV=vulkan ...`. The folder must be an absolute path | every frame as jpg |
+| Co-op at the camp | `camp_coop_test.gd` needs two at once: `-- host` and, a second later, `-- client` | `FAILS: 0` twice |
 | Publish | `/home/claude/team/ship -m "message" <paths>` : rebases, pushes to sharp-4k, refuses files another chat has changed | |
 | Grading | `art/process/GRADER_BRIEF.md`, word for word; lists and answers in `art/process/grades/menus/` | |
 

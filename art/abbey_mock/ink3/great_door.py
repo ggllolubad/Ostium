@@ -67,13 +67,14 @@ def _door(S, R, o):
         S.add(hinge(add(B)), 'wood', '#2c2320', '#201c1e', (1, 0., .5, .1)); pr.iron(S, hinge(add(I)), .1, ('#42444e', '#3e3432'), .3)
     if th: S.add(P(add([box(-1.7, 1.7, -.6, 4.4, DEEP - .02, DEEP), *[box(s_ * 1.25 - .01, s_ * 1.25 + .01, -.6, 4.4, DEEP, -1.14) for s_ in (-1, 1)], box(-1.25, 1.25, 3.4, 3.42, DEEP, -1.14), box(-1.25, 1.25, -.05, -.03, DEEP, -1.14)])), 'plain', '#000000', tag='opens_great', ink=0, shadow=False); S.add(P(sill_floor()), 'stone', '#4c4e5c', '#363846', (.5, .4, .5))
     else:
+        S.add(P(sill_floor()), 'stone', '#4c4e5c', '#363846', (.5, .4, .5))
         S.add(P(box(-.9, .9, 0, 3.0, -.40, -.32)), 'plain', '#0a0c10', ink=0); ys = np.linspace(.03, 2.94, 90); w_ = .0016 + .0052 * np.clip(noise(np.stack([ys * 3.1, 0 * ys, 0 * ys], -1), 4) * .5 + .5 + .25 * np.sin(ys * 2.1), 0, 1) ** 1.6 * (1 - .6 * np.abs(ys / 1.5 - 1) ** 2); S.add(P(add([plate(np.concatenate([np.stack([-w_, ys], 1), np.stack([w_ * .8, ys], 1)[::-1]]), .006).move(0, 0, -.230), box(-.80, .80, .008, .018, -.235, -.225)])), 'emit', SET.get('seam', '#9ad0ff'), p=(SET.get('glow', 1.3),), shadow=False, ink=0)
     C = [links(p, k, None, True) if not isinstance(p, tuple) else links(p[0], k, p[1], True) for k, p in enumerate(SET['chains'] if SET['chains'] is not None else [hung(k) for k in range(6)])]; C = [c for c in C if c is not None]
     for e in [q for ab in ENDS for q in ab] if SET['bolts'] else []: C += [lathe([(.052, 0), (.055, .012), (.030, .020), (.018, .03)], 12).rot('x', 90).move(*e, .098), tube([(e[0] + np.cos(q) * .042, e[1] + np.sin(q) * .042, .135) for q in np.linspace(0, 6.28, 13)[:-1]], .011, 6, closed=True)]; C[-1].T = C[-1].V.copy()
     if C: pr.iron(S, P(add(C)), .12, ('#5a5c66', '#54392c'), .4, ink=.75, hs=26) if not SET['near'] else S.add(P(add(C)), 'iron', '#666a76', '#4c3a30', (.05, 5, .55), shine=.55, gloss=11, ink=.8)
     L = SET['lock'] or dict(at=LOCK, rot=(0, 0, 0), up=0.)
     if L != 'gone':
-        g = lambda m: P(m.scale(*(L.get('k', 1.),) * 3).rot('x', L['rot'][0]).rot('z', L['rot'][1]).rot('y', L['rot'][2]).move(*L['at'])); body, rim, esc, hole = padlock(L['up']); pr.iron(S, g(body), .10, ('#4c4e58', '#4a3628'), .45); pr.iron(S, g(rim), .04, ('#6a6c76', '#54402e'), .8); S.add(g(esc), 'brass', '#b98a3a', '#5e4420', (.0,), shine=.9, gloss=12); S.add(g(hole), 'plain', '#050406', ink=.5)
+        g = lambda m: P(m.scale(*(L.get('k', 1.),) * 3).rot('z', L.get('roll', 0.)).rot('x', L['rot'][0]).rot('z', L['rot'][1]).rot('y', L['rot'][2]).move(*L['at'])); body, rim, esc, hole = padlock(L['up']); pr.iron(S, g(body), .10, ('#4c4e58', '#4a3628'), .45); pr.iron(S, g(rim), .04, ('#6a6c76', '#54402e'), .8); S.add(g(esc), 'brass', '#b98a3a', '#5e4420', (.0,), shine=.9, gloss=12); S.add(g(hole), 'plain', '#050406', ink=.5)
         if SET['key'] is not None: great_key(S, g, *SET['key'])
     if SET['arm']: SET['arm'](S, P)
     if SET.get('bits'): S.add(P(add(SET['bits'])), 'glass', '#b0cce4', p=(.14,), shine=.9, ink=.7)
@@ -124,7 +125,7 @@ def opened(**k): put(**{**dict(open=1., lock='gone', chains=[], air=SWIRL, light
 
 
 # ================================================================== the unlocking
-FPS = 12; B0, SPRING, FALL, OPEN, SHUT, PULL, END = 12, 17, 22, 40, 63, 49, 88; N = (END - B0) * 2; NN = 72        # in twelfths of a second (beats); two pictures to each. The whole door is seen from B0 on, its lock already sprung
+FPS = 12; B0, SPRING, FALL, OPEN, SHUT, PULL, END = 17, 17, 22, 40, 63, 49, 88; N = (END - B0) * 2; NN = 72        # in twelfths of a second (beats); two pictures to each. The whole door is seen from B0 on, its lock already sprung
 #         # the key comes and turns; the lock springs and drops; the chains fall; the leaves open (wide at SHUT); from PULL on the swirl draws in what lies there
 _sim = None
 def simulate():
@@ -199,17 +200,39 @@ def great_key(S, g, d, turn, held=False, far=0.):
     b0, b1, y0, y1 = -.070, -.018, -.066, -.004; c = (b0 + b1) / 2; e = .0035; B_ = [(b0, y1), (b0, y0), (c - .010, y0), (c - .010, y0 + .012), (c - .003, y0 + .012), (c - .003, y0), (b1, y0), (b1, y0 + .020), (b1 - .010, y0 + .020), (b1 - .010, y0 + .028), (b1, y0 + .028), (b1, y1)]; X_ = [(c - e, -.018), (c - e, -.026), (c - .013, -.026), (c - .013, -.033), (c - e, -.033), (c - e, -.044), (c + e, -.044), (c + e, -.033), (c + .013, -.033), (c + .013, -.026), (c + e, -.026), (c + e, -.018)]
     bit = plate(A(B_), .0095, .0016, [A(X_)]).move(0, 0, -.00475).rot('y', -90)
     for m in (bow, sh, bit): S.add(g(m.rot('z', turn).move(0, .012, .052 + d).move(*(IN * far))), 'brass', '#e0b048', '#7a5620', (.0,), shine=1.1, gloss=12, ink=.95)
-def arm(d, turn, away=0., far=0.):
-    """a hand in a dark glove about the key's bow, the sleeve going off down and to the right: whoever stands there and looks. turn: how far the wrist has gone with the key; away: metres drawn back after"""
+def grip(op):
+    """a right hand on the bow of a key: the bow between the thumb (toward us) and the side of the first finger, the others curled under. Origin: the middle of the bow; x right, y up, z to the wrist. op: 0 it holds, 1 it has let go"""
+    o = lambda p, q: A(p, float) + A(q, float) * op
+    F = [([(.037, .026, .042), o((.035, .018, -.014), (.012, .010, -.006)), o((.021, .002, -.030), (.022, .010, -.018)), o((.0125, -.014, -.016), (.030, .006, -.030))], .0112),
+         ([(.042, .003, .042), o((.041, -.009, -.014), (.008, .004, -.006)), o((.024, -.027, -.022), (.016, .004, -.014)), o((.0125, -.036, .004), (.022, .002, -.026))], .0114),
+         ([(.040, -.018, .047), (.038, -.034, -.004), o((.022, -.049, -.008), (.010, .0, -.010)), o((.012, -.053, .018), (.014, -.002, -.018))], .0108), ([(.034, -.037, .054), (.031, -.055, .012), o((.017, -.064, .010), (.006, 0, -.008)), o((.009, -.064, .032), (.008, -.002, -.012))], .0094)]
+    T_ = [(.008, -.006, .092), (-.010, .018, .056), o((-.0205, .024, .022), (-.012, .006, .004)), o((-.0135, .009, -.008), (-.030, .012, .012))]; rt = (.0175, .0150, .0132, .0112)
+    def f(p):
+        d = smin(s_ell(p, (.030, -.010, .074), (.0255, .043, .044)), s_cap(p, (.034, .024, .050), (.032, -.036, .060), .0165, .0140), .012); d = smin(d, s_cap(p, (.018, -.012, .100), (.020, -.020, .158), .0290, .0285), .020)
+        for P, r in F:
+            q = np.full(p.shape[:-1], 9.0)
+            for u, v, a, b in zip(P[:-1], P[1:], (r * 1.12, r * 1.02, r * .96), (r * 1.04, r * .97, r * .90)): q = smin(q, s_cap(p, u, v, a, b), .004)
+            d = smin(d, q, .0042)
+        q = np.full(p.shape[:-1], 9.0)
+        for k in range(3): q = smin(q, s_cap(p, T_[k], T_[k + 1], rt[k], rt[k + 1]), .006)
+        d = smin(d, q, .007); d = smin(d, s_cap(p, (.010, -.004, .096), (.026, .014, .060), .017, .015), .014)
+        return d - .0018                                                                       # the glove's own thickness
+    return f, F, T_
+def arm(d, turn, away=0., far=0., op=0.):
+    """a gloved hand with the great key, the sleeve going off down and to the right: whoever stands there and looks. turn: degrees, it goes with the key; away: metres drawn back after; op: how far it has let go"""
     import table_kit as tk
     def f(S, P):
-        h = A((LOCK[0] + .004, LOCK[1] + .012, LOCK[2] + .052 + d + KL - .078 - .012)) + A((.34, -.30, .62)) * away + IN * far; el = A((.37, 1.02, .98)) + A((.30, -.25, .35)) * away + IN * far * .8; q = np.radians(20 - turn * .55); y = A((np.cos(q) * .25 + np.sin(q), np.cos(q), .10)); M = tk.axes_to(y, el - h); op = min(1., away * 9)
-        g0 = tk.fist(.0115 + .014 * op); sc = 1.18; gl = lambda p: smin(g0(p) - .0022, s_cap(p, (-.008, -.001, .078), (-.004, -.002, .112), .0335, .040), .010); m = sdf(gl, (-.066, -.066, -.062), (.066, .066, .118), .0021).scale(sc)
-        put = lambda m: P(m.place(h, *M)); S.add(put(m), 'cloth', '#7a6650', '#4e3e32', (0, 380, 0, .1), shine=.07, ink=.95)
-        St = [tube([A((-.0385 + .002 * k_ - .004, y_, .030 + .009 * k_)), A((-.0385 + .002 * k_ - .004, y_, .0355 + .009 * k_))], .0011, 5) for y_ in (-.014, .004, .022) for k_ in range(4)]; S.add(put(add(St).scale(sc)), 'straw', '#a08a60', '#6e5c3c', ink=.3)
-        w = h + M[2] * .104 * sc; B = type('B', (), {})(); B.add = lambda m, *a, **k: S.add(P(m), *a, **k); sh = el + A((.85, .04, .52)); tk.sleeve(B, w, el, sh, ('#5c4a52', '#3a2e38'), 4, (.060, .086, .120)); c = el - w; c /= np.linalg.norm(c)
-        a = np.linspace(0, 2 * np.pi, 41)[:-1]; s_ = np.cross(c, (0, 1, 0)); s_ /= np.linalg.norm(s_); u_ = np.cross(s_, c)
-        for o, r_ in ((.004, .0665), (.030, .0655)): S.add(P(tube([w + c * o + (s_ * np.sin(k)) * r_ + u_ * np.cos(k) * r_ * (.84 if np.cos(k) > 0 else 1.15) for k in a], .0052, 8, closed=True)), 'cloth', '#8a6a3c', '#5a4426', (0, 300, 0, .1), shine=.1, ink=.7)         # two rows of braid at its hem
+        sc = 1.18; c0 = A((LOCK[0], LOCK[1] + .012, LOCK[2] + .052 + d + KL - .078)) + A((.62, -.62, .62)) * away + IN * far; el = A((.37, 1.00, 1.00)) + A((.50, -.55, .45)) * away + IN * far * .8
+        g, F, T_ = grip(op); tl = np.radians(7); lay = lambda m: m.scale(sc).rot('x', 12).rot('z', turn).move(*c0); m = sdf(g, (-.060, -.085, -.070), (.075, .060, .165), .0021); S.add(P(lay(m)), 'leather', '#54463f', '#473a35', shine=.16, gloss=6, ink=.95)
+        def seam(a, b, up, r_, n=7):                                                                 # stitches down the back of a finger
+            a, b, up = A(a), A(b), A(up, float); return [tube([a + (b - a) * (k + .15) / n + up * r_, a + (b - a) * (k + .65) / n + up * r_], .0009, 5) for k in range(n)]
+        St = []
+        for P_, r in F[:3]: St += seam(P_[0], P_[1], (.95, .25, 0), r * 1.16 + .0020, 8)
+        St += seam(T_[1], T_[2], (-.92, .38, 0), .0166, 7); S.add(P(lay(add(St))), 'straw', '#a8926a', '#74623f', ink=.3)
+        w = lay(Mesh(A([[.0195, -.018, .140]]), np.zeros((0, 3), int))).V[0]; B = type('B', (), {})(); B.add = lambda m, *a, **k: S.add(P(m), *a, **k); sh = el + A((.85, .04, .52)); tk.sleeve(B, w, el, sh, ('#5c4a52', '#3a2e38'), 4, (.056, .084, .120)); c = el - w; c /= np.linalg.norm(c)
+        a = np.linspace(0, 2 * np.pi, 41)[:-1]; s_ = np.cross(c, (0, 1, 0)); s_ /= np.linalg.norm(s_); u_ = np.cross(s_, c); ring = lambda o, r_: [w + c * o + (s_ * np.sin(k)) * r_ + u_ * np.cos(k) * r_ * (.84 if np.cos(k) > 0 else 1.15) for k in a]
+        for o, r_ in ((.002, .0625), (.030, .0625)): S.add(P(tube(ring(o, r_), .0052, 8, closed=True)), 'cloth', '#8a6a3c', '#5a4426', (0, 300, 0, .1), shine=.1, ink=.7)         # two rows of braid at its hem
+        S.add(P(lathe([(.0001, 0), (.0560, 0), (.0560, .006), (.0001, .006)], 30).place(w + c * .010, s_, c, np.cross(s_, c))), 'cloth', '#2c242a', '#1d171c', (0, 300, 0, .1), shine=.02, ink=.3)          # its lining, drawn close about the wrist: no gap to look into
     return f
 
 
@@ -217,7 +240,7 @@ def geo_mix(a, b, t): return '#%02x%02x%02x' % tuple(int(round(int(a[i:i + 2], 1
 ease = lambda t: np.clip(t, 0, 1) ** 2 * (3 - 2 * np.clip(t, 0, 1))
 def near_state(n):
     """the near shot, in pictures (24 a second): the key comes, finds the hole, goes in, turns; the shackle springs; the hand lets go"""
-    n = n - 10; far = (1 - ease((n + 10) / 19.)) ** 1.15; d = .30 * (1 - ease(n / 15.)) + .088 - .088 * ease((n - 18) / 9.); turn = -90 * ease((n - 32) / 11.) - (3 * np.sin((n - 32) * 1.1) if 30 < n < 34 else 0); up = .055 * min(1, max(0, (n - 43) / 2.)) + (.006 * np.sin((n - 45) * 2.2) * np.exp(-(n - 45) * .5) if n > 45 else 0); aw = .42 * ease((n - 49) / 13.) ** 1.2; q = dict(lock=dict(at=LOCK, rot=(0, (1.6 * np.sin((n - 43) * 1.3) * np.exp(-(n - 43) * .22) if n > 43 else 0) + (.5 * np.sin((n - 27) * 2) * np.exp(-(n - 27) * .5) if 27 < n < 43 else 0), 0), up=up), key=(d, turn, n < 51, far), arm=arm(d, turn, aw, far), glow=1.3, seam='#9ad0ff')
+    n = n - 10; far = (1 - ease((n + 10) / 19.)) ** 1.15; d = .30 * (1 - ease(n / 15.)) + .088 - .088 * ease((n - 18) / 9.); turn = -90 * ease((n - 32) / 11.) - (3 * np.sin((n - 32) * 1.1) if 30 < n < 34 else 0); up = .055 * min(1, max(0, (n - 43) / 2.)) + (.006 * np.sin((n - 45) * 2.2) * np.exp(-(n - 45) * .5) if n > 45 else 0); op = ease((n - 46) / 5.); aw = 1.15 * ease((n - 49) / 22.) ** 1.25; q = dict(lock=dict(at=LOCK, rot=(0, (1.6 * np.sin((n - 43) * 1.3) * np.exp(-(n - 43) * .22) if n > 43 else 0) + (.5 * np.sin((n - 27) * 2) * np.exp(-(n - 27) * .5) if 27 < n < 43 else 0), 0), up=up), key=(d, turn, False, far), arm=arm(d, turn, aw, far, op), glow=1.3, seam='#9ad0ff')
     if n > 27: q['bits'] = chips(n - 27, 9, 5) + (chips(n - 43, 22, 6) if n > 43 else [])
     return q
 def chips(t, k, seed):
@@ -225,17 +248,18 @@ def chips(t, k, seed):
     r = rng(seed); out = []; t = t / 24
     for i in range(k): p = A((r.uniform(-.14, .14), LOCK[1] + r.uniform(-.05, .28), LOCK[2] + .07)); v = A((r.normal() * .35, r.uniform(0, .6), r.uniform(.1, .6))); q = p + v * t + A((0, -4.9, 0)) * t * t; z = r.uniform(.004, .013); out.append(plate([(0, z), (z * .5, 0), (0, -z), (-z * .6, .1 * z)], z * .4, 0).rot('x', float(r.uniform(0, 360) + 500 * t)).rot('z', float(r.uniform(0, 360) + 300 * t)).move(*q))
     return out
+REST = .147         # how high the middle of the lock is when it lies on its side, leaning back, its key against the floor's snow
 def state(f):
     """the whole door, f in beats"""
     q = dict()
-    s = max(min(f, PULL) - SPRING, 1.); up = .055; t = max(0, s - 2) / FPS; y = LOCK[1] - 4.9 * t * t; z = LOCK[2] + .55 * t; T = (2 * (LOCK[1] - .066) / 9.8) ** .5
-    floor = .066; yy = max(y, floor); bounce = 0 if t < T else .07 * abs(np.sin((t - T) * 11)) * np.exp(-(t - T) * 8); tl = min(t / T, 1); roll = 0 if t < T else 9 * np.sin((t - T) * 11) * np.exp(-(t - T) * 8)                # it lands on its back, the key still in it
-    at = (.10 * tl, yy + bounce, min(z, LOCK[2] + .27) + .10 * tl); rot = (-86 * tl + roll, 0, -27 * tl)
-    q['lock'] = dict(at=at, rot=rot, up=up); q['key'] = (0., -90.); q['chains'] = simulate()[int(round(2 * max(0, min(f, PULL) - SPRING)))] if f < PULL else pulled()[int(round(2 * (f - PULL)))]
+    s = max(min(f, PULL) - SPRING, 1.); up = .055; t = max(0, s - 2) / FPS; y = LOCK[1] - 4.9 * t * t; z = LOCK[2] + .55 * t; T = (2 * (LOCK[1] - REST) / 9.8) ** .5
+    floor = REST; yy = max(y, floor); bounce = 0 if t < T else .07 * abs(np.sin((t - T) * 11)) * np.exp(-(t - T) * 8); tl = min(t / T, 1); roll = 0 if t < T else 9 * np.sin((t - T) * 11) * np.exp(-(t - T) * 8)                # it lands on its back, the key still in it
+    at = (.10 * tl, yy + bounce, min(z, LOCK[2] + .27) + .10 * tl); rot = (-46 * tl + roll, 0, -14 * tl); turn_ = 74 * tl
+    q['lock'] = dict(at=at, rot=rot, up=up, roll=turn_); q['key'] = (0., -90.); q['chains'] = simulate()[int(round(2 * max(0, min(f, PULL) - SPRING)))] if f < PULL else pulled()[int(round(2 * (f - PULL)))]
     if f >= PULL:                                                                        # the lock goes first: it skids to the sill, is off the floor, and tumbles in
         w = (f - PULL) / 17.
         if w >= 1: q['lock'] = 'gone'
-        else: a_ = way(at, w, 0, .95); a_[1] = max(a_[1], .066 + .10 * min(1, w * 3)) if a_[2] > -1.2 else a_[1]; q['lock'] = dict(at=tuple(a_), rot=(-86 - 300 * w ** 2.2, 200 * w ** 2.0, -27 - 120 * w), up=up, k=FADE(a_[2]))
+        else: a_ = way(at, w, 0, .95); a_[1] = max(a_[1], REST + .06 * min(1, w * 3)) if a_[2] > -1.2 else a_[1]; q['lock'] = dict(at=tuple(a_), rot=(-46 - 300 * w ** 2.2, 200 * w ** 2.0, -14 - 120 * w), roll=turn_, up=up, k=FADE(a_[2]))
         q['bits'] = splinters(f - PULL)
     v = min(1, max(0, f - FALL) / 14.); q['glow'] = 1.3 + 1.2 * v; q['seam'] = RC.mixc('#9ad0ff', 1 - .15 * v); m_ = float(ease((f - OPEN + 7) / 12.))      # the light behind it turns from the frost's to the swirl's before it opens, not at one stroke
     o_ = float(ease((f - OPEN + 1) / (SHUT - OPEN + 1.)) ** 1.15) if f >= OPEN else 0.; q['light'] = (geo_mix('#a8d4ff', SWIRL, m_), 1. - .35 * m_ + 1.1 * o_); q['air'] = geo_mix('#7ab0e8', SWIRL, m_); q['swirl'] = o_
@@ -270,7 +294,7 @@ def apart(im, still, sc):
 def save(im, al, path, q=84): im = im * (al[..., None] > .002); Image.fromarray((np.dstack([im, al]) * 255 + .5).astype(np.uint8), 'RGBA').save(path, quality=q, method=6, alpha_quality=92); print(os.path.basename(path), os.path.getsize(path), flush=True)
 
 
-WINDOW = (390, 130, 1210, 960); WIDE = (-400, -125, 2000, 1125); NWIN = (430, 180, 2000, 1124); STILL = 28          # up to this picture of the whole door nothing but the lock and the chains has moved
+WINDOW = (390, 130, 1210, 960); WIDE = (-400, -125, 2000, 1125); NWIN = (430, 180, 2000, 1124); STILL = 20          # up to this picture of the whole door nothing but the lock and the chains has moved
 def ship(which, f0, f1, sc=1.25, spp=.6):
     """the two shots for the game (scripts/great_door.gd): of each the stills that fill the screen, and of every frame the part that moves, its rim melting into them; the doorway clear -> assets/art/ui/setting_out/unlock"""
     O = os.path.join(HERE, '../../../assets/art/ui/setting_out/unlock'); os.makedirs(O, exist_ok=True); near = which == 'near'; win = NWIN if near else WINDOW; n_ = NN if near else N; f1 = min(f1, n_)
