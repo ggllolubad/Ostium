@@ -340,6 +340,10 @@ def brood_mother():
     shake_ = [K(round(0.40 + 0.03 * i, 3), "lin", b=P(1, 30 + (4 if i % 2 else -4), -20, 8, 14, (6 if i % 2 else -6)), s={"body": [0, 14], "abdomen": [0, -10]}) for i in range(8)]
     s.move("Spiderlings", "spawn_", 2.3, [K(0.16, "io", b=P(0, -1, -8, 4, 4), s={"body": [0, 4], "abdomen": [0, -2]}), K(0.36, "io", b=P(1, 30, -20, 8, 14), s={"body": [0, 14], "abdomen": [0, -10]})] + shake_ + [K(0.68, "in", b=P(0, 2, 6, -4, 22, 0), s={"body": [0, 22], "abdomen": [0, -22]}), K(0.79, "lin", b=P(0, 2, 4, -4, 18, 0), s={"body": [0, 18], "abdomen": [0, -18]}), K(0.97, "io", b=REST, s=O)],
         [bits(round(0.42 + 0.03 * i, 3), "brood", (460, 560), "1a1622", 7, 0.8, ((-0.6 if i % 2 else 0.7), -0.7)) for i in range(7)] + [cue("dust", round(0.48 + 0.05 * i, 3), "floor", (-60 + 70 * i, 0), size=90) for i in range(4)] + [cue("splash", 0.50, "eggs", (500, 740), size=120, wet="venom"), cue("dust", 0.68, "floor", (-100, 0), size=260), cue("shake", 0.68, size=5)], impact=0.60, fx="summon", top=0.14)
+    # they are due: she gets up on her toes, the belly comes up and bears down three times, and the eggs give
+    push = [q for i, t in enumerate((0.30, 0.43, 0.56)) for q in (K(t, "io", b=dict(P(0, 20 + 3 * i, 10, -8, -10, 5), eggs=-4), s={"body": [0, -10], "abdomen": [0, -4]}), K(t + 0.05, "in", b=dict(P(0, 8, -14, 10, 10, -6), eggs=9), s={"body": [0, 10], "abdomen": [0, -6]}))]
+    s.move("Hatch", "hatch", 2.3, [K(0.16, "io", b=P(0, 3, 6, -4, 8), s={"body": [0, 8], "abdomen": [0, -2]})] + push + [K(0.74, "io", b=dict(P(0, 16, 0, 0, -8), eggs=0), s={"body": [0, -8], "abdomen": [0, -4]}), K(0.97, "io", b=REST, s=O)],
+        [cue("splash", t + 0.05, "eggs", (500, 740), size=70 + 20 * i, wet="venom") for i, t in enumerate((0.30, 0.43, 0.56))] + [cue("shake", 0.61, size=3)], impact=0.61, fx="buff", top=0.16)
     return s.d
 
 
