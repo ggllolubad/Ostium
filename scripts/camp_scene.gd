@@ -125,10 +125,14 @@ func _into_the_dark(down := 0.0) -> void:
 	for c in ground.get_children():
 		if c is MeshInstance2D and c.modulate.r < 0.5:
 			c.modulate = Color(0.80, 0.80, 0.82)
-	for q in [[Rect2(1560, -130, 460, 1260), Vector2(0, 0), Vector2(1, 0), 0.94], [Rect2(-420, -130, 460, 1260), Vector2(1, 0), Vector2(0, 0), 0.94], [Rect2(-420, 440 + down, 2440, 150), Vector2(0, 0), Vector2(0, 0.84), 1.0]]:
+	# at the sides the lantern's light is soon lost: what lies there is the same painting turned over, and is not to be recognised
+	for q in [[Rect2(1540, -130, 480, 1260), Vector2(0, 0), Vector2(1, 0), 0.985, 0.80, ground], [Rect2(-420, -130, 480, 1260), Vector2(1, 0), Vector2(0, 0), 0.985, 0.80, ground], [Rect2(-420, 440 + down, 2440, 150), Vector2(0, 0), Vector2(0, 0.84), 1.0, 0.0, ground],
+			[Rect2(1620, 440, 400, 700), Vector2(0, 0), Vector2(1, 0), 0.94, 0.62, blanket], [Rect2(-420, 440, 400, 700), Vector2(1, 0), Vector2(0, 0), 0.94, 0.62, blanket]]:
 		var gr := Gradient.new()
 		gr.set_color(0, Color(0.02, 0.018, 0.02, 0.0))
 		gr.set_color(1, Color(0.02, 0.018, 0.02, q[3]))
+		if q[4] > 0.0:
+			gr.add_point(0.42, Color(0.02, 0.018, 0.02, q[4]))
 		var gt := GradientTexture2D.new()
 		gt.gradient = gr
 		gt.fill_from = q[1]
@@ -140,7 +144,7 @@ func _into_the_dark(down := 0.0) -> void:
 		t.size = q[0].size
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		t.set_meta("no_flair", true)
-		ground.add_child(t)
+		q[5].add_child(t)
 
 ## How this room lies under them: {z, foot, x, floor} (data/lantern_rooms.json, only the few that need their own).
 static func lantern_lie(r: String) -> Dictionary:

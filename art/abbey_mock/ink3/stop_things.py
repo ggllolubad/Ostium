@@ -202,7 +202,9 @@ def ask(i):
     if i == 3:      # the strongbox: what it takes to open it
         c_ = lambda m: m.rot('y', 9).move(.0, .0, -.030); gr = lambda m: along(m); P = smooth_path(A([(-.182, .046, .0), (-.176, .020, .0), (-.155, .0125, .0), (.05, .0125, .0), (.165, .0135, .0), (.186, .0150, .0)]), 6); b.iron(c_(gr(tube(P, np.interp(np.linspace(0, 1, len(P)), [0, .10, .90, 1], [.0115, .0125, .0125, .0060]), 8))), .10, ('#5d6069', '#4b3a30'), bright=.28); [b.iron(c_(plate(A([(-.0095, 0), (-.0012, 0), (-.0040, .034), (-.0085, .032)]) * (s_, 1), .007, .0015).rot('y', 90).rot('z', 28).move(-.182, .040, 0)), .2, ('#7c808a', '#4b3a30'), bright=.6) for s_ in (-1, 1)]
         h_ = lambda m: m.rot('y', -22).move(.030, .0, .052); H = np.linspace(-.150, .120, 18); b.wood(h_(along(tube(np.stack([H, 0 * H + .024, 0 * H], 1), np.interp(H, [-.15, -.10, .12], [.0125, .0135, .0105]), 12))), ('#9a6a3a', '#5a381c'), 2.6, .5); b.iron(h_(box(.100, .140, .0, .050, -.046, .040, .006, (3, 3, 6), .001, 5)), .18, ('#777a84', '#4b3a30'), bright=.5); b.iron(h_(box(.103, .137, .003, .047, .040, .052, .004, (2, 2, 2), .0006, 6)), .1, ('#9094a0', '#5a4a40'), bright=.6)
-    return turn(b, lambda m: m.scale(1.55).move(0. if i == 3 else AX[i], .014, z))
+    pl = lambda m: m.scale(1.55).move(0. if i == 3 else AX[i], .014, z)
+    if i == 2: w_ = pl(Mesh(A([[-.041, .088, .030]]), np.zeros((0, 3), int))).V[0]; MARKS['ask_2'] = dict(wick=[*map(float, tc.Cam(**FAR).stage(w_)), float(tc.Cam(**FAR).scale(w_)) * 1.25])
+    return turn(b, pl)
 
 
 def card(i, w=.68, h=.235, x=None, z=1.87):

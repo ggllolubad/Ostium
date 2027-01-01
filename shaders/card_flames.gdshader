@@ -53,17 +53,19 @@ void fragment() {
 	for (int k = 0; k < 34; k++) {
 		float t = float(k) / 33.0;
 		float y = at.y + t * h;
-		float sway = (lumps(vec2(0.13 + at.x / 90.0, y / 54.0 + clock * 5.0)) - 0.5) * 46.0 * t;
+		float sway = (lumps(vec2(0.13 + at.x / 90.0, y / 54.0 + clock * 5.0)) - 0.5) * 30.0 * t;
 		vec2 uv = on_card(vec2(at.x + sway, y));
 		vec2 e = min(uv, 1.0 - uv);
-		float lick = (lump(vec2(at.y / 19.0 + 3.0, clock * 6.0 + at.x / 60.0)) * 0.7 + lump(vec2(at.y / 8.0, clock * 9.0)) * 0.3) * 0.115;      // past the card's edge it reaches out in tongues, no two of a length: never a straight side
-		float there = smoothstep(-0.018, 0.012, min(e.x, e.y) + lick - 0.012);
+		float lick = (lump(vec2(at.y / 19.0 + 3.0, clock * 6.0 + at.x / 60.0)) * 0.7 + lump(vec2(at.y / 8.0, clock * 9.0)) * 0.3) * 0.085;      // over the card's head it reaches up in tongues, no two of a length; at its sides hardly, and below not at all: it burns paper, not air
+		float there = smoothstep(-0.018, 0.012, min(min(e.x + lick * 0.40, uv.y + lick), 1.0 - uv.y + 0.006) - 0.012);
 		float m = line(uv);
-		float band = smoothstep(-0.050, -0.004, m) * (1.0 - smoothstep(0.010, 0.040, m)) * there;
+		float band = smoothstep(-0.034, -0.004, m) * (1.0 - smoothstep(0.010, 0.040, m)) * there;
 		heat = max(heat, band * (1.0 - 0.86 * pow(t, 0.8)));
 		reek = max(reek, band * t * (1.0 - t) * 2.0);
 	}
 	float torn = lumps(vec2(at.x / 21.0, at.y / 36.0 + clock * 7.0));
+	heat *= 1.0 - smoothstep(0.90, 0.99, burn);                // with the last of the card it is out
+	reek *= 1.0 - smoothstep(0.90, 0.99, burn);
 	heat -= 0.70 * (1.0 - torn) * (1.0 - 0.6 * smoothstep(0.55, 0.95, heat));
 	float aa = max(fwidth(heat), 0.012);
 	float skin = smoothstep(0.13 - aa, 0.13 + aa, heat);

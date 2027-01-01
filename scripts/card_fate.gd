@@ -7,7 +7,7 @@ extends Node2D
 
 const DIR := "res://assets/art/ui/fate/"
 const STRIKE_S := 3.7                    # the last of them is a fade: the group lives a little longer than it needs, or the page would change with a jerk
-const HONE_S := 3.3
+const HONE_S := 3.6
 const FADE_S := 0.42
 const W := 0.36                          # how wide the card lies there, metres
 const WAY := Vector3(0.3536, 0.7563, 0.5500)      # where the knife comes from
@@ -45,10 +45,18 @@ static func play(g: Node2D, m: Node, cid: String, from: Rect2, struck: bool) -> 
 		f._hone(cid)
 
 # ------------------------------------------------------------------ the stage it plays on
-## The screen as it last stood, out of focus and in the dark.
+## The screen as it last stood, out of focus and in the dark. What the blow takes up from there (the tool, the card itself and what was held up beside it: group "fate_takes") is gone from it: it is drawn once more without
+## them, and that picture is never shown by itself.
 func _behind() -> void:
 	var root := get_tree().root
+	var taken := get_tree().get_nodes_in_group("fate_takes").filter(func(q): return q is CanvasItem and q.is_visible_in_tree())
+	for q in taken:
+		q.visible = false
+	if not taken.is_empty():
+		RenderingServer.force_draw(false)
 	var im := root.get_texture().get_image()
+	for q in taken:
+		q.visible = true
 	var vis := root.get_visible_rect().size
 	dark = Sprite2D.new()
 	dark.centered = false
@@ -70,7 +78,7 @@ func _behind() -> void:
 		m.set_shader_parameter("deep", v)
 		dark.scale = k0 * (1.0 + 0.045 * v)              # it goes back a little way, and its rim stays outside the picture when the blow shakes it
 		dark.position = at0 - wide * 0.0225 * v, 0.0, 1.0, 0.28)
-	if ghost_from.size.x > 40.0:                           # where the card lay there is none now
+	if ghost_from.size.x > 40.0 and taken.is_empty():      # where the card lay there is none now
 		var gone := Sprite2D.new()
 		gone.texture = load("res://assets/art/ui/shop/light.png")
 		gone.position = ghost_from.get_center()
@@ -253,22 +261,21 @@ func _strike(cid: String) -> void:
 	slit.scale = Vector2(74, 34) / slit.texture.get_size()
 	slit.modulate = Color(0.03, 0.02, 0.02, 0.95)
 	add_child(slit)
-	var lips: Array = []
-	for s in [-1.0, 1.0]:                       # the card's torn lips round the blade
-		var lip := Polygon2D.new()
-		lip.polygon = PackedVector2Array([Vector2(-20, 3), Vector2(-7, -8 * s - 3), Vector2(4, -13 * s), Vector2(11, -6 * s), Vector2(22, -2)])
-		lip.position = wound
-		lip.rotation = -0.35
-		lip.color = Color(0.93, 0.86, 0.70) if s > 0 else Color(0.62, 0.54, 0.40)
-		var ln := Line2D.new()
-		ln.points = lip.polygon
-		ln.width = 1.6
-		ln.default_color = Color(0.10, 0.06, 0.04)
-		lip.add_child(ln)
-		add_child(lip)
-		lips.append(lip)
+	var cut := Polygon2D.new()                  # the slit, a little longer than the blade is wide, its lower lip pressed down and lit
+	cut.polygon = PackedVector2Array([Vector2(-21, 2.2), Vector2(-8, -2.6), Vector2(6, -3.0), Vector2(23, -1.2), Vector2(9, 2.8), Vector2(-7, 3.6)])
+	cut.position = wound
+	cut.rotation = -0.06
+	cut.color = Color(0.035, 0.022, 0.016)
+	add_child(cut)
+	var lip := Line2D.new()
+	lip.points = PackedVector2Array([Vector2(-20, 4.0), Vector2(-7, 5.4), Vector2(9, 4.6), Vector2(21, 1.0)])
+	lip.width = 1.5
+	lip.default_color = Color(0.98, 0.90, 0.72, 0.75)
+	cut.add_child(lip)
 	h = _holder("knife")
 	_put(h, Vector3.ZERO)
+	var deep := _sprite("knife", true)          # it stands close over the card: its shadow there is dark
+	h.get_meta("shade").add_child(deep)
 	_shake(9.0)
 	_bits(wound, 16, 0.5, Vector2(60, 220), Vector2(0, 260), Vector2(5, 14), [Color(0.82, 0.74, 0.58, 1), Color(0.62, 0.54, 0.40, 0)])
 	var q := h.create_tween()
@@ -280,7 +287,6 @@ func _strike(cid: String) -> void:
 	# and the fire goes out from the wound
 	Sfx.play("camp.rest", {"vol_db": -6.0, "pitch": 1.25})
 	var lt := _glow(wound, 620.0, Color(1.0, 0.52, 0.18, 0.0))
-	lt.create_tween().tween_property(lt, "modulate:a", 0.55, 0.35)
 	var fire := _flames(c)
 	# it is drawn out as the fire catches: nothing is left that it could stand in
 	var up := h.create_tween()
@@ -291,8 +297,9 @@ func _strike(cid: String) -> void:
 	slit.create_tween().tween_property(slit, "modulate:a", 0.0, 0.25)
 	move_child(h, -1)
 	var ash := _bits(wound, 46, 1.3, Vector2(20, 130), Vector2(14, -150), Vector2(3, 8), [Color(1.0, 0.62, 0.22, 1), Color(0.9, 0.25, 0.05, 1), Color(0.07, 0.05, 0.05, 0.9), Color(0.05, 0.04, 0.04, 0)], 60.0, Vector2(20, 20), false)
-	for l in lips:
-		l.create_tween().tween_property(l, "modulate", Color(0.1, 0.05, 0.03, 0.0), 0.16).set_delay(0.06)
+	cut.create_tween().tween_property(cut, "modulate", Color(0.1, 0.05, 0.03, 0.0), 0.16).set_delay(0.06)
+	var flakes := _ash(c)
+	move_child(flakes, c.get_index())
 	var mt: ShaderMaterial = c._face.material
 	mt.set_shader_parameter("wound", Vector2(0.5, 0.5))
 	ash.emission_shape = CPUParticles2D.EMISSION_SHAPE_POINTS
@@ -300,6 +307,9 @@ func _strike(cid: String) -> void:
 	c.create_tween().tween_method(func(x: float):
 		mt.set_shader_parameter("burn", x)
 		(fire.material as ShaderMaterial).set_shader_parameter("burn", x)
+		lt.modulate.a = 0.55 * smoothstep(0.0, 0.3, x) * (1.0 - smoothstep(0.50, 0.97, x))      # the light is the fire's, and goes with it
+		for q_ in flakes.get_children():
+			q_.visible = x > float(q_.get_meta("when"))
 		var P := PackedVector2Array()
 		for i in 48:
 			var an := TAU * i / 48.0
@@ -314,13 +324,52 @@ func _strike(cid: String) -> void:
 	if not await _pause(0.85):
 		return
 	ash.emitting = false
-	lt.create_tween().tween_property(lt, "modulate:a", 0.0, 0.5)
 	if not await _pause(0.36):
 		return
 	c.visible = false
 	fire.visible = false
 	if await _pause(0.20):
 		_over()
+
+## What is left of it where it lay: thin black flakes, curled, a few still red at a rim; each is there once the fire has passed over it, and lifts a little as it cools.
+func _ash(c: CardLie) -> Node2D:
+	var g := Node2D.new()
+	add_child(g)
+	var r := RandomNumberGenerator.new()
+	r.seed = c._seed + 5
+	for i in 64:
+		var a := Vector2(r.randf_range(0.05, 0.95), r.randf_range(0.05, 0.95))
+		var k := r.randf_range(4.0, 15.0) * (1.0 if i % 5 else 1.7)
+		var P := PackedVector2Array()
+		for j in 9:
+			var an := TAU * j / 9.0
+			P.append(Vector2(cos(an) * k * r.randf_range(0.55, 1.15), sin(an) * k * 0.62 * r.randf_range(0.5, 1.15)))
+		var f := Polygon2D.new()
+		f.polygon = P
+		var v := r.randf_range(0.0, 1.0)
+		f.color = Color(0.050, 0.043, 0.042).lerp(Color(0.25, 0.235, 0.225), v * v)
+		f.position = c._stage(a.x, a.y, 0.0)
+		f.rotation = r.randf_range(-0.6, 0.6)
+		var rim := Line2D.new()                       # its curled edge: grey, on a few still glowing
+		rim.points = P.slice(4, 8)
+		rim.width = 1.3
+		rim.default_color = Color(0.95, 0.36, 0.08) if i % 6 == 0 else Color(0.44, 0.41, 0.39, 0.8)
+		f.add_child(rim)
+		if i % 6 == 0:
+			rim.create_tween().tween_property(rim, "default_color", Color(0.30, 0.27, 0.26, 0.8), 1.0).set_delay(1.15 + r.randf() * 0.5)
+		f.set_meta("when", clampf(length_from(a) + 0.16, 0.05, 0.98))
+		f.visible = false
+		g.add_child(f)
+		if not UiStyle.reduced_motion():
+			var t := f.create_tween()
+			t.tween_interval(0.7 + r.randf() * 0.5)
+			t.tween_property(f, "position", f.position + Vector2(r.randf_range(-10, 22), r.randf_range(-16, 2)), 1.4).set_trans(Tween.TRANS_SINE)
+			t.parallel().tween_property(f, "rotation", f.rotation + r.randf_range(-0.5, 0.5), 1.4)
+	return g
+
+static func length_from(a: Vector2) -> float:
+	var s := Vector2(W, W * float(UiCard.H) / UiCard.W)
+	return ((a - Vector2(0.5, 0.5)) * s).length() / s.length()
 
 # ------------------------------------------------------------------ made better
 ## `cid`: the better card. What lies under the hammer is the card it was.
@@ -387,5 +436,8 @@ func _hone(cid: String) -> void:
 	if not await _pause(0.30):
 		return
 	better.raise(Rect2(800 - UiCard.W * 1.1, 215, UiCard.W * 2.2, UiCard.H * 2.2), 0.24)
-	if await _pause(0.62):
+	if not await _pause(0.70):
+		return
+	better.raise(Rect2(), 0.22)                # and is laid down again
+	if await _pause(0.20):
 		_over()

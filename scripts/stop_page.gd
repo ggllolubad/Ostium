@@ -2,7 +2,7 @@ class_name StopPage
 extends RefCounted
 ## The shrine and the hidden strongbox as places (2027-01-01): they stand in a room of the world the company is in, as the waystone does, the company sitting by with its lantern; what may be done there, and what comes of it,
 ## lies on the blanket before them. RunUI.show_shrine and show_cache ask for it; the rules are Run.shrine and Run.hidden_cache. Things: art/abbey_mock/ink3/stop_things.py -> assets/art/ui/stop.
-##   Offer blood: it runs down the iron spike into the font, the water clouds red, and the relic comes up out of it.   Gaze: two pale eyes open in the water; what they leave comes up after them.
+##   Offer blood: the bowl is emptied into the font, the water clouds red, and the relic comes up out of it.   Gaze: two pale eyes open in the water; what they leave comes up after them.
 ##   Pray: the coins go to the saint's dish and every candle catches.   The strongbox: an iron bar in its seam, two heaves, and the lid is thrown back.
 
 const INK := Color("2e1c14")
@@ -12,6 +12,9 @@ const CREAM := Color("f3e8cb")
 const ROUND := {"shrine": [Vector2(140, 446), Vector2(380, 436), Vector2(1196, 436), Vector2(1446, 446)], "chest": [Vector2(130, 446), Vector2(330, 436), Vector2(1216, 436), Vector2(1452, 446)]}
 const TAKEN := [[], [2], [0, 2], [0, 2, 3], [0, 1, 2, 3]]
 const LAMP := {"shrine": Vector2(986, 496), "chest": Vector2(990, 497)}
+
+## What a world has laid on its stones (stop_things.py `wear`): snow, ash, moss; the others leave them bare. A room can differ from its world.
+const WEAR := {"rime": "snow", "silence": "snow", "fleet_ice": "snow", "foundry": "ash", "pyre": "ash", "pits": "ash", "drowned": "moss", "mire": "moss", "garden": "moss", "barrow": "moss", "coast": "moss", "baths": "moss"}
 
 static func on() -> bool:
 	return WrittenOn.known("shrine") and CampScene.table().has("blanket_wide") and not OS.get_cmdline_user_args().has("--old-stops")
@@ -33,6 +36,9 @@ static func _place(ui: RunUI, what: String, title: String, sub: String, tip: Str
 	c.sit(hs)
 	c.fire.position = LAMP[what]
 	var S := {"ui": ui, "c": c, "pics": {}, "nets": [], "tint": _in_room(c)}
+	S.wear = String(WEAR.get(BagView.here(), WEAR.get(String(Run.r.get("world", "")), "")))
+	if S.wear == "ash":                                   # smoke has been at the stone
+		S.tint = S.tint * Color(0.80, 0.77, 0.76)
 	S.words = WrittenOn.sheet(ui.screen)
 	S.hits = WrittenOn.sheet(ui.screen)
 	# the board that hangs in from above: where we are
@@ -53,7 +59,7 @@ const SIGN := Vector2(-52, -94)
 static func _in_room(c: CampScene) -> Color:
 	var l := c.room_light
 	var g := maxf(maxf(l.r, l.g), maxf(l.b, 0.01))
-	var t := Color.WHITE.lerp(Color(l.r / g, l.g / g, l.b / g), 0.52) * clampf(0.72 + 0.42 * g, 0.76, 1.0)
+	var t := Color.WHITE.lerp(Color(l.r / g, l.g / g, l.b / g), 0.64) * clampf(0.72 + 0.42 * g, 0.76, 1.0)
 	t.a = 1.0
 	return t
 
@@ -64,6 +70,12 @@ static func _stand(S: Dictionary, name: String, more := []) -> void:
 		p.get_node("pic").modulate.a = 1.0 if n == name else 0.0
 		S.c.ground.add_child(p)
 		S.pics[n] = p.get_node("pic")
+	for n in [name, name + "_bare"]:                      # and over them what the world has laid on it
+		if S.wear != "" and WrittenOn.known("%s_%s" % [n, S.wear]):
+			var q := WrittenOn.thing("%s_%s" % [n, S.wear], S.tint.lerp(Color.WHITE, 0.35), false)
+			S.c.ground.add_child(q)
+			S.pics[n + "_wear"] = q.get_node("pic")
+			S.pics[n + "_wear"].modulate.a = 1.0 if n == name else 0.0
 
 static func _ink(S: Dictionary) -> void:
 	var ink := LaidInk.new().setup(S.ui.screen, [S.words])
@@ -107,6 +119,7 @@ static func _company(S: Dictionary, hs: Array) -> Dictionary:
 		ui.screen.add_child(g)
 		c.say(said, Vector2(x + w, 447), 24, UiStyle.font_sc, CREAM, HORIZONTAL_ALIGNMENT_RIGHT, ui.screen, w).clip_text = true
 		var a := c.ampoules(h, Vector2(x + w + 8.0, 444), ui.screen)
+		a[1].add_theme_color_override("font_color", Color("dccff6"))
 		var gd := g.duplicate() as Sprite2D                 # what becomes of them is written wholly on the blanket, in a shade of its own, not across its hem
 		gd.position = Vector2(x + all * 0.5, 535)
 		gd.scale = Vector2(all * 1.15, 74) / g.texture.get_size()
@@ -207,6 +220,12 @@ static func _found(S: Dictionary, gains: Array, from := Vector2(-1, -1), says :=
 		var f := WrittenOn.frame(words, leaf)
 		late.append([f, 0.42 + 0.22 * i])
 		if gains.is_empty():
+			if S.has("token"):                         # nothing was found, something was done: its thing stands there
+				var tk: Node2D = S.token
+				tk.position = Vector2(800, WrittenOn.box(id, card.position).position.y + 10.0) - Vector2(WrittenOn.box("ask_2", Vector2.ZERO).get_center().x, WrittenOn.box("ask_2", Vector2.ZERO).end.y)
+				c.shadows.add_child(tk)
+				c.shadows.move_child(tk, card.get_index())
+				late.append([tk, 0.42])
 			WaystonePage._line(f, says, Rect2(10, 2, leaf.size.x - 20, leaf.size.y - 4), 31, UiStyle.font_it, INK)
 			late.append([card, 0.42])
 			break
@@ -231,9 +250,9 @@ static func _lay_find(S: Dictionary, g: Dictionary, foot: Vector2, from: Vector2
 	var box: Rect2
 	var k := 1.0
 	var icon := String(g.icon)
-	if icon == "gold":
-		t = WrittenOn.thing("coins")
-		var d: Dictionary = WrittenOn.things().coins
+	if icon == "gold" or WrittenOn.known(icon):           # the gold; a rune, stood up so that its mark is seen
+		t = WrittenOn.thing("coins" if icon == "gold" else icon)
+		var d: Dictionary = WrittenOn.things()["coins" if icon == "gold" else icon]
 		box = Rect2(d.o[0], d.o[1], d.w[0], d.w[1])
 		c.things.add_child(t)
 	else:
@@ -408,9 +427,16 @@ static func _act(S: Dictionary, k: String) -> void:
 	match k:
 		"blood":
 			Sfx.play("status.bleed")
+			var bowl := WrittenOn.thing("bowl", S.tint, false)          # the clay bowl, emptied over the font
+			c.ground.add_child(bowl)
+			bowl.modulate.a = 0.0
+			tw.tween_property(bowl, "modulate:a", 1.0, 0.22)
 			for i in 3:
-				tw.tween_callback(func(): _drop(c, run))
-				tw.tween_interval(0.26)
+				tw.tween_callback(func():
+					Sfx.play("hit.water", {"vol_db": -12.0})
+					_ring(c, Vector2(WrittenOn.things().bowl.marks.falls[0], WrittenOn.things().bowl.marks.falls[1])))
+				tw.tween_interval(0.24)
+			bowl.create_tween().tween_property(bowl, "modulate:a", 0.0, 0.35).set_delay(1.35)
 			tw.tween_property(S.pics.font_red, "modulate:a", 1.0, 0.8)
 			tw.parallel().tween_callback(func():
 				for f in S.flames:
@@ -451,6 +477,17 @@ static func _act(S: Dictionary, k: String) -> void:
 		_settle(S, eff)
 		if k == "fear":
 			_ring(c, water)
+		if k == "prayer":
+			var healed := eff.any(func(e): return String(e.stat) == "hp" and int(e.after) > int(e.before))
+			var calmed := eff.any(func(e): return String(e.stat) == "stress" and int(e.after) < int(e.before))
+			text = "The coins are given, and every candle lit.\n" + ("Wounds close a little, and fear ebbs." if healed and calmed else "Wounds close a little." if healed else "Fear ebbs." if calmed else "The saint keeps what you gave.")
+			S.token = WrittenOn.thing("ask_2")
+			if WrittenOn.things().ask_2.has("marks"):
+				var wk: Array = WrittenOn.things().ask_2.marks.wick
+				var fl := _flame(c, Vector2.ZERO, float(wk[2]))
+				fl.get_parent().remove_child(fl)
+				fl.position = Vector2(wk[0], wk[1]) - Vector2(WrittenOn.things().ask_2.at[0], WrittenOn.things().ask_2.at[1])
+				S.token.add_child(fl)
 		_found(S, gains, water, text)
 		_onward(S, 0.8))
 
@@ -459,22 +496,6 @@ static func _others(S: Dictionary, a: float) -> void:
 		if n != S.c and n is CanvasItem and n != S.hits and n != S.words and n != S.get("away"):
 			n.create_tween().tween_property(n, "modulate:a", a, 0.3)
 	S.gold.create_tween().tween_property(S.gold, "modulate:a", a, 0.3)
-
-## A drop of blood down the spike, along its channel and into the water.
-static func _drop(c: CampScene, run: Array) -> void:
-	var d := Sprite2D.new()
-	d.texture = Vfx.DOT
-	d.modulate = Color(0.50, 0.05, 0.035)
-	d.scale = Vector2(5, 7) / d.texture.get_size() * 1.6
-	d.position = run[0]
-	c.ground.add_child(d)
-	var tw := d.create_tween()
-	for i in range(1, run.size() - 1):
-		tw.tween_property(d, "position", run[i], [0.0, 0.24, 0.12, 0.12][i])
-	tw.tween_callback(func():
-		Sfx.play("hit.water", {"vol_db": -10.0})
-		_ring(c, run[3])
-		d.queue_free())
 
 ## A ring going out over the water.
 static func _ring(c: CampScene, at: Vector2) -> void:
@@ -531,9 +552,9 @@ static func cache(ui: RunUI, n: Dictionary) -> void:
 	var opened: bool = n.has("cache_spoils")
 	var S := _place(ui, "chest", "A Hidden Cache", Run.world_name(), "Behind a fall of loose stones, a strongbox sealed with rust and pitch. Someone meant to come back for it.")
 	var c: CampScene = S.c
-	_stand(S, "chest", ["chest_open"])
+	_stand(S, "chest", ["chest_open", "chest_bare"])
 	if opened:
-		_open(S)
+		_open(S, true)
 		S.asks = []
 		_ink(S)
 		_found(S, n.cache_spoils.gains)
@@ -553,13 +574,9 @@ static func cache(ui: RunUI, n: Dictionary) -> void:
 		Run.save()
 		_pry(S, n)
 	ui._cache_pry_cb = pry
-	var t := c.put("tools", Vector2(800, 664), false, 1.05)
-	var top: float = WrittenOn.box("card_1", Vector2(WrittenOn.things().card_1.at[0], WrittenOn.things().card_1.at[1])).position.y + 8.0
-	c.take(t)
-	t = c.put("tools", Vector2(800, 664.0 + top - 664.0 - t.box.end.y * 1.05), false, 1.05)
+	var t := WrittenOn.thing("ask_3")
 	S.asks = [_ask(S, 1, t, "Pry it open", ("the Pry-Bar Tip needs no tools" if bar else "for 1 of your %d tools" % tools if tools > 1 else "for your last tool") + ":\n" + holds + " inside" if ok else "you have no tools", "Pry it open (1 tool): %s" % holds, pry, ok,
 		"" if ok else "The company has no tools. Merchants and the camp's market sell them.")]
-	S.asks[0].nodes.append(t.shade)
 	if ok:                                            # the box itself can be pressed as well; it warms a little under the pointer
 		var b := ui._btn("", WrittenOn.box("chest", Vector2(WrittenOn.things().chest.at[0], WrittenOn.things().chest.at[1])).grow_individual(-130, 0, -50, -50).position, Vector2(470, 260), pry, S.hits, "Pry it open (1 tool)")
 		CampView._clear(b)
@@ -572,9 +589,14 @@ static func cache(ui: RunUI, n: Dictionary) -> void:
 	_ink(S)
 	S.away.move_to_front()
 
-static func _open(S: Dictionary) -> void:
+## The lid is up. `bare`: what it held has been taken out and lies on the blanket.
+static func _open(S: Dictionary, bare := false) -> void:
 	S.pics.chest.modulate.a = 0.0
-	S.pics.chest_open.modulate.a = 1.0
+	S.pics.chest_open.modulate.a = 0.0 if bare else 1.0
+	S.pics.chest_bare.modulate.a = 1.0 if bare else 0.0
+	for q in [["chest_wear", 0.0], ["chest_bare_wear", 1.0]]:
+		if S.pics.has(q[0]):
+			S.pics[q[0]].modulate.a = q[1]
 
 ## The bar slides in till its claw is in the seam, two heaves (the box rattles), then the third tears the hasp out and the lid is thrown back in a puff of dust.
 static func _pry(S: Dictionary, n: Dictionary) -> void:
@@ -621,4 +643,6 @@ static func _pry(S: Dictionary, n: Dictionary) -> void:
 	tw.tween_interval(0.45)
 	tw.tween_callback(func():
 		_found(S, n.cache_spoils.gains, Vector2(M.mouth[0], M.mouth[1]))
+		S.pics.chest_bare.modulate.a = 1.0          # under the other: the gold is gone out of it as it is lifted
+		S.pics.chest_open.create_tween().tween_property(S.pics.chest_open, "modulate:a", 0.0, 0.30)
 		_onward(S, 0.5 + 0.2 * n.cache_spoils.gains.size()))

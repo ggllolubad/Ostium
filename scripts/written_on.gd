@@ -275,4 +275,6 @@ static func set_down(on: Node, id: String, at: Vector2, k := 1.0, turn := 0.0, t
 	g.position = at
 	g.scale = Vector2(k, k)
 	g.rotation = deg_to_rad(turn)
+	if id in ["knife_lie", "hammer_lie"]:
+		g.add_to_group("fate_takes")          # when it falls, it does not lie here too
 	on.add_child(g)

@@ -57,11 +57,16 @@ def knife(sunk=.020, cut=True, lean=(-24, 34)):
 
 def hammer(an):
     """the smith's hammer about its grip: an 0 lies on the card, more: raised"""
-    b = kit.B(); L = .40; H = np.linspace(-.05, L + .02, 22); b.wood(tube(np.stack([-H, 0 * H + .043, 0 * H], 1), np.interp(H, [H[0], .02, .16, L], [.0175, .0200, .0150, .0150]), 16), ('#9a6a3a', '#5a381c'), 2.6, .5); b.leather(tube(np.stack([-H[1:9], 0 * H[1:9] + .043, 0 * H[1:9]], 1), .0212, 16), ('#4a2c1c', '#2c1810'))
+    b = kit.B(); L = .40; H = np.linspace(-.05, L + .02, 22); grip_ = tube(np.stack([-H, 0 * H + .043, 0 * H], 1), np.interp(H, [H[0], .02, .16, L], [.0175, .0200, .0150, .0150]), 16); grip_.T = grip_.V.copy(); b.wood(grip_, ('#9a6a3a', '#5a381c'), 2.6, .5); b.leather(tube(np.stack([-H[1:9], 0 * H[1:9] + .043, 0 * H[1:9]], 1), .0212, 16), ('#4a2c1c', '#2c1810'))
     hd = box(-L - .036, -L + .036, 0, .100, -.034, .034, .010, (5, 7, 5), .0016, 3); b.iron(hd, .12, bright=.4); b.steel(box(-L - .041, -L + .041, -.002, .014, -.039, .039, .005), .05); b.iron(box(-L - .028, -L + .028, .098, .150, -.026, .026, .012, (4, 4, 4), .001, 5), .15, bright=.4); b.dark(box(-L - .006, -L + .006, .030, .056, -.0345, .0345, .001))
     k = 1.28; [setattr(m, 'V', m.V * k) for m, *_ in b.parts]; L *= k; turn(b, lambda m: m.rot('z', -an)); V = b.parts[2][0].V
     if an and V[:, 1].mean() < .05: turn(b, lambda m: m.rot('z', 2 * an))
     return turn(b, lambda m: m.rot('y', 24).move(MID[0] + L * np.cos(np.radians(24)), .012, MID[1] - L * np.sin(np.radians(24)) - .01))
+
+
+def hammer_lie():
+    """the same hammer put down beside the deck: on its side, so that face, head and peen are all seen"""
+    b = hammer(0); m0 = (MID[0], .012, MID[1]); turn(b, lambda m: m.move(-m0[0], -m0[1], -m0[2]).rot('y', -24).rot('x', 90).rot('y', 24)); lo = min(p[0].V[:, 1].min() for p in b.parts); return turn(b, lambda m: m.move(m0[0], m0[1] + .002 - lo, m0[2]))
 
 
 def book():
@@ -257,7 +262,7 @@ def held():
     turn(b, bend); f = lambda m: m.move(MID[0], .06, MID[1]); a = w * .44; g = Mesh(A([[-a + 2 * a * i / 8, .005, d * .455 - d * .91 * j / 12] for j in range(13) for i in range(9)]), np.zeros((0, 3), int)); TAB['held'] = f(bend(g)).V.round(5).tolist(); return turn(b, f)
 STEP = (.22, .66, 1.10)
 import table_kit as tk
-T = dict(waystone=(LAMP, waystone), knife=(OVER, knife)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note)}); T.update({'fall_%d' % i: (LAMP, lambda i=i: page(i)) for i in (0, 1)}); T.update({'lit_%d' % i: (LAMP, lambda i=i: taper(i, True)) for i in range(4)}); T.update({'out_%d' % i: (LAMP, lambda i=i: taper(i, False)) for i in range(4)}); T.update({'tent_%d' % i: (LAMP, lambda i=i: tent(i)) for i in range(4)}); T['below'] = (LAMP, below); T.update({'carry_' + k: (LAMP, 'hand_' + k) for k in CARRY}); T['held'] = (OVER, held); T['tome'] = (LAMP, tome); import talent_things as TT; T.update({n: (OVER, lambda f=f: turn(f(), lambda m: m.move(MID[0], .0135, MID[1]))) for n, f in TT.ALL.items()}); T['heading'] = (OVER, heading); T.update({'slip_%d' % i: (OVER, lambda i=i: slip_of(i, .335, .128, 'slip_%d' % i)) for i in range(3)}); T['tag'] = (OVER, lambda: slip_of(4, .205, .060, 'tag')); T['count'] = (OVER, lambda: slip_of(5, .070, .052, 'count')); T['knife_lie'] = (OVER, knife_lie); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
+T = dict(waystone=(LAMP, waystone), knife=(OVER, knife)); T.update({'vow_%d' % i: (LAMP, lambda i=i: writ(i)) for i in range(3)}); T.update({'gift_%d' % i: (LAMP, q) for i, q in enumerate(('purse_open', 'rl_tidestone', 'rl_black_pearl', 'rl_saints_finger'))}); T.update({'spread': (LAMP, spread), 'sign': (LAMP, sign), 'charter': (LAMP, charter), 'name_0': (LAMP, lambda: name(0)), 'name_1': (LAMP, lambda: name(1)), 'name_2': (LAMP, lambda: name(2)), 'note': (OVER, note)}); T.update({'fall_%d' % i: (LAMP, lambda i=i: page(i)) for i in (0, 1)}); T.update({'lit_%d' % i: (LAMP, lambda i=i: taper(i, True)) for i in range(4)}); T.update({'out_%d' % i: (LAMP, lambda i=i: taper(i, False)) for i in range(4)}); T.update({'tent_%d' % i: (LAMP, lambda i=i: tent(i)) for i in range(4)}); T['below'] = (LAMP, below); T.update({'carry_' + k: (LAMP, 'hand_' + k) for k in CARRY}); T['held'] = (OVER, held); T['tome'] = (LAMP, tome); import talent_things as TT; T.update({n: (OVER, lambda f=f: turn(f(), lambda m: m.move(MID[0], .0135, MID[1]))) for n, f in TT.ALL.items()}); T['heading'] = (OVER, heading); T.update({'slip_%d' % i: (OVER, lambda i=i: slip_of(i, .335, .128, 'slip_%d' % i)) for i in range(3)}); T['tag'] = (OVER, lambda: slip_of(4, .205, .060, 'tag')); T['count'] = (OVER, lambda: slip_of(5, .070, .052, 'count')); T['knife_lie'] = (OVER, knife_lie); T['hammer_lie'] = (OVER, hammer_lie); T.update({'knife_up': (OVER, lambda: knife(0, False))}); T.update({'hammer_%d' % a: (OVER, lambda a=a: hammer(a)) for a in (0, 8, 20, 36, 54, 72)})
 
 
 def one(a):
@@ -277,11 +282,15 @@ def ship(src, names):
     D = os.path.join(ROOT, 'assets/art/ui/page'); os.makedirs(D, exist_ok=True); T_ = json.load(open(os.path.join(src, 'things.json'))); f = os.path.join(D, 'things.json'); O = json.load(open(f)) if os.path.exists(f) else {}
     for n in names: Image.open(os.path.join(src, n + '.png')).save(os.path.join(D, n + '.webp'), quality=92, method=6); Image.open(os.path.join(src, n + '_s.png')).convert('RGB').save(os.path.join(D, n + '_s.webp'), quality=90, method=6); O[n] = {k: T_[n][k] for k in ('o', 'w', 'so', 'sw', 'at', 'm', 'face', 'face2') if T_[n].get(k) is not None}
     json.dump(O, open(f, 'w'), separators=(',', ':'))
-PAGE = 'sign spread charter name_0 name_1 name_2 note whet rope shield cuirass mark book still_light quick waystone vow_0 vow_1 vow_2 tome heading knife_lie hammer_0 slip_0 slip_1 slip_2 tag count fall_0 fall_1 lit_0 lit_1 lit_2 lit_3 out_0 out_1 out_2 out_3 tent_0 tent_1 tent_2 tent_3 below held'.split()
+PAGE = 'sign spread charter name_0 name_1 name_2 note whet rope shield cuirass mark book still_light quick waystone vow_0 vow_1 vow_2 tome heading knife_lie hammer_0 hammer_lie slip_0 slip_1 slip_2 tag count fall_0 fall_1 lit_0 lit_1 lit_2 lit_3 out_0 out_1 out_2 out_3 tent_0 tent_1 tent_2 tent_3 below held'.split()
 
 
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True); ns = [a for a in sys.argv[2:] if a[:2] != '--'] or list(T); f = os.path.join(out, 'things.json'); D = json.load(open(f)) if os.path.exists(f) else {}
     with get_context('spawn').Pool(min(4, len(ns))) as p:
         for n, w in p.imap_unordered(one, [(out, n) for n in ns]): D[n] = w; print(n, w['w'], flush=True); json.dump(D, open(f, 'w'), indent=1)
+    if '--fate' in sys.argv:                                                              # the blow itself (scripts/card_fate.gd): hammer_<angle>, knife, knife_up
+        F_ = os.path.join(ROOT, 'assets/art/ui/fate'); J = json.load(open(F_ + '/fate.json'))
+        for n in ns: Image.open(os.path.join(out, n + '.png')).save(os.path.join(F_, n + '.webp'), quality=92, method=6); Image.open(os.path.join(out, n + '_s.png')).convert('RGB').save(os.path.join(F_, n + '_s.webp'), quality=90, method=6); J[n] = {k: D[n][k] for k in J.get(n, D[n]) if k in D[n]}
+        json.dump(J, open(F_ + '/fate.json', 'w'), separators=(',', ':'))
     if '--ship' in sys.argv: ship(out, [n for n in ns if n in PAGE or n.startswith('carry_')])

@@ -7,6 +7,7 @@ uniform bool mapped = false;
 uniform vec3 plain : source_color = vec3(1.0);
 uniform vec2 dir = vec2(0.6, -0.5);
 uniform float up = 0.0;
+uniform vec3 held = vec3(1.0, 0.945, 0.85);      // held up to the eye it is still by the lamp it lay under, only nearer
 uniform float least = 0.36;       // words stay readable in the darkest room
 uniform vec2 size = vec2(0.33, 0.447);
 uniform vec2 seed = vec2(0.0);
@@ -62,7 +63,7 @@ void fragment() {
 	c.rgb = mix(c.rgb, vec3(0.74, 0.67, 0.53) * (0.75 + 0.5 * n2), rub * 0.8 * c.a);
 	c.rgb *= 1.0 - 0.20 * smoothstep(0.02, 0.0, d) * n;
 	c.a *= smoothstep(0.0, max(fwidth(d) * 1.6, 0.0008), d - 0.0010 * smoothstep(0.60, 0.72, n2 + 0.2 * cr) - 0.0018 * max(cr - 0.9, 0.0) * 8.0);
-	c.rgb *= mix(L, vec3(1.0), up) * tint;
+	c.rgb *= mix(L, held * (1.02 - 0.12 * UV.y), up) * tint;
 	if (burn > 0.0) {
 		float m = line(UV);
 		float brown = 1.0 - smoothstep(0.03, 0.13, m);

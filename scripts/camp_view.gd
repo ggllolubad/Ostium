@@ -747,6 +747,19 @@ func _ring(t: CampThing, a := 0.24) -> void:
 	ui.screen.add_child(g)
 
 # ------------------------------------------------------------------ the cards laid out
+var _flat_eye: TableSet.Cam
+## The eye that sees the cards of a deck: the same one, as if from three times as far with a glass three times as long. So near over the mat the outermost cards of a row lean like a fan while the cloth under them lies straight.
+func _above() -> TableSet.Cam:
+	if _flat_eye == null:
+		_flat_eye = TableSet.Cam.new()
+		_flat_eye.fl = near.fl * 3.0
+		_flat_eye.hz = near.hz
+		_flat_eye.th = near.th
+		_flat_eye.ph = near.ph
+		_flat_eye._turn()
+		_flat_eye.eye = near.eye - near._f * 2.0 * (near.at(Vector2(800, 500), 0.0) - near.eye).dot(near._f)
+	return _flat_eye
+
 ## Where n cards lie: as large as they go, in rows as even as can be. [[stage px], width in stage px]
 static func grid(n: int, area: Rect2) -> Array:
 	var best := 0.0
@@ -781,10 +794,10 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 		var r := RandomNumberGenerator.new()
 		r.seed = hash(cid) + i * 7
 		var at: Vector2 = ps[i] + Vector2(r.randf_range(-4, 4), r.randf_range(-4, 4))
-		var spot := near.at(at, 0.016)
+		var spot := _above().at(at, 0.016)
 		var c := CardLie.new()
 		above.add_child(c)
-		c.lay(ui.main, cid, {"cam": near, "at": spot, "yaw": r.randf_range(-0.05, 0.05), "w": w / near.scale_at(spot), "light": _light, "seed": hash(cid) + i, "wear": 0.7, "late": 0 if DisplayServer.get_name() == "headless" else 1 + i})
+		c.lay(ui.main, cid, {"cam": _above(), "at": spot, "yaw": r.randf_range(-0.05, 0.05), "w": w / _above().scale_at(spot), "light": _light, "seed": hash(cid) + i, "wear": 0.7, "late": 0 if DisplayServer.get_name() == "headless" else 1 + i})
 		cards.append(c)
 		var ok: bool = can.call(cid)
 		if not ok:
@@ -798,7 +811,9 @@ func _deal(ids: Array, take: Callable, can: Callable, beside: Callable, count :=
 		if next != "" and at.x > 800.0:                 # its other face on the side where there is room
 			rr.position.x = clampf(at.x - sz.x * 0.5, 24.0 + sz.x + 26.0, 1576.0 - sz.x)
 		var k := i
-		var cv := ui._card(cid, at - Vector2(UiCard.W, UiCard.H) * (w / UiCard.W) * 0.5, w / UiCard.W, (func(): take.call(k)) if ok else Callable())
+		var cv := ui._card(cid, at - Vector2(UiCard.W, UiCard.H) * (w / UiCard.W) * 0.5, w / UiCard.W, (func():
+			c.add_to_group("fate_takes")             # struck or honed, it is no longer seen lying there (CardFate._behind)
+			take.call(k)) if ok else Callable())
 		cv.modulate.a = 0.0
 		cv.set_meta("no_flair", true)
 		cv.set_meta("keys_reach", true)
@@ -829,6 +844,7 @@ func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) 
 		box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		box.z_index = 60
 		box.modulate.a = 0.0
+		box.add_to_group("fate_takes")
 		ui.screen.add_child(box)
 		other[0] = box
 		var sc := up.size.x / UiCard.W
@@ -838,6 +854,7 @@ func _lift_card(cv: UiCard, c: CardLie, up: Rect2, next: String, to_left: bool) 
 			m.scale = Vector2(sc, sc)
 			m.position = Vector2(x, up.position.y)
 			m.base_y = m.position.y
+			m.modulate = Color(1.0, 0.95, 0.865)         # in the lamp's own light, as it lay
 			box.add_child(m)
 			RunUI._no_mouse(m)
 			RunUI._no_mouse.call_deferred(m)
@@ -884,7 +901,7 @@ func hone(h: Dictionary, after: Callable, cost: int, back: Callable) -> void:
 			return ua
 		return String(Data.CARDS[h.deck[a]].name) < String(Data.CARDS[h.deck[b]].name) if String(Data.CARDS[h.deck[a]].name) != String(Data.CARDS[h.deck[b]].name) else a < b)
 	var can: int = h.deck.filter(func(c): return ui._upgradable(String(c))).size()
-	_head("Hone", "Press the card of %s's that is to be made better; point at one to see how.  %s" % [h.name, "%d of %d can be." % [can, h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_0")
+	_head("Hone", "Press the card of %s's that is to be made better; point at one to see how.  %s" % [h.name, "%d of %d can be." % [can, h.deck.size()] if cost <= 0 else "It costs %d gold; you have %d." % [cost, int(Run.r.gold)]], 40.0, "hammer_lie")
 	_company_foot(Callable(), "", false)
 	_deal(order.map(func(i): return String(h.deck[i])), func(k): ui._confirm_upgrade(h, order[k], after, cost, back), func(c): return ui._upgradable(c), func(c): return c + "+" if ui._upgradable(c) else "",
 		{}, func(c): return "Already honed." if String(c).ends_with("+") else "This card has no better form.")
@@ -902,7 +919,7 @@ func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable, cost :=
 	_turn_to(h)
 	_step(ui._owner(h))
 	take_all(true)
-	_head("Hone %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name, 40.0, "hammer_0")
+	_head("Hone %s?" % Data.CARDS[cid].name, "%s's copy as it is, and as it will be. Only this copy changes." % h.name, 40.0, "hammer_lie")
 	_company_foot(Callable(), "", false)
 	var sc := 2.05
 	var w: float = UiCard.W * sc
@@ -912,10 +929,11 @@ func hone_sure(h: Dictionary, idx: int, after: Callable, back: Callable, cost :=
 		_light = {"lamp": fire_at + Vector3(0, 1.0, -0.1), "color": Color(1.0, 0.88, 0.72).lerp(tone, 0.25), "power": 1.55, "reach": 2.3, "fill": 0.40}
 	for q in [[cid, 800.0 - w - 78.0, -0.022], [cid + "+", 878.0, 0.018]]:
 		var at := Vector2(float(q[1]) + w * 0.5, y + UiCard.H * sc * 0.5)
-		var spot := near.at(at, 0.016)
+		var spot := _above().at(at, 0.016)
 		var c := CardLie.new()
 		above.add_child(c)
-		c.lay(ui.main, q[0], {"cam": near, "at": spot, "yaw": q[2], "w": w / near.scale_at(spot), "light": _light, "seed": hash(q[0]), "wear": 0.35})
+		c.lay(ui.main, q[0], {"cam": _above(), "at": spot, "yaw": q[2], "w": w / _above().scale_at(spot), "light": _light, "seed": hash(q[0]), "wear": 0.35})
+		c.add_to_group("fate_takes")
 		cards.append(c)
 		var cv := ui._card(q[0], Vector2(q[1], y), sc)      # only to answer for its words
 		cv.modulate.a = 0.0
@@ -1018,10 +1036,10 @@ func make_room(h: Dictionary, incoming: String, picked: Callable, back: Callable
 	area = AREA
 	if WrittenOn.known("note"):
 		var at := Vector2(1262, 500)
-		var spot := near.at(at, 0.016)
+		var spot := _above().at(at, 0.016)
 		var c := CardLie.new()
 		above.add_child(c)
-		c.lay(ui.main, incoming, {"cam": near, "at": spot, "yaw": -0.035, "w": 262.0 / near.scale_at(spot), "light": _light, "seed": hash(incoming), "wear": 0.4})
+		c.lay(ui.main, incoming, {"cam": _above(), "at": spot, "yaw": -0.035, "w": 262.0 / _above().scale_at(spot), "light": _light, "seed": hash(incoming), "wear": 0.4})
 		cards.append(c)
 		var cv := ui._card(incoming, at - Vector2(UiCard.W, UiCard.H) * (262.0 / UiCard.W) * 0.5, 262.0 / UiCard.W)      # only to be read
 		cv.modulate.a = 0.0
