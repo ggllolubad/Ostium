@@ -579,7 +579,7 @@ def best_families():
         return [K(round(t0 + step * i, 3), e, b={w: amt * (1 - 0.12 * i)}) for i, w in enumerate(who)]
     # it is the front one who sees them; then all the arms there are; a wet towel goes over their heads, someone is in it, and they all pull, not all the same way
     reach_ = [k for i, a in enumerate(ARMS) for k in (K(round(0.12 + 0.012 * i, 3), "io", b={a: 13 - (i % 3) * 3}), K(round(0.27 + 0.014 * i, 3), "snap", b={a: -20 + (i % 4) * 4}), K(round(0.42 + 0.01 * i, 3), "lin", b={a: -20 + (i % 4) * 4}), K(round(0.56 + 0.016 * i, 3), "heave", b={a: 14 - (i % 3) * 4}), K(round(0.74 + 0.01 * i, 3), "lin", b={a: 12 - (i % 3) * 4}))]
-    s.move("A Dozen Arms", "arms", 2.4, reach_ + rolls(0.12, 0.015, 3) + rolls(0.27, 0.02, -5, e="out") + rolls(0.57, 0.025, 6) + [K(0.58, "io", b=dict(p_head=9)), K(0.96, "io", b=Z)],
+    s.move("A Dozen Arms", "arms", 2.4, reach_ + rolls(0.12, 0.015, 3) + rolls(0.27, 0.02, -5, e="out") + rolls(0.57, 0.025, 6) + [K(round(0.60 + 0.025 * i, 3), "io", s={w: [-20 + 2 * i, 2]}) for i, w in enumerate(WHO)] + [K(0.80, "lin", s={w: [-16, 2] for w in WHO}), K(0.94, "io", s={w: [0, 0] for w in WHO})] + [K(0.58, "io", b=dict(p_head=9)), K(0.96, "io", b=Z)],
         [cue("send", 0.26, "arm_1", (44, 896), what="tether", of="linen", brings=True, last=True, high=120.0, hold=0.95, home=0.35, **{"for": 0.36}), cue("splash", 0.40, "foe", (0, -90), size=170, way=[1, -0.5]), cue("crown", 0.42, "foe", (0, 6), size=100), cue("shake", 0.58, size=4), cue("drip", 0.30, "front", (240, 780), till=0.7, every=0.05, n=2, size=300)], impact=0.415, fx="melee", edge={"bone": "none"}, top=0.13)
     # it leans, and there is a moment when it might not; and then all of it is on you
     s.move("The Heap Surges", "surge", 2.2, rolls(0.13, 0.02, 9) + rolls(0.27, 0.02, 12, e="lin") + rolls(0.38, 0.028, -20, e="in") + rolls(0.50, 0.03, -12) + rolls(0.62, 0.02, 4) + [
@@ -590,10 +590,10 @@ def best_families():
     jab = [k for i, t in enumerate((0.22, 0.32, 0.41)) for k in (K(t, "snap", b=dict(p_head=8 - 2 * i, arm_8=-9 - 4 * i)), K(t + 0.05, "io", b=dict(p_head=-5, arm_8=2)))]
     s.move("Complaint", "complaint", 2.1, [K(0.12, "io", b=dict(patriarch=-4, p_head=-8, arm_8=6))] + jab + [K(0.51, "io", b=dict(patriarch=3, arm_8=-18, p_head=-6)), K(0.57, "snap", b=dict(patriarch=-5, arm_8=52, p_head=10)), K(0.74, "lin", b=dict(patriarch=-5, arm_8=47, p_head=9)),
         K(0.30, "io", b=dict(matron=3)), K(0.45, "io", b=dict(matron=-2, arm_9=-10)), K(0.52, "io", b=dict(arm_9=8)), K(0.60, "io", b=dict(arm_9=-8)), K(0.38, "io", b=dict(dowager=3)), K(0.50, "io", b=dict(dowager=-3, arm_7=7)), K(0.56, "io", b=dict(arm_7=-7)), K(0.62, "io", b=dict(arm_7=7)), K(0.96, "io", b=Z)],
-        [cue("send", 0.555, "arm_8", (290, 95), what="molten", of="wine", size=110, high=70.0, last=True, **{"for": 0.26}), cue("splash", 0.655, "foe", (0, -100), size=130, wet="blood"), cue("breath", 0.22, "p_head", (470, 165), till=0.5, every=0.06, size=80, way=[1, 0.2], go=120)], impact=0.655, fx="hex", top=0.12)
+        [cue("send", 0.555, "arm_8", (290, 95), what="molten", of="wine", size=58, high=70.0, last=True, **{"for": 0.26}), cue("splash", 0.655, "foe", (0, -100), size=130, wet="blood"), cue("breath", 0.22, "p_head", (470, 165), till=0.5, every=0.06, size=80, way=[1, 0.2], go=120)], impact=0.655, fx="hex", top=0.12)
     # there are more of them in there than there is room for. It strains; it is embarrassed; one of them is on the floor
-    s.move("A Bather Falls Out", "falls", 2.3, rolls(0.12, 0.015, 4) + rolls(0.22, 0.012, -4) + rolls(0.32, 0.012, 6) + [K(0.32, "io", s={"front": [-14, -16], "patriarch": [0, 10]}), K(0.38, "lin", s={"front": [-16, -18], "patriarch": [0, 12]}), K(0.45, "snap", b=dict(front=-7, matron=-5, p_head=14, arm_6=7), s={"arm_6": [-128, -12], "front": [128, 12], "patriarch": [0, -10]}), K(0.62, "io", b=dict(front=-5, matron=2, p_head=16, arm_6=5), s={"arm_6": [-136, -12], "front": [136, 12], "patriarch": [0, 0]}), K(0.80, "io", b=dict(p_head=-6)), K(0.97, "io", b=Z, s=dict(O, arm_6=[0, 0]))],
-        [cue("splash", 0.445, "floor", (280, -50), size=360, way=[1, -0.8]), cue("stamp", 0.47, "floor", (330, 0), size=260, n=6, col="cfc4ae"), cue("steam", 0.44, "heap", (420, 700), till=0.62, every=0.04, size=180, way=[0.6, -1]), cue("shake", 0.46, size=5), cue("crown", 0.49, "floor", (380, 6), size=120)], impact=0.47, fx="buff")
+    s.move("A Bather Falls Out", "falls", 2.3, rolls(0.12, 0.015, 4) + rolls(0.22, 0.012, -4) + rolls(0.32, 0.012, 6) + [K(0.32, "io", s={"front": [-14, -16], "patriarch": [0, 10]}), K(0.37, "lin", s={"front": [-16, -18], "patriarch": [0, 12], "arm_6": [0, 0]}), K(0.50, "in", b=dict(front=-7, matron=-5, p_head=14, arm_6=7), s={"arm_6": [-128, -12], "front": [128, 12], "patriarch": [0, -10]}), K(0.62, "io", b=dict(front=-5, matron=2, p_head=16, arm_6=5), s={"arm_6": [-136, -12], "front": [136, 12], "patriarch": [0, 0]}), K(0.80, "io", b=dict(p_head=-6)), K(0.97, "io", b=Z, s=dict(O, arm_6=[0, 0]))],
+        [cue("splash", 0.49, "floor", (280, -50), size=360, way=[1, -0.8]), cue("stamp", 0.50, "floor", (330, 0), size=260, n=6, col="cfc4ae"), cue("steam", 0.49, "heap", (560, 640), till=0.64, every=0.04, size=140, way=[0.2, -1], behind=True), cue("shake", 0.50, size=5), cue("crown", 0.52, "floor", (380, 6), size=120)], impact=0.51, fx="buff")
     # they make room for it. They lean away on both sides, holding their noses; it comes up from under them all, it has been there since the last century
     s.move("Steam of the Seventh Pool", "steam", 2.4, [K(0.18, "io", b=dict(front=-4, matron=-5, dowager=5, patriarch=3, p_head=-7)), K(0.34, "io", b=dict(front=-6, matron=-9, dowager=8, patriarch=5, p_head=-12, arm_4=-8, arm_7=9)), K(0.72, "lin", b=dict(front=-6, matron=-9, dowager=8, patriarch=5, p_head=-10, arm_4=-8, arm_7=9)), K(0.97, "io", b=Z)],
         [cue("steam", 0.24, "heap", (520, 690), till=0.74, every=0.012, size=230, way=[0.5, -1], go=200, **{"for": 1.9}), cue("steam", 0.34, "heap", (240, 850), till=0.70, every=0.02, size=230, way=[1, -0.25], go=260, **{"for": 1.6}), send("gust", "heap", (200, 830), 0.42, of="steam", hard=1.8), send("along", "floor", (300, 0), 0.42, of="water", hard=0.8), cue("shake", 0.32, size=3, **{"for": 0.7}), cue("steam", 0.60, "foe", (0, -70), size=280)], impact=0.60, fx="quake")
@@ -634,6 +634,9 @@ def great_copper():
     # nothing breaks. It sweats, all down its front, and what it sweats runs over to where you are
     s.move("Weeping Seams", "weep", 2.2, [K(0.24, "io", b=dict(boiler=0.7), s={"boiler": [0, -6]}), K(0.36, "lin", b=dict(boiler=0.7), s={"boiler": [0, -7]}), K(0.46, "io", b=dict(boiler=-1.2), s={"boiler": [4, 8]}), K(0.70, "lin", b=dict(boiler=-1.0), s={"boiler": [4, 7]}), K(0.96, "io", b=Z, s=O)],
         [cue("streaks", 0.10, "boiler", (340, 232), size=420, long=190, n=9, **{"for": 1.5}), cue("streaks", 0.18, "boiler", (330, 345), size=480, long=230, n=11, **{"for": 1.4}), cue("streaks", 0.27, "boiler", (340, 456), size=480, long=140, n=10, **{"for": 1.1}), cue("crown", 0.40, "floor", (200, 4), till=0.5, every=0.05, size=90), jet(0.40, 0.66, "boiler", PIPE, [0.8, 0.4], 100, 170, 0.03), cue("splash", 0.42, "boiler", PIPE, size=230, way=[1, 0.3]), send("along", "floor", (330, 0), 0.40, of="water", hard=0.5), cue("steam", 0.585, "foe", (0, -40), size=240), cue("crown", 0.58, "foe", (0, 6), size=140)], impact=0.575, fx="quake")
+    for k in s.d["split"]["keys"]:      # the stokers' heads are painted on the wall: their bodies slid under them (grader). They stand, and the one on the ladder flinches
+        for part in ("b", "s"):
+            for n in ("stoker_1", "stoker_2", "stoker_3", "stoker_4"): k.get(part, {}).pop(n, None)
     return s.d
 
 
@@ -703,8 +706,8 @@ def owner():
     s.move("Call the Shift", "shift", 2.3, [K(0.16, "io", b=s.to(b(-3, -3), "f", (110, 700))), K(0.28, "io", b=s.to(b(1, 2), "f", (268, 720))), K(0.40, "io", b=s.to(b(-4, -3), "f", (96, 680))), K(0.52, "io", b=s.to(b(1, 2), "f", (274, 712))), K(0.64, "io", b=s.to(b(-5, -5), "f", (78, 650))), K(0.78, "lin", b=s.to(b(-5, -5), "f", (78, 648))), K(0.97, "io", b=Z)],
         [cue("light", t, "lamp", size=520, e="fire", hard=2.2, **{"for": 0.3}) for t in (0.16, 0.28, 0.40, 0.52, 0.64)] + [cue("stamp", 0.50, "floor", (260, 0), size=220, n=8), cue("fume", 0.50, "floor", (260, -40), till=0.70, every=0.03, size=170, go=60)], impact=0.52, fx="buff", top=0.16)
     # his watch, on its chain. He looks at it, he looks at you; and he turns up his palm
-    s.move("The Owner's Due", "due", 2.5, [K(0.18, "io", b=s.to(b(2, 6), "n", (704, 800))), K(0.26, "lin", b=s.to(b(2, 7), "n", (708, 796))), K(0.32, "snap", b=s.to(b(1, 14), "n", (716, 782))), K(0.42, "lin", b=s.to(b(1, 14), "n", (716, 782))), K(0.56, "io", b=M(s.to(b(-7, -10, 3), "n", (330, 850)), hand_n=-50)), K(0.62, "snap", b=M(s.to(b(-8, -11, 3), "n", (312, 836)), hand_n=-62)), K(0.78, "lin", b=M(s.to(b(-8, -10, 3), "n", (312, 836)), hand_n=-62)), K(0.97, "io", b=Z)],
-        [cue("fume", 0.56, "hand_n", (530, 930), till=0.76, every=0.022, size=130, way=[1, 0.15], go=300, **{"for": 1.4}), cue("embers", 0.58, "hand_n", (530, 930), till=0.74, every=0.04, n=4, way=[1, 0.1]), send("gust", "hand_n", (530, 930), 0.42, of="fume", hard=1.6), cue("fume", 0.72, "foe", (0, -40), size=240)], impact=0.715, fx="hex_all")
+    s.move("The Owner's Due", "due", 2.5, [K(0.18, "io", b=s.to(b(2, 6), "n", (440, 850))), K(0.26, "lin", b=s.to(b(2, 7), "n", (436, 846))), K(0.32, "snap", b=s.to(b(1, 14), "n", (428, 812))), K(0.42, "lin", b=s.to(b(1, 14), "n", (428, 812))), K(0.56, "io", b=M(s.to(b(-7, -10, 3), "n", (330, 850)), hand_n=-50)), K(0.62, "snap", b=M(s.to(b(-8, -11, 3), "n", (312, 836)), hand_n=-62)), K(0.78, "lin", b=M(s.to(b(-8, -10, 3), "n", (312, 836)), hand_n=-62)), K(0.97, "io", b=Z)],
+        [cue("fume", 0.56, "hand_n", (530, 930), till=0.76, every=0.022, size=130, way=[1, 0.15], go=300, **{"for": 1.4}), cue("embers", 0.58, "hand_n", (530, 930), till=0.74, every=0.04, n=4, way=[1, 0.1]), send("gust", "hand_n", (530, 930), 0.42, of="fume", hard=1.6), cue("fume", 0.72, "foe", (0, -40), size=240)], back=(0.08, 0.88, "n"), impact=0.715, fx="hex_all")
     # both arms go out as far as the shaft allows, and the ceiling groans, and both come down
     WIDE = s.to(s.to(b(6, 8, -4), "n", (880, 560)), "f", (10, 560))
     DOWN = s.to(s.to(b(-7, -3, 5), "n", (420, 880)), "f", (120, 850))
@@ -727,7 +730,7 @@ def powder_mill():
     grind = lambda t0, t1, a=0.8, n=16: [K(round(t0 + (t1 - t0) * i / n, 3), "lin", b=dict(stone=(a if i % 2 else -a), beam=(0.4 * a if i % 2 else -0.4 * a)), s={"stone": [0, -3 if i % 2 else 0], "beam": [0, -3 if i % 2 else 0]}) for i in range(n + 1)] + [K(round(t1 + 0.03, 3), "io", b=dict(stone=0, beam=0), s={"stone": [0, 0], "beam": [0, 0]})]
     snort = lambda t: cue("breath", t, "head", (40, 730), size=110, way=[1, 0.4], go=110)
     # up on his hind legs in all that harness, and down with both front feet
-    UP = H(-22, -12, 8, leg_fn_1=-46, leg_fn_2=66, leg_ff_1=-64, leg_ff_2=80, leg_hn_1=20, leg_hf_1=21, tail=16)
+    UP = H(-27, -12, 8, leg_fn_1=-40, leg_fn_2=44, leg_ff_1=-52, leg_ff_2=54, leg_hn_1=20, leg_hf_1=21, tail=16)
     s.move("The Horse Kicks", "kick", 1.9, [K(0.16, "io", b=H(3, 9, 9, leg_hn_1=-3, leg_hf_1=-3), s={"spine_1": [-10, 10]}), K(0.32, "out", b=UP, s={"spine_1": [6, -12]}), K(0.40, "lin", b=dict(UP, leg_fn_1=-60, leg_ff_1=-50), s={"spine_1": [8, -14]}), K(0.49, "in", b=H(3, 12, -6, leg_fn_1=-16, leg_fn_2=6, leg_ff_1=-20, leg_ff_2=8), s={"spine_1": [14, 6]}), K(0.53, "out", b=H(4, 14, -4, leg_fn_1=-12, leg_ff_1=-14), s={"spine_1": [14, 10]}), K(0.68, "lin", b=H(3, 10, -2, leg_fn_1=-12, leg_ff_1=-14), s={"spine_1": [12, 8]}), K(0.95, "io", b=Z, s=O)],
         [snort(0.10), snort(0.34), cue("stamp", 0.49, "floor", (250, 0), size=420, n=18, hard=1.3), cue("sparks", 0.49, "floor", (230, -10), n=16, way=[1, -0.6]), cue("shake", 0.49, size=8), send("along", "floor", (280, 0), 0.22, of="dust", hard=1.2), send("hurl", "floor", (270, -20), 0.22, col="6b5a47", n=6, high=36.0)], impact=0.595, fx="crush", big=True, edge={"bone": "none"})
     # he shakes himself like any horse. It has settled on him for forty years
@@ -765,11 +768,11 @@ def saint_unending():
     s.move("Pyre of the Faithful", "pyre", 2.2, [K(0.20, "io", b=b(3, 12, 0, 5), s=F(-26, -20, -8)), K(0.32, "lin", b=b(3, 13, 0, 5), s=F(-30, -24, -10)), K(0.44, "snap", b=b(-4, -19, 20, -10, hair_smoke=-9), s=F(64, 46, 34)), K(0.52, "io", b=b(-3, -16, 14, -9), s=F(44, 32, 24)), K(0.60, "io", s=F(58, 42, 34)), K(0.72, "lin", b=b(-3, -16, 12, -9, hair_smoke=-5), s=F(50, 36, 30)), K(0.96, "io", b=Z, s=F(0, 0))],
         [HOT(0.42, 0.66, 0.018, 190), HOT(0.42, 0.66, 0.03, 160, (620, 770)), cue("embers", 0.43, "flames_front", (440, 740), till=0.68, every=0.03, n=8, hard=1.3), cue("light", 0.43, "flames_front", (450, 700), size=1000, e="fire", hard=3.0, **{"for": 0.9}), cue("shake", 0.44, size=5, **{"for": 0.5}), send("along", "floor", (200, 0), 0.34, of="black", hard=1.5), cue("flame", 0.60, "foe", at=(0, 4), black=True, size=140)], impact=0.595, fx="quake")
     # she opens her eyes and looks. It takes her a long time to come round to you
-    s.move("Martyr's Gaze", "gaze", 2.7, [K(0.16, "io", b=b(-2, -12, 0, -4)), K(0.30, "lin", b=b(-2, -13, 0, -4)), K(0.50, "io", b=b(5, 7, 0, 8, halo=22), s=dict(F(-16, -12), head=[12, 6])), K(0.78, "lin", b=b(5, 8, 3, 9, halo=48), s=dict(F(-18, -14), head=[13, 7])), K(0.97, "io", b=dict(Z, halo=60), s=dict(F(0, 0), head=[0, 0])), K(1.0, "lin", b=dict(halo=60))],
+    s.move("Martyr's Gaze", "gaze", 2.7, [K(0.16, "io", b=b(-2, -12, 0, -4)), K(0.30, "lin", b=b(-2, -13, 0, -4)), K(0.50, "io", b=b(7, 18, 0, 8, halo=22), s=dict(F(-16, -12), head=[12, 6])), K(0.78, "lin", b=b(7, 19, 3, 9, halo=48), s=dict(F(-18, -14), head=[13, 7])), K(0.97, "io", b=dict(Z, halo=60), s=dict(F(0, 0), head=[0, 0])), K(1.0, "lin", b=dict(halo=60))],
         [cue("light", 0.42, "halo", (449, 160), size=1300, e="fire", hard=3.2, **{"for": 1.8}), cue("ash", 0.48, "foe", (0, -190), till=0.72, every=0.05, size=90, way=[0, 1], go=60), cue("shake", 0.52, size=2, **{"for": 0.8})], impact=0.56, fx="hex_all")
     # nothing comes out of her mouth for a while. Then what does is not hot
     s.move("Hollow Flame", "hollow", 2.0, [K(0.22, "io", b=b(-3, -8, 4, -14)), K(0.34, "lin", b=b(-3, -9, 5, -15)), K(0.44, "snap", b=b(5, 5, 27, 9, hair_smoke=12), s=F(10, 8, 30)), K(0.62, "lin", b=b(5, 4, 24, 8), s=F(8, 6, 30)), K(0.95, "io", b=Z, s=F(0, 0))],
-        [cue("drawn", 0.20, "jaw", (400, 210), till=0.40, every=0.06, size=80, n=10), send("void", "jaw", (400, 210), 0.36, hard=1.3), cue("smoke", 0.44, "jaw", (400, 212), till=0.62, every=0.03, size=90, way=[1, 0.1], go=200, col="1a1420"), send("fire", "flames_front", (330, 740), 0.32, hard=0.9, black=True), cue("flame", 0.60, "foe", at=(0, 0), black=True, size=120)], impact=0.595, fx="crush", big=True, edge={"bone": "none"})
+        [cue("drawn", 0.20, "jaw", (400, 210), till=0.40, every=0.06, size=80, n=10), send("void", "jaw", (400, 210), 0.36, hard=1.3), send("fire", "flames_front", (330, 740), 0.32, hard=0.9, black=True), cue("flame", 0.60, "foe", at=(0, 0), black=True, size=120)], impact=0.595, fx="crush", big=True, edge={"bone": "none"})
     # they thought they had tied her with it. It comes off her like a rosary off a wrist, and the last of you is on the other end
     s.move("Chains of Devotion", "chains", 2.3, [K(0.16, "io", b=b(4, 8, 0, 8)), K(0.27, "snap", b=b(-4, -10, 9, -16)), K(0.40, "lin", b=b(-4, -9, 6, -15)), K(0.52, "io", b=b(3, 10, 0, 10)), K(0.58, "io", b=b(-1, 2, 0, -6)), K(0.70, "io", b=b(4, 14, 0, 12)), K(0.80, "lin", b=b(4, 14, 0, 12)), K(0.97, "io", b=Z)],
         [cue("sparks", 0.25, "arms", (365, 345), n=14, way=[1, -0.2]), cue("send", 0.26, "arms", (365, 345), what="tether", of="chain", last=True, high=90.0, hold=1.05, home=0.35, **{"for": 0.34}), cue("sparks", 0.405, "foe", (0, -80), n=12), cue("flame", 0.42, "foe", at=(0, -10), black=True, till=0.66, every=0.05, size=90)], impact=0.405, fx="melee", edge={"bone": "none"})
@@ -837,7 +840,7 @@ def confessor():
     s.move("Absolution", "absolve", 2.6, [K(0.16, "io", b=A(-30, -34, -3), s={"arm": [10, -30]}), K(0.32, "io", b=A(-12, -18, 6), s={"arm": [10, 10]}), K(0.42, "io", b=A(-26, -20, 2), s={"arm": [34, -16]}), K(0.52, "io", b=A(-12, -34, -3), s={"arm": [-14, -14]}), K(0.64, "io", b=A(-20, -26, 9, 4), s={"arm": [10, -10]}), K(0.80, "lin", b=A(-20, -24, 10, 0), s={"arm": [10, -10]}), K(0.96, "io", b=Z, s=O)],
         [cue("embers", 0.18, "hand", (330, 760), till=0.56, every=0.03, n=2, hard=0.2, way=[0, 1]), cue("light", 0.52, "hand", (330, 760), size=800, e="fire", hard=1.8, **{"for": 0.9}), cue("smoke", 0.56, "lamp", (537, 230), till=0.76, every=0.05, size=70, col="5a4a70")], impact=0.56, fx="heal")
     # the hand closes, as on a snuffer. It is the opposite of a snuffer
-    s.move("Then Burn", "burn", 2.6, [K(0.18, "io", b=A(-24, -30, 8), s={"arm": [14, -24]}), K(0.34, "lin", b=A(-25, -32, 9), s={"arm": [14, -26]}), K(0.40, "snap", b=A(-22, 26, -9, 16), s={"arm": [14, -16], "head": [6, -2]}), K(0.46, "snap", b=dict(jaw=4)), K(0.51, "snap", b=dict(jaw=17, head=-11, curtain=-3)), K(0.56, "snap", b=dict(jaw=5)), K(0.61, "snap", b=dict(jaw=16, curtain=3)), K(0.72, "lin", b=dict(jaw=12, head=-9, arm=-20, hand=24)), K(0.96, "io", b=Z, s=O)],
+    s.move("Then Burn", "burn", 2.6, [K(0.18, "io", b=A(-24, -30, 8), s={"arm": [14, -24]}), K(0.34, "lin", b=A(-25, -32, 9), s={"arm": [14, -26]}), K(0.40, "snap", b=A(-8, 40, -9, 16), s={"arm": [14, 8], "head": [6, -2]}), K(0.46, "snap", b=dict(jaw=4)), K(0.51, "snap", b=dict(jaw=17, head=-11, curtain=-3)), K(0.56, "snap", b=dict(jaw=5)), K(0.61, "snap", b=dict(jaw=16, curtain=3)), K(0.72, "lin", b=dict(jaw=12, head=-9, arm=-7, hand=38)), K(0.96, "io", b=Z, s=O)],
         [cue("flame", 0.40, "root", at=(450, 420), black=True, till=0.74, every=0.018, size=170, behind=True), cue("flame", 0.41, "root", at=(860, 420), black=True, till=0.74, every=0.02, size=170, behind=True), cue("flame", 0.42, "root", at=(640, 170), black=True, till=0.74, every=0.02, size=200, behind=True), cue("flame", 0.43, "root", at=(300, 560), black=True, till=0.74, every=0.03, size=140, behind=True), cue("flame", 0.43, "root", at=(960, 540), black=True, till=0.74, every=0.03, size=140, behind=True), cue("smoke", 0.44, "root", (640, 120), till=0.76, every=0.02, size=260, behind=True, way=[0.3, -1], go=140, col="1a1420"),
          cue("light", 0.40, "root", (640, 400), size=1500, e="fire", hard=3.6, **{"for": 1.4}), cue("shake", 0.40, size=9, **{"for": 0.7}), send("along", "floor", (360, 0), 0.40, of="black", hard=1.7), send("void", "hand", (330, 760), 0.38, hard=0.8), cue("flame", 0.60, "foe", at=(0, 4), black=True, size=150)], impact=0.595, fx="quake")
     # they tell him about you. Both at once, one in each ear, and he nods
@@ -1868,10 +1871,35 @@ def green_lion():
 SETS = {f.__name__: f for f in (drowned_king, bell_below, mother_of_brine, riven_jarl, sleeper_under_the_hold, firstbreaker, anvil_titan, crucible, storm_catcher, simmering_matron, best_families, great_copper, burning_lung, owner, powder_mill, saint_unending, iron_bull, confessor, last_hour, stilled_college, great_refractor, leviathan_ice, the_broadside, the_shrouds, barrow_king, rat_king, dead_cart, cold_star, unspoken_bear, hearth_grandmother, thunder_whale, last_prize, wind_seller, hive_queen, procession, cicada_under_the_road, shattered_god, wheel_of_thrones, fourfold_beast, mire_mother, stilt_hall, old_heron, antlered_mother, lady_of_the_bower, green_lion)}
 
 
+def calm(d):
+    """What graders named on ruler after ruler (docs/grades/figures_rulers_shared_causes.json) is taken out of every set as it is written, so it cannot be written again (2027-01-01).
+    A cue that means it says "as_is": True.
+      S1, S10  a burst under whoever is struck hid their name and life; the hit has one of its own: gone
+      S3       breath, steam or smoke that stands before its own figure: three fifths as large, no more than one puff in 0.016 of the clip
+      S8       a row of the same crystals: unequal, the low ones in front, the high ones behind the figure
+               what goes off at its own body: no larger than a head"""
+    SIZE = (1.0, 0.45, 0.8, 0.35, 0.95, 0.5)
+    for c in d["intents"].values():
+        cues, n = [], 0
+        for q in d.get(c, {}).get("cues", []):
+            own = q.get("on") != "foe"
+            if not q.pop("as_is", False):
+                if q["do"] == "burst" and not own: continue
+                if q["do"] == "burst": q["size"] = min(q.get("size", 100), 100)
+                if q["do"] in ("cold", "steam", "smoke", "fume", "breath") and own and q.get("size", 100) >= 150 and not q.get("behind"):
+                    q["size"] = round(q["size"] * 0.6)
+                    if "every" in q: q["every"] = max(q["every"], 0.016)
+                if q["do"] == "spikes" and own and not q.get("behind") and q.get("size", 0) > 100:
+                    k = SIZE[n % len(SIZE)]; n += 1; q["size"] = round(min(q["size"], 140) * k); q["n"] = max(2, round(q.get("n", 6) * (0.5 + k / 2)))
+                    if k > 0.6: q["behind"] = True
+            cues.append(q)
+        if cues: d[c]["cues"] = cues
+
+
 def write(key):
     p = os.path.join(OUT, f"foe_{key}.json")
     old = json.load(open(p))
-    new = SETS[key]()
+    new = SETS[key](); calm(new)
     import short_way; short_way.mend(new, json.load(open(os.path.join(OUT, "..", "rigs_li", key + ".json")))["bones"], key)
     en = json.load(open(os.path.join(OUT, "..", "enemies.json")))[key]
     lacks = [i["name"] for i in en["intents"].values() if i["name"] not in new["intents"]]

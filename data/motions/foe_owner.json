@@ -1196,7 +1196,7 @@
     ],
     "till": 0.7,
     "every": 0.03,
-    "size": 170,
+    "size": 102,
     "go": 60
    },
    {
@@ -1229,8 +1229,8 @@
      "torso": 2,
      "head": 6,
      "coat": 0,
-     "upperarm_n": 23.7,
-     "forearm_n": -15.8
+     "upperarm_n": -40.7,
+     "forearm_n": 22.2
     }
    },
    {
@@ -1240,8 +1240,8 @@
      "torso": 2,
      "head": 7,
      "coat": 0,
-     "upperarm_n": 25.1,
-     "forearm_n": -16.9
+     "upperarm_n": -40.8,
+     "forearm_n": 20.3
     }
    },
    {
@@ -1251,8 +1251,8 @@
      "torso": 1,
      "head": 14,
      "coat": 0,
-     "upperarm_n": 31.7,
-     "forearm_n": -20.4
+     "upperarm_n": -32.6,
+     "forearm_n": -2.4
     }
    },
    {
@@ -1262,8 +1262,8 @@
      "torso": 1,
      "head": 14,
      "coat": 0,
-     "upperarm_n": 31.7,
-     "forearm_n": -20.4
+     "upperarm_n": -32.6,
+     "forearm_n": -2.4
     }
    },
    {
@@ -1321,6 +1321,17 @@
   "still": 1.0,
   "impact": 0.715,
   "fx": "hex_all",
+  "z": [
+   [
+    0.08,
+    0.88,
+    {
+     "@upperarm_n": 5.5,
+     "@forearm_n": 5.53,
+     "@hand_n": 5.56
+    }
+   ]
+  ],
   "top": 0.26,
   "cues": [
    {
@@ -1581,8 +1592,8 @@
      850
     ],
     "till": 0.84,
-    "every": 0.012,
-    "size": 150,
+    "every": 0.016,
+    "size": 90,
     "go": 30,
     "for": 0.8
    }
