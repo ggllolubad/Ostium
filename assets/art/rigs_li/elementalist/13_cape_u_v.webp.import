@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwhjnl7syd61k"
-path="res://.godot/imported/10_tail_b3_v.webp-f0ca2a75c7812c7cc97e2c48aa870a65.ctex"
+uid="uid://rc6i4kqi6x71"
+path="res://.godot/imported/13_cape_u_v.webp-44e97a40c5c7ac42d4981452811915af.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/elementalist__catalyst/10_tail_b3_v.webp"
-dest_files=["res://.godot/imported/10_tail_b3_v.webp-f0ca2a75c7812c7cc97e2c48aa870a65.ctex"]
+source_file="res://assets/art/rigs_li/elementalist/13_cape_u_v.webp"
+dest_files=["res://.godot/imported/13_cape_u_v.webp-44e97a40c5c7ac42d4981452811915af.ctex"]
 
 [params]
 

@@ -193,9 +193,11 @@ def exact(f):
 #   numbers over its kind's: (parent, kind, dict(max=12.)). g how far gravity pulls it back to hanging as drawn (1 a free pendulum, 0 carried stiffly), z damping, max degrees either way, i how hard the body flings it, f stiffness. None: it does not swing by itself.
 #   Only NEW bones here, never one the rig had before the solid figures (cape, skirt, satchel): a bone taken off this list is taken out of the rig.
 # unseen=True: what other layers cover at rest is plain when a motion uncovers it: no baked shade, blood, scraps of line (see unseen() above). dict(ends=(bones)): the ends of these at their soft joints too, though they are seen. dash={bone: units}: folds that end in dashes beside a covered place lose those shorter than this, seen or not. calm=True: what is bared is lit no more than the seen part of its layer (plate, else, shone like paper). by={bone: (bones)}: what stays with it however he moves and goes on shading it (fur on the shoulders over the breast; alone it was as white as paper). ways=(bones): round a soft joint these look the way the limb about it does (an elbow's point turns its surface down, and stood as a dark wedge when the arm went up).
+# unseen=dict(only=(bones)): only these bones' layers; the others stay as they were without it (a long cloak's back lost the thin top that only a bow uncovers, a bare elbow got a brown spot).
 # wipe={layer: [(x from, x to, height from, height to)]}: a fold's line there thins out between the two heights (rig units, as the figure stands) and is gone below.
 # line={bone: units}: with feather; its outline thins out over so much only (a wrist whose line broke into haze).
 # raised={layer: (units, [(points, width, depth), ...])}: with unseen; the layer's light when its limb has moved far (the second half of _v): evened over so many units, and folds drawn into it as shade, at their place in the rest pose. Nothing of it is seen at rest.
+# opened={layer: [(x, y, radius), ...]}: with unseen; round these places of the rest pose the layer stands in open light in both halves of _v: for the crook of an arm, whose shade at rest stays behind as a blot when the forearm goes down a little. Look at the rest pose: nothing may be seen to change there.
 # courses=True: the six courses are kept in the rig without pictures (Elementalists). Layer names stay those of the old drawing where held weapons or motions name them.
 DYN=dict(cloth=dict(g=.55,z=.38,max=30.,i=.9,f=1.6),strand=dict(g=.7,z=.36,max=32.,i=.9,f=1.5),chain=dict(g=1.,z=.32,max=70.,i=.7,f=1.1),weight=dict(g=.85,z=.42,max=32.,i=.6,f=1.4),stiff=dict(g=.35,z=.5,max=9.,i=.5,f=3.))
 def dyn_of(kind,own=0):
@@ -295,11 +297,15 @@ def write(M,w,px=.9,ss=3,root=G,check=None):
             ys,xs=np.nonzero(np.maximum(ch[...,3],p_[...,3])>.002);y0,y1,x0,x1=max(ys.min()-3,0),ys.max()+4,max(xs.min()-3,0),xs.max()+4;Z.append((name,ZS.get(name,z),(y0,x0),ch[y0:y1,x0:x1].astype(np.float16),p_[y0:y1,x0:x1].astype(np.float16),None if en is None else en[y0:y1,x0:x1].copy(),None if j2 is None else j2[y0:y1,x0:x1].copy()));ch=pl=p_=en=j2=None
     if UN:
         R=unseen(Z,ZS,px,UN.get('calm',False))
+        if UN.get('only'): BO=dict(ORDER_);R.update({t[0]:t[3].astype(np.float32) for t in Z if BO[t[0]] not in UN['only']})
         for name,(sg,fo_) in R_.get('raised',{}).items(): # the light on a sleeve once the arm has gone far from where it lay: without the blots of folds that are not there any more, and with the few that a raised arm draws
             q=R[name];(y0,x0)=next(t[2] for t in Z if t[0]==name);a_=(q[...,3]>.5).astype(np.float32);bl=lambda m:cv2.GaussianBlur(m,(0,0),sg*px);d_=np.maximum(bl(a_),1e-4);yy,xx=np.mgrid[0:q.shape[0],0:q.shape[1]].astype(np.float32);xx=(xx+x0+.5)/px+box[0];yy=box[3]-(yy+y0+.5)/px;m_=np.ones_like(d_)
             from solid import spline
             for pts,wd,dp in fo_: P_=spline(np.array([(*p,0.) for p in pts],float),60);t_=np.linspace(0,1,60);D_=np.min([np.hypot(xx-p[0],yy-p[1])/(wd*(.25+.75*np.sin(np.pi*min(t*1.15,1.)))) for p,t in zip(P_,t_)],0);m_*=1-dp*np.clip(1.6-D_*1.1,0,1)
             for i in range(12,16): q[...,i]=np.where(a_>0,bl(q[...,i]*a_)/d_*m_,q[...,i])
+        for name,sp_ in R_.get('opened',{}).items(): # a blot of shade that lay under a limb at rest, where that limb uncovers it
+            q=R[name];(y0,x0)=next(t[2] for t in Z if t[0]==name);yy,xx=np.mgrid[0:q.shape[0],0:q.shape[1]].astype(np.float32);xx=(xx+x0+.5)/px+box[0];yy=box[3]-(yy+y0+.5)/px
+            for ex,ey,r_ in sp_: w_=np.clip((1.35*r_-np.hypot(xx-ex,yy-ey))/(.35*r_),0,1)[...,None]*.93;q[...,8:]=np.maximum(q[...,8:],w_)
         for z,(name,bone) in enumerate(ORDER_): (y0,x0),q=next((t[2],R[name]) for t in Z if t[0]==name);ch=np.zeros((H//ss,W//ss,q.shape[2]),np.float32);ch[...,7]=.47;ch[y0:y0+q.shape[0],x0:x0+q.shape[1]]=q;put(ch,name,bone,z)
     if R_.get('loose'): # what dangles: a bone of its own, set where the thing hangs (M['J'] or M['PIV'] has the place)
         for q in J.get('loose',{}): J['bones'].pop(q,None)

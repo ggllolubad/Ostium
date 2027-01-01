@@ -2,26 +2,26 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsn23pxof000n"
-path="res://.godot/imported/10_tail_b3_n.webp-92bc46c50275776115d8879383a8fab0.ctex"
+uid="uid://cpf8eq15ca7p2"
+path="res://.godot/imported/13_cape_u.webp-8bf17d568986205fcb3e905cc08756ad.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/rigs_li/elementalist__catalyst/10_tail_b3_n.webp"
-dest_files=["res://.godot/imported/10_tail_b3_n.webp-92bc46c50275776115d8879383a8fab0.ctex"]
+source_file="res://assets/art/rigs_li/elementalist/13_cape_u.webp"
+dest_files=["res://.godot/imported/13_cape_u.webp-8bf17d568986205fcb3e905cc08756ad.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.92
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

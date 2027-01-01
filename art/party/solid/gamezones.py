@@ -23,7 +23,8 @@ def light(c):
     for i in range(4): w=ss(TH[i]-.03,TH[i]+.03,t)[...,None];k=k*(1-w)+LAD[i+1]*w
     m=hat>.5;hh=np.where(m,(hat-.53)/.47,hat/.47);ink=(ss(hh-.16,hh+.10,ss(.44,.14,t))*(hh<.97)*np.where(m,.30,.72-.36*ss(.42,.74,q[...,:3]@LUM)))[...,None];r=np.clip(q[...,:3],0,1)*k*(L/np.maximum(l,1e-3)[...,None])*1.18;r=r*(1-ink)+np.array([.075,.062,.06])*ink;return np.clip(r,0,1)*c[...,3:4]
 def load(root,key):
-    J=json.load(open(root+f'data/rigs_li/{key}.json'));o=[];rd=lambda n:cv2.imread(root+f'assets/art/rigs_li/{key}/{n}.webp',cv2.IMREAD_UNCHANGED).astype(np.float32)/255
+    J=json.load(open(root+f'data/rigs_li/{key}.json'));o=[];four=lambda i:i if i.shape[2]==4 else np.dstack([i,np.full(i.shape[:2],255,i.dtype)]);rd=lambda n:four(cv2.imread(root+f'assets/art/rigs_li/{key}/{n}.webp',cv2.IMREAD_UNCHANGED)).astype(np.float32)/255   # a picture that is opaque all over is stored without alpha
+    
     for l in sorted(J['layers'],key=lambda l:l['z']):
         c,n,v=rd(l['name']),rd(l['name']+'_n'),rd(l['name']+'_v');h,w=c.shape[:2];n,v=n[...,[2,1,0,3]],v[...,[2,1,0,3]];v=v if v.shape[0]==h else cv2.resize(v,(w*(2 if 'shade' in l else 1),h));v=[v[:,:w],v[:,w:2*w] if v.shape[1]>=2*w else v[:,:w]];o.append((l,c[...,[2,1,0,3]],n,v))
     return J,o

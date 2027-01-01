@@ -1285,3 +1285,29 @@ def tape_tie(G,L,t,bone,mat=HEMP,w=3.6,at=1.2,skip=(),tb=0.,ends=(20.,13.),wob=.
     i=int(at/(2*np.pi)*n)%n;o=D[i];k=P[i]+o*1.6;x=nrm(P[(i+1)%n]-P[i-1]);y=np.cross(o,x);y=y if y[1]>0 else -y
     for s in (1,-1): G.tube(spline(np.array([k-x*s*5.5-y*s*1.2,k+y*s*1.9+o*1.2,k+x*s*5.5-y*s*.4]),10),[2.,2.5,2.1],mat,bone,rb=1.2,up=o,exp=3,m=10,name='knot',lw=.55,tb=tb+.03*s)
     for s,l in zip((1,-1),ends): G.tube(spline(np.array([k+x*s*3.,k+x*s*6.5-y*3.+o*.6,k+x*s*(6.5+l*.10)-y*l*.55+o*.4,k+x*s*(5.5+l*.16)-y*l]),14),[1.8,2.6,2.7,2.3],mat,bone,rb=.7,up=o,exp=5,m=10,name='loose end',lw=.55,tb=tb-.04)
+def clipped(G,p,fn,lift=0.,keep=False):
+    """the piece p (one of G.B.P) cut along the very line fn(points)=0: what lies where fn<0 stays. Triangles left out whole leave a saw's edge; this does not. keep: p itself stays too, and the cut-out is given back as another piece. returns the new piece (None: nothing left)"""
+    g=p['grp'];n=len(G.B.P);inlay(G,p,fn,p['mat'],lift=lift,sub=0,near=1e9,name=p['name']);p['grp']=g
+    if len(G.B.P)==n: q=None
+    else: q=G.B.P[-1];q['grp']=g;[q.__setitem__(k,v) for k,v in p.items() if k not in q or k in ('hatch','plain')]
+    if not keep: i=next(i for i,z in enumerate(G.B.P) if z is p);G.B.P[i:i+1]=[q] if q is not None else [];(G.B.P.pop() if q is not None else None)
+    return q
+def arm_fold(G,p,X,S,E,bone,under,grp=9880,wide=((44.,50.),(50.,44.)),long=62.,corner=(20.,10.),fade=(6.,5.),top=(-28.,-6.),calm=.6):
+    """what a cape p (one of G.B.P, its near half; X its grid) is over the near arm: cut out of the cape itself, twice. On `bone` (RIGS loose={bone: ('upperarm_n','cloth',CAPE_ARM)}, its layer after the arm's) it thins out into the cape at its top, its two sides and its corners, so at rest the two are one: one cloth, one hem, one line.
+    On `under` (RIGS rigbone={under: bone}, its layer just BEFORE the cape's, in `whole`) the same cut-out with its line all round: at rest the cape hides it; where the arm carries it past the cape's edge it gives the fold its outline, with round corners. (Over a face, which lies on the cape, it cannot: there RIGS `raised` draws the edge as a shade that comes with the turn.)
+    S, E: shoulder and elbow; wide: how far its sides stand from the arm's line, behind and in front, each at the joint and at `long` down the arm; the arm's sleeve must be narrower by fade+2. corner: how round, behind and in front. calm: how far the cape is lit there as if it lay flat toward us: a fold's under side else turns into a dark patch when it goes up. returns the upper piece"""
+    S,E=np.asarray(S,float),np.asarray(E,float);d=nrm((E-S)*V(1,1,0))[:2];e=np.array([-d[1],d[0]]);e=e if e[0]>0 else -e;o=S[:2];H=X[-1];H=H[(H[:,2]>S[2]-12)&((H[:,:2]-o)@d>0)];ht=(H[:,:2]-o)@e;H=H[np.argsort(ht)];ht=np.sort(ht);hem=lambda t:np.array([np.interp(t,ht,H[:,k]) for k in (0,1)])
+    def line(a,b,to): t=(b-a)/np.linalg.norm(b-a);n=np.array([-t[1],t[0]]);return a,(n if n@(to-a)>0 else -n)
+    sides=[];C=[]
+    for sg,(w0,w1),r in zip((-1,1),wide,corner):
+        a,n=line(o+e*sg*w0,o+d*long+e*sg*w1,o+d*20);b,m=line(hem(sg*w1),hem(sg*w1*.3),o);sides.append((a,n));A=np.stack([n,m]);C.append((np.linalg.solve(A,np.array([n@a+r,m@b+r])),r,-nrm(n+m),A))
+    def fn(q):
+        w=q[:,:2]-o;s=w@d;t=w@e;f=np.max([-(q[:,:2]-a)@n for a,n in sides],0)
+        for c,r,b,A in C: v=(q[:,:2]-c)@A.T;f=np.where((v<0).all(1),np.maximum(f,np.linalg.norm(q[:,:2]-c,axis=1)-r),f)
+        return np.where(s<0,np.maximum(np.hypot(s/wide[0][0],t/np.where(t<0,wide[0][0],wide[1][0]))-1,f/40.)*40.,f)
+    N=p['N'];w=calm*ss(16,-8,fn(p['V']))*(N[:,2]>-.15);p['N']=nrm(N*(1-w)[:,None]+V(0,.12,1)*w[:,None]);out=[]
+    for b,g in ((under,grp+1),(bone,grp)): z=clipped(G,p,fn,lift=.3,keep=True);z['W']=np.zeros_like(z['W']);z['W'][:,G.B.bn.index(b)]=1;z['grp']=g;z['name']='flap';out.append(z)
+    if not hasattr(G,'soft'): G.soft=[]
+    V3=lambda q:V(q[0],q[1],S[2]);G.soft.append((bone,None,S+V(*d,0)*top[1],V(*d,0),float(top[1]-top[0]),[grp]))
+    for (a,n),(c,r,b,A),f in zip(sides,C,fade): G.soft+=[(bone,None,V3(a+n*(1.5+f)),V(*n,0),float(f),[grp]),(bone,None,V3(c+b*(r-1.5-f)),V(*(-b),0),float(f),[grp])]
+    return out[1]
