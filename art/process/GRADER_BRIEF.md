@@ -22,3 +22,12 @@ What he finds wanting in this brief is changed here, in this file, not in one ch
 > End with the one fault to mend first for each piece below A-, and with anything you could not look at.
 
 Second round and later: the same brief, the same words. Do not tell the grader what was mended; he grades the whole piece again.
+
+## Added when the pieces are figures in motion, seen on films (give this too, word for word)
+
+> Pictures of a film are looked at as sheets: `python3 tools/anim/film/grid.py film.mp4 out.png <columns> x0 y0 x1 y1 <scale> <frame> <frame> ...` cuts that part of the picture out of each frame named. `close_<hero>.mp4` shows a hero and his paths side by side on grey, each in a cell of 640 x 640, all playing the same list and beginning each clip together; `close_<hero>.txt` says who stands where and at which frame each clip begins. `python3 tools/anim/film/clips.py close_<hero>.mp4 out.png <clip,clip|all> <moments> <scale> [figure 0..3|all] [from] [to]` makes a sheet by the clips' names. A figure may run out of its cell on a long blow. A clip only a path has (`act_own`) shows the others waiting. `fight_*.mp4` is the game itself, 1600 x 1000, with effects; its `.log` has a line `move <figure> | <clip> <card> | <first frame> | <last frame>` for each.
+> Keep a sheet under 1900 px wide and 1500 high, and write it to your own folder.
+> In play: 8 to 10 frames of each blow, the whole stage. Close: every clip; each blow, taking hold and letting go 2 frames apart, hands, elbows, feet, edges of sleeves and hems, the face. Waiting is what players see most: ten seconds of it. Snaps and slides show only in frames 1 or 2 apart.
+> You grade how it moves, not how the old drawing looks by itself (section 0a).
+> For every fault say also: film and frame numbers; seen in play or only close; and where the cure lies: MOTION (another pose, time or order), DRAWING (a part that was never drawn), or EFFECT. With it the change you would make, in one sentence. Where it is DRAWING, name a move that would keep it out of sight.
+> The same fault on a whole calling is said once: "all four". Write your answer also to the file you are given, one line a clip below A-, one line for the clips that pass, and a grade for each figure: waiting / blows / struck and falling.

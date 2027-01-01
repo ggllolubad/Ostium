@@ -175,6 +175,24 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 126 | The same picture twice at one moment is a stamp | grader: four Conjunctions with the same lumps | one sheet, one start, one size | | other start frames, sizes, a second sheet; three on one side and two on the other | 4 |
 | 127 | Light and the line in it go the same way | grader: a white line beside its own glow | each of the two was shaken by itself | | one path for both | 3 |
 | 128 | Short branches need more points and less throw | grader: bent wire, triangles | the same coarse step for a hand's breadth as for the room | | `path(..., 0.12, 3.5)`; a shake is a twentieth of the length at most | 4 |
+| 129 | The film for the grader must show what it says it shows | grader: "the stances look like waiting", 36 figures | `close_film.gd` wanted the slot (`attack`), the list gave the clip (`stance_attack`): it stood there and nobody was told | | `calling.sh` asks by slot; look at one sheet of every kind of clip before sending a film to be graded | 36 |
+| 130 | A pose laid over the waiting is not the pose that was drawn | seen on the first sheets: arms up twice, hands 10 px beside their goal | the waiting was still a sixth there at the blow | | `"calm": true` | 9 |
+| 131 | One set of angles on four drawings is three wrong figures | grader, the paths: staff over the face, the glass behind the hand, an elbow cut square | a path played its calling's angles on arms drawn another way | | send the hand to a place (`n_at`), point the thing (`n_way`): `hero_poses.py` works it out on each drawing | 27 |
+| 132 | A path's file goes stale | grader, the Billman's elbow snapped on all three paths | the path still held its own copy of an old blow, which wins over the new one | | `hero_a.py` writes every clip into every path | 3 |
+| 133 | A fall is four things: struck, the knees, a beat, and over; and he lies on the floor | grader: "nobody goes down", 12 of 12 | the old fall was a bow of 60 degrees | | `fall`, `fall_man` in `hero_a.py` | 36 |
+| 134 | Who has fallen waits for nothing | seen: the bill rose again by itself a second after | the waiting came back at the end of every clip | | `_waits()`: not with `hold` | 36 |
+| 135 | Where a drawing ends, something must stand before it | grader, the Bulwark's far arm: "a door that nobody holds" | the arm is painted to the elbow; the door stood still while he drew back | | the door comes with his shoulder (`G` in `bulwark()`); and no 28 px more when he runs (`ahead`) | 4 |
+| 136 | What is fastened to the ground is not fastened to him | grader, the Thornguard's stone in the air | stone, chain and back were one layer | | `cut_pieces.py`, `tether ... "ground"` | 1 |
+| 137 | An arm that goes up goes up behind the head | grader, seven figures | it is the near arm, so it is drawn last | | `z` with the layers between chest and head; counts in stances and small acts too now | 7 |
+| 138 | Do not mend a script while it runs | mine, one film lost its list of times | bash reads a script line by line as it goes | | copy, or wait | 1 |
+| 139 | Nothing of him goes through the floor, and nothing hovers: how high he lies is measured, not keyed | three graders, round two: "sinks as through a trapdoor", "legs 30 px in the air", 36 falls | the height was guessed, one number for four drawings | | `grounded()` in `hero_a.py` asks the drawing 48 times in the clip | 36 |
+| 140 | A robe has no knees: it goes over its hem | grader, Plaguewright, Inquisitor, Oracle, Vessel: "cut off straight at the floor" | they were made to kneel inside cloth that does not fold | who shows his legs | `fall` and not `fall_man` | 17 |
+| 141 | What lies on the floor takes the floor guard off | film, the doctor's coat lay a yard above him | `_floor` lifts a hem that goes under, by the corner of its picture, and a picture that is turned has low corners | | a clip with `drops` says itself how he lies | 9 |
+| 142 | "As drawn" is a number too | grader, all Billmen and Pursuivants struck: the front hand ran down the haft to the other one and back; named twice | a clip without a baked hold gave -1, and between two clips -1 was mixed with 70 | | `_hold_now`: the whole length stands for -1. Two mends in the clip had changed nothing: lesson 88 | 8 |
+| 143 | A staff that stands on the floor is no fist on the stones | grader twice, the Prismatic's staff slid across the floor and stood before his nose | the staff is painted on his hand, so the engine took him for a creature that walks on its knuckles and folded his arm; and the staff was held upright like a flame | | `floor_free`; ask the player for its angles before a third mend (`desk/trace.py`) | 1 |
+| 144 | A test that asks the wrong question passes | me: 25 jumps reported on hero paths, all the same numbers | `anim_check.gd` played the paths as foes, with the foes' clips | | the name before `__` says whose it is | 27 |
+| 145 | A hand held before the breast shows where its forearm begins | grader twice, the Vessel's crossed arms: "brown stump" | the forearm is cut off square at the elbow | | both hands stay outside the shoulders; tried six ways on one sheet before choosing | 4 |
+| 146 | Who glides still weighs something | graders, five figures: "carried along like a board" | a change of rank moved the picture and nothing in it | | `shift` sways and dips a figure with a hem (`glide`) | 17 |
 
 ## 3. Log
 
@@ -271,12 +289,17 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, the hook on the roof, *mine*: its box took the crossbeam and the pulley with it, because the hoist is one body in the model. What is to come off the wall is made a thing of its own in the .cpp first.
 - 2027-01-01, effects, grader, 21 pieces, three rounds: none at A- yet, five at B+. D, C and B- became B- to B+. What moved them most was not tuning but making the thing again (void, liquids, drowning, blight). Grades and what is open: `docs/EFFECTS_HANDOFF.md`.
 - 2027-01-01, effects, *mine*: I began to mend the heroes' cards and the wards before a grader had seen the old ones. Cole had asked for the grades first. The first film decides the order of work, not what one happens to see.
+- 2026-12-31 to 2027-01-01, all nine heroes and 27 paths, three graders, 36 figures, three rounds. Round one: none at A-. *New*: stances never seen in any film before, waiting that bled into blows, falls that were bows. Round two, 8 of 108 columns: the Executioner in all three, the blows of Duelist, Bladedancer and Bloodletter, the waiting of Billman and Shieldmate.
+- 2027-01-01, the falls, *mine*, all 36: first a bow, then a kneeling man sunk to the thighs, then the hull of the drawing was asked. Three tries; the first two guessed a number.
+- 2027-01-01, struck with a weapon in both hands, grader, *missed* twice: I wrote the hit anew and said it was mended. It was the engine between two clips.
+- 2027-01-01, the Alchemist's elbow, grader, *known*, three rounds: I mended his waiting twice, and it was a small act that began in it. The player was asked at last (angle by angle, and the name of what it plays): four minutes. Lesson 88.
 
 ## 4. Scoreboard
 
 | Batch | First grade | Rounds | Now | Known faults when handed over |
 |---|---|---|---|---|
 | Spells: six courses, fifteen Conjunctions (2027-01-01) | D to B | 3, then mended and not graded after | B- to B+ | 3 shared, in EFFECTS_HANDOFF |
+| All nine heroes and 27 paths, 108 grades (2027-01-01) | none at A- | 3, then mended and not graded after | 28 at A-, the rest B- to B+ | `ANIMATION_HEROES.md`, Next |
 | Six test fighters, motion | C+ to B | 3 | A- (elements round: steps B+) | not counted |
 | Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
 | Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2 | swing B+, sword A-, idles B+, feet B+, casts B | 1 |

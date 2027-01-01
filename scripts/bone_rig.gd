@@ -243,9 +243,13 @@ func bone_point(b: String) -> Vector2:
 	var p := Vector2(B[b].pivot[0], B[b].pivot[1])
 	return _root() * (bone_xform(b, {}) * p)
 
+## He has turned round, to the friend behind him (a clip's "about"): the whole picture the other way about, never half way (no drawing is squeezed), at the bottom of a bow.
+var about := false
 func _root() -> Transform2D:
 	var foot := Vector2(rig.canvas[0] * 0.5, float(rig.ground))
 	var t := Transform2D(0.0, offset) * Transform2D(0.0, Vector2(ds, ds), 0.0, Vector2.ZERO)
+	if about:
+		t = t * Transform2D(0.0, foot) * Transform2D(0.0, Vector2(-1.0, 1.0), 0.0, Vector2.ZERO) * Transform2D(0.0, -foot)
 	return t * Transform2D(0.0, foot) * Transform2D(deg_to_rad(lean), Vector2.ZERO) * Transform2D(0.0, Vector2(1.0, squash), 0.0, Vector2.ZERO) * Transform2D(0.0, -foot)
 
 ## The bone, or one of its parents, is in the list.

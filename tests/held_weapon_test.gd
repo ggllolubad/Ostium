@@ -83,7 +83,7 @@ func _upright() -> void:
 		var mp: MotionPlayer = h[1]
 		for c in ["open_hand", "both_palms", "spread", "halt", "bear_it", "give_back", "take_in", "death"]:
 			mp.play(c)
-			for fr in int(float(mp.set_d[c].dur) * 60.0):
+			for fr in int(float(mp.set_d[c].dur) * (60.0 if c != "death" else 29.0)):      # (falling, until he goes over: on his face nobody holds a jar level)
 				mp.apply(h[0], 1.0 / 60.0)
 				var a := 0.0
 				var b: Variant = "hand_f"

@@ -146,12 +146,26 @@
 116.88
 ],
 "parent": "torso"
+},
+"stone": {
+"pivot": [
+59.3,
+436.8
+],
+"parent": "pelvis"
+},
+"chain": {
+"pivot": [
+59.3,
+436.8
+],
+"parent": "stone"
 }
 },
 "layers": [
 {
-"name": "00_torso",
-"bone": "torso",
+"name": "00_chain",
+"bone": "chain",
 "z": 0,
 "pos": [
 0.6,
@@ -159,7 +173,20 @@
 ],
 "size": [
 142.67,
-314.67
+272.01
+]
+},
+{
+"name": "00_stone",
+"bone": "stone",
+"z": 0.1,
+"pos": [
+0.6,
+432.14
+],
+"size": [
+81.34,
+49.33
 ]
 },
 {
@@ -385,5 +412,9 @@
 }
 ],
 "relit": true,
-"px": 1.5
+"px": 1.5,
+"made_fast": [
+131.3,
+172.1
+]
 }

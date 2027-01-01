@@ -151,7 +151,7 @@
 "layers": [
 {
 "name": "00_torso",
-"bone": "torso",
+"bone": "bedroll",
 "z": 0,
 "pos": [
 68.4,

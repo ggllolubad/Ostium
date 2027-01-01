@@ -55,6 +55,10 @@ var n := 0
 func _process(_d: float) -> bool:
 	n += 1
 	var busy := false
+	var ready := true      # TIMES=1 (a calling and its paths): nobody begins the next before all have done with the last, so that one list of times serves them all
+	if OS.get_environment("TIMES") != "":
+		for r in rows:
+			ready = ready and (r.done or (r.way.is_empty() and r.mp.act.is_empty() and r.wait <= 1.0 / 30.0 and r.mp.hit.is_empty() and r.mp._shift.is_empty()))
 	for r in rows:
 		var mp: MotionPlayer = r.mp
 		r.wait -= 1.0 / 30.0
@@ -66,16 +70,18 @@ func _process(_d: float) -> bool:
 				r.rig.base_offset.x += 0.62 * mp._leg / 30.0 * r.rig.ds * mp.facing
 			else:
 				r.way = []
-		if r.way.is_empty() and mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
+		if ready and r.way.is_empty() and mp.act.is_empty() and r.wait <= 0.0 and mp.hit.is_empty() and mp._shift.is_empty():
 			if r.list.is_empty():
 				r.done = true
 			else:
 				var c := String(r.list.pop_front())
+				if r == rows[0] and OS.get_environment("TIMES") != "":      # TIMES=1: says at which picture the first figure begins each
+					print("clip ", c, " ", shot)
 				if mp.life != null:
 					mp.life.stance = ""
 				if c.begins_with("idle"):
 					r.wait = float(c.get_slice("*", 1))
-				elif c.begins_with("act_"):
+				elif c.begins_with("act_") and mp.has_clip(c):
 					mp.life.act = {"clip": mp.set_d[c], "name": c, "t": 0.0, "w": 1.0}
 					r.wait = float(mp.set_d[c].dur) / mp.rate()
 				elif c in ["hit", "hit_light", "hit_heavy"]:
@@ -96,10 +102,13 @@ func _process(_d: float) -> bool:
 				elif mp.has_clip(c):
 					mp.play(c)
 					mp.reach_px = r.far if mp.goes() else 0.0
+		if r.list.is_empty() and not mp.act.is_empty() and mp.act.clip.get("hold", false):      # a fall stays down: a second of it and that is the end of his list
+			r.still = float(r.get("still", 0.0)) + 1.0 / 30.0
+			r.done = r.done or r.still > float(mp.act.clip.dur) / mp.rate() + 1.0
 		mp.apply(r.rig, 1.0 / 30.0)
 		r.rig.queue_redraw()
 		busy = busy or not r.done
 	if n > 4:
 		view.get_texture().get_image().save_jpg("%s/%04d.jpg" % [OS.get_environment("OUT"), shot], 0.93)
 		shot += 1
-	return not busy or n > 2400
+	return not busy or n > 6000

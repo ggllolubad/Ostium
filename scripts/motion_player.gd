@@ -839,7 +839,13 @@ func walk_way(far: float, q: float) -> void:
 ## It changes its place in the line: steps there on its feet, in its own time. Whoever moves the figure asks shift_q every frame for how far along it is.
 var _shift := {}
 func shift(dx: float) -> bool:
-	if not _runs or _leg <= 0.0 or legs.size() < 2 or _hips.is_empty() or float(way.get("glide", 0.0)) > 0.5 or not act.is_empty():
+	if not act.is_empty():
+		return false
+	if float(way.get("glide", 0.0)) > 0.5:      # feet under a hem: not seen to step, but the weight goes over from side to side and the cloth follows
+		var m := clampi(roundi(absf(dx) / 46.0), 1, 4)
+		_shift = {"far": absf(dx), "home": dx * facing < 0.0, "n": m, "t": 0.0, "dur": clampf(m * float(way.get("beat", 0.25)) * 0.9, 0.26, 0.75), "hem": true}
+		return true
+	if not _runs or _leg <= 0.0 or legs.size() < 2 or _hips.is_empty():
 		return false
 	var n := clampi(_steps_for(dx), 1, 4)
 	_shift = {"far": absf(dx), "home": dx * facing < 0.0, "n": n, "t": 0.0, "dur": clampf(n * float(way.get("beat", 0.25)) * 0.9, 0.26, 0.75)}
@@ -1199,10 +1205,16 @@ func _land_true(rig: BoneRig) -> void:
 		act.corr = clampf(float(act.to_x) + float(act.get("slip", 0.0)) - point_now(rig, act.strike).x, -45.0, 45.0)
 	rig.offset.x += float(act.corr) * (1.0 - smoothstep(float(act.dash[2]), float(act.dash[3]), u))
 
+## How much of the waiting is left under a clip. A "calm" clip is a pose of its own from first to last: the waiting is gone before the wind-up is there and is not back until he is on his way home.
+static func _waits(c: Dictionary, u: float) -> float:
+	if c.get("calm", false):
+		return 1.0 - smoothstep(0.0, 0.14, u) * (1.0 - smoothstep(0.80, 1.0, u) * (0.0 if c.get("hold", false) else 1.0))      # (who has fallen waits for nothing)
+	return 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
+
 ## The pose of a clip at a moment, laid on the rig without any of the clocks moving: where the arm will be when the blow lands.
 func _still(rig: BoneRig, c: Dictionary, u: float, extra: Dictionary, sink: float, holds := true) -> void:
 	var pose := Motion.empty_pose()
-	var w := 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
+	var w := _waits(c, u)
 	Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)
 	if has_clip("idle"):
 		Motion.accumulate(pose, _expand(Motion.sample(set_d.idle, (t_idle + phase + u * float(c.dur)) / float(set_d.idle.dur))), w, facing)
@@ -1367,6 +1379,8 @@ func busy() -> bool:
 func apply(rig: BoneRig, delta: float) -> void:
 	_running = 0.0
 	_walk = {}
+	rig.about = false      # all that follows is worked out as he was drawn; he is turned round last of all
+	_folds = {}
 	var walking := false
 	# the moment a blow lands both figures all but stop, then go on (freeze)
 	if stop > 0.0:
@@ -1402,7 +1416,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 				was = act.t / float(c.dur)
 				u = was
 			u = clampf(u, 0.0, 1.0)
-			idle_w = 1.0 - float(c.get("still", 0.6)) * sin(PI * u)
+			idle_w = _waits(c, u)
 			Motion.accumulate(pose, _expand(Motion.sample(c, u)), 1.0, facing)
 			if reach_px > 0.0 and goes():
 				var run := _dash(c, was, rig.ds)
@@ -1421,10 +1435,18 @@ func apply(rig: BoneRig, delta: float) -> void:
 			z = Motion.z_at(c, u)
 			hide = Motion.hidden_at(c, u)
 			plant = c.get("plant", false) or walking
+			_folds = c.get("folds", {})
 	if not _shift.is_empty():
 		_shift.t = float(_shift.t) + delta
 		if float(_shift.t) >= float(_shift.dur) or not act.is_empty():
 			_shift = {}
+		elif _shift.has("hem"):
+			var hq := shift_q()
+			var on2 := smoothstep(0.0, 0.25, hq) * (1.0 - smoothstep(0.7, 1.0, hq))
+			var to := -1.0 if _shift.home else 1.0
+			pose.pel.y += 3.5 * absf(sin(PI * hq * int(_shift.n))) * on2
+			pose.b["torso"] = float(pose.b.get("torso", 0.0)) + (3.0 * to + 1.6 * sin(PI * hq * int(_shift.n) * 2.0)) * on2
+			pose.b["head"] = float(pose.b.get("head", 0.0)) - 2.0 * to * on2
 		else:
 			_walk = {"far": _shift.far, "q": shift_q(), "n": _shift.n, "home": _shift.home, "on": 1.0}
 			_running = 1.0
@@ -1444,14 +1466,26 @@ func apply(rig: BoneRig, delta: float) -> void:
 		walking = true
 		plant = true
 	var free: bool = not act.is_empty() and act.clip.get("free", false)   # the clip moves the legs itself (a step)
+	# a recoil or a small act with a pose of its own takes the place of the waiting; laid over it, arms that were up already went up twice (2027-01-01). "calm" in a clip
+	var calm := 1.0
+	if not hit.is_empty() and hit.clip.get("calm", false):
+		var hq: float = hit.t / float(hit.clip.dur)
+		calm *= 1.0 - smoothstep(0.0, 0.10, hq) * (1.0 - smoothstep(0.72, 1.0, hq)) * float(hit.get("w", 1.0))
+	if life != null and not life.act.is_empty() and life.act.clip.get("calm", false):
+		var aq: float = float(life.act.t) / float(life.act.clip.dur)
+		calm *= 1.0 - smoothstep(0.0, 0.14, aq) * (1.0 - smoothstep(0.84, 1.0, aq)) * float(life.act.w)
 	if has_clip(idle_n):
 		var ic: Dictionary = set_d[idle_n]
 		var st: Array = life.stance_clip(self) if life != null and not dd else ["", 0.0]
 		if float(st[1]) < 1.0:
-			Motion.accumulate(pose, _expand(Motion.sample(ic, (t_idle + phase) / float(ic.dur))), idle_w * (1.0 - float(st[1])), facing)
+			Motion.accumulate(pose, _expand(Motion.sample(ic, (t_idle + phase) / float(ic.dur))), idle_w * calm * (1.0 - float(st[1])), facing)
 		if float(st[1]) > 0.0:
 			var sc: Dictionary = set_d[st[0]]
-			Motion.accumulate(pose, _expand(Motion.sample(sc, life.since / float(sc.dur))), idle_w * float(st[1]), facing)
+			Motion.accumulate(pose, _expand(Motion.sample(sc, life.since / float(sc.dur))), idle_w * calm * float(st[1]), facing)
+			if act.is_empty() and float(st[1]) > 0.5:      # what is raised as he makes ready goes behind his head, as it does in the blow ("z" in a stance or a small act too)
+				z = Motion.z_at(sc, fposmod(life.since / float(sc.dur), 1.0))
+		if act.is_empty() and life != null and not life.act.is_empty() and life.act.clip.has("z"):
+			z = Motion.z_at(life.act.clip, float(life.act.t) / float(life.act.clip.dur))
 		plant = plant or ic.get("plant", false)
 	if life != null:
 		life.apply(self, pose, delta, idle_w)
@@ -1513,7 +1547,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_sunk = 0.0
 	_stands = plant and not free
 	if pose.pel != Vector2.ZERO:
-		if pose.pel.y > 0.0 and _robed(rig):
+		if pose.pel.y > 0.0 and _folds.is_empty() and _robed(rig):
 			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth, or the hem sink through the floor in a fall
 		if rig.bones().has("pelvis"):
 			if pose.pel.y > 0.0 and _knee > 0.0:      # he goes down as far as his knee has room, and his feet stay where they stand
@@ -1606,6 +1640,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_tuck_hands(rig, z)
 	rig.z_over = z
 	rig.hide_layers = hide
+	if not act.is_empty() and act.clip.has("about"):
+		var ab: Array = act.clip.about
+		var au: float = act.t / float(act.clip.dur)
+		rig.about = au >= float(ab[0]) and au < float(ab[1])
 	rig.queue_redraw()
 
 ## No joint turns faster than an eye can follow, whatever asked for it: a clip's snap, a knee that folds the other way, a second hand that takes hold as the clip begins
@@ -1634,13 +1672,13 @@ const HELD_SLACK := 30.0   # and what a hand holds, which passes through it in a
 ## them through it, measured on screen so the whole figure's lean counts.
 func _floor(rig: BoneRig) -> void:
 	var fl: Array = set_d.get("floor", [])
-	if fl.is_empty():
+	if fl.is_empty() or (not act.is_empty() and act.clip.get("drops", false)):      # a fall that says itself how he lies: lifted by its hem the doctor's coat lay a yard above him (2027-01-01)
 		return
 	var B: Dictionary = rig.bones()
 	var root := rig._root()
 	var ground_y: float = rig.offset.y + (rig.ground() + FLOOR_SLACK) * rig.ds
 	for b in fl:
-		if not B.has(b):
+		if not B.has(b) or _folds.has(b):
 			continue
 		var xf: Transform2D = root * rig.bone_xform(b, {})
 		var low := -INF
@@ -1675,7 +1713,7 @@ func _hold_ahead(rig: BoneRig, dt: float) -> void:
 const LIFT_IN := ["strike", "heavy", "sweep", "rouse", "shoot"]
 func _plant_staffs(rig: BoneRig) -> void:
 	var S: Dictionary = set_d.get("planted", {})
-	if S.is_empty():
+	if S.is_empty() or (not act.is_empty() and act.clip.get("drops", false)):      # "drops": he lets go of it as he falls, and the clip says how it lies
 		return
 	var w := 1.0
 	if not act.is_empty() and set_d.get("lift_in", LIFT_IN).has(act.name):
@@ -1709,6 +1747,14 @@ func _tether(rig: BoneRig) -> void:
 	var T: Dictionary = set_d.get("tether", {})
 	var B: Dictionary = rig.bones()
 	for b in T:
+		if B.has(b) and T[b].to == "ground":      # as "floor", and whatever he does, if he lies down himself: it stays upright on the ground and is dragged along behind him
+			var inv := rig._root().affine_inverse()
+			var on := Vector2(B[b].pivot[0], B[b].pivot[1])
+			var of: Variant = B[b].parent
+			var held: Transform2D = (rig.bone_xform(String(of), {}) if of != null else Transform2D.IDENTITY).affine_inverse()
+			rig.shifts[b] = held * (inv * (Vector2(rig.base_offset.x if not act.is_empty() and act.clip.get("hold", false) else rig.offset.x, rig.base_offset.y) + on * rig.ds)) - on
+			rig.angles[b] = rad_to_deg(wrapf((held * inv).get_rotation(), -PI, PI))
+			continue
 		if B.has(b) and T[b].to == "floor":      # a block on the ground: chain and block lie still while the beast moves on them
 			var root: Variant = B[b].parent
 			var at := Vector2(B[b].pivot[0], B[b].pivot[1])
@@ -2124,9 +2170,16 @@ var _sunk := 0.0
 var _stands := false
 ## What goes into the ground has the ground in front of it: of the parts in the set's "burrows" nothing is drawn below the floor (a worm laid over the floor, 2026-12-31);
 ## "burrow_at": how far under the floor line (less than nothing: over it, where a heap in front ends higher: a grub's belly showed along the lower edge of its bones).
+## "folds" in a clip, {bone: 1, ...}: he goes down inside his clothes (2027-01-01: whoever wears a robe bowed and stayed standing when he died). While it plays those parts are neither lifted
+## off the floor nor drawn below it, and the hips sink as far as the clip says.
+var _folds: Dictionary = {}
+var _unfolds: Array = []
 func _burrow(rig: BoneRig) -> void:
 	rig.floor_stays = bool(set_d.get("stays", false))
-	for b in set_d.get("burrows", []):
+	for b in _unfolds:
+		rig.sunk.erase(b)
+	_unfolds = _folds.keys()
+	for b in set_d.get("burrows", []) + _unfolds:
 		if not rig.bones().has(b):
 			continue
 		var back: Transform2D = (rig._root() * rig.bone_xform(String(b), {})).affine_inverse()
@@ -2299,6 +2352,8 @@ func _knuckles(rig: BoneRig) -> void:
 	if not _fists.has("-"):
 		_fists["-"] = true
 		for h in B:
+			if (set_d.get("floor_free", []) as Array).has(h):      # the staff is painted on his hand: that is no fist on the stones (the Prismatic: his arm folded and the staff stood before his nose)
+				continue
 			if String(h).begins_with("hand") and B[h].parent != null and B.has(B[h].parent) and B[B[h].parent].parent != null:
 				var low := -INF
 				for c in _art_corners(rig, String(h)):
@@ -3143,18 +3198,31 @@ func _hold_of(n: String, u: float) -> Vector2:
 	var i := mini(int(x), HOLD_N - 1)
 	return Vector2(lerpf(h.turn[i], h.turn[i + 1], x - i), lerpf(h.at[i], h.at[i + 1], x - i))
 
-## What the hold is just now: x the turn of the carrying shoulder, y how far along the haft the second hand is.
+## What the hold is just now: x the turn of the carrying shoulder, y how far along the haft the second hand is. A clip without an entry holds as drawn: that is the whole
+## length, not -1, or between two clips the hand ran all the way down to the other one and back (every Billman struck, 2027-01-01).
 func _hold_now() -> Vector2:
 	if not act.is_empty():
 		return _hold_of(String(act.name), float(act.t) / float(act.clip.dur))
+	var full := -1.0
+	var g: Dictionary = grips[0] if not grips.is_empty() else {}
+	if not (g.get("geo", {}) as Dictionary).is_empty():
+		full = (g.geo.root as Vector2).distance_to(g.local)
+	var of := func(n: String, x: float) -> Vector2:
+		var h := _hold_of(n, x)
+		return h if h.y >= 0.0 else Vector2(h.x, full)
 	var idle_n := "idle_dd" if dd and has_clip("idle_dd") else "idle"
-	var v := _hold_of(idle_n, fposmod((t_idle + phase) / float(set_d[idle_n].dur), 1.0)) if has_clip(idle_n) else Vector2(0, -1)
+	var v: Vector2 = of.call(idle_n, fposmod((t_idle + phase) / float(set_d[idle_n].dur), 1.0)) if has_clip(idle_n) else Vector2(0, full)
 	if life != null and life._st_w > 0.0 and has_clip(life._st_now):
-		v = v.lerp(_hold_of(life._st_now, fposmod((t_idle + phase) / float(set_d[life._st_now].dur), 1.0)), life._st_w)
+		v = v.lerp(of.call(life._st_now, fposmod((t_idle + phase) / float(set_d[life._st_now].dur), 1.0)), life._st_w)
+	if life != null and not life.act.is_empty() and life.act.clip.get("calm", false) and life.act.has("name"):
+		var aq: float = float(life.act.t) / float(life.act.clip.dur)
+		v = v.lerp(of.call(String(life.act.name), aq), smoothstep(0.0, 0.14, aq) * (1.0 - smoothstep(0.84, 1.0, aq)) * float(life.act.w))
 	if not hit.is_empty() and hit.has("name"):
-		var h := _hold_of(String(hit.name), float(hit.t) / float(hit.clip.dur))
-		var k := sin(PI * clampf(float(hit.t) / float(hit.clip.dur), 0.0, 1.0))
-		v = v.lerp(h, k)
+		var x := clampf(float(hit.t) / float(hit.clip.dur), 0.0, 1.0)
+		var k := sin(PI * x)
+		if hit.clip.get("calm", false):      # as the waiting gives way to it, so does the hold
+			k = smoothstep(0.0, 0.10, x) * (1.0 - smoothstep(0.72, 1.0, x)) * float(hit.get("w", 1.0))
+		v = v.lerp(of.call(String(hit.name), x), k)
 	return v
 
 func _grip_geo(rig: BoneRig, g: Dictionary) -> Dictionary:
@@ -3365,10 +3433,13 @@ func _tuck_hands(rig: BoneRig, z: Dictionary) -> void:
 ## the Pursuivant points or throws with the hand that steadies his crossbow): 1 while it is free, eased in and out
 ## over a short margin so the hand leaves and comes back to the prop instead of jumping.
 func _let_go_w() -> float:
-	if act.is_empty() or not act.clip.has("let_go"):
+	var a := act
+	if act.is_empty() and life != null and not life.act.is_empty():      # in a small act too: he tries the string, winds it
+		a = life.act
+	if a.is_empty() or not a.clip.has("let_go"):
 		return 0.0
-	var lg: Array = act.clip.let_go
-	var u: float = float(act.t) / float(act.clip.dur)
+	var lg: Array = a.clip.let_go
+	var u: float = float(a.t) / float(a.clip.dur)
 	var m := 0.1
 	var w: float = clamp(min((u - float(lg[0])) / m, (float(lg[1]) - u) / m), 0.0, 1.0)
 	return w * w * (3.0 - 2.0 * w)

@@ -210,7 +210,7 @@
 },
 {
 "name": "04_skirt",
-"bone": "skirt",
+"bone": "torso",
 "z": 4,
 "pos": [
 100.2,

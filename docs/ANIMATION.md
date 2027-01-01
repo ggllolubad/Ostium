@@ -13,7 +13,7 @@ foe plays the archetype set for its body plan until it gets a set of its own.
 | `data/motions/foe_<key>.json` | Optional: one foe's own set (`"base": "foe_<plan>"` plus the clips it overrides). Every ruler has one: its signature moves plus `intents` (`{"Sceptre Backhand": "backhand"}`), which picks the clip for each of its named moves; moves it does not name play their kind's archetype clip |
 | `data/motions/hero_<calling>__<path>.json` | A path's set (`"base": "hero_<calling>"` plus what it changes). Written by `hero_motions.py` for every path figure whose layers are numbered differently from its calling's: clips that redraw the arm behind the head or hide a thrown flask are copied with their layer names rewritten for that figure, so they work on it too |
 | `data/motions/cards.json` | Optional: a clip named for one card (`{"card_id": "clip"}`) where the slot rule picks badly (Corked Bottle plays the Alchemist's `bottle_swing`, a blow that keeps hold of the bottle, not a throw) |
-| `tools/anim/hero_motions.py`, `tools/anim/foe_motions.py`, `tools/anim/ruler_motions.py` | The sources the JSON is generated from (edit these, then run them) |
+| `tools/anim/hero_a.py` (all nine heroes and their paths), `tools/anim/foe_motions.py`, `tools/anim/ruler_motions.py` | The sources the JSON is generated from (edit these, then run them). `hero_motions.py` holds the helpers and the heroes' clips of 2026: it no longer writes them unless told `--old` |
 | `scripts/motion.gd` | Loads sets, samples clips, two-bone leg IK |
 | `scripts/motion_player.gd` | Plays a set on one rig: idle under one action, hit recoil, cloth that trails movement, levelled and floor-standing props, group channels for foes |
 | `scripts/card_motion.gd` | Which slot (and so which clip) a card plays |
@@ -231,6 +231,16 @@ their cards; 468 of 945 cards landed as the same plain rings; a struck foe recoi
 | `feet` | `{"thigh_n": [[from, to, dx, dy]]}` a planted foot lifted and set down by the clip (a stamp) |
 | `big` | the blow is shown as a heavy one whatever it deals |
 | `robed` (heroes) | the feet go with the hem |
+| `calm` in a clip | the clip is a pose of its own from first to last: the waiting is gone by a seventh of it and back only in the last fifth (with `hold`: never). Without it the waiting is still a sixth there at the blow, and arms that were up already go up twice. Every clip of the heroes' third pass has it |
+| `about: [from, to]` in a clip | he is turned round as he stands (the whole picture mirrored) for that while: a gift to the friend behind him. Hide the turn under a bow or a step: `turned()` in `hero_a.py` |
+| `folds: {bone: 1}` in a clip | these do not hold him off the floor, and what would be under it is cut off at it: a skirt or a shin under a man on his knees |
+| `drops: true` in a clip | he lets go of what is `planted`; the clip says how it lies |
+| `floor_free: [bone]` in a set | the floor leaves it alone. A hand named here is no fist that stands on the stones (the Prismatic's staff is painted on his hand) |
+| `free_elbows: ["forearm_n"]` in a set | that elbow may bend either way: drawn with the arm thrown up, it shows its other side when it comes down |
+| `posed: true` in a grip | the clips are made for both hands: the carrying arm is left where it was put, only the second hand looks for the haft |
+| `throws: "res://..."` in a set | the picture that flies, where the thing in his hand is not it |
+| `tether: {"stone": {"to": "ground"}}` | that piece lies on the ground whatever he does, goes along when he walks, and stays where it is when he falls |
+| `z` in a stance or a small act, `let_go` in a small act | as in a blow. An arm that goes up goes up behind the head |
 
 **Flicking** (`tests/motion_jitter.gd`, 60 fps, every clip of every rig). Three causes, all in `MotionPlayer`: the floor argued with a swing each frame (now
 `_floor_need` asks once, holds, lets go slowly, through a critically damped follow; what a hand holds may pass 30 px into the floor); an elbow folded past

@@ -15,7 +15,7 @@ each calling plays it in its own way. A slot may list several clips; a card alwa
   dodge   evade (Dodge, Swap, Retreat)
 Each action clip may carry "fx": how its effect travels (melee, pierce, flask, bolt, hex, sand, light, ward, ...).
 """
-import json, math, os
+import json, sys, math, os
 from fk import arm
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "..", "data", "motions")
@@ -1101,6 +1101,8 @@ def paths():
 
 
 if __name__ == "__main__":
+    if "--old" not in sys.argv:
+        sys.exit("The heroes are written by tools/anim/hero_a.py since 2027-01-01 (docs/ANIMATION_HEROES.md). This would lay the clips of 2026 over them; with --old it does.")
     for f in (duelist, bulwark, alchemist, elementalist, hexweaver, oracle, vessel, billman, pursuivant):
         f()
     paths()

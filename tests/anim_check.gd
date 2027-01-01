@@ -42,7 +42,7 @@ func _initialize() -> void:
 
 func look(k: String) -> Array:
 	var out := []
-	var hero: bool = Data.HEROES.has(k)
+	var hero: bool = Data.HEROES.has(k.get_slice("__", 0))      # (a path of a hero too: until 2027-01-01 the paths were asked as foes, with the clips every foe shares)
 	var j: Dictionary = Data._load_json(BoneRig.path_for(k))
 	var r := BoneRig.new()
 	r.setup(k, Vector2(j.canvas[0], j.canvas[1]) * 0.6)

@@ -474,6 +474,19 @@
 ]
 },
 {
+"name": "26_upperarm_n",
+"bone": "upperarm_n",
+"z": 25.9,
+"pos": [
+132.0,
+208.2
+],
+"size": [
+54.67,
+108.67
+]
+},
+{
 "name": "26_forearm_n",
 "bone": "forearm_n",
 "z": 26,

@@ -1043,6 +1043,8 @@ func held_texture(bone_name: String) -> Texture2D:
 		return null
 	if not bone.thrown.is_empty():
 		return bone.thrown[0]   # a mouthful out of the vessel; the vessel stays in the hand
+	if mp != null and mp.set_d.has("throws") and ResourceLoader.exists(String(mp.set_d.throws)):
+		return load(String(mp.set_d.throws))      # he throws a plain one out of the pouch, not the good glass in his hand (the Transmuter's alembic, copper head and all, 2027-01-01)
 	for l in bone.rig.get("layers", []):
 		if String(l.bone) == bone_name:
 			return bone.layer_tex.get(l.name, [null])[0]

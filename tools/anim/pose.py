@@ -12,6 +12,12 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 ARM = lambda s: (f"upperarm_{s}", f"forearm_{s}", f"hand_{s}")
 
 
+def waits(u):
+    """what is left of the waiting under a "calm" clip: as MotionPlayer._waits"""
+    f = lambda a, b: (lambda t: t * t * (3 - 2 * t))(min(1, max(0, (u - a) / (b - a))))
+    return 1 - f(0, .14) * (1 - f(.80, 1))
+
+
 def curve(e, x):
     x = min(max(x, 0.0), 1.0)
     return {"lin": x, "in": x ** 3, "out": 1 - (1 - x) ** 3, "heave": x ** 1.75, "snap": 1 - (1 - x) ** 4, "flick": 1 - (1 - x ** 1.7) ** 3.2, "settle": 1 - (1 - x ** 1.6) ** 2.3,
@@ -182,6 +188,25 @@ class Fig:
             self.two_bone(up, lo, end, tgt, w, P, elbow=how.get("elbow"), keep=on)
         return P
 
+    def level(self, P, lv):
+        """What keeps its own angle whatever carries it (the set's "level"), as MotionPlayer._level."""
+        for b, k in lv.items():
+            if b in self.B:
+                P["b"][b] = P["b"].get(b, 0) - (math.degrees(self.turn(self.B[b]["parent"], P)) + P["lean"]) * k
+
+    def planted(self, P, S, w=1.0):
+        """A staff that stands where it was set down, as MotionPlayer._plant_staffs: it turns about its foot and slides through the hand."""
+        for b, foot in S.items():
+            if b not in self.B or w <= 0: continue
+            piv, foot, par = self.piv(b), np.array(foot, float), self.B[b]["parent"]
+            r, t = self.xf(par, P, {})
+            f0 = np.array([self.j["canvas"][0] / 2, self.j["ground"]]); L = R(math.radians(-P["lean"]))
+            at = L @ (foot - f0 - P["off"]) + f0
+            a, c = piv - foot, R(r) @ piv + t - at
+            turn = math.atan2(a[0] * c[1] - a[1] * c[0], a @ c) - r
+            P["s"][b] = P["s"].get(b, np.zeros(2)) * (1 - w) + w * (R(-r) @ (at - t) - R(turn) @ (foot - piv) - piv)
+            a0 = float(P["b"].get(b, 0)); P["b"][b] = a0 + ((math.degrees(turn) - a0 + 180) % 360 - 180) * w
+
     def hang(self, P, dyn):
         """What hangs, once it has come to rest (the engine swings it there)."""
         G = {"hang": (1, 175), "plumb": (1, 180), "upright": (1, 180), "panel": (1, 175), "cape": (.55, 30), "cloth": (.5, 32), "sleeve": (1, 60), "hair": (.6, 30), "skirt": (.25, 12), "strap": (.35, 10)}
@@ -191,7 +216,7 @@ class Fig:
             by = math.degrees(self.turn(self.B[b]["parent"], P)) + P["lean"]; by = (by + 180) % 360 - 180
             P["b"][b] = P["b"].get(b, 0) - max(-m, min(m, g * by))
 
-    def draw(self, P, box=None, z={}, hide=(), only=None, bg=(112, 118, 118)):
+    def draw(self, P, box=None, z={}, hide=(), only=None, bg=(112, 118, 118), floor=None):
         sc = self.sc
         x0, y0, x1, y1 = box or (0, 0, *self.j["canvas"])
         W, H = int((x1 - x0) * sc), int((y1 - y0) * sc)
@@ -205,6 +230,8 @@ class Fig:
             M = L @ R(a); T = L @ (t - foot) + foot + P["off"]
             T = (M @ np.array(l["pos"], float) + T - np.array([x0, y0])) * sc
             w = cv2.warpAffine(self.pic[l["name"]], np.column_stack([M, T]), (W, H), flags=cv2.INTER_LINEAR)
+            if floor is not None:
+                w[max(0, int((floor - y0) * sc)):] = 0
             out = out * (1 - w[..., 3:]) + w[..., :3]
         return (out * 255).astype(np.uint8)
 
@@ -218,12 +245,17 @@ def sheet(key, st, names, n=8, box=None, sc=1.0, face=None, cols=None):
         for i in range(n):
             u = i / n if c.get("loop") else (i + 0.5) / n
             cl = [(c, u, 1.0)]
-            if not c.get("loop") and "idle" in st: cl.append((st["idle"], 0.0, 1.0 if nm.startswith("act_") else 1 - c.get("still", .6) * math.sin(math.pi * u)))
+            if not c.get("loop") and "idle" in st: cl.append((st["idle"], 0.0, waits(u if not c.get("hold") else min(u, .5)) if c.get("calm") else 1.0 if nm.startswith("act_") else 1 - c.get("still", .6) * math.sin(math.pi * u)))
             P = f.pose(st, cl, face)
+            f.level(P, st.get("level", {}))
+            if nm in st.get("lift_in", ()):
+                f.planted(P, st.get("planted", {}), 1 - min(1, min(u, 1 - u) / 0.17))
+            elif not c.get("drops"): f.planted(P, st.get("planted", {}))
             f.hang(P, st.get("dyn", {}))
             if f.short: print(nm, round(u, 2), "cannot reach:", f.short)
             z = next((q[2] for q in c.get("z", []) if q[0] <= u <= q[1]), {})
-            im = f.draw(P, box, z)
+            hid = [x for q in c.get("hide", []) if q[0] <= u <= q[1] for x in q[2]]
+            im = f.draw(P, box, z, floor=f.j["ground"] + 6 if c.get("folds") else None, hide=[l["name"] for l in f.j["layers"] if l["name"] in hid or "@" + l["bone"] in hid])
             cv2.putText(im, f"{nm} {u:.2f}", (4, 14), 0, .42, (255, 255, 0), 1)
             pics.append(im)
         cols_ = cols or n
