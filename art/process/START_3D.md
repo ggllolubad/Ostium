@@ -33,7 +33,7 @@ bash art/process/solid/setup.sh
 | `refs/3d/` | the closed figures as pictures: the finish to match |
 
 ## The work on one calling (a hero and his three paths)
-1. **Brief** (5 lines at the top of the figure's file): which lessons matter here, what is new, one line of stance for each path, the real thing behind each piece of gear.
+1. **Brief** (5 lines at the top of the figure's file): which lessons matter here, what is new, what the Hub's list `waits-for-3d` says this figure's motions need (pieces of their own, parts never drawn), one line of stance for each path, the real thing behind each piece of gear.
 2. **Rough:** `OUT=<scratch> bash art/process/solid/make.sh rough <figure> ...` Joints right in every motion, outlines apart. No detail before that.
 3. **Build** with parts of closed men from the kit (`parts.py` armour and straps, `people.py` heads, hands, arms, cloth, boots, `rough.py` fur, chain, ice).
 4. **Full:** `make.sh full <figure> ...`, then `make.sh fights <figure> ...`. The maker answers every zone sheet, "clean" or the fault, and grades himself.
@@ -41,7 +41,8 @@ bash art/process/solid/setup.sh
 6. **Mend the whole list**, compare the zone sheets before and after, close. Three rounds at most, then to Cole with a picture.
 7. **Show Cole every picture.** His word stands over the grader's.
 8. **Learn:** a line a fault in `LESSONS_3D.md` section 3, the scoreboard, the grades file; what was named twice goes into the kit or becomes a check. New closed men: a picture into `refs/3d/`.
-9. **Commit and push to `art-3d`** (`Patch-Note:` trailer, see CLAUDE.md), bring the Ostium Hub item up to date. Never push to living-ink without asking Cole.
+9. **Take the figure off the Hub's list `waits-for-3d`** once its motions have been graded again on the new figure. Its "A- for now" (GRADING.md section 0a) ends here.
+10. **Commit and push to `art-3d`** (`Patch-Note:` trailer, see CLAUDE.md), bring the Ostium Hub item up to date. Never push to living-ink without asking Cole.
 
 ## Tools
 | Tool | What for |
