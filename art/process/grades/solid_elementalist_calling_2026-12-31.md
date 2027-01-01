@@ -4,7 +4,9 @@
 | rough | bodies and joints, 58 minutes | | | | |
 | 1 | full build, 3 h 5 min; maker's own letters A-, B+, B+, B+/A-; independent grade | B | B+ | B | B |
 | 2 | loose pieces and new joints (1 h 40 min, medium), then the whole list of round 1 (4 h, high); graded by a new grader on high, rest / motion | A- / B+ | A- / B+ | B+ / B | A- / B |
-| 3 | the whole list of round 2, the last mend | | | | |
+| 3 | the whole list of round 2 (4 h 15 min), then the closing mends (3 h 25 min); rest / motion | A- / A- | A- / A- | **A / A** | **A** / A- |
+
+**State, 2026-12-31, 22:15: three rounds used, none at A+. They wait for Cole with pictures.** Open, in this order: Accumulator, the far edge of the apron reads as a stick; both capes, corners when the arm lifts and a step in the hem in the death; Elementalist, sign of void on the shoulder (an eye); Accumulator, red hollow behind the moustache; Elementalist, far index finger too thin; Catalyst, lightning all violet where Cole's ruling asks for a heart near white. The rest is small; whole list at the end of this file. None of it is mended before Cole has looked.
 
 Rough bodies and round 1 were made and graded on medium effort (Cole, 2026-12-31: high from here on). By START_3D.md they count as a first build: the whole list is made again by a new grader on high after round 2.
 
@@ -563,3 +565,172 @@ Closing: the maker looks at both motion sets, a new grader's check of the points
 - Swing sheets were seen at 1.15 to 1.4 times size, not cropped piece by piece.
 - I did not open the bare-solid sheets (`zones_*`), and saw no frames between the cells, nothing moving, and only one row of the fight.
 - I rendered nothing, edited nothing in the repository and committed nothing.
+
+---
+## Closing round, the second grader, on high effort
+
+**The big faults are gone on all four men.** What is left is mostly small. Three small mends could still pay before the owner looks: the Accumulator's "stick", the corners of both capes, and the Elementalist's shoulder sign. None of the four is an honest A+.
+
+| | At rest | In motion | Before (rest / motion) |
+|---|---|---|---|
+| Elementalist | A- (high) | A- | A- low / B+ |
+| Accumulator | A- | A- | A- / B+ |
+| Catalyst | **A** | **A** (low) | B+ / B |
+| Prismatic | **A** (low) | A- | A- low / B |
+
+**Limits of this comparison**
+- **The G3 pictures of the new motion set no longer exist.** `G3/new` points to a folder `N` that has been deleted.
+- All 48 old-set sheets were compared side by side with their G3 twins. The 48 new-set sheets I looked at whole, but could only hold against my notes from last time. "Made by the mending" is therefore firm for the old set and likely for the new one.
+- `o3` = cell 3 in the game's set, `n3` = cell 3 in the new set. Pixels are inside the 360 px cell, good to about 10 px. "rest" = pixels of rest.png.
+
+---
+## The cape question
+**Give players the present one, on both men.**
+- At rest the earlier piece reads as a separate pad on the shoulder. On the Prismatic it looks like a round patch with stars on it. Players see rest and near-rest most of the time.
+- The earlier one is better in one thing only: its round hem when the arm is up (o2, n5, n6, n14).
+
+**What would make the present one good in motion** (untested, in this order):
+1. **Round the front upper corner** of the arm's piece by about a hand's breadth. That corner makes the spike. At rest it lies on the cape, so the change should not show; check that.
+2. **Give its hem a slight outward curve** instead of a straight diagonal.
+3. **Let the piece take only part of the arm's turn** (about 0.6), as the apron does over the thigh. This matters most in o2, where it stands up as a tent. Check that the top of the sleeve stays covered.
+4. **Run the breast's hem on under the arm's piece at the same height.** This closes the step in the deaths.
+5. **Prismatic:** fade the stitching out before it runs into the middle of the cape.
+
+Do not bring the outline back.
+
+---
+## 1. ELEMENTALIST
+| Point | Now |
+|---|---|
+| G1 printed shadow, G2 near sole, G3 finger line | Gone |
+| G4 three ticks by the eye | **Still there** (C) |
+| 1 hand like a foot | **Gone.** A real hand round the book, cuff round the wrist |
+| 2 hand without a sleeve | Better. In n6 the hand still meets the coat with no wrist between (hand_f n6 (165,195), C) |
+| 3 pomander face | Gone |
+| 4 heart-shaped cape piece, 5 wing | Gone; corners left, see below |
+| 6 cut lining, 7 banded lining, 8 soot blot | Gone |
+| 9 vial, 10 bandage tick, 11 pale patch, 14 bolt, 16 chain | Gone |
+| 12 double edge under the chin | Better; a short double line left, o3,10,13, n6,14,18 |
+| 13 violet sign like a letter | Changed, **not better**: see below |
+| 15 coat panels apart in o8 | Better, looks natural |
+
+**Left, or made by the mending**
+| | Where | What | Cure |
+|---|---|---|---|
+| S small | rest (365,560); all four fights | The new sign is a ring with a ball low inside it: **an eyeball looking down**, or a moon | Ball in the middle, or a broken ring with no ball |
+| S small | shoulder_n o4, n7 (250,250), n8 | In the deaths the cape's hem has a step where the arm's piece meets the breast | Cape cure 4 |
+| S small | shoulder_n n1 (270,170), n9,10,15,17 | A hard upright tone step between the light cape and the dark breast | One tone across |
+| S small | elbow_f o14, n19 (165,150) | **New:** the straight far elbow has a square corner on top; it was clean before | One contour |
+| C | shoulder_n n1 (165,265) | A grey wedge between the cape's rear hem and the red sleeve | Cape tone there |
+| C | knee_f n19 (140,258), n3,10,15 | The lining ends in a free slanted corner just short of the leg | Run it behind the leg |
+| C | foot sheets, all | The heel plate juts out behind the boot like a ledge | Trim it |
+
+---
+## 2. ACCUMULATOR
+| Point | Now |
+|---|---|
+| G1, G2, G3 | Gone |
+| 1 moustache as a tongue | **Better, not gone.** It hangs under the nose now, but the red-brown hollow behind it stays (neck n1 (245,130)) and still hints at an open mouth |
+| 2 brown strip, 3 second hump, 4 and 5 free strokes | Gone |
+| 6 dislocated elbow in n6 | Gone |
+| 7 picket fingers | Better: they bend and differ. The bare wrist is long |
+| 8 scarf horn, 9 hammer, 10 belt end | Gone |
+| 11 far elbow cap | Better; a small spur in o14, n19 |
+| 12 torn sleeve, 15 tiger stripes, 16 verdigris, 17 ankle notch | Gone |
+| 13 pale round behind the lame | Better |
+| 14 coil like wood grain | Better, still many fine dark rings (C) |
+| 18 side seam | Better |
+
+**Left, or made by the mending**
+| | Where | What | Cure |
+|---|---|---|---|
+| **S** | knee_f, every cell of both sets; n1 (270,165), n12 (265,155); rest (1310–1510, 825–1145) | **The apron's far edge is a thin straight lath** from belt to shin, with a square end standing past the robe. It reads as a stick. In the death (o5, n8) it looks like a **cane in his hand** | Show a hand's breadth of leather behind the edge, round its lower corner, end it inside the robe's outline. Or take it away |
+| S small | knee_f n1 (225,105), n12 (200,115) | A black feather-shaped wedge and a pale teardrop on the robe beside it | They go with the edge |
+| C | belt o7, n10 (155,335) | A small square tab hangs below the plates at the seam | Shorten the under-panel |
+| C | knee_f n17 (100,315), n12 | A dark ragged scrap under the robe's hem | Finish the hem |
+| C | knee sheets | Shading on the robe in hard flame shapes | Soften |
+
+**My miss:** the far edge was already a narrow strip on the first sheets, with a round end. I did not name it. The mending made it straighter, and that made it worse.
+
+**The swing sheet at 40 degrees looks badly broken** (front robe panel), but the game's set reaches only 12.5 there. Lower the limit to about 14 so that no later motion gets there. I have no angles for the new set.
+
+---
+## 3. CATALYST (the largest step forward)
+| Point | Now |
+|---|---|
+| 1 eye on the temple, 2 plank foot, 3 doll's shoulder | **Gone** |
+| 4 fleece on the arm, 5 broken arm in n6, 6 folding sash | Gone |
+| 7 horn flying out | Gone: at most 24 degrees, and it hangs |
+| 8 horn's eye, 13 fleece notch | Gone |
+| 9 broken lightning, 12 hook at the elbow | Better: it runs through now; a gap in the crook of the bent elbow (C) |
+| 10 halo | Better; a faint violet smudge at elbow_n n5, n14 (C) |
+| 11 too pale in the pale room | Better: both arms read in all four rooms |
+| 14, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25 | Gone |
+| 22 steel point | Better: a small brown stub under the sash (C) |
+
+**Left, or made by the mending: all C**
+- foot_f n6, n11, n13 (205,185): a short black stroke in front of the far ankle in the deep step.
+- foot_n, all (206,180): a black nub between wrap and shoe.
+- knee_n o4,5,7,9,11,14, n4,7,8,9,10,12,13,16,19; n4 (132,175): a tiny hook above the garter at the back of the knee.
+- shoulder_n n6, n13: a small step in the armhole under the raised arm.
+- shoulder_n n12 (205,215): a few loose lines at the armpit.
+- **For the director:** the lightning is violet all through. The owner's ruling asks for a heart near white. At fight size it reads as violet.
+
+---
+## 4. PRISMATIC
+| Point | Now |
+|---|---|
+| 1 bare far leg | **Gone.** The robe goes with the thigh in every cell |
+| 2 spiked cape piece | **Better**: one cape now, no fin; corners left, see below |
+| 3 black fringe, 4 crinoline waist | Gone |
+| 5 belt end | Better: turned, but it stands a few pixels past the robe (C) |
+| 6 zebra lining | Gone: plain violet |
+| 7 ribbon | Better |
+| 8 plumb line, 9 thigh nub | Gone |
+| 10 near elbow | Better: no wedge; a soft-edged tone patch on the forearm, rest (2882,678) (C) |
+| 11 far elbow step | **Still there**: elbow_f n19 (140,145), o14 (C) |
+| 12 stub forearm | Better |
+| 13 sideburn, 14 hair lock, 15 blots, 16 fingerprint, 17 armillary | Gone |
+| 18 face on the boot | Better: a faint ring near the top of the shaft (C) |
+| 19, 20, 21, 22, 23 | Gone |
+
+**Left, or made by the mending**
+| | Where | What | Cure |
+|---|---|---|---|
+| **S** | shoulder_n o2 (160,55) | Arm straight up: the cape is a tall tent with its point at the hat | Cape cures 1 and 3 |
+| S small | shoulder_n n5,6,13,14,16,18, o3,8,10,13 | A sharp upper corner and a straight diagonal hem; the stitching runs into the cape and stops | Cape cures 1, 2, 5 |
+| S small | shoulder_n n7, n8 (222,305), o4, o5 | A notch in the hem in the deaths | Cape cure 4 |
+| C | hand_f, all; rest (3110,770) | The far hand's nails stand out as white points, like claws | Shorter, skin-coloured nails |
+| C | knee_f n11 (102,190); n7–13 (210,115) | Short free black dashes on the robe's new front panel | Clear them |
+| C | elbow_f n9 (110,262), n10, n15 | A tiny black comb under the belt: printed shadow | No shadow there |
+| C | rest (2775,582) | The cape's stitching breaks and changes size where the arm's piece begins | Match the stitch |
+
+---
+## Hands
+**All four far hands are true left hands.** Traced again, because three of them changed.
+- On the Elementalist the finger at the right edge is the index. It is drawn the thinnest, so a quick eye can take it for the little finger and call it a right hand. **Make that finger a little thicker.** The owner has counted hands before.
+- The near hands are still right hands, thumb on our side.
+
+## For the animators (not counted)
+- **Prismatic:** the staff goes below the floor in pre 3,4,7,8,10,13 and hovers in 2,9,11,14. In n11 it crosses behind his legs.
+- **Catalyst:** the near arm covers the face in 3, 10, 13.
+- **Elementalist and Prismatic:** the two hands still meet in the death.
+
+---
+## For the owner: what he will see first
+| | First thing he sees | Fault or taste |
+|---|---|---|
+| Elementalist | The violet ring and ball on the shoulder, like an eye | **Fault**, small |
+| Accumulator | The thin brown stick down the front of the robe; close up, the red behind the moustache | **Fault**, both |
+| Catalyst | The coloured lines on the arms and the wheel on the breast | **Taste.** He may ask for whiter lightning: that is his own rule |
+| Prismatic | At rest the pointed hat and the pale face: taste. When the arm goes up, the cape's sharp corner | **Fault**, in motion only |
+
+## My advice
+One short mend, without a new round: the stick, the cape corners and hem steps, the shoulder sign, the red hollow, the index finger. Close each from a picture. The Catalyst can go to the owner as he is, with the lightning question beside him.
+
+## What I did not look at
+- There are no whole-man pictures and no fights of the new motion set. Fights show rest only, one row.
+- There were no turned-round or black pictures this time, so the front view and the outlines of the mended men are unchecked.
+- The earlier cape I saw on both men's near-shoulder sheets in the new set, plus one old-set cell on the Prismatic. I did not open its other zones.
+- The angles file covers three men, not the Prismatic, and the game's set only.
+- I rendered nothing, edited nothing and committed nothing. Notes and crops: `/tmp/claude-0/-home-claude-ostium/2a9f88b9-f140-5f3a-9ae7-7c76e816dfa6/scratchpad/r4/`, notes in `notes.md`.
