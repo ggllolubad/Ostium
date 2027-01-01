@@ -220,26 +220,26 @@
     "t": 0.52,
     "e": "snap",
     "b": {
-     "torso": 8,
-     "head": 7,
-     "speculum": 9
+     "torso": -13,
+     "head": -8,
+     "speculum": -16
     },
     "pel": [
-     5,
-     11
+     -10,
+     -6
     ]
    },
    {
     "t": 0.72,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 7,
-     "speculum": 9
+     "torso": -13,
+     "head": -8,
+     "speculum": -16
     },
     "pel": [
-     5,
-     11
+     -10,
+     -6
     ]
    },
    {

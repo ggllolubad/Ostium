@@ -223,65 +223,78 @@
     "t": 0.5,
     "e": "in",
     "b": {
-     "torso": 6,
+     "torso": 4,
      "head": 2,
-     "upperarm_f": -69.9,
+     "upperarm_f": -6.9,
      "forearm_f": -84.0,
-     "hand_f": 198.2,
-     "upperarm_n": -28.2,
-     "forearm_n": 23.5
+     "hand_f": 99.2,
+     "upperarm_n": -28.1,
+     "forearm_n": 22.3
     }
    },
    {
     "t": 0.53,
     "e": "lin",
     "b": {
-     "torso": 17,
+     "torso": 15,
      "head": 8,
-     "upperarm_f": -9.4,
-     "forearm_f": -22.6,
-     "hand_f": 165.4,
-     "upperarm_n": -38.3,
-     "forearm_n": 37.8
+     "upperarm_f": 0.8,
+     "forearm_f": -65.4,
+     "hand_f": 186.0,
+     "upperarm_n": -38.2,
+     "forearm_n": 37.0
     }
    },
    {
     "t": 0.565,
     "e": "out",
     "b": {
-     "torso": 19,
+     "torso": 17,
      "head": 11,
-     "upperarm_f": -8.9,
-     "forearm_f": -24.4,
-     "hand_f": 168.7,
-     "upperarm_n": -46.5,
-     "forearm_n": 43.5
+     "upperarm_f": 1.5,
+     "forearm_f": -67.6,
+     "hand_f": 188.4,
+     "upperarm_n": -46.7,
+     "forearm_n": 43.7
     }
    },
    {
     "t": 0.74,
     "e": "lin",
     "b": {
-     "torso": 19,
+     "torso": 17,
      "head": 9,
-     "upperarm_f": -8.9,
-     "forearm_f": -24.4,
-     "hand_f": 168.7,
-     "upperarm_n": -46.5,
-     "forearm_n": 43.5
+     "upperarm_f": 1.5,
+     "forearm_f": -67.6,
+     "hand_f": 188.4,
+     "upperarm_n": -46.7,
+     "forearm_n": 43.7
     }
    },
    {
     "t": 0.8,
-    "e": "snap",
+    "e": "io",
     "b": {
-     "torso": 13,
+     "torso": 11,
      "head": 4,
-     "upperarm_f": -13.0,
-     "forearm_f": -27.7,
-     "hand_f": 154.1,
-     "upperarm_n": -41.6,
+     "upperarm_f": 13.0,
+     "forearm_f": -84.0,
+     "hand_f": 176.3,
+     "upperarm_n": -41.8,
      "forearm_n": 33.3
+    }
+   },
+   {
+    "t": 0.86,
+    "e": "io",
+    "b": {
+     "torso": 4,
+     "head": 2,
+     "upperarm_f": 3.8,
+     "forearm_f": -67.4,
+     "hand_f": 85.9,
+     "upperarm_n": -21.8,
+     "forearm_n": 6.1
     }
    },
    {
@@ -601,9 +614,22 @@
     "on": "hand_n",
     "what": "frost",
     "for": 0.2,
-    "hard": 1.5,
-    "n": 4,
+    "hard": 1.3,
+    "n": 2,
     "high": -190.0,
+    "last": true,
+    "t": 0.5748
+   },
+   {
+    "do": "send",
+    "on": "hand_n",
+    "what": "hurl",
+    "for": 0.2,
+    "hard": 1.1,
+    "n": 3,
+    "col": "6a5442",
+    "high": 150.0,
+    "long": 1.9,
     "last": true,
     "t": 0.5748
    },
@@ -907,13 +933,13 @@
     "on": "hand_n",
     "t": 0.6,
     "till": 0.74,
-    "every": 0.025,
-    "size": 130,
+    "every": 0.03,
+    "size": 86,
     "way": [
      1,
-     0.0
+     0.06
     ],
-    "go": 330,
+    "go": 360,
     "for": 1.1
    },
    {
@@ -1537,14 +1563,16 @@
     "size": 110
    },
    {
-    "do": "burst",
+    "do": "flame",
     "on": "forearm_f",
-    "t": 0.455,
+    "t": 0.452,
     "at": [
-     150,
-     500
+     205,
+     455
     ],
-    "size": 120
+    "size": 44,
+    "smoke": 0.0,
+    "for": 0.42
    },
    {
     "do": "cold",
@@ -1580,19 +1608,6 @@
     "spread": 1.5
    },
    {
-    "do": "flame",
-    "on": "forearm_f",
-    "t": 0.46,
-    "at": [
-     150,
-     500
-    ],
-    "till": 0.53,
-    "every": 0.02,
-    "size": 70,
-    "smoke": 0.2
-   },
-   {
     "do": "embers",
     "on": "forearm_f",
     "t": 0.46,
@@ -1611,6 +1626,42 @@
     "t": 0.46,
     "size": 9,
     "for": 0.6
+   },
+   {
+    "do": "flame",
+    "on": "forearm_f",
+    "t": 0.466,
+    "at": [
+     180,
+     490
+    ],
+    "size": 56,
+    "smoke": 0.0,
+    "for": 0.42
+   },
+   {
+    "do": "flame",
+    "on": "forearm_f",
+    "t": 0.48000000000000004,
+    "at": [
+     155,
+     520
+    ],
+    "size": 66,
+    "smoke": 0.0,
+    "for": 0.42
+   },
+   {
+    "do": "flame",
+    "on": "forearm_f",
+    "t": 0.494,
+    "at": [
+     130,
+     545
+    ],
+    "size": 60,
+    "smoke": 0.0,
+    "for": 0.42
    },
    {
     "do": "send",
@@ -1816,7 +1867,7 @@
      90,
      150
     ],
-    "size": 170
+    "size": 84
    },
    {
     "do": "chips",
@@ -1848,14 +1899,14 @@
      90,
      150
     ],
-    "till": 0.6,
-    "every": 0.03,
-    "size": 150,
+    "till": 0.58,
+    "every": 0.035,
+    "size": 76,
     "way": [
-     0.4,
+     1.0,
      -1
     ],
-    "go": 150
+    "go": 170
    },
    {
     "do": "send",
@@ -1866,7 +1917,7 @@
     ],
     "what": "fire",
     "for": 0.26,
-    "hard": 1.2,
+    "hard": 0.75,
     "t": 0.4963
    },
    {

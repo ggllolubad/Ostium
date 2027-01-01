@@ -117,8 +117,8 @@
      "head": -14.0,
      "upperarm_n": -7.3,
      "forearm_n": 45.0,
-     "upperarm_f": -36.5,
-     "forearm_f": -68.5
+     "upperarm_f": -69.4,
+     "forearm_f": 45.0
     },
     "pel": [
      -6,
@@ -134,8 +134,8 @@
      "head": -14.0,
      "upperarm_n": -7.3,
      "forearm_n": 45.0,
-     "upperarm_f": -42.4,
-     "forearm_f": -67.7
+     "upperarm_f": -71.1,
+     "forearm_f": 45.0
     },
     "pel": [
      -7,

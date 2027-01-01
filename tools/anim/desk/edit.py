@@ -22,7 +22,7 @@ def sub(fn,*prs):
         b=b.replace(a,c)
     G[f]=G[f][:i]+b+G[f][j:]
 def mv(fn,clip,f2):      # change the text of one move
-    f,i,j=span(fn); b=G[f][i:j]; a=b.index(f'"{clip}", '); a=b.rindex("s.move(",0,a); e=b.find("s.move(",a+8); e=len(b) if e<0 else e
+    f,i,j=span(fn); b=G[f][i:j]; a=re.search(r's\.move\((\[[^\]]*\]|"[^"]*"), "'+re.escape(clip)+'", ',b).end(); a=b.rindex("s.move(",0,a); e=b.find("s.move(",a+8); e=len(b) if e<0 else e
     n=f2(b[a:e]); 
     if n==b[a:e]: print("!! nothing changed",fn,clip)
     G[f]=G[f][:i]+b[:a]+n+b[e:]+G[f][j:]

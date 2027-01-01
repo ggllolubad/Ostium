@@ -922,19 +922,6 @@
     "do": "send",
     "on": "hand_f",
     "at": [
-     110,
-     200
-    ],
-    "what": "fire",
-    "for": 0.1,
-    "hard": 0.7,
-    "last": true,
-    "t": 0.5229
-   },
-   {
-    "do": "send",
-    "on": "hand_f",
-    "at": [
      125,
      218
     ],
@@ -2532,26 +2519,28 @@
    {
     "do": "arc",
     "on": "hand_f",
-    "t": 0.52,
+    "t": 0.53,
     "till": 0.72,
-    "every": 0.03,
+    "every": 0.07,
     "to": [
      60,
      -30
     ],
-    "to_on": "floor"
+    "to_on": "floor",
+    "w": 1.2
    },
    {
     "do": "arc",
     "on": "hand_n",
-    "t": 0.52,
+    "t": 0.56,
     "till": 0.72,
-    "every": 0.03,
+    "every": 0.07,
     "to": [
      240,
      -20
     ],
-    "to_on": "floor"
+    "to_on": "floor",
+    "w": 1.2
    },
    {
     "do": "shake",
@@ -2583,14 +2572,6 @@
     ],
     "size": 480,
     "n": 14
-   },
-   {
-    "do": "send",
-    "on": "hand_n",
-    "what": "fire",
-    "for": 0.18,
-    "hard": 0.9,
-    "t": 0.572
    },
    {
     "do": "send",

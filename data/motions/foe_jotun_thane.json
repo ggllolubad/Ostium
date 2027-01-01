@@ -860,6 +860,18 @@
   "impact": 0.561,
   "fx": "crush",
   "big": true,
+  "z": [
+   [
+    0.2,
+    0.52,
+    {
+     "@club": 14.5,
+     "@upperarm_n": 14.53,
+     "@forearm_n": 14.56,
+     "@hand_n": 14.59
+    }
+   ]
+  ],
   "top": 0.46,
   "cues": [
    {
@@ -973,11 +985,11 @@
     "b": {
      "torso": -9,
      "head": -8,
-     "upperarm_f": -71.7,
-     "forearm_f": 116.3,
-     "upperarm_n": -37.6,
-     "forearm_n": -63.0,
-     "hand_n": 160.5
+     "upperarm_f": 2.6,
+     "forearm_f": 12.1,
+     "upperarm_n": 5.7,
+     "forearm_n": -76.4,
+     "hand_n": 134.6
     },
     "pel": [
      -4,
@@ -991,11 +1003,11 @@
     "b": {
      "torso": -10,
      "head": -9,
-     "upperarm_f": -72.0,
-     "forearm_f": 116.2,
-     "upperarm_n": -40.3,
-     "forearm_n": -61.4,
-     "hand_n": 162.5
+     "upperarm_f": 4.2,
+     "forearm_f": 9.5,
+     "upperarm_n": 3.4,
+     "forearm_n": -76.9,
+     "hand_n": 138.3
     },
     "pel": [
      -4,
@@ -1209,8 +1221,8 @@
      "upperarm_n": 52.6,
      "forearm_n": -57.6,
      "hand_n": 95.9,
-     "upperarm_f": -26.6,
-     "forearm_f": 74.9
+     "upperarm_f": 26.3,
+     "forearm_f": -16.1
     },
     "pel": [
      -10,
@@ -1227,8 +1239,8 @@
      "upperarm_n": 54.6,
      "forearm_n": -59.7,
      "hand_n": 96.9,
-     "upperarm_f": -26.3,
-     "forearm_f": 76.1
+     "upperarm_f": 26.9,
+     "forearm_f": -16.1
     },
     "pel": [
      -11,
@@ -1491,8 +1503,8 @@
      "upperarm_n": -8.7,
      "forearm_n": -47.6,
      "hand_n": 12.3,
-     "upperarm_f": -57.6,
-     "forearm_f": 81.0
+     "upperarm_f": -19.4,
+     "forearm_f": 32.4
     },
     "pel": [
      4,
@@ -1508,8 +1520,8 @@
      "upperarm_n": -8.5,
      "forearm_n": -49.2,
      "hand_n": 12.5,
-     "upperarm_f": -57.8,
-     "forearm_f": 82.0
+     "upperarm_f": -18.9,
+     "forearm_f": 33.0
     },
     "pel": [
      4,
@@ -1525,8 +1537,8 @@
      "upperarm_n": -8.4,
      "forearm_n": -48.5,
      "hand_n": 11.8,
-     "upperarm_f": -57.0,
-     "forearm_f": 81.2
+     "upperarm_f": -17.9,
+     "forearm_f": 31.1
     },
     "pel": [
      4,

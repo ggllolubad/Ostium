@@ -200,8 +200,7 @@
      0
     ],
     "size": 420,
-    "n": 6,
-    "col": "ff9a3a"
+    "n": 6
    },
    {
     "do": "embers",
@@ -442,7 +441,7 @@
      716
     ],
     "size": 84,
-    "for": 0.36
+    "for": 0.5
    },
    {
     "do": "embers",
@@ -523,22 +522,20 @@
     ],
     "what": "molten",
     "for": 0.38,
-    "size": 92,
+    "size": 66,
     "high": 150.0,
     "last": true,
     "t": 0.4856
    },
    {
-    "do": "stamp",
+    "do": "dust",
     "on": "foe",
     "t": 0.625,
     "at": [
      0,
      0
     ],
-    "size": 150,
-    "n": 5,
-    "col": "ff9a3a"
+    "size": 150
    },
    {
     "do": "embers",
@@ -1481,18 +1478,6 @@
     "on": "floor",
     "t": 0.43,
     "size": 5
-   },
-   {
-    "do": "send",
-    "on": "pour",
-    "at": [
-     630,
-     1080
-    ],
-    "what": "fire",
-    "for": 0.26,
-    "hard": 0.8,
-    "t": 0.4694
    },
    {
     "do": "send",

@@ -62,10 +62,10 @@ def tide_crab():
     REST, MAW, LAMP = P(), (60, 410), (244, 290)
     wet = lambda t, on="floor", a=(120, -10), z=150, way=(1, -0.6): cue("splash", t, on, a, size=z, way=list(way))
     END_ = K(0.96, "io", b=REST, pel=[0, 0], off=[0, 0])
-    s.move("Pinch", "pinch", 1.7, [K(0.14, "io", b=P(-2, 4, 8), pel=[6, 5], off=[10, 0]), K(0.34, "io", b=P(5, -8, -8, (8, -18, -14, 10), (-6, -10, -12, -8)), pel=[-14, 3], off=[-44, 0]), K(0.43, "lin", b=P(6, -9, -8, (8, -20, -16, 12), (-6, -12, -14, -8)), pel=[-16, 3], off=[-50, 0]), K(0.51, "in", b=P(-5, 9, 6, (-12, 16, 18, 20), (14, 16, 14, 10)), pel=[18, -4], off=[56, 0]), K(0.545, "snap", b=P(-3, 12, 6, (-10, 18, 20, -24), (16, 20, 16, 16)), pel=[20, -2], off=[62, 0]), K(0.69, "lin", b=P(-3, 6, 4, (-10, 16, 18, -20), (14, 18, 14, 12)), pel=[18, -2], off=[58, 0]), END_],
+    s.move("Pinch", "pinch", 1.7, [K(0.14, "io", b=P(-2, 4, 8), pel=[6, 5], off=[10, 0]), K(0.34, "io", b=P(5, -8, -8, (-5, -5, -14, 10), (-6, -10, -12, -8)), pel=[-14, 3], off=[-44, 0]), K(0.43, "lin", b=P(6, -9, -8, (-5, -7, -16, 12), (-6, -12, -14, -8)), pel=[-16, 3], off=[-50, 0]), K(0.51, "in", b=P(-5, 9, 6, (3, 1, 18, 20), (14, 16, 14, 10)), pel=[18, -4], off=[56, 0]), K(0.545, "snap", b=P(-3, 12, 6, (2, 6, 20, -24), (16, 20, 16, 16)), pel=[20, -2], off=[62, 0]), K(0.69, "lin", b=P(-3, 6, 4, (2, 4, 18, -20), (14, 18, 14, 12)), pel=[18, -2], off=[58, 0]), END_],
         [wet(0.45, z=90), cue("crown", 0.52, "foe", (0, 6), size=110), blood(0.54, -50, 130, (0.3, -0.9)), cue("chips", 0.54, "foe", (0, -50), n=8, hard=0.6), *thud(0.54, 110, 4, 5)], impact=0.535, fx="melee", stand=False, **NO)
     # the arm points, the claw opens, and it all comes out of the lantern
-    s.move("Brine Spray", "brine", 2.1, [K(0.18, "io", b=P(6, -6, 6, (4, 6, 0, 0), (-4, 6, 8, 10)), pel=[-8, 6]), K(0.38, "io", b=P(-10, 12, -8, (-4, -10, -6, 10), (-10, -16, -20, -24)), pel=[-12, -12]), K(0.46, "lin", b=P(-11, 13, -8, (-4, -10, -6, 12), (-10, -18, -22, -26)), pel=[-13, -13]), K(0.53, "snap", b=P(10, -18, 8, (6, 8, 6, -10), (26, 34, 26, 20)), pel=[14, 4]), K(0.74, "lin", b=P(9, -16, 8, (6, 8, 6, -8), (24, 32, 24, 18)), pel=[13, 4]), END_],
+    s.move("Brine Spray", "brine", 2.1, [K(0.18, "io", b=P(6, -6, 6, (0, 10, 0, 0), (-4, 6, 8, 10)), pel=[-8, 0]), K(0.38, "io", b=P(-10, 12, -8, (8, -22, -6, 10), (-10, -16, -8, -24)), pel=[-12, -12]), K(0.46, "lin", b=P(-11, 13, -8, (9, -23, -6, 12), (-10, -18, -9, -26)), pel=[-13, -13]), K(0.53, "snap", b=P(10, -18, 8, (6, 8, 6, -10), (26, 34, 26, 20)), pel=[14, -8]), K(0.74, "lin", b=P(9, -16, 8, (6, 8, 6, -8), (24, 32, 24, 18)), pel=[13, -8]), END_],
         [cue("drip", 0.30, "shell", LAMP, till=0.50, every=0.03, n=2, size=34, wet="water"), *[cue("splash", round(0.53 + 0.02 * i, 3), "shell", (180, 300), size=170 + 14 * i, way=[1, -0.3]) for i in range(6)], at(0.53, send("water", "shell", (180, 300), 0.11, hard=1.5, high=70.0, last=True)), cue("crown", 0.64, "foe", (0, 6), size=240), cue("splash", 0.64, "foe", (0, -40), size=260, way=[0.3, -1]), cue("shake", 0.64, size=4)], impact=0.64, fx="hex_all", top=0.16, stand=True, **NO)
     s.move("Shell Up", "up", 1.9, [K(0.16, "io", b=P(-4, 6, 4, (-6, -8, 0, 0), (-4, -6, -6, 0)), pel=[0, -12]), K(0.28, "in", b=P(1, -10, 30, (-20, -70, -30, 0), (16, 28, 20, 10)), pel=[6, 7]), K(0.34, "out", b=P(0, 7, 30, (-18, -66, -28, 0), (15, 26, 18, 9)), pel=[6, 6]), K(0.44, "io", b=P(0, -2, 30, (-18, -66, -28, 0), (15, 26, 18, 9)), pel=[6, 6]), K(0.78, "lin", b=P(0, 0, 30, (-18, -66, -28, 0), (15, 26, 18, 9)), pel=[6, 6]), END_],
         [cue("dust", 0.28, "floor", size=200), cue("stamp", 0.28, "floor", (0, 0), size=170, n=5), cue("crown", 0.30, "floor", (0, 4), size=170), cue("shake", 0.285, size=4), cue("light", 0.34, "shell", LAMP, size=300, e="water", hard=1.2, **{"for": 0.8})], impact=0.30, fx="ward", top=0.14)
@@ -248,7 +248,7 @@ def blight_snails():
     slime = lambda t, x, z=90: cue("crown", t, "floor", (x, 4), size=z, wet="venom")
     FLOOR_, UP_ = ["snail_3", "snail_4", "snail_11", "snail_12", "snail_7"], ["snail_1", "snail_2", "snail_8", "snail_6", "snail_5", "snail_9", "snail_10"]
     crawl = lambda i, v: 0.5 * v + 0.5 * (v + 0.04 * math.sin(v * 40 + i))
-    def go(t, t0, t1, far, back=0.80):      # the five on the floor go out one behind the other, in little pulls
+    def go(t, t0, t1, far, back=0.64):      # the five on the floor go out one behind the other, in little pulls
         S, R = dict(O), {b: 0 for b in SN}
         for i, b in enumerate(FLOOR_):
             v = ease((t - t0 - 0.02 * i) / (t1 - t0)); w = 1 - ease((t - back) / (0.97 - back)); X = (far - 26 * i + (at0[b][0] - 60) * 0.9) * v * w
@@ -279,8 +279,15 @@ def blight_snails():
             par = B_[q]["parent"]; ps = S[par] if par in S else [0, 0]
             S[q] = [round(-(MOUTH_[0] - at0[q][0]) * w - ps[0], 1), round((MOUTH_[1] - at0[q][1]) * w - ps[1], 1)]
         return S
-    s.move("Into the Shell", "shut", 1.9, [K(0.14, "io", b=dict(REST, **{b: (9 if i % 2 else -9) for i, b in enumerate(UP_)}), s=O), K(0.22, "io", b=dict(REST, **{b: -14 for b in UP_}), s=into(0.12)), K(0.34, "in", b=dict(REST, **{b: 20 for b in UP_}), s=into(1.0)), K(0.76, "lin", b=dict(REST, **{b: 20 for b in UP_}), s=into(1.0)), K(0.88, "out", b=dict(REST, **{b: -8 for b in UP_}), s=into(0.2)), K(0.97, "io", b=REST, s=O)],
-        [cue("sparks", round(0.24 + 0.006 * i, 3), b, tuple(at0[b]), n=2, hard=0.25) for i, b in enumerate(SN)] + [cue("dust", 0.50, "floor", size=170), cue("shake", 0.50, size=3)], impact=0.44, fx="ward", top=0.10, hide=[[0.335, 0.77, ["@" + b for b in UP_]]])
+    def one_by_one(t):      # each has its turn: over the rim, turned a little, and hidden by the lip before the next
+        ws = {q: max(ease((t - 0.10 - 0.032 * i) / 0.09) - ease((t - 0.72 - 0.022 * i) / 0.09), 0.0) for i, q in enumerate(UP_)}; S = dict(O)
+        for q in UP_:
+            par = B_[q]["parent"]; ps = S[par] if par in S else [0, 0]
+            S[q] = [round(-(MOUTH_[0] - at0[q][0]) * ws[q] - ps[0], 1), round((MOUTH_[1] - at0[q][1]) * ws[q] - ps[1], 1)]
+        return S, {q: round(16 * ws[q], 1) for q in UP_}
+    IN_ = [K(round(0.02 * n, 3), "lin", b=dict(REST, **one_by_one(0.02 * n)[1]), s=one_by_one(0.02 * n)[0]) for n in range(3, 49)]
+    s.move("Into the Shell", "shut", 1.9, IN_ + [K(0.985, "io", b=REST, s=O)],
+        [cue("sparks", round(0.24 + 0.006 * i, 3), b, tuple(at0[b]), n=2, hard=0.25) for i, b in enumerate(SN)] + [cue("dust", 0.50, "floor", size=170), cue("shake", 0.50, size=3)], impact=0.44, fx="ward", top=0.10, hide=[[round(0.10 + 0.032 * i + 0.082, 3), round(0.72 + 0.022 * i + 0.012, 3), ["@" + b]] for i, b in enumerate(UP_)])
     for c in ("trail", "shut"):
         for k in s.d[c]["keys"]:
             if "urn" in k.get("b", {}) and k["b"]["urn"]:

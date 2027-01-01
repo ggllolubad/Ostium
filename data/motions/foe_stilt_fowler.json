@@ -350,7 +350,7 @@
    },
    {
     "t": 0.5,
-    "e": "snap",
+    "e": "flick",
     "b": {
      "torso": 14.7,
      "head": -10.5,
@@ -567,7 +567,12 @@
     "e": "io",
     "b": {
      "torso": -17.0,
-     "head": -12.6,
+     "head": -6.3,
+     "upperarm_n": -6.3,
+     "forearm_n": 68.1,
+     "hand_n": -49.8,
+     "upperarm_f": 3.4,
+     "forearm_f": 79.6,
      "decoy": 0,
      "ducks": -8
     },
@@ -581,8 +586,13 @@
     "t": 0.78,
     "e": "lin",
     "b": {
-     "torso": -17.0,
-     "head": -14.0,
+     "torso": -16.8,
+     "head": -6.3,
+     "upperarm_n": -6.5,
+     "forearm_n": 68.1,
+     "hand_n": -49.9,
+     "upperarm_f": 3.1,
+     "forearm_f": 79.6,
      "ducks": 0
     },
     "pel": [

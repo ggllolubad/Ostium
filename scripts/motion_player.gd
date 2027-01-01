@@ -2000,7 +2000,7 @@ func _resolve_legs_and_crew(rig: BoneRig) -> void:
 	for b in B:
 		var nm := String(b)
 		var par: Variant = B[b].parent
-		if not nm.begins_with("leg") or par == null or String(par).begins_with("leg") or nm.begins_with("leg_n") and B.has("thigh_n"):
+		if not nm.begins_with("leg") or par == null or String(par).begins_with("leg") or nm.begins_with("leg_n") and B.has("thigh_n") or set_d.get("stiff_legs", []).has(nm):      # (forelegs that hang before the breast of a beast on its hind legs do not walk: the Familiar)
 			continue
 		var chain := [nm]
 		var cur := nm

@@ -271,9 +271,9 @@
     "b": {
      "torso": -16.8,
      "head": -14.0,
-     "upperarm_n": -94.2,
-     "forearm_n": 18.3,
-     "hand_n": 57.1,
+     "upperarm_n": -159.3,
+     "forearm_n": -5.9,
+     "hand_n": 122.4,
      "upperarm_f": -10.5,
      "forearm_f": 3.3,
      "wing_n_1": 24,
@@ -293,9 +293,9 @@
     "b": {
      "torso": -16.8,
      "head": -14.0,
-     "upperarm_n": -97.5,
-     "forearm_n": 21.9,
-     "hand_n": 56.8,
+     "upperarm_n": -161.4,
+     "forearm_n": 1.5,
+     "hand_n": 113.2,
      "upperarm_f": -10.5,
      "forearm_f": 3.3,
      "wing_n_1": 28,
@@ -404,6 +404,18 @@
   "impact": 0.53,
   "fx": "burst",
   "big": true,
+  "z": [
+   [
+    0.2,
+    0.5,
+    {
+     "@sword": 43.5,
+     "@upperarm_n": 43.53,
+     "@forearm_n": 43.56,
+     "@hand_n": 43.59
+    }
+   ]
+  ],
   "top": 0.45,
   "cues": [
    {

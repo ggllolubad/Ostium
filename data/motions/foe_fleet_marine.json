@@ -307,9 +307,9 @@
     "b": {
      "torso": -8,
      "head": -4,
-     "upperarm_n": 12.6,
-     "forearm_n": -42.2,
-     "hand_n": 3.0
+     "upperarm_n": -32.3,
+     "forearm_n": 73.4,
+     "hand_n": -57.6
     },
     "pel": [
      -6,
@@ -322,9 +322,9 @@
     "b": {
      "torso": -8,
      "head": -4,
-     "upperarm_n": 12.6,
-     "forearm_n": -42.2,
-     "hand_n": 3.0
+     "upperarm_n": -32.3,
+     "forearm_n": 73.4,
+     "hand_n": -57.6
     },
     "pel": [
      -6,

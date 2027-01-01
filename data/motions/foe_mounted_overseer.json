@@ -681,28 +681,30 @@
     "t": 0.62,
     "e": "io",
     "b": {
-     "torso": 7,
-     "head": -6,
-     "neck": -3,
-     "upperarm_f": 13.0,
+     "torso": -9,
+     "head": -8,
+     "neck": -12,
+     "spine_1": 6,
+     "upperarm_f": 34.2,
      "forearm_f": -38.4,
-     "whip_1": 4,
-     "whip_2": 2,
-     "whip_3": 0
+     "whip_1": -14,
+     "whip_2": -12,
+     "whip_3": -10
     }
    },
    {
     "t": 0.77,
     "e": "lin",
     "b": {
-     "torso": 7,
-     "head": -7,
-     "neck": -4,
-     "upperarm_f": 13.0,
+     "torso": -9,
+     "head": -9,
+     "neck": -13,
+     "spine_1": 6,
+     "upperarm_f": 34.5,
      "forearm_f": -38.4,
-     "whip_1": 2,
-     "whip_2": 0,
-     "whip_3": 0
+     "whip_1": -10,
+     "whip_2": -8,
+     "whip_3": -6
     }
    },
    {

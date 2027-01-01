@@ -332,28 +332,30 @@
     "t": 0.6,
     "e": "io",
     "b": {
-     "torso": -9,
-     "head": -8,
-     "crown": 12,
-     "upperarm_f": 24,
-     "upperarm_n": -22
+     "torso": -20,
+     "head": -20,
+     "crown": -14,
+     "upperarm_f": 70,
+     "upperarm_n": -62
     },
     "pel": [
-     -4,
-     -2
+     -10,
+     -12
     ]
    },
    {
     "t": 0.76,
     "e": "lin",
     "b": {
-     "torso": -2,
-     "head": 0,
-     "crown": -2
+     "torso": -18,
+     "head": -18,
+     "crown": -10,
+     "upperarm_f": 64,
+     "upperarm_n": -57
     },
     "pel": [
-     0,
-     2
+     -9,
+     -10
     ]
    },
    {
