@@ -94,6 +94,11 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 45 | Simulated fire and smoke end before their picture does | me, Anvil Titan: a black box over his helmet; the sheet had been in the game for weeks | the smoke in the sheet runs on past its edge | | tool: `fx_fire.gdshader` thins it at the edge | 1 |
 | 46 | What a clip asks for is looked for in the game, not in the drawing tool: an order nobody carries out is silent | me, every beast: the crouch and the spring were written and nothing moved, it has no pelvis | the engine knew `pel` only for figures with a pelvis, and the sheets left it out the same way | | tool: the trunk of a beast goes over planted paws; `pose.py` does the same | 1 |
 | 47 | What trails on the floor by a strap or a chain does not hold its owner up | me, Charred Destrier: four hooves a foot off the ground whenever it put its head down | the floor lifted the figure for its reins | robes and skirts, which do | tool: `dyn` with `free`, `hang`, and a `tether`, are left out of the lift | 1 |
+| 48 | The first five of a kind are graded before the sixth is written | me: 92 foes written before the first fifteen came back with one pass, the same faults in all | breadth felt like progress | | the loop | 1 |
+| 49 | A leg drawn in pieces hardly turns: legs and back stay nearly as drawn, head and neck act, the whole drawing leaps | grader, three rounds: hounds, wolverine, mastiff, eel | smaller angles did not help, because planted feet turn the thighs as soon as the body shifts | what still shows an edge waits for the 3D figure | tool: `as_one` in `revamp_common.py`, short steps by `stride` and `step` | 5 |
+| 50 | Nothing of a body goes under the floor | grader, six swift foes | poses were checked on sheets without a floor line | what a hand holds may cut a little on its way past (Cole, 2026-12-30) | check: `tests/floor_check.gd` | 2 |
+| 51 | A splash thins before its picture ends | me, the King: water cut off in a straight upright line, in every film of the day | the right edge of the simulated pictures is half full; two graders and I had looked at reduced size | | tool: `fx_water.gdshader` fades the last 7 %; look at one frame of each effect at full size | 1 |
+| 52 | A fault in a pose is looked for in every layer that moves the part: waiting, small acts, being struck, blows | grader, Sleeper's head, three times | the turn was taken out of her blows, not out of her waiting | | tool: `locked` in a set | 3 |
 
 ## 3. Log
 
@@ -171,6 +176,10 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, Hexweaver's Blood Offering, grader, *missed*: nothing struck when the pin seemed to land. She was listening to the doll, with the pin held low by her leg, and it read as a stab. A card that costs her blood has a clip of its own now (`pay`, slot of the same name). **An idle hand with a point in it is read as stabbing.**
 - 2026-12-31, Vessel's two palms, grader, *missed*: one hand went forward and the other back. His near sleeve will not let that arm reach across him; it stays at his breast now.
 - 2026-12-31, the commit that brought the rulers' blows says 291 clips: *mine*, wrong. It is 45 rulers, 283 moves, 283 clips. **A number in a message is counted by a command, not added up.**
+- 2026-12-31, fourteen swift foes, grader, *missed*, C+ to A-, one passed. Rules 48 to 50. Second round three passed, third round with the graders.
+- 2026-12-31, Gate Mastiff, grader, *missed*: its block of wood hung in the air when it leaned. The chain and the block are one drawing on the dog's neck: a tether can now be made fast to the "floor".
+- 2026-12-31, Sleeper, grader, *known*, third time: her head leaves the neck. I had taken the turn out of her blows but not out of her waiting. A set can now lock a part (`locked`). **A fault in a pose is looked for in every layer that moves the part: waiting, small acts, being struck, blows.**
+- 2026-12-31, water on every hero, *mine*, seen while looking at the King's film at full size: a splash cut off in a straight line. It had been in every film of the day, and two graders and I had passed it at reduced size. **Look at one frame of each effect at full size.**
 
 ## 4. Scoreboard
 

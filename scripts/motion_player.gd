@@ -1562,6 +1562,9 @@ func apply(rig: BoneRig, delta: float) -> void:
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
 	_no_faster(rig)
+	for b in set_d.get("locked", []):      # a part drawn lying against another with nothing behind it: it does not turn by itself, whatever asks (the Sleeper's head, 2026-12-31)
+		rig.angles[b] = 0.0
+		rig.shifts[b] = Vector2.ZERO
 	_tuck_hands(rig, z)
 	rig.z_over = z
 	rig.hide_layers = hide

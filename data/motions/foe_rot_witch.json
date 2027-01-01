@@ -753,9 +753,9 @@
      "torso": 7,
      "head": -12,
      "hood": 0,
-     "upperarm_n": -60.1,
+     "upperarm_n": -43.4,
      "forearm_n": 84.0,
-     "hand_n": -60.9
+     "hand_n": -59.6
     },
     "pel": [
      8,
@@ -770,9 +770,9 @@
      "torso": 7,
      "head": -12,
      "hood": 0,
-     "upperarm_n": -59.0,
+     "upperarm_n": -42.9,
      "forearm_n": 84.0,
-     "hand_n": -58.0
+     "hand_n": -58.2
     },
     "pel": [
      8,
@@ -1310,9 +1310,9 @@
      "torso": -9,
      "head": -8,
      "hood": 0,
-     "upperarm_n": -66.1,
+     "upperarm_n": -41.8,
      "forearm_n": 84.0,
-     "hand_n": -39.0
+     "hand_n": -53.3
     },
     "pel": [
      -6,
@@ -1327,9 +1327,9 @@
      "torso": -10,
      "head": -9,
      "hood": 0,
-     "upperarm_n": -66.6,
+     "upperarm_n": -41.8,
      "forearm_n": 84.0,
-     "hand_n": -39.4
+     "hand_n": -54.3
     },
     "pel": [
      -7,

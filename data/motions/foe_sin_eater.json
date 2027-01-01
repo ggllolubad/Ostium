@@ -740,9 +740,9 @@
     "b": {
      "torso": 6,
      "head": 4,
-     "upperarm_n": -3.4,
-     "forearm_n": 2.9,
-     "hand_n": -5.4
+     "upperarm_n": -22.2,
+     "forearm_n": 37.9,
+     "hand_n": -21.6
     }
    },
    {
@@ -750,10 +750,10 @@
     "e": "snap",
     "b": {
      "torso": 12,
-     "head": 20,
-     "upperarm_n": -5.8,
-     "forearm_n": -17.6,
-     "hand_n": 11.4
+     "head": 18,
+     "upperarm_n": -20.6,
+     "forearm_n": 15.2,
+     "hand_n": -6.6
     }
    },
    {
@@ -762,9 +762,9 @@
     "b": {
      "torso": 6,
      "head": 4,
-     "upperarm_n": -3.4,
-     "forearm_n": 2.9,
-     "hand_n": -5.4
+     "upperarm_n": -22.2,
+     "forearm_n": 37.9,
+     "hand_n": -21.6
     }
    },
    {
@@ -772,10 +772,10 @@
     "e": "snap",
     "b": {
      "torso": 12,
-     "head": 20,
-     "upperarm_n": -5.8,
-     "forearm_n": -17.6,
-     "hand_n": 11.4
+     "head": 18,
+     "upperarm_n": -20.6,
+     "forearm_n": 15.2,
+     "hand_n": -6.6
     }
    },
    {
@@ -784,9 +784,9 @@
     "b": {
      "torso": 6,
      "head": 4,
-     "upperarm_n": -3.4,
-     "forearm_n": 2.9,
-     "hand_n": -5.4
+     "upperarm_n": -22.2,
+     "forearm_n": 37.9,
+     "hand_n": -21.6
     }
    },
    {
@@ -794,10 +794,10 @@
     "e": "snap",
     "b": {
      "torso": 12,
-     "head": 20,
-     "upperarm_n": -5.8,
-     "forearm_n": -17.6,
-     "hand_n": 11.4
+     "head": 18,
+     "upperarm_n": -20.6,
+     "forearm_n": 15.2,
+     "hand_n": -6.6
     }
    },
    {
@@ -1029,9 +1029,9 @@
     "b": {
      "torso": 6,
      "head": 4,
-     "upperarm_n": -3.4,
-     "forearm_n": 2.9,
-     "hand_n": -5.4
+     "upperarm_n": -22.2,
+     "forearm_n": 37.9,
+     "hand_n": -21.6
     }
    },
    {
@@ -1039,10 +1039,10 @@
     "e": "snap",
     "b": {
      "torso": 12,
-     "head": 20,
-     "upperarm_n": -5.8,
-     "forearm_n": -17.6,
-     "hand_n": 11.4
+     "head": 18,
+     "upperarm_n": -20.6,
+     "forearm_n": 15.2,
+     "hand_n": -6.6
     }
    },
    {
@@ -1051,9 +1051,9 @@
     "b": {
      "torso": 6,
      "head": 4,
-     "upperarm_n": -3.4,
-     "forearm_n": 2.9,
-     "hand_n": -5.4
+     "upperarm_n": -22.2,
+     "forearm_n": 37.9,
+     "hand_n": -21.6
     }
    },
    {
@@ -1061,10 +1061,10 @@
     "e": "snap",
     "b": {
      "torso": 12,
-     "head": 20,
-     "upperarm_n": -5.8,
-     "forearm_n": -17.6,
-     "hand_n": 11.4
+     "head": 18,
+     "upperarm_n": -20.6,
+     "forearm_n": 15.2,
+     "hand_n": -6.6
     }
    },
    {

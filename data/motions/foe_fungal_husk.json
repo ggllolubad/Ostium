@@ -226,121 +226,121 @@
     "t": 0.24,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 3
+     "torso": 11,
+     "head": 19,
+     "crown": 2
     },
     "pel": [
-     -1.5,
-     15
+     -3,
+     22
     ]
    },
    {
     "t": 0.27,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 9
+     "torso": 15,
+     "head": 19,
+     "crown": 12
     },
     "pel": [
-     1.5,
-     15
+     3,
+     22
     ]
    },
    {
     "t": 0.3,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 3
+     "torso": 11,
+     "head": 19,
+     "crown": 2
     },
     "pel": [
-     -1.5,
-     15
+     -3,
+     22
     ]
    },
    {
     "t": 0.33,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 9
+     "torso": 15,
+     "head": 19,
+     "crown": 12
     },
     "pel": [
-     1.5,
-     15
+     3,
+     22
     ]
    },
    {
     "t": 0.36,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 3
+     "torso": 11,
+     "head": 19,
+     "crown": 2
     },
     "pel": [
-     -1.5,
-     15
+     -3,
+     22
     ]
    },
    {
     "t": 0.39,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 9
+     "torso": 15,
+     "head": 19,
+     "crown": 12
     },
     "pel": [
-     1.5,
-     15
+     3,
+     22
     ]
    },
    {
     "t": 0.42,
     "e": "lin",
     "b": {
-     "torso": 8,
-     "head": 15,
-     "crown": 3
+     "torso": 11,
+     "head": 19,
+     "crown": 2
     },
     "pel": [
-     -1.5,
-     15
+     -3,
+     22
     ]
    },
    {
     "t": 0.5,
     "e": "snap",
     "b": {
-     "torso": -8,
-     "head": -12,
-     "crown": -12,
-     "upperarm_f": 22,
-     "upperarm_n": -20
+     "torso": -17,
+     "head": -18,
+     "crown": -20,
+     "upperarm_f": 40,
+     "upperarm_n": -38
     },
     "pel": [
-     0,
-     -6
+     -6,
+     -10
     ]
    },
    {
-    "t": 0.58,
+    "t": 0.6,
     "e": "io",
     "b": {
-     "torso": -4,
-     "head": -4,
-     "crown": 8,
-     "upperarm_f": 12,
-     "upperarm_n": -10
+     "torso": -9,
+     "head": -8,
+     "crown": 12,
+     "upperarm_f": 24,
+     "upperarm_n": -22
     },
     "pel": [
-     0,
-     0
+     -4,
+     -2
     ]
    },
    {
@@ -572,8 +572,8 @@
      "torso": 2,
      "head": 6,
      "crown": 4,
-     "upperarm_f": -69.6,
-     "forearm_f": 138.4
+     "upperarm_f": -46.6,
+     "forearm_f": 68.9
     },
     "pel": [
      0,
