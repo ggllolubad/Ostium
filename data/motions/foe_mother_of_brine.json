@@ -84,10 +84,10 @@
      "hair_3": -18.9,
      "torso": 20,
      "head": 3,
-     "upperarm_f": -11.6,
-     "forearm_f": -19.2,
-     "hand_f": 44.7,
-     "upperarm_n": -123.0,
+     "upperarm_f": 12.4,
+     "forearm_f": -83.8,
+     "hand_f": 95.5,
+     "upperarm_n": -118.2,
      "forearm_n": -76.8
     },
     "s": {
@@ -106,10 +106,10 @@
      "hair_3": -6.8,
      "torso": 22,
      "head": 7,
-     "upperarm_f": -11.6,
-     "forearm_f": -19.2,
-     "hand_f": 44.7,
-     "upperarm_n": -123.0,
+     "upperarm_f": 12.4,
+     "forearm_f": -83.8,
+     "hand_f": 95.5,
+     "upperarm_n": -118.2,
      "forearm_n": -76.8
     },
     "s": {
@@ -128,9 +128,9 @@
      "hair_3": 8.1,
      "torso": 13,
      "head": 13,
-     "upperarm_f": 7.4,
-     "forearm_f": -30.0,
-     "hand_f": 43.7,
+     "upperarm_f": 29.2,
+     "forearm_f": -61.6,
+     "hand_f": 63.4,
      "upperarm_n": -116.8,
      "forearm_n": -76.8
     }
@@ -144,9 +144,9 @@
      "hair_3": -5.4,
      "torso": 18,
      "head": 9,
-     "upperarm_f": -4.6,
-     "forearm_f": -26.8,
-     "hand_f": 47.4,
+     "upperarm_f": 19.2,
+     "forearm_f": -77.0,
+     "hand_f": 83.8,
      "upperarm_n": -121.1,
      "forearm_n": -76.8
     }
@@ -912,12 +912,16 @@
     "do": "send",
     "on": "hand_f",
     "t": 0.425,
+    "at": [
+     82,
+     515
+    ],
     "what": "tether",
     "of": "weed",
     "high": 20.0,
     "hold": 0.34,
     "home": 0.34,
-    "hard": 1.5,
+    "hard": 0.9,
     "brings": true,
     "for": 0.08
    },
@@ -1034,9 +1038,9 @@
      "hair_3": 5.4,
      "torso": 3,
      "head": 9,
-     "upperarm_f": 8.2,
+     "upperarm_f": -67.5,
      "forearm_f": -113.7,
-     "hand_f": 44.6,
+     "hand_f": 126.2,
      "upperarm_n": -6.9,
      "forearm_n": -19.6
     }
@@ -1050,9 +1054,9 @@
      "hair_3": 6.8,
      "torso": 4,
      "head": 6,
-     "upperarm_f": 8.2,
+     "upperarm_f": -67.5,
      "forearm_f": -113.7,
-     "hand_f": 44.6,
+     "hand_f": 126.2,
      "upperarm_n": -6.9,
      "forearm_n": -19.6
     }
@@ -1066,9 +1070,9 @@
      "hair_3": -4.1,
      "torso": 9,
      "head": -4,
-     "upperarm_f": 8.2,
+     "upperarm_f": -67.5,
      "forearm_f": -113.7,
-     "hand_f": 44.6,
+     "hand_f": 126.2,
      "upperarm_n": -6.9,
      "forearm_n": -19.6
     }
@@ -1082,9 +1086,9 @@
      "hair_3": -5.4,
      "torso": 9,
      "head": -5,
-     "upperarm_f": 8.2,
+     "upperarm_f": -67.5,
      "forearm_f": -113.7,
-     "hand_f": 44.6,
+     "hand_f": 126.2,
      "upperarm_n": -6.9,
      "forearm_n": -19.6
     }

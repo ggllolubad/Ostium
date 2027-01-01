@@ -956,16 +956,16 @@
     "on": "reacher",
     "t": 0.385,
     "at": [
-     95,
-     500
+     118,
+     512
     ],
     "what": "tether",
     "of": "weed",
     "last": true,
-    "high": 60.0,
+    "high": 150.0,
     "hold": 0.8,
     "home": 0.3,
-    "hard": 1.7,
+    "hard": 0.85,
     "for": 0.26
    },
    {

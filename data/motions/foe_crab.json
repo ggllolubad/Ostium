@@ -147,11 +147,11 @@
     "t": 0.66,
     "e": "snap",
     "b": {
-     "body": 5,
-     "claw_n_1": 10,
-     "claw_n_2": 12,
-     "claw_n_3": 8,
-     "claw_n_4": 15,
+     "body": 4,
+     "claw_n_1": 7,
+     "claw_n_2": 9,
+     "claw_n_3": 6,
+     "claw_n_4": 10,
      "claw_f_1": 0,
      "claw_f_2": 0,
      "claw_f_3": 0,
@@ -315,19 +315,19 @@
     "e": "in",
     "b": {
      "body": 1,
-     "claw_n_1": 22,
-     "claw_n_2": 26,
-     "claw_n_3": 20,
-     "claw_n_4": 10,
-     "claw_f_1": 16,
-     "claw_f_2": 14,
-     "claw_f_3": 10,
-     "claw_f_4": 6
+     "claw_n_1": 7,
+     "claw_n_2": 9,
+     "claw_n_3": 8,
+     "claw_n_4": 6,
+     "claw_f_1": 5,
+     "claw_f_2": 5,
+     "claw_f_3": 4,
+     "claw_f_4": 3
     },
     "s": {
      "body": [
       0,
-      30
+      12
      ]
     }
    },
@@ -336,19 +336,19 @@
     "e": "out",
     "b": {
      "body": 0,
-     "claw_n_1": 20,
-     "claw_n_2": 24,
-     "claw_n_3": 18,
-     "claw_n_4": 8,
-     "claw_f_1": 14,
-     "claw_f_2": 12,
-     "claw_f_3": 8,
-     "claw_f_4": 4
+     "claw_n_1": 6,
+     "claw_n_2": 8,
+     "claw_n_3": 7,
+     "claw_n_4": 5,
+     "claw_f_1": 4,
+     "claw_f_2": 4,
+     "claw_f_3": 3,
+     "claw_f_4": 2
     },
     "s": {
      "body": [
       0,
-      26
+      9
      ]
     }
    },
@@ -357,19 +357,19 @@
     "e": "lin",
     "b": {
      "body": 0,
-     "claw_n_1": 20,
-     "claw_n_2": 24,
-     "claw_n_3": 18,
-     "claw_n_4": 8,
-     "claw_f_1": 14,
-     "claw_f_2": 12,
-     "claw_f_3": 8,
-     "claw_f_4": 4
+     "claw_n_1": 6,
+     "claw_n_2": 8,
+     "claw_n_3": 7,
+     "claw_n_4": 5,
+     "claw_f_1": 4,
+     "claw_f_2": 4,
+     "claw_f_3": 3,
+     "claw_f_4": 2
     },
     "s": {
      "body": [
       0,
-      26
+      9
      ]
     }
    },

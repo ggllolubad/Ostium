@@ -91,7 +91,7 @@ def drowned_king():
     IN = s.to(dict(torso=-7, head=5), "f", (54, 520), "sceptre", -84)      # out in front of his shoulder, upright: tilted back it lay across his own mouth
     s.move("Sceptre Backhand", "backhand", 1.5, [
         K(0.12, "io", b=A(2, 3, 62, -6, "sceptre", -96)), K(0.33, "io", b=IN), K(0.42, "lin", b=M(IN, torso=-8, head=3)),
-        K(0.50, "in", b=A(5, -4, 44, 8, "sceptre", -26)), K(0.56, "out", b=A(8, -4, 40, 4, "sceptre", -9)), K(0.68, "lin", b=A(8, -4, 40, 4, "sceptre", -10)),
+        K(0.50, "in", b=A(5, -4, 36, -4, "sceptre", -44)), K(0.56, "out", b=A(8, -4, 30, -14, "sceptre", -34)), K(0.68, "lin", b=A(8, -4, 30, -14, "sceptre", -35)),
         K(0.86, "io", b=A(1, 1, 44, -4, "sceptre", -80)), K(0.92, "in", b=M(HOLD, torso=1, head=2)),
     ], [cue("drip", 0.12, "sceptre", (120, 300), till=0.40, every=0.09, n=2, size=60, wet="clear"), send("water", "sceptre", (118, 250), 0.27, hard=1.0, high=330.0),
         cue("splash", 0.485, "sceptre", (118, 270), size=110, way=[0.3, -1]), cue("stamp", 0.925, "sceptre", (80, 925), size=130, n=3), cue("shake", 0.925, size=2.5)],
@@ -169,7 +169,7 @@ def bell_below():
     s.move("Reaching Dead", "reach", 2.0, [
         K(0.16, "io", b=dict(chain=2.6, reacher=24), s={"reacher": [-16, 4]}), K(0.24, "lin", b=dict(chain=2.8, reacher=26), s={"reacher": [-18, 4]}), K(0.40, "out", b=dict(chain=-6.4, reacher=-13), s={"reacher": [20, -4]}), K(0.45, "lin", b=dict(chain=-6.8, reacher=-10), s={"reacher": [23, -4]}), K(0.49, "snap", b=dict(reacher=-24), s={"reacher": [22, -5]}),
         K(0.66, "heave", b=dict(chain=4.6, reacher=18, clapper=4), s={"reacher": [-10, 2]}), K(0.76, "lin", b=dict(chain=4.0, reacher=19, clapper=-2), s={"reacher": [-10, 2]}), K(0.94, "io", b=dict(chain=0, reacher=0, clapper=0), s={"reacher": [0, 0]}),
-    ], [cue("drip", 0.14, "reacher", (95, 500), till=0.5, every=0.05, n=1, size=30), cue("send", 0.385, "reacher", (95, 500), what="tether", of="weed", last=True, high=60.0, hold=0.80, home=0.30, hard=1.7, **{"for": 0.26}), cue("splash", 0.485, "foe", (24, -60), size=170, way=[-1, -0.5]), cue("crown", 0.54, "foe", (-60, 8), size=84), cue("crown", 0.60, "foe", (-110, 6), size=64)],
+    ], [cue("drip", 0.14, "reacher", (95, 500), till=0.5, every=0.05, n=1, size=30), cue("send", 0.385, "reacher", (118, 512), what="tether", of="weed", last=True, high=150.0, hold=0.80, home=0.30, hard=0.85, **{"for": 0.26}), cue("splash", 0.485, "foe", (24, -60), size=170, way=[-1, -0.5]), cue("crown", 0.54, "foe", (-60, 8), size=84), cue("crown", 0.60, "foe", (-110, 6), size=64)],
         impact=0.49, fx="melee", edge={"bone": "none"})
     # let down till it stands on its rim, shut, and it hums to itself; the water round it shivers
     shiver = [K(round(0.32 + 0.022 * i, 3), "io", b=dict(bell=2.1 if i % 2 else -2.1, chain=0.5 if i % 2 else -0.5, clapper=6 if i % 2 else -6)) for i in range(26)]
@@ -194,10 +194,10 @@ def mother_of_brine():
     OVERF = {"@forearm_f": s.z("head") + 0.2, "@hand_f": s.z("head") + 0.3}      # a hand that comes to her mouth comes before it
     # come here, then. The arms open as wide as the room, she leans, and they shut; the sea shuts with them on both sides of whoever it is; and she rocks them
     OPEN = s.to(s.to(B(-9, -4, 8), "f", (92, 452)), "n", (842, 520))
-    SHUT = s.to(s.to(B(20, 3, -14), "f", (86, 668), turn=34), "n", (226, 742))      # out in front of the one in her lap
+    SHUT = s.to(s.to(B(20, 3, -14), "f", (200, 690), turn=44), "n", (262, 752))      # out in front of the one in her lap
     s.move("Embrace", "embrace", 2.3, [
         K(0.14, "io", b=B(4, 3, -4)), K(0.34, "io", b=OPEN), K(0.42, "lin", b=M(OPEN, B(-10, -6, 9))), K(0.42, "lin", s={"pelvis": [-16, 0]}), K(0.48, "in", b=s.to(s.to(B(4, -1, -4), "f", (80, 560)), "n", (640, 812)), s={"pelvis": [20, 0]}), K(0.545, "lin", b=SHUT, s={"pelvis": [72, 0]}), K(0.60, "out", b=M(SHUT, B(22, 7, -5)), s={"pelvis": [78, 0]}),
-        K(0.70, "io", b=s.to(s.to(B(13, 13, 6), "f", (128, 668), turn=34), "n", (258, 742))), K(0.80, "io", b=s.to(s.to(B(18, 9, -4), "f", (104, 668), turn=34), "n", (236, 742))), K(0.96, "io", b=M(B(0, 0, 0), upperarm_n=0, forearm_n=0, hand_n=0, upperarm_f=0, forearm_f=0, hand_f=0), s={"pelvis": [0, 0]}),
+        K(0.70, "io", b=s.to(s.to(B(13, 13, 6), "f", (190, 690), turn=44), "n", (258, 742))), K(0.80, "io", b=s.to(s.to(B(18, 9, -4), "f", (196, 690), turn=44), "n", (236, 742))), K(0.96, "io", b=M(B(0, 0, 0), upperarm_n=0, forearm_n=0, hand_n=0, upperarm_f=0, forearm_f=0, hand_f=0), s={"pelvis": [0, 0]}),
     ], [cue("drip", 0.30, "forearm_f", (150, 560), till=0.52, every=0.04, n=1, size=120), send("along", "floor", (330, 0), 0.30, of="water", hard=1.7), cue("splash", 0.525, "foe", (-86, -64), size=270, way=[1, -0.4]), cue("splash", 0.535, "foe", (86, -64), size=270, way=[-1, -0.4]), cue("crown", 0.56, "foe", (0, 8), size=170), cue("splash", 0.545, "torso", (300, 760), size=220, way=[1, -0.2]), cue("shake", 0.55, size=5)],
         impact=0.555, fx="melee", edge={"bone": "none"})
     # Devour the weak: she looks along them for the smallest. The hand goes out low over the water, slowly, and is suddenly shut; up to her mouth; her head goes back
@@ -206,7 +206,7 @@ def mother_of_brine():
         K(0.10, "io", b=B(3, -6, 3)), K(0.18, "io", b=B(4, 7, -3)), K(0.34, "io", b=s.to(B(18, 0, -8), "f", (8, 720))), K(0.34, "io", s={"pelvis": [36, 0]}), K(0.58, "io", s={"pelvis": [0, 0]}), K(0.40, "lin", b=s.to(B(19, -1, -8), "f", (4, 722))), K(0.44, "snap", b=s.to(B(23, -4, -12), "f", (-20, 706), turn=40), s={"pelvis": [50, 0]}),
         K(0.58, "io", b=s.to(B(4, 12, 6), "f", (280, 640), turn=-66)), K(0.63, "snap", b=s.to(B(7, 20, 3), "f", (290, 636), turn=-78)), K(0.70, "io", b=s.to(B(-4, -10, 6), "f", (236, 640), turn=-40)),
         K(0.80, "lin", b=s.to(B(-7, -15, 9), "f", (206, 624), turn=-14)), K(0.96, "io", b=M(B(0, 0, 0), upperarm_f=0, forearm_f=0, hand_f=0)),
-    ], [cue("crown", 0.30, "floor", (430, 0), size=90), cue("splash", 0.435, "foe", (10, -40), size=300, way=[-1, -0.7]), cue("crown", 0.44, "foe", (0, 8), size=150), cue("splash", 0.44, "hand_f", size=200, way=[1, -0.5]), cue("drip", 0.46, "hand_f", till=0.72, every=0.03, n=2, size=80), cue("send", 0.425, "hand_f", what="tether", of="weed", high=20.0, hold=0.34, home=0.34, hard=1.5, brings=True, **{"for": 0.08}), cue("drip", 0.62, "head", (360, 540), n=6, size=60, wet="blood"),
+    ], [cue("crown", 0.30, "floor", (430, 0), size=90), cue("splash", 0.435, "foe", (10, -40), size=300, way=[-1, -0.7]), cue("crown", 0.44, "foe", (0, 8), size=150), cue("splash", 0.44, "hand_f", size=200, way=[1, -0.5]), cue("drip", 0.46, "hand_f", till=0.72, every=0.03, n=2, size=80), cue("send", 0.425, "hand_f", (82, 515), what="tether", of="weed", high=20.0, hold=0.34, home=0.34, hard=0.9, brings=True, **{"for": 0.08}), cue("drip", 0.62, "head", (360, 540), n=6, size=60, wet="blood"),
         cue("drip", 0.64, "head", (345, 510), till=0.86, every=0.03, n=1, size=50, wet="blood")], impact=0.465, fx="crush", big=True, edge={"bone": "none"}, covers=True, z=[[0.50, 0.90, OVERF]])
     # she sings to them all, and rocks, and everyone in the water rocks with her; it comes over the floor to you, at her pace
     L = lambda k: M(s.to(s.to(B(6 * k, 5 + 4 * k, -9 * k), "f", (170 - 14 * k, 640)), "n", (560, 760)), child_1=4 * k, child_2=4 * k, siren=-3 * k)
@@ -214,7 +214,7 @@ def mother_of_brine():
         [cue("breath", 0.18, "head", (335, 520), till=0.66, every=0.05, size=130, way=[1, 0.25], go=170, **{"for": 1.8})] + [cue("crown", 0.24 + 0.11 * i, "floor", (180 + 70 * i, 6), size=74) for i in range(4)] + [cue("crown", 0.60, "foe", (20, 6), size=110), cue("crown", 0.66, "foe", (-30, 0), size=80)],
         impact=0.60, fx="hex_all")
     # the one for the cradle: no rocking now. One hand comes down over the nearest head, a finger goes to her lips; and it is quiet, and the water rises
-    HUSH = s.to(s.to(B(3, 9, 4), "f", (318, 628), turn=-58), "n", (812, 724))
+    HUSH = s.to(s.to(B(3, 9, 4), "f", (330, 604), turn=-52), "n", (812, 724))
     s.move("Cradle Song", "cradle", 2.7, [
         K(0.18, "io", b=s.to(B(1, 12, 3), "n", (816, 704))), K(0.26, "io", b=M(s.to(s.to(B(2, 13, 3), "n", (806, 730)), "f", (240, 640), turn=-20), child_2=-5)), K(0.36, "io", b=HUSH), K(0.52, "lin", b=M(HUSH, B(4, 6, 5))), K(0.60, "io", b=M(HUSH, B(9, -4, -3))), K(0.80, "lin", b=M(HUSH, B(9, -5, -4))),
         K(0.97, "io", b=M(B(0, 0, 0), upperarm_n=0, forearm_n=0, upperarm_f=0, forearm_f=0, hand_f=0, hand_n=0, child_2=0)),
@@ -346,19 +346,19 @@ def firstbreaker():
     heat = lambda t, till, e=0.04: [cue("embers", t, "shaft", (430, 770), till=till, every=e, n=4, hard=0.6), cue("smoke", t, "shaft", (400, 740), till=till, every=e * 2, size=150, way=[0.1, -1], go=80)]
     # he bends down into his own shaft and beats on the timbers with an open hand till they come
     s.move("Send Them Down", "call", 2.3, [
-        K(0.14, "io", b=s.to(dict(torso=8, head=9), "f", (190, 640))), K(0.20, "in", b=s.to(dict(torso=11, head=14), "f", (160, 716))), K(0.28, "io", b=s.to(dict(torso=9, head=9), "f", (196, 628))), K(0.34, "in", b=s.to(dict(torso=12, head=16), "f", (160, 718))),
+        K(0.14, "io", b=s.to(dict(torso=8, head=9), "f", (176, 560))), K(0.20, "in", b=s.to(dict(torso=11, head=14), "f", (160, 716))), K(0.28, "io", b=s.to(dict(torso=9, head=9), "f", (180, 540))), K(0.34, "in", b=s.to(dict(torso=12, head=16), "f", (160, 718))),
         K(0.48, "io", b=s.to(dict(torso=12, head=17), "f", (164, 706)), s={"thralls": [0, 0]}), K(0.60, "io", b=dict(torso=-3, head=-6, upperarm_f=0, forearm_f=0, hand_f=0), s={"thralls": [-20, -64]}), K(0.78, "lin", b=dict(torso=-3, head=-5), s={"thralls": [-22, -66]}), K(0.96, "io", b=HOME, s={"thralls": [0, 0]}),
     ], heat(0.30, 0.66) + [cue("stamp", 0.20, "shaft", (170, 790), size=120, n=5), cue("shards", 0.20, "shaft", (170, 780), n=6, col="6a4e36"), cue("shards", 0.34, "shaft", (170, 780), n=9, col="6a4e36"), cue("chips", 0.34, "shaft", (180, 760), n=6), cue("shake", 0.34, size=4), cue("burst", 0.46, "shaft", (400, 760), size=150)], impact=0.50, fx="buff")
     # up over his own head in one fist, and down over the edge; the point goes into the stones and what it breaks off goes on
     s.move("Pick Over the Rim", "pick", 1.75, [
-        K(0.12, "io", b=N(5, 4, (500, 640), 96)), K(0.34, "io", b=N(-9, 5, (676, 176), -150)), K(0.43, "lin", b=N(-10, 5, (682, 168), -156)), K(0.525, "heave", b=N(17, -3, (252, 640), 62)), K(0.56, "out", b=N(19, -2, (250, 690), 84)),
+        K(0.12, "io", b=N(5, 4, (560, 650), 96)), K(0.23, "lin", b=N(-3, 5, (790, 480), 176)), K(0.34, "io", b=N(-9, 5, (676, 176), -150)), K(0.43, "lin", b=N(-10, 5, (682, 168), -156)), K(0.525, "heave", b=N(17, -3, (252, 640), 62)), K(0.56, "out", b=N(19, -2, (250, 690), 84)),
         K(0.70, "lin", b=N(19, -1, (250, 690), 84)), K(0.76, "snap", b=N(13, 2, (300, 640), 60)), K(0.95, "io", b=HOME),
     ], [cue("chips", 0.16, "forearm_n", (700, 600), till=0.44, every=0.05, n=2, hard=0.3, way=[0, 1]), cue("stamp", 0.545, "floor", (290, 0), size=330, n=14), cue("sparks", 0.545, "pick", (330, 730), n=26, way=[1, -0.8], hard=1.4), cue("shake", 0.545, size=8), send("hurl", "pick", (320, 740), 0.24, col="8b8f96", n=8, high=46.0, big=1.3), send("along", "floor", (300, 0), 0.24, of="dust", hard=1.2)],
-        impact=0.625, fx="pierce", edge={"bone": "pick", "from": 0.0}, big=True)
+        impact=0.625, fx="pierce", edge={"bone": "pick", "from": 0.0}, big=True, back=(0.20, 0.505, "n"))
     # he leans off the hole to let it out. It has been waiting under him: it comes up brown and then red, and goes over the edge toward you
     s.move("Heat Rolls Up", "heat", 2.3, [
         K(0.22, "io", b=N(-11, 8, (566, 640), 100), s={"torso": [-16, -10]}), K(0.34, "lin", b=N(-12, 10, (568, 636), 100), s={"torso": [-18, -12]}), K(0.44, "snap", b=N(-14, -8, (572, 628), 100), s={"torso": [-22, -14]}), K(0.72, "lin", b=N(-14, -6, (572, 628), 100), s={"torso": [-22, -14]}), K(0.95, "io", b=HOME, s=Z),
-    ], heat(0.16, 0.42, 0.03) + [cue("burst", 0.43, "shaft", (380, 750), size=270), cue("flame", 0.44, "shaft", (300, 770), till=0.66, every=0.03, size=130, way=[0.6, -1]), cue("flame", 0.45, "shaft", (480, 770), till=0.66, every=0.03, size=120), cue("smoke", 0.45, "shaft", (330, 730), till=0.70, every=0.022, size=230, way=[1, -0.35], go=180, **{"for": 1.7}), cue("shake", 0.43, size=5, **{"for": 0.5}),
+    ], heat(0.16, 0.42, 0.03) + [*[cue("flame", 0.40 + 0.012 * abs(i - 2), "shaft", (250 + 78 * i, 800), till=0.68, every=0.03, size=[90, 130, 170, 140, 100][i], way=[0.15, -1]) for i in range(5)], cue("smoke", 0.45, "shaft", (330, 730), till=0.70, every=0.022, size=230, way=[1, -0.35], go=180, **{"for": 1.7}), cue("shake", 0.43, size=5, **{"for": 0.5}),
         send("gust", "shaft", (300, 740), 0.40, of="smoke", hard=1.4), send("along", "shaft", (180, 800), 0.40, of="fire", hard=0.8)], impact=0.64, fx="hex_all")
     # a chain with a hook on it goes over all their heads; it finds the one at the back; and he hauls, hand over hand, as he hauled ore
     s.move("Hoist Chain", "hoist", 2.3, [
@@ -372,17 +372,17 @@ def firstbreaker():
     ], heat(0.24, 0.6, 0.05) + [cue("shards", 0.28, "shaft", (180, 780), n=5, col="6a4e36"), cue("chips", 0.30, "torso", (560, 500), till=0.55, every=0.05, n=3, hard=0.4, way=[0, 1]), cue("shake", 0.50, size=4), cue("stamp", 0.52, "floor", (120, 0), size=300, n=8)], impact=0.52, fx="ward")
     # the pick hooked under the ice on the rim and wrenched up; it leaves as splinters, and the hole goes off under them as they fly
     s.move("Frost from the Rim, Fire from Below", "both", 2.0, [
-        K(0.18, "io", b=N(9, 5, (396, 700), 60)), K(0.30, "in", b=N(14, 7, (330, 716), 40)), K(0.38, "lin", b=N(14, 7, (330, 716), 38)), K(0.47, "snap", b=N(-10, -10, (300, 410), -40)), K(0.68, "lin", b=N(-9, -9, (300, 414), -40)), K(0.95, "io", b=HOME),
-    ], [cue("chips", 0.44, "shaft", (250, 770), n=26, hard=1.6, way=[0.8, -1], spread=0.9), cue("cold", 0.44, "shaft", (250, 760), size=260, way=[0.6, -1]), send("frost", "shaft", (230, 740), 0.28, hard=1.2, n=7, high=-70.0), cue("burst", 0.50, "shaft", (380, 750), size=230), cue("shake", 0.46, size=7), cue("flame", 0.64, "foe", (0, 4), size=140), cue("flame", 0.655, "foe", (-30, 3), size=90), cue("embers", 0.64, "foe", (0, -10), n=18)],
+        K(0.18, "io", b=N(9, 5, (396, 700), 60)), K(0.30, "in", b=N(14, 7, (330, 716), 40)), K(0.38, "lin", b=N(14, 7, (330, 716), 38)), K(0.47, "snap", b=N(-10, -12, (372, 560), -12)), K(0.68, "lin", b=N(-9, -11, (372, 562), -12)), K(0.95, "io", b=HOME),
+    ], [cue("chips", 0.44, "shaft", (250, 770), n=26, hard=1.6, way=[0.8, -1], spread=0.9), cue("cold", 0.44, "shaft", (250, 760), size=260, way=[0.6, -1]), send("frost", "shaft", (230, 740), 0.28, hard=1.2, n=7, high=-70.0), *[cue("flame", 0.49 + 0.01 * abs(i - 1), "shaft", (280 + 100 * i, 800), till=0.62, every=0.03, size=[110, 160, 120][i], way=[0.3, -1]) for i in range(3)], cue("shake", 0.46, size=7), cue("flame", 0.64, "foe", (0, 4), size=140), cue("flame", 0.655, "foe", (-30, 3), size=90), cue("embers", 0.64, "foe", (0, -10), n=18)],
         impact=0.62, fx="pierce", big=True, edge={"bone": "none"})
     # all of him. For one moment he is out to the hips and as tall as the headframe; and both fists come down on the rim, and he goes back
-    UP = s.to(N(-10, -9, (640, 206), -100), "f", (140, 236))
-    DOWN = s.to(N(20, 6, (470, 706), 92), "f", (118, 706))
+    UP = s.to(N(-10, -9, (700, 250), -130), "f", (120, 300))
+    DOWN = s.to(N(20, 6, (400, 716), 70), "f", (118, 706))
     s.move("Out of the Shaft", "rise", 2.5, [
-        K(0.14, "io", b=s.to(N(9, 10, (560, 690), 100), "f", (166, 700)), s={"torso": [0, 34]}), K(0.20, "lin", b=s.to(N(9, 10, (560, 690), 100), "f", (166, 700)), s={"torso": [0, 38]}), K(0.37, "io", b=UP, s={"torso": [0, -96]}), K(0.46, "lin", b=UP, s={"torso": [0, -102]}), K(0.545, "heave", b=DOWN, s={"torso": [16, -4]}), K(0.57, "out", b=M(DOWN, torso=22, head=8), s={"torso": [18, 10]}),
+        K(0.14, "io", b=s.to(N(9, 10, (560, 690), 100), "f", (166, 700)), s={"torso": [0, 34]}), K(0.20, "lin", b=s.to(N(9, 10, (560, 690), 100), "f", (166, 700)), s={"torso": [0, 38]}), K(0.37, "io", b=UP, s={"torso": [0, -62]}), K(0.46, "lin", b=UP, s={"torso": [0, -66]}), K(0.545, "heave", b=DOWN, s={"torso": [16, -4]}), K(0.57, "out", b=M(DOWN, torso=22, head=8), s={"torso": [18, 10]}),
         K(0.74, "lin", b=M(DOWN, torso=22, head=5), s={"torso": [18, 10]}), K(0.96, "io", b=HOME, s=Z),
     ], heat(0.10, 0.50, 0.025) + [cue("burst", 0.30, "shaft", (430, 750), size=260), cue("shards", 0.32, "shaft", (300, 780), n=12, col="6a4e36", hard=1.4), cue("chips", 0.36, "torso", (560, 480), n=16, hard=1.0), cue("stamp", 0.55, "floor", (240, 0), size=520, n=20), cue("shards", 0.55, "shaft", (200, 780), n=16, col="6a4e36", hard=1.6), cue("shake", 0.55, size=14, **{"for": 0.55}),
-        send("along", "floor", (300, 0), 0.34, of="fire", hard=1.2), cue("flame", 0.70, "foe", (0, 4), size=120), cue("embers", 0.70, "foe", (0, -10), n=14)], impact=0.69, fx="quake")
+        send("along", "floor", (300, 0), 0.34, of="fire", hard=1.2), cue("flame", 0.70, "foe", (0, 4), size=120), cue("embers", 0.70, "foe", (0, -10), n=14)], impact=0.69, fx="quake", back=(0.24, 0.49, "n"))
     return s.d
 
 
@@ -396,23 +396,23 @@ def anvil_titan():
     HIT = lambda n, t, hard=1.2, big=0: [cue("sparks", t, "floor", (190, -430), n=n, way=[0.8, -1], hard=hard), cue("sparks", t, "floor", (210, -430), n=n // 2, way=[-0.3, -1], hard=hard), cue("light", t, "floor", (190, -440), size=700, e="fire", hard=hard * 1.6, **{"for": 0.25}), cue("shake", t, size=3 + 4 * hard)]
     OUTW = 1.0 if foe_elbow("anvil_titan", "n") < 0 else -1.0      # brought down in front, the elbow is behind and below, not across its face
     FREE = dict(upperarm_f=-26, forearm_f=-30, hand_f=0)      # the other hand is out of the way
-    LAID = lambda t, h, up=0, way=0: M(T(t, h, (424, 694 - up), way, bend=OUTW), FREE)      # the haft level, its face flat on the iron
+    LAID = lambda t, h, up=0, way=0: M(T(t, h, (424, 712 - up), way, bend=OUTW), FREE)      # the haft level, its face flat on the iron
     TOP = lambda t, h, x=560, y=16, way=-150: T(t, h, (x, y), way)      # straight up
     OVER = lambda t, h: M(T(t, h, (90, 330), -60, bend=OUTW), FREE)      # on its way over
     INFRONT = lambda a, b: [[a, b, {"@hammer": 12.5, "@hand_n": 12.7, "@forearm_n": 12.6}]]
     # tap. tap. It is finding the place
     s.move("Tap the Anvil", "tap", 1.8, [
-        K(0.14, "io", b=M(TOP(2, 5, 480, 40, -100), FREE)), K(0.22, "io", b=OVER(4, 7)), K(0.29, "in", b=LAID(9, 9)), K(0.33, "out", b=LAID(8, 8, 60, -14)), K(0.43, "io", b=LAID(3, 6, 230, -44)), K(0.48, "lin", b=LAID(3, 6, 236, -46)), K(0.555, "in", b=LAID(11, 8)), K(0.66, "lin", b=LAID(11, -4)), K(0.76, "io", b=OVER(4, 0)), K(0.86, "io", b=TOP(0, 2, 520, 30, -130)), K(0.96, "io", b=HOME),
+        K(0.14, "io", b=M(TOP(2, 5, 480, 40, -100), FREE)), K(0.22, "io", b=OVER(4, 7)), K(0.29, "in", b=LAID(9, 9)), K(0.33, "out", b=LAID(8, 8, 60, -14)), K(0.43, "io", b=LAID(5, 6, 150, -34)), K(0.48, "lin", b=LAID(5, 6, 156, -36)), K(0.555, "in", b=LAID(11, 8)), K(0.66, "lin", b=LAID(11, -4)), K(0.76, "io", b=OVER(4, 0)), K(0.86, "io", b=TOP(0, 2, 520, 30, -130)), K(0.96, "io", b=HOME),
     ], HIT(10, 0.29, 0.8) + HIT(20, 0.555, 1.1) + [cue("arc", 0.56, "floor", (200, -430), to=[330, -300], to_on="floor"), send("lightning", "floor", (200, -430), 0.06, hard=0.8)], impact=0.61, fx="crush", edge={"bone": "none"}, z=INFRONT(0.17, 0.82), top=0.43)
     # everything it has. The arm goes up past where it was made to go, stays, and all of it comes down after the hammer
     s.move("The Full Blow", "full_blow", 2.2, [
         K(0.10, "io", b=T(5, 6, (610, 250), 176)), K(0.30, "io", b=M(T(-13, 6, (690, 70), -160), FREE)), K(0.36, "lin", b=M(T(-13, 6, (690, 70), -162), FREE)), K(0.42, "io", b=M(T(-17, 8, (710, 52), 176), FREE)), K(0.485, "lin", b=M(T(-17, 8, (710, 52), 174), FREE)), K(0.515, "in", b=M(TOP(-6, 4, 430, 0, -110), FREE)), K(0.54, "lin", b=OVER(9, 0)), K(0.565, "lin", b=LAID(17, -2)), K(0.585, "out", b=LAID(19, 3)),
-        K(0.605, "snap", b=LAID(13, -2, 54, -12)), K(0.71, "lin", b=LAID(14, -3, 40, -8)), K(0.80, "io", b=OVER(5, 0)), K(0.88, "io", b=TOP(0, 2, 520, 30, -130)), K(0.97, "io", b=HOME),
-    ], [cue("arc", 0.30, "spike", (490, -30), till=0.50, every=0.045, to=[560, 200], to_on="spike", **{"for": 0.08})] + HIT(60, 0.565, 1.9) + [cue("burst", 0.565, "floor", (200, -430), size=210), cue("stamp", 0.565, "floor", (260, 0), size=560, n=18), cue("shake", 0.56, size=14, **{"for": 0.5}), send("lightning", "floor", (200, -430), 0.05, hard=1.5), send("fire", "floor", (200, -430), 0.20, hard=1.2), cue("smoke", 0.60, "floor", (170, -480), size=220)],
+        K(0.605, "snap", b=LAID(14, -2, 20, -5)), K(0.71, "lin", b=LAID(16, -3, 8, -2)), K(0.80, "io", b=OVER(5, 0)), K(0.88, "io", b=TOP(0, 2, 520, 30, -130)), K(0.97, "io", b=HOME),
+    ], [cue("arc", 0.30, "spike", (490, -30), till=0.50, every=0.045, to=[560, 200], to_on="spike", **{"for": 0.08})] + HIT(60, 0.565, 1.9) + [cue("burst", 0.59, "floor", (200, -440), size=110), cue("stamp", 0.565, "floor", (260, 0), size=560, n=18), cue("shake", 0.56, size=14, **{"for": 0.5}), send("lightning", "floor", (200, -430), 0.05, hard=1.5), send("fire", "floor", (200, -430), 0.20, hard=1.2), cue("smoke", 0.60, "floor", (170, -480), size=220)],
         impact=0.65, fx="crush", big=True, edge={"bone": "hammer", "from": 0.6}, z=INFRONT(0.515, 0.84))
     # head down, the hammer stood on its face before it, the other arm folded over: now it is the anvil
     s.move("Become the Anvil", "anvil", 2.0, [
-        K(0.12, "io", b=s.to(TOP(0, 4, 470, 30, -110), "f", (190, 640))), K(0.23, "io", b=s.to(T(4, 6, (120, 420), -40, bend=OUTW), "f", (200, 620))), K(0.36, "in", b=s.to(T(13, 14, (330, 480), 91, bend=OUTW), "f", (250, 560))), K(0.40, "snap", b=s.to(T(12, 13, (330, 472), 91, bend=OUTW), "f", (250, 556))), K(0.74, "lin", b=s.to(T(13, 14, (330, 474), 91, bend=OUTW), "f", (250, 558))),
+        K(0.12, "io", b=s.to(TOP(0, 4, 470, 30, -110), "f", (190, 640))), K(0.23, "io", b=s.to(T(4, 6, (120, 420), -40, bend=OUTW), "f", (200, 620))), K(0.36, "in", b=s.to(T(5, 15, (176, 530), 90, bend=OUTW), "f", (206, 486))), K(0.40, "snap", b=s.to(T(4, 14, (176, 526), 90, bend=OUTW), "f", (206, 482))), K(0.74, "lin", b=s.to(T(5, 15, (176, 529), 90, bend=OUTW), "f", (206, 485))),
         K(0.82, "io", b=T(4, 4, (110, 400), -50, bend=OUTW)), K(0.89, "io", b=TOP(0, 2, 510, 30, -130)), K(0.97, "io", b=HOME),
     ], [cue("sparks", 0.36, "torso", (330, 560), n=18, way=[1, -0.6]), cue("shake", 0.36, size=6), cue("steam", 0.37, "torso", (560, 640), size=210, way=[-1, -0.3], go=140), cue("steam", 0.37, "torso", (270, 640), size=190, way=[1, -0.2], go=140), cue("dust", 0.37, "floor", size=460), cue("steam", 0.52, "torso", (500, 470), size=110, way=[0, -1])], impact=0.37, fx="ward", z=INFRONT(0.17, 0.85))
     # the fist on its own breast, twice, the door in its belly drops, and the fire that drives it is let out
@@ -423,15 +423,15 @@ def anvil_titan():
         cue("shake", 0.52, size=8, **{"for": 0.6}), send("fire", "torso", (350, 750), 0.30, hard=1.1), send("lightning", "torso", (350, 750), 0.10, hard=1.0)], impact=0.66, fx="quake")
     # a rivet, held on the iron between two fingers; one blow from the side; it is across the room before the sound is
     s.move("Rivet", "rivet", 1.8, [
-        K(0.12, "io", b=s.to(TOP(1, 6, 480, 30, -110), "f", (122, 786))), K(0.22, "io", b=s.to(T(4, 9, (130, 420), -40, bend=OUTW), "f", (122, 786))), K(0.36, "io", b=s.to(T(-5, 9, (640, 640), -56, bend=OUTW), "f", (122, 780))), K(0.43, "lin", b=s.to(T(-6, 9, (650, 640), -60, bend=OUTW), "f", (122, 780))), K(0.50, "in", b=s.to(T(9, -4, (470, 700), -8, bend=OUTW), "f", (118, 780))), K(0.54, "out", b=s.to(T(13, -6, (400, 690), 6, bend=OUTW), "f", (60, 690))),
-        K(0.66, "lin", b=s.to(T(13, -6, (400, 690), 6, bend=OUTW), "f", (60, 690))), K(0.76, "io", b=T(4, 0, (110, 400), -50, bend=OUTW)), K(0.86, "io", b=TOP(0, 2, 510, 30, -130)), K(0.97, "io", b=HOME),
-    ], HIT(24, 0.50, 1.3) + [send("hurl", "floor", (330, -440), 0.12, col="d08a3c", n=1, high=8.0, big=1.5, last=True), cue("sparks", 0.57, "foe", (0, -100), n=20), cue("embers", 0.51, "floor", (300, -440), n=14, way=[1, -0.2], hard=1.2)], impact=0.575, fx="pierce", big=True, edge={"bone": "none"}, z=INFRONT(0.17, 0.82))
+        K(0.12, "io", b=s.to(TOP(1, 6, 480, 30, -110), "f", (122, 786))), K(0.22, "io", b=s.to(T(4, 9, (130, 420), -40, bend=OUTW), "f", (122, 786))), K(0.36, "io", b=s.to(T(-5, 9, (150, 250), -66, bend=OUTW), "f", (122, 780))), K(0.43, "lin", b=s.to(T(-6, 9, (154, 242), -68, bend=OUTW), "f", (122, 780))), K(0.50, "in", b=s.to(T(9, -4, (424, 712), 0, bend=OUTW), "f", (70, 740))), K(0.54, "out", b=s.to(T(13, -6, (424, 700), -3, bend=OUTW), "f", (50, 690))),
+        K(0.66, "lin", b=s.to(T(13, -6, (424, 702), -3, bend=OUTW), "f", (50, 690))), K(0.76, "io", b=T(4, 0, (110, 400), -50, bend=OUTW)), K(0.86, "io", b=TOP(0, 2, 510, 30, -130)), K(0.97, "io", b=HOME),
+    ], HIT(24, 0.50, 1.3) + [send("hurl", "floor", (200, -440), 0.12, col="d08a3c", n=1, high=90.0, big=1.5, last=True), cue("sparks", 0.57, "foe", (0, -100), n=20), cue("embers", 0.51, "floor", (300, -440), n=14, way=[1, -0.2], hard=1.2)], impact=0.575, fx="pierce", big=True, edge={"bone": "none"}, z=INFRONT(0.17, 0.82))
     # the beat it was made for, too fast for it. Three; it does not lift as high, it does not stop, and each of them goes into you
     ks, cs = [], []
     for i, (a, b) in enumerate(((0.16, 0.23), (0.34, 0.40), (0.49, 0.56))):
-        ks += [K(a, "io", b=M(T(-3 - 4 * i, 4, (250 + 60 * i, 170 - 60 * i), -70 - 14 * i, bend=OUTW), FREE)), K(b, "in", b=LAID(8 + 4 * i, 2)), K(b + 0.02, "snap", b=LAID(7 + 3 * i, 1, 50, -12))]
+        ks += [K(a, "io", b=M(T(-3 - 4 * i, 4, (110 + 14 * i, 310 - 34 * i), -62 - 3 * i, bend=OUTW), FREE)), K(b, "in", b=LAID(8 + 4 * i, 2)), K(b + 0.02, "snap", b=LAID(7 + 3 * i, 1, 50, -12))]
         cs += HIT(18 + 12 * i, b, 1.1 + 0.25 * i) + [cue("arc", b, "floor", (200, -430), to=[300, -700], to_on="floor"), dict(send("lightning", "floor", (200, -430), 0.05, hard=0.9 + 0.3 * i), **{"with": b + 0.045})]
-    s.move("Every Blow Is Plasma", "plasma", 2.3, [K(0.08, "io", b=M(TOP(0, 4, 470, 16, -110), FREE))] + ks + [K(0.72, "lin", b=LAID(12, 0, 46, -10)), K(0.80, "io", b=OVER(5, 0)), K(0.88, "io", b=TOP(0, 2, 510, 30, -130)), K(0.97, "io", b=HOME)], cs + [cue("burst", 0.56, "floor", (200, -430), size=180), cue("stamp", 0.565, "floor", (250, 0), size=420, n=12)], impact=0.605, hits=[0.275, 0.445, 0.605], fx="crush", big=True, edge={"bone": "none"}, top=0.16, z=INFRONT(0.11, 0.84))
+    s.move("Every Blow Is Plasma", "plasma", 2.3, [K(0.08, "io", b=M(TOP(0, 4, 470, 16, -110), FREE))] + ks + [K(0.72, "lin", b=LAID(14, 0, 12, -3)), K(0.80, "io", b=OVER(5, 0)), K(0.88, "io", b=TOP(0, 2, 510, 30, -130)), K(0.97, "io", b=HOME)], cs + [cue("burst", 0.585, "floor", (200, -440), size=100), cue("stamp", 0.565, "floor", (250, 0), size=420, n=12)], impact=0.605, hits=[0.275, 0.445, 0.605], fx="crush", big=True, edge={"bone": "none"}, top=0.16, z=INFRONT(0.11, 0.84))
     return s.d
 
 

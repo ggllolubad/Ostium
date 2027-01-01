@@ -31,7 +31,9 @@ void fragment() {
 		s = vec4(0.0);
 		for (int i = 0; i < 9; i++) { s += cell(UV + (vec2(float(i % 3), float(i / 3)) - 1.0) * fp * 0.33, floor(frame)) / 9.0; }
 	}
-	float a = s.a * fade;
+	// what flew out of the simulation's box thins before the box ends: it was cut off in a straight line (2026-12-31)
+	float in_box = smoothstep(0.0, 0.07, UV.x) * smoothstep(0.0, 0.07, 1.0 - UV.x) * smoothstep(0.0, 0.06, UV.y) * smoothstep(0.0, 0.03, 1.0 - UV.y);
+	float a = s.a * in_box * fade;
 	if (a < 0.01) { discard; }
 	vec2 n = (s.rg - 0.5) * 2.0;
 	n *= vec2(flip, flip_y);

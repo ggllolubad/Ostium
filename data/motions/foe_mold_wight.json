@@ -888,17 +888,17 @@
     "t": 0.8,
     "e": "io",
     "b": {
-     "torso": 4,
-     "head": -6,
-     "jaw": 8,
-     "upperarm_f": 33.9,
-     "forearm_f": -97.9,
-     "upperarm_n": -5.6,
-     "forearm_n": -0.2
+     "torso": 6,
+     "head": 4,
+     "jaw": 4,
+     "upperarm_f": 131.7,
+     "forearm_f": -127.7,
+     "upperarm_n": -1.5,
+     "forearm_n": -25.7
     },
     "pel": [
      0,
-     6
+     10
     ]
    },
    {
