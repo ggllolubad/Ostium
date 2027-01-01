@@ -146,10 +146,16 @@ def church_door(sc, spp):
     """the church as the game shows it (bake.py church), its great door open: only what the open door changes, melting out into the picture that is there; the doorway is left clear -> church_great.webp"""
     import great_door as G, render
     old = np.asarray(Image.open(os.path.join(ROOT, 'assets/art/hub/rooms/church_table/room.webp')).convert('RGB'), np.float32) / 255; k = old.shape[1] / 1920
-    G.opened(open=.84); S = RC.build(); S.lamp((0, 1.5, RZ - .75), '#8f7dff', 2.6, .5, 8, .32); S.lamp((0, .45, RZ - 1.7), '#8f7dff', 1.5, .4, 7, .40)      # it throws its light on its arch and over the floor before it, and its leaves stand in the jambs: without them it read as a window (round 4)
+    G.opened(open=.84); Sc = RC.Scene
+    class Alone(Sc):                                  # nobody kneels with his ear to a door that stands open
+        def figure(s, *a, **k): pass
+    RC.Scene, ks, RC.keeper_shadow = Alone, RC.keeper_shadow, lambda *a, **k: None
+    try: S = RC.build()
+    finally: RC.Scene, RC.keeper_shadow = Sc, ks
+    S.lamp((0, 1.5, RZ - .75), '#8f7dff', 2.6, .5, 8, .32); S.lamp((0, .45, RZ - 1.7), '#8f7dff', 1.5, .4, 7, .40)      # it throws its light on its arch and over the floor before it, and its leaves stand in the jambs: without them it read as a window (round 4)
     im = S.shot(sc, None, spp=spp).astype(np.float32); x0, y0, vs, VW, VH = S.view; im = cv2.resize(im, (old.shape[1], old.shape[0]), interpolation=cv2.INTER_AREA); up = lambda m: cv2.resize(m.astype(np.float32), (old.shape[1], old.shape[0]), interpolation=cv2.INTER_AREA)
     ids = {t: i for i, t in enumerate(S.tags)}; op = up(S.g['tag'] == ids['opens_great']); d = cv2.GaussianBlur(np.abs(im - old).max(-1), (0, 0), 3 * k); c = S.stage(A((0, 1.3, RZ))); cx, cy = (c[0] - x0) * k, (c[1] - y0) * k; m = S.stage(A((1, 1.3, RZ)))[0] - c[0]
-    yy, xx = np.mgrid[:old.shape[0], :old.shape[1]]; r = np.hypot((xx - cx) / (m * 2.05 * k), (yy - cy) / (m * np.where(yy > cy, 3.3, 2.35) * k)); al = 1 - np.clip((r - .74) / .26, 0, 1); al = al * al * (3 - 2 * al); al = np.where(op > .02, 1 - op, al); ys, xs = np.nonzero(al > .003); a, b, e, f = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    yy, xx = np.mgrid[:old.shape[0], :old.shape[1]]; r = np.hypot((xx - cx) / (m * 2.05 * k), (yy - cy) / (m * np.where(yy > cy, 2.72, 2.35) * k)); al = 1 - np.clip((r - .74) / .26, 0, 1); al = al * al * (3 - 2 * al); al = np.where(op > .02, 1 - op, al); ys, xs = np.nonzero(al > .003); a, b, e, f = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
     save(im[b:f, a:e], 'church_great', al[b:f, a:e], 92); oy, ox = np.nonzero(op > .5); u = lambda v, o: round(float(v / k + o), 1); P_ = cv2.convexHull(np.stack([ox, oy], 1).astype(np.int32))[:, 0]
     json.dump(dict(at=[u(a, x0), u(b, y0)], size=[round((e - a) / k, 1), round((f - b) / k, 1)], swirl=[u(ox.min(), x0), u(oy.min(), y0), round(float(ox.max() - ox.min()) / k, 1), round(float(oy.max() - oy.min()) / k, 1)], poly=[[u(p[0], x0), u(p[1], y0)] for p in P_]), open(os.path.join(OUT, 'church_great.json'), 'w'))
 
