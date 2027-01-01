@@ -235,71 +235,71 @@
     "t": 0.34,
     "e": "io",
     "b": {
-     "torso": -15,
-     "head": 4,
-     "yoke": -16
+     "torso": 13,
+     "head": 6,
+     "yoke": 15
     },
     "pel": [
      -16,
-     9
+     18
     ],
-    "lean": -4
+    "lean": -2
    },
    {
     "t": 0.43,
     "e": "lin",
     "b": {
-     "torso": -16,
-     "head": 4,
-     "yoke": -18
+     "torso": 14,
+     "head": 6,
+     "yoke": 17
     },
     "pel": [
      -17,
-     9
+     19
     ],
-    "lean": -4
+    "lean": -2
    },
    {
     "t": 0.53,
     "e": "in",
     "b": {
-     "torso": 15,
-     "head": -3,
-     "yoke": 16
+     "torso": -5,
+     "head": -6,
+     "yoke": -15
     },
     "pel": [
      20,
-     16
+     6
     ],
-    "lean": 6
+    "lean": 5
    },
    {
     "t": 0.59,
     "e": "out",
     "b": {
-     "torso": 19,
-     "head": -4,
-     "yoke": 24
+     "torso": -9,
+     "head": -8,
+     "yoke": -24
     },
     "pel": [
      22,
-     18
+     2
     ],
-    "lean": 7
+    "lean": 5
    },
    {
     "t": 0.72,
     "e": "lin",
     "b": {
-     "torso": 16,
-     "head": -3,
-     "yoke": 18
+     "torso": -7,
+     "head": -7,
+     "yoke": -19
     },
     "pel": [
      20,
-     17
+     4
     ],
-    "lean": 6
+    "lean": 4
    },
    {
     "t": 0.95,

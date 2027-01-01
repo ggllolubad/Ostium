@@ -84,9 +84,9 @@
      "leg_fn_1": -84,
      "leg_fn_2": 20,
      "leg_fn_3": -6,
-     "leg_ff_1": -34,
-     "leg_ff_2": 50,
-     "leg_ff_3": 10
+     "leg_ff_1": -74,
+     "leg_ff_2": 14,
+     "leg_ff_3": -4
     },
     "pel": [
      14,
@@ -127,12 +127,12 @@
      "jaw": 14,
      "ears": -36,
      "beam": 12,
-     "leg_fn_1": -40,
-     "leg_fn_2": 60,
-     "leg_fn_3": 16,
-     "leg_ff_1": -82,
-     "leg_ff_2": 18,
-     "leg_ff_3": -6
+     "leg_fn_1": -84,
+     "leg_fn_2": 20,
+     "leg_fn_3": -6,
+     "leg_ff_1": -74,
+     "leg_ff_2": 14,
+     "leg_ff_3": -4
     },
     "pel": [
      18,

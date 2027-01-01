@@ -218,31 +218,31 @@
     },
     "pel": [
      14,
-     4
+     1
     ]
    },
    {
     "t": 0.6,
     "e": "out",
     "b": {
-     "spine_1": 24,
-     "spine_2": 15,
+     "spine_1": 22,
+     "spine_2": 14,
      "neck": 18,
      "head": -6,
      "jaw": 10,
      "shaft": 22,
-     "leg_fn_1": 62.2,
-     "leg_fn_2": -91.8,
-     "leg_fn_3": 7.2,
-     "leg_ff_1": 53.9,
-     "leg_ff_2": -85.2,
-     "leg_ff_3": 8.8,
-     "leg_hn_1": -24,
-     "leg_hf_1": -24
+     "leg_fn_1": 57.8,
+     "leg_fn_2": -93.6,
+     "leg_fn_3": 8.8,
+     "leg_ff_1": 50.1,
+     "leg_ff_2": -87.0,
+     "leg_ff_3": 10.0,
+     "leg_hn_1": -22,
+     "leg_hf_1": -22
     },
     "pel": [
-     16,
-     6
+     15,
+     2
     ]
    },
    {
@@ -266,7 +266,7 @@
     },
     "pel": [
      14,
-     4
+     1
     ]
    },
    {
@@ -792,96 +792,96 @@
     "t": 0.38,
     "e": "in",
     "b": {
-     "spine_1": 18,
-     "spine_2": 12,
+     "spine_1": 22,
+     "spine_2": 14,
      "neck": 10,
      "head": -4,
      "jaw": 6,
-     "shaft": 10,
+     "shaft": 14,
      "leg_fn_1": 57.8,
      "leg_fn_2": -93.6,
      "leg_fn_3": 8.8,
      "leg_ff_1": -5.5,
      "leg_ff_2": -12.0,
      "leg_ff_3": 2.4,
-     "leg_hn_1": -18,
-     "leg_hf_1": -18
+     "leg_hn_1": -22,
+     "leg_hf_1": -22
     },
     "pel": [
      10,
-     3
+     0
     ]
    },
    {
     "t": 0.47,
     "e": "in",
     "b": {
-     "spine_1": 15,
-     "spine_2": 10,
+     "spine_1": 21,
+     "spine_2": 13,
      "neck": 6,
      "head": -2,
      "jaw": 4,
-     "shaft": 10,
+     "shaft": 14,
      "leg_fn_1": -5.5,
      "leg_fn_2": -12.0,
      "leg_fn_3": 2.4,
      "leg_ff_1": 50.1,
      "leg_ff_2": -87.0,
      "leg_ff_3": 10.0,
-     "leg_hn_1": -15,
-     "leg_hf_1": -15
+     "leg_hn_1": -21,
+     "leg_hf_1": -21
     },
     "pel": [
      13,
-     3
+     0
     ]
    },
    {
     "t": 0.56,
     "e": "in",
     "b": {
-     "spine_1": 20,
-     "spine_2": 13,
+     "spine_1": 22,
+     "spine_2": 14,
      "neck": 12,
      "head": -4,
      "jaw": 8,
-     "shaft": 10,
+     "shaft": 14,
      "leg_fn_1": 57.8,
      "leg_fn_2": -93.6,
      "leg_fn_3": 8.8,
      "leg_ff_1": -5.5,
      "leg_ff_2": -12.0,
      "leg_ff_3": 2.4,
-     "leg_hn_1": -20,
-     "leg_hf_1": -20
+     "leg_hn_1": -22,
+     "leg_hf_1": -22
     },
     "pel": [
      16,
-     4
+     0
     ]
    },
    {
     "t": 0.66,
     "e": "in",
     "b": {
-     "spine_1": 16,
-     "spine_2": 10,
+     "spine_1": 21,
+     "spine_2": 13,
      "neck": 8,
      "head": -2,
      "jaw": 4,
-     "shaft": 10,
+     "shaft": 14,
      "leg_fn_1": -5.5,
      "leg_fn_2": -12.0,
      "leg_fn_3": 2.4,
      "leg_ff_1": 50.1,
      "leg_ff_2": -87.0,
      "leg_ff_3": 10.0,
-     "leg_hn_1": -16,
-     "leg_hf_1": -16
+     "leg_hn_1": -21,
+     "leg_hf_1": -21
     },
     "pel": [
      16,
-     3
+     0
     ]
    },
    {

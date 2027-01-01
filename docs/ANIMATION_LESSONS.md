@@ -117,6 +117,12 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 68 | What is drawn rearing has to be let down on its feet by hand | grader, the Dray Horse, worst of thirty: a foreleg folded over its back | the legs are held where they are drawn, and hers are drawn in the air | | `"free": true`, the hind legs turned back by as much as the loins, the forelegs swung under | 1 |
 | 69 | Molten metal, wine, a hand of water: one body, drawn; not a splash in another colour | grader, the Crucible twice: "scrambled egg" | the water pictures are foam and drops | drops and spray | tool: `molten_fx.gd` (`pour`, `molten`, `flood`, `grasp`) | 2 |
 | 70 | Look for the cause in what the player adds (steps, second hands, the floor, the run) before the keys are changed a second time | me: sow, warden, horse, each mended twice in the keys for nothing | the drawing tool shows the keys alone | | play it beside the sheet: if they differ, it is the player | 3 |
+| 71 | No knee goes under the floor while it runs up | `blow_check`, a third of the thirty | the hips sank by the step, and nobody asked where the knee came | a knee that kneels | tool: after the feet are planted the hips rise, in the same frame, until every knee is clear; `"short"` gives more and shorter steps | 12 |
+| 72 | What is drawn behind a figure stands outside the figure's own group | grader, the Matron's steam, the Firstbreaker's fire: "torn paper" | inside the group it was cut by the figure's own edge and blended twice | | tool: `_behind` puts it beside the body | 2 |
+| 73 | A cue hung on a part that does not exist is silent | me: sparks of the Storm Catcher, Confessor and Iron Bull had never been seen by anyone | no one was told | | check CUE in `blow_check.gd`; `on: "root"` is allowed | 3 |
+| 74 | A check plays it as the fight does, run-up and all | me: clips clean standing, knees in the floor in the room | the check stood the figure at the foe | | `blow_check.gd` runs up 300 px | 1 |
+| 75 | A shape people know (a hand, a tongue, a cloth) is drawn as that shape, not out of tubes | grader, the Matron: "an anchor" | I joined round lines and hoped | rope, chain | tool: a shader of its own (`fx_water_hand`) | 2 |
+| 76 | A shader is compiled before it is filmed | me: the hand of water failed to compile (`a ? b : c ? d : e` is not allowed in Godot), so nothing was there, and nothing said so in the film | the error stands in a log nobody reads | | check: `tests/shaders_check.gd`, in the gate (SHADER ERROR fails it) | 1 |
 
 ## 3. Log
 

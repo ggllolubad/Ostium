@@ -24,6 +24,7 @@ void fragment() {
 	float mid = H * 0.74;
 	float d = min(p.y - (mid - up), (mid + dn) - p.y);
 	float a = smoothstep(-0.8, 0.8, d) * step(0.0, s);
+	a *= smoothstep(3.0, 9.0, up + dn);      // run dry it is gone, and its line with it
 	if (a < 0.01) { discard; }
 	float v = clamp((p.y - (mid - up)) / max(up + dn, 1.0), 0.0, 1.0);
 	// its own light: hottest along the crest and at the front

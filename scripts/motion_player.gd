@@ -788,7 +788,8 @@ func _pace_out(c: Dictionary, far: float) -> void:
 	act.tail = maxf(0.0, float(d[3]) - 0.985)
 	act.dash = d
 func _steps_for(far: float, home := false) -> int:      # never longer than its legs can stand apart; shorter going back, for it goes backward
-	return clampi(int(ceil(absf(far) / (_leg * float(way.get("step", 0.95)) * (0.80 if home else 1.08)) - 0.05)), 1, 16)
+	var short := float(act.clip.get("short", 1.0)) if not act.is_empty() else 1.0      # "short": 0.5 in a clip: half as long, twice as many (he carries a wall with him, or a skirt hides her knees)
+	return clampi(int(ceil(absf(far) / (_leg * float(way.get("step", 0.95)) * (0.80 if home else 1.08) * short) - 0.05)), 1, 16)
 
 func _stride_out(c: Dictionary, d: Array, far: float, go: float, back: float) -> Vector2:
 	var there := back <= 0.0
@@ -1520,6 +1521,12 @@ func apply(rig: BoneRig, delta: float) -> void:
 			sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
 		elif plant and not free and not legs.is_empty():      # a beast leans its weight from the hind feet to the fore and back, on hooves that stay where they are (2026-12-31)
 			var trunk := _drop_root(rig)
+			if pose.pel.y > 0.0 and _knee > 0.0:
+				_knee = minf(_knee, pose.pel.y)
+				pose.pel.y -= _knee
+			else:
+				_knee = 0.0
+			_sunk = pose.pel.y if not act.is_empty() else 0.0
 			if trunk != "":
 				sh[trunk] = sh.get(trunk, Vector2.ZERO) + Vector2(pose.pel.x, pose.pel.y if not act.is_empty() else (clampf(pose.pel.y, 0.0, 14.0) if not hit.is_empty() else 0.0))      # (until 2026-12-31 a beast's crouch and spring were written in its blows and nothing moved: it has no pelvis)
 	if pose.drop > 0.0:
@@ -1543,7 +1550,25 @@ func apply(rig: BoneRig, delta: float) -> void:
 		# no catch-up step while a blow lands and is held; the feet settle in the recovery
 		var mid_action: bool = not act.is_empty() and float(act.t) / float(act.clip.dur) < 0.85 and not act.clip.get("steps", false)
 		var up: Array = act.clip.get("lift", []) if not act.is_empty() else []   # legs a clip moves itself while the rest stand ("lift": ["leg_fn_1"])
-		Motion.plant_feet(rig, legs if up.is_empty() else legs.filter(func(l): return not up.has(l[0])), _step_feet(rig, pose, delta, mid_action), _shin_ends)
+		var stand_at := _step_feet(rig, pose, delta, mid_action)
+		Motion.plant_feet(rig, legs if up.is_empty() else legs.filter(func(l): return not up.has(l[0])), stand_at, _shin_ends)
+		if _sunk > 0.5 and up.is_empty():      # a knee has no room under it: the hips come up by as much, in the same frame, and the feet stay where they are
+			var low_y: float = rig.offset.y + (rig.ground() + 4.0) * rig.ds
+			for again in 3:
+				var under := 0.0
+				for l in legs:
+					for i in 2:
+						if rig.bones().has(l[i]):
+							under = maxf(under, _low_of(rig, String(l[i])) - low_y)
+				if under < 0.5:
+					break
+				var top_ := "pelvis" if rig.bones().has("pelvis") else _drop_root(rig)
+				if top_ == "":
+					break
+				var rise := minf(under / rig.ds * 1.1, _sunk)
+				_sunk -= rise
+				rig.shifts[top_] = (rig.shifts.get(top_, Vector2.ZERO) as Vector2) - Vector2(0.0, rise)
+				Motion.plant_feet(rig, legs, stand_at, _shin_ends)
 		_roll_feet(rig)
 	else:
 		feet = {}
@@ -2149,8 +2174,13 @@ func _floor_props(rig: BoneRig) -> void:
 				kneed = maxf(kneed, _low_of(rig, b) - lim2)
 				continue
 			worst = max(worst, _low_of(rig, b) - lim2)
+		if _sunk > 0.5 and _stands:      # and the knees of those whose ankles are drawn high, which the list above leaves out: a third of them knelt through the floor as they ran (2026-12-31)
+			for l in legs:
+				for i in 2:
+					if rig.bones().has(l[i]):
+						kneed = maxf(kneed, _low_of(rig, String(l[i])) - ground_y)
 		if kneed > 0.0:
-			_knee += minf(kneed / rig.ds, 9.0)
+			_knee += minf(kneed / rig.ds, 14.0)
 	var up := maxf(0.0, worst)
 	if not act.is_empty() and not legs.is_empty() and not rig.bones().has("pelvis") and String(act.get("name", "")) != "death":
 		up = minf(up, 6.0 * rig.ds)      # a beast lands on its paws: lifted for the two frames they take to fold, it hopped after every spring
@@ -2273,12 +2303,15 @@ func _knuckles(rig: BoneRig) -> void:
 		rig.angles[f[1]] = fa + way_ * hi
 
 ## The lowest point of a bone's opaque art on screen, as posed now.
+static func _is_leg(b: String) -> bool:
+	return b.begins_with("shin") or b.begins_with("thigh") or b.begins_with("leg_") or b.begins_with("foot")
+
 func _low_of(rig: BoneRig, b: String) -> float:
 	var xf: Transform2D = rig._root() * rig.bone_xform(b, {})
 	var low := -INF
 	for c in _art_corners(rig, b):
 		low = max(low, (xf * (c as Vector2)).y)
-	if _long_props.has(b) and low > rig.offset.y + (rig.ground() - 40.0) * rig.ds:
+	if (_long_props.has(b) or _is_leg(b)) and low > rig.offset.y + (rig.ground() - 40.0) * rig.ds:
 		# the corners of its box may lie under the floor while the thing itself does not (a crook, a leaning pole):
 		# ask the shape
 		low = -INF

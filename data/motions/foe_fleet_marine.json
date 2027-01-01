@@ -209,6 +209,10 @@
   "plant": true,
   "impact": 0.57,
   "fx": "ward",
+  "let_go": [
+   0.04,
+   0.5
+  ],
   "top": 0.26,
   "cues": [
    {

@@ -53,7 +53,12 @@ func _ask(key: String) -> void:
 			var hand := "hand_" + String(g.side)
 			if B.has(hand) and (g.get("in", []) as Array).is_empty():
 				palms.append([g, hand, rig.bone_xform(hand, {}).affine_inverse() * (rig.bone_xform(String(g.prop), {}) * (g.local as Vector2))])
+		for q in d.get(clip, {}).get("cues", []):
+			for f in ["on", "to_on"]:
+				if q.has(f) and not String(q[f]) in ["floor", "foe", "root"] and not rig.bones().has(q[f]):
+					print("CUE    %-24s %-14s %s hangs on \"%s\", which this figure has not" % [key, clip, q["do"], q[f]])
 		mp.play(clip)
+		mp.reach_px = 300.0 if mp.goes() else 0.0      # it runs up, as in the fight: what only goes wrong on the way there was not seen without (2026-12-31)
 		var deep := {}
 		var run := {}      # kind -> [frames in a row, worst, from]
 		var best := {}

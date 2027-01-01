@@ -957,6 +957,12 @@
   "impact": 0.52,
   "fx": "heal",
   "top": 0.22,
+  "lift": [
+   "leg_fn_1",
+   "leg_ff_1",
+   "leg_hn_1",
+   "leg_hf_1"
+  ],
   "cues": [
    {
     "do": "light",

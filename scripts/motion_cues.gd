@@ -21,6 +21,8 @@ static func at(v: UiUnit, c: Dictionary, foe: UiUnit = null) -> Vector2:
 	var B: Dictionary = v.bone.bones()
 	if on == "floor":
 		return v.position + v.floor_point() + Vector2(v.bone.offset.x - v.bone.base_offset.x, 0.0) + by
+	if on == "root" and not B.has("root") and q.size() == 2:      # a place of the picture that no bone carries: its frame, its ground (the sparks down the Storm Catcher's cable had never been drawn, 2026-12-31)
+		return v.position + v.sprite.position + v.bone._root() * Vector2(q[0], q[1])
 	if not B.has(on):
 		return Vector2.INF      # a path's figure that does not carry it
 	var p := Vector2(q[0], q[1]) if q.size() == 2 else Vector2(B[on].pivot[0], B[on].pivot[1])
@@ -58,10 +60,12 @@ static func _inside(v: UiUnit, L: Node, rim: float) -> Node:
 
 ## A place to draw in behind the whole figure ("behind": true), in the room's own px: what comes up out of the ground at his back (the Firstbreaker's shaft).
 static func _behind(v: UiUnit, L: Node) -> Node:
-	var at_ := v.bone.get_parent()
+	# beside the group the figure is drawn into, never in it: that group gives all it holds the figure's own hard edge, and steam and fire were torn paper in it (2026-12-31)
+	var drawn: Node = v.body if v.body != null else v.bone
+	var at_ := drawn.get_parent()
 	var n := Node2D.new()
 	at_.add_child(n)
-	at_.move_child(n, 0)
+	at_.move_child(n, drawn.get_index())
 	n.global_transform = (L as CanvasItem).get_global_transform()
 	n.get_tree().create_timer(4.0).timeout.connect(func(): if is_instance_valid(n): n.queue_free())
 	return n
@@ -108,7 +112,14 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"crown":      # something falls into water, or water onto the floor
 			Elements.crown(L, p if c.has("at") and String(c.get("on", "floor")) != "floor" else foot + Vector2(0, float((c.get("at", [0, 0]) as Array)[1]) * v.bone.ds), sz, 0.0, _wet(c))
 		"pour":      # over a lip, for "for" s, as thick as "size"; "of" bronze or wine (MoltenFx)
-			Molten.pour(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, fy, float(c.get("for", 0.5)), sz * v.bone.ds, way.x * 260.0 * hard, String(c.get("of", "bronze")))
+			Molten.pour(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, fy, float(c.get("for", 0.5)), sz * v.bone.ds, way.x * 260.0 * hard, String(c.get("of", "bronze")), at(v, {"on": "root", "at": c.into}) if c.has("into") else Vector2.INF)
+		"seam":      # a crack opens from here to a place `to` (rig px on the same bone), "for" s
+			var end := {"on": c.get("to_on", c.get("on", "floor")), "at": c.get("to", [0, 0])}
+			Molten.seam(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, func() -> Vector2: return at(v, end) if is_instance_valid(v) else Vector2.INF, float(c.get("for", 0.8)), float(c.get("w", 9.0)))
+		"streaks":      # it sweats: threads of water run down it from a seam "size" long, "long" far
+			Molten.streaks(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, float(c.get("for", 1.2)), sz * v.bone.ds, float(c.get("long", 160.0)) * v.bone.ds, n)
+		"cup":      # bright metal stands in a ladle, as wide as "size", for "for" s, and goes with it
+			Molten.cup(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, float(c.get("for", 0.5)), sz * v.bone.ds)
 		"grasp":      # a hand of water comes up round them and shuts ("for" s)
 			Molten.grasp(L, foot, sz, float(c.get("for", 0.6)))
 		"drip":
@@ -117,7 +128,7 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"spurt":
 			Elements.spurt(L, p, sz, way.angle(), float(c.get("for", 0.62)), _wet(c) if c.has("wet") else Elements.BLOOD)
 		"flame":
-			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)), float(c.get("smoke", 0.6 if String(c.get("on", "")) == "foe" else 0.25)))      # (its own fire may not black it out: the Crucible was not to be seen for its smoke, 2026-12-31)
+			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)), float(c.get("smoke", 0.6 if String(c.get("on", "")) == "foe" else 0.25)), bool(c.get("behind", false)), v.facing * float(c.get("lie", 0.0)))      # (its own fire may not black it out: the Crucible was not to be seen for its smoke, 2026-12-31)
 		"embers":
 			Elements.embers(L, p, n, hard, way.normalized(), float(c.get("spread", 50.0)))
 		"burst":
@@ -204,8 +215,11 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
 
 ## The heretics' fire is black, with a violet edge, as the painters have it.
-static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, black: bool, soot := 0.6) -> void:
-	var r := Elements.flame(L, p, tall, dur, {"wind": wind + Vector2(randf_range(-0.1, 0.1), 0.0), "smoke": soot, "hue": 1.0 if black else 0.0})
+static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, black: bool, soot := 0.6, solid := false, lie := 0.0) -> void:      # lie: 1 blown flat to the side it is meant for, -1 to the other
+	var r := Elements.flame(L, p, tall, dur, {"turn": lie * PI * 0.5 + (randf_range(-0.10, 0.10) if lie != 0.0 else 0.0), "wind": wind + Vector2(randf_range(-0.1, 0.1), 0.0), "smoke": soot, "hue": 1.0 if black else 0.0})
+	if r != null and solid and not black:      # a great fire behind somebody has a body of its own: thin as it was, the wall shone through and it was yellow paper (2026-12-31)
+		(r.material as ShaderMaterial).set_shader_parameter("crisp", 0.85)
+		(r.material as ShaderMaterial).set_shader_parameter("gain", 1.7)
 	if r != null and black:
 		(r.material as ShaderMaterial).set_shader_parameter("crisp", 0.8)
 

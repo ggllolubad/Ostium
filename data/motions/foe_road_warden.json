@@ -3,5 +3,556 @@
  "dyn": {
   "lantern": "hang"
  },
- "grips": []
+ "grips": [
+  {
+   "prop": "pike",
+   "side": "f",
+   "at": [
+    122,
+    668
+   ],
+   "slide": true,
+   "in": [
+    "thrust_"
+   ]
+  }
+ ],
+ "intents": {
+  "Stand to Attention": "attention",
+  "Pike Thrust": "thrust_",
+  "Shackles": "shackle"
+ },
+ "attention": {
+  "dur": 1.6,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "io",
+    "b": {
+     "torso": 5,
+     "head": 8,
+     "upperarm_n": 8.4,
+     "forearm_n": -1.4,
+     "hand_n": -12.3
+    },
+    "pel": [
+     2,
+     9
+    ]
+   },
+   {
+    "t": 0.3,
+    "e": "out",
+    "b": {
+     "torso": -5,
+     "head": -6,
+     "upperarm_n": -17.2,
+     "forearm_n": -11.8,
+     "hand_n": 30.8
+    },
+    "pel": [
+     -2,
+     -3
+    ]
+   },
+   {
+    "t": 0.36,
+    "e": "lin",
+    "b": {
+     "torso": -5,
+     "head": -6,
+     "upperarm_n": -18.5,
+     "forearm_n": -12.0,
+     "hand_n": 32.3
+    },
+    "pel": [
+     -2,
+     -3
+    ]
+   },
+   {
+    "t": 0.42,
+    "e": "in",
+    "b": {
+     "torso": -4,
+     "head": -5,
+     "upperarm_n": -0.7,
+     "forearm_n": 4.9,
+     "hand_n": -3.4
+    },
+    "pel": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": 0.47,
+    "e": "out",
+    "b": {
+     "torso": -3,
+     "head": -4,
+     "upperarm_n": -1.2,
+     "forearm_n": 1.2,
+     "hand_n": -0.2
+    },
+    "pel": [
+     -1,
+     2
+    ]
+   },
+   {
+    "t": 0.78,
+    "e": "lin",
+    "b": {
+     "torso": -4,
+     "head": -5,
+     "upperarm_n": -0.9,
+     "forearm_n": 4.2,
+     "hand_n": -2.6
+    },
+    "pel": [
+     -1,
+     0
+    ]
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "upperarm_f": 0,
+     "forearm_f": 0,
+     "hand_f": 0,
+     "upperarm_n": 0,
+     "forearm_n": 0,
+     "hand_n": 0
+    },
+    "pel": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.42,
+  "fx": "ward",
+  "top": 0.36,
+  "cues": [
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.42,
+    "at": [
+     112,
+     0
+    ],
+    "size": 230,
+    "n": 8
+   },
+   {
+    "do": "sparks",
+    "on": "floor",
+    "t": 0.42,
+    "at": [
+     112,
+     -4
+    ],
+    "n": 8
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.42,
+    "size": 4
+   },
+   {
+    "do": "light",
+    "on": "lantern",
+    "t": 0.44,
+    "size": 380,
+    "e": "fire",
+    "hard": 1.5,
+    "for": 0.7
+   }
+  ]
+ },
+ "thrust_": {
+  "dur": 1.9,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "torso": -3,
+     "head": -2,
+     "upperarm_n": 9.5,
+     "forearm_n": -16.4,
+     "hand_n": 22.7
+    },
+    "pel": [
+     -4,
+     3
+    ]
+   },
+   {
+    "t": 0.33,
+    "e": "io",
+    "b": {
+     "torso": -7,
+     "head": 4,
+     "upperarm_n": 50.2,
+     "forearm_n": -9.1,
+     "hand_n": 47.7
+    },
+    "pel": [
+     -13,
+     10
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "torso": -8,
+     "head": 4,
+     "upperarm_n": 55.9,
+     "forearm_n": -8.9,
+     "hand_n": 44.8
+    },
+    "pel": [
+     -15,
+     11
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.52,
+    "e": "in",
+    "b": {
+     "torso": 13,
+     "head": -6,
+     "upperarm_n": -31.1,
+     "forearm_n": 32.3,
+     "hand_n": 69.6
+    },
+    "pel": [
+     16,
+     12
+    ],
+    "lean": 5
+   },
+   {
+    "t": 0.56,
+    "e": "snap",
+    "b": {
+     "torso": 15,
+     "head": -7,
+     "upperarm_n": -41.7,
+     "forearm_n": 42.5,
+     "hand_n": 69.1
+    },
+    "pel": [
+     19,
+     13
+    ],
+    "lean": 5
+   },
+   {
+    "t": 0.69,
+    "e": "lin",
+    "b": {
+     "torso": 13,
+     "head": -6,
+     "upperarm_n": -34.9,
+     "forearm_n": 37.4,
+     "hand_n": 68.3
+    },
+    "pel": [
+     16,
+     12
+    ],
+    "lean": 4
+   },
+   {
+    "t": 0.82,
+    "e": "io",
+    "b": {
+     "torso": -1,
+     "head": 2,
+     "upperarm_n": 22.5,
+     "forearm_n": -6.6,
+     "hand_n": 23.9
+    },
+    "pel": [
+     0,
+     5
+    ],
+    "lean": 0
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "upperarm_f": 0,
+     "forearm_f": 0,
+     "hand_f": 0,
+     "upperarm_n": 0,
+     "forearm_n": 0,
+     "hand_n": 0
+    },
+    "pel": [
+     0,
+     0
+    ],
+    "lean": 0
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.52,
+  "fx": "pierce",
+  "top": 0.44,
+  "cues": [
+   {
+    "do": "dust",
+    "on": "floor",
+    "t": 0.33,
+    "at": [
+     120,
+     0
+    ],
+    "size": 130
+   },
+   {
+    "do": "sparks",
+    "on": "foe",
+    "t": 0.52,
+    "at": [
+     0,
+     -110
+    ],
+    "n": 8
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.52,
+    "size": 6
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.525,
+    "at": [
+     0,
+     -110
+    ],
+    "size": 170,
+    "way": [
+     0.9,
+     -0.3
+    ]
+   },
+   {
+    "do": "drip",
+    "on": "pike",
+    "t": 0.58,
+    "at": [
+     106,
+     60
+    ],
+    "till": 0.7,
+    "every": 0.04,
+    "n": 1,
+    "size": 30,
+    "wet": "blood"
+   }
+  ]
+ },
+ "shackle": {
+  "dur": 1.8,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "io",
+    "b": {
+     "torso": 6,
+     "head": 10,
+     "upperarm_f": 19.9,
+     "forearm_f": -13.8
+    },
+    "pel": [
+     0,
+     10
+    ]
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "torso": -8,
+     "head": 2,
+     "upperarm_f": 25.4,
+     "forearm_f": 27.1
+    },
+    "pel": [
+     -9,
+     5
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.4,
+    "e": "lin",
+    "b": {
+     "torso": -9,
+     "head": 2,
+     "upperarm_f": 26.0,
+     "forearm_f": 32.3
+    },
+    "pel": [
+     -10,
+     5
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.47,
+    "e": "snap",
+    "b": {
+     "torso": 11,
+     "head": -3,
+     "upperarm_f": -110.5,
+     "forearm_f": 77.3
+    },
+    "pel": [
+     9,
+     8
+    ],
+    "lean": 3
+   },
+   {
+    "t": 0.6,
+    "e": "lin",
+    "b": {
+     "torso": 10,
+     "head": -2,
+     "upperarm_f": -104.5,
+     "forearm_f": 76.6
+    },
+    "pel": [
+     8,
+     8
+    ],
+    "lean": 3
+   },
+   {
+    "t": 0.69,
+    "e": "snap",
+    "b": {
+     "torso": -7,
+     "head": 5,
+     "upperarm_f": -4.6,
+     "forearm_f": 48.7
+    },
+    "pel": [
+     -8,
+     10
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.78,
+    "e": "lin",
+    "b": {
+     "torso": -6,
+     "head": 5,
+     "upperarm_f": -6.1,
+     "forearm_f": 49.2
+    },
+    "pel": [
+     -7,
+     9
+    ],
+    "lean": -2
+   },
+   {
+    "t": 0.96,
+    "e": "io",
+    "b": {
+     "torso": 0,
+     "head": 0,
+     "upperarm_f": 0,
+     "forearm_f": 0,
+     "hand_f": 0,
+     "upperarm_n": 0,
+     "forearm_n": 0,
+     "hand_n": 0
+    },
+    "pel": [
+     0,
+     0
+    ],
+    "lean": 0
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.57,
+  "fx": "crush",
+  "stand": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.4,
+  "cues": [
+   {
+    "do": "sparks",
+    "on": "hand_f",
+    "t": 0.24,
+    "n": 5,
+    "hard": 0.6
+   },
+   {
+    "do": "send",
+    "on": "hand_f",
+    "t": 0.465,
+    "what": "tether",
+    "of": "chain",
+    "last": true,
+    "high": 70.0,
+    "hold": 0.42,
+    "home": 0.24,
+    "hard": 0.9,
+    "for": 0.18
+   },
+   {
+    "do": "sparks",
+    "on": "foe",
+    "t": 0.57,
+    "at": [
+     0,
+     -60
+    ],
+    "n": 10
+   },
+   {
+    "do": "dust",
+    "on": "foe",
+    "t": 0.69,
+    "size": 190
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.69,
+    "size": 4
+   }
+  ]
+ }
 }

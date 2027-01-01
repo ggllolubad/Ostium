@@ -262,8 +262,7 @@
     ]
    }
   ],
-  "stride": 34,
-  "step": 10.0
+  "short": 0.5
  },
  "nails": {
   "dur": 1.7,
@@ -491,8 +490,7 @@
     "wet": "blood"
    }
   ],
-  "stride": 34,
-  "step": 10.0
+  "short": 0.5
  },
  "tap": {
   "dur": 2.0,
@@ -538,9 +536,9 @@
      "upperarm_n": -64,
      "forearm_n": -34,
      "hand_n": 0,
-     "upperarm_f": 84.1,
-     "forearm_f": -11.5,
-     "hand_f": -201.9
+     "upperarm_f": 77.4,
+     "forearm_f": -26.2,
+     "hand_f": 109.6
     }
    },
    {
@@ -566,9 +564,9 @@
      "upperarm_n": -64,
      "forearm_n": -34,
      "hand_n": 0,
-     "upperarm_f": 84.1,
-     "forearm_f": -11.5,
-     "hand_f": -201.9
+     "upperarm_f": 77.4,
+     "forearm_f": -26.2,
+     "hand_f": 109.6
     }
    },
    {
@@ -594,9 +592,9 @@
      "upperarm_n": -64,
      "forearm_n": -34,
      "hand_n": 0,
-     "upperarm_f": 84.1,
-     "forearm_f": -11.5,
-     "hand_f": -201.9
+     "upperarm_f": 77.4,
+     "forearm_f": -26.2,
+     "hand_f": 109.6
     }
    },
    {
@@ -754,7 +752,6 @@
     ]
    }
   ],
-  "stride": 34,
-  "step": 10.0
+  "short": 0.5
  }
 }

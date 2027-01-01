@@ -1108,10 +1108,10 @@
     "e": "snap",
     "b": {
      "torso": -8,
-     "head": -10,
-     "upperarm_f": -42.5,
-     "forearm_f": 54.7,
-     "hand_f": -113.4
+     "head": -12,
+     "upperarm_f": -11.5,
+     "forearm_f": 82.2,
+     "hand_f": -159.8
     },
     "pel": [
      14,
@@ -1124,10 +1124,10 @@
     "e": "lin",
     "b": {
      "torso": -6,
-     "head": -10,
-     "upperarm_f": -37.7,
-     "forearm_f": 40.6,
-     "hand_f": -102.1
+     "head": -12,
+     "upperarm_f": -2.3,
+     "forearm_f": 62.8,
+     "hand_f": -149.6
     },
     "pel": [
      12,

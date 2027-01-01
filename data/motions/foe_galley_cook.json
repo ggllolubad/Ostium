@@ -1365,42 +1365,42 @@
      "hand_n": 26.4
     },
     "pel": [
-     18,
-     6
+     10,
+     3
     ],
-    "lean": 6
+    "lean": 3
    },
    {
     "t": 0.54,
     "e": "out",
     "b": {
-     "torso": 21,
+     "torso": 17,
      "head": 2,
-     "upperarm_n": -74.2,
+     "upperarm_n": -71.7,
      "forearm_n": 89.8,
-     "hand_n": 28.0
+     "hand_n": 29.5
     },
     "pel": [
-     20,
-     8
+     11,
+     4
     ],
-    "lean": 7
+    "lean": 4
    },
    {
     "t": 0.68,
     "e": "lin",
     "b": {
-     "torso": 20,
+     "torso": 16,
      "head": 2,
-     "upperarm_n": -72.2,
+     "upperarm_n": -69.8,
      "forearm_n": 89.8,
-     "hand_n": 27.0
+     "hand_n": 28.5
     },
     "pel": [
-     19,
-     8
+     10,
+     4
     ],
-    "lean": 6
+    "lean": 3
    },
    {
     "t": 0.75,
@@ -1448,6 +1448,7 @@
   "edge": {
    "bone": "cleaver"
   },
+  "short": 0.6,
   "z": [
    [
     0.08,

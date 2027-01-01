@@ -98,6 +98,9 @@ func _draw() -> void:
 	if kind == "linen":
 		_cloth(pts, w, look)
 		return
+	if kind == "tongue":
+		_tongue(pts, w, look)
+		return
 	for i in n:
 		var thin := lerpf(1.0, 0.45, float(i) / n) if kind in ["root", "cane", "weed", "tongue"] else 1.0
 		draw_line(pts[i], pts[i + 1], Color(0.07, 0.055, 0.045), w * thin + 3.0)
@@ -119,6 +122,28 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([pts[i] - d * 3.0, pts[i] + d * 3.0, pts[i] + o * w * 1.3 - d * 3.0]), Color(0.16, 0.12, 0.07))
 		elif kind == "root" and i % 7 == 3:
 			draw_line(pts[i], pts[i] + s * w * (1.5 if i % 2 == 0 else -1.5) + d * 9.0, Color(0.13, 0.09, 0.06), 2.2)
+
+## A tongue: thick at the root, narrow in the middle, a club at its end; a furrow along it, and wet.
+func _tongue(pts: PackedVector2Array, w: float, look: Array) -> void:
+	var n := pts.size() - 1
+	var wide := func(u: float) -> float: return w * (lerpf(1.05, 0.46, smoothstep(0.0, 0.75, u)) + 0.30 * exp(-pow((u - 0.95) / 0.06, 2.0)))
+	for k in 4:
+		for i in n:
+			var u := float(i) / n
+			var d := (pts[i + 1] - pts[i]).normalized()
+			var s := d.orthogonal() * (1.0 if d.orthogonal().y < 0.0 else -1.0)
+			var t_: float = wide.call(u)
+			if k == 0:
+				draw_circle(pts[i + 1], t_ * 0.5 + 2.2, Color(0.07, 0.045, 0.045))
+				draw_line(pts[i], pts[i + 1], Color(0.07, 0.045, 0.045), t_ + 4.4)
+			elif k == 1:
+				draw_circle(pts[i + 1], t_ * 0.5, look[0])
+				draw_line(pts[i], pts[i + 1], look[0], t_)
+			elif k == 2:
+				draw_line(pts[i] + s * t_ * 0.16, pts[i + 1] + s * t_ * 0.16, look[1], t_ * 0.44)
+				draw_line(pts[i] - s * t_ * 0.06, pts[i + 1] - s * t_ * 0.06, Color(0.28, 0.08, 0.10, 0.85), maxf(1.2, t_ * 0.09))
+			elif (i + int(_seed * 7.0)) % 9 < 5:      # where it is wet
+				draw_line(pts[i] + s * t_ * 0.30, pts[i + 1] + s * t_ * 0.30, Color(1.0, 0.90, 0.86, 0.85), maxf(1.0, t_ * 0.09))
 
 ## A wet towel: flat, gathered in the fist, its folds running along it, its edges going in and out, torn at the far end.
 func _cloth(pts: PackedVector2Array, w: float, look: Array) -> void:

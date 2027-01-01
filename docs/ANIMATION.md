@@ -297,7 +297,7 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 
 ## Blows of their own (2026-12-31, second half)
 
-**Who.** All 45 rulers (`tools/anim/revamp_rulers.py`, `Ruler`), 92 common foes (`tools/anim/revamp_common.py`, `Foe`), the heroes (`revamp_more.py`). `python3 tools/anim/revamp_common.py <foe> ...` writes the sets; without a name, all. Each move of a figure is a clip of its own, tied to the move's name by `intents` in its set.
+**Who.** All 45 rulers (`tools/anim/revamp_rulers.py`, `Ruler`), the common foes (`tools/anim/revamp_common.py`, `Foe`; the steady ones in `revamp_steady.py`, the stately in `revamp_stately.py`), the heroes (`revamp_more.py`). `python3 tools/anim/revamp_common.py <foe> ...` writes the sets; without a name, all. Each move of a figure is a clip of its own, tied to the move's name by `intents` in its set.
 
 | Word | What it does |
 |---|---|
@@ -316,6 +316,10 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 | `tether` of `linen` | a wet cloth: gathered in the fist, folds, a torn end |
 | `free=True` in a clip | the legs go as the keys say; without it they are held where they are drawn |
 | `hide=[[from, to, [layer]]]` | a painted piece is away for that while (the stream of the Crucible while the pot swings) |
+| `short=0.5`, `lift` in a clip | shorter and more steps when it runs up; the whole figure carried that much higher |
+| `"lie": 0.97` on a flame | the flame blown flat toward the heroes |
+| `into=[x, y]` on `pour`; `cue("cup")`, `cue("seam", to=, w=)`, `cue("streaks", long=, n=)` | where the pour ends (in the figure's picture); metal standing in a cup; a glowing crack; runs of metal down a side |
+| `"on": "root"` on a cue | the figure's own middle on the floor |
 | `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
 
 **Asking before filming.** `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player
