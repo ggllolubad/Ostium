@@ -4,12 +4,70 @@ Cole, 2026-12-22: the earlier grades were given before the newest art existed an
 grade given before this date is void** (the environment review of 2026-12-10, the heroes' A-, the cards' audits). Nothing
 is quoted from them; everything is graded again on this scale.
 
-**Pass marks (Cole, 2026-12-22):** characters **A-** (heroes, foes, keepers), backgrounds **B+** (fight rooms, abbey, events).
+## 0. The pass mark is A- for everything (Cole, 2026-12-31)
+It holds for pictures, rooms, events, menus, screens, cards, icons, animation, effects and room movement, and replaces every older pass mark (B+) in any
+handover, note or chat prompt. A piece that passed at B+ has not passed. Two things stand apart: figures of the 3D pass (section 0b), and sound, which has no
+letter grade: Cole's picks decide.
 
-## 0. The bar since 2026-12-31: A- for everything (replaces the B+ pass marks here and in any handover or chat prompt)
-Cole, 2026-12-31: every art, animation, effect, menu and room-movement piece passes at **A-** or better. The 3D art pass keeps its own bar (A, heroes A+).
-What A- is for: he finds no issue in regular play with anything he sees. A grade from a reviewer does not replace his own look.
-Work already passed at B+ is not finished: grade it again and mend it.
+### What A- means
+**Someone playing normally, and paying attention, finds nothing wrong with it. A strict reviewer who goes looking can name only touch-ups, two at most.**
+
+Cole, 2026-12-31: "A- is ideally meaning that i wouldn't find issue in regular play with anything i see and that's what we need for a proper full release." And since 2026-12-22: a very high bar, only touch-up remarks may be left.
+
+### Fault or touch-up: this decides the grade
+- **A touch-up** would make a right thing a little nicer: a hue, how one part of a garment falls, an item that does not quite suit its owner.
+- **A fault** is something wrong. **One fault that can be seen in play means B+ at most, however good the rest is.** These are always faults:
+  - It clips, floats, is cut off, or is missing a part. A hand is the wrong one, or does not hold what it holds.
+  - It reads as something else. The grader's own word for what it looks like ("beads", "a board", "an eye") is the proof.
+  - It is stretched, smeared, blurred, flat-coloured, or the same stamp repeated.
+  - Its light, colour or finish does not belong to the scene, so it looks pasted in.
+  - Its idea is not clear at a glance, or it could belong to any other figure, place or card.
+  - It is plainly weaker than the finished pieces it stands beside.
+- **Not sure which? It is a fault.** Say what you saw and where.
+
+Real cases. Faults: the physician's bag cutting into his leg, the Oracle's sand reading as coins, the Thrall's beard stretching, a figure with two right hands.
+Touch-ups: a sash a shade too bright, one fold that hangs a little stiff.
+
+### And for each kind, also a fault
+| Kind | Also a fault |
+|---|---|
+| Menus, screens | Text that is hard to read, or lies on the paper like a sticker. Not clear what can be pressed, or what is ready, done or locked. Anything crowded or cut at 1600 x 1000, 1280 x 800 or 21:9 |
+| Events | A choice that cannot be told from the picture. An outcome that looks like nothing happened. A price shown before the click |
+| Animation | A joint that snaps, a foot that slides, a hand that leaves its weapon, a blow that does not touch. No weight. An idle or attack that would do for anyone else |
+| Effects | Does not come from its source or land on its target. Does not look like the real element. Hides what the player must read. Pops in or out |
+| Room movement | A seam, a visible loop, something frozen beside something that moves, or movement that pulls the eye off the fight |
+
+### How the grader decides: three looks, all must pass
+1. **In play.** In the game (or a film of it), at the size and speed players get. Nothing catches the eye as wrong.
+2. **Close.** At the largest size the game ever shows it; for movement, frame by frame through every blow and turn. Only touch-ups, two at most.
+   What shows only when enlarged beyond that is written down and mended if cheap, but does not lower the grade.
+3. **Beside the anchors** (section 1). No axis of section 3 is at -1 or lower.
+
+### Rules that keep grades the same from one reviewer to the next
+- **Weakest part, no averages.** A picture is as good as its worst visible part; a set passes when every piece in it passes.
+- **Between two grades, give the lower.** No "A-, just" and no "nearly A-".
+- **Grade what is there,** not the effort, the improvement, or what the next version will be.
+- **Only the finished thing in the game counts,** never a draft, a code change or a sheet. Changed after its grade: ungraded until looked at again.
+- **Say what you did not see.** What was not looked at has not passed.
+- **The maker never grades his own work.** Cole's word stands over any grade: what he finds in play reopens the piece.
+
+### What a grade looks like
+`<piece>: <grade> | seen: <in game / film / size> | faults: <what, where> or none | touch-ups: <two at most> | not seen: <...>`
+A grade without these is not a grade.
+
+## 0b. Figures of the 3D pass: A, heroes and their paths A+ (Cole, 2026-12-30; branch `art-3d`)
+Their own, higher bar. The list to grade by is `ART_STANDARD_3D.md`. Everything in section 0 holds for them too, and on top of it:
+- **A:** drawn again from the same description with no time limit it would not be clearly better; at most one small optional change is left. It needs all of these:
+  1. **Material depth (Cole's first point).** As deep and detailed as the best foes: several tones a stuff, real cast shadow, steel, mail, cloth, wood each behaving like themselves. A hero is always graded beside the best foes.
+  2. **Equipment makes sense (Cole).** It is the real thing it is based on (a houndskull is a houndskull) and sits where it works: knee plates on the knee, looking where it bends.
+  3. **Reads at once** at fight size and in silhouette.
+  4. **The body is right.** Every limb can be followed under the clothes; hands are whole and really grip.
+  5. **Built.** Thickness, a far side, something to hang from; nothing floats or clips.
+  6. **One light**, over the whole figure and with its room.
+  7. **Its own.** A path differs from its base in stance as well as dress.
+  8. **Holds up close, in motion, and beside the best piece in the game.**
+- **A+:** all of that, and nothing left to name. One clear failure on any point is not an A.
+- No part of a hero's design is sacred: what does not look good or read well may be changed (Cole, 2026-12-30). Hero grades from before that day are void.
 
 ## 1. A grade is a comparison, never an opinion
 A picture is graded beside its **anchors**: finished pieces of the newest standard, pinned below. The question is not "is
@@ -20,7 +78,11 @@ is replaced and the date changes; older grades are then void again.
 |---|---|
 | Characters | **changed 2026-12-22, night:** the Vessel (base), the Bulwark (Last Bastion), the Hexweaver (Mirrorhex): `assets/art/rigs_li/<key>/full.webp`. The first anchors (Billman, Inquisitor, Ironwarden as they were) were beaten by their own redrawn versions: independent graders put them between B and A- beside the new set |
 | Cards | Ironbound; the Billman's Long Reach, Hauled to Judgement, Overswing, Hook the Knee |
-| Backgrounds | **none yet.** No fight room was drawn at the newest standard. Until Cole passes a pilot room, rooms are held against the settings in those four Billman cards, for place, light and finish |
+| Backgrounds | The Smithy room and the Smithy's shop panel (A-, 2026-12-23). Fight rooms: `foundry_floor` had A- that day, but its near layer was drawn again on 2026-12-30: grade it again before using it |
+| Events | `garden_grafting_bench`, `mire_hags_washing` (A- in every picture, report F). Newest grades: `python3 tools/art/events/kit2/grades.py` on `sharp-4k` |
+| Screens | A short deck opened in a fight (A-, reports K and L) |
+| Animation | The Clock Sentry's great blow (Tock) and the Billman's blows (A-, `docs/ANIMATION_HANDOFF.md` on `motion-revamp`) |
+| Effects, room movement | none at A- yet: hold them against the real thing (real water, real fire) and the three looks of section 0. The first to pass is the anchor |
 
 ## 2. The redraw test decides the grade (Cole, 2026-12-22)
 Ask: **if I drew this again today from the same description, how would it look different?** Write the list of changes
@@ -30,8 +92,8 @@ grade by how much of the picture the list would change. The list is also the wor
 | Grade | What a redraw would change |
 |---|---|
 | **A** | One small thing, and the drawing is ahead of the anchors. Rare. |
-| **A-** | One or two small things. Stance, build, clothes and idea would all be kept. |
-| **B+** | One part: an arm, a face, a material. The rest would be kept as it is. |
+| **A-** | **The pass mark.** One or two touch-ups and no fault (section 0). Stance, build, clothes and idea would all be kept. |
+| **B+** | One part is wrong: an arm, a face, a material. The rest would be kept as it is. **Does not pass.** |
 | **B** | Several parts, but the same stance and idea. |
 | **B-** | The stance or the build of the body as well: most of it is redrawn over the same idea. |
 | **C** | Nearly everything. Only the description survives. |

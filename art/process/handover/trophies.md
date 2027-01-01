@@ -22,7 +22,7 @@ Cole on the third round, 15:40: "i think it looks good as now as it clearly too 
 **Left, in order**
 1. Dust round missing things: a new layer without cut-off edges and without small ringed holes (they looked like eyes). Done for coast drowned rime foundry pyre hive. Still the old dust: baths pits mire barrow silence garden spire sky fleet: `cd art/abbey_mock/ink3; python3 shrine.py dust baths pits mire barrow silence garden spire sky fleet` (2 minutes each).
 2. Pictures from GitHub on both renderers (this machine has no Vulkan): `render 'cmd shrine_gl bash art/process/render/film.sh stills tests/shrine_shot.gd shrine 1600x1000 1600x1000:vulkan 1280x800 2560x1080:vulkan'`; look at them 1:1. Seen so far: OpenGL only, at 1600x1000, 1280x800 and 1920x823.
-3. Hand in to the reviewer (`team/review/inbox.md`, name shrine, B+), mend, `render 'look gate shrine'`, switch on, `bank/shrine_READY.md`.
+3. Hand in to the reviewer (`team/review/inbox.md`, name shrine, A-), mend, `render 'look gate shrine'`, switch on, `bank/shrine_READY.md`.
 - Mended already in passing: candles under their own stone, foot narrower, "Brought back" only while pointed at, Stormwrack Coast on two lines, tags' cords tied to the thing.
 - **Draw again:** `art/abbey_mock/ink3/shrine.py` (its head lists the commands), then `table_imports.py church`. **Trap:** `bake.py church` now draws the church WITH the table and writes into `rooms/church`: while the switch is off, move the result to `rooms/church_table`.
 - Traps: coop tests of two helpers cannot run at once (one port); thousands of corners squashed into one point make the drawing hang for hours.

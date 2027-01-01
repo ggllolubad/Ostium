@@ -48,7 +48,7 @@ Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room a
 3. Rooms: see "NEXT for the rooms".
 4. Not measured: frame rate on a graphics card (the sea is the heaviest shader, up to 15 waves asked at a point, five times where a crest crosses it; if it is slow, ask fewer there first), a real Mac, a real Windows machine.
 
-## NEXT for the rooms (after the third chat, 2026-12-31; grades from someone other than the maker, the bar is B+)
+## NEXT for the rooms (after the third chat, 2026-12-31; grades from someone other than the maker, the bar was B+ then; **since 2026-12-31 it is A-**, so all of these are open again)
 At B+ now: the beach, the slip (open sea, breaker and wash), the cove, the Mere and its lamps, the foundry roof (water, rain), the cistern fall and stream, vent cone, flame and sparks, black fire, cages, chandelier, pot, masks, fish, censer, the wards in water and venom.
 **The fight shows only the middle of a room:** a point x, y of the painting stands at 1.74 x - 488, 1.704 y - 40 of the 1600 x 1000 screen, so x 280 to 1200. The sea at the lighthouse lies outside that; it moves, but nobody sees it in a fight.
 | What | Grade | What the grader still saw | Way in |
@@ -105,7 +105,7 @@ First import on a fresh machine: about 50 minutes for 30,000 files, and it begin
 ## How to look and check
 - Films: `tests/elements_film.gd`, `tests/revamp_film.gd`, `tests/walk_film.gd`. About half a second a frame here, so film only what changed, and never run a film and the tests together (memory).
 - Count: `tests/motion_touch.gd -- out.json`. Gate: `tools/run_tests.sh`. After changing a two-handed figure: `tests/bake_holds.gd`.
-- Someone other than the maker grades: figures A-, everything else B+.
+- Someone other than the maker grades. A- for everything, effects and rooms too (`art/process/GRADING.md`, section 0).
 
 ## Known and left
 - The Siren's fog does not reach the party before their stress shows. An anchor or a blade may cut a little into the floor on its way (allowed by Cole). Real frame rate on a graphics card, and a real Mac and Windows machine, are not measured.
