@@ -1,4 +1,6 @@
-# Events as places: handover (2026-12-31, evening)
+# Events as places: handover
+**Events Art 2 handed over to Events Art 3 on 2027-01-01.** Nothing was left unpushed or running.
+
 All 68 event pictures fill the screen, the choices are things in them, and all are in the game on **sharp-4k**. Not on living-ink: that waits for Cole's yes. Hub item: `event-screens`. What is left is raising the weaker pictures toward **A-**.
 
 ## What Cole has said
@@ -24,13 +26,34 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.
 - Shared (`kit2/people.h`): bodies smooth from cape to belt. Every picture with people in it that was drawn before batch 3 would gain from being drawn again: hair, ears and sleeves were mended there.
 
-## Tools (tools/art/events/kit2)
-- `q.sh <id> ...` queues small previews one after another (needs its paths set for your folder), `pv.py <id>` draws one: before and after every choice with the real words, a ruler in stage px and the company's strip and leaving link marked, in /tmp/pv/<id>.jpg, 1 to 3 minutes each. `sheet.py <ids>`: two previews a row.
-- `proj.py <id> "x,y,z"`: where a point of the scene lies on the stage. `wide.py <ids>`: the old wide drafts.
-- `place.py <id> 2.4`: the game's files. `full.py <tile px> out.jpg <ids>`: those files put together as the game does, a row for each event: this is what to send Cole and the reviewer. (The after pictures hold rubbish colours where they are see-through; look at them laid over the ground only.)
-- `skin("name", obj, c, r, region)`: a region of one thing pressed by itself (a page of a book, a seal on a wax cell, the ground beside a man). `always([&]{...})`: what is only there in one state, outside a part. `dimFar(comb, c, r0, r1, k)` in scenes/hive.h: takes the lit comb down away from the middle, so that words can be read.
+## Toolkit
+Everything Events Art 2 used more than once. Run from `tools/art/events` unless it says otherwise; each file says at its top what it does. **Set up:** `bash art/process/team/setup_here.sh` on branch sharp-4k (about 10 minutes: Python packages, Godot 4.3, the test copy). g++ with OpenMP must be there.
+**Model and effort:** chat and graders on Claude Opus 5.6, the graders as fresh agents with the chat's own effort (which one was not written down; GRADER_BRIEF.md asks for high). No maker agents: the chat drew everything itself.
 
-- `grades.py`: see above. `tiles.py <dir> <ids>`: every state as a file of its own, for the reviewer. `what.py <id> "X,Y" ...`: which object stands at a point of the stage (EV_GONE=a,b for a later state): the way to find a stray plate or a cut-off end.
+**The reference piece, before new work:** `python3 kit2/reference.py` draws two passed windows again (fairy_ring and powder_cache, both A-) and compares them with `reference/*.png`. It must say "same" twice (15 seconds). If not, mend that first. `reference.py make` keeps new ones: only when shared code was changed on purpose and both were looked at.
+
+| Step | Command | What comes out |
+|---|---|---|
+| What is weakest | `python3 kit2/grades.py` | the newest grade of all 68 events, weakest first, and the count |
+| Edit a scene | `kit2/edit.py`: `ed(file, [(old, new), ...])`, `cut(file, from, to, new)` | exact replacements; stops if a text is not there exactly once |
+| Look while mending | `bash kit2/states.sh <id> 1.2 "x0 y0 x1 y1" out.png - <part> ...` | a window (stage px) in several states side by side, 20 to 90 seconds |
+| One window, close | `bash kit2/crop_stage.sh <id> "<gone>" 2.4 "x0 y0 x1 y1" out.png` | as large as the game shows it (`crop.sh`: the same in the scene's units) |
+| Which thing is that | `EV_GONE=a,b python3 kit2/what.py <id> "X,Y" ...` | the object under a stage point (Y below 995), its size and middle |
+| Scene to stage and back | `kit2/proj.py <id> "x,y,z"`, `kit2/unproj.py <id> "X,Y,h"` | where a thing lies |
+| What pokes through | `python3 kit2/poke.py <id> 1.6 -- marks.jpg` | every place where one thing shows through another. **Not run on batches 1 to 7 (only on fairy_ring before, which is clean): run it on them before they go to living-ink** |
+| With words and bars | `python3 kit2/pv.py <id> 700 all out.jpg`; several: `kit2/q.sh "<id> ..."`, `sheet.py` | the stage as in play, with a ruler |
+| Ship and render a batch | `bash kit2/batch.sh place22 "<message>" <ids>` | the scripts pushed, and `place.py <id> 2.4` run on GitHub for each. New as a file: its first real use is the next batch, so look at what it pushed |
+| Bring them home | (repo root) `python3 art/process/render/fetch.py` | files in `assets/art/events/places/<id>/` once GitHub is done |
+| See them whole | `python3 kit2/full.py 800 out.jpg <ids>` | before and afters, a row an event: look at this, then send it to Cole, six to ten events |
+| Ship the pictures | (repo root) `/home/claude/team/ship -m "..." assets/art/events/places/<id> ...` | on sharp-4k. Name only your own files: other chats write in the handover folder too |
+| For the grader | `python3 kit2/tiles.py <dir> <ids>`, `python3 kit2/texts.py <dir>` | a file a state, and the words. Brief: `art/process/GRADER_BRIEF.md`, filled in as `events_grades/GRADER_PROMPTS.md` says |
+| Fight screens | `WHAT=deck bash kit2/screens.sh <dir> LONG=30 LEAF=1` | Paths, decks, Chronicle and Tips as in play |
+| The Chronicle's book | (in `art/abbey_mock/ink3`) `python3 table_chronicle.py still` | `assets/art/ui/chronicle/book.webp`, 20 seconds |
+| Tests | `<godot> --headless --path /home/claude/play --script res://tests/<name>.gd`: event_words_test, fight_sheets_test, starter_decks_test, tips_book_test | PASS. First copy scripts and pictures into the test copy and import them there |
+| Sheets | `beside.py`, `tile.py`, `wide.py` | pictures put together |
+
+**Shared code:** `kit2/kit.h` (solids, lights, air), `people.h`, `more.h` (lantern, candle, bones), `stuff.h`, `build.h`, `ink.py` (the pen), and a header for each world in `scenes/`. The words, winnings and view of each event are in `places/<id>.json`; place.py copies them to the game's `place.json`.
+- `part("name", ...)`: what a choice takes. `always(...)`: what is only there in one state, outside a part. `skin("name", obj, c, r, region)`: a region of one thing pressed by itself. `own(w)` and `W(p)`: from the world into a thing's own place and back. `dimFar(comb, c, r0, r1, k)` in scenes/hive.h takes the lit comb down away from the middle.
 
 ## Lessons of batches 1 to 7
 - Two see-through things never lie one behind the other: the front one hides what is under the second. Water ends where the ice on it begins.
