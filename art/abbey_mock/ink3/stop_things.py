@@ -331,7 +331,8 @@ N1 = [[SX - .15, .62, SZ - .20], '#ffb262', .62, .05, 2.6]; N2 = [[SX + .16, .60
 LIT, ALL = near(*[[l[0], l[1], l[2] * .72, l[3], l[4]] for l in (N1, N2, N3)], amb=AMB), near(*[[l[0], l[1], l[2] * 1.45, l[3], l[4]] for l in (N1, N2, N3)], amb=AMB); PLAIN = near([[-.9, 1.5, 2.3], '#ffe2c0', .62, .12, .5], amb=AMB); GOLD = near([[-.9, 1.5, 2.3], '#ffe2c0', .62, .12, .5], [[CX_ + .22, .80, CZ - .24], '#ffe0a0', .55, .10, 2.4], amb=AMB)
 T = dict(shrine=(LIT, shrine), shrine_lit=(ALL, lambda: shrine(True)), font=(PLAIN, font), font_red=(PLAIN, lambda: font('red')), font_eyes=(PLAIN, lambda: font('eyes')), chest=(PLAIN, chest), chest_open=(GOLD, lambda: chest(True)), chest_bare=(PLAIN, lambda: chest(True, False)), bar=(PLAIN, bar), bowl=(PLAIN, bowl), wick=(LAMP, wick))
 T.update({'ask_%d' % i: (LAMP, lambda i=i: ask(i)) for i in range(4)}); T.update({'card_%d' % i: (LAMP, lambda i=i: card(i)) for i in range(3)}); T['go'] = (LAMP, go); T['coins'] = (LAMP, coins); T['purse'] = (LAMP, purse); T['won'] = (LAMP, lambda: card(3, 1.12, .235, 0., 1.87)); T['wons'] = (LAMP, lambda: card(4, .80, .235, 0., 1.87)); T.update({'r_' + k: (LAMP, lambda k=k: rune(k)) for k in ('iron', 'blood', 'wrath', 'eye', 'salt', 'ward', 'thorn', 'haste')})
-for n_ in ('shrine', 'font', 'chest', 'chest_bare'): T.update({n_ + '_' + k: (T[n_][0], (lambda f=T[n_][1], k=k: wear(f(), k)), n_) for k in WEAR})      # a cover of its own for each: only what it changes, laid over the thing in any state
+WAY = near([[-.46, .36, 4.02], '#ffb262', .42, .05, 3.2], [[.44, .32, 4.02], '#ffb262', .26, .05, 3.2], amb=AMB); T['waystone'] = (WAY, MT.waystone)
+for n_ in ('shrine', 'font', 'chest', 'chest_bare', 'waystone'): T.update({n_ + '_' + k: (T[n_][0], (lambda f=T[n_][1], k=k: wear(f(), k)), n_) for k in WEAR})      # a cover of its own for each: only what it changes, laid over the thing in any state
 SAME = dict(shrine_lit='shrine', font_red='font', font_eyes='font', chest_open='chest', chest_bare='chest')
 
 
@@ -349,11 +350,11 @@ def cast(sh, w, sp):
 
 
 def one(a):
-    out, n, px = a; J, f = T[n][:2]; b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = {'sh': (SX, 0, SZ), 'fo': (FX, 0, FZ), 'ch': (CX_, 0, CZ), 'wi': (0, .30, 3.55), 'ba': tuple(MARKS_CHEST()), 'bo': (FX, 0, FZ)}.get(n[:2], (float(V[:, 0].mean()), .012, float(V[:, 2].mean()))) if n[:2] != 'wo' else (0., .012, float(V[:, 2].mean()))
+    out, n, px = a; J, f = T[n][:2]; b = f(); V = np.concatenate([p[0].V for p in b.parts]); at = {'sh': (SX, 0, SZ), 'fo': (FX, 0, FZ), 'ch': (CX_, 0, CZ), 'wi': (0, .30, 3.55), 'ba': tuple(MARKS_CHEST()), 'bo': (FX, 0, FZ), 'wa': (0, 0, 4.42)}.get(n[:2], (float(V[:, 0].mean()), .012, float(V[:, 2].mean()))) if n[:2] != 'wo' else (0., .012, float(V[:, 2].mean()))
     s = tc.Cam(**FAR).stage(A(at, float)); pl = dict(at=[float(s[0]), float(s[1])], y=float(at[1]), ground=['cloth', '#5a4635', '#3b2c20', [0, 520, .2, 0]]); im, sh, w = shoot.quiet(shoot.shoot, J, b, pl, px)
     if len(T[n]) > 2: im = over(n, im, pl, px)
     k = 5 if n[:3] in ('ask', 'go', 'coi', 'pur') or n[:2] == 'r_' else 9; sh = np.clip(cv2.GaussianBlur(cv2.medianBlur(sh, k), (0, 0), k * .6).astype(float) / .90, 0, 255).astype(np.uint8)
-    if n[:2] in ('sh', 'fo', 'ch'): sh = cast(sh, w, px / 2)
+    if n[:2] in ('sh', 'fo', 'ch', 'wa'): sh = cast(sh, w, px / 2)
     Image.fromarray(im).save(os.path.join(out, n + '.png')); Image.fromarray(sh).save(os.path.join(out, n + '_s.png')); w['at'] = pl['at']; w['m'] = [float(v) for v in at]; w['face'] = TAB.get(n); w['marks'] = MARKS.get(SAME.get(n, n if len(T[n]) < 3 else '')); return n, w
 
 

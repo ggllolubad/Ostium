@@ -63,7 +63,7 @@ def brand(b):
     for y, R in ((.052, .0455), (.100, .0545), (.146, .0490)): b.iron(f(tube([(np.cos(t) * R, y + .003 * np.sin(t * 2), np.sin(t) * R) for t in np.linspace(0, TAU, 33)[:-1]], .0052, 8, closed=True)), .1, ('#6c717c', '#7a4226'), bright=.5)
     for k in range(4): t = k * TAU / 4 + .5; b.iron(f(tube([(np.cos(t) * R_, y_, np.sin(t) * R_) for y_, R_ in ((.015, .024), (.052, .047), (.100, .056), (.146, .050), (.176, .034))], .0045, 7)), .1, ('#6c717c', '#7a4226'), bright=.5)
     b.cord(f(add([tube([(np.cos(t) * .0205, -.040 - k * .0075, np.sin(t) * .0205) for t in np.linspace(0, TAU, 19)[:-1]], .0042, 6, closed=True) for k in range(6)])), ('#a08a58', '#66552f'), ink=.6)
-    c = f(ball(.001).move(0, .120, 0)).V.mean(0)
+    c = f(ball(.001).move(0, .120, 0)).V.mean(0); [b.flame((c[0] + dx_, .100, c[2] + dz_), h_, seed=k_, wick=False) for k_, (dx_, dz_, h_) in enumerate(((.034, .004, .088), (-.004, .012, .070), (.064, .0, .050)))]      # it burns
     for k in range(9): x, z = c[0] + r.uniform(-.06, .06), c[2] - .062 - r.uniform(0, .030); s = r.uniform(.004, .009); b.dark(ball(s, s * .7, s, 8).move(x, s * .5, z), ('#2c2624', '#161210')) if k % 3 else b.glow(ball(s * .8, s * .5, s * .8, 8).move(x, s * .4, z), '#f0641c', 1.2)
 
 

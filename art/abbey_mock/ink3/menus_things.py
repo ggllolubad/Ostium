@@ -17,10 +17,11 @@ OVER = dict(camera=NEAR, light=dict(lamps=[[[-.5, 1.6, 3.95], '#ffb068', 2.6, .1
 
 
 def waystone():
-    """a standing stone with a rounded head, older than the abbey: a door cut in its face, the signs of the worlds behind them round it, a tally below; wax on its shoulders"""
-    b = kit.B(); w, h, d = .56, 1.22, .20; z = 4.42; n = 26; a = np.linspace(0, np.pi, n); top = np.stack([np.cos(a) * w / 2 * (1 + .03 * np.sin(a * 3)), h - w / 2 * .82 + np.sin(a) * w / 2 * .82], 1); O = np.concatenate([[(-w / 2 - .035, -.03), (w / 2 + .045, -.03)], [(w / 2 + .030, .26), (w / 2 + .012, .5), (w / 2 - .006, .72)], top + np.stack([.016 * np.sin(a * 5 + 1), .020 * np.sin(a * 4) - .035 * np.exp(-((a - .75) / .16) ** 2)], 1), [(-w / 2 + .010, .62), (-w / 2 - .018, .40), (-w / 2 - .020, .2)]])
+    """a standing stone with a rounded head, older than the abbey, on a plinth of two slabs: a door cut in its face, the signs of the worlds behind them round it, a tally below; candles somebody set at its foot (the covers of snow, ash and moss come from stop_things.py)"""
+    b = kit.B(); w, h, d = .56, 1.14, .34; z = 4.42; Y_ = .125; n = 26; a = np.linspace(0, np.pi, n); top = np.stack([np.cos(a) * w / 2 * (1 + .03 * np.sin(a * 3)), h - w / 2 * .82 + np.sin(a) * w / 2 * .82], 1); O = np.concatenate([[(-w / 2 - .035, -.03), (w / 2 + .045, -.03)], [(w / 2 + .030, .26), (w / 2 + .012, .5), (w / 2 - .006, .72)], top + np.stack([.016 * np.sin(a * 5 + 1), .020 * np.sin(a * 4) - .035 * np.exp(-((a - .75) / .16) ** 2)], 1), [(-w / 2 + .010, .62), (-w / 2 - .018, .40), (-w / 2 - .020, .2)]])
     dr = np.concatenate([[(-.085, .52), (.085, .52)], np.stack([np.cos(a) * .085, .76 + np.sin(a) * .10], 1)]); m = plate(O, d, .020, [dr]); m = roughen(geo.subdivide(m, .035) if hasattr(geo, 'subdivide') else m, .007, 7, 3, 3) or m
-    f = lambda q: q.rot('y', 5).move(0, 0, z); b.stone(f(m), ('#7f8480', '#575c5c'))
+    f = lambda q: q.rot('y', -17).move(0, Y_, z); b.stone(f(m), ('#868780', '#5b5d59'))
+    for x0, x1, y0, y1, z0, z1, k_ in ((-.50, .16, 0, .062, -.40, .24, 3), (.166, .52, 0, .058, -.38, .24, 4), (-.41, .43, .060, .128, -.30, .22, 5)): b.stone(roughen(box(x0, x1, y0, y1, z0, z1, .012, (10, 3, 8), .006, k_), .0045, 13, k_, 3).rot('y', -17).move(0, 0, z), (('#7a7c78', '#525450'), ('#73767a', '#4c5054'), ('#83827a', '#5a5952'))[k_ - 3])
     fr = 0.; cut = lambda P, c='#1c1d20', y=.008: b.paint(f(plate(A(P, float), .003, .0004).move(0, 0, -fr - y)), c, ink=.5)
     arch = lambda k: np.concatenate([[(-.085 - k, .52 - k), (.085 + k, .52 - k)], np.stack([np.cos(a) * (.085 + k), .76 + np.sin(a) * (.10 + k)], 1)])
     b.stone(f(plate(arch(.030), .022, .005, [arch(.004)]).move(0, 0, -fr - .012)), ('#8c918c', '#62686a')); b.wood(f(add([plate(A([(x, .515), (x + .040, .515), (x + .040, .87), (x, .87)], float), .02, .004).move(0, 0, .085) for x in (-.086, -.043, .003, .046)])), ('#4a3626', '#2c1f16'), 2.0, .3); b.iron(f(add([box(-.085, .085, y, y + .016, .078, .086, .002) for y in (.58, .74)])), .3); b.glow(f(plate(A([(-.0035, .52), (.0035, .52), (.0035, .86), (-.0035, .86)]), .004, .0003).move(0, 0, .083)), '#ffb45c', 1.3, ink=.2)
@@ -29,13 +30,9 @@ def waystone():
     for i in range(26):                                                                  # a stroke for every room
         x = -.150 + (i % 13) * .0245 + (.006 if i % 5 == 4 else 0); y = .43 - .062 * (i // 13); cut([(x - .003, y - .020), (x + .003, y - .021), (x + .004, y + .019), (x - .002, y + .021)], y=.009)
     for P, r_ in (([(.19, 1.02), (.150, .93), (.165, .86), (.135, .80)], .0026), ([(-.27, .30), (-.19, .27), (-.12, .29), (-.05, .24), (.03, .25)], .0030), ([(.28, .22), (.21, .18), (.17, .11)], .0026)): b.paint(f(tube(smooth_path([(x, y, -fr - .006) for x, y in P], 5), r_, 5)), '#26282a', ink=.2)
-    r = rng(14)
-    for i in range(90):                                                                  # moss at its foot and in the lee of its shoulder
-        x, y = (r.uniform(-.30, .30), abs(r.normal()) * .055) if i < 62 else (-.215 + r.normal() * .022, .98 + r.normal() * .06); q = r.uniform(.008, .022); b.add(f(ball(q, q * .7, q * .4, 8, .002, i).move(x, y + .01, -fr - .004)), 'plain', ('#59653e', '#4a5636', '#6b7348')[i % 3], None, (0, 0, 0), shine=.02, ink=.35)
-    r = rng(4)
-    yt = lambda x: float(max(q[1] for q in top if abs(q[0] - x) < .035)) - .010
-    for x, y, zz, hh in ((-.150, yt(-.150), .07, .060), (-.085, yt(-.085), .11, .038)): b.wax(f(lathe([(.0001, 0), (.021, 0), (.019, hh * .5), (.017, hh), (.0001, hh)], 16, wear=.002, seed=int(hh * 900)).move(x, y, zz)), '#cbb98e', y + hh, .6); b.flame(tuple(f(Mesh(A([[x, y + hh + .004, zz]]), np.zeros((0, 3), int))).V[0]), .045)
-    for i in range(9): q = r.uniform(.03, .07); x = r.uniform(-.36, .36); b.stone(roughen(ball(q, q * .6, q * .8, 14, .004, i, .3), .006, 14, i, 2).move(x, q * .3, z - .13 - r.uniform(0, .06) + abs(x) * .2), ('#6c706e', '#4a4e4e'))
+    for x, zz, hh, k_ in ((-.345, -.255, .085, 1), (-.270, -.285, .050, 2), (.355, -.265, .066, 3)):                                  # stubs of candle on the plinth's edge, each in what has run from it
+        q_ = Mesh(A([[x, .126, zz]]), np.zeros((0, 3), int)).rot('y', -17).move(0, 0, z).V[0]; b.wax(roughen(ball(.040, .006, .032, 14, .002, k_).move(q_[0], q_[1] + .002, q_[2]), .002, 40, k_), '#cdbd93', 9, 0, ink=.5)
+        b.wax(lathe([(.0001, 0), (.0215, 0), (.0200, hh * .5), (.0190, hh - .004), (.0150, hh), (.007, hh - .004), (.0001, hh - .005)], 18, wear=.0022, seed=30 + k_).move(*q_), '#d6c69c', q_[1] + hh - .03, .6); b.dark(tube([(q_[0], q_[1] + hh - .005, q_[2]), (q_[0] + .002, q_[1] + hh + .012, q_[2])], .0017, 5)); b.flame((q_[0] + .002, q_[1] + hh + .010, q_[2]), .046, seed=k_, wick=False)
     return b
 
 
@@ -137,13 +134,8 @@ def charter():
     b.paint(add([ball(.0052, .0020, .0052, 8).move(bar + .006 + (1 if i % 2 else -1) * .034, float(rise(A([bar]), A([v]))[0]) + .005, v) for i, v in enumerate(np.linspace(-.39, .28, 9))]), '#8e2a20', ink=0)
     m_ = -.085; on([S_([(X0 + .02, m_), (X0 + .16, m_ + .008), (X0 + .30, m_ - .006), (X0 + .46, m_ + .010), (X0 + .52, m_ + .024), (X0 + .57, m_), (X0 + .52, m_ - .022), (X0 + .47, m_ + .002), (X0 + .60, m_ + .006), (X0 + .80, m_ - .004), (X1 - .05, m_ + .004)], 10)], .0022, '#8e2a20')
     sx = w / 2 - .245
-    for s_, a_, l_ in ((-1, 10, .285), (1, -12, .262)):
-        W_ = .0230; m = grid(lambda p, q: ((q - .5) * 2 * W_, .018 + .004 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0016, 0); g_ = lambda q: q.rot('y', a_).move(sx + s_ * .016, 0, -d / 2 + .165); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 700, .1); b.cord(g_(add([tube([(q, .018, -l_ + .002), (q + r.normal() * .003, .012, -l_ - .012)], .0012, 4) for q in np.linspace(-W_ * .9, W_ * .9, 9)])), ('#c4b48e', '#85755a'))
-    k = kit.B(); wax(k, 0, 0, .082, 1)
-    for q in k.parts: q[0].rot('x', 90)
-    up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1
-    for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(sx, .010, -d / 2 + .165)
-    b.parts += k.parts; bend, to = curl(d, face=48.); turn(b, bend); f_ = lambda m: m.rot('y', -1.6).move(x, .016, z); cam = tc.Cam(**FAR); f_ = aside(f_, square(lines(to, f_, X0, X1, .315, -.440), cam, ((880, 606), (1386, 636), (1408, 934), (872, 906)))); TAB['charter'] = even(to, f_, X0, X1, .315, -.440, cam); return turn(b, f_)
+    stamped(b, sx, -d / 2 + .150, .078, 1)
+    bend, to = curl(d, face=48.); turn(b, bend); f_ = lambda m: m.rot('y', -1.6).move(x, .016, z); cam = tc.Cam(**FAR); f_ = aside(f_, square(lines(to, f_, X0, X1, .315, -.440), cam, ((880, 606), (1386, 636), (1408, 934), (872, 906)))); TAB['charter'] = even(to, f_, X0, X1, .315, -.440, cam); return turn(b, f_)
 def name(i):
     """a board that stands on its own feet before each who stands there, a sheet of paper nailed to it: a name, and what they do. Upright and turned to us, so that it is read as a page is (Cole, 2026-12-30: lying on the ground they were too hard to read)"""
     b = kit.B(); w, h, x, z = .84, .262, (-1.13, 0., 1.13)[i], 2.97; y0 = .038; r = rng(70 + i)
@@ -175,6 +167,14 @@ def wax(b, X, Y, R_, seal, z=0.):
     t = np.linspace(0, np.pi, 14); w_, h_ = R_ * .72, R_ * 1.02; P = np.concatenate([[(-w_ / 2, -h_ * .45), (w_ / 2, -h_ * .45)], np.stack([np.cos(t) * w_ / 2, h_ * .55 - w_ / 2 + np.sin(t) * w_ / 2], 1)]); put(tube(np.c_[P, np.full(16, -.0212)], .0024, 6, closed=True)); [put(tube([(v, -R_ * .40, -.0214), (v, R_ * .22, -.0214)], .0026, 6)) for v in A(((0,), (-.0085, .0085), (-.0125, 0, .0125))[seal]) * R_ / .066]
 
 
+def stamped(b, x, s_, R_, seal, up=.0022):
+    """the order's wax pressed on a sheet that lies flat (x, its length s): a round of wax run out a little, a thick rim, and in it the door standing up. (It had hung on two ends of linen: reviewers saw a little man with two legs)"""
+    c = ('#b83a2c', '#96251f', '#641820')[seal]; a = np.linspace(0, 6.283, 90)[:-1]; r = rng(60 + seal); q = R_ * (1.02 + .060 * np.sin(a * 2 + seal * 2) + .040 * np.sin(a * 3 + seal) + .018 * np.sin(a * 9)); put = lambda m, sh=.20, k=1.: b.wax(m.move(x, up, s_), c, 9, 0, shine=sh, ink=k)
+    put(plate(np.stack([np.cos(a) * q, np.sin(a) * q], 1)[::-1], .0085, .0040).rot('x', 90).move(0, .0085, 0)); T = np.linspace(0, 6.283, 61)[:-1]; put(tube(np.stack([np.cos(T) * R_ * .86, 0 * T + .0100 + .0010 * np.sin(T * 4 + seal), np.sin(T) * R_ * .86], 1), .0062 + .0012 * np.sin(T * 5 + 1), 12, closed=True), .34)
+    w_, h_ = R_ * .36, R_ * .52; t = np.linspace(0, np.pi, 14); P = np.concatenate([[(-w_, -h_)], [(-w_, h_ * .22)], np.stack([-np.cos(t) * w_, h_ * .22 + np.sin(t) * w_ * 1.05], 1)[1:-1], [(w_, h_ * .22)], [(w_, -h_)]]); put(tube(np.stack([P[:, 0], 0 * P[:, 0] + .0102, P[:, 1]], 1), .0036, 8, closed=True), .34)
+    for v in ((0,), (-.34, .34), (-.5, 0, .5))[seal]: put(tube([(v * w_, .0098, -h_), (v * w_, .0098, h_ * .22 + w_ * (1 - v * v) ** .5 * .9)], .0024, 7), .30, .8)
+
+
 VX = (-.84, 0.0, .84)
 def writ(i):
     """a vow written out, not yet sworn, and what is given for it on the same leaf: a sheet of rag paper that was folded and will not lie flat, a stroke of red penwork across its middle; above it the vow, below it the bargain, which lies there on the paper; at the foot the order's wax on two ends of linen"""
@@ -184,15 +184,10 @@ def writ(i):
     b.add(tk.sheet(P, 0, .0016, rise, .009, 5 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .55), shine=.04)
     S_ = lambda Q, n=10: smooth_path([(p[0], 0, p[1]) for p in Q], n)[:, [0, 2]]; m_ = .010; Q = S_([(-.300, m_), (-.20, m_ + .006), (-.09, m_ - .004), (-.045, m_ + .016), (0, m_), (.045, m_ - .016), (.09, m_ + .004), (.20, m_ - .006), (.300, m_)]); Q2 = S_([(-.09, m_ - .004), (-.045, m_ - .018), (0, m_), (.045, m_ + .018), (.09, m_ + .004)])
     b.paint(add([tube(np.stack([q[:, 0], rise(q[:, 0], q[:, 1]) + .0042, q[:, 1]], 1), .0026, 5) for q in (Q, Q2)]), '#8e2a20', ink=0)
-    for s_, a_, l_ in ((-1, 9, .250), (1, -13, .232)):
-        W_ = .0190; m = grid(lambda p, q: ((q - .5) * 2 * W_, .016 + .004 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0016, 0); g_ = lambda q: q.rot('y', a_).move(s_ * .014 + w * .33, 0, -d / 2 + .140); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 700, .1); b.cord(g_(add([tube([(q, .017, -l_ + .002), (q + r.normal() * .003, .008, -l_ - r.uniform(.006, .016))], .0009, 4) for q in np.linspace(-W_, W_, 8)])), ('#cbbb96', '#8b7a5a'))
-    k = kit.B(); wax(k, 0, 0, (.052, .056, .060)[i], i)
-    for q in k.parts: q[0].rot('x', 90); V = q[0].V
-    up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1
-    for q in k.parts: (q[0].rot('x', 180) if s_ < 0 else 0); q[0].move(w * .33, .010, -d / 2 + .140)
-    b.parts += k.parts; bend, to = curl(d, face=50.); turn(b, bend); f_ = lambda m: m.rot('y', (2.5, -1, -2.5)[i]).move(x, .014, z)
+    stamped(b, -w * .315, -d / 2 + .158, (.050, .052, .054)[i], i)
+    bend, to = curl(d, face=50.); turn(b, bend); f_ = lambda m: m.rot('y', (2.5, -1, -2.5)[i]).move(x, .014, z)
     cam = tc.Cam(**FAR); f_ = aside(f_, square(lines(to, f_, -w * .455, w * .455, d / 2 - .262, -.372), cam, VOWS if i == 0 else mirror(VOWS, 1) if i == 2 else ((655, 572), (945, 572), (956, 802), (644, 802))))
-    TAB['vow_%d' % i] = even(to, f_, -w * .455, w * .455, d / 2 - .262, .042, cam); FACE2['vow_%d' % i] = even(to, f_, -w * .455 + .235, w * .455, -.018, -.372, cam); return turn(b, f_)
+    TAB['vow_%d' % i] = even(to, f_, -w * .455, w * .455, d / 2 - .300, .042, cam); FACE2['vow_%d' % i] = even(to, f_, -w * .455 + .220, w * .470, -.016, -.480, cam); return turn(b, f_)
 FACE2 = {}
 VOWS = ((286, 580), (574, 562), (592, 797), (278, 815))          # as FALL: the left vow's face, the right one its mirror
 
@@ -234,10 +229,9 @@ FALL = ((140, 695), (572, 642), (605, 870), (152, 929))          # where the cor
 def mirror(q, i): return q if i == 0 else tuple((1600 - q[j][0], q[j][1]) for j in (1, 0, 3, 2))
 def page(i):
     """a page on the blanket, unrolled, turned to whoever stands before it (Cole, 2026-12-30: "rotate the pages more toward the center"): what comes home of those who fell, and what it opens"""
-    b = kit.B(); r = rng(140 + i); far = .20; w, d = .92, .68; d2 = d + far; O = [(-w / 2, -d2 / 2), (w / 2, -d2 / 2), (w / 2, d2 / 2), (-w / 2, d2 / 2)]; P = tk.ragged(O, .013, .0024, 150 + i); rise = lambda u, v: .0022 * (1 + geo.fbm(np.stack([u * 8, v * 8, 0 * u + i], -1), 6, 3)) + .0034 * np.exp(-((v - .03 - .008 * np.sin(u * 7 + i)) / .010) ** 2); b.add(tk.sheet(P, 0, .0017, rise, .009, 5 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .55), shine=.04); sx = w * .36
-    for s_, a_, l_ in ((-1, 9, .200), (1, -13, .182)): W_ = .0165; m = grid(lambda p, q: ((q - .5) * 2 * W_, .014 + .003 * np.sin(p * 8 + s_) + .002 * (s_ > 0), -p * l_), 18, 6); m2 = m.copy(); m2.F = m2.F[:, ::-1]; m2.V = m2.V + (0, .0014, 0); g_ = lambda q: q.rot('y', a_).move(sx + s_ * .012, 0, -d2 / 2 + .112); b.cloth(add([g_(m), g_(m2)]), ('#cbbb96', '#8b7a5a'), 800, .1)
-    k = kit.B(); wax(k, 0, 0, .050, 2 if i == 0 else 1); [q[0].rot('x', 90) for q in k.parts]; up = np.concatenate([q[0].V for q in k.parts]); s_ = 1 if abs(up[:, 1].max()) > abs(up[:, 1].min()) else -1; [(q[0].rot('x', 180) if s_ < 0 else 0, q[0].move(sx, .008, -d2 / 2 + .112)) for q in k.parts]; b.parts += k.parts
-    bend, to = curl(d2, face=48., near=.10, lip=54., far=far); turn(b, bend); f = lambda m: m.rot('y', (-14, 14)[i]).move((-.82, .82)[i], .014, 2.005); q = (d2 / 2 - far - .004, -d2 / 2 + .055); f = aside(f, square(lines(to, f, -w * .455, w * .455, *q), tc.Cam(**FAR), mirror(FALL, i))); TAB['fall_%d' % i] = even(to, f, -w * .455, w * .455, *q, tc.Cam(**FAR)); return turn(b, f)
+    b = kit.B(); r = rng(140 + i); far = .20; w, d = .92, .68; d2 = d + far; O = [(-w / 2, -d2 / 2), (w / 2, -d2 / 2), (w / 2, d2 / 2), (-w / 2, d2 / 2)]; P = tk.ragged(O, .013, .0024, 150 + i); rise = lambda u, v: .0022 * (1 + geo.fbm(np.stack([u * 8, v * 8, 0 * u + i], -1), 6, 3)) + .0034 * np.exp(-((v - .03 - .008 * np.sin(u * 7 + i)) / .010) ** 2); b.add(tk.sheet(P, 0, .0017, rise, .009, 5 + i, .001), 'sheet', '#d9c9a0', '#a48f63', (0, 0, 0, .55), shine=.04)
+    stamped(b, w * .385, -d2 / 2 + .100, .050, 1)
+    bend, to = curl(d2, face=48., near=.10, lip=54., far=far); turn(b, bend); f = lambda m: m.rot('y', (-14, 14)[i]).move((-.82, .82)[i], .014, 2.005); q = (d2 / 2 - far - .030, -d2 / 2 + .055); f = aside(f, square(lines(to, f, -w * .455, w * .455, *q), tc.Cam(**FAR), mirror(FALL, i))); TAB['fall_%d' % i] = even(to, f, -w * .455, w * .455, *q, tc.Cam(**FAR)); return turn(b, f)
 CARRY = 'bulwark duelist elementalist_fire elementalist_frost elementalist_lightning elementalist_water elementalist_toxin elementalist_void oracle hexweaver alchemist billman pursuivant vessel'.split()
 WX = (-1.02, -.34, .34, 1.02)
 def taper(i, lit):

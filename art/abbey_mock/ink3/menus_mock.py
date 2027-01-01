@@ -70,7 +70,7 @@ def deck(S, x, y, z, c, ry=0.0, n=12, w=.115, name=None, seed=1, tied=True):
     for i in range(n): m = box(-w / 2, w / 2, i * .0034, i * .0034 + .0030, -d / 2, d / 2, .0012); L.append(m.rot('y', float(r.normal() * 1.3)).move(float(r.normal() * .0009), 0, float(r.normal() * .0009)))
     t = n * .0034; b.add(add(L), 'hide', '#cbb98c', '#8d7a52', shine=.08, ink=.7); b.leather(box(-w / 2 + .002, w / 2 - .002, t, t + .0028, -d / 2 + .002, d / 2 - .002, .001), (RC.mixc(c[0], .62), RC.mixc(c[1], .62))); b.brass(add([tube([(-w * .34, t + .0034, -d * .38), (w * .34, t + .0034, -d * .38), (w * .34, t + .0034, d * .38), (-w * .34, t + .0034, d * .38), (-w * .34, t + .0034, -d * .38)], .0011, 5), tube([(np.cos(a) * w * .16, t + .0036, np.sin(a) * w * .16) for a in np.linspace(0, 6.283, 17)], .0013, 5)]))
     if not tied:                                                                         # untied: its cover laid beside it, the cord thrown over
-        [m.rot('y', 9).move(-.012, -t + .0035, .006) for m, *_ in b.parts[1:]]; b.parts = b.parts[:2]; b.cord(tube(smooth_path([(-.098, .003, .070), (-.050, .012, .048), (-.012, .012, .058), (.026, .012, .030), (.060, .012, .040), (.098, .003, .006), (.108, .003, -.040), (.090, .003, -.082)], 7), .0026, 6), c)
+        [m.rot('y', 9).move(-.012, -t + .0035, .006) for m, *_ in b.parts[1:]]; b.parts = b.parts[:3]; b.cord(tube(smooth_path([(-.098, .003, .070), (-.050, .012, .048), (-.012, .012, .058), (.026, .012, .030), (.060, .012, .040), (.098, .003, .006), (.108, .003, -.040), (.090, .003, -.082)], 7), .0026, 6), c)
         for m, *_ in b.parts: m.rot('y', ry).move(x, y, z)
         put(S, b, name); return
     b.cord(add([tube([(-w / 2 - .002, 0, 0), (-w / 2 - .002, t + .004, 0), (w / 2 + .002, t + .004, 0), (w / 2 + .002, 0, 0)], .0030, 6), tube([(0, 0, -d / 2 - .002), (0, t + .004, -d / 2 - .002), (0, t + .004, d / 2 + .002), (0, 0, d / 2 + .002)], .0030, 6), tube(smooth_path([(0, t + .006, 0), (.020, t + .016, .010), (.030, t + .006, .022), (.004, t + .006, .002), (-.022, t + .015, .012), (-.030, t + .005, .026)], 5), .0024, 5)]), c)
@@ -162,11 +162,11 @@ def lights(S, world, glow=1.5, table=1.0, x=None):
     S.lamps = [l for l in S.lamps if not (abs(abs(l['p'][0]) - 1.06) < .1 and 1.2 < l['p'][1] < 1.6)]; S.glows = [q for q in S.glows if not (abs(q[0][0]) < 1.6 and q[0][1] > .8 and q[0][2] < RZ - 1.2 and q[0][1] < 2)]
 
 
-def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1, H, .06, 4, 4, ('#5e4028', '#3a2718'), worn=worn)
+def board(S, cx, w=1.55, z1=Z1_, worn=.10): pr.table(S, cx - w, cx + w, Z0_, z1, H, .06, 5, 4, ('#5e4028', '#3a2718'), worn=worn)
 
 
 COM = [('hunt', 'com_hunt', .235), ('road', 'com_road', .225), ('purge', 'com_purge', .225), ('delve', 'com_delve', .225), ('escort', 'com_escort', .225)]        # things of their own (commission_things.py), no relic a player can own
-SUP = [('food_2', .905, 10.665, .150), ('light_2', 1.100, 10.675, .145), ('fl_heal', 1.285, 10.665, .115), ('tools', .890, 10.455, .15), ('medicine', 1.085, 10.455, .11)]
+SUP = [('food_2', .785, 10.680, .172), ('light_2', 1.015, 10.690, .170), ('fl_heal', 1.235, 10.675, .100), ('tools', .760, 10.440, .180), ('medicine', 1.010, 10.440, .135)]
 SN = [(0, -.105), (0, -.110), (0, -.105), (-.01, -.105), (0, -.100)]
 DX = (-1.40, -.98, .97, 1.38)          # where each hero's cards lie on the board, before them: their name, their nerves and the deck's name are written under it
 PARTY = [('elementalist', -1.82, False, ('#3f7f98', '#1f4654')), ('duelist', -1.04, False, ('#98403c', '#541e1c')), ('bulwark', 1.10, True, ('#6478a4', '#323c56')), ('vessel', 1.92, True, ('#b3a588', '#6d6248'))]
@@ -181,8 +181,15 @@ def stub(S, cx, x, z, h=.15, k=.30):
     b = kit.B(); ts.candle(b, (cx + x, z), H, h, .021); put(S, b); S.lamp((cx + x, H + h + .09, z - .02), '#ffb45c', k, .02, 5, 1.2); S.glows.append(((cx + x, H + h + .05, z), .22, '#ffae58', .45))
 
 
+def flask_b(x, y, z):
+    """a flask of the infirmary's red cordial, standing: round glass, a cork tied down, a scrap of a label. (The belt's own flask lies on its side: seen from here it read as a ham)"""
+    b = kit.B(); b.add(lathe([(.0001, 0), (.026, 0), (.036, .010), (.041, .030), (.036, .052), (.020, .068), (.0135, .078), (.0001, .078)], 34), 'plain', '#9c1c16', '#4e0b0a', (0, 0, 0), shine=1.3, gloss=26); b.add(lathe([(.0125, .077), (.0115, .104), (.0165, .108), (.0165, .114), (.0110, .115), (.0001, .115)], 26), 'plain', '#9fb0a2', '#5d6f66', (0, 0, 0), shine=1.2, gloss=24)
+    b.wood(lathe([(.0001, .110), (.0105, .111), (.0120, .132), (.0100, .136), (.0001, .136)], 20), ('#b08a58', '#6e5232'), 2.4, .3); t = np.linspace(0, 6.283, 30)[:-1]; b.cord(tube(np.stack([np.cos(t) * .0135, .099 + .001 * np.sin(t * 3), np.sin(t) * .0135], 1), .0026, 6, closed=True), ('#cdb98a', '#83704a'))
+    g = grid(lambda u, v: (np.sin((u - .5) * 1.5) * .0418, .018 + v * .024, -np.cos((u - .5) * 1.5) * .0418), 14, 3); g2 = g.copy(); g2.F = g2.F[:, ::-1]; b.add(add([g, g2]), 'sheet', '#d8c69c', '#a08a5e', (0, 0, 0, .5), shine=.05); b.paint(add([box(-.010, .010, .028, .0315, -.0432, -.0426, .0003), box(-.0017, .0017, .020, .0395, -.0432, -.0426, .0003)]), '#8e2a20', ink=0)
+    for m, *_ in b.parts: m.rot('y', 14).move(x, y, z)
+    return b
 def supplies(S, cx):
-    for i, (id, x, z, w) in enumerate(SUP): n = id.split('_')[0]; thing(S, id, cx + x, H, z, w, 'sup_' + n); slip(S, 'note_' + n, cx + x + SN[i][0], z + SN[i][1], .150, .050, (3, -3, 4, -2, 2)[i], 30 + i)
+    for i, (id, x, z, w) in enumerate(SUP): n = id.split('_')[0]; (put(S, flask_b(cx + x, H, z), 'sup_fl') if n == 'fl' else thing(S, id, cx + x, H, z, w, 'sup_' + n)); slip(S, 'note_' + n, cx + x + SN[i][0], z + SN[i][1], .195, .056, (3, -3, 4, -2, 2)[i], 30 + i)
 
 
 def vow(S, x, y, z, name, seed=1, c='#8a1f1a', s=1.0): put(S, vow_b(x, y, z, seed, c, s), name)
@@ -208,7 +215,7 @@ def lots(S, cx, z, drawn=None):
 
 def keys(S, x, z, ws, chosen, k=1.0):
     """a ring of iron with a key for every open door, each bow cut with its door's sign; the chosen one laid straight, toward us"""
-    b = kit.B(); R = .075 * k; cy = H + .010; b.iron(tube([(x + np.cos(t) * R, cy, z + np.sin(t) * R) for t in np.linspace(0, 6.283, 41)[:-1]], .0052 * k, 8, closed=True), .1)
+    b = kit.B(); R = .075 * k; cy = H + .010; ring_ = tube([(x + np.cos(t) * R, cy, z + np.sin(t) * R) for t in np.linspace(0, 6.283, 41)[:-1]], .0062 * k, 8, closed=True); b.iron(ring_, .1); q_ = S.stage(ring_.V); SPOTS['key_ring'] = [float(q_[:, 0].min()), float(q_[:, 1].min()), float(q_[:, 0].max()), float(q_[:, 1].max())]
     for i, w in enumerate(ws):
         t = np.radians(-90 + (i - (ws.index(chosen) if chosen else 1)) * 47); on_ = w == chosen; L = (.20 if on_ else .165) * k; g = mixk(RC.GLOW[w], on_); a = np.linspace(0, 6.283, 26)[:-1]; bow = .034 * k
         ring = plate(np.stack([np.cos(a) * bow, np.sin(a) * bow], 1), .008 * k, .002 * k, [np.stack([np.cos(a) * bow * .62, np.sin(a) * bow * .62], 1)]); P = [ring, box(-.0052 * k, .0052 * k, bow * .95, L, -.0045 * k, .0045 * k, .001), box(.004 * k, .034 * k, L - .045 * k, L - .032 * k, -.004 * k, .004 * k, .001), box(.004 * k, .028 * k, L - .016 * k, L - .003 * k, -.004 * k, .004 * k, .001)]
@@ -227,7 +234,15 @@ def dress(S, cx, party=PARTY, sup=True):
     slates(S, cx - .98, 10.60)
 
 
-def slates(S, x, z): vow(S, x, H, z, 'vow_0', 3, s=1.75); slip(S, 'slip_vow', x - .03, z - .215, .215, .080, 3, 9)      # the vow sworn for this descent: the order's wax on two strips of linen
+def sworn(x, y, z, ry=7):
+    """the vow sworn for this descent: a small writ, folded twice and laid open, the order's seal large at its foot"""
+    import menus_things as MT
+    b = kit.B(); w, d = .215, .190; r = rng(9); P = tk.ragged([(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)], .010, .0018, 33); rise = lambda u, v: .0020 * (1 + geo.fbm(np.stack([u * 14, v * 14, 0 * u], -1), 6, 3)) + .0062 * np.exp(-((v - .020) / .007) ** 2) + .020 * np.clip((v - .045) / .05, 0, 1) ** 2 + .006 * np.clip(np.abs(u) / (w / 2) * 2 - 1.3, 0, 1)
+    b.add(tk.sheet(P, .001, .0016, rise, .007, 8, .001), 'sheet', '#dccca2', '#a48f63', (0, 0, 0, .6), shine=.04); W_ = [(-.078, .078, .066), (-.078, .066, .049), (-.078, .078, .032), (-.078, .020, .005), (-.078, .012, -.012)]
+    b.paint(add([tube([(x0 + (x1 - x0) * t, float(rise(A([x0 + (x1 - x0) * t]), A([v]))[0]) + .0042 + 0 * t, v + .0012 * np.sin(t * 40 + v * 90)) for t in np.linspace(0, 1, 30)], .0013, 4) for x0, x1, v in W_]), '#4a3020', ink=0); MT.stamped(b, .046, -.040, .036, 1, .0045)
+    for m, *_ in b.parts: m.rot('y', ry).move(x, y, z)
+    return b
+def slates(S, x, z): put(S, sworn(x + .02, H, z + .012), 'vow_0'); slip(S, 'slip_vow', x - .03, z - .215, .215, .080, 3, 9)      # the vow sworn for this descent: the order's wax on two strips of linen
 
 
 def pillow(S, x, z, w=.32, c=('#2c4470', '#16233e')):
@@ -298,16 +313,16 @@ def pack(S):
 
 def wafers(S, n, x, z, seed=4):
     """so many Ostia, every one of them there: in stacks as a hand sets them down, the last few beside"""
-    b = kit.B(); r = rng(seed); R0, h = .0260, .0046; left, stacks = int(n), []
-    while left > 0: k = min(left, int(r.integers(9, 15) + min(9, n // 45)) if n > 24 else int(r.integers(4, 8))); stacks.append(k); left -= k
+    b = kit.B(); r = rng(seed); R0, h = .0300, .0082; left, stacks = int(np.ceil(n ** .90 * .62)), []                     # a wafer is seen as a wafer: thick enough that its edge shows, so there are fewer of them than were won, and more the more it was
+    while left > 0: k = min(left, int(r.integers(2, 7) + min(5, n // 70)) if n > 24 else int(r.integers(1, 4))); stacks.append(k); left -= k
     stacks.sort(reverse=True); P = []                                                   # the tall ones at the back and in the middle, the rest round them
-    P = [((i + .5 * (j % 2)) * .0585, j * .0535) for i in range(-9, 10) for j in range(-6, 7)]; P = sorted(P, key=lambda q: (q[0] * .80) ** 2 + (q[1] * 1.25) ** 2 + .0001 * q[0])[:len(stacks)]; order = sorted(range(len(P)), key=lambda i: -P[i][1] + .35 * abs(P[i][0])); a = np.linspace(0, 6.283, 53)[:-1]; W, C, G = [], [], []
+    P = [((i + .5 * (j % 2)) * .0660, j * .0600) for i in range(-9, 10) for j in range(-6, 7)]; P = sorted(P, key=lambda q: (q[0] * .80) ** 2 + (q[1] * 1.25) ** 2 + .0001 * q[0])[:len(stacks)]; order = sorted(range(len(P)), key=lambda i: -P[i][1] + .35 * abs(P[i][0])); a = np.linspace(0, 6.283, 53)[:-1]; W, C, G = [], [], []
     for k, i in zip(stacks, order):
-        px, pz = P[i][0] + r.normal() * .003, P[i][1] + r.normal() * .003; lx, lz = r.normal(size=2) * .00022
+        px, pz = P[i][0] + r.normal() * .003, P[i][1] + r.normal() * .003; lx, lz = r.normal(size=2) * .0011
         for j in range(k):
-            q = R0 * (1 + .020 * np.sign(np.sin(a * 13))); m = plate(np.stack([np.cos(a) * q, np.sin(a) * q], 1), h * .94, .0011).rot('x', 90).rot('y', float(r.uniform(0, 360))); dx, dz = px + lx * j + r.normal() * .0009, pz + lz * j + r.normal() * .0009; m.move(x + dx, H + h * (j + 1), z + dz); W.append(m)
-        top = H + h * k; ry = float(r.uniform(-50, 50)); e = [box(-.0028, .0028, 0, .0011, -.0165, .0165, .0003), box(-.0165, .0165, 0, .0011, -.0028, .0028, .0003)]; C.append(add(e).rot('y', ry).move(x + dx, top, z + dz)); G.append(tube([(x + dx + np.cos(t) * .0205, top + .0002, z + dz + np.sin(t) * .0205) for t in np.linspace(0, 6.283, 31)[:-1]], .0008, 4, closed=True))
-    b.add(add(W), 'food', '#f8eecf', '#dcc796', (.06, .3), shine=.16, ink=.16); b.add(add(C), 'food', '#a5854e', '#86683a', (.1, .3), shine=.05, ink=.5); b.add(add(G), 'food', '#b0925c', '#8a6e40', (.1, .3), shine=.05, ink=.3)
+            q = R0 * (1 + .020 * np.sign(np.sin(a * 13))); m = plate(np.stack([np.cos(a) * q, np.sin(a) * q], 1), h * .94, .0011).rot('x', 90).rot('y', float(r.uniform(0, 360))); dx, dz = px + lx * j + r.normal() * .0026, pz + lz * j + r.normal() * .0026; m.move(x + dx, H + h * (j + 1), z + dz); W.append(m)
+        top = H + h * k; ry = float(r.uniform(-50, 50)); e = [box(-.0032, .0032, 0, .0013, -.0185, .0185, .0003), box(-.0185, .0185, 0, .0013, -.0032, .0032, .0003)]; C.append(add(e).rot('y', ry).move(x + dx, top, z + dz)); G.append(tube([(x + dx + np.cos(t) * .0240, top + .0002, z + dz + np.sin(t) * .0240) for t in np.linspace(0, 6.283, 31)[:-1]], .0008, 4, closed=True))
+    b.add(add(W), 'food', '#f8eecf', '#dcc796', (.06, .3), shine=.16, ink=.62); b.add(add(C), 'food', '#a5854e', '#86683a', (.1, .3), shine=.05, ink=.5); b.add(add(G), 'food', '#b0925c', '#8a6e40', (.1, .3), shine=.05, ink=.3)
     for i in range(min(9, 2 + n // 30)): t = r.uniform(3.6, 5.8); q = .031 * np.sqrt(len(stacks)) + r.uniform(.035, .075); b.add(ball(.0042, .0022, .0036, 8).move(x + np.cos(t) * q * 1.2, H + .002, z + np.sin(t) * q * .8), 'food', '#e2d2a8', '#b89c66', (.1, .3), ink=.6)
     put(S, b, 'won')
 
@@ -354,8 +369,8 @@ def ringy_(x, y, z, r): return add([tube([(x + np.cos(t) * r, y + o + .010 * np.
 
 def road(S, x0, x1, z, best=3):
     """the endless road as it is told: a strip of linen half unrolled, a small door for every world and a small waystone after it; the rest of the strip is still on its roll"""
-    cloth(S, x0, x1, z - .125, z + .115, H, ('#a39472', '#6f6248'), 7, .004); b = kit.B(); r = rng(6); y = H + .0045; f = lambda t: z - .006 + .020 * np.sin((t - x0) * 5.2)
-    q_ = np.linspace(z - .122, z + .112, 9); b.cloth(tube(np.stack([0 * q_ + x1, 0 * q_ + H + .036, q_], 1), .036, 30), ('#b9aa86', '#83745a')); b.paint(tube([(x1 + np.cos(t) * (.032 - t * .0011), H + .036 + np.sin(t) * (.032 - t * .0011), z - .1235) for t in np.linspace(0, 20, 130)], .0012, 4), '#5c4e36', ink=0); b.wood(tube([(x1, H + .036, z - .150), (x1, H + .036, z + .140)], .0085, 12), ('#6a4428', '#3e2614')); [b.wood(ball(.015, .015, .012, 14).move(x1, H + .036, q), ('#6a4428', '#3e2614')) for q in (z - .155, z + .146)]
+    cloth(S, x0, x1, z - .125, z + .175, H, ('#a39472', '#6f6248'), 7, .004); b = kit.B(); r = rng(6); y = H + .0045; f = lambda t: z - .006 + .020 * np.sin((t - x0) * 5.2)
+    q_ = np.linspace(z - .122, z + .172, 9); b.cloth(tube(np.stack([0 * q_ + x1, 0 * q_ + H + .036, q_], 1), .036, 30), ('#b9aa86', '#83745a')); b.paint(tube([(x1 + np.cos(t) * (.032 - t * .0011), H + .036 + np.sin(t) * (.032 - t * .0011), z - .1235) for t in np.linspace(0, 20, 130)], .0012, 4), '#5c4e36', ink=0); b.wood(tube([(x1, H + .036, z - .150), (x1, H + .036, z + .200)], .0085, 12), ('#6a4428', '#3e2614')); [b.wood(ball(.015, .015, .012, 14).move(x1, H + .036, q), ('#6a4428', '#3e2614')) for q in (z - .155, z + .206)]
     T = np.arange(x0 + .03, x1 - .05, .030); b.paint(add([box(t, t + .017, y, y + .0012, -.0028, .0028, .0004).rot('y', 0).move(0, 0, float(f(t))) for t in T]), '#6d2a20', ink=.0)
     n = 4; X = np.linspace(x0 + .10, x1 - .20, n * 2 - 1); a = np.linspace(0, np.pi, 14); arch = lambda w, h, k=0.: np.concatenate([[(-w / 2 - k, 0), (w / 2 + k, 0)], np.stack([np.cos(a) * (w / 2 + k), h - w / 2 + np.sin(a) * (w / 2 + k)], 1)])
     for i, x in enumerate(X):
@@ -363,7 +378,10 @@ def road(S, x0, x1, z, best=3):
         if i % 2 == 0:                                                                   # a world
             w_, h_ = .074, .128; lit = i == 0; b.stone(g(plate(arch(w_, h_, .021), .040, .004, [arch(w_, h_) + (0, .014)])), ('#8d8b85', '#5e5b57')); b.stone(g(box(-.066, .066, 0, .010, -.012, .052, .003)), ('#7d7b76', '#54524e'))
             if lit: b.glow(g(plate(arch(w_ * 1.1, h_ * 1.06) + (0, .004), .003).move(0, 0, .034)), '#7c6ae0', .85, ink=.2); S.lamp((x, H + .07, zz - .06), '#8f7dff', .22, .02, 4, 2.6)
-            else: b.wood(g(plate(arch(w_ * 1.1, h_ * 1.06) + (0, .004), .008, .001).move(0, 0, .014)), ('#5a4230', '#33251a'), 3.0); b.iron(g(add([box(-w_ * .47, w_ * .47, q, q + .009, .0095, .015, .001) for q in (.034, .076)])), .3)
+            else:
+                lf_ = lambda u0, u1: A([(u0, .0)] + [(u1, .0)] + [(u_, h_ - w_ / 2 + (max(0, (w_ / 2) ** 2 - u_ ** 2)) ** .5) for u_ in np.linspace(u1, u0, 5)])
+                for q_ in range(3): e0 = -w_ / 2 + w_ / 3 * q_; m_ = plate(lf_(e0 + .0008, e0 + w_ / 3 - .0008), .008, .0012).move(0, 0, .012); m_.T = m_.V[:, [1, 0, 2]].copy(); b.wood(g(m_), ('#7c5636', '#46301c'), 2.0, .3)      # three upright boards
+                b.iron(g(add([plate(A([(-w_ * .50, q - .0042), (w_ * .18, q - .0036), (w_ * .30, q), (w_ * .18, q + .0036), (-w_ * .50, q + .0042)]), .003, .0006).move(0, 0, .0095) for q in (.032, .078)])), .2); b.iron(g(tube([(w_ * .30 + np.cos(t) * .0062, .052 + np.sin(t) * .0062, .0085) for t in np.linspace(0, 6.283, 15)[:-1]], .0015, 5, closed=True)), .1)      # two strap hinges, a ring
         else:                                                                            # a waystone, a light on its shoulder
             O = [(-.031, 0), (.033, 0), (.029, .062), (.020, .083), (.002, .091), (-.018, .084), (-.028, .060)]; b.stone(g(roughen(plate(A(O), .024, .004), .0010, 60, i, 2)), ('#a8a9a2', '#70726e')); b.paint(g(add([plate(A([(q, .030), (q + .0028, .030), (q + .0028, .042), (q, .042)]), .001).move(0, 0, -.0022) for q in np.linspace(-.016, .012, 5)] + [plate(arch(.016, .022) + (0, .050), .001).move(0, 0, -.0022)])), '#2a2826', ink=0); b.flame(tuple(g(Mesh(A([[.012, .088, .010]]), np.zeros((0, 3), int))).V[0]), .026)
         q = S.stage(A((x, H, zz - .03))); SPOTS['road_%d' % i] = [float(q[0]), float(q[1])]

@@ -85,9 +85,9 @@ def settle(full, bare, al, cut, sc):
     for x0, y0, x1, y1 in cut.values():
         a, b, c, d = [int(round(v * sc)) for v in (x0 - W[0], y0 - W[1], x1 - W[0], y1 - W[1])]; f, g = full[b:d, a:c], bare[b:d, a:c]; h, w = f.shape[:2]; rim = np.ones((h, w), np.float32); q = max(3, int(9 * sc)); rim[q:-q, q:-q] = 0; rim *= al[b:d, a:c] > .95
         if rim.sum() < 20: continue
-        l = lambda v: cv2.GaussianBlur(v, (0, 0), 6 * sc) + .012; r = np.log(l(g) / l(f)); rim *= cv2.GaussianBlur(((r.min(-1) > -.42) & (r.max(-1) < .95)).astype(np.float32), (0, 0), 3 * sc) > .97; s_ = max(h, w) * .22; m = cv2.GaussianBlur(rim, (0, 0), s_, borderType=cv2.BORDER_CONSTANT) + 1e-6; k = np.dstack([cv2.GaussianBlur(r[..., i] * rim, (0, 0), s_, borderType=cv2.BORDER_CONSTANT) / m for i in range(3)]); near = np.clip(cv2.GaussianBlur(rim, (0, 0), 7 * sc) * 1.6, 0, 1)[..., None]; k = k.mean(-1, keepdims=True) * (1 - near) + r * near; f *= np.exp(np.clip(k, -.8, .8))
+        l = lambda v: cv2.GaussianBlur(v, (0, 0), 6 * sc) + .012; r = np.log(l(g) / l(f)); rim *= cv2.GaussianBlur(((r.min(-1) > -.42) & (r.max(-1) < .95)).astype(np.float32), (0, 0), 3 * sc) > .97; s_ = max(h, w) * .22; m = cv2.GaussianBlur(rim, (0, 0), s_, borderType=cv2.BORDER_CONSTANT) + 1e-6; k = np.dstack([cv2.GaussianBlur(r[..., i] * rim, (0, 0), s_, borderType=cv2.BORDER_CONSTANT) / m for i in range(3)]); near = np.clip(cv2.GaussianBlur(rim, (0, 0), 7 * sc) * 1.6, 0, 1)[..., None]; k = k.mean(-1, keepdims=True) * (1 - near) + r * near; f *= np.exp(np.clip(k, -.8, .8)); d_ = cv2.GaussianBlur(np.abs(f - g).max(-1), (0, 0), 2.2 * sc); e_ = np.clip((d_ - .020) / .030, 0, 1); e_ = cv2.GaussianBlur(cv2.dilate(e_.astype(np.float32), np.ones((3, 3), np.uint8), iterations=max(1, round(3 * sc))), (0, 0), 2 * sc)[..., None]; f[:] = g * (1 - e_) + f * e_      # where nothing lies and no shadow falls the bare wood itself is shown, not wood that was evened out (it came out smeared)
 CUT = {**{'hero_%d' % i: ['deck_%d' % i, 'slip_%d' % i] for i in range(4)}, **{'ruler_%d' % i: ['ruler_%d' % i, 'plate_%d' % i] for i in range(3)}, 'vow': ['vow_0', 'slip_vow'], 'sup': None}
-CUTP = dict({k: v for k, v in CUT.items() if k[:4] in ('hero', 'rule')}, doors=['key_drowned', 'key_mire', 'key_foundry', 'slip_doors'], won=['slip_won'], gift=['slip_gift'], home=['home', 'slip_home'])
+CUTP = dict({k: v for k, v in CUT.items() if k[:4] in ('hero', 'rule')}, doors=['key_ring', 'key_drowned', 'key_mire', 'key_foundry', 'slip_doors'], won=['slip_won'], gift=['slip_gift'], home=['home', 'slip_home'])
 
 
 def table_lights(S, door):
@@ -124,15 +124,15 @@ def calm(only=''):
     """after desk, packs, heap and hall great: what the renderer leaves that reads as a fault. The bleached streaks in the wood below the deck cloth; the coloured light on the floor behind the great door, a smear under what turns there; the heaps cut clear of the wood they were drawn on, so that they can be set down smaller"""
     rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGBA'), np.float32) / 255
     J = json.load(open(os.path.join(OUT, 'pack.json')))
-    for w in ('bare', 'tied', 'open') if not only else ():
+    for w in ('bare', 'tied', 'open') if only in ('', 'packs') else ():
         a = rd('pack_' + w); k = a.shape[1] / (W[2] - W[0]); y0 = int((852 - W[1]) * k); r = a[y0:, :, :3]; L = r.mean(-1); lo = cv2.blur(cv2.erode(cv2.GaussianBlur(L, (0, 0), 1.2 * k), np.ones((max(3, int(26 * k)), 3), np.uint8)), (int(260 * k), int(40 * k))); f = np.minimum(1, lo * 1.42 / np.maximum(L, 1e-3)); f = np.where(r[..., 0] > r[..., 2] * 1.25, f, 1); 
         if w == 'bare': was = r.copy()
         else: thing_ = cv2.dilate((np.abs(r - was).max(-1) > .13).astype(np.uint8), np.ones((3, 3), np.uint8)); thing_ = cv2.morphologyEx(thing_, cv2.MORPH_OPEN, np.ones((int(5 * k),) * 2, np.uint8)); f = np.where(cv2.dilate(thing_, np.ones((3, 3), np.uint8)) > 0, 1, f)
         f = cv2.GaussianBlur(f, (0, 0), .8 * k); e = np.clip(np.arange(len(f)) / (14 * k), 0, 1)[:, None]; a[y0:, :, :3] = r * (1 - e * (1 - f))[..., None]; save(a[..., :3], 'pack_' + w)
-    if only != 'heapc':
+    if only in ('', 'hall'):
         a = rd('hall_great'); k = a.shape[1] / (W[2] - W[0]); x0, _, x1, y1 = json.load(open(os.path.join(OUT, 'hall_great.json')))['swirl']; u = lambda v, o: int(round((v - o) * k)); X = slice(u(x0, W[0]) - 1, u(x1, W[0]) + 2); Y = slice(u(y1, W[1]) - 1, u(y1 + 26, W[1])); r = a[Y, X, :3]; t = np.linspace(0, 1, r.shape[0])[:, None, None]; g = r.mean(-1, keepdims=True); a[Y, X, :3] = g * A((.80, .74, 1.30), np.float32) * (.10 + .90 * t) * (1 - t) + r * t; save(a[..., :3], 'hall_great', a[..., 3])
     hn = 'heapc' if only == 'heapc' else 'heap'; H_ = json.load(open(os.path.join(OUT, hn + 's.json')))
-    for n in H_ if only != 'hall' else ():
+    for n in H_ if only not in ('hall', 'packs') else ():
         a = rd(hn + '_' + n); k = a.shape[1] / (H_[n][2] - H_[n][0]); c = a[..., :3]; light = ((c.mean(-1) > .30) & (c[..., 0] - c[..., 2] < .42)).astype(np.uint8); m = cv2.morphologyEx(light, cv2.MORPH_CLOSE, np.ones((max(3, int(4 * k)),) * 2, np.uint8)); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((int(9 * k), 1), np.uint8)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0; h_, w_ = m.shape
         for q in cs:
             x, y, w, h = cv2.boundingRect(q)
@@ -168,7 +168,7 @@ def packs(sc, spp):
         if what != 'bare':
             for i in range(4): p = P(196, 214 + i * 182); deck(S, p[0], H, p[2], DYE, (-5, 6, -4, 5)[i], name='pack_%d' % i, seed=i + 5, w=.128, tied=what == 'tied', n=12 if what == 'tied' else 1); q = P(196, 214 + i * 182 + 92); slip(S, 'note_%d' % i, q[0], q[2], .30, .058, (2, -2, 1, -2)[i], 60 + i)
         if what == 'tied':
-            for i, e in enumerate(ELS): p = P(470 + i * 124, 900); thing(S, 'hand_elementalist_' + e, p[0], H, p[2], .125, 'el_' + e); q = P(470 + i * 124, 956); slip(S, 'tune_' + e, q[0], q[2], .145, .042, (2, -2, 1, -1, 2, -3)[i], 80 + i)
+            for i, e in enumerate(ELS): p = P(470 + i * 124, 900); thing(S, 'hand_elementalist_' + e, p[0], H, p[2], .128, 'el_' + e); q = P(470 + i * 124, 956); slip(S, 'tune_' + e, q[0], q[2], .166, .046, (2, -2, 1, -1, 2, -3)[i], 80 + i)
         C = {**{'pack_%d' % i: ['pack_%d' % i, 'note_%d' % i] for i in range(4)}, **({'el_' + e: ['el_' + e, 'tune_' + e] for e in ELS} if what == 'tied' else {})} if what != 'bare' else {}
         cs = cuts(C); im = shoot_(S, sc, spp); base_ = im if what == 'bare' else base_; settle(im, base_, np.ones(im.shape[:2], np.float32), cs, sc) if cs else None; save(im, 'pack_' + what)
         J[what] = dict(spots={k: v for k, v in SPOTS.items() if not k.startswith('_')}, face=dict(FACE), cut=cs); J['cam'] = {k: float(v) for k, v in S.cam.items()}
@@ -197,8 +197,8 @@ def home(sc, spp):
     import menus_home as MH; flat = M.slip; M.slip = M.placecard; P = {}; J = dict(top=H, box=list(W)); cx = CX
     base = home_base
     def more(S):
-        MH.packet(S, cx + .315, 10.875, 9, w=.14); b_ = SPOTS['packet']; K_ = M.KT; M.KT = 0.; great_key(S, cx - .275, H + .004, 10.70, None, .19, 112, 'key'); M.KT = K_; M.placecard(S, 'won', cx + .16, 10.550, .215, .085, -3, 52)
-        for i, x in enumerate((-.80, -.40, .36, .76)): MH.wick(S, cx + x + .085, 11.385, (.10, .13, .12, .09)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + .085 + a, H + h, 11.385] for a in (-.045, .045) for h in (0, .16)])))]; M.placecard(S, 'gone_%d' % i, cx + x - .045, 11.32, .235, .135, (3, 2, -2, -3)[i], 60 + i)
+        MH.packet(S, cx + .315, 10.875, 9, w=.14); b_ = SPOTS['packet']; K_ = M.KT; M.KT = 0.; great_key(S, cx - .275, H + .004, 10.70, None, .19, 112, 'key'); M.KT = K_; M.placecard(S, 'won', cx + .185, 10.550, .225, .090, -3, 52)
+        for i, x in enumerate((-.80, -.40, .36, .76)): MH.wick(S, cx + x + .125, 11.385, (.12, .15, .14, .11)[i], smokes=False); SPOTS['wick_%d' % i] = [float(v) for v in (lambda q: (q[:, 0].min(), q[:, 1].min(), q[:, 0].max(), q[:, 1].max()))(S.stage(A([[cx + x + .125 + a, H + h, 11.385] for a in (-.045, .045) for h in (0, .16)])))]; M.placecard(S, 'gone_%d' % i, cx + x - .060, 11.30, .300, .172, (3, 2, -2, -3)[i], 60 + i)
     for what in ('bare', 'full'):
         SPOTS.clear(); FACE.clear(); MH.GRID.clear(); S = church(FRONT); table_lights(S, False); base(S); (more(S) if what == 'full' else None); P[what] = shoot_(S, sc, spp); al = solid(S, sc)
         cs = cuts(dict(packet=['packet'], key=['key'], won=['won'], **{'gone_%d' % i: ['gone_%d' % i, 'wick_%d' % i] for i in range(4)})) if what == 'full' else {}
@@ -233,4 +233,4 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'spoil': spoil(a[1:]); sys.exit()
     f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc')}[a[0]]()
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs')}[a[0]]()
