@@ -43,7 +43,8 @@ func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	if a.size() > 0:
 		out = a[0]
-	root.size = Vector2i(1600, 1000)
+	var sz := OS.get_environment("SIZE")
+	root.size = Vector2i(int(sz.get_slice("x", 0)), int(sz.get_slice("x", 1))) if sz != "" else Vector2i(1600, 1000)
 	RenderingServer.render_loop_enabled = false
 	SaveIO.remove(Run.meta_path())
 	SaveIO.remove(Run.run_path())

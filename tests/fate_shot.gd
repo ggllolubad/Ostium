@@ -11,7 +11,8 @@ func _initialize() -> void:
 	SaveIO.dir = "user://test_saves_fate"
 	var a := OS.get_cmdline_user_args()
 	out = a[0]
-	root.size = Vector2i(1600, 1000)
+	var sz := OS.get_environment("SIZE")
+	root.size = Vector2i(int(sz.get_slice("x", 0)), int(sz.get_slice("x", 1))) if sz != "" else Vector2i(1600, 1000)
 	m = load("res://scenes/main.tscn").instantiate()
 	root.add_child(m)
 	await process_frame

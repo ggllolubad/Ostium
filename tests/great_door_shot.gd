@@ -12,7 +12,8 @@ func _initialize() -> void:
 	var out: String = a[0]
 	var nth := int(a[1]) if a.size() > 1 else 1
 	DirAccess.make_dir_recursive_absolute(out)
-	root.size = Vector2i(1600, 1000)
+	var sz := OS.get_environment("SIZE")
+	root.size = Vector2i(int(sz.get_slice("x", 0)), int(sz.get_slice("x", 1))) if sz != "" else Vector2i(1600, 1000)
 	SaveIO.remove(Run.meta_path())
 	SaveIO.remove(Run.run_path())
 	var m: Node = load("res://scenes/main.tscn").instantiate()
