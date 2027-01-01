@@ -334,11 +334,11 @@ def storm_petrels():
 def brood_mother():
     """(the last of four.) They have been waiting on her back. Rules: the eight feet stay; the belly goes up, and what was on it comes off."""
     from feet_up import feet_up
-    s = Foe("brood_mother", runs=False); UP = feet_up("brood_mother"); LG = [f"leg_{d}{i}" for d in "nf" for i in (1, 2, 3, 4)]
+    s = Foe("brood_mother", runs=False, floor_lift=False); UP = feet_up("brood_mother"); LG = [f"leg_{d}{i}" for d in "nf" for i in (1, 2, 3, 4)]
     def P(b=0, a=0, ch=0, pa=0, d=0, br=0): return dict(body=b, abdomen=a, brood=br, eggs=-a * 0.3, chelicera_n=ch, chelicera_f=ch * 0.9, palp_n=pa, palp_f=-pa, **{l: (UP[l](d) if d else 0) for l in LG})
     REST, O = P(), {"body": [0, 0], "abdomen": [0, 0]}
     shake_ = [K(round(0.40 + 0.03 * i, 3), "lin", b=P(1, 30 + (4 if i % 2 else -4), -20, 8, 14, (6 if i % 2 else -6)), s={"body": [0, 14], "abdomen": [0, -10]}) for i in range(8)]
-    s.move("Spiderlings", "spawn_", 2.3, [K(0.16, "io", b=P(0, -8, -8, 4, 4), s={"body": [0, 4], "abdomen": [0, 8]}), K(0.36, "io", b=P(1, 30, -20, 8, 14), s={"body": [0, 14], "abdomen": [0, -10]})] + shake_ + [K(0.68, "in", b=P(0, -6, 6, -4, 22, 0), s={"body": [0, 22], "abdomen": [0, -16]}), K(0.79, "lin", b=P(0, -4, 4, -4, 18, 0), s={"body": [0, 18], "abdomen": [0, -14]}), K(0.97, "io", b=REST, s=O)],
+    s.move("Spiderlings", "spawn_", 2.3, [K(0.16, "io", b=P(0, -1, -8, 4, 4), s={"body": [0, 4], "abdomen": [0, -2]}), K(0.36, "io", b=P(1, 30, -20, 8, 14), s={"body": [0, 14], "abdomen": [0, -10]})] + shake_ + [K(0.68, "in", b=P(0, 2, 6, -4, 22, 0), s={"body": [0, 22], "abdomen": [0, -22]}), K(0.79, "lin", b=P(0, 2, 4, -4, 18, 0), s={"body": [0, 18], "abdomen": [0, -18]}), K(0.97, "io", b=REST, s=O)],
         [bits(round(0.42 + 0.03 * i, 3), "brood", (460, 560), "1a1622", 7, 0.8, ((-0.6 if i % 2 else 0.7), -0.7)) for i in range(7)] + [cue("dust", round(0.48 + 0.05 * i, 3), "floor", (-60 + 70 * i, 0), size=90) for i in range(4)] + [cue("splash", 0.50, "eggs", (500, 740), size=120, wet="venom"), cue("dust", 0.68, "floor", (-100, 0), size=260), cue("shake", 0.68, size=5)], impact=0.60, fx="summon", top=0.14)
     return s.d
 

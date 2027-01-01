@@ -789,9 +789,9 @@
     "e": "io",
     "b": {
      "body": 0,
-     "abdomen": -8,
+     "abdomen": -1,
      "brood": 0,
-     "eggs": 2.4,
+     "eggs": 0.3,
      "chelicera_n": -8,
      "chelicera_f": -7.2,
      "palp_n": 4,
@@ -812,7 +812,7 @@
      ],
      "abdomen": [
       0,
-      8
+      -2
      ]
     }
    },
@@ -1109,9 +1109,9 @@
     "e": "in",
     "b": {
      "body": 0,
-     "abdomen": -6,
+     "abdomen": 2,
      "brood": 0,
-     "eggs": 1.8,
+     "eggs": -0.6,
      "chelicera_n": 6,
      "chelicera_f": 5.4,
      "palp_n": -4,
@@ -1132,7 +1132,7 @@
      ],
      "abdomen": [
       0,
-      -16
+      -22
      ]
     }
    },
@@ -1141,9 +1141,9 @@
     "e": "lin",
     "b": {
      "body": 0,
-     "abdomen": -4,
+     "abdomen": 2,
      "brood": 0,
-     "eggs": 1.2,
+     "eggs": -0.6,
      "chelicera_n": 4,
      "chelicera_f": 3.6,
      "palp_n": -4,
@@ -1164,7 +1164,7 @@
      ],
      "abdomen": [
       0,
-      -14
+      -18
      ]
     }
    },
@@ -1387,5 +1387,6 @@
     "size": 5
    }
   ]
- }
+ },
+ "floor_lift": false
 }
