@@ -705,8 +705,13 @@ func strike_now() -> Vector2:
 	return position + sprite.position + mp.point_now(bone, mp.act.strike)
 
 ## A thrust goes in: what is inside the body it struck is not seen.
+var _bladed := ""
 func _blade_in() -> void:
-	bone.sunk = {}
+	# only its own cut is taken back: wiping them all here undid, in every picture of the real game, what the motion player had just cut off at the floor for whoever goes into the ground
+	# (the Leviathan's neck hung over its name; the close films, which have no UiUnit, never showed it) (2027-01-01)
+	if _bladed != "":
+		bone.sunk.erase(_bladed)
+		_bladed = ""
 	if _foe == null:
 		return
 	if not is_instance_valid(_foe) or _foe.bone == null or mp.act.is_empty():
@@ -732,7 +737,8 @@ func _blade_in() -> void:
 	for i in n + 1:
 		var q := root.lerp(tip, 0.25 + 0.75 * float(i) / n)
 		if _foe.bone.solid_at(xf * q - by, cache):
-			bone.sunk = {e[0]: [q + (tip - root).normalized() * 4.0, (tip - root).normalized()]}
+			_bladed = String(e[0])
+			bone.sunk[_bladed] = [q + (tip - root).normalized() * 4.0, (tip - root).normalized()]
 			return
 
 ## Struck: it recoils the moment the blow lands, not when the number comes up (2026-12-30: the two were a quarter of a second apart, and
