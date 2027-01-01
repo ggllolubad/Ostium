@@ -8,9 +8,7 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place22_starving_survivor bash -c 'cd tools/art/events && python3 kit2/place.py starving_survivor 2.4'
-cmd place22_rime_meltwater_font bash -c 'cd tools/art/events && python3 kit2/place.py rime_meltwater_font 2.4'
-cmd place22_barrow_paid_mourner bash -c 'cd tools/art/events && python3 kit2/place.py barrow_paid_mourner 2.4'
-cmd place22_singing_well bash -c 'cd tools/art/events && python3 kit2/place.py singing_well 2.4'
-cmd place22_baths_anointing_room bash -c 'cd tools/art/events && python3 kit2/place.py baths_anointing_room 2.4'
-cmd place22_pyre_unfinished_saint bash -c 'cd tools/art/events && python3 kit2/place.py pyre_unfinished_saint 2.4'
+cmd deskE bash -c "cd art/abbey_mock/ink3 && python3 menus_set.py desk 2 .7"
+cmd menusD_films bash art/process/render/menus_all.sh opengl3 1600x1000 films
+cmd menusD_tests bash art/process/render/tests.sh menusD 900 shrine_test camp_test end_test endless_test merchant_table_test run_test
+cmd menusD_vk1600 bash art/process/render/menus_all.sh vulkan 1600x1000
