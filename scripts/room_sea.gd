@@ -7,7 +7,8 @@ const SH := preload("res://shaders/room_sea.gdshader")
 const RIPPLES := preload("res://assets/fx/ripples.png")
 var data := {}
 var _m: ShaderMaterial
-var _fell := [-1.0, -1.0]      # when each of the two breakers was last seen to fall (its turn)
+var _noise: Image
+var _fell := {}      # which wave was last seen to fall at each place along the shore
 
 static func of(room: String, d: Dictionary) -> RoomSea:
 	var z := "res://assets/art/rooms/%s_seaz.webp" % room
@@ -26,24 +27,24 @@ static func of(room: String, d: Dictionary) -> RoomSea:
 	s._m.set_shader_parameter("plate", load(p) if d.get("plate", false) and ResourceLoader.exists(p) else _clear())
 	s._m.set_shader_parameter("ripples", RIPPLES)
 	s._m.set_shader_parameter("box", Vector4(0.0, d.rows[0], 1480.0, float(d.rows[1]) - float(d.rows[0])))
-	s._m.set_shader_parameter("sea", _v4(d.sea))
-	s._m.set_shader_parameter("out_there", Vector2(d.out[0], d.out[1]))
-	s._m.set_shader_parameter("dir", Vector2(d.dir[0], d.dir[1]).normalized())
+	for k in ["swell", "tall", "breaker", "runup"]:
+		if d.has(k):
+			s._m.set_shader_parameter(k, _v4(d[k]))
+	for k in ["level", "slant", "ragged", "wild", "awash", "froth", "pen", "glitter"]:
+		if d.has(k):
+			s._m.set_shader_parameter(k, float(d[k]))
 	s._m.set_shader_parameter("far_z", float(d.far))
-	s._m.set_shader_parameter("airz", Vector3(d.airz[0], d.airz[1], d.airz[2]))
 	s._m.set_shader_parameter("bright", Vector4(d.bright[0], d.bright[1], d.bright[2], 0.0))
-	for k in ["deep", "thin", "pale", "white", "air"]:
+	for k in ["deep", "thin", "pale", "white", "air", "airz", "calm", "shade"]:
 		if d.has(k):
 			s._m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
-	if d.has("under"):
-		s._m.set_shader_parameter("under", Vector2(d.under[0], d.under[1]))
-	if d.has("melt"):
-		s._m.set_shader_parameter("melt", Vector2(d.melt[0], d.melt[1]))
-	s._m.set_shader_parameter("far_foam", float(d.get("far_foam", 0.25)))
-	s._m.set_shader_parameter("flat_from", float(d.get("flat", 34.0)))
-	s._m.set_shader_parameter("froth", float(d.get("froth", 1.0)))
+	for k in ["under", "melt"]:
+		if d.has(k):
+			s._m.set_shader_parameter(k, Vector2(d[k][0], d[k][1]))
 	if d.has("breaker"):
-		s._m.set_shader_parameter("breaker", _v4(d.breaker))
+		s._noise = RIPPLES.get_image()
+		if s._noise != null and s._noise.is_compressed():
+			s._noise.decompress()
 	return s
 
 static func _v4(a: Array) -> Vector4:
@@ -54,25 +55,42 @@ static func _clear() -> Texture2D:
 	im.fill(Color(0, 0, 0, 0))
 	return ImageTexture.create_from_image(im)
 
+## Where the wave stands that is `u` waves out, and the shader's own noise: both as in room_sea.gdshader, or the spray flies where nothing falls.
+func _far_of(u: float) -> float:
+	var w: Array = data.swell
+	return float(w[0]) + float(w[1]) * (exp(float(w[2]) * u) - 1.0) / float(w[2])
+
+func _hump(x: float, y: float) -> float:
+	if _noise == null:
+		return 0.0
+	var n := _noise.get_size()
+	return _noise.get_pixel(posmod(int(x / 7.0 * n.x), n.x), posmod(int(y / 7.0 * n.y), n.y)).b * 2.0 - 1.0
+
 func tick(t: float) -> void:
 	_m.set_shader_parameter("now", t)
 	if not data.has("breaker"):
 		return
-	# where the breaker falls, spray stands over it and hangs (the same reckoning as roller() in the shader)
+	# where the breaker falls, spray stands over it and hangs
 	var b: Array = data.breaker
-	for i in 2:
-		var turn := t / float(b[3]) + 0.5 * i
-		for j in 6:
-			var x := maxf(float(b[2]) + 1.4, -4.0) + (0.9 if float(b[2]) > -4.0 else 1.9) * j
-			var u := turn - 0.030 * (x - float(b[2]))
-			var id := floorf(u) * 6.0 + j
-			if fposmod(u, 1.0) > 0.63 and fposmod(u, 1.0) < 0.75 and id > float(_fell[i]):
-				_fell[i] = id
-				var z := float(b[1]) - 0.7
-				var k := 652.0 / z * clampf(float(b[0]) / 1.5, 0.4, 1.0)      # as large as the wave that throws it
-				var at := RoomAlive.seen(x + randf_range(-0.2, 0.2), float(data.sea[0]) + 0.5 * float(b[0]), z)
-				_spray(at - position, k)
-				Elements.smoke(self, at - position, 1.9 * k, 1.5, Color(0.86, 0.91, 0.92, 0.42), {"rise": Vector2(randf_range(-6.0, 6.0), -26.0), "from": 3.0})
+	var turn := t / float(data.swell[3])
+	var first := maxf(float(b[2]) + 0.8 * float(b[3]), -5.0)
+	for i in 4:
+		var id := floorf(turn) + i
+		var z := _far_of(i - fposmod(turn, 1.0))
+		if z - float(b[1]) > 2.5 or z < float(b[1]) - 2.5:
+			continue
+		for j in 7:
+			var x := first + 1.15 * j
+			var d := z - float(b[1]) + 1.5 * _hump(x * 0.16 + id * 4.4, id * 3.3)
+			if d > 0.55 or float(_fell.get(j, -1.0)) >= id:
+				continue
+			_fell[j] = id
+			if d < -0.6:      # (it had fallen before anyone looked)
+				continue
+			var k := 652.0 / z * clampf(float(b[0]) / 1.5, 0.4, 1.0)      # as large as the wave that throws it
+			var at := RoomAlive.seen(x + randf_range(-0.3, 0.3), float(data.level) + 0.72 * float(b[0]), z)
+			_spray(at - position, k)
+			Elements.smoke(self, at - position, 1.9 * k, 1.5, Color(0.86, 0.91, 0.92, 0.42), {"rise": Vector2(randf_range(-6.0, 6.0), -26.0), "from": 3.0})
 
 ## Drops thrown up where it breaks: they go up with it, hang and come down.
 func _spray(at: Vector2, k: float) -> void:

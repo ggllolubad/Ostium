@@ -2,6 +2,7 @@
 """The sea of a coast room, made ready to move by itself (2026-12-31): the room drawn again without its sea, and how far off everything in it stands.
 
     python3 tools/art/room_sea.py <room> ...        # some minutes each; then room_move.py <room>, which passes the settings below on to the game
+    python3 tools/art/room_sea.py settings          # after changing a number in SEAS only: a second
 
 The painted sea is not bent and not moved: scripts/room_sea.gd lays a sea of its own over it, worked out in the room's space (shaders/room_sea.gdshader), and where that sea lies lower than
 the painted one the picture made here shows what stands there. Writes
@@ -13,12 +14,14 @@ import numpy as np, cv2
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import room_move as rm
 Image.MAX_IMAGE_PIXELS = None; ART = rm.R + "assets/art/rooms/"; S = 3.5; BOOK = rm.R + "tools/art/room_seas.json"
-# rows: the part of the picture a wave can reach. sea: how high it lies, how large its waves are drawn, how high near the shore and far out; out: from where to where that goes over; as in the room's .cpp
+# rows: the part of the picture a wave can reach. level: how high the water lies, as in the room's .cpp. swell: the nearest wave (z), from it to the next there, how much farther apart with every
+# metre out, seconds from one to the next. tall: how high they are as a part of that way, near and out there, and where the one goes over into the other. breaker: how high it stands up, where it
+# falls (z), from which x on, over how many metres it rises there. wild: the lower, the more of them fall white out at sea. awash: metres of a rock's foot under surf. melt: where it goes over into painted water
 SEAS = {
-    "coast_boss": dict(rows=[196, 420], sea=[-.42, 1., .10, .65], out=[9.5, 17], dir=[-.10, -.995], breaker=[1.50, 8.9, 1.5, 13.0], far=120, airz=[14, 60, .55], bright=[.27, .19, 1.0]),
-    "coast_cliffs": dict(rows=[270, 392], sea=[-.24, 1.2, .05, .40], out=[11, 17], dir=[.10, -.995], breaker=[.62, 11.6, -11.0, 11.0], far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
-    "coast_cove": dict(rows=[262, 392], froth=.55, melt=[14.7, 18.0], under=[800, 962], sea=[-.35, 1.7, .05, .36], out=[15.4, 21], dir=[.12, -.99], far=90, airz=[14, 60, .6], bright=[-.12, .25, 1.0]),
-    "coast_light": dict(rows=[284, 624], sea=[-30., 4.55, .31, .31], out=[9, 17], dir=[.40, -.917], far=206, flat=206, airz=[80, 400, .5], bright=[0, .4, .25], plate=False, froth=1.35, far_foam=.75, tone=dict(white=[.72, .79, .82], thin=[.10, .15, .18])),
+    "coast_boss": dict(rows=[196, 466], level=-.42, swell=[7, 4.2, .22, 6.5], tall=[.03, .13, 9.5, 17], slant=.03, breaker=[1.5, 8.9, -.6, 6.5], runup=[.62, 5.0, 5.0, 0], wild=.60, awash=7, far=120, airz=[14, 60, .55], bright=[.27, .30, 1.5]),
+    "coast_cliffs": dict(rows=[270, 440], level=-.24, swell=[9.5, 4, .2, 6], tall=[.03, .12, 11, 18], slant=-.03, breaker=[.62, 11.6, -1.5, 1.7], runup=[.46, 7.9, 4.8, 1], wild=.5, awash=40, far=120, airz=[14, 70, .5], bright=[.0, .3, .6]),
+    "coast_cove": dict(rows=[262, 392], level=-.35, swell=[9.8, 2.6, .2, 4.6], tall=[.075, .10, 13, 24], slant=.03, wild=.8, froth=.8, pen=.45, glitter=1., melt=[13.5, 15.6], under=[800, 962], shade=[.16, .22, .22], far=90, airz=[14, 60, .6], bright=[-.12, .5, 1.0]),
+    "coast_light": dict(rows=[284, 624], level=-30., swell=[52, 26, .10, 5.5], tall=[.13, .13, 60, 100], slant=.35, ragged=.3, wild=.52, far=206, airz=[80, 400, .5], bright=[0, .4, .25], plate=False, tone=dict(white=[.72, .79, .82], thin=[.16, .23, .26], deep=[.045, .068, .082])),
 }
 
 
@@ -42,5 +45,16 @@ def go(room):
     book = json.load(open(BOOK)) if os.path.exists(BOOK) else {}; book[room] = d; json.dump(book, open(BOOK, "w"), indent=0)
 
 
+def settings():
+    """Only the settings above are written anew (book and data/rooms/<room>_move.json); the pictures and the measured colours stay."""
+    book = json.load(open(BOOK))
+    for r, c in SEAS.items():
+        d = {k: book[r][k] for k in ("deep", "thin", "pale", "white", "plate") if k in book[r]}; d = {**{k: v for k, v in c.items() if k not in ("plate", "tone")}, **d, **c.get("tone", {})}; book[r] = d
+        f = f"{rm.R}data/rooms/{r}_move.json"; t = open(f).read(); m = json.loads(t); m["sea"] = d; json.dump(m, open(f, "w"), indent=t.startswith("{\n") and 0 or None, separators=None if t.startswith("{\n") else (((", ", ": ")) if '": ' in t else (",", ":")))
+    json.dump(book, open(BOOK, "w"), indent=0)
+
+
 if __name__ == "__main__":
-    for r in sys.argv[1:] or SEAS: go(r)
+    if sys.argv[1:] == ["settings"]: settings()
+    else:
+        for r in sys.argv[1:] or SEAS: go(r)

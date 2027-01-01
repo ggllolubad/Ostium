@@ -36,6 +36,7 @@ func _initialize() -> void:
 		if d.has("hangs"):
 			ok(alive._hang != null and alive._hang._p.size() == d.hangs.size(), "%s: what hangs is missing" % r)
 			var im: Texture2D = load("res://assets/art/rooms/%s_hang.webp" % r)
+			ok((alive._hang.front != null and alive._hang.front.get_parent() == alive.before) == d.hangs.any(func(q): return q.has("fore")), "%s: what hangs before the fighters is not there" % r)
 			for q in d.hangs:
 				hangs += 1
 				ok(Rect2(Vector2.ZERO, im.get_size()).encloses(Rect2(q.cut[0], q.cut[1], q.cut[2], q.cut[3])), "%s %s: lies off its sheet" % [r, q.name])

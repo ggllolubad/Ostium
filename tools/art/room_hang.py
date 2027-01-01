@@ -50,16 +50,16 @@ HANGS = {
     "foundry_mould": [dict(name="bell", box=[-7.8, -5.7, 2.6, 4.62, 9.6, 11.6], ids=["BRONZE"], peg=[-6.75, 4.60, 10.6], heavy=7, wind=.3, most=3)],
     "foundry_floor": [dict(name="bell", box=[.3, 1.6, 2.2, 4.6, 13.2, 14.4], ids=["BRONZE", "IRON"], peg=[.95, 4.5, 13.85], heavy=3, wind=.4, most=4)],
     # the canaries' cages under the chapel's vault
-    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], peg=[x, top - .05, z], heavy=.8, wind=.45, most=8) for i, (x, y, z, top) in enumerate(CAGES)]
+    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], body=[.026, .165, y + .24], peg=[x, top - .05, z], heavy=.8, wind=.45, most=8) for i, (x, y, z, top) in enumerate(CAGES)]
         + [dict(name="crown", box=[-.95, .95, 2.85, 4.56, 10.45, 12.35], ids=["IRON", "WAX", "FLAME"], peg=[0, 4.56, 11.4], heavy=2.5, wind=.45, most=5)],
     "pits_boss": [lan("lantern", -3.52, 3.15, 9.42, .70, "HORN", .4)],
     # the cold rooms
     "rime_crevasse": [dict(name="bucket", box=[.45, 1.45, 3.35, 12.5, 13.0, 14.0], ids=["IRON"], peg=[.95, 9.5, 13.5], heavy=1.6, wind=.6, most=3)],
     "fleet_deck": [lan("mast", 2.21, 2.47, 8.49, .62, "LAMPG", .9)],
-    "silence_camp": [dict(name=f"mask{i}", box=[x - .37, x + .37, y - .80, y + .05, 14.6, 15.6], ids=["MASK", "DARK"], peg=[x, y + .05, 15.13], heavy=.8, wind=1.3, most=22) for i, (x, y) in enumerate(cord((-4.75, 3.15), (1.3, 3.05), .42, (k + .5) / 8) for k in range(8))]
-        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=.8, wind=1.1, most=15) for i in range(11)]
+    "silence_camp": [dict(name=f"mask{i}", box=[x - .37, x + .37, y - .80, y + .05, 14.6, 15.6], ids=["MASK", "DARK"], peg=[x, y + .05, 15.13], heavy=.6, wind=.95, most=38) for i, (x, y) in enumerate(cord((-4.75, 3.15), (1.3, 3.05), .42, (k + .5) / 8) for k in range(8))]
+        + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=.8, wind=1.7, most=24, kin=1) for i in range(11)]
         + [dict(name="pot", box=[0., .95, .50, 2.12, 10.15, 11.05], ids=["POT"], peg=[.47, 2.15, 10.6], heavy=1.6, wind=1.0, most=8)],
-    "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.8, wind=1.3, most=22) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
+    "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.6, wind=.95, most=38) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
     # others
     "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)],
     "spire_boss": [lan("lantern", -5.35, 2.75, 8.3, .6, "LGLOW", .3, up=6.4, most=4)],
@@ -131,7 +131,7 @@ def go(room, look=None):
             peg = seen(t["peg"]); e = dict(name=t["name"], at=[round((u0 + ox) / S, 2), round((v0 + oy) / S, 2)], peg=[round(peg[0], 2), round(peg[1], 2)], z=round(float(np.percentile(Z[m], 10)), 2), m=round(t["peg"][2] / 652, 5), heavy=t.get("heavy", 1), wind=t.get("wind", 1.), most=t.get("most", 12))
             ys, xs = np.nonzero(m); e["low"] = round(float(np.hypot((xs / k - peg[0]).mean(), (ys / k - peg[1]).mean())), 1)      # from the peg to the middle of its weight, in the painting's units
             if "lamp" in t: q = seen(t["lamp"]); e["lamp"] = [round(q[0], 1), round(q[1], 1)]
-            for kk in ("links", "hook"): 
+            for kk in ("links", "hook", "kin"): 
                 if kk in t: e[kk] = t[kk]
             pieces.append((e, pc))
         if look:
@@ -153,7 +153,90 @@ def go(room, look=None):
     print(room, "taken off:", ", ".join(e["name"] for e, _ in pieces), flush=True)
 
 
+# half the width of a cage at each height under its top, metres, two centimetres apart: what all of them together show. Trims from each what a shadow on the wall added to it
+CAGE_W = [.029, .051, .064, .086, .104, .115, .125, .131, .135, .137, .138, .137, .138, .139, .139, .138, .138, .137, .136, .137, .136, .129, .103, .070, -.1]
+
+
+def trim(room):
+    book = json.load(open(BOOK)); L = {t["name"]: t for t in HANGS[room]}; p = f"{ART}{room}_hang.webp"; sh = np.array(Image.open(p).convert("RGBA")).astype(np.float32); q = np.arange(len(CAGE_W)) * .02 + .01
+    for e in book[room]:
+        c = e["cut"]; t = L[e["name"]]; kk = 652 / t["peg"][2]; al = sh[c[1]:c[1] + c[3], c[0]:c[0] + c[2], 3]
+        if "body" in t:
+            gy, gx = np.mgrid[0:c[3], 0:c[2]]; u = np.abs((gx + .5) / S + e["at"][0] - e["peg"][0]) / kk; v = ((gy + .5) / S + e["at"][1] - 300 + (t["body"][2] - 1.2) * kk) / kk
+            k = 1 - cv2.GaussianBlur(((v > 0) & (u > np.interp(v, q, CAGE_W) + .012)).astype(np.float32), (0, 0), .7); al *= np.where((v <= 0) & (u > .024), 0, k)
+        else:      # crumbs that hang beside it in the air
+            n_, lab, st, _ = cv2.connectedComponentsWithStats((al > 20).astype(np.uint8), connectivity=8); big = [i for i in range(1, n_) if st[i][4] > .02 * (al > 20).sum()]; al *= cv2.dilate(np.isin(lab, big).astype(np.uint8), np.ones((3, 3)))
+    Image.fromarray((sh + .5).clip(0, 255).astype(np.uint8)).save(p, quality=92, method=5, exact=True)
+
+
+def alone(room, names=None, front=-1, wall=False):
+    """Things that something else hid in the painting (another cage, the leg of the tripod) drawn again whole: each by itself, with nothing else that hangs and without `front` (an id) before it, and
+    put in its old place on the sheet's list. Cutting them out of the painting gave scraps (a grader, twice). wall: what is left on the wall where they hang is cleaned as well."""
+    book = json.load(open(BOOK)); I = rm.ids(room); L = {t["name"]: t for t in HANGS[room]}; sheet = np.array(Image.open(f"{ART}{room}_hang.webp").convert("RGBA")).astype(np.float32); pieces = {e["name"]: sheet[e["cut"][1]:e["cut"][1] + e["cut"][3], e["cut"][0]:e["cut"][0] + e["cut"][2]] for e in book[room]}
+    ent = lambda ts: ",".join("{" + ",".join(f"{v:.4f}f" for v in t["box"]) + f",{n}.f}}" for t in ts for n in ([num(I, i) for i in t["ids"]] if "ids" in t else [-1])); far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB")).astype(np.float32) if wall else None
+    def draw(r, ts):
+        with tempfile.TemporaryDirectory() as T:
+            s.run([sys.executable, rm.R + "tools/art/rooms_fast.py", room, "2.6", *map(str, r)], check=True, stdout=s.DEVNULL, env=dict(os.environ, FT=T + "/", RK3_DEF=f"-DUNITE=1 -DSKIP_ID={front} -DSKIP_BOXES={ent(ts)}")); return np.array(Image.open(f"{T}/{room}_far.webp").convert("RGB")).astype(np.float32)
+    for e in book[room]:
+        if names and e["name"] not in names: continue
+        t = L[e["name"]]; b = t["box"]; c = [seen((x, y, z)) for x in b[:2] for y in b[2:4] for z in b[4:]]; xs, ys = zip(*c)
+        r = [max(0, int(min(xs)) - 10 & ~1), max(0, int(min(ys)) - 10 & ~1), min(1480, int(max(xs)) + 12 & ~1), min(480, int(max(ys)) + 12 & ~1)]
+        if r[2] - r[0] < 8 or r[3] - r[1] < 8: continue
+        new = draw(r, L.values()); old = draw(r, [q for n, q in L.items() if n != e["name"]]); hh, ww = min(old.shape[0], new.shape[0]), min(old.shape[1], new.shape[1]); old, new = old[:hh, :ww], new[:hh, :ww]
+        d = np.abs(old - new).max(-1); core = cv2.morphologyEx((d > 26).astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)); n_, lab, st, _ = cv2.connectedComponentsWithStats(core, connectivity=8); big = [i for i in range(1, n_) if st[i][4] > max(12, .004 * core.sum())]; core = np.isin(lab, big)
+        if "body" in t:      # (width of the chain, half; half width and top of what hangs from it, metres): its shadow on the vault is not part of it, and what is as dark as the wall behind it still is
+            ch, hw, top = t["body"]; kk = 652 / t["peg"][2]; gy, gx = np.mgrid[0:hh, 0:ww]; gx = gx / S + r[0] - e["peg"][0]; gy = gy / S + r[1]; yt = 300 - (top - 1.2) * kk; low_ = (gy >= yt) & (np.abs(gx) < hw * kk + 2); core &= low_ | ((np.abs(gx) < ch * kk + .5) & (old.mean(-1) < 46))
+            pts = np.argwhere(core & low_)[:, ::-1]
+            if len(pts) > 20: q = np.zeros((hh, ww), np.uint8); cv2.fillConvexPoly(q, cv2.convexHull(pts.astype(np.int32)), 1); core |= (q > 0) & low_
+            core |= (np.abs(gx) < ch * kk * .42) & (gy < yt + 2) & (gy > e["peg"][1] - 1)
+        # a hole in it that no light goes through is the thing itself, as dark as the wall behind it: only holes that stay open for a hand's breadth are holes
+        hole = nd.binary_fill_holes(core) & ~core; hl, hn = nd.label(hole)
+        for i, sl_ in enumerate(nd.find_objects(hl)):
+            q = hl[sl_] == i + 1
+            if np.abs(old[sl_][q] - new[sl_][q]).max() > 3.5 and q.sum() < 900: core[sl_] |= q
+        inn = cv2.erode(core.astype(np.uint8), np.ones((3, 3))) > 0; ring = cv2.dilate(core.astype(np.uint8), np.ones((5, 5))) > 0; ind = nd.distance_transform_edt(~(inn if inn.sum() > 30 else core), return_indices=True)[1]; F1 = np.minimum(old[ind[0], ind[1]], cv2.erode(old, np.ones((3, 3))) + 12); v = F1 - new; al = ((old - new) * v).sum(-1) / np.maximum((v * v).sum(-1), 60.); al = np.clip((al - .10) / .80, 0, 1) * ring; al = np.where(inn, 1., al); al = cv2.GaussianBlur(al.astype(np.float32), (0, 0), .6); col = np.where(al[..., None] > .97, old, F1)
+        if (al > .5).sum() < 60: continue
+        yy, xx = np.nonzero(al > .03); u0, v0, u1, v1 = xx.min(), yy.min(), xx.max() + 1, yy.max() + 1; pc = np.dstack([col, al * 255])[v0:v1, u0:u1]; pc[..., :3][pc[..., 3] < 2] = 0; pieces[e["name"]] = pc; e["at"] = [round(u0 / S + r[0], 2), round(v0 / S + r[1], 2)]; e["low"] = round(float(np.hypot((xx / S + r[0] - e["peg"][0]).mean(), (yy / S + r[1] - e["peg"][1]).mean())), 1)
+        print(room, e["name"], "drawn again", pc.shape[:2], flush=True)
+    W = max(1024, max(q.shape[1] for q in pieces.values()) + 8); x = y = 4; row = 0; pos = []
+    for e in sorted(book[room], key=lambda q: -pieces[q["name"]].shape[0]):
+        q = pieces[e["name"]]
+        if x + q.shape[1] + 4 > W: x = 4; y += row + 6; row = 0
+        e["cut"] = [x, y, q.shape[1], q.shape[0]]; pos.append((x, y, q)); x += q.shape[1] + 6; row = max(row, q.shape[0])
+    sh = np.zeros((y + row + 4, W, 4), np.float32)
+    for x, y, q in pos: sh[y:y + q.shape[0], x:x + q.shape[1]] = q
+    Image.fromarray((sh + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_hang.webp", quality=92, method=5, exact=True); json.dump(book, open(BOOK, "w"), indent=0)
+    if wall:      # the whole stretch of wall behind them in one go: cleaned thing by thing it kept the edges of every patch
+        q = [e for e in book[room]]; r = [max(0, int(min(e["at"][0] for e in q)) - 24 & ~1), 0, min(1480, int(max(e["at"][0] + e["cut"][2] / S for e in q)) + 24 & ~1), min(480, int(max(e["at"][1] + e["cut"][3] / S for e in q)) + 24 & ~1)]; new = draw(r, L.values()); ox, oy = int(round(r[0] * S)), int(round(r[1] * S)); hh, ww = min(new.shape[0], far.shape[0] - oy), min(new.shape[1], far.shape[1] - ox)
+        new = new[:hh, :ww]; w = far[oy:oy + hh, ox:ox + ww]; bl = lambda v, sg: cv2.GaussianBlur(v, (0, 0), sg); df = w - new; ok = (np.abs(df).max(-1) < 40).astype(np.float32); new = np.clip(new + bl(df * ok[..., None], 60) / np.maximum(bl(ok, 60), .05)[..., None], 0, 255)
+        a = np.minimum(np.minimum(np.arange(ww), np.arange(ww)[::-1])[None] / 60., (np.arange(hh)[::-1] / 60.)[:, None]).clip(0, 1)[..., None]; a = a * a * (3 - 2 * a); far[oy:oy + hh, ox:ox + ww] = w * (1 - a) + new * a; print(room, "wall", r, flush=True)
+        Image.fromarray((far + .5).clip(0, 255).astype(np.uint8)).save(f"{ART}{room}_far.webp", quality=92, method=5); mk = rm.R + "tools/art/room_weather_done.json"; dn = json.load(open(mk))
+        if room in dn: dn[room] = hashlib.md5(open(f"{ART}{room}_far.webp", "rb").read()).hexdigest(); json.dump(dn, open(mk, "w"), indent=0, sort_keys=True)
+    f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)); m["hangs"] = book[room]; json.dump(m, open(f, "w"), separators=(",", ":"))
+
+
+# what hangs in the near frame, before the fighters: there it stands alone in the picture already. rect: the part of the near picture it fills (the painting's units); z: how far off, as in the model
+NEAR = {
+    "pits_chapel": [dict(name=f"near{i}", rect=r, peg=p, z=z, heavy=.9, wind=.40, most=7) for i, (r, p, z) in enumerate([([1055, 0, 1115, 106], [1085.5, -60], 4.0), ([1157, 0, 1221, 156], [1189, -75], 3.7), ([1221, 0, 1284, 218], [1250, -70], 3.9)])],
+    "pyre_nave": [dict(name="censer", rect=[1106, 23, 1162, 200], peg=[1148.6, 20], z=3.75, heavy=1.6, wind=.35, most=6, hangs=-7.5)],
+}
+
+
+def near(room):
+    """cut out of <room>_fore.webp and hung in the game's hands before the fighters (RoomHang.front). Done once: a second time finds nothing there"""
+    book = json.load(open(BOOK)); L = book.setdefault(room, []); fp = f"{ART}{room}_fore.webp"; fore = np.array(Image.open(fp).convert("RGBA")); p = f"{ART}{room}_hang.webp"; sh = np.array(Image.open(p).convert("RGBA")) if os.path.exists(p) else np.zeros((4, 1024, 4), np.uint8)
+    for t in NEAR[room]:
+        if any(e["name"] == t["name"] for e in L): continue
+        x0, y0, x1, y1 = [int(v * S) for v in t["rect"]]; pc = fore[y0:y1, x0:x1].copy(); ys, xs = np.nonzero(pc[..., 3] > 8); u0, v0, u1, v1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; pc = pc[v0:v1, u0:u1]; fore[y0:y1, x0:x1] = 0
+        y = sh.shape[0] + 4; sh = np.vstack([sh, np.zeros((pc.shape[0] + 8, sh.shape[1], 4), np.uint8)]); sh[y:y + pc.shape[0], 4:4 + pc.shape[1]] = pc; ys, xs = np.nonzero(pc[..., 3] > 128)
+        L.append(dict(name=t["name"], at=[round((x0 + u0) / S, 2), round((y0 + v0) / S, 2)], peg=t["peg"], z=t["z"], m=round(t["z"] / 652, 5), heavy=t["heavy"], wind=t["wind"], most=t["most"], low=round(float(np.hypot((xs.mean() + x0 + u0) / S - t["peg"][0], (ys.mean() + y0 + v0) / S - t["peg"][1])), 1), cut=[4, y, pc.shape[1], pc.shape[0]], fore=1)); print(room, t["name"], "hung before the fighters", pc.shape[:2])
+    Image.fromarray(sh).save(p, quality=92, method=5, exact=True); Image.fromarray(fore).save(fp, quality=90, method=5); json.dump(book, open(BOOK, "w"), indent=0)
+    f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)); m["hangs"] = L; json.dump(m, open(f, "w"), separators=(",", ":"))
+
+
 if __name__ == "__main__":
     a = [q for q in sys.argv[1:] if q != "--dry"]; look = None
     if "--look" in a: i = a.index("--look"); look = a[i + 1]; del a[i:i + 2]
+    if a[:1] == ["near"]: [near(r) for r in a[1:] or NEAR]; sys.exit()
+    if a[:1] == ["alone"]: alone(a[1], a[2].split(",") if len(a) > 2 and a[2] else None, rm.ids(a[1])[a[3]] if len(a) > 3 and a[3] else -1, "wall" in a); any("body" in t for t in HANGS[a[1]]) and trim(a[1]); sys.exit()      # room_hang.py alone <room> [names] [the id that stood before them] [wall]
     for r in a or HANGS: go(r, look)

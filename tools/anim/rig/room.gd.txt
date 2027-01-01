@@ -1,0 +1,48 @@
+extends SceneTree
+# room t0 dt n out : the painted layers with their water, as RoomAlive sets them
+const A := "@REPO@/assets/art/rooms/"
+func tex(p: String, mip := false) -> Texture2D:
+	var im := Image.load_from_file(p)
+	if mip: im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	var room: String = a[0]
+	root.size = Vector2i(1480, 624)
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("@REPO@/data/rooms/%s_move.json" % room))
+	var map := tex(A + room + "_move.webp")
+	var rip := tex("@REPO@/assets/fx/ripples.png", true)
+	var sh := Shader.new()
+	sh.code = FileAccess.get_file_as_string("res://shaders/room_fx.gdshader")
+	var t: Dictionary = d.map
+	var raw := Marshalls.base64_to_raw(t.z).decompress(int(t.n), FileAccess.COMPRESSION_DEFLATE)
+	var flow := ImageTexture.create_from_image(Image.create_from_data(int(t.w), int(t.h), false, Image.FORMAT_RGBAH, raw))
+	var ms := []
+	for l in [["low", 468.0, 624.0], ["far", 0.0, 480.0]]:
+		var r := TextureRect.new()
+		r.texture = tex(A + room + "_%s.webp" % l[0], true)
+		r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		r.position = Vector2(0, l[1]); r.size = Vector2(1480, l[2] - l[1])
+		var m := ShaderMaterial.new(); m.shader = sh; r.material = m; ms.append(m)
+		m.set_shader_parameter("move_on", true); m.set_shader_parameter("move_map", map); m.set_shader_parameter("flow_map", flow); m.set_shader_parameter("ripples", rip)
+		m.set_shader_parameter("rows", Vector2(l[1], l[2]))
+		if d.has("hot"):
+			m.set_shader_parameter("hot", float(d.hot.k)); m.set_shader_parameter("hot_way", Vector2(d.hot.way[0], d.hot.way[1])); m.set_shader_parameter("hot_beat", float(d.hot.beat)); m.set_shader_parameter("crust", float(d.hot.get("crust", 0.0))); m.set_shader_parameter("crust_at", Vector2(d.hot.get("mouth",[0,0])[0], d.hot.get("mouth",[0,0])[1]))
+		m.set_shader_parameter("run", float(d.get("stream", {}).get("speed", 0.0)))
+		for k in ["chop", "glint", "foam", "shimmer", "rain", "gust"]:
+			if d.has(k): m.set_shader_parameter(k, float(d[k]))
+		for k in ["pale", "white", "lamp"]:
+			if d.has(k): m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
+		if d.has("rain_at"): m.set_shader_parameter("rain_at", Vector4(d.rain_at[0], d.rain_at[1], d.rain_at[2], d.rain_at[3]))
+		var box := PackedVector4Array(); var how := PackedVector4Array()
+		for f in d.get("falls", []).slice(0, 4):
+			box.append(Vector4(f.x[0], f.x[1], f.y[0], f.y[1])); how.append(Vector4(float(f.z) / 652.0, float(d.fall.speed), float(d.fall.white), 0.0))
+		m.set_shader_parameter("falls", box.size()); box.resize(4); how.resize(4); m.set_shader_parameter("fall", box); m.set_shader_parameter("fall_k", how)
+		root.add_child(r)
+	for i in int(a[3]):
+		for m in ms: m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_jpg("%s/%03d.jpg" % [a[4], i], 0.93)
+	quit()
