@@ -1,0 +1,15 @@
+# Message that opens chat 3 (Hexweaver, rough bodies only)
+Written by chat 2 on 2026-12-31. A chat that was itself started by a schedule cannot set up the next one without a fresh word from Cole. Paste this into a new chat on high effort, or tell chat 2 "open it".
+
+> Continue the Ostium 3D art pass: ROUGH BODIES ONLY of the Hexweaver and her three paths (Pactbound, Doomsayer, Mirrorhex). Name this chat "3D character art 3". Run `echo $CLAUDE_EFFORT`; if it does not say high, tell me. Clone ggllolubad/Ostium, branch `art-3d` (if a fetch hangs: a second clone with `--filter=blob:none`, push from that). Read art/process/START_3D.md, every file it names, CLAUDE.md, the newest grades (solid_elementalist_calling_2026-12-31.md) and this file to the end. Run its set-up. No detail and no export into the game's files before I have said so. Never push to living-ink. Do not open another chat.
+
+## The job
+- Blueprints: `assets/art/rigs_li/hexweaver*/full.webp`, all four side by side, large. Cole's rulings: CAST_3D.md, HERO_DESIGN_LESSONS.md, Project doc hero-revision-handoff. Pactbound: the cut-wife. Doomsayer: the keener, a hired mourner in a black huke with a flat top, corners and a centre tassel; her head not one big circle; the candle plate rides the bell staff, none on her back. Mirrorhex: the silvered buckler that invites, turns and cuts blows; no glass strapped on her.
+- Brief at the top of each figure's file. New here: the first women in the 3D cast (faces, build, hair, a long plait), bare feet, a skirt in rags, small dolls, bones and herbs on a belt, candles on a shoulder (a light she carries herself), a cloth over head and back to the ground, a mirror-bright buckler. A line of stance for each, with legs of her own. The real thing and its size behind each piece.
+- Rules that are only written and not built into a tool came back in a third of the Elementalists' first list. Say how each is kept: accidental eyes, faces and letters (dolls have faces on purpose, nothing else); strap and cord ends; even rows; one pair of legs for four people.
+- All four stand bent in the old drawings. Heavy, robust, ready for a delve: raise the backs as far as the bones allow, keep each one's own way of standing.
+- Plan now what dangles, each on a bone of its own (rule 26), and how a garment over an arm looks when the arm lifts, when it hangs and when she bows (rule 28): that cost the Elementalists most of a round.
+- Checks: every joint in both motion sets (`zones.py`, `newset.sh`, moved joints through `repose.py`), black outlines, turned round with bones (`limbs.py`), whose hand each hand is.
+- Two makers at most, effort high, one heavy command each. Look at every picture large before passing it on.
+- Other figures' files are not touched; kit: new functions or options, off by default; before a push that touches it build two finished figures with the old and the new kit and compare.
+- Then stop: the four roughs side by side, outlines, turned round, one short message, questions with pictures. Hub item work/3d: only the lines about the Hexweaver.
