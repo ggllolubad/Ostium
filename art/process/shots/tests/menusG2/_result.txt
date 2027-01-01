@@ -1,0 +1,10 @@
+camp_test exit 0 56 s, FAIL lines: 0, script errors: 0
+end_test exit 0 11 s, FAIL lines: 0, script errors: 0
+endless_test exit 0 2 s, FAIL lines: 0, script errors: 0
+merchant_table_test exit 0 126 s, FAIL lines: 0, script errors: 0
+run_test exit 0 2 s, FAIL lines: 0, script errors: 0
+shrine_test exit 0 13 s, FAIL lines: 0, script errors: 0
+paths_test exit 0 2 s, FAIL lines: 0, script errors: 0
+spoils_test exit 0 31 s, FAIL lines: 0, script errors: 0
+ruler_spoils_test exit 0 2 s, FAIL lines: 0, script errors: 0
+map_ways_test exit 0 16 s, FAIL lines: 0, script errors: 0
