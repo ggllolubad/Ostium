@@ -598,8 +598,8 @@
      "head": 14.0,
      "upperarm_n": -11.7,
      "forearm_n": 7.5,
-     "upperarm_f": -54.0,
-     "forearm_f": 80.3
+     "upperarm_f": -6.7,
+     "forearm_f": -6.4
     },
     "pel": [
      0,
@@ -612,10 +612,10 @@
     "b": {
      "torso": -17.0,
      "head": 4.2,
-     "upperarm_n": 24.6,
-     "forearm_n": -3.0,
-     "upperarm_f": -90.7,
-     "forearm_f": 57.0
+     "upperarm_n": 24.8,
+     "forearm_n": -44.6,
+     "upperarm_f": -16.7,
+     "forearm_f": -95.3
     },
     "pel": [
      -4,
@@ -628,10 +628,10 @@
     "b": {
      "torso": -17.0,
      "head": 4.2,
-     "upperarm_n": 26.6,
-     "forearm_n": -4.2,
-     "upperarm_f": -99.9,
-     "forearm_f": 80.3
+     "upperarm_n": 25.7,
+     "forearm_n": -47.5,
+     "upperarm_f": -17.2,
+     "forearm_f": -95.3
     },
     "pel": [
      -4,
@@ -644,10 +644,10 @@
     "b": {
      "torso": 16.8,
      "head": -12.6,
-     "upperarm_n": -5.8,
-     "forearm_n": 24.5,
-     "upperarm_f": -106.2,
-     "forearm_f": 80.3
+     "upperarm_n": -58.7,
+     "forearm_n": 39.8,
+     "upperarm_f": -70.0,
+     "forearm_f": 56.9
     },
     "pel": [
      5,
@@ -660,9 +660,9 @@
     "b": {
      "torso": 16.8,
      "head": -12.6,
-     "upperarm_n": -5.8,
-     "forearm_n": 24.5,
-     "upperarm_f": -104.6,
+     "upperarm_n": -60.9,
+     "forearm_n": 45.5,
+     "upperarm_f": -73.8,
      "forearm_f": 80.3
     },
     "pel": [
@@ -719,10 +719,10 @@
    },
    {
     "do": "light",
-    "on": "hand_f",
+    "on": "hymnal",
     "t": 0.44,
     "at": [
-     130,
+     135,
      350
     ],
     "size": 240,
@@ -914,8 +914,8 @@
      "head": 14.0,
      "upperarm_n": -10.0,
      "forearm_n": 13.0,
-     "upperarm_f": -31.7,
-     "forearm_f": 80.3
+     "upperarm_f": -3.4,
+     "forearm_f": 15.8
     },
     "pel": [
      0,
@@ -928,10 +928,10 @@
     "b": {
      "torso": -8.4,
      "head": -12.6,
-     "upperarm_n": 12.6,
-     "forearm_n": 9.3,
-     "upperarm_f": -130.5,
-     "forearm_f": 80.3
+     "upperarm_n": -12.1,
+     "forearm_n": -23.1,
+     "upperarm_f": -45.4,
+     "forearm_f": -47.3
     },
     "pel": [
      -1,
@@ -944,9 +944,9 @@
     "b": {
      "torso": 2.1,
      "head": 4.2,
-     "upperarm_n": 3.7,
-     "forearm_n": 20.5,
-     "upperarm_f": -50.4,
+     "upperarm_n": -36.0,
+     "forearm_n": 68.0,
+     "upperarm_f": -18.9,
      "forearm_f": 80.3
     },
     "pel": [
@@ -958,32 +958,32 @@
     "t": 0.54,
     "e": "io",
     "b": {
-     "torso": -14.7,
-     "head": -14.0,
-     "upperarm_n": 19.9,
-     "forearm_n": 14.4,
-     "upperarm_f": -96.8,
+     "torso": 17.0,
+     "head": 8.4,
+     "upperarm_n": -59.6,
+     "forearm_n": 74.2,
+     "upperarm_f": -46.5,
      "forearm_f": 80.3
     },
     "pel": [
-     -1,
-     0
+     5,
+     5
     ]
    },
    {
     "t": 0.79,
     "e": "lin",
     "b": {
-     "torso": -14.7,
-     "head": -14.0,
-     "upperarm_n": 19.9,
-     "forearm_n": 14.4,
-     "upperarm_f": -98.5,
+     "torso": 17.0,
+     "head": 8.4,
+     "upperarm_n": -59.2,
+     "forearm_n": 74.2,
+     "upperarm_f": -45.9,
      "forearm_f": 80.3
     },
     "pel": [
-     -1,
-     0
+     5,
+     5
     ]
    },
    {
@@ -1014,10 +1014,10 @@
   "cues": [
    {
     "do": "light",
-    "on": "hand_f",
+    "on": "hymnal",
     "t": 0.46,
     "at": [
-     130,
+     135,
      350
     ],
     "size": 260,

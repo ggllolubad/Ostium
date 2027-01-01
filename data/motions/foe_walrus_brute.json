@@ -654,5 +654,751 @@
   "flipper_fn",
   "flipper_fn_2",
   "flipper_ff"
- ]
+ ],
+ "runs": false,
+ "floor_lift": false,
+ "burrows": [
+  "body",
+  "chest",
+  "tail",
+  "flipper_fn",
+  "flipper_fn_2",
+  "flipper_ff",
+  "tusk_cutlass"
+ ],
+ "intents": {
+  "Wall of Blubber": "wall",
+  "Cutlass Tusk": "tusk",
+  "Belly Crush": "drop"
+ },
+ "wall": {
+  "dur": 2.2,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 4,
+     "neck": 5,
+     "head": 6,
+     "tusk_cutlass": 0,
+     "flipper_fn": -6,
+     "flipper_fn_2": 0,
+     "flipper_ff": -4.8,
+     "tail": 0
+    },
+    "s": {
+     "body": [
+      0,
+      8
+     ]
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": -9,
+     "neck": -7,
+     "head": -10,
+     "tusk_cutlass": 0,
+     "flipper_fn": 14,
+     "flipper_fn_2": 8,
+     "flipper_ff": 11.2,
+     "tail": 6
+    },
+    "s": {
+     "body": [
+      20,
+      -12
+     ]
+    }
+   },
+   {
+    "t": 0.42,
+    "e": "in",
+    "b": {
+     "body": 0,
+     "chest": 16,
+     "neck": 13,
+     "head": 10,
+     "tusk_cutlass": 0,
+     "flipper_fn": -26,
+     "flipper_fn_2": 4,
+     "flipper_ff": -20.8,
+     "tail": -12
+    },
+    "s": {
+     "body": [
+      60,
+      16
+     ]
+    }
+   },
+   {
+    "t": 0.48,
+    "e": "out",
+    "b": {
+     "body": 0,
+     "chest": 12,
+     "neck": 9,
+     "head": 14,
+     "tusk_cutlass": 0,
+     "flipper_fn": -20,
+     "flipper_fn_2": 2,
+     "flipper_ff": -16.0,
+     "tail": -8
+    },
+    "s": {
+     "body": [
+      58,
+      9
+     ]
+    }
+   },
+   {
+    "t": 0.55,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 15,
+     "neck": 12,
+     "head": 12,
+     "tusk_cutlass": 0,
+     "flipper_fn": -24,
+     "flipper_fn_2": 2,
+     "flipper_ff": -19.2,
+     "tail": -10
+    },
+    "s": {
+     "body": [
+      60,
+      13
+     ]
+    }
+   },
+   {
+    "t": 0.79,
+    "e": "lin",
+    "b": {
+     "body": 0,
+     "chest": 14,
+     "neck": 11,
+     "head": 13,
+     "tusk_cutlass": 0,
+     "flipper_fn": -23,
+     "flipper_fn_2": 2,
+     "flipper_ff": -18.4,
+     "tail": -9
+    },
+    "s": {
+     "body": [
+      59,
+      11
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 0,
+     "neck": 0,
+     "head": 0,
+     "tusk_cutlass": 0,
+     "flipper_fn": 0,
+     "flipper_fn_2": 0,
+     "flipper_ff": 0.0,
+     "tail": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    },
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.44,
+  "fx": "ward",
+  "top": 0.14,
+  "cues": [
+   {
+    "do": "stamp",
+    "on": "floor",
+    "t": 0.42,
+    "at": [
+     60,
+     0
+    ],
+    "size": 420,
+    "n": 14
+   },
+   {
+    "do": "dust",
+    "on": "floor",
+    "t": 0.42,
+    "at": [
+     100,
+     0
+    ],
+    "size": 320
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.42,
+    "size": 8
+   },
+   {
+    "do": "chips",
+    "on": "floor",
+    "t": 0.42,
+    "at": [
+     160,
+     -8
+    ],
+    "n": 14,
+    "hard": 0.9,
+    "way": [
+     0,
+     -1
+    ]
+   },
+   {
+    "do": "breath",
+    "on": "head",
+    "t": 0.5,
+    "at": [
+     80,
+     260
+    ],
+    "size": 120,
+    "way": [
+     1,
+     0.2
+    ],
+    "go": 120
+   }
+  ]
+ },
+ "tusk": {
+  "dur": 1.9,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 3,
+     "neck": 4,
+     "head": 6,
+     "tusk_cutlass": 4,
+     "flipper_fn": 0,
+     "flipper_fn_2": 0,
+     "flipper_ff": 0.0,
+     "tail": 0
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": -5,
+     "neck": -12,
+     "head": -22,
+     "tusk_cutlass": -10,
+     "flipper_fn": 6,
+     "flipper_fn_2": 0,
+     "flipper_ff": 4.8,
+     "tail": 0
+    },
+    "s": {
+     "body": [
+      -10,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.44,
+    "e": "lin",
+    "b": {
+     "body": 0,
+     "chest": -5,
+     "neck": -13,
+     "head": -25,
+     "tusk_cutlass": -12,
+     "flipper_fn": 6,
+     "flipper_fn_2": 0,
+     "flipper_ff": 4.8,
+     "tail": 0
+    },
+    "s": {
+     "body": [
+      -12,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "in",
+    "b": {
+     "body": 0,
+     "chest": 7,
+     "neck": 12,
+     "head": 14,
+     "tusk_cutlass": 16,
+     "flipper_fn": -8,
+     "flipper_fn_2": 0,
+     "flipper_ff": -6.4,
+     "tail": 4
+    },
+    "s": {
+     "body": [
+      50,
+      2
+     ]
+    }
+   },
+   {
+    "t": 0.565,
+    "e": "out",
+    "b": {
+     "body": 0,
+     "chest": 9,
+     "neck": 15,
+     "head": 20,
+     "tusk_cutlass": 22,
+     "flipper_fn": -10,
+     "flipper_fn_2": 0,
+     "flipper_ff": -8.0,
+     "tail": 4
+    },
+    "s": {
+     "body": [
+      56,
+      4
+     ]
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "lin",
+    "b": {
+     "body": 0,
+     "chest": 8,
+     "neck": 14,
+     "head": 18,
+     "tusk_cutlass": 18,
+     "flipper_fn": -9,
+     "flipper_fn_2": 0,
+     "flipper_ff": -7.2,
+     "tail": 3
+    },
+    "s": {
+     "body": [
+      52,
+      4
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 0,
+     "neck": 0,
+     "head": 0,
+     "tusk_cutlass": 0,
+     "flipper_fn": 0,
+     "flipper_fn_2": 0,
+     "flipper_ff": 0.0,
+     "tail": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    },
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.535,
+  "fx": "melee",
+  "stand": true,
+  "big": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.44,
+  "cues": [
+   {
+    "do": "light",
+    "on": "tusk_cutlass",
+    "t": 0.44,
+    "at": [
+     140,
+     420
+    ],
+    "size": 220,
+    "e": "frost",
+    "hard": 1.3,
+    "for": 0.3
+   },
+   {
+    "do": "gust",
+    "on": "foe",
+    "t": 0.5,
+    "at": [
+     40,
+     -140
+    ],
+    "size": 260,
+    "n": 7,
+    "way": [
+     0.3,
+     1
+    ]
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     0,
+     -130
+    ],
+    "size": 190,
+    "way": [
+     0.5,
+     0.9
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.535,
+    "size": 8
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.55,
+    "at": [
+     0,
+     -90
+    ],
+    "size": 150,
+    "way": [
+     0.6,
+     0.7
+    ]
+   },
+   {
+    "do": "sparks",
+    "on": "foe",
+    "t": 0.56,
+    "at": [
+     0,
+     -20
+    ],
+    "n": 12
+   }
+  ]
+ },
+ "drop": {
+  "dur": 2.2,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 5,
+     "neck": 6,
+     "head": 4,
+     "tusk_cutlass": 0,
+     "flipper_fn": -8,
+     "flipper_fn_2": 0,
+     "flipper_ff": -6.4,
+     "tail": -4
+    },
+    "s": {
+     "body": [
+      -10,
+      8
+     ]
+    }
+   },
+   {
+    "t": 0.36,
+    "e": "io",
+    "b": {
+     "body": -6,
+     "chest": -19,
+     "neck": -14,
+     "head": -8,
+     "tusk_cutlass": -6,
+     "flipper_fn": 34,
+     "flipper_fn_2": 20,
+     "flipper_ff": 27.2,
+     "tail": 14
+    },
+    "s": {
+     "body": [
+      30,
+      -30
+     ]
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "lin",
+    "b": {
+     "body": -7,
+     "chest": -21,
+     "neck": -15,
+     "head": -8,
+     "tusk_cutlass": -6,
+     "flipper_fn": 38,
+     "flipper_fn_2": 24,
+     "flipper_ff": 30.4,
+     "tail": 16
+    },
+    "s": {
+     "body": [
+      44,
+      -36
+     ]
+    }
+   },
+   {
+    "t": 0.53,
+    "e": "in",
+    "b": {
+     "body": 6,
+     "chest": 16,
+     "neck": -6,
+     "head": -16,
+     "tusk_cutlass": 6,
+     "flipper_fn": -36,
+     "flipper_fn_2": -14,
+     "flipper_ff": -28.8,
+     "tail": -22
+    },
+    "s": {
+     "body": [
+      170,
+      14
+     ]
+    }
+   },
+   {
+    "t": 0.57,
+    "e": "out",
+    "b": {
+     "body": 4,
+     "chest": 12,
+     "neck": -2,
+     "head": -8,
+     "tusk_cutlass": 8,
+     "flipper_fn": -30,
+     "flipper_fn_2": -10,
+     "flipper_ff": -24.0,
+     "tail": -14
+    },
+    "s": {
+     "body": [
+      176,
+      6
+     ]
+    }
+   },
+   {
+    "t": 0.63,
+    "e": "io",
+    "b": {
+     "body": 5,
+     "chest": 14,
+     "neck": -4,
+     "head": -12,
+     "tusk_cutlass": 6,
+     "flipper_fn": -33,
+     "flipper_fn_2": -12,
+     "flipper_ff": -26.4,
+     "tail": -18
+    },
+    "s": {
+     "body": [
+      174,
+      11
+     ]
+    }
+   },
+   {
+    "t": 0.74,
+    "e": "lin",
+    "b": {
+     "body": 5,
+     "chest": 13,
+     "neck": -3,
+     "head": -11,
+     "tusk_cutlass": 6,
+     "flipper_fn": -32,
+     "flipper_fn_2": -11,
+     "flipper_ff": -25.6,
+     "tail": -17
+    },
+    "s": {
+     "body": [
+      172,
+      10
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "chest": 0,
+     "neck": 0,
+     "head": 0,
+     "tusk_cutlass": 0,
+     "flipper_fn": 0,
+     "flipper_fn_2": 0,
+     "flipper_ff": 0.0,
+     "tail": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    },
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.535,
+  "fx": "crush",
+  "big": true,
+  "stand": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.45,
+  "cues": [
+   {
+    "do": "gust",
+    "on": "foe",
+    "t": 0.51,
+    "at": [
+     40,
+     -200
+    ],
+    "size": 340,
+    "n": 10,
+    "hard": 1.4,
+    "way": [
+     0,
+     1
+    ]
+   },
+   {
+    "do": "stamp",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     0,
+     0
+    ],
+    "size": 440,
+    "n": 14
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.535,
+    "size": 16
+   },
+   {
+    "do": "stamp",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     0,
+     0
+    ],
+    "size": 520,
+    "n": 20,
+    "hard": 1.5
+   },
+   {
+    "do": "chips",
+    "on": "foe",
+    "t": 0.535,
+    "at": [
+     40,
+     -10
+    ],
+    "n": 22,
+    "hard": 1.4,
+    "way": [
+     0.2,
+     -1
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.535,
+    "size": 14,
+    "for": 0.6
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.54,
+    "at": [
+     0,
+     -40
+    ],
+    "size": 120,
+    "way": [
+     0.8,
+     -0.3
+    ]
+   },
+   {
+    "do": "dust",
+    "on": "foe",
+    "t": 0.55,
+    "size": 380
+   }
+  ]
+ }
 }

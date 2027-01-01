@@ -1475,8 +1475,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 				pose.b[nb] = pose.b.get(nb, 0.0) + mp_pose.b[b]
 		if mp_pose.pel != Vector2.ZERO and rig.bones().has(String(m.p) + "pelvis"):
 			pose.s[String(m.p) + "pelvis"] = pose.s.get(String(m.p) + "pelvis", Vector2.ZERO) + mp_pose.pel
-		for b in mp_pose.s:
-			pose.s[b] = pose.s.get(b, Vector2.ZERO) + mp_pose.s[b]
+		for b in mp_pose.s:      # each its own part of that name (a bone named whole was moved once more for every figure of the crew: a rat six times as far, 2026-12-31)
+			var ns: String = String(m.p) + String(b)
+			if rig.bones().has(ns):
+				pose.s[ns] = pose.s.get(ns, Vector2.ZERO) + mp_pose.s[b]
 	if not hit.is_empty():
 		hit.t += delta * rate()
 		var hc: Dictionary = hit.clip

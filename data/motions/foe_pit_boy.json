@@ -385,7 +385,7 @@
  "intents": {
   "Burning Ore": "ore",
   "Hurl a Lump": "hurl",
-  "Hitch the Sack": "hitch"
+  "Hitch the Sack": "hoist"
  },
  "ore": {
   "dur": 2.0,
@@ -412,7 +412,7 @@
      "torso": 3,
      "head": 14,
      "sack": 2,
-     "upperarm_n": -23.9,
+     "upperarm_n": -12.8,
      "forearm_n": -28.8
     },
     "pel": [
@@ -427,7 +427,7 @@
      "torso": 3,
      "head": 15,
      "sack": 2,
-     "upperarm_n": -24.7,
+     "upperarm_n": -13.3,
      "forearm_n": -28.8
     },
     "pel": [
@@ -819,7 +819,7 @@
    }
   ]
  },
- "hitch": {
+ "hoist": {
   "dur": 1.8,
   "keys": [
    {

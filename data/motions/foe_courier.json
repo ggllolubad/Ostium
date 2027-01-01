@@ -578,13 +578,13 @@
     "t": 0.58,
     "e": "io",
     "b": {
-     "torso": -11,
-     "head_r": -14,
+     "torso": 9,
+     "head_r": -6,
      "neck": -11,
      "head": -14,
      "tail": 16,
-     "upperarm_n": -40.4,
-     "forearm_n": 28.0
+     "upperarm_n": 12.6,
+     "forearm_n": 12.1
     },
     "s": {
      "rider": [
@@ -597,13 +597,13 @@
     "t": 0.79,
     "e": "lin",
     "b": {
-     "torso": -11,
-     "head_r": -14,
+     "torso": 9,
+     "head_r": -6,
      "neck": -12,
      "head": -15,
      "tail": 10,
-     "upperarm_n": -40.9,
-     "forearm_n": 28.0
+     "upperarm_n": 7.7,
+     "forearm_n": 21.1
     },
     "s": {
      "rider": [

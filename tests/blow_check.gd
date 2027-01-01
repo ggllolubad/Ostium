@@ -48,6 +48,8 @@ func _ask(key: String) -> void:
 					break
 		var face := _face(rig, mp.facing)
 		var seen0 := _over(rig, face, mp.facing)
+		var mouth := face.filter(func(f): return f[2] >= 4)      # the mouth by itself: five of twelve figures held a hand over it and only the whole face was counted (2026-12-31)
+		var mouth0 := _over(rig, mouth, mp.facing)
 		var palms := []
 		for g in mp.grips:
 			var hand := "hand_" + String(g.side)
@@ -80,7 +82,7 @@ func _ask(key: String) -> void:
 					gap = minf(gap, (rig.ground() * rig.ds - mp._low_of(rig, b)) / rig.ds)
 				_count(run, best, "FLOAT", gap, 9.0, u)
 			if not c.get("covers", false) and not face.is_empty():
-				_count(run, best, "FACE", _over(rig, face, mp.facing) - seen0, 0.16, u)
+				_count(run, best, "FACE", maxf(_over(rig, face, mp.facing) - seen0, 0.0 if mouth.size() < 4 else (_over(rig, mouth, mp.facing) - mouth0) * 0.4), 0.16, u)
 			for p in palms:
 				var g: Dictionary = p[0]
 				if mp.freed() > 0.3 or mp._let_go_w() > 0.3:
@@ -124,7 +126,7 @@ func _face(rig: BoneRig, facing: float) -> Array:
 		for y in 7:
 			var q := Vector2(float(big.pos[0]) + float(big.size[0]) * (0.06 + 0.085 * x if facing < 0 else 0.94 - 0.085 * x), float(big.pos[1]) + float(big.size[1]) * (0.36 + 0.085 * y))
 			if _solid(rig, big.name, im, q):
-				out.append([q, float(big.z)])
+				out.append([q, float(big.z), y])
 	return out if out.size() > 8 else []
 
 var _ims := {}

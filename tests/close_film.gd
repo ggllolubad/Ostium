@@ -78,7 +78,7 @@ func _process(_d: float) -> bool:
 				elif c.begins_with("act_"):
 					mp.life.act = {"clip": mp.set_d[c], "name": c, "t": 0.0, "w": 1.0}
 					r.wait = float(mp.set_d[c].dur) / mp.rate()
-				elif c.begins_with("hit"):
+				elif c in ["hit", "hit_light", "hit_heavy"]:
 					mp.play_hit(c == "hit_heavy")
 				elif c.begins_with("stance"):      # "stance:guest*3"
 					var st := c.get_slice(":", 1).get_slice("*", 0)      # "stance:~strike*3": how it stands when it is about to strike
