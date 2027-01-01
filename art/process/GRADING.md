@@ -6,6 +6,11 @@ is quoted from them; everything is graded again on this scale.
 
 **Pass marks (Cole, 2026-12-22):** characters **A-** (heroes, foes, keepers), backgrounds **B+** (fight rooms, abbey, events).
 
+## 0. The bar since 2026-12-31: A- for everything (replaces the B+ pass marks here and in any handover or chat prompt)
+Cole, 2026-12-31: every art, animation, effect, menu and room-movement piece passes at **A-** or better. The 3D art pass keeps its own bar (A, heroes A+).
+What A- is for: he finds no issue in regular play with anything he sees. A grade from a reviewer does not replace his own look.
+Work already passed at B+ is not finished: grade it again and mend it.
+
 ## 1. A grade is a comparison, never an opinion
 A picture is graded beside its **anchors**: finished pieces of the newest standard, pinned below. The question is not "is
 this good?" but "put beside the anchor, which axis falls short, and by how much?". When better work is made, the anchor
