@@ -34,6 +34,7 @@
      "head": -4,
      "jaw": 6,
      "ears": -34,
+     "beam": 14,
      "leg_fn_1": -52,
      "leg_fn_2": 70,
      "leg_fn_3": 20,
@@ -56,6 +57,7 @@
      "head": -4,
      "jaw": 6,
      "ears": -36,
+     "beam": 15,
      "leg_fn_1": -52,
      "leg_fn_2": 70,
      "leg_fn_3": 20,
@@ -78,6 +80,7 @@
      "head": -10,
      "jaw": 14,
      "ears": -36,
+     "beam": 13,
      "leg_fn_1": -84,
      "leg_fn_2": 20,
      "leg_fn_3": -6,
@@ -100,6 +103,7 @@
      "head": -8,
      "jaw": 12,
      "ears": -36,
+     "beam": 14,
      "leg_fn_1": -52,
      "leg_fn_2": 70,
      "leg_fn_3": 20,
@@ -122,6 +126,7 @@
      "head": -10,
      "jaw": 14,
      "ears": -36,
+     "beam": 12,
      "leg_fn_1": -40,
      "leg_fn_2": 60,
      "leg_fn_3": 16,
@@ -336,18 +341,18 @@
     "t": 0.5,
     "e": "in",
     "b": {
-     "spine_1": 5,
-     "spine_2": 5,
-     "neck": 14,
-     "head": 12,
+     "spine_1": 3,
+     "spine_2": 3,
+     "neck": 8,
+     "head": 6,
      "jaw": 6,
      "ears": -10,
-     "beam": -12
+     "beam": -4
     },
     "s": {
      "beam": [
       210,
-      20
+      -30
      ]
     },
     "pel": [
@@ -359,18 +364,18 @@
     "t": 0.58,
     "e": "out",
     "b": {
-     "spine_1": 6,
-     "spine_2": 6,
-     "neck": 16,
-     "head": 14,
+     "spine_1": 3,
+     "spine_2": 4,
+     "neck": 9,
+     "head": 6,
      "jaw": 6,
      "ears": -8,
-     "beam": -26
+     "beam": -8
     },
     "s": {
      "beam": [
       330,
-      26
+      -44
      ]
     },
     "pel": [
@@ -388,12 +393,12 @@
      "head": 10,
      "jaw": 3,
      "ears": -8,
-     "beam": -20
+     "beam": -7
     },
     "s": {
      "beam": [
       300,
-      24
+      -38
      ]
     },
     "pel": [

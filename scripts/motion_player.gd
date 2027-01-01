@@ -1557,6 +1557,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 		_floor_props(rig)
 	_knuckles(rig)
 	_land_true(rig)
+	_tether(rig)      # again: what was lifted to stand true has taken its chain up with it
 	_loose(rig, delta)
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
@@ -1662,10 +1663,19 @@ func _plant_staffs(rig: BoneRig) -> void:
 ## A chain or a trace made fast at both ends: the set's "tether" ({"chain": {"to": "tub", "end": [x, y]}}, the end as drawn,
 ## rig px) turns the bone so that its drawn end stays at that point of the other bone. Its length cannot change: draw it a
 ## little long, with the far end behind what it is made fast to (2026-12-23: the Tub Hurrier's chain hung in the air).
+## {"to": "floor"}: the whole drawing keeps its place in the room (a block on the ground at the end of a dog's chain).
 func _tether(rig: BoneRig) -> void:
 	var T: Dictionary = set_d.get("tether", {})
 	var B: Dictionary = rig.bones()
 	for b in T:
+		if B.has(b) and T[b].to == "floor":      # a block on the ground: chain and block lie still while the beast moves on them
+			var root: Variant = B[b].parent
+			var at := Vector2(B[b].pivot[0], B[b].pivot[1])
+			rig.angles[b] = -rig.world_angle(root) if root != null else 0.0
+			var low := at - Vector2(0.0, (rig.offset.y - rig.base_offset.y) / maxf(rig.ds, 0.001))
+			rig.shifts[b] = (rig.bone_xform(String(root), {}).affine_inverse() * low if root != null else low) - at
+			rig.angles[b] = rad_to_deg(float(rig.angles[b]))
+			continue
 		if not (B.has(b) and B.has(T[b].to)):
 			continue
 		var e := Vector2(T[b].end[0], T[b].end[1])
@@ -2030,6 +2040,8 @@ func _settle_joints(rig: BoneRig, keyed: Dictionary) -> void:
 	for b in rig.angles:
 		var tied: bool = _tied.has(b) and not free
 		var most: float = (TIED_SPEED if tied else JOINT_SPEED) * _dt
+		if tied and not act.is_empty() and String(b).begins_with("leg_"):
+			most = FASTEST * _dt      # a paw that lands folds with the landing: late by two frames it went through the floor
 		var key0 := 0.0 if tied else float(keyed.get(b, 0.0))
 		var c := float(rig.angles[b]) - key0
 		if c == 0.0 and not _corr.has(b):

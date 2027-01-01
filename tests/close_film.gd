@@ -2,7 +2,7 @@ extends SceneTree
 ## Figures close up, one to a cell, each playing its own list: "idle*6" is six seconds of waiting (its small acts too), any other name is a clip, played at a foe who is far
 ## enough off to be walked to. For looking at hands, feet, faces and hair, where a film of a fight is too small.
 ## OUT=<folder> xvfb-run godot --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/close_film.gd -- <cols> <how far, px> <rig=clip,clip,...> [rig=...]
-const C := Vector2(640, 640)
+static var C := Vector2(float(OS.get_environment("CELL")) if OS.get_environment("CELL") != "" else 640.0, 640)      # CELL=900: room to see a blow land
 var rows := []
 var view := SubViewport.new()
 var shot := 0

@@ -1179,16 +1179,16 @@
     "e": "in",
     "b": {
      "body": 5,
-     "neck_1": 4,
-     "neck_2": 4,
-     "head": 2,
+     "neck_1": -10,
+     "neck_2": -10,
+     "head": 4,
      "jaw": 12,
-     "wing_n_1": 44,
-     "wing_n_2": 22,
-     "wing_n_3": 26,
-     "wing_f_1": 35.2,
-     "wing_f_2": 17.6,
-     "wing_f_3": 20.8
+     "wing_n_1": 26,
+     "wing_n_2": 12,
+     "wing_n_3": 14,
+     "wing_f_1": 20.8,
+     "wing_f_2": 9.6,
+     "wing_f_3": 11.2
     },
     "s": {
      "body": [
@@ -1225,16 +1225,16 @@
     "e": "in",
     "b": {
      "body": 7,
-     "neck_1": 6,
-     "neck_2": 6,
-     "head": 2,
+     "neck_1": -10,
+     "neck_2": -12,
+     "head": 4,
      "jaw": 16,
-     "wing_n_1": 50,
-     "wing_n_2": 26,
-     "wing_n_3": 30,
-     "wing_f_1": 40.0,
-     "wing_f_2": 20.8,
-     "wing_f_3": 24.0
+     "wing_n_1": 30,
+     "wing_n_2": 14,
+     "wing_n_3": 16,
+     "wing_f_1": 24.0,
+     "wing_f_2": 11.2,
+     "wing_f_3": 12.8
     },
     "s": {
      "body": [

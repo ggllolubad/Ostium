@@ -524,12 +524,12 @@
      "head": 0,
      "jaw": 0,
      "throat": 0,
-     "leg_ff_1": 0,
-     "leg_ff_2": 0,
-     "leg_ff_3": 0,
-     "leg_fn_1": 0,
-     "leg_fn_2": 0,
-     "leg_fn_3": 0
+     "leg_ff_1": 0.0,
+     "leg_ff_2": 0.0,
+     "leg_ff_3": 0.0,
+     "leg_fn_1": 0.0,
+     "leg_fn_2": 0.0,
+     "leg_fn_3": 0.0
     },
     "s": {
      "body": [
@@ -691,12 +691,12 @@
      "head": 0,
      "jaw": 0,
      "throat": 0,
-     "leg_ff_1": 0,
-     "leg_ff_2": 0,
-     "leg_ff_3": 0,
-     "leg_fn_1": 0,
-     "leg_fn_2": 0,
-     "leg_fn_3": 0
+     "leg_ff_1": 0.0,
+     "leg_ff_2": 0.0,
+     "leg_ff_3": 0.0,
+     "leg_fn_1": 0.0,
+     "leg_fn_2": 0.0,
+     "leg_fn_3": 0.0
     },
     "s": {
      "body": [
@@ -1040,12 +1040,12 @@
      "head": 0,
      "jaw": 0,
      "throat": 0,
-     "leg_ff_1": 0,
-     "leg_ff_2": 0,
-     "leg_ff_3": 0,
-     "leg_fn_1": 0,
-     "leg_fn_2": 0,
-     "leg_fn_3": 0
+     "leg_ff_1": 0.0,
+     "leg_ff_2": 0.0,
+     "leg_ff_3": 0.0,
+     "leg_fn_1": 0.0,
+     "leg_fn_2": 0.0,
+     "leg_fn_3": 0.0
     },
     "s": {
      "body": [
