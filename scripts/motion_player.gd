@@ -1505,10 +1505,18 @@ func apply(rig: BoneRig, delta: float) -> void:
 		pose.lean = 0.0   # what stands beside it on wheels would tip up with it (the hurrier's tub)
 	if pose.pel.y > 0.0 and set_d.get("kneels", false):
 		pose.pel.y = 0.0   # a knee is on the floor already
+	_sunk = 0.0
+	_stands = plant and not free
 	if pose.pel != Vector2.ZERO:
 		if pose.pel.y > 0.0 and _robed(rig):
 			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth, or the hem sink through the floor in a fall
 		if rig.bones().has("pelvis"):
+			if pose.pel.y > 0.0 and _knee > 0.0:      # he goes down as far as his knee has room, and his feet stay where they stand
+				_knee = minf(_knee, pose.pel.y)
+				pose.pel.y -= _knee
+			else:
+				_knee = 0.0
+			_sunk = pose.pel.y
 			sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
 		elif plant and not free and not legs.is_empty():      # a beast leans its weight from the hind feet to the fore and back, on hooves that stay where they are (2026-12-31)
 			var trunk := _drop_root(rig)
@@ -2067,6 +2075,9 @@ func _settle_joints(rig: BoneRig, keyed: Dictionary) -> void:
 
 ## A long held thing (a staff, a pole, a spade) that a swing would drive through the floor is turned back up to
 ## rest on it, still in the hand.
+var _knee := 0.0      # how much less deep he crouches than the clip asks (rig px), because his knee was at the floor
+var _sunk := 0.0
+var _stands := false
 func _floor_props(rig: BoneRig) -> void:
 	# (round two, 2026-12-04) measured on the opaque art, not one far point: any part a pose pushes below the floor
 	# (a ladder's foot, a jaw, a coil's segment) turns about its own joint until it rests on the floor; what still
@@ -2115,6 +2126,7 @@ func _floor_props(rig: BoneRig) -> void:
 	# only parts drawn standing on the floor (feet, a beast's legs, a base) lift the figure, and the lift eases in
 	# and out so it never pops; a raised part reaching the floor (a weapon's tip, a falling sailor) lifts nothing
 	var worst := 0.0
+	var kneed := 0.0
 	if String(act.get("name", "")) == "death" and act.get("clip", {}).get("off_floor", false):
 		# what hovers falls to the floor and no further
 		for b in _prop_rest_low:
@@ -2133,7 +2145,12 @@ func _floor_props(rig: BoneRig) -> void:
 			if trails is Dictionary and trails.get("free", false) or trails is String and String(trails) in ["hang", "chain", "plumb"] or set_d.get("tether", {}).has(b):
 				continue
 			var lim2: float = max(ground_y, rig.offset.y + (float(_prop_rest_low[b]) + FLOOR_SLACK) * rig.ds)
+			if _sunk > 0.5 and _stands and _matches(String(b), ["shin", "thigh"]):      # a knee that reaches the floor ends the crouch; it does not lift him off both feet (fourteen foes hung in the air, 2026-12-31)
+				kneed = maxf(kneed, _low_of(rig, b) - lim2)
+				continue
 			worst = max(worst, _low_of(rig, b) - lim2)
+		if kneed > 0.0:
+			_knee += minf(kneed / rig.ds, 9.0)
 	var up := maxf(0.0, worst)
 	if not act.is_empty() and not legs.is_empty() and not rig.bones().has("pelvis") and String(act.get("name", "")) != "death":
 		up = minf(up, 6.0 * rig.ds)      # a beast lands on its paws: lifted for the two frames they take to fold, it hopped after every spring

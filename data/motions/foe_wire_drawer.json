@@ -1541,5 +1541,6 @@
     "for": 0.8
    }
   ]
- }
+ },
+ "floor_lift": false
 }

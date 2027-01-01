@@ -40,10 +40,27 @@ static func fire(v: UiUnit, c: Dictionary) -> void:
 	else:
 		_do(v, c, at(v, c), null)
 
+## A place to draw in that ends at a line across the figure ("rim": y, rig px): what burns in a shaft or a vat is hidden by its near wall, and only what rises over the rim is seen (2026-12-31).
+static func _inside(v: UiUnit, L: Node, rim: float) -> Node:
+	var y := at(v, {"on": "floor", "at": [0, 0]}).y - (v.bone.ground() - rim) * v.bone.ds
+	var wall := Control.new()
+	wall.clip_contents = true
+	wall.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wall.position = Vector2(-2000, -3000)
+	wall.size = Vector2(8000, 3000 + y)
+	L.add_child(wall)
+	var in_ := Node2D.new()
+	in_.position = Vector2(2000, 3000)
+	wall.add_child(in_)
+	wall.get_tree().create_timer(4.0).timeout.connect(func(): if is_instance_valid(wall): wall.queue_free())
+	return in_
+
 static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 	var L: Node = v.main.fx_layer
 	if not is_instance_valid(L) or p == Vector2.INF:
 		return
+	if c.has("rim"):
+		L = _inside(v, L, float(c.rim))
 	var sz := float(c.get("size", 100.0))
 	var n := int(c.get("n", 8))
 	var w: Array = c.get("way", [0.0, -1.0])
@@ -83,7 +100,7 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"spurt":
 			Elements.spurt(L, p, sz, way.angle(), float(c.get("for", 0.62)), _wet(c) if c.has("wet") else Elements.BLOOD)
 		"flame":
-			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)), float(c.get("smoke", 0.6)))
+			_flame(L, p, sz * randf_range(0.8, 1.2), float(c.get("for", 0.7)), way * 0.2, bool(c.get("black", false)), float(c.get("smoke", 0.6 if String(c.get("on", "")) == "foe" else 0.25)))      # (its own fire may not black it out: the Crucible was not to be seen for its smoke, 2026-12-31)
 		"embers":
 			Elements.embers(L, p, n, hard, way.normalized(), float(c.get("spread", 50.0)))
 		"burst":

@@ -63,9 +63,9 @@
     "b": {
      "torso": 4,
      "head": 14,
-     "upperarm_n": -42.8,
-     "forearm_n": 42.5,
-     "hand_n": -22.7
+     "upperarm_n": -18.7,
+     "forearm_n": 50.7,
+     "hand_n": -46.9
     },
     "pel": [
      10,
@@ -79,9 +79,9 @@
     "b": {
      "torso": 14,
      "head": 24,
-     "upperarm_n": -3.7,
-     "forearm_n": -39.3,
-     "hand_n": 16.0
+     "upperarm_n": 19.3,
+     "forearm_n": -14.5,
+     "hand_n": -23.8
     },
     "pel": [
      -4,
@@ -95,9 +95,9 @@
     "b": {
      "torso": 16,
      "head": 26,
-     "upperarm_n": -0.4,
-     "forearm_n": -45.4,
-     "hand_n": 18.7
+     "upperarm_n": 21.6,
+     "forearm_n": -19.2,
+     "hand_n": -21.4
     },
     "pel": [
      -6,
@@ -111,9 +111,9 @@
     "b": {
      "torso": 0,
      "head": -6,
-     "upperarm_n": -5.0,
-     "forearm_n": 0.4,
-     "hand_n": -8.4
+     "upperarm_n": 8.6,
+     "forearm_n": 16.1,
+     "hand_n": -33.8
     },
     "pel": [
      0,
@@ -339,9 +339,9 @@
     "b": {
      "torso": -4,
      "head": -8,
-     "upperarm_n": -3.6,
-     "forearm_n": 8.6,
-     "hand_n": -14.0
+     "upperarm_n": 3.3,
+     "forearm_n": 35.2,
+     "hand_n": -43.5
     },
     "pel": [
      10,
@@ -354,9 +354,9 @@
     "b": {
      "torso": -4,
      "head": -8,
-     "upperarm_n": -3.6,
-     "forearm_n": 8.6,
-     "hand_n": -14.0
+     "upperarm_n": 3.3,
+     "forearm_n": 35.2,
+     "hand_n": -43.5
     },
     "pel": [
      10,
@@ -508,9 +508,9 @@
     "b": {
      "torso": 14,
      "head": -8,
-     "upperarm_n": -49.0,
+     "upperarm_n": -30.5,
      "forearm_n": 50.7,
-     "hand_n": 21.3
+     "hand_n": 6.8
     },
     "pel": [
      22,
@@ -540,9 +540,9 @@
     "b": {
      "torso": 15,
      "head": -8,
-     "upperarm_n": -49.2,
+     "upperarm_n": -31.1,
      "forearm_n": 50.7,
-     "hand_n": 22.6
+     "hand_n": 8.4
     },
     "pel": [
      24,
@@ -556,9 +556,9 @@
     "b": {
      "torso": 14,
      "head": -6,
-     "upperarm_n": -48.2,
+     "upperarm_n": -29.6,
      "forearm_n": 50.7,
-     "hand_n": 22.5
+     "hand_n": 8.0
     },
     "pel": [
      22,

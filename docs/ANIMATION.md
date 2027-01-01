@@ -294,3 +294,26 @@ of its own (`revamp_foes.py`) loses its line there. All 290 were looked at whole
 
 **Looking, cheapest first.** `tools/anim/pose.py out.png <rig> <set> <clips>`: a sheet in a second, without the engine (no groups, grips, breath or physics). `tests/waits_sheet.gd`: many figures on one picture from the engine, four places of the idle and
 each small act, 100 figures in 40 s; `READY=1` shows how each stands before a strike, a heavy blow and a guard. Then `close_film.gd`, then `film.sh fight` or `film.sh abbey`. `fk.touch()` works out an arm so that the end of what it holds lies on a point of another bone.
+
+## Blows of their own (2026-12-31, second half)
+
+**Who.** All 45 rulers (`tools/anim/revamp_rulers.py`, `Ruler`), 92 common foes (`tools/anim/revamp_common.py`, `Foe`), the heroes (`revamp_more.py`). `python3 tools/anim/revamp_common.py <foe> ...` writes the sets; without a name, all. Each move of a figure is a clip of its own, tied to the move's name by `intents` in its set.
+
+| Word | What it does |
+|---|---|
+| `s.to(pose, side, (x, y), prop, way)` | puts that hand at a place of the picture as drawn, the prop pointing `way`: 0 toward the heroes, 90 down, -90 up, 180 back. `turned=("pick",)` in `Ruler` when the head is nearer the hand than the butt |
+| `cue("send", ..., what=...)` | something crosses the room: fire, water, venom, frost, lightning, void, hurl, gust (`of` steam cold fume smoke dust void spores), along (the floor: dust fire ice water), tether (`of` chain rope root cane weed tongue cable thread linen gut; `brings=True`: it comes back with something) |
+| `back=(from, to, "n")` | that arm is drawn behind the head while it is raised |
+| `over=[from, to]` | the figure is drawn in front of the heroes for that while |
+| `covers=True` | it means to cover its face: `cover.py` does not ask |
+| `top` | from when the wind-up is held (readiness) |
+| `locked: ["head"]` in a set | that part never turns by itself, whatever asks |
+| `tether: {"chain": {"to": "floor"}}` | the whole drawing keeps its place on the floor while its owner moves (the mastiff's block) |
+| `stride`, `step` in a clip | how long and how high it steps when it runs up |
+| slot `"pay"` of a hero | a card that costs her own blood; without one, `self` |
+| `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
+
+**Asking before filming.** `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player
+(12 px for a body, 34 for what a hand holds). `tests/anim_check.gd` for the rest.
+
+**Filming.** `CELL=900 tools/anim/film/film.sh close <name> 5 300 foe=clip,clip ...`: five foes, each on its own list, a minute; it draws no effects. `film.sh foes <name> <foe,foe> nave "<part of a move's name>"`: in the game, with effects; a ruler about six minutes, one move of it one minute.
