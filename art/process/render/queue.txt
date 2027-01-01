@@ -8,25 +8,15 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd doorN_0 python3 art/abbey_mock/ink3/great_door.py ship near 0 9 1.25 .6
-cmd doorN_9 python3 art/abbey_mock/ink3/great_door.py ship near 9 18 1.25 .6
-cmd doorN_18 python3 art/abbey_mock/ink3/great_door.py ship near 18 27 1.25 .6
-cmd doorN_27 python3 art/abbey_mock/ink3/great_door.py ship near 27 36 1.25 .6
-cmd doorN_36 python3 art/abbey_mock/ink3/great_door.py ship near 36 45 1.25 .6
-cmd doorN_45 python3 art/abbey_mock/ink3/great_door.py ship near 45 54 1.25 .6
-cmd doorN_54 python3 art/abbey_mock/ink3/great_door.py ship near 54 63 1.25 .6
-cmd doorN_63 python3 art/abbey_mock/ink3/great_door.py ship near 63 72 1.25 .6
-cmd doorW_0 python3 art/abbey_mock/ink3/great_door.py ship wide 0 12 1.25 .6
-cmd doorW_12 python3 art/abbey_mock/ink3/great_door.py ship wide 12 24 1.25 .6
-cmd doorW_24 python3 art/abbey_mock/ink3/great_door.py ship wide 24 36 1.25 .6
-cmd doorW_36 python3 art/abbey_mock/ink3/great_door.py ship wide 36 48 1.25 .6
-cmd doorW_48 python3 art/abbey_mock/ink3/great_door.py ship wide 48 60 1.25 .6
-cmd doorW_60 python3 art/abbey_mock/ink3/great_door.py ship wide 60 72 1.25 .6
-cmd doorW_72 python3 art/abbey_mock/ink3/great_door.py ship wide 72 84 1.25 .6
-cmd doorW_84 python3 art/abbey_mock/ink3/great_door.py ship wide 84 96 1.25 .6
-cmd doorW_96 python3 art/abbey_mock/ink3/great_door.py ship wide 96 108 1.25 .6
-cmd doorW_108 python3 art/abbey_mock/ink3/great_door.py ship wide 108 120 1.25 .6
-cmd doorW_120 python3 art/abbey_mock/ink3/great_door.py ship wide 120 132 1.25 .6
-cmd doorW_132 python3 art/abbey_mock/ink3/great_door.py ship wide 132 144 1.25 .6
-cmd doorW_144 python3 art/abbey_mock/ink3/great_door.py ship wide 144 156 1.25 .6
-cmd church_open python3 art/abbey_mock/ink3/menus_set.py church 1.6 .7
+cmd doorX_44 python3 art/abbey_mock/ink3/great_door.py ship wide 44 53 1.25 .6
+cmd doorX_53 python3 art/abbey_mock/ink3/great_door.py ship wide 53 62 1.25 .6
+cmd doorX_62 python3 art/abbey_mock/ink3/great_door.py ship wide 62 71 1.25 .6
+cmd doorX_71 python3 art/abbey_mock/ink3/great_door.py ship wide 71 80 1.25 .6
+cmd doorX_80 python3 art/abbey_mock/ink3/great_door.py ship wide 80 89 1.25 .6
+cmd doorX_89 python3 art/abbey_mock/ink3/great_door.py ship wide 89 98 1.25 .6
+cmd doorX_98 python3 art/abbey_mock/ink3/great_door.py ship wide 98 107 1.25 .6
+cmd doorX_107 python3 art/abbey_mock/ink3/great_door.py ship wide 107 116 1.25 .6
+cmd doorX_116 python3 art/abbey_mock/ink3/great_door.py ship wide 116 125 1.25 .6
+cmd doorX_125 python3 art/abbey_mock/ink3/great_door.py ship wide 125 134 1.25 .6
+cmd doorX_134 python3 art/abbey_mock/ink3/great_door.py ship wide 134 143 1.25 .6
+cmd doorX_143 python3 art/abbey_mock/ink3/great_door.py ship wide 143 152 1.25 .6
