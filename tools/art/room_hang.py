@@ -70,7 +70,12 @@ HANGS = {
     # the cloth of estate over the king's dais: seven lengths of velvet on an iron rail. Each goes whole, a little, by itself; they are not bent
     "throne": [dict(name=f"cloth{i}", box=[1.5 - 2.82 + .94 * i - .46, 1.5 - 2.82 + .94 * i + .46, 4.47 - l - .35, 4.52, 19.1, 20.1], ids=["CLOTH"], peg=[round(1.5 - 2.82 + .94 * i, 3), 4.5, 19.6], heavy=w, wind=1.1, most=3.4) for i, (l, w) in enumerate([(2.5, 1.3), (2.1, 1.1), (2.9, 1.5), (1.75, 1.), (1.95, 1.05), (2.3, 1.2), (2.8, 1.4)])],
     # others
-    "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)],
+    "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)] + [dict(name=f"sacs{i}", box=[x - .30, x + .30, y - h * 1.08, y + .03, z - .30, z + .30], ids=["SAC"], peg=[x, y, z], heavy=1.2, wind=.35, most=4.5) for i, (x, y, z, h) in enumerate([(-3.25, 2.75, 11.75, .85), (-1.55, 2.35, 12.1, .75), (2.55, 2.75, 11.95, .9), (1.35, 2.40, 12.2, .7), (-5.9, 2.6, 9.0, .9), (5.95, 2.6, 9.5, .95), (4.6, 2.35, 11.2, .7), (-4.6, 2.35, 10.9, .7), (.6, 2.6, 15.0, .9)])],
+    # the wrapped travellers on the towers of the road (hive_road.cpp: cocoon(); where they are was asked of the model)
+    "hive_road": [dict(name=f"wrapped{i}", box=[x - .30, x + .30, y - h * 1.08, y + .04, z - .30, z + .30], ids=["COC"], peg=[x, y, z], heavy=1.5, wind=.8, most=4) for i, (x, y, z, h) in enumerate([(-5.517, 2.857, 12.298, 1.0), (-5.438, 4.465, 12.317, 1.04), (5.375, 2.787, 12.241, 1.0), (5.924, 4.517, 13.108, 1.04), (-10.833, 4.13, 21.146, 1.07), (-10.19, 5.544, 21.574, 1.0), (-10.342, 6.809, 21.582, 1.06), (1.544, 3.069, 28.045, 1.11), (1.672, 4.134, 28.408, 1.13), (1.629, 5.566, 28.786, 1.0)])],
+    # the holed stone over the drowned road; the weed that grows through the grating
+    "mire_drown": [dict(name="stone", box=[-.439 - .40, -.439 + .40, .22, 3.26, 11.9, 12.5], ids=["ROPEM", "STONEM"], peg=[-.439, 3.26, 12.212], heavy=2.6, wind=.55, most=4)],
+    "ossuary": [dict(name=f"weed{i}", box=[x - .30, x + .30, y - l * 1.3, y + .04, z - .30, z + .30], ids=["KELP"], peg=[x, y, z], heavy=.7, wind=.45, most=6) for i, (x, y, z, l) in enumerate([(.10, 4.05, 8.2, 1.0), (.78, 4.05, 8.35, .6), (2.7, 2.5, 9.25, .8), (-6.7, 2.5, 9.3, .9)])],
     "spire_boss": [lan("lantern", -5.35, 2.75, 8.3, .6, "LGLOW", .3, up=6.4, most=4)],
     "spire_stair": [lan("lamp", -3.05, 4.335, 13.6, 1 / 2.1, "PANE", .3, up=9.0, most=3)],
 }
@@ -327,6 +332,34 @@ NEAR = {
     "crypt_vault": [dict(name="near", rect=[1154, 84, 1209, 201], rects=[[1174, 84, 1186, 141], [1154, 140, 1209, 201]], peg=[1180.5, 78], z=3.58, heavy=1.2, wind=.35, most=5)],
     "mire_hut": [dict(name="near", rect=[305, 109, 371, 183], rects=[[333, 109, 346, 119], [305, 118, 371, 183]], peg=[339, 108], z=3.9, heavy=1.1, wind=.45, most=7)],
     "belfry": [dict(name="near", rect=[440, 0, 453, 176], peg=[448, -60], z=3.6, heavy=1.6, wind=.40, most=4)],
+    # the rooms of the second round (2027-01-01): weed, roses, threads, a skep, a cage. Their boxes were read off `room_near.py`. keep: rows at its root that stay in the picture as well, so that no slit opens there; at: a point of a piece that stands loose: all of it is taken, whatever else is in the box
+    "brine_grotto": [dict(name="weed0", rect=[315, 112, 377, 246], peg=[344, 109], z=3.7, heavy=0.7, wind=0.5, most=3.5, keep=3),
+        dict(name="weed1", rect=[488, 37, 523, 127], peg=[507, 34], z=3.7, heavy=0.7, wind=0.5, most=5),
+        dict(name="weed2", rect=[731, 45, 777, 124], peg=[750, 41], z=3.7, heavy=0.7, wind=0.5, most=4, keep=3),
+        dict(name="weed3", rect=[1159, 118, 1197, 201], peg=[1178, 112], z=3.7, heavy=0.7, wind=0.5, most=3.5, keep=3)],
+    "coast_cove": [dict(name="weed0", rect=[304, 107, 346, 226], peg=[322, 102], z=3.7, heavy=0.7, wind=0.8, most=4, keep=3),
+        dict(name="weed1", rect=[350, 101, 386, 156], peg=[368, 97], z=3.7, heavy=0.7, wind=0.8, most=4, keep=3),
+        dict(name="weed2", rect=[600, 63, 631, 99], peg=[615, 59], z=3.7, heavy=0.7, wind=0.8, most=4, keep=2),
+        dict(name="weed3", rect=[1139, 103, 1166, 233], peg=[1152, 99], z=3.7, heavy=0.7, wind=0.8, most=4, keep=3)],
+    "stair": [dict(name="weed0", rect=[292, 80, 329, 209], peg=[310, 67], z=3.7, heavy=0.6, wind=0.9, most=6, keep=3),
+        dict(name="weed1", rect=[367, 40, 401, 145], peg=[384, 36], z=3.7, heavy=0.6, wind=0.9, most=7),
+        dict(name="weed2", rect=[438, 21, 467, 86], peg=[452, 17], z=3.7, heavy=0.6, wind=0.9, most=8)],
+    "garden_hedge": [dict(name="rose0", rect=[911, 64, 956, 112], peg=[920, 57], z=3.7, heavy=0.7, wind=0.6, most=4, keep=2),
+        dict(name="rose1", rect=[957, 55, 1033, 172], peg=[987, 48], z=3.7, heavy=0.7, wind=0.6, most=4, keep=3),
+        dict(name="rose2", rect=[1040, 60, 1109.5, 207], peg=[1079, 52], z=3.7, heavy=0.7, wind=0.6, most=4, keep=3),
+        dict(name="rose3", rect=[1109.5, 60, 1200, 214], peg=[1146, 58], z=3.7, heavy=0.7, wind=0.5, most=3, keep=3, rects=[[1109.5, 61, 1150, 100], [1150, 80, 1166, 100], [1109.5, 100, 1167, 138], [1109.5, 138, 1200, 214]]),
+        dict(name="rose5", rect=[1217, 68, 1264, 156], peg=[1233, 60], z=3.7, heavy=0.7, wind=0.6, most=4, keep=3)],
+    "garden_boss": [dict(name="rose0", rect=[155, 0, 234, 160], peg=[195, -60], z=3.7, heavy=0.7, wind=0.45, most=4, at=[200, 120]),
+        dict(name="rose1", rect=[220, 0, 312, 198], peg=[272, -60], z=3.7, heavy=0.7, wind=0.45, most=4, at=[280, 165]),
+        dict(name="rose2", rect=[298, 0, 392, 150], peg=[330, -60], z=3.7, heavy=0.7, wind=0.45, most=4, at=[355, 110])],
+    "garden_walk": [dict(name="roses", rect=[1090, 0, 1360, 230], peg=[1215, -70], z=3.7, heavy=0.7, wind=0.4, most=2.5, at=[1220, 100]),
+        dict(name="roses1", rect=[1370, 0, 1480, 296], peg=[1405, -70], z=3.7, heavy=0.7, wind=0.4, most=2.5, at=[1420, 270])],
+    "hive_road": [dict(name="skep", rect=[1185, 57, 1284, 143], peg=[1233, 42], z=3.7, heavy=1.8, wind=0.9, most=5, keep=3)],
+    "hive_brood": [dict(name="thread0", rect=[413, 84, 438, 117], peg=[421, 58], z=3.7, heavy=0.5, wind=0.6, most=7, keep=2),
+        dict(name="thread1", rect=[663, 85, 687, 119], peg=[668, 58], z=3.7, heavy=0.5, wind=0.6, most=7, keep=2),
+        dict(name="thread2", rect=[750, 86, 773, 134], peg=[756, 60], z=3.7, heavy=0.5, wind=0.6, most=7, keep=2),
+        dict(name="thread3", rect=[949, 87, 985, 139], peg=[974, 60], z=3.7, heavy=0.5, wind=0.6, most=7, keep=2)],
+    "pits_shaft": [dict(name="cage", rect=[261, 53, 319, 169], peg=[290, 48], z=3.7, heavy=1.3, wind=0.5, most=5, keep=2)],
     "pyre_nave": [dict(name="censer", rect=[1106, 23, 1162, 200], peg=[1148.6, 20], z=3.75, heavy=1.6, wind=.35, most=6, hangs=-7.5)],
 }
 
@@ -338,11 +371,13 @@ def near(room):
         if any(e["name"] == t["name"] for e in L): continue
         x0, y0, x1, y1 = [int(v * S) for v in t["rect"]]; pc = fore[y0:y1, x0:x1].copy(); m_ = np.zeros(pc.shape[:2], bool)
         for r_ in t.get("rects", [t["rect"]]): m_[int(r_[1] * S) - y0:int(r_[3] * S) - y0, int(r_[0] * S) - x0:int(r_[2] * S) - x0] = True      # (what else stands in its box stays in the picture)
-        pc[~m_] = 0; ys, xs = np.nonzero(pc[..., 3] > 8); u0, v0, u1, v1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; pc = pc[v0:v1, u0:u1]; fore[y0:y1, x0:x1][m_] = 0
+        if "at" in t:
+            lab = cv2.connectedComponents((pc[..., 3] > 40).astype(np.uint8))[1]; i = lab[int(t["at"][1] * S) - y0, int(t["at"][0] * S) - x0]; assert i > 0, t["name"]; m_ = cv2.dilate((lab == i).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        pc[~m_] = 0; ys, xs = np.nonzero(pc[..., 3] > 8); u0, v0, u1, v1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1; pc = pc[v0:v1, u0:u1]; gone_ = m_.copy(); gone_[:int(t.get("keep", 0) * S)] = False; fore[y0:y1, x0:x1][gone_] = 0
         y = sh.shape[0] + 4; sh = np.vstack([sh, np.zeros((pc.shape[0] + 8, sh.shape[1], 4), np.uint8)]); sh[y:y + pc.shape[0], 4:4 + pc.shape[1]] = pc; ys, xs = np.nonzero(pc[..., 3] > 128)
         L.append(dict(name=t["name"], at=[round((x0 + u0) / S, 2), round((y0 + v0) / S, 2)], peg=t["peg"], z=t["z"], m=round(t["z"] / 652, 5), heavy=t["heavy"], wind=t["wind"], most=t["most"], low=round(float(np.hypot((xs.mean() + x0 + u0) / S - t["peg"][0], (ys.mean() + y0 + v0) / S - t["peg"][1])), 1), cut=[4, y, pc.shape[1], pc.shape[0]], fore=1)); print(room, t["name"], "hung before the fighters", pc.shape[:2])
     Image.fromarray(sh).save(p, quality=92, method=5, exact=True); Image.fromarray(fore).save(fp, quality=90, method=5); json.dump(book, open(BOOK, "w"), indent=0)
-    f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)); m["hangs"] = L; json.dump(m, open(f, "w"), separators=(",", ":"))
+    f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)) if os.path.exists(f) else dict(room=room, made_by="tools/art/room_hang.py"); m["hangs"] = L; json.dump(m, open(f, "w"), separators=(",", ":"))
 
 
 if __name__ == "__main__":

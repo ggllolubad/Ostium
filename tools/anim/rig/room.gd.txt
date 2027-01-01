@@ -27,6 +27,7 @@ func _initialize() -> void:
 		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		r.position = Vector2(0, l[1]); r.size = Vector2(1480, l[2] - l[1])
 		var m := ShaderMaterial.new(); m.shader = sh; r.material = m; ms.append(m)
+		if room in ["hive_road", "hive_boss", "hive_comb", "hive_spires"]: m.set_shader_parameter("scars", 1.0)
 		m.set_shader_parameter("move_on", flow != null or d.has("hot"))
 		if d.has("sky") and l[0] == "far":
 			var k: Dictionary = d.sky
@@ -63,7 +64,7 @@ func _initialize() -> void:
 		m.set_shader_parameter("falls", box.size()); box.resize(4); how.resize(4); m.set_shader_parameter("fall", box); m.set_shader_parameter("fall_k", how)
 		root.add_child(r)
 	for i in int(a[3]):
-		for m in ms: m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i); m.set_shader_parameter("sky_gone", (float(a[1]) + float(a[2]) * i) * float(d.get("sky", {}).get("wind", 0.0)))
+		for m in ms: m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i); m.set_shader_parameter("scar_now", float(a[1]) + float(a[2]) * i); m.set_shader_parameter("sky_gone", (float(a[1]) + float(a[2]) * i) * float(d.get("sky", {}).get("wind", 0.0)))
 		await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_jpg("%s/%03d.jpg" % [a[4], i], 0.93)

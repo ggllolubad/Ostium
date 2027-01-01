@@ -76,7 +76,7 @@ vec3 footed(vec3 c, vec2 rp) {      // and where each goes in: a dark wet rim, a
 
 vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
 	vec3 was = c; bool lamps = lamp.r > 0.0;
-	if (lamps) { c = mix(c, calm * 0.80, smoothstep(0.18, 0.31, lit)); }      // the painter's still picture of the lamp is out of the water
+	if (lamps) { c = mix(c, calm * mix(0.98, 0.80, smoothstep(345.0, 430.0, rp.y)), smoothstep(0.12, 0.40, lit)); }      // the painter's still picture of the lamp is out of the water
 	if (posts > 0) { c = mirrored(c, rp); }
 	float z = 1.2 * 652.0 / max(rp.y - 300.0, 4.0);
 	vec2 fl = vec2((rp.x - 740.0) * z / 652.0, z);
@@ -125,12 +125,14 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
 	// a lamp in stirred water is no picture of a lamp: it is a trail of broken pieces that lie flat, each pushed a little to one side, some long, some hardly there; they open, close and drift,
 	// closest under the lamp and thinner toward us. Dimmer than the lamp itself
 	if (lamps) {
-		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), y_ = rp.y / (4.3 * sqrt(near_)) + 0.55 * (texture(ripples, vec2(rp.x / (70.0 * near_) + now * 0.03, now * 0.05)).b - 0.5) - now * 0.22, rung = floor(y_), fr_ = fract(y_);
+		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), y_ = (rp.y > 440.0 ? sqrt(rp.y - 300.0) * 6.6 : rp.y / (4.3 * sqrt(near_))) + 0.55 * smoothstep(1.1, 0.5, near_) * (textureLod(ripples, vec2(rp.x / (70.0 * near_) + now * 0.03, now * 0.05), 3.5).b - 0.5) - now * 0.22, rung = floor(y_), fr_ = fract(y_);
 		float r1_ = chance(vec2(rung, 3.0)), r2_ = chance(vec2(rung, 7.0)), push = (2.2 + near_ * 7.0) * (1.4 * (r2_ - 0.5) + 0.6 * sin(now * (0.7 + r1_) + r2_ * 40.0)), here_ = 0.5 + 0.5 * sin(now * (0.9 + 1.2 * r1_) + r2_ * 40.0);
+		// (close to us the first measure stood nearly still from row to row, and a dash grew as tall as a hand and slanted)
 		float l_ = texture(move_map, (rp + vec2(push, 0.0)) / vec2(1480.0, 624.0)).b;
 		if (l_ > 0.30) {
-			float side = texture(ripples, vec2(rp.x / (46.0 * near_) + rung * 0.37 + now * 0.05, rung * 0.61)).b, thin_ = 0.20 + 0.26 * r1_;      // no two as thick, and each thins out to its ends
-			float a_ = smoothstep(0.44, 0.66, l_ * 0.80 + 0.06 - 0.30 * r1_ + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5) + 1.1 * (texture(ripples, vec2(rp.x / (17.0 * near_) + rung * 0.73, rung * 0.29 + now * 0.07)).b - 0.5)), body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, 0.25));
+			float nr_ = clamp((rp.y - (fr_ - 0.5) * 4.3 * sqrt(near_) - 300.0) / 200.0, 0.10, 1.6);      // (one measure for the whole rung: taken anew for each row it drew the dashes out slantwise, like scratches)
+			float side = texture(ripples, vec2(rp.x / (46.0 * nr_) + rung * 0.37 + now * 0.05, rung * 0.61)).b, thin_ = 0.20 + 0.26 * r1_;      // no two as thick, and each thins out to its ends
+			float a_ = smoothstep(0.44, 0.66, l_ * 0.80 + 0.06 - 0.30 * r1_ + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5) + 1.1 * (texture(ripples, vec2(rp.x / (17.0 * nr_) + rung * 0.73, rung * 0.29 + now * 0.07)).b - 0.5)), body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, 0.25));
 			w += lamp * a_ * body_ * (0.16 + 0.50 * l_ * l_) + lamp * 0.045 * smoothstep(0.34, 1.0, l_);
 		}
 	}

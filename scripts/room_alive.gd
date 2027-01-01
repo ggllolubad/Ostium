@@ -18,6 +18,9 @@ var _mats: Array[ShaderMaterial] = []
 var _t := 0.0
 var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: seconds it has been falling (< 0: not yet)}
 var _rings: Array = []      # {at, t, k}
+## Towers where lightning has struck: the painted burns keep a charge that runs along them now and then (room_fx.gdshader, scars)
+const BURNT := ["hive_road", "hive_boss", "hive_comb", "hive_spires"]
+var _scar: ShaderMaterial
 const CANDLE := preload("res://scripts/candle_flame.gd")
 var _fires: Array[FireBed] = []
 var _sea: RoomSea
@@ -51,6 +54,7 @@ func set_room(room: String, layers: Array) -> void:
 	_sky = null
 	_wheel = null
 	_cloth = null
+	_scar = null
 	if _sea != null:
 		_sea.queue_free()
 		_sea = null
@@ -67,7 +71,7 @@ func set_room(room: String, layers: Array) -> void:
 	if not FileAccess.file_exists(path) or OS.get_environment("OSTIUM_FLAT") != "" or OS.get_environment("OSTIUM_STILL") != "":
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not d is Dictionary or not (d.has("sky") or d.has("cloth") or ResourceLoader.exists(pic)):
+	if not d is Dictionary or not (d.has("sky") or d.has("cloth") or d.has("hangs") or ResourceLoader.exists(pic)):
 		return
 	data = d
 	visible = true
@@ -107,6 +111,10 @@ func set_room(room: String, layers: Array) -> void:
 				lm.set_shader_parameter("deep_on", true)
 	if d.has("sky"):
 		_clouds(room, d.sky, layers[0][0])
+	if room in BURNT:
+		_scar = (layers[0][0] as TextureRect).material as ShaderMaterial
+		if _scar != null:
+			_scar.set_shader_parameter("scars", 1.0)
 	for k in d.get("cloth", []):
 		_hang_cloth(room, k, layers[0][0])
 	if d.has("wheel"):
@@ -365,6 +373,8 @@ func _push(dt := 0.0) -> void:
 	before.tick(_t)
 	if _cloth != null:
 		_cloth.set_shader_parameter("cloth_now", _t)
+	if _scar != null:
+		_scar.set_shader_parameter("scar_now", _t)
 	if _wheel != null:
 		_rock_wheel(dt)
 	if _sky != null:
