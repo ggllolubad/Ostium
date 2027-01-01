@@ -219,6 +219,8 @@ def main():
                 if buf is None or not (g[..., ch] > 0).any(): continue
                 b = np.array(buf[sl]); has = b[..., 4:5] > 0; r = draw(b, dict(L, line=[L["line"][0] * lk, L["line"][1] * lk], hatch=[L["hatch"][0], L["hatch"][1] * lk]), S, px, py, SS); r = np.where(has, r, rgb(L["bg"] if ch == 20 else L["air"]))
                 inkk = lines(g, L, S, px, py, SS)[0][..., None]; k = g[..., ch:ch + 1] * (1 - inkk)
+                if ch == 20 and (b[..., 18] > .3).any():   # a flame behind glass is still the brightest thing there, and the glass round it takes its light
+                    lt = ss(.25, .55, b[..., 18]) * has[..., 0]; r = r * (1 + .95 * lt[..., None]); r = r + cv2.GaussianBlur(lt[..., None] * b[..., 5:8], (0, 0), 5 * S).reshape(r.shape) * .8
                 if ch == 20: c = c * (1 - k) + r * (.35 + .65 * g[..., 5:8] / np.maximum(g[..., 5:8].max(-1, keepdims=True), .05)) * k + c * k * .25
                 else: c = c * (1 - k * .6) + np.clip((r - .03) * 1.2, 0, 1) * k
                 sp = g[..., 14] * g[..., 17]; c = c + (ss(.12, .3, sp) * .5 * L["sheen"])[..., None] * k
