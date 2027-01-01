@@ -129,6 +129,12 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 80 | Read a place off the drawing, not off the grid | grader, the Storm Catcher three times: cables off their hooks | the cable goes on above the picture's edge; I had its top 150 px too low | | tool: `tether` `"to": "root"` pins one end for good; `loose` in a clip lets it go | 1 |
 | 81 | The tool that films must film every clip | grader: clips called `walk` and `shift_` were read as orders | | | `close_film.gd` asks for the star (`walk*300`) | 4 |
 | 82 | In a long skirt nobody strides | grader, Abbess, Bath-Mistress: cut legs beside the hem | the run is for legs that are seen | | `"gait": {"glide": 1}` (ROBED) | 9 |
+| 83 | What goes into the ground has the ground in front of it | grader, the Grave Worm: a belly laid over the floor | the whole figure is drawn over the room | | tool: `burrows=[bones]` in a set: nothing of them is drawn below the floor | 4 |
+| 84 | What is rooted holds: what grips does not move by a pixel; the move runs up from the root, the tip last and fastest; what strikes is the part nearest the foe | grader, the rooted kind, 1 of 5 (the Grasping Deep does all three) | I moved the middle and let the ends follow | | `on()` for the harpy's claws; look at the root first | 5 |
+| 85 | A long thing bends a little at every joint, never much at one; a wing opens from the shoulder and its outer parts turn only a few degrees further | grader, the octopus's arm like a stick, a hawk with six wings | the angles were written for the tip | | `wings()` in `revamp_flying.py` has the limit | 3 |
+| 86 | The wings carry the body: down with them and up it goes | grader, the Putto: it was the other way about | | | | 1 |
+| 87 | What a hand holds keeps its way in the world unless it is meant to turn | grader, arrows that whirl, a noose that spins round | the arm's turning was added to it | | give `way`, or set the hand back by what the arm turned (the Putto) | 3 |
+| 88 | If a mend changes nothing at the same second of the film, it was never the keys | grader, three foes mended twice for nothing | the fault lay in the run-up: the steps sank the hips, a boot drawn on a heap was carried along at its height | | trace the feet frame by frame before the second mend; `short`, `runs=False` | 4 |
 
 ## 3. Log
 

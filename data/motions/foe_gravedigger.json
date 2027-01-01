@@ -936,17 +936,17 @@
     "t": 0.56,
     "e": "out",
     "b": {
-     "torso": 12,
+     "torso": 15,
      "head": -6,
-     "upperarm_f": -30.0,
+     "upperarm_f": -33.9,
      "forearm_f": 108.8,
-     "hand_f": 192.1
+     "hand_f": 193.0
     },
     "pel": [
      16,
      12
     ],
-    "lean": 2
+    "lean": 1
    },
    {
     "t": 0.72,
@@ -987,70 +987,104 @@
   ],
   "still": 1.0,
   "plant": true,
-  "impact": 0.517,
-  "fx": "melee",
-  "big": true,
+  "impact": 0.57,
+  "fx": "crush",
+  "stand": true,
   "edge": {
-   "bone": "spade"
+   "bone": "none"
   },
   "top": 0.43,
   "cues": [
    {
     "do": "shards",
     "on": "spade",
-    "t": 0.36,
+    "t": 0.43,
     "at": [
      88,
      440
     ],
-    "n": 6,
+    "n": 5,
     "col": "4a4038",
     "hard": 0.4,
     "way": [
-     0,
-     1
+     1,
+     -0.8
     ]
+   },
+   {
+    "do": "gust",
+    "on": "spade",
+    "t": 0.5,
+    "at": [
+     88,
+     440
+    ],
+    "size": 170,
+    "n": 6
+   },
+   {
+    "do": "send",
+    "on": "spade",
+    "at": [
+     88,
+     440
+    ],
+    "what": "hurl",
+    "for": 0.09,
+    "col": "4a4038",
+    "n": 5,
+    "high": 16.0,
+    "big": 1.5,
+    "long": 1.6,
+    "last": true,
+    "t": 0.515
    },
    {
     "do": "stamp",
     "on": "foe",
-    "t": 0.522,
+    "t": 0.57,
     "at": [
      0,
      0
     ],
-    "size": 210,
-    "n": 7
+    "size": 190,
+    "n": 6
    },
    {
     "do": "shake",
     "on": "floor",
-    "t": 0.522,
-    "size": 8
+    "t": 0.57,
+    "size": 6
    },
    {
     "do": "spurt",
     "on": "foe",
-    "t": 0.522,
+    "t": 0.57,
     "at": [
      0,
-     -130
+     -100
     ],
-    "size": 150,
+    "size": 140,
     "way": [
-     0.9,
+     -0.6,
      -0.5
     ]
    },
    {
-    "do": "sparks",
+    "do": "shards",
     "on": "foe",
-    "t": 0.522,
+    "t": 0.57,
     "at": [
      0,
-     -130
+     -90
     ],
-    "n": 6
+    "n": 10,
+    "col": "4a4038",
+    "hard": 1.1,
+    "way": [
+     0,
+     -1
+    ]
    }
   ]
  },
@@ -1255,5 +1289,6 @@
     "size": 4
    }
   ]
- }
+ },
+ "runs": false
 }

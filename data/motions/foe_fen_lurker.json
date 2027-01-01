@@ -286,5 +286,855 @@
   "jaw",
   "neck",
   "body"
- ]
+ ],
+ "floor_lift": false,
+ "burrows": [
+  "body",
+  "tail_1",
+  "tail_2",
+  "neck",
+  "head",
+  "jaw",
+  "eye",
+  "leg_fn_1",
+  "leg_fn_2"
+ ],
+ "intents": {
+  "Ambush": "ambush",
+  "Death Roll": "roll",
+  "Sink": "sink"
+ },
+ "ambush": {
+  "dur": 2.2,
+  "keys": [
+   {
+    "t": 0.1,
+    "e": "snap",
+    "b": {
+     "body": 0,
+     "neck": 0,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": 20
+    }
+   },
+   {
+    "t": 0.18,
+    "e": "lin",
+    "b": {
+     "body": 0,
+     "neck": 0,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": 20
+    }
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "body": 1,
+     "neck": 2,
+     "head": 3,
+     "jaw": 0,
+     "tail_1": 4,
+     "tail_2": 3.2,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      30,
+      118
+     ]
+    }
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "b": {
+     "body": 1,
+     "neck": 2,
+     "head": 3,
+     "jaw": 0,
+     "tail_1": 4,
+     "tail_2": 3.2,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      60,
+      122
+     ]
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "snap",
+    "b": {
+     "body": -13,
+     "neck": -18,
+     "head": -16,
+     "jaw": 42,
+     "tail_1": 16,
+     "tail_2": 12.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      120,
+      -36
+     ]
+    }
+   },
+   {
+    "t": 0.575,
+    "e": "snap",
+    "b": {
+     "body": -10,
+     "neck": -12,
+     "head": -2,
+     "jaw": 0,
+     "tail_1": 10,
+     "tail_2": 8.0,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      128,
+      -30
+     ]
+    }
+   },
+   {
+    "t": 0.72,
+    "e": "lin",
+    "b": {
+     "body": -8,
+     "neck": -9,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 7,
+     "tail_2": 5.6,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      116,
+      -14
+     ]
+    }
+   },
+   {
+    "t": 0.84,
+    "e": "io",
+    "b": {
+     "body": 1,
+     "neck": 2,
+     "head": 3,
+     "jaw": 0,
+     "tail_1": 2,
+     "tail_2": 1.6,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      50,
+      60
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "neck": 0,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.57,
+  "fx": "crush",
+  "stand": true,
+  "big": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.18,
+  "cues": [
+   {
+    "do": "crown",
+    "on": "floor",
+    "t": 0.3,
+    "at": [
+     60,
+     4
+    ],
+    "size": 200,
+    "wet": "venom"
+   },
+   {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     150,
+     0
+    ],
+    "what": "along",
+    "for": 0.15,
+    "of": "water",
+    "hard": 0.7,
+    "t": 0.4
+   },
+   {
+    "do": "splash",
+    "on": "foe",
+    "t": 0.53,
+    "at": [
+     0,
+     -20
+    ],
+    "size": 320,
+    "way": [
+     0.1,
+     -1
+    ],
+    "wet": "venom"
+   },
+   {
+    "do": "splash",
+    "on": "floor",
+    "t": 0.54,
+    "at": [
+     150,
+     -10
+    ],
+    "size": 300,
+    "way": [
+     0.5,
+     -1
+    ],
+    "wet": "venom"
+   },
+   {
+    "do": "crown",
+    "on": "foe",
+    "t": 0.54,
+    "at": [
+     0,
+     6
+    ],
+    "size": 220,
+    "wet": "venom"
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.57,
+    "at": [
+     0,
+     -90
+    ],
+    "size": 190,
+    "way": [
+     0.5,
+     -0.8
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.57,
+    "size": 9
+   },
+   {
+    "do": "crown",
+    "on": "floor",
+    "t": 0.84,
+    "at": [
+     40,
+     4
+    ],
+    "size": 170,
+    "wet": "venom"
+   }
+  ]
+ },
+ "roll": {
+  "dur": 2.1,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 1,
+     "neck": 3,
+     "head": 4,
+     "jaw": 0,
+     "tail_1": -6,
+     "tail_2": -4.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      -14,
+      10
+     ]
+    }
+   },
+   {
+    "t": 0.32,
+    "e": "io",
+    "b": {
+     "body": -3,
+     "neck": -6,
+     "head": -10,
+     "jaw": 24,
+     "tail_1": 10,
+     "tail_2": 8.0,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      -34,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.39,
+    "e": "lin",
+    "b": {
+     "body": -3,
+     "neck": -7,
+     "head": -11,
+     "jaw": 28,
+     "tail_1": 11,
+     "tail_2": 8.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      -38,
+      0
+     ]
+    }
+   },
+   {
+    "t": 0.45,
+    "e": "snap",
+    "b": {
+     "body": -4,
+     "neck": -4,
+     "head": 2,
+     "jaw": 0,
+     "tail_1": -12,
+     "tail_2": -9.6,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      104,
+      -14
+     ]
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "lin",
+    "b": {
+     "body": -9,
+     "neck": -12,
+     "head": -12,
+     "jaw": 3,
+     "tail_1": 26,
+     "tail_2": 20.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      90,
+      -22
+     ]
+    }
+   },
+   {
+    "t": 0.54,
+    "e": "lin",
+    "b": {
+     "body": 9,
+     "neck": 10,
+     "head": 14,
+     "jaw": 3,
+     "tail_1": -26,
+     "tail_2": -20.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      102,
+      16
+     ]
+    }
+   },
+   {
+    "t": 0.58,
+    "e": "lin",
+    "b": {
+     "body": -9,
+     "neck": -12,
+     "head": -12,
+     "jaw": 3,
+     "tail_1": 26,
+     "tail_2": 20.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      90,
+      -22
+     ]
+    }
+   },
+   {
+    "t": 0.62,
+    "e": "lin",
+    "b": {
+     "body": 9,
+     "neck": 10,
+     "head": 14,
+     "jaw": 3,
+     "tail_1": -26,
+     "tail_2": -20.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      102,
+      16
+     ]
+    }
+   },
+   {
+    "t": 0.66,
+    "e": "lin",
+    "b": {
+     "body": -9,
+     "neck": -12,
+     "head": -12,
+     "jaw": 3,
+     "tail_1": 26,
+     "tail_2": 20.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      90,
+      -22
+     ]
+    }
+   },
+   {
+    "t": 0.7,
+    "e": "lin",
+    "b": {
+     "body": 9,
+     "neck": 10,
+     "head": 14,
+     "jaw": 3,
+     "tail_1": -26,
+     "tail_2": -20.8,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      102,
+      16
+     ]
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "io",
+    "b": {
+     "body": 1,
+     "neck": 2,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      40,
+      8
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "neck": 0,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.455,
+  "fx": "melee",
+  "stand": true,
+  "edge": {
+   "bone": "none"
+  },
+  "top": 0.39,
+  "cues": [
+   {
+    "do": "send",
+    "on": "floor",
+    "at": [
+     190,
+     0
+    ],
+    "what": "along",
+    "for": 0.03,
+    "of": "water",
+    "hard": 0.8,
+    "t": 0.43
+   },
+   {
+    "do": "splash",
+    "on": "floor",
+    "t": 0.44,
+    "at": [
+     150,
+     -10
+    ],
+    "size": 200,
+    "way": [
+     0.5,
+     -1
+    ],
+    "wet": "venom"
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.46,
+    "at": [
+     0,
+     -70
+    ],
+    "size": 150,
+    "way": [
+     0.8,
+     -0.4
+    ]
+   },
+   {
+    "do": "crown",
+    "on": "foe",
+    "t": 0.52,
+    "at": [
+     -20,
+     6
+    ],
+    "size": 160,
+    "wet": "venom"
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.53,
+    "at": [
+     0,
+     -50
+    ],
+    "size": 110,
+    "way": [
+     0.8,
+     -0.5
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.53,
+    "size": 5
+   },
+   {
+    "do": "crown",
+    "on": "foe",
+    "t": 0.59,
+    "at": [
+     0,
+     6
+    ],
+    "size": 160,
+    "wet": "venom"
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.6,
+    "at": [
+     0,
+     -50
+    ],
+    "size": 110,
+    "way": [
+     -0.8,
+     -0.5
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.6,
+    "size": 5
+   },
+   {
+    "do": "crown",
+    "on": "foe",
+    "t": 0.66,
+    "at": [
+     20,
+     6
+    ],
+    "size": 160,
+    "wet": "venom"
+   },
+   {
+    "do": "spurt",
+    "on": "foe",
+    "t": 0.67,
+    "at": [
+     0,
+     -50
+    ],
+    "size": 110,
+    "way": [
+     0.8,
+     -0.5
+    ]
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.67,
+    "size": 5
+   }
+  ]
+ },
+ "sink": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "neck": 0,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": -14
+    }
+   },
+   {
+    "t": 0.4,
+    "e": "io",
+    "b": {
+     "body": 3,
+     "neck": 2,
+     "head": 2,
+     "jaw": 0,
+     "tail_1": -4,
+     "tail_2": -3.2,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      -10,
+      84
+     ]
+    }
+   },
+   {
+    "t": 0.52,
+    "e": "io",
+    "b": {
+     "body": 2,
+     "neck": 1,
+     "head": -2,
+     "jaw": 0,
+     "tail_1": -3,
+     "tail_2": -2.4,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      -16,
+      104
+     ]
+    }
+   },
+   {
+    "t": 0.79,
+    "e": "lin",
+    "b": {
+     "body": 2,
+     "neck": 1,
+     "head": -2,
+     "jaw": 0,
+     "tail_1": -3,
+     "tail_2": -2.4,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      -20,
+      106
+     ]
+    }
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "neck": 0,
+     "head": 0,
+     "jaw": 0,
+     "tail_1": 0,
+     "tail_2": 0.0,
+     "eye": 0
+    },
+    "s": {
+     "body": [
+      0,
+      0
+     ]
+    }
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.46,
+  "fx": "ward",
+  "top": 0.14,
+  "cues": [
+   {
+    "do": "crown",
+    "on": "floor",
+    "t": 0.24,
+    "at": [
+     110,
+     4
+    ],
+    "size": 150,
+    "wet": "venom"
+   },
+   {
+    "do": "crown",
+    "on": "floor",
+    "t": 0.36,
+    "at": [
+     -20,
+     4
+    ],
+    "size": 210,
+    "wet": "venom"
+   },
+   {
+    "do": "crown",
+    "on": "floor",
+    "t": 0.46,
+    "at": [
+     -110,
+     4
+    ],
+    "size": 150,
+    "wet": "venom"
+   },
+   {
+    "do": "drip",
+    "on": "floor",
+    "t": 0.5,
+    "at": [
+     120,
+     -10
+    ],
+    "n": 2,
+    "size": 40,
+    "wet": "venom"
+   },
+   {
+    "do": "drip",
+    "on": "floor",
+    "t": 0.55,
+    "at": [
+     90,
+     -10
+    ],
+    "n": 2,
+    "size": 40,
+    "wet": "venom"
+   },
+   {
+    "do": "drip",
+    "on": "floor",
+    "t": 0.6,
+    "at": [
+     60,
+     -10
+    ],
+    "n": 2,
+    "size": 40,
+    "wet": "venom"
+   },
+   {
+    "do": "drip",
+    "on": "floor",
+    "t": 0.65,
+    "at": [
+     30,
+     -10
+    ],
+    "n": 2,
+    "size": 40,
+    "wet": "venom"
+   }
+  ]
+ }
 }

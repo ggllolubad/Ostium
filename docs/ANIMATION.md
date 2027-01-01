@@ -297,7 +297,7 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 
 ## Blows of their own (2026-12-31, second half)
 
-**Who.** All 45 rulers (`tools/anim/revamp_rulers.py`, `Ruler`), the common foes (`tools/anim/revamp_common.py`, `Foe`; the steady ones in `revamp_steady.py`, the stately in `revamp_stately.py`), the heroes (`revamp_more.py`). `python3 tools/anim/revamp_common.py <foe> ...` writes the sets; without a name, all. Each move of a figure is a clip of its own, tied to the move's name by `intents` in its set.
+**Who.** All 45 rulers (`tools/anim/revamp_rulers.py`, `Ruler`), the common foes (`tools/anim/revamp_common.py`, `Foe`; the steady ones in `revamp_steady.py`, the stately in `revamp_stately.py`, the rooted in `revamp_rooted.py`, the flying in `revamp_flying.py`), the heroes (`revamp_more.py`). `python3 tools/anim/revamp_common.py <foe> ...` writes the sets; without a name, all. Each move of a figure is a clip of its own, tied to the move's name by `intents` in its set.
 
 | Word | What it does |
 |---|---|
@@ -322,6 +322,7 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 | `"on": "root"` on a cue | the figure's own middle on the floor |
 | `tether: {"cable_f": {"to": "root", "end": [x, y]}}`, `loose=[from, to]` in a clip | that end stays at a place of the picture that never moves, the rest turns with the hand and slides through it; loose: torn off for that while |
 | `gait: {"glide": 1}` | what is its own in how it goes: here no steps are seen |
+| `burrows=[bones]` in a set | of these nothing is drawn below the floor |
 | `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
 
 **Asking before filming.** `tools/anim/apart.py <foe> ...`: IDLE (what it holds is the way it waits), ALIKE (two moves of one figure are one pose). `godot --headless --script res://tests/shaders_check.gd`: every shader compiles. `tools/anim/cover.py <figure> ...`: FACE (own arm or prop over the face, how much, how long, from when), GAP (a joint open, where), AIR (nothing crosses the room). `godot --headless --script tests/blow_check.gd -- <foe> ...`: what goes under the floor in each clip, by the game's own player

@@ -1,1 +1,869 @@
-{"base": "foe_flier", "death": {"dur": 1.5, "still": 1, "plant": false, "hold": true, "keys": [{"t": 0.18, "e": "snap", "off": [-10, -12], "b": {"body": -10}, "g": {"wing": -24}}, {"t": 0.5, "e": "in", "off": [4, 70], "b": {"body": 10}, "g": {"wing": 30}}, {"t": 0.8, "e": "in", "off": [10, 178], "b": {"body": 20, "head": 14, "abdomen": -12}, "g": {"wing": 58}}, {"t": 0.88, "e": "out", "off": [10, 172], "b": {"body": 19, "head": 12, "abdomen": -12}, "g": {"wing": 50}}, {"t": 1.0, "e": "in", "off": [10, 179], "b": {"body": 20, "head": 16, "abdomen": -13}, "g": {"wing": 60}}], "off_floor": true}}
+{
+ "base": "foe_flier",
+ "death": {
+  "dur": 1.5,
+  "still": 1,
+  "plant": false,
+  "hold": true,
+  "keys": [
+   {
+    "t": 0.18,
+    "e": "snap",
+    "off": [
+     -10,
+     -12
+    ],
+    "b": {
+     "body": -10
+    },
+    "g": {
+     "wing": -24
+    }
+   },
+   {
+    "t": 0.5,
+    "e": "in",
+    "off": [
+     4,
+     70
+    ],
+    "b": {
+     "body": 10
+    },
+    "g": {
+     "wing": 30
+    }
+   },
+   {
+    "t": 0.8,
+    "e": "in",
+    "off": [
+     10,
+     178
+    ],
+    "b": {
+     "body": 20,
+     "head": 14,
+     "abdomen": -12
+    },
+    "g": {
+     "wing": 58
+    }
+   },
+   {
+    "t": 0.88,
+    "e": "out",
+    "off": [
+     10,
+     172
+    ],
+    "b": {
+     "body": 19,
+     "head": 12,
+     "abdomen": -12
+    },
+    "g": {
+     "wing": 50
+    }
+   },
+   {
+    "t": 1.0,
+    "e": "in",
+    "off": [
+     10,
+     179
+    ],
+    "b": {
+     "body": 20,
+     "head": 16,
+     "abdomen": -13
+    },
+    "g": {
+     "wing": 60
+    }
+   }
+  ],
+  "off_floor": true
+ },
+ "intents": {
+  "Aurora Dust": "dust_",
+  "Dazzling Beat": "dazzle",
+  "Flutter": "flutter"
+ },
+ "dust_": {
+  "dur": 2.3,
+  "keys": [
+   {
+    "t": 0.14,
+    "e": "io",
+    "b": {
+     "body": -6,
+     "head": 0,
+     "abdomen": 3.0,
+     "legs": 2.4,
+     "wing_fn": 14,
+     "wing_ff": -12.6,
+     "wing_hn": 20,
+     "wing_hf": -20
+    },
+    "off": [
+     0,
+     10
+    ]
+   },
+   {
+    "t": 0.21000000000000002,
+    "e": "io",
+    "b": {
+     "body": 13,
+     "head": -4,
+     "abdomen": -6.5,
+     "legs": -5.2,
+     "wing_fn": 26,
+     "wing_ff": -23.4,
+     "wing_hn": 10,
+     "wing_hf": -10
+    },
+    "off": [
+     0,
+     4
+    ]
+   },
+   {
+    "t": 0.26,
+    "e": "snap",
+    "b": {
+     "body": 20,
+     "head": 5,
+     "abdomen": -10.0,
+     "legs": -8.0,
+     "wing_fn": -34,
+     "wing_ff": 30.6,
+     "wing_hn": -14,
+     "wing_hf": 14
+    },
+    "off": [
+     4,
+     -18
+    ]
+   },
+   {
+    "t": 0.33,
+    "e": "io",
+    "b": {
+     "body": 13,
+     "head": -4,
+     "abdomen": -6.5,
+     "legs": -5.2,
+     "wing_fn": 26,
+     "wing_ff": -23.4,
+     "wing_hn": 10,
+     "wing_hf": -10
+    },
+    "off": [
+     0,
+     4
+    ]
+   },
+   {
+    "t": 0.38,
+    "e": "snap",
+    "b": {
+     "body": 20,
+     "head": 5,
+     "abdomen": -10.0,
+     "legs": -8.0,
+     "wing_fn": -34,
+     "wing_ff": 30.6,
+     "wing_hn": -14,
+     "wing_hf": 14
+    },
+    "off": [
+     4,
+     -18
+    ]
+   },
+   {
+    "t": 0.45,
+    "e": "io",
+    "b": {
+     "body": 13,
+     "head": -4,
+     "abdomen": -6.5,
+     "legs": -5.2,
+     "wing_fn": 26,
+     "wing_ff": -23.4,
+     "wing_hn": 10,
+     "wing_hf": -10
+    },
+    "off": [
+     0,
+     4
+    ]
+   },
+   {
+    "t": 0.5,
+    "e": "snap",
+    "b": {
+     "body": 20,
+     "head": 5,
+     "abdomen": -10.0,
+     "legs": -8.0,
+     "wing_fn": -34,
+     "wing_ff": 30.6,
+     "wing_hn": -14,
+     "wing_hf": 14
+    },
+    "off": [
+     4,
+     -18
+    ]
+   },
+   {
+    "t": 0.66,
+    "e": "io",
+    "b": {
+     "body": 22,
+     "head": 10,
+     "abdomen": -11.0,
+     "legs": -8.8,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 34,
+     "wing_hf": -34
+    },
+    "off": [
+     10,
+     -30
+    ]
+   },
+   {
+    "t": 0.79,
+    "e": "lin",
+    "b": {
+     "body": 22,
+     "head": 10,
+     "abdomen": -11.0,
+     "legs": -8.8,
+     "wing_fn": 26,
+     "wing_ff": -23.4,
+     "wing_hn": 30,
+     "wing_hf": -30
+    },
+    "off": [
+     10,
+     -26
+    ]
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "head": 0,
+     "abdomen": 0.0,
+     "legs": 0.0,
+     "wing_fn": 0,
+     "wing_ff": 0.0,
+     "wing_hn": 0.0,
+     "wing_hf": -0.0
+    },
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.64,
+  "fx": "hex_all",
+  "top": 0.14,
+  "cues": [
+   {
+    "do": "breath",
+    "on": "wing_fn",
+    "t": 0.22,
+    "at": [
+     270,
+     170
+    ],
+    "till": 0.66,
+    "every": 0.03,
+    "size": 90,
+    "way": [
+     1,
+     0.3
+    ],
+    "go": 90,
+    "col": "a9e6cf"
+   },
+   {
+    "do": "breath",
+    "on": "wing_hn",
+    "t": 0.24,
+    "at": [
+     280,
+     340
+    ],
+    "till": 0.66,
+    "every": 0.03,
+    "size": 80,
+    "way": [
+     1,
+     0.3
+    ],
+    "go": 90,
+    "col": "a9e6cf"
+   },
+   {
+    "do": "gust",
+    "on": "body",
+    "t": 0.26,
+    "at": [
+     150,
+     260
+    ],
+    "size": 190,
+    "n": 6,
+    "way": [
+     1,
+     0.3
+    ]
+   },
+   {
+    "do": "gust",
+    "on": "body",
+    "t": 0.38,
+    "at": [
+     150,
+     260
+    ],
+    "size": 190,
+    "n": 6,
+    "way": [
+     1,
+     0.3
+    ]
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     130,
+     260
+    ],
+    "what": "gust",
+    "for": 0.3,
+    "of": "spores",
+    "hard": 1.3,
+    "t": 0.4
+   },
+   {
+    "do": "gust",
+    "on": "body",
+    "t": 0.5,
+    "at": [
+     150,
+     260
+    ],
+    "size": 190,
+    "n": 6,
+    "way": [
+     1,
+     0.3
+    ]
+   },
+   {
+    "do": "light",
+    "on": "body",
+    "t": 0.5,
+    "at": [
+     170,
+     250
+    ],
+    "size": 560,
+    "e": "frost",
+    "hard": 1.7,
+    "for": 0.6
+   }
+  ]
+ },
+ "dazzle": {
+  "dur": 2.0,
+  "keys": [
+   {
+    "t": 0.16,
+    "e": "io",
+    "b": {
+     "body": 6,
+     "head": 6,
+     "abdomen": -3.0,
+     "legs": -2.4,
+     "wing_fn": -20,
+     "wing_ff": 18.0,
+     "wing_hn": -24,
+     "wing_hf": 24
+    },
+    "off": [
+     0,
+     8
+    ]
+   },
+   {
+    "t": 0.34,
+    "e": "io",
+    "b": {
+     "body": 10,
+     "head": 10,
+     "abdomen": -5.0,
+     "legs": -4.0,
+     "wing_fn": -58,
+     "wing_ff": 52.2,
+     "wing_hn": -26,
+     "wing_hf": 26
+    },
+    "off": [
+     -8,
+     -18
+    ]
+   },
+   {
+    "t": 0.46,
+    "e": "lin",
+    "b": {
+     "body": 10,
+     "head": 10,
+     "abdomen": -5.0,
+     "legs": -4.0,
+     "wing_fn": -62,
+     "wing_ff": 55.8,
+     "wing_hn": -28,
+     "wing_hf": 28
+    },
+    "off": [
+     -8,
+     -20
+    ]
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "body": -22,
+     "head": -14,
+     "abdomen": 11.0,
+     "legs": 8.8,
+     "wing_fn": 22,
+     "wing_ff": -19.8,
+     "wing_hn": 40,
+     "wing_hf": -40
+    },
+    "off": [
+     10,
+     -44
+    ]
+   },
+   {
+    "t": 0.79,
+    "e": "lin",
+    "b": {
+     "body": -22,
+     "head": -14,
+     "abdomen": 11.0,
+     "legs": 8.8,
+     "wing_fn": 24,
+     "wing_ff": -21.6,
+     "wing_hn": 42,
+     "wing_hf": -42
+    },
+    "off": [
+     10,
+     -46
+    ]
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "head": 0,
+     "abdomen": 0.0,
+     "legs": 0.0,
+     "wing_fn": 0,
+     "wing_ff": 0.0,
+     "wing_hn": 0.0,
+     "wing_hf": -0.0
+    },
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.56,
+  "fx": "hex",
+  "top": 0.16,
+  "cues": [
+   {
+    "do": "light",
+    "on": "body",
+    "t": 0.52,
+    "at": [
+     180,
+     240
+    ],
+    "size": 1100,
+    "e": "frost",
+    "hard": 3.6,
+    "for": 0.5
+   },
+   {
+    "do": "breath",
+    "on": "wing_fn",
+    "t": 0.52,
+    "at": [
+     270,
+     170
+    ],
+    "till": 0.64,
+    "every": 0.03,
+    "size": 130,
+    "way": [
+     1,
+     0.3
+    ],
+    "go": 90,
+    "col": "a9e6cf"
+   },
+   {
+    "do": "send",
+    "on": "body",
+    "at": [
+     150,
+     240
+    ],
+    "what": "gust",
+    "for": 0.1,
+    "of": "void",
+    "hard": 0.7,
+    "last": true,
+    "t": 0.52
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.52,
+    "size": 3
+   },
+   {
+    "do": "light",
+    "on": "foe",
+    "t": 0.56,
+    "at": [
+     0,
+     -130
+    ],
+    "size": 420,
+    "e": "frost",
+    "hard": 2.6,
+    "for": 0.4
+   }
+  ]
+ },
+ "flutter": {
+  "dur": 1.9,
+  "keys": [
+   {
+    "t": 0.1,
+    "e": "io",
+    "b": {
+     "body": 4,
+     "head": 0,
+     "abdomen": -2.0,
+     "legs": -1.6,
+     "wing_fn": -12,
+     "wing_ff": 10.8,
+     "wing_hn": -8.4,
+     "wing_hf": 8.4
+    },
+    "off": [
+     0,
+     8
+    ]
+   },
+   {
+    "t": 0.17,
+    "e": "io",
+    "b": {
+     "body": -4.9,
+     "head": 0,
+     "abdomen": 2.5,
+     "legs": 2.0,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 6,
+     "wing_hf": -6
+    },
+    "off": [
+     -21.0,
+     -22.0
+    ]
+   },
+   {
+    "t": 0.22,
+    "e": "snap",
+    "b": {
+     "body": -14.0,
+     "head": 0,
+     "abdomen": 7.0,
+     "legs": 5.6,
+     "wing_fn": -30,
+     "wing_ff": 27.0,
+     "wing_hn": -8,
+     "wing_hf": 8
+    },
+    "off": [
+     -30,
+     -40
+    ]
+   },
+   {
+    "t": 0.27,
+    "e": "io",
+    "b": {
+     "body": 4.2,
+     "head": 0,
+     "abdomen": -2.1,
+     "legs": -1.7,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 6,
+     "wing_hf": -6
+    },
+    "off": [
+     9.799999999999999,
+     -42.800000000000004
+    ]
+   },
+   {
+    "t": 0.32,
+    "e": "snap",
+    "b": {
+     "body": -17.1,
+     "head": 0,
+     "abdomen": 8.6,
+     "legs": 6.8,
+     "wing_fn": -30,
+     "wing_ff": 27.0,
+     "wing_hn": -8,
+     "wing_hf": 8
+    },
+    "off": [
+     14,
+     -66
+    ]
+   },
+   {
+    "t": 0.37,
+    "e": "io",
+    "b": {
+     "body": 1.0,
+     "head": 0,
+     "abdomen": -0.5,
+     "legs": -0.4,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 6,
+     "wing_hf": -6
+    },
+    "off": [
+     -37.8,
+     -14.0
+    ]
+   },
+   {
+    "t": 0.42,
+    "e": "snap",
+    "b": {
+     "body": -5.4,
+     "head": 0,
+     "abdomen": 2.7,
+     "legs": 2.1,
+     "wing_fn": -30,
+     "wing_ff": 27.0,
+     "wing_hn": -8,
+     "wing_hf": 8
+    },
+    "off": [
+     -54,
+     -30
+    ]
+   },
+   {
+    "t": 0.47,
+    "e": "io",
+    "b": {
+     "body": -12.4,
+     "head": 0,
+     "abdomen": 6.2,
+     "legs": 5.0,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 6,
+     "wing_hf": -6
+    },
+    "off": [
+     -14.0,
+     -52.400000000000006
+    ]
+   },
+   {
+    "t": 0.52,
+    "e": "snap",
+    "b": {
+     "body": 0.3,
+     "head": 0,
+     "abdomen": -0.1,
+     "legs": -0.1,
+     "wing_fn": -30,
+     "wing_ff": 27.0,
+     "wing_hn": -8,
+     "wing_hf": 8
+    },
+    "off": [
+     -20,
+     -78
+    ]
+   },
+   {
+    "t": 0.57,
+    "e": "io",
+    "b": {
+     "body": -13.0,
+     "head": 0,
+     "abdomen": 6.5,
+     "legs": 5.2,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 6,
+     "wing_hf": -6
+    },
+    "off": [
+     -42.0,
+     -36.400000000000006
+    ]
+   },
+   {
+    "t": 0.62,
+    "e": "snap",
+    "b": {
+     "body": -2.7,
+     "head": 0,
+     "abdomen": 1.3,
+     "legs": 1.1,
+     "wing_fn": -30,
+     "wing_ff": 27.0,
+     "wing_hn": -8,
+     "wing_hf": 8
+    },
+    "off": [
+     -60,
+     -58
+    ]
+   },
+   {
+    "t": 0.67,
+    "e": "io",
+    "b": {
+     "body": -12.0,
+     "head": 0,
+     "abdomen": 6.0,
+     "legs": 4.8,
+     "wing_fn": 30,
+     "wing_ff": -27.0,
+     "wing_hn": 6,
+     "wing_hf": -6
+    },
+    "off": [
+     -30.799999999999997,
+     -26.800000000000004
+    ]
+   },
+   {
+    "t": 0.72,
+    "e": "snap",
+    "b": {
+     "body": -16.4,
+     "head": 0,
+     "abdomen": 8.2,
+     "legs": 6.5,
+     "wing_fn": -30,
+     "wing_ff": 27.0,
+     "wing_hn": -8,
+     "wing_hf": 8
+    },
+    "off": [
+     -44,
+     -46
+    ]
+   },
+   {
+    "t": 0.97,
+    "e": "io",
+    "b": {
+     "body": 0,
+     "head": 0,
+     "abdomen": 0.0,
+     "legs": 0.0,
+     "wing_fn": 0,
+     "wing_ff": 0.0,
+     "wing_hn": 0.0,
+     "wing_hf": -0.0
+    },
+    "off": [
+     0,
+     0
+    ]
+   }
+  ],
+  "still": 1.0,
+  "plant": true,
+  "impact": 0.4,
+  "fx": "ward",
+  "top": 0.1,
+  "cues": [
+   {
+    "do": "breath",
+    "on": "wing_fn",
+    "t": 0.18,
+    "at": [
+     270,
+     170
+    ],
+    "till": 0.66,
+    "every": 0.03,
+    "size": 60,
+    "way": [
+     0,
+     1
+    ],
+    "go": 90,
+    "col": "a9e6cf"
+   },
+   {
+    "do": "gust",
+    "on": "floor",
+    "t": 0.22,
+    "at": [
+     0,
+     -60
+    ],
+    "size": 130,
+    "n": 5
+   }
+  ]
+ }
+}

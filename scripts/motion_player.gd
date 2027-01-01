@@ -1592,6 +1592,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 	_land_true(rig)
 	_tether(rig)      # again: what was lifted to stand true has taken its chain up with it
 	_loose(rig, delta)
+	_burrow(rig)
 	if _robe_known > 0:
 		_robe_angle = float(rig.angles.get(_robe_bone, 0.0))
 	_no_faster(rig)
@@ -2117,6 +2118,14 @@ func _settle_joints(rig: BoneRig, keyed: Dictionary) -> void:
 var _knee := 0.0      # how much less deep he crouches than the clip asks (rig px), because his knee was at the floor
 var _sunk := 0.0
 var _stands := false
+## What goes into the ground has the ground in front of it: of the parts in the set's "burrows" nothing is drawn below the floor (a worm laid over the floor, 2026-12-31).
+func _burrow(rig: BoneRig) -> void:
+	for b in set_d.get("burrows", []):
+		if not rig.bones().has(b):
+			continue
+		var back: Transform2D = (rig._root() * rig.bone_xform(String(b), {})).affine_inverse()
+		rig.sunk[b] = [back * Vector2(0.0, rig.base_offset.y + (rig.ground() + 6.0) * rig.ds), back.basis_xform(Vector2.DOWN).normalized()]
+
 func _floor_props(rig: BoneRig) -> void:
 	# (round two, 2026-12-04) measured on the opaque art, not one far point: any part a pose pushes below the floor
 	# (a ladder's foot, a jaw, a coil's segment) turns about its own joint until it rests on the floor; what still

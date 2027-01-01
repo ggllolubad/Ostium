@@ -734,6 +734,7 @@
   "edge": {
    "bone": "spade"
   },
+  "short": 0.5,
   "top": 0.42,
   "cues": [
    {

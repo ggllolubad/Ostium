@@ -69,7 +69,7 @@ func _ask(key: String) -> void:
 			var u := float(mp.act.t) / float(c.dur)
 			mp.apply(rig, 1.0 / FPS)
 			for b in B:
-				if d.get("dyn", {}).has(b) or d.get("tether", {}).has(b):
+				if d.get("dyn", {}).has(b) or d.get("tether", {}).has(b) or b in d.get("burrows", []):
 					continue
 				var under: float = (mp._low_of(rig, b) - float(was[b])) / rig.ds
 				if under > (DEEP if BODY.any(func(w): return String(b).contains(w)) else HELD) and under > float(deep.get(b, [0.0])[0]):
