@@ -331,7 +331,33 @@ def storm_petrels():
     return s.d
 
 
-NEW = {f.__name__: f for f in (kettle_crab, tide_crab, pit_crawler, rift_crawler, road_centipede, salamander, fuse_imp, bellows_imp, gear_spider, hive_drone, blight_snails, lantern_gnats, storm_petrels)}
+def brood_mother():
+    """(the last of four.) They have been waiting on her back. Rules: the eight feet stay; the belly goes up, and what was on it comes off."""
+    from feet_up import feet_up
+    s = Foe("brood_mother", runs=False); UP = feet_up("brood_mother"); LG = [f"leg_{d}{i}" for d in "nf" for i in (1, 2, 3, 4)]
+    def P(b=0, a=0, ch=0, pa=0, d=0, br=0): return dict(body=b, abdomen=a, brood=br, eggs=-a * 0.3, chelicera_n=ch, chelicera_f=ch * 0.9, palp_n=pa, palp_f=-pa, **{l: (UP[l](d) if d else 0) for l in LG})
+    REST, O = P(), {"body": [0, 0], "abdomen": [0, 0]}
+    shake_ = [K(round(0.40 + 0.03 * i, 3), "lin", b=P(6, 26 + (4 if i % 2 else -4), -20, 8, 14, (6 if i % 2 else -6)), s={"body": [6, 14], "abdomen": [0, -10]}) for i in range(8)]
+    s.move("Spiderlings", "spawn_", 2.3, [K(0.16, "io", b=P(-3, -8, -8, 4), s={"body": [-4, 4], "abdomen": [0, 8]}), K(0.36, "io", b=P(6, 26, -20, 8, 14), s={"body": [6, 14], "abdomen": [0, -10]})] + shake_ + [K(0.68, "in", b=P(2, -6, 6, -4, 22, 0), s={"body": [0, 22], "abdomen": [0, 10]}), K(0.79, "lin", b=P(2, -4, 4, -4, 18, 0), s={"body": [0, 18], "abdomen": [0, 6]}), K(0.97, "io", b=REST, s=O)],
+        [bits(round(0.42 + 0.03 * i, 3), "brood", (460, 560), "1a1622", 7, 0.8, ((-0.6 if i % 2 else 0.7), -0.7)) for i in range(7)] + [cue("dust", round(0.48 + 0.05 * i, 3), "floor", (-60 + 70 * i, 0), size=90) for i in range(4)] + [cue("splash", 0.50, "eggs", (500, 740), size=120, wet="venom"), cue("dust", 0.68, "floor", (-100, 0), size=260), cue("shake", 0.68, size=5)], impact=0.60, fx="summon", top=0.14)
+    return s.d
+
+
+def void_mammoth():
+    """(the last of five.) There are things on it that it has carried since before the ice. Rules: the shake starts at the head and ends at the tail, and the ground gets what comes off."""
+    s = Foe("void_mammoth", runs=False)
+    P = lambda s1=0, s2=0, n=0, h=0, e=0, t=(0, 0, 0), tl=0, tu=0: dict(spine_1=s1, spine_2=s2, neck=n, head=h, ear=e, trunk_1=t[0], trunk_2=t[1], trunk_3=t[2], tail=tl, tusk_n=0, tusk_f=0)
+    REST, END_T = P(), 0.97
+    sh = []
+    for i in range(14):
+        q = lambda lag, k: round(k * math.sin(i * 1.9 - lag) * (1 - 0.045 * i), 1)
+        sh.append(K(round(0.28 + 0.032 * i, 3), "lin", b=P(q(2.4, 1.4), q(1.6, 2.0), q(0.8, 5), q(0, 8), q(-0.6, 24), (q(1.0, 12), q(1.8, 18), q(2.6, 24)), q(3.2, 20)), pel=[0, 6]))
+    s.move("Shake It Off", "shake_", 2.5, [K(0.18, "io", b=P(0, 1, 6, 9, -12, (10, 16, 20), -6), pel=[0, 8])] + sh + [K(0.76, "io", b=P(-1, -2, -8, -10, 14, (-16, -26, -30), 10), pel=[0, -4]), K(0.82, "lin", b=P(-1, -2, -8, -10, 12, (-16, -26, -30), 8), pel=[0, -4]), K(END_T, "io", b=REST, pel=[0, 0])],
+        [bits(round(0.32 + 0.05 * i, 3), ("neck", "spine_2", "spine_1")[min(2, i // 3)], ((430, 330), (620, 300), (900, 330))[min(2, i // 3)], "241c33", 9, 1.0, ((-0.6 if i % 2 else 0.6), -0.3)) for i in range(8)] + [cue("dust", round(0.40 + 0.07 * i, 3), "floor", (-240 + 130 * i, 0), size=220) for i in range(5)] + [cue("shake", 0.34, size=4, **{"for": 0.9}), cue("light", 0.74, "spine_2", (600, 380), size=700, e="void", hard=1.5, **{"for": 0.6}), cue("breath", 0.76, "trunk_3", (230, 900), size=150, way=[1, 0.1], go=170)], impact=0.56, fx="ward", top=0.12)
+    return s.d
+
+
+NEW = {f.__name__: f for f in (kettle_crab, tide_crab, pit_crawler, rift_crawler, road_centipede, salamander, fuse_imp, bellows_imp, gear_spider, hive_drone, blight_snails, lantern_gnats, storm_petrels, brood_mother, void_mammoth)}
 rc.SETS.update(NEW)
 if __name__ == "__main__":
     for k in sys.argv[1:] or NEW:
