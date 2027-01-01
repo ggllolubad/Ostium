@@ -486,6 +486,7 @@ func _held_up(cid: String, c: CardLie, up: Rect2, sc: float, rest: Rect2) -> voi
 	hits.add_child(b)
 	var cv: UiCard = ui._card(cid, up.position, sc, Callable(), self)
 	cv.z_index = 31
+	cv.modulate = CardLie.HELD
 	cv.visible = false
 	cv.set_meta("no_flair", true)
 	var down := func():

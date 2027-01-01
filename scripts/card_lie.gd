@@ -21,6 +21,7 @@ extends Node2D
 const FACE := preload("res://shaders/card_lie.gdshader")
 const EDGE := preload("res://shaders/card_lie_edge.gdshader")
 const SHADOW := preload("res://shaders/card_lie_shadow.gdshader")
+const HELD := Color(1.0, 0.90, 0.75)       # a real card held up over cards that lie in lamp light, in that light too (card_lie.gdshader `held`)
 const RIM := 0.075             # how far round the card its shadow may reach, metres
 
 var nx := 18                    # how finely the sheet bends; a small card gets by with less

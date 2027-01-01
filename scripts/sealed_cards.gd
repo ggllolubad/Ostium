@@ -256,6 +256,7 @@ func _hold(i: int, cid: String) -> void:
 	RunUI._no_mouse(cv)
 	RunUI._no_mouse.call_deferred(cv)
 	cv.z_index = 31
+	cv.modulate = CardLie.HELD
 	cv.set_meta("no_flair", true)
 	cv.set_meta("cid", cid)
 	cv.set_meta("of", i)
