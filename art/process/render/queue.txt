@@ -8,8 +8,8 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd sealG_plain python3 art/abbey_mock/ink3/seals.py x plain --ship
-cmd sealG_copper python3 art/abbey_mock/ink3/seals.py x copper --ship
-cmd sealG_silver python3 art/abbey_mock/ink3/seals.py x silver --ship
-cmd sealG_gold python3 art/abbey_mock/ink3/seals.py x gold --ship
-cmd sealG_black python3 art/abbey_mock/ink3/seals.py x black --ship
+cmd sealH_plain python3 art/abbey_mock/ink3/seals.py x plain --ship
+cmd sealH_copper python3 art/abbey_mock/ink3/seals.py x copper --ship
+cmd sealH_silver python3 art/abbey_mock/ink3/seals.py x silver --ship
+cmd sealH_gold python3 art/abbey_mock/ink3/seals.py x gold --ship
+cmd sealH_black python3 art/abbey_mock/ink3/seals.py x black --ship
