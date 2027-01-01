@@ -31,5 +31,12 @@ Start every maker and every grader with effort `high` (START_3D.md, "Effort").
 ## 3. The grader, closing round
 > The list is mended. For each point: gone, or not, from the picture. Then a fresh look at every zone sheet, before and after side by side: what has the mending broken? A letter each. S faults open a mend; C faults are named once more and closed by the director from a picture. If you name something that was already on your first sheets, say so.
 
+### 3b. After a short list of Cole's: as it was given on 2027-01-01 (five points, worked well: it found two faults the mends had made)
+To the maker, a last small mend:
+> One last small mend on <figure>: <the faults, each with its cell and place in the cell>. At most about 45 minutes; stop and report if it needs more. Likely cause, not proven: <cause>; check it by hiding one layer at a time in <cells>. Keep: rest exactly as it is, and <what Cole has chosen>; his other points are passed, do not touch them. In shared files only <function>; everything else by figure settings. Do not commit. Export into the game's files and remake in <new folder> what <old folder> holds. Look at every cell of the joint in both motion sets against the old folder. Report: cause, what changed, what is gone, what is left by cell, what got worse.
+
+To the grader:
+> Closing check of <n> mended points. Look only, build nothing. Before: <folders>. After: <folders>. Cole's points: <each, with what it should now be>. For each: gone, or not, and from which picture. Then a fresh look at every cell of both motion sets, before against after: what did the mending break or leave beside it? Mark each fault S (must be mended) or C (named, can stay), with the cell, and say if it was there before. Name what you could not see. Then a letter each, standing and moving, against the same anchors as before (A+ is the bar). Judge what you see, not how much work went in. This is the last look, so the letters must be what you would defend.
+
 ## 4. The director (the chat Cole talks to)
 Look at everything yourself before passing it on: a grader's cure can harm the design, take the fault and find another cure. Try the feared cause once by hand before calling it someone else's. Show Cole every picture, short plain words, no jargon. A doubt about taste goes to him as two pictures side by side. After grading: lessons, scoreboard, grades, commit, push, Hub.
