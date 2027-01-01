@@ -198,6 +198,9 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, black fire, grader: "a purple fire with dark holes". The violet was where the fire is thin, and a fire forty points high is thin everywhere. Now an edge is so many points of the SCREEN wide, whatever the fire does.
 - 2026-12-31, rain before the shed, grader, *missed*: I faded each stroke where something dry lies behind it, so strokes changed along their length. What a drop does is decided for the whole drop.
 - 2026-12-31, the aurora on the spire, *mine*, before work began: in the lore it is "the stopped aurora" of the Stilled Spire. It stands still on purpose. **Read what a place is before making it move.**
+- 2026-12-31, cove, grader, *missed* twice: "a grey flap over the rock's foot". I looked where he said and did not see it; he gave it in pixels, frame by frame, the third time, and there it was: a pale wave laid at half strength over a dark mirror. **When a fault cannot be found, ask for its place in pixels before calling it nothing.**
+- 2026-12-31, near cage and censer, *mine*, seen before grading: they vanished from the game, because a shader took the logarithm of something under nought. The room test now asks for them.
+- 2026-12-31, beach, grader, three times: "water over the wreck's planks". It was the sea the painter himself had put in a gap there, but mine came and went in it, so it read as a leak. **What is always there is scenery, what comes and goes is an event.**
 
 ## 4. Scoreboard
 
@@ -218,6 +221,9 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Light, sand, crossbow bolt | bar of light "worst on screen" | 2 | B+ each | 3 |
 | Foes waiting (five looked at of 284) | D+ to B+ | 2 | B- to B | 3 |
 | Foes ready to strike | not to be told, B- | 3 | Abbess, Draugr A-, crab B, wolf B-, harpy C+ | 2 |
+| Rooms, third chat: the sea, rebuilt | C+ to B- | 4 | slip: open sea B+, breaker B+; cove B+; beach B, last mending after the grade; lighthouse: no sea is seen in a fight | 1 |
+| Rooms, third chat: late fixes | pot, black fire, vent cone B-, cages, wards of water and venom C+ | 2 to 4 | all B+, chandelier, masks, fish, vent flame too | 0 |
+| Rooms, third chat: still water, lamps in it, roof rain, cistern fall | B, C+, B, B- | 2 to 4 | all B+ | 2 (one pale shard on the roof; the lamps now and then a neat stack) |
 | Sea, four coast rooms | C+, C, C, C- | 3 | coast_boss B-, cliffs B-, cove C+, lighthouse C- | 1 |
 | Hanging things, 97 in 20 rooms | C+ overall | 3 | B+ (chains, lanterns, bells, washing, chandelier); masks B; cages B- and pot D before their last mending, not graded after | 0 |
 | Fires in rooms | B- to C | 3 | hearths and furnace B+; vent flame B-, violet B- before the last change, not graded after; glowing cone C+ | 0 |

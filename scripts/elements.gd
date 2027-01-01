@@ -1062,10 +1062,10 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 				m.set_shader_parameter("fade", 1.0 - smoothstep(0.84, 1.0, u))
 				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset, 0.0, 1.0, dur + 0.15)
 		tw.tween_callback(func(): for r in halves: if is_instance_valid(r): r.queue_free())
-		if e == "water":
+		if e in ["water", "toxin"]:
 			for i in 7:
 				var a := a0 + way * TAU * (i + 0.5) / 7.0
-				drip(back if sin(a) < 0.0 else layer, feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - tall * 0.70), feet_.y + sin(a) * R * 0.20, 0.25 + 0.11 * i, CLEAR)
+				drip(back if sin(a) < 0.0 else layer, feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - tall * 0.70), feet_.y + sin(a) * R * 0.20, 0.25 + 0.11 * i, CLEAR if e == "water" else VENOM)
 		if e == "fire":      # and it burns: small tongues stand up from it wherever it has come, each for a moment
 			for i in 40:
 				if not ok(layer) or not ok(back):

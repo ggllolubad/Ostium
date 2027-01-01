@@ -97,11 +97,11 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
 	// closest under the lamp and thinner toward us. Dimmer than the lamp itself
 	if (lamps) {
 		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), y_ = rp.y / (4.3 * sqrt(near_)) + 0.55 * (texture(ripples, vec2(rp.x / (70.0 * near_) + now * 0.03, now * 0.05)).b - 0.5) - now * 0.22, rung = floor(y_), fr_ = fract(y_);
-		float r1_ = chance(vec2(rung, 3.0)), r2_ = chance(vec2(rung, 7.0)), push = near_ * (9.0 * (r2_ - 0.5) + 5.0 * sin(now * (0.7 + r1_) + r2_ * 40.0)), here_ = 0.5 + 0.5 * sin(now * (0.9 + 1.2 * r1_) + r2_ * 40.0);
+		float r1_ = chance(vec2(rung, 3.0)), r2_ = chance(vec2(rung, 7.0)), push = (2.2 + near_ * 7.0) * (1.4 * (r2_ - 0.5) + 0.6 * sin(now * (0.7 + r1_) + r2_ * 40.0)), here_ = 0.5 + 0.5 * sin(now * (0.9 + 1.2 * r1_) + r2_ * 40.0);
 		float l_ = texture(move_map, (rp + vec2(push, 0.0)) / vec2(1480.0, 624.0)).b;
 		if (l_ > 0.30) {
 			float side = texture(ripples, vec2(rp.x / (46.0 * near_) + rung * 0.37 + now * 0.05, rung * 0.61)).b, thin_ = 0.20 + 0.26 * r1_;      // no two as thick, and each thins out to its ends
-			float a_ = smoothstep(0.44, 0.66, l_ * 0.72 + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5)), body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, 0.25));
+			float a_ = smoothstep(0.44, 0.66, l_ * 0.80 + 0.06 - 0.30 * r1_ + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5) + 1.1 * (texture(ripples, vec2(rp.x / (17.0 * near_) + rung * 0.73, rung * 0.29 + now * 0.07)).b - 0.5)), body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, 0.25));
 			w += lamp * a_ * body_ * (0.16 + 0.50 * l_ * l_) + lamp * 0.045 * smoothstep(0.34, 1.0, l_);
 		}
 	}

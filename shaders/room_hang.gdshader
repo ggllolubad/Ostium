@@ -12,7 +12,7 @@ void fragment() {
 	vec4 a = texture(TEXTURE, UV);
 	vec2 rp = stage_xf.xy + world * stage_xf.zw;
 	if (stage_on) {      // (asked at four points round about: a smooth edge)
-		float lim = log2((stands - 0.25) * 0.5) / 5.3, clear = 0.0;
+		float lim = log2(max(stands - 0.25, 0.05) * 0.5) / 5.3, clear = 0.0;
 		for (int i = 0; i < 4; i++) { clear += 0.25 * step(lim, texture(move_map, (rp + vec2(float(i & 1), float(i >> 1)) * 0.9 - 0.45) / vec2(1480.0, 624.0)).a); }
 		a.a *= clear;
 	}

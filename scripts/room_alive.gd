@@ -70,6 +70,8 @@ func set_room(room: String, layers: Array) -> void:
 		_hang = RoomHang.of(room, d.hangs, map)
 		if _hang != null:
 			add_child(_hang)
+			if _hang.front != null:
+				before.add_child(_hang.front)
 			move_child(_hang, behind.get_index() + 1)      # before the rain that falls behind the fighters: most of that is farther off than what hangs
 	for f in d.get("fires", []):
 		_light_fire(f, map, room.begins_with("pyre"), room.begins_with("pits"))
@@ -141,7 +143,7 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 	var fl := []
 	var hue := 1.0 if black else 0.0
 	if h < 14.0:      # a candle
-		var c := FireBed.new().setup([{"at": Vector2(x0 + wide * 0.5, (float(f.y) + 0.5) * 470.0 / 480.0), "tall": h * 1.5, "wide": 0.62, "soft": 0.0, "crisp": 1.0, "gain": 4.0, "smoke": 0.0, "rate": 17.0}], int(x0))
+		var c := FireBed.new().setup([{"at": Vector2(x0 + wide * 0.5, (float(f.y) + 0.5) * 470.0 / 480.0), "tall": h * 1.5, "wide": 0.62, "soft": 0.0, "crisp": 1.0, "gain": 4.0, "smoke": 0.0, "rate": 17.0, "hue": hue}], int(x0))
 		c.calm = UiStyle.reduced_motion()
 		c.in_room(map, float(f.z))
 		add_child(c)
@@ -165,7 +167,7 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 			fl.append({"at": Vector2(x0 + wide * u, (float(f.y) + (0.0 if row == 0 else 0.035) * h) * 470.0 / 480.0), "bed": w * k, "high": high, "gain": 3.4 if black else 2.5, "crisp": 0.9, "hue": hue, "smoke": 0.3, "phase": (float(i) + 0.5 * row) / n + 0.13 * row})
 	var b := FireBed.new().setup(fl, int(x0))
 	b.calm = UiStyle.reduced_motion()
-	b.in_room(map, float(f.z))
+	b.in_room(map, float(f.z) - (1.2 if throat else 0.0))      # (out of a vent it stands before the jagged rim, or the rim cuts steps into it)
 	add_child(b)
 	_fires.append(b)
 	# what it throws on the floor and the wall about it

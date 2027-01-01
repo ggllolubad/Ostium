@@ -9,6 +9,7 @@ const DENSE := 3.5            # points of the picture to a unit
 static var here: RoomHang
 var _p: Array = []            # {n: Node2D, a: angle, v: how fast, l: metres to its weight, ...}
 var _t := 0.0
+var front: Node2D             # what hangs nearer than the fighters: RoomAlive lays it over them
 static var _glow: GradientTexture2D
 
 static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
@@ -25,7 +26,13 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 	for q in far:
 		var n := Node2D.new()
 		n.position = Vector2(q.peg[0], q.peg[1])
-		h.add_child(n)
+		if q.has("fore"):
+			if h.front == null:
+				h.front = Node2D.new()
+				h.front.scale = h.scale
+			h.front.add_child(n)
+		else:
+			h.add_child(n)
 		var s := Sprite2D.new()
 		s.texture = tex
 		s.centered = false
@@ -37,7 +44,7 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 		var parts := []
 		var m := RoomLight.material(SH)
 		m.set_shader_parameter("move_map", map)
-		m.set_shader_parameter("stands", float(q.z))
+		m.set_shader_parameter("stands", 0.0 if q.has("fore") else float(q.z))
 		s.material = m
 		n.add_child(s)
 		if q.has("hook"):
@@ -73,7 +80,7 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 			shine.scale = Vector2.ONE * (1.5 / float(q.m)) / 128.0
 			n.add_child(shine)
 		h._p.append({"n": n, "shine": shine, "a": 0.0, "v": 0.0, "l": maxf(float(q.low) * float(q.m) * 1.08, 0.12), "heavy": float(q.heavy), "wind": float(q.wind), "most": deg_to_rad(float(q.most)),
-			"x": (float(q.peg[0]) - 740.0) * float(q.m), "z": float(q.z), "s": rng.randf() * 40.0, "next": rng.randf() * 2.0, "parts": parts, "past": []})
+			"x": (float(q.peg[0]) - 740.0) * float(q.m), "z": float(q.z), "kin": q.has("kin"), "s": 0.0 if q.has("kin") else rng.randf() * 40.0, "next": rng.randf() * 2.0, "parts": parts, "past": []})
 	here = h
 	for i in 240:      # it has been hanging there a while
 		h._swing(1.0 / 30.0)
@@ -90,6 +97,8 @@ static func pieces(room: String) -> Array:
 	list.sort_custom(func(a, b): return float(a.z) > float(b.z))
 	var out := []
 	for q in list:
+		if q.has("fore"):      # (not in the painting behind them, and not in the camp)
+			continue
 		var c := im.get_region(Rect2i(q.cut[0], q.cut[1], q.cut[2], q.cut[3]))
 		c.generate_mipmaps()
 		out.append({"tex": ImageTexture.create_from_image(c), "at": Rect2(q.at[0], q.at[1], float(q.cut[2]) / DENSE, float(q.cut[3]) / DENSE)})
@@ -138,7 +147,7 @@ func _swing(dt: float) -> void:
 		var w2: float = 9.8 / float(q.l)
 		var lean: float = wind(q.x, _t + float(q.s) * 0.02) * 0.30 * float(q.wind) / float(q.heavy)
 		q.next -= dt
-		if q.next <= 0.0:      # and a stray breath of its own now and then: no two swing together
+		if q.next <= 0.0 and not q.kin:      # and a stray breath of its own now and then: no two swing together
 			q.next = randf_range(0.9, 3.2)
 			q.v += randf_range(-1.0, 1.0) * sqrt(w2) * minf(0.25 * sqrt(float(q.wind)) / float(q.heavy), float(q.most) * 0.6)
 		q.v += (-w2 * (sin(q.a) + lean) - 2.0 * 0.055 * sqrt(w2) * float(q.v)) * dt

@@ -1,0 +1,53 @@
+extends SceneTree
+# godot --path rig --script res://sea.gd -- room t0 dt n out scale
+const A := "@REPO@/assets/art/rooms/"
+func tex(p: String, mip := false) -> Texture2D:
+	var im := Image.load_from_file(p)
+	if mip: im.generate_mipmaps()
+	return ImageTexture.create_from_image(im)
+func v4(a) -> Vector4: return Vector4(a[0], a[1], a[2], a[3])
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	var room: String = a[0]
+	root.size = Vector2i(1480, 624)
+	var bg := TextureRect.new()
+	bg.texture = tex("@RIG@/%s.png" % room)
+	root.add_child(bg)
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("@REPO@/tools/art/room_seas.json"))[room]
+	print(d.keys())
+	if a.size() > 5:
+		var over = JSON.parse_string(a[5])
+		if over is Dictionary: d.merge(over, true)
+	var c := ColorRect.new()
+	c.position = Vector2(0, d.rows[0]); c.size = Vector2(1480, d.rows[1] - d.rows[0])
+	var m := ShaderMaterial.new()
+	var sh := Shader.new()
+	sh.code = FileAccess.get_file_as_string("res://shaders/room_sea.gdshader")
+	m.shader = sh
+	c.material = m
+	m.set_shader_parameter("depth", tex(A + room + "_seaz.webp"))
+	if d.get("plate", false): m.set_shader_parameter("plate", tex(A + room + "_sea.webp", true))
+	else:
+		var im := Image.create(2, 2, false, Image.FORMAT_RGBA8); im.fill(Color(0, 0, 0, 0)); m.set_shader_parameter("plate", ImageTexture.create_from_image(im))
+	m.set_shader_parameter("ripples", tex("@REPO@/assets/fx/ripples.png", true))
+	m.set_shader_parameter("box", Vector4(0, d.rows[0], 1480, d.rows[1] - d.rows[0]))
+	pass
+	m.set_shader_parameter("far_z", float(d.far)); m.set_shader_parameter("airz", Vector3(d.airz[0], d.airz[1], d.airz[2])); m.set_shader_parameter("bright", Vector4(d.bright[0], d.bright[1], d.bright[2], 0))
+	for k in ["deep", "thin", "pale", "white", "air", "calm", "shade"]:
+		if d.has(k): m.set_shader_parameter(k, Vector3(d[k][0], d[k][1], d[k][2]))
+	for k in ["under", "melt", "shore"]:
+		if d.has(k): m.set_shader_parameter(k, Vector2(d[k][0], d[k][1]))
+	m.set_shader_parameter("froth", float(d.get("froth", 1.0)))
+	for k in ["swell", "tall", "runup"]:
+		if d.has(k): m.set_shader_parameter(k, v4(d[k]))
+	m.set_shader_parameter("level", float(d.level))
+	for k in ["slant", "ragged", "wild", "awash", "pen", "glitter"]:
+		if d.has(k): m.set_shader_parameter(k, float(d[k]))
+	if d.has("breaker"): m.set_shader_parameter("breaker", v4(d.breaker))
+	root.add_child(c)
+	for i in int(a[3]):
+		m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i)
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_jpg("%s/%03d.jpg" % [a[4], i], 0.93)
+	quit()

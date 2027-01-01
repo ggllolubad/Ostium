@@ -30,7 +30,7 @@ vec4 sheet(vec2 p) {
 	float w = a * 3.0 - now * 5.0 * way, H = kind == 0 ? 25.0 + 9.0 * sin(w) + 5.0 * sin(a * 7.0 + now * 4.0) : 8.5 + 2.6 * sin(a * 5.0 - now * 4.0 * way) + 1.6 * sin(a * 11.0 + now * 3.0);
 	float hem = kind == 0 ? 6.0 + 3.0 * sin(a * 9.0 + now * 6.0) : 6.0 + 2.4 * sin(a * 4.0 + now * 3.0), drop = 0.0;      // what hangs from it: drops, or threads that grow and let go
 	for (int l = 0; l < 2; l++) {
-		float n = kind == 0 ? 17.0 + 8.0 * float(l) : 11.0 + 6.0 * float(l), c = a / 6.28318 * n + float(l) * 0.37 - now * way * 0.35, id = floor(c), u = fract(now * (kind == 0 ? 1.5 : 0.75) + fhash(vec2(id, 3.0 + float(l)))), k = kind == 0 ? 13.0 : 27.0;
+		float n = kind == 0 ? 17.0 + 8.0 * float(l) : 11.0 + 6.0 * float(l), c = a / 6.28318 * n + float(l) * 0.37 - now * way * 0.35, id = floor(c), u = fract(now * (kind == 0 ? 1.5 : 1.25) + fhash(vec2(id, 3.0 + float(l)))), k = kind == 0 ? 13.0 : 34.0;
 		drop = max(drop, k * u * (1.0 - smoothstep(0.82, 1.0, u)) * exp(-pow((fract(c) - 0.5) * (kind == 0 ? 4.6 : 6.5), 2.0)) * step(0.35, fhash(vec2(id, 11.0))));
 	}
 	hem += drop; H *= tip; hem *= tip;
@@ -48,7 +48,7 @@ vec4 sheet(vec2 p) {
 	}
 	float nz = sqrt(max(1.0 - y * y, 0.0)), murk = ffbm(vec2(a * 7.0 - now * 3.0 * way, v * 0.22)); vec3 body = mix(vec3(0.075, 0.115, 0.015), vec3(0.21, 0.30, 0.04), clamp(murk * 0.9 + 0.35 * nz - 0.15, 0.0, 1.0)) * (up * clamp(0.55 - y * 0.6, 0.0, 1.0) + fr * nz * 0.5 + T + 0.14);
 	body += (up + 0.15) * vec3(0.62, 0.78, 0.34) * smoothstep(0.55, 0.75, -y + 0.3 * (murk - 0.5)) * smoothstep(0.98, 0.80, -y) * smoothstep(0.35, 0.65, ffbm(vec2(a * 8.0 - now * 4.0 * way, 2.0)) + 0.05) * 0.55;
-	return vec4(body, in_ * 0.95);
+	return vec4(body, in_ * mix(0.70, 0.95, smoothstep(0.0, 5.0, min(dt, db))));
 }
 void fragment() {
 	vec4 o = vec4(0.0);
