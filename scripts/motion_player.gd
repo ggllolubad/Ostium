@@ -300,6 +300,8 @@ func _resolve_groups(rig: BoneRig) -> void:
 				fall.append([nm, (0.6 if absf(float((fall[0] as Array)[1])) > 45.0 else 0.0) * wrapf(float(groups.get("_tail_a", a)) - a, -180.0, 180.0) * facing])
 	groups.erase("_tail_a")
 	groups["fore"] = fore
+	# the forequarters alone, let down on forelegs that stay where they are (positive: the chest goes down, the haunches stay up)
+	groups["chest"] = [["spine_2", _sign(rig, "spine_2", kids)]] if B.has("spine_2") and B.has("leg_fn_1") else []
 	groups["hind"] = hind
 	groups["tail_fall"] = fall
 	# every bone not otherwise driven keeps a little life of its own
@@ -1271,6 +1273,9 @@ func ready_for(n: String) -> String:
 			k.b[b] = clampf(wrapf(float(q.b[b]), -180.0, 180.0) * x, -30.0, 30.0)
 		for g in q.g:
 			k.g[g] = clampf(float(q.g[g]) * x, -26.0, 26.0)
+		if not (groups.get("chest", []) as Array).is_empty() and String(c.get("fx", "")) in ["melee", "pierce", "crush"]:      # a beast about to spring goes down before and stays up behind
+			k.g["chest"] = 15.0 * x
+			k.pel = [-9.0 * x, 0.0]
 		return k
 	var clip := {"dur": 3.2 + 0.4 * mass, "loop": true, "plant": true, "keys": [some.call(0.62, 0.0), some.call(0.62, 0.34), some.call(0.52, 0.52), some.call(0.52, 0.86)]}
 	set_d = set_d.duplicate()
@@ -1505,10 +1510,10 @@ func apply(rig: BoneRig, delta: float) -> void:
 			pose.pel.y *= 0.4   # nor do the knees fold out through the cloth, or the hem sink through the floor in a fall
 		if rig.bones().has("pelvis"):
 			sh["pelvis"] = sh.get("pelvis", Vector2.ZERO) + pose.pel
-		elif plant and not free and act.is_empty() and not legs.is_empty():      # a beast leans its weight from the hind feet to the fore and back, on hooves that stay where they are (2026-12-31)
+		elif plant and not free and not legs.is_empty():      # a beast leans its weight from the hind feet to the fore and back, on hooves that stay where they are (2026-12-31)
 			var trunk := _drop_root(rig)
 			if trunk != "":
-				sh[trunk] = sh.get(trunk, Vector2.ZERO) + Vector2(pose.pel.x, 0.0)
+				sh[trunk] = sh.get(trunk, Vector2.ZERO) + Vector2(pose.pel.x, pose.pel.y if not act.is_empty() else (clampf(pose.pel.y, 0.0, 14.0) if not hit.is_empty() else 0.0))      # (until 2026-12-31 a beast's crouch and spring were written in its blows and nothing moved: it has no pelvis)
 	if pose.drop > 0.0:
 		var top := _drop_root(rig)
 		if top != "":
@@ -2108,9 +2113,15 @@ func _floor_props(rig: BoneRig) -> void:
 			# Cole 2026-12-07) is turned back up by the floor (_long_props), never lifts the figure off it
 			if _held(rig, String(b)):
 				continue
+			# nor what trails on it by a strap (the destrier's reins had all four of its hooves a foot off the floor whenever it put its head down, 2026-12-31)
+			var trails: Variant = set_d.get("dyn", {}).get(b, {})
+			if trails is Dictionary and trails.get("free", false) or trails is String and String(trails) in ["hang", "chain", "plumb"] or set_d.get("tether", {}).has(b):
+				continue
 			var lim2: float = max(ground_y, rig.offset.y + (float(_prop_rest_low[b]) + FLOOR_SLACK) * rig.ds)
 			worst = max(worst, _low_of(rig, b) - lim2)
 	var up := maxf(0.0, worst)
+	if not act.is_empty() and not legs.is_empty() and not rig.bones().has("pelvis") and String(act.get("name", "")) != "death":
+		up = minf(up, 6.0 * rig.ds)      # a beast lands on its paws: lifted for the two frames they take to fold, it hopped after every spring
 	if up >= _lift_to:
 		_lift_to = up
 		_lift_hold = 0.12

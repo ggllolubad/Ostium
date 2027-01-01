@@ -46,7 +46,7 @@ static func slot_for(c: Dictionary) -> String:
 		"all_enemies":
 			return "sweep"
 		"self":
-			return "self"
+			return "pay" if types.has("self_dmg") else "self"      # what it costs her is what is seen
 		"none":
 			return "focus"
 	if ALLY.has(tg):
@@ -69,6 +69,8 @@ static func clip_for(card_id: String, set_d: Dictionary) -> String:
 	if not Data.CARDS.has(card_id):
 		return ""
 	var slot := slot_for(Data.CARDS[card_id])
+	if slot == "pay" and not set_d.get("slots", {}).has("pay"):
+		slot = "self"
 	var opts: Array = set_d.get("slots", {}).get(slot, [])
 	if opts.is_empty():
 		return ""

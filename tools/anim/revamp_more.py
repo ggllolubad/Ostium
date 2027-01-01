@@ -75,11 +75,19 @@ def hexweaver(d):
         K(0.48, "snap", b=M(HI, SPIT, torso=-9, head=-12, poppet=18)), K(0.55, "snap", b=dict(poppet=-16)), K(0.62, "snap", b=dict(poppet=16)), K(0.69, "io", b=dict(poppet=-6)),
         K(0.78, "lin", pel=[2, -3], lean=-3, b=M(HI, SPIT, torso=-9, head=-10, poppet=0)), K(0.93, "io", pel=[0, 8], lean=0, b=M(n(70, -14, -86), f(-48, 18, 134), torso=1, head=0)),
     ], impact=0.48, plant=True, still=1.0, fx="hex_all"))
+    # paid in advance: the pin goes into her own wrist, under the doll's feet, so that it drips on it. She does not look at it. She looks at them
+    PAY = lambda t, h, way=158: M(n(86, 2, -88), torso=t, head=h, **touch("hexweaver", M(n(86, 2, -88), torso=t, head=h), "f", "pin", "forearm_n", (228, 294), way))
+    d["pay"] = short(clip(1.3, [
+        K(0.16, "io", pel=[-3, 9], b=M(n(70, -14, -88), f(-70, -6, 118), torso=2, head=10)), K(0.36, "io", pel=[-5, 6], lean=-1, b=M(n(72, -10, -88), f(-96, -44, 104), torso=-3, head=8)), K(0.42, "lin", pel=[-5, 6], lean=-1, b=M(n(72, -10, -88), f(-97, -46, 104), torso=-3, head=8)),
+        K(0.50, "in", pel=[2, 16], lean=1, b=PAY(9, 10)), K(0.55, "out", pel=[2, 19], lean=1, b=PAY(11, 14)), K(0.64, "io", pel=[1, 17], b=PAY(10, -4, 162)), K(0.78, "lin", pel=[1, 17], b=PAY(10, -6, 164)),
+        K(0.95, "io", pel=[0, 9], lean=0, b=M(n(70, -14, -86), f(-52, 14, 136), torso=2, head=0, poppet=0)),
+    ], impact=0.50, plant=True, still=0.9, fx="buff"))
+    d["slots"]["pay"] = ["pay"]
     # it is held to her ear, the pin held low and quiet while she listens
-    EAR = M(n(64, -104, -98), f(62, 22, 104), torso=9, head=9)
+    EAR = M(n(64, -104, -98), f(-30, 40, 126), torso=9, head=9)
     d["whisper"] = short(clip(1.3, [
-        K(0.26, "io", pel=[-2, 14], b=EAR), K(0.40, "io", pel=[-2, 15], b=M(EAR, torso=10, head=12)), K(0.50, "io", pel=[-2, 14], b=M(EAR, torso=9, head=8)), K(0.60, "io", pel=[-2, 15], b=M(EAR, torso=10, head=12)),
-        K(0.68, "snap", pel=[-2, 13], b=M(EAR, torso=7, head=4, poppet=-22)), K(0.78, "lin", pel=[-2, 13], b=M(EAR, torso=7, head=4, poppet=-22)), K(0.95, "io", pel=[0, 9], b=M(n(70, -14, -86), f(-52, 14, 136), torso=2, head=0, poppet=0)),
+        K(0.13, "io", pel=[-1, 12], b=M(n(112, -30, -88), f(-44, 26, 130), torso=6, head=4)), K(0.26, "io", pel=[-2, 14], b=EAR), K(0.40, "io", pel=[-2, 15], b=M(EAR, torso=10, head=12)), K(0.50, "io", pel=[-2, 14], b=M(EAR, torso=9, head=8)), K(0.60, "io", pel=[-2, 15], b=M(EAR, torso=10, head=12)),
+        K(0.68, "snap", pel=[-2, 13], b=M(EAR, torso=7, head=4, poppet=-22)), K(0.78, "lin", pel=[-2, 13], b=M(EAR, torso=7, head=4, poppet=-22)), K(0.87, "io", pel=[-1, 11], b=M(n(112, -30, -88), f(-44, 26, 130), torso=5, head=2, poppet=0)), K(0.95, "io", pel=[0, 9], b=M(n(70, -14, -86), f(-52, 14, 136), torso=2, head=0, poppet=0)),
     ], impact=0.68, plant=True, still=0.9, fx="buff"))
 
 
@@ -104,8 +112,8 @@ def oracle(d):
     ], plant=True))
     # the glass turned over: that much more
     d["act_turn"] = short(clip(2.4, [
-        K(0.2, "io", b=M(n(10, -44), torso=-1, head=-3)), K(0.36, "lin", b=M(n(10, -44), torso=-1, head=-3, hourglass=0)), K(0.56, "io", b=dict(hourglass=-180)), K(0.60, "lin", b=dict(hourglass=-180)), K(0.70, "io", b=dict(hourglass=0)),      # over on the side away from her eyes, and back the same way
-        K(0.80, "lin", b=M(n(10, -44), torso=-1, head=2, hourglass=0)), K(1.0, "io", b=dict(hourglass=0)),
+        K(0.2, "io", b=M(n(26, -14), torso=-1, head=-3)), K(0.36, "lin", b=M(n(26, -14), torso=-1, head=-3, hourglass=0)), K(0.56, "io", b=dict(hourglass=-180)), K(0.60, "lin", b=dict(hourglass=-180)), K(0.70, "io", b=dict(hourglass=0)),      # over on the side away from her eyes, and back the same way
+        K(0.80, "lin", b=M(n(26, -14), torso=-1, head=2, hourglass=0)), K(1.0, "io", b=dict(hourglass=0)),
     ], plant=True))
     d["act_nod"] = clip(2.2, [K(0.24, "io", b=dict(torso=3, head=13)), K(0.6, "lin", b=dict(torso=3, head=13)), K(0.84, "io", b=dict(torso=0, head=-2))], plant=True)      # yes. that one
     d["stance_cast"] = stand(4.0, (0.0, 0.42, [2, 1], M(n(8, -34), torso=2, head=-4)), (0.54, 0.9, [3, 2], M(n(7, -36), torso=3, head=-5)))
@@ -129,7 +137,7 @@ def oracle(d):
     out = lambda way, t, *a: M(n(*a), torso=t, hourglass=round(way - 90 - t - sum(n(*a).values()), 1))      # where the glass flies on its chain: out along the arm, and a little behind it
     d["sweep_glass"] = short(clip(1.45, [
         K(0.14, "io", pel=[-3, 3], lean=-1, b=dict(out(92, -3, 118, -30), head=2)), K(0.34, "io", pel=[-9, 5], lean=-3, b=dict(out(96, -8, 158, 172), head=6)), K(0.42, "lin", pel=[-9, 6], lean=-3, b=dict(out(90, -8, 160, 176), head=6)),
-        K(0.49, "in", pel=[2, 6], off=[3, 0], lean=0, b=dict(out(128, 0, 108, 14), head=0)), K(0.55, "lin", pel=[10, 6], off=[8, 0], lean=3, b=dict(out(42, 6, 24, -6), head=-5)),
+        K(0.49, "in", pel=[2, 6], off=[3, 0], lean=0, b=dict(out(160, 0, 66, -22), head=0)), K(0.55, "lin", pel=[10, 6], off=[8, 0], lean=3, b=dict(out(42, 6, 24, -6), head=-5)),
         K(0.62, "out", pel=[11, 4], off=[9, 0], lean=3, b=dict(out(-14, 5, 0, -18), head=-8)), K(0.72, "io", pel=[11, 4], off=[9, 0], lean=3, b=dict(out(84, 5, 0, -18), head=-8)),
         K(0.80, "io", pel=[10, 3], off=[8, 0], lean=3, b=M(n(2, -18), torso=4, head=-8, hourglass=0)), K(0.95, "io", pel=[0, 1], off=[0, 0], lean=0, b=M(n(38, -46), torso=0, head=0, hourglass=0)),
     ], impact=0.56, release=0.56, plant=True, still=1.0, fx="sand_wave"))
@@ -303,13 +311,13 @@ def vessel(d):
     # gathered at the heart; given, at the end of the arm
     d["open_hand"] = short(clip(1.05, [
         K(0.30, "io", pel=[-6, 5], lean=-1, b=M(n(97, -100), f(92, -112), torso=-3, head=9)), K(0.40, "lin", pel=[-7, 5], lean=-1, b=M(n(97, -98), f(93, -114), torso=-3, head=9)),
-        K(0.50, "in", pel=[13, 5], off=[14, 0], lean=2, b=M(n(98, -128), f(44, -8), torso=4, head=-5, hand_f=-30)), K(0.74, "lin", pel=[13, 5], off=[14, 0], lean=2, b=M(n(98, -128), f(44, -8), torso=4, head=-5, hand_f=-30)), K(0.93, "io", pel=[1, 1], off=[1, 0], lean=0, b=M(LV, torso=0, head=0, hand_f=0)),
+        K(0.50, "in", pel=[18, 6], off=[18, 0], lean=4, b=M(n(98, -128), f(44, -8), torso=9, head=-7, hand_f=-30)), K(0.74, "lin", pel=[18, 6], off=[18, 0], lean=4, b=M(n(98, -128), f(44, -8), torso=9, head=-7, hand_f=-30)), K(0.93, "io", pel=[1, 1], off=[1, 0], lean=0, b=M(LV, torso=0, head=0, hand_f=0)),
     ], impact=0.50, release=0.49, plant=True, still=1.0, fx="light"))
     # both hands shut over it, and he bows, and it goes on being shut in; then he stands up out of it all at once
     IN = M(n(100, -76), f(80, -104))
     d["both_palms"] = short(clip(1.5, [
         K(0.28, "io", pel=[-3, 10], b=M(IN, torso=5, head=16)), K(0.34, "io", b=M(IN, torso=6, head=17, hand_f=5)), K(0.40, "io", b=M(IN, torso=5, head=16, hand_f=-4)), K(0.50, "lin", pel=[-4, 12], b=M(IN, torso=7, head=18, hand_f=0)),
-        K(0.58, "snap", pel=[10, -5], off=[14, 0], lean=2, b=M(n(82, -186), f(58, -4), torso=-4, head=-12, hand_f=-30, hand_n=24)), K(0.80, "lin", pel=[10, -5], off=[14, 0], lean=2, b=M(n(82, -186), f(58, -4), torso=-4, head=-12, hand_f=-30, hand_n=24)), K(0.95, "io", pel=[0, 0], off=[1, 0], lean=0, b=M(LV, torso=0, head=0, hand_f=0, hand_n=0)),
+        K(0.58, "snap", pel=[24, 12], off=[24, 0], lean=7, b=M(n(104, -70), f(30, -16), torso=15, head=-12, hand_f=-30, hand_n=0)), K(0.80, "lin", pel=[24, 12], off=[24, 0], lean=7, b=M(n(104, -70), f(30, -16), torso=15, head=-12, hand_f=-30, hand_n=0)), K(0.95, "io", pel=[0, 0], off=[1, 0], lean=0, b=M(LV, torso=0, head=0, hand_f=0, hand_n=0)),
     ], impact=0.57, release=0.565, plant=True, still=1.0, fx="light_big", big=True))
     d["spread"] = short(clip(1.4, [
         K(0.30, "io", pel=[0, 8], b=M(IN, torso=3, head=15)), K(0.44, "lin", pel=[0, 9], b=M(IN, torso=3, head=16)),
@@ -401,7 +409,7 @@ def billman(d):
     ], impact=0.34, plant=True, still=0.9, fx="ward")
     # lifted, and the butt driven down between two stones: here
     d["ground"] = clip(1.05, [
-        K(0.26, "io", pel=[-2, 1], b=M(n(103, 22, -64), torso=-5, head=3)), K(0.32, "lin", pel=[-2, 1], b=M(n(103, 22, -64), torso=-5, head=3)), K(0.42, "in", pel=[2, 34], b=M(n(66, 64, -82), torso=6, head=-3)), K(0.72, "lin", pel=[2, 34], b=M(n(66, 64, -82), torso=6, head=-4)), K(0.95, "io", pel=[0, 5], b=HOME),
+        K(0.26, "io", pel=[-2, 1], b=M(n(103, 22, -64), torso=-5, head=3)), K(0.32, "lin", pel=[-2, 1], b=M(n(103, 22, -64), torso=-5, head=3), s={"bill": [0, 0]}), K(0.42, "in", pel=[2, 34], b=M(n(42, 44, -88), torso=6, head=-3), s={"bill": [-25, 29]}), K(0.72, "lin", pel=[2, 34], b=M(n(42, 44, -88), torso=6, head=-4), s={"bill": [-25, 29]}), K(0.95, "io", pel=[0, 5], b=HOME, s={"bill": [0, 0]}),
     ], impact=0.42, plant=True, still=0.8, fx="buff")
 
 

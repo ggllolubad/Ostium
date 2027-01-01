@@ -143,8 +143,17 @@ class Fig:
                 for b, v in q[g].items(): P[g][b] = P[g].get(b, np.zeros(2)) + v * m * w
             P["pel"] = P["pel"] + q["pel"] * m * w; P["off"] = P["off"] + q["off"] * m * w; P["lean"] += float(q["lean"]) * w * face
         if "pelvis" in self.B: P["s"]["pelvis"] = P["s"].get("pelvis", np.zeros(2)) + P["pel"]
+        else:      # a beast: its trunk goes, and its paws stay (as in scripts/motion_player.gd)
+            legs = [b for b in self.B if b.startswith("leg") and b.endswith("_1")]
+            if legs and any(c.get("plant") and not c.get("free") for c, _, _ in clips):
+                top = self.B[legs[0]]["parent"]
+                while top and self.B[top]["parent"]: top = self.B[top]["parent"]
+                if top: P["s"][top] = P["s"].get(top, np.zeros(2)) + P["pel"]
         self.short = []
         if any(c.get("plant") for c, _, _ in clips):
+            for b in [b for b in self.B if b.startswith("leg") and b.endswith("_1")]:
+                l = (b, b[:-1] + "2", b[:-1] + "3")
+                if all(q in self.B for q in l): self.two_bone(*l, self.piv(l[2]), 0.0, P, side=0)
             for s in "nf":
                 l = (f"thigh_{s}", f"shin_{s}", f"foot_{s}")
                 if all(b in self.B for b in l): self.two_bone(*l, self.piv(l[2]), 0.0, P, side=face if st.get("knees") else 0)

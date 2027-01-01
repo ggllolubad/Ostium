@@ -81,7 +81,13 @@ func _process(_d: float) -> bool:
 				elif c.begins_with("hit"):
 					mp.play_hit(c == "hit_heavy")
 				elif c.begins_with("stance"):      # "stance:guest*3"
-					mp.life.stance = c.get_slice(":", 1).get_slice("*", 0)
+					var st := c.get_slice(":", 1).get_slice("*", 0)      # "stance:~strike*3": how it stands when it is about to strike
+					st = mp.ready_for(st.substr(1)) if st.begins_with("~") else st
+					if mp.life != null:
+						mp.life.stance = st
+					elif mp.has_clip(st):      # (a foe has its stance from the fight; here it stands in it instead of waiting)
+						mp.set_d = mp.set_d.duplicate()
+						mp.set_d["idle"] = mp.set_d[st]
 					r.wait = float(c.get_slice("*", 1))
 				elif c.begins_with("walk"):      # "walk*500": so far (rig px), at a stroll; the Abbey's people
 					r.way = [float(c.get_slice("*", 1)), 0.0]

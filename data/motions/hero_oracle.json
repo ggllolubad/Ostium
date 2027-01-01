@@ -731,10 +731,10 @@
     ],
     "lean": 0,
     "b": {
-     "upperarm_n": 70.1,
-     "forearm_n": -5.8,
+     "upperarm_n": 28.1,
+     "forearm_n": 0.2,
      "torso": 0,
-     "hourglass": -26.3,
+     "hourglass": 41.7,
      "head": 0
     }
    },
@@ -1121,8 +1121,8 @@
     "t": 0.2,
     "e": "io",
     "b": {
-     "upperarm_n": -27.9,
-     "forearm_n": 34.2,
+     "upperarm_n": -11.9,
+     "forearm_n": 48.2,
      "torso": -1,
      "head": -3
     }
@@ -1131,8 +1131,8 @@
     "t": 0.36,
     "e": "lin",
     "b": {
-     "upperarm_n": -27.9,
-     "forearm_n": 34.2,
+     "upperarm_n": -11.9,
+     "forearm_n": 48.2,
      "torso": -1,
      "head": -3,
      "hourglass": 0
@@ -1163,8 +1163,8 @@
     "t": 0.8,
     "e": "lin",
     "b": {
-     "upperarm_n": -27.9,
-     "forearm_n": 34.2,
+     "upperarm_n": -11.9,
+     "forearm_n": 48.2,
      "torso": -1,
      "head": 2,
      "hourglass": 0
