@@ -88,13 +88,13 @@ def drowned_king():
     A = lambda t, h, *a: M(s.arm("f", *a), torso=t, head=h)
     HOLD, KNEE = s.arm("f", 45, 0, "sceptre", -92), dict(upperarm_n=0, forearm_n=0, hand_n=0)
     # the back of the hand: the staff comes in to his breast, he looks at them over it, and it is flung out from the elbow, his chest opening behind it; what the head of it carries goes on
-    IN = A(-7, 3, 84, 40, "sceptre", -88)      # beside his shoulder, upright: tilted back it lay across his own mouth
+    IN = s.to(dict(torso=-7, head=5), "f", (54, 520), "sceptre", -84)      # out in front of his shoulder, upright: tilted back it lay across his own mouth
     s.move("Sceptre Backhand", "backhand", 1.5, [
         K(0.12, "io", b=A(2, 3, 62, -6, "sceptre", -96)), K(0.33, "io", b=IN), K(0.42, "lin", b=M(IN, torso=-8, head=3)),
         K(0.50, "in", b=A(5, -4, 44, 8, "sceptre", -26)), K(0.56, "out", b=A(8, -4, 40, 4, "sceptre", -9)), K(0.68, "lin", b=A(8, -4, 40, 4, "sceptre", -10)),
         K(0.86, "io", b=A(1, 1, 44, -4, "sceptre", -80)), K(0.92, "in", b=M(HOLD, torso=1, head=2)),
-    ], [cue("drip", 0.12, "sceptre", (120, 300), till=0.40, every=0.09, n=2, size=60, wet="clear"), send("water", "sceptre", (118, 250), 0.27, hard=1.0, high=190.0),
-        cue("splash", 0.485, "sceptre", (118, 270), size=230, way=[1, -0.3]), cue("stamp", 0.925, "sceptre", (80, 925), size=130, n=3), cue("shake", 0.925, size=2.5)],
+    ], [cue("drip", 0.12, "sceptre", (120, 300), till=0.40, every=0.09, n=2, size=60, wet="clear"), send("water", "sceptre", (118, 250), 0.27, hard=1.0, high=330.0),
+        cue("splash", 0.485, "sceptre", (118, 270), size=110, way=[0.3, -1]), cue("stamp", 0.925, "sceptre", (80, 925), size=130, n=3), cue("shake", 0.925, size=2.5)],
         impact=0.62, fx="melee", edge={"bone": "sceptre", "from": 0.6})
     # the long one: the head of it goes down into the water at their feet and is hauled up again through all of them, his whole back behind it
     DIP = A(13, -4, 58, 40, "sceptre", 44)
@@ -102,7 +102,7 @@ def drowned_king():
         K(0.14, "io", b=A(-4, 5, 64, -10, "sceptre", -88)), K(0.34, "in", b=DIP), K(0.44, "lin", b=M(DIP, torso=15, head=-5)),
         K(0.56, "in", b=A(-7, -4, 34, -8, "sceptre", -40)), K(0.62, "out", b=A(-13, -5, 30, -18, "sceptre", -62)), K(0.74, "lin", b=A(-13, -4, 30, -18, "sceptre", -64)),
         K(0.90, "io", b=A(0, 2, 44, -2, "sceptre", -92)), K(0.95, "in", b=M(HOLD, torso=1, head=2)),
-    ], [cue("splash", 0.335, "sceptre", (118, 235), size=170, way=[1, -0.2]), cue("splash", 0.50, "sceptre", (118, 240), size=300, way=[1, -0.6]), send("water", "sceptre", (118, 240), 0.32, hard=1.15, high=230.0),
+    ], [cue("splash", 0.335, "sceptre", (118, 235), size=170, way=[1, -0.2]), cue("splash", 0.50, "sceptre", (118, 240), size=130, way=[0.3, -1]), send("water", "sceptre", (118, 240), 0.32, hard=1.15, high=360.0),
         cue("crown", 0.66, "foe", (40, 6), size=96), cue("stamp", 0.95, "sceptre", (80, 925), size=130, n=3)],
         impact=0.66, fx="melee", edge={"bone": "sceptre", "from": 0.6})
     # the crown: he raises it, an inch at a time, till it is over all of them, and lets it go forward; what stood in it pours out
@@ -110,8 +110,8 @@ def drowned_king():
     s.move("Crown of Tides", "crown", 2.1, [
         K(0.10, "io", b=M(HOLD, KNEE, torso=3, head=5)), K(0.40, "io", b=dict(LIFT, collar=5)), K(0.50, "lin", b=dict(LIFT, torso=-14, head=-16, collar=5)),
         K(0.59, "heave", b=dict(torso=11, head=19, collar=-6)), K(0.64, "out", b=dict(torso=12, head=21, collar=-3)), K(0.80, "lin", b=dict(torso=12, head=20)), K(0.96, "io", b=dict(torso=0, head=0, collar=0)),
-    ], [cue("drip", 0.12, "head", (300, 260), till=0.5, every=0.035, n=2, size=300), cue("splash", 0.565, "head", (40, 60), size=220, way=[1, -0.1]), cue("splash", 0.585, "head", (-30, 40), size=170, way=[1, 0]),
-        send("water", "head", (240, 200), 0.34, hard=1.2, high=150.0), cue("crown", 0.68, "foe", (0, 8), size=130), cue("crown", 0.70, "foe", (50, 2), size=80), cue("shake", 0.60, size=4)],
+    ], [cue("drip", 0.12, "head", (300, 260), till=0.5, every=0.035, n=2, size=300), cue("splash", 0.565, "head", (40, 30), size=150, way=[0.5, -1]),
+        send("water", "head", (240, 60), 0.34, hard=1.2, high=300.0), cue("crown", 0.68, "foe", (0, 8), size=130), cue("crown", 0.70, "foe", (50, 2), size=80), cue("shake", 0.60, size=4)],
         impact=0.68, fx="hex_all")
     # the decree: the staff straight up from the floor, held, and down on its butt. Once. The floor answers, and the black water comes up through it under each of them
     UP = s.to(dict(torso=-3, head=8), "f", (118, 400), "sceptre", -91)
@@ -131,9 +131,9 @@ def drowned_king():
     EAT = lambda t, h: s.to(dict(torso=t, head=h), "n", MOUTH)
     s.move("Gorge on the Court", "gorge", 2.3, [
         K(0.14, "io", b=s.to(dict(torso=9, head=6), "n", (330, 640))), K(0.24, "in", b=s.to(dict(torso=15, head=3), "n", (276, 734))), K(0.29, "snap", b=M(s.to(dict(torso=15, head=3), "n", (278, 728)), hand_n=26)),
-        K(0.44, "io", b=M(EAT(6, 14), hand_n=30)), K(0.49, "snap", b=M(EAT(9, 22), hand_n=30)), K(0.54, "snap", b=M(EAT(5, 8), hand_n=30)), K(0.61, "io", b=M(EAT(8, 21), hand_n=30)), K(0.66, "snap", b=M(EAT(4, 5), hand_n=30)),
+        K(0.42, "io", b=M(EAT(3, 2), hand_n=30)), K(0.48, "snap", b=M(EAT(13, 30), hand_n=30)), K(0.52, "lin", b=M(EAT(13, 31), hand_n=30)), K(0.56, "snap", b=M(EAT(0, -4), hand_n=30)), K(0.63, "snap", b=M(EAT(13, 30), hand_n=30)), K(0.67, "lin", b=M(EAT(13, 31), hand_n=30)), K(0.71, "snap", b=M(EAT(-1, -6), hand_n=30)),
         K(0.78, "io", b=M(s.to(dict(torso=-8, head=-10), "n", (372, 560)), hand_n=8)), K(0.86, "lin", b=M(s.to(dict(torso=-8, head=-11), "n", (372, 560)), hand_n=8)), K(0.98, "io", b=dict(torso=0, head=0, upperarm_n=0, forearm_n=0, hand_n=0)),
-    ], [cue("splash", 0.245, "hand_n", size=170, way=[1, -0.4]), cue("drip", 0.30, "hand_n", till=0.46, every=0.03, n=2, size=80), cue("spurt", 0.54, "head", (285, 455), size=110, way=[1, -0.2]), cue("spurt", 0.66, "head", (285, 455), size=120, way=[1, 0.1]),
+    ], [cue("splash", 0.245, "hand_n", size=170, way=[1, -0.4]), cue("drip", 0.30, "hand_n", till=0.46, every=0.03, n=2, size=80), cue("spurt", 0.56, "head", (285, 455), size=90, way=[0.15, 1]), cue("spurt", 0.71, "head", (285, 455), size=100, way=[0.1, 1]), cue("shards", 0.56, "head", (285, 455), n=5, col="6b2a2a", way=[0.2, 1], hard=0.5), cue("shards", 0.71, "head", (285, 455), n=6, col="6b2a2a", way=[0.2, 1], hard=0.5),
         cue("drip", 0.50, "head", (288, 460), till=0.80, every=0.04, n=1, size=60, wet="blood")], impact=0.66, fx="heal")
     return s.d
 
@@ -169,11 +169,11 @@ def bell_below():
     s.move("Reaching Dead", "reach", 2.0, [
         K(0.16, "io", b=dict(chain=2.6, reacher=24), s={"reacher": [-16, 4]}), K(0.24, "lin", b=dict(chain=2.8, reacher=26), s={"reacher": [-18, 4]}), K(0.40, "out", b=dict(chain=-6.4, reacher=-13), s={"reacher": [20, -4]}), K(0.45, "lin", b=dict(chain=-6.8, reacher=-10), s={"reacher": [23, -4]}), K(0.49, "snap", b=dict(reacher=-24), s={"reacher": [22, -5]}),
         K(0.66, "heave", b=dict(chain=4.6, reacher=18, clapper=4), s={"reacher": [-10, 2]}), K(0.76, "lin", b=dict(chain=4.0, reacher=19, clapper=-2), s={"reacher": [-10, 2]}), K(0.94, "io", b=dict(chain=0, reacher=0, clapper=0), s={"reacher": [0, 0]}),
-    ], [cue("drip", 0.14, "reacher", (95, 500), till=0.5, every=0.05, n=1, size=30), cue("send", 0.385, "reacher", (95, 500), what="tether", of="weed", last=True, high=60.0, hold=0.34, home=0.42, hard=1.2, **{"for": 0.26}), cue("splash", 0.485, "foe", (24, -60), size=170, way=[-1, -0.5]), cue("crown", 0.54, "foe", (-60, 8), size=84), cue("crown", 0.60, "foe", (-110, 6), size=64)],
+    ], [cue("drip", 0.14, "reacher", (95, 500), till=0.5, every=0.05, n=1, size=30), cue("send", 0.385, "reacher", (95, 500), what="tether", of="weed", last=True, high=60.0, hold=0.80, home=0.30, hard=1.7, **{"for": 0.26}), cue("splash", 0.485, "foe", (24, -60), size=170, way=[-1, -0.5]), cue("crown", 0.54, "foe", (-60, 8), size=84), cue("crown", 0.60, "foe", (-110, 6), size=64)],
         impact=0.49, fx="melee", edge={"bone": "none"})
     # let down till it stands on its rim, shut, and it hums to itself; the water round it shivers
-    shiver = [K(round(0.32 + 0.022 * i, 3), "io", b=dict(bell=1.0 if i % 2 else -1.0, clapper=2.5 if i % 2 else -2.5)) for i in range(26)]
-    s.move("Low Hum", "hum", 2.1, [K(0.12, "io", s={"chain": [0, -18]}), K(0.22, "in", s={"chain": [0, 9]}), K(0.27, "out", s={"chain": [0, 5]}), K(0.86, "lin", s={"chain": [0, 5]}), K(0.98, "io", b=dict(bell=0, clapper=0), s={"chain": [0, 0]})] + shiver,
+    shiver = [K(round(0.32 + 0.022 * i, 3), "io", b=dict(bell=2.1 if i % 2 else -2.1, chain=0.5 if i % 2 else -0.5, clapper=6 if i % 2 else -6)) for i in range(26)]
+    s.move("Low Hum", "hum", 2.1, [K(0.12, "io", s={"chain": [0, -44]}), K(0.22, "in", s={"chain": [0, 12]}), K(0.27, "out", s={"chain": [0, 5]}), K(0.86, "lin", s={"chain": [0, 5]}), K(0.98, "io", b=dict(bell=0, chain=0, clapper=0), s={"chain": [0, 0]})] + shiver,
         [cue("stamp", 0.22, "floor", size=420, n=6, col="5b6f68")] + [cue("crown", 0.34 + 0.07 * i, "floor", ((-1) ** i * (300 - 16 * i), 4), size=110 - 4 * i) for i in range(8)], impact=0.34, fx="ward")
     # he wakes, and wants to be let out: twice against the front of it, with his head
     s.move("The Clapper Wakes", "clapper", 2.2, [
@@ -194,10 +194,10 @@ def mother_of_brine():
     OVERF = {"@forearm_f": s.z("head") + 0.2, "@hand_f": s.z("head") + 0.3}      # a hand that comes to her mouth comes before it
     # come here, then. The arms open as wide as the room, she leans, and they shut; the sea shuts with them on both sides of whoever it is; and she rocks them
     OPEN = s.to(s.to(B(-9, -4, 8), "f", (92, 452)), "n", (842, 520))
-    SHUT = s.to(s.to(B(20, 3, -14), "f", (20, 596)), "n", (316, 812))      # out in front of the one in her lap
+    SHUT = s.to(s.to(B(20, 3, -14), "f", (86, 668), turn=34), "n", (226, 742))      # out in front of the one in her lap
     s.move("Embrace", "embrace", 2.3, [
-        K(0.14, "io", b=B(4, 3, -4)), K(0.34, "io", b=OPEN), K(0.42, "lin", b=M(OPEN, B(-10, -6, 9))), K(0.42, "lin", s={"pelvis": [-16, 0]}), K(0.54, "in", b=SHUT, s={"pelvis": [44, 0]}), K(0.60, "out", b=M(SHUT, B(22, 7, -5)), s={"pelvis": [48, 0]}),
-        K(0.70, "io", b=s.to(s.to(B(13, 13, 6), "f", (90, 610)), "n", (340, 806))), K(0.80, "io", b=s.to(s.to(B(18, 9, -4), "f", (60, 604)), "n", (324, 810))), K(0.96, "io", b=M(B(0, 0, 0), upperarm_n=0, forearm_n=0, hand_n=0, upperarm_f=0, forearm_f=0, hand_f=0), s={"pelvis": [0, 0]}),
+        K(0.14, "io", b=B(4, 3, -4)), K(0.34, "io", b=OPEN), K(0.42, "lin", b=M(OPEN, B(-10, -6, 9))), K(0.42, "lin", s={"pelvis": [-16, 0]}), K(0.48, "in", b=s.to(s.to(B(4, -1, -4), "f", (80, 560)), "n", (640, 812)), s={"pelvis": [20, 0]}), K(0.545, "lin", b=SHUT, s={"pelvis": [72, 0]}), K(0.60, "out", b=M(SHUT, B(22, 7, -5)), s={"pelvis": [78, 0]}),
+        K(0.70, "io", b=s.to(s.to(B(13, 13, 6), "f", (128, 668), turn=34), "n", (258, 742))), K(0.80, "io", b=s.to(s.to(B(18, 9, -4), "f", (104, 668), turn=34), "n", (236, 742))), K(0.96, "io", b=M(B(0, 0, 0), upperarm_n=0, forearm_n=0, hand_n=0, upperarm_f=0, forearm_f=0, hand_f=0), s={"pelvis": [0, 0]}),
     ], [cue("drip", 0.30, "forearm_f", (150, 560), till=0.52, every=0.04, n=1, size=120), send("along", "floor", (330, 0), 0.30, of="water", hard=1.7), cue("splash", 0.525, "foe", (-86, -64), size=270, way=[1, -0.4]), cue("splash", 0.535, "foe", (86, -64), size=270, way=[-1, -0.4]), cue("crown", 0.56, "foe", (0, 8), size=170), cue("splash", 0.545, "torso", (300, 760), size=220, way=[1, -0.2]), cue("shake", 0.55, size=5)],
         impact=0.555, fx="melee", edge={"bone": "none"})
     # Devour the weak: she looks along them for the smallest. The hand goes out low over the water, slowly, and is suddenly shut; up to her mouth; her head goes back
@@ -206,7 +206,7 @@ def mother_of_brine():
         K(0.10, "io", b=B(3, -6, 3)), K(0.18, "io", b=B(4, 7, -3)), K(0.34, "io", b=s.to(B(18, 0, -8), "f", (8, 720))), K(0.34, "io", s={"pelvis": [36, 0]}), K(0.58, "io", s={"pelvis": [0, 0]}), K(0.40, "lin", b=s.to(B(19, -1, -8), "f", (4, 722))), K(0.44, "snap", b=s.to(B(23, -4, -12), "f", (-20, 706), turn=40), s={"pelvis": [50, 0]}),
         K(0.58, "io", b=s.to(B(4, 12, 6), "f", (280, 640), turn=-66)), K(0.63, "snap", b=s.to(B(7, 20, 3), "f", (290, 636), turn=-78)), K(0.70, "io", b=s.to(B(-4, -10, 6), "f", (236, 640), turn=-40)),
         K(0.80, "lin", b=s.to(B(-7, -15, 9), "f", (206, 624), turn=-14)), K(0.96, "io", b=M(B(0, 0, 0), upperarm_f=0, forearm_f=0, hand_f=0)),
-    ], [cue("crown", 0.30, "floor", (430, 0), size=90), cue("splash", 0.435, "foe", (10, -40), size=300, way=[-1, -0.7]), cue("crown", 0.44, "foe", (0, 8), size=150), cue("splash", 0.44, "hand_f", size=200, way=[1, -0.5]), cue("drip", 0.46, "hand_f", till=0.72, every=0.03, n=2, size=80), cue("send", 0.425, "hand_f", what="tether", of="weed", high=20.0, hold=0.30, home=0.40, hard=1.0, **{"for": 0.08}), cue("drip", 0.62, "head", (360, 540), n=6, size=60, wet="blood"),
+    ], [cue("crown", 0.30, "floor", (430, 0), size=90), cue("splash", 0.435, "foe", (10, -40), size=300, way=[-1, -0.7]), cue("crown", 0.44, "foe", (0, 8), size=150), cue("splash", 0.44, "hand_f", size=200, way=[1, -0.5]), cue("drip", 0.46, "hand_f", till=0.72, every=0.03, n=2, size=80), cue("send", 0.425, "hand_f", what="tether", of="weed", high=20.0, hold=0.34, home=0.34, hard=1.5, brings=True, **{"for": 0.08}), cue("drip", 0.62, "head", (360, 540), n=6, size=60, wet="blood"),
         cue("drip", 0.64, "head", (345, 510), till=0.86, every=0.03, n=1, size=50, wet="blood")], impact=0.465, fx="crush", big=True, edge={"bone": "none"}, covers=True, z=[[0.50, 0.90, OVERF]])
     # she sings to them all, and rocks, and everyone in the water rocks with her; it comes over the floor to you, at her pace
     L = lambda k: M(s.to(s.to(B(6 * k, 5 + 4 * k, -9 * k), "f", (170 - 14 * k, 640)), "n", (560, 760)), child_1=4 * k, child_2=4 * k, siren=-3 * k)
@@ -214,7 +214,7 @@ def mother_of_brine():
         [cue("breath", 0.18, "head", (335, 520), till=0.66, every=0.05, size=130, way=[1, 0.25], go=170, **{"for": 1.8})] + [cue("crown", 0.24 + 0.11 * i, "floor", (180 + 70 * i, 6), size=74) for i in range(4)] + [cue("crown", 0.60, "foe", (20, 6), size=110), cue("crown", 0.66, "foe", (-30, 0), size=80)],
         impact=0.60, fx="hex_all")
     # the one for the cradle: no rocking now. One hand comes down over the nearest head, a finger goes to her lips; and it is quiet, and the water rises
-    HUSH = s.to(s.to(B(3, 9, 4), "f", (300, 612), turn=-46), "n", (812, 724))
+    HUSH = s.to(s.to(B(3, 9, 4), "f", (318, 628), turn=-58), "n", (812, 724))
     s.move("Cradle Song", "cradle", 2.7, [
         K(0.18, "io", b=s.to(B(1, 12, 3), "n", (816, 704))), K(0.26, "io", b=M(s.to(s.to(B(2, 13, 3), "n", (806, 730)), "f", (240, 640), turn=-20), child_2=-5)), K(0.36, "io", b=HUSH), K(0.52, "lin", b=M(HUSH, B(4, 6, 5))), K(0.60, "io", b=M(HUSH, B(9, -4, -3))), K(0.80, "lin", b=M(HUSH, B(9, -5, -4))),
         K(0.97, "io", b=M(B(0, 0, 0), upperarm_n=0, forearm_n=0, upperarm_f=0, forearm_f=0, hand_f=0, hand_n=0, child_2=0)),

@@ -3874,6 +3874,8 @@ func _cut_through(v: UiUnit, targets: Array, fx: String, own: Dictionary, elem: 
 func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem: String, col: Color, quiet: bool) -> void:
 	var own: Dictionary = BlowFx.style_of(v)
 	var own_col: Color = Vfx.EL[elem] if elem != "" else (Data.ELEMENT_COLOR[Data.ELEMENTS[int(Combat.find(s, v.unit_id).get("attuned", 0))]] if String(own.guard) == "circle" and v.side == "hero" else UiStyle.GOLD)
+	# a foe's own curse that brings what it does with it (cues) is not given the stock one as well: it came up over all four at once while the ring was still on its way (2026-12-31)
+	var brings: bool = v.side != "hero" and v.mp != null and not v.mp.act.is_empty() and (v.mp.act.clip.get("cues", []) as Array).any(func(q: Dictionary) -> bool: return String(q.get("on", "")) == "foe" or String(q.get("do", "")) == "send")
 	for tv in targets:
 		var to: Vector2 = tv.position + tv.body_point()
 		# each calling's own guard, power and mark, where it has one (BlowFx.STYLE)
@@ -3884,6 +3886,8 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 		if fx in ["hex", "hex_all"] and tv.side != v.side and BlowFx.bane(fx_layer, tv, own, own_col, v.facing):
 			if elem != "" and effect in ["hit", "spell", "dread"]:
 				Vfx.element(fx_layer, to, elem, false)
+			continue
+		if brings and fx in ["hex", "hex_all"] and tv.side != v.side:
 			continue
 		if fx in ["melee", "pierce", "crush", "quake"] and tv.side != v.side and effect != "buff":
 			if not quiet:

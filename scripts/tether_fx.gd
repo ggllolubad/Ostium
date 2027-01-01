@@ -14,6 +14,7 @@ var hold := 0.5        # s it stays
 var home := 0.25       # s to go back
 var bow := -60.0       # how high it goes on its way out
 var fat := 1.0
+var brings := false        # it comes back with something in it
 var t := 0.0
 var _seed := 0.0
 
@@ -27,6 +28,7 @@ static func cast(layer: Node, from_: Callable, to_: Callable, k: String, times: 
 	n.home = times[2]
 	n.bow = float(o.get("bow", -60.0))
 	n.fat = float(o.get("fat", 1.0))
+	n.brings = bool(o.get("brings", false))
 	n._seed = randf() * 9.0
 	n.z_index = 5
 	layer.add_child(n)
@@ -79,6 +81,19 @@ func _draw() -> void:
 				draw_line(p - d * 3.5, q + d * 3.5, Color(0.07, 0.06, 0.05), w * 0.52)
 				draw_line(p - d * 3.0, q + d * 3.0, look[0], w * 0.30)
 		return
+	if brings and t > out + hold:      # what it tore off comes back with it
+		for k in 3:
+			var q := tip + Vector2(-9.0 + 9.0 * k, 5.0 * sin(t * 21.0 + k * 2.0))
+			var rag := PackedVector2Array()
+			for m in 7:
+				rag.append(q + Vector2.from_angle(TAU * m / 7.0 + k) * (7.0 + 6.0 * absf(sin(m * 2.3 + k + _seed))) * fat)
+			draw_colored_polygon(rag, Color(0.07, 0.055, 0.045))
+			for m in rag.size():
+				rag[m] = q.lerp(rag[m], 0.72)
+			draw_colored_polygon(rag, [Color("6b2a2a"), Color("4a3d33"), Color("8a3a34")][k])
+	if kind == "weed":
+		_weed(pts, w, look)
+		return
 	for i in n:
 		var thin := lerpf(1.0, 0.45, float(i) / n) if kind in ["root", "cane", "weed", "tongue"] else 1.0
 		draw_line(pts[i], pts[i + 1], Color(0.07, 0.055, 0.045), w * thin + 3.0)
@@ -97,6 +112,40 @@ func _draw() -> void:
 			draw_colored_polygon(PackedVector2Array([pts[i] - d * 3.0, pts[i] + d * 3.0, pts[i] + o * w * 1.3 - d * 3.0]), Color(0.16, 0.12, 0.07))
 		elif kind == "root" and i % 7 == 3:
 			draw_line(pts[i], pts[i] + s * w * (1.5 if i % 2 == 0 else -1.5) + d * 9.0, Color(0.13, 0.09, 0.06), 2.2)
+
+## A hank of weed: flat, ragged, thick where it is held and a thread at its end, with leaves that lie back along it and stir.
+func _weed(pts: PackedVector2Array, w: float, look: Array) -> void:
+	var n := pts.size() - 1
+	if n < 3:
+		return
+	for strand in 3:
+		var left := PackedVector2Array()
+		var right := PackedVector2Array()
+		for i in n + 1:
+			var u := float(i) / n
+			var d := (pts[mini(i + 1, n)] - pts[maxi(i - 1, 0)]).normalized()
+			var s := d.orthogonal()
+			var c := pts[i] + s * (strand - 1) * w * 0.42 * (1.0 - u) + s * sin(i * 0.55 + strand * 2.1 + t * 5.0) * w * 0.22
+			var h := w * lerpf(0.52, 0.05, pow(u, 0.8)) * (0.62 + 0.55 * absf(sin(i * 1.7 + strand * 1.3 + _seed)))
+			left.append(c - s * h)
+			right.append(c + s * h)
+			if strand == 1 and i % 3 == 1 and i < n - 1:
+				var o := s * (1.0 if (i / 3) % 2 == 0 else -1.0)
+				var long := w * lerpf(2.5, 0.9, u) * (0.7 + 0.5 * absf(sin(i * 2.9 + _seed)))
+				var end := c + (o * 0.75 - d * 0.55).rotated(0.22 * sin(t * 6.0 + i)) * long
+				var leaf := PackedVector2Array([c - d * w * 0.30, c.lerp(end, 0.5) - d * w * 0.20, end, c.lerp(end, 0.5) + d * w * 0.24, c + d * w * 0.30])
+				draw_colored_polygon(leaf, Color(0.07, 0.055, 0.045))
+				draw_polyline(PackedVector2Array([c, end]), look[1] if i % 2 == 0 else look[0], maxf(1.5, w * 0.24))
+		right.reverse()
+		var skin := left + right
+		for i in range(1, left.size()):      # by pieces: a strip that crosses itself cannot be filled whole
+			var quad := PackedVector2Array([left[i - 1], left[i], right[right.size() - 1 - i], right[right.size() - i]])
+			draw_line(quad[0], quad[1], Color(0.07, 0.055, 0.045), 2.6)
+			draw_line(quad[3], quad[2], Color(0.07, 0.055, 0.045), 2.6)
+			if absf((quad[2] - quad[0]).cross(quad[3] - quad[1])) > 2.0:
+				draw_primitive(quad, PackedColorArray([(look[0] as Color).lerp(look[1], 0.3 * strand), (look[0] as Color).lerp(look[1], 0.3 * strand), look[0], look[0]]), PackedVector2Array())
+		if skin.is_empty():
+			return
 
 func _link(p: Vector2, q: Vector2, w: float, look: Array) -> void:
 	var d := (q - p).normalized()

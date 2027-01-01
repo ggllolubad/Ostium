@@ -159,7 +159,7 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 			"tether":      # "of" (TetherFx.LOOK), stays "hold" s, goes back in "home" s
 				var me := func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF
 				var it := func() -> Vector2: return t.core_point() + Vector2(0, float(c.get("low", 0.0))) if is_instance_valid(t) else Vector2.INF
-				Tether.cast(L, me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k})
+				Tether.cast(L, me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k, "brings": c.get("brings", false)})
 			"along":
 				if i == line.size() - 1:      # one thing runs down the whole line
 					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
