@@ -16,8 +16,8 @@ extends RefCounted
 
 const SHAPE := "endless"
 ## The rules, the door in the church and the waystone's scene go out to players together (Cole, 2026-12-30). Until all are
-## in, LIVE stays false and only the playtest switch in Settings shows the mode. Set it to true in the commit that adds the last.
-const LIVE := false
+## in, LIVE stays false and only the playtest switch in Settings shows the mode. On since 2026-12-31 (Cole); goes out with sharp-4k.
+const LIVE := true
 static var rehearse := false   # tests: as if LIVE
 ## Every world is this long, the first too (Cole, 2026-12-30): shorter than a Hunt's 13, with the guardian halfway, a row
 ## of camps and the ruler.
