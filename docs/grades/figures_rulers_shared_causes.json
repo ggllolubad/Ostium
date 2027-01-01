@@ -1,0 +1,63 @@
+{
+ "S1 what stands on them at the hit": {
+  "where": "elements.gd hit() 'fire' and spurt(); main.gd _motion_impact(); blow_fx.gd land() last case",
+  "seen": "four equal yellow balls in the same frame (fireburst from frame 0); a clot of dark beads (spurt from frame 1); strokes as tall as a hero in the element's colour, like wooden stakes",
+  "mend": "start fireburst and spurt some frames in, already broken; 2-3 frames apart from the nearest hero back; no stroke when no edge strikes; black fire for those whose fire is black; no fire for steam and hot water",
+  "rulers": "jarl sleeper firstbreaker titan crucible storm matron families copper lung owner mill saint bull confessor leviathan"
+ },
+ "S2 dark puff on itself": {
+  "where": "main.gd 3495-3497: every intent that is not attack, heal or defend is set to 'dread', so a buff, charge or summon plays Vfx.stress on the ruler itself",
+  "mend": "effect 'buff' for buff, charge and summon",
+  "rulers": "mother sleeper families owner saint leviathan broadside confessor"
+ },
+ "S3 breath as a ball": {
+  "where": "motion_cues.gd _gust(): nine puffs of 90-210 px start on one point; the same for smoke/steam/cold/fume with 'every'",
+  "mend": "start the first at a quarter of the size, each next one further along the way, widest at the target; keep off the nearest 100 px of its own face; thinner",
+  "rulers": "jarl sleeper firstbreaker matron families copper lung owner mill bull college last_hour leviathan"
+ },
+ "S4 thrown fire and bolts through everyone": {
+  "where": "motion_cues.gd send(): fire, lightning: one straight line per target from the same point; elements.gd fireball() smoke 0.9",
+  "mend": "one bolt to the nearest, then from hero to hero; an arc over those it is not meant for; end tied to the source while it lives; fireball tail thinner and gone in 6 frames",
+  "rulers": "sleeper titan crucible storm mill saint college refractor last_hour broadside"
+ },
+ "S5 chains, weed, towel, tongue": {
+  "where": "tether_fx.gd _draw(): slack goes to 0 while it holds; z_index 5",
+  "mend": "keep half of the bow while it holds and pulls, behind the heroes in front; first link inside the hand",
+  "rulers": "bell mother firstbreaker families lung owner saint confessor"
+ },
+ "S6 water as a slab": {
+  "where": "elements.gd splash() from frame 0, gout() four equal pictures in a row",
+  "mend": "from frame 5-7, as the black water already does; own size and turn for each hero; gouts overlapping, of falling size",
+  "rulers": "king bell mother matron families copper leviathan"
+ },
+ "S7 thrown pieces as pebbles": {
+  "where": "motion_cues.gd _hurl(), elem_fx.gd shards()",
+  "mend": "half the outline, no white face, longer than wide, blurred along the flight; round dark iron for shot; glowing streaks for coal and rivet",
+  "rulers": "king bell titan matron copper mill bull refractor last_hour broadside"
+ },
+ "S8 crystal fence": {
+  "where": "elements.gd spikes() in a row",
+  "mend": "three heights, gaps, lower than the knee, behind the figure",
+  "rulers": "sleeper college last_hour leviathan broadside"
+ },
+ "S9 fire on the floor as separate campfires": {
+  "where": "motion_cues.gd _along(): one 86 px flame every 62 px",
+  "mend": "flames every 25-30 px of very unequal height, one glow under all; black the same",
+  "rulers": "firstbreaker owner mill saint confessor"
+ },
+ "S10 second burst at the feet": {
+  "where": "tools/anim/revamp_rulers.py: cue burst/powder on 'foe' at (0,-60) counts from the feet",
+  "mend": "body=True, or drop it: the hit has its own",
+  "rulers": "lung mill confessor broadside"
+ },
+ "S11 the void bends pictures": {
+  "where": "shaders/fx_void.gdshader bends what is behind it",
+  "mend": "Cole's ruling is no bending: ask him whether it covers this; a dark with a rim and no bending is safe",
+  "rulers": "bell (Drown) saint bull confessor"
+ },
+ "S12 sparks as paper strips": {
+  "where": "elements.gd sparks()",
+  "mend": "half as wide, orange at the end, gone sooner",
+  "rulers": "bell firstbreaker titan bull last_hour"
+ }
+}

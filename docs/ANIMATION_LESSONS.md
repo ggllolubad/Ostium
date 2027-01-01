@@ -152,6 +152,9 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 103 | No joint turns more in one picture than an eye can follow | `anim_check.gd`, JUMP: 20 rose to 32 in a day | "snap" over four pictures is a jump if the way is long | | `tools/anim/soft.py` gives such a key the sharpest curve that still holds; runs whenever a foe is written | 29 |
 | 104 | What goes under is not a pole dropped on the floor | trace, after four rounds on the Fen Lurker's tail | `floor_props` turned every sunk part up until it lay on the floor: a tail by 133 degrees | | bones in `burrows` are left out of it; 35 figures had it. Lesson 88 again: two mends with no change means look for the engine | 35 |
 | 105 | A drawing that stands in the way is worked round, in at least two ways, before it waits for 3D (Cole) | ten figures given up were cured in an hour | "waits for 3D" was said after key changes only | | `GRADING.md` 0a: mend the drawing, keep the spot out of sight, cover it; a thing drawn behind (`z`), a rope left lying (`"to": "floor"`), a creature gone into its jar | 10 |
+| 106 | What is thrown or stretched knows who stands in its way | strict grading: chains, bolts and fire straight through the front rank, 18 rulers | each effect saw only its start and its target | | `_between`, `_over`, `_behind_row` in `motion_cues.gd`: thrown things go over, stretched things pass behind, lightning goes from one to the next | 18 |
+| 107 | Smoke and breath are thin where they leave and wide where they end | strict grading: a ball before the face, 14 rulers | one puff as wide as the head, or nine on one point | | a plume of five small puffs along its way; `_gust` from 44 to 168 points | 14 |
+| 108 | The shared hit counts too | strict grading: no ruler's effects at A-, half of it from the hit everyone uses | the grader had been told to leave it out | | grade what the player sees, whoever's code it is; then find whose it is to mend | 23 |
 
 ## 3. Log
 

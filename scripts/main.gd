@@ -3492,6 +3492,9 @@ func _act_anim(ev: Dictionary, v: UiUnit) -> void:
 			"defend":
 				kind = "cast"
 				effect = "shield"
+			"buff", "charge", "summon":      # for itself: the dark puff of dread went up over its own face (eight rulers, 2026-12-31)
+				kind = "cast"
+				effect = "buff"
 			_:
 				kind = "cast"
 				effect = "dread"
@@ -3748,7 +3751,8 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 	if v.side == "hero" and fx in ["melee", "crush", "pierce"]:
 		_strike_in_front(v, float(res.impact) * (0.5 if v.mp != null and v.mp.reach_px > 0.0 else 0.75), float(res.dur) * 0.94)
 	var own: Dictionary = BlowFx.style_of(v)
-	BlowFx.cast(fx_layer, v, own, float(res.impact))
+	if v.mp == null or not (v.mp.act.get("clip", {}) as Dictionary).has("cues"):      # (a move with effects of its own: the common puff lay on its face or its breast, a violet smudge, 2026-12-31)
+		BlowFx.cast(fx_layer, v, own, float(res.impact))
 	# a foe's course is gathered and thrown like a hero's (2026-12-30: the Siren's spray was a few pale dots)
 	var spell: bool = (v.side != "hero" or String(own.get("guard", "")) == "circle") and elem != "" and fx in ["bolt", "bolt_big", "wave"]
 	var holds := v.course != null

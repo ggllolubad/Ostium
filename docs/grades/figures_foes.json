@@ -1,0 +1,1472 @@
+{
+ "barrow_draugr": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "plague_wolf": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "frostbit_leper": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "mold_wight": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "grave_worm": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "gravedigger": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "the_swollen": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "court_fool": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "kings_hawk": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no leash drawn",
+  "waits": ""
+ },
+ "sexton_beetles": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "barrow_mason": {
+  "grade": "B+",
+  "pass": false,
+  "left": "fist and forearm over his face in three moves",
+  "waits": "keys"
+ },
+ "rat_catcher": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "barrow_thane": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "rot_witch": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "barrow_chaplain": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pest_house_watchman": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "scalded_attendant": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "kettle_crab": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "boiled_brute": {
+  "grade": "B",
+  "pass": false,
+  "left": "forearm shows its round cut top at the elbow, Marble Club",
+  "waits": "3D"
+ },
+ "steam_nymph": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "bath_leech": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "hypocaust_stoker": {
+  "grade": "B+",
+  "pass": false,
+  "left": "far elbow in front of the brow; folds to a stump in Rake",
+  "waits": "keys"
+ },
+ "votive_pilgrim": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "physic_of_the_waters": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "lustral_priest": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "lapdog": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "hypocaust_roaches": {
+  "grade": "B",
+  "pass": false,
+  "left": "heap never changes; only the grate tips and runners slide",
+  "waits": "keys"
+ },
+ "pump_mule": {
+  "grade": "B",
+  "pass": false,
+  "left": "Double Kick: hind feet stand still, forefeet hang in the air",
+  "waits": "keys"
+ },
+ "bath_mistress": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "cauldron_bearer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "strigil_master": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "invalid_countess": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no bottle drawn in her hand",
+  "waits": ""
+ },
+ "wrecker": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "shock_eel": {
+  "grade": "B+",
+  "pass": false,
+  "left": "back fin splits into open slits when it bends",
+  "waits": "3D"
+ },
+ "storm_harpy": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "tide_crab": {
+  "grade": "A-",
+  "pass": true,
+  "left": "pulley and float dip about 13 px under the floor",
+  "waits": ""
+ },
+ "drowned_bosun": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "lantern_cow": {
+  "grade": "B+",
+  "pass": false,
+  "left": "foreleg crosses the muzzle and shows its blurred top edge",
+  "waits": "keys"
+ },
+ "ship_breaker": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "storm_petrels": {
+  "grade": "A-",
+  "pass": true,
+  "left": "wings are one drawing each; pale halo round the birds",
+  "waits": ""
+ },
+ "rock_octopus": {
+  "grade": "A-",
+  "pass": true,
+  "left": "mantle tips back but does not swell",
+  "waits": ""
+ },
+ "drowned_drummer": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "cragsman": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "drowned_merchant": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "lighthouse_keeper": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "harpy_matron": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "gibbeted_wrecker": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "strand_wife": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "warden": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "abbess": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "kraken_arm": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pearl_diver": {
+  "grade": "C+",
+  "pass": false,
+  "left": "flat-cut piece behind the legs; foot through the floor",
+  "waits": "3D"
+ },
+ "thrall": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "siren": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "eelkin": {
+  "grade": "C+",
+  "pass": false,
+  "left": "breeches split into two lumps at every running step",
+  "waits": "3D"
+ },
+ "bellringer": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "barnacle_knight": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "lamprey": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "bloated": {
+  "grade": "B+",
+  "pass": false,
+  "left": "square scrap of cloth on the belly in Burst",
+  "waits": "3D"
+ },
+ "hookline": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no net drawn",
+  "waits": ""
+ },
+ "weeping_nun": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "anchor_brute": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "crab": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "choirboy": {
+  "grade": "A-",
+  "pass": true,
+  "left": "far hand's dark cut edge shows close up, Endless Wail",
+  "waits": ""
+ },
+ "frozen_whaler": {
+  "grade": "B-",
+  "pass": false,
+  "left": "blue patch at the armpit; arm folds out of his chest",
+  "waits": "3D"
+ },
+ "rime_gulls": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "ice_eel": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "deck_hand": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "walrus_brute": {
+  "grade": "A-",
+  "pass": true,
+  "left": "tusks cross for a moment in Cutlass Tusk",
+  "waits": ""
+ },
+ "powder_monkey": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "sea_lice": {
+  "grade": "A-",
+  "pass": true,
+  "left": "strip still bobs about 8 px round the floor line",
+  "waits": ""
+ },
+ "capstan_gang": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "sailmaker": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "fleet_marine": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "galley_cook": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "ice_edge_orca": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "icewed_captain": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "frost_selkie": {
+  "grade": "B+",
+  "pass": false,
+  "left": "grey hip lump behind the cloak; two songs share one pose",
+  "waits": "keys"
+ },
+ "white_bear": {
+  "grade": "B+",
+  "pass": false,
+  "left": "Forepaw folds back under the jaw and never lands",
+  "waits": "keys"
+ },
+ "ships_surgeon": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "slag_slave": {
+  "grade": "B",
+  "pass": false,
+  "left": "chain pokes through the floor; Drag the Chain barely moves",
+  "waits": "keys"
+ },
+ "bronze_automaton": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "arc_smith": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "bellows_imp": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "spark_swarm": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "salamander": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "mould_sitter": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "coke_heaver": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "nail_wife": {
+  "grade": "B-",
+  "pass": false,
+  "left": "cut boot top outside the skirt; hammer hidden behind her head",
+  "waits": "keys"
+ },
+ "guild_warden": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "automaton_tender": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "hearth_cat": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "cyclops_smith": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "talos_sentinel": {
+  "grade": "A-",
+  "pass": true,
+  "left": "Stomp's hold is 87% like Round Shield",
+  "waits": ""
+ },
+ "wire_drawer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "dray_horse": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "root_horror": {
+  "grade": "B+",
+  "pass": false,
+  "left": "dark pointed end about 20 px under the soil",
+  "waits": "keys"
+ },
+ "flower_strewer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "fungal_husk": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "the_gardener": {
+  "grade": "B+",
+  "pass": false,
+  "left": "far hand comes off the shears' handle",
+  "waits": "keys"
+ },
+ "blight_dryad": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "ladys_fool": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "truffle_boar": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "spore_deer": {
+  "grade": "B-",
+  "pass": false,
+  "left": "thigh ends in a flat cut edge; Bolt is a hop",
+  "waits": "3D"
+ },
+ "thorn_knight": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "moth_witch": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "scarecrow": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "blight_snails": {
+  "grade": "B+",
+  "pass": false,
+  "left": "Into the Shell hardly happens, 87-89% waiting",
+  "waits": "3D"
+ },
+ "mole_catcher": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pond_swan": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "orchard_picker": {
+  "grade": "B",
+  "pass": false,
+  "left": "dark patch round the throwing hand in the cut-out",
+  "waits": "3D"
+ },
+ "beekeeper": {
+  "grade": "A-",
+  "pass": true,
+  "left": "loose straw behind the veil; no knife drawn in hand",
+  "waits": ""
+ },
+ "spire_wasps": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "venom_spider": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "puppet_host": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "galvanic_beetle": {
+  "grade": "A-",
+  "pass": true,
+  "left": "Release is 82% like Charged Horn",
+  "waits": ""
+ },
+ "hive_drone": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "dowser": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "struck_shepherd": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "highwayman": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "tinker": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "road_warden": {
+  "grade": "A-",
+  "pass": true,
+  "left": "irons stay on the belt (drawing)",
+  "waits": ""
+ },
+ "spire_termites": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "antlion": {
+  "grade": "A-",
+  "pass": true,
+  "left": "legs pop back in one or two frames; feet briefly under sand",
+  "waits": ""
+ },
+ "mantis_duelist": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "brood_mother": {
+  "grade": "B+",
+  "pass": false,
+  "left": "Hatch is 86-90% waiting throughout",
+  "waits": "keys"
+ },
+ "courier": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "road_centipede": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "bog_body": {
+  "grade": "B+",
+  "pass": false,
+  "left": "square brown slab stands up behind the back when leaning",
+  "waits": "3D"
+ },
+ "fen_hag": {
+  "grade": "A-",
+  "pass": true,
+  "left": "nose touches her wrist in Poison the Water",
+  "waits": ""
+ },
+ "mire_toad": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no tongue drawn",
+  "waits": ""
+ },
+ "leech_swarm": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "fen_lurker": {
+  "grade": "B",
+  "pass": false,
+  "left": "round cut tail stump shows as it settles",
+  "waits": "3D"
+ },
+ "eel_catcher": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "stilt_fowler": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no sling drawn",
+  "waits": ""
+ },
+ "turf_wife": {
+  "grade": "B+",
+  "pass": false,
+  "left": "staff's top lies on her mouth between moves",
+  "waits": "keys"
+ },
+ "frog_catcher": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "lantern_gnats": {
+  "grade": "B+",
+  "pass": false,
+  "left": "cloud comes over as one picture with the lantern's hole",
+  "waits": "keys"
+ },
+ "sin_eater": {
+  "grade": "A-",
+  "pass": true,
+  "left": "the ale is still the loaf (drawing)",
+  "waits": ""
+ },
+ "leech_barber": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no razor drawn",
+  "waits": ""
+ },
+ "bog_troll": {
+  "grade": "below A-",
+  "pass": false,
+  "left": "elbows end in round cut stumps, Smash and Peat Slabs",
+  "waits": "3D"
+ },
+ "coven_mother": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "tithe_reeve": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "midden_sow": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "gas_miner": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "brimstone_toad": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no tongue drawn",
+  "waits": ""
+ },
+ "fuse_imp": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pit_crawler": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "canary_priest": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "gas_burner": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pit_boy": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "timberman": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "gallery_rats": {
+  "grade": "B",
+  "pass": false,
+  "left": "rats hang in the air stiff; heap lifts off the box",
+  "waits": "keys"
+ },
+ "weighman": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "lamp_room_girl": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "tub_hurrier": {
+  "grade": "B+",
+  "pass": false,
+  "left": "rear boot over the front wheel; chain short of the hook",
+  "waits": "keys"
+ },
+ "powder_ogre": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "miasma_matriarch": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "mounted_overseer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no cudgel drawn; whip shows a corner when stretched",
+  "waits": ""
+ },
+ "shrine_bearer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "recanter": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "unburnt_inquisitor": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pyre_seraph": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "questioner": {
+  "grade": "B",
+  "pass": false,
+  "left": "far arm ends in an open black hole; two moves alike",
+  "waits": "3D"
+ },
+ "bellows_sister": {
+  "grade": "B",
+  "pass": false,
+  "left": "Fire-Iron matches Hard Pump; Feed the Fire close to waiting",
+  "waits": "keys"
+ },
+ "ash_penitent": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "cinder_hound": {
+  "grade": "B+",
+  "pass": false,
+  "left": "thigh's square top edge shows over the ribs",
+  "waits": "3D"
+ },
+ "censer_deacon": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "candle_wraith": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "pyre_knight": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "belfry_bats": {
+  "grade": "B",
+  "pass": false,
+  "left": "each bat is one stiff picture; they pile into a heap",
+  "waits": "3D"
+ },
+ "familiar": {
+  "grade": "B-",
+  "pass": false,
+  "left": "log sinks through the floor; foreleg stump over the shoulder",
+  "waits": "3D"
+ },
+ "faggot_bearer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "hatchet stays on the belt (drawing)",
+  "waits": ""
+ },
+ "scold": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "ash_pardoner": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "charred_destrier": {
+  "grade": "B+",
+  "pass": false,
+  "left": "raised foreleg shows its flat cut top in Head Toss",
+  "waits": "3D"
+ },
+ "rime_thrall": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "magma_hound": {
+  "grade": "C+",
+  "pass": false,
+  "left": "black shard at belly and rump; haunch opens dark",
+  "waits": "3D"
+ },
+ "obsidian_maiden": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "steam_wraith": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "fissure_worm": {
+  "grade": "B+",
+  "pass": false,
+  "left": "mouth lies beside the pipe; ring looks like a closed dome",
+  "waits": "3D"
+ },
+ "fire_setter": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "skald": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "mead_bearer": {
+  "grade": "B-",
+  "pass": false,
+  "left": "cut sleeve end at the elbow; thigh through the skirt",
+  "waits": "keys"
+ },
+ "ore_hauler": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "snow_hare": {
+  "grade": "B",
+  "pass": false,
+  "left": "Hind Kick has no kick; feet under the floor",
+  "waits": "keys"
+ },
+ "pit_adder": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "glacier_wolverine": {
+  "grade": "B",
+  "pass": false,
+  "left": "dark foreleg stump over the white fur",
+  "waits": "3D"
+ },
+ "jotun_thane": {
+  "grade": "A-",
+  "pass": true,
+  "left": "fist crosses the face for three frames of the downswing",
+  "waits": ""
+ },
+ "twin_seeress": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "berserker": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "musk_ox": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "hollow_wanderer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "silence_stag": {
+  "grade": "B+",
+  "pass": false,
+  "left": "small dark ring floats under the belly; erase from the cut-out",
+  "waits": "3D"
+ },
+ "starless_eye": {
+  "grade": "B+",
+  "pass": false,
+  "left": "grey socket stands up behind the closing lids",
+  "waits": "3D"
+ },
+ "frozen_saint": {
+  "grade": "A-",
+  "pass": true,
+  "left": "cape end hangs about 15 px under the floor",
+  "waits": ""
+ },
+ "rime_shade": {
+  "grade": "B+",
+  "pass": false,
+  "left": "lower body's round top shows behind the back",
+  "waits": "3D"
+ },
+ "ice_fisher": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "hush_child": {
+  "grade": "A-",
+  "pass": true,
+  "left": "low corner hangs about 10 px above the floor",
+  "waits": ""
+ },
+ "lemming_drift": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "lead_dog": {
+  "grade": "A-",
+  "pass": true,
+  "left": "loose spikes of fur show behind the haunch",
+  "waits": ""
+ },
+ "sledge_hauler": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "silent_singers": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "snow_house_builder": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "pale_hunter": {
+  "grade": "C+",
+  "pass": false,
+  "left": "drawing arm folds wrongly behind the shoulder; no spear drawn",
+  "waits": "3D"
+ },
+ "void_mammoth": {
+  "grade": "A-",
+  "pass": true,
+  "left": "single frames of Shake It Off still 81-88% waiting",
+  "waits": ""
+ },
+ "drum_seer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "voiceless_chief": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "rift_hound": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "thunder_seraph": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "rift_leviathan": {
+  "grade": "A-",
+  "pass": true,
+  "left": "dark tip of the back loop shows below the neck",
+  "waits": ""
+ },
+ "recording_angel": {
+  "grade": "A-",
+  "pass": true,
+  "left": "the book never closes (drawing)",
+  "waits": ""
+ },
+ "weigher_of_souls": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "fallen_angel": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "storm_shade": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "choir_of_eyes": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "skywreck_knight": {
+  "grade": "below A-",
+  "pass": false,
+  "left": "far forearm joined to nothing in Aegis",
+  "waits": "3D"
+ },
+ "porter_of_heaven": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "herald_of_heaven": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "putto": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "scorched_doves": {
+  "grade": "A-",
+  "pass": true,
+  "left": "wings are one drawing each",
+  "waits": ""
+ },
+ "throne_lion": {
+  "grade": "A-",
+  "pass": true,
+  "left": "Haunches Resettle is 81-82% waiting",
+  "waits": ""
+ },
+ "rift_crawler": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "star_lighter": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "stopped_pilgrim": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "clock_sentry": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "gear_spider": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "aurora_moth": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "frozen_halberdier": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "ephemeris_clerk": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "college_tortoise": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "patroness": {
+  "grade": "A-",
+  "pass": true,
+  "left": "no cane drawn",
+  "waits": ""
+ },
+ "patroness_monkey": {
+  "grade": "B",
+  "pass": false,
+  "left": "Leap is the sitting figure lifted whole; legs never open",
+  "waits": "3D"
+ },
+ "speculum_bearer": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "clock_jack": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "gate_mastiff": {
+  "grade": "B+",
+  "pass": false,
+  "left": "hind paw through the chain block; brown wedge under the belly",
+  "waits": "3D"
+ },
+ "horologist": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "rime_colossus": {
+  "grade": "A-",
+  "pass": true,
+  "left": "Rewinding is 81% waiting",
+  "waits": ""
+ },
+ "gin_ox": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "rodwarden": {
+  "grade": "",
+  "pass": false,
+  "left": "",
+  "waits": ""
+ },
+ "crypt_rats": {
+  "grade": "A-",
+  "pass": true,
+  "left": "grey lump under the front rat in Gnaw",
+  "waits": ""
+ },
+ "ossuary_grub": {
+  "grade": "A-",
+  "pass": true,
+  "left": "both moves end down the hole with the same outline",
+  "waits": ""
+ },
+ "undercroft_bats": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "votive_lamp": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ },
+ "old_sexton": {
+  "grade": "A-",
+  "pass": true,
+  "left": "",
+  "waits": ""
+ }
+}

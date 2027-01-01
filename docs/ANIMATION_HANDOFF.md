@@ -63,37 +63,55 @@ Not looked at: the played card that is grey glass for two frames (from the secon
 **Quick looks without the game:** `bash tools/anim/rig/rig.sh sea|room <room> <from> <step> <frames>` draws a frame in under a second, also while the first import is still going.
 The figures are another chat's: see below.
 
-## The figures (chat of 2026-12-31, from 09:00): done, and what comes next
+## The figures: rulers and the other enemies (Figures 4, 2026-12-31 to 2027-01-01)
+Hub: work item "Animations and VFX: full revamp" (`nmy6ijmyb`). Heroes, the Abbey's people, spell and hit effects, and the rooms are other chats' now.
 
-| Batch | What | State |
-|---|---|---|
-| 1 | Clock Sentry's Tock; all the Abbey's people (`tools/anim/abbey_motions.py`), in their rooms and walking in the yard | Tock **A-**. In the rooms: Aldric, Godric, Lucan, the hosteller, Fenn at his table A-; Hild, Wenna, Ide, Fenn with the quill B+. Yard folk close: pilgrim, beggar, crone, kneeler A-, novice, porter, sweeper B+; walking B+; turning round novice and porter B+, pilgrim B. Smaller dip and the pilgrim's staff lifted after that, not graded |
-| 2 | Hexweaver, Oracle, Alchemist, Vessel, Pursuivant, Billman: own idle, small acts, stances, new blows (`tools/anim/revamp_more.py`; `hero_motions.py` lays it over by itself) | Waiting / blows: Billman B+ / **A-**, Hexweaver B+ / B+, Oracle B+ / B, Pursuivant B+ / B, Alchemist B / B, Vessel B / B-. New effects: threads of light B+, sand B+, crossbow bolt B+ |
-| 3 | Every enemy: an idle, small acts and a breath of its own (`tools/anim/foe_waits.py`), and a stance that shows the blow it means to strike (`ready_for`) | Five graded of 284, all seen on sheets. Waiting B, crab B-. Readiness: Abbess and Draugr **A-**, crab B, wolf B-, harpy C+ |
+**Every one of the 290 enemies has a blow of its own for every move it names.** They are written by `tools/anim/revamp_*.py`, a function a figure: rulers in `revamp_rulers.py`, the others by temper (`common`, `flying`, `steady`, `stately`, `rooted`, `drifting`, `frail`, `skittering`, `slithering`).
 
-**Below the bar and why.** Two rounds are done, so a third with other numbers is not the way (rule of the house). What is left is mostly in the drawing: the Vessel's sleeve hangs as its own panel and shows a dark stump with the arms wide; the Oracle's pale
-lining is one stiff board; the Pursuivant's head cannot come down to the stock (hat, hood and collar are one piece); beasts and birds have one body piece, so they cannot crouch or stretch (wolf, harpy). These wait for the 3D figures; they belong in the Project's list `loose-things-for-3d.md`.
+**The bar changed on 2026-12-31 at 23:26:** A- for everything, effects too, by `art/process/GRADING.md` section 0; and section 0a, "A- for now", where only the 3D figure can cure it, after two ways round were tried.
+Grades, fault by fault, with second and the one change: `docs/grades/figures_rulers.json`, `figures_rulers_shared_causes.json`, `figures_foes.json`.
 
-**Open, and mendable now:**
-- Hexweaver: the wound shows at the first prick's time, three frames before the pin lands (heroC 346 to 353); the doll covers her face while she confers.
-- Alchemist: a new flask is in his hand before the thrown one has landed; blasting powder has no burst; in `heave` the arm still goes behind him; no idle act that is only his.
-- Oracle: the sweep still crosses her other hand; in the turn the glass covers her eyes.
-- Pursuivant: whoever the bolt hits recoils five frames after it sticks. The bolt first shows below the bow.
-- Threads of light and the Alchemist's head: raise the bow of the way a little (`light_threads.gd` `_point`).
-- Grave-digger, the wounded man and the Abbot at his rail have sets now (`abbey_digger`, `abbey_wounded`, `abbey_abbot`), seen on a sheet only; no screen shows them yet.
-- Vessel: after the last film his far hand was set level in every blow (what he carries must not spill) and his fall got the sleeve rule; seen on a sheet, not in a film.
-- Billman: `ground`, the butt now meets the floor on my sheet, not graded; his idle in the second rank not seen in a fight.
-- Harpy and wolf: a stance that changes the outline (`READY` in `foe_waits.py`).
-- Sweeper never seen in a yard film; the porter turning at the guesthouse end neither.
+| What | By the new bar |
+|---|---|
+| Rulers (45) | 23 looked at: figure A- for 6 (Bell Below, Mother of Brine, Sleeper, Anvil Titan, Crucible, Simmering Matron), effects A- for none. 22 never graded: their films stand in the queue below |
+| Other enemies (245) | 164 passed by the old reading of A-; being gone through again by the new one. 35 graded for the first time now. See `figures_foes.json` |
+
+**Mended after those grades, not looked at again by a grader:** the shared causes in `scripts/motion_cues.gd` and `main.gd` (breath and smoke that widen on their way instead of a ball before the face; fire and bolts that go over those they are not meant for, and from one to the next;
+chains behind the front heroes; broken stone and glowing metal instead of pebbles; one front of fire along the floor; ice in clumps, and behind the one it strikes; no dark puff on itself); the Stilled College's mace, the Refractor's astronomer, the Last Hour's hammer, the Ice Leviathan,
+the Broadside, the Firstbreaker's three pulls, the Lung's tongue, the Bull's weight; ten foes that had been given up as "waits for 3D" (Fen Lurker, Familiar, Tub-Hurrier, Root Horror, Rime Shade, Charred Destrier, Starless Eye, Fissure Worm, Blight Snails, Lantern Gnats).
 
 **Next, in this order**
-1. The list above.
-2. **The enemies' own blows.** They still use the blow of their grip (one-handed, polearm, caster ...). Rulers first, each move its own; then by temper: lumbering, swift, shambling, the rest. Pattern: `revamp_foes.py` (`thrall`, `clock_sentry`). For each: whole.py, a brief of five lines, blows, `anim_check.gd`, bake_holds if two-handed.
-3. **Ten pole arms still swung with one hand** (check HAND): Warden, Road-Warden, Rodwarden, Hollow Wanderer, Skywreck Knight, Stopped Pilgrim, Puppet Host, Fen Hag and Ash Pardoner (their other hand holds something), Frozen Whaler (throws: leave him). Way in, not tried: `"grips": [{"prop", "side", "at", "slide": true, "in": ["strike", "heavy", "sweep"]}]`;
-   places on the haft their arm can reach, in rig px: Warden n [168, 300], Rodwarden f [113, 440], Road-Warden f [122, 610], Hollow Wanderer f [72, 235], Skywreck Knight f [170, 350], Stopped Pilgrim f [113, 270], Puppet Host f [80, 250].
-4. A joint that still turns too fast, 20 clips (check JUMP), chiefly crabs' and the Familiar's legs as they step back; a weapon against its own arm, 6 (check ARM).
-5. The 27 path figures were seen only through their heroes' new idles, not one by one.
-6. What only a 3D figure can cure passes as **"A- for now"** under the five conditions of `art/process/GRADING.md` section 0a, and goes on the Hub's list `waits-for-3d`. Final elbow and grip polish waits for each figure's 3D version on `art-3d`. Skip the Thorn Knight. Do not rename joints, or tie a motion to layer names or picture sizes.
+1. Grade those again. Then the rulers' own lists in `figures_rulers.json`, those with the fewest faults first, five at a time.
+2. First films and grades of the 22 rulers: the_shrouds, barrow_king, rat_king, dead_cart, cold_star, unspoken_bear, hearth_grandmother, thunder_whale, last_prize, wind_seller, hive_queen, procession, cicada_under_the_road, shattered_god, wheel_of_thrones, fourfold_beast, mire_mother, stilt_hall, old_heron, antlered_mother, lady_of_the_bower, green_lion.
+3. The fails in `figures_foes.json`: keys first; what waits for the drawing gets two ways round, then "A- for now" and a line on the Hub item `waits-for-3d`.
+4. The shared causes that lie in the hit itself (S1 yellow balls and beads, S6 water as a slab, S10 a second burst at the feet, S11 the void that bends what is behind it) belong to the effects chat (Hub `effects-a-minus`): see that they are done before rulers are closed.
+5. Never looked at for any ruler: waiting, being struck, dying, and in its own room.
+
+**Checks last run:** `blow_check.gd` on each changed figure; `anim_check.gd -- everyone` on 2026-12-31 (passes; a joint that jumps in some clip 29, a weapon against its own arm 6, one hand on a long weapon 7). **Not run on this state: the gate (`tools/run_tests.sh`), and the new effects on Vulkan.**
+
+### Toolkit (figures)
+Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first import; let it finish). Model of the chat, its makers and its graders: claude-opus-5-6; the effort was not shown to the chat. All output goes to `$DESK` (default `/tmp/ostium_desk`), never into the repository.
+
+| Tool | For what | Command | Comes out |
+|---|---|---|---|
+| `desk/info.py` | its moves, bones, settings | `python3 tools/anim/desk/info.py fuse_imp` | text |
+| `desk/grid.py` | places to key by | `python3 tools/anim/desk/grid.py fuse_imp salamander` | `$DESK/p/g.png` |
+| `whole.py`, `loose.py` | the figure large with its grid; what hangs loose | `python3 tools/anim/whole.py out.png iron_bull` | a picture |
+| `desk/mv.py` | read a figure's code, or some of its moves | `python3 tools/anim/desk/mv.py fuse_imp:throw,boom` | text |
+| `desk/edit.py` | change moves by exact text; says "!!" where it finds nothing | a script with `from edit import *` ... `save()` | the generators |
+| `desk/gen.sh` | write sets again, hands on hafts, blow check | `bash tools/anim/desk/gen.sh fuse_imp iron_bull` | `data/motions/foe_*.json`, findings |
+| `desk/show.py` | quickest look: stills of every clip | `python3 tools/anim/desk/show.py 8 fuse_imp` | `$DESK/p/h.png` |
+| `desk/trace.py` | what the game's player really does with a bone | `python3 tools/anim/desk/trace.py fen_lurker ambush 10 tail_1 body` | text |
+| `apart.py` | moves too like the waiting pose or each other (limit 21) | `python3 tools/anim/apart.py iron_bull` | text |
+| `desk/close.sh` | close film of every own move, up to five foes | `bash tools/anim/desk/close.sh g_1 antlion ice_eel` | `$DESK/films/g_1.mp4` |
+| `film/film.sh foes` | the game: every move with effects | `OUT=$DESK/films SMALL=1 PLAIN=1 OSTIUM_FLAT=1 bash tools/anim/film/film.sh foes r_x iron_bull,owner nave` (a part of a move's name as last word films that one) | film and log |
+| `desk/queue.sh` | many films, one after another | lines into `$DESK/queue_game.txt` / `queue_close.txt`, then `bash tools/anim/desk/queue.sh game` in the background (two hours at most, then start it again) | films, `queue_*.log` |
+| `desk/at.py` | moments of a close film on one sheet | `python3 tools/anim/desk/at.py g_1:0:2.3,2.7` | `$DESK/p/at.png` |
+| `film/moves.py`, `film/grid.py` | rows of pictures per move; real pixels | see `desk/GRADER_LOOK.md` | pictures |
+| `soft.py`, `short_way.py`, `feet_up.py` | used by the generators: no joint jumps; a hand turns the short way; legs of one piece keep their foot down | by themselves | |
+| graders | `art/process/GRADER_BRIEF.md` plus `tools/anim/desk/GRADER_LOOK.md` | two agents, kept | ledgers, copied to `docs/grades/` |
+
+**Reference piece.** `bash tools/anim/desk/gen.sh fuse_imp throne_lion` must leave `git diff --stat data/motions/foe_fuse_imp.json data/motions/foe_throne_lion.json` empty, and `python3 tools/anim/desk/show.py 8 fuse_imp throne_lion` must give the same picture as `docs/grades/reference_fuse_imp_throne_lion.png` (`cmp`).
 
 First import on a fresh machine: about 50 minutes for 30,000 files, and it begins again if it is stopped. Let it run (no time limit) before anything else; afterwards an import takes 15 seconds.
 

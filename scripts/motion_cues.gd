@@ -34,6 +34,35 @@ static func aimed(v: UiUnit) -> Array:
 	out.sort_custom(func(a, b): return absf(a.position.x - v.position.x) < absf(b.position.x - v.position.x))
 	return out
 
+## Who stands between it and the one it is meant for: what is thrown goes over them, what is stretched passes behind them (six rulers' chains and bolts went through the front rank, 2026-12-31).
+static func _between(v: UiUnit, t: UiUnit) -> Array:
+	return v.main.unit_views.values().filter(func(q): return is_instance_valid(q) and q.visible and q.side == t.side and q != t and absf(q.position.x - v.position.x) < absf(t.position.x - v.position.x) - 20.0)
+
+static func _over(v: UiUnit, t: UiUnit, from: Vector2, to: Vector2) -> Vector2:      # the highest point of its way, or INF where nobody is in it
+	var who := _between(v, t)
+	if who.is_empty():
+		return Vector2.INF
+	var top := minf(from.y, to.y)
+	for q in who:
+		top = minf(top, q.position.y + q.body_point().y - 120.0)
+	return Vector2(lerpf(from.x, to.x, 0.62), top - 46.0)
+
+static func _behind_row(v: UiUnit, side: String, L: Node, last := 5.0) -> Node:
+	var row: Array = v.main.unit_views.values().filter(func(q): return is_instance_valid(q) and q.side == side)
+	if row.is_empty():
+		return L
+	var par: Node = row[0].get_parent()
+	var first := 1 << 20
+	for q in row:
+		if q.get_parent() == par:
+			first = mini(first, q.get_index())
+	var n := Node2D.new()
+	par.add_child(n)
+	par.move_child(n, first)
+	n.global_transform = (L as CanvasItem).get_global_transform()
+	n.get_tree().create_timer(last).timeout.connect(func(): if is_instance_valid(n): n.queue_free())
+	return n
+
 static func fire(v: UiUnit, c: Dictionary) -> void:
 	if String(c.do) == "send":
 		send(v, c)
@@ -106,6 +135,14 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 			var many := c.has("every")
 			var off := Vector2(randf_range(-0.22, 0.22), randf_range(-0.18, 0.18)) * sz if many else Vector2.ZERO
 			var thick := (0.40 if many else 0.6) if String(c.do) == "smoke" else 0.8
+			if sz >= 100.0 and String(c.get("on", "")) != "foe":      # out of a mouth or a fist it comes thin and opens as it goes: one puff as wide as its head was a ball before its face (grader, eleven rulers, 2026-12-31)
+				var go := (way * float(c.get("go", 60.0))).rotated(randf_range(-0.2, 0.2) if many else 0.0)
+				var dir := go.normalized() if go.length() > 1.0 else Vector2(0, -1)
+				for j in (2 if many else 5):
+					var q := j / (1.0 if many else 4.0)
+					Elements.smoke(L, p + off * 0.4 + dir * sz * 0.16 * j, sz * lerpf(0.30, 0.72, q) * randf_range(0.85, 1.15), float(c.get("for", 1.3)) * lerpf(0.8, 1.1, q), Color(k, k.a * lerpf(0.95, 0.6, q)),
+						{"delay": 0.045 * j, "rise": (go * lerpf(1.25, 0.8, q)).rotated(randf_range(-0.22, 0.22)), "thick": float(c.get("thick", thick)) * 0.8, "from": 2.0, "flat": 0.8})
+				return
 			Elements.smoke(L, p + off, sz * randf_range(0.6 if many else 0.85, 1.2), float(c.get("for", 1.3)), k, {"rise": (way * float(c.get("go", 60.0))).rotated(randf_range(-0.28, 0.28) if many else 0.0), "thick": float(c.get("thick", thick)), "from": float(c.get("from", 1.0 if String(c.do) == "breath" else 5.0))})      # (it opens from a pip: a hard black star on the fire it came out of)
 		"splash":
 			Elements.splash(L, p, sz, way.x if absf(way.x) > 0.01 else v.facing, _wet(c), float(c.get("for", 0.92)))
@@ -139,7 +176,11 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"chips":      # ice
 			Elements.chips(L, p, n, hard, fy + 6.0, float(c.get("big", 0.8)), way.angle(), float(c.get("spread", 1.0)))
 		"spikes":
-			Elements.spikes(L, foot, sz, n, {"lean": v.facing * 0.3})
+			if foe != null:      # it comes up behind them, and only its low splinters before: over them it hid the hero and his name
+				Elements.spikes(_behind_row(v, foe.side, L, 2.5), foot + Vector2(0, -6), sz * randf_range(0.85, 1.1), n, {"lean": v.facing * randf_range(0.15, 0.4)})
+				Elements.spikes(L, foot + Vector2(randf_range(-26, 26), 3), sz * 0.34, 3, {"lean": v.facing * randf_range(0.2, 0.6), "delay": 0.05, "wide": 0.9})
+			else:
+				Elements.spikes(L, foot + Vector2(randf_range(-10, 10), 0), sz * randf_range(0.7, 1.15), randi_range(maxi(2, n - 3), n), {"lean": v.facing * randf_range(0.1, 0.5), "wide": randf_range(0.3, 0.55)})
 		"arc":      # lightning along itself, from here to a place `to` (rig px on the same bone)
 			var to := at(v, {"on": c.get("to_on", c.get("on", "floor")), "at": c.get("to", [0, 0])})
 			Elements.stroke(L, p, to, {"w": float(c.get("w", 1.8)), "forks": 2, "jag": 0.16, "last": float(c.get("for", 0.16))})
@@ -179,7 +220,8 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 		var foot: Vector2 = t.position + t.floor_point()
 		match String(c.what):
 			"fire":
-				Elements.fireball(L, from, to, secs, 58.0 * k, bool(c.get("black", false)))
+				var hi := _over(v, t, from, to)
+				Elements.fireball(L, from, to, secs, 58.0 * k, bool(c.get("black", false)), 36.0 if hi == Vector2.INF else maxf(36.0, (from.y + to.y) - 2.0 * hi.y))      # (the middle of its bow is pulled up twice as far as it goes)
 			"water", "venom":
 				var kind: Dictionary = _wet(c) if c.has("wet") else Elements.CLEAR if String(c.what) == "water" else Elements.VENOM
 				for j in 4:
@@ -199,7 +241,15 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 					Elements.lance(L, from, to + Vector2(randf_range(-12, 12), s * 34.0), secs, randf_range(46.0, 78.0) * k, s * 74.0 + float(c.get("high", -20.0)), 0.014 * j)
 			"lightning":
 				Elements.light(L, from.lerp(to, 0.5), "lightning", 2.4 * k, 1100.0, 0.22)
-				Elements.stroke(L, from, to, {"w": 4.0 * k, "jag": 0.075, "forks": 8, "last": 0.30, "delay": 0.04 * i})
+				# from one to the next, as lightning takes a row, and over whoever it is not meant for; one thick bar went through all four (2026-12-31)
+				var a := from if i == 0 else (line[i - 1] as UiUnit).position + (line[i - 1] as UiUnit).body_point() + Vector2(0, -34.0)
+				var hi := _over(v, t, from, to) if i == 0 else Vector2(lerpf(a.x, to.x, 0.5), minf(a.y, to.y) - randf_range(46.0, 78.0))
+				var w := maxf(1.7, 3.0 * k * pow(0.84, i))
+				if hi == Vector2.INF:
+					Elements.stroke(L, a, to, {"w": w, "jag": 0.12, "forks": 7, "last": 0.30, "delay": 0.04 * i})
+				else:
+					Elements.stroke(L, a, hi, {"w": w, "jag": 0.13, "forks": 4, "last": 0.30, "delay": 0.04 * i})
+					Elements.stroke(L, hi, to, {"w": w * 0.9, "jag": 0.13, "forks": 4, "last": 0.30, "delay": 0.04 * i})
 			"void":
 				SpellFx.fly(L, from, to, "void", k > 1.2)
 			"hurl":
@@ -209,7 +259,7 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 			"tether":      # "of" (TetherFx.LOOK), stays "hold" s, goes back in "home" s
 				var me := func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF
 				var it := func() -> Vector2: return t.core_point() + Vector2(0, float(c.get("low", 0.0))) if is_instance_valid(t) else Vector2.INF
-				Tether.cast(L, me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k, "brings": c.get("brings", false)})
+				Tether.cast(L if _between(v, t).is_empty() else _behind_row(v, t.side, L, secs + float(c.get("hold", 0.5)) + float(c.get("home", 0.25)) + 0.5), me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k, "brings": c.get("brings", false)})
 			"along":
 				if i == line.size() - 1:      # one thing runs down the whole line
 					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
@@ -226,25 +276,43 @@ static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, 
 ## Pieces of something thrown: each turns as it flies, casts its bit of dust when it strikes.
 static func _hurl(L: Node, from: Vector2, to: Vector2, secs: float, c: Dictionary, k: float) -> void:
 	var col := Color(String(c.get("col", "6b5a47")))
+	var hot := bool(c.get("hot", false)) or (col.r > 0.85 and col.g < 0.75)      # a coal, a rivet: it is seen by its own light, and as a streak
 	for i in int(c.get("n", 5)):
-		var s := randf_range(7.0, 15.0) * k * float(c.get("big", 1.0))
+		var s := randf_range(6.0, 14.0) * k * float(c.get("big", 1.0))
 		var P := Polygon2D.new()
-		var pts := PackedVector2Array()
-		var m := 6
-		for q in m:
-			pts.append(Vector2.from_angle(TAU * q / m + randf_range(-0.3, 0.3)) * s * randf_range(0.65, 1.1) * Vector2(float(c.get("long", 1.0)), 1.0))
-		P.polygon = pts
-		P.color = col.darkened(randf_range(0.15, 0.4))
-		var lit := Polygon2D.new()
-		lit.polygon = PackedVector2Array([pts[3], pts[4], pts[5], Vector2.ZERO])
-		lit.color = col.lerp(Color.WHITE, 0.25)
-		P.add_child(lit)
-		var ink := Line2D.new()
-		ink.points = pts
-		ink.closed = true
-		ink.width = 2.0
-		ink.default_color = Color(col.darkened(0.85), 0.95)
-		P.add_child(ink)
+		if hot:
+			var add := CanvasItemMaterial.new()
+			add.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			for q in [[s * 7.0, s * 0.85, Color(1.0, 0.32, 0.06, 0.55)], [s * 4.2, s * 0.42, Color(1.0, 0.72, 0.28, 0.95)], [s * 1.3, s * 0.5, Color(1.0, 0.95, 0.78, 1.0)]]:      # the glow it leaves, the light of it, its white heart
+				var l := Line2D.new()
+				l.points = PackedVector2Array([Vector2(-float(q[0]), 0), Vector2.ZERO])
+				l.width = float(q[1])
+				l.begin_cap_mode = Line2D.LINE_CAP_ROUND
+				l.end_cap_mode = Line2D.LINE_CAP_ROUND
+				l.gradient = Elements.ramp([Color(q[2], 0.0), Color(q[2], (q[2] as Color).a * 0.35), q[2]])
+				l.material = add
+				P.add_child(l)
+		else:      # broken, no two alike: long or flat, three faces, a dark edge only on the side away from the light. Six even corners and a black outline were pebbles and wooden nuts (six rulers, 2026-12-31)
+			var m := randi_range(4, 6)
+			var slim := Vector2(randf_range(1.0, 1.75) * float(c.get("long", 1.0)), randf_range(0.5, 0.85))
+			var pts := PackedVector2Array()
+			for q in m:
+				pts.append(Vector2.from_angle(TAU * (q + randf_range(-0.38, 0.38)) / m) * s * randf_range(0.6, 1.15) * slim)
+			P.polygon = pts
+			P.color = col.darkened(randf_range(0.22, 0.45))
+			var heart := Vector2(randf_range(-0.3, 0.3), randf_range(-0.25, 0.25)) * s
+			for q in m:
+				var face := Polygon2D.new()
+				face.polygon = PackedVector2Array([pts[q], pts[(q + 1) % m], heart])
+				var up_ := clampf(-((pts[q] + pts[(q + 1) % m]) * 0.5 - heart).normalized().y, -1.0, 1.0)
+				face.color = col.lerp(Color.WHITE, 0.10 + 0.16 * up_) if up_ > 0.0 else col.darkened(-up_ * 0.5)
+				P.add_child(face)
+				if up_ < 0.1:
+					var ink := Line2D.new()
+					ink.points = PackedVector2Array([pts[q], pts[(q + 1) % m]])
+					ink.width = 1.5
+					ink.default_color = Color(col.darkened(0.8), 0.8)
+					P.add_child(ink)
 		P.position = from
 		P.visible = false
 		L.add_child(P)
@@ -258,35 +326,42 @@ static func _hurl(L: Node, from: Vector2, to: Vector2, secs: float, c: Dictionar
 		tw.tween_callback(P.show)
 		tw.tween_method(func(u: float) -> void:
 			P.position = a.lerp(b, u) - Vector2(0, 4.0 * up * u * (1.0 - u))
-			P.rotation = spin * u * secs * 2.0, 0.0, 1.0, secs)
+			P.rotation = ((b - a) - Vector2(0, 4.0 * up * (1.0 - 2.0 * u))).angle() if hot else spin * u * secs * 2.0, 0.0, 1.0, maxf(0.05, secs - late))      # those that leave late fly faster: all of it arrives with the blow
 		tw.tween_callback(func() -> void:
-			ElemFx.shards(L, b, col, 3, {"dir": -PI / 2, "spread": 1.4, "vmin": 60.0, "vmax": 220.0, "smin": 2.0, "smax": 5.0}))
+			if hot:
+				Elements.sparks(L, b, 5, b.y + 60.0, 0.6, Vector2(0, -1), Color("ffb060"))
+			else:
+				ElemFx.shards(L, b, col, 3, {"dir": -PI / 2, "spread": 1.4, "vmin": 60.0, "vmax": 220.0, "smin": 2.0, "smax": 4.0}))
 		tw.tween_callback(P.queue_free)
 
 ## Breath, steam, reek: it rolls over them and past, thick in the middle, torn at its front.
 static func _gust(L: Node, from: Vector2, to: Vector2, secs: float, of: String, k: float) -> void:
 	var col: Color = {"steam": Color(0.84, 0.86, 0.87, 0.60), "cold": Color(0.80, 0.90, 0.95, 0.34), "fume": Elements.FUME, "smoke": Color(0.20, 0.18, 0.17, 0.66), "dust": Color(0.55, 0.48, 0.39, 0.5), "void": Color(0.10, 0.075, 0.14, 0.8), "spores": Color(0.62, 0.60, 0.30, 0.42)}.get(of, Elements.STEAM)
 	var way := to - from
-	for i in 9:
-		var u := i / 8.0
-		var side := way.orthogonal().normalized() * randf_range(-34.0, 34.0) * (0.3 + u) * k
-		Elements.smoke(L, from + side * 0.2, lerpf(90.0, 210.0, u) * k * randf_range(0.85, 1.15), secs * 2.2 + 0.5, col, {"delay": secs * 0.55 * u, "rise": (way * randf_range(0.80, 1.25) + side) / (secs * 2.2 + 0.5) * 1.35, "from": 1.0 + 3.0 * u, "thick": 0.75})
+	way.y += 34.0      # it is heavy, and rolls in low: breast high, not over their faces
+	for i in 15:
+		var u := i / 14.0
+		var side := way.orthogonal().normalized() * randf_range(-40.0, 40.0) * (0.15 + u) * k
+		Elements.smoke(L, from + side * 0.15, lerpf(44.0, 168.0, pow(u, 1.3)) * k * randf_range(0.8, 1.2), secs * 2.2 + 0.5, Color(col, col.a * lerpf(0.9, 0.62, u)), {"delay": secs * 0.6 * u, "rise": (way * randf_range(0.70, 1.28) + side) / (secs * 2.2 + 0.5) * 1.35, "from": 1.0 + 3.0 * u, "thick": 0.6, "flat": 0.72})
 
 ## Something runs over the floor from its foot to theirs, and is under each of them as it passes.
 static func _along(L: Node, from: Vector2, to: Vector2, secs: float, of: String, k: float, c: Dictionary) -> void:
-	var n := clampi(int(from.distance_to(to) / 62.0), 3, 16)
+	var burning := of in ["fire", "black"]
+	var n := clampi(int(from.distance_to(to) / (21.0 if burning else 62.0)), 3, 44 if burning else 16)      # fire runs as one front, low and lying over; sixty points apart they were a row of camp fires (2026-12-31)
 	for i in n + 1:
 		var u := float(i) / n
 		var p := from.lerp(to, u) + Vector2(randf_range(-9, 9), randf_range(-7, 9))
 		var s := k * lerpf(0.65, 1.15, u)
 		match of:
 			"fire", "black":
-				_flame(L, p, 86.0 * s * randf_range(0.8, 1.2), 0.55, Vector2.ZERO, of == "black")
-				Elements.embers(L, p, 4, 0.7, Vector2(0, -1), 40.0)
+				_flame(L, p + Vector2(0, randf_range(-4, 5)), s * (randf_range(34.0, 58.0) if i % 4 else randf_range(66.0, 92.0)), randf_range(0.34, 0.66), Vector2(signf(to.x - from.x) * 0.25, 0.0), of == "black", 0.15, false, signf(to.x - from.x) * randf_range(0.25, 0.6))
 				if i % 3 == 0:
+					Elements.embers(L, p, 3, 0.7, Vector2(0, -1), 40.0)
+				if i % 9 == 0:
 					Elements.light(L, p, "fire", 1.3, 420.0, 0.3)
 			"ice":
-				Elements.spikes(L, p, 74.0 * s, 4, {"lean": signf(to.x - from.x) * 0.45, "hold": 0.35})
+				if i % 3 != 1:      # here a clump, there one splinter, there only rime: the same four crystals every step were a fence
+					Elements.spikes(L, p + Vector2(randf_range(-14, 14), 0), s * (randf_range(54.0, 84.0) if i % 3 == 0 else randf_range(24.0, 42.0)), randi_range(3, 5) if i % 3 == 0 else randi_range(1, 2), {"lean": signf(to.x - from.x) * randf_range(0.25, 0.7), "hold": randf_range(0.18, 0.42), "wide": randf_range(0.3, 0.62)})
 				Elements.smoke(L, p, 90.0 * s, 0.8, Elements.COLD, {"flat": 0.5})
 			"water":
 				Elements.crown(L, p, 104.0 * s, 0.0, _wet(c))

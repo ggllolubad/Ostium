@@ -1,0 +1,535 @@
+{
+ "drowned_king": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "Gorge on the Court, 22.3-23.3 s (670-700): he eats out of an empty hand, so the idea is not clear; for_now"
+  ],
+  "effects_faults": [
+   "Crown of Tides, 2.6-2.8 s (79-85): the thrown water is a row of repeated see-through ovals, like fish scales; one longer body with a torn front [S6]",
+   "Crown of Tides 2.9 s (87), Long Backhand 15.8 s (475): a flat-topped glassy splash appears at once on them [S6]",
+   "Gorge, 22.9-23.3 s (688-700): dark red chips with outlines in the hand read as splinters, and the heal is a scatter of pale green dots; blood drops alone, and a heal that rises softly from him [S7]"
+  ],
+  "touch_ups": [
+   "Sceptre Backhand: the water brushes the Knight's helm",
+   "Long Backhand: the dip wets the Knight's heel"
+  ],
+  "film": "i2_king.mp4; i4_king.mp4 for Sceptre Backhand",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "Gorge on the Court",
+    "drawing": "nothing was drawn for him to hold",
+    "needs": "a small limp courtier or a fish as a piece of its own in the far hand",
+    "way_round": "turn the back of the hand to us and bring it up behind beard and chin, so the palm is never seen; head down twice over it, drops falling",
+    "granted": false
+   }
+  ]
+ },
+ "bell_below": {
+  "figure": "A-",
+  "effects": "B",
+  "figure_faults": [],
+  "effects_faults": [
+   "Reaching Dead, 35.6-36.5 s (1068-1096): the weed reads as a thorny branch, its square end stands off the fingers, and it lies straight across three heroes as it pulls [S5]",
+   "The Clapper Wakes, 51.8-52.6 s (1554-1578): what breaks off reads as green glass pebbles with black outlines [S7]",
+   "Toll 32.7 s (980), Swing 39.3 s (1179): the glassy splash block [S6]"
+  ],
+  "touch_ups": [
+   "Low Hum is still a small movement"
+  ],
+  "film": "i2_sleeper.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "mother_of_brine": {
+  "figure": "A-",
+  "effects": "B",
+  "figure_faults": [],
+  "effects_faults": [
+   "Bear a Daughter, 27.5-27.9 s (826-838): a dark puff on her own face as she gives birth [S2]",
+   "Devour the Weak, 46.2-46.6 s (1387-1400): the weed is a hose with a blunt end, laid over Bulwark [S5]",
+   "Lullaby, 30.6-32.5 s (918-976): her song is a still white patch beside her hand, not at her mouth; start it at the lips and let it roll low to them",
+   "Lullaby, Cradle Song, at the hit: the glassy splash block [S6]"
+  ],
+  "touch_ups": [
+   "Embrace: her arms shut on her own small siren while the water takes Bulwark",
+   "Devour the Weak: the hand stops short of him, the weed does the reaching"
+  ],
+  "film": "i2_king.mp4 (second half); i4_mother.mp4 for Cradle Song",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "riven_jarl": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "Open the Fissure, 10.4 s (312) and 11.2-11.5 s (337-344): the axe cuts through Bulwark's door on the way down and again on the way up, though the blow is in the floor; pull the haft in before it turns, both ways. Keys"
+  ],
+  "effects_faults": [
+   "Riven Cleave, Open the Fissure, Burns and Freezes, at the hit (62, 331, 976): four equal yellow balls, wooden-looking strokes, a clot of beads [S1]",
+   "Hoarfrost Crown, 6.3-6.5 s (189-195): the breath is a fat white cigar from his fist [S3]",
+   "Burns and Freezes, 31.6-32.0 s (948-960): a fireball, then steam, hide chest and beard; halve both",
+   "The Split, 22.1-22.5 s (664-674): a small campfire in a smoke ball hangs on the fist; let it run down the arm and out by 670",
+   "Shatter, 15.4 s (461): the shards are the same cut crystal three times; three shapes, one with seat wood"
+  ],
+  "touch_ups": [],
+  "film": "i1_jarl.avi",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "sleeper_under_the_hold": {
+  "figure": "A-",
+  "effects": "B",
+  "figure_faults": [],
+  "effects_faults": [
+   "Slow Breath 3.4-3.6 s (102-108), Breath of the Old Ice 27.3-27.6 s (818-828): the breath is a white ball wider than her head, and hides face and front hero [S3]",
+   "Burning Gust, 19.2-19.5 s (575-585): a black bar of smoke over her face and straight through all four; three separate candle flames on the chest [S4]",
+   "Burning Gust, Slow Breath, at the hit: four equal yellow balls [S1]",
+   "Settle in the Ice, 11.6-12.3 s (348-370): a fence of the same crystal hides the whole underside and her name [S8]",
+   "The Adit Opens, 8.1-8.4 s (242-252): a dark purple puff over the chest [S2]"
+  ],
+  "touch_ups": [
+   "Slow Breath: the chest rises only about 7 px"
+  ],
+  "film": "i2_sleeper.mp4 (first half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "firstbreaker": {
+  "figure": "B+",
+  "effects": "B-",
+  "figure_faults": [
+   "Hoist Chain, 12.4-13.3 s (372-400): one pull only; he hauls hand over hand, so two or three. Keys",
+   "Hoist Chain: the chain lies in an open palm; for_now"
+  ],
+  "effects_faults": [
+   "Send Them Down 2.2-3.2 s (67-95), Frost from the Rim 19.3-19.8 s (578-594) in j_first.mp4: pale see-through yellow fire behind him. That film is older than the mended fire: film both again before mending",
+   "Heat Rolls Up, 2.7-3.2 s (81-97, k_first2.mp4): a round black ball hides his hand and the front hero [S3]",
+   "Hoist Chain: the chain lies straight across three heroes; no hook [S5]",
+   "Out of the Shaft 3.2 s (95, k_first.mp4), Heat Rolls Up, Frost from the Rim, at the hit: equal yellow balls [S1]",
+   "Out of the Shaft, 3.1 s (92): the fire along the floor is a few separate campfires [S9]"
+  ],
+  "touch_ups": [
+   "Pick Over the Rim: the pick crosses his face for one frame"
+  ],
+  "film": "j_first.mp4; k_first.mp4 for Out of the Shaft, k_first2.mp4 for Heat Rolls Up",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "Hoist Chain",
+    "drawing": "the far hand was drawn open",
+    "needs": "a hand that closes round a chain",
+    "way_round": "pass the chain behind the fingers (start it at the wrist, under the hand's layer), so that the hand lies over it",
+    "granted": false
+   }
+  ]
+ },
+ "anvil_titan": {
+  "figure": "A-",
+  "effects": "B",
+  "figure_faults": [],
+  "effects_faults": [
+   "Plasma Furnace, 41.5-41.9 s (1245-1255): the smoke of the thrown fire hides head and chest, and fire and bolts go straight through four heroes [S4]",
+   "Plasma Furnace, 40.6-42.4 s (1217-1273): an upright campfire stands on the belly; show it inside the door, flat to the opening",
+   "Full Blow 34.0 s (1020), Every Blow Is Plasma 53.5 s (1606): a yellow ball over hammer and anvil hides the contact; sparks and a flash only",
+   "Rivet, 49.7 s (1491): the rivet is a tan polygon with a black outline, like a wooden nut; a glowing streak [S7]",
+   "All fire hits: yellow balls and beads [S1]"
+  ],
+  "touch_ups": [
+   "Tap the Anvil: the hammer covers part of the visor between taps",
+   "Full Blow: a few sparks hang where the arm was"
+  ],
+  "film": "i2_first.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop); not filmed again since the thrown fire's tail was shortened"
+ },
+ "crucible": {
+  "figure": "A-",
+  "effects": "B",
+  "figure_faults": [],
+  "effects_faults": [
+   "Wave of Bronze, 2.0-2.4 s (58-73): the top of the pour is cut off straight under the rim; tuck it behind the lip",
+   "Skimming Rod, 5.7-6.0 s (172-180): the ladle comes up empty, then a gout larger than its cup appears; keep metal in the cup until it is thrown",
+   "Skimming Rod, 6.3-6.6 s (188-198): flat yellow crumbs lie on the floor beside the mould; the same metal as the flood, or none",
+   "The Fused Chains Spark, 18.2-18.5 s (547-554): one thick white bar through all four heroes [S4]",
+   "Sparks Down the Stream, 12.2 s (367): an orange ball with a black tail from a stream of bronze; drop that send [S4]",
+   "Wave of Bronze, Sparks, at the hit: yellow balls [S1]"
+  ],
+  "touch_ups": [
+   "Sparks Down the Stream: the pot's three jumps are small"
+  ],
+  "film": "m_crucible.mp4",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "storm_catcher": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "He Lets Go, 21.1-22.3 s (632-670): the loosed cables are stiff rods, one stands up from his fist like a club; for_now"
+  ],
+  "effects_faults": [
+   "Heave on the Cables 5.1-5.4 s (153-160), He Lets Go 21.1-21.4 s (635-642): a thick white bar, not a stroke, straight through four heroes [S4]",
+   "He Lets Go, 21.0 s (632): a black smoke bar leaves his face, and a white tangle hides his legs until 648; drop the thrown fire, halve the arcs [S4]",
+   "Spark Down the Cable, 10.1-10.3 s (302-309): the bolt ends square in the air beside the fist, with a smoke crumb under it [S4]",
+   "Heave, Spark, He Lets Go, at the hit: yellow balls for a storm [S1]"
+  ],
+  "touch_ups": [
+   "Lean Back and He Lets Go: the spark runs beside the near cable, not on it"
+  ],
+  "film": "m_storm2.mp4",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "He Lets Go",
+    "drawing": "each cable is one stiff picture",
+    "needs": "cables in six or more links, or a soft line",
+    "way_round": "hide both painted cables once the hands open and draw them as tethers of kind 'cable' from coil to fist (TetherFx has it); they hang and lag by themselves",
+    "granted": false
+   }
+  ]
+ },
+ "simmering_matron": {
+  "figure": "A-",
+  "effects": "B-",
+  "figure_faults": [],
+  "effects_faults": [
+   "Scalding Wave, 2.5-2.7 s (74-80, k_matron.mp4): the water is a flat-topped slab, the same shape four times [S6]",
+   "Hand of the Pool, 2.7-2.9 s (80-86, m_mat1.mp4): the hand sinks into a flat disc like a dish; break it into the splash instead",
+   "Sweep the Rim, 21.3 s (638): what flies off the rim reads as white paper stones [S7]",
+   "Boil Over 2.9-3.4 s (86-102, m_mat2.mp4), Seethe 25.7-26.2 s (771-787): a white ball before the bath hides arm and front hero [S3]",
+   "Taste the Broth, 18.4-19.0 s (553-571): a white patch on her breast; let it rise off the water behind the arm",
+   "Boil Over, Sweep, Seethe, at the hit: yellow balls of fire out of hot water [S1]",
+   "All moves: the steam painted into her picture has hard outlines and stands still beside moving steam; take it out of the layer (needs a drawing; effects get no 'for now')"
+  ],
+  "touch_ups": [],
+  "film": "k_matron.mp4; m_mat1.mp4 for Hand of the Pool, m_mat2.mp4 for Boil Over",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "best_families": {
+  "figure": "B+",
+  "effects": "B-",
+  "figure_faults": [
+   "A Bather Falls Out, 1.9-2.0 s (57-60, m_fam.mp4): an arm snaps from behind the stool to the little bather's chin in three frames; spread it over eight. Keys",
+   "A Dozen Arms, 33.7-34.7 s (1012-1040, k_matron.mp4): the towel pulls and the heap does not; lean it back in turn, 15-20 px. Keys"
+  ],
+  "effects_faults": [
+   "Steam of the Seventh Pool, 47.1-48.9 s (1414-1466): steam hides two faces and the cup for almost two seconds [S3]",
+   "A Bather Falls Out, 2.2-2.7 s (67-80): a violet-black smudge on the old man's belly [S2]",
+   "A Dozen Arms, 33.7-34.7 s: the towel lies across three heroes as it pulls [S5]",
+   "Complaint, 40.9 s (1227): the wine starts as a ball larger than the cup; start it at the lip",
+   "A Bather Falls Out, 2.3-3.1 s: a white puff on the middle of the heap; put it behind",
+   "Steam, Surge, at the hit: yellow balls, splash block [S1, S6]"
+  ],
+  "touch_ups": [],
+  "film": "k_matron.mp4 (second half); m_fam.mp4 for A Bather Falls Out",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "great_copper": {
+  "figure": "B+",
+  "effects": "B-",
+  "figure_faults": [
+   "The Seams Split, 10.5-11.9 s (316-358): the men's bodies slide, their heads do not; for_now",
+   "Bank the Firebox, 25.2-26.5 s (756-795): the door never shuts, so the move cannot be told; for_now"
+  ],
+  "effects_faults": [
+   "The Valve Lifts, 2.6-2.9 s (78-88): a white cloud larger than the boiler's top in one piece; hides the valve that lifts [S3]",
+   "The Seams Split, 10.9-11.2 s (326-336): steam ball in front [S3]; the torn copper reads as brown pebbles [S7]",
+   "Rake the Coals, 18.9 s (566), Shovel 22.3 s (670): the coals are orange pebbles with black outlines; glowing streaks [S7]",
+   "Bank the Firebox, 25.7-26.5 s (770-795): a black ball sits over the men and the fire; thin ash, low [S3]",
+   "Weeping Seams, 29.0-29.2 s (870-877): the splash block on all four at once [S6]",
+   "Valve, Seams, Rake, Shovel, at the hit: yellow balls; for steam the element is wrong as well [S1]"
+  ],
+  "touch_ups": [],
+  "film": "q_copper.mp4 (first half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "The Seams Split",
+    "drawing": "the stokers' heads are painted on the wall behind their bodies",
+    "needs": "each stoker whole, head and body, as his own piece",
+    "way_round": "leave the stokers still and let only the attendant on the ladder flinch; the eye is on the seams",
+    "granted": false
+   },
+   {
+    "move": "Bank the Firebox",
+    "drawing": "no firebox door that shuts",
+    "needs": "a door leaf on a hinge",
+    "way_round": "turn the piece called door by its hinge edge in front of the opening as far as it covers it, and dim the fire to a red line behind",
+    "granted": false
+   }
+  ]
+ },
+ "burning_lung": {
+  "figure": "B+",
+  "effects": "B-",
+  "figure_faults": [
+   "The Tongue, 47.2-47.8 s (1417-1433): the tongue leaves a mouth that stays shut; open the jaw first. Keys, and for_now for what is behind the jaw",
+   "Inhale, The Last Inhale: the sac only shifts, it does not fill; for_now"
+  ],
+  "effects_faults": [
+   "Exhale 37.5-37.9 s (1124-1136), The Last Breath 60.5-60.8 s (1814-1824): a second burst goes off at the feet and hides names and life [S10]",
+   "The Tongue: a plain pink tube, blunt end before the lip, straight across three heroes [S5]",
+   "Burning Breath, 51.0-51.4 s (1531-1541): a black and a green ball of smoke stand before the mouth, fire under them [S3]",
+   "The Last Inhale, 56.9-57.8 s (1706-1734): two separate campfires on the back; let the cracks glow",
+   "Exhale, Burning Breath, Last Breath, at the hit [S1]"
+  ],
+  "touch_ups": [],
+  "film": "q_copper.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "The Tongue",
+    "drawing": "the inside of the mouth is not painted",
+    "needs": "a gullet and a tongue root behind the lower jaw",
+    "way_round": "a dark patch behind the jaw layer as a small mend, and the tongue drawn behind the lower lip",
+    "granted": false
+   },
+   {
+    "move": "Inhale, The Last Inhale",
+    "drawing": "one sac of one size",
+    "needs": "a sac that fills",
+    "way_round": "light it from within in rising steps (the glow cue) while the whole figure rises off its elbows: the breath is then told by light and height",
+    "granted": false
+   }
+  ]
+ },
+ "owner": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "The Lamp Drops, 21.1 s (633): the lamp leaves a closed fist; for_now",
+   "The Owner's Due, 11.3-12.1 s (340-362): he looks at an empty hand. I said before that the watch needs a drawing; the rig has a piece called watch. Bring the hand under it and lift it with the hand. Keys"
+  ],
+  "effects_faults": [
+   "The Owner's Due, 13.1-13.5 s (394-404): a flat green ball hides his arm and the front hero [S3]",
+   "Call the Shift, 8.9-9.8 s (268-293): a green ball over his own face [S3]; violet smudge at the belt [S2]",
+   "Lift to the Chest, 2.0-2.7 s (61-80, u_own3.mp4): chain straight across three heroes, comes back empty [S5]",
+   "The Lamp Drops, 21.6 s (648): black ball at his arm [S3]; 22.6 s (677) the lamp is there again in one frame",
+   "Both Hands Down, 17.5-17.8 s (525-535): three campfires, one on his own face [S9]",
+   "Lift, Both Hands, Lamp, at the hit [S1]"
+  ],
+  "touch_ups": [],
+  "film": "p_owner.mp4; u_owner.mp4 for Backhand, u_own3.mp4 for Lift to the Chest",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop); Call the Shift, The Owner's Due, Both Hands Down and The Lamp Drops as they stand in the later u_owner.mp4",
+  "for_now": [
+   {
+    "move": "The Lamp Drops",
+    "drawing": "the lamp hand is only drawn as a fist",
+    "needs": "an open hand",
+    "way_round": "turn the fist over (the back of it up) as the lamp slides out below, fast, so that no finger is seen",
+    "granted": false
+   }
+  ]
+ },
+ "powder_mill": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "The Horse Kicks, 27.9-28.3 s (836-849): the square cut end of the foreleg shows above the knee; for_now"
+  ],
+  "effects_faults": [
+   "Powder in the Air, 32.1-32.5 s (964-974): a flat green ball hides Bulwark and the horse's head [S3]",
+   "The Full Turn 44.0 s (1321), The Horse Kicks 28.6 s (858): broken stone reads as grey paper polyhedra [S7]",
+   "The Trough Flashes, 47.6-47.9 s (1427-1437): the thrown fire's black tail covers the horse [S4]",
+   "Sparks off the Tyre, 35.9 s (1078): single small campfires far apart [S9]",
+   "Sparks, Full Turn, Trough, at the hit [S1]; The Trough Flashes also bursts at the feet [S10]"
+  ],
+  "touch_ups": [],
+  "film": "p_owner.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "The Horse Kicks",
+    "drawing": "the foreleg ends in a flat edge at the knee",
+    "needs": "a leg with a rounded knee that overlaps",
+    "way_round": "fold the knee less and raise the whole forehand more, so the joint stays closed",
+    "granted": false
+   }
+  ]
+ },
+ "saint_unending": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "Martyr's Gaze, 6.9-8.3 s (206-248): nobody can tell that she looks; for_now"
+  ],
+  "effects_faults": [
+   "Hollow Flame, 10.9 s (326): the thrown hole bends Bulwark and his door [S11]",
+   "Hollow Flame, 10.9-11.4 s (326-342): a smudge before her face and a row of little grey puffs in the air [S4]",
+   "Pyre of the Faithful 2.4-2.6 s (71-77), The Black Pyre 22.0 s (659): the black fire along the floor reads as cut paper figures [S9]",
+   "Pyre, Hollow Flame, The Black Pyre, at the hit: orange balls from a black fire [S1]",
+   "Chains of Devotion, 14.5-15.2 s (434-456): chain straight across three heroes [S5]",
+   "Unending Prayer, 18.1-18.8 s (542-564): violet smudge on her breast [S2]",
+   "Martyr's Gaze: nothing leaves her, and nothing reaches them but a grey mist at the feet; one thin line of dark from the eye"
+  ],
+  "touch_ups": [],
+  "film": "u_saint.mp4 (first half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "Martyr's Gaze",
+    "drawing": "her eyes are drawn shut",
+    "needs": "open eyes, as a second eye layer",
+    "way_round": "head down and turned to them, held still, while a slit of violet light opens along the painted lid and the halo dims",
+    "granted": false
+   }
+  ]
+ },
+ "iron_bull": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "Iron Weight, 4.8-5.2 s (143-155, u_bull2.mp4): the cut top of the foreleg shows before the shoulder; half the lift. Keys",
+   "Iron Weight: the hooves never leave the bricks; for_now"
+  ],
+  "effects_faults": [
+   "The Bellow, 35.8-36.2 s (1075-1085): a black ball as high as the bull hides its head and Bulwark [S3]",
+   "The Bellow, The Seams Split, at the hit: orange balls from a black fire [S1]",
+   "The Seams Split, 45.2-46.1 s (1356-1384): six equal violet candles on the back; join them along two seams",
+   "Ram 2.0 s (61), Snapped Horn 31.9 s (956): scraps read as grey pebbles [S7]",
+   "Stoke the Hearth, 41.6-42.5 s (1249-1277): the same flame four times in the arches"
+  ],
+  "touch_ups": [
+   "Snapped Horn: the head swings out of reach, the scraps carry the blow"
+  ],
+  "film": "u_saint.mp4 (second half); u_bull2.mp4 for Ram and Iron Weight",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "Iron Weight",
+    "drawing": "the forelegs are painted in one piece with the hearth",
+    "needs": "forelegs of their own, jointed at shoulder and knee",
+    "way_round": "what stands there now: the head thrown up and the weight coming down, hooves still, with half the lift so that no edge shows. It read to me; it needs a second way tried",
+    "granted": false
+   }
+  ]
+ },
+ "stilled_college": {
+  "figure": "B+",
+  "effects": "B-",
+  "figure_faults": [
+   "The Vote 2.1-2.5 s (62-76), Forest of Arms 9.7 s (290), The Wave Breaks 16.7-17.7 s (500-530), The Motion Carried 21.2-22.5 s (636-674): the mace stands by itself, its hand has let go; keep that arm out of the wave and the hand on the shaft. Keys",
+   "Point of Order, 5.9-7.1 s (176-214): the one who points cannot be found; lift him clear, arm straight, hold; the mace three times as high. Keys"
+  ],
+  "effects_faults": [
+   "Enter It in the Minutes, 13.2-14.2 s (396-426): a round white glow in the middle of the crowd [S3]; fence of crystals over the front bench [S8]",
+   "The Motion Carried, 22.5-22.8 s (674-684): fog ball, then thick white bars through all four [S3, S4]",
+   "Point of Order, 6.8 s (204): the lances start at a face that is not the speaker's; start them at his hand",
+   "The Vote, 2.7-3.0 s (82-89): the bolt starts inside a fog patch, at no hand"
+  ],
+  "touch_ups": [],
+  "film": "r_stilled_college.mp4 (first half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "great_refractor": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "Counterweight, 44.7-45.1 s (1342-1352): at the blow the weight is gone behind the tube; stop it at about -25 degrees instead of -54. Keys",
+   "All sightings, 27.8-28.9 s, 37.1 s, 41.1 s, 47.5 s: eye and eyepiece do not meet, hands hold air; set the man's height and lean for each. Keys"
+  ],
+  "effects_faults": [
+   "Sighted: Rank 2-4, Cracked Lens: Rear, 33.0, 37.1, 41.3, 53.7 s (992, 1114, 1239, 1612): the light goes straight through those in front [S4]",
+   "Sighted (all): what leaves a lens should be a beam, not a jagged bolt; as it is, it is the Storm Catcher's stroke",
+   "Cracked Lens, 48.7 s (1460): arcs on the tube are tied to nothing; along the painted cracks",
+   "Counterweight, 44.9 s (1346): grey pebbles start above the tube [S7]"
+  ],
+  "touch_ups": [],
+  "film": "r_stilled_college.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "leviathan_ice": {
+  "figure": "B-",
+  "effects": "B-",
+  "figure_faults": [
+   "The Jaw Breaks Through 6.8-7.2 s (205-216), Sound the Depths 11.0-12.7 s (330-380), Breach 14.0-14.8 s (420-445): sunk under the ice, its throat and cut-off neck hang below the floor, over the name and the life bar. Cut the picture at the ice line. Engine (a mask at the ground) or keys (sink less)",
+   "Swallow Whole, 21.3-22.2 s (640-665): it never shuts its mouth on anyone; the piece skull must come down on the piece jaw at the blow. Keys",
+   "Swallow Whole, 21.8-22.3 s (655-670): lifted, the throat sac floats and the square end of the neck shows over the ice; lift less. Keys",
+   "White Breath 2.0-4.0 s, Draw Breath 24.0-25.5 s, The Sea Freezes 26.5-29.8 s: the same open-mouthed pose within a few px; in with the head back, out with the head low. Keys"
+  ],
+  "effects_faults": [
+   "White Breath, 3.1-3.6 s (92-108): a white ball in the jaws, wider than they are [S3]",
+   "The Jaw 7.8-8.3 s (233-249), Sound the Depths 11.6-12.5 s (348-374), The Sea Freezes 28.9-29.8 s (866-894): a fence of the same crystal; in The Sea Freezes it hides all four heroes, names and life for a second [S8]",
+   "Breach 15.7-16.5 s (472-494), Swallow Whole 21.4-21.6 s (641-648): glassy splash blocks that hang down over the life bars [S6]",
+   "Draw Breath, 24.9-25.9 s (748-776): dark smudge at the jaw [S2]; the air drawn in is violet dashes; white snow dust",
+   "At the hit: wooden and steel-grey strokes as tall as the heroes, beads [S1]"
+  ],
+  "touch_ups": [],
+  "film": "r_leviathan_ice.mp4 (first half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ },
+ "the_broadside": {
+  "figure": "C+",
+  "effects": "C+",
+  "figure_faults": [
+   "Reload, 40.0-42.5 s (1200-1275): nothing that can be seen moves; guns in, three strokes of the piece rammer over 40 px, guns out. Keys",
+   "Plug the Shot-Holes, 58.3-60.2 s (1748-1807): no mallet, no lid comes down; swing the six lids shut (they are pieces), one after another. Keys",
+   "Full Broadside 35.6-36.5 s (1068-1095), Port Battery 44.9-45.2 s (1348-1356): the recoil is a few px and lies under the fire; 30 px back at once, 20 frames out again. Keys",
+   "Swivel Gun, 48.9-49.9 s (1468-1496): the man on the ladder does not aim, and no gun can be told in his hands. Aim: keys; the gun: for_now"
+  ],
+  "effects_faults": [
+   "Port Battery, 45.2 s (1357): the heroes bleed while the shot is still at the ship; flight time and impact must meet, as in Full Broadside",
+   "Full Broadside 36.6-37.0 s (1097-1108), Every Gun 53.7-54.0 s (1611-1619): four fireballs at the feet hide names and life [S10]",
+   "All guns: the muzzle fire is a round yellow ball larger than the gunport; a short flat jet from each muzzle, then grey smoke along the floor",
+   "All guns: the balls are black coals with facets and outlines [S7]",
+   "Every Gun at Once, 53.3-54.2 s (1600-1626): the ship is gone in fire and smoke for a second; halve it, behind the hull",
+   "Every Gun, 53.5 s (1606): a bar of thrown fire through all four as well [S4]",
+   "Plug the Shot-Holes, 59.9-60.7 s (1798-1820): a fence of crystals; the move is oakum and lead [S8]",
+   "Reload, 42.3 s (1268): violet smudge on the deck [S2]"
+  ],
+  "touch_ups": [],
+  "film": "r_leviathan_ice.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "Swivel Gun",
+    "drawing": "no swivel gun that can be told in his hands",
+    "needs": "a small gun on a fork, with a tiller to aim it",
+    "way_round": "use the piece spar or linstock over the rail as the barrel, he bends to it and holds for half a second, and the shot leaves its end",
+    "granted": false
+   }
+  ]
+ },
+ "confessor": {
+  "figure": "B+",
+  "effects": "B",
+  "figure_faults": [
+   "Then Burn, 19.3-20.2 s (580-606): the hand should close as on a snuffer; it lies open and still while the roof burns; for_now"
+  ],
+  "effects_faults": [
+   "Then Burn, 19.9 s (596): the thrown hole bends his own booth door and the heroes [S11]; 20.1-20.3 s (603-610): orange balls from a black fire [S1]",
+   "To the Grille, 1.9-2.8 s (57-85): the rope lies straight across three heroes, and ends above his fingers, not in them [S5]",
+   "The Charred Hand, 9.0-9.2 s (271-277): a violet burst at the feet hides name and life [S10]; what flies is one black blot",
+   "Call a Penitent, 6.1 s (184): dark smudge with gold dots over his own face [S2]",
+   "Penance, Then Burn, The Penitents Whisper: the black fire on the floor reads as small cut paper figures [S9]"
+  ],
+  "touch_ups": [
+   "Call a Penitent: the bell pull now shows; he could turn to it a little more"
+  ],
+  "film": "u_confessor.mp4 (first half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
+  "for_now": [
+   {
+    "move": "Then Burn",
+    "drawing": "the hand is drawn open only",
+    "needs": "a hand that closes",
+    "way_round": "turn the hand over on the beads so that the back covers the fingers, and press it down on the penitent's head as the fire goes up",
+    "granted": false
+   }
+  ]
+ },
+ "last_hour": {
+  "figure": "B+",
+  "effects": "B-",
+  "figure_faults": [
+   "Strike the Hour 30.4 s (911), The Chime 36.8 and 37.2 s (1104, 1116), Midnight 51.5 s (1546): the hammer now goes the right way, but stops about 20 px short of the bell and the sparks stand in the gap; turn it further than 21 degrees until iron meets iron. Keys",
+   "Wind the Spring, 45.6-46.7 s (1368-1400): he holds one hand up and turns nothing; that hand on the gear, two half turns with it, the weights rising on each. Keys"
+  ],
+  "effects_faults": [
+   "Stop All Clocks 41.5-41.9 s (1246-1256), Midnight 51.7-52.0 s (1551-1560): a fog ball, then thick white bars, hide man, dial and heroes [S3, S4]",
+   "Pendulum, 34.4-34.7 s (1033-1040): the bar goes through the two front heroes it is not meant for [S4]",
+   "Midnight, 51.9-52.7 s (1558-1580): a fence of the same crystal hides all four, names and life [S8]",
+   "Strike the Hour, 30.5 s (916): grey-white stones with black outlines fly off the bell [S7]",
+   "Strike, Midnight: sparks are wide cream strips, like paper [S12]"
+  ],
+  "touch_ups": [],
+  "film": "u_confessor.mp4 (second half)",
+  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)"
+ }
+}

@@ -755,7 +755,7 @@ static func gout(layer: Node, from: Vector2, to: Vector2, dur: float, tall: floa
 	tw.tween_callback(r.queue_free)
 
 ## A burning body flung across.
-static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: float, black := false) -> void:
+static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: float, black := false, up := 36.0) -> void:      # up: how far its bow is pulled up in the middle
 	if not ok(layer):
 		return
 	var size := Vector2(128, 320) * wide / 62.0
@@ -769,7 +769,7 @@ static func fireball(layer: Node, from: Vector2, to: Vector2, dur: float, wide: 
 		m.set_shader_parameter("hue", 1.0)
 		m.set_shader_parameter("crisp", 0.8)
 	var f0 := randf() * 24.0
-	var mid := (from + to) * 0.5 + Vector2(0, -36.0)
+	var mid := (from + to) * 0.5 + Vector2(0, -up)
 	var id := "ball%d" % r.get_instance_id()
 	var puffs := [2]      # the first puff a third of the way out
 	var tw := r.create_tween()
