@@ -20,6 +20,7 @@ func _initialize() -> void:
 	root.add_child(far)
 	await process_frame
 	var seas := 0
+	var skies := 0
 	var hangs := 0
 	for r in rooms:
 		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/rooms/%s_move.json" % r))
@@ -41,15 +42,38 @@ func _initialize() -> void:
 				hangs += 1
 				ok(Rect2(Vector2.ZERO, im.get_size()).encloses(Rect2(q.cut[0], q.cut[1], q.cut[2], q.cut[3])), "%s %s: lies off its sheet" % [r, q.name])
 				ok(float(q.low) > 2.0, "%s %s: its weight is at its peg" % [r, q.name])
-		for i in 150:
+		if d.has("sky"):
+			skies += 1
+			ok(alive._sky == far.material and float(d.sky.wide) > 2.0 and absf(float(d.sky.wind)) > 0.001, "%s: its clouds stand still" % r)
+			for k in ["", "k", "m", "r"]:
+				ok(ResourceLoader.exists("res://assets/art/rooms/%s_sky%s.webp" % [r, k]), "%s: no _sky%s" % [r, k])
+		if d.has("wheel"):
+			ok(alive._wheel == far.material, "%s: its wheel does not turn" % r)
+			var wh: Image = (load("res://assets/art/rooms/%s_wheel.webp" % r) as Texture2D).get_image()
+			var least := 1.0
+			for i in 4000:
+				least = minf(least, wh.get_pixel((i * 7919) % wh.get_width(), (i * 6007) % (wh.get_height() * (int(d.wheel.sheet[1]) - 1) / int(d.wheel.sheet[1]))).a)      # (the last row is not full)
+			ok(least > 0.2, "%s: the wheel's sheet has clear places; the import paints over their colour" % r)
+		var wheel := Vector2.ZERO
+		var stuck := {}      # how long a thing has hung slanted and still
+		for i in (150 if not d.has("hangs") else 900):
 			if i == 60:
 				RoomHang.jolt(0.3)
 			alive._process(1.0 / 30.0)
+			wheel = Vector2(minf(wheel.x, alive._wheel_at.x), maxf(wheel.y, alive._wheel_at.x))
 			if alive._hang != null:
 				for q in alive._hang._p:
 					if absf((q.n as Node2D).rotation) > float(q.most) + 0.001 or is_nan(float(q.a)):
 						ok(false, "%s: something swings past its limit" % r)
 						break
+				for q in alive._hang._p:
+					var a_: float = (q.n as Node2D).rotation
+					var s_: Array = stuck.get(q.n, [0, a_])
+					stuck[q.n] = [int(s_[0]) + 1 if absf(a_ - float(s_[1])) < 0.0002 and absf(a_) > float(q.most) * 0.5 else 0, a_]
+					if int(stuck[q.n][0]) == 30:
+						ok(false, "%s: something hangs slanted and still for a second" % r)
+		if d.has("wheel"):
+			ok(wheel.y - wheel.x > 1.0 and maxf(-wheel.x, wheel.y) < float(d.wheel.still) * float(d.wheel.step), "%s: its wheel goes %s" % [r, wheel])
 	alive.set_room("", [])
-	print("%s: %d rooms, %d with a sea, %d things that hang" % ["PASS" if fails == 0 else "FAILS %d" % fails, rooms.size(), seas, hangs])
+	print("%s: %d rooms, %d with a sea, %d with clouds, %d things that hang" % ["PASS" if fails == 0 else "FAILS %d" % fails, rooms.size(), seas, skies, hangs])
 	quit(1 if fails > 0 else 0)

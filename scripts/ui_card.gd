@@ -521,10 +521,9 @@ func dimmed() -> float:
 func come_from(old: Array) -> void:
 	var dim := dimmed()
 	if old.is_empty():
-		var a := modulate.a
-		modulate.a = 0.0
+		show_by(0.0)
 		position = rest_pos + Vector2(0, 46)
-		create_tween().tween_property(self, "modulate:a", a, 0.16)
+		create_tween().tween_method(show_by, 0.0, 1.0, 0.16)
 	else:
 		position = old[0]
 		rotation = old[1]
@@ -710,6 +709,16 @@ func _notification(what: int) -> void:
 
 # ------------------------------------------------------------------ dealing, playing and burning
 
+## The card there by so much, 0 to 1, as one picture. Its shadow is there only with a whole card: seen through a half-faded one it turned the paper grey for a frame or two (2026-12-31).
+func show_by(x: float) -> void:
+	body.self_modulate.a = x
+	_halo.self_modulate.a = smoothstep(0.88, 1.0, x)
+
+## Turned about its upright middle, as a stiff sheet of paper: 0 facing us, 1 edge on (shaders/card_fx.gdshader).
+func turned(x: float) -> void:
+	fx_mat.set_shader_parameter("turn", x)
+	body.visible = x < 0.995
+
 ## Dealt into the hand: rises from below face down, turns over, then settles into its place in the fan.
 func deal_in(delay: float) -> void:
 	_dealing = true
@@ -722,7 +731,8 @@ func deal_in(delay: float) -> void:
 	modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_interval(delay)
-	tw.tween_property(self, "modulate:a", 1.0, 0.08)
+	tw.tween_callback(func(): show_by(0.0); modulate.a = 1.0)
+	tw.tween_method(show_by, 0.0, 1.0, 0.08)
 	tw.parallel().tween_property(self, "position", to, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(self, "rotation", to_rot, 0.32).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	tw.tween_property(body, "scale:x", 0.02, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -754,7 +764,7 @@ func burn_away(dur := 0.75) -> void:
 	embers.emitting = true
 	var tw := create_tween()
 	tw.tween_method(func(x: float): fx_mat.set_shader_parameter("burn", x), 0.0, 1.0, dur).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(_halo, "modulate:a", 0.0, dur * 0.8)
+	tw.parallel().tween_property(_halo, "modulate:a", 0.0, dur * 0.25)
 	tw.tween_callback(func(): embers.emitting = false)
 	tw.tween_interval(0.5)
 	tw.tween_callback(queue_free)

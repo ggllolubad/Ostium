@@ -116,9 +116,15 @@ vec4 look(vec2 at_, vec4 pl, float unit, out float edge) {
 		ivec2 n = textureSize(depth, 0); vec2 g = (rq - box.xy) / box.zw * vec2(n) - 0.5; ivec2 i0 = ivec2(floor(g)); vec2 f = fract(g);
 		vec4 far4 = vec4(far_at(i0, n), far_at(i0 + ivec2(1, 0), n), far_at(i0 + ivec2(0, 1), n), far_at(i0 + ivec2(1, 1), n));
 		vec4 wt = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y);
-		float cover = smoothstep(0.25, 0.75, dot(step(vec4(zs), far4), wt)), behind = dot(min(far4, vec4(300.0)), wt) - zs;
+		float lap = zs < 24.0 ? 0.07 * hump(vec2(ray.x * zs * 4.0, now * 0.7 + zs * 0.3), 0.0) + 0.03 * hump(vec2(ray.x * zs * 11.0, now * 1.3), 0.0) : 0.0;      // (it laps at what stands in it, and comes over wood as a film: never a ruled line)
+		float cover = smoothstep(0.25, 0.75, dot(zs < 24.0 ? clamp((far4 - zs - lap) / 0.55 + 0.5, vec4(0.0), vec4(1.0)) : step(vec4(zs), far4), wt)), behind = dot(min(far4, vec4(300.0)), wt) - zs;
 		float rocks = awash > 0.0 ? smoothstep(17.3, 18.3, zs + behind) : 0.0, surf = rocks * smoothstep(0.3, 0.9, pl.a);      // (rocks that far out only: posts and ribs on the shore stand in the water as they are)
-		if (awash > 0.0) { float keep = awash > 20.0 ? 8.0 : 0.0; cover = max(cover * mix(1.0, smoothstep(keep, keep + 1.5, behind), rocks), smoothstep(-awash, -0.2 * awash, behind) * surf); }      // (a wave does not slap up a rock in patches: it swells over its foot. Over 20: what stands in the sea keeps the edge the painter gave it, the water never climbs it)
+		if (awash > 0.0) { float keep = awash > 20.0 ? 8.0 : 0.0; cover = min(cover * mix(1.0, smoothstep(keep, keep + 1.5, behind), rocks) + smoothstep(-awash, -0.2 * awash, behind) * surf, 1.0); }      // (added, not the larger of the two: where the one goes over into the other half of each was left, and the bare ground shone through in pale dashes. a wave does not slap up a rock in patches: it swells over its foot. Over 20: what stands in the sea keeps the edge the painter gave it, the water never climbs it)
+		float lip_ = 0.0;
+		if (awash > 20.0) {      // the water laps up and down the wood that stands in it, each at its own moment, with a thin light edge
+			float fz = dot(min(far4, vec4(300.0)), wt), up = 1.2 + ray.y * fz - level - 0.02 - 0.045 * hump(vec2(ray.x * fz * 2.6, now * 0.55), 0.0) - 0.022 * hump(vec2(ray.x * fz * 7.0 + 4.0, now * 1.1), 0.0), on_ = step(fz, 17.0) * step(12.5, fz);
+			cover = max(cover, on_ * smoothstep(0.02, -0.02, up)); lip_ = on_ * smoothstep(0.035, 0.0, abs(up)) * smoothstep(-0.2, 0.5, hump(vec2(ray.x * fz * 5.0, now * 0.4), 0.0));
+		}
 		if (cover < 0.01) { return pl; }
 
 		float yw = 1.2 + ray.y * w.z - level;      // metres over the still water: what is drawn on a face is laid by this, not by its ragged top
@@ -182,8 +188,9 @@ vec4 look(vec2 at_, vec4 pl, float unit, out float edge) {
 		c = mix(c, fc, foam);
 		// where it washes against what stands in it: a thin broken line
 		float foot = smoothstep(0.13, 0.02, behind + 0.05 * hump(at * 1.3 + now * 0.2, 0.0)) * step(0.0, behind);
-		c = mix(c, pl.rgb * 0.60, step(0.02, pl.a) * 0.55 * smoothstep(1.6, 0.0, behind) * smoothstep(-0.5, -0.1, behind) * (1.0 - foam) * (1.0 - face) * (1.0 - surf));
-		c = mix(c, mix(thin, white, 0.7), 0.34 * foot * froth * (1.0 - foam) * (1.0 - face) * (1.0 - surf));
+		c = mix(c, pl.rgb * 0.60, step(0.02, pl.a) * 0.55 * (1.0 - smoothstep(0.02, 0.35, w.wall)) * smoothstep(1.6, 0.0, behind) * smoothstep(-0.5, -0.1, behind) * (1.0 - foam) * (1.0 - face) * (1.0 - surf));
+		c = mix(c, mix(thin, white, 0.7), 0.34 * foot * froth * (1.0 - foam) * (1.0 - face) * (1.0 - surf) * (1.0 - smoothstep(0.02, 0.35, w.wall)));      // (a wave that stands up there passes over the post: no line round it)
+		c = mix(c, mix(thin, white, 0.6), 0.45 * lip_ * (1.0 - foam) * (1.0 - smoothstep(0.0, 0.12, w.wall)));
 		// the pen: a dark line along the crest, heavier the nearer, let go where it falls white
 		float line = (rq.y - w.row) / unit, thick = mix(2.1, 1.0, smoothstep(0.15, 0.8, G * 0.0 + fine * 30.0));
 		float ink = smoothstep(-0.6, 0.3, line) * smoothstep(thick + 0.7, thick - 0.3, line) * smoothstep(0.10, 0.45, hw) * (1.0 - 0.55 * w.broke);

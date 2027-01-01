@@ -21,6 +21,10 @@ var _rings: Array = []      # {at, t, k}
 var _fires: Array[FireBed] = []
 var _sea: RoomSea
 var _hang: RoomHang
+var _sky: ShaderMaterial      # the upper layer, if its clouds go by
+var _blown := 0.0
+var _wheel: ShaderMaterial      # the layer a wheel is painted on that rocks in the wind
+var _wheel_at := Vector4.ZERO   # where it stands (degrees), how fast, which picture is the painted one, degrees from one picture to the next
 var _was := false
 var _boil := 0.0
 var _mist := 0.0
@@ -41,6 +45,8 @@ func set_room(room: String, layers: Array) -> void:
 	for b in _fires:
 		b.queue_free()
 	_fires.clear()
+	_sky = null
+	_wheel = null
 	if _sea != null:
 		_sea.queue_free()
 		_sea = null
@@ -51,14 +57,14 @@ func set_room(room: String, layers: Array) -> void:
 	before.set_falls([], null)
 	var path := "res://data/rooms/%s_move.json" % room
 	var pic := "res://assets/art/rooms/%s_move.webp" % room
-	if not FileAccess.file_exists(path) or not ResourceLoader.exists(pic) or OS.get_environment("OSTIUM_FLAT") != "" or OS.get_environment("OSTIUM_STILL") != "":
+	if not FileAccess.file_exists(path) or OS.get_environment("OSTIUM_FLAT") != "" or OS.get_environment("OSTIUM_STILL") != "":
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	if not d is Dictionary:
+	if not d is Dictionary or not (d.has("sky") or ResourceLoader.exists(pic)):
 		return
 	data = d
 	visible = true
-	var map: Texture2D = load(pic)
+	var map: Texture2D = load(pic) if ResourceLoader.exists(pic) else null      # (a room where nothing but the clouds moves has none)
 	behind.set_falls(d.get("falling", []), map)
 	before.set_falls(d.get("falling", []), map)
 	if d.has("sea"):
@@ -79,9 +85,14 @@ func set_room(room: String, layers: Array) -> void:
 	for l in layers:
 		var lm := (l[0] as TextureRect).material as ShaderMaterial
 		if lm != null and l[0].visible:
-			lm.set_shader_parameter("move_map", map)
 			lm.set_shader_parameter("rows", Vector2(l[1], l[2]))
-			lm.set_shader_parameter("deep_on", true)
+			if map != null:
+				lm.set_shader_parameter("move_map", map)
+				lm.set_shader_parameter("deep_on", true)
+	if d.has("sky"):
+		_clouds(room, d.sky, layers[0][0])
+	if d.has("wheel"):
+		_hang_wheel(room, d.wheel, layers[0][0])
 	if flow == null and not d.has("hot") and _fires.is_empty():      # no water here, and nothing that glows
 		_push()
 		return
@@ -132,6 +143,51 @@ func set_room(room: String, layers: Array) -> void:
 		n += 1
 		_drips.append({"at": Vector2(p[0], p[1]), "from": float(p[2]), "every": float(p[3]), "next": 0.6 + 0.37 * float(n) * float(p[3]), "fall": -1.0})
 	_push()
+
+## The clouds the wind carries on (tools/art/room_sky.py, shaders/room_sky.gdshaderinc).
+func _clouds(room: String, k: Dictionary, upper: TextureRect) -> void:
+	var m := upper.material as ShaderMaterial
+	var at := "res://assets/art/rooms/%s_sky" % room
+	if m == null or not upper.visible or not ResourceLoader.exists(at + ".webp"):
+		return
+	m.set_shader_parameter("sky_strip", load(at + ".webp"))
+	m.set_shader_parameter("sky_does", load(at + "k.webp"))
+	m.set_shader_parameter("sky_mask", load(at + "m.webp"))
+	m.set_shader_parameter("sky_rest", load(at + "r.webp"))
+	m.set_shader_parameter("sky_lie", Vector4(k.wide, k.top, k.per[0], k.per[1]))
+	m.set_shader_parameter("sky_how", Vector4(float(k.angle), float(k.amp), 0.0, 1.0 if k.has("lit") else 0.0))
+	if k.has("lit"):
+		m.set_shader_parameter("sky_lit", Vector2(k.lit[0], k.lit[1]))
+	m.set_shader_parameter("sky_shift", Vector3(k.shift[0], k.shift[1], k.shift[2]))
+	m.set_shader_parameter("sky_gain", float(k.gain))
+	m.set_shader_parameter("sky_least", Vector3(k.least[0], k.least[1], k.least[2]))
+	m.set_shader_parameter("sky_most", Vector3(k.most[0], k.most[1], k.most[2]))
+	m.set_shader_parameter("sky_on", true)
+	_sky = m
+	_blown = float(k.wind)
+
+## A great wheel on its axle, no brake on it (the treadwheel on the foundry roof): heavier on one side, so it rocks, slowly, as the wind leans on it. Its pictures: tools/art/room_wheel.py.
+func _hang_wheel(room: String, k: Dictionary, on: TextureRect) -> void:
+	var m := on.material as ShaderMaterial
+	var at := "res://assets/art/rooms/%s_wheel.webp" % room
+	if m == null or not on.visible or not ResourceLoader.exists(at):
+		return
+	m.set_shader_parameter("wheel", load(at))
+	m.set_shader_parameter("wheel_at", Vector4(k.at[0], k.at[1], k.at[2], k.at[3]))
+	m.set_shader_parameter("wheel_how", Vector4(k.sheet[0], k.sheet[1], k.n, k.still))
+	m.set_shader_parameter("wheel_on", true)
+	_wheel = m
+	_wheel_at = Vector4(0.0, 0.0, float(k.still), float(k.step))
+
+func _rock_wheel(dt: float) -> void:
+	var most := (_wheel_at.z - 0.2) * _wheel_at.w
+	for i in clampi(ceili(dt * 60.0), 0, 12):
+		var h := minf(1.0 / 60.0, dt)
+		var w2 := 1.9      # once to and fro in four and a half seconds
+		var q := _wheel_at.x
+		_wheel_at.y += (-w2 * q + 27.0 * (RoomHang.wind(0.0, _t) - 0.2) - 0.42 * _wheel_at.y - w2 * 4.0 * signf(q) * maxf(0.0, absf(q) - most * 0.75)) * h
+		_wheel_at.x = clampf(q + _wheel_at.y * h, -most, most)
+	_wheel.set_shader_parameter("wheel_now", _wheel_at.z + _wheel_at.x / _wheel_at.w)
 
 ## A fire that was painted here (tools/art/room_plate.py took it out): flames side by side over its bed, the tallest toward the middle. The Pyre's burns black.
 func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) -> void:
@@ -249,6 +305,10 @@ func _push(dt := 0.0) -> void:
 	for b in _fires:
 		b.tick(dt, _t)
 	before.tick(_t)
+	if _wheel != null:
+		_rock_wheel(dt)
+	if _sky != null:
+		_sky.set_shader_parameter("sky_gone", _blown * _t)
 	for m in _mats:
 		m.set_shader_parameter("now", _t)
 		if not _rings.is_empty() or _was:

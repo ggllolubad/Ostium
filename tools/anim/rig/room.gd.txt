@@ -10,13 +10,15 @@ func _initialize() -> void:
 	var room: String = a[0]
 	root.size = Vector2i(1480, 624)
 	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("@REPO@/data/rooms/%s_move.json" % room))
-	var map := tex(A + room + "_move.webp")
+	var map := tex(A + room + "_move.webp") if FileAccess.file_exists(A + room + "_move.webp") else null
 	var rip := tex("@REPO@/assets/fx/ripples.png", true)
 	var sh := Shader.new()
 	sh.code = FileAccess.get_file_as_string("res://shaders/room_fx.gdshader")
-	var t: Dictionary = d.map
-	var raw := Marshalls.base64_to_raw(t.z).decompress(int(t.n), FileAccess.COMPRESSION_DEFLATE)
-	var flow := ImageTexture.create_from_image(Image.create_from_data(int(t.w), int(t.h), false, Image.FORMAT_RGBAH, raw))
+	var flow: ImageTexture = null
+	if d.has("map"):
+		var t: Dictionary = d.map
+		var raw := Marshalls.base64_to_raw(t.z).decompress(int(t.n), FileAccess.COMPRESSION_DEFLATE)
+		flow = ImageTexture.create_from_image(Image.create_from_data(int(t.w), int(t.h), false, Image.FORMAT_RGBAH, raw))
 	var ms := []
 	for l in [["low", 468.0, 624.0], ["far", 0.0, 480.0]]:
 		var r := TextureRect.new()
@@ -25,7 +27,15 @@ func _initialize() -> void:
 		r.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		r.position = Vector2(0, l[1]); r.size = Vector2(1480, l[2] - l[1])
 		var m := ShaderMaterial.new(); m.shader = sh; r.material = m; ms.append(m)
-		m.set_shader_parameter("move_on", true); m.set_shader_parameter("move_map", map); m.set_shader_parameter("flow_map", flow); m.set_shader_parameter("ripples", rip)
+		m.set_shader_parameter("move_on", flow != null or d.has("hot"))
+		if d.has("sky") and l[0] == "far":
+			var k: Dictionary = d.sky
+			for q in [["sky_strip", ""], ["sky_does", "k"], ["sky_mask", "m"], ["sky_rest", "r"]]: m.set_shader_parameter(q[0], tex(A + room + "_sky%s.webp" % q[1]))
+			m.set_shader_parameter("sky_lie", Vector4(k.wide, k.top, k.per[0], k.per[1])); m.set_shader_parameter("sky_how", Vector4(float(k.angle), float(k.amp), 0.0, 1.0 if k.has("lit") else 0.0))
+			if k.has("lit"): m.set_shader_parameter("sky_lit", Vector2(k.lit[0], k.lit[1]))
+			m.set_shader_parameter("sky_shift", Vector3(k.shift[0], k.shift[1], k.shift[2])); m.set_shader_parameter("sky_gain", float(k.gain))
+			m.set_shader_parameter("sky_least", Vector3(k.least[0], k.least[1], k.least[2])); m.set_shader_parameter("sky_most", Vector3(k.most[0], k.most[1], k.most[2])); m.set_shader_parameter("sky_on", true)
+		m.set_shader_parameter("move_map", map); m.set_shader_parameter("flow_map", flow); m.set_shader_parameter("ripples", rip)
 		m.set_shader_parameter("rows", Vector2(l[1], l[2]))
 		if d.has("hot"):
 			m.set_shader_parameter("hot", float(d.hot.k)); m.set_shader_parameter("hot_way", Vector2(d.hot.way[0], d.hot.way[1])); m.set_shader_parameter("hot_beat", float(d.hot.beat)); m.set_shader_parameter("crust", float(d.hot.get("crust", 0.0))); m.set_shader_parameter("crust_at", Vector2(d.hot.get("mouth",[0,0])[0], d.hot.get("mouth",[0,0])[1]))
@@ -41,7 +51,7 @@ func _initialize() -> void:
 		m.set_shader_parameter("falls", box.size()); box.resize(4); how.resize(4); m.set_shader_parameter("fall", box); m.set_shader_parameter("fall_k", how)
 		root.add_child(r)
 	for i in int(a[3]):
-		for m in ms: m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i)
+		for m in ms: m.set_shader_parameter("now", float(a[1]) + float(a[2]) * i); m.set_shader_parameter("sky_gone", (float(a[1]) + float(a[2]) * i) * float(d.get("sky", {}).get("wind", 0.0)))
 		await process_frame
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_jpg("%s/%03d.jpg" % [a[4], i], 0.93)

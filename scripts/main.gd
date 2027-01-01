@@ -3123,7 +3123,7 @@ func _commit() -> void:
 		coop.round_done()
 
 ## The card being played rises over its hero with an ink splatter; an exhausting card then burns away, any other lifts
-## off and fades. Waits only for the rise, so the hero's own animation follows straight on.
+## off and turns away. Waits only for the rise, so the hero's own animation follows straight on.
 func _card_play_fx(a: Dictionary) -> void:
 	var v: UiUnit = unit_views.get(a.hero)
 	if v == null or not Data.CARDS.has(a.card):
@@ -3139,13 +3139,15 @@ func _card_play_fx(a: Dictionary) -> void:
 	cv.position = Vector2(clamp(bp.x - UiCard.W * k / 2.0, 8.0, 1592.0 - UiCard.W * k), clamp(bp.y - UiCard.H * k - 120.0, 8.0, 600.0))
 	cv.pivot_offset = Vector2(UiCard.W / 2.0, UiCard.H / 2.0)
 	cv.scale = Vector2(k, k) * 0.6
-	cv.modulate.a = 0.0
 	cv.z_index = 40   # over the status chips above the heads (z 11), so the played card can be read (Cole, 2026-12-09)
 	fx_layer.add_child(cv)
+	cv.turned(1.0)      # it turns to us as it rises, and turns away when it has been read
+	cv._halo.self_modulate.a = 0.0
 	_offer_fx(a, cv, k)
 	var tw := cv.create_tween().set_parallel(true)
 	tw.tween_property(cv, "scale", Vector2(k, k), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_property(cv, "modulate:a", 1.0, 0.1)
+	tw.tween_method(cv.turned, 0.97, 0.0, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(cv._halo, "self_modulate:a", 1.0, 0.08).set_delay(0.20)
 	tw.tween_property(cv, "position:y", cv.position.y - 24.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	await get_tree().create_timer(0.16).timeout
 	if not is_instance_valid(cv):
@@ -3161,9 +3163,10 @@ func _card_play_fx(a: Dictionary) -> void:
 		out.tween_callback(func(): cv.burn_away(0.8))
 	else:
 		out.tween_property(cv, "position:y", cv.position.y - 70.0, 0.3).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-		# the card fades as one picture. Fading its parts inside the group left a black oblong for a frame at the end (2026-12-30)
-		out.parallel().tween_property(cv.body, "self_modulate:a", 0.0, 0.15).set_delay(0.15)
-		out.parallel().tween_property(cv._halo, "self_modulate:a", 0.0, 0.10).set_delay(0.10)
+		# it turns its edge to us and is gone, as it turned over when it was dealt. It does not fade: a card half seen through is a pane of grey glass, whatever lies under it (2026-12-31)
+		out.parallel().tween_property(cv._halo, "self_modulate:a", 0.0, 0.10).set_delay(0.06)
+		out.parallel().tween_method(cv.turned, 0.0, 0.95, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN).set_delay(0.10)
+		out.tween_method(cv.turned, 0.955, 0.985, 0.06)      # (its edge is seen for a moment: without that it blinked out)
 		out.tween_callback(cv.queue_free)
 	await get_tree().create_timer(0.14 * hold).timeout
 
@@ -3184,12 +3187,12 @@ func _offer_fx(a: Dictionary, over: UiCard, k: float) -> void:
 		g.position = over.position + Vector2(side * UiCard.W * k * 0.95, 26.0)   # clear of the Offer card, so they can be read
 		g.rotation_degrees = side * 12.0
 		g.scale = Vector2(k, k) * 0.92
-		g.modulate = Color(1, 1, 1, 0.0)
 		g.z_index = over.z_index - 1
 		fx_layer.add_child(g)
+		g.show_by(0.0)
 		g.singe()
 		var t := g.create_tween()
-		t.tween_property(g, "modulate:a", 1.0, 0.08)
+		t.tween_method(g.show_by, 0.0, 1.0, 0.08)
 		t.parallel().tween_property(g, "position:y", g.position.y - 18.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		t.tween_interval(0.06 + 0.05 * i)
 		t.tween_callback(func(): g.burn_away(0.55))

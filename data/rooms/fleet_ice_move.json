@@ -1,1 +1,1 @@
-{"room":"fleet_ice","made_by":"tools/art/room_move.py","falling":[{"n":380,"box":[-9,9,-0.2,7,4.5,16],"fall":[-0.1,-0.05,0],"w":0.014,"col":"#eef3f6","a":0.55,"seed":3}]}
+{"room":"fleet_ice","made_by":"tools/art/room_move.py","falling":[{"n":380,"box":[-9,9,-0.2,7,4.5,16],"fall":[-0.1,-0.05,0],"w":0.014,"col":"#eef3f6","a":0.55,"seed":3}],"sky":{"wide":6.696,"top":0.46472,"per":[1.0,0.4],"angle":0,"amp":0.322,"wind":0.013,"gain":1.0,"shift":[0.0097,0.0067,0.0],"least":[0.341,0.373,0.396],"most":[0.859,0.902,0.922],"lit":[0.05,0.12]}}

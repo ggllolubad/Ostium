@@ -155,6 +155,18 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 106 | What is thrown or stretched knows who stands in its way | strict grading: chains, bolts and fire straight through the front rank, 18 rulers | each effect saw only its start and its target | | `_between`, `_over`, `_behind_row` in `motion_cues.gd`: thrown things go over, stretched things pass behind, lightning goes from one to the next | 18 |
 | 107 | Smoke and breath are thin where they leave and wide where they end | strict grading: a ball before the face, 14 rulers | one puff as wide as the head, or nine on one point | | a plume of five small puffs along its way; `_gust` from 44 to 168 points | 14 |
 | 108 | The shared hit counts too | strict grading: no ruler's effects at A-, half of it from the hit everyone uses | the grader had been told to leave it out | | grade what the player sees, whoever's code it is; then find whose it is to mend | 23 |
+| 109 | Ask the picture's numbers where a fault comes from before mending the likely cause | me, the dashes on the beach wave: the line of foam the handoff named was not it; two halves of one cover met and left a gap, and the bare ground shone through | I mended what had been written down as the way in | | sentence: draw the inner quantities of the shader as colours first (five minutes) | 1 |
+| 110 | A card, or anything of paper, is never half seen through: it turns its edge, flies, burns | the second chat's list; me: first I only took the shadow from under it and it was still grey glass | a half clear sheet takes the colour of what lies behind it | smoke, water, ghosts | tool: `UiCard.show_by` for the one frame it needs; the played card turns away | 2 |
+| 111 | A sky moves by what its own noise does to its colour, not by moving the painting | me | pushing the painted sky along would drag its glow, moon and grain with it | skies whose clouds are bodies in the model (sky_ruins) | tool: `room_sky.py`; it prints how much of the painted light and dark its clouds explain: under a fifth, look twice | 1 |
+| 112 | What is fitted to a painting has the slow glow taken out of both sides first | me, the lighthouse: blue holes in the sky | the fit gave the clouds the credit for the glow round the horizon | | tool: in `room_sky.py` | 1 |
+| 113 | What turns at a slant is drawn anew by the model for each step of the way | me, the treadwheel | a wheel seen from the side is no disc | what faces us | tool: `room_wheel.py` | 1 |
+| 114 | Nothing that swings is stopped at its limit: it only gets there more and more slowly, and the wind alone never leans it past six tenths of the way | grader, the throne's cloths and the roof's hook: "stop dead, all hanging askew" | the wind leant harder than the limit allowed, and the limit cut it off | | tool: `_swing` in `room_hang.gd`; check: `room_alive_test.gd` (slanted and still for a second) | 2 |
+| 115 | Noise made of cells has straight sides, and a straight side that slides is seen | grader, both coast skies: "a join in the picture" | the painters' noise is good enough to stand still | | tool: `gn` in `room_sky.py`: what drifts is made of a better noise, what was painted is only taken away | 1 |
+| 116 | To the water a post is one thing, as far off as its foot | grader, the rib, three rounds: "comes apart in crumbs" | every point of eaten wood had a distance of its own, and a wave went through it point by point | rocks, which slope | tool: `POSTS` in `room_sea.py`, and the water comes over it as a film | 3 |
+| 117 | What is turned and laid over a painting covers the old picture whole; a difference from it leaves slivers | grader, the wheel's slats | two drawings of one edge are never the same to a hair | soft things: clouds | tool: `room_wheel.py` | 1 |
+| 118 | After a change to a room's model, draw the room once and lay it over the painting, before anything is cut out of it | me and the grader, the roof: "smears like old paint", "a band between the towers", three rounds | a short cut round the hook (how far off it is at least) was wrong by a hand, and a beam that nobody had drawn ran through the room; I skipped round it twice before asking what it was | | sentence: a thing in the model that the painting has not is a mistake until shown otherwise | 3 |
+| 119 | Colour under a clear alpha is not safe in a picture the game takes in | me, the treadwheel: smears in the film, clean in the file | Godot's import paints over the colour where alpha is below 20 | a sheet whose alpha means something else keeps it at 64 and up, and the shader takes that off again | 1 |
+| 120 | A thing that is used up gets less; it never turns to glass | me and the grader: card, handful, rings of the wards | fading the whole thing's alpha is the easy end | fire burns down, water tears, a stroke gets thin; alpha only for the last quarter | 2 |
 
 ## 3. Log
 
@@ -246,6 +258,9 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, cove, grader, *missed* twice: "a grey flap over the rock's foot". I looked where he said and did not see it; he gave it in pixels, frame by frame, the third time, and there it was: a pale wave laid at half strength over a dark mirror. **When a fault cannot be found, ask for its place in pixels before calling it nothing.**
 - 2026-12-31, near cage and censer, *mine*, seen before grading: they vanished from the game, because a shader took the logarithm of something under nought. The room test now asks for them.
 - 2026-12-31, beach, grader, three times: "water over the wreck's planks". It was the sea the painter himself had put in a gap there, but mine came and went in it, so it read as a leak. **What is always there is scenery, what comes and goes is an event.**
+- 2026-12-31, fourth rooms chat, the played card, *mine*, seen in the first film of the mend: with no shadow under it the fading card was as grey as before. A paper half seen through over a grey wall is grey. Changed the method, not the number: it turns its edge to us. First as a squeeze (C+: "a flat sideways squeeze"), then as a stiff sheet seen in perspective, darker as it turns (`turn` in `card_fx.gdshader`): A-.
+- 2026-12-31, the throne's cloths, *mine*, seen before grading: they swung two degrees and nobody could have told. Look: two frames four seconds apart, laid over each other.
+- 2026-12-31, the hook on the roof, *mine*: its box took the crossbeam and the pulley with it, because the hoist is one body in the model. What is to come off the wall is made a thing of its own in the .cpp first.
 
 ## 4. Scoreboard
 
@@ -276,6 +291,8 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Still water, rain | B- | 3 | grotto B+, Mere and roof B-; foundry shaft B+, coast B, foundry roof B- | 1 |
 | Fall in the cistern | D+ | 2 | B | 1 |
 | Gift to a friend | C- to B (six courses) | 3 | fire, frost, lightning B+; void B; water, venom B- before the last change, not graded after | 0 |
+| Room animation 4, by the old bar: clouds in 19 skies | C+ to B- | 4 | B+ | 0 |
+| The same, by the new bar (A-), 23 pieces | | 1 | 6 at A- (five skies, a lantern), 7 at B+, 10 lower | 17 below |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

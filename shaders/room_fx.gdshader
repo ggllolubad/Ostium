@@ -16,12 +16,30 @@ uniform vec2 fade = vec2(0.0);   // from clear to full over these rows of the la
 
 uniform bool deep_on = false;    // how far off each point is, is known (room_move.gdshaderinc, move_map a): a flame in a hand does not light the sky, nor a cliff thirty metres away
 
+// a wheel in the painting that turns (tools/art/room_wheel.py): the model drew it for each step of the way, all on one sheet, its alpha where sky shows between
+uniform bool wheel_on = false;
+uniform sampler2D wheel : filter_linear, repeat_disable;
+uniform vec4 wheel_at = vec4(0.0);       // x, y, wide, high: the painting's units
+uniform vec4 wheel_how = vec4(1.0);      // pictures across, down, how many, which of them is the painted one
+uniform float wheel_now = 0.0;           // which of them it stands at (between two: both)
+
 varying float row;
 
 #include "res://shaders/room_move.gdshaderinc"
+#include "res://shaders/room_sky.gdshaderinc"
 
 varying vec2 world;
 varying vec4 vcol;
+
+vec4 wheel_pic(vec2 q, float i) { vec4 p = textureLod(wheel, (vec2(mod(i, wheel_how.x), floor(i / wheel_how.x)) + q) / wheel_how.xy, 0.0); return vec4(p.rgb, clamp((p.a * 255.0 - 64.0) / 191.0, 0.0, 1.0)); }      // its alpha runs from 64 up: below 20 the import paints over the colour
+vec3 wheel_turned(vec3 c, vec2 rp) {
+	vec2 q = (rp - wheel_at.xy) / wheel_at.zw, e = min(q, 1.0 - q) * wheel_at.zw;      // units to the edge of its sheet
+	if (min(e.x, e.y) < 0.6) { return c; }
+	float i = clamp(wheel_now, 0.0, wheel_how.z - 1.001);
+	vec4 a = mix(wheel_pic(q, floor(i)), wheel_pic(q, floor(i) + 1.0), fract(i));
+	if (sky_on) { a.rgb = room_sky(a.rgb, rp, a.a); }      // (between its spokes the same clouds go by)
+	return mix(c, a.rgb, smoothstep(0.6, 3.6, min(e.x, e.y)));
+}
 
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
@@ -42,6 +60,12 @@ float reach(int i, vec2 p) {
 
 void fragment() {
 	vec4 a = texture(TEXTURE, UV);
+	if (sky_on) {
+		a.rgb = room_sky(a.rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)), -1.0);
+	}
+	if (wheel_on) {
+		a.rgb = wheel_turned(a.rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));
+	}
 	if (move_on) {
 		a.rgb = room_move(a.rgb, textureLod(TEXTURE, UV, 5.0).rgb, vec2(UV.x * 1480.0, mix(rows.x, rows.y, UV.y)));
 	}

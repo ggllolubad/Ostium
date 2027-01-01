@@ -1,0 +1,30 @@
+extends SceneTree
+## The ring a ward goes round him in (shaders/fx_band.gdshader), by itself: one column a moment, one row a course. args: kinds csv, steps, out.png, from u, to u
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	var kinds := a[0].split(",")
+	var n := int(a[1])
+	root.size = Vector2i(330 * n, 240 * kinds.size())
+	var bg := ColorRect.new(); bg.color = Color(0.13, 0.16, 0.17); bg.size = Vector2(root.size); root.add_child(bg)
+	var sh = load("res://shaders/fx_band.gdshader")
+	for j in kinds.size():
+		for i in n:
+			var k := int(kinds[j])
+			var u := lerpf(float(a[3]), float(a[4]), float(i) / maxf(1.0, n - 1))
+			var R := 110.0
+			var box := Vector2(R * 2.0 + 60.0, R * 0.44 + (130.0 if k != 3 else 190.0))
+			var c := Vector2(330 * i + 165, 240 * j + 120)
+			for fr in [-1.0, 1.0]:
+				var r := ColorRect.new(); r.size = box; r.position = c - box * 0.5
+				var m := ShaderMaterial.new(); m.shader = sh; r.material = m
+				var in_ := smoothstep(0.76, 1.0, u)
+				var S := {"kind": k, "front": fr, "room": box, "from": PI, "way": 1.0, "now": 3.0 + u * 1.4, "fade": (0.30 + 0.70 * smoothstep(0.0, 0.20, u)) * (1.0 - smoothstep(0.66, 1.0, u)), "thick": [9.0, 8.0, 8.5, 5.0, 8.0, 9.0][k],
+					"reach": 0.10 + smoothstep(-0.10, 0.40, u) * (1.14 if k < 2 else 1.02), "ab": Vector2(R, R * 0.21) * (1.0 - 0.42 * in_)}
+				for q in S: m.set_shader_parameter(q, S[q])
+				root.add_child(r)
+				if fr < 0.0:
+					var man := ColorRect.new(); man.color = Color(0.3, 0.27, 0.24); man.size = Vector2(64, 190); man.position = c + Vector2(-32, -80); root.add_child(man)
+	for i in 3: await process_frame
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(a[2])
+	quit()

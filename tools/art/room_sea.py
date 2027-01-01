@@ -45,6 +45,44 @@ def go(room):
     book = json.load(open(BOOK)) if os.path.exists(BOOK) else {}; book[room] = d; json.dump(book, open(BOOK, "w"), indent=0)
 
 
+# worm-eaten ribs: the model broke them into specks, with the sea seen through each. Boxes of the picture (x0 y0 x1 y1) where such crumbs are made one piece of wood again
+MEND = {"coast_cliffs": [[780.5, 314, 786, 334], [788, 337, 800, 352]]}
+
+
+POSTS = {"coast_cliffs": [[560, 286, 1000, 396]]}
+SPARS = {"coast_cliffs": [[600, 348, 760, 372, 10.2, 12.3, 12.7]]}      # a spar that lies out over the water: x0 y0 x1 y1, how far off it is (from, to), and where the water takes it to be, so that a wave that falls there goes over it
+
+
+def mend(room):
+    """In MEND's boxes: the specks are closed (distance), and the gaps between them painted with the wood round them (the picture laid under the water, which shows there)."""
+    zp, sp = f"{ART}{room}_seaz.webp", f"{ART}{room}_sea.webp"; q = np.array(Image.open(zp).convert("RGB")).astype(np.int32); q = q[..., 0] * 256 + q[..., 1]; pl = np.array(Image.open(sp).convert("RGBA")).astype(np.float32); y0 = SEAS[room]["rows"][0]
+    far = np.array(Image.open(f"{ART}{room}_far.webp").convert("RGB")).astype(np.float32); k = q.shape[1] / 1480; K = pl.shape[1] / 1480
+    for a, b, c, d in MEND.get(room, []):
+        s_ = np.s_[int((b - y0) * k):int((d - y0) * k), int(a * k):int(c * k)]; z = q[s_]; near = z < np.percentile(z, 2) + 1400      # (log2 steps: about a tenth farther off)
+        whole = cv2.morphologyEx(near.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((9, 5), np.uint8)) > 0; gap = whole & ~near; q[s_] = np.where(gap, int(np.median(z[near])), z)
+        S_ = np.s_[int((b - y0) * K):int((b - y0) * K) + int((d - b) * K), int(a * K):int(a * K) + int((c - a) * K)]; v = pl[S_]; sz = v.shape[1::-1]; up = lambda m: cv2.resize(m.astype(np.float32), sz, interpolation=cv2.INTER_LINEAR)
+        old = far[int(b * K):int(b * K) + sz[1], int(a * K):int(a * K) + sz[0]]; lum = old.mean(-1); wood = ((up(near) > .6) & (lum < 95)).astype(np.float32); bl = lambda m: cv2.GaussianBlur(m, (0, 0), 2.5); col = bl(old * wood[..., None]) / np.maximum(bl(wood), .02)[..., None]
+        w = up(whole); pale = np.clip((lum - 62) / 30, 0, 1) * (w > .35) if d < 336 else (up(gap) > .3).astype(np.float32); keep = old * (1 - pale[..., None]) + col * pale[..., None]
+        m = (w > .35)[..., None]; pl[S_] = np.where(m, np.dstack([keep, np.full(sz[::-1], 255.)]), v); print(room, (a, b, c, d), "closed", int(gap.sum()), "of", int(whole.sum()))
+    for a_, b_, c_, d_, z0, z1, z2 in SPARS.get(room, []): s_ = np.s_[int((b_ - y0) * k):int((d_ - y0) * k), int(a_ * k):int(c_ * k)]; m_ = 2 * 2 ** (q[s_] / 65535 * 6.4); q[s_] = np.where((m_ > z0) & (m_ < z1), int(np.log2(z2 / 2) / 6.4 * 65535), q[s_])
+    # a post, a rib is one upright thing to the water, as far off as its foot: eaten wood gave every point of it another distance, and a wave went through it in crumbs. What lies under the still water is always under it
+    for a_, b_, c_, d_ in POSTS.get(room, []):
+        s_ = np.s_[int((b_ - y0) * k):int((d_ - y0) * k), int(a_ * k):int(c_ * k)]; z = q[s_].astype(np.float32); n = z.copy(); below = []
+        for r in range(z.shape[0] - 1, -1, -1):
+            cut = np.nonzero(np.abs(np.diff(z[r])) > 900)[0] + 1; runs = []
+            for i, j in zip(np.r_[0, cut], np.r_[cut, z.shape[1]]):
+                own = float(np.median(z[r, i:j])); foot = own; dry = 1.2 - ((r + .5) / k + b_ - 300) * 2 * 2 ** (own / 65535 * 6.4) / 652 > SEAS[room]["level"] - .09      # (the ground under water is no post)
+                if j - i < 60 and dry:
+                    near = [b for b in below if b[0] < j and b[1] > i and abs(b[2] - own) < 700 and b[1] - b[0] < 60]
+                    if near: foot = min(near, key=lambda b: abs(b[2] - own))[3]
+                    n[r, i:j] = foot
+                dry and runs.append((i, j, own, foot))
+            below = runs
+        Y = (np.arange(z.shape[0])[:, None] + .5) / k + b_; m_ = 2 * 2 ** (z / 65535 * 6.4); high = 1.2 - (Y - 300) * m_ / 652; X = np.arange(z.shape[1])[None] / k; wet = (high < SEAS[room]["level"] - .09 + .035 * np.sin(X * .9) + .02 * np.sin(X * 2.3 + 1)) & (m_ > 12.5) & (m_ < 17.3) & (Y < 372); n = np.where(wet, np.log2(17.2 / 2) / 6.4 * 65535, n)
+        print(room, "posts evened", int((np.abs(n - z) > 60).sum())); q[s_] = np.round(n).astype(np.int32)
+    Image.fromarray(np.dstack([q >> 8, q & 255, q * 0]).astype(np.uint8)).save(zp, lossless=True, quality=100, method=6, exact=True); Image.fromarray((pl + .5).clip(0, 255).astype(np.uint8)).save(sp, quality=92, method=5, exact=True)
+
+
 def settings():
     """Only the settings above are written anew (book and data/rooms/<room>_move.json); the pictures and the measured colours stay."""
     book = json.load(open(BOOK))
@@ -56,5 +94,6 @@ def settings():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["settings"]: settings()
+    elif sys.argv[1:2] == ["mend"]: [mend(r) for r in sys.argv[2:] or MEND]
     else:
         for r in sys.argv[1:] or SEAS: go(r)

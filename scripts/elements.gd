@@ -1012,52 +1012,52 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 	var a0 := PI if dir < 0.0 else 0.0
 	var dur := 1.25
 	var R := wide * 1.42
-	light(layer, feet_ + Vector2(0, -tall * 0.6), e, {"fire": 0.8, "lightning": 0.9, "void": -0.45}.get(e, 0.45), 380.0, dur + 0.3, true)
+	light(layer, feet_ + Vector2(0, -tall * 0.6), e, {"fire": 1.7, "lightning": 1.6, "void": -0.6}.get(e, 0.5), 380.0, dur + 0.3, true)
 	# where a thing of the ring is at the moment u (0 to 1); lag: how far round behind the first
 	var at := func(u: float, lag: float, h: float) -> Array:
 		var a := a0 + way * (TAU * 1.5 * (u * (1.6 - 0.6 * u)) - lag)
 		var r := R * (0.80 + 0.20 * smoothstep(0.0, 0.2, u))
 		return [feet_ + Vector2(cos(a) * r, sin(a) * r * 0.20 - tall * (h + 0.24 + 0.26 * smoothstep(0.62, 1.0, u))), sin(a) < 0.0, a]
-	if e == "frost":      # six splinters standing in the air round him
-		for i in 6:
-			var ln: float = tall * [0.40, 0.30, 0.44, 0.33, 0.38, 0.28][i]
+	if e == "frost":      # nine splinters standing in the air round him, great and small
+		for i in 9:
+			var ln: float = tall * [0.44, 0.22, 0.34, 0.46, 0.26, 0.38, 0.20, 0.42, 0.30][i]
 			var two := []
 			for on in [back, layer]:
 				var r := ice(on, feet_, Vector2(ln, ln) * 1.5, Vector2(ln * 0.75, ln * 1.1), [[0, 0, ln, ln * 0.13, 0.0, 0.10, float(i), 1.0]], 0.35)
 				r.visible = false
 				two.append(r)
-			var tw := layer.create_tween()
-			tw.tween_method(func(u: float) -> void:
-				var v := clampf((u - 0.02 * i) / (1.0 - 0.02 * i), 0.0, 1.0)
-				var q: Array = at.call(v, TAU * i / 6.0 * smoothstep(0.0, 0.25, v), 0.32 + 0.05 * (i % 3))
+			var step := func(u: float) -> void:
+				var v := clampf((u - 0.014 * i) / (1.0 - 0.014 * i), 0.0, 1.0)
+				var q: Array = at.call(v, TAU * i / 9.0 * smoothstep(0.0, 0.25, v), 0.32 + 0.05 * (i % 3))
 				for k in 2:
 					var r = two[k]
 					if not is_instance_valid(r):
 						continue
-					r.visible = u > 0.02 * i and (k == 0) == bool(q[1])
+					r.visible = u > 0.014 * i and (k == 0) == bool(q[1])
 					r.position = q[0] - r.pivot_offset
 					r.rotation = 0.16 * cos(q[2])
-					r.scale = Vector2.ONE * smoothstep(0.0, 0.12, v) * (1.0 - 0.6 * smoothstep(0.86, 1.0, v))
-					r.modulate.a = 1.0 - smoothstep(0.86, 1.0, v), 0.0, 1.0, dur)
+					r.scale = Vector2.ONE * smoothstep(0.0, 0.12, v) * (1.0 - 0.94 * smoothstep(0.78, 1.0, v))
+					r.modulate.a = 1.0 - smoothstep(0.95, 1.0, v)
+			var tw := layer.create_tween()
+			tw.tween_method(step, 0.02, 1.0, dur)
 			tw.tween_callback(func(): for r in two: if is_instance_valid(r): r.queue_free())
-	if e in ["water", "toxin", "void", "fire"]:      # a band of it, unbroken, that runs round him; at the end it draws in to him and sinks away
-		var box := Vector2(R * 2.0 + 60.0, R * 0.44 + 130.0)
+	if e != "frost":      # a band of it, unbroken, that runs round him; at the end it draws in to him and sinks away
+		var box := Vector2(R * 2.0 + 60.0, R * 0.44 + (130.0 if e != "fire" else 190.0))
 		var halves := []
 		for front in [-1.0, 1.0]:
 			var r := quad(back if front < 0.0 else layer, BAND, feet_, box, Vector2(0.5, 0.5))
 			var m: ShaderMaterial = r.material
-			m.set_shader_parameter("kind", {"water": 0, "toxin": 1, "void": 2, "fire": 3}[e])
+			m.set_shader_parameter("kind", {"water": 0, "toxin": 1, "void": 2, "fire": 3, "lightning": 4}[e])
 			m.set_shader_parameter("front", front)
 			m.set_shader_parameter("room", box)
 			m.set_shader_parameter("from", a0)
 			m.set_shader_parameter("way", way)
 			m.set_shader_parameter("reach", 0.0)      # (nothing of it before its first step: it stood whole at his feet for one frame)
 			m.set_shader_parameter("fade", 0.0)
-			m.set_shader_parameter("thick", {"water": 9.0, "toxin": 8.0, "void": 8.5, "fire": 5.0}[e])
+			m.set_shader_parameter("thick", {"water": 9.0, "toxin": 8.0, "void": 8.5, "fire": 5.0, "lightning": 8.0}[e])
 			halves.append(r)
 		var t0 := randf() * 9.0
-		var tw := layer.create_tween()
-		tw.tween_method(func(u: float) -> void:
+		var step := func(u: float) -> void:
 			for r in halves:
 				if not is_instance_valid(r):
 					continue
@@ -1066,47 +1066,34 @@ static func embrace(layer: Node, back: Node, feet_: Vector2, e: String, wide := 
 				m.set_shader_parameter("now", t0 + u * dur)
 				m.set_shader_parameter("reach", 0.10 + smoothstep(-0.10, 0.40, u) * (1.14 if e in ["water", "toxin"] else 1.02))
 				m.set_shader_parameter("ab", Vector2(R, R * 0.21) * (1.0 - 0.42 * in_))
-				m.set_shader_parameter("fade", 1.0 - smoothstep(0.84, 1.0, u))
-				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset, 0.0, 1.0, dur + 0.15)
+				m.set_shader_parameter("fade", (0.30 + 0.70 * smoothstep(0.0, 0.20, u)) * (1.0 - smoothstep(0.66, 1.0, u)))      # a thread drawn out of the handful that swells to its full height; at the end it is used up
+				r.position = feet_ - Vector2(0, tall * (0.72 + 0.10 * smoothstep(0.35, 1.0, u))) - r.pivot_offset
+		step.call(0.0)      # (its first piece is there in the frame it is made)
+		var tw := layer.create_tween()
+		tw.tween_method(step, 0.0, 1.0, dur + 0.15)
 		tw.tween_callback(func(): for r in halves: if is_instance_valid(r): r.queue_free())
 		if e in ["water", "toxin"]:
 			for i in 7:
 				var a := a0 + way * TAU * (i + 0.5) / 7.0
 				drip(back if sin(a) < 0.0 else layer, feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - tall * 0.70), feet_.y + sin(a) * R * 0.20, 0.25 + 0.11 * i, CLEAR if e == "water" else VENOM)
-		if e == "fire":      # and it burns: small tongues stand up from it wherever it has come, each for a moment
-			for i in 40:
+		if e in ["fire", "lightning"]:      # and it throws sparks, a few at a time
+			for i in 8:
+				await wait(layer, dur / 9.0)
 				if not ok(layer) or not ok(back):
 					return
-				var u := i / 40.0
-				for k in 3:
-					var a := a0 + way * TAU * randf() * minf(1.0, smoothstep(0.0, 0.40, u) * 1.05)
-					var shut := 1.0 - 0.42 * smoothstep(0.76, 1.0, u)
-					var big := randf()
-					flame(back if sin(a) < 0.0 else layer, feet_ + Vector2(cos(a) * R * shut, sin(a) * R * 0.21 * shut - tall * (0.70 + 0.10 * smoothstep(0.35, 1.0, u))), lerpf(24.0, 62.0, big * big) * (1.0 - 0.6 * smoothstep(0.7, 1.0, u)), randf_range(0.22, 0.40), {"smoke": 0.0, "wind": Vector2(sin(a) * way * 0.25, 0.0)})
-				if i % 5 == 0:
-					embers(layer, feet_ + Vector2(randf_range(-R, R), -tall * 0.75), 2, 0.25, Vector2(0, -1), 40.0)
-				await wait(layer, dur / 40.0)
+				var a := a0 + way * TAU * randf() * minf(1.0, smoothstep(0.0, 0.40, i / 8.0))
+				var q := feet_ + Vector2(cos(a) * R, sin(a) * R * 0.21 - tall * 0.76)
+				if e == "fire":
+					embers(layer, q, 3, 0.25, Vector2(0, -1), 40.0)
+				elif i < 7:
+					sparks(layer, q, 3, feet_.y + sin(a) * R * 0.21, 0.35)
 		return
-	var steps: int = {"lightning": 13, "frost": 8}.get(e, 20)
-	for i in steps:
+	for i in 8:      # the cold that goes with the splinters
 		if not ok(layer) or not ok(back):
 			return
-		var u := float(i) / (steps - 1)
-		var gone := 1.0 - smoothstep(0.80, 1.0, u)
-		match e:
-			"lightning":      # a hoop of it that crackles; it never comes nearer than an arm's length
-				var n := 16
-				var at_ := func(k: int) -> Vector2:
-					var a := TAU * k / n
-					return feet_ + Vector2(cos(a) * R, sin(a) * R * 0.20 - tall * (0.74 + 0.26 * smoothstep(0.55, 1.0, u)) - 5.0 * sin(3.0 * a + 9.0 * u))
-				for k in n:
-					var a := TAU * (k + 0.5) / n
-					if gone > 0.05 and (u > 0.18 or absf(angle_difference(a, a0)) < TAU * (0.1 + u * 2.4)):
-						stroke(back if sin(a) < 0.0 else layer, at_.call(k), at_.call(k + 1), {"w": 1.6 * gone + 0.3, "jag": 0.09, "forks": 1 if k % 5 == 0 else 0, "last": 0.13})
-			"frost":
-				var q: Array = at.call(u, 0.2, 0.30)
-				smoke(back if q[1] else layer, q[0], 70.0, 0.7, Color(COLD, 0.22), {"from": 5.0, "rise": Vector2(0, 8)})
-		await wait(layer, dur / steps)
+		var q: Array = at.call(i / 7.0, 0.2, 0.30)
+		smoke(back if q[1] else layer, q[0], 84.0, 0.8, Color(COLD, 0.26), {"from": 5.0, "rise": Vector2(0, 8)})
+		await wait(layer, dur / 8.0)
 
 ## What he holds stands up out of the floor before someone, between them and what is coming: a ward made of the thing itself. `f`: the way they face.
 static func wall(layer: Node, feet_: Vector2, f: float, e: String, tall := 200.0) -> void:

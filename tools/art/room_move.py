@@ -81,13 +81,13 @@ def look_of(room):
     return json.loads(s.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout.strip().splitlines()[-1])
 
 
-def walk(room, rays=1.5, skip=-1, gone=""):
+def walk(room, rays=1.5, skip=-1, gone="", extra=()):
     """what every point is: distance, id, normal"""
     keep = os.environ.get("MOVE_KEEP", "")      # a folder: the walk is kept there while a room is being tuned
-    name = f"{keep}/{room}_{rays}{'_s%d' % skip if skip >= 0 else ''}{'_g%08x' % zlib.crc32(gone.encode()) if gone else ''}.npy"
+    name = f"{keep}/{room}_{rays}{'_s%d' % skip if skip >= 0 else ''}{'_g%08x' % zlib.crc32(gone.encode()) if gone else ''}{'_'.join(extra)}.npy"
     if keep and os.path.exists(name): return np.load(name)
     with tempfile.TemporaryDirectory() as T:
-        b = T + "/" + room; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", f"-DSKIP_ID={skip}", *([f"-DSKIP_BOXES={gone}"] if gone else []), "-o", b + ".bin", SC + room + ".cpp"], check=True); s.run([b + ".bin", b, str(rays), "m"], check=True)
+        b = T + "/" + room; s.run(["g++", "-O3", "-march=native", "-ffast-math", "-fopenmp", "-w", "-DUNITE=1", "-DGCELL=.12f", f"-DSKIP_ID={skip}", *([f"-DSKIP_BOXES={gone}"] if gone else []), *extra, "-o", b + ".bin", SC + room + ".cpp"], check=True); s.run([b + ".bin", b, str(rays), "m"], check=True)
         h = np.fromfile(b + ".move", "<i4", 3); a = np.fromfile(b + ".move", "<f4", offset=12).reshape(h[1], h[0], h[2])
     if keep: np.save(name, a)
     return a
@@ -242,6 +242,9 @@ def bake(room, look=None):
             yy, xx = np.nonzero(q); zf = float(np.median(cv2.resize(Zp.astype(np.float32), (W, H), interpolation=cv2.INTER_NEAREST)[q])); d["falls"].append({"x": [int(xx.min()), int(xx.max())], "y": [int(yy.min()), int(yy.max())], "z": round(zf, 2)})
     if room in fires: d["fires"] = fires[room]
     if room in hangs: d["hangs"] = hangs[room]
+    was = f"{R}data/rooms/{room}_move.json"; was = json.load(open(was)) if os.path.exists(was) else {}
+    for k in ("sky", "wheel"):      # made by room_sky.py and room_wheel.py
+        if k in was: d[k] = was[k]
     if room in seas: d["sea"] = seas[room]
     ip = f"{R}assets/art/rooms/{room}_move.webp.import"
     if not os.path.exists(ip): open(ip, "w").write(IMPORT % room)

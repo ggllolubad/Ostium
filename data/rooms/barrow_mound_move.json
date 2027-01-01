@@ -1,1 +1,1 @@
-{"room":"barrow_mound","made_by":"tools/art/room_move.py","falling":[{"n":420,"box":[-9,10,0,7,5,24],"fall":[-0.05,-0.05,0],"w":0.022,"col":"#e6ebe6","a":0.75,"seed":3}]}
+{"room":"barrow_mound","made_by":"tools/art/room_move.py","falling":[{"n":420,"box":[-9,10,0,7,5,24],"fall":[-0.05,-0.05,0],"w":0.022,"col":"#e6ebe6","a":0.75,"seed":3}],"sky":{"wide":2.679,"top":0.46472,"per":[1.0,0.0],"angle":1,"amp":0.05,"wind":0.007,"gain":1.0,"shift":[0.0186,-0.0209,0.0],"least":[0.255,0.282,0.278],"most":[0.8,0.733,0.58]}}

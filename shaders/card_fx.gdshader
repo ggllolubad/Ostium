@@ -3,7 +3,7 @@
 shader_type canvas_item;
 render_mode unshaded;
 
-uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
 uniform sampler2D noise : filter_linear, repeat_enable;
 uniform float burn = 0.0;
 // singe = 0..1: the card's edges burnt and left that way (2026-12-11): the rim nibbled, a thin line of ember in runs and a
@@ -12,6 +12,7 @@ uniform float burn = 0.0;
 uniform float singe = 0.0;
 uniform vec2 card_size = vec2(186.0, 252.0);
 uniform float dim = 0.0;
+uniform float turn = 0.0;                 // the card turned about its upright middle, in quarter turns: 0 facing us, 1 edge on. Seen as a stiff sheet is: the near side larger, and darker as it turns from the light
 uniform vec4 ember : source_color = vec4(1.0, 0.6, 0.24, 1.0);
 
 varying vec2 local;
@@ -21,7 +22,22 @@ void vertex() {
 }
 
 void fragment() {
-	vec4 c = textureLod(screen_texture, SCREEN_UV, 0.0);
+	vec2 at = SCREEN_UV;
+	float shade = 1.0;
+	if (turn > 0.001) {
+		const float EYE = 620.0;      // how far off one looks at it, its own px
+		float a = min(turn, 0.999) * 1.5708, half_w = card_size.x * 0.5 + 6.0, grow = 1.0 - half_w * sin(a) / EYE;      // (drawn a little smaller, so that the near side stays inside what is drawn)
+		vec2 p = local / max(grow, 0.2);
+		float across = p.x * EYE / max(EYE * cos(a) + p.x * sin(a), 1.0);      // the point of the card one sees there
+		float near_ = EYE / (EYE - across * sin(a));
+		vec2 q = vec2(across, p.y / near_);
+		if (abs(q.x) > card_size.x * 0.5 + 4.0 || abs(q.y) > card_size.y * 0.5 + 4.0 || EYE * cos(a) + p.x * sin(a) < 1.0) { discard; }
+		mat2 to_screen = mat2(dFdx(SCREEN_UV), dFdy(SCREEN_UV)) * inverse(mat2(dFdx(local), dFdy(local)));
+		at += to_screen * (q - local);
+		shade = mix(1.0, 0.42, sin(a) * sin(a));
+	}
+	vec4 c = textureLod(screen_texture, at, 0.0);
+	c.rgb *= shade;
 	if (c.a > 0.0001) {
 		c.rgb /= c.a;
 	}

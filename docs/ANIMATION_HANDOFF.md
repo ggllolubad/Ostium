@@ -1,4 +1,4 @@
-# Animation revamp: where it stands and what comes next (2026-12-31; rooms: third chat, evening)
+# Animation revamp: where it stands and what comes next (2026-12-31; rooms: fourth chat, night)
 
 Branch `motion-revamp`. Nothing of it is on `living-ink`; ask Cole before that. Hub item `nmy6ijmyb`. Read first: `docs/MOVEMENT_RULES.md`, then `docs/ANIMATION.md` (effects: "five rules for a new effect").
 
@@ -36,11 +36,33 @@ All 70 are built from models, so everything is asked of the model. For a room th
 | **What hangs**, 101 things in 21 rooms: taken off the wall whole, turned about their peg by gravity, wind and the fight's blows (`RoomHang.jolt`, from `Vfx.shake`). A chain is `links` lengths; `kin`: a row that goes together | `room_hang.py` (`HANGS`: a box in the room's space, a peg; `room_hangs.json`). What something else stood before: `room_hang.py alone <room> <names> [id that hid it] [wall]` draws it again by itself. What hangs before the fighters: `room_hang.py near` | `room_hang.gd` (`front`), `room_hang.gdshader`; `CampScene` hangs them still |
 | **What glows**: coals, molten rock, the Burning Lung (it breathes), the vents | `HOT` and `hot=` in `room_move.py` | `room_move.gdshaderinc` |
 | **Lamps in still water**: the painter's picture of them is taken out by the model, broken light put there | `lamps=[ids]` in `room_move.py` (map b) | `lying()` in `room_move.gdshaderinc` |
-| Lead on the foundry roof, toned down once | `room_tone.py` | |
+| **Clouds**, 19 skies. The painting stays; its light is changed by the difference between the clouds where they were painted and where the wind has carried them. Fast on the coast, slow elsewhere | `room_sky.py` (`CLOUDS`: the noise out of each room's .cpp, `wind`); a minute a room with MOVE_KEEP. It says how much of the painted light and dark its clouds explain | `room_sky.gdshaderinc`, `_clouds` in `room_alive.gd` |
+| **The treadwheel** on the foundry roof rocks; its hook swings | `room_wheel.py` (the model draws it for each half degree: WHEEL_A), `room_hang.py` | `wheel_turned` in `room_fx.gdshader`, `_rock_wheel` in `room_alive.gd` |
+| **The cloths** over the king's dais: seven, each whole | `room_hang.py` ("throne") | `room_hang.gd` |
+| Lead on the foundry roof, toned down once; single pale pieces: `room_tone.py shards` | `room_tone.py` | |
 | Rain knows what it strikes (`struck()` in `room_move.py`): none under a roof, splashes on what stands there | | `room_weather.gdshader` |
-Order for a room that is drawn again: take it out of `room_hangs.json`, `room_fires.json`, then `room_weather.py`, `room_plate.py`, `room_sea.py` (coast), `room_hang.py`, `room_move.py`, an import, `tests/room_alive_test.gd`.
+Order for a room that is drawn again: take it out of `room_hangs.json`, `room_fires.json`, then `room_weather.py`, `room_plate.py`, `room_sea.py` (coast), `room_hang.py`, `room_wheel.py` (roof), `room_sky.py`, `room_move.py`, an import, `tests/room_alive_test.gd`. After `room_sea.py` on the beach: `room_sea.py mend`; after `room_hang.py` in the chapel: `room_hang.py longer`.
 Vulkan works here: `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json film.sh room <name> 1 <rooms> "" "--rendering-driver vulkan"`.
 Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room as painted. **If the art branch draws a room again, its painted rain and flames come back: run the three tools for it.**
+
+## Toolkit: rooms (Cole, 2026-12-31: nothing lives in only one chat)
+A tool that is not in this table does not exist for the next chat: add it the day it proves useful. Everything runs from the repository's root. Used so far: Claude Opus 5.6 for the chat and for the grader (high effort); one grader, kept through all rounds.
+**Set up:** `bash tools/anim/setup.sh`, then one full import (`godot --headless --import`, up to 50 minutes the first time). Python: numpy, opencv-python-headless, pillow; g++ with OpenMP, ffmpeg, xvfb. Vulkan without a card: lavapipe, `VK_ICD=<its lvp_icd.json>` (here `/opt/lavapipe/lvp_icd.json`).
+| Tool | For | Command | What comes out |
+|---|---|---|---|
+| `tools/anim/rig/rig.sh` | one room's water, sea or sky without the game, under a second a frame | `bash tools/anim/rig/rig.sh room\|sea <room> <from, s> <step, s> <frames>` | `/tmp/ostium_rig/<room>/000.jpg` ... the whole painting; a fight shows x 280 to 1200 |
+| `tools/anim/rig/look.py` | a sheet of those pictures, a part enlarged | `python3 tools/anim/rig/look.py /tmp/ostium_rig/<room> x0 y0 x1 y1 <scale> <cols> out.png 0 1 2` | one picture |
+| `tools/anim/rig/band.sh` | the ring of a ward by itself | `bash tools/anim/rig/band.sh 0,1,2,3,4 10 out.png 0.02 0.98` | courses down, moments across |
+| `tools/anim/film/rooms.sh` | the films a round is graded by | `setsid nohup bash tools/anim/film/rooms.sh <name> "<room,room>" wards card vk vkw > /tmp/rooms.log 2>&1 &` | `/tmp/ostium_films/<name>.mp4`, `_wards`, `_card`, `_vk` |
+| `tools/anim/film/film.sh`, `grid.py` | any single film; frames of it side by side | `bash tools/anim/film/film.sh room <name> <s> <rooms>`; `python3 tools/anim/film/grid.py film.mp4 out.png <cols> x0 y0 x1 y1 <scale> <frames>` | film, sheet |
+| `tests/card_film.gd` | a played card, close | `OUT=<folder> CARD=<id> godot --path . --rendering-driver opengl3 --fixed-fps 30 --script res://tests/card_film.gd` | every frame |
+| `room_weather.py`, `room_plate.py`, `room_sea.py`, `room_hang.py`, `room_wheel.py`, `room_sky.py`, `room_move.py`, `room_tone.py` (tools/art) | what moves in a room, out of its model (table above; each file explains its settings at the top, the settings are in it) | `MOVE_KEEP=<folder> python3 tools/art/<tool> <room>` ; `room_sky.py <room> --look <folder>` ; `room_hang.py tidy <room> <name>` | `assets/art/rooms/<room>_*.webp`, `data/rooms/<room>_move.json`; then an import |
+| `tests/room_alive_test.gd` | does everything in all rooms move, and never stick | `godot --headless --path . --script res://tests/room_alive_test.gd` | PASS |
+| `tools/run_tests.sh` | the gate, before every push | `GODOT=godot bash tools/run_tests.sh` | 15 minutes; nothing else at the same time |
+| `tools/anim/film/strip.sh` | the moments of something short (a ward), 24 frames a piece | `bash tools/anim/film/strip.sh film.mp4 out.png 50:620:930 169:130:440` | one sheet |
+**Reference piece (passed, A-): the clouds over the bog.** `bash tools/anim/rig/rig.sh room mire_bog 1 13 6; python3 tools/anim/rig/look.py /tmp/ostium_rig/mire_bog 280 60 1200 420 0.8 3 /tmp/ref.jpg 0 1 2 3 4 5`, then hold `/tmp/ref.jpg` against `art/process/refs/rooms/mire_bog_sky.jpg`: made twice it was the same to the last point (average difference 0.0; over 1.0 something is wrong). The second A- to hold new work against: fleet_deck (clouds behind ships, and the lantern).
+**What the makers' prompts are:** none; the chat makes the rooms itself. **The grader** gets `art/process/GRADER_BRIEF.md` word for word, with the films and a line of frames for each piece (as in "Grades of the rooms" below).
+**Never commit** the 400 or so `*.import` files a first import writes anew: `git diff --name-only | grep import$ | xargs git update-index --assume-unchanged`; only the new ones beside new pictures in `assets/art/rooms/`.
 
 ## Open
 1. The Siren's hair is one stiff piece again. She needs locks as separate pieces (cut in the 3D figure, or cut by hand from the drawing with what lies behind them painted in): ask Cole which.
@@ -48,19 +70,39 @@ Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room a
 3. Rooms: see "NEXT for the rooms".
 4. Not measured: frame rate on a graphics card (the sea is the heaviest shader, up to 15 waves asked at a point, five times where a crest crosses it; if it is slow, ask fewer there first), a real Mac, a real Windows machine.
 
-## NEXT for the rooms (after the third chat, 2026-12-31; grades from someone other than the maker, the bar was B+ then; **since 2026-12-31 it is A-**, so all of these are open again)
-At B+ now: the beach, the slip (open sea, breaker and wash), the cove, the Mere and its lamps, the foundry roof (water, rain), the cistern fall and stream, vent cone, flame and sparks, black fire, cages, chandelier, pot, masks, fish, censer, the wards in water and venom.
-**The fight shows only the middle of a room:** a point x, y of the painting stands at 1.74 x - 488, 1.704 y - 40 of the 1600 x 1000 screen, so x 280 to 1200. The sea at the lighthouse lies outside that; it moves, but nobody sees it in a fight.
-| What | Grade | What the grader still saw | Way in |
+## NEXT for the rooms (Room animation 4 handed over to Room animation 5, 2027-01-01)
+The list of the third chat is done: dashes on the beach, lead on the roof, the chapel's longest chain, the gap between gift and ring, the played card, clouds, cloths, treadwheel. Seen on Vulkan: coast_boss, coast_cove, mire_boss, pits_vent, pits_chapel, pyre_nave; then foundry_roof, throne, coast_light, coast_cliffs, fleet_deck, mire_bog.
+**The fight shows only the middle of a room:** a point x, y of the painting stands at 1.74 x - 488, 1.704 y - 40 of the 1600 x 1000 screen, so x 280 to 1200.
+### Grades of the rooms, 2027-01-01, against the new bar (A-; GRADING.md section 0). The grader had `GRADER_BRIEF.md`; he had graded earlier rounds, so **the next round goes to someone new**
+Film `rooms.sh r6 "foundry_roof,coast_light,coast_cliffs,coast_boss,pits_chapel,throne,fleet_deck,mire_bog,mire_boss" wards`, six seconds a room. Places are points of the 1600 x 1000 screen.
+| Piece | Grade | Faults (touch-ups left out) | Way in |
 |---|---|---|---|
-| Surf on the beach | B+, just | short pale level dashes on the wave's face, in one place, where stumps stand hidden in it; a broken rib near 870, 510 of the screen is a scatter of specks | the line of foam round what stands in the water (`foot` in `look()`) asked also through a wave; the rib is so in the picture of distances |
-| Roof | B+ | one pale shard at the right of the Bulwark's health bar | `room_tone.py` leaves pieces narrower than a hand |
-| Wards | B+ | an empty frame between the handful and the first piece of the ring | start `embrace` two frames before `gift` ends |
-| Chapel | B+ | the leftmost chain begins partway up the rock | its vault is there in the model; the chain has to go on up |
-| Coast | | the rain falls to the left, the Siren's hair streams right | the figures' chat |
-Still on purpose: **the aurora on the spire** (in the lore it is the stopped aurora of the Stilled Spire). Still, and not begun: clouds, reeds (would have to bend), the throne's banners (painted into the wall's cloth), the treadwheel on the foundry roof (it would have to turn).
-Not looked at: the played card that is grey glass for two frames (from the second chat's list).
-**Quick looks without the game:** `bash tools/anim/rig/rig.sh sea|room <room> <from> <step> <frames>` draws a frame in under a second, also while the first import is still going.
+| Clouds: coast_cliffs, coast_boss, fleet_deck, mire_bog, mire_boss; lantern on fleet_deck | **A-** | none | done |
+| foundry_roof, clouds | B+ | a mottled bright patch stands still at 1170-1350, 150-290 while smooth cloud slides past | painted glow with grain of its own: smooth it in the painting (`room_sky.py`, `flat`), or let the noise of the strip carry the grain |
+| foundry_roof, treadwheel | B+ | ragged pale and black strip right of the lower upright, 1085-1097, 395-445 | the model's ink between two posts 4 px apart: look at `foundry_roof_wheel.webp` there |
+| foundry_roof, hook | B | the second rope ends in mid-air at 1083, 378; the hook hardly joins its ball and reads as a "5" | both in `foundry_roof.cpp` (`hook()`, the rope to the wheel): run the rope to the wheel's axle, give the hook a shank; then wheel, hang, far picture |
+| coast_light, clouds | B+ | a pale bar right of the tower, 1040-1340, 225-262, stands still with a blunt end | painted, not from the noise: take it out as `_skyr` does, stronger there |
+| coast_cliffs, beach | B | the spar lies still with a thick outline and never lifts; ribs end in level cuts at y 580; the broken wave is a flat slab; before it breaks "a pipe"; spray brownish, like smoke | `room_sea.gdshader`: foam needs depth and ink as the slip's has; the spar could go out of the painting |
+| coast_boss, sea at the slip | B- | foam at the right a flat slab with peaks ("snowy mountains", 683-719); claws on the crest ("fangs"); old foam sinks as a hard lump; ink lines tangle at 1370-1440, 530-565 | the same foam in the same shader: mend once for both rooms |
+| coast_boss, chain | B | flat pale grey, no light side, no ink; its hook "a power button" | redraw in the model, or ink and shade its sheet |
+| pits_chapel | B | the pale cage at 565, 270 hangs on a chain that fades out at y 164; cage at 965, 155 ragged, no chain; cage at 1170, 165 no chain to be seen; they all swing too much (**calmed since: wind .18, at most 4 degrees; not graded**) | `room_hang.py longer` for the two others |
+| throne, cloths | B+ | each swings as a stiff board, no fold moves | follows from the rule that nothing is bent: **Cole's word is needed** (cloth drawn by the model in several poses, as the wheel is, would not be bending) |
+| mire_boss, water | B+ | the post's reflection, 50-90, 560-627, has ruler-straight sides while ripples cross it | take it out like the lamps' (`lamps=` in `room_move.py`) |
+| mire_boss, what hangs | B+ | the lanterns on the posts never move: 1112, 265; 55, 370; 80, 430 | add them to `HANGS` |
+| Wards to a friend | fire B, frost B+, venom B, lightning, water, void B- | the handful turns into part of a ring in one frame; ends as a thin wire; no light on the man. **Mended since (each swells from a thread, tears at the end, more light; lightning uneven), not graded.** Still open: what is thrown back flies forward first and over the thrower's head; water's handful "a jellyfish"; the void's hole stays in his hand while smoke flies; frost's shards bunch | now the chat "Spell effects" (Hub `effects-a-minus`) |
+| A played card | not graded at A- yet (it turns its edge, 1 to 2 frames are a line) | | `rooms.sh ... card` |
+**All rooms not in this table passed at B+ or were never graded, so they are open:** the grotto, the cistern and its fall, baths, foundry floor, shaft and mould, the Burning Lung, hearths and fires in 11 rooms, the camp fire, vents, black fire, all other hanging things (bells, washing, masks, fish, censer, lanterns), rain and snow, the skies of sky_throne, garden_*, barrow_*, hive_*, coast_cove, fleet_boss, fleet_ice, mire_drown, mire_hut.
+Still, and why:
+| What | Why, and the way in |
+|---|---|
+| **The smoke over the Pyre's stakes** (pyre_stake) | painted columns. Take them out as the fires were (`room_plate.py`), let smoke of `gas_sim.py` rise there, then give that sky its clouds (they are left out now: drifting clouds behind frozen smoke are worse than both still) |
+| The great clouds of the sky world (sky_ruins, sky_gate, sky_boss) | bodies in the model, lit. They could drift whole, a few units, drawn alone as the cages were |
+| The mirror in the water of the wheel, the cloths, the clouds | the painter's mirror stands still under the ripples; nobody has named it yet |
+| Clouds and smoke plume of rime_glacier, the skies of the Silence (silence_*) | not looked at; the Silence may be meant to stand still: read the lore first |
+| Reeds | would have to bend |
+| The aurora on the spire | on purpose: it is the stopped aurora of the Stilled Spire |
+| Coast: the rain falls to the left, the Siren's hair streams right | the figures' chat |
+**Quick looks without the game:** `bash tools/anim/rig/rig.sh sea|room <room> <from> <step> <frames>` (clouds too, not the wheel) draws a frame in under a second, also while the first import is still going.
 The figures are another chat's: see below.
 
 ## The figures: rulers and the other enemies (chat "Enemy animation 4", 2026-12-31 to 2027-01-01)

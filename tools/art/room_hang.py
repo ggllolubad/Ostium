@@ -50,7 +50,7 @@ HANGS = {
     "foundry_mould": [dict(name="bell", box=[-7.8, -5.7, 2.6, 4.62, 9.6, 11.6], ids=["BRONZE"], peg=[-6.75, 4.60, 10.6], heavy=7, wind=.3, most=3)],
     "foundry_floor": [dict(name="bell", box=[.3, 1.6, 2.2, 4.6, 13.2, 14.4], ids=["BRONZE", "IRON"], peg=[.95, 4.5, 13.85], heavy=3, wind=.4, most=4)],
     # the canaries' cages under the chapel's vault
-    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], body=[.026, .165, y + .24], peg=[x, top - .05, z], heavy=.8, wind=.45, most=8) for i, (x, y, z, top) in enumerate(CAGES)]
+    "pits_chapel": [dict(name=f"cage{i}", box=[x - .16, x + .16, y - .22, top + .1, z - .16, z + .16], ids=["CAGE", "BIRD", "IRON"], body=[.026, .165, y + .24], peg=[x, top - .05, z], heavy=.8, wind=.18, most=4) for i, (x, y, z, top) in enumerate(CAGES)]
         + [dict(name="crown", box=[-.95, .95, 2.85, 4.56, 10.45, 12.35], ids=["IRON", "WAX", "FLAME"], peg=[0, 4.56, 11.4], heavy=2.5, wind=.45, most=5)],
     "pits_boss": [lan("lantern", -3.52, 3.15, 9.42, .70, "HORN", .4)],
     # the cold rooms
@@ -60,6 +60,9 @@ HANGS = {
         + [dict(name=f"fish{i}", box=[7.85 + .31 * i - .15, 7.85 + .31 * i + .15, 1.15, 1.93, 15.9, 16.5], ids=["FISH"], peg=[7.85 + .31 * i, 1.93, 16.2], heavy=.8, wind=1.7, most=24, kin=1) for i in range(11)]
         + [dict(name="pot", box=[0., .95, .50, 2.12, 10.15, 11.05], ids=["POT"], peg=[.47, 2.15, 10.6], heavy=1.6, wind=1.0, most=8)],
     "silence_tundra": [dict(name=f"mask{i}", box=[x - .285, x + .285, y - .75, y + .05, 13.5, 14.5], ids=["MASK", "DARK"], peg=[x, y + .04, 14.0], heavy=.6, wind=.95, most=38) for i, (x, y) in enumerate(cord((-3.35, 2.72), (.68, 2.70), .34, (k + .5) / 7) for k in range(7))],
+    "foundry_roof": [dict(name="hook", box=[2.43, 2.73, 2.12, 5.57, 10.60, 11.02], ids=["ROPEM", "IRON"], peg=[2.58, 5.68, 10.83], heavy=1.5, wind=1.0, most=3.2)],
+    # the cloth of estate over the king's dais: seven lengths of velvet on an iron rail. Each goes whole, a little, by itself; they are not bent
+    "throne": [dict(name=f"cloth{i}", box=[1.5 - 2.82 + .94 * i - .46, 1.5 - 2.82 + .94 * i + .46, 4.47 - l - .35, 4.52, 19.1, 20.1], ids=["CLOTH"], peg=[round(1.5 - 2.82 + .94 * i, 3), 4.5, 19.6], heavy=w, wind=1.1, most=3.4) for i, (l, w) in enumerate([(2.5, 1.3), (2.1, 1.1), (2.9, 1.5), (1.75, 1.), (1.95, 1.05), (2.3, 1.2), (2.8, 1.4)])],
     # others
     "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)],
     "spire_boss": [lan("lantern", -5.35, 2.75, 8.3, .6, "LGLOW", .3, up=6.4, most=4)],
@@ -108,7 +111,8 @@ def go(room, look=None):
         for m in masks + crumbs: allm = np.maximum(allm, m)
         sub = lambda m: cv2.resize(m[int(y0 * k):int(y1 * k), int(x0 * k):int(x1 * k)].astype(np.float32), (int(round((x1 - x0) * S)), int(round((y1 - y0) * S))), interpolation=cv2.INTER_LINEAR)[:hh, :ww]
         A = sub(allm); near = cv2.dilate((A > .2).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19))); out = 1. - near; bl = lambda v, sg: cv2.GaussianBlur(v, (0, 0), sg)
-        d = bl((old - new) * out[..., None], 20) / np.maximum(bl(out.astype(np.float32), 20), 1e-2)[..., None]; new = np.clip(new + d, 0, 255)      # the glow and air that hung round it are still on the wall
+        lum = lambda v: bl(v.mean(-1) * out, 15) / np.maximum(bl(out.astype(np.float32), 15), 1e-3); far_from = np.clip(bl(out.astype(np.float32), 15) / .03, 0, 1); q = np.clip(lum(old) / np.maximum(lum(new), 3.), .3, 1.7) * far_from + 1 - far_from      # as light or dark as the wall beside it was: the air and the shadows round it. (Taken times, not added: added it left black flecks, and light patches where its shadow had been)
+        new = np.clip(new * q[..., None], 0, 255)
         a = bl(near.astype(np.float32), 2.6)[..., None]; clean = old * (1 - a) + new * a; far[oy:oy + hh, ox:ox + ww] = far[oy:oy + hh, ox:ox + ww] * (1 - a) + new * a
         for t, m, rc in zip(L, masks, rects):
             if not (rc[0] >= r[0] and rc[1] >= r[1] and rc[2] <= r[2] and rc[3] <= r[3]): continue
@@ -215,6 +219,35 @@ def alone(room, names=None, front=-1, wall=False):
     f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)); m["hangs"] = book[room]; json.dump(m, open(f, "w"), separators=(",", ":"))
 
 
+# chains that go into the underside of an arch, in the model, but look as if they began halfway up its rock: given more of their own links, up to a place where anyone can see what holds them.
+# how far up (the painting's row), from which row on the chain is clear, how many points from one link to the next
+LONGER = {"pits_chapel": {"cage26": (61.5, 112.0, 47.3)}}
+
+
+def tidy(room, name):
+    """room_hang.py tidy <room> <name>: the crumbs of pen beside a thin thing, left where the wall's own ink differs by a hair, are taken off its sheet; the thing is its largest whole piece"""
+    c = [e for e in json.load(open(BOOK))[room] if e["name"] == name][0]["cut"]; p = f"{ART}{room}_hang.webp"; sh = np.array(Image.open(p).convert("RGBA")); al = sh[c[1]:c[1] + c[3], c[0]:c[0] + c[2], 3]; k = np.ones((7, 7), np.uint8)
+    a = np.minimum(al, cv2.dilate(cv2.morphologyEx(al, cv2.MORPH_OPEN, k), np.ones((5, 5), np.uint8))); n, lab, st, _ = cv2.connectedComponentsWithStats((a > 20).astype(np.uint8)); a[lab != 1 + np.argmax(st[1:, 4])] = 0; sh[c[1]:c[1] + c[3], c[0]:c[0] + c[2], 3] = a; Image.fromarray(sh).save(p, quality=92, method=5, exact=True)
+
+
+def lift(c, n):
+    """the links above row n hang before a black arch: the lit side of the iron is brought up there, or the chain is gone from sight half way"""
+    k = np.clip((n + 70 - np.arange(c.shape[0])) / 140, 0, 1)[:, None, None]; l = c.mean(-1, keepdims=True); return np.minimum(c * (1 + .6 * k * np.clip((l - 16) / 22, 0, 1)) + k * np.clip((l - 16) / 22, 0, 1) * np.float32([16, 12, 7]), 255)
+
+
+def longer(room):
+    """room_hang.py longer <room>: LONGER's chains, on the sheet. The links are the chain's own, moved up whole; the last of them goes into the dark of the rock."""
+    book = json.load(open(BOOK)); p = f"{ART}{room}_hang.webp"; sh = np.array(Image.open(p).convert("RGBA")).astype(np.float32)
+    for e in book[room]:
+        if e["name"] not in LONGER.get(room, {}) or e.get("longer"): continue
+        row, good, step = LONGER[room][e["name"]]; c = e["cut"]; pc = sh[c[1]:c[1] + c[3], c[0]:c[0] + c[2]]; g = int((good - e["at"][1]) * S); up = int(round((e["at"][1] - row) * S)); new = np.zeros((c[3] + up, c[2], 4), np.float32); new[up + g:] = pc[g:]; px = (e["peg"][0] - e["at"][0]) * S; gx = np.abs(np.arange(c[2]) + .5 - px) < 9
+        for y in range(up + g - 1, -1, -1):      # row by row from a whole number of links farther down
+            k = int(np.ceil((up + g - y) / step - 1e-6)); new[y] = new[int(round(y + k * step))] * gx[:, None]
+        new[..., :3] = lift(new[..., :3], int((100 - row) * S)); new[:10, :, 3] *= np.linspace(0, 1, 10)[:, None]; y = sh.shape[0] + 4; sh = np.vstack([sh, np.zeros((new.shape[0] + 8, sh.shape[1], 4), np.float32)]); sh[c[1]:c[1] + c[3], c[0]:c[0] + c[2]] = 0; sh[y:y + new.shape[0], 4:4 + c[2]] = new
+        e["cut"] = [4, y, c[2], new.shape[0]]; e["at"][1] = round(e["at"][1] - up / S, 2); d = e["peg"][1]; e["peg"][1] = round(row + 1.5, 2); e["low"] = round(e["low"] + d - e["peg"][1], 1); e["longer"] = 1; e["most"] = 4.5; print(room, e["name"], "now hangs from row", e["peg"][1])
+    Image.fromarray((sh + .5).clip(0, 255).astype(np.uint8)).save(p, quality=92, method=5, exact=True); json.dump(book, open(BOOK, "w"), indent=0); f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)); m["hangs"] = book[room]; json.dump(m, open(f, "w"), separators=(",", ":"))
+
+
 # what hangs in the near frame, before the fighters: there it stands alone in the picture already. rect: the part of the near picture it fills (the painting's units); z: how far off, as in the model
 NEAR = {
     "pits_chapel": [dict(name=f"near{i}", rect=r, peg=p, z=z, heavy=.9, wind=.40, most=7) for i, (r, p, z) in enumerate([([1055, 0, 1115, 106], [1085.5, -60], 4.0), ([1157, 0, 1221, 156], [1189, -75], 3.7), ([1221, 0, 1284, 218], [1250, -70], 3.9)])],
@@ -237,6 +270,8 @@ def near(room):
 if __name__ == "__main__":
     a = [q for q in sys.argv[1:] if q != "--dry"]; look = None
     if "--look" in a: i = a.index("--look"); look = a[i + 1]; del a[i:i + 2]
+    if a[:1] == ["longer"]: [longer(r) for r in a[1:] or LONGER]; sys.exit()
+    if a[:1] == ["tidy"]: tidy(a[1], a[2]); sys.exit()
     if a[:1] == ["near"]: [near(r) for r in a[1:] or NEAR]; sys.exit()
     if a[:1] == ["alone"]: alone(a[1], a[2].split(",") if len(a) > 2 and a[2] else None, rm.ids(a[1])[a[3]] if len(a) > 3 and a[3] else -1, "wall" in a); any("body" in t for t in HANGS[a[1]]) and trim(a[1]); sys.exit()      # room_hang.py alone <room> [names] [the id that stood before them] [wall]
     for r in a or HANGS: go(r, look)

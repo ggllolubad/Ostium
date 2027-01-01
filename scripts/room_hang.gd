@@ -145,7 +145,8 @@ func _swing(dt: float) -> void:
 		_t += dt
 	for q in _p:
 		var w2: float = 9.8 / float(q.l)
-		var lean: float = wind(q.x, _t + float(q.s) * 0.02) * 0.30 * float(q.wind) / float(q.heavy)
+		# (the wind alone never leans it past six tenths of the way it can go: what was leant on harder stood at its limit, slanted and dead still, for seconds)
+		var lean: float = wind(q.x, _t + float(q.s) * 0.02) * minf(0.30 * float(q.wind) / float(q.heavy), float(q.most) * 0.6)
 		q.next -= dt
 		if q.next <= 0.0 and not q.kin:      # and a stray breath of its own now and then: no two swing together
 			q.next = randf_range(0.9, 3.2)
@@ -155,7 +156,7 @@ func _swing(dt: float) -> void:
 		var most: float = q.most
 		if absf(q.a) > most * 0.7:      # what holds it gives no farther: it is eased back, never stopped against a wall
 			q.v -= signf(q.a) * w2 * (absf(q.a) - most * 0.7) * 2.5 * dt
-		var now := clampf(q.a, -most, most)
+		var now := most * tanh(float(q.a) / most)      # and however far a blow throws it, it is never held at a limit: it only gets there more and more slowly
 		(q.n as Node2D).rotation = now
 		if not q.parts.is_empty():      # each length follows the one above a little later
 			q.past.push_front(now)

@@ -1,1 +1,1 @@
-{"room":"barrow_boss","made_by":"tools/art/room_move.py","falling":[{"n":260,"box":[-8,8,0.1,6,5,16],"fall":[-0.03,-0.04,0],"w":0.016,"col":"#eef0e4","a":0.75,"seed":3}]}
+{"room":"barrow_boss","made_by":"tools/art/room_move.py","falling":[{"n":260,"box":[-8,8,0.1,6,5,16],"fall":[-0.03,-0.04,0],"w":0.016,"col":"#eef0e4","a":0.75,"seed":3}],"sky":{"wide":2.679,"top":0.46472,"per":[1.0,0.0],"angle":1,"amp":0.1,"wind":0.007,"gain":1.0,"shift":[-0.0082,-0.0015,0.0],"least":[0.4,0.388,0.345],"most":[0.71,0.694,0.616]}}

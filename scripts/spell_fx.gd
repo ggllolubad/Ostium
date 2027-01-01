@@ -120,8 +120,8 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 		var u := x * (2.0 - x) * 0.6 + x * 0.4      # it slows as it comes
 		var p: Vector2 = go.call(u)
 		n.position = p + Vector2(0, 14)
-		n.scale = Vector2.ONE * (0.95 - 0.30 * smoothstep(0.80, 1.0, x))
-		n.modulate.a = 1.0 - 0.6 * smoothstep(0.94, 1.0, x)
+		n.scale = Vector2.ONE * (0.95 - 0.70 * smoothstep(0.78, 1.0, x))      # it is used up by the ring that grows out of it: it gets less, it does not turn to glass
+		n.modulate.a = 1.0 - smoothstep(0.95, 1.0, x)
 		n.tick(maxf(0.0, (x - float(last[1])) * dur), n.global_position)
 		last[1] = x
 		if u - float(last[0]) > (0.09 if e != "void" else 0.045):
@@ -138,4 +138,4 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 	tw.tween_callback(func(): RoomLight.fx_clear(id))
 	tw.tween_callback(func(): if is_instance_valid(n): n.queue_free())
 	n.tree_exiting.connect(func(): RoomLight.fx_clear(id))
-	await tw.finished
+	await layer.get_tree().create_timer(maxf(0.01, dur - 0.10), false).timeout      # the ring is begun while the last of the handful is still going out: one after the other left a frame with neither

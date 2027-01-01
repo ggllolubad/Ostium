@@ -1,5 +1,5 @@
 extends SceneTree
-## Films the six courses in a real fight: held, thrown, landing (mode "six"), or the fifteen Conjunctions one after another (mode "conj"), or one of either by name.
+## Films the six courses in a real fight: held, thrown, landing (mode "six"), or the fifteen Conjunctions one after another (mode "conj"), or one of either by name; "wards": each of the six given to a friend (or ward-fire, ward-frost ...).
 ## godot --path . --rendering-driver opengl3 --fixed-fps 30 --write-movie out.avi --script res://tests/elements_film.gd -- <six|conj|name,name> [room] [foes csv]
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
@@ -33,6 +33,8 @@ func _initialize() -> void:
 	m.refresh_all()
 	var els := ["fire", "frost", "lightning", "water", "toxin", "void"]
 	var what: Array = els if a[0] == "six" else (["void+water", "fire+frost", "fire+lightning", "fire+water", "fire+toxin", "fire+void", "frost+lightning", "frost+water", "frost+toxin", "frost+void", "lightning+water", "lightning+toxin", "lightning+void", "toxin+water", "toxin+void"] if a[0] == "conj" else Array(a[0].split(",")))
+	if a[0] == "wards":
+		what = els.map(func(e): return "ward-" + e)
 	for k in 20:
 		await process_frame
 	var hero: Dictionary = {}
@@ -47,6 +49,23 @@ func _initialize() -> void:
 	for w in what:
 		if String(w).begins_with("still"):      # nothing but the fight standing there, to weigh the effects against
 			for k in 60:
+				await process_frame
+			continue
+		if String(w).begins_with("ward-"):      # to a friend: the handful, then the ring round him, as main.gd _send and blow_fx.gd "circle" do it
+			var e: String = String(w).get_slice("-", 1)
+			hero.attuned = Data.ELEMENTS.find(e)
+			m.refresh_all()
+			for k in 30:
+				await process_frame
+			print("%s %d" % [w, Engine.get_process_frames()])
+			var fr = units[m.s.heroes[n % 2 * 2].id]
+			n += 1
+			var res_: Dictionary = me.play_clip("cast")
+			me.begin_cast(e)
+			await create_timer(float(res_.release)).timeout
+			await m._send(me, fr, e)
+			BlowFx.guard(m.fx_layer, me, fr, {"guard": "circle"}, Color.WHITE)
+			for k in 62:
 				await process_frame
 			continue
 		var tv = units[m.s.enemies[n % 2].id]
