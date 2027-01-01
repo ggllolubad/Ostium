@@ -10,6 +10,7 @@ extends Node2D
 ##     c.lay(main, "bw_shield_rim", {"cam": cam, "at": Vector3(x, y, z), "yaw": 0.05, "w": 0.33, "light": light})      # "" for the card's back
 ##     c.raise(Rect2(...))          # it comes up to the eye, square, into that rect of the stage; raise(Rect2()) lays it down again
 ##     c.go(at, yaw, w, 0.4, true)  # it slides to another place; true: it turns over on the way, its back up at first
+## "small": true   it will lie there no wider than a thumb: larger words on it, and no flavour (UiCard.small)
 ## "late": 3   prints the face three frames later (for a card that starts with its back up)
 ## "whose": Texture2D   the back carries this portrait.   "face": Control of UiCard's size   anything else printed on card (a talent)
 ## cam    anything with see(Vector3) -> stage point (TableSet.Cam). Metres; x right, y up, z away from the eye.
@@ -130,6 +131,7 @@ func _print(main: Node) -> void:
 		_vp.add_child(_whose(k))
 	else:
 		var c := UiCard.new()
+		c.small = bool(_p.get("small", false))
 		c.setup(main, int(_p.get("hero", -1)), -1, card_id)
 		c.reward_cb = func(): pass
 		c.scale = Vector2(k, k)

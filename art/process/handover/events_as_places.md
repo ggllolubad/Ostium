@@ -13,10 +13,12 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - **Download size:** the pictures are imported lossy at 0.82 with mipmaps: about 226 MB in the pack. The browser demo leaves the other worlds' events out (`tools/web_demo_filter.py`, run it after adding an event).
 - **Grades:** `python3 tools/art/events/kit2/grades.py` reads every report and prints the newest grade of every picture, weakest first. All 68 events have one (reports F to N; `report_L_screens.md` is the Chronicle, Paths, decks and Tips). Pictures drawn after their last grade: see "Waiting" below.
 
-## Waiting (2026-12-31, night)
-- **Drawn again, not graded since:** batch 6 (ships_galley, rime_meltwater_font, spire_astronomers_supper, starving_survivor, coast_wreckers_table, powder_cache, sky_scales, steam_vent, frozen_campfire, barrow_quicklime_pit, hive_stung_man, hive_queens_portion, corpse_cart, drowned_guest, eel_nest: render tags place18, place19) and batch 7 (cocooned_knight, garden_sleeper, fairy_ring, barrow_paid_mourner, hag_kettle: place20). Fetch, look, ship, have them graded (`tiles.py`).
-- **Still at B, not touched:** singing_well (hands, and the coin after needs a gift to be seen), baths_anointing_room and baths_scalding_font (the used flask, water that does not boil), figurehead (the sea is paving), towel_cupboard after linen, pyre_unfinished_saint (the burnt legs), abbess_ghost after abbess (the fist), bone_scribe after candle.
-- **One fault from A-:** listed at the end of reports L, M and N.
+## The bar, and what is left (2026-12-31, 23:59)
+**A- for every picture** (Cole, 2026-12-31, 23:26: "Work passed at B+ is not finished. Regrade and mend it before closing."; GRADING.md section 0). All 215 pictures of the 68 events are graded by someone who did not make them: **42 A-, 148 B+, 25 B, none lower.** The Hub item stays open until all are A-.
+- **First, the 17 events with a picture at B:** rime_meltwater_font, starving_survivor, singing_well, baths_anointing_room, pyre_unfinished_saint, barrow_paid_mourner (tomb), cocooned_knight (him), baths_scalding_font (water), corpse_cart (crawler), figurehead (tears), garden_sleeper (ground), hag_kettle (kettle), steam_vent (bed), abbess_ghost (abbess), bone_scribe (candle), towel_cupboard (linen), fairy_ring (ring).
+- **Then the B+ ones that are one fault short:** listed at the end of reports L, M and N. Report O names everything that keeps each of its pictures from A- (that is the form to ask for from now on: up to four repairs, worst first).
+- **Then the rest of the B+ ones.** Those last graded in F to I were graded at most at two faults and before the new bar: have them graded again in the form of report O first.
+- ships_galley is drawn once more (place21: no hard edge of lantern light over the ice); fetch and ship it.
 
 ## Faults known and not mended
 - confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.

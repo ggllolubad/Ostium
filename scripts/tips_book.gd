@@ -635,7 +635,7 @@ func _paths(x: float, h: Dictionary) -> void:
 	for q in all:
 		_text(body, q[0], Vector2(x, y), W, 28, UiStyle.font_bl, RUBRIC)
 		if q[3]:
-			_text(body, "walked now", Vector2(x, y + 4), W, 24, UiStyle.font_it, RUBRIC, HORIZONTAL_ALIGNMENT_RIGHT)
+			_text(body, "walked now", Vector2(x + UiStyle.font_bl.get_string_size(q[0], HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x + 18.0, y + 1), 200.0, 24, UiStyle.font_it, RUBRIC)
 		y += 38.0
 		y += _say(q[1], Vector2(x, y), W, fs) + 2.0
 		y += _say(q[2], Vector2(x + 24, y), W - 24.0, fs - 1) + 22.0

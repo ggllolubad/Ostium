@@ -51,3 +51,70 @@ Report K: (1) "LAND": **mended** as "they land", in the letters of HP; the dash 
 
 ## What to do first
 The kind and ranks line on the long deck's cards (both leaves): it is the only place where something the player needs cannot be read. All screens are at or above the pass mark of B+.
+
+## Second look, after the repairs
+
+Four pictures in /tmp/grade/S3, looked at in full (1920x1200) and in enlarged crops, by someone who did not make them.
+The bar is now **A-** (`GRADING.md`, section 0). Positions are screenshot px. deck_short, chronicle_long and tips were not in this set.
+
+| Screen | First look | Now | Passes A- |
+|---|---|---|---|
+| deck_long, leaf 1 | B+ | A- (narrowly) | yes |
+| deck_long, leaf 2 | B+ | **B+** | **no** |
+| chronicle_short | A- | A- | yes |
+| paths | A- | A- | yes |
+
+### deck_long, leaf 1: A- (narrowly)
+First look: (1) kind and ranks line: **mended** on 17 of 18 cards; Blood Cup and Cupping Glass now read "1-2-3 ▸ 1-2-3-4" at once, and the italics are gone. (2) Packed rows: **not mended**.
+1. The rows still stand only about 10 px apart (508-518 and 723-734), and the shadows fill both gaps as dark bars, while about 65 px lie open between the columns. Lower the title strip (575-1725, 148-272) by 30-40 px in height, give the gain to the gaps (about 25 px each), and make the shadow shorter than half the gap.
+2. Headsman's Block (1415-1546, 623-636) is the one card whose kind line is still small, because the path's name stands in it: "Executioner · Physical · 1-2-3 ▸ 3-4". Same repair as Staunch on leaf 2.
+
+### deck_long, leaf 2: B+
+First look: (1) small lines: **mended** on ten of twelve cards, **not mended** on Staunch and Quickstep, the two it named. (2) Tags of Staunch over the sewn line: **not mended**. What keeps it from A-:
+1. Staunch (1632-1764, 404-419): "Bloodletter · Physical · 1-2-3 ▸ 1-2-3-4" is shrunk to fit one line, and strokes drop out of the numbers: the first "2" looks like an "x", the last "3-4" is a blur. The ranks are a rule of the card. When the path's name is there, set two lines, "Bloodletter" above "Physical · 1-2-3 ▸ 1-2-3-4", both in the size of the other cards; there are about 30 px free at the foot of the card (470-500). Or leave the path's name out at this size.
+2. Quickstep (978-1108, 406-419): the same shrunk line, "Bladedancer · Physical · 1-2-3-4". It can be read, but it is clearly smaller than that of its neighbours. Same repair.
+3. The tags "x2" and "1 OUT" of Staunch (1775-1822, 305-373) still cover the sewn double line (1803-1815) and cut it. Move the six columns about 25 px to the left (the first card begins at 528, the line on that side is at about 500, so close the column gaps by about 5 px each rather than shift the block whole), or lay the tags 20 px inwards over the card's right edge, below the name.
+4. The two rows are about 10 px apart (508-518) with a dark bar of shadow between them, and below them 230 px of cloth lie empty (730-960). Same repair as leaf 1. The empty cloth itself is right for a last leaf.
+
+Items 1 to 3 are needed for A-; item 4 alone would not hold it back.
+
+### chronicle_short: A-
+First look: (1) ground: **mended**, the soles and desk feet now rest on the strokes; the two pins are **left as faint hairlines**. (2) Disc behind the hem: **not mended**. ("4 of 6 vigour.", named under chronicle_long, is **mended** here: it has the size of the lines below.)
+1. The grey disc still shows on both sides of the hem (1231-1242 and 1294-1300, 928-960), clearly darker than the paper. It is faint at played size, but it is a leftover and not a shadow. Delete it from the figure's drawing.
+2. The two hairlines under the desk feet (1184 and 1223, 972-981) cross the ground strokes. Delete them with the disc.
+
+### paths: A-
+First look: (1) "walked now": **half mended**, one size larger, but still at the far side of the page. (2) The duellist: **half mended**, the pen lines on coat and legs show; the size is the same (about 165 px from cap to sole).
+1. "walked now" (675-797, 522-545) stands 330 px from "Bloodletter" (202-344), the name it belongs to. Put it straight after the name, from about 360, on the same baseline.
+2. The duellist (1176-1292, 810-985) is still small beside the scribe of the chronicle (about 220 px). There is little room above him (the last line ends at 788), so a tenth larger is the most that fits.
+
+### What to do first
+The kind line on cards that carry a path's name (Staunch, Quickstep, Headsman's Block), then the tags of Staunch. With these leaf 2 would reach A-.
+
+## Third look
+
+Three pictures in /tmp/grade/S4, looked at in full (1920x1200) and in enlarged crops, by the same reviewer as the second look, who did not make them. Bar: **A-**. Positions are screenshot px.
+
+| Screen | Second look | Now | Passes A- |
+|---|---|---|---|
+| deck_long, leaf 1 | A- (narrowly) | A- | yes |
+| deck_long, leaf 2 | B+ | A- | yes |
+| paths | A- | A- | yes |
+
+### deck_long, leaf 1: A-
+Second look: (1) packed rows: **mended**, about 20 px apart (503-523, 725-744) with green cloth showing between the shadows; the dark bars are gone. (2) Headsman's Block: **mended**, "Executioner · 1-2-3 ▸ 3-4" in the size of its neighbours.
+1. The longest rules are now the smallest writing: Cupping Glass (1179-1307, 422-472) and Measure the Neck (1392-1521, 866-915) are set clearly smaller than the other cards, with about 25 px of blank card under them. They can be read, but not at a glance. Set them one size larger and let them run to a fifth line.
+2. The name "Close the Measure" (993-1072, 313-324) is so small that the last letter of "Close" breaks up. Let long names run closer to the card's right edge, one size larger.
+
+### deck_long, leaf 2: A-
+Second look: (1) Staunch: **mended**, "Bloodletter · 1-2-3 ▸ 1-2-3-4" reads digit by digit. (2) Quickstep: **mended**. (3) Tags of Staunch: **mended**, they end at 1786 and the sewn line (1803-1817) runs free. (4) Rows: **mended**, as leaf 1.
+1. The path's name now stands in place of "Physical" on Staunch (1606-1728, 403-416) and Quickstep (978-1086, 406-418), so these cards no longer say their kind, while all others do. If the kind matters for play, give them a second line, "Physical", in the blank 25 px at the foot; otherwise keep it as it is.
+2. "Follow-up" on Two-Step (1255-1309, 643-680) breaks at its hyphen, and the underline breaks with it. Keep the word whole on the second line.
+
+### paths: A-
+Second look: (1) "walked now": **mended**, it stands straight after "Bloodletter". (2) The duellist's size: **not changed**, still about 165 px.
+1. "walked now" (366-487, 523-546) sits about 5 px lower than "Bloodletter" (baselines at about 544 and 539), so it seems to slip off the line. Raise it 5 px.
+2. The duellist (1176-1292, 810-985) is still rather small; a tenth larger is the most that fits.
+
+### What is left
+Nothing here is below the bar. The quickest gain is raising "walked now" by 5 px. Cole's own look still decides.

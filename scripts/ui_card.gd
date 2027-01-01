@@ -36,6 +36,7 @@ var rest_scale := 1.0
 var lift_pos := Vector2.ZERO
 var _tw: Tween
 var badge := ""
+var small := false # it will be seen no wider than a thumb (a whole deck on its cloth): larger rules and ranks, and no flavour (set before setup)
 var prime := 0   # the Prime this card would take if it were played next (set before setup); its numbers show raised
 var cost_label: Label = null
 const RARITY_COL := {"S": Color("6f5036"), "K": Color("6f5036"), "C": Color("2b1d12"), "U": Color("3f6fa0"), "R": Color("a9822f"), "X": Color("6d5a8a"), "F": Color("62804f"), "Curse": Color("9c3d2b")}
@@ -215,11 +216,14 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	var cat_name: String = "Physical" if c.cat == "physical" else (("Attuned" + (" (" + elem.capitalize() + ")" if elem != "" else "")) if c.cat == "attuned" else c.cat.capitalize())
 	var line := cat_name + ((" · " + ("stable" if attr == "stable" else "volatile")) if attr != "" else "")
 	if c.has("sub"):
-		line = c.sub.capitalize().replace("_", " ") + " · " + line
+		line = c.sub.capitalize().replace("_", " ") + ("" if small else " · " + line)       # small: the path's name and the ranks, and no more
 	if c.has("use"):
 		line += "  ·  " + UiStyle._r(c.use) + (" ▸ " + UiStyle._r(c.hit) if c.has("hit") else "")
 	# a long line (a path, a course and its kind, ranks) steps down a size rather than losing both its ends
-	var tl := UiStyle.label(line, _fit_size(UiStyle.font_it, line, W - 20, 12, 9), UiStyle.font_it, UiStyle.BROWN)
+	var lf: FontFile = UiStyle.font_rm if small else UiStyle.font_it
+	if small:
+		line = line.replace("  ·  ", " · ")
+	var tl := UiStyle.label(line, _fit_size(lf, line, W - (24 if small else 20), 15 if small else 12, 9), lf, UiStyle.BROWN)
 	tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	tl.clip_text = true
 	if c.has("use"):   # the ranks explain themselves under the pointer, like the underlined words
@@ -229,9 +233,9 @@ func setup(m: Node, hid: int, idx: int, cid: String) -> void:
 	v.add_child(tl)
 	# Fit the rules (and the flavour, which goes first) into the space under the art: shrink the rules text down to
 	# 10 rather than let it run off the card.
-	var fl: String = c.get("flavour", "")
-	var rules_fs := 15
-	var room := float(H - 16) - 28.0 - 86.0 - 16.0 - 9.0
+	var fl: String = "" if small else String(c.get("flavour", ""))
+	var rules_fs := 19 if small else 15
+	var room := float(H - 16) - 28.0 - 86.0 - (21.0 if small else 16.0) - 9.0
 	var flav_h := 0.0
 	if fl != "" and UiStyle.font_it != null:
 		flav_h = UiStyle.font_it.get_multiline_string_size(fl, HORIZONTAL_ALIGNMENT_CENTER, W - 22, 12).y + 3.0

@@ -443,17 +443,17 @@ func dyed_ground(c: Color) -> void:
 func cards(order: Array, count: Dictionary, out := {}, leaf := false) -> void:
 	var rows := 3 if leaf or order.size() > 12 else 2
 	var cols := 6 if leaf else 3 if order.size() in [5, 6] else maxi(4, ceili(order.size() / float(rows)))
-	var gap := 262.0 if cols <= 4 else 1090.0 / cols
-	var wide := minf(gap - 26.0, 184.0) if rows == 2 else minf(gap - 20.0, 128.0)      # the last row ends above the sewn border (y 800)
-	var step := 262.0 if rows == 2 else 180.0
-	var first := 386.0 if rows == 2 else 338.0
+	var gap := 262.0 if cols <= 4 else 176.0 if leaf else 1090.0 / cols
+	var wide := minf(gap - 26.0, 184.0) if rows == 2 else minf(gap - 20.0, 124.0)      # the last row ends above the sewn border (y 800)
+	var step := 262.0 if rows == 2 else 184.0
+	var first := 386.0 if rows == 2 else 336.0
 	var light := {"lamp": Vector3(MIDDLE, 1.95, 10.75), "color": Color(1.0, 0.88, 0.72), "power": 1.25, "reach": 2.0, "fill": 0.34}
 	for i in order.size():
-		var at := Vector2(960.0 + (i % cols - (cols - 1) * 0.5) * gap, first + int(i / cols) * step)
+		var at := Vector2((948.0 if leaf else 960.0) + (i % cols - (cols - 1) * 0.5) * gap, first + int(i / cols) * step)
 		var p := cam.at(at, 0.812)
 		var c := CardLie.new()
 		add_child(c)
-		c.lay(ui.main, order[i], {"cam": cam, "at": p, "yaw": [0.03, -0.04, 0.02, -0.02, 0.05, -0.03, 0.02, 0.04][i % 8], "w": wide / cam.scale_at(p), "light": light, "seed": i, "wear": 0.6})
+		c.lay(ui.main, order[i], {"cam": cam, "at": p, "yaw": [0.03, -0.04, 0.02, -0.02, 0.05, -0.03, 0.02, 0.04][i % 8], "w": wide / cam.scale_at(p), "light": light, "seed": i, "wear": 0.6, "small": rows == 3})
 		var sc := 1.75
 		var r := Rect2(at - Vector2(UiCard.W, UiCard.H) * sc * 0.5, Vector2(UiCard.W, UiCard.H) * sc)
 		r.position.x = clampf(r.position.x, 330.0, 1590.0 - r.size.x)
