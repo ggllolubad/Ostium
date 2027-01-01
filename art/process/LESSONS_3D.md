@@ -131,7 +131,7 @@ One line a fault from now on: date, figure, who, *seen / missed / known / new*, 
 ## 4. Scoreboard
 | Calling | First grades | Rounds to A | Now | Faults already known when built |
 |---|---|---|---|---|
-| Bulwark | B+, B, B+, B+ | 4 to 6, then 4 short ones after a fresh look | A+ at rest and in motion, but the Last Bastion A in motion (2026-12-31, 18:30), one short mend running | many, see below |
-| Duelist | B+, B, B+, B+ | 5 for the base, 7 to 9 for the paths | A+ at rest and in motion, but the Executioner A in motion (2026-12-31, 18:30), one short mend running | many, see below |
+| Bulwark | B+, B, B+, B+ | 4 to 6, then 4 short ones after a fresh look | **A+ all four, at rest and in both motion sets (2026-12-31, 19:10)** | many, see below |
+| Duelist | B+, B, B+, B+ | 5 for the base, 7 to 9 for the paths | **A+ all four, at rest and in both motion sets (2026-12-31, 19:10)** | many, see below |
 
 **What the first two callings say about the loop itself.** `HERO_DESIGN_LESSONS.md` (written 2026-12-16 to 22) already had rules 5, 6, 7, 8, 9, 10, 11 and 19, nearly word for word, and each was broken again and named again, some of them five times. The rules were right and did nothing: 24,000 characters read once, marked "partly old", in no order, with no moment at which anyone had to answer to them. That is why this file is short, why the brief comes before building and the self-grade before handing over, and why a rule named twice has to leave the page and go into the kit.

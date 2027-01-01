@@ -350,3 +350,54 @@ Rest is better: the dark hatching above the far boot is gone.
 **Still to do before anyone calls it closed:** make the new-set engine sheets again with a working copy, and look once at the other six men in a fight.
 
 **Director:** agreed. Its points 1 to 3 (Executioner, Last Bastion) get one short mend; the rest stays as it is. The doors and blades that go under the floor are for the animation chat.
+
+---
+
+## Last letters: Executioner, Last Bastion, Bloodletter (re12, 9d4fda8f0)
+
+**All three are A+ at rest, in the old set and in the new set. None of the other five changes, so all eight are A+ throughout.**
+
+| Man | Rest | Old motions | New motions |
+|---|---|---|---|
+| Executioner | A+ | A+ (was A) | A+ (was A) |
+| Last Bastion | A+ | A+ (was A) | A+ (was A) |
+| Bloodletter | A+ | A+ | A+ |
+| Other five | A+ | A+ | A+ |
+
+One thing in the motions needs an animator: **the Bloodletter's saw with no hand on it**, in a stance he holds (under "For the animators").
+
+## 1. The mends
+- **Executioner, rope: gone as a fault.** The skin specks are away, and both strands go cleanly under the cape's fold in all 14 raised-arm poses I listed. The rope still does not come out again at the front. It now reads as tucked in, so I no longer hold it against him.
+- **Executioner, far ankle: gone** in all 37 cells. Only a small natural crease is left in the deepest bends (old 4, new 7).
+- **Last Bastion, waist fold: gone as a fault.** The stub is away, and the line thins out into the cloth in both sets.
+- **Aprons in the new dodge (8): mended on both men.** The cloth goes with the thigh. A strip of leg shows above it, a little wider on the Executioner, and reads as the leg behind the apron.
+- **Broken next to them: nothing found.** Rest is the same as before on the Executioner and the Last Bastion. The Bloodletter has no new rest picture or joint sheets, so his rest letter stands from last time.
+
+## 2. Engine sheets of the three, both sets
+- Every cell now has all its pieces.
+- Aprons, sashes, cape, coat skirt and banner hang and swing believably. Nothing floats or tears.
+- I left out the Executioner's dagger_stab (new 5), as you said.
+
+## 3. The other five, and the twelve fights
+- **Engine sheets:** no drawing fault a player would notice.
+- **Fights:** all twelve are clean. Every man reads at once in all four rooms, with every piece on him. The Drowned room still greys the Executioner most, which is the light and not the figure.
+
+## For the animators (not counted)
+- **Bloodletter, new set: his far hand goes behind his body and the saw sticks out with no hand on it.**
+- Where: new 4, 9, 11, 15, 17, 20, 21. 17 is the attack stance he holds, and in 4 the saw points up from behind his back.
+- A player can notice this, and Cole may well. I should have named it earlier.
+- Cure: bring that arm a little further back, so the fist shows, as it does at rest.
+- **All four Bulwarks:** the door goes under the floor. It is deep in the old death, door bash, overhead and wide swing, and slight in many of the new ones.
+- **Duelist and Bladedancer:** the blade goes through the floor in death, in both sets.
+- **Hands and weapons over faces:**
+- Duelist and Bladedancer: hand on the brow or cap in the new stab.
+- Bloodletter: knife before the face in salute, saw hand on the face in death.
+- Bulwarks: forearm over the eyes in rally and taunt.
+
+## What I did not check
+- The engine sheets show one or two frames of each motion, so I have not seen anything move.
+- My enlarged crops cut off some weapon tips and helmet tops.
+- On the re12 joint sheets I looked at the largest changed place per body area in each motion, not every small change.
+- I did not open the new loose sheets or turned views.
+
+**Director:** closed, all eight, subject to Cole's own look.
