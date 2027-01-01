@@ -892,8 +892,17 @@ def stilled_college():
     look round to see what the others did. Rules here: a crowd is a wave with stragglers; frozen joints crack. Fault to expect: all the arms on one clock."""
     s = Ruler("stilled_college")
     B = json.load(open(os.path.join(OUT, "..", "rigs_li", "stilled_college.json")))["bones"]
+    B0 = B
     N = sorted({int(b[1:].split("_")[0]) for b in B if b[0] == "s" and b[1:2].isdigit()})
     X = {i: B[f"s{i}_torso"]["pivot"] for i in N}
+    SH, TO, GRIP = B["s14_arm_n"]["pivot"], B["s14_torso"]["pivot"], (412, 190)
+    B = {b: q for b, q in B.items() if b not in ("s14_torso", "s14_arm_n", "mace")}      # the mace-bearer does not vote: the thing is in his hand
+    def H(t, e, tor=0, arm=0, up=0):
+        """His back, his arm, how far he lifts it; and the mace goes where his fist goes."""
+        import math
+        def turn(p, q, a): r = math.radians(a); x, y = p[0] - q[0], p[1] - q[1]; return q[0] + x * math.cos(r) + y * math.sin(r), q[1] - x * math.sin(r) + y * math.cos(r)
+        g = turn(turn((GRIP[0], GRIP[1] - up), (SH[0], SH[1] - up), arm), TO, tor); m = B0["mace"]["pivot"]; k = turn(m, GRIP, tor + arm)      # the mace turns about its own pivot: give back the difference
+        return K(round(t, 4), e, b=dict(s14_torso=tor, s14_arm_n=arm, mace=tor + arm), s={"s14_arm_n": [0, -up], "mace": [round(-(g[0] + (k[0] - GRIP[0]) - m[0]), 1), round(g[1] + (k[1] - GRIP[1]) - m[1], 1)]})
     lo, hi = min(p[0] for p in X.values()), max(p[0] for p in X.values())
     late = {i: ((X[i][0] - lo) / (hi - lo)) * 0.8 + 0.2 * ((i * 7) % 5) / 4.0 for i in N}      # 0 the front bench, 1 the back; none of them quite on time
     arms_b = [b for b in B if b.endswith("_arm") and b[0] == "b"]
@@ -909,28 +918,29 @@ def stilled_college():
         return out
     v = lambda i, n: ((i * 13 + n * 5) % 7 - 3) / 3.0      # a little of his own
     UP = lambda i: {f"s{i}_arm_n": -38 + 9 * v(i, 1), f"s{i}_arm_f": 0, f"s{i}_torso": -3 + 2 * v(i, 2), f"s{i}_head": -6 + 4 * v(i, 3)}
+    HAND4 = (477, 162)
     crack = lambda t, till: cue("chips", t, "mass", (560, 480), till=till, every=0.03, n=3, hard=0.5, way=[0, 1], spread=1.3, big=0.6)
-    MACE = lambda t: [K(t - 0.05, "io", b=dict(mace=-16)), K(t, "in", b=dict(mace=12)), K(t + 0.03, "out", b=dict(mace=4))]
+    MACE = lambda t: [H(t - 0.045, "io", up=46), H(t, "in", up=-8), H(t + 0.03, "out", up=0)]
     # those in favour. They go up from the front; there is one who looks round first. All of them come down, on you
     s.move("The Vote", "vote", 2.6, wave(0.10, 0.26, UP, "back") + [K(round(0.40 + 0.01 * (i % 5), 3), "lin", b={q: v2 for q, v2 in UP(i).items() if q in B}) for i in N] + [K(round(0.49 + 0.03 * late[i], 3), "snap", b={q: v2 for q, v2 in {f"s{i}_arm_n": 24 + 8 * v(i, 1), f"s{i}_arm_f": 10, f"s{i}_torso": 7 + 2 * v(i, 2), f"s{i}_head": 5 * v(i, 3)}.items() if q in B}) for i in N] + [K(0.76, "lin", b={q: v2 for i in N for q, v2 in {f"s{i}_arm_n": 24 + 8 * v(i, 1), f"s{i}_torso": 7 + 2 * v(i, 2)}.items() if q in B}), K(0.97, "io", b=ZERO)],
-        [crack(0.12, 0.40), cue("chips", 0.50, "mass", (300, 450), n=26, hard=1.2, way=[1, -0.3], spread=1.2), send("lightning", "mass", (240, 420), 0.05, hard=1.2), cue("cold", 0.50, "mass", (260, 460), till=0.60, every=0.02, size=240, way=[1, 0], go=260), cue("spikes", 0.555, "foe", (0, 4), size=110, n=6), cue("shake", 0.50, size=4)], impact=0.55, fx="hex", top=0.40)
+        [crack(0.12, 0.40), cue("chips", 0.50, "mass", (300, 450), n=26, hard=1.2, way=[1, -0.3], spread=1.2), send("lightning", "mass", (240, 420), 0.05, hard=1.2), cue("cold", 0.50, "floor", (330, -40), till=0.60, every=0.03, size=120, way=[1, 0], go=260), cue("spikes", 0.555, "foe", (0, 4), size=110, n=6), cue("shake", 0.50, size=4)], impact=0.55, fx="hex", top=0.40)
     # the mace, three times. Somebody at the back, whom nobody has recognised, has something to say, and points
-    s.move("Point of Order", "order", 2.4, MACE(0.16) + MACE(0.28) + MACE(0.40) + wave(0.16, 0.10, lambda i: {f"s{i}_head": 9 * (1 if i % 2 else -1)}) + wave(0.40, 0.08, lambda i: {f"s{i}_head": -5, f"s{i}_torso": -2}) + [K(0.44, "io", b=dict(s4_torso=0), s={"s4_torso": [0, 0]}), K(0.52, "snap", b=dict(s4_torso=6, s4_arm_f=30, s4_arm_n=16, s4_head=4), s={"s4_torso": [14, -30]}), K(0.76, "lin", b=dict(s4_torso=6, s4_arm_f=30, s4_arm_n=16), s={"s4_torso": [14, -30]}), K(0.97, "io", b=ZERO, s={"s4_torso": [0, 0]})],
-        [x for t in (0.16, 0.28, 0.40) for x in (cue("sparks", t, "mace", n=8, way=[0, -1]), cue("shake", t, size=2.5), cue("chips", t, "mass", (420, 300), n=6, hard=0.6))] + [send("frost", "s4_torso", (440, 290), 0.28, hard=0.9, n=4, last=True), cue("cold", 0.53, "s4_torso", (440, 290), size=150, way=[1, 0], go=200)], impact=0.63, fx="hex", top=0.11)
+    s.move("Point of Order", "order", 2.4, MACE(0.16) + MACE(0.28) + MACE(0.40) + wave(0.16, 0.10, lambda i: {f"s{i}_head": 9 * (1 if i % 2 else -1)}) + wave(0.40, 0.08, lambda i: {f"s{i}_head": -5, f"s{i}_torso": -2}) + [K(0.44, "io", b=dict(s4_torso=0), s={"s4_torso": [0, 0]}), K(0.52, "snap", b=dict(s4_torso=4, s4_arm_f=42, s4_arm_n=0, s4_head=4), s={"s4_torso": [-34, -116]}), K(0.76, "lin", b=dict(s4_torso=4, s4_arm_f=42, s4_arm_n=0), s={"s4_torso": [-34, -116]}), K(0.97, "io", b=ZERO, s={"s4_torso": [0, 0]})],
+        [x for t in (0.16, 0.28, 0.40) for x in (cue("sparks", t, "mace", n=8, way=[0, -1]), cue("shake", t, size=2.5), cue("chips", t, "mass", (420, 300), n=6, hard=0.6))] + [send("frost", "s4_arm_f", HAND4, 0.28, hard=0.9, n=4, last=True), cue("cold", 0.53, "s4_arm_f", HAND4, size=60, way=[1, 0], go=200)], impact=0.63, fx="hex", top=0.11)
     # you are not a member. All the hands that are free
     s.move("Forest of Arms", "arms", 2.2, wave(0.10, 0.10, lambda i: {f"s{i}_arm_n": -20 + 8 * v(i, 1), f"s{i}_arm_f": -16, f"s{i}_torso": -5}, "io", True) + [K(round(0.12 + 0.02 * n, 3), "io", b={b: -30}) for n, b in enumerate(arms_b)] + [K(0.30, "lin", b={b: -32 for b in arms_b})] + wave(0.32, 0.12, lambda i: {f"s{i}_arm_n": 34 + 9 * v(i, 1), f"s{i}_arm_f": 26 + 9 * v(i, 2), f"s{i}_torso": 11, f"s{i}_head": -6}, "snap", True) + [K(round(0.36 + 0.018 * n, 3), "snap", b={b: 36 - 5 * (n % 3)}) for n, b in enumerate(arms_b)]
         + wave(0.50, 0.06, lambda i: {f"s{i}_arm_n": 14, f"s{i}_arm_f": 8, f"s{i}_torso": 2}, "snap") + [K(round(0.53 + 0.01 * n, 3), "snap", b={b: 10}) for n, b in enumerate(arms_b)] + [K(0.20, "io", off=[-12, 0]), K(0.43, "in", off=[40, 0]), K(0.60, "io", off=[18, 0]), K(0.74, "lin", off=[16, 0]), K(0.97, "io", off=[0, 0], b=ZERO)],
         [crack(0.12, 0.5), cue("stamp", 0.43, "floor", (300, 0), size=420, n=12, col="8fa4b4"), cue("chips", 0.45, "mass", (240, 560), n=24, hard=1.3, way=[1, -0.2]), cue("shards", 0.485, "foe", (20, -90), n=8, col="8fa4b4", way=[-1, -0.6]), cue("cold", 0.48, "foe", (0, -70), size=200), cue("shake", 0.45, size=6), send("along", "floor", (300, 0), 0.10, of="ice", hard=1.0)], impact=0.485, fx="crush", edge={"bone": "none"}, top=0.30)
     # all the heads go down together, near enough. It is so quiet that you can hear the pens
     pens = [K(round(0.32 + 0.032 * n + 0.01 * (i % 3), 3), "lin", b={q: v2 for q, v2 in {f"s{i}_arm_n": 12 + (4 if n % 2 else -4), f"s{i}_head": 14 + (1.5 if n % 2 else -1.5)}.items() if q in B}) for i in N for n in range(12)]
-    s.move("Enter It in the Minutes", "minutes", 2.6, wave(0.10, 0.18, lambda i: {f"s{i}_head": 13, f"s{i}_torso": 4, f"s{i}_arm_n": 12}, "io") + pens + wave(0.76, 0.06, lambda i: {f"s{i}_head": -5, f"s{i}_torso": 0, f"s{i}_arm_n": 4}, "snap", True) + [K(0.97, "io", b=ZERO)], [cue("cold", 0.34, "mass", (500, 700), till=0.70, every=0.03, size=170, way=[0.3, -1], go=60)] + [cue("spikes", 0.38 + 0.03 * i, "floor", (330 - 130 * i, 6), size=110 - 8 * (i % 3), n=6) for i in range(5)], impact=0.42, fx="ward", top=0.31)
+    s.move("Enter It in the Minutes", "minutes", 2.6, wave(0.10, 0.18, lambda i: {f"s{i}_head": 13, f"s{i}_torso": 4, f"s{i}_arm_n": 12}, "io") + pens + wave(0.76, 0.06, lambda i: {f"s{i}_head": -5, f"s{i}_torso": 0, f"s{i}_arm_n": 4}, "snap", True) + [K(0.97, "io", b=ZERO)], [cue("breath", 0.34 + 0.026 * n, f"s{i}_head", (B0[f"s{i}_head"]["pivot"][0] - 44, B0[f"s{i}_head"]["pivot"][1] - 24), size=46, way=[1, -0.2], go=60) for n, i in enumerate((N * 2)[:14])] + [cue("spikes", 0.38 + 0.03 * i, "floor", (330 - 130 * i, 6), size=110 - 8 * (i % 3), n=6) for i in range(5)], impact=0.42, fx="ward", top=0.31)
     # it begins at the back and by the time it gets to the front bench nobody can stop it
-    s.move("The Wave Breaks", "wave", 2.6, wave(0.10, 0.10, lambda i: {f"s{i}_torso": -11 + 2 * v(i, 1), f"s{i}_head": -7, f"s{i}_arm_n": -14, f"s{i}_arm_f": -10}, "io") + wave(0.28, 0.02, lambda i: {f"s{i}_torso": -12 + 2 * v(i, 1)}, "lin") + wave(0.32, 0.20, lambda i: {f"s{i}_torso": 21 + 4 * v(i, 1), f"s{i}_head": 9, f"s{i}_arm_n": 30, f"s{i}_arm_f": 26}, "in", True) + [K(0.24, "io", off=[-18, 0]), K(0.34, "lin", off=[-20, 0]), K(0.535, "in", off=[54, 0], b=dict(mace=18)), K(0.58, "out", off=[60, 0]), K(0.74, "lin", off=[56, 0], b={q: v2 for i in N for q, v2 in {f"s{i}_torso": 15, f"s{i}_arm_n": 22}.items() if q in B}), K(0.97, "io", off=[0, 0], b=ZERO)],
-        [crack(0.12, 0.54), cue("stamp", 0.535, "floor", (330, 0), size=760, n=26, col="8fa4b4", hard=1.4), cue("shake", 0.535, size=14, **{"for": 0.6}), cue("chips", 0.535, "mass", (230, 700), n=44, hard=1.9, way=[1, -0.5], spread=1.2), cue("cold", 0.54, "mass", (230, 760), till=0.64, every=0.014, size=330, way=[1, -0.1], go=380), send("along", "floor", (360, 0), 0.18, of="ice", hard=1.9), cue("spikes", 0.605, "foe", (0, 4), size=130, n=7)], impact=0.60, fx="quake", big=True, top=0.28)
+    s.move("The Wave Breaks", "wave", 2.6, wave(0.10, 0.10, lambda i: {f"s{i}_torso": -11 + 2 * v(i, 1), f"s{i}_head": -7, f"s{i}_arm_n": -14, f"s{i}_arm_f": -10}, "io") + wave(0.28, 0.02, lambda i: {f"s{i}_torso": -12 + 2 * v(i, 1)}, "lin") + wave(0.32, 0.20, lambda i: {f"s{i}_torso": 21 + 4 * v(i, 1), f"s{i}_head": 9, f"s{i}_arm_n": 30, f"s{i}_arm_f": 26}, "in", True) + [H(0.16, "io", -6), H(0.30, "lin", -8), H(0.47, "in", 12), H(0.74, "lin", 9), H(0.97, "io"), K(0.24, "io", off=[-18, 0]), K(0.34, "lin", off=[-20, 0]), K(0.535, "in", off=[54, 0]), K(0.58, "out", off=[60, 0]), K(0.74, "lin", off=[56, 0], b={q: v2 for i in N for q, v2 in {f"s{i}_torso": 15, f"s{i}_arm_n": 22}.items() if q in B}), K(0.97, "io", off=[0, 0], b=ZERO)],
+        [crack(0.12, 0.54), cue("stamp", 0.535, "floor", (330, 0), size=760, n=26, col="8fa4b4", hard=1.4), cue("shake", 0.535, size=14, **{"for": 0.6}), cue("chips", 0.535, "mass", (230, 700), n=44, hard=1.9, way=[1, -0.5], spread=1.2), cue("cold", 0.54, "floor", (340, -30), till=0.64, every=0.018, size=170, way=[1, -0.1], go=380), send("along", "floor", (360, 0), 0.18, of="ice", hard=1.9), cue("spikes", 0.605, "foe", (0, 4), size=130, n=7)], impact=0.60, fx="quake", big=True, top=0.28)
     # carried. Feet on the benches, mace in the air. It has been getting colder the whole time
-    st = [k for n, t in enumerate((0.36, 0.45, 0.54)) for k in (K(t - 0.045, "io", s={"mass": [0, -9 - 3 * n]}, b=dict(mace=-14 - 4 * n)), K(t, "in", s={"mass": [0, 5]}, b=dict(mace=6)))]
-    s.move("The Motion Carried", "carried", 2.8, wave(0.08, 0.20, UP, "back", True) + st + [K(round(t + 0.012 * late[i], 3), "lin", b={q: v2 for q, v2 in {f"s{i}_head": h, f"s{i}_arm_n": -38 + 9 * v(i, 1) + 4 * (1 if h > 0 else -1)}.items() if q in B}) for i in N for t, h in ((0.31, -6), (0.36, 9), (0.41, -7), (0.45, 9), (0.50, -8), (0.54, 10))] + [K(0.76, "lin", b={q: v2 for i in N for q, v2 in UP(i).items() if q in B}, s={"mass": [0, 0]}), K(0.97, "io", b=ZERO, s={"mass": [0, 0]})],
-        [crack(0.10, 0.30)] + [x for n, t in enumerate((0.36, 0.45, 0.54)) for x in (cue("stamp", t, "floor", (0, 0), size=420 + 150 * n, n=8 + 5 * n, col="8fa4b4"), cue("shake", t, size=4 + 3 * n))] + [cue("arc", 0.44, "mass", (420, 90), till=0.64, every=0.025, to=[300, 420], to_on="mass"), cue("light", 0.54, "mass", (420, 90), size=1100, e="lightning", hard=2.4, **{"for": 0.5}), send("lightning", "mass", (420, 90), 0.05, hard=1.3), send("gust", "mass", (260, 500), 0.20, of="cold", hard=1.7), cue("spikes", 0.605, "foe", (0, 4), size=120, n=6)], impact=0.60, fx="hex_all", top=0.30)
+    st = [k for n, t in enumerate((0.36, 0.45, 0.54)) for k in (K(t - 0.045, "io", s={"mass": [0, -9 - 3 * n]}), K(t, "in", s={"mass": [0, 5]}))]
+    s.move("The Motion Carried", "carried", 2.8, wave(0.08, 0.20, UP, "back", True) + st + [q for n, c in enumerate((0.36, 0.45, 0.54)) for q in (H(c - 0.045, "io", up=40 + 8 * n), H(c, "in", up=6))] + [H(0.60, "io", up=34), H(0.76, "lin", up=34), H(0.97, "io")] + [K(round(t + 0.012 * late[i], 3), "lin", b={q: v2 for q, v2 in {f"s{i}_head": h, f"s{i}_arm_n": -38 + 9 * v(i, 1) + 4 * (1 if h > 0 else -1)}.items() if q in B}) for i in N for t, h in ((0.31, -6), (0.36, 9), (0.41, -7), (0.45, 9), (0.50, -8), (0.54, 10))] + [K(0.76, "lin", b={q: v2 for i in N for q, v2 in UP(i).items() if q in B}, s={"mass": [0, 0]}), K(0.97, "io", b=ZERO, s={"mass": [0, 0]})],
+        [crack(0.10, 0.30)] + [x for n, t in enumerate((0.36, 0.45, 0.54)) for x in (cue("stamp", t, "floor", (0, 0), size=420 + 150 * n, n=8 + 5 * n, col="8fa4b4"), cue("shake", t, size=4 + 3 * n))] + [cue("sparks", 0.44, "mace", (402, 60), till=0.64, every=0.035, n=4, hard=0.6, way=[0, -1]), cue("light", 0.54, "mass", (420, 90), size=1100, e="lightning", hard=2.4, **{"for": 0.5}), send("lightning", "mace", (402, 70), 0.05, hard=1.1), send("gust", "floor", (340, -50), 0.20, of="cold", hard=1.3), cue("spikes", 0.605, "foe", (0, 4), size=120, n=6)], impact=0.60, fx="hex_all", top=0.30)
     return s.d
 
 
@@ -944,9 +954,26 @@ def great_refractor():
     def eye(deg, **k):
         """The tube so many degrees down at the glass; he goes with the eyepiece at the other end of it, and the weight still hangs."""
         import math
-        up = 270 * math.sin(math.radians(deg))      # how far the eyepiece has gone up
-        t = max(-9.0, min(16.0, 5 - up * 0.42))
-        return dict(dict(tube=deg, torso=round(t, 1), head=round(9 - t * 0.5, 1), counterweight=0), **k)
+        return dict(dict(tube=deg, torso=0, head=0, counterweight=0), **k)
+    LEGS = json.load(open(os.path.join(OUT, "..", "rigs_li", "great_refractor.json")))["bones"]
+    def knees(d):
+        """His hips d px lower and both boots where they were."""
+        import math
+        out = {}
+        for x in "nf":
+            h, k, f = (LEGS[b + x]["pivot"] for b in ("thigh_", "shin_", "foot_"))
+            a, b_ = math.dist(h, k), math.dist(k, f); fx, fy = f[0] - h[0], f[1] - h[1] - d; c = min(math.hypot(fx, fy), a + b_ - 0.1)
+            way = math.atan2(fy, fx); inner = math.acos(max(-1, min(1, (a * a + c * c - b_ * b_) / (2 * a * c)))); t = way + inner      # the knee goes toward the glass
+            kx, ky = a * math.cos(t), a * math.sin(t); s_ = math.atan2(fy - ky, fx - kx)
+            th = -math.degrees(t - math.atan2(k[1] - h[1], k[0] - h[0])); sh = -math.degrees(s_ - math.atan2(f[1] - k[1], f[0] - k[0])) - th
+            out.update({"thigh_" + x: round(th, 1), "shin_" + x: round(sh, 1), "foot_" + x: round(-th - sh, 1)})
+        return out
+    def S(key):      # where the eyepiece goes his eye goes: down with his knees, up on his toes and then with his neck
+        import math
+        if "tube" in key.get("b", {}):
+            up = 254 * math.sin(math.radians(key["b"]["tube"])); toes = min(up, 9.0)
+            key["pel"] = [0, round(-toes, 1)]; key.setdefault("s", {})["head"] = [0, round(toes - up, 1)]; key["b"].update(knees(-toes))
+        return key
     crank = lambda t0, n, gap=0.035: [K(round(t0 + gap * i, 3), "snap" if i % 2 else "lin", b=dict(drive=(0.5 if i % 2 else -0.3))) for i in range(n)]
     click = lambda ts: [cue("sparks", t, "drive", (690, 840), n=4, way=[-0.5, -1], hard=0.6) for t in ts]
     def sight(rank, deg, over):
@@ -954,16 +981,18 @@ def great_refractor():
         T = 0.10 + 0.05 * rank
         s.move(f"Sighted: Rank {rank}", f"sight_{rank}", 2.3 + 0.1 * rank, crank(0.05, 8) + [K(0.05, "io", b=eye(0)), K(round(T + 0.12, 3), "io", b=eye(over, finder=-3)), K(round(T + 0.22, 3), "io", b=eye(deg + (deg - over) * 0.35, finder=2)), K(round(T + 0.29, 3), "io", b=eye(deg, finder=0)), K(0.55, "lin", b=eye(deg, upperarm_n=-30, forearm_n=-46)), K(0.60, "snap", b=eye(deg + 0.8, dewcap=1.5, upperarm_n=8, forearm_n=4)), K(0.64, "io", b=eye(deg, dewcap=0)), K(0.76, "lin", b=eye(deg)), K(0.97, "io", b=Z)],
             click((0.08, 0.15, 0.22)) + [cue("light", round(T + 0.24, 3), "dewcap", LENS, size=420, e="frost", hard=1.6, **{"for": 0.9}), cue("light", 0.52, "foe", (0, -110), size=330, e="lightning", hard=1.4, **{"for": 0.5}), cue("chips", 0.60, "dewcap", LENS, n=8, hard=0.7, way=[1, 0.4]), send("lightning", "dewcap", LENS, 0.05, hard=1.1 + 0.1 * rank), cue("arc", 0.655, "dewcap", LENS, to=[60, 540], to_on="dewcap"), cue("cold", 0.655, "foe", (0, -80), size=200), cue("spikes", 0.66, "foe", (0, 4), size=84, n=5)], impact=0.65, fx="hex", top=round(T + 0.29, 3))
-    sight(1, 8.0, 12.0); sight(2, 4.0, 8.5); sight(3, -3.0, 2.5); sight(4, -8.5, -13.0)
+    sight(1, 3.6, 4.6); sight(2, -0.5, 3.5); sight(3, -4.5, 1.0); sight(4, -9.0, -11.5)
     # a pin has been working loose since the reign before last. The weight comes round on its arm, and the glass goes up like the other end of a plank
-    s.move("Counterweight", "counterweight", 2.2, [K(0.16, "io", b=eye(-3, counterweight=9)), K(0.30, "io", b=eye(5, counterweight=-14)), K(0.42, "io", b=eye(-6, counterweight=26)), K(0.47, "lin", b=eye(-6.5, counterweight=28)), K(0.56, "in", b=eye(4, counterweight=-30)), K(0.61, "out", b=eye(9, counterweight=-54)), K(0.74, "io", b=eye(-3, counterweight=14)), K(0.86, "io", b=eye(1, counterweight=-6)), K(0.97, "io", b=Z)],
+    s.move("Counterweight", "counterweight", 2.2, [K(0.16, "io", b=eye(-3, counterweight=9)), K(0.30, "io", b=eye(3, counterweight=-10)), K(0.42, "io", b=eye(-6, counterweight=26)), K(0.47, "lin", b=eye(-6.5, counterweight=28)), K(0.56, "in", b=eye(2, counterweight=-20)), K(0.61, "out", b=eye(4, counterweight=-25)), K(0.74, "io", b=eye(-3, counterweight=14)), K(0.86, "io", b=eye(1, counterweight=-6)), K(0.97, "io", b=Z)],
         [cue("sparks", 0.16, "pier", (936, 258), n=6), cue("sparks", 0.42, "pier", (936, 258), n=12, way=[0, 1]), cue("shake", 0.57, size=11, **{"for": 0.5}), cue("stamp", 0.57, "floor", (120, 0), size=460, n=16, col="8d9096"), cue("chips", 0.57, "counterweight", (700, 640), n=26, hard=1.7, way=[1, -0.3], spread=1.0), send("along", "floor", (260, 0), 0.24, of="dust", hard=1.6), send("hurl", "counterweight", (690, 640), 0.24, col="8d9096", n=6, high=36.0, big=1.3), cue("sparks", 0.57, "counterweight", (700, 640), n=24, way=[1, -0.4])], impact=0.665, fx="crush", big=True, edge={"bone": "none"}, top=0.42)
     # the glass is starred from side to side, so what comes out of it goes everywhere it can
     def cracked(name, clip_, deg, last):
-        s.move(name, clip_, 2.3, crank(0.05, 6) + [K(0.20, "io", b=eye(deg * 1.5)), K(0.32, "io", b=eye(deg)), K(0.40, "lin", b=eye(deg, dewcap=0))] + [K(round(0.42 + 0.018 * i, 3), "lin", b=dict(dewcap=(1.6 if i % 2 else -1.6), tube=deg + (0.4 if i % 2 else -0.4))) for i in range(7)] + [K(0.56, "snap", b=eye(deg - 5, dewcap=-3, torso=-8, head=-10)), K(0.72, "lin", b=eye(deg - 4, dewcap=-2, torso=-7, head=-8)), K(0.97, "io", b=Z)],
-            click((0.08, 0.16)) + [cue("arc", 0.36, "dewcap", (120, 380), till=0.60, every=0.03, to=[110, 610], to_on="dewcap"), cue("arc", 0.40, "tube", (560, 330), till=0.58, every=0.05, to=[230, 470], to_on="tube"), cue("light", 0.55, "dewcap", LENS, size=1100, e="lightning", hard=3.2, **{"for": 0.4}), cue("chips", 0.555, "dewcap", LENS, n=30, hard=1.8, way=[1, 0.1], spread=1.1), cue("cold", 0.56, "dewcap", LENS, till=0.66, every=0.02, size=230, way=[1, 0.1], go=330), cue("shake", 0.555, size=7), send("lightning", "dewcap", (110, 420), 0.05, hard=1.2), send("frost", "dewcap", LENS, 0.16, hard=0.9, n=4)], impact=0.60, fx="crush", big=True, edge={"bone": "none"}, top=0.32)
-    cracked("Cracked Lens: Front", "lens_front", 7.0, False)
+        s.move(name, clip_, 2.3, crank(0.05, 6) + [K(0.20, "io", b=eye(deg * 1.2)), K(0.32, "io", b=eye(deg)), K(0.40, "lin", b=eye(deg, dewcap=0))] + [K(round(0.42 + 0.018 * i, 3), "lin", b=dict(dewcap=(1.6 if i % 2 else -1.6), tube=deg + (0.4 if i % 2 else -0.4))) for i in range(7)] + [K(0.56, "snap", b=eye(deg - 3, dewcap=-3)), K(0.72, "lin", b=eye(deg - 2.5, dewcap=-2)), K(0.97, "io", b=Z)],
+            click((0.08, 0.16)) + [cue("arc", 0.36, "dewcap", (120, 400), till=0.56, every=0.05, to=[115, 560], to_on="dewcap", w=1.2), cue("light", 0.55, "dewcap", LENS, size=1100, e="lightning", hard=3.2, **{"for": 0.4}), cue("chips", 0.555, "dewcap", LENS, n=30, hard=1.8, way=[1, 0.1], spread=1.1), cue("cold", 0.56, "dewcap", LENS, till=0.66, every=0.02, size=230, way=[1, 0.1], go=330), cue("shake", 0.555, size=7), send("lightning", "dewcap", (110, 420), 0.05, hard=1.2), send("frost", "dewcap", LENS, 0.16, hard=0.9, n=4)], impact=0.60, fx="crush", big=True, edge={"bone": "none"}, top=0.32)
+    cracked("Cracked Lens: Front", "lens_front", 3.8, False)
     cracked("Cracked Lens: Rear", "lens_rear", -6.0, True)
+    for c in s.d.values():
+        if isinstance(c, dict) and "keys" in c: c["keys"] = [S(k) for k in c["keys"]]
     return s.d
 
 
