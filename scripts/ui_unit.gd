@@ -1064,7 +1064,7 @@ func hand_point() -> Vector2:
 	# whoever holds a course casts out of that hand, out of the course itself (Cole, 2026-12-31: "anything that the elementalist casts should come out of his hand
 	# with the course in it")
 	if course != null and course.visible:
-		return sprite.position + _palm()
+		return sprite.position + _palm() + Vector2(7.0 * facing, -15.0) * bone.ds      # out of the middle of what he holds
 	if mp != null and bone != null and not mp.act.is_empty():
 		var o: Array = mp.cast_from(bone)
 		if mp.set_d.get("carries_bow", false) and String(mp.act.clip.get("fx", "")).begins_with("bolt") and bone.bones().has("crossbow"):
@@ -1238,6 +1238,11 @@ func _tick_course(dt: float) -> void:
 			want = 1.3
 	course.power = lerpf(course.power, want, 1.0 - exp(-dt / 0.05))
 	course.visible = hp > 0 or mp == null or not mp.busy()
+	if course.spent > 0.0:      # he has just thrown it: his palm is empty, and then it grows there again
+		course.spent = maxf(0.0, course.spent - dt)
+		course.scale = Vector2.ONE * bone.ds * (0.02 + 0.98 * smoothstep(0.42, 0.0, course.spent))
+		if course.spent <= 0.0:
+			course.scale = Vector2.ONE * bone.ds
 	course.tick(dt, position + sprite.position + course.position)
 
 ## The Elementalist's attuned course held in the hand lights the hand, the face and whoever stands near (Cole,
@@ -1258,13 +1263,35 @@ func _held_light() -> void:
 	RoomLight.fx_set(id, get_global_transform() * at, Elements.glow_of(e), I, 330.0 if e in ["fire", "lightning"] else 210.0, 6.0)
 
 ## An element has touched them (Elements.hit): it spreads over them from there, holds, and goes (shaders/fx_touch.gdshaderinc).
-const TOUCH := {"fire": [1, 3.0, 120.0], "frost": [2, 2.6, 125.0], "lightning": [3, 0.55, 230.0], "water": [4, 4.0, 150.0], "toxin": [5, 3.2, 115.0], "void": [6, 0.85, 135.0]}   # kind, seconds, how far
+const TOUCH := {"fire": [1, 3.0, 120.0], "frost": [2, 2.6, 125.0], "lightning": [3, 2.3, 230.0], "water": [4, 4.0, 150.0], "toxin": [5, 3.2, 115.0], "void": [6, 2.6, 135.0], "mend": [7, 1.25, 190.0], "glint": [8, 0.62, 240.0],
+	"blight": [9, 4.2, 190.0], "foul": [10, 3.4, 170.0], "scald": [11, 3.6, 150.0]}   # kind, seconds, how far
 var _touch := {}
 func touched(e: String, at: Vector2, m := 1.0) -> void:
+	if e == "glint" and not _touch.is_empty():
+		return      # (what burns or is wet stays so)
 	if TOUCH.has(e):
+		if not _touch.is_empty() and _touch.k != TOUCH[e]:
+			_touch_old = _touch
+			_touch_old["gone"] = 0.0
+			_touch_old["slow"] = 9.0 if e == "lightning" else 1.0      # (a charge runs over what is on them and does not wash it off)
 		_touch = {"k": TOUCH[e], "at": at, "t": 0.0, "m": m}
 
+var _touch_old := {}
 func _touch_tick(dt: float) -> void:
+	if not _touch_old.is_empty() and body != null and body.material is ShaderMaterial:      # what the new one drives out goes in half a second
+		var o := _touch_old
+		o.t += dt
+		o.gone += dt / (0.5 * float(o.get("slow", 1.0)))
+		var m2: ShaderMaterial = body.material
+		if o.gone >= 1.0:
+			_touch_old = {}
+			m2.set_shader_parameter("touch_kind2", 0)
+		else:
+			m2.set_shader_parameter("touch_kind2", int(o.k[0]))
+			m2.set_shader_parameter("touch_at2", (get_parent() as CanvasItem).get_global_transform() * (o.at as Vector2) if get_parent() is CanvasItem else o.at)
+			m2.set_shader_parameter("touch_r2", float(o.k[2]) * sqrt(float(o.m)))
+			m2.set_shader_parameter("touch_k2", (1.0 - smoothstep(0.45, 1.0, float(o.t) / float(o.k[1]))) * (1.0 - float(o.gone)))
+			m2.set_shader_parameter("touch_t2", o.t)
 	if _touch.is_empty() or body == null or not body.material is ShaderMaterial:
 		return
 	_touch.t += dt

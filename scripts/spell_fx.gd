@@ -42,7 +42,7 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 	match e:
 		"fire":
 			dur = clampf(L / 1900.0, 0.26, 0.44)
-			Elements.embers(layer, from, int(14 * k), 0.8, way, 40.0)
+			Elements.embers(layer, from, int(7 * k), 0.5, way, 40.0)
 			Elements.fireball(layer, from, to, dur, 58.0 * k)
 		"lightning":
 			# a feeler runs out, the air holds, then the stroke
@@ -52,18 +52,18 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			if not Elements.ok(layer):
 				return
 			Elements.light(layer, from.lerp(to, 0.5), e, 2.4 * k, 1100.0, 0.22)
-			Elements.stroke(layer, from, to, {"w": 4.2 * k, "jag": 0.075, "forks": 9, "last": 0.30})
+			Elements.stroke(layer, from, to, {"w": 3.4 * k, "jag": 0.085, "forks": 9, "last": 0.24})
 			if big:
 				Elements.stroke(layer, from, to + Vector2(randf_range(-20, 20), randf_range(-40, 40)), {"w": 2.6, "jag": 0.12, "forks": 6, "last": 0.26, "delay": 0.05})
 			return
 		"water", "toxin":
 			dur = clampf(L / (1500.0 if e == "water" else 1150.0), 0.26, 0.52)
 			var kind: Dictionary = Elements.CLEAR if e == "water" else Elements.VENOM
-			var high := 34.0 if e == "water" else 110.0
+			var high := 34.0 if e == "water" else 62.0
 			# it leaves the palm as a jet, so there is no gap between his hand and what he has thrown
 			Elements.spurt(layer, from, (150.0 if e == "water" else 120.0) * k, way.angle() - (0.10 if e == "water" else 0.42), 0.5, kind)
-			for i in (4 if e == "water" else 3):      # it is flung in one long throw: the head of it, then what follows, thinner
-				Elements.gout(layer, from, to + Vector2(0, randf_range(-14, 14) * minf(i, 1.0)), dur, ([78.0, 66.0, 54.0, 42.0] if e == "water" else [56.0, 74.0, 42.0])[i] * k, kind, high + [0.0, 16.0, -14.0, 14.0][i], (0.042 if e == "water" else 0.05) * i)
+			for i in (4 if e == "water" else 2):      # it is flung in one long throw: the head of it, then what follows, thinner
+				Elements.gout(layer, from, to + Vector2(0, randf_range(-14, 14) * minf(i, 1.0)), dur, ([58.0, 44.0, 36.0, 28.0] if e == "water" else [46.0, 54.0, 32.0])[i] * k, kind, high + [0.0, 16.0, -14.0, 14.0][i], (0.042 if e == "water" else 0.034) * i)
 			if big:
 				Elements.gout(layer, from + Vector2(0, 8), to + Vector2(0, 26), dur * 1.08, 80.0, kind, 74.0)
 			for i in 5:      # it rains as it goes
@@ -74,7 +74,7 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			var n := 8 if big else 5
 			for i in n:
 				var s := (float(i) / (n - 1) - 0.5) * 2.0
-				Elements.lance(layer, from, to + Vector2(randf_range(-12, 12), s * 34.0), dur, randf_range(46.0, 78.0) * k, s * 74.0 - 20.0, 0.016 * i)
+				Elements.lance(layer, from + Vector2(0, s * 7.0), to + Vector2(-signf(way.x) * randf_range(26.0, 48.0), s * 44.0 + randf_range(-10, 10)), dur * randf_range(0.9, 1.15), [58.0, 30.0, 84.0, 38.0, 48.0, 26.0, 72.0, 44.0][i] * k, s * 30.0 - 18.0 + randf_range(-16, 16), 0.022 * ((i * 3) % n))
 			Elements.chips(layer, from, 4, 0.7, INF, 0.55 * k, way.angle(), 0.6)
 			Elements.smoke(layer, from + way * 8.0, 96.0 * k, 0.55, Elements.COLD, {"rise": way * 260.0, "from": 2.0})
 			dur += 0.05
@@ -109,8 +109,7 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 	var n := HandCourse.new()
 	layer.add_child(n)
 	n.position = from
-	if e != "void":      # (what he holds of the void bends the room behind it: here it goes over as a clot of dark, and nothing is bent)
-		n.set_course(e)
+	n.set_course(e)
 	var dur := clampf(from.distance_to(to) / 480.0, 0.50, 0.80)
 	var last := [0.0, 0.0]
 	var tw := layer.create_tween()
@@ -132,7 +131,7 @@ static func gift(layer: Node, from: Vector2, to: Vector2, e: String, crown := Ve
 				"frost": Elements.smoke(layer, p, 48.0, 0.7, Elements.COLD, {"rise": Vector2(0, 16), "from": 4.0})
 				"lightning": Elements.stroke(layer, p, go.call(maxf(0.0, u - 0.12)), {"w": 1.0, "jag": 0.16, "forks": 1, "last": 0.09})
 				"water", "toxin": Elements.drip(layer, p + Vector2(0, 10), maxf(from.y, to.y) + 120.0, 0.0, Elements.CLEAR if e == "water" else Elements.VENOM)
-				"void": Elements.smoke(layer, p, 66.0, 0.45, Color(0.07, 0.03, 0.13, 0.95), {"rise": Vector2(0, 4), "from": 3.0, "thick": 1.3})
+				"void": Elements.drawn_in(layer, p, 60.0, 5, 0.3)
 		if RoomLight.active:
 			RoomLight.fx_set(id, (layer as CanvasItem).get_global_transform() * p, col, (0.8 if e != "void" else -0.4), 260.0, 6.0), 0.0, 1.0, dur)
 	tw.tween_callback(func(): RoomLight.fx_clear(id))

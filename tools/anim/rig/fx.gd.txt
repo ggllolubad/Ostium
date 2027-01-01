@@ -1,0 +1,41 @@
+extends SceneTree
+# One effect's shader over a picture of a fight, without the game (rig.sh fx): every line of the plan is a quad: [shader, x, y, w, h, {settings}, {settings that run: [from, to]}]
+func _initialize() -> void:
+	root.size = Vector2i(1600, 1000)
+	var a := OS.get_cmdline_user_args()
+	var plan: Array = JSON.parse_string(FileAccess.get_file_as_string(a[0]))
+	var n := int(a[1])
+	var bg := TextureRect.new()
+	bg.texture = ImageTexture.create_from_image(Image.load_from_file(a[2]))
+	root.add_child(bg)
+	var made := []
+	for p in plan:
+		var b := BackBufferCopy.new()
+		b.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+		root.add_child(b)
+		var r := ColorRect.new()
+		r.position = Vector2(p[1], p[2])
+		r.size = Vector2(p[3], p[4])
+		var m := ShaderMaterial.new()
+		m.shader = load("res://shaders/" + String(p[0]) + ".gdshader")
+		r.material = m
+		for k in p[5]:
+			m.set_shader_parameter(k, _v(p[5][k]))
+		root.add_child(r)
+		made.append([m, p[6] if p.size() > 6 else {}])
+	for i in n:
+		var u := float(i) / maxf(1.0, n - 1)
+		for q in made:
+			for k in q[1]:
+				q[0].set_shader_parameter(k, lerpf(q[1][k][0], q[1][k][1], u))
+		await process_frame
+		await process_frame
+		root.get_texture().get_image().save_jpg("%s/%03d.jpg" % [a[3], i], 0.95)
+	print("made ", n)
+	quit()
+func _v(x):
+	if x is String:
+		return ImageTexture.create_from_image(Image.load_from_file(x))
+	if x is Array:
+		return Vector2(x[0], x[1]) if x.size() == 2 else (Vector3(x[0], x[1], x[2]) if x.size() == 3 else Vector4(x[0], x[1], x[2], x[3]))
+	return x

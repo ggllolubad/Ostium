@@ -6,6 +6,7 @@ extends RefCounted
 ## smoke, sparks and embers by ElemFx's kit. Everything frees itself.
 
 const SH := preload("res://shaders/ink_blow.gdshader")
+const PowerFx := preload("res://scripts/power_fx.gd")
 const BLOOD := Color("5c100c")
 const WET := Color("b8574a")
 const INK := Color("17100c")
@@ -15,6 +16,12 @@ const STYLE := {
 	"duelist": {"core": Color("f4e6d4"), "body": Color("8e1a16"), "guard": "steel", "boon": "flourish", "bane": "scorn"},
 	"bulwark": {"core": Color("ffe9c4"), "body": Color("a8804c"), "guard": "door", "boon": "oath", "bane": "challenge"},
 	"elementalist": {"core": Color("fff8e0"), "body": Color("e0883a"), "guard": "circle", "boon": "circle", "bane": "circle"},
+	"billman": {"core": Color("e8dcc4"), "body": Color("7a1a14"), "guard": "haft", "boon": "whet", "bane": ""},
+	"hexweaver": {"core": Color("e8dcc4"), "body": Color("7a1a14"), "guard": "yarn", "boon": "candles", "bane": "pin", "sends_hex": 0.15},
+	"oracle": {"core": Color("e8dcc4"), "body": Color("7a1a14"), "guard": "sand", "boon": "hour", "bane": "omen", "sends_hex": 0.05, "sends_ward": 0.05},
+	"pursuivant": {"core": Color("e8dcc4"), "body": Color("7a1a14"), "guard": "pavise", "boon": "windlass", "bane": "writ", "sends_hex": 0.05},
+	"alchemist": {"core": Color("e8dcc4"), "body": Color("7a1a14"), "guard": "fumes", "boon": "draught", "bane": "waft", "sends_hex": 0.05},
+	"vessel": {"core": Color("fff0cc"), "body": Color("d8a850"), "guard": "light", "boon": "filled", "bane": "halt", "sends_hex": 0.05, "sends_ward": 0.05},
 	"foe": {"core": Color("e8dcc4"), "body": Color("7a1a14"), "guard": "", "boon": "", "bane": ""},
 	"thrall": {"core": Color("dfeee8"), "body": Color("3f6f6a"), "guard": "", "boon": "", "bane": ""},
 	"barnacle_knight": {"core": Color("eef0ea"), "body": Color("7a1a14"), "guard": "shell", "boon": "", "bane": ""},
@@ -82,7 +89,7 @@ static func gore(layer: Node, pos: Vector2, way: Vector2, n: int) -> void:
 	for i in (1 if n < 14 else 2):
 		Elements.spurt(layer, pos + Vector2(0, 5 * i), 92.0 + n * 2.6 - 20.0 * i, way.angle() + randf_range(-0.25, 0.1) - 0.3 * i)
 	for i in maxi(2, int(n / 7.0)):
-		Elements.crown(layer, foot + Vector2(side * randf_range(0, 110), randf_range(-3, 11)), randf_range(13.0, 28.0), randf_range(0.24, 0.5), Elements.BLOOD)
+		Elements.plop(layer, foot + Vector2(side * randf_range(0, 110), randf_range(-3, 11)), randf_range(13.0, 28.0), randf_range(0.24, 0.5), Elements.BLOOD)
 		Elements.drip(layer, pos + Vector2(randf_range(-12, 12), randf_range(0, 20)), foot.y + randf_range(-2, 7), randf_range(0.3, 1.1), Elements.BLOOD)
 	if n >= 6:
 		Elements.ground(layer, "blood", foot + Vector2(side * 40, 3), 0.15 + n * 0.005, 9.0)      # it lies there a good while after the blow
@@ -155,6 +162,7 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 ## Blood out of a wound that something was pulled from: it does not fly, it runs out and falls, drop by drop, and lies there.
 static func _spill(layer: Node, pos: Vector2, n: int, late: float, on: Variant) -> void:
 	var from: Vector2 = on.core_point()
+	on.set_meta("bled", RoomLight.clock)
 	await Elements.wait(layer, late)
 	if not Elements.ok(layer) or not is_instance_valid(on):
 		return
@@ -165,12 +173,14 @@ static func _spill(layer: Node, pos: Vector2, n: int, late: float, on: Variant) 
 	if n > 6:
 		Elements.spurt(layer, at + Vector2(0, 6), 74.0, Vector2(on.facing, 0.15).angle())
 		for i in 3:
-			Elements.crown(layer, foot + Vector2(on.facing * randf_range(0.0, 44.0), randf_range(-3, 9)), randf_range(12.0, 22.0), randf_range(0.34, 0.6), Elements.BLOOD)
+			Elements.plop(layer, foot + Vector2(on.facing * randf_range(0.0, 44.0), randf_range(-3, 9)), randf_range(12.0, 22.0), randf_range(0.34, 0.6), Elements.BLOOD)
 		Elements.ground(layer, "blood", foot + Vector2(on.facing * 16.0, 3), 0.22, 9.0)
 
 ## A moment after the blow, from where the wound is by then.
 static func _bleed(layer: Node, pos: Vector2, way: Vector2, n: int, late: float, on: Variant) -> void:
 	var from: Vector2 = on.core_point() if on != null and is_instance_valid(on) else Vector2.ZERO
+	if on != null and is_instance_valid(on):
+		on.set_meta("bled", RoomLight.clock)
 	await Elements.wait(layer, late)
 	if Elements.ok(layer):
 		gore(layer, pos + ((on.core_point() - from) if on != null and is_instance_valid(on) else Vector2.ZERO), way, n)
@@ -191,8 +201,65 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 		Elements.smoke(layer, p + Vector2(v.facing * randf_range(10.0, 34.0), randf_range(-8, 10)), randf_range(70.0, 130.0) + 90.0 * u, randf_range(1.2, 1.7),
 			Color(0.70, 0.77, 0.79, randf_range(0.42, 0.62)), {"rise": Vector2(v.facing * randf_range(420.0, 760.0), fall), "from": 2.0 + 5.0 * randf(), "thick": 0.7})
 		if i % 3 == 0:
-			Elements.crown(layer, p + Vector2(v.facing * randf_range(40.0, 90.0), 14), randf_range(22.0, 36.0), 0.0)
+			Elements.plop(layer, p + Vector2(v.facing * randf_range(40.0, 90.0), 14), randf_range(22.0, 36.0), 0.0)
 		await layer.get_tree().create_timer(0.06).timeout
+
+const BREATH := Color(0.74, 0.71, 0.60, 0.50)      # what the Alchemist burns: pale, a little yellow
+
+## How many seconds before the blow lands something has to leave (-1: nothing crosses the room). A ward for himself crosses nothing.
+static func sends(st: Dictionary, fx: String, v, targets: Array, friends: bool) -> float:
+	if fx.begins_with("hex") and not friends:
+		return float(st.get("sends_hex", -1.0))
+	if fx in ["ward", "heal"] and friends and targets.any(func(tv): return tv != v):
+		return float(st.get("sends_ward", -1.0))
+	return -1.0
+
+## It crosses the room, to each of them; awaitable, and ends as it arrives.
+static func send(layer: Node, v, targets: Array, st: Dictionary, friends: bool) -> void:
+	var from: Vector2 = v.position + v.hand_point()
+	var last := 0.0
+	for tv in targets:
+		if tv == v:
+			continue
+		var at: Vector2 = tv.position + tv.body_point()
+		if friends:      # to his side, never into his back
+			var g := PowerFx.girth(tv)
+			var beside: Vector2 = tv.position + tv.floor_point() + Vector2(signf(v.position.x + v.body_point().x - at.x) * g.x, -g.y * 0.8)
+			match String(st.guard):
+				"sand": Vfx.sand(layer, from, beside, 0.28)
+				"light": Vfx.light(layer, from, tv.position + tv.floor_point() + Vector2(0, -g.y * 1.30), 0.28)
+			last = 0.30
+			continue
+		match String(st.bane):
+			"pin":
+				PowerFx.tie(layer, v, tv, 1)
+				last = 0.15
+			"omen":
+				Vfx.sand(layer, from, tv.crown_point() + Vector2(0, -62), 0.26)
+				last = 0.26
+			"writ":
+				PowerFx.writ(layer, from, tv, 0.34)
+				last = 0.34
+			"waft":
+				PowerFx.waft(layer, from, tv.crown_point() + Vector2(0, 26), Color(0.42, 0.46, 0.17, 0.60), 0.46)
+				last = 0.42
+			"halt":
+				Vfx.light(layer, from, at + Vector2(0, -30), 0.26, true)
+				last = 0.28
+	if last > 0.0:
+		await Elements.wait(layer, last)
+
+## One of several pricks (the pin put in the doll three times). True when this hero's power shows itself so.
+static func prick(layer: Node, v, tv, st: Dictionary, first: bool) -> bool:
+	if String(st.get("bane", "")) != "pin" or not is_instance_valid(tv):
+		return false
+	if first:
+		PowerFx.tie(layer, v, tv, 3)
+	else:
+		var p: Vector2 = tv.core_point() + Vector2(tv.facing * randf_range(0.0, 14.0), randf_range(-26.0, 30.0))
+		for k in 3:
+			Elements.drip(layer, p + Vector2(tv.facing * randf_range(2.0, 20.0), 0), tv.position.y + tv.floor_point().y + randf_range(-2.0, 7.0), 0.05 * k, Elements.BLOOD)
+	return true
 
 ## A hero raises a guard.
 static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
@@ -225,6 +292,29 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 				Elements.embrace(layer, Elements.behind(tv), feet, e, clampf(tv.sprite_size.x * 0.30, 62.0, 96.0), clampf(tv.sprite_size.y * 0.62, 130.0, 230.0), signf(v.position.x + v.body_point().x - at.x))
 			else:
 				Elements.wall(layer, feet, f, e, clampf(tv.sprite_size.y * 0.62, 150.0, 260.0))
+		"haft":
+			# the butt goes into the floor and the ash takes the blow: grit, a split of wood, iron that rings
+			dust(layer, feet + Vector2(24 * f, 0), 330.0, Color("9a8464"))
+			ElemFx.shards(layer, feet + Vector2(26 * f, -4), Color("6b5a47"), 9, {"dir": -PI / 2 + 0.2 * f, "spread": 0.9, "vmin": 130.0, "vmax": 360.0, "smin": 3.0, "smax": 7.0})
+			sparks(layer, feet + Vector2(26 * f, -4), Vector2(f * 0.6, -0.8), 12, Color("ffc878"), 0.8)
+			tv.touched("glint", at)
+		"yarn":
+			PowerFx.yarn_round(layer, Elements.behind(tv), feet, PowerFx.girth(tv), signf(v.position.x - tv.position.x) if tv != v else -f)
+		"sand":
+			PowerFx.sand_round(layer, Elements.behind(tv), feet, PowerFx.girth(tv), 420, signf(v.position.x - tv.position.x) if tv != v else -f)
+		"pavise":
+			# the board's spike goes into the floor before them: a thud, stone chips, old nails that jump
+			dust(layer, feet + Vector2(58 * f, 2), 360.0, Color("8f8068"))
+			ElemFx.shards(layer, feet + Vector2(60 * f, -4), Color("6b4527"), 8, {"dir": -PI / 2 + 0.3 * f, "spread": 0.8, "vmin": 110.0, "vmax": 300.0, "smin": 3.0, "smax": 8.0})
+			ElemFx.shards(layer, feet + Vector2(60 * f, -4), Color("7d7466"), 8, {"dir": -PI / 2, "spread": 1.0, "vmin": 140.0, "vmax": 380.0, "smin": 2.5, "smax": 6.0})
+			tv.touched("glint", at)
+		"fumes":
+			PowerFx.fumes_round(layer, Elements.behind(tv), feet, PowerFx.girth(tv), BREATH)
+			Elements.plop(layer, feet + Vector2(30 * f, 4), 46.0, 0.0, Elements.VENOM)
+		"light":
+			PowerFx.mantle(layer, Elements.behind(tv), feet, PowerFx.girth(tv))
+			Vfx.glow(layer, feet + Vector2(0, -PowerFx.girth(tv).y * 1.3), Color(1.0, 0.86, 0.55), 1.0, 420.0, 1.0)
+			tv.touched("mend", feet + Vector2(0, -PowerFx.girth(tv).y * 1.1), 0.9)
 		_:
 			return false
 	return true
@@ -258,10 +348,47 @@ static func boon(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 					"fire": Elements.flame(layer, q, 74.0, 0.8, {"delay": 0.05 * i, "torn": false})
 					"frost": Elements.spikes(layer, q, 58.0, 3, {"delay": 0.05 * i, "hold": 0.4})
 					"lightning": Elements.stroke(layer, q, feet + Vector2(cos(a + 1.25) * 84.0, sin(a + 1.25) * 15.0 - 20.0 * i), {"w": 1.8, "jag": 0.14, "forks": 2, "last": 0.14, "delay": 0.06 * i})
-					"water", "toxin": Elements.crown(layer, q, 62.0, 0.05 * i, Elements.CLEAR if e == "water" else Elements.VENOM)
+					"water", "toxin": Elements.plop(layer, q, 62.0, 0.05 * i, Elements.CLEAR if e == "water" else Elements.VENOM)
 			if e == "void":
 				Elements.drawn_in(layer, at, 170.0, 34, 0.6)
 			Elements.ground(layer, e, feet, 0.55, 1.6)
+		"whet":
+			# a stone along the edge, twice; or his hand on a friend's arm: then only the iron answers
+			if tv == v and v.bone != null and v.bone.bones().has("bill"):
+				PowerFx.whet(layer, func() -> Vector2: return v.position + v.sprite.position + v.mp.point_now(v.bone, ["bill", v.mp._far_point(v.bone, "bill").lerp(Vector2(v.bone.bones().bill.pivot[0], v.bone.bones().bill.pivot[1]), 0.16)]) + Vector2(13.0 * v.facing, 0) if is_instance_valid(v) else Vector2.ZERO, Vector2(0.45 * v.facing, 0.85), feet.y + 6.0)      # on the edge, and off it the way the stone goes
+			else:
+				dust(layer, feet, 240.0, Color("9a8464"))
+			tv.touched("glint", at)
+		"candles":
+			# the three candles on her back flare and smoke
+			var back := at
+			for i in 3:
+				var w: Vector2 = [Vector2(148, 221), Vector2(157, 202), Vector2(169.5, 223)][i]      # the wicks, in her drawing
+				var q: Vector2 = v.position + v.sprite.position + v.bone._root() * (v.bone.bone_xform("torso", {}) * w) if v.bone != null and v.bone.bones().has("torso") else at
+				back = q
+				Elements.flame(layer, q + Vector2(0, 3), [34.0, 46.0, 36.0][i], 0.9, {"delay": 0.05 * i, "torn": false, "smoke": 0.1, "wind": Vector2(-0.10 * v.facing, 0), "turn": 0.0})
+				Elements.smoke(layer, q + Vector2(0, -26), 62.0, 1.4, Color(0.15, 0.13, 0.14, 0.60), {"delay": 0.20 + 0.07 * i, "rise": Vector2(-12.0 * v.facing, -52), "from": 2.0, "thick": 0.7})
+			Vfx.glow(layer, back, Color(1.0, 0.62, 0.28), 1.5, 380.0, 0.8)
+			if tv != v:
+				tv.touched("mend", at, 0.7)
+		"hour":
+			PowerFx.sand_round(layer, Elements.behind(tv), feet, PowerFx.girth(tv), 300, -1.0, true)
+		"windlass":
+			# the crank goes round: iron on iron, three teeth
+			PowerFx.whet(layer, func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else Vector2.ZERO, Vector2(0.3 * v.facing, -0.9), feet.y + 6.0, 1, 12)
+			tv.touched("glint", at)
+		"draught":
+			var q: Vector2 = tv.crown_point() + Vector2(20.0 * tv.facing, 42.0)
+			for i in 4:
+				Elements.smoke(layer, q + Vector2(randf_range(-5, 5), 0), randf_range(70.0, 110.0), randf_range(1.1, 1.6), Color(0.80, 0.80, 0.66, 0.42), {"delay": 0.07 * i, "rise": Vector2(tv.facing * randf_range(26.0, 54.0), -randf_range(20.0, 46.0)), "from": 2.0, "thick": 0.8})
+			tv.touched("mend", q, 0.9)
+		"filled":
+			# the light comes back to the hands it was given from
+			for i in 4:
+				var a := TAU * (i + 0.5) / 4.0 + randf() * 0.5
+				Vfx.LightThreads.send(layer, at + Vector2(cos(a) * 170.0, sin(a) * 60.0 - 40.0), v.position + v.hand_point(), 0.30 + 0.04 * i)
+			Vfx.glow(layer, v.position + v.hand_point(), Color(1.0, 0.86, 0.55), 1.1, 340.0, 0.9)
+			tv.touched("mend", v.position + v.hand_point(), 0.9)
 		_:
 			return false
 	return true
@@ -282,6 +409,17 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 			gore(layer, at + Vector2(0, -34), Vector2(way, -0.4), 7)
 		"circle":
 			Vfx.glow(layer, at, col, 0.9, 300.0, 0.5)      # (what he threw has reached them: main.gd _send)
+		"pin", "writ":
+			pass      # it is there already (send)
+		"omen":
+			PowerFx.sand_on(layer, tv, tv.crown_point().y)
+		"waft":
+			for i in 3:
+				Elements.smoke(layer, tv.crown_point() + Vector2(randf_range(-20, 20), 30 + randf_range(-10, 10)), randf_range(120.0, 170.0), randf_range(1.2, 1.7), Color(0.42, 0.46, 0.17, 0.55), {"delay": 0.05 * i, "rise": Vector2(randf_range(-10, 10), -8), "from": 5.0})
+			tv.touched("toxin", tv.crown_point() + Vector2(0, 30), 0.5)
+		"halt":
+			Vfx.glow(layer, at, Color(1.0, 0.92, 0.72), 1.8, 420.0, 0.5)
+			tv.touched("glint", at)
 		_:
 			return false
 	return true

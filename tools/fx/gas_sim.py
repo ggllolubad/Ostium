@@ -4,7 +4,7 @@ for shaders/fx_fire.gdshader and shaders/fx_smoke.gdshader. Usage: python3 tools
 Fire sheets: R how bright (square root), G how hot, B smoke's thickness. Smoke sheets: R lit from the right, G lit from above, B lit from the left, A how thick."""
 import sys, os, time, math, numpy as np, scipy.fft as sf, cv2
 from numba import njit, prange
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'fx')
+OUT = os.environ.get('FX_OUT') or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'fx')      # FX_OUT=<folder>: a trial, not into the game
 
 @njit(parallel=True, fastmath=True, cache=True)
 def sample_back(f, u, v, w, dt, lo, hi):
@@ -84,6 +84,12 @@ def look_fire(s, up):      # light added up through the depth, smoke in front of
     I = (e * a).sum(1); H = (e * a * T).sum(1) / np.maximum(I, 1e-6); D = s.S.sum(1)
     return I[::-1], H[::-1], D[::-1]
 
+def look_folds(s, thick, soot=0.06):      # a fire one cannot see through: what is seen is its skin, hot where it is torn open, dark in the folds (2027-01-01: added up through the depth a burst was one flat yellow ball)
+    T = hot(s.Y); f = np.clip(s.Y * 9, 0, 1); k = (f * thick + s.S * soot).astype(np.float32)
+    see = np.exp(-(np.cumsum(k, axis=1) - k)); w = see * (1 - np.exp(-k)); fl = f * thick / np.maximum(k, 1e-6)
+    I = (w * fl * T ** 2.6).sum(1); H = (w * fl * T).sum(1) / np.maximum((w * fl).sum(1), 1e-5)
+    D = s.S.sum(1); return I[::-1], H[::-1], D[::-1]
+
 def look_smoke(s, thick):
     D = s.S * thick
     def lit(ax, rev):
@@ -129,22 +135,22 @@ def comet():      # fire thrown: a burning body with the air tearing it back (up
             k = 0.5 * src; s.w = s.w * (1 - k) + k * 1.0      # the body itself holds the wind up
             s.u += src * s.noise(7.0, s.t * 3.0 + 9) * 1.6; s.v += src * s.noise(7.0, s.t * 3.0 + 40) * 1.6
             s.step(1.0 / sub, heat_up=0.35, burn=0.046, smoke=0.14, curl=0.22, fade=0.02, div=src * 0.05)
-        if f >= 30: I, H, D = look_fire(s, 0.10); fr.append(pack(I, H, D, 0.75))
+        if f >= 30: I, H, D = look_folds(s, 0.15); fr.append(pack(I, H, D, 1.2))
     sheet('fire_comet', fr, 8, (128, 320), 10)
 
 def stir(s, where, much):      # it does not go out as a ball: jets and rolls from the start
     for i, q in enumerate(('u', 'v', 'w')): setattr(s, q, (getattr(s, q) + where * much * (s.noise(11.0, 20.0 + 13 * i) + 0.6 * s.noise(6.0, 90.0 + 17 * i))).astype(np.float32))
 
-def burst():      # fire breaking on something: it swells, rolls over itself, tears and goes to smoke
+def burst(name='fire_burst', thick=0.16, gain=1.25, roll=5.0, way=2.2, curl=0.26):      # fire breaking on something, thrown from the left: it swells, rolls over itself, tears and goes to smoke
     s = Gas(136, 136, 152, 8); fr = []; sub = 2
-    n = s.noise(13.0, 0.0) * 0.6 + s.noise(7.0, 5.0) * 0.4; r = np.sqrt(s.X ** 2 + s.Yy ** 2 + (s.Z - 44) ** 2)
-    s.Y = np.clip((13 + 8 * n - r) / 3.0, 0, 1).astype(np.float32); stir(s, r < 26, 5.0)
+    n = s.noise(13.0, 0.0) * 0.8 + s.noise(7.0, 5.0) * 0.6; r = np.sqrt((s.X * 0.8) ** 2 + s.Yy ** 2 + (s.Z - 44) ** 2)
+    s.Y = np.clip((11 + 11 * n - r) / 3.5, 0, 1).astype(np.float32); stir(s, r < 28, roll); s.u += (r < 26) * way * (1 + n); s.w += (r < 26) * 1.2 * n
     for f in range(36):
         for q in range(sub):
-            push = 1.9 * math.exp(-f / 1.6)
-            s.step(1.0 / sub, heat_up=0.42, burn=0.036 + 0.0005 * f, smoke=0.28, curl=0.16, fade=0.015, drag=0.03, div=(np.clip(s.Y * 2, 0, 1) * push * np.clip(1 + 1.1 * n, 0.1, 3)).astype(np.float32))
-        I, H, D = look_fire(s, 0.075); fr.append(pack(I, H, D, 0.75, 0.035))
-    sheet('fire_burst', fr, 8, (240, 268))
+            push = 2.1 * math.exp(-f / 1.6)
+            s.step(1.0 / sub, heat_up=0.42, burn=0.029 + 0.0004 * f, smoke=0.28, curl=curl, fade=0.015, drag=0.03, div=(np.clip(s.Y * 2, 0, 1) * push * np.clip(1 + 1.5 * n, 0.05, 3.4)).astype(np.float32))
+        I, H, D = look_folds(s, thick); fr.append(pack(I, H, D, gain, 0.035))
+    sheet(name, fr, 8, (240, 268))
 
 def puff():      # smoke, steam, cold breath: thrown out all round, then hanging and thinning
     s = Gas(136, 112, 136, 12); fr = []; sub = 2

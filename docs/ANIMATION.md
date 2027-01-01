@@ -156,10 +156,11 @@ Cole: the elements should look "more like a realistic thing of that rather than 
 | What | From | Shader |
 |---|---|---|
 | Fire (held, thrown, bursting) and smoke, steam, cold, fumes | `tools/fx/gas_sim.py`: a 3D gas simulation, looked through from the side | `fx_fire`, `fx_smoke` |
-| Water, venom, blood (splash, gout, crown on the floor, spurt) | `tools/fx/water_sim.py`: a particle liquid with its own skin's pull, broken on a body | `fx_water` |
+| Water, venom, blood (splash, gout, crown on the floor, spurt, a wall of it, the fall that drowns) | `tools/fx/water_sim.py`: a particle liquid with its own skin's pull, broken on somebody with a head and a belly | `fx_water`; what lies on the floor `fx_pool` |
 | Ice | worked out at each pixel as solid six-sided crystals | `fx_ice` |
 | A ball of water or venom in a hand | a lens with a trembling skin | `fx_orb` |
-| The void | the room itself, bent round a weight | `fx_void` |
+| The void | a throat that goes down and round, veils of dark pulled into it, light only on one side of its lip; nothing behind it is bent | `fx_void` |
+| What the heroes carry (sand, yarn, pins, writs, glass, splinters of ice) | drawn by `scripts/power_fx.gd`, in the room's light | `fx_lit`, `fx_paper` |
 | Lightning | `Elements.Stroke`: one broken path that flickers along itself, branches dying first | drawn |
 
 `scripts/elements.gd` (`Elements`) plays them. The six hits are `Elements.hit`, the fifteen Conjunctions `Elements.conj` (reached as before through `Vfx.element` and `Vfx.conjunction`), what crosses
@@ -167,16 +168,16 @@ the room is in `spell_fx.gd`, what is held in `hand_course.gd`. Dust, sparks and
 
 **What keeps them in the room. A new effect does all five:**
 
-1. It takes the room's measured light (`shaders/fx_light.gdshaderinc`, the same six sides the figures take), or bends the room behind it. A colour of its own is only how much of that light it keeps.
+1. It takes the room's measured light (`shaders/fx_light.gdshaderinc`, the same six sides the figures take). A colour of its own is only how much of that light it keeps.
 2. It throws its light on figures, walls and floor (`Elements.light`; kind 6 is a light close by, which models the face that holds it), and that light throws shadows on the floor. The void takes light (a negative one).
-3. It marks whoever it touches (`UiUnit.touched`, `shaders/fx_touch.gdshaderinc`): burnt and glowing, rimed, wet, crawled over, slimed, drained.
+3. It marks whoever it touches (`UiUnit.touched`, `shaders/fx_touch.gdshaderinc`): burnt and glowing, rimed, wet, crawled over and seared, slimed, drained, lit, blighted, scalded, covered in foul ice.
 4. It leaves something on the floor (`StageLight.stain`): water that mirrors them, soot, hoar, venom, blood.
 5. It has weight and an end: it falls, drips, cools, thins. Nothing just fades where it stands.
 
 Do not name a shader setting `tint`, `side`, `rim`, `soft`, `relief`, `glow` or `shadow`: `RoomLight` sets its own of those names on every material it lights (it turned the ice black).
 Lightning is white with a blue-violet edge, as on the cards; the void is black with a deep plum edge and gives no light, so the two are never mistaken.
 
-`tests/elements_film.gd` films any of them in a real fight in any room. Look at a dark cold room (`nave`), a warm one (`foundry_floor`) and a bright one, on both renderers.
+State, grades, tools: `docs/EFFECTS_HANDOFF.md`. `tests/elements_film.gd` films any of them in a real fight in any room. Look at a dark cold room (`nave`), a warm one (`foundry_floor`) and a bright one, on both renderers.
 
 ## Slots
 

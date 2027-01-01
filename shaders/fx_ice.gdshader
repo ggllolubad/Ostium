@@ -69,7 +69,7 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 	vec3 c = vec3(0.0);
 	if (body > 0.0) {
 		vec2 off = vec2(N0.x, -N0.y) * 0.8 - vec2(N1.x, -N1.y) * 0.9;
-		vec3 back = textureLod(screen_texture, scr - off * cpx * bend, 0.0).rgb;
+		vec3 back = textureLod(screen_texture, scr - off * cpx * bend * 0.3, 0.0).rgb;      // (hardly moved: no drawing behind it is bent)
 		c = back * exp(-vec3(0.020, 0.009, 0.006) * min(hid, 60.0));
 		vec3 n = N0;
 		vec3 face = up * max(n.y, 0.0) * 1.15 + (n.x > 0.0 ? rt : lt) * abs(n.x) * 0.9 + fr * max(n.z, 0.0) * 0.72 + side_of(suv, 3) * max(-n.y, 0.0) * 0.4 + bk * 0.2;
@@ -78,7 +78,7 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 		face = mix(face, vec3(dot(face, vec3(0.30, 0.55, 0.15))), 0.4);      // it keeps some of its own cold colour in a warm room
 		vec3 T = thrown_on(world, vec3(n.x, -n.y, n.z), 0.0);
 		// what is caught inside it: veils of small bubbles, a healed crack
-		float veil = smoothstep(0.50, 0.78, ffbm(lp * vec2(0.16, 0.055) + seed)) * 0.55 + smoothstep(0.045, 0.0, abs(ffbm(lp * vec2(0.09, 0.05) + 7.0 + seed) - 0.5)) * 0.45;
+		float veil = smoothstep(0.50, 0.78, ffbm(lp * vec2(0.16, 0.055) + seed)) * 0.85 + smoothstep(0.045, 0.0, abs(ffbm(lp * vec2(0.09, 0.05) + 7.0 + seed) - 0.5)) * 0.45;
 		float cloud = clamp(milk + (veil - 0.35) * 0.55 + smoothstep(0.42, 0.0, along) * 0.42, 0.0, 0.92);
 		c = mix(c, ice_col.rgb * (face * 0.78 + T * 0.22), cloud);
 		float F = 0.04 + 0.96 * pow(1.0 - clamp(n.z, 0.0, 1.0), 4.0);
@@ -94,6 +94,7 @@ vec4 shade(vec2 p, vec2 cpx, vec2 suv, vec2 scr) {
 }
 void fragment() {
 	vec2 p = UV * box - root; p.y = -p.y;
+	p += (vec2(fnoise(p * 0.22 + seed), fnoise(p * 0.22 + seed + 31.0)) - 0.5) * 2.4 + (vec2(fnoise(p * 0.7 + seed), fnoise(p * 0.7 + seed + 17.0)) - 0.5) * 0.9;      // grown and chipped, not cut: no edge of it is ruled
 	vec2 cpx = SCREEN_PIXEL_SIZE / vec2(max(abs(dFdx(world.x)), 1e-4), max(abs(dFdy(world.y)), 1e-4));
 	vec2 suv = stage_uv(world), o = vec2(dFdx(UV.x) * box.x, dFdy(UV.y) * box.y) + vec2(dFdy(UV.x) * box.x, dFdx(UV.y) * box.y);      // one screen pixel in ours
 	vec4 c = shade(p + o * vec2(0.27, 0.12), cpx, suv, SCREEN_UV) + shade(p + o * vec2(-0.12, -0.32), cpx, suv, SCREEN_UV) + shade(p + o * vec2(-0.26, 0.24), cpx, suv, SCREEN_UV);

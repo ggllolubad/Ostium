@@ -148,25 +148,52 @@ static func projectile(layer: Node, from: Vector2, to: Vector2, col: Color, dur 
 static func element(layer: Node, pos: Vector2, e: String, big := false) -> void:
 	ElemFx.element(layer, pos, e, big)
 
+## Blood for a hurt nobody has shown yet: a blow that lands bleeds where it landed (BlowFx.land), and is not bled for a second time when its number comes up.
 static func blood(layer: Node, pos: Vector2, amount := 22) -> void:
-	burst(layer, pos, EL.blood, {"amount": amount, "gravity": Vector2(0, 700), "vmin": 80, "vmax": 260, "dir": Vector2(0, -1), "spread": 80, "smin": 0.15, "smax": 0.5})
+	var u := Elements.who(layer, pos)
+	if u == null or RoomLight.clock - float(u.get_meta("bled", -9.0)) < 0.7:
+		return
+	u.set_meta("bled", RoomLight.clock)
+	for e in (u.get_meta("had", {}) as Dictionary).values():      # burnt, frozen, drowned: that does not spray blood
+		if RoomLight.clock - float(e) < 0.6:
+			return
+	BlowFx.gore(layer, pos + Vector2(8.0 * u.facing, -6.0), Vector2(u.facing * 0.7, 0.3), clampi(int(amount * 0.45), 4, 16))
 
+## Mended: light goes through them from the breast outward, and the dust about them shows in it.
 static func heal(layer: Node, pos: Vector2) -> void:
-	burst(layer, pos, Color("c8e0a0"), {"amount": 26, "gravity": Vector2(0, -120), "vmin": 10, "vmax": 60, "emit_r": 40.0, "explode": 0.3, "life": 1.0, "smax": 0.45})
-	burst(layer, pos, Color("f6e6a0"), {"amount": 12, "gravity": Vector2(0, -160), "vmin": 10, "vmax": 50, "emit_r": 30.0, "explode": 0.2, "life": 1.0, "smax": 0.3})
+	var u := Elements.who(layer, pos)
+	if u != null:
+		if RoomLight.clock - float(u.get_meta("mended", -9.0)) < 0.8:
+			return
+		u.set_meta("mended", RoomLight.clock)
+		u.touched("mend", pos)
+	glow(layer, pos, Color(1.0, 0.82, 0.52), 1.1, 340.0, 0.9)
+	for i in Gfx.particles(3):      # (motes in a beam: few, fine, in no hurry)
+		Elements.embers(layer, pos + Vector2(randf_range(-46, 46), randf_range(-10, 70)), 3, 0.16, Vector2(0, -1), 30.0, Color(1.0, 0.84, 0.55))
 
-static func shield(layer: Node, pos: Vector2, col := Color("93b3da")) -> void:
-	glow(layer, pos, col.lerp(Color.WHITE, 0.5), 0.6, 260.0, 0.3)
-	ring(layer, pos, col, 20, 90, 0.5, 6)
-	ring(layer, pos, Color(1, 1, 1, 0.8), 30, 75, 0.35, 3)
+## Braced: a light runs over steel and leather, grit goes from under the feet.
+static func shield(layer: Node, pos: Vector2, _col := Color("93b3da")) -> void:
+	var u := Elements.who(layer, pos)
+	if u == null or RoomLight.clock - float(u.get_meta("braced", -9.0)) < 0.8:
+		return
+	u.set_meta("braced", RoomLight.clock)
+	u.touched("glint", pos)
+	BlowFx.step(layer, u.position + u.floor_point(), 130.0)
 
 static func stress(layer: Node, pos: Vector2) -> void:
 	for i in 3:      # something dark closes about the head
 		Elements.smoke(layer, pos + Vector2(randf_range(-22, 22), -56 + randf_range(-14, 14)), randf_range(64.0, 104.0), randf_range(0.9, 1.3), Color(0.13, 0.10, 0.17, 0.5), {"delay": 0.05 * i, "rise": Vector2(randf_range(-10, 10), -26), "from": 4.0})
 
-static func buff(layer: Node, pos: Vector2, col: Color) -> void:
-	ring(layer, pos, col, 60, 12, 0.4, 4)
-	burst(layer, pos, col, {"amount": 14, "gravity": Vector2(0, -150), "vmin": 10, "vmax": 70, "emit_r": 35.0, "explode": 0.5, "life": 0.7, "smax": 0.4})
+## Roused: the feet dig in, the breath stands before the mouth.
+static func buff(layer: Node, pos: Vector2, _col: Color) -> void:
+	var u := Elements.who(layer, pos)
+	if u == null:
+		return
+	u.touched("glint", pos)
+	BlowFx.step(layer, u.position + u.floor_point(), 170.0)
+	var m := u.crown_point() + Vector2(18.0 * u.facing, 44.0)
+	for i in 3:
+		Elements.smoke(layer, m, randf_range(56.0, 84.0), randf_range(0.8, 1.2), Color(0.78, 0.81, 0.82, 0.34), {"delay": 0.07 * i, "rise": Vector2(u.facing * randf_range(44.0, 80.0), randf_range(-22.0, 2.0)), "from": 2.0, "thick": 0.8})
 
 static func shake(node: Control, strength := 6.0, dur := 0.25) -> void:
 	if UiStyle.reduced_motion():   # Settings: the screen holds still
@@ -209,9 +236,21 @@ static func crush(layer: Node, pos: Vector2, col: Color, facing: float) -> void:
 	burst(layer, pos, Color(0.72, 0.64, 0.52, 0.75), {"amount": 26, "vmin": 40.0, "vmax": 190.0, "life": 0.55, "smin": 0.35, "smax": 1.0, "dir": Vector2(facing, -0.25), "spread": 75.0, "gravity": Vector2(0, 90), "damp": 160.0})
 	burst(layer, pos, Color("ffd890"), {"amount": 12, "vmin": 160.0, "vmax": 420.0, "life": 0.26, "smin": 0.04, "smax": 0.1, "dir": Vector2(facing, -0.5), "spread": 60.0, "gravity": Vector2(0, 700)})
 
-## Glass bursting on a target.
-static func shatter(layer: Node, pos: Vector2) -> void:
-	burst(layer, pos, Color(0.85, 0.95, 0.9, 0.95), {"amount": 18, "vmin": 90.0, "vmax": 300.0, "life": 0.45, "smin": 0.06, "smax": 0.16, "gravity": Vector2(0, 700), "spread": 180.0})
+## A flask breaks on someone: glass, and what was in it (not where the course itself comes with its own splash). For a friend it breaks at his feet, and what rises from it does him good.
+const DREGS := {"eats": Vector3(1.5, 0.32, 2.4), "milk": Color(0.44, 0.60, 0.13, 0.36), "smooth_": 0.8}
+static func shatter(layer: Node, pos: Vector2, e := "", friend := false) -> void:
+	var u := Elements.who(layer, pos)
+	var foot := Elements.feet(layer, pos, u)
+	var way := -u.facing if u != null else 1.0
+	if friend:
+		BlowFx.PowerFx.glass(layer, foot + Vector2(way * 40.0, -8.0), way, {}, foot.y + 4.0)
+		for i in 7:
+			var a := TAU * i / 7.0
+			Elements.smoke(layer if sin(a) >= 0.0 or u == null else Elements.behind(u), foot + Vector2(cos(a) * 84.0, sin(a) * 15.0 - 8.0), randf_range(130.0, 180.0), randf_range(1.4, 1.9), Color(0.90, 0.80, 0.58, 0.46 if sin(a) < 0.0 else 0.28), {"delay": 0.04 * i, "rise": Vector2(cos(a) * -12.0, randf_range(-74.0, -46.0)), "from": 2.0, "thick": 0.8})
+		if u != null:
+			u.touched("mend", foot + Vector2(0, -30))
+		return
+	BlowFx.PowerFx.glass(layer, pos, way, {} if e in Data.ELEMENTS else DREGS, foot.y + 4.0)
 
 ## A thrust: a hard straight streak through the target and a spark where it lands.
 static func pierce(layer: Node, pos: Vector2, col: Color, facing: float) -> void:
@@ -232,26 +271,15 @@ static func pierce(layer: Node, pos: Vector2, col: Color, facing: float) -> void
 	glow(layer, pos, Color(1.0, 0.9, 0.7), 0.45, 200.0, 0.15)
 	burst(layer, pos + Vector2(facing * 20, -12), Color("f6e6c0"), {"amount": 10, "vmin": 60.0, "vmax": 200.0, "life": 0.25, "smin": 0.05, "smax": 0.14, "dir": Vector2(facing, 0), "spread": 50.0, "gravity": Vector2(0, 200)})
 
-## A curse taking hold: a ring of needle marks closing on the target.
-static func hex_mark(layer: Node, pos: Vector2, col: Color) -> void:
-	var n := Node2D.new()
-	n.position = pos
-	layer.add_child(n)
-	for i in 8:
-		var l := Line2D.new()
-		var a := TAU * i / 8.0
-		var d := Vector2(cos(a), sin(a) * 0.6)
-		l.points = PackedVector2Array([d * 18.0, d * 34.0])
-		l.width = 3.0
-		l.default_color = col
-		n.add_child(l)
-	n.scale = Vector2(2.4, 2.4)
-	var tw := n.create_tween().set_parallel(true)
-	tw.tween_property(n, "scale", Vector2(0.6, 0.6), 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-	tw.tween_property(n, "rotation", 1.2, 0.45)
-	tw.tween_property(n, "modulate:a", 0.0, 0.5).set_delay(0.15)
-	_free_after(n, 0.6)
-	burst(layer, pos, Color("2b1d2e", 0.9), {"amount": 16, "radial": -180.0, "vmin": 0.0, "vmax": 10.0, "emit_r": 60.0, "life": 0.45, "smax": 0.5, "gravity": Vector2.ZERO})
+## A curse taking hold: something dark closes about the head, and the colour goes out of them from there.
+static func hex_mark(layer: Node, pos: Vector2, _col: Color) -> void:
+	var u := Elements.who(layer, pos)
+	var at := u.crown_point() + Vector2(0, 40) if u != null else pos + Vector2(0, -60)
+	for i in 6:
+		var a := TAU * i / 6.0
+		Elements.smoke(layer, at + Vector2(cos(a) * 62.0, sin(a) * 30.0), randf_range(80.0, 120.0), randf_range(0.8, 1.1), Color(0.11, 0.09, 0.14, 0.62), {"delay": 0.03 * i, "rise": Vector2(-cos(a) * 62.0, -sin(a) * 30.0), "from": 2.0, "thick": 0.9})
+	if u != null:
+		u.touched("void", at, 0.8)
 
 ## Sand streaming from the Oracle's glass to the target; awaitable.
 static func sand(layer: Node, from: Vector2, to: Vector2, dur := 0.3, big := false) -> void:

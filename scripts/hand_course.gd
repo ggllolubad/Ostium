@@ -14,6 +14,7 @@ var power := 1.0          # 1 held, up to about 2 as he feeds it
 var t := 0.0
 var wind := Vector2.ZERO
 var tips: Array = []      # where his fingertips are (this space), for the sparks that jump to them
+var spent := 0.0          # seconds until the palm is full again after a throw (UiUnit)
 var glow := 1.0           # how bright it is just now, for the light it throws
 var _at := Vector2.INF
 var _own: Array = []      # what the course now held is made of
@@ -196,7 +197,7 @@ func _draw_in() -> void:
 		var a: Vector2 = (from[i % from.size()] as Vector2) - mid + Vector2(sin(i * 3.7) * 7.0, cos(i * 2.3) * 5.0)
 		var at := func(x: float) -> Vector2: return mid + (a * pow(1.0 - x, 0.8)).rotated(2.6 * x * x) 
 		var line := PackedVector2Array([at.call(maxf(0.0, u - 0.07)), at.call(maxf(0.0, u - 0.035)), at.call(u)])
-		draw_polyline(line, Color(0.72, 0.66, 0.80, 0.55 * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.85, 1.0, u))), 0.9, true)
+		Elements.wisp(self, line, 1.3, Color(0.27, 0.16, 0.44, 0.75 * smoothstep(0.0, 0.2, u) * (1.0 - smoothstep(0.85, 1.0, u))))
 
 func _draw() -> void:
 	if course == "void":

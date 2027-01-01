@@ -3774,9 +3774,16 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 			await _send(v, there[0], with)
 		else:
 			await _till(v, land_u, float(res.impact))
+	elif BlowFx.sends(own, fx, v, targets, on_own_side) >= 0.0 and (res.get("hits", []) as Array).size() < 2:
+		# what the other heroes will on someone crosses the room too (2027-01-01)
+		var early := BlowFx.sends(own, fx, v, targets, on_own_side)
+		await _till(v, maxf(0.0, land_u - early / maxf(0.1, float(res.dur))), maxf(0.0, float(res.impact) - early))
+		await BlowFx.send(fx_layer, v, targets, own, on_own_side)
 	elif thrown:
 		await _till(v, free_u, float(res.release))
 		var from := v.position + v.hand_point()
+		if holds:
+			v.course.spent = 0.55
 		var first: UiUnit = targets[0] if not targets.is_empty() else null
 		if first != null:
 			var to: Vector2 = first.position + first.body_point()
@@ -3817,6 +3824,10 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 				await _till(v, float((res.at as Array)[i]), float(hits[i]))
 				var last: bool = i == hits.size() - 1
 				for tv in targets:
+					if fx.begins_with("hex") and BlowFx.prick(fx_layer, v, tv, own, i == 0):
+						if not last:
+							(tv as UiUnit).play_hit(false)
+						continue
 					BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), last, int(_hurt.get(tv.unit_id, 0)), tv)
 					if not last:
 						(tv as UiUnit).play_hit(false)
@@ -3846,6 +3857,8 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 ## What he holds, to someone: thrown small at a foe, given to a friend.
 func _send(v: UiUnit, tv: UiUnit, e: String) -> void:
 	var from := v.position + v.hand_point()
+	if v.course != null:
+		v.course.spent = 0.55
 	var to: Vector2 = tv.position + tv.body_point()
 	if tv.side == v.side:
 		# it comes to his side, never into his back
@@ -3927,7 +3940,7 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 				Vfx.slash(fx_layer, to, col, v.facing, true)
 				Vfx.ring(fx_layer, to, col.lightened(0.2), 12, 84, 0.45, 5)
 			"flask", "flask_high", "flask_ally":
-				Vfx.shatter(fx_layer, to)
+				Vfx.shatter(fx_layer, to, elem, fx == "flask_ally" or tv.side == v.side)
 			"hex", "hex_all":
 				Vfx.hex_mark(fx_layer, to, col if elem != "" else Color("9a7ab8"))
 			"sand", "sand_big", "sand_wave":
@@ -3940,7 +3953,7 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 				Vfx.buff(fx_layer, to, UiStyle.GOLD)
 			"heal":
 				Vfx.heal(fx_layer, to)
-		if elem != "" and effect in ["hit", "spell", "dread"]:
+		if elem != "" and effect in ["hit", "spell", "dread"] and tv.side != v.side:      # (never on a friend: a ward of the void's own opened a hole in whoever it was for)
 			Vfx.element(fx_layer, to, elem, fx.ends_with("_big"))
 
 func _float(v: UiUnit, text: String, col: Color, size: int, dy: float, big := false) -> void:

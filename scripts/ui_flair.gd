@@ -521,6 +521,7 @@ static func stamp(layer: Node, at: Vector2, text: String, col: Color, size: int,
 		bt.tween_interval(0.35)
 		bt.tween_property(b, "modulate:a", 0.0, 0.45)
 		bt.tween_callback(b.queue_free)
+	l.z_index = 12      # over whatever burns there: it has to be read
 	layer.add_child(l)
 	l.scale = Vector2(1.8, 1.8)
 	l.modulate.a = 0.0
@@ -542,6 +543,7 @@ static func ribbon_note(layer: Node, at: Vector2, text: String, col: Color, size
 	var l := UiStyle.label(text, size, UiStyle.font_sc, col)
 	l.set_meta("no_flair", true)
 	pc.add_child(l)
+	pc.z_index = 12
 	layer.add_child(pc)
 	pc.material = paper_material()
 	var sz := pc.get_combined_minimum_size()

@@ -14,6 +14,7 @@ uniform vec2 wind = vec2(0.0);     // bends it: how far its end is carried off, 
 uniform float root_v = 0.92;       // where its root is (V)
 uniform float root_soft = 0.0;     // 1: no body to it at the root (a fire that stands on cloth, on a floor), only the tongues
 uniform float crisp = 0.0;         // 1: its tongues have an edge, as everything beside it in an inked room has
+uniform float ragged = 0.0;        // 1, for the void's flame on somebody: its line comes and goes and its tips are torn thin (a room's black fire keeps the painter's even line)
 uniform float hue = 0.0;           // 0 fire; 1 the void's flame, that burns black at the heart and violet at the edge; 2 green, foul
 // a fire that belongs to the room stands at its own place in it: what is nearer hides it (scripts/room_alive.gd)
 uniform bool in_room = false;
@@ -66,11 +67,17 @@ void fragment() {
 	if (hue > 0.5 && hue < 1.5 && crisp > 0.0) {      // in the painted rooms it stands as the painter had it: a black body, whole to the tip of every tongue, and round it one thin violet edge, as wide at the foot as at the tip
 		// (its body is one shape, not the lace the simulation has inside: looked at a little blurred, so that only the tongues themselves have an edge)
 		float Ib = I0 * 2.0; vec2 gr = vec2(0.0);
-		for (int k = 0; k < 8; k++) { float an = float(k) * 0.7854; vec2 o_ = vec2(cos(an), sin(an) * 1.2) * (k % 2 == 0 ? 0.022 : 0.013); vec3 q_ = mix(cell(clamp(uv + o_, 0.0, 1.0), f0), cell(clamp(uv + o_, 0.0, 1.0), f0 + 1.0), frame - f0); float v_ = q_.r * q_.r * r_; Ib += v_; gr += v_ * o_ / dot(o_, o_); }
-		Ib *= 0.1 * hold; gr *= 0.25 * hold * fwidth(UV);      // how fast it changes from one line of the screen to the next: from the taps themselves, or the edge is a row of little steps
+		for (int k = 0; k < 8; k++) { float an = float(k) * 0.7854; vec2 o_ = vec2(cos(an), sin(an) * 1.2) * (k % 2 == 0 ? 0.022 : 0.013) * mix(1.0, 0.42, ragged); vec3 q_ = mix(cell(clamp(uv + o_, 0.0, 1.0), f0), cell(clamp(uv + o_, 0.0, 1.0), f0 + 1.0), frame - f0); float v_ = q_.r * q_.r * r_; Ib += v_; gr += v_ * o_ / dot(o_, o_); }
+		Ib *= 0.1 * hold * (1.0 - 0.85 * ragged * smoothstep(0.42, 0.90, up));      // (what had torn off and flew by itself was blots)
+		 gr *= 0.25 * hold * fwidth(UV);      // how fast it changes from one line of the screen to the next: from the taps themselves, or the edge is a row of little steps
 		float d_ = (Ib - 0.060) / (length(gr) + 0.004), body = smoothstep(-0.6, 0.6, d_), rim = smoothstep(2.4, 0.8, d_) * smoothstep(0.005, 0.05, up);
 		float vein = smoothstep(0.72, 0.95, s.g) * smoothstep(0.55, 0.70, fnoise(vec2(UV.x * 16.0, UV.y * 7.0 + frame * 0.10))) * 0.22;
 		vec3 vi = vec3(0.47, 0.24, 0.95), b_ = mix(vec3(0.012, 0.008, 0.030), vi * (0.62 + 0.38 * fnoise(UV * vec2(12.0, 9.0) - vec2(0.0, frame * 0.2))), clamp(rim + vein, 0.0, 1.0));
+		if (ragged > 0.0) {      // depth in it: folds of plum going up through the black; light only where a tongue turns
+			float fold_ = fnoise(vec2(uv.x * 9.0 + 1.6 * sin(uv.y * 9.0 + frame * 0.14), uv.y * 7.0 + frame * 0.22)), lit_ = smoothstep(0.42, 0.78, fnoise(vec2(uv.x * 6.0 + 7.0, uv.y * 5.0 + frame * 0.17)));
+			vec3 in2 = vec3(0.010, 0.006, 0.022) + vec3(0.105, 0.050, 0.215) * smoothstep(0.50, 0.85, fold_) * smoothstep(0.1, 0.8, s.g) + vi * vein * 0.6;
+			b_ = mix(in2, vi * (0.5 + 0.6 * lit_), rim * lit_ * smoothstep(0.02, 0.30, up)); body *= mix(1.0, smoothstep(0.0, 9.0, d_ + 5.0 * fold_), 0.35 + 0.35 * smoothstep(0.15, 0.7, up));
+		}
 		o = vec4(b_ * body + vi * 0.16 * smoothstep(0.0, 0.060, Ib) * (1.0 - body), body * 0.97);
 	}
 	COLOR = o * COLOR.a * clear;

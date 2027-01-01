@@ -167,6 +167,14 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 118 | After a change to a room's model, draw the room once and lay it over the painting, before anything is cut out of it | me and the grader, the roof: "smears like old paint", "a band between the towers", three rounds | a short cut round the hook (how far off it is at least) was wrong by a hand, and a beam that nobody had drawn ran through the room; I skipped round it twice before asking what it was | | sentence: a thing in the model that the painting has not is a mistake until shown otherwise | 3 |
 | 119 | Colour under a clear alpha is not safe in a picture the game takes in | me, the treadwheel: smears in the film, clean in the file | Godot's import paints over the colour where alpha is below 20 | a sheet whose alpha means something else keeps it at 64 and up, and the shader takes that off again | 1 |
 | 120 | A thing that is used up gets less; it never turns to glass | me and the grader: card, handful, rings of the wards | fading the whole thing's alpha is the easy end | fire burns down, water tears, a stroke gets thin; alpha only for the last quarter | 2 |
+| 121 | Nothing of an effect is there before its first step | grader, ice on six effects flashed whole for one picture before it grew | a tween with a wait sets nothing until the wait is over | | a thing that waits is `visible = false`; film every picture round the start | 6 |
+| 122 | A hit is shown once. The count that comes up later is not a second hit | maker, grader: every spell went off twice | `Elements.hit` was called by the throw and by the number | | `had` on the figure, 0.75 s | 1 |
+| 123 | What shields or climbs somebody grows out from behind his edge, and never across a face | grader, ice, flames, smoke over faces, eight effects | drawn in front because that is the default | | `Elements.behind(u)`; `skin(u, way, n, pos)` gives his outline, its first place is the head: leave it out | 8 |
+| 124 | Liquid begins no larger than what was thrown and ends on the floor | grader: a mass from nowhere, and water that faded where it hung | the sheet began with its own jet and gravity was a third of real | | simulate it with real weight until it has fallen out of the picture; start the sheet as the throw arrives | 6 |
+| 125 | A torn skin of liquid hangs together; its drops are few and not round | grader: worms, beads, frogspawn | drawn grain by grain at the simulation's own size, with a line round each | | `film` in `water_sim.look`; the line only where there is a body of it | 6 |
+| 126 | The same picture twice at one moment is a stamp | grader: four Conjunctions with the same lumps | one sheet, one start, one size | | other start frames, sizes, a second sheet; three on one side and two on the other | 4 |
+| 127 | Light and the line in it go the same way | grader: a white line beside its own glow | each of the two was shaken by itself | | one path for both | 3 |
+| 128 | Short branches need more points and less throw | grader: bent wire, triangles | the same coarse step for a hand's breadth as for the room | | `path(..., 0.12, 3.5)`; a shake is a twentieth of the length at most | 4 |
 
 ## 3. Log
 
@@ -261,11 +269,14 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2026-12-31, fourth rooms chat, the played card, *mine*, seen in the first film of the mend: with no shadow under it the fading card was as grey as before. A paper half seen through over a grey wall is grey. Changed the method, not the number: it turns its edge to us. First as a squeeze (C+: "a flat sideways squeeze"), then as a stiff sheet seen in perspective, darker as it turns (`turn` in `card_fx.gdshader`): A-.
 - 2026-12-31, the throne's cloths, *mine*, seen before grading: they swung two degrees and nobody could have told. Look: two frames four seconds apart, laid over each other.
 - 2026-12-31, the hook on the roof, *mine*: its box took the crossbeam and the pulley with it, because the hoist is one body in the model. What is to come off the wall is made a thing of its own in the .cpp first.
+- 2027-01-01, effects, grader, 21 pieces, three rounds: none at A- yet, five at B+. D, C and B- became B- to B+. What moved them most was not tuning but making the thing again (void, liquids, drowning, blight). Grades and what is open: `docs/EFFECTS_HANDOFF.md`.
+- 2027-01-01, effects, *mine*: I began to mend the heroes' cards and the wards before a grader had seen the old ones. Cole had asked for the grades first. The first film decides the order of work, not what one happens to see.
 
 ## 4. Scoreboard
 
 | Batch | First grade | Rounds | Now | Known faults when handed over |
 |---|---|---|---|---|
+| Spells: six courses, fifteen Conjunctions (2027-01-01) | D to B | 3, then mended and not graded after | B- to B+ | 3 shared, in EFFECTS_HANDOFF |
 | Six test fighters, motion | C+ to B | 3 | A- (elements round: steps B+) | not counted |
 | Elements and Conjunctions | C to A- (held toxin C) | 4 | B+ to A- | 3 |
 | Clock Sentry and Cole's five notes | B- (swing, casts), B+ (idles), A- (feet, sword) | 2 | swing B+, sword A-, idles B+, feet B+, casts B | 1 |

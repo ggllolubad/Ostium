@@ -48,13 +48,13 @@ func _process(delta: float) -> void:
 	t += delta
 	if not _landed and t >= dur * 1.16:
 		_landed = true
-		for i in (130 if sand else 12):
+		for i in (130 if sand else 22):
 			var ang := _rng.randf_range(-PI * 0.95, -PI * 0.05)
-			_bits.append([b + Vector2(_rng.randf_range(-9, 9), _rng.randf_range(-12, 12)), Vector2(cos(ang), sin(ang)) * (_rng.randf_range(20, 130) if sand else _rng.randf_range(14, 60)), _rng.randf_range(0.35, 0.8), _rng.randf_range(0.6, 1.2) if sand else _rng.randf_range(1.2, 2.6)])
+			_bits.append([b + Vector2(_rng.randf_range(-9, 9), _rng.randf_range(-12, 12)), Vector2(cos(ang), sin(ang)) * (_rng.randf_range(20, 130) if sand else _rng.randf_range(40, 190)), _rng.randf_range(0.35, 0.8), _rng.randf_range(0.6, 1.2) if sand else _rng.randf_range(0.5, 1.1)])
 	for q in _bits:
 		q[0] += q[1] * delta
 		q[1].y += (520.0 if sand else -18.0) * delta
-		q[1] *= 1.0 - 1.6 * delta
+		q[1] *= 1.0 - (1.6 if sand else 4.2) * delta
 		q[2] -= delta
 	if t > dur * 1.16 + 0.9:
 		queue_free()
@@ -91,8 +91,12 @@ func _draw() -> void:
 			if head < 1.0:
 				draw_circle(_point(w, head), 3.4, Color(PALE, 0.5))
 	for q in _bits:
-		if q[2] > 0.0:
-			draw_circle(q[0], q[3], Color(0.80, 0.69, 0.48, minf(0.95, q[2] * 3.0)) if sand else Color(PALE, minf(0.9, q[2] * 1.8)))
+		if q[2] <= 0.0:
+			continue
+		if sand:
+			draw_circle(q[0], q[3], Color(0.80, 0.69, 0.48, minf(0.95, q[2] * 3.0)))
+		else:      # splinters of light, thin ones (a dozen white discs were beads)
+			draw_line(q[0] - (q[1] as Vector2) * 0.085, q[0], Color(PALE, minf(0.85, q[2] * 1.6)), q[3] * 1.3, true)
 	if _landed and not sand:      # a soft bloom where it goes in, no ring
 		var s := (t - dur * 1.16) / 0.5
 		if s < 1.0:

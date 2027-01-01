@@ -15,6 +15,9 @@ static func shoot(layer: Node, from: Vector2, to: Vector2, secs: float, heavy :=
 	n.dur = secs
 	n.big = 1.35 if heavy else 1.0
 	n.z_index = 6
+	var m := RoomLight.material(preload("res://shaders/fx_lit.gdshader"))      # in the room's light, like the hand that loosed it
+	m.set_shader_parameter("keeps", 0.10)
+	n.material = m
 	layer.add_child(n)
 	await layer.get_tree().create_timer(secs).timeout
 
@@ -40,16 +43,21 @@ func _draw() -> void:
 			var p := _at(lerpf(u0, u, i / 14.0))
 			var q := _at(lerpf(u0, u, (i + 1) / 14.0))
 			draw_line(p, q, Color(0.92, 0.95, 0.92, 0.42 * (i + 1) / 14.0 * (1.0 if u < 1.0 else 1.0 - (t - dur) / 0.1)), (0.6 + 2.6 * i / 14.0) * big)
-	var ink := Color(0.09, 0.07, 0.06, 1.0 - gone)
+	var ink := Color(0.07, 0.055, 0.045, 1.0 - gone)      # slim, as a bolt is: a shaft no thicker than a finger beside his hand (2027-01-01; before, a toy's arrow in hard white)
 	var tail := tip - way * ln
-	var neck := tip - way * (10.0 * big if u < 1.0 else 14.0 * big)
-	draw_line(tail, neck, ink, 5.6 * big)
-	draw_line(tail + way, neck, Color(0.50, 0.35, 0.21, 1.0 - gone), 3.0 * big)
+	var neck := tip - way * (9.0 * big if u < 1.0 else 14.0 * big)
+	draw_line(tail, neck, ink, 3.9 * big, true)
+	draw_line(tail + way, neck, Color(0.34, 0.235, 0.14, 1.0 - gone), 2.2 * big, true)
+	draw_line(tail + way - side * 0.6, neck - side * 0.6, Color(0.55, 0.41, 0.26, 0.8 * (1.0 - gone)), 0.7 * big, true)
 	for s in [-1.0, 1.0]:
-		var v := PackedVector2Array([tail + way * 2.0, tail + way * 14.0 * big, tail + way * 7.0 * big + side * s * 6.0 * big, tail - way * 1.0 + side * s * 6.0 * big])
-		draw_colored_polygon(v, Color(0.80, 0.76, 0.66, 1.0 - gone))
-		draw_polyline(PackedVector2Array([v[1], v[2], v[3], v[0]]), ink, 1.4)
+		var v := PackedVector2Array([tail + way * 3.0 + side * s * 1.2, tail + way * 15.0 * big + side * s * 1.2, tail + way * 9.0 * big + side * s * 4.3 * big, tail + way * 0.5 + side * s * 4.3 * big])
+		draw_colored_polygon(v, Color(0.44, 0.39, 0.31, 1.0 - gone) if s > 0.0 else Color(0.58, 0.53, 0.43, 1.0 - gone))
+		draw_polyline(PackedVector2Array([v[1], v[2], v[3], v[0]]), ink, 1.0, true)
+		for k in 3:
+			draw_line(v[0].lerp(v[1], 0.2 + 0.25 * k), v[3].lerp(v[2], 0.1 + 0.25 * k), Color(ink, 0.45 * (1.0 - gone)), 0.7, true)
+	draw_line(tail + way * 16.0 * big - side * 2.0, tail + way * 16.0 * big + side * 2.0, ink, 1.6, true)      # the whipping
 	if u < 1.0:
-		var h := PackedVector2Array([tip + way * 5.0 * big, neck + side * 4.6 * big, neck - way * 2.0, neck - side * 4.6 * big])
-		draw_colored_polygon(h, Color(0.78, 0.82, 0.84))
-		draw_polyline(PackedVector2Array([h[0], h[1], h[2], h[3], h[0]]), ink, 1.4)
+		var h := PackedVector2Array([tip + way * 5.0 * big, neck + side * 2.9 * big, neck - way * 4.0, neck - side * 2.9 * big])
+		draw_colored_polygon(h, Color(0.30, 0.32, 0.33))
+		draw_colored_polygon(PackedVector2Array([h[0], neck, neck - way * 4.0, h[3]]), Color(0.60, 0.64, 0.65))
+		draw_polyline(PackedVector2Array([h[0], h[1], h[2], h[3], h[0]]), ink, 1.0, true)
