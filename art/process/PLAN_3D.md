@@ -13,7 +13,7 @@ Status (2026-12-31, 22:00): GO. Stage 1 running. **Bulwarks and Duelists closed:
 - Things tied round a limb: `parts.wrap` finds where they lie. Never a guessed distance (it clips).
 - Cole's notes of 2026-12-30 (in SOLID_FIGURES.md in full): no thumb seen on a hand from its back; the near arm lies on the body, not in it; the Bulwarks' doors face the enemies (`DYAW` 62).
 - Builders: two at a time on one machine (two processors, all it carries). More, on more machines, only after the Duelists pass and `ART_STANDARD_3D.md` is written. One grader for all, always beside the Bulwark calling.
-- Cole asked for new chats to be opened by us if we can: a one-time scheduled task starts a fresh chat (untested; give him the message to paste as well).
+- Moving to a new chat: the rule for every chat in `CLAUDE.md` (Cole, 2026-12-31). Cole pastes the message himself; chats no longer open the next one.
 - Track in the Ostium Hub. Report milestones only.
 
 ## Order
@@ -39,7 +39,7 @@ Rooms: the 70 fight rooms are already built as solids. Grade each world's rooms 
 
 ## Moving to a new chat
 At a group's end, or when the chat gets heavy: push everything, bring this file and the Hub up to date, then give Cole the message below with X one higher. **Chat 1: Bulwarks and Duelists. Chat 2: Elementalist. Chat 3: Hexweaver.**
-Cole, 2026-12-31: chats may open the next one themselves, if it works: a one-time scheduled task with the message below, written out in full, starts a fresh chat. One at a time, and never more than one hero ahead of what he has seen: the next hero is built only as a rough until he has looked at the last one.
+Cole, 2026-12-31, late: stop at a sensible point without asking, notify him and give him the message; he pastes it himself (`CLAUDE.md`, "stop in time and hand over"). This replaces chats opening the next one. Never more than one hero ahead of what he has seen: the next hero is built only as a rough until he has looked at the last one.
 Found 2026-12-31: a chat that a schedule started may not set up the next one unless Cole has just answered in it. The message for chat 3 lies ready in `NEXT_CHAT_3_HEXWEAVER.md`.
 Two chats at once: `git pull --rebase` before every push, commit only your own hero's files and new functions in the kit; never change what an existing kit function does.
 > Continue the Ostium 3D art pass. First name this chat "3D character art X" (rename_conversation). Clone ggllolubad/Ostium, branch `art-3d`, and read art/process/START_3D.md, then the files it names in that order. Run `echo $CLAUDE_EFFORT` first: if it does not say high, tell me and do only the set-up and rough bodies. Run its set-up. Never push to living-ink without asking me. Next: <the next job>.
