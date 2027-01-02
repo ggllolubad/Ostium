@@ -482,11 +482,11 @@ static func _open(it: Dictionary) -> int:
 var area := AREA                          # where the cards are dealt
 
 ## A slip of paper with a few words, on the blanket.
-func _slip(t: String, at: Vector2, k := 0.82) -> void:
+func _slip(t: String, at: Vector2, k := 0.82, fs := 28, ink := Color("2e1c14")) -> void:
 	var note: Dictionary = WrittenOn.things().note
 	WrittenOn.set_down(ui.screen, "note", at, k)
 	var q := WrittenOn.shared(ui.screen)
-	WrittenOn.lay(q[0], q[1], WrittenOn.net(note.face, near, at - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), k), [[t, 28, Color("2e1c14")]], 1.0)
+	WrittenOn.lay(q[0], q[1], WrittenOn.net(note.face, near, at - Vector2(note.at[0], note.at[1]), Vector2(note.at[0], note.at[1]), k), [[t, fs, ink]], 1.0)
 
 func _company_foot(pick := Callable(), tip := "", faces := true) -> void:
 	vials = []
@@ -1061,8 +1061,8 @@ func make_room(h: Dictionary, incoming: String, picked: Callable, back: Callable
 		cv.set_meta("no_flair", true)
 		var up := Vector2(UiCard.W, UiCard.H) * 1.9
 		_lift_card(cv, c, Rect2(at - up * 0.5, up), "", true)
-		_slip("comes into the deck", Vector2(1262, 764))
-		_slip("one of these goes" if ids.size() > 1 else "this one goes", Vector2(560, 764))
+		_slip("comes into the deck", Vector2(1262, 738))
+		_slip("press the one that goes" if ids.size() > 1 else "press it: this one goes", Vector2(560, 738), 0.96, 27, Color("84190f"))      # the one thing to press here, and it says so
 	_link("Back to the cards", Vector2(1240, 924), back)
 	_go(1.0)
 

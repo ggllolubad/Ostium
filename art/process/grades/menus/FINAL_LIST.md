@@ -94,7 +94,7 @@ Places are in the pictures of round 4 (1600 x 1000 unless a size is named).
 - [x] **STRIKE 6.** The row is too wide for the blanket. Brace lies over the left stitching and Pillar over the right (1600: x 122 and x 1480), while the upper third of the blanket is a bare, flat grey field. It looks misplaced, not laid out. The fight-deck anchor has air at both sides.
 - [x] **STRIKE 7.** Saw-toothed card edges, as in Event cards 2: strongest here, on dark cloth (1600: Interpose's left side).
 - [ ] **STRIKE 8.** The blanket is soft and nearly one colour: blurred bands for folds, no weight, no shadow at its edge. At the lower left the inner stitch line stops short of its corner (1600: 122,780). Beside the fight deck's green cloth it is a step behind. *(the blanket: tools/art/camp_set.py deck; the swap page)*
-- [ ] **STRIKE 9.** swap: nothing tells the two cards that can be pressed from the one that cannot. All three look alike, and the two papers below lie half over the stitching. *(the blanket: tools/art/camp_set.py deck; the swap page)*
+- [x] **STRIKE 9.** swap: nothing tells the two cards that can be pressed from the one that cannot. All three look alike, and the two papers below lie half over the stitching.
 
 ## Upgrade a card (UPGRADE)
 - [x] **UPGRADE 1.** The hammer snaps instead of swinging. Between frames 14 and 15 and again between 19 and 20 it jumps about 130 px and turns about 30 degrees in one frame. Between them it is frozen: frames 15 to 19 are the same picture. On the way back it holds and jumps again (31 to 32, 33 to 34). Few positions and no easing, so no weight.
