@@ -333,6 +333,14 @@ func _screen(title := "", sub := "", bgp := "", bare := false) -> Control:
 	screen.add_child(veil)
 	if bg.size.x > Stage.SIZE.x and bgp.contains("/rooms/church"):
 		Stage.shore(screen, Rect2(bg.position, bg.size))
+	if hub:                                        # the east window goes dim behind the name and the line under it, which its own gold had swallowed
+		for q in [[Vector2(800, 58), Vector2(620, 210), 0.78], [Vector2(800, 98), Vector2(1180, 110), 0.72]]:
+			var dim := Sprite2D.new()
+			dim.texture = load("res://assets/art/ui/shop/light.png")
+			dim.position = q[0]
+			dim.scale = q[1] / dim.texture.get_size()
+			dim.modulate = Color(0.02, 0.016, 0.02, q[2])
+			screen.add_child(dim)
 	if title != "":
 		var t := _lbl(title, Vector2(0, 26), Vector2(1600, 60), 44, UiStyle.font_bl, UiStyle.GOLD if hub else UiStyle.RED_D)
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

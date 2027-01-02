@@ -53,7 +53,7 @@ Places are in the pictures of round 4 (1600 x 1000 unless a size is named).
 - [x] **DOOR 4.** In the slab on the floor the door's own field (790,850) is still black, barred and shut, though the door stands open: it tells the player "locked". Both pictures, all sizes.
 - [ ] **DOOR 5.** The candle stands beside the door are ghosts: see-through, blurred brown smears over the stone (712,640 and 860,640), with a few dots for flames. *(not touched yet: the church's own picture and its title, art/abbey_mock/ink3/room_church.py and run_ui._screen)*
 - [ ] **DOOR 6.** The dark doors above and below have a soft black smear round their frames (440-530, 540-710; 440-1125, 300-425) where everything else has an ink line. *(not touched yet: the church's own picture and its title, art/abbey_mock/ink3/room_church.py and run_ui._screen)*
-- [ ] **DOOR 7.** The words at the top lie on a busy picture: the gold "Ostium" runs into the gold canopies of the window (800,60), and the line under it crosses the candle ring and the saints' heads (660-900, 98). *(not touched yet: the church's own picture and its title, art/abbey_mock/ink3/room_church.py and run_ui._screen)*
+- [x] **DOOR 7.** The words at the top lie on a busy picture: the gold "Ostium" runs into the gold canopies of the window (800,60), and the line under it crosses the candle ring and the saints' heads (660-900, 98).
 
 ## Path choice (PATH)
 - [x] **PATH 1.** 21:9, pages/path: a dead straight horizontal edge across the floor at y about 474, left (x 0 to 300) and right (x 2250 to 2560). The floor drops to about half its brightness from one row to the next. It reads as a seam in the picture.

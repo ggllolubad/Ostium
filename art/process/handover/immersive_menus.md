@@ -26,25 +26,20 @@ State (2026-12-30, night): the first pass is in the game on `sharp-4k`; see "In 
 - Things on a table are laid with `lean` 0: the camp's models that tip back sank their front edge into the wood (the drum, the tinctures).
 - Path choice needs two short lines for each of 27 paths: what it is, and each step in at most six words.
 
-## Where the A- round stands (2027-01-01, end of Menus 3)
-Hub item `work/screens-a-minus`. Grades: `art/process/grades/menus/round1.md` to `round4.md`. **Round 4 (four new graders, all 17 screens after every one had been gone over): none at A-.** Starting deck B+, fifteen at B, the shrine C by the cap for a cartoon eye (B without it). `round4.md` opens with the table and with **"One mend, several screens"**: start there, it clears faults on up to five screens at once.
+## Where the A- round stands (2027-01-01, end of Menus 4)
+Hub item `work/screens-a-minus`. Cole's answer to the open question: **a closed list** ("use a fixed list as you suggested"). `art/process/grades/menus/FINAL_LIST.md` holds every fault round 4 named, 147 of them, each with a number. A screen passes when its list is mended, or Cole lets an item stand, and the grader has found nothing else that a player would notice at normal size. `GRADING.md`, "The menus have a closed list". No fresh search is ever called again.
+
+Menus 4 went over all 17 screens once. The boxes in `FINAL_LIST.md` say what was mended, what was left and why. Grades of round 5: `art/process/grades/menus/round5.md`.
 
 Cole's rulings (2027-01-01): one small object that misreads is one fault (GRADING.md section 4); graders need not stay on one menu, hand them out as it suits.
-**Open question to Cole** (asked at the end of Menus 3): four rounds, each with new graders, each naming other faults, and the grade stands still. Until he answers: mend by the lists, do not call a fifth full round.
 
-What Menus 3 made, so that it is not made again: the shrine, cache and waystone as solids with covers for snow, ash and moss; the saint's face struck off on purpose; the glove with a gauntlet; seals that break into pieces with their metal; one knife and one hammer; fire kept to the card; each fallen one's things behind their candle; homecoming and defeat with pages of one text size; words under the endless road; real small doors on it; red cloth ribbons for every way on; a relic that stands clear of its name.
-
-Cheap mends left, by place in the code:
-- `scripts/card_lie.gd`: the slanted edge of a card has no soft rim (`_face`, `_edge` are polygons): a feathered outer pixel in `card_lie.gdshader` mends four screens.
-- `scripts/card_fate.gd` `_strike` and `_behind`: of a pile of three one burns; the pile and its tag (now one fewer) stay in the picture behind.
-- `assets/art/ui/setting_out/hall_*`, `church_great`: one rebuild (`menus_set.py hall <world>`, 15 pictures on GitHub) for the yellow patch, the light cones, the purple strokes and the white line together.
-- `scripts/setting_out.gd` (`PLACE`, the company's feet): a soft shadow and feet a little under the table's edge.
-- `scripts/home_page.gd`: the heap's shadow; the name card's place and its left edge; where the held-up sheet opens.
-- `scripts/waystone_page.gd`: the weight line, the picture clear of the seal, one text size.
-- `art/abbey_mock/ink3/stop_things.py`: the crowbar's claw, the lining of the open chest, the rune lying down, the font's eyes as a reflection.
-- `art/abbey_mock/ink3/great_door.py`: frames 153 and 165 (frost is there in the doors' own pictures and not in the film's), the whirl's foot and light.
+What Menus 3 and 4 made, so that it is not made again: the shrine, cache and waystone as solids with covers for snow, ash and moss; a saint with an empty cowl; the glove with a gauntlet; seals that crack along lines of their own and break into pieces; one knife and one hammer, which swings; piles that are piles, and one card of them burns; the company behind the table, with its shadow on the floor; each commission's pay in words; candles in the great door's film that bend to the whirl; the door's own field in the slab; clear spectacles; the element books on the bare table's wood.
 
 Learned:
+- **Never stop the test copy's first import half way** (Menus 4 lost 50 minutes): without its `filesystem_cache` Godot imports everything again. Start it detached (`setsid nohup`), and before it put an empty `.gdignore` into folders the menus never show: `art/`, `assets/art/rigs_li/<foes>`, `assets/art/hub/tables`, `assets/art/events/places` of the test copy only. Then it takes about 25 minutes instead of 55.
+- **All scripts can be checked in two minutes without that import:** copy `scripts shaders data tests project.godot` and the files named in `preload("res://...")` to an empty folder, `--import`, and load each script.
+- A `Polygon2D` without a texture gives its shader no UV: give it any picture.
+- A shadow that belongs to a sheet lies under everything else on the cloth (a node of its own, put in first), or it is a smudge on the neighbour's words.
 - **Two graders do not see the same faults.** Round 2 gave five of six a B+ and named a few last mends; they were all made, and a fresh grader then gave five of six a B for other things. So: go over a piece with all lists (rounds 1 to 3) before sending it, and send several pieces at once.
 - A lamp inside a doorway needs `shadow=False`, or the jambs leave the inner boards black.
 - A node whose shader writes its own COLOR cannot be faded by `modulate`: `CardFate._over()` fades a picture of the last frame instead.
@@ -58,7 +53,7 @@ Learned:
 
 ## Toolkit (Cole, 2026-12-31: nothing lives in only one chat)
 Everything here runs from the repository's root on a fresh machine after `bash art/process/team/setup_here.sh` (branch `sharp-4k`, a clone with push access). If its second clone (`/home/claude/push`) fails with "unresolved deltas", the first clone was partial: delete `/home/claude/push`, run `git clone --filter=blob:none -b sharp-4k https://github.com/ggllolubad/ostium /home/claude/push`, and run the setup again.
-Model and effort: Menus 3 ran on Claude Opus 5.6 as the chat was opened; its graders were four agents on Opus 5.6 at the usual effort. Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; graders: one agent on Opus 5.6 for rounds 1 and 2, a new one on Opus 5.6 for round 3, both with the words of `art/process/GRADER_BRIEF.md` and `grades/menus/LIST.md`.
+Model and effort: Menus 4 ran on Claude Opus 5.6 as the chat was opened. Menus 3 ran on Claude Opus 5.6 as the chat was opened; its graders were four agents on Opus 5.6 at the usual effort. Menus 2 ran on Claude Opus 5.6, effort as the chat was opened; graders: one agent on Opus 5.6 for rounds 1 and 2, a new one on Opus 5.6 for round 3, both with the words of `art/process/GRADER_BRIEF.md` and `grades/menus/LIST.md`.
 
 | For | Command | What comes out |
 |---|---|---|
@@ -68,6 +63,10 @@ Model and effort: Menus 3 ran on Claude Opus 5.6 as the chat was opened; its gra
 | Bring pictures home | `python3 art/process/render/fetch.py --wait menusX`; `--list` says how far a run is | |
 | One screen, here | `/home/claude/team/look tests/<x>_shot.gd <folder> <page> ...` once the test copy has been imported (setup starts that; about half an hour); each script's head lists its pages | |
 | The worlds' covers of snow, ash and moss on shrine, font, chest, waystone | `stop_things.py` makes them itself after the things (`wear()`; names `<thing>_snow`, `_ash`, `_moss`); which world wears which: `StopPage.WEAR`. On GitHub the line needs `pip install -q trimesh embreex scipy` before it, inside `bash -c "..."` | `assets/art/ui/stop` |
+| The closed list | `python3 art/process/render/final_list.py <PIECE> <numbers> x` (mended), `"~" "why"` (left), `- "why"` (open); briefs for graders with it: `grader_briefs.py --final <folder> "A=..."` | boxes in `FINAL_LIST.md`; one brief a grader, without the boxes |
+| The tests, on GitHub | `render 'cmd menusX_tests bash art/process/render/tests.sh menusX 1500 camp_test end_test endless_test merchant_table_test run_test shrine_test paths_test spoils_test ruler_spoils_test map_ways_test settings_test'` | `art/process/shots/tests/menusX/_result.txt` |
+| The hammer's swing | `python3 art/abbey_mock/ink3/menus_things.py <folder> hammer_0 hammer_4 ... hammer_84 --fate` (every 4 degrees) | `assets/art/ui/fate` |
+| The element books, after `calm_packs` | `cd art/abbey_mock/ink3 && python3 menus_set.py calm_books` | books on the bare table's wood |
 | The things of the blow (knife, hammer) | `python3 art/abbey_mock/ink3/menus_things.py <folder> --fate --ship` | `assets/art/ui/fate` |
 | A thing with its cover over it, to look at | `python3 art/abbey_mock/ink3/see_cover.py` (head says how) | a picture |
 | After a table was drawn | `menus_set.py desk` runs `calm_road` and `calm_decks` itself. After `heap`, `homeheap`, `packs`: `calm_heap`, `calm_heapc`, `calm_packs`, each **once on the fresh files, never twice** | wood that is alike under everything; heaps cut free |
