@@ -1,0 +1,12 @@
+== before
+pyre_unfinished_saint 0 places
+== wood
+pyre_unfinished_saint 4 places
+     194 px at 864,723: thing 89 (WOOD, ball 0.3097) through thing 73 (PLAIN, ball 0.5200)
+      72 px at 865,684: thing 133 (WOOD, ball 0.1885) through thing 73 (PLAIN, ball 0.5200)
+      39 px at 928,652: thing 126 (WOOD, ball 0.2793) through thing 73 (PLAIN, ball 0.5200)
+      28 px at 880,651: thing 100 (WOOD, ball 0.2247) through thing 73 (PLAIN, ball 0.5200)
+== her
+pyre_unfinished_saint 0 places
+== plank
+pyre_unfinished_saint 0 places
