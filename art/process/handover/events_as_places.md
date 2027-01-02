@@ -1,5 +1,5 @@
 # Events as places: handover
-**Events Art 4 handed over to Events Art 5 on 2027-01-01 (evening).** Nothing was left running, everything is pushed.
+**Events Art 5 handed over to Events Art 6 on 2027-01-01 (night).** Nothing was left running, everything is pushed.
 
 All 68 event pictures fill the screen, the choices are things in them, and all are in the game on **sharp-4k**. Not on living-ink: that waits for Cole's yes. Hub item: `event-screens`. What is left is raising the weaker pictures toward **A-**.
 
@@ -16,28 +16,21 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - **Download size:** the pictures are imported lossy at 0.82 with mipmaps: about 226 MB in the pack. The browser demo leaves the other worlds' events out (`tools/web_demo_filter.py`, run it after adding an event).
 - **Grades:** `python3 tools/art/events/kit2/grades.py` reads every report and prints the newest grade of every picture, weakest first. All 68 events have one (reports F to N; `report_L_screens.md` is the Chronicle, Paths, decks and Tips). Pictures drawn after their last grade: see "Waiting" below.
 
-## The bar, and what is left (2027-01-01, Events Art 4)
+## The bar, and what is left (2027-01-01, Events Art 5)
 **A- for every picture** (Cole, 2026-12-31; GRADING.md section 0). The Hub item stays open until all are A-.
-Newest grades (`kit2/grades.py`): 68 events {'B': 45, 'B-': 2, 'B+': 134, 'A-': 34}. **No picture has reached A- by the strict brief yet**, in four reports by four fresh graders (P, Q, R, S).
 
-**What was done here:** seven events drawn again with every fault of their list in P or Q mended, shipped to sharp-4k: abbess_ghost and towel_cupboard (twice, after R too), fairy_ring, hag_kettle, lantern_keeper, bone_scribe, garden_sleeper. event_words_test and events_test pass. Report R graded abbess, towel, hag and bone_scribe; report S graded abbess, towel (second version), fairy_ring, lantern_keeper and garden_sleeper.
+**What was done here:** step 1 of Cole's order (first everything that clips, floats, is cut off or is broken).
+- **The list for all 68 events is made:** `events_grades/breaks.md`, by four fresh checkers (`BREAKS_BRIEF.md`) and `poke.py` on every state. A lines are seen at normal size, B lines only enlarged.
+- **14 events mended, drawn again and shipped to sharp-4k:** lantern_keeper, garden_sleeper, towel_cupboard, abbess_ghost, fairy_ring, ships_galley, hag_kettle, cocooned_knight, pyre_unfinished_saint, pilgrim_corpse, powder_cache, barrow_paid_mourner, baths_anointing_room, starving_survivor. About 75 A lines ticked, **186 A lines are open** (`grep -c "\[ \].*| A$" breaks.md`).
+- **Grades by two fresh graders with the strict brief** (reports T and U; checks flooded_armory and tide_shrine, which nobody touched). T: **the first A- by this brief:** fairy_ring before and inside, towel_cupboard before and rolls, abbess_ghost lattice. U gave no A- at all and read a full step harder: its check tide_shrine went from B+/B+/A- to B/B+/B. The three pictures U put lowest (garden_sleeper roots C, pyre_unfinished_saint wood C, starving_survivor him D) were mended once more AFTER that grade and are not graded since; so was baths_anointing_room.
+- "(D cap)" is gone from all of them but ships_galley (cheese and ham cut by the lower edge; the swimming rat read as a floating carcass).
 
-**What the grades say, read before mending more**
-- The letters did not rise. Most of the old faults are no longer named, but each round names new ones.
-- Part of that is the scale: the two checks that nobody touched went powder_cache A-/B+/A- (old), B+/B/B+ (Q), B/B/B (R), B/B/B (S); flooded_armory A-/B+/A-, B/B/B, B+/B/B+, B/B/B.
-- **Part of it is ours.** The worst faults of report S were looked at close up and are real: clothes through a glass, a thorn floating on a thigh, a sleeve without a forearm, a shelf through a bandage, a break in a board that looks like jaws, blood as a striped sock. They were made while mending and shipped, because the pictures were only looked at in windows of 1.2 to 1.4 and on sheets of 800 px.
-- **So from now on, before a picture is rendered or graded:** `python3 kit2/poke.py <id>` (what shows through what), and after the render `python3 kit2/near.py <id> <state> out.jpg` for EVERY state, each window read: every hand, every join, every edge where one thing meets another. Mend, and only then a grader.
-
-**Do next, in this order** (Cole's yes, 2027-01-01)
-1. **First everything that clips, floats, is cut off or is broken (hands, arms, joins), in all 68 events.** Begin with these from report S, looked at and confirmed:
-   - lantern_keeper (before, her, oil): her dress runs through the rim of the glass (795-865, 600-725): `keepOut`, or the glass 3 cm nearer to us. blood: bars on the chin and unjoined beads on the apron: one run, wider below, soaked in.
-   - garden_sleeper (before, ground): roots that end on the thigh and a loose thorn (1255-1325, 235-400): over it or behind it, no thorn. roots: the near sleeve ends in a ball (420-850, 260-445): the forearm must be seen going from the elbow to the hand.
-   - towel_cupboard: the shelf's edge comes through the bandage (665-695, 872-888): lift the strip 4 mm at the bend. back: wedges on one side of the break only, and the board below broken lower down. linen: a hollow and creases in the bed.
-   - abbess_ghost after abbess: the blood is parallel stripes: two runs of different width from between the fingers, one over the wrist, the rest clean. lattice: her right hand needs a wrist and cuff behind the bar.
-   - fairy_ring: breastbone and upper arm of the skeleton; inside: caps that run through each other (1000-1150, 555-645).
-   Then the other 61 events: `bash kit2/poke_all.sh <out dir>` for what shows through what, `kit2/near.py` for every state, and whatever the reports mark "(D cap)" (`kit2/grades.py` shows it). Write a list for all 68 first, one line a fault with its stage px, in `events_grades/breaks.md`; tick off what is mended. Three to five events a render batch.
-2. **Then raise the rest to A-,** the whole list of an event at a time, weakest first: reports S and R (the seven of Events Art 4), pyre_ash_reader, flooded_armory, powder_cache, the others of report P.
+**Do next, in this order**
+1. **Go on down `breaks.md`, A lines, the events with the most first:** hive_stung_man, singing_well, spire_astronomers_supper, steam_vent, flooded_armory (6 each), then those with 5, 4 and so on; take the cheap B lines of an event along. Three to five events a batch. What is open in the 14: ships_galley (stores higher in the picture, the rat), starving_survivor (arm ring, ribs, fingers under the loaf), powder_cache (band of light), pyre_unfinished_saint (chain ends at the shoulder), baths_anointing_room (shelf behind the red flask).
+2. **Then raise the rest to A-,** the whole list of an event at a time, weakest first (`kit2/grades.py`): reports T and U name every fault of the 14.
 3. The B+ events last graded in F to I: a new grade first (`GRADER_BRIEF.md`), then the same way.
+
+**The way that worked** (10 minutes an event, one or two looks each): `faults.py` for a sheet of an event's open faults, map the scene with a line-by-line list (`line number, length, first 180 letters`), print only the lines needed, mend all at once with `edit.py`, look at all states in one window (`states.sh`, or crop_stage.sh and beside.py), queue, and when it is home look at `four.py` and, where something is odd, `near.py`. near.py found one more every time something was moved (the abbess's elbow through the frame).
 
 ## Faults known and not mended
 - confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.
@@ -47,7 +40,7 @@ Newest grades (`kit2/grades.py`): 68 events {'B': 45, 'B-': 2, 'B+': 134, 'A-': 
 Everything Events Art 2 and 3 used more than once. Run from `tools/art/events` unless it says otherwise; each file says at its top what it does. **Set up:** `bash art/process/team/setup_here.sh` on branch sharp-4k (about 10 minutes: Python packages, Godot 4.3, the test copy). g++ with OpenMP must be there.
 **Model and effort:** chat and graders on Claude Opus 5.6, effort high; the graders as fresh general-purpose agents, one for 9 to 13 events (5 to 7 minutes each). No maker agents: the chat drew everything itself.
 
-**The reference piece, before new work:** `python3 kit2/reference.py` draws two passed windows again (fairy_ring and powder_cache) and compares them with `reference/*.png`. It must say "same" twice (15 seconds). If not, mend that first. `reference.py make` keeps new ones: only when shared code was changed on purpose and both were looked at.
+**The reference piece, before new work** (kept anew at the end of Events Art 5: both scenes were mended on purpose): `python3 kit2/reference.py` draws two passed windows again (fairy_ring and powder_cache) and compares them with `reference/*.png`. It must say "same" twice (15 seconds). If not, mend that first. `reference.py make` keeps new ones: only when shared code was changed on purpose and both were looked at.
 
 | Step | Command | What comes out |
 |---|---|---|
@@ -59,8 +52,14 @@ Everything Events Art 2 and 3 used more than once. Run from `tools/art/events` u
 | Scene to stage and back | `kit2/proj.py <id> "x,y,z"`, `kit2/unproj.py <id> "X,Y,h"` | where a thing lies |
 | What pokes through | `python3 kit2/poke.py <id> 1.6 -- marks.jpg` | every place where one thing shows through another. Without the marks picture it is much faster |
 | The same on many | `bash kit2/poke_all.sh <out dir> [ids]` | a text file an event, about 50 seconds each; can be stopped and started again |
+| **An event's open faults, on one sheet** | `python3 kit2/faults.py out.jpg [--b] <ids>` | every open A line of breaks.md (with --b the B lines too) cut out of the pictures, numbered, and its words: start every event here |
+| What pokes through, in every state, on GitHub | `bash kit2/queue.sh --poke <tag> <ids>`, then fetch.py, then `python3 kit2/poked.py 60` | `poked/*.txt`, 2 to 6 minutes an event, and a line an event |
+| All states of one event, large | `python3 kit2/four.py out.jpg <id> [states]` | two across, 1100 px each: the look between full.py and near.py |
+| Then and now, for Cole | `python3 kit2/then_now.py out.jpg <git revision> <id>:<state>:x0,y0,x1,y1 ...` | pairs, two events across |
+| The list of what is broken | `events_grades/breaks.md`; the checkers' words: `events_grades/BREAKS_BRIEF.md` | tick a line when it is mended and seen |
+| The grader's order, filled in | `python3 kit2/grader_fill.py <tiles dir> <n> <report> <crops dir>` | paste it to a fresh agent |
 | With words and bars | `python3 kit2/pv.py <id> 700 all out.jpg`; several: `kit2/q.sh "<id> ..."`, `sheet.py` | the stage as in play, with a ruler |
-| Ship and render a batch | `bash kit2/batch.sh place22 "<message>" <ids>` | the scripts pushed, and `place.py <id> 2.4` run on GitHub for each. A new tag every batch; the last used is place31. 12 to 45 minutes |
+| Ship and render a batch | `bash kit2/batch.sh place22 "<message>" <ids>` | the scripts pushed, and `place.py <id> 2.4` run on GitHub for each. A new tag every batch; the last used is place39. The pictures' job also runs poke.py on every state afterwards: `poked/<id>.txt` comes home with them. 12 to 45 minutes |
 | Only queue renders | `bash kit2/queue.sh <tag> <ids>` | takes the branch's newest `render/queue.txt` and changes only its job lines. batch.sh calls it: `ship` refuses that file when another chat has used it since |
 | Bring them home | (repo root) `python3 art/process/render/fetch.py` | files in `assets/art/events/places/<id>/` once GitHub is done |
 | **Close up, every state, before shipping or grading** | `python3 kit2/near.py <id> <state> out.jpg` | the picture at twice its size in six windows, each with its stage px. Read all of them |
@@ -79,6 +78,15 @@ Everything Events Art 2 and 3 used more than once. Run from `tools/art/events` u
 - New in people.h: `starvedTrunk`, `bonyElbow`, `gown`, `shawl`, `wetSheet`, `wholeArm`, `HEELCUT`, `keepOut(a, b, gap)` (a cloth held off another thing). more.h: `minted` (a struck coin). stuff.h: `dustOn`. scenes/pyre.h: `charWood`, `branch`. scenes/garden.h: `grass` (flat blades from one root; use it in place of `tuft`, which reads as wire).
 
 - New since Events Art 4. more.h: `skull` (teeth in the bone, pear-shaped nose), `mintedHeap(n, R, seed, r, m)`, `BHG` (a skeleton's hand bent by hand for `bones()`). build.h: `tongue(..., kind 2)` is a still candle flame: `candle(h, r, false)` and `at({.001f, h, 0}, [&]{ tongue(.056f, 1.1f, 2, .155f, 3.2f); })`. garden.h: `litter`/`litterPaint` (fallen leaves as part of the ground: very slow, 43 minutes for fairy_ring; leave it out of the shadow pass if it is used again), `leafOn`, `sprig`, `fleshStem`, `looseCap`, `tornStem`, `barkH`/`barkP`. towel_cupboard.cpp: `stack` (folded towels) and the twisted ring of its nest are good examples of cloth.
+
+## Lessons of Events Art 5
+- **A hand that holds something:** the middle of the thing lies at `wrist + (Rn.z * .088 - Rn.y * .034) * 1.06` for GRIP (rope, handle, knife), and `(.078, .060)` for HOLD (bottle, glass). Lay it ACROSS the hand, along Rn.x. Use `handArm(P, i, skin, handG(...))`, never `hand` and `bareArm` as two pieces: that is the peg at the wrist.
+- **A forearm that cannot be seen** is the elbow's hint (`q.elb`): turn the elbow away from the camera's line, then shoulder, elbow and hand can be followed.
+- Scales or contour lines on skin and cloth are the shadow of a thing hanging close before it: `shad = false` on that thing.
+- What grows out of the ground gets a small heap of earth in the ground's own height (garden_sleeper `soilAt`), and its first point goes well under.
+- Two rows of things in a ring: limit their width by the distance to the next one (fairy_ring `CR`).
+- Whatever is moved can now stick out elsewhere: look at the whole picture once more, not only at the mended place.
+- A lamp kept for a thing that is gone (a lantern tipped over, a brazier out of sight) leaves a patch of light without a source: move or drop it with `if`.
 
 ## Lessons of Events Art 4
 - A new thing brings new faults. Look at it close (near.py) before anyone else does.
@@ -115,4 +123,4 @@ Everything Events Art 2 and 3 used more than once. Run from `tools/art/events` u
 ## Other things of this work that wait
 Endless mode is finished and hidden (`Endless.LIVE` false); it goes out only on Cole's word, see immersive_menus.md. Loot screen errors that block a release belong to another chat (`loot-floor-id`).
 
-The reports, fault by fault with a repair for each: `events_grades/` (P and Q are the newest).
+The reports, fault by fault with a repair for each: `events_grades/` (T and U are the newest).
