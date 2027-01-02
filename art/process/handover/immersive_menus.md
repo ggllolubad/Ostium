@@ -86,6 +86,8 @@ Model and effort: Menus 4 ran on Claude Opus 5.6 as the chat was opened. Menus 3
 | Before and after, for Cole | `python3 art/process/render/before_after.py <before folder> <after folder> <out.jpg> <picture> ...` | one row a picture |
 | Film one thing here; the other renderer | `FPS=24 /home/claude/team/look tests/fate_shot.gd /home/claude/team/shots/fa strike`; `DRV=vulkan ...`. The folder must be an absolute path | every frame as jpg |
 | Co-op at the camp | `camp_coop_test.gd` needs two at once: `-- host` and, a second later, `-- client` | `FAILS: 0` twice |
+| A first look at a run | `python3 art/process/render/sheet.py <out.jpg> art/process/shots/menus_all/vulkan-1600x1000 out/prepare out/press ...` | two in a row |
+| Publish with its Patch-Note | `python3 art/process/team/msg.py "message" "player's line, or none" <paths>` (calls `ship`) | |
 | Publish | `/home/claude/team/ship -m "message" <paths>` : rebases, pushes to sharp-4k, refuses files another chat has changed | |
 | Grading | `python3 art/process/render/grader_briefs.py <folder> "A=Prepare for descent,Starting deck" "B=..."` fills `GRADER_BRIEF.md` in from `grades/menus/LIST.md`; its head holds the words each grader was given besides. Lists and answers in `art/process/grades/menus/` | one brief a grader |
 | One page in a wide window, here | `SCREEN=2560x1080 SIZE=2560x1080 SHOT_SIZE=2560x1080 /home/claude/team/look tests/<x>_shot.gd <folder> <page>` (without `SCREEN` the window is cut to 1920 and the shapes lie) | |

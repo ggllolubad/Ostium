@@ -2,7 +2,8 @@
 """grader_briefs.py [--final] <out folder> A=<piece>,<piece> B=<piece>,...: fills GRADER_BRIEF.md in for the menus, one file a grader (brief_A.md, ...), from grades/menus/LIST.md. Pieces are named as in the list's first column.
    What each grader was told besides (round 4): "Your brief is the file <brief>. Read it first and follow it word for word. Work in <clone> (all paths in the brief are relative to it; the anchor deck is at art/process/shots/menus_all/vulkan-1600x1000/anchor/deck.jpg).
    Films are 24 frames a second; take their frames out of the mp4 with ffmpeg or OpenCV. Look only: do not change any file in the repository, do not read git history, chat handovers or earlier rounds of grades (art/process/grades/menus/round*.md), and run no game.
-   You may crop or enlarge pictures with Python into <folder>/A/. Write your full answer to <folder>/A.md in the brief's format, and end by replying with the grade line of each piece and the fault to mend first." """
+   You may crop or enlarge pictures with Python into <folder>/A/. Write your full answer to <folder>/A.md in the brief's format, and end by replying with the grade line of each piece and the fault to mend first."
+   Round 5 (--final), the same words, and besides: "do not read art/process/grades/menus/FINAL_LIST.md" (it holds the maker's own marks), "look at every size named in the brief", "every number of the closed list answered", "end by replying with every number still there and every new fault". Agents: Opus 5.6, high effort, four at once, four or five pieces each. """
 import os, sys
 FINAL = '--final' in sys.argv and not sys.argv.remove('--final')      # the closed list (grades/menus/FINAL_LIST.md): each grader gets his pieces' faults to go through, and what he may add
 R = os.path.dirname(os.path.abspath(__file__)) + '/../'; out = sys.argv[1]; os.makedirs(out, exist_ok=True)
