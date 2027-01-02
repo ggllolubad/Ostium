@@ -1,0 +1,9 @@
+== before
+drowned_guest 1 places
+      76 px at 704,511: thing 2 (SKIN, ball 0.1600) through thing 5 (HAIR, ball 0.1841)
+== him
+drowned_guest 1 places
+      76 px at 704,511: thing 2 (SKIN, ball 0.1600) through thing 5 (HAIR, ball 0.1841)
+== clothes
+drowned_guest 1 places
+      76 px at 704,511: thing 2 (SKIN, ball 0.1600) through thing 5 (HAIR, ball 0.1841)
