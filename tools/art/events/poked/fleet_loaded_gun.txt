@@ -1,0 +1,9 @@
+== before
+fleet_loaded_gun 1 places
+      89 px at 1171,428: thing 149 (CLOTH, ball 0.6801) through thing 159 (CLOTH, ball 0.4076)
+== gun
+fleet_loaded_gun 1 places
+      88 px at 1171,428: thing 149 (CLOTH, ball 0.6801) through thing 159 (CLOTH, ball 0.4076)
+== match
+fleet_loaded_gun 1 places
+      89 px at 1171,428: thing 149 (CLOTH, ball 0.6801) through thing 159 (CLOTH, ball 0.4076)
