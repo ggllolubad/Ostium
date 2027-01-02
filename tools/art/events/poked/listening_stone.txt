@@ -1,6 +1,0 @@
-== before
-listening_stone 0 places
-== ear
-listening_stone 0 places
-== horn
-listening_stone 0 places
