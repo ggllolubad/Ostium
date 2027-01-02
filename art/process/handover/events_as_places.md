@@ -1,5 +1,5 @@
 # Events as places: handover
-**Events Art 3 handed over to Events Art 4 on 2027-01-01.** Nothing was left running. Everything is pushed but one thing: the new pictures of hag_kettle (see below).
+**Events Art 4 handed over to Events Art 5 on 2027-01-01 (evening).** Nothing was left running, everything is pushed.
 
 All 68 event pictures fill the screen, the choices are things in them, and all are in the game on **sharp-4k**. Not on living-ink: that waits for Cole's yes. Hub item: `event-screens`. What is left is raising the weaker pictures toward **A-**.
 
@@ -15,20 +15,29 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - **Download size:** the pictures are imported lossy at 0.82 with mipmaps: about 226 MB in the pack. The browser demo leaves the other worlds' events out (`tools/web_demo_filter.py`, run it after adding an event).
 - **Grades:** `python3 tools/art/events/kit2/grades.py` reads every report and prints the newest grade of every picture, weakest first. All 68 events have one (reports F to N; `report_L_screens.md` is the Chronicle, Paths, decks and Tips). Pictures drawn after their last grade: see "Waiting" below.
 
-## The bar, and what is left (2027-01-01, Events Art 3)
-**A- for every picture** (Cole, 2026-12-31, 23:26: "Work passed at B+ is not finished. Regrade and mend it before closing."; GRADING.md section 0). The Hub item stays open until all are A-.
-Newest grade of all 215 pictures (`kit2/grades.py`): **34 A-, 141 B+, 39 B, 1 B-.** It was 42, 148, 25 and 0. Read this before trusting the numbers:
-- **None of the 72 pictures graded in this chat reached A-** (reports P and Q: 22 events, two fresh graders, `GRADER_BRIEF.md` word for word for the first time). Mending only the worst fault or two of a picture, as batches 8 to 10 did, does not lift it: each still has four to ten named faults.
-- **The brief is stricter than what graded before.** Two events that had passed and were not touched were put in among the others as a check: powder_cache went from A- / B+ / A- to B+ / B / B+, flooded_armory from A- / B+ / A- to B / B / B. So some of the fall is the scale, not the pictures, and the A- grades of reports F to O (34 pictures) would probably not all hold.
-- No picture is an A- by the strict reading yet, so there is no proven example of one. That is the first thing to make.
+## The bar, and what is left (2027-01-01, Events Art 4)
+**A- for every picture** (Cole, 2026-12-31; GRADING.md section 0). The Hub item stays open until all are A-.
+Newest grades (`kit2/grades.py`): 68 events {'B': 45, 'B-': 2, 'B+': 134, 'A-': 34}. **No picture has reached A- by the strict brief yet**, in four reports by four fresh graders (P, Q, R, S).
+
+**What was done here:** seven events drawn again with every fault of their list in P or Q mended, shipped to sharp-4k: abbess_ghost and towel_cupboard (twice, after R too), fairy_ring, hag_kettle, lantern_keeper, bone_scribe, garden_sleeper. event_words_test and events_test pass. Report R graded abbess, towel, hag and bone_scribe; report S graded abbess, towel (second version), fairy_ring, lantern_keeper and garden_sleeper.
+
+**What the grades say, read before mending more**
+- The letters did not rise. Most of the old faults are no longer named, but each round names new ones.
+- Part of that is the scale: the two checks that nobody touched went powder_cache A-/B+/A- (old), B+/B/B+ (Q), B/B/B (R), B/B/B (S); flooded_armory A-/B+/A-, B/B/B, B+/B/B+, B/B/B.
+- **Part of it is ours.** The worst faults of report S were looked at close up and are real: clothes through a glass, a thorn floating on a thigh, a sleeve without a forearm, a shelf through a bandage, a break in a board that looks like jaws, blood as a striped sock. They were made while mending and shipped, because the pictures were only looked at in windows of 1.2 to 1.4 and on sheets of 800 px.
+- **So from now on, before a picture is rendered or graded:** `python3 kit2/poke.py <id>` (what shows through what), and after the render `python3 kit2/near.py <id> <state> out.jpg` for EVERY state, each window read: every hand, every join, every edge where one thing meets another. Mend, and only then a grader.
 
 **Do next, in this order**
-1. **Two or three events all the way.** Take the whole list of faults in report P or Q, every one, mend, look at full size, have them graded again with two untouched events among them as a check. Good first ones, all at B+ with short lists: fairy_ring, abbess_ghost, towel_cupboard. Not finished until all their pictures are A-. They are then the anchors for the rest.
-2. **hag_kettle, after kettle** (B-, the lowest). The brew that runs over the coals reads as a green leaf and splinters, and the words say the contents are stolen, not spilled: tip the pot nearly empty, one puddle, the hand palm up in it. Its new pictures (place23) were drawn but not shipped, because this state is worse than the old one; the game still has the old ones, the scene is the new one.
-3. **The others of reports P and Q,** weakest first, in batches of three to five with every fault mended, not six to ten with one each.
-4. **Then the rest at B+.** Those last graded in F to I need a new grade first (`GRADER_BRIEF.md`).
-
-What was done here: `poke.py` was run on all 68 events (nothing real is left: what it still names is hair in hair, straw, ropes, boots in the dark of fleet_paymaster, and the sack in the ash reader's lap, looked at and right). All 17 events with a picture at B were mended and drawn again, and eight more had clothes that poked through. ships_galley is graded again (B+ in all three).
+1. **The true faults of report S, looked at and confirmed:**
+   - lantern_keeper (before, her, oil): her dress runs through the rim of the glass (795-865, 600-725): `keepOut`, or the glass 3 cm nearer to us. blood: bars on the chin and unjoined beads on the apron: one run, wider below, soaked in.
+   - garden_sleeper (before, ground): roots that end on the thigh and a loose thorn (1255-1325, 235-400): over it or behind it, no thorn. roots: the near sleeve ends in a ball (420-850, 260-445): the forearm must be seen going from the elbow to the hand.
+   - towel_cupboard: the shelf's edge comes through the bandage (665-695, 872-888): lift the strip 4 mm at the bend. back: wedges on one side of the break only, and the board below broken lower down. linen: a hollow and creases in the bed.
+   - abbess_ghost after abbess: the blood is parallel stripes: two runs of different width from between the fingers, one over the wrist, the rest clean. lattice: her right hand needs a wrist and cuff behind the bar.
+   - fairy_ring: breastbone and upper arm of the skeleton; inside: caps that run through each other (1000-1150, 555-645).
+   Then the rest of each list in report S.
+2. bone_scribe and hag_kettle: the lists in report R.
+3. Not touched yet: pyre_ash_reader, flooded_armory, powder_cache, then the others of report P, weakest first, three to five at a time.
+4. The B+ events last graded in F to I: a new grade first (`GRADER_BRIEF.md`).
 
 ## Faults known and not mended
 - confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.
@@ -51,9 +60,11 @@ Everything Events Art 2 and 3 used more than once. Run from `tools/art/events` u
 | What pokes through | `python3 kit2/poke.py <id> 1.6 -- marks.jpg` | every place where one thing shows through another. Without the marks picture it is much faster |
 | The same on many | `bash kit2/poke_all.sh <out dir> [ids]` | a text file an event, about 50 seconds each; can be stopped and started again |
 | With words and bars | `python3 kit2/pv.py <id> 700 all out.jpg`; several: `kit2/q.sh "<id> ..."`, `sheet.py` | the stage as in play, with a ruler |
-| Ship and render a batch | `bash kit2/batch.sh place22 "<message>" <ids>` | the scripts pushed, and `place.py <id> 2.4` run on GitHub for each. A new tag every batch; the last used is place24. 12 to 40 minutes |
+| Ship and render a batch | `bash kit2/batch.sh place22 "<message>" <ids>` | the scripts pushed, and `place.py <id> 2.4` run on GitHub for each. A new tag every batch; the last used is place31. 12 to 45 minutes |
 | Only queue renders | `bash kit2/queue.sh <tag> <ids>` | takes the branch's newest `render/queue.txt` and changes only its job lines. batch.sh calls it: `ship` refuses that file when another chat has used it since |
 | Bring them home | (repo root) `python3 art/process/render/fetch.py` | files in `assets/art/events/places/<id>/` once GitHub is done |
+| **Close up, every state, before shipping or grading** | `python3 kit2/near.py <id> <state> out.jpg` | the picture at twice its size in six windows, each with its stage px. Read all of them |
+| A skull by itself | `scenes/_skull.cpp`, drawn like an event | the shared skull of more.h from near by, when it is changed |
 | See them whole | `python3 kit2/full.py 800 out.jpg <ids>` | before and afters, a row an event: look at this, then send it to Cole, six to ten events |
 | Ship the pictures | (repo root) `/home/claude/team/ship -m "..." assets/art/events/places/<id> ...` | on sharp-4k. Name only your own files: other chats write in the handover folder too |
 | For the grader | `python3 kit2/tiles.py <dir> <ids>`, `python3 kit2/texts.py <dir>` | a file a state, and the words. Brief: `art/process/GRADER_BRIEF.md`, filled in as `events_grades/GRADER_PROMPTS.md` says |
@@ -66,6 +77,15 @@ Everything Events Art 2 and 3 used more than once. Run from `tools/art/events` u
 - `part("name", ...)`: what a choice takes. `always(...)`: what is only there in one state, outside a part. `skin("name", obj, c, r, region)`: a region of one thing pressed by itself. `own(w)` and `W(p)`: from the world into a thing's own place and back. `dimFar(comb, c, r0, r1, k)` in scenes/hive.h takes the lit comb down away from the middle.
 
 - New in people.h: `starvedTrunk`, `bonyElbow`, `gown`, `shawl`, `wetSheet`, `wholeArm`, `HEELCUT`, `keepOut(a, b, gap)` (a cloth held off another thing). more.h: `minted` (a struck coin). stuff.h: `dustOn`. scenes/pyre.h: `charWood`, `branch`. scenes/garden.h: `grass` (flat blades from one root; use it in place of `tuft`, which reads as wire).
+
+- New since Events Art 4. more.h: `skull` (teeth in the bone, pear-shaped nose), `mintedHeap(n, R, seed, r, m)`, `BHG` (a skeleton's hand bent by hand for `bones()`). build.h: `tongue(..., kind 2)` is a still candle flame: `candle(h, r, false)` and `at({.001f, h, 0}, [&]{ tongue(.056f, 1.1f, 2, .155f, 3.2f); })`. garden.h: `litter`/`litterPaint` (fallen leaves as part of the ground: very slow, 43 minutes for fairy_ring; leave it out of the shadow pass if it is used again), `leafOn`, `sprig`, `fleshStem`, `looseCap`, `tornStem`, `barkH`/`barkP`. towel_cupboard.cpp: `stack` (folded towels) and the twisted ring of its nest are good examples of cloth.
+
+## Lessons of Events Art 4
+- A new thing brings new faults. Look at it close (near.py) before anyone else does.
+- Folded cloth: two or three thick folds with a round front, each a little further in or out, the top one sagging. Many thin even layers read as card.
+- Broken wood: two or three long uneven wedges to a board, and one board gone whole. Points above and below each other read as teeth.
+- Liquid on skin is one or two runs of different width that join, never a set of equal lines.
+- An arm must not be painted away into the dark: let an edge cut it off.
 
 ## Lessons of batches 8 to 10
 - **Mend the whole list of an event, not its worst fault.** And read each after-picture against its words: "stolen" drawn as "spilled", "wakes screaming" with the same face, a glass as full as before she drank are each a fault.

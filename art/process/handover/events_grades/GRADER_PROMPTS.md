@@ -6,7 +6,7 @@
 - **Anchors:** event pictures that already passed (`python3 tools/art/events/kit2/grades.py | tail -20`). Used for P and Q: eel_nest and mire_punt (before), for P also powder_cache and flooded_armory. The last two fell in report Q, so use the first events that pass the new way as soon as there are some.
 - **A check in every round:** put one or two events that were not touched and are graded already among the pieces, without telling the grader. If they move, the scale has moved.
 - **Say also:** the bottom left (x 0-700, y 895-1000), the bottom right corner (1368-1600, 930-990) and the calm dark areas hold words and bars in the game, so empty dark ground there is no fault. Places are given in stage px (x0-x1, y0-y1).
-- **The report** goes to `art/process/handover/events_grades/report_<next letter>.md` (R is next), with a heading for each event and a table at the end, `| id | before | afters |`, as in the block below. `grades.py` reads that table. Give the form in the order itself: grader Q was sent to report O for it and saw old grades there.
+- **The report** goes to `art/process/handover/events_grades/report_<next letter>.md` (T is next), with a heading for each event and a table at the end, `| id | before | afters |`, as in the block below. `grades.py` reads that table. Give the form in the order itself: grader Q was sent to report O for it and saw old grades there.
 - **The exact order for P and Q:** the brief, with *Pieces* = "every .jpg in <dir>: <n> events, files named <event>__before.jpg and <event>__<choice>.jpg (what is left after that choice). Each file is the whole stage, 1600 x 1000, as the game shows it without its words, at the largest size the game shows it. TEXTS.txt in the same folder has each event's words: read an event's words only after you have said what you see. Reached in the game: the event rooms on the map.", *Anchors* = "<dir2>/*__before.jpg (event pictures that already passed)", and after the brief: "Also for these pieces: [the line on words and bars above]. Give places in stage px (x0-x1, y0-y1), and for each fault a concrete repair in real-world terms. Look at every picture one at a time with the Read tool, and crop and enlarge (Python PIL, your own crops in <dir3>) where unclear. Write the report to <path>: a heading for each event (`## id: before X | after choice Y | ...`), your lines and lists under it, and at the end a table. Do not read earlier reports, do not look at any source code, do not change any other file, do not run git. Your final message: only the table, and the one fault to mend first for each picture below A-."
 
 ```
@@ -14,6 +14,7 @@
 |---|---|---|
 | some_event | B+ | choice B+, other B (D cap) |
 ```
+- **Added for S** (grader R read the choices as mistakes): "The things lying in a 'before' picture are the event's choices, which the player clicks: that they lie there before the click is the design, not a fault." Anchors for R and S: eel_nest and mire_punt (before). Checks for R and S: flooded_armory and powder_cache.
 - **Screens** (decks, Chronicle, Paths, Tips): pictures from `kit2/screens.sh`, 1920 x 1200, places in screen px; the report is `report_<letter>_screens.md`.
 
 ## 2. The words used
