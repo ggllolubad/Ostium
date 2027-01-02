@@ -1,0 +1,31 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+ERROR: Condition "!actions.custom_samplers.has(function->arguments[j].tex_builtin)" is true. Continuing.
+   at: _dump_node_code (servers/rendering/shader_compiler.cpp:1283)
+ok   won: 0 finds stay below
+ok   won: the page stands (The new cards, What comes home, What it opens, Open the new cards, Return to the abbey)
+ok   won: there is a way on
+ok   won: the Ostia are paid
+ok   won_loss: 0 finds stay below
+ok   won_loss: the page stands (The new cards, What comes home, What it opens, Open the new cards, Return to the abbey)
+ok   won_loss: there is a way on
+ok   won_loss: the Ostia are paid
+ok   fell: 0 finds stay below
+ok   fell: the page stands (What comes home, What it opens, Return to the abbey)
+ok   fell: there is a way on
+ok   fell: the Ostia are paid
+ok   fell_second: 2 finds stay below
+ok   fell_second: the page stands (What comes home, What it opens, Return to the abbey)
+ok   fell_second: there is a way on
+ok   fell_second: the Ostia are paid
+ok   turned: 1 finds stay below
+ok   turned: the page stands (What comes home, What it opens, Return to the abbey)
+ok   turned: there is a way on
+ok   turned: the Ostia are paid
+ok   turned back with one find: one came home
+ok   eight of eleven lie sealed
+ok   every seal is broken
+ok   every card's rarity has a wax
+ok   the other three lie on the next cloth
+ok   turned back to, they are still open
+end test: 0 failed
