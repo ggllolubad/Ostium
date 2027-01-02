@@ -1,0 +1,11 @@
+== before
+pilgrim_corpse 1 places
+     152 px at 923,282: thing 133 (LEATHER, ball 0.0850) through thing 131 (CLOTH, ball 0.3000)
+== pack
+pilgrim_corpse 0 places
+== hand
+pilgrim_corpse 1 places
+     152 px at 923,282: thing 132 (LEATHER, ball 0.0850) through thing 130 (CLOTH, ball 0.3000)
+== rites
+pilgrim_corpse 1 places
+     152 px at 923,282: thing 133 (LEATHER, ball 0.0850) through thing 131 (CLOTH, ball 0.3000)
