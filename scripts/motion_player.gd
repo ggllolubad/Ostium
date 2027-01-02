@@ -1654,6 +1654,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 		if not shown.has("@" + String(b)):
 			hide["@" + String(b)] = true
 	rig.hide_layers = hide
+	_hang_strands(rig, delta)
 	if not act.is_empty() and act.clip.has("about"):
 		var ab: Array = act.clip.about
 		var au: float = act.t / float(act.clip.dur)
@@ -1753,6 +1754,16 @@ func _plant_staffs(rig: BoneRig) -> void:
 		rig.angles[b] = a0 + wrapf(rad_to_deg(turn) - a0, -180.0, 180.0) * w
 		rig.shifts[b] = (rig.shifts.get(b, Vector2.ZERO) as Vector2).lerp(sh, w)
 
+## The set's "strands" (scripts/strand.gd): after everything else has found its place.
+func _hang_strands(rig: BoneRig, dt: float) -> void:
+	var S: Dictionary = set_d.get("strands", {})
+	if S.is_empty():
+		return
+	for n in S:
+		if not rig.strands.has(n):
+			rig.strands[n] = Strand.new(n, S[n])
+		(rig.strands[n] as Strand).step(rig, dt)
+
 ## A chain or a trace made fast at both ends: the set's "tether" ({"chain": {"to": "tub", "end": [x, y]}}, the end as drawn,
 ## rig px) turns the bone so that its drawn end stays at that point of the other bone. Its length cannot change: draw it a
 ## little long, with the far end behind what it is made fast to (2026-12-23: the Tub Hurrier's chain hung in the air).
@@ -1801,6 +1812,13 @@ func _tether(rig: BoneRig) -> void:
 			rig.angles[b] = rad_to_deg(lerp_angle(deg_to_rad(float(rig.angles.get(b, 0.0))), turned, fast))
 			rig.shifts[b] = (rig.shifts.get(b, Vector2.ZERO) as Vector2).lerp(goal - hand - (goal - hand).normalized() * (hook - hand).length(), fast)
 			continue
+		if B.has(b) and String(T[b].to) == "heap":      # it hangs from its own bone and comes up out of a heap that lies on the floor: it turns so that it always passes that point, and what is not yet pulled out lies under the floor ("burrows")
+			var at_ := Vector2(B[b].pivot[0], B[b].pivot[1])
+			var of_: Variant = B[b].parent
+			var in_: Transform2D = (rig.bone_xform(String(of_), {}) if of_ != null else Transform2D.IDENTITY).affine_inverse()
+			var heap := Vector2(T[b].end[0], T[b].end[1])
+			rig.angles[b] = rad_to_deg((heap - at_).angle_to(in_ * (heap - Vector2((rig.offset.x - rig.base_offset.x) / maxf(rig.ds, 0.001), 0.0)) - at_ - (rig.shifts.get(b, Vector2.ZERO) as Vector2)))
+			continue
 		if not (B.has(b) and B.has(T[b].to)):
 			continue
 		var e := Vector2(T[b].end[0], T[b].end[1])
@@ -1832,7 +1850,7 @@ func _drop_root(rig: BoneRig) -> String:
 		while B[cur].parent != null and _matches(String(B[cur].parent), TRUNK):
 			cur = String(B[cur].parent)
 		_drop_top = cur
-		if not chained.has(b):
+		if not chained.has(b) and not (set_d.get("stiff_legs", []) as Array).has(b):      # (forelegs that hang before the breast: they are where the clip puts them)
 			_one_leg[b] = _far_point(rig, String(b))
 	_belly = _belly_gap(rig)
 	return _drop_top

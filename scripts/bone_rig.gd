@@ -277,6 +277,9 @@ func _draw_up(lt: Array, strip: Array) -> void:
 	for i in ceili(TOP_REACH / h):
 		draw_texture_rect_region(lt[0], Rect2(Vector2((lt[1] as Vector2).x, y0 - h * (i + 1)), Vector2((lt[2] as Vector2).x, h)), src)
 
+## Ropes, chains and reins that hang between two places: layer -> Strand (scripts/strand.gd). MotionPlayer fills it and keeps its time.
+var strands := {}
+
 ## Re-sorts the layers when a motion asks for its own draw order (and back when it ends).
 func _sort_layers() -> void:
 	var k := str(z_over)
@@ -666,6 +669,10 @@ func _draw() -> void:
 		if not skip_bones.is_empty() and _under(String(l.bone), skip_bones):
 			continue
 		if not only_bones.is_empty() and not _under(String(l.bone), only_bones):
+			continue
+		if strands.has(l.name):
+			draw_set_transform_matrix(Transform2D.IDENTITY)
+			(strands[l.name] as Strand).draw(self, lt)
 			continue
 		if rig.bones.has(l.bone):
 			draw_set_transform_matrix(root * bone_xform(String(l.bone), cache))

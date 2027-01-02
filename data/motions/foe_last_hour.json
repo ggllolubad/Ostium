@@ -390,7 +390,7 @@
     "do": "send",
     "on": "floor",
     "at": [
-     300,
+     520,
      0
     ],
     "what": "along",
@@ -636,15 +636,16 @@
     "t": 0.2,
     "at": [
      480,
-     860
+     900
     ],
     "till": 0.62,
     "every": 0.05,
     "to": [
      480,
-     760
+     938
     ],
-    "to_on": "pendulum"
+    "to_on": "case",
+    "w": 1.4
    },
    {
     "do": "sparks",
@@ -668,19 +669,6 @@
    },
    {
     "do": "send",
-    "on": "floor",
-    "at": [
-     120,
-     0
-    ],
-    "what": "along",
-    "for": 0.18,
-    "of": "ice",
-    "hard": 1.0,
-    "t": 0.6138
-   },
-   {
-    "do": "send",
     "on": "pendulum",
     "at": [
      480,
@@ -690,6 +678,17 @@
     "for": 0.06,
     "hard": 1.3,
     "t": 0.6479
+   },
+   {
+    "do": "spikes",
+    "on": "foe",
+    "t": 0.67,
+    "at": [
+     0,
+     0
+    ],
+    "size": 84,
+    "n": 5
    }
   ]
  },
@@ -1174,25 +1173,24 @@
     "hard": 2.4
    },
    {
-    "do": "stamp",
+    "do": "dust",
     "on": "floor",
     "t": 0.66,
     "at": [
      0,
      0
     ],
-    "size": 900,
-    "n": 24
+    "size": 900
    },
    {
     "do": "chips",
     "on": "case",
     "t": 0.66,
     "at": [
-     300,
+     160,
      200
     ],
-    "n": 36,
+    "n": 18,
     "hard": 1.8,
     "way": [
      0.6,
@@ -1229,7 +1227,7 @@
     "do": "send",
     "on": "floor",
     "at": [
-     300,
+     520,
      0
     ],
     "what": "along",
@@ -1242,8 +1240,8 @@
     "do": "send",
     "on": "case",
     "at": [
-     300,
-     450
+     110,
+     420
     ],
     "what": "gust",
     "for": 0.24,
@@ -1255,8 +1253,8 @@
     "do": "send",
     "on": "case",
     "at": [
-     300,
-     384
+     150,
+     290
     ],
     "what": "lightning",
     "for": 0.05,
@@ -1636,8 +1634,8 @@
     "do": "send",
     "on": "case",
     "at": [
-     340,
-     420
+     110,
+     400
     ],
     "what": "gust",
     "for": 0.24,
@@ -1649,8 +1647,8 @@
     "do": "send",
     "on": "case",
     "at": [
-     340,
-     384
+     150,
+     290
     ],
     "what": "lightning",
     "for": 0.06,
@@ -1685,7 +1683,7 @@
   "chain_r": "hang"
  },
  "chime": {
-  "dur": 2.2,
+  "dur": 2.5,
   "keys": [
    {
     "t": 0.06,
@@ -1722,7 +1720,7 @@
     "t": 0.13,
     "e": "io",
     "b": {
-     "hammer": 19.3
+     "hammer": 25.3
     }
    },
    {
@@ -1753,7 +1751,7 @@
     "t": 0.165,
     "e": "lin",
     "b": {
-     "hammer": 21.0
+     "hammer": 27.5
     }
    },
    {
@@ -1788,8 +1786,8 @@
     "e": "out",
     "b": {
      "hammer": -3,
-     "bell": 4.6,
-     "case": -0.2
+     "bell": 6.1,
+     "case": -0.3
     }
    },
    {
@@ -1812,28 +1810,27 @@
     }
    },
    {
-    "t": 0.26,
-    "e": "io",
+    "t": 0.25,
+    "e": "snap",
     "b": {
-     "hammer": 19.3
+     "hand_min": -90,
+     "astro_head": -10,
+     "astronomer": -4
     }
    },
    {
     "t": 0.26,
-    "e": "snap",
+    "e": "io",
     "b": {
-     "sunmoon": -40,
-     "hand_min": -90,
-     "astro_head": -11,
-     "astronomer": -5
+     "hammer": 34.5
     }
    },
    {
     "t": 0.27,
     "e": "io",
     "b": {
-     "bell": -3.4,
-     "case": 0.1
+     "bell": -4.4,
+     "case": 0.2
     }
    },
    {
@@ -1852,7 +1849,7 @@
     "t": 0.29500000000000004,
     "e": "lin",
     "b": {
-     "hammer": 21.0
+     "hammer": 37.5
     }
    },
    {
@@ -1865,6 +1862,13 @@
      "gear_2b": 35.8,
      "gear_3b": 41.4,
      "hand_sec": -96
+    }
+   },
+   {
+    "t": 0.3,
+    "e": "lin",
+    "b": {
+     "sunmoon": 0
     }
    },
    {
@@ -1883,12 +1887,19 @@
     }
    },
    {
+    "t": 0.345,
+    "e": "in",
+    "b": {
+     "pendulum": -34
+    }
+   },
+   {
     "t": 0.35000000000000003,
     "e": "out",
     "b": {
      "hammer": -3,
-     "bell": 4.6,
-     "case": -0.2
+     "bell": 8.2,
+     "case": -0.4
     }
    },
    {
@@ -1916,6 +1927,16 @@
     }
    },
    {
+    "t": 0.385,
+    "e": "snap",
+    "b": {
+     "hand_min": -180,
+     "sunmoon": -180,
+     "astro_head": 8,
+     "astronomer": 5
+    }
+   },
+   {
     "t": 0.3873,
     "e": "out",
     "b": {
@@ -1926,32 +1947,29 @@
     "t": 0.39,
     "e": "io",
     "b": {
-     "hammer": 19.3
-    }
-   },
-   {
-    "t": 0.39,
-    "e": "snap",
-    "b": {
-     "sunmoon": -80,
-     "hand_min": -180,
-     "astro_head": 9,
-     "astronomer": 4
+     "hammer": 46.0
     }
    },
    {
     "t": 0.4,
     "e": "io",
     "b": {
-     "bell": -3.4,
-     "case": 0.1
+     "bell": -6.0,
+     "case": 0.2
+    }
+   },
+   {
+    "t": 0.42,
+    "e": "io",
+    "b": {
+     "pendulum": 30
     }
    },
    {
     "t": 0.42500000000000004,
     "e": "lin",
     "b": {
-     "hammer": 21.0
+     "hammer": 50.0
     }
    },
    {
@@ -1964,6 +1982,14 @@
      "gear_2b": 44.8,
      "gear_3b": 51.8,
      "hand_sec": -120
+    }
+   },
+   {
+    "t": 0.43,
+    "e": "io",
+    "b": {
+     "upperarm_fa": 0,
+     "forearm_fa": 0
     }
    },
    {
@@ -1998,8 +2024,20 @@
     "e": "out",
     "b": {
      "hammer": -3,
-     "bell": 4.6,
-     "case": -0.2
+     "bell": 11.0,
+     "case": -0.5
+    }
+   },
+   {
+    "t": 0.49,
+    "e": "snap",
+    "b": {
+     "hand_min": -270,
+     "pendulum": 0,
+     "astro_head": -20,
+     "astronomer": -9,
+     "upperarm_fa": -34,
+     "forearm_fa": -20
     }
    },
    {
@@ -2015,25 +2053,15 @@
     }
    },
    {
-    "t": 0.52,
-    "e": "snap",
-    "b": {
-     "sunmoon": -120,
-     "hand_min": -270,
-     "astro_head": -11,
-     "astronomer": -5
-    }
-   },
-   {
     "t": 0.53,
     "e": "io",
     "b": {
-     "bell": -3.4,
-     "case": 0.1
+     "bell": -8.0,
+     "case": 0.3
     }
    },
    {
-    "t": 0.62,
+    "t": 0.64,
     "e": "io",
     "b": {
      "hammer": 0,
@@ -2042,7 +2070,19 @@
     }
    },
    {
-    "t": 0.95,
+    "t": 0.7,
+    "e": "lin",
+    "b": {
+     "hand_min": -270,
+     "sunmoon": -180,
+     "astro_head": -18,
+     "astronomer": -8,
+     "upperarm_fa": -32,
+     "forearm_fa": -18
+    }
+   },
+   {
+    "t": 0.96,
     "e": "io",
     "b": {
      "gear_1": 0,
@@ -2056,7 +2096,7 @@
      "hand_min": -360,
      "hand_hour": 0,
      "hand_sec": 0,
-     "sunmoon": 0,
+     "sunmoon": -360,
      "astronomer": 0,
      "astro_head": 0,
      "upperarm_na": 0,
@@ -2069,9 +2109,10 @@
    },
    {
     "t": 1.0,
-    "e": "io",
+    "e": "lin",
     "b": {
-     "hand_min": -360.0
+     "hand_min": -360.0,
+     "sunmoon": -360.0
     }
    }
   ],
@@ -2138,12 +2179,12 @@
      850,
      60
     ],
-    "n": 7,
+    "n": 11,
     "way": [
      -0.4,
      -1
     ],
-    "hard": 0.45
+    "hard": 0.7
    },
    {
     "do": "chips",
@@ -2153,7 +2194,7 @@
      889,
      200
     ],
-    "n": 5,
+    "n": 8,
     "hard": 0.8,
     "way": [
      0,
@@ -2165,7 +2206,7 @@
     "do": "shake",
     "on": "floor",
     "t": 0.33,
-    "size": 3.8,
+    "size": 4.8,
     "for": 0.4
    },
    {
@@ -2176,9 +2217,9 @@
      889,
      100
     ],
-    "size": 225.0,
+    "size": 350.0,
     "e": "lightning",
-    "hard": 0.54
+    "hard": 0.84
    },
    {
     "do": "sparks",
@@ -2188,12 +2229,12 @@
      850,
      60
     ],
-    "n": 7,
+    "n": 16,
     "way": [
      -0.4,
      -1
     ],
-    "hard": 0.45
+    "hard": 1.0
    },
    {
     "do": "chips",
@@ -2203,7 +2244,7 @@
      889,
      200
     ],
-    "n": 5,
+    "n": 12,
     "hard": 0.8,
     "way": [
      0,
@@ -2215,7 +2256,7 @@
     "do": "shake",
     "on": "floor",
     "t": 0.46,
-    "size": 3.8,
+    "size": 6.0,
     "for": 0.4
    },
    {
@@ -2226,36 +2267,36 @@
      889,
      100
     ],
-    "size": 225.0,
+    "size": 500.0,
     "e": "lightning",
-    "hard": 0.54
+    "hard": 1.2
    },
    {
     "do": "cold",
     "on": "case",
     "t": 0.47,
     "at": [
-     480,
-     384
+     150,
+     300
     ],
-    "size": 198,
+    "size": 120,
     "way": [
      1,
-     0
+     0.2
     ],
-    "go": 130
+    "go": 260
    },
    {
     "do": "send",
     "on": "case",
     "at": [
-     320,
-     384
+     150,
+     300
     ],
     "what": "lightning",
     "for": 0.08,
     "hard": 0.8,
-    "t": 0.5352
+    "t": 0.5382
    },
    {
     "do": "cold",
@@ -2281,29 +2322,87 @@
   ]
  },
  "wind": {
-  "dur": 2.6,
+  "dur": 3.0,
   "keys": [
    {
-    "t": 0.16,
+    "t": 0.14,
     "e": "io",
     "b": {
-     "upperarm_na": 24,
-     "forearm_na": -30,
-     "astronomer": -6,
-     "astro_head": -6
+     "astronomer": -3,
+     "astro_head": 6.4,
+     "upperarm_na": -49.8,
+     "forearm_na": 39.8,
+     "hand_na": -0.9
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -0.0
+     ],
+     "weight_r": [
+      0,
+      -0.0
+     ],
+     "pull_l": [
+      0,
+      0.0
+     ],
+     "pull_r": [
+      0,
+      0.0
+     ],
+     "pull2_l": [
+      0,
+      0.0
+     ],
+     "pull2_r": [
+      0,
+      0.0
+     ]
     }
    },
    {
-    "t": 0.16,
-    "e": "io",
+    "t": 0.18,
+    "e": "lin",
+    "b": {
+     "astronomer": -3,
+     "astro_head": 6.4,
+     "upperarm_na": -49.8,
+     "forearm_na": 39.8,
+     "hand_na": -0.9
+    },
     "s": {
-     "chain_l": [
-      0,
+     "astronomer": [
+      24,
       0
      ],
-     "chain_r": [
+     "weight_l": [
       0,
-      0
+      -0.0
+     ],
+     "weight_r": [
+      0,
+      -0.0
+     ],
+     "pull_l": [
+      0,
+      0.0
+     ],
+     "pull_r": [
+      0,
+      0.0
+     ],
+     "pull2_l": [
+      0,
+      0.0
+     ],
+     "pull2_r": [
+      0,
+      0.0
      ]
     }
    },
@@ -2339,13 +2438,44 @@
     }
    },
    {
-    "t": 0.23,
-    "e": "io",
+    "t": 0.245,
+    "e": "heave",
     "b": {
-     "upperarm_na": -46,
-     "forearm_na": 40,
-     "astronomer": 9,
-     "astro_head": 8
+     "astronomer": 8,
+     "astro_head": -2.4,
+     "upperarm_na": -30.8,
+     "forearm_na": -0.5,
+     "hand_na": 9.4
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -42.0
+     ],
+     "weight_r": [
+      0,
+      -42.0
+     ],
+     "pull_l": [
+      0,
+      42.0
+     ],
+     "pull_r": [
+      0,
+      42.0
+     ],
+     "pull2_l": [
+      0,
+      21.0
+     ],
+     "pull2_r": [
+      0,
+      21.0
+     ]
     }
    },
    {
@@ -2373,20 +2503,51 @@
     }
    },
    {
+    "t": 0.285,
+    "e": "lin",
+    "b": {
+     "astronomer": 8,
+     "astro_head": -2.4,
+     "upperarm_na": -30.8,
+     "forearm_na": -0.5,
+     "hand_na": 9.4
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -42.0
+     ],
+     "weight_r": [
+      0,
+      -42.0
+     ],
+     "pull_l": [
+      0,
+      42.0
+     ],
+     "pull_r": [
+      0,
+      42.0
+     ],
+     "pull2_l": [
+      0,
+      21.0
+     ],
+     "pull2_r": [
+      0,
+      21.0
+     ]
+    }
+   },
+   {
     "t": 0.2883,
     "e": "out",
     "b": {
      "gear_1": 0
-    }
-   },
-   {
-    "t": 0.3,
-    "e": "io",
-    "b": {
-     "upperarm_na": 24,
-     "forearm_na": -30,
-     "astronomer": -6,
-     "astro_head": -6
     }
    },
    {
@@ -2414,6 +2575,47 @@
     }
    },
    {
+    "t": 0.345,
+    "e": "io",
+    "b": {
+     "astronomer": -3,
+     "astro_head": 6.4,
+     "upperarm_na": -49.8,
+     "forearm_na": 39.8,
+     "hand_na": -0.9
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -42.0
+     ],
+     "weight_r": [
+      0,
+      -42.0
+     ],
+     "pull_l": [
+      0,
+      42.0
+     ],
+     "pull_r": [
+      0,
+      42.0
+     ],
+     "pull2_l": [
+      0,
+      21.0
+     ],
+     "pull2_r": [
+      0,
+      21.0
+     ]
+    }
+   },
+   {
     "t": 0.3626,
     "e": "out",
     "b": {
@@ -2422,12 +2624,43 @@
    },
    {
     "t": 0.37,
-    "e": "io",
+    "e": "lin",
     "b": {
-     "upperarm_na": -46,
-     "forearm_na": 40,
-     "astronomer": 9,
-     "astro_head": 8
+     "astronomer": -3,
+     "astro_head": 6.4,
+     "upperarm_na": -49.8,
+     "forearm_na": 39.8,
+     "hand_na": -0.9
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -42.0
+     ],
+     "weight_r": [
+      0,
+      -42.0
+     ],
+     "pull_l": [
+      0,
+      42.0
+     ],
+     "pull_r": [
+      0,
+      42.0
+     ],
+     "pull2_l": [
+      0,
+      21.0
+     ],
+     "pull2_r": [
+      0,
+      21.0
+     ]
     }
    },
    {
@@ -2455,6 +2688,47 @@
     }
    },
    {
+    "t": 0.435,
+    "e": "heave",
+    "b": {
+     "astronomer": 8,
+     "astro_head": -2.4,
+     "upperarm_na": -30.8,
+     "forearm_na": -0.5,
+     "hand_na": 9.4
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -84.0
+     ],
+     "weight_r": [
+      0,
+      -84.0
+     ],
+     "pull_l": [
+      0,
+      84.0
+     ],
+     "pull_r": [
+      0,
+      84.0
+     ],
+     "pull2_l": [
+      0,
+      42.0
+     ],
+     "pull2_r": [
+      0,
+      42.0
+     ]
+    }
+   },
+   {
     "t": 0.4369,
     "e": "out",
     "b": {
@@ -2462,13 +2736,44 @@
     }
    },
    {
-    "t": 0.44,
-    "e": "io",
+    "t": 0.475,
+    "e": "lin",
     "b": {
-     "upperarm_na": 24,
-     "forearm_na": -30,
-     "astronomer": -6,
-     "astro_head": -6
+     "astronomer": 8,
+     "astro_head": -2.4,
+     "upperarm_na": -30.8,
+     "forearm_na": -0.5,
+     "hand_na": 9.4
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -84.0
+     ],
+     "weight_r": [
+      0,
+      -84.0
+     ],
+     "pull_l": [
+      0,
+      84.0
+     ],
+     "pull_r": [
+      0,
+      84.0
+     ],
+     "pull2_l": [
+      0,
+      42.0
+     ],
+     "pull2_r": [
+      0,
+      42.0
+     ]
     }
    },
    {
@@ -2496,20 +2801,51 @@
     }
    },
    {
-    "t": 0.51,
-    "e": "io",
-    "b": {
-     "upperarm_na": -46,
-     "forearm_na": 40,
-     "astronomer": 9,
-     "astro_head": 8
-    }
-   },
-   {
     "t": 0.5111,
     "e": "out",
     "b": {
      "gear_1": 0
+    }
+   },
+   {
+    "t": 0.535,
+    "e": "io",
+    "b": {
+     "astronomer": -3,
+     "astro_head": 6.4,
+     "upperarm_na": -49.8,
+     "forearm_na": 39.8,
+     "hand_na": -0.9
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -84.0
+     ],
+     "weight_r": [
+      0,
+      -84.0
+     ],
+     "pull_l": [
+      0,
+      84.0
+     ],
+     "pull_r": [
+      0,
+      84.0
+     ],
+     "pull2_l": [
+      0,
+      42.0
+     ],
+     "pull2_r": [
+      0,
+      42.0
+     ]
     }
    },
    {
@@ -2525,6 +2861,47 @@
     }
    },
    {
+    "t": 0.56,
+    "e": "lin",
+    "b": {
+     "astronomer": -3,
+     "astro_head": 6.4,
+     "upperarm_na": -49.8,
+     "forearm_na": 39.8,
+     "hand_na": -0.9
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -84.0
+     ],
+     "weight_r": [
+      0,
+      -84.0
+     ],
+     "pull_l": [
+      0,
+      84.0
+     ],
+     "pull_r": [
+      0,
+      84.0
+     ],
+     "pull2_l": [
+      0,
+      42.0
+     ],
+     "pull2_r": [
+      0,
+      42.0
+     ]
+    }
+   },
+   {
     "t": 0.5674,
     "e": "snap",
     "b": {
@@ -2537,20 +2914,51 @@
     }
    },
    {
-    "t": 0.58,
-    "e": "io",
-    "b": {
-     "upperarm_na": 24,
-     "forearm_na": -30,
-     "astronomer": -6,
-     "astro_head": -6
-    }
-   },
-   {
     "t": 0.5854,
     "e": "out",
     "b": {
      "gear_1": 0
+    }
+   },
+   {
+    "t": 0.625,
+    "e": "heave",
+    "b": {
+     "astronomer": 8,
+     "astro_head": -2.4,
+     "upperarm_na": -30.8,
+     "forearm_na": -0.5,
+     "hand_na": 9.4
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -126.0
+     ],
+     "weight_r": [
+      0,
+      -126.0
+     ],
+     "pull_l": [
+      0,
+      126.0
+     ],
+     "pull_r": [
+      0,
+      126.0
+     ],
+     "pull2_l": [
+      0,
+      63.0
+     ],
+     "pull2_r": [
+      0,
+      63.0
+     ]
     }
    },
    {
@@ -2578,20 +2986,51 @@
     }
    },
    {
-    "t": 0.65,
-    "e": "io",
-    "b": {
-     "upperarm_na": -46,
-     "forearm_na": 40,
-     "astronomer": 9,
-     "astro_head": 8
-    }
-   },
-   {
     "t": 0.6597,
     "e": "out",
     "b": {
      "gear_1": 0
+    }
+   },
+   {
+    "t": 0.665,
+    "e": "lin",
+    "b": {
+     "astronomer": 8,
+     "astro_head": -2.4,
+     "upperarm_na": -30.8,
+     "forearm_na": -0.5,
+     "hand_na": 9.4
+    },
+    "s": {
+     "astronomer": [
+      24,
+      0
+     ],
+     "weight_l": [
+      0,
+      -126.0
+     ],
+     "weight_r": [
+      0,
+      -126.0
+     ],
+     "pull_l": [
+      0,
+      126.0
+     ],
+     "pull_r": [
+      0,
+      126.0
+     ],
+     "pull2_l": [
+      0,
+      63.0
+     ],
+     "pull2_r": [
+      0,
+      63.0
+     ]
     }
    },
    {
@@ -2607,30 +3046,43 @@
     }
    },
    {
-    "t": 0.7,
-    "e": "lin",
+    "t": 0.76,
+    "e": "io",
+    "b": {
+     "astronomer": 3,
+     "astro_head": 1.6,
+     "upperarm_na": -31.6,
+     "forearm_na": 12.9,
+     "hand_na": 1.7
+    },
     "s": {
-     "chain_l": [
-      0,
-      -70
+     "astronomer": [
+      24,
+      0
      ],
-     "chain_r": [
+     "weight_l": [
       0,
-      -78
-     ]
-    }
-   },
-   {
-    "t": 0.8,
-    "e": "lin",
-    "s": {
-     "chain_l": [
-      0,
-      -70
+      -126.0
      ],
-     "chain_r": [
+     "weight_r": [
       0,
-      -78
+      -126.0
+     ],
+     "pull_l": [
+      0,
+      126.0
+     ],
+     "pull_r": [
+      0,
+      126.0
+     ],
+     "pull2_l": [
+      0,
+      63.0
+     ],
+     "pull2_r": [
+      0,
+      63.0
      ]
     }
    },
@@ -2660,11 +3112,31 @@
      "case": 0
     },
     "s": {
-     "chain_l": [
+     "weight_l": [
       0,
       0
      ],
-     "chain_r": [
+     "weight_r": [
+      0,
+      0
+     ],
+     "pull_l": [
+      0,
+      0
+     ],
+     "pull_r": [
+      0,
+      0
+     ],
+     "pull2_l": [
+      0,
+      0
+     ],
+     "pull2_r": [
+      0,
+      0
+     ],
+     "astronomer": [
       0,
       0
      ]
@@ -2680,85 +3152,166 @@
    }
   ],
   "still": 1.0,
-  "impact": 0.44,
+  "impact": 0.625,
   "fx": "ward",
   "top": 0.16,
+  "z": [
+   [
+    0.06,
+    0.92,
+    {
+     "@forearm_na": 22.45,
+     "@hand_na": 22.5
+    }
+   ]
+  ],
   "cues": [
    {
     "do": "chips",
-    "on": "case",
+    "on": "weight_l",
     "t": 0.2,
     "at": [
-     400,
-     700
+     85,
+     760
     ],
-    "n": 6,
-    "hard": 0.8,
+    "n": 7,
+    "hard": 0.7,
     "way": [
      0,
      1
     ],
-    "spread": 1.4
+    "spread": 1.0
+   },
+   {
+    "do": "chips",
+    "on": "weight_r",
+    "t": 0.21,
+    "at": [
+     887,
+     860
+    ],
+    "n": 7,
+    "hard": 0.7,
+    "way": [
+     0,
+     1
+    ],
+    "spread": 1.0
    },
    {
     "do": "sparks",
-    "on": "gear_1",
-    "t": 0.3,
+    "on": "case",
+    "t": 0.235,
     "at": [
-     464,
-     700
+     107,
+     463
     ],
-    "till": 0.7,
-    "every": 0.1,
-    "n": 6
+    "n": 7,
+    "hard": 0.5
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.245,
+    "size": 2.5
    },
    {
     "do": "chips",
-    "on": "case",
-    "t": 0.32,
+    "on": "weight_l",
+    "t": 0.39,
     "at": [
-     400,
-     700
+     85,
+     760
     ],
-    "n": 6,
-    "hard": 0.8,
+    "n": 7,
+    "hard": 0.7,
     "way": [
      0,
      1
     ],
-    "spread": 1.4
+    "spread": 1.0
    },
    {
     "do": "chips",
-    "on": "case",
-    "t": 0.44,
+    "on": "weight_r",
+    "t": 0.4,
     "at": [
-     400,
-     700
+     887,
+     860
     ],
-    "n": 6,
-    "hard": 0.8,
+    "n": 7,
+    "hard": 0.7,
     "way": [
      0,
      1
     ],
-    "spread": 1.4
+    "spread": 1.0
+   },
+   {
+    "do": "sparks",
+    "on": "case",
+    "t": 0.425,
+    "at": [
+     107,
+     463
+    ],
+    "n": 7,
+    "hard": 0.5
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.435,
+    "size": 2.5
    },
    {
     "do": "chips",
-    "on": "case",
-    "t": 0.56,
+    "on": "weight_l",
+    "t": 0.5800000000000001,
     "at": [
-     400,
-     700
+     85,
+     760
     ],
-    "n": 6,
-    "hard": 0.8,
+    "n": 7,
+    "hard": 0.7,
     "way": [
      0,
      1
     ],
-    "spread": 1.4
+    "spread": 1.0
+   },
+   {
+    "do": "chips",
+    "on": "weight_r",
+    "t": 0.59,
+    "at": [
+     887,
+     860
+    ],
+    "n": 7,
+    "hard": 0.7,
+    "way": [
+     0,
+     1
+    ],
+    "spread": 1.0
+   },
+   {
+    "do": "sparks",
+    "on": "case",
+    "t": 0.615,
+    "at": [
+     107,
+     463
+    ],
+    "n": 7,
+    "hard": 0.5
+   },
+   {
+    "do": "shake",
+    "on": "floor",
+    "t": 0.625,
+    "size": 2.5
    },
    {
     "do": "light",
@@ -2772,22 +3325,6 @@
     "e": "lightning",
     "hard": 1.2,
     "for": 0.6
-   },
-   {
-    "do": "chips",
-    "on": "case",
-    "t": 0.6799999999999999,
-    "at": [
-     400,
-     700
-    ],
-    "n": 6,
-    "hard": 0.8,
-    "way": [
-     0,
-     1
-    ],
-    "spread": 1.4
    }
   ]
  }

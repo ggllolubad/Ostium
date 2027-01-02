@@ -195,6 +195,48 @@
 605.6
 ],
 "parent": "case"
+},
+"pull2_l": {
+"pivot": [
+126.5,
+460.8
+],
+"parent": "chain_l"
+},
+"pull_l": {
+"pivot": [
+126.5,
+460.8
+],
+"parent": "chain_l"
+},
+"weight_l": {
+"pivot": [
+95.2,
+608.8
+],
+"parent": "chain_l"
+},
+"pull2_r": {
+"pivot": [
+851.1,
+430.6
+],
+"parent": "chain_r"
+},
+"pull_r": {
+"pivot": [
+851.1,
+430.6
+],
+"parent": "chain_r"
+},
+"weight_r": {
+"pivot": [
+858.7,
+674.6
+],
+"parent": "chain_r"
 }
 },
 "layers": [
@@ -524,6 +566,45 @@
 ]
 },
 {
+"name": "pull2_l",
+"bone": "pull2_l",
+"z": 22.1,
+"pos": [
+117.87,
+460.8
+],
+"size": [
+17.33,
+105.33
+]
+},
+{
+"name": "pull_l",
+"bone": "pull_l",
+"z": 22.2,
+"pos": [
+117.87,
+460.8
+],
+"size": [
+17.33,
+105.33
+]
+},
+{
+"name": "weight_l",
+"bone": "weight_l",
+"z": 22.3,
+"pos": [
+55.2,
+608.8
+],
+"size": [
+80.0,
+188.0
+]
+},
+{
 "name": "23_chain_r",
 "bone": "chain_r",
 "z": 23,
@@ -534,6 +615,45 @@
 "size": [
 128.67,
 498.67
+]
+},
+{
+"name": "pull2_r",
+"bone": "pull2_r",
+"z": 23.1,
+"pos": [
+843.73,
+430.6
+],
+"size": [
+14.67,
+77.34
+]
+},
+{
+"name": "pull_r",
+"bone": "pull_r",
+"z": 23.2,
+"pos": [
+843.73,
+430.6
+],
+"size": [
+14.67,
+77.34
+]
+},
+{
+"name": "weight_r",
+"bone": "weight_r",
+"z": 23.3,
+"pos": [
+794.4,
+674.61
+],
+"size": [
+128.67,
+202.67
 ]
 },
 {

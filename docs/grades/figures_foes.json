@@ -918,11 +918,11 @@
   }
  },
  "fen_hag": {
-  "grade": "B",
+  "grade": "B+",
   "pass": false,
-  "left": "Fen Curse 3.5-4.2 s (104-126) is the same pose as Foul Mud's throw 1.1-1.4 s (35-42), outlines 87 % alike: curse low and close, bent round the staff with the far hand pointing level at the foe. | Bog Brew 7.3-7.6, 8.1-8.5 s (220-228, 243-255): the muck stays a hand's breadth from her mouth, behind the staff; nothing is stirred or tasted: bring the far hand to the lips once. | Bowed in Mud, Curse, Poison 0.7-1.0, 1.5-1.9, 2.8-3.3, 5.5-6.6 s (21-30, 45-56, 84-98, 166-198): the staff fist lies over her mouth and chin: slide the grip 20 px down the staff or bow 10 degrees less.",
+  "left": "Fen Curse is mended: clear air between lips and sleeve (101-128). FAULT Foul Mud 1.13-1.43 s (34-43), the same thing in another move: as the arm goes up for the throw, the rim of the far sleeve lies against chin and lips and the forearm starts right at her mouth, so the arm seems to come out of it, most plainly at 42-43. It was there in the rounds before, and I called this move clean: my miss. Change: as in Fen Curse, head 10-12 degrees up and back from 33 to 43, or the far elbow 15-20 px lower and further forward, so that the sleeve passes under the chin with air between. Clean: Poison the Water, Bog Brew, staff, near fist, feet; moves apart (49-61 %). Touch-ups: (1) Foul Mud (34-43), the strings of muck stand 45 degrees aslant. (2) Bog Brew (246-252), the hand stops below the chin: 12 px higher, to the lips.",
   "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "mire_toad": {
   "grade": "B",
@@ -1088,11 +1088,11 @@
   "waits": "keys"
  },
  "tub_hurrier": {
-  "grade": "B",
+  "grade": "B+",
   "pass": false,
-  "left": "Drag 2.1-2.6 s (63-78) and Heave 4.0-4.5 s (120-135): the chain's end hangs in the air, 20-30 px short of the tub's hook: tether its far end to the hook. | Rest 5.7-6.8 s (170-205): the chain runs past the hook over the wheel; same cure. | Drag 1.8-2.0 s (54-61): his rear boot lies over the hook and the tub's front: shorter back step, or the tub 30 px further behind. | Drag 1.8 s (54-56): both feet off the floor, he flies while hauling four times his weight: keep one foot planted.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "left": "The way home is mended: man and tub go back together at one pace (70-84), and the tub no longer runs into him. FAULT Drag the Burning Tub 1.6-2.7 s (48-80), only close: the shadow still stays where the tub stood; its right end does not move by a pixel (x 4719) while the tub goes 60 px to the left, so a strip of 45-65 px of shadow lies on bare floor behind it. Change: cut the tub's half of the shadow off the ground layer and hang it on the tub (moved sideways only, not tipped), or end the painted shadow under the man and let the tub's own one follow. Clean: the pull, the hop, Heave, chain on belt and hook; moves apart (68 %). Touch-ups: (1) Drag (56-62), the tub tips and hops with no weight behind it: half the height. (2) Rest on the Chain 5.7-6.9 s (172-206), the chain he should rest on hangs slack.",
+  "waits": "drawing",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "powder_ogre": {
   "grade": "B",
@@ -1209,11 +1209,11 @@
   }
  },
  "familiar": {
-  "grade": "B",
-  "pass": false,
-  "left": "Stamp 2.6-3.2 s (78-96): no hoof stamps; the forehooves stay folded at the chest: rear, then bring forelegs and trunk down and hold (or one hind hoof lifted high and set down hard). | Butt, Stamp, Horns 1.3-1.6, 3.0, 4.2 s (40-50, 90, 126): the rope's upper end stands up in the air behind the neck, stiff as a rod, tied to nothing: pin its top to the collar (tether). | 2.8-3.2, 4.0-4.6 s (84-95, 118-138): a round black hole at the near armpit: fill it in the drawing or turn that foreleg less. | Rope and log slide along in one piece with every run.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Stamp 2.67-3.0 s (80-90): the forehooves come down with the hit, stand on the floor line (81-90, a few px of play) and carry the weight. Rearing Butt and Lowered Horns read, the run on two legs keeps its feet, rope on neck and stake; moves well apart (outline over waiting 27-41 %). Touch-ups: (1) Lowered Horns 4.17-4.27 s (125-128), the placard swings back over the flank, its strings across the hip: limit it to about 15 degrees backward. (2) Stamp 2.7-2.8 s (81-84), the rope makes a loop before the chest: a little less slack.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "faggot_bearer": {
   "grade": "B+",
@@ -1234,11 +1234,11 @@
   "waits": ""
  },
  "charred_destrier": {
-  "grade": "B",
-  "pass": false,
-  "left": "Every move, and even the waiting after them: Forehooves 1.0-1.4 s (29-42), Way 2.8 s (85), Toss 5.0-5.5 s (150-165), 6.0-7.5 s (180-225): the reins stand upright in the air, their top 10-60 px away from the bit: tether the top to the bit, lower end left lying. | All the time: a round black hole at the root of the neck, largest when it rears (42): fill it in the drawing. | Both Forehooves 1.2-1.4 s (37-42): a small hop, hooves hardly above the knee, no rearing for a horse whose act that is: trunk 15 degrees more on planted hind legs, held, then down.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Both Forehooves: it stands on its haunches, strikes out (39-43) and comes down on both forehooves, side by side, near one in front, both on the floor (45-50); the upper end of the near leg stays under the cloth. It Knows the Way and Head Toss are right; moves apart (39-64 %). Touch-ups: (1) Both Forehooves 1.57-1.67 s (47-50), a zigzag in the rein below the bit. (2) It Knows the Way 3.43-3.53 s (103-106), at the hit it only stands and nods: shoulders 20-30 px further forward.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "rime_thrall": {
   "grade": "A-",
@@ -1394,11 +1394,11 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "rime_shade": {
-  "grade": "B",
-  "pass": false,
-  "left": "Long Shadow 4.6-4.8, 5.4, 5.9-6.3 s (139-144, 163, 178-188): goes straight down like a lift, body cut off flat at the floor, the shadow on the floor gone with it; it is meant to lie down: fold the trunk forward to the floor over the shadow first, and let the strip of shadow stay and cross the floor. | 4.8-5.3 s (145-160): nobody there for half a second. | Envelop 1.0-1.4 s (30-42): figure and floor shadow lift 10 px off the ground: no lift. | Same pictures: a torn grey stump and a spike stand out at the near elbow: 20 degrees less. | Peel 3.4 s (102): the near hand whips up beside the face and its snow edge cuts across the mouth for a picture or two: keep the hand below the chin.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Envelop (40-62): both arms open, then it folds down over its victim. Peel Off the Snow (93-118): two strokes of the claws, near and far, clearly apart. Long Shadow (145-210): it goes down into the floor, crosses as a low snow-backed ridge with one hand up, rises, holds, goes back the same way; base and hem end cleanly at the floor line. Moves apart (48-58 %, the ridge 20 %). Touch-ups: (1) Envelop (44-56), the strip of shadow on the floor in front tilts and sinks away in three pictures: let it stay flat. (2) Long Shadow 6.9-7.0 s (207-210), it is up again in three pictures: take six.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "ice_fisher": {
   "grade": "B",
@@ -1663,11 +1663,11 @@
   "waits": "keys"
  },
  "patroness": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Silver Cane 8.1-8.3 s (244-250): one boot stands out of the hem on the left and the other beside the train, and again 8.7-8.9 s (262-266): hide the boots in this move (ROBED glide). | Same 8.1-8.3 s: the spyglass stands upright before her face: 15 px further out. | Silver Cane 8.5-8.9 s (255-268): there is no cane, she dips the spyglass with its eyepiece at her throat; not read as a stroke: draw the glass back over the shoulder by its thin end and bring the heavy end down past the knee.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Silver Cane 8.2-9.1 s (246-273): the hem stays level, the train lies on the floor, no shoe shows; she bends from the belt up and the swing lands. Through the Spyglass, Her Household, A Sniff are right; moves apart (53-55 %). Touch-ups: (1) Her Household 4.1-4.7 s (124-142), the eyepiece stands at her lips: 25 px further out. (2) Silver Cane (244-251), the tube comes out from behind the horns of the headdress: 20 px further back.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "patroness_monkey": {
   "grade": "B",
@@ -1683,11 +1683,11 @@
   }
  },
  "speculum_bearer": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Mirror Wall 1.5-2.5 s (44-75) and Edge-First 4.2-4.6 s (126-138) end in the same tilt of the glass (82 % alike), and in the Wall he kneels in front of the mirror, which covers nobody: Wall: glass upright before him, he behind it to the boots (draw it over him for this move); keep the tilt for Edge-First. | Edge-First 4.1-4.2 s (122-126): the glass, all his weight, turns over in four pictures: eight.",
-  "waits": "keys",
-  "graded": "2027-01-01, Enemy animation 5"
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Mirror Wall: the glass now stands up at 65-70 degrees and is held for a full second (44-74), fist and shoulder behind it. Edge-First: long steps, rim first, weight on him. The Mirror Flashes: sudden and held. Moves apart (41-64 %). Touch-ups: (1) Mirror Wall (46-73), the lower edge stands 15-20 px above the floor; he holds it, but set down it would be heavier: 16 px lower. (2) 2.73-2.77 s (82-83), on the way back the glass goes from before him to behind him in one picture and the head springs out: change over one picture earlier, while the rim covers the face.",
+  "waits": "none",
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "clock_jack": {
   "grade": "B+",

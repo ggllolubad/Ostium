@@ -344,6 +344,17 @@ each small act, 100 figures in 40 s; `READY=1` shows how each stands before a st
 | `send("fire", ..., black=True)` | the heretics' fire: black with a violet edge, no embers |
 | `burrows=[bones]` in a set, `burrow_at=-26` | of these nothing is drawn below the floor; or below a line so many px under it (less than nothing: over it, where a heap in front ends higher) |
 | `off=[x, y]` on a planted beast | it steps there (with `pel` alone it only leans); `feet={"leg_fn_1": [[t0, t1, x, y]]}` lifts a hoof |
+| `strands: {"<layer>": {"line", "a", "b", "more", "wide"}}` in a set | a rope, chain or rein hung between two points that both move, each link or length of its own drawing set whole along the line (`scripts/strand.gd`; `line` from `tools/anim/strand.py`) |
+| `tether: {"nose_chain": {"to": "heap", "end": [x, y]}}` | pulled out of a heap that stays where it is |
+| `lands="black"`, `"steam"`, `"none"` in a clip | what stands on them at the hit looks like what was thrown. `calm()` sets it for the rulers; main.gd `_lands` |
+| `stiff_legs=[...]` in a set | forelegs that hang before the breast (a beast on its hind legs): neither planted nor swung in the run; the keys say where they are |
+| `lift=["leg_fn_1"]` in a clip | this leg is keyed by the clip while the others stay planted. Without it a foot drawn in the air is held in the air |
+| `hide=[[a, b, ["@thigh_n"]]]` | `@bone`: every piece of that bone |
+| `send("clang", ...)`, `cue("clang", size=, of="dust"/"water")` | the stroke of a bell, seen: a front that shakes the dust out of air and floor (`scripts/clang_fx.gd`) |
+| `send("breaker", ...)`, `send("deluge", ...)` | a wave that runs and breaks over them; water that comes down on each (`scripts/breaker_fx.gd`) |
+| `send("fissure", ...)` | the floor opens toward them (`scripts/fissure_fx.gd`) |
+| `send("jet", ...)` | flame under pressure from one point; `black=True` |
+| `pour` with `stands="start"`, `"end"`, `"both"`; `cue("beads", n=)` | the made stream in place of a painted one that is hidden or comes back; single drops |
 | `feet_up(key)` in `tools/anim/feet_up.py` | for a leg of one piece: which way, and how far, it turns to lift its foot so many px |
 | `as_one(s.d)` | a beast whose legs show their edges: legs and back nearly as drawn, and it leaps whole |
 

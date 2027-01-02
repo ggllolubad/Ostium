@@ -505,7 +505,8 @@
     "col": "b98a34",
     "hard": 0.7
    }
-  ]
+  ],
+  "lands": "black"
  },
  "intents": {
   "Void Seeps": "seeps",

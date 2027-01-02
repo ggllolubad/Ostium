@@ -159,6 +159,7 @@ class Fig:
         if any(c.get("plant") for c, _, _ in clips) and not any(c.get("free") for c, _, _ in clips):
             for b in [b for b in self.B if b.startswith("leg") and b.endswith("_1")]:
                 l = (b, b[:-1] + "2", b[:-1] + "3")
+                if b in st.get("stiff_legs", []): continue      # (forelegs that hang before the breast: no feet to plant)
                 if all(q in self.B for q in l): self.two_bone(*l, self.piv(l[2]), 0.0, P, side=0)
             for s in "nf":
                 l = (f"thigh_{s}", f"shin_{s}", f"foot_{s}")

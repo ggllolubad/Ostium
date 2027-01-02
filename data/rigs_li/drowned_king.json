@@ -153,6 +153,13 @@
 640.2
 ],
 "parent": "pelvis"
+},
+"captive": {
+"pivot": [
+297.0,
+1460.0
+],
+"parent": "hand_n"
 }
 },
 "layers": [
@@ -440,6 +447,32 @@
 "size": [
 131.33,
 166.67
+]
+},
+{
+"name": "captive_top",
+"bone": "captive",
+"z": 20.6,
+"pos": [
+225.0,
+1298.64
+],
+"size": [
+144.0,
+343.32
+]
+},
+{
+"name": "captive_low",
+"bone": "captive",
+"z": 20.6,
+"pos": [
+225.0,
+1298.64
+],
+"size": [
+144.0,
+343.32
 ]
 }
 ],

@@ -1191,8 +1191,11 @@ func _layout_units(animate := true) -> void:
 		if not u.dead and not unit_views.has(u.id):
 			_make_view(u, fit.scale.get(u.id, 1.0))
 			fresh_views[u.id] = true
-			unit_views[u.id].modulate.a = 0.0
-			unit_views[u.id].create_tween().tween_property(unit_views[u.id], "modulate:a", 1.0, 0.35)
+			# out of the dark, not out of glass: a shape first, and then the light is on it (the Sleeper's Thrall came in as grey glass, graders, 2027-01-01)
+			unit_views[u.id].modulate = Color(0.05, 0.05, 0.07, 0.0)
+			var comes: Tween = unit_views[u.id].create_tween()
+			comes.tween_property(unit_views[u.id], "modulate:a", 1.0, 0.10)
+			comes.tween_property(unit_views[u.id], "modulate", Color.WHITE, 0.50).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var hx: Array = HERO_X[clamp(s.heroes.size(), 1, 4)]
 	var hroom: float = 0.0 if hx.size() < 2 else abs(float(hx[0]) - float(hx[1])) * LINE_K
 	for i in s.heroes.size():
@@ -3909,6 +3912,31 @@ func _cut_through(v: UiUnit, targets: Array, fx: String, own: Dictionary, elem: 
 			tv.mp.play_hit(false, v.mp.mass * 0.6)
 		v.freeze(0.03)
 
+## What stands on them when a foe's blow comes in: the element of the blow, or what the clip says it "lands" as, where that is another thing to look at than to reckon with:
+## "black" (the heretics' fire), "steam" (hot water, breath), "none" (its own cues show it). The Saint's black fire went off as orange balls (2027-01-01).
+func _lands(v: UiUnit, tv: UiUnit, at_: Vector2, elem: String, big: bool) -> void:
+	var as_ := ""
+	if v.side != "hero" and v.mp != null and not v.mp.act.is_empty():
+		as_ = String(v.mp.act.clip.get("lands", ""))
+	if as_ == "" or elem != "fire":
+		Vfx.element(fx_layer, at_, elem, big)
+		return
+	var was: Dictionary = tv.get_meta("had", {})      # the count that comes up later does not show it a second time
+	was[elem] = RoomLight.clock
+	tv.set_meta("had", was)
+	var way := float(-tv.facing)
+	match as_:
+		"black":
+			tv.touched("void", at_, 0.6)
+			Elements.fireburst(fx_layer, at_ + Vector2(way * randf_range(0.0, 10.0), randf_range(-8.0, 14.0)), randf_range(104.0, 150.0), 1.0, {"way": way, "hue": 1.0})
+			var on: Array = Elements.skin(tv, way, 5, at_)
+			for i in range(1, 5):
+				MotionCues._flame(fx_layer if i % 2 == 0 else Elements.behind(tv), (on[i] as Vector2) + Vector2(way * randf_range(0.0, 9.0), 4.0), randf_range(34.0, 70.0), randf_range(0.6, 1.2), Vector2(way * 0.16, 0.0), true, 0.25)
+		"steam":
+			tv.touched("water", at_, 0.5)
+			for i in 4:
+				Elements.smoke(fx_layer if i % 2 == 0 else Elements.behind(tv), at_ + Vector2(randf_range(-22.0, 22.0), 10.0 + 16.0 * i), randf_range(100.0, 150.0), 1.4, Color(0.82, 0.84, 0.85, 0.5), {"delay": 0.05 * i, "rise": Vector2(way * randf_range(10.0, 40.0), -randf_range(40.0, 80.0)), "from": 2.0, "thick": 0.6})
+
 func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem: String, col: Color, quiet: bool) -> void:
 	var own: Dictionary = BlowFx.style_of(v)
 	var own_col: Color = Vfx.EL[elem] if elem != "" else (Data.ELEMENT_COLOR[Data.ELEMENTS[int(Combat.find(s, v.unit_id).get("attuned", 0))]] if String(own.guard) == "circle" and v.side == "hero" else UiStyle.GOLD)
@@ -3931,12 +3959,17 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 				Vfx.element(fx_layer, to, elem, false)
 			continue
 		if brings and fx in ["hex", "hex_all"] and tv.side != v.side:
+			if v.mp.act.clip.has("lands"):      # what it does has been seen: the mark it leaves (a burn, rime) is not shown as a second burst when it is counted
+				var was: Dictionary = tv.get_meta("had", {})
+				for q in ["fire", "frost", "water", "lightning", "void", "toxin"]:
+					was[q] = RoomLight.clock + float(v.mp.act.clip.get("lands_for", 0.5))
+				tv.set_meta("had", was)
 			continue
 		if fx in ["melee", "pierce", "crush", "quake"] and tv.side != v.side and effect != "buff":
 			if not quiet:
 				BlowFx.land(fx_layer, _blow_kind(fx, v), _wound_at(v, tv), v.blow_way(_blow_kind(fx, v) == "pierce"), tv.position + tv.floor_point(), own, Vfx.EL[elem] if elem != "" else Color(0, 0, 0, 0), fx in ["crush", "quake"] or int(_hurt.get(tv.unit_id, 0)) >= 12, int(_hurt.get(tv.unit_id, 0)), tv)
 			if elem != "" and effect in ["hit", "spell", "dread"]:
-				Vfx.element(fx_layer, _wound_at(v, tv), elem, fx.ends_with("_big"))      # where it struck
+				_lands(v, tv, _wound_at(v, tv), elem, fx.ends_with("_big"))      # where it struck
 			continue
 		match effect:
 			"shield":

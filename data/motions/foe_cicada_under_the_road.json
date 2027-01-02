@@ -2242,7 +2242,8 @@
     "t": 0.55,
     "size": 300
    }
-  ]
+  ],
+  "lands": "steam"
  },
  "burrows": [
   "foreleg_n",

@@ -48,22 +48,37 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "mother_of_brine": {
-  "figure": "A-",
-  "effects": "B",
-  "figure_faults": [],
+  "figure": "B",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_a.mp4",
+  "figure_faults": [
+   "Embrace, 1.4 to 1.6 s, 1247 to 1251: the near arm drops from shoulder height to her lap in 4 pictures, about a quarter circle, and sweeps through the swimmer's head at 1249; a snap in someone who closes her hands slowly | change: bring it round in front at breast height over 10 to 12 pictures | cure: keys",
+   "Embrace, 1.7 to 2.2 s, 1256 to 1270: the arms close on nothing: both hands meet before her own breast, over her first daughter's head, while the one embraced stands an arm's length away | change: lean and reach until the far hand is behind him and the near one at his shield, hold, then rock | cure: keys (pelvis further forward, both hands out to the left)",
+   "Embrace, 0.9 to 1.4 s, 1232 to 1247: the far hand hangs bent down from the wrist like a claw, no open arms | change: turn the far hand up, palm open towards them | cure: keys",
+   "Cradle Song, 1.3 to 3.0 s, 1350 to 1402: the whole hand with spread fingers lies over mouth and chin, from nose to neck; it reads as 'gagging herself' or a yawn, not as hush, and hides the face for 1.7 s | change: the hand lower and turned on edge so that one finger reaches the lips, or the hand held out flat over the heads | cure: keys; a hand with one finger up needs 3D",
+   "Cradle Song and Eat Her Own, 1365 and 1656: the same pose, near palm flat on the mouth, head the same way; two moves cannot be told apart | change: Eat Her Own with a cupped hand under the chin and the head thrown back, or the far hand for one of the two | cure: keys",
+   "Eat Her Own, 0.9 to 2.2 s, 1634 to 1670: the act in the name does not happen: the hand that comes up is an open palm with nothing in it, and none of the children is seen to sink | change: scoop below the water line, palm up, and let the children's heads go under by half a head at the same moment | cure: keys",
+   "Devour the Weak, 2.2 to 2.4 s, 1578 to 1582: the far arm folds back on itself and its elbow stands out as a bare blue knob behind the daughter's hair, upper arm gone | change: bring the head down to the hand instead, elbow kept out to the left | cure: keys; the foreshortened arm needs 3D"
+  ],
   "effects_faults": [
-   "Bear a Daughter, 27.5-27.9 s (826-838): a dark puff on her own face as she gives birth [S2]",
-   "Devour the Weak, 46.2-46.6 s (1387-1400): the weed is a hose with a blunt end, laid over Bulwark [S5]",
-   "Lullaby, 30.6-32.5 s (918-976): her song is a still white patch beside her hand, not at her mouth; start it at the lips and let it roll low to them",
-   "Lullaby, Cradle Song, at the hit: the glassy splash block [S6]"
+   "Bear a Daughter, 2.2 to 3.0 s, 996 to 1020: the water breaks over the daughter who was there already, at her left; the new one fades in like glass on the far right, where there is no water at all | change: break the water where she will stand, and let her rise out of it whole | cure: effect code",
+   "Bear a Daughter, 2.3 s, 1000: a flat blue dish with a hard edge lies over the floor and the end of the life bar | change: start from foam, under the bar | cure: effect code, crown",
+   "Lullaby, 0.9 to 2.6 s, 1087 to 1139: the song is a faint wisp that ends at her own hand; the heroes' heads go purple though nothing has come to them | change: let the breath run on over the floor and round their heads before the hit, in time with her rocking | cure: effect code (length and time of breath)",
+   "Lullaby, 3.2 to 3.7 s, 1156 to 1171: a big splash hits all four 20 pictures after the song has landed; nothing threw it, and it hides them [shared hit]",
+   "Lullaby, Embrace, Cradle Song, 1136 to 1145, 1254 to 1262, 1384 to 1396: running water covers the heroes' names and life bars | change: draw it under them | cure: effect code, order",
+   "Cradle Song, 2.6 to 4.3 s, 1390 to 1440: the falling water is a dark block with straight sides, three times over, hiding each hero whole [shared hit]",
+   "Devour the Weak, 1.5 to 2.2 s, 1557 to 1577: what goes from hand to hero and back reads as 'a thorny branch with a red claw at its end', stiff, not weed; it lies across the hero and at 1576 across her own chin and mouth | change: three or four limp, wet ribbons that wind round him and trail water, ending in her fist below the mouth | cure: effect code, tether of weed",
+   "Devour the Weak, 1577 to 1580: the weed shrinks away into her face within 3 pictures | change: let her fist close on it and draw it in | cure: effect code",
+   "Eat Her Own, 0.9 to 2.2 s, 1634 to 1670: no water in the palm that is drunk; a few drops only | change: a hand of water held in the palm (`grasp`), running out between the fingers, gone when she has drunk | cure: effect code",
+   "Eat Her Own, 2.5 to 3.0 s, 1680 to 1695: a golden star with thin rays goes off at her waist, before the children's faces, after she has drunk; it does not belong to sea water or to healing [shared hit]"
   ],
   "touch_ups": [
-   "Embrace: her arms shut on her own small siren while the water takes Bulwark",
-   "Devour the Weak: the hand stops short of him, the weed does the reaching"
+   "The blood on the fingers after Devour the Weak is a few pixels, hardly seen (1586)",
+   "Her hair goes as one stiff fan; its tips could come to rest later"
   ],
-  "film": "i2_king.mp4 (second half); i4_mother.mp4 for Cradle Song",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "not_seen": "Not laid beside the anchor films (Clock Sentry, Billman); sound; every picture of the slow stretches between the blows. Waiting for ten seconds, being struck, falling; her room",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "riven_jarl": {
   "figure": "B",
@@ -243,60 +258,76 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "best_families": {
-  "figure": "B+",
+  "figure": "B-",
   "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_b.mp4",
   "figure_faults": [
-   "A Bather Falls Out, 1.9-2.0 s (57-60, m_fam.mp4): an arm snaps from behind the stool to the little bather's chin in three frames; spread it over eight. Keys",
-   "A Dozen Arms, 33.7-34.7 s (1012-1040, k_matron.mp4): the towel pulls and the heap does not; lean it back in turn, 15-20 px. Keys"
+   "A Dozen Arms, 0.4 to 2.3 s, 38 to 92: hardly any arm is seen to reach: only the front one's forearm and the cup go a little; the others stay where they wait, and nobody pulls | change: all the free arms thrown out to the left one after another, far enough to change the outline, hands shut, then hauled back with the bodies leaning away | cure: keys",
+   "A Dozen Arms, 50 to 92: one lady holds the whole cloth in the fingertips of one slack hand near the floor while four people are dragged by it | change: put the cloth's end in the fists of two or three, drawn in over the heap | cure: keys and start of the cloth",
+   "The Heap Surges, 1.2 to 1.5 s, 161 to 168: the whole left end lifts off the floor by about a hand's breadth, cushion, flask and painted shadow with it, like a raft tipped up; flesh does not do that | change: turn the heap about its left end, let the lower ones stay down and the upper ones go over them; the shadow stays level | cure: keys (no heap turn beyond -2, rolls and off only), layer for shadow, flask and cushion (stays)",
+   "A Bather Falls Out, 1.5 to 2.2 s, 370 to 392: nobody falls out: the front lady slides an arm's length to the left, upright, in the pose she sat in, and slides back | change: let her topple, turn about her hip until her shoulder is on the floor, arm out, and lie a beat | cure: keys; if the cut edge shows, cover it with the splash",
+   "A Bather Falls Out, 1.8 to 2.5 s, 378 to 400: where she sat there is a smooth pink patch without a line or a fold, as wide as she is | change: draw two or three folds on the layer behind her, or move her less | cure: layer (small mend of the drawing)",
+   "Steam of the Seventh Pool, 1.2 to 3.6 s, 466 to 540: they do not make room: each leans a few degrees and nobody holds a nose; beside the waiting it is the same picture | change: lean the two sides apart by 12 to 18 degrees so that a gap opens in the middle, hands up before faces | cure: keys",
+   "Settle, 0.3 to 1.8 s, 658 to 705: cannot be told from waiting; the drops of 16 points are lost in so large a heap | change: lift first, then let each come down 30 to 40 points with a squash of the one below, clearly one after another | cure: keys",
+   "Complaint, 1.6 to 2.2 s, 272 to 290: the arm with the cup falls flat behind the matron's hair so that arm, cane and cup run together in one tangle | change: throw the cup further out and up, over the cane | cure: keys"
   ],
   "effects_faults": [
-   "Steam of the Seventh Pool, 47.1-48.9 s (1414-1466): steam hides two faces and the cup for almost two seconds [S3]",
-   "A Bather Falls Out, 2.2-2.7 s (67-80): a violet-black smudge on the old man's belly [S2]",
-   "A Dozen Arms, 33.7-34.7 s: the towel lies across three heroes as it pulls [S5]",
-   "Complaint, 40.9 s (1227): the wine starts as a ball larger than the cup; start it at the lip",
-   "A Bather Falls Out, 2.3-3.1 s: a white puff on the middle of the heap; put it behind",
-   "Steam, Surge, at the hit: yellow balls, splash block [S1, S6]"
+   "A Dozen Arms, 1.0 to 2.3 s, 50 to 92: the wet towel reads as 'a stone bridge' or 'a scroll': a smooth, stiff arch of even width with a thick black line, no weave, no weight, no drops | change: cloth that sags, twists and narrows where it is pulled, drips, and snaps tight when they haul | cure: effect code, tether of linen",
+   "A Dozen Arms, 50 to 65: it lies across the faces and breasts of the three in front for a second and a half | change: higher over their heads on the way out, behind the front rank on the way back | cure: effect code, _over, _behind_row",
+   "A Dozen Arms, 50: the throw is there at once, half the room long in its first 2 pictures, with no swing before it | change: let it unroll from the fists over 6 to 8 pictures | cure: effect code",
+   "A Dozen Arms, 1.6 s, 70 to 75: water bursts behind the one caught, as large as he is, from a towel that was not seen to be wet | change: a small slap of water where it wraps him | cure: effect code",
+   "The Heap Surges, 1.4 to 1.5 s, 167 to 170: the water begins as separate hard-edged lozenges, one of them in the air ahead of the heap, then a dark knot on the front lady's belly | change: one low wave pushed out from under the heap's front edge | cure: effect code",
+   "Complaint, 1.8 to 2.0 s, 278 to 284: the wine is a thick red worm with a drop or two, 'a sausage', and goes down behind the shield where it is cut off | change: a thin torn sheet that opens as it flies and breaks on shield and helmet | cure: effect code, molten of wine",
+   "Complaint, 0.8 to 2.2 s, 249 to 290: a blue-white cloud stands before his hand and cup all through his speech; it reads as cold breath or smoke | change: take it away, or short thin puffs at each jab | cure: effect code",
+   "Steam of the Seventh Pool, 1.2 to 3.0 s, 466 to 520: the steam comes out of the middle of the matron's belly as one small puff before her face, not from under them all | change: from below and behind, along the whole width, rising between the bodies | cure: effect code (place, behind=True)",
+   "Steam of the Seventh Pool, 2.2 to 2.8 s, 496 to 516: steam lands as four equal balls of orange fire with black smoke, then a wave of water over that: three elements for one blow, none of them steam [shared hit]",
+   "Steam of the Seventh Pool, 3.0 to 3.3 s, 520 to 530: the cloud round the front hero ends in a straight upright line beside the shield [shared hit]",
+   "A Bather Falls Out, 1.6 to 2.3 s, 378 to 392: water springs from a lady sliding over a dry floor, in front of her, and the attendant fades in from glass behind the heap on the other side | change: splash under her where she lands; the new one steps or rolls out from behind the heap | cure: effect code",
+   "Settle, 1.6 to 1.8 s, 693 to 705: a splash out of the front lady's thigh is the only thing seen, and has no cause | change: take it away, dust and a shake from under each as he comes down | cure: effect code"
   ],
-  "touch_ups": [],
-  "film": "k_matron.mp4 (second half); m_fam.mp4 for A Bather Falls Out",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "touch_ups": [
+   "The painted steam behind the heads stays still beside steam that moves",
+   "The stool and towel at the right never answer the shaking"
+  ],
+  "not_seen": "Not laid beside the anchor films (Clock Sentry, Billman); sound; every picture of the slow stretches between the blows. Waiting for ten seconds, being struck, falling; their room",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "great_copper": {
-  "figure": "B+",
+  "figure": "B",
   "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_b.mp4",
   "figure_faults": [
-   "The Seams Split, 10.5-11.9 s (316-358): the men's bodies slide, their heads do not; for_now",
-   "Bank the Firebox, 25.2-26.5 s (756-795): the door never shuts, so the move cannot be told; for_now"
+   "Bank the Firebox, 0.4 to 1.4 s, 1484 to 1515: nothing is banked: the door moves a hand's breadth, no foot, no ash, and the fire burns as brightly as before, also after the move (1575); outline 98 % the same as waiting | change: the door really shuts over the opening and the fire behind it sinks to a red glow that stays until the next move | cure: keys (door) and a layer or light for the fire",
+   "Rake the Coals, 0.8 to 1.8 s, 1278 to 1306: the man bends in over the fire and stays there; when the coals fly out (1296) his rake is still lying in them and is not drawn back | change: in low and slow, then hauled out with his whole back on the picture the coals leave, and held there | cure: keys",
+   "Shovel, 0.8 to 1.9 s, 1374 to 1404: the shovel is still heaped with glowing coal after both throws | change: hide the coals on the blade from the throw until he dips again | cure: layer (coals apart from the shovel)",
+   "Shovel, 1365 to 1401: the man slides and turns as one block with his shovel out past the corner of the wall and back; no arm works, and a dark patch opens at his hip (1374, 1401) | change: less shift and more turn at the hip, so that the blade goes up and over | cure: keys if arm is a part, else 3D",
+   "The Seams Split, 1.5 to 2.0 s, 1046 to 1066: the copper gives along two seams and hardly stirs, and not one of the men looks up, the one on the ladder included | change: a hard jolt back of 20 to 30 points at the split, the plates above the seam lifted by a finger's breadth, and the men ducking | cure: keys",
+   "Weeping Seams, 1.0 to 1.8 s, 1575 to 1602: nothing of the figure moves that could be seen; outline at the hit 91 %, with the water counted | change: a slow swell of the boiler before, a sag after, a man wiping or stepping back | cure: keys"
   ],
   "effects_faults": [
-   "The Valve Lifts, 2.6-2.9 s (78-88): a white cloud larger than the boiler's top in one piece; hides the valve that lifts [S3]",
-   "The Seams Split, 10.9-11.2 s (326-336): steam ball in front [S3]; the torn copper reads as brown pebbles [S7]",
-   "Rake the Coals, 18.9 s (566), Shovel 22.3 s (670): the coals are orange pebbles with black outlines; glowing streaks [S7]",
-   "Bank the Firebox, 25.7-26.5 s (770-795): a black ball sits over the men and the fire; thin ash, low [S3]",
-   "Weeping Seams, 29.0-29.2 s (870-877): the splash block on all four at once [S6]",
-   "Valve, Seams, Rake, Shovel, at the hit: yellow balls; for steam the element is wrong as well [S1]"
+   "The Valve Lifts, 1.8 to 2.2 s, 808 to 818: the cloud covers the valve and its lever just as it goes up; what the move is named after is hidden | change: the jet straight up and thin where it leaves, the lever clear in front of it | cure: effect code (behind, size at the start)",
+   "The Valve Lifts, 1.7 s, 804 to 810: the jet goes up behind the parchment at the top of the screen and is cut there | change: bend it over below the edge | cure: effect code",
+   "The Valve Lifts, 2.1 s, 818 to 820: all four reel and bleed while the cloud is still over the front man's head; hot water then stands up from the floor, where none fell | change: the hit when the cloud comes down on them, rain from above | cure: effect code, time",
+   "The Seams Split, 1.6 to 2.6 s, 1049 to 1078: the seams show as two yellow zigzags with a bright edge, 'lightning' or 'molten gold' painted on: no plate parts, no dark gap, and the steam does not come out of them but from the pipe at the side | change: a dark split along the rivets with fire behind it, steam in a flat sheet out of its whole length | cure: effect code, seam and jet",
+   "The Seams Split, 1.9 to 2.0 s, 1058 to 1062: orange pieces fly across the heroes' faces and go through them without touching; they read as 'leaves' or 'pot shards' | change: fewer, larger curved plates with rivets, turning, that strike shield and floor | cure: effect code",
+   "Rake the Coals, 1.4 to 1.6 s, 1296 to 1300: the coals are straight white-yellow streaks, 'sparks from a gun', 'light beams', and a fireball flies beside them | change: lumps, black with red cracks, tumbling in a bow and leaving a thin trail; no fireball | cure: effect code, hurl",
+   "Rake the Coals, 0.8 to 1.8 s, 1278 to 1306: an extra tongue of fire stands in the air before the open door and the raker's hands, apart from the fire in the hearth | change: behind the near edge of the hearth, rising out of the coals he stirs | cure: effect code (place, rim)",
+   "Shovel, 0.9 and 1.7 s, 1376 to 1380 and 1401 to 1404: the same streaks, across the front hero's visor, the same picture twice | change: as above, and aimed at the breast, the second throw another scatter | cure: effect code",
+   "Shovel, 1408 to 1416: equal balls of fire on both heroes, then black smoke, for a shovel of coals; a third ball comes up at 1438 with no throw before it [shared hit]",
+   "Bank the Firebox, 1.0 to 1.4 s, 1504 to 1515: a dark smudge stands before the faces of two stokers instead of ash behind the door | change: ash falls in a low heap at the sill, a thin thread of smoke from the door's edge | cure: effect code",
+   "Weeping Seams, 1.0 to 1.8 s, 1582 to 1602: the sweat is a set of thin grey wavy lines, 'scratches', 'worms', straight down over the bulges of the copper, also over the wheel | change: drops that gather at the rivets, run a little, follow the round of each bulge and fall from its edge | cure: effect code, streaks",
+   "Weeping Seams, 1.5 to 1.9 s, 1594 to 1608: the water squirts from the pipe at the side into the air, not from the seams down the front, and is torn to specks before it arrives | change: let it run down the brick and over the floor to them | cure: effect code",
+   "Weeping Seams, 1606 to 1655: two great splashes, 35 pictures apart, over all four heroes, from a thing that only sweats [shared hit]",
+   "The Valve Lifts and The Seams Split, 870 and 1125: the scald cloud ends in a straight upright line [shared hit]"
   ],
-  "touch_ups": [],
-  "film": "q_copper.mp4 (first half)",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
-  "for_now": [
-   {
-    "move": "The Seams Split",
-    "drawing": "the stokers' heads are painted on the wall behind their bodies",
-    "needs": "each stoker whole, head and body, as his own piece",
-    "way_round": "leave the stokers still and let only the attendant on the ladder flinch; the eye is on the seams",
-    "granted": false
-   },
-   {
-    "move": "Bank the Firebox",
-    "drawing": "no firebox door that shuts",
-    "needs": "a door leaf on a hinge",
-    "way_round": "turn the piece called door by its hinge edge in front of the opening as far as it covers it, and dim the fire to a red line behind",
-    "granted": false
-   }
+  "touch_ups": [
+   "The painted white jets at the valve and the pipe stand still beside steam that moves",
+   "The gauges and the wheel could tremble with the boiler"
   ],
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "not_seen": "Not laid beside the anchor films (Clock Sentry, Billman); sound; every picture of the slow stretches between the blows. Waiting for ten seconds, being struck, falling; the room",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "burning_lung": {
   "figure": "B",
@@ -326,89 +357,119 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "owner": {
-  "figure": "B+",
-  "effects": "B",
+  "figure": "B",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_c.mp4",
   "figure_faults": [
-   "The Lamp Drops, 21.1 s (633): the lamp leaves a closed fist; for_now",
-   "The Owner's Due, 11.3-12.1 s (340-362): he looks at an empty hand. I said before that the watch needs a drawing; the rig has a piece called watch. Bring the hand under it and lift it with the hand. Keys"
+   "Lift to the Chest, 1.3 to 2.1 s, 60 to 83: nobody is lifted and nobody comes to his chest: his hand stays open at the floor, the one caught stays standing at the far left | change: the hand shuts at the catch, then hauls up and in to the breast while the trunk swings back | cure: keys",
+   "Lift to the Chest, 1.2 to 1.3 s, 57 to 60: the hand that is to hold the chain is flat open, the chain is stuck to its back | change: turn the hand so that the chain runs into the palm | cure: keys; a closed fist needs its own drawing",
+   "Backhand, 1.5 s, 162: for 3 or 4 pictures head, both arms, lamp and watch lie over one another in a knot and the face is gone; the lamp flies round behind him (159 to 165) | change: the far arm stays out to the left until the near one has passed, or follows a beat late | cure: keys",
+   "Backhand, 1.0 to 1.2 s, 146 to 154: the lamp is pushed down through the floor line into his own name | change: bend the far elbow while he swings back | cure: keys",
+   "Backhand, 1.7 to 2.2 s, 168 to 182: when he hangs out to the left the right-hand brace of the cradle ends in the air beside his belly, with a gap between | change: 6 to 8 degrees less swing in the belly, more in breast and arm; or let the brace go with him | cure: keys or layer",
+   "Call the Shift, 0.3 to 2.3 s, 225 to 285: the lamp goes a hand's breadth to and fro; outline 84 to 88 % the same as waiting; three calls are not seen | change: a wide swing out to the left and up, three times, each held for a beat, the trunk answering | cure: keys",
+   "Call the Shift, 1.0 and 1.8 s, 245 and 270: at the inner end of the swing the elbow folds so far that the arm reads as a stump with a lamp beside the watch | change: keep the elbow more open | cure: keys",
+   "The Owner's Due, 0.5 to 1.9 s, 335 to 375: he does not look at a watch: the watch hangs before or beside the hand, never in it, and the head does not turn to it; then the hand goes behind his beard | change: the watch in the open palm in front of the face, head bent to it, a clear beat; | cure: keys (and the watch on the hand for this move)",
+   "The Owner's Due, 2.0 to 2.9 s, 380 to 405: the turned-up palm is half hidden behind watch and beard; beside Lift to the Chest it is the same pose | change: the arm out to the left at breast height, palm up, clear of the head | cure: keys",
+   "The Lamp Drops, 0.8 to 1.5 s, 614 to 634: he lets go without a sign: the arm stands out only a little further than waiting, no finger opens, he does not watch it | change: hold it out at full reach, a beat, hand opens, head turns after it | cure: keys",
+   "The Lamp Drops, 3.4 s, 690: the lamp is in his hand again as if it had not been dropped | change: the hand stays empty to the end of the move, and he draws up another from behind his coat, or the chain hauls it up | cure: layer and keys"
   ],
   "effects_faults": [
-   "The Owner's Due, 13.1-13.5 s (394-404): a flat green ball hides his arm and the front hero [S3]",
-   "Call the Shift, 8.9-9.8 s (268-293): a green ball over his own face [S3]; violet smudge at the belt [S2]",
-   "Lift to the Chest, 2.0-2.7 s (61-80, u_own3.mp4): chain straight across three heroes, comes back empty [S5]",
-   "The Lamp Drops, 21.6 s (648): black ball at his arm [S3]; 22.6 s (677) the lamp is there again in one frame",
-   "Both Hands Down, 17.5-17.8 s (525-535): three campfires, one on his own face [S9]",
-   "Lift, Both Hands, Lamp, at the hit [S1]"
+   "All moves: the lamp's glow is a flat brown disc with a sharp edge behind the lamp, 'a coin', also against plain air (57, 245, 506, 750) | change: a soft glow that fades out to nothing | cure: effect code or layer",
+   "Lift to the Chest, 1.2 to 1.3 s, 57 to 60: the chain is there from one picture to the next across the whole room, a high arch without weight | change: let it run out over 6 to 8 pictures | cure: effect code, tether",
+   "Lift to the Chest, 1.8 to 2.1 s, 74 to 83: the hook lets the hero go and comes back empty, lying across the front man's shield | change: behind the front rank; the one caught moves forward with it | cure: effect code",
+   "Backhand, 1.6 s, 165: a pale grey sickle of a stroke is left over the floor where no hand went | change: along the way of the hand, thin, or none | cure: effect code",
+   "Backhand, 1.8 to 2.0 s, 172 to 176: his hand stops a good step short of the shield and only a puff of dust strikes the man | change: a hard gust that is seen to cross and bend cloak and flame, in the 4 pictures before the hit; or a longer reach | cure: effect code, keys",
+   "Call the Shift, 0.3 to 1.8 s, 225 to 270: the lamp does not grow brighter at the three calls | change: three clear pulses of light on his arm and face | cure: effect code",
+   "Call the Shift, 1.7 to 2.3 s, 266 to 285: a green puff comes out of the bare floor under the watch and has nothing to do with lamp or miner | change: coal dust where the miner comes up | cure: effect code",
+   "The Owner's Due, 2.2 to 2.8 s, 384 to 402: the green smoke begins at wrist and lamp, not in the palm, hides his own hand and lamp, and crosses as one thick smear | change: out of the open palm, thin at first, widening as it goes | cure: effect code",
+   "The Owner's Due, 3.7 to 4.0 s, 430 to 440: a green splash of slime stands over all four after the smoke; gas does not splash [shared hit]",
+   "Both Hands Down, 1.7 to 2.0 s, 521 to 530: a single flame stands up in front of his own beard and hand | change: behind him or beside the hands | cure: effect code, behind",
+   "Both Hands Down, 1.8 to 2.0 s, 524 to 530: the fire on the floor is at the front man's feet when the second man is already hit by a ball of fire | change: one after the other as it reaches them | cure: effect code, time",
+   "The Lamp Drops, 1.6 to 1.8 s, 638 to 642: the bang goes off below the floor line and over his own life bar | change: on the floor, above the names | cure: effect code",
+   "The Lamp Drops, 1.8 to 2.5 s, 644 to 664: a thick grey ball of smoke stands where the lamp fell, as large as his arm, and hides the running fire | change: smaller, thinner, rising | cure: effect code",
+   "The Lamp Drops, 3.4 to 5.9 s, 690 to 766: Combust: one burst after another for three seconds, each hiding a whole hero [shared hit]"
   ],
-  "touch_ups": [],
-  "film": "p_owner.mp4; u_owner.mp4 for Backhand, u_own3.mp4 for Lift to the Chest",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop); Call the Shift, The Owner's Due, Both Hands Down and The Lamp Drops as they stand in the later u_owner.mp4",
-  "for_now": [
-   {
-    "move": "The Lamp Drops",
-    "drawing": "the lamp hand is only drawn as a fist",
-    "needs": "an open hand",
-    "way_round": "turn the fist over (the back of it up) as the lamp slides out below, fast, so that no finger is seen",
-    "granted": false
-   }
+  "touch_ups": [
+   "The hat on the floor never stirs, whatever strikes beside it",
+   "His near hand waits half behind the hat and reads as lying under it"
   ],
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "powder_mill": {
-  "figure": "B+",
-  "effects": "B",
+  "figure": "B-",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_c.mp4",
   "figure_faults": [
-   "The Horse Kicks, 27.9-28.3 s (836-849): the square cut end of the foreleg shows above the knee; for_now"
+   "The Full Turn, 1.0 to 2.5 s, 1278 to 1324: the stone does not turn: the cracks on its face stand at the same place in every picture; it only slides a hand's breadth to the left and back. The move named after it does not happen | change: the cracks' light runs round the face, the rim's plates and the straw move on along the edge, and the whole stone leans forward over the horse at the hit | cure: effect code over the rim or a layer of the rim in steps; a true turn needs 3D",
+   "The Full Turn, 0.5 to 1.9 s, 1263 to 1305: the horse's pull is two steps on the spot with the head a little up and down; 'faster than he can' is not seen; same pose as Sparks off the Tyre (1048, 1293) | change: lower the breast, stretch the neck, lengthen the stride and shorten the time from step to step | cure: keys",
+   "Sparks off the Tyre, 0.4 to 1.8 s, 1036 to 1078: horse and stone hardly stir, outline 93 to 96 % the same as waiting; that iron scrapes on stone is not to be seen | change: harder pulls, the stone jerking with each of them, the beam bending down | cure: keys",
+   "Lean into the Collar, 0.7 to 1.6 s, 1187 to 1214: outline 94 to 96 % the same as waiting: he lowers his head by a hand; no weight in it | change: the whole body forward and down, hind legs far back, neck level with the back, and held | cure: keys",
+   "Powder in the Air, 0.6 to 1.5 s, 923 to 950: 'shakes himself like any horse' is a nod; 98 % the same as waiting; ears, mane, harness and baskets do not fly | change: twice the angle, faster, running from head to rump, straps and baskets a beat late | cure: keys, dyn on the harness",
+   "The Horse Kicks, 1.3 to 1.5 s, 850 to 858: he comes down where he stood; no hoof goes near anyone, and after it he stands as before (862) | change: a step forward with the fall, neck down after the hooves, held for a beat | cure: keys",
+   "The Trough Flashes, 1.0 to 1.3 s, 1418 to 1428: he rears before the flash, and by less than half of the kick; he does not shy from it | change: the flash first, then head and forehand thrown up and away from it | cure: keys",
+   "The Trough Flashes, 1422 to 1432: both forelegs bend in the air while the breast hardly rises; they look hung up by a thread | change: more lift in breast and back, or keep one hoof down | cure: keys"
   ],
   "effects_faults": [
-   "Powder in the Air, 32.1-32.5 s (964-974): a flat green ball hides Bulwark and the horse's head [S3]",
-   "The Full Turn 44.0 s (1321), The Horse Kicks 28.6 s (858): broken stone reads as grey paper polyhedra [S7]",
-   "The Trough Flashes, 47.6-47.9 s (1427-1437): the thrown fire's black tail covers the horse [S4]",
-   "Sparks off the Tyre, 35.9 s (1078): single small campfires far apart [S9]",
-   "Sparks, Full Turn, Trough, at the hit [S1]; The Trough Flashes also bursts at the feet [S10]"
+   "Sparks off the Tyre, 0.8 to 1.8 s, 1048 to 1078: the sparks are single pale specks in the air beside the post, hardly to be seen on the light ground; none comes from where the tyre runs on stone, which the horse hides | change: a thick sheaf from the lower edge, orange with dark tips, thrown out low to the left past his hooves | cure: effect code",
+   "Sparks off the Tyre, 1.7 to 1.9 s, 1074 to 1082: what crosses the floor is a handful of little flames; then four great balls of fire stand on the heroes at one moment | change: a fan of sparks and burning powder that strikes each in turn | cure: effect code [shared hit]",
+   "Powder in the Air, 1.6 to 2.6 s, 953 to 984: the dust is a green fog, 'poison gas'; gunpowder is black and grey, settled dust brown | change: charcoal grey with a little sulphur yellow, grainy, falling | cure: effect code",
+   "Powder in the Air, 1.8 to 2.1 s, 960 to 968: the cloud lies over the horse's whole head and neck, which are the ones acting | change: behind him, off mane and back | cure: effect code, behind=True",
+   "Powder in the Air, 2.2 to 2.8 s, 972 to 990: dark green slime splashes on the heroes out of a dust cloud [shared hit]",
+   "The Horse Kicks, 1.4 to 1.7 s, 855 to 862: four little stones in a clump and low dust are all that reach the man who is thrown back | change: more stones of several sizes, spread, and a knee-high wave of dust | cure: effect code",
+   "The Full Turn, 2.3 to 2.5 s, 1316 to 1322: splinters of wood start before the horse's own face and cover it | change: from under the stone, low, past his hooves | cure: effect code, place",
+   "The Full Turn, 2.4 to 2.6 s, 1319 to 1325: the heaviest blow it has lands as the same few splinters and a little dust, then a ball of fire on a man struck by stone | change: a wall of dust and broken stone as high as the man; no fire | cure: effect code",
+   "The Trough Flashes, 1.2 to 1.3 s, 1424 to 1428: two balls of fire leave from the middle of the horse's breast and his harness, over his neck, not from the trough | change: one flame, from the trough, under his belly and along the floor | cure: effect code, place",
+   "The Trough Flashes, 1.2 to 1.3 s, 1425 to 1428: the blast lies over its own name and life bar | change: above them | cure: effect code",
+   "The Trough Flashes, 1.4 to 2.2 s, 1430 to 1455: a round grey ball of smoke hangs still in front of his legs, 'a boulder' | change: it rises and thins at once, behind the legs | cure: effect code, behind",
+   "The Horse Kicks and The Full Turn, 824 to 850 and 1278 to 1300: his breath is a small blue-white scrap in front of the front man's hand, no longer joined to the nostrils | change: short, from the nostrils, gone within an arm's length | cure: effect code"
   ],
-  "touch_ups": [],
-  "film": "p_owner.mp4 (second half)",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
-  "for_now": [
-   {
-    "move": "The Horse Kicks",
-    "drawing": "the foreleg ends in a flat edge at the knee",
-    "needs": "a leg with a rounded knee that overlaps",
-    "way_round": "fold the knee less and raise the whole forehand more, so the joint stays closed",
-    "granted": false
-   }
+  "touch_ups": [
+   "The lamp and the net on the post hang still while beam and stone shake",
+   "The weed in his mouth never swings"
   ],
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "saint_unending": {
-  "figure": "B+",
-  "effects": "B",
+  "figure": "B",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_d.mp4",
   "figure_faults": [
-   "Martyr's Gaze, 6.9-8.3 s (206-248): nobody can tell that she looks; for_now"
+   "Martyr's Gaze, 1.6 to 2.9 s, 209 to 246: she leans out to the left and away from the stake she is bound to, a hand's breadth of air opens along her back, and the chain round her waist goes with her instead of holding | change: body at most 2 degrees, the head and neck do it | cure: keys",
+   "Martyr's Gaze, 1.2 to 2.9 s, 196 to 246: her eyes stay shut; the head sinks forward; she looks at the floor, not at anyone | change: head up and round towards them, held still; eyes that open need a small layer | cure: keys, layer",
+   "Hollow Flame, 1.1 to 1.7 s, 313 to 330: her mouth opens by a finger's breadth only (322, 325), which is not seen in play, and the dropped jaw makes a second chin over her neck; the breath in and the breath out are the same pose (89 and 90 % the same as waiting) | change: lean back with lifted chin to breathe in, then throw head and breast forward, the jaw wide and held | cure: keys (jaw), check the layer is seen behind the hands",
+   "Chains of Devotion, 0.7 to 2.3 s, 414 to 462: the hands stay folded in prayer while a chain as thick as her wrist flies from them and hauls a person across the room; no throw, no pull | change: the forearms thrown out to the left at the start and drawn back to the breast with her whole trunk at the haul | cure: keys",
+   "Unending Prayer, 0.3 to 1.9 s, 497 to 544: the three bows are not seen: outline 88 to 93 % the same as waiting, the third like the first | change: deeper each time, with a rise between them, the fire lower each time | cure: keys",
+   "Pyre of the Faithful, 0.6 to 1.0 s, 38 to 50: she does not stoop and the fire does not sink before it springs up; 92 % the same | change: twice the bow, flames half as high | cure: keys",
+   "The Black Pyre, 3.1 to 3.9 s, 680 to 704: the bright spot painted on the golden disc wanders round its edge from the left to behind her neck as it turns; light does not turn with the thing it lies on | change: turn only the rays, or no more than 15 degrees | cure: keys (halo), layer"
   ],
   "effects_faults": [
-   "Hollow Flame, 10.9 s (326): the thrown hole bends Bulwark and his door [S11]",
-   "Hollow Flame, 10.9-11.4 s (326-342): a smudge before her face and a row of little grey puffs in the air [S4]",
-   "Pyre of the Faithful 2.4-2.6 s (71-77), The Black Pyre 22.0 s (659): the black fire along the floor reads as cut paper figures [S9]",
-   "Pyre, Hollow Flame, The Black Pyre, at the hit: orange balls from a black fire [S1]",
-   "Chains of Devotion, 14.5-15.2 s (434-456): chain straight across three heroes [S5]",
-   "Unending Prayer, 18.1-18.8 s (542-564): violet smudge on her breast [S2]",
-   "Martyr's Gaze: nothing leaves her, and nothing reaches them but a grey mist at the feet; one thin line of dark from the eye"
+   "Pyre of the Faithful, 1.3 to 2.5 s, 59 to 95: the fire stands as two separate pillars left and right of her, each starting at one point in the wood, with a violet glow round a cut-out edge; it reads as 'black smoke columns' and does not belong to the drawn flames under it | change: all along the pile, from behind and before her, lower in the middle, growing out of the drawn tongues | cure: effect code",
+   "Pyre of the Faithful, 1.2 to 1.4 s, 57 to 62: it is there within 3 pictures without the drawn flames rising first | change: 6 to 8 pictures, from below | cure: effect code",
+   "Pyre and The Black Pyre, 68 to 76 and 650 to 660: what runs over the floor is a thin string of scraps at ankle height, and the heroes are struck when it has just reached the first | change: a low front of black flame as wide as the floor; each is struck as it comes to him | cure: effect code",
+   "Pyre of the Faithful, 3.0 to 3.5 s, 110 to 126: orange balls of fire on two heroes after a black fire [shared hit]",
+   "Martyr's Gaze, 1.7 to 2.2 s, 212 to 227: her look has nothing to show: the disc hardly grows brighter, no light falls on those she looks at; a little grey dust lies at their knees | change: the gold of the disc as a long, slow light across the floor and up each in turn, their shadows thrown behind them | cure: effect code",
+   "Hollow Flame, 0.7 to 1.5 s, 302 to 325: the indrawn air is a ring of thin black hairs all round the room, 'scratches', in front of her face and the gold | change: dust and ash drawn in streams towards the mouth, short and fading | cure: effect code, drawn",
+   "Hollow Flame, 1.3 s, 319: the dark thing stands over mouth and chin, so the mouth it should come from is hidden | change: start it smaller, before the lips, at 6 to 8 pictures of growth | cure: effect code",
+   "Hollow Flame, 1.4 to 1.6 s, 322 to 328: two things fly at once, the void and a purple lump out of the woodpile with a row of grey puffs behind it; the lump reads as 'a stone' | change: the void alone, drawing the flame in its train | cure: effect code",
+   "Chains of Devotion, 0.9 to 1.0 s, 419 to 422: an iron chain comes out of nothing at her wrist, while the one drawn round her waist stays where it is | change: the chain at her waist runs out link by link, or the chain is thin and ends at that one | cure: effect code, layer",
+   "Chains of Devotion, 2.0 to 2.6 s, 454 to 470: the hook lets go and whips back empty while the hero is moved by himself; its last end stands as a hook on her breast (470) | change: hold until the hero stands, then let it fall | cure: effect code",
+   "Unending Prayer, 1.7 to 2.2 s, 540 to 554: a white puff before her hands like breath in the cold | change: none, or the disc's light rising | cure: effect code",
+   "Unending Prayer, 0.6 to 2.2 s, 506 to 554: a small grey puff stands off to the right in the air beside the fire, joined to nothing; the three pulses of light are not seen | change: ash that rises out of the flames; light on her hands and face with each bow | cure: effect code",
+   "The Black Pyre, 2.0 to 3.1 s, 648 to 680: the fire is drawn behind the stake and the drawn flames lie before it as thin bright outlines, 'wire' | change: take the drawn flames' edge light down while the black fire burns | cure: effect code",
+   "The Black Pyre, 3.4 to 4.3 s, 691 to 717: smoke gathers as one grey cloud at the left of her head and is left standing there | change: straight up from the whole fire, thinning | cure: effect code",
+   "The Black Pyre, 3.1 to 6.0 s, 680 to 769: voids, black fire and words on all four for three seconds more [shared hit]"
   ],
-  "touch_ups": [],
-  "film": "u_saint.mp4 (first half)",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
-  "for_now": [
-   {
-    "move": "Martyr's Gaze",
-    "drawing": "her eyes are drawn shut",
-    "needs": "open eyes, as a second eye layer",
-    "way_round": "head down and turned to them, held still, while a slit of violet light opens along the painted lid and the halo dims",
-    "granted": false
-   }
+  "touch_ups": [
+   "The small drawn flames beside the pile hang apart from it in the air",
+   "The rosary could swing with every bow"
   ],
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "iron_bull": {
   "figure": "B",
@@ -466,30 +527,33 @@
  "great_refractor": {
   "figure": "B",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/m_a.mp4",
   "figure_faults": [
-   "Counterweight, 1.2 s, pictures 1324-1338: the weight swings behind the pier and is gone; its strut and rod stay hanging where they were, so the arm comes apart | change: never past the near edge of the pier; strut and weight turn as one piece | cure: keys; joining strut and weight is a layer matter",
-   "Counterweight, 1.8 s, pictures 1342-1349: the weight strikes nothing: it slips up behind the tube, and the heroes are hit by something else | change: swing it out below the tube and let the jolt throw the glass end up and ice off it, seen to be the cause | cure: keys",
-   "Sighted: Rank 1, 1.2 s, pictures 838-890: his near hand leaves the crank and hangs under the eyepiece (also 950, 1085, 1200); at 1240-1258 the fist is beside the handle, not on it | change: the hand follows the handle through the whole move, or lets go on purpose and comes back | cure: keys: a grip on the handle",
-   "Sighted: Rank 1, 2.1 s, pictures 866-874: four tons of brass fire and do not stir: no kick at the shot (also Rank 2, 3 and Rank 4 1236-1244) | change: a kick of 2 degrees back at the shot, settling in half a second | cure: keys",
-   "Sighted: Rank 2, 1.0 s, pictures 952-1010: ranks 2 and 3 cannot be told apart from rank 1 or from waiting in play (83 and 81 % the same outline) | change: spread the four angles farther, or give each its own small act by the man | cure: keys"
+   "Counterweight, 1.7 to 2.1 s, pictures 558 to 569: at the very moment of the blow the weight swings up behind the tube and is gone; what the move is named after is not seen to strike anything, it comes out again at 570 when the heroes are already hit | change: let it swing down and out below the tube to the left, lowest and fastest at the hit, or bring it in front of the tube | cure: keys (counterweight to about -20 at most, the tube raised instead of lowered at the hit) or layer",
+   "Counterweight, 1.3 to 1.6 s, 545 to 553: on the way back the weight slides behind the pier and only half of it is left, so the wind-up too is hidden | change: wind up less far to the right, or hold longer at 540 | cure: keys",
+   "Sighted: Rank 2, 1.4 to 2.3 s, 182 to 210: the tube holds 1 degree from where it waits; outline 92 % the same as waiting, the aim cannot be read | change: let all four aims lie further apart, rank 2 at least 5 degrees from the waiting, and let the overshoot be seen | cure: keys",
+   "Sighted: Rank 3, 1.5 to 2.4 s, 303 to 329: the same, 89 % the same as waiting, and like rank 2 | change: the same, about -7 degrees | cure: keys",
+   "Sighted, all four, the shot (88, 210, 331, 457): four tons do not answer the shot; tube, icicles and man hardly stir | change: a clear kick back along the tube and 6 to 8 pictures of settling, the man flinching from the eyepiece | cure: keys"
   ],
   "effects_faults": [
-   "Counterweight, 1.9 s, pictures 1345-1352: flat grey slates like torn paper fly from the weight across the glass and into the Bulwark; no iron thing looks so | change: leave them out: ice and dust shaken loose, and a shock along the floor | cure: effect code",
-   "Sighted: Rank 1, 2.3 s, pictures 870-874: the bolt is a hair for four pictures and gone; the strongest thing on the stage is the crystal at his feet afterwards | change: as thick as in Cracked Lens, held six pictures, and the glass alight before it | cure: effect code",
-   "Sighted: Rank 4, 2.5 s, pictures 1238-1242: the bolt is one thick white smear with a flat break in it | change: one thin bright core with its branches | cure: effect code",
-   "Cracked Lens: Front, 2.0 s, pictures 1463-1470: bolt, ice plates, black chips and blood all in one picture over the faces; what struck cannot be read | change: ice first, bolt six pictures later; no chips | cure: effect code",
-   "Cracked Lens: Front, 3.2 s, pictures 1500-1510: LOCKDOWN bolts begin in mid air [shared hit] | change: start them above the picture | cure: shared effect",
-   "Counterweight, 2.2 s, pictures 1354-1372: black outlined chips on the heroes' shins, and dark clumps of blood that drift onto the next man [shared hit] | change: chips only from stone, blood as a thin spray that falls | cure: shared effect"
+   "Sighted, all four, the second before the shot (78 to 86, 204 to 208, 325 to 329, 448 to 455): nothing gathers in the lens, it looks as it does while waiting; the bolt comes out of dead glass | change: the light runs down the tube and the lens fills with it, brightest the picture before the shot, and throws light on the ice round its rim | cure: effect code",
+   "Sighted: Rank 1, 2.3 s, 88 to 90: the bolt is a pale thin thread, far weaker than rank 3 (331), and gone in 3 pictures | change: the same weight of bolt for all four, a white core and a few short branches, 6 pictures | cure: effect code",
+   "Sighted: Rank 2 and 3, 210 to 212 and 331 to 334: the bolt goes straight through the badges over the front heroes' heads | change: a higher bow, clear of the badges | cure: effect code, _over",
+   "Counterweight, 1.9 to 2.2 s, 562 to 569: the chips burst out of the middle of the brass tube, where nothing was struck | change: put them where the weight is seen to strike, on the floor or the box | cure: effect code",
+   "Counterweight, 1.9 to 2.2 s, 563 to 572: what crosses the room is a little low dust and a few crumbs; two heroes are thrown back by it, the second before anything is near him | change: a heavy wave of dust and broken ice from the foot of the pier, knee high, that reaches each in turn | cure: effect code",
+   "Cracked Lens: Front, 1.9 s, 679: the ice bars go straight across the front hero's face and helmet, and read as 'glass bars' of one size in a row | change: aim at chest and shield, splinters of many sizes that tumble and break on him | cure: effect code",
+   "Cracked Lens: Rear, 1.9 s, 828: the same bars hang in a straight line over the heads, all at one slant, a stamp repeated | change: spread them in size, turn and time along the bow | cure: effect code",
+   "Cracked Lens, both, 1.4 to 1.8 s, 658 to 674 and 812 to 822: the crackle on the glass is a small purple thread at the lower rim; the glass does not look as if it were about to give | change: the cracks themselves light up one after another over the whole lens | cure: effect code",
+   "Cracked Lens, both, 682 to 690: blood streaks from both heroes at belt height [shared hit]",
+   "Cracked Lens, 704 to 728: the words for damage, Weaken and Lockdown lie on top of one another and cannot be read [shared hit]"
   ],
   "touch_ups": [
-   "the tablet at his belt could swing a little later than his hips"
+   "The bolt leaves from the lower left rim rather than the middle of the glass",
+   "The scarf stands out stiff to the right in every pose"
   ],
-  "film": "/tmp/ostium_desk/films/r_1.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 6 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Not laid beside the anchor films (Clock Sentry, Billman); sound; every picture of the slow stretches between the blows. Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop)",
   "for_now": [],
-  "for_now_reason": "the man's neck ends square above the collar when he stretches (850, 1085, 1341): only close, drawing. Conditions 2 and 4 of 0a do not hold: not yet tried two ways, and other faults are left. 3D needs: a neck that goes down into the scarf",
-  "graded": "2027-01-01, Enemy animation 5",
-  "mended_after": "the Counterweight, the hand on the crank, the kick at the shot"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "leviathan_ice": {
   "figure": "B+",
@@ -543,33 +607,41 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "confessor": {
-  "figure": "B+",
-  "effects": "B",
+  "figure": "B-",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/m_d.mp4",
   "figure_faults": [
-   "Then Burn, 19.3-20.2 s (580-606): the hand should close as on a snuffer; it lies open and still while the roof burns; for_now"
+   "Call a Penitent, 0.3 to 1.8 s, 932 to 978: no bell is rung: nobody takes hold of the pull at the right, it moves by itself by a hand's breadth in front of a dark ground and is not noticed | change: his hand, or the penitent's at the right, takes it and draws it down, twice, with a bell seen to swing | cure: keys; if no hand can reach it, the right penitent does it",
+   "Penance, 0.4 to 2.0 s, 1116 to 1162: three lashes with the beads are not to be told from waiting: outline 99 % the same, the hand dips a little and the rosary hangs | change: the arm up over the sill, three strokes each higher than the last, the rosary flung out straight at the end of each | cure: keys, dyn on the rosary",
+   "Absolution, 0.3 to 1.7 s, 1240 to 1281: the sign of the cross is not readable: down and across are a few degrees at the left penitent's head, 97 % the same as waiting | change: two long, separate strokes in the free space before the sill, with a stop between, hand upright | cure: keys",
+   "Then Burn, 1.0 to 1.5 s, 1365 to 1382: the hand does not close; fingers stay spread, it only sinks; nothing says that this starts the fire | change: lift the hand before his face, palm down, a beat, then a short hard drop with the wrist turned in | cure: keys; a closed hand needs its own drawing",
+   "Then Burn, 1.5 to 3.0 s, 1382 to 1425: while the whole box burns he sits as before; only the jaw opens (1400), a small thing in a dark face | change: head thrown back or bent forward by a clear step, the curtain blown out | cure: keys",
+   "The Penitents Whisper, 0.4 to 2.1 s, 1539 to 1590: neither of them leans to him and he does not nod that one could see; 97 % the same | change: both penitents' bodies up and in towards his ears by 15 to 20 degrees, his head bent first to one, then to the other | cure: keys",
+   "To the Grille, 0.8 to 1.7 s, 840 to 867: the rope is drawn in by a hand that neither closes nor pulls: it drops by a hand's breadth and lies open over the rope's end | change: arm far out, wrist turned over, then the elbow drawn back to the sill with his whole shoulder | cure: keys",
+   "The Charred Hand, 0.9 to 0.9 s, 1048 to 1050: the hand gets to the far side in 2 pictures and lands on the left penitent's head, covering his face; it does not come through the wood | change: 4 pictures, higher, over the open door to the left | cure: keys",
+   "To the Grille, Absolution, Then Burn, 846, 1240, 1365: the same pose: arm out over the left penitent, fingers spread | change: three places for the hand: low and far out; upright before the sill; high before the face | cure: keys"
   ],
   "effects_faults": [
-   "Then Burn, 19.9 s (596): the thrown hole bends his own booth door and the heroes [S11]; 20.1-20.3 s (603-610): orange balls from a black fire [S1]",
-   "To the Grille, 1.9-2.8 s (57-85): the rope lies straight across three heroes, and ends above his fingers, not in them [S5]",
-   "The Charred Hand, 9.0-9.2 s (271-277): a violet burst at the feet hides name and life [S10]; what flies is one black blot",
-   "Call a Penitent, 6.1 s (184): dark smudge with gold dots over his own face [S2]",
-   "Penance, Then Burn, The Penitents Whisper: the black fire on the floor reads as small cut paper figures [S9]"
+   "To the Grille, 0.9 to 1.0 s, 842 to 846: the rope comes out of the open hand like a stiff wire and has crossed half the room in 4 pictures | change: 8 to 10 pictures, with a loop at its end that falls over the one it takes | cure: effect code, tether",
+   "To the Grille, 1.7 to 2.3 s, 867 to 884: the rope comes back alone, a straight stick in the air, while the hero is still on the way | change: it stays on them until they stand, then drops | cure: effect code",
+   "Call a Penitent, 1.5 to 2.2 s, 969 to 988: a white cloud on his breast, before his stole, and at the right a black paper figure that fills in with colour | change: black fire low at the right side, and the penitent comes out of the booth's side through it | cure: effect code",
+   "The Charred Hand, 1.1 to 1.2 s, 1055 to 1059: what flies is a small purple stone with a row of grey puffs of equal size behind it, 'smoke signals' | change: a hand-shaped gout of black fire, or a tongue that stretches from his fingers to the one struck; one torn trail | cure: effect code",
+   "Penance, 0.7 to 2.1 s, 1123 to 1166: a few white specks at the beads and scraps of purple at the floor; four heroes reel and bleed three times from it, twice before anything has passed the first of them (1127, 1144) | change: a low black wave at each stroke, growing from the first to the third, and the hit when it arrives | cure: effect code",
+   "Absolution, 2.2 to 2.4 s, 1295 to 1302: a star of thin white rays goes off over his breast and over the penitent; before that no light or ember at the hand can be seen | change: a dim violet light under the hand that sinks onto the head it blesses, then runs to the others | cure: effect code [shared hit]",
+   "Then Burn, 1.7 to 3.0 s, 1386 to 1425: the flames over the roof run up behind the parchment and are cut off there in a level line | change: lower, or bent to one side below it | cure: effect code",
+   "Then Burn, 1.5 to 3.0 s, 1382 to 1425: the box burns only along its roof, like a crest of fur; doors, sill and steps, where he sits, stay untouched, and it stops all at once | change: from the steps up along both side wings and out of the windows, and let it die down tongue by tongue | cure: effect code, places",
+   "Then Burn, 1.9 to 2.1 s, 1392 to 1400: the void slips through the heroes' bodies at hip height before the fire arrives, and nobody answers it | change: leave it out, or let it be what draws the fire along | cure: effect code",
+   "The Penitents Whisper, 1.0 to 2.2 s, 1556 to 1592: the whispering is a purple haze that lies like a smear over both penitents and his own breast and hides what little they do | change: two thin threads from their lips to his ears, then one from his mouth out to the heroes | cure: effect code",
+   "The Penitents Whisper, 2.2 to 2.6 s, 1592 to 1606: what goes out is a few dark scraps along the floor; the heroes are hit by nothing that can be seen | change: the thread goes round each head before the purple shows there | cure: effect code",
+   "To the Grille and Then Burn, 872 to 882 and 1448 to 1493: black fire, rings and two words over the same heroes for more than a second after the move [shared hit]"
   ],
   "touch_ups": [
-   "Call a Penitent: the bell pull now shows; he could turn to it a little more"
+   "The lamps and censers in the gable do not swing when the box shakes",
+   "The mitre and face lie so dark against the booth that a little more light on him would help every move"
   ],
-  "film": "u_confessor.mp4 (first half)",
-  "not_seen": "waiting, being struck, death, sound, and the ruler in its own room (plain backdrop)",
-  "for_now": [
-   {
-    "move": "Then Burn",
-    "drawing": "the hand is drawn open only",
-    "needs": "a hand that closes",
-    "way_round": "turn the hand over on the beads so that the back covers the fingers, and press it down on the penitent's head as the fire goes up",
-    "granted": false
-   }
-  ],
-  "mended_after": "mended by Enemy animation 5 from this list; not graded since"
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
+  "for_now": [],
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "last_hour": {
   "figure": "B+",

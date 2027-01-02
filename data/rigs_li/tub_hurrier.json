@@ -139,9 +139,49 @@
 447.6
 ],
 "parent": "shin_f"
+},
+"shade_man": {
+"pivot": [
+162.0,
+464.4
+],
+"parent": null
+},
+"shade_tub": {
+"pivot": [
+298.0,
+464.4
+],
+"parent": null
 }
 },
 "layers": [
+{
+"name": "00_shade_tub",
+"bone": "shade_tub",
+"z": -0.5,
+"pos": [
+238.66,
+464.4
+],
+"size": [
+118.67,
+14.67
+]
+},
+{
+"name": "00_shade_man",
+"bone": "shade_man",
+"z": -0.5,
+"pos": [
+85.33,
+464.4
+],
+"size": [
+153.33,
+14.67
+]
+},
 {
 "name": "00_root",
 "bone": "root",

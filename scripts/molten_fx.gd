@@ -5,7 +5,8 @@ const Self := preload("res://scripts/molten_fx.gd")
 const HAND := preload("res://shaders/fx_water_hand.gdshader")
 const SH := preload("res://shaders/fx_molten.gdshader")
 const LOOK := {      # line, body, its light, hottest
-	"bronze": [Color(0.22, 0.05, 0.02), Color(0.93, 0.33, 0.04), Color(1.0, 0.62, 0.16), Color(1.0, 0.90, 0.58)],
+	"bronze": [Color(0.13, 0.06, 0.03), Color(0.80, 0.39, 0.11), Color(0.95, 0.64, 0.25), Color(1.0, 0.92, 0.74)],      # the painter's own, off the stream under the Crucible: beside it the effect was another metal (grader, 2027-01-01)
+	"black": [Color(0.03, 0.02, 0.05), Color(0.20, 0.07, 0.34), Color(0.52, 0.30, 0.86), Color(0.90, 0.80, 1.0)],      # the heretics' fire, seen through a crack
 	"water": [Color("1d2e31"), Color("587d82"), Color("93b7b8"), Color("e4f1ee")],
 	"wine": [Color(0.10, 0.015, 0.02), Color(0.34, 0.03, 0.06), Color(0.55, 0.07, 0.10), Color(0.86, 0.45, 0.42)],
 }
@@ -20,6 +21,7 @@ var secs := 0.3
 var high := 60.0
 var wide := 20.0
 var way := 1.0
+var stands := ""      # "start": the drawn stream stood here until now, it breaks off at the lip and falls away after `secs`; "end": it comes from the lip and then the drawn one takes over; "both"
 var t := 0.0
 var _seed := 0.0
 
@@ -33,7 +35,7 @@ static func _new(L: Node, how_: String, of: String) -> Node2D:
 	return n
 
 ## Over the lip `from_` (a Callable: it swings) for `secs_`, thrown `way_` px a second sideways.
-static func pour(L: Node, from_: Callable, floor_: float, secs_: float, wide_: float, way_: float, of := "bronze", into := Vector2.INF) -> void:      # into: what it is meant to fall in
+static func pour(L: Node, from_: Callable, floor_: float, secs_: float, wide_: float, way_: float, of := "bronze", into := Vector2.INF, stands_ := "") -> void:      # into: what it is meant to fall in
 	var n := _new(L, "pour", of)
 	n.b = into
 	n.from = from_
@@ -41,6 +43,16 @@ static func pour(L: Node, from_: Callable, floor_: float, secs_: float, wide_: f
 	n.secs = secs_
 	n.wide = wide_
 	n.way = way_
+	n.stands = stands_
+
+## Drops that fall off a lip or a ladle, `n_` of them over `secs_`: round as they let go, long as they fall.
+static func beads(L: Node, from_: Callable, floor_: float, secs_: float, big: float, n_: int, of := "bronze") -> void:
+	var n := _new(L, "beads", of)
+	n.from = from_
+	n.floor_y = floor_
+	n.secs = secs_
+	n.wide = big
+	n.way = float(n_)
 
 static func fling(L: Node, a_: Vector2, b_: Vector2, secs_: float, high_: float, wide_: float, of := "bronze") -> void:
 	var n := _new(L, "fling", of)
@@ -51,8 +63,8 @@ static func fling(L: Node, a_: Vector2, b_: Vector2, secs_: float, high_: float,
 	n.wide = wide_
 
 ## A seam that opens: a white-hot crack from `from_` to `to_` (Callables), there at once and gone dark slowly.
-static func seam(L: Node, from_: Callable, to_: Callable, secs_: float, wide_: float) -> void:
-	var n := _new(L, "seam", "bronze")
+static func seam(L: Node, from_: Callable, to_: Callable, secs_: float, wide_: float, of := "bronze") -> void:
+	var n := _new(L, "seam", of)
 	n.from = from_
 	n.to = to_
 	n.secs = secs_
@@ -93,7 +105,7 @@ static func flood(L: Node, a_: Vector2, b_: Vector2, secs_: float, tall: float) 
 	m.shader = SH
 	var w := absf(b_.x - a_.x) + tall * 2.0
 	r.size = Vector2(w, tall)
-	r.position = Vector2(a_.x - tall if b_.x > a_.x else a_.x + tall - w, minf(a_.y, b_.y) - tall * 0.80)
+	r.position = Vector2(a_.x - tall if b_.x > a_.x else a_.x + tall - w, minf(a_.y, b_.y) - tall * 0.90)
 	r.material = m
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	r.z_index = 3
@@ -113,7 +125,7 @@ static func flood(L: Node, a_: Vector2, b_: Vector2, secs_: float, tall: float) 
 
 func _process(dt: float) -> void:
 	t += dt
-	if t > secs + (0.5 if how == "pour" else 0.22):
+	if t > secs + ({"pour": 0.5 if stands in ["", "start"] else 0.0, "beads": 0.7}.get(how, 0.22) as float):
 		queue_free()
 	queue_redraw()
 
@@ -124,11 +136,16 @@ func _draw() -> void:
 	if how == "streaks":
 		_streaks()
 		return
+	if how == "beads":
+		_beads()
+		return
 	if how == "cup":
 		var m: Vector2 = from.call()
 		if m == Vector2.INF or t > secs:
 			return
 		var w := wide * 0.5 * smoothstep(0.0, 0.10, t)
+		if w < 5.0:      # smaller than its own ripple: no outline to fill
+			return
 		for k in 4:
 			var e := PackedVector2Array()
 			for i in 18:
@@ -146,24 +163,43 @@ func _draw() -> void:
 		var fall := maxf(end_y - p0.y, 10.0)
 		const G := 2600.0
 		var full := sqrt(2.0 * fall / G)
-		var s1 := minf(t, full)
-		var body := smoothstep(0.0, minf(0.30, secs * 0.35), t) * (1.0 - smoothstep(secs * 0.72, secs + 0.35, t))
-		if s1 < 0.02 or body < 0.03:
+		var s1 := full if stands in ["both", "start"] else minf(t, full)
+		var s0 := 0.0
+		var body := 1.0
+		if stands == "":
+			body = smoothstep(0.0, minf(0.30, secs * 0.35), t) * (1.0 - smoothstep(secs * 0.72, secs + 0.35, t))
+		elif stands == "end":
+			body = smoothstep(0.0, minf(0.22, secs * 0.5), t)
+		elif stands == "start":      # it thins, lets go of the lip, and the last of it falls
+			body = 1.0 - 0.72 * smoothstep(0.0, secs, t)
+			s0 = maxf(0.0, t - secs * 0.8)
+		if s1 - s0 < 0.02 or body < 0.03:
 			return
 		var n := 30
 		for i in n + 1:
-			var s := s1 * i / n
+			var s := lerpf(s0, s1, float(i) / n)
 			var q := p0 + Vector2(way * s, 0.5 * G * s * s)
 			if b != Vector2.INF:
 				q.x = lerpf(q.x, b.x, pow(s / full, 1.3))
 			q.x += sin(s * 30.0 - t * 22.0 + _seed) * 1.6 * smoothstep(0.0, 0.1, s)
 			pts.append(q)
-			var w := wide * body * lerpf(0.72, 1.0, smoothstep(0.0, 0.10, s)) * lerpf(1.0, 0.62, s / full) * (1.0 + 0.07 * sin(s * 44.0 - t * 40.0 + _seed * 2.0))
-			if t < full:
+			var w := wide * body * (lerpf(0.12, 1.0, pow(smoothstep(0.0, 0.05, s), 0.5)) if s0 <= 0.0 else smoothstep(0.0, 0.25, float(i) / n)) * lerpf(1.25 if stands != "" else 1.0, 0.72, smoothstep(0.0, 0.5, s / full)) * (1.0 + 0.07 * sin(s * 44.0 - t * 40.0 + _seed * 2.0))
+			if s1 < full:
 				w *= 1.0 - 0.85 * smoothstep(0.70, 1.0, float(i) / n)      # its foremost is drawn out to a point
 			wid.append(w)
 		_ribbon(pts, wid)
-		if t >= full and body > 0.1:      # where it lands it rises round itself a little
+		if stands != "" and s1 >= full and body > 0.12:      # as it is drawn: it stands up in teeth round its foot
+			var foot := Vector2(pts[n].x, end_y)
+			for k in 3:
+				var r: float = wide * body * float([0.98, 0.90, 0.62][k])
+				var e := PackedVector2Array([foot + Vector2(-r, 2.0)])
+				for i in 9:
+					var x := -0.88 + 1.76 * i / 8.0
+					var up := (0.20 + 0.16 * absf(sin(i * 1.9 + _seed))) if i % 2 == 0 else (0.52 + 0.34 * absf(sin(i * 2.3 + _seed + floorf(t * 15.0) * 1.3)))
+					e.append(foot + Vector2(x * r * (1.0 + 0.10 * up), -up * r * [1.0, 0.92, 0.66][k]))
+				e.append(foot + Vector2(r, 2.0))
+				draw_colored_polygon(e, look[[0, 1, 3][k]])
+		elif stands == "" and t >= full and wide * body > 6.0:      # where it lands it rises round itself a little
 			var r := wide * body
 			for k in 3:
 				var c: Color = look[[0, 1, 2][k]]
@@ -201,6 +237,30 @@ func _draw() -> void:
 			draw_circle(q, r, look[1])
 			draw_circle(q - Vector2(0, r * 0.25), r * 0.5, look[2])
 
+func _beads() -> void:
+	var p: Vector2 = from.call()
+	for i in int(way):
+		var born := secs * (i + 0.5 * fposmod(i * 0.618 + _seed, 1.0)) / way
+		var s := t - born
+		if s < 0.0:
+			continue
+		if not has_meta("b%d" % i):
+			if p == Vector2.INF:
+				continue
+			set_meta("b%d" % i, p + Vector2((fposmod(i * 0.37 + _seed, 1.0) - 0.5) * wide * 3.0, 0.0))
+		var q: Vector2 = get_meta("b%d" % i)
+		q.y += 1300.0 * s * s
+		if q.y > floor_y:
+			continue
+		var r := wide * (0.34 + 0.30 * fposmod(i * 0.73 + _seed, 1.0))
+		var long := minf(r * 6.0, 2600.0 * s * 0.03)
+		for k in 3:
+			var w: float = [r + 1.7, r, r * 0.5][k]
+			var c: Color = look[[0, 1, 3][k]]
+			draw_circle(q, w, c)
+			if long > 1.0:
+				draw_primitive(PackedVector2Array([q + Vector2(-w, 0), q + Vector2(w, 0), q + Vector2(0, -long - w)]), PackedColorArray([c, c, c]), PackedVector2Array())
+
 func _seam() -> void:
 	var p: Vector2 = from.call()
 	var q: Vector2 = to.call()
@@ -215,7 +275,7 @@ func _seam() -> void:
 		var u := open * i / n
 		pts.append(p.lerp(q, u) + s * (sin(i * 2.3 + _seed) * 3.0 + sin(i * 5.1 + _seed * 3.0) * 2.2))
 	for k in 4:
-		var c: Color = [Color(0.12, 0.05, 0.03, 0.9), Color(0.95, 0.38, 0.08), Color(1.0, 0.74, 0.34), Color(1.0, 0.97, 0.86)][k]
+		var c: Color = ([Color(0.12, 0.05, 0.03, 0.9), Color(0.95, 0.38, 0.08), Color(1.0, 0.74, 0.34), Color(1.0, 0.97, 0.86)] if look == LOOK.bronze else look)[k]
 		c.a *= fade if k > 0 else 1.0 - smoothstep(secs * 0.9, secs + 0.2, t)
 		var w: float = wide * [1.5, 1.0, 0.62, 0.3][k]
 		for i in n:

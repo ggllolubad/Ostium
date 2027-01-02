@@ -268,7 +268,8 @@
     "black": true,
     "size": 140
    }
-  ]
+  ],
+  "lands": "black"
  },
  "prayer": {
   "dur": 2.8,
@@ -947,7 +948,8 @@
     "black": true,
     "size": 120
    }
-  ]
+  ],
+  "lands": "black"
  },
  "chains": {
   "dur": 2.3,
@@ -1095,7 +1097,8 @@
     "black": true,
     "size": 90
    }
-  ]
+  ],
+  "lands": "black"
  },
  "black": {
   "dur": 2.8,
@@ -1399,6 +1402,7 @@
     "hard": 1.5,
     "t": 0.5332
    }
-  ]
+  ],
+  "lands": "black"
  }
 }

@@ -59,5 +59,35 @@
   "where": "elements.gd sparks()",
   "mend": "half as wide, orange at the end, gone sooner",
   "rulers": "bell firstbreaker titan bull last_hour"
- }
+ },
+ "seen again 2027-01-01 (rulers_m1)": [
+  "All four: the water `crown` opens as a hard-edged glassy lozenge lying on the floor ('a glass dish', 'a jelly') for 2 to 4 pictures before it is water (mother_of_brine 1000, best_families 168 and 378, great_copper 822, 1062 and 1610, there four of the same dish side by side under four heroes) | change: begin from nothing as a thin ring of foam that grows, no outline before the first drops, a different picture per hero | cure: effect code, crown",
+  "mother_of_brine, best_families: water running along the floor and crowns at the foe lie over the heroes' names and life bars (1136 to 1141, 1254 to 1262, 1384 to 1396, 492) | change: water that lies on the floor is drawn under names and bars, or ends above them | cure: effect code, order of layers",
+  "mother_of_brine, best_families: who is born or falls out fades in from glass far to the right, while the act and its splash are at the figure's left side; the two are never joined (1006 to 1020, 378 to 392) | change: the act and the splash go to the side where the new one will stand, and it comes up out of the water or the heap there, whole, not half seen through | cure: effect code (place of the act) and keys",
+  "great_refractor, mother_of_brine, great_copper: heroes reel before the thing that strikes them has reached them (572, 1136, 818) | change: the hit waits for the arrival, or what is sent leaves earlier and crosses in time | cure: effect code, time of send",
+  "great_copper, best_families: fire bursts are the same picture on each hero at the same moment, a row of orange balls (496 to 498, 1408 to 1412) | change: another picture, size and turn for each | cure: effect code [shared hit]",
+  "All four: blood flies out of armour and robes in the same red streak at belt height on every hero at once, for frost, lightning, steam and water alike (686, 822, 1068, 1610) | change: no blood for steam, water and lightning, or one small streak that differs | cure: effect code [shared hit]",
+  "Soak: a second large splash comes over all heroes 20 to 35 pictures after the blow was already shown, and hides them (1156 to 1171, 503 to 516, 852 to 870, 1645 to 1655) | change: the count comes with the first splash | cure: effect code [shared hit]",
+  "Scald: the cloud of steam is cut in a straight upright line at its right edge (best_families 520 to 530, great_copper 870 and 1125) | change: thin it to nothing before the picture ends | cure: effect code [shared hit]",
+  "Drown!: the water falls as a dark blue block, 'a tombstone', 'a surfboard', with straight sides, and hides the whole hero (1390 to 1396, 1408 to 1410, 1425 to 1430) | change: a wave that closes over him from the sides, seen through, with a broken edge | cure: effect code [shared hit]"
+ ],
+ "seen again 2027-01-01 (rulers_m2)": [
+  "owner, powder_mill, saint_unending, confessor: for most moves the outline at the hold is nearly the waiting one (measured: powder_mill 93 to 98 % in four moves of six, saint_unending 88 to 93 % in four of six, confessor 96 to 99 % in every move but one) | change: key one pose a move that can be told from a shadow, before any effect | cure: keys",
+  "saint_unending, confessor: black fire striking a hero reads as 'a purple rock' or 'an amethyst': a hard solid lump with facets, the same one on all four at once (76 to 80, 660 to 665, 1400 to 1403) | change: torn tongues with dark hearts and holes, another picture, size and turn for each hero | cure: effect code, black burst [shared hit]",
+  "owner, powder_mill: orange bursts of one and the same picture on every hero at hip height (528 to 530, 1082 to 1086, 1432 to 1437) | change: as above | cure: effect code [shared hit]",
+  "All four: 15 to 40 pictures after the blow another burst goes off on single heroes, as large as the blow, with nothing thrown (555, 715, 740, 1117, 1133, 110, 126, 743) | change: the count of burning is a lick of flame on the hero, a third of that size; black where the fire was black, not orange (110, 126) | cure: effect code [shared hit]",
+  "owner, powder_mill, confessor: who reels does so with a red streak at belt height, all alike, whatever struck him (80, 182, 1127, 1166) | cure: effect code [shared hit]",
+  "owner, confessor: a small grey-white puff stands on the figure's face or breast when someone is called, with no cause (270 to 285, 969 to 988) | change: take it away | cure: effect code [shared hit]",
+  "owner, confessor: the one who is called fades in as a flat black silhouette at the right (275 to 280, 978) | change: walks or climbs in, drawn whole | cure: effect code",
+  "saint_unending, confessor: words of two effects lie on one another and cannot be read: 'Hollow Flame!' with Erode, Burn, Stress (347 to 359, 717 to 769, 872, 1470) [shared hit]",
+  "owner, saint_unending, confessor: chain and rope fly out to the last hero and lie across the badges, heads or shields of those in front (70, 83, 422, 440, 846) | change: clear of the heads on the way out, behind the front rank on the way back | cure: effect code, _over, _behind_row"
+ ],
+ "seen again 2027-01-01 (rulers_n1)": [
+  "crucible, bell_below: the sound of a bell (`clang`) is a few thin dark ticks in the air, 'scratches', 'rain blown sideways', hardly seen on the light ground; the blow that is nothing but sound arrives as nothing (654 to 662, 796 to 804, 1236 to 1240, 1404, 1427) | change: a pressure front: dust lifted from the floor in a ring that runs out, cloaks, flames and blades shaken as it passes each | cure: effect code, clang",
+  "crucible, bell_below: heroes reel, and some bleed, from sound or before anything has reached them (664, 1406, 1432) | change: the hit when the front passes; no blood for sound | cure: effect code, time; blood [shared hit]",
+  "bell_below, crucible: crowns and floods lie over the ruler's own floor line and name and over the heroes' names (76 to 88, 796, 1232) | change: draw what lies on the floor under names and bars | cure: effect code, order",
+  "crucible: fire bursts of one picture on both men, and again on single heroes 20 to 80 pictures after the blow (82, 107, 398, 455) [shared hit]",
+  "bell_below: Drown! falls as a dark blue block with straight sides, 'a tombstone', 'a surfboard', one after another over all four, and hides each whole (1248 to 1305) [shared hit]",
+  "bell_below: Soak: a second splash over all four about 20 pictures after the blow was shown (830 to 843) [shared hit]"
+ ]
 }

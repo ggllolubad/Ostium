@@ -13,53 +13,53 @@
   "dur": 2.1,
   "keys": [
    {
-    "t": 0.2,
+    "t": 0.16,
     "e": "io",
     "b": {
-     "torso": 5,
-     "head": 4,
-     "speculum": -4
+     "torso": -4,
+     "head": 5,
+     "speculum": 6
     },
     "pel": [
-     0,
-     14
+     -4,
+     12
     ]
    },
    {
     "t": 0.4,
     "e": "in",
     "b": {
-     "torso": 16,
-     "head": 6,
-     "speculum": 34
+     "torso": 8,
+     "head": 4,
+     "speculum": 84
     },
     "pel": [
-     8,
-     24
+     -6,
+     20
     ],
     "s": {
      "speculum": [
-      40,
-      60
+      262,
+      92
      ]
     }
    },
    {
-    "t": 0.46,
+    "t": 0.45,
     "e": "out",
     "b": {
-     "torso": 15,
-     "head": 6,
-     "speculum": 30
+     "torso": 8,
+     "head": 4,
+     "speculum": 80
     },
     "pel": [
-     8,
-     22
+     -6,
+     20
     ],
     "s": {
      "speculum": [
-      40,
-      56
+      264,
+      92
      ]
     }
    },
@@ -67,18 +67,18 @@
     "t": 0.77,
     "e": "lin",
     "b": {
-     "torso": 15,
+     "torso": 9,
      "head": 6,
-     "speculum": 30
+     "speculum": 80
     },
     "pel": [
-     8,
+     -6,
      22
     ],
     "s": {
      "speculum": [
-      40,
-      56
+      264,
+      92
      ]
     }
    },
@@ -110,6 +110,17 @@
   ],
   "still": 1.0,
   "plant": true,
+  "z": [
+   [
+    0.24,
+    0.9,
+    {
+     "@speculum": 90,
+     "@cloth": 90.5,
+     "@bag": 89.5
+    }
+   ]
+  ],
   "impact": 0.45,
   "fx": "ward",
   "cues": [
@@ -415,7 +426,7 @@
     "lean": -2
    },
    {
-    "t": 0.43,
+    "t": 0.38,
     "e": "lin",
     "b": {
      "torso": -9,
@@ -430,7 +441,7 @@
    },
    {
     "t": 0.53,
-    "e": "in",
+    "e": "io",
     "b": {
      "torso": 15,
      "head": 4,
@@ -530,7 +541,7 @@
   "edge": {
    "bone": "none"
   },
-  "top": 0.43,
+  "top": 0.38,
   "cues": [
    {
     "do": "chips",

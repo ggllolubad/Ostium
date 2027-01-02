@@ -503,7 +503,7 @@ def frozen_halberdier():
 
 def patroness():
     """She paid for the expedition and has come to see what she got. Rules: she does not touch anything; the spyglass does; her chin is where her feelings are. Fault to expect: an ice queen casting."""
-    s = Foe("patroness", dyn={"sleeve_n": "plumb", "sleeve_f": "plumb", "chatelaine": "plumb", "skirt": {"g": 0.0, "max": 1.0}, "train": {"g": 0.0, "max": 1.0}})
+    s = Foe("patroness", gait={"glide": 1}, dyn={"sleeve_n": "plumb", "sleeve_f": "plumb", "chatelaine": "plumb", "skirt": {"g": 0.0, "max": 1.0}, "train": {"g": 0.0, "max": 1.0}})
     F = lambda t, h, a=None, way=-4, n=None, **k: (lambda q: s.to(q, "n", n) if n else q)(s.to(B(t, h, **k), "f", a, "spyglass", way) if a else B(t, h, **k))
     REST = dict(B(), **ZERO)
     LENS = (126, 118)
@@ -514,8 +514,9 @@ def patroness():
         [cue("gust", 0.46, "hand_f", size=150, n=5, hard=0.5), cue("cold", 0.52, "foe", (0, -40), till=0.66, every=0.06, size=110), cue("spikes", 0.52, "foe", size=60, n=3)], impact=0.52, fx="ward", top=0.16)
     s.move("A Sniff", "sniff", 1.9, [K(0.20, "io", b=F(1, 3, (256, 196), 6), pel=[0, 2]), K(0.40, "io", b=F(-4, -13, (262, 208), 14), pel=[-3, -1]), K(0.48, "snap", b=F(-5, -17, (262, 206), 14), pel=[-3, -2]), K(0.60, "lin", b=F(-5, -17, (262, 206), 14), pel=[-3, -2]), K(0.79, "io", b=F(-3, -12, (262, 208), 14), pel=[-2, 0]), END(REST)],
         [cue("breath", 0.48, "head", (308, 130), size=34, way=[1, 0.4], go=50), cue("light", 0.52, "foe", (0, -90), size=280, e="frost", hard=1.2, **{"for": 0.6})], impact=0.52, fx="might", top=0.16)
-    s.move("Silver Cane", "cane", 1.7, [K(0.17, "io", b=F(3, 4, (256, 176), -14), pel=[0, 6]), K(0.35, "io", b=F(-7, -4, (318, 126), -104), pel=[-9, 3], lean=-2), K(0.45, "lin", b=F(-8, -4, (320, 122), -107), pel=[-10, 3], lean=-2), K(0.53, "snap", b=F(10, -5, (246, 190), 4), pel=[14, 7], lean=3), K(0.58, "out", b=F(13, -3, (250, 216), 26), pel=[16, 9], lean=3), K(0.72, "lin", b=F(11, -3, (252, 214), 24), pel=[14, 8], lean=3), END(REST, 0.95)],
-        [*thud(0.535, 130, 4, 4), cue("chips", 0.535, "foe", (0, -130), n=12, hard=1.0), cue("shake", 0.535, size=5)], impact=0.53, fx="crush", **at_("spyglass", *LENS))
+    s.move("Silver Cane", "cane", 1.7, [K(0.15, "io", b=F(2, 3, (262, 150), -30), pel=[0, 5]), K(0.24, "io", b=F(-4, -2, (306, 84), -92), pel=[-6, 4], lean=0, s={"spyglass": [30, 0]}), K(0.36, "io", b=F(-8, -4, (344, 96), -142), pel=[-10, 3], lean=0, s={"spyglass": [62, 0]}), K(0.45, "lin", b=F(-9, -4, (346, 94), -146), pel=[-11, 3], lean=0, s={"spyglass": [64, 0]}),
+        K(0.49, "in", b=F(0, -4, (288, 90), -64), pel=[2, 5], lean=0, s={"spyglass": [64, 0]}), K(0.53, "lin", b=F(14, -6, (238, 176), 16), pel=[14, 8], lean=0, s={"spyglass": [64, 0]}), K(0.58, "out", b=F(18, -4, (244, 226), 58), pel=[17, 11], lean=0, s={"spyglass": [64, 0]}), K(0.73, "lin", b=F(17, -4, (246, 224), 56), pel=[16, 10], lean=0, s={"spyglass": [62, 0]}), K(0.86, "io", b=F(3, 2, (246, 180), 4), pel=[3, 4], lean=0, s={"spyglass": [20, 0]}), K(0.96, "io", b=REST, pel=[0, 0], lean=0, s={"spyglass": [0, 0]})],
+        [*thud(0.535, 130, 4, 4), cue("chips", 0.535, "foe", (0, -130), n=12, hard=1.0), cue("shake", 0.535, size=5)], hide=[[0.10, 0.99, ["@" + b + w for b in ("thigh_", "shin_", "foot_") for w in "nf"]]], back=(0.27, 0.475, "f"), impact=0.53, fx="crush", **at_("spyglass", *LENS))
     return s.d
 
 

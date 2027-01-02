@@ -11,6 +11,9 @@ extends RefCounted
 
 const Tether := preload("res://scripts/tether_fx.gd")
 const Molten := preload("res://scripts/molten_fx.gd")
+const Clang := preload("res://scripts/clang_fx.gd")
+const Breaker := preload("res://scripts/breaker_fx.gd")
+const Fissure := preload("res://scripts/fissure_fx.gd")
 
 static func at(v: UiUnit, c: Dictionary, foe: UiUnit = null) -> Vector2:
 	var on := String(c.get("on", "floor"))
@@ -149,10 +152,14 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"crown":      # something falls into water, or water onto the floor
 			Elements.crown(L, p if c.has("at") and String(c.get("on", "floor")) != "floor" else foot + Vector2(0, float((c.get("at", [0, 0]) as Array)[1]) * v.bone.ds), sz, 0.0, _wet(c))
 		"pour":      # over a lip, for "for" s, as thick as "size"; "of" bronze or wine (MoltenFx)
-			Molten.pour(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, fy, float(c.get("for", 0.5)), sz * v.bone.ds, way.x * 260.0 * hard, String(c.get("of", "bronze")), at(v, {"on": "root", "at": c.into}) if c.has("into") else Vector2.INF)
+			Molten.pour(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, fy, float(c.get("for", 0.5)), sz * v.bone.ds, way.x * 260.0 * hard, String(c.get("of", "bronze")), at(v, {"on": "root", "at": c.into}) if c.has("into") else Vector2.INF, String(c.get("stands", "")))
+		"beads":      # drops off a lip or a ladle
+			Molten.beads(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, fy, float(c.get("for", 0.4)), sz * v.bone.ds, n, String(c.get("of", "bronze")))
+		"clang":      # what a great bell sends: it is heard, and it is seen in what it shakes (scripts/clang_fx.gd)
+			Clang.ring(L, p, fy, sz, float(c.get("for", 0.5)), v.facing if c.get("one_way", false) else 0.0, String(c.get("of", "dust")), hard)
 		"seam":      # a crack opens from here to a place `to` (rig px on the same bone), "for" s
 			var end := {"on": c.get("to_on", c.get("on", "floor")), "at": c.get("to", [0, 0])}
-			Molten.seam(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, func() -> Vector2: return at(v, end) if is_instance_valid(v) else Vector2.INF, float(c.get("for", 0.8)), float(c.get("w", 9.0)))
+			Molten.seam(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, func() -> Vector2: return at(v, end) if is_instance_valid(v) else Vector2.INF, float(c.get("for", 0.8)), float(c.get("w", 9.0)), String(c.get("of", "bronze")))
 		"streaks":      # it sweats: threads of water run down it from a seam "size" long, "long" far
 			Molten.streaks(L, func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF, float(c.get("for", 1.2)), sz * v.bone.ds, float(c.get("long", 160.0)) * v.bone.ds, n)
 		"cup":      # bright metal stands in a ladle, as wide as "size", for "for" s, and goes with it
@@ -178,7 +185,7 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"spikes":
 			if foe != null:      # it comes up behind them, and only its low splinters before: over them it hid the hero and his name
 				Elements.spikes(_behind_row(v, foe.side, L, 2.5), foot + Vector2(0, -6), sz * randf_range(0.85, 1.1), n, {"lean": v.facing * randf_range(0.15, 0.4)})
-				Elements.spikes(L, foot + Vector2(randf_range(-26, 26), 3), sz * 0.34, 3, {"lean": v.facing * randf_range(0.2, 0.6), "delay": 0.05, "wide": 0.9})
+				Elements.spikes(L, foot + Vector2(randf_range(-22, 22), -3), sz * 0.28, 3, {"lean": v.facing * randf_range(0.0, 0.25), "delay": 0.05, "wide": 0.5})      # (upright, and above the floor line: they lay slanting over his name)
 			else:
 				Elements.spikes(L, foot + Vector2(randf_range(-10, 10), 0), sz * randf_range(0.7, 1.15), randi_range(maxi(2, n - 3), n), {"lean": v.facing * randf_range(0.1, 0.5), "wide": randf_range(0.3, 0.55)})
 		"arc":      # lightning along itself, from here to a place `to` (rig px on the same bone)
@@ -190,7 +197,7 @@ static func _do(v: UiUnit, c: Dictionary, p: Vector2, foe: UiUnit) -> void:
 		"drawn":      # the air goes in there, and what is loose in it
 			for i in 5:
 				var q0 := p + Vector2(v.facing * randf_range(220.0, 520.0), randf_range(-150.0, 170.0)) * hard
-				Elements.smoke(L, q0, sz * randf_range(0.7, 1.2), 0.75, Color(0.56, 0.50, 0.42, 0.30), {"rise": (p - q0) * 1.25, "thick": 0.6, "from": 6.0})
+				Elements.smoke(L, q0, sz * randf_range(0.7, 1.2), 0.75, Color(Color(String(c.get("col", "8f806b"))), 0.30), {"rise": (p - q0) * 1.25, "thick": 0.6, "from": 6.0})
 			Elements.drawn_in(L, p, 240.0 * hard, n, 0.55)
 		"fall":      # down on them from above: "of" ice, or pieces of "col"
 			var top := p + Vector2(randf_range(-60.0, 60.0), -float(c.get("from", 560.0)))
@@ -231,9 +238,26 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 					Elements.drip(L, from.lerp(to, u) + Vector2(0, 6), foot.y + randf_range(-4, 8), secs * u, kind)
 			"molten":      # one gout of it through the air; "of" bronze or wine
 				Molten.fling(L, from, to, secs, float(c.get("high", 60.0)), float(c.get("size", 60.0)) * v.bone.ds, String(c.get("of", "bronze")))
+			"deluge":      # one body of it from there to over their heads, and straight down on each
+				var crest := Vector2(to.x, to.y - 96.0 - 20.0 * i)
+				Elements.gout(L, from, crest, secs * 0.72, 104.0 * k, _wet(c), float(c.get("high", 40.0)))
+				Elements.gout(L, from + Vector2(0, 16), crest + Vector2(-20.0 * v.facing, 10), secs * 0.74, 84.0 * k, _wet(c), float(c.get("high", 40.0)) - 14.0, 0.03)
+				Breaker.fall(L, crest, foot, float(c.get("size", 300.0)) * randf_range(0.92, 1.08), secs * 0.62 + 0.05 * i, 1.0 if i % 2 else -1.0, _wet(c))
+			"jet":      # a tongue of fire that keeps its root where it comes out: over to the floor before the first of them, and along it under the rest ("black" for the heretics')
+				if i == line.size() - 1:
+					_jet(L, from, (line[0] as UiUnit).position + (line[0] as UiUnit).floor_point(), foot, secs, k, bool(c.get("black", false)))
+			"fissure":      # the floor opens from there to under the last of them; "of" fire: and that comes up out of it (scripts/fissure_fx.gd)
+				if i == line.size() - 1:
+					var a0 := Vector2(from.x, foot.y - 6.0)
+					Fissure.open(L, a0, foot + Vector2(50.0 * v.facing, -6.0), secs, 17.0 * k, float(c.get("hold", 0.8)), String(c.get("of", "fire")) == "ice")
+					if String(c.get("of", "fire")) == "fire":
+						L.get_tree().create_timer(secs * 0.25).timeout.connect(func(): if is_instance_valid(L): _along(L, a0, foot + Vector2(30.0 * v.facing, -5.0), secs * 0.95, "fire", k * 0.9, c))
+			"breaker":      # a wave: it comes up out of the floor, stands, and breaks over the whole line (scripts/breaker_fx.gd)
+				if i == line.size() - 1:
+					Breaker.roll(L, Vector2(from.x, foot.y), Vector2(foot.x + 120.0 * v.facing, foot.y), secs, float(c.get("size", 220.0)) * v.bone.ds, absf((line[0] as UiUnit).position.x - from.x))
 			"flood":      # bronze along the floor, under the whole line
 				if i == line.size() - 1:
-					Molten.flood(L, Vector2(from.x, foot.y + 10.0), foot + Vector2(30.0 * v.facing, 10.0), secs, float(c.get("size", 130.0)) * v.bone.ds)
+					Molten.flood(L, Vector2(from.x, foot.y - 4.0), foot + Vector2(30.0 * v.facing, -4.0), secs, float(c.get("size", 130.0)) * v.bone.ds)
 			"frost":
 				var n := int(c.get("n", 6))
 				var top_ := _over(v, t, from, to)      # over the heads of those it is not meant for
@@ -244,8 +268,8 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 			"lightning":
 				Elements.light(L, from.lerp(to, 0.5), "lightning", 2.4 * k, 1100.0, 0.22)
 				# from one to the next, as lightning takes a row, and over whoever it is not meant for; one thick bar went through all four (2026-12-31)
-				var a := from if i == 0 else (line[i - 1] as UiUnit).position + (line[i - 1] as UiUnit).body_point() + Vector2(0, -34.0)
-				var hi := _over(v, t, from, to) if i == 0 else Vector2(lerpf(a.x, to.x, 0.5), minf(a.y, to.y) - randf_range(46.0, 78.0))
+				var a := from if i == 0 else (line[i - 1] as UiUnit).position + (line[i - 1] as UiUnit).body_point() + Vector2(0, -72.0)
+				var hi := _over(v, t, from, to) if i == 0 else Vector2(lerpf(a.x, to.x, 0.5), minf(a.y, to.y) - randf_range(96.0, 138.0))      # (it went through three chests: now it leaps off one man's shoulders, over, and down on the next)
 				var w := maxf(1.7, 3.0 * k * pow(0.84, i))
 				if hi == Vector2.INF:
 					Elements.stroke(L, a, to, {"w": w, "jag": 0.12, "forks": 7, "last": 0.30, "delay": 0.04 * i})
@@ -255,13 +279,17 @@ static func send(v: UiUnit, c: Dictionary) -> void:
 			"void":
 				SpellFx.fly(L, from, to, "void", k > 1.2)
 			"hurl":
-				_hurl(L, from, to, secs, c, k)
+				var top2 := _over(v, t, from, to) if c.get("ball", false) else Vector2.INF      # shot goes in a bow over those it is not meant for
+				_hurl(L, from, to, secs, c if top2 == Vector2.INF else c.merged({"high": maxf(float(c.get("high", 60.0)), ((from.y + to.y) * 0.5 - top2.y) / 1.3)}, true), k)
 			"gust":
 				_gust(L, from, to, secs, String(c.get("of", "steam")), k)
 			"tether":      # "of" (TetherFx.LOOK), stays "hold" s, goes back in "home" s
 				var me := func() -> Vector2: return at(v, c) if is_instance_valid(v) else Vector2.INF
 				var it := func() -> Vector2: return t.core_point() + Vector2(0, float(c.get("low", 0.0))) if is_instance_valid(t) else Vector2.INF
 				Tether.cast(L if _between(v, t).is_empty() else _behind_row(v, t.side, L, secs + float(c.get("hold", 0.5)) + float(c.get("home", 0.25)) + 0.5), me, it, String(c.get("of", "chain")), [secs, float(c.get("hold", 0.5)), float(c.get("home", 0.25))], {"bow": float(c.get("high", 60.0)) * -1.0, "fat": k, "over": not _between(v, t).is_empty(), "brings": c.get("brings", false)})
+			"clang":      # the sound itself goes out, and is with them when they flinch
+				if i == 0:
+					Clang.ring(L, from, foot.y, absf(to.x - from.x) / 0.70, secs * 1.6, v.facing, String(c.get("of", "dust")), k)
 			"along":
 				if i == line.size() - 1:      # one thing runs down the whole line
 					_along(L, Vector2(from.x, foot.y), foot, secs, String(c.get("of", "dust")), k, c)
@@ -274,6 +302,36 @@ static func _flame(L: Node, p: Vector2, tall: float, dur: float, wind: Vector2, 
 		(r.material as ShaderMaterial).set_shader_parameter("gain", 1.7)
 	if r != null and black:
 		(r.material as ShaderMaterial).set_shader_parameter("crisp", 0.8)
+
+## Fire under pressure: flat at its root, standing up where it strikes the floor, no two tongues alike; the root burns as long as the rest of it runs.
+static func _jet(L: Node, from: Vector2, near: Vector2, far: Vector2, secs: float, k: float, black: bool) -> void:
+	var way := signf(near.x - from.x)
+	var down := Vector2(lerpf(from.x, near.x, 0.72), near.y - 8.0)
+	var bend_ := Vector2(lerpf(from.x, near.x, 0.42), from.y + 10.0)
+	var air := maxi(4, int(from.distance_to(down) / 22.0))
+	var run := maxi(3, int(absf(far.x - down.x) / 26.0))
+	var n := air + run
+	for i in n + 1:
+		var p: Vector2
+		var flat := 1.0
+		if i <= air:
+			var u := float(i) / air
+			p = from.lerp(bend_, u).lerp(bend_.lerp(down, u), u)
+			flat = lerpf(1.0, 0.72, u)
+		else:
+			p = down.lerp(Vector2(far.x + 40.0 * way, far.y - 4.0), float(i - air) / run)
+			flat = randf_range(0.25, 0.6)
+		var v := float(i) / n
+		var tall := k * lerpf(44.0, 96.0, smoothstep(0.0, 0.5, v)) * (randf_range(0.7, 1.0) if i % 3 else randf_range(1.1, 1.35)) * lerpf(1.0, 0.7, smoothstep(0.7, 1.0, v))
+		_flame(L, p + Vector2(randf_range(-8, 8), randf_range(-6, 6)), tall, randf_range(0.34, 0.58), Vector2(way * 0.35, 0.0), black, 0.10 if v > 0.5 else 0.0, false, way * flat)
+		if i % 2 == 0:      # it is still coming
+			_flame(L, from + Vector2(way * randf_range(6.0, 60.0), randf_range(-5, 5)), k * randf_range(44.0, 70.0), randf_range(0.22, 0.36), Vector2(way * 0.4, 0.0), black, 0.0, false, way)
+		if i % 4 == 0:
+			Elements.embers(L, p, 3, 0.9, Vector2(way, -0.5), 40.0)
+			Elements.light(L, p, "fire", 1.5 if not black else -0.5, 420.0, 0.3)
+		await L.get_tree().create_timer(secs / n).timeout
+		if not is_instance_valid(L):
+			return
 
 ## Pieces of something thrown: each turns as it flies, casts its bit of dust when it strikes.
 static func _hurl(L: Node, from: Vector2, to: Vector2, secs: float, c: Dictionary, k: float) -> void:
@@ -381,9 +439,9 @@ static func _along(L: Node, from: Vector2, to: Vector2, secs: float, of: String,
 					Elements.spikes(L, p + Vector2(randf_range(-14, 14), 0), s * (randf_range(54.0, 84.0) if i % 3 == 0 else randf_range(24.0, 42.0)), randi_range(3, 5) if i % 3 == 0 else randi_range(1, 2), {"lean": signf(to.x - from.x) * randf_range(0.25, 0.7), "hold": randf_range(0.18, 0.42), "wide": randf_range(0.3, 0.62)})
 				Elements.smoke(L, p, 90.0 * s, 0.8, Elements.COLD, {"flat": 0.5})
 			"water":
-				Elements.crown(L, p, 104.0 * s, 0.0, _wet(c))
+				Elements.crown(L, p + Vector2(0, -16), 92.0 * s, 0.0, _wet(c))      # (it lay over names and life bars, which stand under the floor line)
 				if i % 2 == 0:
-					Elements.crown(L, p + Vector2(24, 6), 60.0 * s, 0.05, _wet(c))
+					Elements.crown(L, p + Vector2(24, -12), 54.0 * s, 0.05, _wet(c))
 			_:
 				ElemFx.shards(L, p + Vector2(0, -4), Color(String(c.get("col", "6b5a47"))), 3, {"dir": -PI / 2, "spread": 0.7, "vmin": 90.0, "vmax": 260.0 * k, "smin": 3.0, "smax": 7.0 * k})
 				Elements.smoke(L, p, 104.0 * s, 0.8, Color(0.55, 0.49, 0.42, 0.42), {"flat": 0.5, "rise": Vector2(0, -16), "from": 2.0})

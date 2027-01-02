@@ -1963,7 +1963,8 @@
     ],
     "to_on": "foe"
    }
-  ]
+  ],
+  "lands": "black"
  },
  "tyre": {
   "dur": 1.9,

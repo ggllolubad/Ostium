@@ -397,3 +397,125 @@ def new_forearm(k, name, of, layers, turn):
 
 
 new_forearm("elementalist__prismatic", "15_forearm_n", "elementalist", ("18_forearm_n", "20_forearm_n", "21_forearm_n"), 18.5)
+
+# last_hour (2027-01-01): a weight, its chain and the free end beside it were one layer on each side: wound up, the whole of it rose past its wheel, and there was nothing the man could pull.
+# The chain stays; the weight slides up before it ("weight_l", "weight_r"); copies of the free end slide down one behind the other ("pull_l", "pull2_l"), a link on a link, so the end grows longer.
+k = "last_hour"
+j = json.load(open(rig(k)))
+if "weight_l" not in j["bones"]:
+    d = os.path.join(R, "assets", "art", "rigs_li", k)
+    for side, name, top, free in (("l", "22_chain_l", 222, (94, 0, 120, 158)), ("r", "23_chain_r", 444, (74, 78, 96, 194))):      # px of the layer: where the weight's ring begins; the free end
+        l = next(q for q in j["layers"] if q["name"] == name); i = j["layers"].index(l)
+        sc = Image.open(os.path.join(d, name + ".webp")).width / l["size"][0]; x, y = l["pos"]
+        new = []
+        for n, (piece, box) in enumerate((("pull2", free), ("pull", free), ("weight", None))):
+            for suf in ("", "_s"):
+                im = Image.open(os.path.join(d, name + suf + ".webp"))
+                b = box or (0, top, im.width, im.height)
+                im.crop(b).save(os.path.join(d, "%s_%s%s.webp" % (piece, side, suf)), lossless=True, exact=True)
+            new.append(dict(l, name="%s_%s" % (piece, side), bone="%s_%s" % (piece, side), z=round(l["z"] + 0.1 * (n + 1), 2), pos=[round(x + b[0] / sc, 2), round(y + b[1] / sc, 2)], size=[round((b[2] - b[0]) / sc, 2), round((b[3] - b[1]) / sc, 2)]))
+            j["bones"]["%s_%s" % (piece, side)] = {"pivot": [round(x + (b[0] + b[2]) / 2 / sc, 1), round(y + b[1] / sc, 1)], "parent": "chain_" + side}
+        for suf in ("", "_s"):
+            p = os.path.join(d, name + suf + ".webp"); im = Image.open(p)
+            if suf == "": im = im.convert("RGBA"); im.paste((0, 0, 0, 0), (0, top + 26, im.width, im.height)); im.save(p, lossless=True, exact=True)      # (the last links go on behind the ring)
+        j["layers"][i + 1:i + 1] = new
+    save(k, j); print(k, "weights and free ends are pieces")
+# iron_bull (2027-01-01): the chain from its nose is as long as it hangs, so it was torn off its heap whenever the head went up (graded so, four moves). It goes on under the heap now: five links more, hidden
+# by the floor ("burrows": nose_chain) till they are pulled out.
+k = "iron_bull"
+j = json.load(open(rig(k)))
+l = next(q for q in j["layers"] if q["name"] == "10_nose_chain")
+if l["size"][1] < 600:
+    d = os.path.join(R, "assets", "art", "rigs_li", k); sc = None
+    for suf in ("", "_s"):
+        p = os.path.join(d, "10_nose_chain%s.webp" % suf); im = Image.open(p); w, h = im.size; sc = w / l["size"][0]
+        out = Image.new(im.mode, (w + 16, 753 + 555)); more = im.crop((0, 91, w, 91 + 555))
+        out.paste(more, (16 - 13, 753)); out.paste(im.crop((0, 0, w, 756)), (16, 0), im.crop((0, 0, w, 756)) if im.mode == "RGBA" else None)
+        out.save(p, lossless=True, exact=True)
+    l["pos"] = [round(l["pos"][0] - 16 / sc, 2), l["pos"][1]]; l["size"] = [round((w + 16) / sc, 2), round((753 + 555) / sc, 2)]
+    save(k, j); print(k, "a longer chain", l["size"])
+
+
+# bell_below and crucible (2027-01-01): the bell hung from one ring that ended in the air, and the pot could not come down on its mould, for its chains ended at the edge of the picture (graded so).
+# Both chains go on upward, link by link, out of their own links.
+k = "bell_below"
+j = json.load(open(rig(k)))
+l = next(q for q in j["layers"] if q["name"] == "01_chain")
+if l["size"][1] < 300:
+    d = os.path.join(R, "assets", "art", "rigs_li", k); n, per, sc = 6, 118, None
+    for suf in ("", "_s"):
+        p = os.path.join(d, "01_chain%s.webp" % suf); im = Image.open(p).convert("RGBA"); w, h = im.size; sc = w / l["size"][0]
+        out = Image.new("RGBA", (w, h + n * per)); out.paste(im, (0, n * per))
+        link = im.crop((0, 0, w, 138))      # a ring and the bar that goes down from it, above the weed; turned so that the next stands straight over it
+        link = link.rotate(-7.8, resample=Image.BICUBIC, center=(37, 51))
+        for i in range(1, n + 1): out.alpha_composite(link, (0, (n - i) * per + 1)) if suf == "" else out.paste(link, (0, (n - i) * per + 1), link)
+        out.save(p, lossless=True, exact=True)
+    l["pos"] = [l["pos"][0], round(l["pos"][1] - n * per / sc, 2)]; l["size"] = [l["size"][0], round((h + n * per) / sc, 2)]
+    save(k, j); print(k, "a chain to hang from", l["size"])
+k = "crucible"
+j = json.load(open(rig(k)))
+l = next(q for q in j["layers"] if q["name"] == "01_chains")
+if l["size"][1] < 700:
+    d = os.path.join(R, "assets", "art", "rigs_li", k); n, per, sc = 3, 116, None
+    for suf in ("", "_s"):
+        p = os.path.join(d, "01_chains%s.webp" % suf); im = Image.open(p).convert("RGBA"); w, h = im.size; sc = w / l["size"][0]
+        up = n * per; out = Image.new("RGBA", (w, h + up)); out.paste(im, (0, up))
+        for x0, x1 in ((0, 68), (68, w)):      # each chain for itself: the same links again, straight up
+            for i in range(1, n + 1):
+                link = im.crop((x0, 0, x1, per + 41)); out.paste(link, (x0, (n - i) * per), link)
+        out.save(p, lossless=True, exact=True)
+    l["pos"] = [l["pos"][0], round(l["pos"][1] - up / sc, 2)]; l["size"] = [l["size"][0], round((h + up) / sc, 2)]
+    save(k, j); print(k, "longer chains", l["size"])
+
+
+# tub_hurrier (2027-01-01): his shadow and the tub's were painted on the floor with the crumbs, so both stayed behind when he dragged it off (graded so). Each goes with its owner now; the crumbs stay.
+k = "tub_hurrier"
+j = json.load(open(rig(k)))
+if "shade_tub" not in j["bones"]:
+    import numpy as np
+    d = os.path.join(R, "assets", "art", "rigs_li", k); l = next(q for q in j["layers"] if q["name"] == "00_root")
+    a = np.array(Image.open(os.path.join(d, "00_root.webp")).convert("RGBA")); h, w = a.shape[:2]; sc = w / l["size"][0]
+    dark = (a[..., :3].max(axis=2) < 14) & (a[..., 3] < 128); al = np.where(dark, a[..., 3], 0).astype(float)
+    for y in range(h):      # where a crumb lay on it the shadow goes on
+        for x in np.where(~dark[y] & (a[y, :, 3] > 0))[0]:
+            if 95 < x < 496:
+                n = [al[y, q] for q in list(range(max(95, x - 34), x)) + list(range(x + 1, min(w, x + 34))) if dark[y, q]]; al[y, x] = np.median(n) if n else 0
+    crumbs = a.copy(); crumbs[dark] = 0; Image.fromarray(crumbs).save(os.path.join(d, "00_root.webp"), lossless=True, exact=True)
+    for bone, x0, x1 in (("shade_man", 92, 322), ("shade_tub", 322, w)):
+        m = np.zeros((h, x1 - x0, 4), np.uint8); m[..., 3] = al[:, x0:x1]
+        if bone == "shade_man": m[:, -70:] = m[:, 69::-1]      # each ends as its free end does
+        else: m[:, :60] = m[:, :-61:-1]
+        Image.fromarray(m).save(os.path.join(d, "00_%s.webp" % bone), lossless=True, exact=True); Image.fromarray(np.zeros((h, x1 - x0, 3), np.uint8)).save(os.path.join(d, "00_%s_s.webp" % bone), lossless=True)
+        j["bones"][bone] = {"pivot": [round(l["pos"][0] + (x0 + x1) / 2 / sc, 2), l["pos"][1]], "parent": None}
+        j["layers"].insert(0, dict(l, name="00_" + bone, bone=bone, z=-0.5, pos=[round(l["pos"][0] + x0 / sc, 2), l["pos"][1]], size=[round((x1 - x0) / sc, 2), l["size"][1]]))
+    save(k, j); print(k, "a shadow each")
+
+
+def fill(key, name, at, rx, ry):
+    """A hole painted into a piece (round, black, with a rim) closed with what is round it; `at` and radii in rig px. (2027-01-01)"""
+    import cv2
+    import numpy as np
+    j = json.load(open(rig(key))); l = next(q for q in j["layers"] if q["name"] == name)
+    if [name, list(at)] in j.get("filled", []): return      # closed already
+    for suf in ("", "_s"):
+        p = os.path.join(R, "assets", "art", "rigs_li", key, name + suf + ".webp"); im = Image.open(p); a = np.array(im.convert("RGBA")); sc = a.shape[1] / l["size"][0]
+        c = ((at[0] - l["pos"][0]) * sc, (at[1] - l["pos"][1]) * sc); yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+        m = ((xx - c[0]) / (rx * sc)) ** 2 + ((yy - c[1]) / (ry * sc)) ** 2 <= 1.0
+        if suf == "" and a[int(c[1]), int(c[0]), :3].max() > 40: return      # closed already
+        # the strokes beside it run on through it: each row is taken from the nearest whole stuff left and right, blended across, with the grain of the left side
+        new = a.copy().astype(float)
+        for y in np.unique(np.where(m)[0]):
+            xs = np.where(m[y])[0]; x0, x1 = xs.min() - 1, xs.max() + 1; n = x1 - x0
+            for x in xs:
+                u = (x - x0) / n; d = x - x0; e = x1 - x
+                L = new[y, max(0, x0 - d % 14)], ; r = new[y, min(a.shape[1] - 1, x1 + e % 14)]
+                new[y, x, :3] = (L[0][:3] * (1 - u) + r[:3] * u)
+        a[..., :3] = np.where(m[..., None], new[..., :3], a[..., :3]).astype(np.uint8)
+        (Image.fromarray(a) if im.mode == "RGBA" or suf == "" else Image.fromarray(a[..., :3])).save(p, lossless=True, exact=True)
+    j.setdefault("filled", []).append([name, list(at)]); save(key, j)
+    print(key, name, "a hole closed")
+
+
+fill("charred_destrier", "14_neck", (221, 222), 19, 23)
+fill("familiar", "11_spine_2", (111.5, 312), 8, 10)
+fill("familiar", "10_spine_1", (111.5, 312), 8, 10)

@@ -5,6 +5,7 @@ import json, math, os, sys
 import revamp_common as rc
 from revamp_common import Foe, K, M, cue, send, thud, bits, blood, at_, NO
 from revamp_stately import B, ZERO, END, at
+from strand import line
 
 
 def grave_worm():
@@ -477,18 +478,21 @@ def throne_lion():
 def tub_hurrier():
     """It is his shift. Rules: the tub weighs four times what he does, so he leans before it comes and it arrives after he has stopped; the chain is round his waist; he does not look back. Fault to expect: a man with a toy
     cart."""
-    s = Foe("tub_hurrier", stays=True, runs=False)
+    s = Foe("tub_hurrier", stays=True, runs=False, strands={"10_chain": {"line": line("tub_hurrier", "10_chain", (150, 351), pitch=15), "a": {"bone": "pelvis", "at": [150, 352]}, "b": {"bone": "tub", "at": [224.4, 422.4]}, "more": 1.5, "wide": 6}})
     P = lambda t, h, n=(108, 390), f=(83, 380), c=0, tb=0, **k: dict(s.to(s.to(B(t, h, **k), "n", n), "f", f), chain=c, tub=tb)
     REST, O = dict(P(0, 0), **ZERO), {"tub": [0, 0]}
     COAL = (300, 300)
     ember = lambda t, n=8, way=(0.6, -1): cue("embers", t, "tub", COAL, n=n, hard=1.0, way=list(way))
-    strain = lambda t0, n, x0, x1, y: [K(round(t0 + 0.045 * i, 3), "lin", b=P(17 + (1.5 if i % 2 else -1.5), (8 if i % 2 else 3), (104, 436), (78, 428), 2), pel=[6, y + (4 if i % 2 else 0)], off=[round(x0 + (x1 - x0) * i / n - 6, 1), 0], s={"tub": [-4, 0]}) for i in range(n + 1)]
-    s.move("Drag the Burning Tub", "drag", 2.3, [K(0.14, "io", b=P(-5, -6), pel=[-12, 0], s={"tub": [0, 0]}), K(0.24, "io", b=P(17, 6, (104, 436), (78, 428), 2), pel=[6, 5], s={"tub": [-4, 0]})] + strain(0.28, 5, 18, 40, 5) + [K(0.58, "in", b=P(9, -4, (50, 400), (26, 392), 0, 3), pel=[6, 8], off=[80, 0], s={"tub": [-42, 0]}), K(0.63, "out", b=P(-9, -8, (96, 360), (70, 350), 0, 14), pel=[2, 4], off=[82, 0], s={"tub": [-30, -6]}), K(0.69, "in", b=P(-3, 0, (100, 380), (76, 372), 0, 0), pel=[0, 6], off=[80, 0], s={"tub": [-34, 0]}), K(0.79, "lin", b=P(0, 6), pel=[0, 6], off=[78, 0], s={"tub": [-34, 0]}), K(0.97, "io", b=REST, pel=[0, 0], off=[0, 0], s=O)],
+    strain = lambda t0, n, x0, x1, y: [K(round(t0 + 0.045 * i, 3), "lin", b=P(17 + (1.5 if i % 2 else -1.5), (8 if i % 2 else 3), (104, 436), (78, 428), 2), pel=[6, y + (4 if i % 2 else 0)], off=[round(x0 + (x1 - x0) * i / n - 6, 1), 0], s={"tub": [round(-4 - 7 * i + 9 * max(0, i - 2) ** 1.5, 1), 0]}) for i in range(n + 1)]
+    s.move("Drag the Burning Tub", "drag", 2.3, [K(0.14, "io", b=P(-5, -6), pel=[-12, 0], s={"tub": [0, 0]}), K(0.24, "io", b=P(17, 6, (104, 436), (78, 428), 2), pel=[6, 5], s={"tub": [-4, 0]})] + strain(0.28, 5, 18, 40, 5) + [K(0.58, "in", b=P(9, -4, (50, 400), (26, 392), 0, 3), pel=[6, 8], off=[56, 0], s={"tub": [-2, 0]}), K(0.63, "out", b=P(-9, -8, (96, 360), (70, 350), 0, 14), pel=[2, 8], off=[58, 0], s={"tub": [4, -6]}), K(0.69, "in", b=P(-3, 0, (100, 380), (76, 372), 0, 0), pel=[0, 6], off=[56, 0], s={"tub": [5, 0]}), K(0.73, "lin", b=P(0, 6), pel=[0, 6], off=[55, 0], s={"tub": [5, 0]}), K(0.80, "in", b=P(-3, 4), pel=[0, 5], off=[44, 0], s={"tub": [5, 0]}), K(0.92, "lin", b=P(-3, 2), pel=[0, 3], off=[11, 0], s={"tub": [3, 0]}), K(0.985, "out", b=REST, pel=[0, 0], off=[0, 0], s=O)],
         [cue("sparks", 0.30, "chain", (190, 380), n=4, hard=0.3), cue("dust", 0.44, "floor", (-120, 0), till=0.60, every=0.04, size=120), cue("sparks", 0.46, "floor", (-130, -6), till=0.62, every=0.04, n=4, way=[1, -0.3]), ember(0.62, 24, (1, -0.9)), at(0.62, send("hurl", "tub", COAL, 0.10, col="e07a2a", n=8, high=60.0, big=0.9)), at(0.64, send("along", "floor", (60, 0), 0.08, of="fire", hard=0.8)), *thud(0.72, 200, 6, 8), cue("burst", 0.72, "foe", (0, -50), size=170), cue("embers", 0.72, "foe", (0, -40), till=0.84, every=0.03, n=4, hard=0.9), cue("light", 0.72, "foe", (0, -50), size=560, e="fire", hard=2.4, **{"for": 0.5})], z=[[0.16, 0.90, {"@tub": 24.0}]], impact=0.72, fx="burst", stand=True, big=True, **NO)
     s.move("Heave", "heave", 1.9, [K(0.16, "io", b=P(6, 8, (120, 380), (96, 372)), pel=[-6, 10]), K(0.34, "io", b=P(-17, -12, (190, 300), (140, 300), 0, -4), pel=[-26, 6], s={"tub": [-16, 0]}), K(0.43, "lin", b=P(-17, -13, (194, 296), (144, 296), 0, -5), pel=[-28, 6], s={"tub": [-18, 0]}), K(0.52, "heave", b=P(17, 10, (92, 440), (66, 430), 0, 12), pel=[24, 10], s={"tub": [-2, -12]}), K(0.57, "out", b=P(17, 13, (92, 446), (66, 436), 0, 4), pel=[28, 13], s={"tub": [2, 0]}), K(0.73, "lin", b=P(16, 12, (94, 444), (68, 434), 0, 0), pel=[26, 12], s={"tub": [2, 0]}), K(0.96, "io", b=REST, pel=[0, 0], s=O)],
         [cue("sparks", 0.40, "chain", (190, 380), n=5, hard=0.4), ember(0.52, 12), at(0.51, send("tether", "chain", (60, 400), 0.05, of="chain", hold=0.06, home=0.14, high=60.0, hard=1.3, last=True)), *thud(0.565, 190, 6, 7), cue("sparks", 0.565, "foe", (0, -110), n=12), blood(0.57, -110, 110, (-0.5, -0.5)), cue("stamp", 0.57, "floor", (-110, 0), size=160, n=5)], impact=0.56, fx="crush", stand=True, **NO)
     s.move("Rest on the Chain", "rest", 2.1, [K(0.18, "io", b=P(4, 8), pel=[4, 8]), K(0.38, "io", b=P(-15, -8, (150, 356), (122, 350)), pel=[-30, 26], s={"tub": [-6, 0]}), K(0.46, "in", b=P(-17, 4, (152, 372), (124, 366)), pel=[-40, 42], s={"tub": [-12, 0]}), K(0.79, "lin", b=P(-17, 7, (152, 374), (124, 368)), pel=[-40, 43], s={"tub": [-12, 0]}), K(0.97, "io", b=REST, pel=[0, 0], s=O)],
         [cue("dust", 0.46, "floor", (-20, 0), size=130), cue("sparks", 0.46, "chain", (190, 380), n=5, hard=0.3), cue("breath", 0.56, "head", (60, 310), size=70, way=[1, -0.1], go=70), ember(0.47, 7, (0, -1)), cue("shake", 0.46, size=3)], impact=0.47, fx="ward", top=0.16)
+    for c in s.d.values():      # the tub's shadow goes with it over the floor
+        for k in (c.get("keys", []) if isinstance(c, dict) else []):
+            if "tub" in k.get("s", {}): k["s"]["shade_tub"] = [k["s"]["tub"][0], 0]
     return s.d
 
 

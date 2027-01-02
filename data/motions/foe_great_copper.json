@@ -528,7 +528,8 @@
     ],
     "size": 80
    }
-  ]
+  ],
+  "lands": "steam"
  },
  "rake": {
   "dur": 1.8,
@@ -1638,7 +1639,8 @@
     ],
     "size": 300
    }
-  ]
+  ],
+  "lands": "steam"
  },
  "shovel": {
   "dur": 2.0,
