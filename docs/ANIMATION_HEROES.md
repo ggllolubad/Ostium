@@ -69,7 +69,7 @@ Vessel: near hand never before his chest, attack and cast stance and both_palms 
 Blow and blood in one frame (overhead, dagger_stab). Accumulator and Catalyst step; who has no feet to be seen goes in surges. Shieldmate leans out and nods; the Inquisitor shakes his bell. The Executioner's near arm is before the hilt.
 
 ## Next, in this order
-1. **Look at `fight_p`**, the first fight with paths (Ironwarden, Whole, Augur, Doomsayer; filmed with nearly everything above; command in the Toolkit line of `film.sh heroes`, name fight_p). Mend what it shows that the close films did not.
+1. **One fight with paths, graded.** `fight_p` (Ironwarden, Whole, Augur, Doomsayer: the first time paths were seen in play) was filmed from the mended state and looked at by me in 28 pictures: all four lie on the floor, the Ironwarden kneels behind his door and goes over with it, the staffs stand and topple, nothing seen wrong at the size of the game. No grader has seen it. Film it again (`film.sh heroes`) with four other paths and give it to the new graders.
 2. Films of all nine again and three **new** graders: Vessel and Oracle first (most was changed there), then Bulwark and Duelist.
 3. Known and not mended:
    - Hexweaver, `act_prick`: no thread is seen. Pactbound: the skirt is a board when she lies. Skirted Hexweavers: a shin beside the skirt in shift and scuttle (drawing).
