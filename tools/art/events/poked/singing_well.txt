@@ -1,0 +1,21 @@
+== before
+singing_well 4 places
+     392 px at 593,162: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+     359 px at 1592,529: thing 786 (STONE, ball 0.2168) through thing 780 (STONE, ball 0.2494)
+     214 px at 874,198: thing 1 (STONE, ball 0.4200) through thing 2 (STONE, ball 0.4200)
+      74 px at 638,119: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+== faces
+singing_well 4 places
+     391 px at 593,162: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+     359 px at 1592,529: thing 788 (STONE, ball 0.2168) through thing 782 (STONE, ball 0.2494)
+     213 px at 874,198: thing 1 (STONE, ball 0.4200) through thing 2 (STONE, ball 0.4200)
+      74 px at 638,119: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+== coin
+singing_well 5 places
+     392 px at 593,162: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+     359 px at 1592,529: thing 765 (STONE, ball 0.2168) through thing 759 (STONE, ball 0.2494)
+     214 px at 874,198: thing 1 (STONE, ball 0.4200) through thing 2 (STONE, ball 0.4200)
+     125 px at 859,474: thing 432 (SKIN, ball 0.1680) through thing 435 (HAIR, ball 0.1363)
+      74 px at 638,119: thing 11 (STONE, ball 1.7000) through thing 3 (STONE, ball 0.4200)
+== stones
+singing_well 0 places
