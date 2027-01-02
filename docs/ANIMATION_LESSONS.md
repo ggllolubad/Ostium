@@ -254,6 +254,8 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 204 | A pattern measured by something that changes from row to row comes out slanted | grader, the Mere: "scratches, a claw mark" | the dashes of a lamp in the water were as wide as their row was near | | one measure for the whole dash; `room_move.gdshaderinc`, `nr_` | 2 |
 | 205 | What hangs in the near picture is cut out of it by boxes, whole: first look at each piece on a plain ground (`room_near.py`) | grader, the Mere: "a dark bar stands still"; the box had been two units too small | boxes read off the finished room, where the dark edge cannot be seen | | tool: `room_near.py`; `keep`, `at` | 2 |
 | 206 | A tool is in the repository only if `git ls-files` says so | me, this chat: `room_redraw.py` stood in the Toolkit and had never been committed | it was added to the table, not to the commit | | before handing over: every file named in the Toolkit is asked for with `git ls-files` | 1 |
+| 207 | What is made to swing shows where it was cut: its upper end goes behind something, or is drawn on to what holds it | grader, round 13: weed "with a straight cut in mid-stone", a root "stuck on the front of the slab" | look at each peg enlarged 4 times in the film before the grader does |
+| 208 | A room is mended whole, not by the faults a list names | round 13: 22 pieces mended by the lists of r10 and r11, none passed, other still things named | `moves_map.py` first; everything in the room that should move and is black there goes on the list before the first change |
 
 ## 3. Log
 
@@ -405,6 +407,9 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | The same, by the new bar (A-), 23 pieces | | 1 | 6 at A- (five skies, a lantern), 7 at B+, 10 lower | 17 below |
 | Room animation 5, eight rooms, 18 then 19 pieces (2027-01-01) | 4 at A-, 10 at B+, 4 at B | 2, each by a new grader | 6 at A-, 7 at B+, 6 at B | 13 |
 | Room animation 5, 26 other rooms, whole rooms | none at A- | 1 | 9 at B+, 13 at B, 4 at B- | all, by cause in ANIMATION_HANDOFF |
+| Room animation 6, the 19 pieces of r9 | 6 at A- | 1 | 13 at A- (r10), then the six others graded again in r13 | 6 |
+| Room animation 6, 16 other rooms by cause | none at A- | 2 | 2 at A- (r11); 12 mended and graded again in r13 with both crypts, nave and hive_comb: none; ossuary and hive_boss not touched | 14 and these four |
+| Room animation 6, 38 rooms never graded at A- | | 1 | 7 at A- (r12), 21 at B+, 10 at B | 31 |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.
