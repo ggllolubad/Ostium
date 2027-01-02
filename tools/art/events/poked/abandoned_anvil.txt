@@ -1,7 +1,0 @@
-== before
-abandoned_anvil 0 places
-== blade
-abandoned_anvil 1 places
-     324 px at 822,634: thing 162 (IRON, ball 0.2109) through thing 155 (WOOD, ball 0.5776)
-== trough
-abandoned_anvil 0 places
