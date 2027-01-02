@@ -1,6 +1,0 @@
-== before
-hive_stung_man 0 places
-== sting
-hive_stung_man 0 places
-== him
-hive_stung_man 0 places
