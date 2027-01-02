@@ -7,7 +7,7 @@
 // (As a place, 2026-12-31: she is 0, the tomb 1. Paid: her face is dry, and there is silver in the dish by her. Opened: the slab is gone from it, and they were standing just behind.)
 void build() {
   const bool paid = GONE("her"), open_ = GONE("tomb");
-  camera({-.52f, 1.14f, -1.66f}, {.13f, 1.00f, .30f}, 55); if (open_) lamp({-.86f, 1.02f, -.42f}, 0xffc382, 3.4f, 3.0f, 1, 6); else lamp({-1.02f, .92f, .02f}, 0xffc382, 3.3f, 3.0f, 1, 6); lamp({1.5f, 2.0f, -.7f}, 0x9ab8cc, 2.0f, 4.0f, 1, 9); look("\"near\":1.6,\"amb\":\"#2c3338\",\"ambk\":0.6,\"air\":\"#191d20\",\"airz\":[2.2,4.8],\"airk\":0.7,\"fill\":\"#829caa\",\"fillk\":0.26,\"bg\":\"#0d1012\",\"sheen\":0.9");
+  camera({-.52f, 1.14f, -1.66f}, {.13f, 1.00f, .30f}, 55); if (open_) lamp({-.86f, 1.02f, -.42f}, 0xffc382, 3.4f, 3.0f, 1, 6); else { lamp({-1.02f, .92f, .02f}, 0xffc382, 3.3f, 3.0f, 1, 6); lamp({-.96f, .80f, -.34f}, 0xffb870, 2.1f, .66f, 0); /* the wax shines through under its own flame */ } lamp({1.5f, 2.0f, -.7f}, 0x9ab8cc, 2.0f, 4.0f, 1, 9); look("\"near\":1.6,\"amb\":\"#2c3338\",\"ambk\":0.6,\"air\":\"#191d20\",\"airz\":[2.2,4.8],\"airk\":0.7,\"fill\":\"#829caa\",\"fillk\":0.26,\"bg\":\"#0d1012\",\"sheen\":0.9");
   trod(.7f); Mat st = mat(STONE, 0x55524a, 0x787364, .2f, 26);
   at({0, 0, .62f}, [&] { drystone(7, 3.4f, .4f, [](float x, float y) { return .03f - fmaxf(fabsf(x + .10f) - .86f, y - 2.0f); }); }); slab({-1.10f, 1.0f, .50f}, {.17f, 1.05f, .18f}); slab({.90f, 1.0f, .50f}, {.17f, 1.05f, .18f}); slab({-.1f, 2.2f, .48f}, {1.3f, .17f, .24f}); slab({-.1f, .05f, .40f}, {1.05f, .06f, .22f});
   // ---- the slab, bordered, and the family in it
