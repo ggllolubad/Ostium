@@ -1,9 +1,0 @@
-== before
-silence_warm_place 1 places
-      34 px at 1098,751: thing 604 (WEED, ball 0.1113) through thing 1717 (LEATHER, ball 0.1574)
-== ground
-silence_warm_place 1 places
-      34 px at 1098,751: thing 605 (WEED, ball 0.1113) through thing 1713 (LEATHER, ball 0.1574)
-== spade
-silence_warm_place 1 places
-      34 px at 1098,751: thing 480 (WEED, ball 0.1113) through thing 1376 (LEATHER, ball 0.1574)
