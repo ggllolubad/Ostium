@@ -7,6 +7,7 @@ All 68 event pictures fill the screen, the choices are things in them, and all a
 - 12-30, 23:42: "i like the new mini healing event where the options are physical in the event art so for example with the event with the dead dude and you can search is hand or is backpack ... clickable objects/ body parts that let you decide for events"
 - 12-31, 00:34: "the barrow physician, his bag is clipping into his leg. We might just need to do an art pass to bring these up to a little bit higher quality standard, especially if we're going to be viewing them in higher resolution now."
 - 12-31, 08:15: "only learn the price after you commit to clicking it and yes, keep the health and stress bars visible. I want you to convert the other 65 events to be the same way, but also bring these to like a-minus quality. I think we made these lower quality because they were gonna be small and hard to see, but they're much bigger now."
+- 2027-01-01, 17:00, asked whether everything that clips, floats or is broken in all 68 events should be cleared first, and the rest raised to A- after that: "yes it should fix those".
 - So he has said yes to the look, to the three on sharp-4k, and to all the rest. No more mockups are needed for each event; show him batches as they are done.
 
 ## Where it stands
@@ -27,17 +28,16 @@ Newest grades (`kit2/grades.py`): 68 events {'B': 45, 'B-': 2, 'B+': 134, 'A-': 
 - **Part of it is ours.** The worst faults of report S were looked at close up and are real: clothes through a glass, a thorn floating on a thigh, a sleeve without a forearm, a shelf through a bandage, a break in a board that looks like jaws, blood as a striped sock. They were made while mending and shipped, because the pictures were only looked at in windows of 1.2 to 1.4 and on sheets of 800 px.
 - **So from now on, before a picture is rendered or graded:** `python3 kit2/poke.py <id>` (what shows through what), and after the render `python3 kit2/near.py <id> <state> out.jpg` for EVERY state, each window read: every hand, every join, every edge where one thing meets another. Mend, and only then a grader.
 
-**Do next, in this order**
-1. **The true faults of report S, looked at and confirmed:**
+**Do next, in this order** (Cole's yes, 2027-01-01)
+1. **First everything that clips, floats, is cut off or is broken (hands, arms, joins), in all 68 events.** Begin with these from report S, looked at and confirmed:
    - lantern_keeper (before, her, oil): her dress runs through the rim of the glass (795-865, 600-725): `keepOut`, or the glass 3 cm nearer to us. blood: bars on the chin and unjoined beads on the apron: one run, wider below, soaked in.
    - garden_sleeper (before, ground): roots that end on the thigh and a loose thorn (1255-1325, 235-400): over it or behind it, no thorn. roots: the near sleeve ends in a ball (420-850, 260-445): the forearm must be seen going from the elbow to the hand.
    - towel_cupboard: the shelf's edge comes through the bandage (665-695, 872-888): lift the strip 4 mm at the bend. back: wedges on one side of the break only, and the board below broken lower down. linen: a hollow and creases in the bed.
    - abbess_ghost after abbess: the blood is parallel stripes: two runs of different width from between the fingers, one over the wrist, the rest clean. lattice: her right hand needs a wrist and cuff behind the bar.
    - fairy_ring: breastbone and upper arm of the skeleton; inside: caps that run through each other (1000-1150, 555-645).
-   Then the rest of each list in report S.
-2. bone_scribe and hag_kettle: the lists in report R.
-3. Not touched yet: pyre_ash_reader, flooded_armory, powder_cache, then the others of report P, weakest first, three to five at a time.
-4. The B+ events last graded in F to I: a new grade first (`GRADER_BRIEF.md`).
+   Then the other 61 events: `bash kit2/poke_all.sh <out dir>` for what shows through what, `kit2/near.py` for every state, and whatever the reports mark "(D cap)" (`kit2/grades.py` shows it). Write a list for all 68 first, one line a fault with its stage px, in `events_grades/breaks.md`; tick off what is mended. Three to five events a render batch.
+2. **Then raise the rest to A-,** the whole list of an event at a time, weakest first: reports S and R (the seven of Events Art 4), pyre_ash_reader, flooded_armory, powder_cache, the others of report P.
+3. The B+ events last graded in F to I: a new grade first (`GRADER_BRIEF.md`), then the same way.
 
 ## Faults known and not mended
 - confession_fire: his far arm cannot be seen from here. steam_vent after bed: the turned end of the second blanket reads as a block. Report M, L and N name the rest.
