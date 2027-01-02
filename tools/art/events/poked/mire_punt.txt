@@ -1,0 +1,10 @@
+== before
+mire_punt 2 places
+     241 px at 1248,713: thing 34 (WOOD, ball 0.2497) through thing 26 (WOOD, ball 0.2492)
+      52 px at 1046,667: thing 19 (WOOD, ball 0.2467) through thing 27 (WOOD, ball 0.2468)
+== punt
+mire_punt 0 places
+== coin
+mire_punt 2 places
+     241 px at 1248,713: thing 34 (WOOD, ball 0.2497) through thing 26 (WOOD, ball 0.2492)
+      52 px at 1046,667: thing 19 (WOOD, ball 0.2467) through thing 27 (WOOD, ball 0.2468)
