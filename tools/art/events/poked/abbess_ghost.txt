@@ -10,7 +10,6 @@ abbess_ghost 2 places
       18 px at 780,671: thing 25 (CLOTH, ball 0.7018) through thing 23 (CLOTH, ball 0.4000)
       18 px at 342,998: thing 5 (WOOD, ball 0.6200) through thing 0 (WOOD, ball 2.0000)
 == lattice
-abbess_ghost 3 places
-     841 px at 1160,343: thing 45 (CLOTH, ball 0.4610) through thing 0 (WOOD, ball 2.0000)
+abbess_ghost 2 places
       18 px at 342,998: thing 5 (WOOD, ball 0.6200) through thing 0 (WOOD, ball 2.0000)
       11 px at 1088,862: thing 47 (LEATHER, ball 0.0471) through thing 46 (LEATHER, ball 0.1100)

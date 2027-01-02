@@ -1,0 +1,11 @@
+# grader_fill.py <folder of tiles.py> <number of events> <report path> <folder for the crops> : prints the whole order for a grader of event pictures (GRADER_BRIEF.md filled in). First: tiles.py and texts.py into the folder, and tiles.py /tmp/gA eel_nest mire_punt for the anchors.
+import sys
+d,n,rep,crops=sys.argv[1:5]
+print(f"""Your brief is the quoted text in /home/claude/ostium/art/process/GRADER_BRIEF.md: read it and follow it word for word (read no other file in art/process/handover, except that you write your report there). Spawn no agents.
+Pieces: every .jpg in {d}: {n} events, files named <event>__before.jpg and <event>__<choice>.jpg (what is left after that choice). Each file is the whole stage, 1600 x 1000, as the game shows it without its words, at the largest size the game shows it. TEXTS.txt in the same folder has each event's words: read an event's words only after you have said what you see. Reached in the game: the event rooms on the map.
+Anchors: /tmp/gA/eel_nest__before.jpg and /tmp/gA/mire_punt__before.jpg (event pictures that already passed).
+Also for these pieces: the bottom left (x 0-700, y 895-1000), the bottom right corner (1368-1600, 930-990) and the calm dark areas hold words and bars in the game, so empty dark ground there is no fault. The things lying in a 'before' picture are the event's choices, which the player clicks: that they lie there before the click is the design, not a fault. Give places in stage px (x0-x1, y0-y1), and for each fault a concrete repair in real-world terms. Look at every picture one at a time with the Read tool, and crop and enlarge (Python PIL, your own crops in {crops}) where unclear. Mark with "(D cap)" a letter that is held down because a part clips, floats, is missing or is cut off at game size. Write the report to {rep}: a heading for each event (`## id: before X | after choice Y | ...`), your lines and lists under it, and at the end a table with this form:
+| id | before | afters |
+|---|---|---|
+| some_event | B+ | choice B+, other B (D cap) |
+Do not read earlier reports, do not look at any source code, do not change any other file, do not run git. Your final message: only the table, and the one fault to mend first for each picture below A-.""")
