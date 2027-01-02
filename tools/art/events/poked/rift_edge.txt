@@ -1,6 +1,0 @@
-== before
-rift_edge 0 places
-== eye
-rift_edge 0 places
-== purse
-rift_edge 0 places
