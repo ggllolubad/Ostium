@@ -186,6 +186,22 @@ def calm(only=''):
         m = cv2.dilate(m, np.ones((3, 3), np.uint8), iterations=max(1, round(1.6 * k))); al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .55 * k); sh = cv2.warpAffine(m.astype(np.float32), np.float32([[1, 0, 7 * k], [0, 1, 5 * k]]), (w_, h_)); sh = cv2.GaussianBlur(sh, (0, 0), 5 * k) * .62; o = al + sh * (1 - al); save(c * al[..., None] / np.maximum(o, 1e-3)[..., None], hn + '_' + n, np.clip(o, 0, 1))
 
 
+BOOK = ((-20.5, -83.5), (37.6, -70.0), (18.8, 2.0), (-39.5, -11.4))          # a book's corners from the middle of its slip's upper edge, in stage units
+def calm_books():
+    """after calm_packs: the wood between the element books. The renderer lays a dark field round each of them, and where two fields stop short of one another a pale upright bar stays. So: the books and their slips as they are, on the bare table's own wood, each with a shadow of its own. May be run again."""
+    rd = lambda n: np.asarray(Image.open(os.path.join(OUT, n + '.webp')).convert('RGB'), np.float32) / 255
+    C = json.load(open(os.path.join(OUT, 'pack.json')))['tied']['cut']; E = [v for n, v in C.items() if n.startswith('el_')]; a, b = rd('pack_tied'), rd('pack_bare'); k = a.shape[1] / (W[2] - W[0]); u = lambda v, o: int(round((v - o) * k))
+    X = slice(u(min(e[0] for e in E) - 12, W[0]), u(max(e[2] for e in E) + 24, W[0])); Y = slice(u(846, W[1]), u(max(e[3] for e in E) + 6, W[1])); t, w = a[Y, X], b[Y, X]; L = t.mean(-1); pale = (L > .46) & (t[..., 1] > t[..., 0] * .70)
+    m = pale.astype(np.uint8); m = cv2.morphologyEx(m, cv2.MORPH_OPEN, np.ones((int(6 * k),) * 2, np.uint8)); cs, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE); m[:] = 0; n = 0
+    for q in cs:
+        if cv2.contourArea(q) > 900 * k * k and cv2.boundingRect(q)[1] > 20 * k:                       # a slip, not the cloth's hem; its book lies over it, all six alike: where the slip is, there its book's four corners are
+            n += 1; x, y, ww, hh = cv2.boundingRect(q); q_ = A(BOOK) * k + (x + ww / 2, y); cv2.drawContours(m, [cv2.convexHull(q)], -1, 1, -1); cv2.fillConvexPoly(m, np.round(q_).astype(np.int32), 1)
+    assert n == 6, n
+    m = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(5 * k),) * 2)); al = cv2.GaussianBlur(m.astype(np.float32), (0, 0), .7 * k); h_, w_ = m.shape; sh = cv2.GaussianBlur(cv2.warpAffine(m.astype(np.float32), np.float32([[1, 0, 4 * k], [0, 1, 4 * k]]), (w_, h_)), (0, 0), 4 * k) * .55
+    o = w * (1 - sh[..., None]) * (1 - al[..., None]) + t * al[..., None]; e = np.ones((h_, w_), np.float32); r = int(8 * k); e[:, :r] *= np.linspace(0, 1, r); e[:, -r:] *= np.linspace(1, 0, r); e[:int(3 * k)] *= np.linspace(0, 1, int(3 * k))[:, None]; e[-r:] *= np.linspace(1, 0, r)[:, None]
+    a[Y, X] = o * e[..., None] + t * (1 - e[..., None]); save(a, 'pack_tied'); print('books', n)
+
+
 def church_rim():
     """after church_door(): the ring of light round it as the church's other doors have it (bake.outline), and no part of it over a neighbour's clear doorway"""
     import bake
@@ -279,4 +295,4 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[0] == 'spoil': spoil(a[1:]); sys.exit()
     f = [float(v) for v in a[2 if a[0] == 'hall' else 1:]] + [None, None]; sc, spp = f[0] or 1.6, f[1] or .7
-    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm_road': calm_road, 'calm_decks': calm_decks, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs')}[a[0]]()
+    {'hall': lambda: hall(a[1], sc, spp), 'desk': lambda: desk(sc, spp), 'heap': lambda: heap(sc, spp), 'homeheap': lambda: heap(sc, spp, CX - .075, 10.60, 'heapc', lambda S: board(S, CX)), 'home': lambda: home(sc, spp), 'sealed': lambda: sealed(sc, spp), 'packs': lambda: packs(sc, spp), 'church': lambda: church_door(sc, spp), 'rim': church_rim, 'calm_road': calm_road, 'calm_decks': calm_decks, 'calm': calm, 'calm_hall': lambda: calm('hall'), 'calm_heapc': lambda: calm('heapc'), 'calm_heap': lambda: calm('heap'), 'calm_packs': lambda: calm('packs'), 'calm_books': calm_books}[a[0]]()
