@@ -1,0 +1,17 @@
+== before
+tide_shrine 3 places
+     642 px at 1052,44: thing 3 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+      23 px at 1066,138: thing 2 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+      16 px at 751,240: thing 13 (STONE, ball 0.8349) through thing 14 (STONE, ball 0.5246)
+== bowl
+tide_shrine 5 places
+     796 px at 737,924: thing 11 (STONE, ball 1.2000) through thing 24 (STONE, ball 0.6000)
+     642 px at 1052,44: thing 3 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+      32 px at 701,981: thing 11 (STONE, ball 1.2000) through thing 24 (STONE, ball 0.6000)
+      23 px at 1066,138: thing 2 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+      16 px at 751,240: thing 15 (STONE, ball 0.8349) through thing 16 (STONE, ball 0.5246)
+== gifts
+tide_shrine 3 places
+     642 px at 1052,44: thing 3 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+      23 px at 1066,138: thing 2 (STONE, ball 0.2400) through thing 1 (STONE, ball 1.9000)
+      16 px at 751,240: thing 13 (STONE, ball 0.8349) through thing 14 (STONE, ball 0.5246)

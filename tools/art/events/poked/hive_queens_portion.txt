@@ -1,0 +1,12 @@
+== before
+hive_queens_portion 2 places
+      45 px at 370,462: thing 6 (PLAIN, ball 0.0936) through thing 5 (WAX, ball 0.2430)
+      17 px at 436,459: thing 6 (PLAIN, ball 0.0936) through thing 5 (WAX, ball 0.2430)
+== seal
+hive_queens_portion 2 places
+      45 px at 370,462: thing 7 (PLAIN, ball 0.0936) through thing 6 (WAX, ball 0.2430)
+      17 px at 436,459: thing 7 (PLAIN, ball 0.0936) through thing 6 (WAX, ball 0.2430)
+== cell
+hive_queens_portion 2 places
+      45 px at 370,462: thing 9 (PLAIN, ball 0.0936) through thing 8 (WAX, ball 0.2430)
+      17 px at 436,459: thing 9 (PLAIN, ball 0.0936) through thing 8 (WAX, ball 0.2430)

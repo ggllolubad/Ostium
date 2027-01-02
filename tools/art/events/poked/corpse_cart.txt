@@ -1,0 +1,24 @@
+== before
+corpse_cart 5 places
+     163 px at 819,399: thing 36 (WOOD, ball 0.9011) through thing 92 (CLOTH, ball 1.1518)
+      93 px at 1168,625: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      61 px at 1361,153: thing 2 (STONE, ball 7.4233) through thing 18 (STONE, ball 1.7000)
+      60 px at 1174,626: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      11 px at 1153,586: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+== crawler
+corpse_cart 6 places
+      89 px at 1168,624: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      61 px at 1361,153: thing 2 (STONE, ball 7.4233) through thing 18 (STONE, ball 1.7000)
+      49 px at 1174,627: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      33 px at 1147,571: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      26 px at 1141,572: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      10 px at 1153,586: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+== cart
+corpse_cart 7 places
+     163 px at 819,399: thing 36 (WOOD, ball 0.9011) through thing 92 (CLOTH, ball 1.1518)
+      91 px at 1168,624: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      61 px at 1361,153: thing 2 (STONE, ball 7.4233) through thing 18 (STONE, ball 1.7000)
+      49 px at 1174,627: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      48 px at 1133,570: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      34 px at 1146,571: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)
+      10 px at 1153,586: thing 107 (ROPE, ball 0.2700) through thing 102 (CLOTH, ball 1.1518)

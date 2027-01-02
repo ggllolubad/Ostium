@@ -1,0 +1,20 @@
+== before
+star_chart 4 places
+    1109 px at 765,528: thing 3 (WOOD, ball 0.8889) through thing 5 (PAPER, ball 0.6600)
+     569 px at 585,508: thing 3 (WOOD, ball 0.8889) through thing 5 (PAPER, ball 0.6600)
+     277 px at 777,546: thing 2 (WOOD, ball 0.8889) through thing 5 (PAPER, ball 0.6600)
+      10 px at 342,558: thing 37 (BRASS, ball 0.0260) through thing 32 (BRASS, ball 0.0834)
+== chart
+star_chart 4 places
+    1109 px at 765,528: thing 3 (WOOD, ball 0.8889) through thing 6 (PAPER, ball 0.6600)
+     569 px at 585,508: thing 3 (WOOD, ball 0.8889) through thing 6 (PAPER, ball 0.6600)
+     288 px at 777,546: thing 2 (WOOD, ball 0.8889) through thing 6 (PAPER, ball 0.6600)
+      10 px at 342,558: thing 38 (BRASS, ball 0.0260) through thing 33 (BRASS, ball 0.0834)
+== frame
+star_chart 3 places
+     260 px at 767,532: thing 3 (WOOD, ball 0.8889) through thing 5 (PAPER, ball 0.6600)
+      25 px at 781,545: thing 2 (WOOD, ball 0.8889) through thing 5 (PAPER, ball 0.6600)
+      10 px at 342,558: thing 37 (BRASS, ball 0.0260) through thing 32 (BRASS, ball 0.0834)
+== candle
+star_chart 1 places
+      10 px at 342,558: thing 49 (BRASS, ball 0.0260) through thing 44 (BRASS, ball 0.0834)

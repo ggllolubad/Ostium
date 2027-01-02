@@ -1,0 +1,8 @@
+== before
+spire_late_arrival 0 places
+== prints
+spire_late_arrival 0 places
+== bare
+spire_late_arrival 0 places
+== lamp
+spire_late_arrival 0 places

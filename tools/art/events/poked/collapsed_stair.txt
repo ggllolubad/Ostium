@@ -1,0 +1,6 @@
+== before
+collapsed_stair 0 places
+== rubble
+collapsed_stair 0 places
+== gap
+collapsed_stair 0 places

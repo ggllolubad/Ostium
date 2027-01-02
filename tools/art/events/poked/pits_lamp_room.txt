@@ -1,0 +1,6 @@
+== before
+pits_lamp_room 0 places
+== lamps
+pits_lamp_room 0 places
+== pegs
+pits_lamp_room 0 places

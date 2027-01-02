@@ -1,0 +1,12 @@
+== before
+frozen_campfire 2 places
+      31 px at 1113,414: thing 120 (SKIN, ball 0.1600) through thing 125 (HAIR, ball 0.1515)
+      24 px at 618,371: thing 153 (SKIN, ball 0.1632) through thing 156 (HAIR, ball 0.1545)
+== lamp
+frozen_campfire 2 places
+      31 px at 1113,414: thing 88 (SKIN, ball 0.1600) through thing 93 (HAIR, ball 0.1515)
+      24 px at 618,371: thing 121 (SKIN, ball 0.1632) through thing 124 (HAIR, ball 0.1545)
+== fire
+frozen_campfire 2 places
+      31 px at 1113,414: thing 95 (SKIN, ball 0.1600) through thing 100 (HAIR, ball 0.1515)
+      24 px at 618,371: thing 128 (SKIN, ball 0.1632) through thing 131 (HAIR, ball 0.1545)

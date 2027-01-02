@@ -1,0 +1,21 @@
+== before
+bone_scribe 4 places
+      66 px at 642,565: thing 51 (BONE, ball 0.1892) through thing 73 (CLOTH, ball 0.4200)
+      50 px at 743,380: thing 46 (BONE, ball 0.1884) through thing 73 (CLOTH, ball 0.4200)
+      40 px at 764,412: thing 48 (BONE, ball 0.1942) through thing 73 (CLOTH, ball 0.4200)
+      12 px at 692,520: thing 45 (BONE, ball 0.1884) through thing 73 (CLOTH, ball 0.4200)
+== page
+bone_scribe 4 places
+      66 px at 644,570: thing 51 (BONE, ball 0.1892) through thing 73 (CLOTH, ball 0.4200)
+      53 px at 748,385: thing 46 (BONE, ball 0.1884) through thing 73 (CLOTH, ball 0.4200)
+      37 px at 767,416: thing 48 (BONE, ball 0.1942) through thing 73 (CLOTH, ball 0.4200)
+      12 px at 696,528: thing 45 (BONE, ball 0.1884) through thing 73 (CLOTH, ball 0.4200)
+== quill
+bone_scribe 1 places
+      13 px at 674,525: thing 44 (BONE, ball 0.1884) through thing 72 (CLOTH, ball 0.4200)
+== candle
+bone_scribe 4 places
+      63 px at 638,534: thing 116 (BONE, ball 0.1942) through thing 142 (CLOTH, ball 0.4200)
+      57 px at 761,409: thing 117 (BONE, ball 0.1942) through thing 142 (CLOTH, ball 0.4200)
+      37 px at 706,401: thing 119 (BONE, ball 0.1944) through thing 142 (CLOTH, ball 0.4200)
+      16 px at 753,422: thing 119 (BONE, ball 0.1944) through thing 142 (CLOTH, ball 0.4200)

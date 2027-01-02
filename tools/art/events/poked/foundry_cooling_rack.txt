@@ -1,0 +1,6 @@
+== before
+foundry_cooling_rack 0 places
+== cold
+foundry_cooling_rack 0 places
+== hot
+foundry_cooling_rack 0 places

@@ -1,0 +1,10 @@
+== before
+garden_grafting_bench 1 places
+      12 px at 537,277: thing 119 (CLOTH, ball 0.0869) through thing 97 (CLOTH, ball 0.0850)
+== knives
+garden_grafting_bench 2 places
+      33 px at 977,605: thing 2 (WOOD, ball 1.4221) through thing 12 (CLOTH, ball 0.5600)
+      12 px at 537,277: thing 95 (CLOTH, ball 0.0869) through thing 73 (CLOTH, ball 0.0850)
+== saplings
+garden_grafting_bench 1 places
+      12 px at 537,277: thing 119 (CLOTH, ball 0.0869) through thing 97 (CLOTH, ball 0.0850)
