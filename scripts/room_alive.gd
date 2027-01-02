@@ -22,7 +22,7 @@ var _rings: Array = []      # {at, t, k}
 const BURNT := ["hive_road", "hive_boss", "hive_comb", "hive_spires"]
 var _scar: ShaderMaterial
 const MIST := preload("res://scripts/room_mist.gd")
-var _mist: Node2D
+var _veil      # scripts/room_mist.gd
 const CANDLE := preload("res://scripts/candle_flame.gd")
 var _fires: Array[FireBed] = []
 var _sea: RoomSea
@@ -60,9 +60,9 @@ func set_room(room: String, layers: Array) -> void:
 	if _sea != null:
 		_sea.queue_free()
 		_sea = null
-	if _mist != null:
-		_mist.queue_free()
-		_mist = null
+	if _veil != null:
+		_veil.queue_free()
+		_veil = null
 	if _hang != null:
 		_hang.queue_free()
 		_hang = null
@@ -98,9 +98,9 @@ func set_room(room: String, layers: Array) -> void:
 			add_child(_smoke)
 			move_child(_smoke, 0)
 	if d.has("mist"):
-		_mist = MIST.new().build(d.mist, map)
-		add_child(_mist)
-		move_child(_mist, 0)
+		_veil = MIST.new().build(d.mist, map)
+		add_child(_veil)
+		move_child(_veil, 0)
 	if d.has("hangs"):
 		_hang = RoomHang.of(room, d.hangs, map)
 		if _hang != null:
@@ -382,8 +382,8 @@ func _push(dt := 0.0) -> void:
 	before.tick(_t)
 	if _cloth != null:
 		_cloth.set_shader_parameter("cloth_now", _t)
-	if _mist != null:
-		_mist.tick(_t)
+	if _veil != null:
+		_veil.tick(_t)
 	if _scar != null:
 		_scar.set_shader_parameter("scar_now", _t)
 	if _wheel != null:

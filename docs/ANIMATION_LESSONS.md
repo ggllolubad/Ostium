@@ -248,6 +248,12 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 198 | Blood is threads and dark streaks; a pale glint on every drop makes lipsticks, and on a pool pink bricks. Nothing liquid falls through the floor | same |
 | 199 | Sparks only where metal meets metal, stone or shell. Most die at once, few go far; all of one length is a dandelion | same |
 | 200 | What is thrown clears a friend's head, as a curve: two straight legs over him are a tent | round 4, and my own film |
+| 201 | Broken water is not a pattern on a wave, it is many handfuls of water that fly: each has its way (off the crest, down, up again, riding, sunk), and they are lit together as one heap | grader, three rounds, "torn paper", "popcorn"; noise had failed three times | noise shows a skin; foam is a heap with air in it, and its soft edge is where it gets thin | a crest far off | tool: `room_foam.gdshader`, `room_foam.gd`, `foam_on` in `room_sea.gdshader` | 4 |
+| 202 | What is painted in the air (steam, smoke in a beam, haze) is not taken out: a veil of the same kind drifts over it, as much lighter here as darker there | grader, r8: eight rooms | taking it out of a painting leaves a hole with an edge | a flame, a column of smoke with a shape | tool: `room_mist.py` | 1 |
+| 203 | Where nothing moved is not where nothing is: the wall behind a moving thing is asked of the model without the thing | grader, the throne's cloths: "edges melt away" | dark places inside the cloth did not change from one drawing to the next and were cut out as wall | | tool: `room_cloth.py` draws the room once without it | 1 |
+| 204 | A pattern measured by something that changes from row to row comes out slanted | grader, the Mere: "scratches, a claw mark" | the dashes of a lamp in the water were as wide as their row was near | | one measure for the whole dash; `room_move.gdshaderinc`, `nr_` | 2 |
+| 205 | What hangs in the near picture is cut out of it by boxes, whole: first look at each piece on a plain ground (`room_near.py`) | grader, the Mere: "a dark bar stands still"; the box had been two units too small | boxes read off the finished room, where the dark edge cannot be seen | | tool: `room_near.py`; `keep`, `at` | 2 |
+| 206 | A tool is in the repository only if `git ls-files` says so | me, this chat: `room_redraw.py` stood in the Toolkit and had never been committed | it was added to the table, not to the commit | | before handing over: every file named in the Toolkit is asked for with `git ls-files` | 1 |
 
 ## 3. Log
 
