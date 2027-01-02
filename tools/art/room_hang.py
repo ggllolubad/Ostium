@@ -41,7 +41,7 @@ HANGS = {
     "coast_cove": [lan("lantern", -3.0, 2.2, 7.3, .62, "LAMPG", .45, up=5.4, ids=["LAMPG", "IRON", "ROPE_"], most=6)],
     "coast_light": [dict(name="bell", box=[-4.1, -3.25, .6, 2.405, 7.9, 8.8], ids=["BRONZE", "ROPE_"], peg=[-3.65, 2.41, 8.35], heavy=2.4, wind=1.4, most=9, hook=4)],
     # I
-    "brine_grotto": wash(),
+    "brine_grotto": wash() + [dict(name=n, box=[x0, x1, y - l, y + .3, 10.5, 11.75], ids=["KELP"], peg=[(x0 + x1) / 2, y, z], heavy=.7, wind=.6, most=4) for n, x0, x1, y, z, l in (("kelpA", 2.75, 3.85, 5.6, 11.35, 1.9), ("kelpB", 5.5, 6.45, 5.4, 11.25, 2.1), ("kelpC", 2.2, 2.74, 5.3, 10.8, 1.1))],
     # II, the Mere: hardly a breath
     "mire_boss": [dict(name=f"gate{i}", box=[x - .40, x + .40, 5.95 - l - .72, 5.93, 12.9, 13.7], ids=["ROPEM"] + (["BUND"], ["HORN", "IRON"], ["ANTL"])[i % 3], peg=[x, 5.95, 13.3], heavy=1.2, wind=.42, most=7, **({"lamp": [x, 5.95 - l - .32, 13.3]} if i % 3 == 1 else {})) for i, (x, l) in enumerate(GATE)]
         + [lan(n, x, y, z, .6 if n[0] == "g" else .72, "HORN", 1.0, most=9, hook=3.4 if n[0] == "g" else 2.) for n, x, y, z in MERE],
@@ -70,12 +70,15 @@ HANGS = {
     # the cloth of estate over the king's dais: seven lengths of velvet on an iron rail. Each goes whole, a little, by itself; they are not bent
     "throne": [dict(name=f"cloth{i}", box=[1.5 - 2.82 + .94 * i - .46, 1.5 - 2.82 + .94 * i + .46, 4.47 - l - .35, 4.52, 19.1, 20.1], ids=["CLOTH"], peg=[round(1.5 - 2.82 + .94 * i, 3), 4.5, 19.6], heavy=w, wind=1.1, most=3.4) for i, (l, w) in enumerate([(2.5, 1.3), (2.1, 1.1), (2.9, 1.5), (1.75, 1.), (1.95, 1.05), (2.3, 1.2), (2.8, 1.4)])],
     # others
-    "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)] + [dict(name=f"sacs{i}", box=[x - .30, x + .30, y - h * 1.08, y + .03, z - .30, z + .30], ids=["SAC"], peg=[x, y, z], heavy=1.2, wind=.35, most=4.5) for i, (x, y, z, h) in enumerate([(-3.25, 2.75, 11.75, .85), (-1.55, 2.35, 12.1, .75), (2.55, 2.75, 11.95, .9), (1.35, 2.40, 12.2, .7), (-5.9, 2.6, 9.0, .9), (5.95, 2.6, 9.5, .95), (4.6, 2.35, 11.2, .7), (-4.6, 2.35, 10.9, .7), (.6, 2.6, 15.0, .9)])],
+    "hive_brood": [lan("lantern", .15, 2.62, 9.7, .72, "HORN", .25)] + [dict(name=f"sacs{i}", box=[x - .30, x + .30, y - h * 1.08, y + .03, z - .30, z + .30], ids=["SAC"], peg=[x, y, z], heavy=1.2, wind=.5, most=5, thread=34) for i, (x, y, z, h) in enumerate([(-3.25, 2.75, 11.75, .85), (-1.55, 2.35, 12.1, .75), (2.55, 2.75, 11.95, .9), (1.35, 2.40, 12.2, .7), (-5.9, 2.6, 9.0, .9), (5.95, 2.6, 9.5, .95), (4.6, 2.35, 11.2, .7), (-4.6, 2.35, 10.9, .7), (.6, 2.6, 15.0, .9)])],
     # the wrapped travellers on the towers of the road (hive_road.cpp: cocoon(); where they are was asked of the model)
     "hive_road": [dict(name=f"wrapped{i}", box=[x - .30, x + .30, y - h * 1.08, y + .04, z - .30, z + .30], ids=["COC"], peg=[x, y, z], heavy=1.5, wind=.8, most=4) for i, (x, y, z, h) in enumerate([(-5.517, 2.857, 12.298, 1.0), (-5.438, 4.465, 12.317, 1.04), (5.375, 2.787, 12.241, 1.0), (5.924, 4.517, 13.108, 1.04), (-10.833, 4.13, 21.146, 1.07), (-10.19, 5.544, 21.574, 1.0), (-10.342, 6.809, 21.582, 1.06), (1.544, 3.069, 28.045, 1.11), (1.672, 4.134, 28.408, 1.13), (1.629, 5.566, 28.786, 1.0)])],
     # the holed stone over the drowned road; the weed that grows through the grating
     "mire_drown": [dict(name="stone", box=[-.439 - .40, -.439 + .40, .22, 3.26, 11.9, 12.5], ids=["ROPEM", "STONEM"], peg=[-.439, 3.26, 12.212], heavy=2.6, wind=.55, most=4)],
     "ossuary": [dict(name=f"weed{i}", box=[x - .30, x + .30, y - l * 1.3, y + .04, z - .30, z + .30], ids=["KELP"], peg=[x, y, z], heavy=.7, wind=.45, most=6) for i, (x, y, z, l) in enumerate([(.10, 4.05, 8.2, 1.0), (.78, 4.05, 8.35, .6), (2.7, 2.5, 9.25, .8), (-6.7, 2.5, 9.3, .9)])],
+    "hive_spires": [dict(name=f"wrapped{i}", box=[x - .30, x + .30, y - h * 1.08, y + .04, z - .30, z + .30], ids=["COC"], peg=[x, y, z], heavy=1.5, wind=.9, most=5 if i in (2, 4, 5, 8) else 2.5) for i, (x, y, z, h) in enumerate([(-7.002, 3.057, 12.234, 1.00), (-6.482, 4.815, 12.538, 1.04), (5.035, 4.879, 15.229, 1.01), (5.501, 6.100, 15.570, 1.03), (8.145, 2.910, 16.929, 1.08), (7.454, 4.571, 16.673, 1.04), (6.730, 6.000, 16.854, 0.96), (-1.848, 3.272, 23.377, 1.07), (-2.837, 4.734, 23.004, 1.15)])],
+    "stair": [dict(name=f"kelp{i}", box=[x - .34, x + .34, y - l * 1.3, y + .05, z - .34, z + .34], ids=["KELP"], peg=[x, y, z], heavy=.6, wind=.9, most=6) for i, (x, y, z, l) in enumerate([(-4.0, 1.62, 9.2, .9), (-5.2, 1.64, 9.18, .6), (-6.6, 1.64, 9.18, 1.1), (4.6, 1.62, 9.2, .7), (6.3, 1.62, 9.18, 1.0), (3.62, 1.50, 7.66, .7), (-3.62, 1.50, 7.66, .85)])],
+    "garden_boss": [dict(name=f"bloom{i}", box=[x - .24, x + .24, y - .26, y + .52, z - .45, z + .32], ids=["ROSE", "WILL"], peg=[x + .08, y + .52, z], heavy=.7, wind=.5, most=6 if i == 0 else 3) for i, (x, y, z) in enumerate([(-3.4, 3.58, 10.7), (-.5, 4.08, 9.5), (-4.3, 4.18, 10.6)])],
     "spire_boss": [lan("lantern", -5.35, 2.75, 8.3, .6, "LGLOW", .3, up=6.4, most=4)],
     "spire_stair": [lan("lamp", -3.05, 4.335, 13.6, 1 / 2.1, "PANE", .3, up=9.0, most=3)],
 }
@@ -86,7 +89,7 @@ def seen(p): return 740 + p[0] * 652 / p[2], 300 - (p[1] - 1.2) * 652 / p[2]
 
 
 ALSO = []      # off the wall already
-def boxes(room, I): return ",".join("{" + ",".join(f"{v:.4f}f" for v in t["box"]) + f",{n}.f}}" for t in HANGS[room] + ALSO for n in ([num(I, i) for i in t["ids"]] if "ids" in t else [-1]))
+def boxes(room, I): return ",".join("{" + ",".join(f"{v:.4f}f" for v in t["box"]) + f",{n}.f}}" for t in HANGS.get(room, []) + ALSO for n in ([num(I, i) for i in t["ids"]] if "ids" in t else [-1]))
 
 
 def go(room, look=None):
@@ -253,8 +256,8 @@ def tidy(room, name):
 
 def tune(room):
     """room_hang.py tune <room>: how hard each thing takes the wind, how far it goes, the wire it hangs on (HANGS: heavy, wind, most, hook): written into the lists, no picture is touched"""
-    book = json.load(open(BOOK)); L = {t["name"]: t for t in HANGS[room] + NEAR.get(room, [])}
-    for e in book[room]: e.update({k: L[e["name"]][k] for k in ("heavy", "wind", "most", "hook") if k in L.get(e["name"], {})})
+    book = json.load(open(BOOK)); L = {t["name"]: t for t in HANGS.get(room, []) + NEAR.get(room, [])}
+    for e in book[room]: e.update({k: L[e["name"]][k] for k in ("heavy", "wind", "most", "hook", "thread") if k in L.get(e["name"], {})})
     for e in book[room]:
         if "lamp" in e and "lamp" not in L.get(e["name"], e): del e["lamp"]
     json.dump(book, open(BOOK, "w"), indent=0); f = f"{rm.R}data/rooms/{room}_move.json"; m = json.load(open(f)); m["hangs"] = book[room]; json.dump(m, open(f, "w"), separators=(",", ":")); print(room, "tuned")

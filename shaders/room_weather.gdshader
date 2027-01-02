@@ -19,6 +19,7 @@ uniform sampler2D move_map : filter_linear, repeat_disable;     // a: how far of
 uniform bool roofed = false;        // what the rain comes down on is known (tools/art/room_move.py, struck()): under a roof none falls
 uniform sampler2D on_map : filter_nearest, repeat_disable;      // r: how high the first thing stands that a drop meets which would come down at this place of the floor
 uniform vec4 on_at = vec4(0.0);     // x0, x1, z0, z1
+uniform bool petal = false;      // round, with a notch, and it turns over as it falls
 uniform vec3 surf = vec3(0.0);      // where a breaker stands up: from which x on, and from z to z. No ring lies on the face of a wave
 varying vec3 at;        // along, across, how strong
 varying vec2 room;
@@ -85,8 +86,9 @@ void vertex() {
 	float half_w = max(thick * px * 0.5, 0.36);
 	strong *= min(1.0, thick * px * 1.45 + 0.25);
 	if (kind == 2) { room = p + vec2(c.x * half_w, -c.y * half_w * 0.7 - half_w * 0.35); }
+	else if (petal) { room = p + c * clamp(half_w, 1.1, 4.2); }
 	else { room = mix(p, q, c.y * 0.5 + 0.5) + across * c.x * (half_w + 0.35) + along * c.y * 0.4; }
-	at.x = c.y; at.y = c.x; if (kind != 2) { at.z = 0.0; }
+	at.x = c.y; at.y = c.x; if (kind != 2) { at.z = petal ? r.x : 0.0; }
 	VERTEX = out_ ? vec2(-9999.0) : vec2(room.x, room.y * 470.0 / 480.0);
 	COLOR = vec4(col.rgb * mix(vec3(1.0), vec3(0.95, 0.38, 0.16), (kind == 1 ? smoothstep(0.05, 0.75, cool) : 0.0)), col.a * strong);
 }
@@ -104,7 +106,10 @@ void fragment() {
 		a *= k;
 	} else {
 		if (z < depth) { discard; }
-		a *= smoothstep(1.0, 0.5, abs(at.y)) * sqrt(max(1.0 - at.x * at.x, 0.0));
+		if (petal) {
+			float s_ = at.z * 40.0, flip = sin(now * (1.3 + 0.9 * fract(s_)) + s_ * 7.0), an = s_ * 3.0 + 0.8 * sin(now * 0.9 + s_); vec2 q = mat2(vec2(cos(an), sin(an)), vec2(-sin(an), cos(an))) * vec2(at.y, at.x); q.x /= 0.22 + 0.62 * abs(flip);
+			float r_ = length(q - vec2(0.0, 0.10)) + 0.10 * smoothstep(0.35, 0.0, abs(q.x)) * smoothstep(0.2, 0.9, q.y); a *= smoothstep(0.86, 0.70, r_); COLOR.rgb *= 0.80 + 0.26 * flip + 0.12 * q.y;
+		} else { a *= smoothstep(1.0, 0.5, abs(at.y)) * sqrt(max(1.0 - at.x * at.x, 0.0)); }
 	}
 	vec2 e = abs(room.xx / 1480.0 - 0.5) * 2.0;
 	COLOR = vec4(COLOR.rgb * (1.0 - 0.3 * pow(e.x, 2.6)), a);

@@ -64,17 +64,20 @@ vec3 cloth_moved(vec3 c, vec2 rp) {
 // in them runs along a branch now and then and is gone. The drawing stays as it is; only how brightly its own lines shine changes.
 uniform float scars = 0.0;
 uniform float scar_now = 0.0;
+uniform vec3 scar_not[3];      // places that only look like one: x, y, how wide
 float slow(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(chance(i), chance(i + vec2(1.0, 0.0)), f.x), mix(chance(i + vec2(0.0, 1.0)), chance(i + vec2(1.0, 1.0)), f.x), f.y); }
 vec3 scarred(vec3 c, vec3 round_, vec2 rp) {
-	float own = (c.b - c.g) - (round_.b - round_.g), line = smoothstep(0.045, 0.13, own) * smoothstep(0.075, 0.13, c.b - c.g) * smoothstep(0.10, 0.25, c.b); if (sky_on && rp.y < 478.0) { line *= 1.0 - smoothstep(0.02, 0.25, textureLod(sky_mask, rp / vec2(1480.0, 480.0), 0.0).r); } if (line < 0.01) { return c; }
+	float own = (c.b - c.g) - (round_.b - round_.g), line = smoothstep(0.045, 0.13, own) * smoothstep(0.075, 0.13, c.b - c.g) * smoothstep(0.10, 0.25, c.b); if (deep_on) { line *= step(textureLod(move_map, rp / vec2(1480.0, 624.0), 0.0).a, 0.82); }      // (nothing farther off than 40 m: a breach in the wall showed the storm beyond, and it was taken for a burn)
+	if (sky_on && rp.y < 478.0) { line *= 1.0 - smoothstep(0.02, 0.25, textureLod(sky_mask, rp / vec2(1480.0, 480.0), 0.0).r); } if (line < 0.01) { return c; }
+	for (int i = 0; i < 3; i++) { line *= smoothstep(0.7, 1.0, distance(rp, scar_not[i].xy) / max(scar_not[i].z, 0.01)); }
 	float spark_ = 0.0;
 	for (int i = 0; i < 4; i++) {      // four of them on the way, each in its own time and elsewhere the next time
-		float t = scar_now * (0.42 + 0.09 * float(i)) + 0.37 * float(i), k = floor(t), f = fract(t) / 0.36; if (f > 1.0) { continue; }
+		float t = scar_now * (0.26 + 0.06 * float(i)) + 0.37 * float(i), k = floor(t), f = fract(t) / 0.55; if (f > 1.0) { continue; }
 		float n = 0.65 * slow(rp / 46.0 + vec2(k * 17.3, float(i) * 9.1)) + 0.35 * slow(rp / 15.0 + vec2(float(i) * 5.0, k * 3.7)), at = mix(0.12, 0.88, f);
-		spark_ = max(spark_, smoothstep(0.10, 0.02, abs(n - at)) * step(0.35, slow(rp / 130.0 + vec2(k * 7.9, float(i) * 3.3))) * (0.55 + 0.45 * chance(vec2(floor(scar_now * 22.0), float(i) + k))));
+		spark_ = max(spark_, (n < at ? smoothstep(0.20, 0.0, at - n) : smoothstep(0.03, 0.0, n - at)) * smoothstep(0.0, 0.15, f) * smoothstep(1.0, 0.8, f) * step(0.35, slow(rp / 130.0 + vec2(k * 7.9, float(i) * 3.3))) * (0.72 + 0.28 * chance(vec2(floor(scar_now * 16.0), float(i) + k))));
 	}
 	vec3 ember = mix(round_, c, 0.30) * vec3(0.92, 0.84, 1.0);
-	return mix(c, mix(ember, max(c, vec3(0.88, 0.82, 1.0)), spark_), line * scars);
+	return mix(c, mix(ember, max(c, vec3(0.80, 0.73, 1.0)), spark_ * smoothstep(0.07, 0.16, own)), line * scars);
 }
 
 void vertex() {

@@ -62,6 +62,7 @@ func _add(n: int, map: Texture2D, q: Dictionary, kind: int) -> ShaderMaterial:
 	m.set_shader_parameter("side", side)
 	m.set_shader_parameter("move_map", map)
 	m.set_shader_parameter("wide", float(q.w))
+	m.set_shader_parameter("petal", q.has("petal"))
 	if q.has("on") and kind != 1:
 		var on := StageLight._half(q.on)
 		if on != null:

@@ -19,7 +19,7 @@ var _t := 0.0
 var _drips: Array = []      # {at: Vector2 (metres), from, every, next, fall: seconds it has been falling (< 0: not yet)}
 var _rings: Array = []      # {at, t, k}
 ## Towers where lightning has struck: the painted burns keep a charge that runs along them now and then (room_fx.gdshader, scars)
-const BURNT := ["hive_road", "hive_boss", "hive_comb", "hive_spires"]
+const BURNT := ["hive_road", "hive_boss", "hive_comb", "hive_spires", "garden_grove"]      # (and the hole in the grove's tree, whose rim is the same violet)
 var _scar: ShaderMaterial
 const MIST := preload("res://scripts/room_mist.gd")
 var _veil      # scripts/room_mist.gd
@@ -124,6 +124,7 @@ func set_room(room: String, layers: Array) -> void:
 		_scar = (layers[0][0] as TextureRect).material as ShaderMaterial
 		if _scar != null:
 			_scar.set_shader_parameter("scars", 1.0)
+			_scar.set_shader_parameter("scar_not", PackedVector3Array([Vector3(799.6, 216.0, 9.0), Vector3(692.5, 171.4, 9.0), Vector3(987.4, 124.4, 9.0)] if room == "hive_spires" else [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO]))      # the hubs of the webs are no burns
 	for k in d.get("cloth", []):
 		_hang_cloth(room, k, layers[0][0])
 	if d.has("wheel"):
@@ -307,8 +308,10 @@ func _light_fire(f: Dictionary, map: Texture2D, black: bool, throat := false) ->
 	gl.material = add
 	gl.position = Vector2(x0 + wide * 0.5, (float(f.y) - 0.25 * h) * 470.0 / 480.0)
 	gl.scale = Vector2(wide * 1.3 + h * 2.6, h * 2.8) / 128.0
-	gl.self_modulate = Color(0.62, 0.42, 1.0) if black else Color(1.0, 0.86, 0.7)
+	gl.self_modulate = Color(0.20, 0.13, 0.33) if black else Color(1.0, 0.86, 0.7)
 	b.add_child(gl)
+	if black:      # (laid over it, its own light turned the black fire to violet vapour)
+		b.move_child(gl, 0)
 	b.shine = gl
 
 ## Where a place in the room (metres: across, up, into it) stands in the picture, in this node's own px.
@@ -407,6 +410,8 @@ func _draw() -> void:
 		var z: float = d.at.y
 		var k := 652.0 / z
 		var a := seen(d.at.x, y, z)
-		var b := seen(d.at.x, minf(y + 0.05 + v * 0.022, d.from), z)      # as long as the eye holds it
-		draw_line(b, a, Color(col, 0.5), maxf(0.013 * k, 0.8), true)
-		draw_circle(a, maxf(0.011 * k, 0.6), Color(col, 0.85))
+		# a drop: a bead, and behind it a tail that runs out to nothing, no longer than the eye holds it. (A line of even width was a stick)
+		var r := clampf(0.0075 * k, 0.55, 1.15)
+		var tail := minf((0.03 + v * 0.010) * k, 11.0)
+		draw_colored_polygon(PackedVector2Array([a + Vector2(-r, 0.0), a + Vector2(-r * 0.55, -tail * 0.35), a + Vector2(0.0, -tail), a + Vector2(r * 0.55, -tail * 0.35), a + Vector2(r, 0.0)]), Color(col, 0.42))
+		draw_circle(a, r, Color(col, 0.72))

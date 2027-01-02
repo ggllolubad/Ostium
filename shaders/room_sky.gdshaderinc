@@ -25,7 +25,7 @@ vec3 sky_ask(vec2 d, float gone, float which) {      // which: 0 the clouds that
 }
 vec3 sky_at(vec2 d, float gone, float which) {
 	vec3 b = sky_ask(d, gone, which);
-	if (sky_how.w > 0.5) { vec2 to = sky_lit - d; b.z = clamp((b.z - sky_ask(d + 0.05 * to / (length(to) + 1e-3), gone, which).z) / 0.55 * 2.6, 0.0, 1.0); }      // the edge that looks toward the light
+	if (sky_how.w > 0.5) { vec2 to = sky_lit - d; b.z = clamp((b.z - sky_ask(d + 0.05 * to / (length(to) + mix(0.10, 1e-3, which)), gone, which).z) / 0.55 * 2.6, 0.0, 1.0); }      // the edge that looks toward the light
 	return b;
 }
 vec3 sky_soft(vec3 v, vec3 lo, vec3 hi) {      // kept between the two without an edge where it reaches them

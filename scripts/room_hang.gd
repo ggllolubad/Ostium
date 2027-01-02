@@ -54,6 +54,14 @@ static func of(room: String, list: Array, map: Texture2D) -> RoomHang:
 			wire.default_color = Color(0.13, 0.12, 0.12)
 			wire.antialiased = true
 			n.add_child(wire)
+		if q.has("thread"):      # what it hangs by, up into the dark (the painting's units): a hair of silk, which goes the other way above the peg, as little as one sees
+			var silk := Line2D.new()
+			silk.points = PackedVector2Array([Vector2(0.0, -float(q.thread)), Vector2(0.0, 4.0)])
+			silk.width = 0.55
+			silk.default_color = Color(0.62, 0.58, 0.47, 0.75)
+			silk.gradient = Elements.ramp([Color(0.62, 0.58, 0.47, 0.0), Color(0.62, 0.58, 0.47, 0.8)])
+			silk.antialiased = true
+			n.add_child(silk)
 		if q.has("links"):      # a chain: so many lengths of it, each a whole piece hung from the one above
 			var k := int(q.links)
 			var hi := float(q.cut[3]) / k

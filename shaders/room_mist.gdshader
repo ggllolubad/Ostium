@@ -39,7 +39,9 @@ void fragment() {
 	}
 	if (a < 0.004) { discard; }
 	float n;
-	if (kind > 1.5) {      // across the beam only, so that they stay beams; two sets that cross, one slower
+	if (kind > 2.5) {      // a thin fall: threads that run down, faster the lower, its edge never the same
+		float fall_ = sqrt(v + 0.06) * box.w * 1.3; vec2 q = vec2(u * (quad.w - quad.z) / grain.x, (fall_ - way.y * now) / grain.y); n = 1.5 * (0.7 * gn(q) + 0.5 * gn(q * vec2(2.1, 1.7) + 4.0)); a *= smoothstep(0.0, 0.25, u + 0.20 * gn(vec2(1.0, q.y * 1.5)) - 0.08) * smoothstep(1.0, 0.75, u + 0.20 * gn(vec2(7.0, q.y * 1.4)));
+	} else if (kind > 1.5) {      // across the beam only, so that they stay beams; two sets that cross, one slower
 		float x = u * (quad.w - quad.z) / grain.x; n = 0.62 * gn(vec2(x + 0.05 * now, 0.11 * now)) + 0.50 * gn(vec2(x * 1.9 - 0.08 * now, 7.0 + 0.16 * now)) + 0.22 * gn(vec2(x * 4.1 + 0.04 * now, 3.0 - 0.22 * now)); n *= 1.35;
 	} else { n = 1.5 * cloud((rp - way * now) / grain, now); }
 	if (kind > 0.5 && kind < 1.5) { n = n * 1.15 + 0.10; a *= 0.75 + 0.25 * smoothstep(0.0, 0.6, v); }
