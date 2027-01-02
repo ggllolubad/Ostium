@@ -1,6 +1,0 @@
-== before
-storm_capacitor 0 places
-== jar
-storm_capacitor 0 places
-== copper
-storm_capacitor 0 places
