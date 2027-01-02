@@ -1,0 +1,25 @@
+== before
+fairy_ring 6 places
+      29 px at 1522,810: thing 475 (WOOD, ball 0.0909) through thing 0 (PLAIN, ball 1000000.0000)
+      29 px at 1533,923: thing 432 (CLOTH, ball 0.0660) through thing 0 (PLAIN, ball 1000000.0000)
+      28 px at 116,877: thing 431 (CLOTH, ball 0.0574) through thing 0 (PLAIN, ball 1000000.0000)
+      21 px at 133,869: thing 431 (CLOTH, ball 0.0574) through thing 0 (PLAIN, ball 1000000.0000)
+      20 px at 1330,622: thing 467 (CLOTH, ball 0.0684) through thing 0 (PLAIN, ball 1000000.0000)
+      12 px at 309,577: thing 437 (CLOTH, ball 0.0618) through thing 0 (PLAIN, ball 1000000.0000)
+== inside
+fairy_ring 6 places
+      29 px at 1522,810: thing 594 (WOOD, ball 0.0909) through thing 0 (PLAIN, ball 1000000.0000)
+      29 px at 1533,923: thing 551 (CLOTH, ball 0.0660) through thing 0 (PLAIN, ball 1000000.0000)
+      28 px at 116,877: thing 550 (CLOTH, ball 0.0574) through thing 0 (PLAIN, ball 1000000.0000)
+      21 px at 133,869: thing 550 (CLOTH, ball 0.0574) through thing 0 (PLAIN, ball 1000000.0000)
+      20 px at 1330,622: thing 586 (CLOTH, ball 0.0684) through thing 0 (PLAIN, ball 1000000.0000)
+      12 px at 309,577: thing 556 (CLOTH, ball 0.0618) through thing 0 (PLAIN, ball 1000000.0000)
+== ring
+fairy_ring 7 places
+      29 px at 1522,810: thing 563 (WOOD, ball 0.0909) through thing 0 (PLAIN, ball 1000000.0000)
+      29 px at 1533,923: thing 520 (CLOTH, ball 0.0660) through thing 0 (PLAIN, ball 1000000.0000)
+      28 px at 116,877: thing 519 (CLOTH, ball 0.0574) through thing 0 (PLAIN, ball 1000000.0000)
+      21 px at 133,869: thing 519 (CLOTH, ball 0.0574) through thing 0 (PLAIN, ball 1000000.0000)
+      20 px at 1330,622: thing 555 (CLOTH, ball 0.0684) through thing 0 (PLAIN, ball 1000000.0000)
+      12 px at 309,577: thing 525 (CLOTH, ball 0.0618) through thing 0 (PLAIN, ball 1000000.0000)
+      12 px at 468,536: thing 97 (MUD, ball 0.0750) through thing 0 (PLAIN, ball 1000000.0000)
