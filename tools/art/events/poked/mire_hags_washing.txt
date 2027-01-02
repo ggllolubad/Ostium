@@ -1,6 +1,0 @@
-== before
-mire_hags_washing 0 places
-== shirts
-mire_hags_washing 0 places
-== skin
-mire_hags_washing 0 places
