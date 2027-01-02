@@ -8,7 +8,4 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place34_pilgrim_corpse bash -c 'cd tools/art/events && python3 kit2/place.py pilgrim_corpse 2.4 && bash kit2/poke_states.sh pilgrim_corpse'
-cmd place34_powder_cache bash -c 'cd tools/art/events && python3 kit2/place.py powder_cache 2.4 && bash kit2/poke_states.sh powder_cache'
-cmd place34_barrow_paid_mourner bash -c 'cd tools/art/events && python3 kit2/place.py barrow_paid_mourner 2.4 && bash kit2/poke_states.sh barrow_paid_mourner'
-cmd place34_baths_anointing_room bash -c 'cd tools/art/events && python3 kit2/place.py baths_anointing_room 2.4 && bash kit2/poke_states.sh baths_anointing_room'
+cmd place35_abbess_ghost bash -c 'cd tools/art/events && python3 kit2/place.py abbess_ghost 2.4 && bash kit2/poke_states.sh abbess_ghost'
