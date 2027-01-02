@@ -25,7 +25,7 @@ MISTS = {
 }
 
 # what falls there and was never painted falling (the same numbers as in the lists of room_weather.py: how many, the room it falls in, its way, how wide, colour). Petals lay on the path of the rose walk, and none fell
-FALLS = {"garden_walk": dict(n=38, box=[-6, 8, .05, 4.6, 4.5, 15], fall=[.034, -.054, 0], w=.030, petal=1, col="#eab0ba", a=.9, seed=5, extra=1)}
+FALLS = {"garden_walk": dict(n=64, box=[-6, 8, .05, 4.6, 4.5, 15], fall=[.034, -.054, 0], w=.072, petal=1, col="#eab0ba", a=.9, seed=5, extra=1)}
 
 
 def depth(room):
