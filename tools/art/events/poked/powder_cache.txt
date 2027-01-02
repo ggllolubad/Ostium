@@ -1,9 +1,0 @@
-== before
-powder_cache 2 places
-      69 px at 936,691: thing 80 (PLAIN, ball 0.3000) through thing 0 (ROCK, ball 1000000.0000)
-      18 px at 1137,752: thing 80 (PLAIN, ball 0.3000) through thing 0 (ROCK, ball 1000000.0000)
-== fuse
-powder_cache 1 places
-      16 px at 983,454: thing 15 (ROCK, ball 0.2547) through thing 9 (ROCK, ball 1000000.0000)
-== keg
-powder_cache 0 places
