@@ -32,7 +32,7 @@ def take(c, name):
     if late: print(f'{name}: run {run} is older than what is here, left {len(late)} files'); open(MEM, 'a').write(c + '\n'); return
     if run: seen.update({x: run for x in files if x != 'REMOVED.txt'}); json.dump(seen, open(RUNS, 'w'))
     for x in files:
-        assert '..' not in x.split('/') and x.split('/')[0] in ('assets', 'data', 'art', 'REMOVED.txt'), x
+        assert '..' not in x.split('/') and (x.split('/')[0] in ('assets', 'data', 'art', 'REMOVED.txt') or x.startswith('tools/art/events/poked/')), x
         b = git('cat-file', 'blob', f'{c}:{x}')
         if x == 'REMOVED.txt': [os.remove(os.path.join(into, g)) for g in b.decode().split('\n') if g.startswith(('assets/', 'data/')) and '..' not in g and os.path.exists(os.path.join(into, g))]; continue
         os.makedirs(os.path.dirname(os.path.join(into, x)), exist_ok=True); open(os.path.join(into, x), 'wb').write(b)
