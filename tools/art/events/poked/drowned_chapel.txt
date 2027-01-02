@@ -1,0 +1,10 @@
+== before
+drowned_chapel 2 places
+     573 px at 803,541: thing 9 (GOLD, ball 0.4000) through thing 10 (VOID, ball 0.3600)
+     446 px at 595,535: thing 9 (GOLD, ball 0.4000) through thing 10 (VOID, ball 0.3600)
+== chains
+drowned_chapel 0 places
+== pray
+drowned_chapel 2 places
+     573 px at 803,541: thing 9 (GOLD, ball 0.4000) through thing 10 (VOID, ball 0.3600)
+     446 px at 595,535: thing 9 (GOLD, ball 0.4000) through thing 10 (VOID, ball 0.3600)

@@ -1,6 +1,0 @@
-== before
-baths_scalding_font 0 places
-== cup
-baths_scalding_font 0 places
-== water
-baths_scalding_font 0 places
