@@ -8,8 +8,7 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place32_lantern_keeper bash -c 'cd tools/art/events && python3 kit2/place.py lantern_keeper 2.4 && bash kit2/poke_states.sh lantern_keeper'
-cmd place32_garden_sleeper bash -c 'cd tools/art/events && python3 kit2/place.py garden_sleeper 2.4 && bash kit2/poke_states.sh garden_sleeper'
-cmd place32_towel_cupboard bash -c 'cd tools/art/events && python3 kit2/place.py towel_cupboard 2.4 && bash kit2/poke_states.sh towel_cupboard'
-cmd place32_abbess_ghost bash -c 'cd tools/art/events && python3 kit2/place.py abbess_ghost 2.4 && bash kit2/poke_states.sh abbess_ghost'
-cmd place32_fairy_ring bash -c 'cd tools/art/events && python3 kit2/place.py fairy_ring 2.4 && bash kit2/poke_states.sh fairy_ring'
+cmd place33_ships_galley bash -c 'cd tools/art/events && python3 kit2/place.py ships_galley 2.4 && bash kit2/poke_states.sh ships_galley'
+cmd place33_hag_kettle bash -c 'cd tools/art/events && python3 kit2/place.py hag_kettle 2.4 && bash kit2/poke_states.sh hag_kettle'
+cmd place33_cocooned_knight bash -c 'cd tools/art/events && python3 kit2/place.py cocooned_knight 2.4 && bash kit2/poke_states.sh cocooned_knight'
+cmd place33_pyre_unfinished_saint bash -c 'cd tools/art/events && python3 kit2/place.py pyre_unfinished_saint 2.4 && bash kit2/poke_states.sh pyre_unfinished_saint'
