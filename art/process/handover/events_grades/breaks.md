@@ -590,36 +590,36 @@ A = seen at normal size, B = only when enlarged. Places in stage px of 1600 x 10
 - [ ] ice | cut | 838-920, 978-1000 | the same kind of grey piece is sliced by the lower edge | B
 
 ## silence_tongueless_bell
-- [ ] grave | float | 578-765, 858-962 | the clapper's shaft hangs over the snow with its shadow apart below it, and the ball rests on nothing | A: seen at normal size
-- [ ] all | float | 612-645, 795-918 | the knife stands on the snow on its flat end, with no hole, no piled snow and no shadow | A: seen at normal size
-- [ ] all | join | 655-895, 795-958 | the arms of the vertebrae are loose slabs: several lie apart from the bone they belong to, with a gap | A: seen at normal size
-- [ ] grave | float | 905-1014, 730-780 | the coffin plank sticks out into the air from behind a vertebra, and nothing holds it up | A: seen at normal size
-- [ ] before, grave | join | 765-825, 130-160 | the bell hangs without a crown or loop: its top goes straight into the lashing | B: only when enlarged
-- [ ] all | stray | 365-550, 690-718 | loose black lines run out from the foot of the left rib over the snow and stop | B: only when enlarged
-- [ ] all | stray | 668-736, 622-630 | a loose black dash lies on the snow | B: only when enlarged
+- [ ] grave | float | 578-765, 858-962 | the clapper's shaft hangs over the snow with its shadow apart below it, and the ball rests on nothing | A
+- [ ] all | float | 612-645, 795-918 | the knife stands on the snow on its flat end, with no hole, no piled snow and no shadow | A
+- [ ] all | join | 655-895, 795-958 | the arms of the vertebrae are loose slabs: several lie apart from the bone they belong to, with a gap | A
+- [ ] grave | float | 905-1014, 730-780 | the coffin plank sticks out into the air from behind a vertebra, and nothing holds it up | A
+- [ ] before, grave | join | 765-825, 130-160 | the bell hangs without a crown or loop: its top goes straight into the lashing | B
+- [ ] all | stray | 365-550, 690-718 | loose black lines run out from the foot of the left rib over the snow and stop | B
+- [ ] all | stray | 668-736, 622-630 | a loose black dash lies on the snow | B
 
 ## silence_warm_place
-- [ ] ground | clip | 500-1100, 395-690 | the grass and flowers come up through the blanket that lies over them, as if it had no thickness | A: seen at normal size
-- [ ] ground | clip | 858-962, 448-490 | the mossy mound comes through the blanket: a green patch with a straight edge and a square corner | A: seen at normal size
-- [ ] spade | hand | 915-1050, 262-385 | the wrist of the dead hand is a round knob on a thin neck, and only four fingers are there, no thumb | A: seen at normal size
-- [ ] ground | clip | 590-620, 550-602 | a green, hard-edged scrap of the mound comes through the blanket beside the stripe | B: only when enlarged
-- [ ] before, ground | join | 1186-1222, 440-480 | the spade's handle ends in a round peg on the face of the blade, without a socket | B: only when enlarged
-- [ ] spade | join | 1200-1235, 440-480 | the spade's handle ends blunt beside the corner of the blade, without a socket | B: only when enlarged
-- [ ] all | float | 1366-1380, 568-590 | a small dark splinter stands at the rim of the hole and is attached to nothing | B: only when enlarged
+- [ ] ground | clip | 500-1100, 395-690 | the grass and flowers come up through the blanket that lies over them, as if it had no thickness | A
+- [ ] ground | clip | 858-962, 448-490 | the mossy mound comes through the blanket: a green patch with a straight edge and a square corner | A
+- [ ] spade | hand | 915-1050, 262-385 | the wrist of the dead hand is a round knob on a thin neck, and only four fingers are there, no thumb | A
+- [ ] ground | clip | 590-620, 550-602 | a green, hard-edged scrap of the mound comes through the blanket beside the stripe | B
+- [ ] before, ground | join | 1186-1222, 440-480 | the spade's handle ends in a round peg on the face of the blade, without a socket | B
+- [ ] spade | join | 1200-1235, 440-480 | the spade's handle ends blunt beside the corner of the blade, without a socket | B
+- [ ] all | float | 1366-1380, 568-590 | a small dark splinter stands at the rim of the hole and is attached to nothing | B
 
 ## singing_well
-- [ ] before, faces | hand | 138-200, 320-405 | the wrist of the left arm is a swollen ball, and the thumb is a thin peg that grows out of the wrist and melts into the stone | A: seen at normal size
-- [ ] before, faces | cut | 455-485, 470-510 | of the head behind the left arm only a white scrap is left beside the arm, which cannot be read as a face | A: seen at normal size
-- [ ] before, coin, faces | float | 612-725, 545-718 | the front face lies on the water like a mask: a thick white line runs round it, and no water crosses the skin | A: seen at normal size
-- [ ] stones | hand | 905-1040, 345-495 | the hand shows four fingers; of the thumb there is only a small bump behind the wrist | A: seen at normal size
-- [ ] all | cut | 1295-1318, 618-660 | the purse's cord is a loose piece of stick beside the purse: it stops in the air and does not tie the neck | A: seen at normal size
-- [ ] before, coin, faces | float | 690-830, 470-700 | loose bits of hair lie on the water between the heads and belong to no strand | A: seen at normal size
-- [ ] faces | clip | 1270-1345, 595-665 | the finger ends of the right hand disappear into the purse instead of holding it | B: only when enlarged
-- [ ] before, coin, faces | clip | 636-740, 395-445 | white strands of the old man's hair run across the nose and eye of the fair-haired head | B: only when enlarged
-- [ ] before, coin, faces | join | 965-995, 585-612 | the wounded head's second eyeball hangs as a loose ball beside the skull, not in a socket | B: only when enlarged
-- [ ] stones | float | 490-605, 135-250 | a small block hangs over a dark gap, and nothing under it bears it | B: only when enlarged
-- [ ] stones | float | 625-782, 178-265 | a second block hangs over a dark gap, and nothing under it bears it | B: only when enlarged
-- [ ] coin | clip | 800-862, 600-650 | hair stands up through the lower edge of the chest and the weed on it | B: only when enlarged
+- [ ] before, faces | hand | 138-200, 320-405 | the wrist of the left arm is a swollen ball, and the thumb is a thin peg that grows out of the wrist and melts into the stone | A
+- [ ] before, faces | cut | 455-485, 470-510 | of the head behind the left arm only a white scrap is left beside the arm, which cannot be read as a face | A
+- [ ] before, coin, faces | float | 612-725, 545-718 | the front face lies on the water like a mask: a thick white line runs round it, and no water crosses the skin | A
+- [ ] stones | hand | 905-1040, 345-495 | the hand shows four fingers; of the thumb there is only a small bump behind the wrist | A
+- [ ] all | cut | 1295-1318, 618-660 | the purse's cord is a loose piece of stick beside the purse: it stops in the air and does not tie the neck | A
+- [ ] before, coin, faces | float | 690-830, 470-700 | loose bits of hair lie on the water between the heads and belong to no strand | A
+- [ ] faces | clip | 1270-1345, 595-665 | the finger ends of the right hand disappear into the purse instead of holding it | B
+- [ ] before, coin, faces | clip | 636-740, 395-445 | white strands of the old man's hair run across the nose and eye of the fair-haired head | B
+- [ ] before, coin, faces | join | 965-995, 585-612 | the wounded head's second eyeball hangs as a loose ball beside the skull, not in a socket | B
+- [ ] stones | float | 490-605, 135-250 | a small block hangs over a dark gap, and nothing under it bears it | B
+- [ ] stones | float | 625-782, 178-265 | a second block hangs over a dark gap, and nothing under it bears it | B
+- [ ] coin | clip | 800-862, 600-650 | hair stands up through the lower edge of the chest and the weed on it | B
 - [ ] before | clip | 593, 162 | stone through stone, 392 px | poke
 - [ ] before | clip | 1592, 529 | stone through stone, 359 px | poke
 - [ ] before | clip | 874, 198 | stone through stone, 214 px | poke
@@ -627,11 +627,11 @@ A = seen at normal size, B = only when enlarged. Places in stage px of 1600 x 10
 - [ ] coin | clip | 859, 474 | skin through hair, 125 px | poke
 
 ## sky_scales
-- [ ] all | stray | 495-660, 180-245 | the light on the left end of the beam breaks into square pixel blocks | A: seen at normal size
-- [ ] all | join | 1072-1100, 550-640 | the feather has no quill: its blade ends blunt, and the tuft of down lies apart from it in the pan | B: only when enlarged
-- [ ] all | clip | 790-820, 120-172 | the lowest link of the chain is sunk in the plate of the beam: there is no eye or hole that it goes through | B: only when enlarged
-- [ ] before, pan | float | 855-905, 905-960 | the coins beside the purse have their shadow apart from them lower down | B: only when enlarged
-- [ ] all | float | 803-842, 792-802 | a thin slab lies loose behind the edge of the paving, over the drop | B: only when enlarged
+- [ ] all | stray | 495-660, 180-245 | the light on the left end of the beam breaks into square pixel blocks | A
+- [ ] all | join | 1072-1100, 550-640 | the feather has no quill: its blade ends blunt, and the tuft of down lies apart from it in the pan | B
+- [ ] all | clip | 790-820, 120-172 | the lowest link of the chain is sunk in the plate of the beam: there is no eye or hole that it goes through | B
+- [ ] before, pan | float | 855-905, 905-960 | the coins beside the purse have their shadow apart from them lower down | B
+- [ ] all | float | 803-842, 792-802 | a thin slab lies loose behind the edge of the paving, over the drop | B
 - [ ] before | clip | 439, 646 | brass through brass, 72 px | poke
 - [ ] before | clip | 484, 644 | brass through brass, 71 px | poke
 - [ ] before | clip | 393, 646 | brass through brass, 69 px | poke
@@ -639,93 +639,93 @@ A = seen at normal size, B = only when enlarged. Places in stage px of 1600 x 10
 - [ ] purse | clip | 1113, 572 | brass through brass, 89 px | poke
 
 ## sky_unfinished_chord
-- [ ] before, choir | join | 1165-1240, 690-760 | front statue: the forearm of the lower hand ends in a round peg that lies over the heel of the hand, so that the wrist does not run into the hand | A: seen at normal size
-- [ ] sixth | cut | 865-910, 965-992 | the second fallen forearm ends in a smooth round peg, not in a break like the stumps | B: only when enlarged
-- [ ] all | join | 405-465, 560-615 | dark statue: the raised hand stands in the mouth of the sleeve with a dark gap round it and no wrist | B: only when enlarged
-- [ ] all | stray | 1180-1240, 365-490 | the inner edge of the front statue's wing goes down in square steps beside the head | B: only when enlarged
+- [ ] before, choir | join | 1165-1240, 690-760 | front statue: the forearm of the lower hand ends in a round peg that lies over the heel of the hand, so that the wrist does not run into the hand | A
+- [ ] sixth | cut | 865-910, 965-992 | the second fallen forearm ends in a smooth round peg, not in a break like the stumps | B
+- [ ] all | join | 405-465, 560-615 | dark statue: the raised hand stands in the mouth of the sleeve with a dark gap round it and no wrist | B
+- [ ] all | stray | 1180-1240, 365-490 | the inner edge of the front statue's wing goes down in square steps beside the head | B
 
 ## spire_astronomers_supper
-- [ ] all | hand | 605-645, 295-340 | the hand that pours is a lump without fingers that only touches the belly of the jug; nobody holds the handle | A: seen at normal size
-- [ ] before, bowl | clip | 745-775, 340-425 | the wine stream breaks off in the air, and its lower pieces lie in front of the cup and its stem, not in the cup | A: seen at normal size
-- [ ] silver | float | 745-775, 340-425 | the wine hangs in the air as separate stiff red rods, and the last drops hang beside the rim of the white cup, not over it | A: seen at normal size
-- [ ] all | join | 1195-1390, 400-620 | the arm that the red-haired man lifts comes out of a ball at the shoulder: no upper arm joins the sleeve to it | A: seen at normal size
-- [ ] before, bowl | cut | 205-325, 690-755 | the blue man's belt stops in a point in the middle of his belly | A: seen at normal size
-- [ ] all | cut | 1060-1145, 500-612 | the man in purple ends below in a round bag without legs, and no chair is under him | A: seen at normal size
-- [ ] before, bowl | cut | 300-365, 710-895 | the blue man's coat stops in a wavy edge at the table, with no thigh that goes on under the cloth | B: only when enlarged
-- [ ] all | clip | 895-940, 440-470 | the rim of the purple man's bowl ends in a sharp tip that runs over the hand holding it | B: only when enlarged
-- [ ] all | stray | 900-925, 388-405 | a white hard-edged scrap hangs under the purple man's cuff | B: only when enlarged
+- [ ] all | hand | 605-645, 295-340 | the hand that pours is a lump without fingers that only touches the belly of the jug; nobody holds the handle | A
+- [ ] before, bowl | clip | 745-775, 340-425 | the wine stream breaks off in the air, and its lower pieces lie in front of the cup and its stem, not in the cup | A
+- [ ] silver | float | 745-775, 340-425 | the wine hangs in the air as separate stiff red rods, and the last drops hang beside the rim of the white cup, not over it | A
+- [ ] all | join | 1195-1390, 400-620 | the arm that the red-haired man lifts comes out of a ball at the shoulder: no upper arm joins the sleeve to it | A
+- [ ] before, bowl | cut | 205-325, 690-755 | the blue man's belt stops in a point in the middle of his belly | A
+- [ ] all | cut | 1060-1145, 500-612 | the man in purple ends below in a round bag without legs, and no chair is under him | A
+- [ ] before, bowl | cut | 300-365, 710-895 | the blue man's coat stops in a wavy edge at the table, with no thigh that goes on under the cloth | B
+- [ ] all | clip | 895-940, 440-470 | the rim of the purple man's bowl ends in a sharp tip that runs over the hand holding it | B
+- [ ] all | stray | 900-925, 388-405 | a white hard-edged scrap hangs under the purple man's cuff | B
 - [ ] bowl | clip | 1528, 496 | wood through wood, 260 px | poke
 - [ ] bowl | clip | 1267, 376 | skin through hair, 146 px | poke
 - [ ] bowl | clip | 876, 736 | plain through iron, 88 px | poke
 
 ## spire_late_arrival
-- [ ] before, bare, prints | hand | 655-722, 536-610 | the fist that carries the lantern is a lump: no fingers go round the handle, which goes into a hole in it | A: seen at normal size
-- [ ] all | stray | 288-530, 230-830 | a slanting strip with a broken line beside it runs across the pillar and over its joints, and belongs to nothing | A: seen at normal size
-- [ ] before, lamp, prints | stray | 1048-1135, 603-658 | a white splinter stands on the step and a long blue shadow goes from it, with no thing there that could cast it | A: seen at normal size
-- [ ] lamp | stray | 680-730, 685-738 | a flame-shaped, hard-edged light patch lies on the outside of the lantern's metal roof | A: seen at normal size
-- [ ] bare | clip | 1045-1060, 632-660 | the white splinter stands in the air over the hollow of the footprint | B: only when enlarged
-- [ ] lamp | float | 663-742, 790-828 | the lantern has no contact shadow on the step | B: only when enlarged
-- [ ] all | stray | 550-1290, 440-610 | the front edges of the treads are rows of white pixel steps | B: only when enlarged
+- [ ] before, bare, prints | hand | 655-722, 536-610 | the fist that carries the lantern is a lump: no fingers go round the handle, which goes into a hole in it | A
+- [ ] all | stray | 288-530, 230-830 | a slanting strip with a broken line beside it runs across the pillar and over its joints, and belongs to nothing | A
+- [ ] before, lamp, prints | stray | 1048-1135, 603-658 | a white splinter stands on the step and a long blue shadow goes from it, with no thing there that could cast it | A
+- [ ] lamp | stray | 680-730, 685-738 | a flame-shaped, hard-edged light patch lies on the outside of the lantern's metal roof | A
+- [ ] bare | clip | 1045-1060, 632-660 | the white splinter stands in the air over the hollow of the footprint | B
+- [ ] lamp | float | 663-742, 790-828 | the lantern has no contact shadow on the step | B
+- [ ] all | stray | 550-1290, 440-610 | the front edges of the treads are rows of white pixel steps | B
 
 ## star_chart
-- [ ] before, chart, frame | float | 308-432, 540-615 | the candle dish hangs above the table with its shadow away below it | B: only when enlarged
-- [ ] all | float | 1080-1160, 622-755 | the quill touches only the frame with its tip: the rest stands up in the air, and nothing holds it | B: only when enlarged
-- [ ] frame | float | 460-494, 880-912 | the loose screw hangs above its own shadow | B: only when enlarged
-- [ ] all | join | 310-432, 538-580 | the rim of the candle dish is open behind the candle, and its handle is a loose wedge | B: only when enlarged
-- [ ] all | float | 352-425, 655-797 | the dividers have no contact shadow on the sloping table | B: only when enlarged
+- [ ] before, chart, frame | float | 308-432, 540-615 | the candle dish hangs above the table with its shadow away below it | B
+- [ ] all | float | 1080-1160, 622-755 | the quill touches only the frame with its tip: the rest stands up in the air, and nothing holds it | B
+- [ ] frame | float | 460-494, 880-912 | the loose screw hangs above its own shadow | B
+- [ ] all | join | 310-432, 538-580 | the rim of the candle dish is open behind the candle, and its handle is a loose wedge | B
+- [ ] all | float | 352-425, 655-797 | the dividers have no contact shadow on the sloping table | B
 - [ ] before | clip | 765, 528 | wood through paper, 1109 px | poke
 - [ ] before | clip | 585, 508 | wood through paper, 569 px | poke
 - [ ] before | clip | 777, 546 | wood through paper, 277 px | poke
 
 ## starving_survivor
-- [ ] before | hand | 480-578, 545-800 | the knife is not held: the blade stands beside the fist, the thumb is a straight peg, and the knob of the handle comes out below on another line | A: seen at normal size
-- [ ] him | join | 975-1042, 345-455 | the chest sticks out in a point beside the sleeve, and under it is a black hole between ribs, arm and knee | A: seen at normal size
-- [ ] food | clip | 1180-1330, 450-638 | the sleeve hangs as loose flaps on both sides of the left arm: the bare forearm comes out between them and ends in a stump-like elbow, with no upper arm | A: seen at normal size
-- [ ] food | join | 695-765, 428-475 | the bare upper arm is pushed into the shoulder like a tube into a sleeve, with a hard ring round it | A: seen at normal size
-- [ ] all | join | 835-1035, 545-655 | the ribs end below in a cut edge like a shell, and the belly under it is a separate block | A: seen at normal size
-- [ ] food | hand | 925-960, 443-505 | the fingers under the loaf are short spikes | A: seen at normal size
-- [ ] all | cut | 818-1000, 620-692 | the rope belt ends in a point on the cloth and does not go round the waist | A: seen at normal size
-- [ ] all | stray | 1030-1105, 788-815 | the skin changes from light to grey along an edge above the right ankle, like the top of a sock | A: seen at normal size
-- [ ] him | cut | 890-948, 560-735 | the run of blood stops on the belly above the belt, and a wide red patch starts below the belt without touching it | A: seen at normal size
-- [ ] him | join | 635-692, 395-442 | a hard seam goes round the bare upper arm where it meets the shoulder | B: only when enlarged
-- [ ] him | clip | 685-1075, 890-1000 | the pool of blood lies over some straws and under others, and straws end in the middle of it | B: only when enlarged
-- [ ] him | float | 1275-1462, 700-778 | the open hand hangs over the floor without a contact shadow | B: only when enlarged
+- [ ] before | hand | 480-578, 545-800 | the knife is not held: the blade stands beside the fist, the thumb is a straight peg, and the knob of the handle comes out below on another line | A
+- [ ] him | join | 975-1042, 345-455 | the chest sticks out in a point beside the sleeve, and under it is a black hole between ribs, arm and knee | A
+- [ ] food | clip | 1180-1330, 450-638 | the sleeve hangs as loose flaps on both sides of the left arm: the bare forearm comes out between them and ends in a stump-like elbow, with no upper arm | A
+- [ ] food | join | 695-765, 428-475 | the bare upper arm is pushed into the shoulder like a tube into a sleeve, with a hard ring round it | A
+- [ ] all | join | 835-1035, 545-655 | the ribs end below in a cut edge like a shell, and the belly under it is a separate block | A
+- [ ] food | hand | 925-960, 443-505 | the fingers under the loaf are short spikes | A
+- [ ] all | cut | 818-1000, 620-692 | the rope belt ends in a point on the cloth and does not go round the waist | A
+- [ ] all | stray | 1030-1105, 788-815 | the skin changes from light to grey along an edge above the right ankle, like the top of a sock | A
+- [ ] him | cut | 890-948, 560-735 | the run of blood stops on the belly above the belt, and a wide red patch starts below the belt without touching it | A
+- [ ] him | join | 635-692, 395-442 | a hard seam goes round the bare upper arm where it meets the shoulder | B
+- [ ] him | clip | 685-1075, 890-1000 | the pool of blood lies over some straws and under others, and straws end in the middle of it | B
+- [ ] him | float | 1275-1462, 700-778 | the open hand hangs over the floor without a contact shadow | B
 - [ ] before | clip | 979, 279 | skin through hair, 93 px | poke
 
 ## steam_vent
-- [ ] pot | clip | 940-995, 800-825 | the red cloth goes through the wall of the bowl and lies inside it on the food | A: seen at normal size
-- [ ] all | join | 612-752, 0-72 | the three spearheads do not sit on their shafts: each stands on a thin point over a flat shaft end | A: seen at normal size
-- [ ] all | cut | 612-752, 0-40 | the points of the spearheads are sliced off by the upper edge of the picture | A: seen at normal size
-- [ ] all | stray | 922-985, 692-735 | the red cloth ends at its upper corner in a crushed knot of sharp splinters | A: seen at normal size
-- [ ] before, pot | cut | 480-552, 890-952 | the turned-back blanket ends in a flat sawn end like a board | A: seen at normal size
-- [ ] all | stray | 600-840, 565-672 | two dotted, broken double lines lie in the glowing ice | A: seen at normal size
-- [ ] all | stray | 325-400, 930-1000 | a saw-toothed edge of shadow lies on the ice under the hide | B: only when enlarged
-- [ ] all | float | 1030-1228, 560-622 | the back pair of boots stands off its shadow, and one toe runs into the other boot | B: only when enlarged
+- [ ] pot | clip | 940-995, 800-825 | the red cloth goes through the wall of the bowl and lies inside it on the food | A
+- [ ] all | join | 612-752, 0-72 | the three spearheads do not sit on their shafts: each stands on a thin point over a flat shaft end | A
+- [ ] all | cut | 612-752, 0-40 | the points of the spearheads are sliced off by the upper edge of the picture | A
+- [ ] all | stray | 922-985, 692-735 | the red cloth ends at its upper corner in a crushed knot of sharp splinters | A
+- [ ] before, pot | cut | 480-552, 890-952 | the turned-back blanket ends in a flat sawn end like a board | A
+- [ ] all | stray | 600-840, 565-672 | two dotted, broken double lines lie in the glowing ice | A
+- [ ] all | stray | 325-400, 930-1000 | a saw-toothed edge of shadow lies on the ice under the hide | B
+- [ ] all | float | 1030-1228, 560-622 | the back pair of boots stands off its shadow, and one toe runs into the other boot | B
 
 ## stopped_clock
-- [ ] all | float | 550-805, 262-815 | the ice on the brass ring is a row of loose bone-like pieces with gaps between them, stuck on the slope without hanging from anything | A: seen at normal size
-- [ ] back, fwd | cut | 1038-1188, 982-1000 | the fallen pieces of ice are sliced by the lower edge of the picture, so that they cannot be read | B: only when enlarged
-- [ ] before | clip | 872-925, 135-250 | the tip of the long hand lies over the lump of ice while the numeral behind it is inside the ice, so that the hand runs through it | B: only when enlarged
-- [ ] all | cut | 385-540, 708-842 | the light frond on the wall is cut off straight at the joint between the stones | B: only when enlarged
+- [ ] all | float | 550-805, 262-815 | the ice on the brass ring is a row of loose bone-like pieces with gaps between them, stuck on the slope without hanging from anything | A
+- [ ] back, fwd | cut | 1038-1188, 982-1000 | the fallen pieces of ice are sliced by the lower edge of the picture, so that they cannot be read | B
+- [ ] before | clip | 872-925, 135-250 | the tip of the long hand lies over the lump of ice while the numeral behind it is inside the ice, so that the hand runs through it | B
+- [ ] all | cut | 385-540, 708-842 | the light frond on the wall is cut off straight at the joint between the stones | B
 - [ ] before | clip | 878, 988 | stone through stone, 908 px | poke
 
 ## storm_capacitor
-- [ ] copper | stray | 862-942, 396-434 | a pale, square-edged block sits on top of the cloud round the end of the rod | A: seen at normal size
-- [ ] jar | cut | 785-805, 745-800 | the flash in front begins in the middle of the copper's outside and comes from nothing | A: seen at normal size
-- [ ] jar | cut | 795-985, 540-662 | the flashes inside the broken jar stop in blunt, thick ends in the air | A: seen at normal size
-- [ ] jar | stray | 276-308, 118-132 | a loose white dash hangs on the wall, far from every flash | B: only when enlarged
-- [ ] jar | clip | 678-772, 815-995 | the lid that fell off runs into the corner of the wooden platform | B: only when enlarged
+- [ ] copper | stray | 862-942, 396-434 | a pale, square-edged block sits on top of the cloud round the end of the rod | A
+- [ ] jar | cut | 785-805, 745-800 | the flash in front begins in the middle of the copper's outside and comes from nothing | A
+- [ ] jar | cut | 795-985, 540-662 | the flashes inside the broken jar stop in blunt, thick ends in the air | A
+- [ ] jar | stray | 276-308, 118-132 | a loose white dash hangs on the wall, far from every flash | B
+- [ ] jar | clip | 678-772, 815-995 | the lid that fell off runs into the corner of the wooden platform | B
 
 ## tide_shrine
-- [ ] bowl | hand | 660-880, 455-545 | both hands of the statue show only a thumb and two fingers, and the left thumb is a peg set on the wrist | A: seen at normal size
-- [ ] all | cut | 1056-1086, 168-252 | a single leaf of weed with a flat cut lower end is stuck to the edge of the niche: no stalk, nothing that it hangs from | A: seen at normal size
-- [ ] all | cut | 160-235, 10-60 | the long weed on the left begins with a straight cut end on the wall and hangs from nothing | A: seen at normal size
-- [ ] all | cut | 1165-1196, 250-338 | the little metal hand beside the niche is sliced by the edge of the pillar, so that half of it is missing | A: seen at normal size
-- [ ] before | join | 830-892, 540-620 | the black stream does not start at its own drop on the rim: the drop sits to the right, and the stream begins beside it under the bowl | B: only when enlarged
-- [ ] all | clip | 515-600, 853-945 | the oars stand upright in the toy boat and go through its bottom, and nothing holds them | B: only when enlarged
-- [ ] all | join | 1138-1350, 215-480 | the cords of the metal gifts end in the air beside the anchor, hands, heart and mask and are not tied to them | B: only when enlarged
-- [ ] all | clip | 440-470, 38-74 | a scrap of green with square edges sticks out behind the arch stone | B: only when enlarged
-- [ ] all | stray | 1015-1090, 140-765 | a row of white pixel steps runs down the edge between niche and pillar | B: only when enlarged
+- [ ] bowl | hand | 660-880, 455-545 | both hands of the statue show only a thumb and two fingers, and the left thumb is a peg set on the wrist | A
+- [ ] all | cut | 1056-1086, 168-252 | a single leaf of weed with a flat cut lower end is stuck to the edge of the niche: no stalk, nothing that it hangs from | A
+- [ ] all | cut | 160-235, 10-60 | the long weed on the left begins with a straight cut end on the wall and hangs from nothing | A
+- [ ] all | cut | 1165-1196, 250-338 | the little metal hand beside the niche is sliced by the edge of the pillar, so that half of it is missing | A
+- [ ] before | join | 830-892, 540-620 | the black stream does not start at its own drop on the rim: the drop sits to the right, and the stream begins beside it under the bowl | B
+- [ ] all | clip | 515-600, 853-945 | the oars stand upright in the toy boat and go through its bottom, and nothing holds them | B
+- [ ] all | join | 1138-1350, 215-480 | the cords of the metal gifts end in the air beside the anchor, hands, heart and mask and are not tied to them | B
+- [ ] all | clip | 440-470, 38-74 | a scrap of green with square edges sticks out behind the arch stone | B
+- [ ] all | stray | 1015-1090, 140-765 | a row of white pixel steps runs down the edge between niche and pillar | B
 - [ ] before | clip | 1052, 44 | stone through stone, 642 px | poke
 - [ ] bowl | clip | 737, 924 | stone through stone, 796 px | poke
 
@@ -736,17 +736,17 @@ A = seen at normal size, B = only when enlarged. Places in stage px of 1600 x 10
 - [x] all | stray | 508-730, 533-686 | an ink line between the nest and its own hanging corner | B
 
 ## unburnt_relic
-- [ ] before, rosary | float | 740-945, 690-792 | the wrist ends in a rounded stump that stands on top of the ash, with its shadow apart from it on the left: it does not come out of the ash | A: seen at normal size
-- [ ] before | stray | 740-925, 560-682 | the shadows of the beads are black leaf-shaped spikes on the back of the hand, and they bite holes into the lower row of beads | A: seen at normal size
-- [ ] before, rosary | stray | 778-915, 430-503 | four small torn nicks with pale edges stand in a row on the knuckles | B: only when enlarged
-- [ ] rosary | stray | 668-695, 268-308 | the edge of the first finger has hard steps | B: only when enlarged
-- [ ] all | join | 906-985, 345-418 | the chain does not go round the post: its last link hangs loose in front of the left edge | B: only when enlarged
-- [ ] all | stray | 1083-1106, 946-972 | an outlined white diamond lies on the ash | B: only when enlarged
-- [ ] all | stray | 1160-1460, 645-760 | a second loose black outline runs beside the edge of the ash heap | B: only when enlarged
+- [ ] before, rosary | float | 740-945, 690-792 | the wrist ends in a rounded stump that stands on top of the ash, with its shadow apart from it on the left: it does not come out of the ash | A
+- [ ] before | stray | 740-925, 560-682 | the shadows of the beads are black leaf-shaped spikes on the back of the hand, and they bite holes into the lower row of beads | A
+- [ ] before, rosary | stray | 778-915, 430-503 | four small torn nicks with pale edges stand in a row on the knuckles | B
+- [ ] rosary | stray | 668-695, 268-308 | the edge of the first finger has hard steps | B
+- [ ] all | join | 906-985, 345-418 | the chain does not go round the post: its last link hangs loose in front of the left edge | B
+- [ ] all | stray | 1083-1106, 946-972 | an outlined white diamond lies on the ash | B
+- [ ] all | stray | 1160-1460, 645-760 | a second loose black outline runs beside the edge of the ash heap | B
 
 ## wreck_hold
-- [ ] before, brig | float | 1062-1362, 418-664 | the big torn bale hangs over the water: its round underside is free, with no waterline and no reflection as the left bale has | A: seen at normal size
-- [ ] before, brig | float | 965-1197, 318-466 | the upper bale rests only with its left end on the one below; the rest hangs in the air | A: seen at normal size
-- [ ] before, brig | cut | 1060-1296, 568-665 | the dark red cloth comes out from behind the lid of the box and stops in a stiff point in the air | A: seen at normal size
-- [ ] before, cargo | hand | 628-790, 368-452 | the prisoner's hands hold no bar: the fingers stop beside the bars, and the left wrist is pinched to a point where a bar crosses it | B: only when enlarged
-- [ ] before, brig | float | 1078-1096, 858-896 | the last loose tooth stands upright on the edge of the crate, half over it, and its shadow falls lower down | B: only when enlarged
+- [ ] before, brig | float | 1062-1362, 418-664 | the big torn bale hangs over the water: its round underside is free, with no waterline and no reflection as the left bale has | A
+- [ ] before, brig | float | 965-1197, 318-466 | the upper bale rests only with its left end on the one below; the rest hangs in the air | A
+- [ ] before, brig | cut | 1060-1296, 568-665 | the dark red cloth comes out from behind the lid of the box and stops in a stiff point in the air | A
+- [ ] before, cargo | hand | 628-790, 368-452 | the prisoner's hands hold no bar: the fingers stop beside the bars, and the left wrist is pinched to a point where a bar crosses it | B
+- [ ] before, brig | float | 1078-1096, 858-896 | the last loose tooth stands upright on the edge of the crate, half over it, and its shadow falls lower down | B
