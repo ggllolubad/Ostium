@@ -1,0 +1,10 @@
+== before
+flooded_armory 1 places
+      27 px at 1179,439: thing 46 (IRON, ball 0.5000) through thing 81 (IRON, ball 0.0160)
+== deep
+flooded_armory 1 places
+      27 px at 1179,439: thing 46 (IRON, ball 0.5000) through thing 81 (IRON, ball 0.0160)
+== dry
+flooded_armory 2 places
+     134 px at 919,111: thing 27 (WOOD, ball 0.1418) through thing 29 (CLOTH, ball 0.2400)
+      27 px at 1179,439: thing 36 (IRON, ball 0.5000) through thing 71 (IRON, ball 0.0160)
