@@ -47,7 +47,7 @@ All 70 are built from models, so everything is asked of the model. For a room th
 | **Posts in still water** (the Mere): their mirror is reckoned, not painted | `mirror=`, `stand=` in `room_move.py` | `mirrored()`, `footed()` in `room_move.gdshaderinc` |
 | Lead on the foundry roof, toned down once; single pale pieces: `room_tone.py shards` | `room_tone.py` | |
 | Rain knows what it strikes (`struck()` in `room_move.py`): none under a roof, splashes on what stands there | | `room_weather.gdshader` |
-Order for a room that is drawn again: take it out of `room_hangs.json`, `room_fires.json`, then `room_weather.py`, `room_plate.py`, `room_sea.py` (coast), `room_hang.py`, `room_wheel.py` (roof), `room_sky.py`, `room_move.py`, an import, `tests/room_alive_test.gd`. After `room_sea.py` on the beach: `room_sea.py mend`; after `room_hang.py` in the chapel: `room_hang.py longer`.
+Order for a room that is drawn again: take it out of `room_hangs.json`, `room_fires.json`, then `room_weather.py`, `room_plate.py`, `room_sea.py` (coast), `room_hang.py`, `room_wheel.py` (roof), `room_sky.py`, `room_move.py`, an import, `tests/room_alive_test.gd`. Last of all `room_mist.py <room>` (veils and petals). After `room_sea.py` on the beach: `room_sea.py mend`, then `room_sea.py spars`; after `room_hang.py` in the chapel: `room_hang.py longer`.
 Vulkan works here: `VK_ICD_FILENAMES=/opt/lavapipe/lvp_icd.json film.sh room <name> 1 <rooms> "" "--rendering-driver vulkan"`.
 Film: `film.sh room <name> <seconds> <room,room>`. OSTIUM_STILL=1 shows a room as painted. **If the art branch draws a room again, its painted rain and flames come back: run the three tools for it.**
 

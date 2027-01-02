@@ -125,15 +125,17 @@ vec3 lying(vec3 c, vec3 calm, vec2 rp, float cov, float lit) {
 	// a lamp in stirred water is no picture of a lamp: it is a trail of broken pieces that lie flat, each pushed a little to one side, some long, some hardly there; they open, close and drift,
 	// closest under the lamp and thinner toward us. Dimmer than the lamp itself
 	if (lamps) {
-		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), y_ = (rp.y > 440.0 ? sqrt(rp.y - 300.0) * 6.6 : rp.y / (4.3 * sqrt(near_))) + 0.55 * smoothstep(1.1, 0.5, near_) * (textureLod(ripples, vec2(rp.x / (70.0 * near_) + now * 0.03, now * 0.05), 3.5).b - 0.5) - now * 0.22, rung = floor(y_), fr_ = fract(y_);
+		float near_ = clamp((rp.y - 300.0) / 200.0, 0.10, 1.6), y_ = (rp.y > 440.0 ? sqrt(rp.y - 300.0) * 4.6 : rp.y / (4.3 * sqrt(near_))) + 0.55 * smoothstep(1.1, 0.5, near_) * (textureLod(ripples, vec2(rp.x / (70.0 * near_) + now * 0.03, now * 0.05), 3.5).b - 0.5) - now * 0.22, rung = floor(y_), fr_ = fract(y_);
 		float r1_ = chance(vec2(rung, 3.0)), r2_ = chance(vec2(rung, 7.0)), push = (2.2 + near_ * 7.0) * (1.4 * (r2_ - 0.5) + 0.6 * sin(now * (0.7 + r1_) + r2_ * 40.0)), here_ = 0.5 + 0.5 * sin(now * (0.9 + 1.2 * r1_) + r2_ * 40.0);
 		// (close to us the first measure stood nearly still from row to row, and a dash grew as tall as a hand and slanted)
 		float l_ = texture(move_map, (rp + vec2(push, 0.0)) / vec2(1480.0, 624.0)).b;
 		if (l_ > 0.30) {
 			float nr_ = clamp((rp.y - (fr_ - 0.5) * 4.3 * sqrt(near_) - 300.0) / 200.0, 0.10, 1.6);      // (one measure for the whole rung: taken anew for each row it drew the dashes out slantwise, like scratches)
-			float side = texture(ripples, vec2(rp.x / (46.0 * nr_) + rung * 0.37 + now * 0.05, rung * 0.61)).b, thin_ = 0.20 + 0.26 * r1_;      // no two as thick, and each thins out to its ends
-			float a_ = smoothstep(0.44, 0.66, l_ * 0.80 + 0.06 - 0.30 * r1_ + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5) + 1.1 * (texture(ripples, vec2(rp.x / (17.0 * nr_) + rung * 0.73, rung * 0.29 + now * 0.07)).b - 0.5)), body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, 0.25));
-			w += lamp * a_ * body_ * (0.16 + 0.50 * l_ * l_) + lamp * 0.045 * smoothstep(0.34, 1.0, l_);
+			float long_ = mix(1.0, 3.2, smoothstep(0.55, 0.85, nr_));      // (close to us long strokes: cut as fine as far off they were a bar code)
+			float side = texture(ripples, vec2(rp.x / (46.0 * nr_ * long_) + rung * 0.37 + now * 0.05, rung * 0.61)).b, thin_ = 0.20 + 0.26 * r1_;      // no two as thick, and each thins out to its ends
+			float l_far = 0.0; for (int k_ = -3; k_ < 4; k_++) { l_far += texture(move_map, (rp + vec2(push + 3.6 * float(k_), 0.0)) / vec2(1480.0, 624.0)).b * (1.0 - 0.22 * abs(float(k_))) / 4.36; }      // (its own edge is a hard one: looked at a little blurred, so that the strokes run out)
+			float a_ = smoothstep(0.44, 0.66, l_ * 0.80 + 0.06 - 0.30 * r1_ + 0.30 * (here_ - 0.5) + 0.62 * (side - 0.5) + 1.1 * (texture(ripples, vec2(rp.x / (17.0 * nr_ * long_) + rung * 0.73, rung * 0.29 + now * 0.07)).b - 0.5)); a_ = mix(a_, smoothstep(0.16 + 0.22 * r2_, 0.98, l_far * (0.72 + 0.50 * here_) + 0.45 * (side - 0.5)) * smoothstep(0.20, 0.45, here_), smoothstep(0.55, 0.85, nr_)); float body_ = smoothstep(thin_ + 0.16, thin_ - 0.06, abs(fr_ - 0.5) / max(a_, mix(0.25, 0.04, smoothstep(0.55, 0.85, nr_))));
+			w += lamp * a_ * body_ * mix(1.0, 0.45 + 0.55 * here_, smoothstep(0.55, 0.85, nr_)) * (0.16 + 0.50 * l_ * l_) + lamp * 0.045 * smoothstep(0.34, 1.0, l_);
 		}
 	}
 	// foam: long threads and flecks that go with the water, thickest under the fall, gathered along the shores

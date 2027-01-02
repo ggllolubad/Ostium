@@ -24,6 +24,9 @@ MISTS = {
     "stair": [M([0, 400], [560, 940], [400, 1130], 5., [0, 0], [64, 1], 2, .36, (.22, .22, .02, .35))],
 }
 
+# what falls there and was never painted falling (the same numbers as in the lists of room_weather.py: how many, the room it falls in, its way, how wide, colour). Petals lay on the path of the rose walk, and none fell
+FALLS = {"garden_walk": dict(n=38, box=[-6, 8, .05, 4.6, 4.5, 15], fall=[.034, -.054, 0], w=.034, col="#eab0ba", a=.9, seed=5, extra=1)}
+
 
 def depth(room):
     """a room whose map says nothing of how far off things are (nothing had asked before): its model is asked now, and what stands nearer hides the veil"""
@@ -35,14 +38,14 @@ def depth(room):
 
 
 def main():
-    for room in sys.argv[1:] or MISTS:
-        if os.path.exists(f"{R}assets/art/rooms/{room}_move.webp") or any(m.get("deep") for m in MISTS[room]): depth(room)
+    for room in sys.argv[1:] or sorted({*MISTS, *FALLS}):
+        if os.path.exists(f"{R}assets/art/rooms/{room}_move.webp") or any(m.get("deep") for m in MISTS.get(room, [])): depth(room)
         im = np.array(Image.open(f"{R}assets/art/rooms/{room}_far.webp").convert("RGB").resize((1480, 480), Image.BOX)).astype(float) / 255; out = []
-        for m in MISTS[room]:
+        for m in MISTS.get(room, []):
             m = dict(m); y0, y1 = m["rows"]; ys = np.linspace(y0 + 3, min(y1, 479) - 3, 40).astype(int); px = []
             for y in ys: v = (y - y0) / (y1 - y0); a, b = [m["top"][i] * (1 - v) + m["foot"][i] * v for i in (0, 1)]; w = b - a; px.append(im[y, int(max(a + .25 * w, 0)):int(min(b - .25 * w, 1480))])
             px = np.concatenate(px); l = px.mean(1); o = px[np.argsort(l)]; n = len(o); m.setdefault("pale", [round(float(v), 3) for v in np.minimum(o[int(.80 * n):int(.97 * n)].mean(0) * 1.10, 1)]); m.setdefault("dark", [round(float(v), 3) for v in o[int(.10 * n):int(.35 * n)].mean(0) * .92]); out.append(m)
-        p = f"{R}data/rooms/{room}_move.json"; d = json.load(open(p)) if os.path.exists(p) else dict(room=room, made_by="tools/art/room_mist.py"); d["mist"] = out; json.dump(d, open(p, "w"), separators=(",", ":")); print(room, [(m["pale"], m["dark"]) for m in out])
+        p = f"{R}data/rooms/{room}_move.json"; d = json.load(open(p)) if os.path.exists(p) else dict(room=room, made_by="tools/art/room_mist.py"); out and d.update(mist=out); room in FALLS and d.update(falling=[f for f in d.get("falling", []) if not f.get("extra")] + [FALLS[room]]); json.dump(d, open(p, "w"), separators=(",", ":")); print(room, [(m["pale"], m["dark"]) for m in out])
 
 
 if __name__ == "__main__": main()

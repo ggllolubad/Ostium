@@ -108,8 +108,8 @@ vec4 look(vec2 at_, vec4 pl, float unit, out float edge) {
 		if (awash > 0.0) { float keep = awash > 20.0 ? 8.0 : 0.0; cover = min(cover * mix(1.0, smoothstep(keep, keep + 1.5, behind), rocks) + smoothstep(-awash, -0.2 * awash, behind) * surf, 1.0); }      // (added, not the larger of the two: where the one goes over into the other half of each was left, and the bare ground shone through in pale dashes. a wave does not slap up a rock in patches: it swells over its foot. Over 20: what stands in the sea keeps the edge the painter gave it, the water never climbs it)
 		float lip_ = 0.0;
 		if (awash > 20.0) {      // the water laps up and down the wood that stands in it, each at its own moment, with a thin light edge
-			float fz = dot(min(far4, vec4(300.0)), wt), up = 1.2 + ray.y * fz - level - 0.02 - 0.045 * hump(vec2(ray.x * fz * 2.6, now * 0.55), 0.0) - 0.022 * hump(vec2(ray.x * fz * 7.0 + 4.0, now * 1.1), 0.0), on_ = step(fz, 17.0) * step(12.5, fz);
-			cover = max(cover, on_ * smoothstep(0.02, -0.02, up)); lip_ = on_ * smoothstep(0.045, 0.0, abs(up)) * smoothstep(-0.5, 0.3, hump(vec2(ray.x * fz * 5.0, now * 0.4), 0.0)) * (1.0 - smoothstep(0.05, 0.14, w.h));      // (not through a wave that stands before it)
+			float fz = dot(min(far4, vec4(300.0)), wt), up = 1.2 + ray.y * fz - level - 0.02 - 0.045 * hump(vec2(ray.x * fz * 2.6, now * 0.55), 0.0) - 0.022 * hump(vec2(ray.x * fz * 7.0 + 4.0, now * 1.1), 0.0), on_ = step(fz, 60.0) * step(12.5, fz), free2 = smoothstep(0.05, 0.45, w.z - fz);      // (and the rocks farther out: their foot is under water too. free2: no wave stands before it)
+			cover = max(cover, on_ * smoothstep(0.02, -0.02, up)); lip_ = on_ * smoothstep(fz < 17.2 ? 0.045 : 0.085, 0.0, abs(up + 0.012)) * smoothstep(-0.5, 0.3, hump(vec2(ray.x * fz * 5.0, now * 0.4), 0.0)) * free2;      // (not through a wave that stands before it)
 		}
 		if (cover < 0.01) { return pl; }
 
@@ -176,14 +176,14 @@ vec4 look(vec2 at_, vec4 pl, float unit, out float edge) {
 		c = mix(c, mix(mix(thin, white, 0.55), white, 0.5 + 0.5 * skin), mesh * 0.92);
 		c = mix(c, fc, foam);
 		// where it washes against what stands in it: a thin broken line
-		float calm_ = awash > 20.0 ? 1.0 - smoothstep(0.05, 0.14, w.h) : 1.0, foot = calm_ * smoothstep(0.13, 0.02, behind + 0.05 * hump(at * 1.3 + now * 0.2, 0.0)) * step(0.0, behind);
+		float calm_ = awash > 20.0 ? smoothstep(0.25, 0.7, w.z - zs) : 1.0, foot = calm_ * smoothstep(0.13, 0.02, behind + 0.05 * hump(at * 1.3 + now * 0.2, 0.0)) * step(0.0, behind);
 		c = mix(c, pl.rgb * 0.60, mix(0.35, 1.0, calm_) * step(0.02, pl.a) * 0.55 * (1.0 - smoothstep(0.02, 0.35, w.wall)) * smoothstep(1.6, 0.0, behind) * smoothstep(-0.5, -0.1, behind) * (1.0 - foam) * (1.0 - face) * (1.0 - surf));
 		c = mix(c, mix(thin, white, 0.7), 0.34 * foot * froth * (1.0 - foam) * (1.0 - face) * (1.0 - surf) * (1.0 - smoothstep(0.02, 0.35, w.wall)));      // (a wave that stands up there passes over the post: no line round it)
 		c = mix(c, mix(thin, white, 0.6), 0.75 * lip_ * (1.0 - foam) * (1.0 - smoothstep(0.0, 0.12, w.wall)));
 		// what stands in the water near the shore has its dark picture under it, broken by the ripples: without it a post ends in a level cut
 		if (awash > 20.0 && zs < 17.0 && behind > 0.3) {
 			float im = 0.0; for (int k_ = 1; k_ < 6; k_++) { float fk = float(k_), dz = far_at(i0 + ivec2(int(3.0 * skin * fk), -5 * k_), n); im = max(im, (1.0 - 0.17 * fk) * step(12.0, dz) * smoothstep(1.3, 0.5, abs(dz - min(trough, 17.0)))); }
-			c = mix(c, deep * 0.42, 0.72 * im * (1.0 - smoothstep(0.06, 0.16, w.h)) * smoothstep(-0.9, 0.1, skin) * (1.0 - foam) * (1.0 - mesh) * (1.0 - smoothstep(0.05, 0.5, w.wall * face)));
+			c = mix(c, deep * 0.42, 0.80 * im * smoothstep(0.25, 0.7, w.z - zs) * smoothstep(-0.9, 0.1, skin) * (1.0 - foam) * (1.0 - mesh) * (1.0 - smoothstep(0.05, 0.5, w.wall * face)));
 		}
 		// the pen: a dark line along the crest, heavier the nearer, let go where it falls white
 		float line = (rq.y - w.row) / unit, thick = mix(2.1, 1.0, smoothstep(0.15, 0.8, G * 0.0 + fine * 30.0));
@@ -224,14 +224,14 @@ vec4 wash(vec2 at_, vec4 under_, float unit) {
 		film = max(film, in_ * on);
 				float thick_ = smoothstep(0.9, 0.0, z - front) * smoothstep(0.75, 0.30, s / runup.z), torn = 0.5 + 0.5 * hump(vec2(p.x * 1.1 + id * 3.0, (z - front) * 0.8), 0.5) + 0.35 * hump(vec2(p.x * 3.1, (z - front) * 2.3 + id), 0.5);
 			edge = max(edge, low * on * smoothstep(0.42, 0.04, abs(z - front - 0.16 - 0.10 * torn)) * smoothstep(0.02, 0.25, k) * (1.0 - 0.80 * down) * (0.72 + 0.28 * smoothstep(0.1, 0.7, torn)));      // (a soft roll along its front, not a line)
-			foam = max(foam, in_ * on * (0.85 * smoothstep(0.55 - 0.75 * thick_, 1.05 - 0.60 * thick_, torn) + 0.55 * smoothstep(breaker.y - 2.2, breaker.y - 1.2, z) * smoothstep(0.5, 0.15, s / runup.z)) * (1.0 - smoothstep(0.55, 1.0, s / runup.z)));      // white lies on it as a veil, thickest behind the front and where the wave still feeds it. (Cut out with a sharp edge it was marble)
+			foam = max(foam, in_ * on * (0.85 * smoothstep(0.55 - 0.75 * thick_, 1.05 - 0.60 * thick_, torn) + 0.95 * smoothstep(breaker.y - 2.6, breaker.y - 1.3, z + 0.35 * (torn - 0.5)) * smoothstep(0.62, 0.20, s / runup.z)) * (1.0 - smoothstep(0.55, 1.0, s / runup.z)));      // white lies on it as a veil, thickest behind the front and where the wave still feeds it. (Cut out with a sharp edge it was marble)
 		wet = max(wet, smoothstep(level + runup.x + 0.05, level + runup.x - 0.03, y) * on * smoothstep(-0.05, 0.08, z - most) * smoothstep(2.4 * runup.z, 0.9 * runup.z, s));
 	}
 	if (wet <= 0.0 && film <= 0.0) { return under_; }
 	float sk = hump(vec2(p.x * 0.8, z * 1.6 + now * 0.5), 0.0) + 0.5 * hump(vec2(p.x * 2.1 + 3.0, z * 3.9 + now * 0.9), 0.0);
 	vec3 skin_ = mix(deep, mix(thin, pale, 0.60), 0.55 + 0.30 * sk), white_ = mix(mix(pale, white, 0.25), white, smoothstep(0.30, 0.62, heapd(vec2(p.x * 1.6, z * 1.3 + now * 0.25), 1.0)));      // (it is heaped there too)
 	float solid = 1.0 - under_.a;
-	float a = film * 0.62, w_ = clamp(max(foam * 0.80, edge * 0.80), 0.0, 1.0);
+	float a = film * 0.62, w_ = clamp(max(foam * 0.92, edge * 0.95), 0.0, 1.0);
 	vec4 o = vec4(vec3(0.0), 0.30 * wet * (1.0 - film));      // wet sand, wet stone: only darker
 	o = vec4(mix(o.rgb, skin_, a), max(o.a, a)); o = vec4(mix(o.a > 0.0 ? o.rgb : white_, white_, w_), max(o.a, w_));
 	return vec4(mix(o.rgb, under_.rgb, under_.a), under_.a + o.a * solid);

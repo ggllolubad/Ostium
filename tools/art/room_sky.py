@@ -42,7 +42,7 @@ CLOUDS = {
     "barrow_mound": dict(e=1, wind=.007, n="""float h = fbm(V(X * 1.8f, e * 12.f, 2), 5) + .6f * fbm(V(X * .8f + 3, e * 4.f, 5), 4); b[0] = ss(.02f, .26f, h) * ss(.03f, .16f, e); b[1] = ss(.0f, .12f, h) - ss(.10f, .30f, h);"""),
     "hive_road": dict(e=1, wind=.014, gain=1.6, n="""float n = fbm(V(X * 2.1f + .8f * e, e * 6.5f, 2), 5), m = fbm(V(X * .9f, e * 3.f, 7), 4), n2 = fbm(V(X * 2.1f + .8f * e + .05f, e * 6.5f + .09f, 2), 5); b[0] = sat((n2 - n) * 3.4f + .35f) * ss(.03f, .16f, e); b[1] = ss(.085f + .03f * m, .02f, e);"""),
     "hive_spires": dict(e=1, wind=.016, gain=2.4, n="""float n = fbm(V(X * 1.9f + .9f * e, e * 6.5f, 2), 5), m = fbm(V(X * .8f, e * 3.f, 7), 4), n2 = fbm(V(X * 1.9f + .9f * e, e * 6.5f - .10f, 2), 5), ed = .135f + .05f * m + .025f * n; b[0] = sat((n2 - n) * 3.2f + .4f) * ss(.45f, .10f, e); b[1] = ss(ed + .035f, ed - .05f, e);"""),
-    "pyre_stake": dict(e=1, wind=-.010, odd=9, sun=[335.8, 155.3, 22], n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
+    "pyre_stake": dict(e=1, wind=-.013, odd=9, calm=2.4, sun=[335.8, 155.3, 22], n="""float n = fbm(V(X * 3.2f + .6f * e, e * 13.f, 2), 5), m = fbm(V(X * 1.3f, e * 5.f, 7), 4); b[0] = ss(.02f, .30f, n + .5f * m + .25f * ss(.12f, .4f, e) - .12f); b[1] = b[0] * ss(.05f, .4f, e);"""),
     "foundry_roof": dict(e=0, id="SKYI", odd=.5, gain=1.6, fit=((700, .3),), calm=3.2, wind=.013, n="""float x = X * 44, y = 1.2f + e * 44, n = fbm(V(x * .085f + 4, y * .16f, 1), 5), m = fbm(V(x * .03f + 2, y * .09f, 6), 3); b[0] = sat(.5f + .9f * n); b[1] = sat(.5f + .9f * m);"""),
 }
 SRC = """#define main main_

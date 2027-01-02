@@ -81,10 +81,10 @@ void fragment() {
 		vec3 vi = vec3(0.47, 0.24, 0.95), b_ = mix(vec3(0.012, 0.008, 0.030), vi * (0.62 + 0.38 * fnoise(UV * vec2(12.0, 9.0) - vec2(0.0, frame * 0.2))), clamp(rim + vein, 0.0, 1.0));
 		if (ragged <= 0.0) {      // the black fires of the Pyre's rooms (three graders: "black paper cut out", "flat, even, neon"; its blurred body was a rag of cloth). The fire's own licks now, as the simulation has them, every thread of them: thin they are a dull violet, and the thicker the blacker
 			float I1 = mix(I0, Ib * 1.25, 0.30), lick = fnoise(vec2(uv.x * 11.0 + 1.6 * sin(uv.y * 9.0 + frame * 0.12), uv.y * 6.0 + frame * 0.24)), foot_ = smoothstep(0.0, 0.10, 1.0 - UV.y - 0.02 - 0.16 * fnoise(vec2(UV.x * 9.0, frame * 0.07)));
-			float k1 = smoothstep(0.035, 0.17, I1), k2 = smoothstep(0.10, 0.36, I1 + 0.14 * (lick - 0.5)), k3 = smoothstep(0.30, 0.62, I1 + 0.10 * (lick - 0.5)), high_ = smoothstep(0.35, 0.95, up);
-			b_ = mix(vec3(0.300, 0.165, 0.480), vec3(0.150, 0.075, 0.270), k2); b_ = mix(b_, vec3(0.040, 0.020, 0.075), k3); b_ = mix(b_, vec3(0.012, 0.008, 0.022), 0.75 * smoothstep(0.55, 0.85, I1));
-			b_ += vec3(0.125, 0.070, 0.190) * smoothstep(0.55, 0.85, lick) * (1.0 - k3) * k1; b_ *= 0.80 * mix(1.0, 0.72, high_);
-			body = k1 * foot_ * hold * mix(0.96, 0.80, high_); vi = vec3(0.20, 0.11, 0.33);
+			float k1 = smoothstep(0.030, 0.085, I1), k2 = smoothstep(0.075, 0.17, I1 + 0.05 * (lick - 0.5)), k3 = smoothstep(0.16, 0.40, I1 + 0.08 * (lick - 0.5)), high_ = smoothstep(0.35, 0.95, up), rim_ = 0.35 + 0.65 * smoothstep(0.35, 0.70, fnoise(vec2(uv.x * 6.0 + 3.0, uv.y * 5.0 + frame * 0.15)));
+			b_ = mix(vec3(0.43, 0.25, 0.74) * rim_, vec3(0.105, 0.050, 0.200), k2); b_ = mix(b_, vec3(0.016, 0.010, 0.030), k3);      // (again: "vapour, no dark heart". Black now from a finger's breadth inside, and the light only in its skin)
+			b_ += vec3(0.090, 0.045, 0.170) * smoothstep(0.62, 0.88, lick) * k2 * (1.0 - 0.5 * k3);
+			body = k1 * foot_ * hold * mix(0.98, 0.84, high_); vi = vec3(0.20, 0.11, 0.33);
 		}
 		if (ragged > 0.0) {      // depth in it: folds of plum going up through the black; light only where a tongue turns
 			float fold_ = fnoise(vec2(uv.x * 9.0 + 1.6 * sin(uv.y * 9.0 + frame * 0.14), uv.y * 7.0 + frame * 0.22)), lit_ = smoothstep(0.42, 0.78, fnoise(vec2(uv.x * 6.0 + 7.0, uv.y * 5.0 + frame * 0.17)));

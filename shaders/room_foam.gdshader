@@ -20,10 +20,11 @@ void vertex() {
 	float age = s - tb;
 	Wave w = wave_at(ub - tb / T, id, rx, now - age);      // the wave as it was when this left it
 	float white_ = w.broke * smoothstep(0.02, 0.3, w.wall) * (1.0 - w.spent), g_ = 7.6 * sqrt(big), fell = smoothstep(0.04, 0.45, w.fall), cling = drop > 0.5 ? 0.0 : step(fell, 0.25 + 0.5 * r.w);
-	bool on = age > 0.0 && r.z < white_ * mix(0.55, 1.0, fell);
+	float here_ = 0.5 + 0.5 * hump(vec2(w.x * 0.9 / big + id * 3.7, (ub - tb / T) * 5.0 + id), 2.0) + 0.30 * hump(vec2(w.x * 2.6 / big + id * 1.3, 3.0 + (ub - tb / T) * 9.0), 2.0);      // (where it whitens before it falls it does so in places, more here than there: all along alike it was a roll of cotton wool)
+	bool on = age > 0.0 && r.z < white_ * mix(0.10 + 0.80 * smoothstep(0.18, 0.80, here_), 1.0, fell);
 	float low = level + 0.03 * big, y0 = level + w.h * mix(0.99, 0.35 + 0.6 * q.x, fell * 0.8), grain = pow(big, 0.74) * grow, size = mix(0.07, 0.19, q.z) * grain, life, sunk = 0.0, solid = smoothstep(0.0, 0.10, age); vec3 v, p; vec2 goes = vec2(0.0);      // (how fast, across and up: falling water is drawn out along its way)
 	if (cling > 0.5) {      // what whitens before it goes over stays on the crest as a low roll, slides a hand's breadth down its face and is gone
-		v = vec3((q.y - 0.5) * 0.3, 0.0, -0.3); life = 0.5 + 0.5 * q.x; p = vec3(w.x, level + w.h * 0.985, w.z - 0.05) + v * age; p.y -= (0.10 + 0.30 * r.w * r.w) * big * age * age + 0.20 * size; p.z -= 0.7 * age; size *= 0.62; sunk = smoothstep(0.35, 1.0, age / life);
+		v = vec3((q.y - 0.5) * 0.3, 0.0, -0.3); life = 0.5 + 0.5 * q.x; p = vec3(w.x, level + w.h * 0.985, w.z - 0.05) + v * age; p.y -= (0.10 + (0.30 + 1.1 * smoothstep(0.55, 0.95, here_)) * r.w * r.w) * big * age * age + 0.20 * size; p.z -= 0.7 * age; size *= mix(0.40, 0.85, smoothstep(0.35, 0.90, here_)); sunk = smoothstep(0.35, 1.0, age / life);
 	} else {
 		v = vec3((q.y - 0.5) * 0.8, mix(0.1, 1.1, q.x) * fell, -mix(0.5, 2.1, r.w)) * sqrt(big);      // off the crest, forward and a little up, and down to the water before the wave
 		if (drop > 0.5) { v = vec3((q.y - 0.5) * 1.8 - 0.3, 0.5 + 2.7 * q.x * q.x * q.x, -0.9 * r.w) * sqrt(big); on = on && fell > 0.3; }
@@ -40,7 +41,7 @@ void vertex() {
 	solid *= 1.0 - sunk; on = on && age < life;
 	p.z = max(p.z, 2.0); float k = 652.0 / p.z; vec2 at = (vec2(740.0 + p.x * k, 300.0 + (1.2 - p.y) * k) - box.xy) * fine, e = UV * 2.0 - 1.0;
 	float fast = clamp(length(goes) / 3.2, 0.0, 1.0) * (1.0 - drop), turn_ = r.w * 6.283 + age * (q.y - 0.5) * 1.6; uv_ = mat2(vec2(cos(turn_), sin(turn_)), vec2(-sin(turn_), cos(turn_))) * (e * vec2(1.0, 1.0 - 0.45 * fast));
-	vec2 way = length(goes) > 0.05 ? normalize(vec2(goes.x, -goes.y)) : vec2(0.0, 1.0); way *= way.y < 0.0 ? -1.0 : 1.0; way = normalize(mix(vec2(0.0, 1.0), way, fast)); vec2 form = drop > 0.5 ? vec2(1.0, 1.0 + 0.8 * min(length(goes) / 3.0, 1.0)) : mix(vec2(1.15, 0.92), vec2(0.72, 1.75), fast), o_ = e * form; vec2 off_ = vec2(way.y, -way.x) * o_.x + way * o_.y;
+	vec2 way = length(goes) > 0.05 ? normalize(vec2(goes.x, -goes.y)) : vec2(0.0, 1.0); way *= way.y < 0.0 ? -1.0 : 1.0; way = normalize(mix(vec2(0.0, 1.0), way, fast) + vec2(0.9 * (r.w - 0.5), 0.0)); vec2 form = drop > 0.5 ? vec2(1.0, 1.0 + 0.8 * min(length(goes) / 3.0, 1.0)) : mix(vec2(1.15, 0.92), vec2(0.92, 1.28), fast), o_ = e * form; vec2 off_ = vec2(way.y, -way.x) * o_.x + way * o_.y;
 	VERTEX = on ? at + off_ * size * k * fine : vec2(-900.0);
 	kind = vec4(solid, drop, r.w, clamp((p.y - low) / (0.85 * breaker.x), 0.0, 1.0)); UV = e; light_ = off_ / max(form.x, form.y);
 }

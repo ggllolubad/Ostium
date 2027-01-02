@@ -327,7 +327,8 @@ def drop(room):
 # what hangs in the near frame, before the fighters: there it stands alone in the picture already. rect: the part of the near picture it fills (the painting's units); z: how far off, as in the model
 NEAR = {
     "mire_boss": [dict(name="near0", rect=[250, 53.5, 320, 146], rects=[[277, 53.5, 295, 78], [250, 76.5, 320, 146]], peg=[283, 51], z=4.1, heavy=1.1, wind=.6, most=7), dict(name="near1", rect=[406, 50.5, 436, 96], peg=[418, 47], z=4.4, heavy=.8, wind=.7, most=8),
-        dict(name="near2", rect=[515, 36.8, 566, 120], rects=[[532, 36.8, 549, 58], [515, 57.5, 566, 120]], peg=[538, 33], z=4.6, heavy=1.1, wind=.6, most=7)],
+        dict(name="near2", rect=[515, 36.8, 566, 120], rects=[[532, 36.8, 549, 58], [515, 57.5, 566, 120]], peg=[538, 33], z=4.6, heavy=1.1, wind=.6, most=7),
+        dict(name="near3", rect=[634, 19, 663, 60], peg=[648, 15], z=4.8, heavy=.8, wind=.7, most=8), dict(name="near4", rect=[727, 0, 763, 69], peg=[745, -14], z=4.9, heavy=1.1, wind=.6, most=7)],
     "pits_chapel": [dict(name=f"near{i}", rect=r, peg=p, z=z, heavy=.9, wind=.40, most=7) for i, (r, p, z) in enumerate([([1055, 0, 1115, 106], [1085.5, -60], 4.0), ([1157, 0, 1221, 156], [1189, -75], 3.7), ([1221, 0, 1284, 218], [1250, -70], 3.9)])],
     "crypt_vault": [dict(name="near", rect=[1154, 84, 1209, 201], rects=[[1174, 84, 1186, 141], [1154, 140, 1209, 201]], peg=[1180.5, 78], z=3.58, heavy=1.2, wind=.35, most=5)],
     "mire_hut": [dict(name="near", rect=[305, 109, 371, 183], rects=[[333, 109, 346, 119], [305, 118, 371, 183]], peg=[339, 108], z=3.9, heavy=1.1, wind=.45, most=7)],
