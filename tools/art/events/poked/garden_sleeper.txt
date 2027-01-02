@@ -1,0 +1,9 @@
+== before
+garden_sleeper 1 places
+     225 px at 570,467: thing 2 (SKIN, ball 0.1600) through thing 124 (HAIR, ball 0.1360)
+== roots
+garden_sleeper 1 places
+      13 px at 525,333: thing 127 (HAIR, ball 0.0505) through thing 140 (SKIN, ball 0.2746)
+== ground
+garden_sleeper 1 places
+     225 px at 570,467: thing 58 (SKIN, ball 0.1600) through thing 180 (HAIR, ball 0.1360)
