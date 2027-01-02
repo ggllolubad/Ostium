@@ -8,5 +8,8 @@
 #   cmd <name-without-spaces> <any shell command, run in the repo's root>
 # Bring the pictures home with: python3 art/process/render/fetch.py   (then look at them, then ship)
 # 2026-12-31, 11:40: events as places: the 18 again after the review, and baths, pits, pyre, spire, fleet for the first time
-cmd place31_abbess_ghost bash -c 'cd tools/art/events && python3 kit2/place.py abbess_ghost 2.4'
-cmd place31_towel_cupboard bash -c 'cd tools/art/events && python3 kit2/place.py towel_cupboard 2.4'
+cmd menusH_vk1600 bash art/process/render/menus_all.sh vulkan 1600x1000
+cmd menusH_gl1280 bash art/process/render/menus_all.sh opengl3 1280x800
+cmd menusH_wide bash art/process/render/menus_all.sh opengl3 2560x1080
+cmd menusH_films bash art/process/render/menus_all.sh opengl3 1600x1000 films
+cmd menusH_tests bash art/process/render/tests.sh menusH 1500 camp_test end_test endless_test merchant_table_test run_test shrine_test paths_test spoils_test ruler_spoils_test map_ways_test settings_test
