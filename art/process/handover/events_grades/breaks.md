@@ -333,6 +333,7 @@ A = seen at normal size, B = only when enlarged. Places in stage px of 1600 x 10
 - [ ] saplings | join | 748-765, 440-465 | the cut stem's top piece sits beside the lower stem, with a step and a dark gap where they should meet | B
 
 ## garden_sleeper
+- [ ] roots | join | 690-855, 235-480 | the near shoulder still bulges as a round ball with a cleft beside it (report U: "buttocks"): a flatter upper arm, folds that pull from the armpit to the elbow, arm a little turned | A
 - [x] before, ground | clip | 1255-1325, 235-400 | the hoops ran into his thighs, a thorn lay loose on the cloth | A
 - [x] roots | cut | 420-850, 260-445 | the near sleeve ended in a ball, no forearm | A
 - [x] roots | cut | 785-900, 0-145 | the far hand bent back on a peg and cut by the picture: it props him now, behind his back | A
