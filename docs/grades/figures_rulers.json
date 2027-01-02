@@ -136,28 +136,38 @@
  "sleeper_under_the_hold": {
   "figure": "B",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_f.mp4",
   "figure_faults": [
-   "Breath of the Old Ice, 1.2 s, pictures 1786-1850: her head should come up off the floor for it: it stays where it lies and the mouth does not move | change: raise the head 12 degrees with the breath in, hold, let it fall as it goes out | cure: keys",
-   "Burning Gust, 0.8 s, pictures 1566-1616: she coughs, it says; nothing of her moves | change: two jerks of ribs and shoulders, chin up at each, snow off the knees | cure: keys",
-   "Slow Breath, 0.6 s, pictures 1060-1130: ribs and breast hardly rise (85 % as waiting), so the one thing she does is not seen | change: belly and ribs 25 px up over a second and a half, held, then down with the breath | cure: keys",
-   "The Hanging Hand, 1.8 s, pictures 1468-1500: the falling forearm lies across her own face for a second | change: pass it above the brow, elbow higher, so that eyes and nose stay free | cure: keys"
+   "The Hanging Hand, 1.5 to 1.9 s, 440 to 452: the arm that falls passes right over her own face and lies on her head and braids; the hand comes down at her hair, a step short of the front man, who is to be struck by it | change: forearm flung out to the left as it falls, so that hand and bucket land on the floor beyond her hair, in front of his shield, the face clear below the arm | cure: keys",
+   "The Hanging Hand, 1.7 to 1.9 s, 444 to 452: the longest way in the whole piece, a quarter circle of upper and forearm, in 8 pictures, and it stops at once; 'a toy arm', not the largest thing in the game | change: a slow tipping over of 6 pictures, the fall in 8, then the hand bounces a little and the body rocks after it | cure: keys",
+   "The Hanging Hand, 1.7 to 3.0 s, 446 to 484: the bucket goes across her eyes, nose and mouth, down and up again | change: with the arm outside the face, as above | cure: keys",
+   "The Hanging Hand, 0.8 to 1.5 s, 418 to 440: the lifted forearm turns level while the hand with its thin wrist hangs like a claw on a stick; the elbow makes a hard corner | change: less turn in the elbow, more lift of the whole arm | cure: keys",
+   "Breath of the Old Ice, 1.1 to 3.4 s, 762 to 830: her head does not come up off the floor: it turns by a few degrees, the mouth stays nearly shut; the strongest breath looks like Slow Breath (84) | change: what the neck bears of a lift with the braids hanging from it, mouth open wide and held, then sinking back | cure: keys; a neck that bends needs 3D",
+   "Burning Gust, 1.0 to 2.3 s, 552 to 590: she coughs, and nothing of her jerks: ribs, head and arm stay as they are while fire comes out of her side | change: two hard heaves of ribs and belly, the knees and the hanging hand shaken, snow falling off | cure: keys",
+   "Settle in the Ice, 0.3 to 1.8 s, 300 to 346: no turning over is seen: arm and body move by a finger's breadth | change: hip and ribs roll one way and back by 4 to 5 degrees, the scaffolding following late | cure: keys",
+   "Slow Breath, 0.7 to 2.4 s, 40 to 92: the ribs rise, and hardly more than when she waits (90 to 93 % the same) | change: twice the lift over a longer time, the huts on her going up with it, a stop, and then the fall | cure: keys",
+   "The Adit Opens, 0.3 to 2.0 s, 192 to 244: that the winch runs is told only by the arm lifting the bucket twice; the winch on her belly stands still, and the bucket bumps against her lips at 192 and 222 | change: turn the winch's crank, the bucket further out from the face | cure: keys, a layer for the crank"
   ],
   "effects_faults": [
-   "Slow Breath, 2.4 s, pictures 1114-1130: the breath starts on her cheek beside the bucket, not at the dark mouth, and covers her own face as a white ball (Breath of the Old Ice 1828-1846 too) | change: from the mouth up and over in a bow, thin first, then down on them | cure: effect code",
-   "Slow Breath, 3.0 s, pictures 1132-1148: the slow breath ends in fireballs on all four | change: cold mist with a few embers in it | cure: effect code and shared effect",
-   "Burning Gust, 1.3 s, pictures 1582-1600: the fire out of the gallery is a loose ball over her necklace and then a comet with a brown tail across her hand | change: a tongue out of the shaft with its root in the opening, low along the floor to them | cure: effect code",
-   "The Hanging Hand, 1.6 s, pictures 1462-1480: the ice off the arm stays as a cloud of white chips in the air where the arm was | change: let it fall with the arm | cure: effect code",
-   "The Adit Opens, 1.8 s, pictures 1258-1278: the Thrall comes in as grey glass in front of her knees | change: walk out of the dark of the gallery, or climb up behind the snow | cure: effect code",
-   "Burning Gust, 2.0 s, pictures 1602-1640: four equal blasts over faces and names, blood clumps, puffs on the signs [shared hit] | change: as for the others | cure: shared effect"
+   "Slow Breath, 1.9 to 2.4 s, 76 to 92: grey smoke rises out of her armpit and breast instead of the mouth, and the breath begins above the face beside the drawn wisp | change: from the lips only, warm shimmer out of the lit galleries | cure: effect code, place",
+   "Slow Breath, 2.7 to 3.2 s, 100 to 116: then a round white cloud appears between her hair and the shield and blows over the first two; 'half cold and half furnace' cannot be seen | change: low along the floor to all four, white above, glowing below | cure: effect code, gust",
+   "The Adit Opens, 1.8 to 2.5 s, 236 to 257: a grey puff in the armpit and some brown blots over the chimney; the gallery does not light up | change: light swelling from inside both galleries and falling on the snow, smoke from the chimney | cure: effect code, light",
+   "Settle in the Ice, 0.7 to 1.6 s, 312 to 340: 'it comes down in sheets': a handful of white chips on the inside of the arm, the same as in The Hanging Hand (426) and Old Ice (784) | change: slabs of snow sliding off ribs, knees and arm, breaking on the ground with a cloud along her whole length | cure: effect code, snow",
+   "Settle in the Ice, 1.4 to 2.3 s, 334 to 360: the ice does not close over the place | change: a rim of ice growing up along her side from the floor | cure: effect code",
+   "The Hanging Hand, 1.7 to 2.5 s, 446 to 470: a pale cloud and a heap of chips hang in the air where the arm was, and stand there after it has fallen | change: they fall with it | cure: effect code",
+   "The Hanging Hand, 1.9 to 2.2 s, 450 to 460: where the hand lands there is a little low dust; the two men are struck by ice that stands up from the floor 8 pictures later without any link | change: floor ice bursting under the hand, cracks running from it to them at once | cure: effect code, along of ice, time",
+   "Burning Gust, 1.3 to 2.6 s, 560 to 598: the fire hangs as a flat orange rag before her shoulder, over the beads, with a gap to the lit gallery it should come from | change: out of both openings, rooted in their frames, in two pushes | cure: effect code, place",
+   "Burning Gust, 1.8 to 2.0 s, 574 to 580: what reaches the heroes is a few torn shreds over her own hair, while all four already burn | change: a broad jet along the floor over the hair, one hero after another | cure: effect code, jet and time",
+   "Breath of the Old Ice, 2.7 to 3.7 s, 810 to 840: 'everything between goes white': it is the same round cloud as Slow Breath, somewhat larger, and is gone after the first man | change: a white wall as high as the heroes that runs through all of them and leaves them rimed | cure: effect code",
+   "Breath of the Old Ice, 2.7 to 3.2 s, 808 to 824: slabs of ice lie at the floor line over her name and the front man's | change: rooted above the names | cure: effect code, along of ice"
   ],
   "touch_ups": [
-   "the bucket could spill a little when the hand falls"
+   "The drawn wisp of breath over her lips stays the same whatever she does",
+   "The small figures and ladders at her side could sway when she stirs"
   ],
-  "film": "/tmp/ostium_desk/films/r_7.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these is the drawing's fault as far as seen; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "firstbreaker": {
   "figure": "B-",
@@ -513,29 +523,37 @@
  },
  "iron_bull": {
   "figure": "B",
-  "effects": "B",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/n_f.mp4",
   "figure_faults": [
-   "The Bellow, 1.2 s, pictures 1281-1340: the nose chain is torn off its heap each time the head goes up: its last link hangs in the air (also Snapped Horn 1162-1200, The Seams Split 1574-1625, Iron Weight 1780-1802) | change: tie the last link to the heap and let the chain hang slack between, or take links up from the heap | cure: chain layer: tether its lower end",
-   "Ram, 1.2 s, pictures 1082-1096: the ram stops half a body short of the shield; nothing of it touches the Bulwark and nothing crosses | change: send the shock along the floor from the hearth to him, or reach 60 px farther with neck and head | cure: keys, or one cue",
-   "Snapped Horn, 0.9 s, pictures 1162-1192: two strokes upward in the empty air: the horn is never where the heroes are | change: head low and far out first, so that the horn rises out of their line | cure: keys"
+   "Ram, 0.9 to 1.5 s, 934 to 950: the head goes forward by half a head's length and stops a long way short of the shield; 87 % the same as waiting; there is no ramming | change: the body back on its bolts first, then neck and head out as far as the collar covers, low, and a hard stop with the whole trunk shaking | cure: keys; a longer neck needs 3D",
+   "Snapped Horn, 0.6 to 1.6 s, 1012 to 1022 and 1035 to 1042: the head lifts straight up with the mouth forward, so the jaw and not a horn leads; neither stump nor horn goes near anyone | change: brow down and forward, then a hook from below with the horns first, the head rolled, once for the stump, once for the horn | cure: keys",
+   "Snapped Horn, 0.9 to 2.3 s, 1020 to 1030 and 1040 to 1064: with the head out and up the neck opens: behind the jaw stand the ends of the collar plates with bare air between them and the head, 'a head on a pile of roof tiles' | change: 30 to 40 points less forward while it is up, or the neck plates drawn after it | cure: keys, a layer for the throat; else 3D",
+   "The Bellow, 1140 to 1180, The Seams Split, 1436 to 1462, and Iron Weight, 1636 to 1654 (1.2, 2.5, 1.6, 2.4, 0.9, 1.5 s into the move): three moves with the same picture: head up, mouth open | change: bellow with neck stretched level and long; seams with the head thrown about; weight with the head highest of all | cure: keys",
+   "Iron Weight, 1.5 to 1.9 s, 1654 to 1664: the largest blow is a nod: the head comes down by its own height, body, legs and hearth do not move | change: the trunk up at the front by 4 to 5 degrees with the head, and down with it so that the legs knock on the hearth and bricks jump | cure: keys (body about the hind feet); lifting the forelegs needs 3D",
+   "Stoke the Hearth, 0.4 to 1.6 s, 1310 to 1346: nothing of the bull is seen to answer; 89 % the same as waiting | change: the trunk swelling up by a little, head drawn in, plates ticking | cure: keys",
+   "The Seams Split, 0.2 to 1.5 s, 1396 to 1434: the trembling before is too small to be seen for more than a second | change: three jolts that grow, the head thrown with each | cure: keys"
   ],
   "effects_faults": [
-   "The Bellow, 2.1 s, pictures 1308-1318: its fire is black and violet, but it lands as four orange blasts | change: the same dark fire where it lands | cure: effect code",
-   "The Seams Split, 1.8 s, pictures 1584-1612: five equal violet flames are stuck on the hide, not in the seams, and grey slates burst over its own face | change: long thin flames along the drawn seams, each of its own size, and no slates | cure: effect code",
-   "Snapped Horn, 1.1 s, pictures 1167-1192: flat grey slates fly off the horn; the horn struck nothing | change: leave them out | cure: effect code",
-   "Stoke the Hearth, 0.8 s, pictures 1462-1495: the flames of the hearth hang down over the bricks to the floor in two equal stamps | change: behind the arches, cut by the brick | cure: effect code",
-   "Stoke the Hearth, 1.6 s, pictures 1486-1495: a white puff stands on its own eye | change: from the nostrils only | cure: effect code",
-   "The Seams Split, 2.1 s, pictures 1592-1625: four equal fireballs, a straight orange needle across all four, blood clumps in one row, puffs on the signs [shared hit] | change: as for the others | cure: shared effect"
+   "Ram, Snapped Horn, Iron Weight, 918 to 942, 1014 to 1022 and 1640 to 1650 (0.4, 1.2, 0.7, 0.9, 1.1, 1.4 s into the move): the snort is a round grey ball of smoke that leaves the nostrils and then stands in the air in front of them, 'a tuft of wool' | change: two short jets down and out from the nostrils, gone in 8 pictures | cure: effect code, snort",
+   "Ram, 1.3 to 1.6 s, 944 to 954: between head and shield there is a little dust at ankle height and one spark by the horn; the man is thrown back, with a puff of smoke behind his head | change: a blast of dust as high as the head, pushed ahead of it, that strikes the shield in the picture of the stop | cure: effect code, along and clang",
+   "Snapped Horn, 0.9 to 1.5 s, 1022 to 1040: sparks and crumbs lie at the floor under the chain, though nothing touches the floor; two men bleed from it | change: a sweep of air and grit along the horn's way, up and to the left | cure: effect code, place",
+   "The Bellow, 1.5 to 2.7 s, 1150 to 1185: the black fire begins beneath the lower jaw and across the chain, not between the teeth | change: out of the open mouth, behind the teeth | cure: effect code, place",
+   "The Bellow, 1.5 to 2.1 s, 1150 to 1168: it is one short rag that hangs at the jaw for a second and does not grow; then a brown cloud is over the first man and purple lumps on all four | change: a long dark stream that runs out over them one after another with the howl shaking the air | cure: effect code",
+   "Stoke the Hearth, 0.8 to 1.9 s, 1322 to 1355: the fire under the belly is a dim purple patch of soft streaks behind the legs, 'a curtain', lying on the drawn flames without belonging to them | change: the drawn flames themselves grow, blue-black with white tips, and the seams begin to glow from below | cure: effect code, or a layer for the flames",
+   "Stoke the Hearth, 1.6 to 1.9 s, 1346 to 1355: a white puff stands before its eye and a grey one before the nose | change: take the white one away | cure: effect code (white puff perhaps [shared hit])",
+   "The Seams Split, 1.6 to 2.7 s, 1438 to 1470: the seams are short bright violet zigzags, 'lightning stickers', laid on the plates, not along the riveted seams, and nothing comes out of them | change: along the drawn seams, dark gaps with a white-violet edge, black flame licking out of each | cure: effect code, seam",
+   "The Seams Split, 1.8 to 2.1 s, 1442 to 1452: a thin string of black scraps comes out of the mouth, though it is the seams that burst | change: from the seams, in flat sheets, forward and down over the heroes | cure: effect code, place",
+   "The Seams Split, 2.1 to 2.2 s, 1452 to 1454: an orange-brown band with branches, 'a root', 'a rope', lies for 2 to 4 pictures across all four heroes and out of the picture at the left | change: black and violet like the rest, or none | cure: effect code (perhaps [shared hit])",
+   "Iron Weight, 1.7 to 2.3 s, 1660 to 1676: for a weight of a church there is a low dust along the hearth and a few brick chips at the chain; the man is struck 8 pictures later by nothing that can be seen | change: a wave running through the floor from the hearth, slabs lifting, dust to the height of a knee, and the hit when it comes to him | cure: effect code, along"
   ],
   "touch_ups": [
-   "the ladder could rattle a moment after Ram",
-   "the torn banner could swing later"
+   "The faces in the hatches could draw back at a blow, as the move's story says",
+   "The ladder and the poker stay quite still while it shakes"
   ],
-  "film": "/tmp/ostium_desk/films/r_4.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these is the drawing's fault; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "stilled_college": {
   "figure": "B+",
@@ -637,29 +655,37 @@
  },
  "the_broadside": {
   "figure": "B",
-  "effects": "B-",
+  "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_g.mp4",
   "figure_faults": [
-   "Plug the Shot-Holes, 0.6 s, pictures 764-796: the lids come down in the middle of the gunners: face behind the lid, shoulders, arm and rammer in front of it | change: gunners and gun back into the dark first, then the lid | cure: keys and layer order",
-   "Reload, 0.8 s, pictures 214-258: the rammer never goes into a gun and its mop is pushed over his neighbour's face | change: along the bore of his own gun, a third of it gone in, and the mop end kept in his own port | cure: keys, and the rammer behind the muzzle",
-   "Swivel Gun, 0.6 s, pictures 470-500: nothing moves, 96 % the same outline: he does not aim, the gun does not kick | change: he leans along the barrel, holds, and is thrown back by the shot | cure: keys"
+   "Swivel Gun, 1.1 to 1.6 s, 485 to 498: the long rope from the bow comes off the mast: its end stands in the free air beside and above the yard while the spar jerks; an open joint, seen in play | change: no turn of the spar beyond what the rope covers, or the rope as a tether pinned at both ends | cure: keys (spar) or a tether",
+   "Swivel Gun, 0.4 to 1.6 s, 463 to 500: nobody fires it: the man on the ladder has both hands up by the rigging, leans left and right, and the gun sits an arm's length above him, out of his hands | change: one hand on the gun's tail, body behind it, head down to sight, a beat of stillness, then thrown back by the shot | cure: keys; if the arms cannot reach, 3D",
+   "Full Broadside, Port Battery, 58 to 90 and 344 to 360 (1.3, 2.3, 1.2, 1.8 s into the move): the guns do not leap back: barrels move by a few points, and two of the five shots come from places where no barrel is seen to move; the men beside them stay with mallet and spoon as they were | change: each barrel back by a full hand into its port and slowly out again, its man flung aside | cure: keys",
+   "Full Broadside, 1.4 to 2.5 s, 62 to 96: she leans only a little and as one piece; 89 to 95 % the same as waiting | change: a heel of 6 degrees that builds from shot to shot, masts and ropes following late, and a long roll back | cure: keys",
+   "Reload, 0.3 to 2.4 s, 200 to 262: what is done is not seen: the men nod, one barrel is drawn in, the long rammer never goes into a muzzle; 97 % the same as waiting | change: three clear thrusts of the rammer into the one barrel that lies open, the others handing ball and cartridge; barrels run out at the end all together | cure: keys",
+   "Every Gun at Once, 0.5 to 1.6 s, 560 to 592: no sign beforehand that somebody dropped the match; the crew stand as they wait | change: heads turned to the one gun, hands up, then the blast | cure: keys",
+   "Plug the Shot-Holes, 0.8 to 1.9 s, 770 to 802: the lids do not shut: each slides down as a board by a third, over caps and eyes of the men in the ports, and the ports stay open below | change: the men draw back first, and the lids swing shut over the whole port one after another | cure: keys, layer order; a lid that turns on its hinge at a slant needs its own drawing",
+   "Plug the Shot-Holes, 0.5 to 1.7 s, 762 to 796: mallet and stick are swung at the air and at the barrels; nothing is plugged | change: the strokes on one patch of the hull beside a port, where a plug is seen after them | cure: keys, small layer"
   ],
   "effects_faults": [
-   "Every Gun at Once, 1.9 s, pictures 600-604: the shot is black flat slates in a swarm | change: round iron, one a gun | cure: effect code",
-   "Full Broadside, 1.8 s, pictures 74-88: the balls are dark discs with a pale rim: 'wheels', as large as a head, and they go through the front men to the back | change: half the size, one plain dark tone with a light on top, and in a bow over the front rank | cure: effect code",
-   "Full Broadside, 1.5 s, pictures 64-86: the muzzle flames lie on the gunners and on the planks, small and flat (Port Battery 354, Every Gun at Once 598) | change: out of the muzzle's end, away from the ship, before the crew is reached | cure: effect code",
-   "Every Gun at Once, 1.8 s, pictures 598-608: she burns amidships herself: one ball of fire over two ports and the deckhand's hand, and a comet with a brown tail over the heroes | change: smoke out of each port, no ball on the hull, no comet | cure: effect code",
-   "Full Broadside, 1.8 s, pictures 74-97: ice chips stand as a white cloud before the hull for a second | change: let them drop within ten pictures | cure: effect code",
-   "Swivel Gun, 1.3 s, pictures 490-498: a fireball four times the gun sits on the spar | change: a short flash at the muzzle and a little smoke | cure: effect code",
-   "Every Gun at Once, 2.1 s, pictures 608-634: fire and then grey smoke as a wall over names, bars and below the floor; blood in one row [shared hit] | change: smaller, one after another, above the floor line | cure: shared effect"
+   "Full Broadside, Port Battery, Every Gun at Once, 62 to 88, 346 to 356 and 596 to 602 (1.4, 2.3, 1.3, 1.6, 1.7, 1.9 s into the move): the fire of most guns stands across the hull, over men, rail and ladder, a good way from any muzzle; 'small camp fires' | change: root each flash at its barrel's mouth, turned as the barrel lies, short and white at the root | cure: effect code, MUZ places",
+   "Full Broadside, Every Gun at Once, 64 to 90 and 600 to 604 (1.5, 2.3, 1.9, 2.0 s into the move): balls appear in front of men and planks or in the air before the bow and go up in all directions, some over the heads and past everyone | change: from the muzzle, flat, each to one hero, all landing with the hit | cure: effect code, hurl",
+   "Full Broadside, 1.5 to 2.4 s, 65 to 92: the first balls have long flown past or sunk into the shield when at 92 all four reel at once | change: each shot strikes its own man as it arrives, a ripple like the guns | cure: effect code, hits",
+   "Port Battery, 1.4 to 1.6 s, 350 to 354: two men bleed when the first ball has only just left, and the second gun fires after the hit | change: the hit with each ball | cure: effect code, time",
+   "Port Battery, 1.8 to 2.2 s, 360 to 372: big splashes of green water burst from the heroes' bodies, from iron shot on dry ground | change: splinters, dust, a dent in the floor | cure: effect code, splash at the foe",
+   "Swivel Gun, 1.3 to 1.6 s, 490 to 500: a flame as small as a candle, a grey tuft that hangs by the bow, and a ball so small that it is not seen to strike | change: a sharp flash at the muzzle, a ring of smoke, a visible line to the one who is hit | cure: effect code",
+   "Full Broadside, Swivel Gun, Every Gun at Once, 72 to 90, 491 to 500 and 600 to 608 (1.7, 2.3, 1.3, 1.6, 1.9, 2.1 s into the move): the ice shaken off is a handful of white scraps in the middle of the picture, 'torn paper', before the faces | change: long icicles falling from rails and yards, snow in a veil along her whole length | cure: effect code, chips",
+   "Full Broadside, 1.8 to 2.5 s, 74 to 96: the smoke gathers before the front man's head and shield instead of at the ports, and is nearly gone when the last gun fires | change: rolls out of each port and stays as one low bank along her side, drifting to the left | cure: effect code, smoke",
+   "Every Gun at Once, 2.0 to 2.4 s, 604 to 616: one thick grey cloud hides the front man and the hit, while the ship that fired is clear of smoke | change: the bank stands at the ship and only thin shreds cross | cure: effect code",
+   "Reload, 2.4 to 2.8 s, 262 to 273: a small white puff stands in the air among the ropes at the mast, joined to nothing | change: take it away | cure: effect code (perhaps [shared hit])"
   ],
   "touch_ups": [
-   "the net could go on swinging longer than the hull"
+   "The anchor at the bow could swing with every shot",
+   "The snow on the barrels and the ice at her foot never break"
   ],
-  "film": "/tmp/ostium_desk/films/r_3c.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; the Rimeburnt Thrall beside her was not graded",
   "for_now": [],
-  "for_now_reason": "gunners cut flat behind their ports show only with a lid down; conditions 2 and 4 of 0a do not hold. 3D needs: whole gunners who can step back",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "confessor": {
   "figure": "B-",

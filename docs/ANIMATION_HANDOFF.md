@@ -136,7 +136,7 @@ Grades, fault by fault, with second and the one change: `docs/grades/figures_rul
 | What | By the new bar |
 |---|---|
 | Other enemies (245) | figure: **108 pass** (one, the Frozen Saint, "A- for now"), 137 do not. Those with `graded` have full lists (19 still open); the older ones name only the worst fault |
-| Rulers (45) | 23 looked at: figure A- for the Crucible (no fault left), effects A- for none. @@MENDED@@ 22 were never graded |
+| Rulers (45) | 23 looked at: figure A- for the Crucible (no fault left), effects A- for none. All the others are at B- to B+. All 23 have full lists from a strict eye (`figures_rulers.json`; 18 were graded by this chat, see `graded`). 22 were never graded |
 
 **Done by Enemy animation 6**
 - Eleven foes to A-, each taken round after round until it passed (crypt_rats, bath_mistress, automaton_tender, lead_dog, familiar, charred_destrier, rime_shade, patroness, speculum_bearer, tub_hurrier, fen_hag): every foe begun was finished.
@@ -151,6 +151,7 @@ Of each ruler's list a third is the shared hit (fire balls one picture for all, 
 1. bell_below (two faults in the figure: the hand that holds nothing in Reaching Dead wants two ways round, then "A- for now"; his head at the edge in The Clapper Wakes was mended after the grade) and last_hour (B+, five faults; mend first: Midnight ends with everything standing still).
 2. The effects of crucible and bell_below, all in code of this chat: the flood as a tongue with a round front (`molten_fx.gd`, `fx_molten.gdshader`), the thrown metal as a lump that tears, arcs that begin behind the parchment, water ring at the bell's foot, water from under the rim. The sound front was made again after the last grade (dust only, no strokes).
 3. The other mended rulers, two at a time: anvil_titan and riven_jarl, drowned_king and leviathan_ice, sleeper_under_the_hold and iron_bull, the_broadside (open: Reload's rammer should go along the bore) and stilled_college.
+   What to mend first in each: anvil_titan the far forearm apart from its upper arm (Plasma Furnace); riven_jarl the axe that whirls round his hand (Temper the Edge); drowned_king the man who stands before the throne before he is in the hand; leviathan_ice jaws that never shut (Swallow Whole) and the ice bank lifted like a tray (Breach); sleeper_under_the_hold the falling arm across her own face; iron_bull no weight in Ram and Iron Weight; the_broadside the bow rope off the mast (Swivel Gun), flashes away from the barrels.
    Then great_refractor, mother_of_brine, great_copper, best_families; owner, powder_mill, saint_unending, confessor (full lists since this chat; the longest: in most moves the outline at the hit is the waiting one); storm_catcher, simmering_matron, firstbreaker, burning_lung.
 4. Foes with full lists still open (19): beekeeper, fen_lurker, root_horror, starless_eye, fissure_worm, blight_snails, timberman, jotun_thane, powder_ogre, rime_colossus, galvanic_beetle, mounted_overseer, talos_sentinel, sin_eater, sea_lice, gravedigger, rot_witch, warden, stilt_fowler. Then the older lists.
    Largest causes: the hit looks like the waiting pose, or two moves end alike; something over the face in a wind-up or hold; cut ends, holes and stray marks in the drawing; planted things that leave or pierce the ground.
@@ -161,7 +162,7 @@ Of each ruler's list a third is the shared hit (fire balls one picture for all, 
 **How a round goes (what worked).** All its moves looked at with `desk/clips.py` and its whole ledger mended; a close film; its worst moments looked at with `desk/at.py`; grade; again. Three to four rounds a foe, about ten minutes each, four to seven foes side by side. When a key does not do what it says: `desk/stages.py` before the second try.
 Graders are kept for the whole chat and get only this for a new round: "Next round, the same brief, the same words; grade each whole piece again, every move. Film ..., column 0 ..., 1 .... Ledger in the same form: ..., with every fault. Keep the cost down: about two sheets a foe (three a ruler). Answer with one line a foe and nothing else." Never what was mended.
 
-**Checks last run:** @@GATE@@
+**Checks last run:** (2027-01-01, 17:20) the whole gate passes (exit 0); the reference piece is the same. Not compared on Vulkan: the new effects (clang, breaker, deluge, fissure, jet), which were filmed on OpenGL only. Not seen: a real Mac or Windows machine, 21:9.
 void can do some bending and warping (Cole, 2027-01-01)
 
 ### Toolkit (figures)
