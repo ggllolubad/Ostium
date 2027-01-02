@@ -1,0 +1,22 @@
+== before
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+bog_offering 4 places
+      68 px at 254,599: thing 498 (HAIR, ball 0.2270) through thing 223 (HAIR, ball 0.1500)
+      22 px at 261,588: thing 509 (HAIR, ball 0.2114) through thing 223 (HAIR, ball 0.1500)
+      12 px at 465,140: thing 753 (CLOTH, ball 0.0350) through thing 769 (CLOTH, ball 0.0350)
+      12 px at 369,552: thing 266 (HAIR, ball 0.0581) through thing 2 (LEATHER, ball 0.1700)
+== torc
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+bog_offering 2 places
+      27 px at 265,695: thing 596 (HAIR, ball 0.1542) through thing 223 (HAIR, ball 0.1500)
+      12 px at 465,140: thing 750 (CLOTH, ball 0.0350) through thing 766 (CLOTH, ball 0.0350)
+== bowl
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+cc1plus: warning: ‘-mavx10.1’ is aliased to 512 bit since GCC14.3 and GCC15.1 while ‘-mavx10.1-256’ and ‘-mavx10.1-512’ will be deprecated in GCC 16 due to all machines 512 bit vector size supported
+bog_offering 4 places
+      68 px at 254,599: thing 498 (HAIR, ball 0.2270) through thing 223 (HAIR, ball 0.1500)
+      22 px at 261,588: thing 509 (HAIR, ball 0.2114) through thing 223 (HAIR, ball 0.1500)
+      12 px at 465,140: thing 757 (CLOTH, ball 0.0350) through thing 773 (CLOTH, ball 0.0350)
+      12 px at 369,552: thing 266 (HAIR, ball 0.0581) through thing 2 (LEATHER, ball 0.1700)
