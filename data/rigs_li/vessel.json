@@ -735,5 +735,6 @@
 }
 ],
 "relit": true,
-"px": 1.5
+"px": 1.5,
+"no_stumps": true
 }

@@ -2,7 +2,7 @@
 Branch `motion-revamp`, Hub item `work/heroes-abbey-motion-a-minus`. The other figures, the rooms and the effects: `docs/ANIMATION_HANDOFF.md`. The bar is A- (`art/process/GRADING.md` section 0, 0a).
 
 ## Start
-1. `bash tools/anim/setup.sh` (no time limit), one import. Read `ANIMATION_LESSONS.md` (the loop, rules 129 to 146 and 168 to 179), `MOVEMENT_RULES.md`, `ANIMATION.md`.
+1. `bash tools/anim/setup.sh` (no time limit), one import. Read `ANIMATION_LESSONS.md` (the loop, rules 129 to 146, 168 to 179 and 220 to 231), `MOVEMENT_RULES.md`, `ANIMATION.md`.
 2. Reference piece (below). 3. The list "Next".
 
 ## How it is made
@@ -12,6 +12,8 @@ Keys of a pose: `torso head` degrees; `n f` [upper arm, forearm] on the screen; 
 | Helper | What it does |
 |---|---|
 | `fall`, `fall_man` | all 36 falls: a robe bows and topples over its hem (`gives`: how far he sinks in it: 34 px where the hem hides the feet, 8 to 18 where boots show); who shows his legs goes down on the near knee, then the far one. `bed()` finds how he lies on most of himself; `grounded()` measures the drawing 48 times in the clip; a door he holds does not lift him |
+| `LIES`, `huddle`, `instep` | who lies by a number of his own because his robe is a cone; the Mirrorhex's fall in a heap; how a foot is turned when he kneels on it |
+| `P.rests`, `P.sinks` (`hero_poses.py`) | the lowest point of what he holds is set down on the floor; how deep a robe may sink |
 | `sash_lies` | sash, scabbard and cape come down with a Duelist |
 | `lay_arms` | lets an arm down until the hand is on the floor (`"floor"`), or along his side (`"back"`) |
 | `turned` | the same gift to a friend behind: dips, head first, turned round at the lowest point |
@@ -26,8 +28,11 @@ Model of the chat and of the graders: claude-opus-5-6; graders at high effort, t
 | `hero_a.py` | write the motions | `python3 tools/anim/hero_a.py billman` (nothing: all nine) | the json; it says which hand can not reach, what is under the floor as he lies |
 | `bake_holds.gd` | both hands on a haft; after every change of Billman, Pursuivant, Executioner | `godot --headless --path . --script res://tests/bake_holds.gd -- billman billman__breaker billman__hookman billman__shieldmate pursuivant pursuivant__arbalester pursuivant__inquisitor pursuivant__pyrewarden duelist__executioner` | `data/motions/holds.json` |
 | `hero_poses.py` | stills of any clip in a second, without the game | `python3 -c "import sys;sys.path.insert(0,'tools/anim');import hero_poses as h;h.sheet('/tmp/a.png','billman',['hew','death'],9,0.5)"` (a last list names the figures) | a sheet: a row a figure and clip |
-| `moments.py` | chosen moments of a clip, large: the pictures right at a blow, a turn, a fall | `python3 tools/anim/moments.py /tmp/a.png 0.6 hexweaver__doomsayer:death:.5,.58,.64,.69,1 pursuivant:span:.2,.42,.57` | a sheet: a row an entry |
+| `hero_trace.gd` | what the player itself makes of a bone, every n-th frame, when the game does not do what the key says | `REACH=300 AFTER=death godot --headless --path . --script res://tests/hero_trace.gd -- hexweaver__doomsayer death 3 staff hand_n` | angles and heights over the floor |
+| keys of a clip, new 2027-01-01 | `topples: {staff: [from, to, degrees]}` a staff let go; `lifts: true` in a stance: the staff is off the stones; `hands: {f: {on, one}}` an arm of one piece that follows a shaft; of a set: `lies: {train: 34}` lies on the floor while she bends; a tether with `slack: true` lies flat in a fall, with `heel` the stone never passes his heel | | |
+| `moments.py` (several clips to a row: `billman:death:.36,.45/act_own:.4`) | chosen moments of a clip, large: the pictures right at a blow, a turn, a fall | `python3 tools/anim/moments.py /tmp/a.png 0.6 hexweaver__doomsayer:death:.5,.58,.64,.69,1 pursuivant:span:.2,.42,.57` | a sheet: a row an entry |
 | `film/rows.py` | chosen pictures of chosen figures out of a close film, a row each: the quickest look at a mend | `python3 tools/anim/film/rows.py film.mp4 /tmp/a.png <columns of the film> 0.4 0:36,42,44 2:50,80,200` | a sheet |
+| two queues | with two processors two films run side by side, each from a worktree nobody writes to (`mend`, `show`) | `queue.sh jobs.txt` and `queue.sh jobs2.txt`, each `setsid nohup` | a fight of 3300 frames in 75 minutes beside another |
 | small close film | three to eight figures with only the clips that were mended, in two minutes | `EACH=1 OUT=<folder> bash tools/anim/film/film.sh close mends 4 300 "duelist=idle*1,dagger_stab,death" "hexweaver=idle*1,offer,death"`; begin with `idle*1`, nothing after `death` | `mends.mp4`, `.log` ("begins ...") |
 | `abbey_motions.py`, `pose.py` | the Abbey's people: their motions; stills of them | `python3 tools/anim/abbey_motions.py`; `python3 tools/anim/pose.py /tmp/a.png folk_porter abbey_porter act_hitch,round 8` | the json; a sheet |
 | `film/GRADER_PROMPT.md`, `film/heroes_meant.md`, `film/abbey_meant.md` | what graders are sent, word for word; what each motion is meant to be | | |
@@ -40,55 +45,59 @@ Model of the chat and of the graders: claude-opus-5-6; graders at high effort, t
 | `film/frames.sh`, `film/clips.py` | frames of a close film on one sheet; a row for each clip | `bash tools/anim/film/frames.sh close_billman.mp4 /tmp/a.png 2 1250 946 952 962`; `clips.py`: see its head | a sheet |
 | `anim_check.gd` | joints that jump, things that stand still, a hand off its weapon | `godot --headless --path . --script res://tests/anim_check.gd -- billman billman__breaker` | findings |
 | graders | `art/process/GRADER_BRIEF.md` with `tools/anim/film/GRADER_PROMPT.md` word for word, and `film/heroes_meant.md` | three agents, three callings each, new ones each round | `docs/grades/heroes_round*.md` |
-**Reference piece:** the Executioner (`duelist__executioner`; sheet made again 2027-01-01 with his new fall, chops and sash). `python3 tools/anim/hero_a.py duelist` must leave `git diff --stat data/motions/hero_duelist__executioner.json` empty, and
+**Reference piece:** the Executioner (`duelist__executioner`; sheet made again 2027-01-01, second time: his near arm before the hilt, knees and instep down). `python3 tools/anim/hero_a.py duelist` must leave `git diff --stat data/motions/hero_duelist__executioner.json` empty, and
 `python3 -c "import sys;sys.path.insert(0,'tools/anim');import hero_poses as h;h.sheet('/tmp/ref.png','duelist',['thrust','sweep_cut','hit_heavy','death'],9,0.5,['duelist__executioner'])"` must give `docs/grades/reference_executioner.png` (`cmp`).
 Two things to know: a film of this length is rendered by one job at a time, never beside the test gate (memory); a script of bash must not be edited while it runs.
 
-## Grades, round six (strict, close films of 2027-01-01; every fault with its frame: `docs/grades/heroes_round5.md`, letters G, H, I)
-Waiting / blows and moves / struck and falling. **44 of 108 at A-** (28 in round three, 36 in round four). * : "A- for now". Seen in a real fight: Alchemist, Pursuivant, Billman. All others still owe the first look of GRADING section 0, and no path was ever seen in play.
+## Grades, round six (three new graders J, L, M, 2027-01-01; word for word: `docs/grades/heroes_round6.md`)
+Waiting / blows and moves / struck and falling. **30 of 108 at A-**, three figures whole. * : "A- for now". All nine base heroes were now seen in a real fight. Round five had been kinder (44 of 108) on the same figures: these graders looked at stances and at the frame of each blow.
+**What was filmed:** Oracle, Vessel and the first fight as the branch stood; the other close films and fights after the list "Known and not mended" had been worked off.
 | | base | path | path | path |
 |---|---|---|---|---|
-| Hexweaver | **A-** B+ **A-** | Doomsayer B+ B+ B | Mirrorhex B+ B+ B+ | Pactbound B+ B+ B+ |
-| Oracle | **A-** B+ **A-** | Augur B B B+ | Chronomancer B+ B B+ | Fatebinder B+ B+ **A-** |
-| Vessel | B+ B+ B | Hearth B+ B+ B | Mouth B+ B+ B | Whole B+ B+ B |
-| Alchemist | **A- A- A-** | Apothecary **A- A- A-** | Plaguewright **A-** B+ B | Transmuter **A- A- A-** |
-| Pursuivant | B+ **A- A-** | Arbalester B+ **A- A-** | Inquisitor B+ B B | Pyrewarden B+ **A- A-** |
-| Billman | B+ **A- A-** | Breaker B+ **A- A-** | Hookman B+ **A- A-** | Shieldmate B+ **A- A-** |
-| Bulwark | **A- A-*** B+ | Ironwarden **A- A-*** B+ | Last Bastion **A- A-*** B+ | Thornguard **A-** B+ B |
-| Duelist | **A-** B+ B+ | Bladedancer **A-** B+ B+ | Bloodletter B+ B+ B+ | Executioner **A-** B+ B+ |
-| Elementalist | **A-** B+ B+ | Accumulator **A-** B+ B | Catalyst **A- A- A-** | Prismatic B B B+ |
+| Hexweaver | B+ B+ **A-** | Doomsayer B B- C+ | Mirrorhex B+ B B- | Pactbound B+ B B |
+| Oracle | B+ B+ B | Augur B- B- B- | Chronomancer B+ B B- | Fatebinder B B B |
+| Vessel | C+ B- B- | Hearth B+ B+ B- | Mouth B- B- B- | Whole B B B- |
+| Alchemist | **A-** B+ **A-** | Apothecary **A-** B B+ | Plaguewright **A-** B+ B | Transmuter **A-** B **A-** |
+| Pursuivant | **A- A-* A-** | Arbalester **A- A-* A-** | Inquisitor B+ B+ B+ | Pyrewarden **A- A-* A-** |
+| Billman | **A- A-** B+ | Breaker **A- A-** B+ | Hookman **A- A-** B+ | Shieldmate B+ **A-** B+ |
+| Bulwark | B+ B+ B | Ironwarden B+ B+ B | Last Bastion B+ B+ B | Thornguard B+ B+ B |
+| Duelist | B+ B+ **A-** | Bladedancer B+ B+ **A-** | Bloodletter B+ B+ B | Executioner B+ B+ B+ |
+| Elementalist | **A-** B+ B | Accumulator **A-** B+ B | Catalyst **A-** B+ **A-** | Prismatic **A-** B+ B |
 
-**Mended after those grades, seen by me in small films, not by a grader:** the Vessel's near hand before his heart (attack stance, open_hand, both_palms), turned upright, sinks less, the Hearth lies on the middle of her cope; the staffs of Augur and Chronomancer drawn to the middle before the turn; the raven hops, and flies off before she falls; an act of their own for both;
-the Fatebinder's word hangs in the air, is written by the moving hand and is gone when she does anything else; pin and knife held low while the doll is given; feet of the skirted Hexweavers hardly lifted; a stance of their own before a word for Pursuivants and Billmen (that alone held seven figures' waiting at B+); Plaguewright and Inquisitor lie chest down;
-the Prismatic's whole sleeve; swords of the dead on the stones; the Executioner goes down with his chop; the Bloodletter's arm out of his beard; the Elementalist holds the fire before his brow; the scholars sink less; the Bulwark's leg and door.
+**Mended after those grades, seen by me in small films and stills, by no grader.** All falls of the list: Doomsayer, Mirrorhex, Oracles (staffs topple, nobody sinks), Vessels (arms first, sleeves hang, then lie), Inquisitor, Plaguewright, Elementalists (breast down), Duelists (hand and blade on the stones), Bulwarks (on his knees behind the standing door, then over with it), Billmen (knees down).
+Vessel: near hand never before his chest, attack and cast stance and both_palms new, gives to a friend behind without turning. Alchemists: the flask to a friend behind goes over the shoulder; waft seen on all four; the Transmuter drinks from a plain vial; crutch lifted when he goes. Three different stances for Oracles, Bulwarks, Duelists, Hexweavers. Fatebinder: strokes of the pen, the word behind the nib. The mace lies on the shoulder beside the neck.
+Blow and blood in one frame (overhead, dagger_stab). Accumulator and Catalyst step; who has no feet to be seen goes in surges. Shieldmate leans out and nods; the Inquisitor shakes his bell. The Executioner's near arm is before the hilt.
 
 ## Next, in this order
-1. Films of all nine (`calling.sh`, 4 to 7 minutes each), the three fights with `SMALL=1`, and **one fight with paths** (`film.sh heroes fight_p bulwark__ironwarden,vessel__whole,oracle__augur,hexweaver__doomsayer all nave 1`): none was ever seen in play. Three **new** graders.
-2. Known and not mended:
-   - **Doomsayer's fall:** her staff tips 45 degrees forward for ten frames (u 0.46 to 0.56) and back. Only in the game, the stills are right. Tried without effect: `lift_in`, `floor_free` for the hand, the staff slid higher. Next: ask the player frame by frame what it adds to the bone `staff`. She also lies on the tail of her veil with a gap under her.
-   - **Duelist and Bladedancer, dagger_stab:** strikes 17 to 25 px over the floor. Not the cause: `depth`, `aim`, `hop`, `feet` (each tried alone in a film).
-   - **Thornguard:** in `overhead` the stone goes home ahead of his heel for the last half; the end of his chain stands in the air when he lies.
-   - **Doomsayer, cower and guard:** the train of her veil hangs 12 to 32 px off the floor. **Mirrorhex, fallen:** the skirt stands on end. **Bloodletter, fallen:** the skirt is a board. **Inquisitor:** a boot-shaped hole in the front of his coat when the leg moves, and in the spans his bow hangs 35 px over the stones; **Arbalester** at rest 20 px.
-   - **Plaguewright, heave:** the back leg shows outside the robe. **Accumulator, sidestep:** a patch of trouser behind the skirt.
-   - **Bulwark's fall:** the door is cut at the floor while it goes over.
-   - **Turns to a friend** are one frame for everybody (no figure is drawn from the front). Hidden by the dip; stays so until the 3D figures.
-3. **The Abbey's people:** graded once by the new bar, two graders (`docs/grades/abbey_round1.md`): 9 of 20 figures pass. Then mended, not seen by a grader. Films again (Toolkit), two new graders, then what they name. Not mended: Ide's scrap of far sleeve over the tray; Godric's near boot; the walkers' thigh outside the tunic; the sweeper's far elbow.
-   Digger and wounded are not placed in the yard by `yard_life.gd`, and nobody has seen the Abbot in his room: find out where the game shows them and film them there, or ask Cole whether they are still wanted.
+1. **Look at `fight_p`**, the first fight with paths (Ironwarden, Whole, Augur, Doomsayer; filmed with nearly everything above; command in the Toolkit line of `film.sh heroes`, name fight_p). Mend what it shows that the close films did not.
+2. Films of all nine again and three **new** graders: Vessel and Oracle first (most was changed there), then Bulwark and Duelist.
+3. Known and not mended:
+   - Hexweaver, `act_prick`: no thread is seen. Pactbound: the skirt is a board when she lies. Skirted Hexweavers: a shin beside the skirt in shift and scuttle (drawing).
+   - Oracle, whisper is the same clip as `act_ear`.
+   - Bulwark, shift out of the kneel: drawn back a man's width without a step. Ironwarden: fur like a board at the end.
+   - Duelist, Bladedancer, Bloodletter, `act_toss`: a closed fist while the blade is in the air (no open hand is drawn; two ways round it to try: the hand sinks behind the head; the blade rolls round the fist). Bloodletter: parry (the saw arm jumps from behind the back), heavy hit (elbow folded flat), gown like a box as he lies.
+   - Accumulator: the wire on his wrist is stiff with the arm (painted on the forearm: a piece for `cut_pieces.py`).
+   - Pursuivant: sights at his friend's helmet when one stands before him (aim a hand higher).
+   - Elementalist, Hexweaver: the turn to a friend behind is still one frame. Try what Vessel and Alchemist do now (rule 224).
+4. **The Abbey's people:** graded a second time by two new graders (`docs/grades/abbey_round2.md`), 10 of 20 pass whole. Mended after, not graded: last paragraph there. Left: Fenn in the yard (quill, back panel), Fenn's coin, the porter's wipe, Hild's far upper arm, Godric's boots (hidden in his room).
+   **Nobody in the game places the digger, the wounded man or the live Abbot** (searched 2027-01-01: only `folk_figure.gd`'s table, the rigs, the motions and the sounds name the first two; the Abbot is painted into the church picture and speaks in the tutorial). They can not be filmed in the game. Cole is asked on the Hub (`cards/q-abbey-unplaced`) whether they are to be placed, and where. Wenna's trestle figure is only seen at yard size. Do nothing on these four before he answers.
 
-| The Abbey's people, 2027-01-01 | waiting | acts, guest | walking, turning |
+| The Abbey's people, round two | waiting | acts, guest | walking, turning |
 |---|---|---|---|
-| Hild, Hosteller, Wenna (yard), Fenn at his table, Abbot (on grey), kneeler, crone, beggar, digger (on grey) | **A-** | **A-** | |
-| Aldric, Ide, Godric | B+ | **A-** | |
-| Wenna at the table | B+ | B+ | |
-| Lucan | B | B+ | |
-| Fenn in the yard, wounded | B+ | B | |
-| novice | B+ | **A-** | B |
-| porter, sweeper | B+ | B | B |
-| pilgrim | B | B | B+ |
+| Godric, Lucan, Aldric, Ide, Hosteller, kneeler, crone, beggar, wounded | **A-** | **A-** | |
+| Wenna at the table | **A-** | B+ | |
+| Wenna at the trestle | **A-** at yard size, B+ large | the same | |
+| Fenn at his table | **A-** | B+ | |
+| Hild, Abbot, digger | B+ | B+ | |
+| novice | B+ | **A-** | **A-** |
+| porter | B+ | B+ | **A-** |
+| pilgrim | B+ | **A-** | B+ |
+| sweeper | B+ | B+ | B+ (he does not walk in the yard) |
+| Fenn in the yard | B | B | |
 
 ## For the effects chat (Hub `effects-a-minus`), seen by these graders
 The ball of the void covers whoever stands behind it (Oracle peer, bless, veil; Hexweaver cower, pay), and its violet bars look like a cogwheel. The plate with the card's name covers the Hexweaver's face. Heave: a big bottle in the hand flies as a small one, and the burst is there whole in one frame. Lob bursts before it lands.
-Accuse and waft: nothing crosses to the foe. What fling pours on a friend reads as an attack. Blood two frames before the mace touches (overhead). Door bash: sparks on the wrong side. Interpose: the ward begins as claws. Parry and dodge: blades like giant scissors. Cast: shards through friends' heads. Offer: the gift bursts on the man between.
+Accuse and waft: nothing crosses to the foe. What fling pours on a friend reads as an attack. Blood two frames before the mace touches (overhead). Door bash: sparks on the wrong side. Interpose: the ward begins as claws. Parry and dodge: blades like giant scissors. Cast: shards through friends' heads. Offer: the gift bursts on the man between. New in round six: the blood of `sweep_cut` hangs where the Duelist now stands and reads as his own wound; sand starts from the foe, not from the Oracle's glass; ice leaves the Elementalist's head when his hand is already down; the flame lies on the book's cover in sweep_arc; sparks of `overhead` start behind the mace; blows of the Oracle end before the effect lands.
 
 ## What only the 3D figure can mend
 Passed as "A- for now" by a grader, and on the Hub item `waits-for-3d`: the Bulwark's far arm (Bulwark, Ironwarden, Last Bastion: a whole arm with a hand on the door's strap); the turn to a friend (four Hexweavers, four Elementalists, four Alchemists' pour, novice, pilgrim: a figure that can turn); the string of the crossbow (Pursuivants: a loose string, a stirrup that takes a foot).

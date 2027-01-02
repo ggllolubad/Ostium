@@ -12,21 +12,25 @@ import pose
 
 
 def at(out, rows, sc=.55):
-    """rows: (figure, clip, [u, ...])"""
+    """rows: (figure, [(clip, u), ...])"""
     im = []
-    for key, c, us in rows:
+    for key, what in rows:
         hero = key.split("__")[0]
         st = pose.load_set("hero_" + (key if os.path.exists(os.path.join(pose.ROOT, "data", "motions", f"hero_{key}.json")) else hero))
-        f, cl, r = pose.Fig(key, sc), st[c], []
+        f, r = pose.Fig(key, sc), []
         g, w = f.j["ground"], f.j["canvas"][0]
-        for u in us:
+        for c, u in what:
+            cl = st[c]
             q = [(cl, u, 1.0)]
             if not cl.get("loop") and "idle" in st:
                 q.append((st["idle"], 0.0, pose.waits(u if not cl.get("hold") else min(u, .5)) if cl.get("calm") else 0))
             P = f.pose(st, q, 1)
             f.level(P, st.get("level", {}))
-            if c not in st.get("lift_in", ()) and not cl.get("drops"):
+            if c not in st.get("lift_in", ()) and not cl.get("drops") and not cl.get("lifts"):
                 f.planted(P, st.get("planted", {}))
+            if not cl.get("drops"):
+                f.lie(P, st.get("lies", {}))
+            f.topples(P, cl.get("topples", {}), st.get("planted", {}), u)
             f.hang(P, st.get("dyn", {}))
             on = lambda n: [x for a in cl.get(n, []) if a[0] <= u <= a[1] for x in a[2]]
             hid = on("hide") + ["@" + b for b in f.j.get("spare", []) if "@" + b not in on("show")]
@@ -42,4 +46,8 @@ def at(out, rows, sc=.55):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    at(a[0], [(k, c, [float(u) for u in t.split(",")]) for k, c, t in (x.split(":") for x in a[2:])], float(a[1]))
+    rows = []
+    for x in a[2:]:      # hexweaver:death:.5,.6/stab:.2      several clips of one figure in a row
+        key, rest = x.split(":", 1)
+        rows.append((key, [(c, float(u)) for part in rest.split("/") for c, us in [part.split(":")] for u in us.split(",")]))
+    at(a[0], rows, float(a[1]))

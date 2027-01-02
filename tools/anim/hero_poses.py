@@ -27,6 +27,7 @@ class Poses:
         self.key, self.r = key, Rig(key)
         self.B = self.r.B
         self._tip = {}
+        self.sinks = 1.0      # how much of a pose's sinking the game gives him: who wears a coat to the floor ("robed" in his set) goes down by 0.4 of it, and his hands with him
 
     def piv(self, b): return self.B[b]["pivot"]
 
@@ -52,6 +53,7 @@ class Poses:
         out = {"torso": torso}
         if rel:      # the hands go where the body goes (the place is meant on him, not in the room)
             pel = (0, 0)
+        pel = (pel[0], pel[1] * self.sinks if pel[1] > 0 else pel[1])
         for s, leg in (("n", ln), ("f", lf)):      # a leg that does not stand ("free" in the clip): thigh and shin point so on the screen, the foot is turned so far from how it was drawn
             if leg is None:
                 continue
@@ -86,7 +88,24 @@ class Poses:
     def at(self, b, bone, pt=None, pel=(0, 0)):
         """Where a point of a bone is, on that pose."""
         q = self.r.apply(bone, b, pt or self.piv(bone))
-        return (q[0] + pel[0], q[1] + pel[1])
+        return (q[0] + pel[0], q[1] + (pel[1] * self.sinks if pel[1] > 0 else pel[1]))
+
+    def rests(self, kw, prop, side="n", floor=None, most=40):
+        """The same pose with that hand so much lower (or higher) that the lowest point of what it holds stands on the floor: measured, not guessed."""
+        from hero_a import hulls
+        if not hasattr(self, "_h"):
+            self._h = hulls(self.key)
+        pts = [tuple(map(float, q)) for n, (b, h) in self._h.hull.items() if b == prop for q in h]
+        kw, by = dict(kw), 0.0
+        for _ in range(4):
+            low = max(self.at(self.b(**{k: v for k, v in kw.items() if k not in ("off", "s")}), prop, q, pel=kw.get("pel", (0, 0)))[1] for q in pts)
+            gap = (floor or self._h.j["ground"]) - low
+            by = max(-most, min(most, by + gap))
+            at = kw[side + "_at"]
+            kw[side + "_at"] = (at[0], at[1] + gap, *at[2:])
+        if abs(gap) > 4:
+            print(f"{self.key}: {prop} hangs {gap:.0f} px over the floor")
+        return kw
 
 
 def sheet(out, hero, clips, n=8, sc=0.55, figs=None):

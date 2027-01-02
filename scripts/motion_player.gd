@@ -851,7 +851,7 @@ func shift(dx: float) -> bool:
 		return false
 	if float(way.get("glide", 0.0)) > 0.5:      # feet under a hem: not seen to step, but the weight goes over from side to side and the cloth follows
 		var m := clampi(roundi(absf(dx) / 46.0), 1, 4)
-		_shift = {"far": absf(dx), "home": dx * facing < 0.0, "n": m, "t": 0.0, "dur": clampf(m * float(way.get("beat", 0.25)) * 0.9, 0.26, 0.75), "hem": true}
+		_shift = {"far": absf(dx), "home": dx * facing < 0.0, "n": m, "t": 0.0, "dur": clampf(m * float(way.get("beat", 0.25)) * 1.1, 0.3, 0.9), "hem": true}
 		return true
 	if not _runs or _leg <= 0.0 or legs.size() < 2 or _hips.is_empty():
 		return false
@@ -862,7 +862,10 @@ func shift_q() -> float:
 	if _shift.is_empty():
 		return 1.0
 	var x := clampf(float(_shift.t) / float(_shift.dur), 0.0, 1.0)
-	return x * x * (3.0 - 2.0 * x)
+	x = x * x * (3.0 - 2.0 * x)
+	if _shift.has("hem"):      # with no foot to be seen the way itself says that it is steps: on, a check, on again (grader J: "glides, no step")
+		x -= 0.75 * sin(TAU * float(_shift.n) * x) / (TAU * float(_shift.n))
+	return x
 var _hips := []      # each leg: ankle from hip at rest (x, y), how far it reaches, its group, its sole, where its ankle is drawn
 
 static func other_foot(l: String) -> bool:
@@ -1453,7 +1456,7 @@ func apply(rig: BoneRig, delta: float) -> void:
 			var hq := shift_q()
 			var on2 := smoothstep(0.0, 0.25, hq) * (1.0 - smoothstep(0.7, 1.0, hq))
 			var to := -1.0 if _shift.home else 1.0
-			pose.pel.y += 3.5 * absf(sin(PI * hq * int(_shift.n))) * on2
+			pose.pel.y += 5.5 * absf(sin(PI * hq * int(_shift.n))) * on2
 			pose.b["torso"] = float(pose.b.get("torso", 0.0)) + (3.0 * to + 1.6 * sin(PI * hq * int(_shift.n) * 2.0)) * on2
 			pose.b["head"] = float(pose.b.get("head", 0.0)) - 2.0 * to * on2
 		else:
@@ -1623,11 +1626,14 @@ func apply(rig: BoneRig, delta: float) -> void:
 	if pose.drop > 0.0:
 		_splay_legs(rig)
 	_plant_staffs(rig)
+	_lie_still(rig)
 	_limit_elbows(rig)
 	_settle_joints(rig, keyed)
 	_put_hands(rig, pose)
 	if not grips.is_empty():
 		_hold_grips(rig, true)      # last: whatever the joints' own weight did, the second hand is where the haft is
+	if not act.is_empty() and act.clip.has("topples"):
+		_plant_staffs(rig)      # (once more, now that the arm it was in is where it stays)
 	_dynamics(rig, delta)
 	_flow(rig, delta)
 	_drag(rig)
@@ -1726,8 +1732,31 @@ func _hold_ahead(rig: BoneRig, dt: float) -> void:
 ## its foot and slides through the hand that holds it as the body sinks, sways or falls. In the clips of "lift_in" (by
 ## default the blows, a shot and the rouse) it leaves the floor and comes back to it over a sixth of the clip.
 const LIFT_IN := ["strike", "heavy", "sweep", "rouse", "shoot"]
+## "topples" in a fall, {"staff": [from, to, degrees]}: he lets go of it and it goes over by itself about its foot, slow off the balance and fast at the end, and lies there (kept in his hand it went through the floor or through him).
 func _plant_staffs(rig: BoneRig) -> void:
 	var S: Dictionary = set_d.get("planted", {})
+	if not act.is_empty() and act.clip.has("topples"):
+		var ut: float = clampf(float(act.t) / float(act.clip.dur), 0.0, 1.0)
+		var T: Dictionary = act.clip.topples
+		for b in T:
+			if not (S.has(b) and rig.bones().has(b)) or rig.bones()[b].parent == null:
+				continue
+			var k := clampf((ut - float(T[b][0])) / maxf(0.01, float(T[b][1]) - float(T[b][0])), 0.0, 1.0)
+			var foot := Vector2(S[b][0], S[b][1])
+			var piv := Vector2(rig.bones()[b].pivot[0], rig.bones()[b].pivot[1])
+			var P := rig.bone_xform(String(rig.bones()[b].parent), {})
+			var inv2 := rig._root().affine_inverse()
+			var at2: Vector2 = inv2 * (rig.base_offset + foot * rig.ds)
+			var carried := P.get_rotation() - inv2.get_rotation()
+			var free_turn := deg_to_rad(float(T[b][2])) * pow(k, 2.6) - carried
+			if k <= 0.0:      # still in his hand: it leans as his hand goes, its foot where it stood
+				free_turn = (piv - foot).angle_to(P * piv - at2) - P.get_rotation()
+				_let_lean = free_turn + carried
+			else:
+				free_turn = lerpf(_let_lean, deg_to_rad(float(T[b][2])), pow(k, 2.6)) - carried
+			rig.angles[b] = rad_to_deg(wrapf(free_turn, -PI, PI))
+			rig.shifts[b] = P.affine_inverse() * at2 - (foot - piv).rotated(free_turn) - piv
+		return
 	if S.is_empty() or (not act.is_empty() and act.clip.get("drops", false)):      # "drops": he lets go of it as he falls, and the clip says how it lies
 		return
 	var w := 1.0
@@ -1736,6 +1765,19 @@ func _plant_staffs(rig: BoneRig) -> void:
 		w = 1.0 - smoothstep(0.0, 0.17, minf(u, 1.0 - u))
 	elif reach_px > 0.0 and goes():      # it goes with him when he goes to strike
 		w = 1.0 - smoothstep(0.0, 0.1, minf(float(act.t) / float(act.clip.dur), 1.0 - float(act.t) / float(act.clip.dur)))
+	elif life != null and act.is_empty():      # a stance in which it is off the stones ("lifts")
+		var st: Array = life.stance_clip(self)
+		if String(st[0]) != "" and set_d.has(st[0]) and set_d[st[0]].get("lifts", false):
+			w = 1.0 - smoothstep(0.0, 1.0, float(st[1]))
+	if not _shift.is_empty():      # he changes his place: it is taken up off the stones, leans a little the way he goes, and is set down again where he stops (it glided along upright, like a skate)
+		var q := clampf(float(_shift.t) / float(_shift.dur), 0.0, 1.0)
+		var on := smoothstep(0.0, 0.22, q) * (1.0 - smoothstep(0.78, 1.0, q))
+		w *= 1.0 - on
+		for b in S:
+			if rig.bones().has(b) and rig.bones()[b].parent != null:
+				var up := rig.bone_xform(String(rig.bones()[b].parent), {})
+				rig.angles[b] = float(rig.angles.get(b, 0.0)) + (-7.0 if _shift.home else 7.0) * on
+				rig.shifts[b] = (rig.shifts.get(b, Vector2.ZERO) as Vector2) + up.affine_inverse().basis_xform(Vector2(0.0, -16.0 * on))
 	if w <= 0.0:
 		return
 	var B: Dictionary = rig.bones()
@@ -1764,10 +1806,27 @@ func _hang_strands(rig: BoneRig, dt: float) -> void:
 			rig.strands[n] = Strand.new(n, S[n])
 		(rig.strands[n] as Strand).step(rig, dt)
 
+
+## The end of a cloth that lies on the stones stays on them when he bends ("lies" in the set: {"train": 30}, by how much it may slide along the cloth it hangs from, rig px): it is a whole piece of its own,
+## long enough under the other to be drawn out of it (the train of the Doomsayer's veil went up like a tail, 2027-01-01). Not in a fall ("drops").
+func _lie_still(rig: BoneRig) -> void:
+	var S: Dictionary = set_d.get("lies", {})
+	if S.is_empty() or (not act.is_empty() and act.clip.get("drops", false)):
+		return
+	var root := rig._root()
+	for b in S:
+		if not rig.bones().has(b) or rig.bones()[b].parent == null:
+			continue
+		var P := root * rig.bone_xform(String(rig.bones()[b].parent), {})
+		var piv := Vector2(rig.bones()[b].pivot[0], rig.bones()[b].pivot[1])
+		var gap: float = ((rig.base_offset.y + piv.y * rig.ds) - (P * piv).y) / rig.ds
+		rig.shifts[b] = (rig.shifts.get(b, Vector2.ZERO) as Vector2) + P.affine_inverse().basis_xform(Vector2(0.0, clampf(gap, -float(S[b]), float(S[b])) * rig.ds))
+
 ## A chain or a trace made fast at both ends: the set's "tether" ({"chain": {"to": "tub", "end": [x, y]}}, the end as drawn,
 ## rig px) turns the bone so that its drawn end stays at that point of the other bone. Its length cannot change: draw it a
 ## little long, with the far end behind what it is made fast to (2026-12-23: the Tub Hurrier's chain hung in the air).
 ## {"to": "floor"}: the whole drawing keeps its place in the room (a block on the ground at the end of a dog's chain).
+var _let_lean := 0.0      # how a staff leaned when he let go of it (_plant_staffs)
 var _dragged := {}      # what he drags on a chain: how far from home it lies now (display px, toward the foe)
 func _tether(rig: BoneRig) -> void:
 	var T: Dictionary = set_d.get("tether", {})
@@ -1783,7 +1842,9 @@ func _tether(rig: BoneRig) -> void:
 			if heel != "" and B.has(heel):      # out it is dragged by its chain; home again his heel shoves it before him, a step at a time (it slid back by itself and his boot went through it, 2027-01-01)
 				var hp := Vector2(B[heel].pivot[0], B[heel].pivot[1])
 				var fx: float = (rig._root() * rig.bone_xform(heel, {}) * hp).x - rig.base_offset.x - hp.x * rig.ds
-				var goal: float = minf(gx * facing, fx * facing) if gx * facing < float(_dragged.get(b, 0.0)) + 0.5 and gx * facing > 2.0 else gx * facing
+				var goal: float = gx * facing
+				if gx * facing < float(_dragged.get(b, 0.0)) + 0.5 and gx * facing > 2.0:      # homeward: only as far as his heel has come, never ahead of it with his body
+					goal = minf(float(_dragged.get(b, 0.0)), maxf(0.0, fx * facing))
 				var was: float = _dragged.get(b, goal)
 				_dragged[b] = move_toward(was, maxf(goal, 0.0) if gx * facing > 0.0 else goal, maxf(absf(goal - was) * 0.5, 240.0 * rig.ds * _dt))
 				gx = float(_dragged[b]) * facing
@@ -1828,6 +1889,10 @@ func _tether(rig: BoneRig) -> void:
 		var want: Vector2 = inv * (rig.bone_xform(String(T[b].to), {}) * e)
 		var sh: Vector2 = rig.shifts.get(b, Vector2.ZERO)
 		rig.angles[b] = rad_to_deg((e - piv).angle_to(want - piv - sh))
+		if T[b].get("slack", false) and not act.is_empty() and act.clip.get("drops", false):      # he lies nearer to it than it is long: it is not a rod, it comes down along the floor behind him (the Thornguard's chain stood up in the air over his boots)
+			var flat: Vector2 = (inv * rig._root().affine_inverse()).basis_xform(Vector2(facing, 0.10))
+			var lw := smoothstep(0.50, 0.70, float(act.t) / float(act.clip.dur))
+			rig.angles[b] = rad_to_deg(lerp_angle(deg_to_rad(float(rig.angles[b])), (e - piv).angle_to(flat), lw))
 
 ## A beast going down ("drop" in a key, 0 to 1): the bone its legs hang from sinks until the lowest of the body lies on the
 ## floor. Legs of two bones and a foot fold because their paws are planted; a leg drawn in one piece (a spider's) turns out
@@ -1970,6 +2035,8 @@ func _put_hands(rig: BoneRig, pose: Dictionary) -> void:
 			rig.shifts[one] = want - (piv.call(one) as Vector2) - (a0 - (piv.call(one) as Vector2)).rotated(by)
 			if B[ha].parent == one:
 				rig.angles[ha] = rad_to_deg(turn - by)
+			elif B[ha].parent != null and String(B[ha].parent) == on:      # the hand goes with the thing by itself (the Sweeper's upper hand on his broom)
+				pass
 			else:
 				rig.angles[ha] = rad_to_deg(turn)
 				rig.shifts[ha] = want - a0
@@ -2158,6 +2225,17 @@ func _limit_elbows(rig: BoneRig) -> void:
 			rig.angles[ch[1]] = float(rig.angles.get(ch[1], 0.0)) + rad_to_deg(fix)
 			if set_d.get("level_hand", false):      # he carries what must not be spilt: the hand stays as the clip has it (the Vessel)
 				rig.angles[ch[2]] = float(rig.angles.get(ch[2], 0.0)) - rad_to_deg(fix)
+			for lb in set_d.get("level", {}):      # nor does what keeps its own angle turn with the elbow: the Doomsayer's staff tipped over by 45 degrees and back as she fell (2027-01-01)
+				if rig.bones().has(lb) and _under(B, String(lb), ch[1]):
+					rig.angles[lb] = float(rig.angles.get(lb, 0.0)) - rad_to_deg(fix) * float(set_d.level[lb])
+
+static func _under(B: Dictionary, b: String, top: String) -> bool:
+	var cur: Variant = B[b].parent
+	while cur != null and B.has(cur):
+		if cur == top:
+			return true
+		cur = B[cur].parent
+	return false
 
 ## What holds a body together (feet that stay put, a second hand on a haft, elbows that bend one way) turns joints away from the
 ## pose the clip asked for, and what it asks for can jump: a grip swung past the shoulder it hangs from has its elbow on the other
@@ -2251,6 +2329,9 @@ func _ink(rig: BoneRig) -> void:
 	var x0: float = (c[0] as Vector2).x - 2.0
 	var x1: float = (c[3] as Vector2).x + 2.0
 	var at := Vector2(lerpf(x0, x1, clampf(_inked / 1.7, 0.0, 1.0)), 0.0)
+	if _inked < 4.0 and rig.bones().has("quill"):      # never farther than the nib has come (it ran on by itself while her hand stood at the first letter); the last of it is the tail of the letter
+		var nib: float = (rig.bone_xform("quill", {}) * Vector2(rig.bones().quill.pivot[0], rig.bones().quill.pivot[1])).x + 16.0
+		at.x = minf(at.x, nib + maxf(0.0, _inked - 1.5) * 45.0)
 	var way := Vector2.RIGHT
 	var off := maxf(clampf((_inked - 5.2) / 1.3, 0.0, 1.0), _gone)
 	if off > 0.0:

@@ -58,7 +58,7 @@ func _process(_d: float) -> bool:
 	var ready := true      # TIMES=1 (a calling and its paths): nobody begins the next before all have done with the last, so that one list of times serves them all
 	if OS.get_environment("TIMES") != "":
 		for r in rows:
-			ready = ready and (r.done or (r.way.is_empty() and r.mp.act.is_empty() and r.wait <= 1.0 / 30.0 and r.mp.hit.is_empty() and r.mp._shift.is_empty()))
+			ready = ready and (r.done or (r.way.is_empty() and r.mp.act.is_empty() and r.wait <= 1.0 / 30.0 and r.mp.hit.is_empty() and r.mp._shift.is_empty() and (r.mp.life == null or r.mp.life.act.is_empty() or r.list.is_empty() or not String(r.list[0]).begins_with("act_"))))      # (one who was still busy with an act of his own was passed over and ran a clip behind the others to the end: two Vessels graded by the wrong names, 2027-01-01)
 	for r in rows:
 		var mp: MotionPlayer = r.mp
 		r.wait -= 1.0 / 30.0

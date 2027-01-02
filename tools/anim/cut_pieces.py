@@ -519,3 +519,198 @@ def fill(key, name, at, rx, ry):
 fill("charred_destrier", "14_neck", (221, 222), 19, 23)
 fill("familiar", "11_spine_2", (111.5, 312), 8, 10)
 fill("familiar", "10_spine_1", (111.5, 312), 8, 10)
+
+
+# the train of the Doomsayer's veil is narrow as a rope below her knees and was one picture with her whole back: when she bent, its end went up off the stones. Below the knee it is a thing of its own; the two halves
+# lie over each other by 28 px of the canvas, so it can be let down through the fold as she bends (hero_a.py, `train`)
+crumbs("hexweaver__doomsayer", ("03_upperarm_f",), 400)
+k = "hexweaver__doomsayer"
+j = json.load(open(rig(k)))
+if "train" not in j["bones"]:
+    for name, new, top, cut in (("00_torso", "00_train", 293, 335), ("24_torso", "24_train", 301, 343)):      # px of a picture 1.5 times the canvas
+        l = next(q for q in j["layers"] if q["name"] == name)
+        for suf, p, im in pics(k, name):
+            f = im.width / (l["size"][0] * 1.5)
+            low = im.copy()
+            low.crop((0, round(top * f), im.width, im.height)).save(os.path.join(os.path.dirname(p), new + suf + ".webp"), lossless=True)
+            im.paste((0, 0, 0, 0), (0, round(cut * f), im.width, im.height))
+            im.save(p, lossless=True)
+        j["layers"].insert(j["layers"].index(l), dict(l, name=new, bone="train", z=round(l["z"] - 0.05, 2), pos=[l["pos"][0], round(l["pos"][1] + top / 1.5, 2)], size=[l["size"][0], round(l["size"][1] - top / 1.5, 2)]))
+    j["bones"]["train"] = {"pivot": [124.5, 374.0], "parent": "torso"}
+    save(k, j)
+    print(k, "the train of her veil is a thing of its own")
+# the Thornguard's chain runs under his harness and is painted in two lengths. The upper one is his (on his chest), the lower one goes to the stone: one rod of both stood up over his shoulder when he knelt
+k = "bulwark__thornguard"
+j = json.load(open(rig(k)))
+if not any(q["name"] == "00_chain_up" for q in j["layers"]):
+    l = next(q for q in j["layers"] if q["name"] == "00_chain")
+    sc = 214 / l["size"][0]
+    for suf, p, im in pics(k, "00_chain"):
+        f = im.width / 214
+        im.crop((0, 0, im.width, round(147 * f))).save(os.path.join(os.path.dirname(p), "00_chain_up" + suf + ".webp"), lossless=True)
+        im.paste((0, 0, 0, 0), (0, 0, im.width, round(147 * f)))
+        im.paste((0, 0, 0, 0), (0, round(400 * f), round(84 * f), im.height))      # a sliver of the stone
+        im.save(p, lossless=True)
+    j["layers"].insert(j["layers"].index(l), dict(l, name="00_chain_up", bone="torso", size=[l["size"][0], round(147 / sc, 2)]))
+    j["made_fast"] = [round(l["pos"][0] + 156 / sc, 1), round(l["pos"][1] + 150 / sc, 1)]
+    save(k, j)
+    print(k, "two lengths of chain", j["made_fast"])
+
+
+def mend_cloth(k, name, box, hem, folds, rim=4, wide=1.0):
+    """A bite in a cloth is painted shut, in the cloth's own colours (each row's, with its grain), the folds drawn on down to the hem. box (x0, x1, y0, px of a picture `wide` across): where the bite is;
+    hem: the corners its lower edge runs between; folds: [[x, y], [x, y], how wide] in the same px."""
+    import cv2
+    import numpy as np
+    from PIL import ImageDraw
+    todo = None
+    for suf, p, im in pics(k, name):
+        a = np.array(im); H, W = a.shape[:2]; f = W / wide
+        x0, x1, y0 = [round(v * f) for v in box]
+        if suf == "":
+            solid = a[..., 3] > 128
+            whole = np.zeros((H, W), bool)
+            ys = range(y0, int(max(hem[0][1], hem[1][1]) * f) + 1)
+            for y in ys:
+                x = np.nonzero(solid[y])[0]
+                x = x[(x >= 0)]
+                lo = x[x < x0 + (x1 - x0) * 0.5]; hi = x[x > x0 + (x1 - x0) * 0.5]
+                lim = (hem[0][1] + (hem[1][1] - hem[0][1]) * 0.5) * f
+                if len(lo) and len(hi) and y <= lim + 2: whole[y, lo.min():hi.max() + 1] = True
+            hole = whole & ~solid
+            hole = cv2.morphologyEx(hole.astype(np.uint8), cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)).astype(bool)
+            if hole.sum() < 400: return      # done already
+            near = cv2.dilate(hole.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=rim).astype(bool) & whole      # its torn rim goes with it
+            todo = [near, hole.sum()]
+        m = todo[0] if todo[0].shape == (H, W) else cv2.resize(todo[0].astype(np.uint8), (W, H), interpolation=cv2.INTER_NEAREST).astype(bool)
+        good = (a[..., 3] > 200) & ~m
+        rng = np.random.default_rng(5)
+        row = None
+        for y in range(H):
+            if m[y].any():
+                c = a[y][good[y]][:, :3].astype(float)
+                if len(c) > 8:
+                    c = np.median(c, 0); row = c if row is None else row * 0.8 + c * 0.2
+                n = int(m[y].sum())
+                a[y, m[y], :3] = np.clip(row + (rng.normal(0, 2.2, (n, 1)) if suf == "" else 0), 0, 255)
+                a[y, m[y], 3] = 255
+        out = Image.fromarray(a)
+        if suf == "":
+            big = Image.new("RGBA", (W * 4, H * 4)); g = ImageDraw.Draw(big)
+            for q0, q1, wd in folds:
+                P = [(q0[0] + (q1[0] - q0[0]) * t, q0[1] + (q1[1] - q0[1]) * t) for t in np.linspace(0, 1, 9)]
+                P = [(x + 1.6 * np.sin(i * 1.9 + q0[0]), y) for i, (x, y) in enumerate(P)]
+                S = lambda d: [((x + d) * f * 4, y * f * 4) for x, y in P]
+                g.line(S(0), fill=(30, 24, 20, 255), width=round(wd * f * 4), joint="curve")
+                g.line(S(wd * 0.9), fill=(74, 64, 56, 210), width=round(wd * f * 2.4), joint="curve")
+            g.line([(hem[0][0] * f * 4, hem[0][1] * f * 4), (hem[1][0] * f * 4, hem[1][1] * f * 4)], fill=(22, 16, 12, 255), width=round(3 * f * 4))
+            fold = np.array(big.resize((W, H), Image.LANCZOS))
+            hm = np.zeros((H, W), bool); hm[:] = cv2.dilate(m.astype(np.uint8), np.ones((3, 3), np.uint8), iterations=2).astype(bool)
+            fold[..., 3] = np.where(hm, fold[..., 3], 0)
+            out.alpha_composite(Image.fromarray(fold))
+        out.save(p, lossless=True)
+    print(k, name, "a bite painted shut,", int(todo[1]), "points")
+
+
+# as soon as the Inquisitor's leg moved there was a bite in the shape of his boot in both fronts of his long coat, with the room behind it (three graders)
+mend_cloth("pursuivant__inquisitor", "13_thigh_n", (20, 130, 168), ((3, 294), (58, 300)), [[(98, 172), (44, 297), 3], [(122, 190), (88, 299), 4], [(70, 200), (24, 294), 2]], wide=220)
+mend_cloth("pursuivant__inquisitor", "07_thigh_f", (16, 110, 155), ((4, 277), (60, 272)), [[(56, 160), (26, 274), 3], [(92, 184), (66, 271), 3]], wide=122)
+rub_out("pursuivant__inquisitor", "13_thigh_n", lambda x, y, c: x > 0.875 and y > 0.40 or y > 0.957)      # a wire that stood off the edge of it
+k = "pursuivant__inquisitor"      # the lining of his coat was on his hips: when he lay its back corner stood 80 px up in the air like a sail. On a bone of its own it is let down on his legs
+j = json.load(open(rig(k)))
+if "coat_back" not in j["bones"]:
+    next(q for q in j["layers"] if q["name"] == "00_pelvis")["bone"] = "coat_back"
+    j["bones"]["coat_back"] = {"pivot": [190.8, 275.0], "parent": "pelvis"}
+    save(k, j)
+    print(k, "the back of his coat hangs by itself")
+# the Sweeper's far arm was drawn bent, its elbow a closed sleeve end that stuck out before him like a stump whenever the broom moved (two graders). The arm behind his chest is straight now: the sleeve of his near
+# arm, darker, from the hand on the shaft back to the shoulder, where the chest hides the end of it ("one" in his set's hands)
+k = "folk_sweeper"
+j = json.load(open(rig(k)))
+if any(q["name"] == "00_upperarm_f" for q in j["layers"]):
+    d = os.path.join(R, "assets", "art", "rigs_li", k)
+    o, l = next(q for q in j["layers"] if q["name"] == "17_forearm_n"), next(q for q in j["layers"] if q["name"] == "01_forearm_f")
+    px = Image.open(os.path.join(d, "17_forearm_n.webp")).width / o["size"][0]
+    S = round(140 * px)
+    cuff, hand, turn = (o["pos"][0] + 9, o["pos"][1] + 41), (90.5, 156.0), -12.0      # the middle of the cuff as drawn; where it goes
+    box = None
+    for suf in ("", "_s"):
+        im = Image.open(os.path.join(d, "17_forearm_n" + suf + ".webp")).convert("RGBA")
+        C = Image.new("RGBA", (S, S), (0, 0, 0, 0) if not suf else (127, 127, 170, 255))
+        C.paste(im, (round(S / 2 - 9 * px), round(S / 2 - 41 * px)))
+        C = C.rotate(-turn, Image.BICUBIC, fillcolor=(0, 0, 0, 0) if not suf else (127, 127, 170, 255))
+        box = box or C.getbbox()
+        C = C.crop(box)
+        if not suf:
+            r, g, b, a = C.split()
+            C = Image.merge("RGBA", [c.point(lambda v: int(v * 0.80)) for c in (r, g, b)] + [a])
+        (C if not suf else C.convert("RGB")).save(os.path.join(d, "01_forearm_f" + suf + ".webp"), lossless=True)
+    l["pos"] = [round(hand[0] + (box[0] - S / 2) / px, 2), round(hand[1] + (box[1] - S / 2) / px, 2)]
+    l["size"] = [round((box[2] - box[0]) / px, 2), round((box[3] - box[1]) / px, 2)]
+    j["layers"] = [q for q in j["layers"] if q["name"] != "00_upperarm_f"]
+    j["bones"]["forearm_f"]["parent"] = None      # it is set between the shoulder and the hand, whatever his chest does
+    save(k, j)
+    print(k, "a straight sleeve behind his chest", l["pos"], l["size"])
+# the Vessel's bare forearms end in a round stump at the elbow, painted inside the wide sleeve: a hand that rose or sank by a palm's breadth brought it out above the sleeve or below it (five graders). The stump goes;
+# what is left ends where the sleeve hangs from it
+for k in ("vessel", "vessel__mouth", "vessel__whole"):
+    j = json.load(open(rig(k)))
+    if j.get("no_stumps"):
+        continue
+    for s in "nf":
+        el, wr, sl = j["bones"]["forearm_" + s]["pivot"], j["bones"]["hand_" + s]["pivot"], j["bones"]["sleeve_" + s]["pivot"]
+        ax = (wr[0] - el[0], wr[1] - el[1]); ln = (ax[0] ** 2 + ax[1] ** 2) ** 0.5; ax = (ax[0] / ln, ax[1] / ln)
+        at = (sl[0] - el[0]) * ax[0] + (sl[1] - el[1]) * ax[1] - 5
+        for l in [q for q in j["layers"] if q["bone"] == "forearm_" + s and q["size"][0] > 40]:
+            p = os.path.join(R, "assets", "art", "rigs_li", k, l["name"] + ".webp")
+            im = Image.open(p).convert("RGBA"); q, f, n = im.load(), im.width / l["size"][0], 0
+            for x in range(im.width):
+                for y in range(im.height):
+                    if q[x, y][3] and (l["pos"][0] + x / f - el[0]) * ax[0] + (l["pos"][1] + y / f - el[1]) * ax[1] < at:
+                        q[x, y] = (0, 0, 0, 0); n += 1
+            im.save(p, lossless=True)
+            print(k, l["name"], n, "points of stump")
+    j["no_stumps"] = True
+    save(k, j)
+# under the skirts of the Hexweaver's paths there are no thighs: the top of a shin, a bare knee, came out through the front of the cloth whenever a foot went forward (three rounds of graders). Nothing is drawn of it above the calf
+for k in ("hexweaver__doomsayer", "hexweaver__mirrorhex", "hexweaver__pactbound"):
+    j = json.load(open(rig(k)))
+    if not j.get("no_knees"):
+        for l in [q for q in j["layers"] if q["bone"].startswith("shin") and q["pos"][1] < 405]:
+            rub_out(k, l["name"], lambda x, y, c, l=l: l["pos"][1] + y * l["size"][1] < 412)
+        j["no_knees"] = True
+        save(k, j)
+
+
+def no_sparks(k, name, dots):
+    """Painted sparks hung over the bar like beads on a wire and went with it (grader N, 2027-01-01). Each is painted over with the glow round it. dots: (x, y, radius), px of the picture."""
+    import numpy as np
+    for suf, p, im in pics(k, name):
+        a = np.array(im); H, W = a.shape[:2]; yy, xx = np.mgrid[0:H, 0:W]; did = 0
+        for x, y, r in dots:
+            d = np.hypot(xx - x, yy - y); ring = a[(d > r) & (d <= r + 2)]
+            if suf == "" and a[int(y), int(x), 3] < np.median(ring[:, 3]) + 40: continue      # gone already
+            if suf and not did and not no_sparks.did: continue
+            a[d <= r] = np.median(ring, axis=0).astype(a.dtype); did += 1
+        no_sparks.did = did if suf == "" else no_sparks.did
+        if did: Image.fromarray(a).save(p, lossless=True, exact=True); print(k, name + suf, did, "sparks gone")
+
+
+no_sparks("ky_hild_room", "06_tongs", ((49, 41, 5), (80, 45, 5), (99, 56, 5), (63, 59, 6), (45, 72, 6)))
+
+
+# the spade stands in its heap and the heap on the ground: both hung from his hand and went with it (grader O, 2027-01-01). It stands by itself now, and his hands stay on it
+k = "folk_digger"
+j = json.load(open(rig(k)))
+if j["bones"]["spade"]["parent"]:
+    j["bones"]["spade"]["parent"] = None
+    save(k, j); print(k, "the spade stands by itself")
+
+
+# the Executioner's far glove and the pommel lay before his near bare forearm (grader M, 2027-01-01): the near arm is nearer
+k = "duelist__executioner"
+j = json.load(open(rig(k)))
+for l in j["layers"]:
+    for n, z in (("22_rapier", 17.5), ("23_hand_f", 17.6)):
+        if l["name"] == n and l["z"] > 18: l["z"] = z; j["ordered"] = True
+if j.pop("ordered", False): save(k, j); print(k, "his near arm before the hilt")

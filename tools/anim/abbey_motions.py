@@ -96,10 +96,10 @@ def wenna_table():
         P(0.0, "io", 0.16, pel=(3, 1), torso=0, head=2), P(0.22, "io", 0.42, pel=(-1, 2), torso=1.4, head=22),      # down to the sheet
         P(0.45, "io", 0.50, pel=(-2, 2), torso=1.4, head=16), P(0.54, "io", 0.62, pel=(-4, 2), torso=1.4, head=23),      # along it
         P(0.70, "io", 0.86, pel=(-3, 2), torso=-1.0, head=-8), P(0.93, "io", 0.95, pel=(-2, 2), torso=-0.6, head=1))      # her weight on the near arm, and up at the beds
-    d["act_sigh"] = clip(3.0, P(0.22, "io", 0.32, pel=(2, 2), torso=-1.6, head=-9), P(0.54, "io", 0.74, pel=(-2, 2), torso=1.4, head=20))
+    d["act_sigh"] = clip(3.0, P(0.22, "io", 0.32, pel=(2, 2), torso=-1.6, head=-9), P(0.54, "io", 0.74, pel=(-2, 3), torso=3.2, head=9))
     # a sound from the beds
     d["act_listen"] = clip(2.6, P(0.14, "snap", 0.46, pel=(-3, 1), torso=-1.8, head=-10), P(0.56, "io", 0.74, pel=(-2, 1), torso=-1.8, head=-5))
-    d["act_tap"] = clip(1.6, *[q for i in range(3) for q in (P(0.2 + 0.16 * i, "out", None, tf=-4, f=(0, -4), head=0), P(0.28 + 0.16 * i, "in", None, tf=0, f=(0, 0), head=1.5))])
+    d["act_tap"] = clip(1.6, *[q for i in range(3) for q in (P(0.2 + 0.16 * i, "out", None, tf=-16, f=(0, -11), head=-2), P(0.28 + 0.16 * i, "in", None, tf=0, f=(0, 0), head=3))])
     d["guest"] = loop(4.6, P(0.0, "out", 0.45, pel=(3, 2), torso=-1.8, head=-10), P(0.56, "io", 0.93, pel=(3, 4), torso=-1.2, head=-7))
     return d
 
@@ -162,7 +162,7 @@ def aldric():
     d = person(1.3, 9, 2.4, {"n": "ledger", "f": "ledger"}, {"act_tap": 3, "act_grace": 2, "act_square": 2}, [6.0, 11.0], "guest", dyn={"robe_back": BACK, "cord": CORD}, robed=True)
     d["idle"] = loop(15.0, P(0.0, "io", 0.16, torso=-1.5, head=-2, pel=(0, 0)), P(0.215, "io", 0.33, torso=-2, head=6, pel=(-6, 1)), P(0.395, "io", 0.56, torso=2, head=14, pel=(6, 2)),      # down at the charter
         P(0.62, "io", 0.80, torso=-4, head=-9, pel=(-5, 0), ledger=-2), P(0.87, "io", 0.95, torso=-2, head=0, pel=(-1, 0), ledger=0))
-    d["act_tap"] = clip(1.7, *[q for i in range(2) for q in (P(0.2 + 0.2 * i, "out", None, tn=-9, n=(0, -5), head=1), P(0.28 + 0.2 * i, "in", 0.31 + 0.2 * i, tn=1, n=(0, 1), head=2.5))])
+    d["act_tap"] = clip(1.7, *[q for i in range(2) for q in (P(0.2 + 0.2 * i, "out", None, tn=-16, n=(0, -11), head=-1), P(0.28 + 0.2 * i, "in", 0.31 + 0.2 * i, tn=1, n=(0, 1), head=5))])
     d["act_grace"] = clip(3.8, P(0.22, "io", 0.66, torso=7, head=16, pel=(3, 3), n=(0, -2)), P(0.86, "io", None, torso=-2, head=-2))
     d["act_square"] = clip(2.4, P(0.24, "io", 0.4, torso=-5, head=-8, pel=(-2, -2), ledger=-3), P(0.62, "io", 0.7, torso=0, head=1, pel=(0, 2), ledger=1))
     d["guest"] = loop(6.0, P(0.0, "io", 0.07, torso=-5, head=-13, pel=(-6, 0), ledger=-3), P(0.13, "io", 0.21, torso=2, head=6, pel=(-3, 2), ledger=1), P(0.30, "io", 0.94, torso=-4, head=-10, pel=(-6, 0), ledger=-3))
@@ -195,7 +195,7 @@ def hosteller():
         P(0.0, "io", 0.22, pel=(-9, 4), torso=-2, head=2, f=(-6, 14)), P(0.29, "io", 0.48, pel=(-6, 3), torso=0, head=-4, f=(4, -16), tf=-4),
         P(0.555, "io", 0.74, pel=(9, 5), torso=2, head=5, f=(0, 10)), P(0.80, "io", 0.86, pel=(8, 6), torso=3, head=12, f=(-4, 14)), P(0.94, "io", 0.96, pel=(-4, 3), torso=-1, head=3, f=(-5, 13)))
     d["act_yawn"] = clip(3.2, P(0.26, "io", None, pel=(-2, -1), torso=-6, head=-12, f=(-6, 10), n=(0, -4)), P(0.46, "io", 0.54, pel=(-2, -2), torso=-7, head=-17, f=(-8, 8), n=(0, -7)), P(0.72, "io", 0.78, pel=(1, 3), torso=4, head=11, f=(-4, 16)))
-    d["act_pat"] = clip(1.8, *[q for i in range(2) for q in (P(0.2 + 0.2 * i, "out", None, n=(3, -6), tn=-7, head=6), P(0.29 + 0.2 * i, "in", None, n=(0, 0), tn=0, head=8))], P(0.7, "io", 0.74, head=0))
+    d["act_pat"] = clip(1.8, *[q for i in range(2) for q in (P(0.2 + 0.2 * i, "out", None, n=(8, -15), tn=-16, head=5), P(0.29 + 0.2 * i, "in", None, n=(0, 0), tn=0, head=9))], P(0.7, "io", 0.74, head=0))
     d["act_high"] = clip(2.6, P(0.24, "io", 0.62, pel=(5, 1), torso=3, head=-6, f=(8, -34), tf=-8))
     d["guest"] = loop(5.0, P(0.0, "io", 0.46, pel=(4, 2), torso=2, head=-4, f=(6, -28), tf=-6), P(0.57, "io", 0.93, pel=(3, 3), torso=2, head=-1, f=(6, -25), tf=-5))
     return d
@@ -206,7 +206,7 @@ def fenn():
     """In the yard, with the book open on his arm: he counts what is on the shelf with the quill, one, two, three, and it goes into the book. Plump, quick in the hand, light on his feet."""
     d = person(1.3, 15, 1.0, {"n": "torso", "f": "torso"}, {"act_sum": 3, "act_specs": 2}, [6.0, 11.0], "guest", robed=True)
     DOWN = (-20, 92)      # his writing hand let down to the book on his arm (it is drawn pointing away from the book: it ticks, it cannot write)
-    READ = dict(pel=(-3, 3), torso=3, head=12, f=DOWN, tf=3, n=(0, -5))
+    READ = dict(pel=(-3, 3), torso=3, head=6, f=DOWN, tf=3, n=(0, -5))
 
     def count(t, dt):
         """One, two, three: the quill goes to each, up, and stops there, and his face with it."""
@@ -214,9 +214,9 @@ def fenn():
         for i in range(3):
             ks += [P(t + dt * i, "out", t + dt * (i + 0.55), pel=(4, 1), torso=1 + i, head=-9 + 5 * i, f=(4 + 2 * i, -30 + 20 * i), tf=4), P(t + dt * (i + 0.72), "io", None, pel=(3, 1), torso=1 + i, head=-8 + 5 * i, f=(-4, -36 + 20 * i), tf=-8)]
         return ks
-    d["idle"] = loop(11.0, P(0.0, "io", 0.10, pel=(-2, 1), torso=-1, head=-4, f=DOWN), *count(0.17, 0.085), P(0.50, "io", 0.56, **READ), P(0.59, "io", 0.70, **dict(READ, head=15, n=(-1, -7))), P(0.77, "io", 0.90, pel=(-6, 0), torso=-4, head=-9, f=DOWN, tf=-2))
-    d["act_sum"] = clip(3.4, *count(0.10, 0.17), P(0.72, "io", 0.86, **dict(READ, head=15)), calm=True)
-    d["act_specs"] = clip(2.4, P(0.2, "io", 0.34, torso=5, head=17, pel=(2, 4), f=DOWN, n=(-3, -12)), P(0.50, "io", 0.76, torso=-4, head=-9, pel=(-4, 0), f=DOWN, n=(2, 2)), calm=True)      # nose to the page, and the page held off
+    d["idle"] = loop(11.0, P(0.0, "io", 0.10, pel=(-2, 1), torso=-1, head=-4, f=DOWN), *count(0.17, 0.085), P(0.50, "io", 0.56, **READ), P(0.59, "io", 0.70, **dict(READ, head=8, n=(-1, -7))), P(0.77, "io", 0.90, pel=(-6, 0), torso=-4, head=-9, f=DOWN, tf=-2))
+    d["act_sum"] = clip(3.4, *count(0.10, 0.17), P(0.72, "io", 0.86, **dict(READ, head=8)), calm=True)
+    d["act_specs"] = clip(2.4, P(0.2, "io", 0.34, torso=5, head=9, pel=(2, 4), f=DOWN, n=(-3, -12)), P(0.50, "io", 0.76, torso=-4, head=-9, pel=(-4, 0), f=DOWN, n=(2, 2)), calm=True)      # nose to the page, and the page held off
     d["guest"] = loop(4.8, P(0.0, "io", 0.45, pel=(2, 0), torso=-3, head=-12, f=DOWN, tf=-2, n=(0, 3)), P(0.56, "io", 0.93, pel=(3, 1), torso=-2, head=-9, f=DOWN, tf=-1, n=(0, 4)))      # the book goes down, the face comes up
     # his writing hand sits in its cuff and is drawn to one angle: the whole arm goes from the shoulder, the hand with it
     d["hands"].pop("f", None)
@@ -243,7 +243,7 @@ def fenn_table():
         t += 0.045
     d["idle"] = loop(12.0, *ks, P(t + 0.05, "io", t + 0.20, torso=-2, head=-5, f=(0, -4), tf=-3), P(t + 0.27, "io", t + 0.36, torso=0, head=14, f=(4, -2)), P(0.96, "io", 0.985, torso=2, head=9, f=(13, -6), tf=-4))
     d["act_mine"] = clip(3.2, P(0.12, "io", 0.2, torso=-2, head=-8), P(0.30, "io", 0.36, torso=-1, head=5), P(0.52, "io", 0.60, torso=1, head=2, n=(16, 0)), P(0.72, "io", 0.80, torso=-2, head=-6, n=(16, 0)))
-    d["act_drum"] = clip(1.7, *[q for i in range(4) for q in (P(0.14 + 0.13 * i, "out", None, tn=5, n=(0, -3)), P(0.20 + 0.13 * i, "in", None, tn=0, n=(0, 0)))])
+    d["act_drum"] = clip(1.7, *[q for i in range(4) for q in (P(0.14 + 0.13 * i, "out", None, tn=12, n=(0, -10)), P(0.20 + 0.13 * i, "in", None, tn=0, n=(0, 0)))])
     d["act_over"] = clip(2.4, P(0.2, "io", 0.66, torso=-2, head=-9, f=(2, -4)))
     d["guest"] = loop(4.8, P(0.0, "io", 0.45, torso=-3, head=-7, f=(2, -5), tf=-4), P(0.56, "io", 0.93, torso=-2, head=-3, f=(2, -4), tf=-3))
     return d
@@ -269,11 +269,15 @@ def two_steps(*parts):
     return loop(1.0, *parts)
 
 
+DEEP = 2.6      # out in the cold with a load: seen from across the yard, his shoulders go (grader O: nothing moved for 3 to 4 s)
+
+
 def novice():
     """Fourteen, and two pails of water on a yoke. He walks so as not to spill: short steps, and the pails go their own way. Standing, he gets his shoulders under it again."""
     d = folk(1.0, "steady", 20, {"n": "yoke", "f": "yoke"}, {"act_shrug": 3, "act_look": 2}, [1.5, 3.0], dyn={"pail_n": {"g": 1.0, "z": 0.16, "max": 22.0, "i": 1.0, "f": 1.0}, "pail_f": {"g": 1.0, "z": 0.16, "max": 22.0, "i": 1.0, "f": 1.0}}, gait={"step": 0.34, "lift": 0.02})
-    d["idle"] = loop(6.0, P(0.0, "io", 0.40, pel=(-2, 2), torso=1, head=2, yoke=0.8), P(0.52, "io", 0.90, pel=(3, 2), torso=2, head=5, yoke=-0.8))
+    d["idle"] = loop(6.0, P(0.0, "io", None, pel=(-3, 2), torso=1, head=1, yoke=1.2), P(0.17, "io", 0.24, pel=(1, 4), torso=3, head=5, yoke=0.2), P(0.42, "io", 0.50, pel=(4, 2), torso=2, head=7, yoke=-1.2), P(0.66, "io", 0.74, pel=(0, 4), torso=3, head=-3, yoke=-0.2))
     d["walk"] = two_steps(P(0.0, "io", None, torso=2, head=3, yoke=1.4), P(0.5, "io", None, torso=2, head=4, yoke=-1.4))
+    d["life"]["breath"]["deep"] = DEEP
     d["act_shrug"] = clip(1.5, P(0.2, "io", None, pel=(0, 6), torso=3, head=5), P(0.38, "snap", 0.44, pel=(0, -1), torso=-1, head=0, yoke=2), P(0.62, "io", None, pel=(0, 3), torso=1, head=2, yoke=-1))
     d["act_look"] = clip(1.8, P(0.22, "io", 0.66, head=-9, torso=-1))
     d["round"] = ROUND()
@@ -286,8 +290,9 @@ SACK = [46, 6]
 def porter():
     """A sack of meal on one shoulder; he has carried a thousand. The weight sits, the free arm swings to answer it."""
     d = folk(1.5, "steady", 16, {"n": "sack"}, {"act_hitch": 4, "act_wipe": 2}, [1.5, 3.5], gait={"step": 0.66, "lift": 0.07})
-    d["idle"] = loop(7.0, P(0.0, "io", 0.42, pel=(-3, 3), torso=3, head=2, upperarm_f=4), P(0.52, "io", 0.92, pel=(3, 4), torso=4, head=6, upperarm_f=-3))
+    d["idle"] = loop(7.0, P(0.0, "io", None, pel=(-4, 3), torso=3, head=2, upperarm_f=5), P(0.16, "io", 0.23, pel=(0, 6), torso=5, head=7, upperarm_f=-2), P(0.40, "io", 0.50, pel=(5, 4), torso=4, head=6, upperarm_f=-6), P(0.68, "io", 0.76, pel=(0, 2), torso=2, head=-3, upperarm_f=1))
     d["walk"] = two_steps(P(0.25, "io", None, torso=5, head=3, upperarm_f=-18, forearm_f=-10), [{"t": 0.35, "e": "io", "b": {"sack": 5.0}}], [{"t": 0.52, "e": "io", "b": {"sack": 1.2}}], P(0.75, "io", None, torso=5, head=4, upperarm_f=18, forearm_f=-3), [{"t": 0.85, "e": "io", "b": {"sack": -4.6}}])
+    d["life"]["breath"]["deep"] = DEEP
     d["act_hitch"] = clip(1.4, P(0.2, "io", None, pel=(0, 7), torso=6, head=6), P(0.36, "snap", 0.42, pel=(0, -1), torso=0, head=0, sack=-3), P(0.52, "in", None, pel=(0, 6), torso=4, head=3, sack=1), P(0.7, "io", None, pel=(0, 3), torso=3, head=2))
     d["act_wipe"] = clip(2.2, P(0.24, "io", 0.60, torso=1, head=-9, upperarm_f=5), P(0.74, "io", 0.80, torso=2, head=4, upperarm_f=-3))      # (his arm is drawn in two that part at the elbow: it can not come up to his brow, and held out it offered something to nobody. He looks up to see how far it still is)
     d["round"] = ROUND(-14, -8)
@@ -299,22 +304,23 @@ def porter():
 def pilgrim():
     """He has walked from somewhere far and it shows in how well he does it: the staff goes out, the staff stays, he comes up to it."""
     d = folk(1.0, "steady", 13, {"n": "room"}, {"act_far": 3, "act_lean": 2}, [2.0, 4.0], dyn={"cloak": {"g": 0.7, "z": 0.4, "max": 8.0, "i": 0.9, "f": 1.6}, "scrip": {"g": 0.8, "z": 0.3, "max": 10.0, "i": 0.9, "f": 1.2}}, gait={"step": 0.72, "lift": 0.07})
-    d["idle"] = loop(8.0, P(0.0, "io", 0.42, pel=(3, 3), torso=3, head=2, upperarm_f=2), P(0.54, "io", 0.92, pel=(-2, 1), torso=0, head=-3, upperarm_f=-2))
+    d["idle"] = loop(8.0, P(0.0, "io", None, pel=(4, 3), torso=3, head=3, upperarm_f=3), P(0.16, "io", 0.22, pel=(1, 5), torso=4, head=7, upperarm_f=0), P(0.40, "io", 0.50, pel=(-4, 2), torso=0, head=-4, upperarm_f=-4), P(0.68, "io", 0.76, pel=(-1, 0), torso=-2, head=-6, upperarm_f=-1))
     # the staff is on the ground for a step and a half and goes back past him; then it is swung out before him
     d["walk"] = two_steps(P(0.0, "io", None, torso=4, head=2, n=(20, -2), tn=-13, upperarm_f=-2, forearm_f=-7), P(0.25, "lin", None, torso=4, head=2, n=(3, 0), tn=-1, upperarm_f=-16, forearm_f=-10), P(0.46, "lin", None, torso=3, head=3, n=(-10, -2), tn=8, upperarm_f=8, forearm_f=-5), P(0.60, "io", None, torso=3, head=3, n=(-8, -15), tn=6, upperarm_f=15, forearm_f=-3), P(0.90, "io", None, torso=4, head=2, n=(19, -10), tn=-12, upperarm_f=8, forearm_f=-5))
+    d["life"]["breath"]["deep"] = DEEP
     d["act_far"] = clip(2.8, P(0.2, "io", 0.7, pel=(2, -1), torso=-2, head=-9))
     d["act_lean"] = clip(3.2, P(0.24, "io", 0.72, pel=(1, 9), torso=3, head=8, n=(5, 4)))      # his weight on it by the knees: bent over it the staff stood out of the crown of his hat
-    d["round"] = ROUND(-6, -7, n=(-34, -15), tn=6)
+    d["round"] = ROUND(-6, -7, n=(-28, 3), tn=6)
     return d
 
 
 def sweeper():
     """Old, hooded, in no hurry: there will be leaves tomorrow. The back does the work: a long stroke out, a short one home, the broom tapped clean on the stones."""
-    d = folk(0.9, "frail", 14, {"n": "torso", "f": {"on": "broom", "swing": True}}, {"act_tap": 3, "act_back": 3}, [4.0, 8.0], gait={"step": 0.5})
-    d["idle"] = loop(4.4, P(0.0, "io", 0.06, pel=(-5, 2), torso=1, head=9, n=(4, -7), tn=-12), P(0.36, "io", 0.42, pel=(9, 6), torso=10, head=13, n=(24, -2), tn=-33), P(0.56, "io", 0.60, pel=(1, 2), torso=3, head=11, n=(8, -10), tn=-17),
-                     P(0.80, "io", 0.84, pel=(8, 5), torso=9, head=13, n=(22, -2), tn=-31))
+    d = folk(0.9, "frail", 14, {"n": "torso", "f": {"on": "broom", "one": "forearm_f"}}, {"act_tap": 3, "act_back": 3}, [4.0, 8.0], gait={"step": 0.5})
+    d["idle"] = loop(4.4, P(0.0, "io", 0.06, pel=(-5, 2), torso=1, head=9, n=(4, -7), tn=-12), P(0.36, "io", 0.42, pel=(8, 6), torso=6, head=3, n=(25, 0), tn=-35), P(0.56, "io", 0.60, pel=(1, 2), torso=3, head=11, n=(8, -10), tn=-17),
+                     P(0.80, "io", 0.84, pel=(7, 5), torso=5, head=3, n=(23, 0), tn=-33))
     d["walk"] = two_steps(P(0.0, "io", None, torso=5, head=9, n=(17, -13), tn=-20), P(0.5, "io", None, torso=5, head=10, n=(17, -11), tn=-19))
-    d["act_tap"] = clip(1.7, *[q for i in range(3) for q in (P(0.16 + 0.17 * i, "io", None, pel=(0, 1), torso=1, head=11, n=(7, -9), tn=-9), P(0.24 + 0.17 * i, "in", None, pel=(0, 3), torso=3, head=12, n=(7, 0), tn=-9))])
+    d["act_tap"] = clip(1.7, *[q for i in range(3) for q in (P(0.16 + 0.17 * i, "io", None, pel=(-3, 1), torso=-3, head=1, n=(9, -5), tn=-9), P(0.24 + 0.17 * i, "in", None, pel=(-3, 3), torso=-1, head=3, n=(9, 1), tn=-9))])
     d["act_back"] = clip(3.4, P(0.24, "io", 0.6, pel=(-3, -2), torso=-7, head=-12, n=(2, 2), tn=4))      # straightens, as far as it goes
     d["round"] = ROUND()
     return d

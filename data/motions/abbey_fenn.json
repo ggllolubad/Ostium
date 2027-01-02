@@ -358,7 +358,7 @@
     ],
     "b": {
      "torso": 3,
-     "head": 9,
+     "head": 3,
      "hand_n": 0,
      "hand_f": 1.0,
      "upperarm_f": 31.6,
@@ -380,7 +380,7 @@
     ],
     "b": {
      "torso": 3,
-     "head": 9,
+     "head": 3,
      "hand_n": 0,
      "hand_f": 1.0,
      "upperarm_f": 31.6,
@@ -402,7 +402,7 @@
     ],
     "b": {
      "torso": 3,
-     "head": 12,
+     "head": 5,
      "hand_n": 0,
      "hand_f": 1.0,
      "upperarm_f": 31.6,
@@ -424,7 +424,7 @@
     ],
     "b": {
      "torso": 3,
-     "head": 12,
+     "head": 5,
      "hand_n": 0,
      "hand_f": 1.0,
      "upperarm_f": 31.6,
@@ -695,7 +695,7 @@
     ],
     "b": {
      "torso": 3,
-     "head": 12,
+     "head": 5,
      "hand_n": 0,
      "hand_f": 1.0,
      "upperarm_f": 31.6,
@@ -717,7 +717,7 @@
     ],
     "b": {
      "torso": 3,
-     "head": 12,
+     "head": 5,
      "hand_n": 0,
      "hand_f": 1.0,
      "upperarm_f": 31.6,
@@ -746,7 +746,7 @@
     ],
     "b": {
      "torso": 5,
-     "head": 12,
+     "head": 4,
      "hand_n": 0,
      "hand_f": 0.0,
      "upperarm_f": 31.6,
@@ -768,7 +768,7 @@
     ],
     "b": {
      "torso": 5,
-     "head": 12,
+     "head": 4,
      "hand_n": 0,
      "hand_f": 0.0,
      "upperarm_f": 31.6,

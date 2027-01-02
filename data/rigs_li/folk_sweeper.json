@@ -61,7 +61,7 @@
 91.8,
 164.7
 ],
-"parent": "upperarm_f"
+"parent": null
 },
 "hand_f": {
 "pivot": [
@@ -143,29 +143,16 @@
 },
 "layers": [
 {
-"name": "00_upperarm_f",
-"bone": "upperarm_f",
-"z": 0,
-"pos": [
-79.2,
-123.3
-],
-"size": [
-44.0,
-53.67
-]
-},
-{
 "name": "01_forearm_f",
 "bone": "forearm_f",
 "z": 1,
 "pos": [
-79.2,
-123.3
+80.83,
+120.66
 ],
 "size": [
-44.0,
-53.67
+45.67,
+46.67
 ]
 },
 {

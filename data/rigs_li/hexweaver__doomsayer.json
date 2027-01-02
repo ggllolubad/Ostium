@@ -181,9 +181,29 @@
 135.0
 ],
 "parent": "staff"
+},
+"train": {
+"pivot": [
+124.5,
+374.0
+],
+"parent": "torso"
 }
 },
 "layers": [
+{
+"name": "00_train",
+"bone": "train",
+"z": -0.05,
+"pos": [
+115.2,
+361.53
+],
+"size": [
+116.67,
+98.67
+]
+},
 {
 "name": "00_torso",
 "bone": "torso",
@@ -484,6 +504,19 @@
 ]
 },
 {
+"name": "24_train",
+"bone": "train",
+"z": 23.95,
+"pos": [
+64.8,
+362.07
+],
+"size": [
+191.33,
+115.33
+]
+},
+{
 "name": "24_torso",
 "bone": "torso",
 "z": 24,
@@ -576,5 +609,6 @@
 }
 ],
 "relit": true,
-"px": 1.5
+"px": 1.5,
+"no_knees": true
 }

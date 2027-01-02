@@ -256,6 +256,29 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 206 | A tool is in the repository only if `git ls-files` says so | me, this chat: `room_redraw.py` stood in the Toolkit and had never been committed | it was added to the table, not to the commit | | before handing over: every file named in the Toolkit is asked for with `git ls-files` | 1 |
 | 207 | What is made to swing shows where it was cut: its upper end goes behind something, or is drawn on to what holds it | grader, round 13: weed "with a straight cut in mid-stone", a root "stuck on the front of the slab" | look at each peg enlarged 4 times in the film before the grader does |
 | 208 | A room is mended whole, not by the faults a list names | round 13: 22 pieces mended by the lists of r10 and r11, none passed, other still things named | `moves_map.py` first; everything in the room that should move and is black there goes on the list before the first change |
+| 209 | What he holds and what appears are one thing: it leaves the hand, arrives, and what follows begins in that place, in that frame, as large as it came | strict first grade, all eighteen wards | gift, ward and wall were written apart and each began where it liked | | tool: `Elements.Body` (a handful in flight, and the head of the ring), `ring_at`, `wall(..., hand)`, `SpellFx.held_at` | 18 |
+| 210 | Each course ends as it would. Fire goes out in one place after another, ice cracks and falls, liquid gives way and rains down, the void is drawn into itself. Never the whole thing smaller, or paler | first grades, wards | one `scale` and one `fade` for six things | | tool: `fade` in `fx_band`, `_ice_ring`, `_break`, `tail` | 6 |
+| 211 | Ice is broken ice: plates, lumps, icicles; points only here and there. It breaks into the very pieces it was made of | grader, every round | one six-sided prism for everything | | tool: kinds 2, 3, 4 in `fx_ice.gdshader`, `_crust`, `hang`, `_break` | 8 |
+| 212 | What breaks off falls, skips and lies there. A flat three-cornered piece with a black line round it is an arrowhead | first grade, Bulwark | `ElemFx.shards` faded in the air | | tool: `PowerFx.Shards` (`solid`, `long`) for every caller, foes too | 6 |
+| 213 | A tint is not an effect. If two cards look alike without their numbers, one of them has none yet | first grade: heal = taunt = taking light in | one `touched("mend")` for all | | before grading, put the effects of a hero side by side without titles | 3 |
+| 214 | Ask the scripts whether they load before filming, and never change a running shell script | me: eighteen minutes of an empty film, then a film deleted by the old copy of the script | a parse error stops the game without stopping the film | | tool: `tools/anim/film/effect.sh` | 2 |
+| 215 | A blade's stroke hangs on the blade: where the tip has just been, thin, gone in a tenth of a second. A painted stroke set at a spot in the picture is a tusk, a skewer or a whip | first grade of the Duelist: three D |
+| 216 | A card's effect starts at whoever plays it and crosses to whoever gets it; where one pays for the other, something is carried over (Staunch) | same: "the foe is cut by nobody" |
+| 217 | Blood is threads and dark streaks; a pale glint on every drop makes lipsticks, and on a pool pink bricks. Nothing liquid falls through the floor | same |
+| 218 | Sparks only where metal meets metal, stone or shell. Most die at once, few go far; all of one length is a dandelion | same |
+| 219 | What is thrown clears a friend's head, as a curve: two straight legs over him are a tent | round 4, and my own film |
+| 220 | Who kneels is measured on his own foot: knee and instep are both down | grader L, four Billmen, knees 18 px over the stones | one number for the foot of everybody | a robe | `instep()` in `hero_a.py` | 12 |
+| 221 | A staff a dying hand lets go topples by itself about its foot, and is there when he is | grader J: it tipped 45 degrees and stood up again | the player kept its foot where it was planted | who holds it to the end | clip key `topples: {staff: [from, to, degrees]}` | 7 |
+| 222 | A staff is taken up when he goes, and set down again | graders J, L: "glides along like a skate" | planted staffs were dragged by the man | | stance flag `lifts`, and the change of place in `motion_player.gd` | 6 |
+| 223 | What hangs to the floor lies on it while he bends | grader: the train of a veil stands 12 to 32 px in the air | one piece from the head to the floor | a fall | cut in two at the knee; set key `lies` | 1 |
+| 224 | A friend behind him is served over the shoulder or with the hand on that side, without a turn | graders J, L: "a card turned over", 24 figures in five rounds | no figure is drawn from the front | both hands full | `give_back` (Vessel), `pour` (Alchemist) in `hero_a.py`. A third way, after the dip and the turn head first | 8 |
+| 225 | Each of the three stances is another picture. Ask it of the set, not of the film | grader M, eight figures: "cast is the guard again" | the name was in the table, the clip was not | | `life.stance` names three clips | 8 |
+| 226 | What he falls on stays in front of him until he is down on his knees; only then may it lie behind him | grader M: his leg goes through his own door | the order was changed at the blow, when the leg was across it | | `z` from 0.40, and the door held upright and away from him (`KN`) | 4 |
+| 227 | The blow counts when the thing is down, not when it is level | grader M, in play: he bleeds a frame before the mace | `impact` stood on the key that leads to it | a clean cut that passes through | `impact` a frame and a half later | 6 |
+| 228 | The head of a broom, a bill, a spade: look where the OTHER end is | grader O: the broomstick in his mouth | the sheet was looked at for the end that works | | stills of the farthest pose, large | 1 |
+| 229 | Whoever stands in the yard moves within the first second | grader O: nothing seen to move for 3 to 4 s | two poses, each held for three seconds, and the breath of a man in a warm room | a statue | four poses, `DEEP` in `abbey_motions.py` | 3 |
+| 230 | Sparks, motes and flames are not part of a drawing that moves | grader N: "beads on a wire" | painted on the tongs | a still picture | `no_sparks`, `flames` in `cut_pieces.py` | 1 |
+| 231 | `git checkout` of the `.import` files makes the next import last ten minutes | me, three times in one evening | Godot writes each of them again, and then reads each picture again | | leave them changed, add by name only | |
 
 ## 3. Log
 
@@ -367,6 +390,8 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2027-01-01, the stroke of a bell, grader, *new*, four makings: thin ticks ("rain blown sideways"), thick strokes ("quills, a shoal of fish"), long wavy ones (*mine*: worms, never shown to him), then no strokes at all, only the dust it throws up. **What has no outline in the world gets none in the picture.**
 - 2027-01-01, eleven foes, grader: 11 of 11 passed, because each went back until it did (two to five rounds). Ten rulers mended once or twice each: one figure passed. **Finish two, not begin ten.**
 - 2027-01-01, wards, Bulwark, Vessel, grader, first time seen by anyone but the maker, *missed*: C to B-, D, C. I had looked at each effect alone and large; he looked at where it comes from, whether it says what the card does, and how it ends. Those three questions come first now.
+- 2027-01-01, heroes, round six, graders J, L, M. *Seen* by me before (list "Known and not mended"): the Doomsayer's staff, the Thornguard's stone, skirts on end. *Missed*: knees of the Billmen in the air (the fight hides them; look at every kneeling pose large), the mace in the shoulder joint, the leg through the door, one stance for two cards, the drink from the still's copper head. *Known*: the turn in one frame (rule 224 now has two ways round it), breasts above the floor on a cone of a robe (`LIES`). *New*: the blow that counts too early (227).
+- 2027-01-01, Abbey, round two, graders N, O. *Missed*: painted sparks that travel, the broomstick in his mouth, acts of two pixels (tap, pat, drum: an act is looked at in the size of the room before it is called one). *Known*: a second and more without movement (rule 229).
 
 ## 4. Scoreboard
 
@@ -410,6 +435,8 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 | Room animation 6, the 19 pieces of r9 | 6 at A- | 1 | 13 at A- (r10), then the six others graded again in r13 | 6 |
 | Room animation 6, 16 other rooms by cause | none at A- | 2 | 2 at A- (r11); 12 mended and graded again in r13 with both crypts, nave and hive_comb: none; ossuary and hive_boss not touched | 14 and these four |
 | Room animation 6, 38 rooms never graded at A- | | 1 | 7 at A- (r12), 21 at B+, 10 at B | 31 |
+| Heroes, 36 figures, 108 columns, round six (three new graders) | 44 of 108 at A- by round five | 6 | 30 of 108 at A-, 3 whole figures (crossbowmen); harder graders and the first look in play; about 50 faults mended after, not graded | see ANIMATION_HEROES |
+| Abbey's people, 20 figures, round two | 9 of 20 pass | 2 | 10 of 20 pass; 9 of the other 10 mended after, not graded | Fenn in the yard |
 
 **Everyone, asked by `anim_check.gd` on 2026-12-31** (299 figures): not yet looked at as a whole 292, mostly still while waiting 113, a jaw that does not move 46, a joint that
 snaps in some clip 42, a long weapon in one hand 10, a weapon against its own arm 6. These should fall with every batch.

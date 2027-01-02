@@ -184,6 +184,7 @@ class Fig:
                 gap = np.linalg.norm(h - tgt) - np.linalg.norm(h0 - a0)
                 if abs(gap) > 8: self.short.append((one, round(float(gap))))
                 if self.B[end]["parent"] == one: P["b"][end] = math.degrees(w - by)
+                elif self.B[end]["parent"] == on: pass
                 else: P["b"][end] = math.degrees(w); P["s"][end] = tgt - a0
                 continue
             self.two_bone(up, lo, end, tgt, w, P, elbow=how.get("elbow"), keep=on)
@@ -207,6 +208,29 @@ class Fig:
             turn = math.atan2(a[0] * c[1] - a[1] * c[0], a @ c) - r
             P["s"][b] = P["s"].get(b, np.zeros(2)) * (1 - w) + w * (R(-r) @ (at - t) - R(turn) @ (foot - piv) - piv)
             a0 = float(P["b"].get(b, 0)); P["b"][b] = a0 + ((math.degrees(turn) - a0 + 180) % 360 - 180) * w
+
+    def lie(self, P, S):
+        """The end of a cloth that stays on the stones when he bends, as MotionPlayer._lie_still."""
+        for b, most in S.items():
+            if b not in self.B: continue
+            r, t = self.xf(self.B[b]["parent"], P, {})
+            f0 = np.array([self.j["canvas"][0] / 2, self.j["ground"]]); L = R(math.radians(P["lean"]))
+            y = (L @ (R(r) @ self.piv(b) + t - f0) + f0 + P["off"])[1]
+            P["s"][b] = P["s"].get(b, np.zeros(2)) + (L @ R(r)).T @ np.array([0.0, max(-most, min(most, self.piv(b)[1] - y))])
+
+    def topples(self, P, T, S, u):
+        """A staff he lets go of as he falls, as MotionPlayer._plant_staffs."""
+        for b, (t0, t1, deg) in T.items():
+            if b not in self.B or b not in S: continue
+            k = min(1, max(0, (u - t0) / (t1 - t0)))
+            self.planted(P, {b: S[b]})
+            if k <= 0: continue
+            piv, foot = self.piv(b), np.array(S[b], float)
+            r, t = self.xf(self.B[b]["parent"], P, {})
+            f0 = np.array([self.j["canvas"][0] / 2, self.j["ground"]]); L = R(math.radians(-P["lean"]))
+            at = L @ (foot - f0 - P["off"]) + f0
+            turn = math.radians(deg) * k ** 2.6 - r - math.radians(P["lean"])
+            P["b"][b] = math.degrees(turn); P["s"][b] = R(-r) @ (at - t) - R(turn) @ (foot - piv) - piv
 
     def hang(self, P, dyn):
         """What hangs, once it has come to rest (the engine swings it there)."""
@@ -252,6 +276,7 @@ def sheet(key, st, names, n=8, box=None, sc=1.0, face=None, cols=None):
             if nm in st.get("lift_in", ()):
                 f.planted(P, st.get("planted", {}), 1 - min(1, min(u, 1 - u) / 0.17))
             elif not c.get("drops"): f.planted(P, st.get("planted", {}))
+            if not c.get("drops"): f.lie(P, st.get("lies", {}))
             f.hang(P, st.get("dyn", {}))
             if f.short: print(nm, round(u, 2), "cannot reach:", f.short)
             z = next((q[2] for q in c.get("z", []) if q[0] <= u <= q[1]), {})

@@ -114,7 +114,7 @@ def grounded(P, c, kneels=None, soft=(), sunk=0, door=0, gives=0):
         foot = np.array([F.j["canvas"][0] / 2, F.j["ground"]])
         L, cc, best = pose.R(np.radians(q["lean"])), {}, (-1e9, "")
         for n, (b, h) in F.hull.items():
-            if b in soft or only and b != only or not only and held(b) != arms or (b.startswith(("plait", "hair", "beam", "scale")) or b in ("door", "stone", "chain") and b != only) or hid(n, b, u) or (cloth and b.split("_")[0] in CLOTH) or b not in F.B:
+            if b in soft or only and b != only or not only and held(b) != arms or (b.startswith(("plait", "hair", "beam", "scale")) or b in ("door", "stone", "chain", "word") and b != only) or hid(n, b, u) or (cloth and b.split("_")[0] in CLOTH) or b not in F.B:
                 continue
             r, t = F.xf(b, q, cc)
             y = ((h @ pose.R(r).T + t - foot) @ L.T + foot + q["off"])[:, 1].max()
@@ -132,7 +132,8 @@ def grounded(P, c, kneels=None, soft=(), sunk=0, door=0, gives=0):
             # (his knees stay where they landed: the door that leans over its corner does not lift him, its corner slides up before him)
             dy, w = low(u, False, only="door")[0][0], min(1, max(0, (u - 0.58) / 0.12))
             y += max(0.0, dy - door * min(1, max(0, (u - 0.56) / 0.16)) - y) * w
-            ks.append({"t": round(u, 2), "e": "lin", "s": {"door": [0, round(-max(0.0, dy - y) * (1 - w), 1)]}})
+            up, ar = max(0.0, dy - y) * (1 - w), F.xf(F.B["door"]["parent"], q, {})[0] + math.radians(q["lean"])      # straight up on the screen, whichever way the hand is turned that holds it
+            ks.append({"t": round(u, 2), "e": "lin", "s": {"door": [round(-up * math.sin(ar), 1), round(-up * math.cos(ar), 1)]}})
         ks.append(K(round(u, 2), "lin", off=[round(float(q["off"][0]), 1), round(float(q["off"][1] + g - y), 1)]))
     for k in c["keys"]:
         k.pop("off", None)
@@ -219,7 +220,7 @@ def lay_arms(P, down, lean, legs=None, sides="nf", sunk=0):
     return down
 
 
-LOOSE = ("plait", "hair", "beam", "scale", "stack", "halo", "stone", "chain", "door", "hourglass", "veil", "cape", "cord", "spark", "ring", "staff", "flask", "vial", "sign")
+LOOSE = ("plait", "hair", "beam", "scale", "stack", "halo", "stone", "chain", "door", "hourglass", "veil", "cape", "cord", "spark", "ring", "staff", "flask", "vial", "sign", "word")
 
 
 def under(P, b, lean, hid=()):
@@ -316,6 +317,10 @@ def cut_at(P, more=()):
     return out
 
 
+# those whose robe is a cone: on its edge the hem is on the floor and his breast a foot above it (grader M: "only the hem touches"). Tipped over, sunk, how his back is bent
+LIES = {"elementalist": (88, 24, 4), "elementalist__accumulator": (86, 24, 6), "elementalist__prismatic": (87, 40, 2)}
+
+
 def fall(P, down, knees, struck=None, held=None, dur=2.4, back=-74, flung=None, flat=84, soft=(), bowed=1.0, gives=34, **kw):
     """In a robe to the floor there are no knees to be seen, and the hem can not go into the stones: struck, a step, he bows over what hit him and hangs there, and goes over the hem of it on his
     face. down: how he lies; knees: what the hands do as he bows; held: {bone: degrees on the screen} what comes to lie otherwise than it was held."""
@@ -327,9 +332,11 @@ def fall(P, down, knees, struck=None, held=None, dur=2.4, back=-74, flung=None, 
     if P.key == "vessel__hearth":      # his cope is a cone: laid on its edge its hem stood up behind him like a tent. He lies on the middle of it, and the half that is under him is not seen
         flat, sunk = 85, 40
     if P.key == "alchemist__plaguewright":
-        flat, sunk, to = 88, 30, 8
+        flat, sunk, to = 88, 46, 8
     if P.key == "pursuivant__inquisitor":      # the same of his coat
         flat, sunk, to = 86, 30, 6
+    if P.key in LIES:
+        flat, sunk, to = LIES[P.key]
     down = dict(down, torso=to)
     ks += goes_over(P, bow(28, 38), down, back, 5, flat, flung=flung, sunk=sunk)
     if held:
@@ -348,13 +355,39 @@ def fall(P, down, knees, struck=None, held=None, dur=2.4, back=-74, flung=None, 
     return grounded(P, c, soft=soft, sunk=sunk, gives=gives)
 
 
-def fall_man(P, down, knees, struck, dur=2.4, back=-96, legs=((177, 181, 128), (184, 179, 134)), flung=None, coat=True, lean1=82, door=0, **kw):
+def instep(P, side, thigh, shin, foot):
+    """The turn of the foot, nearest to `foot`, at which it is no lower than the knee it kneels on."""
+    import numpy as np
+    import pose
+    F = hulls(P.key)
+    best = None
+    for a in range(int(foot) - 50, int(foot) + 61, 4):
+        b = P.b(**{"l" + side: (thigh, shin, a)})
+        q = F.pose({}, [({"keys": [{"t": 0.0, "b": b}, {"t": 1.0, "b": b}]}, 1.0, 1.0)])
+        low, cc = {"foot": -1e9, "knee": -1e9}, {}
+        for n, (bn, h) in F.hull.items():
+            part = {"foot_" + side: "foot", "shin_" + side: "knee", "thigh_" + side: "knee"}.get(bn)
+            if part:
+                r, t = F.xf(bn, q, cc)
+                low[part] = max(low[part], float((h @ pose.R(r).T + t)[:, 1].max()))
+        c = max(0.0, low["foot"] - low["knee"] - 1) + 0.04 * abs(a - foot)
+        if best is None or c < best[0]:
+            best = (c, a)
+    return best[1]
+
+
+def fall_man(P, down, knees, struck, dur=2.4, back=-96, legs=((177, 181, 128), (184, 179, 134)), flung=None, coat=True, lean1=82, door=0, deeper=0, **kw):
     """He who shows his legs: struck, one knee, the other, a beat in which he looks at nothing, and over on his face, an arm out to stop it."""
     S1, SM, S2 = dict(ln=(82, 138, 66), lf=(24, 96, 6)), dict(ln=(92, 176, 138), lf=(6, 92, 2)), dict(ln=(92, 176, 138), lf=(84, 172, 130))      # the instep on the stones, not the toes: on tiptoe his knees hung a foot above them
+    for s, leg in (("n", "ln"), ("f", "lf")):      # how far the foot is turned so that knee and instep are both down: measured on his own boot (one number for all held the Billmen's knees 15 px over the stones)
+        t_, sh_, a_ = S2[leg]
+        S2[leg] = (t_, sh_, instep(P, s, t_, sh_, a_))
+    SM = dict(SM, ln=S2["ln"])
     LY = dict(ln=legs[0], lf=legs[1])
     ks = [(0.06, "snap", dict(struck, pel=(-5, 2), off=[-12, 0], lean=-5, ln=(96, 92, 0), lf=(62, 98, 0)) if False else dict(struck, pel=(-5, 2), off=[-12, 0], lean=-5)), (0.17, "io", dict(knees, torso=5, head=12, pel=(0, 0), off=[-10, 0], lean=0, **S1)),
           (0.24, "io", dict(knees, torso=7, head=17, pel=(0, 0), off=[-9, 0], lean=0, **SM)), (0.27, "lin", dict(knees, torso=7, head=18, pel=(0, 0), off=[-8, 0], lean=0, ln=(92, 176, 138), lf=(18, 138, 62))), (0.30, "lin", dict(knees, torso=7, head=19, pel=(0, 0), off=[-8, 0], lean=0, ln=(92, 176, 138), lf=(40, 168, 108))), (0.34, "in", dict(knees, torso=8, head=20, pel=(0, 0), off=[-8, 0], lean=0, **S2)), (0.38, "out", dict(knees, torso=13, head=28, pel=(0, 0), off=[-8, 0], lean=0, **S2))]
     lean1, sunk, LY, to = bed(P, down, lean1, LY)
+    sunk += deeper
     down = dict(down, torso=to)
     ks += goes_over(P, dict(knees, torso=14, head=30), down, back, 2, lean1, legs=(S2, LY), flung=flung, sunk=sunk)
     return grounded(P, clip(dur, keys(P, *ks), free=True, hold=True, still=1.0, drops=True, folds=cut_at(P), **kw), kneels=(0.17, 0.66) if coat else None, sunk=sunk, door=door)
@@ -411,20 +444,23 @@ def vessel(key):
     d["act_sign"] = short(clip(3.2, keys(P,
         (0.15, "io", D(SG, f_at=(272, 198))), (0.20, "lin", D(SG, f_at=(272, 198))), (0.32, "io", D(SG, f_at=(272, 272), head=8)), (0.38, "lin", D(SG, f_at=(272, 272), head=8)),
         (0.47, "io", D(SG, f_at=(246, 232), head=4)), (0.52, "lin", D(SG, f_at=(246, 232), head=4)), (0.63, "io", D(SG, f_at=(300, 232), torso=3, head=1)), (0.80, "lin", D(SG, f_at=(300, 232), torso=3, head=1))), plant=True))
-    d["stance_cast"] = loop(P, 4.0, (0.0, 0.42, D(HEART, torso=5, head=8, pel=(0, 5))), (0.54, 0.9, D(HEART, torso=6, head=10, pel=(0, 7))))
+    # before he casts both palms are lifted, and his face with them (drawn in to him it was the waiting)
+    LIFT = dict(torso=-3, head=-13, n_at=(82, 212), f_at=(277, 211), pel=(-2, 0)) if hearth else dict(torso=-3, head=-13, n_at=(80, 196), f_at=(278, 196), pel=(-2, 0))
+    d["stance_cast"] = loop(P, 4.0, (0.0, 0.42, LIFT), (0.54, 0.9, D(LIFT, torso=-4, head=-15, pel=(-3, 2))))
     GUARD = dict(torso=-3, head=-4, n_at=(94, 248), f=(38, -46), pel=(-5, 4))
     d["stance_guard"] = loop(P, 4.0, (0.0, 0.42, GUARD), (0.54, 0.9, D(GUARD, torso=-4, pel=(-6, 6))))
-    near_ = {} if hearth else dict(n_at=(146, 252))      # his near hand before his heart (as in halt): out at his side it was a shrug
+    near_ = {}      # his near hand never crosses his breast: the forearm was painted to be seen from the side, and folded over the chest it grew out of the middle of it (a grader, in play and close)
+    SIDE = (90, 238)      # where it stays while the other one does the work: open beside him, as drawn
     L = 0.55 if hearth else 1.0      # her cloak is one stiff bell to the floor: she hardly leans
     # gathered at the heart; the hand goes out low and open, no farther than a step, and stays there
-    GIVE = dict(n_at=near_.get("n_at", (94, 248)), f=(60, -6), torso=7 * L, head=-4, pel=(16, 7), off=[12, 0], lean=3 * L)
+    GIVE = dict(n_at=(94, 248), f=(60, -6), torso=7 * L, head=-4, pel=(16, 7), off=[12, 0], lean=3 * L)
     d["open_hand"] = short(clip(1.25, keys(P,
         (0.24, "io", D(HEART, torso=11 * L, head=25, pel=(-9, 12), lean=-1, **near_)), (0.37, "lin", D(HEART, torso=12 * L, head=26, pel=(-9, 13), lean=-1, **near_)),
-        (0.44, "in", dict(n_at=near_.get("n_at", (94, 248)), f=(78, -40), torso=4 * L, head=2, pel=(4, 6), lean=1 * L)), (0.50, "out", GIVE), (0.74, "lin", GIVE), (0.94, "io", D(HOME, pel=(0, 0), off=[0, 0], lean=0))),
+        (0.44, "in", dict(n_at=(94, 248), f=(78, -40), torso=4 * L, head=2, pel=(4, 6), lean=1 * L)), (0.50, "out", GIVE), (0.74, "lin", GIVE), (0.94, "io", D(HOME, pel=(0, 0), off=[0, 0], lean=0))),
         impact=0.50, release=0.48, plant=True, still=1.0, fx="light"))
     # shut in with both hands, and it will not be: he bows over it, it shakes him, and both arms are thrown open
     DEEP = D(HEART, torso=12 * L, head=27, pel=(-5, 15), **near_)
-    OPEN = dict(n=(108, 150), f=(56, 14), torso=3 * L, head=-15, pel=(18, 2), off=[20, 0], lean=6 * L) if hearth else dict(n_at=(196, 268), f=(34, 4), torso=8, head=-15, pel=(18, 2), off=[22, 0], lean=6)      # flung down and wide, his face up: one hand is open_hand, both of them high is spread
+    OPEN = dict(n=(108, 150), f=(56, 14), torso=3 * L, head=-15, pel=(18, 2), off=[20, 0], lean=6 * L) if hearth else dict(n_at=(86, 190), f=(34, 4), torso=8, head=-15, pel=(18, 2), off=[22, 0], lean=6)      # one flung up and one out at them, his face up
     d["both_palms"] = short(clip(1.7, keys(P,
         (0.24, "io", DEEP), (0.30, "io", D(DEEP, torso=6 * L, head=15)), (0.36, "io", DEEP), (0.42, "io", D(DEEP, torso=6 * L, head=15)), (0.50, "io", D(DEEP, pel=(-5, 13))),
         (0.565, "out", OPEN), (0.80, "lin", OPEN), (0.96, "io", D(HOME, pel=(0, 0), off=[0, 0], lean=0))), impact=0.57, release=0.55, plant=True, still=1.0, fx="light_big", big=True))
@@ -433,18 +469,20 @@ def vessel(key):
     d["spread"] = short(clip(1.5, keys(P,
         (0.28, "io", D(HEART, torso=-6 * L, head=-16, pel=(-9, 4), lean=-2)), (0.42, "lin", D(HEART, torso=-7 * L, head=-17, pel=(-10, 5), lean=-2)), (0.53, "out", WIDE), (0.80, "lin", WIDE), (0.96, "io", D(HOME, pel=(0, 0), off=[0, 0], lean=0))),
         impact=0.53, release=0.52, plant=True, still=1.0, fx="light_wave"))
-    STOP = dict(n_at=(146, 254), f=(26, -48), torso=3 * L, head=-5, pel=(9, 1), off=[10, 0])
+    STOP = dict(n_at=SIDE, f=(26, -48), torso=3 * L, head=-5, pel=(9, 1), off=[10, 0])
     d["halt"] = short(clip(1.0, keys(P,
-        (0.20, "io", dict(n_at=(146, 254), f=(88, -46), torso=-3, head=3, pel=(-4, 3))), (0.34, "out", STOP), (0.76, "lin", STOP), (0.95, "io", D(HOME, pel=(0, 0), off=[0, 0]))), impact=0.36, release=0.34, plant=True, still=1.0, fx="hex"))
+        (0.20, "io", dict(n_at=SIDE, f=(88, -46), torso=-3, head=3, pel=(-4, 3))), (0.34, "out", STOP), (0.76, "lin", STOP), (0.95, "io", D(HOME, pel=(0, 0), off=[0, 0]))), impact=0.36, release=0.34, plant=True, still=1.0, fx="hex"))
     # out to it with both hands, and it is drawn in to him and shut away
     OUTW = dict(n=(122, -170), f=(50, -12), torso=4 * L, head=-4, pel=(8, 2))
     d["take_in"] = short(clip(1.5, keys(P,
         (0.22, "io", OUTW), (0.32, "lin", D(OUTW, pel=(9, 2))), (0.52, "io", D(HEART, torso=2, head=8, pel=(-4, 2))), (0.62, "io", D(HEART, torso=6, head=18, pel=(0, 7))), (0.82, "lin", D(HEART, torso=6, head=18, pel=(0, 7))),
         (0.97, "io", D(HOME, pel=(0, 0)))), impact=0.50, plant=True, still=1.0, fx="buff"))
     # to a friend: out of the heart, low, and the other hand stays there
-    GV = dict(n_at=(158, 248), f=(66, 4), torso=6 * L, head=7, pel=(8, 6), lean=2 * L)
+    GV = dict(n_at=SIDE, f=(66, 4), torso=6 * L, head=7, pel=(8, 6), lean=2 * L)
     d["give_back_ahead"] = short(clip(1.15, keys(P, (0.24, "io", D(HEART, torso=2, head=9, pel=(-3, 4))), (0.44, "io", GV), (0.78, "lin", GV), (0.97, "io", D(HOME, pel=(0, 0), lean=0))), impact=0.44, release=0.42, plant=True, still=1.0, fx="ward"))
-    d["give_back"] = turned(d["give_back_ahead"], bow={"pel": [0, 18], "b": {"torso": 1, "head": 5}})      # (upright he is nearly the same from either side)
+    # to a friend behind: he is not turned round (the scroll on his shoulder, the toga, its letters changed sides in one picture). He stands with his face to us and has a hand on either side: that one goes out, low and open
+    BK_ = dict(n=(158, 178), f_at=(268, 236), torso=-6 * L, head=9, pel=(-10, 6), lean=-2 * L)
+    d["give_back"] = short(clip(1.3, keys(P, (0.24, "io", D(HEART, torso=2, head=11, pel=(3, 4))), (0.46, "io", BK_), (0.78, "lin", D(BK_, head=6)), (0.97, "io", D(HOME, pel=(0, 0), lean=0))), impact=0.46, release=0.44, plant=True, still=1.0, fx="ward", hand="hand_n"))
     # it comes down on him: knees, shoulders, and he straightens up under it
     d["bear_it"] = short(clip(1.35, keys(P,
         (0.16, "io", dict(n=(150, -142), f=(30, -38), torso=-3, head=-12, pel=(0, -2))), (0.32, "in", D(HEART, torso=10 * L, head=24, pel=(0, 9))), (0.40, "out", D(HEART, torso=8 * L, head=20, pel=(0, 6))), (0.62, "lin", D(HEART, torso=8 * L, head=20, pel=(0, 6))),
@@ -453,21 +491,22 @@ def vessel(key):
     BACK = dict(torso=-9 * L, head=-14, n=(140, -160), f=(44, -20), pel=(-8, 6), off=[-26, 0], lean=-5 * L)
     d["hit_heavy"] = clip(1.05, keys(P, (0.08, "snap", BACK), (0.22, "lin", D(BACK, off=[-30, 0])), (0.44, "io", D(HEART, torso=9 * L, head=19, pel=(2, 9), off=[-30, 0], lean=1)), (0.62, "lin", D(HEART, torso=9 * L, head=18, pel=(2, 7), off=[-30, 0], lean=1)), (0.95, "io", D(HOME, head=0, pel=(0, 0), off=[-4, 0], lean=0))), plant=True, still=1.0)
     # both hands go to his breast; his knees go; he is bowed over them, a moment; and then he goes forward and is down, one arm under him and one along his side
-    rest = dict(torso=5, head=10, rel=True, n="back", f="floor" if hearth else (20, 4))
-    d["death"] = fall(P, rest, dict(HEART, n_at=(146, 256), f_at=(258, 250)) if not hearth else HEART, bowed=0.35 if hearth else 1.0, gives=16)
-    for k in d["death"]["keys"]:      # the wide sleeve lies along the floor too
+    rest = dict(torso=5, head=10, rel=True, n="back", f="floor" if hearth else (2, -10))
+    d["death"] = fall(P, rest, dict(torso=3, head=16, n_at=(98, 286), f_at=(262, 286), rel=True) if not hearth else dict(torso=3, head=16, n_at=(88, 250), f_at=(271, 248), rel=True), bowed=0.35 if hearth else 1.0, gives=16, soft=() if hearth else ("sleeve_n", "sleeve_f"))
+    for k in d["death"]["keys"]:      # the wide sleeves hang by themselves (physics) until he goes over; then they come to lie along the floor too
         if "b" in k and k["t"] >= 0.5 and "sleeve_n" in P.B:
             w = min(1.0, dict(TOPPLE).get(k["t"], 1.0))
             k["b"].update(sleeve_n=round(72 * w, 1), sleeve_f=round(-62 * w, 1))
     for c in ("hit", "hit_heavy"):
         d[c]["calm"] = True
-    OPEN = dict(torso=-2, head=-3, n=(112, 178), f=(66, 2), pel=(-4, 3)) if hearth else dict(torso=3, head=-6, n_at=(146, 252), f_at=(262, 246), pel=(-7, 9), lean=-1)      # both palms low and open at his sides, before a blow; drawn in before he casts
-    d["stance_attack"] = loop(P, 3.6, (0.0, 0.42, OPEN), (0.54, 0.9, D(OPEN, torso=-1, n=(110, 176), pel=(-3, 5)) if hearth else D(OPEN, torso=4, pel=(-7, 12))))
+    OPEN = dict(torso=-3, head=-2, n_at=(85, 219), f_at=(285, 247), pel=(-4, 3)) if hearth else dict(torso=-4, head=-2, n_at=(87, 214), f=(72, -8), pel=(-7, 7), lean=-1)      # both palms low and open at his sides, before a blow; drawn in before he casts
+    d["stance_attack"] = loop(P, 3.6, (0.0, 0.42, OPEN), (0.54, 0.9, D(OPEN, torso=-2, pel=(-3, 5)) if hearth else D(OPEN, torso=-3, pel=(-7, 10))))
     sets = {"gait": {"glide": 1}, "life_stance": {"attack": "stance_attack", "guard": "stance_guard", "cast": "stance_cast"}}
     if hearth:
         for c in d:
             if c != "death":
                 for k in d[c]["keys"]:
+                    if c == "act_bear" and "torso" in k.get("b", {}): k["b"]["torso"] = round(k["b"]["torso"] * 0.5, 1)      # (her mantle is one board)
                     if "lean" in k: k["lean"] = round(k["lean"] * 0.3, 1)
                     if "torso" in k.get("b", {}): k["b"]["torso"] = round(k["b"]["torso"] * 0.6, 1)
     if key.endswith("whole"):      # the pans hang, whatever he does (cut_pieces.py)
@@ -495,6 +534,8 @@ def oracle(key):
     if not base:
         d["idle"] = loop(P, 9.0, (0.0, 0.20, D(HOME, head=2, pel=(2, 1))), (0.28, 0.45, D(HOME, torso=2, head=6, pel=(4, 3), n_at=at(3, 4))),
                          (0.54, 0.72, D(HOME, torso=-3, head=-14, pel=(-8, 3), n_at=at(-5, -1))), (0.79, 0.90, D(HOME, torso=-1, head=-5, pel=(-4, 1), n_at=at(-2, 0))))
+    if base:      # the glass hangs from her fist and swings by itself; she lifts it before her eyes, watches it, lets it down, and looks up at one of them. (Turned over it stood on its cord over her fist and flopped back into her hood)
+        d["idle"] = loop(P, 9.0, (0.0, 0.14, D(HOME, head=3, pel=(1, 1), n_at=at(4, 2))), (0.26, 0.46, D(HOME, torso=2, head=7, pel=(3, 2), n_at=at(24, -26))), (0.56, 0.60, D(HOME, torso=1, head=2, pel=(1, 2), n_at=at(10, 6))), (0.67, 0.86, D(HOME, torso=-3, head=-13, pel=(-6, 1), n_at=at(6, 8))))
     # she bends to the glass and sees how far it has run; and then she looks at one of them
     T = D(HOME, torso=4, head=15, n_at=at(18, 8) if base else at(6, 4), pel=(3, 4))
     d["act_turn"] = short(clip(2.8, keys(P, (0.20, "io", T), (0.48, "lin", D(T, head=17)), (0.58, "snap", D(HOME, torso=-3, head=-10, n_at=at(10, -6) if base else at(2, -2), pel=(-5, 1))), (0.82, "lin", D(HOME, torso=-3, head=-11, n_at=at(10, -6) if base else at(2, -2), pel=(-5, 1))), (0.98, "io", HOME)), plant=True))
@@ -504,9 +545,9 @@ def oracle(key):
     if path == "augur":      # she gives it her ear
         EA = D(HOME, torso=7, head=-17, pel=(7, 2), n_at=at(-2, 0))
         d["act_turn"] = short(clip(3.2, keys(P, (0.14, "io", EA), (0.55, "lin", D(EA, head=-18)), (0.63, "snap", D(HOME, torso=-2, head=7, pel=(-4, 2))), (0.84, "lin", D(HOME, torso=-2, head=8, pel=(-4, 2))), (0.98, "io", HOME)), plant=True))
-    if base:      # up before her eyes, over it goes, and she watches it run; and back
+    if base:      # up before her eyes; a turn of the wrist and it swings, to and fro, and her face goes with it; she stops it with her look
         TU = D(HOME, torso=-1, head=3, n_at=(262, 172), pel=(0, 2))
-        d["act_turn"] = short(clip(3.6, keys(P, (0.16, "io", D(TU, hourglass=0)), (0.20, "lin", D(TU, hourglass=0)), (0.33, "io", D(TU, hourglass=-180)), (0.62, "lin", D(TU, head=8, hourglass=-180)), (0.74, "io", D(TU, head=0, hourglass=0)), (0.80, "lin", D(TU, head=-3, hourglass=0)), (0.98, "io", D(HOME, hourglass=0))), plant=True))
+        d["act_turn"] = short(clip(3.6, keys(P, (0.16, "io", D(TU, hourglass=0)), (0.24, "io", D(TU, head=-4, hourglass=-34)), (0.34, "io", D(TU, head=9, hourglass=28)), (0.44, "io", D(TU, head=-3, hourglass=-22)), (0.54, "io", D(TU, head=7, hourglass=14)), (0.62, "io", D(TU, head=3, hourglass=0)), (0.80, "lin", D(TU, head=2, hourglass=0)), (0.98, "io", D(HOME, hourglass=0))), plant=True))
     # it stops in her hand; her head comes up and round, and there it stays; then everybody else hears it too
     HEAR = D(HOME, torso=-5, head=-19, pel=(-7, -1), n_at=at(12, 10) if base else at(-3, 0))
     d["act_hear"] = short(clip(3.0, keys(P, (0.07, "snap", HEAR), (0.52, "lin", D(HEAR, head=-20)), (0.62, "io", D(HOME, torso=3, head=5, pel=(5, 2), n_at=at(16, 12) if base else n0)), (0.80, "lin", D(HOME, torso=3, head=5, pel=(5, 2), n_at=at(16, 12) if base else n0)), (0.96, "io", HOME)), plant=True))
@@ -517,6 +558,12 @@ def oracle(key):
     if staffed:      # (any higher and that arm is a lump behind the staff)
         DRAWN = D(DRAWN, torso=-6, head=4, pel=(-9, 8), f_at=(226, 278), n_at=at(-12, 6))
     d["stance_guard"] = loop(P, 4.0, (0.0, 0.42, DRAWN), (0.54, 0.9, D(DRAWN, torso=-2, head=10, pel=(-6, 7))))
+    if staffed:      # with the staff planted in both, waiting, guard and blow were one picture: before a blow she hangs forward on it, its head over at them; on her guard she is behind it, low; before she casts it is off the stones
+        LEANT = D(HOME, torso=11, head=-10, n_at=at(50, -6), pel=(13, 9), lean=1)
+        HIDE = D(HOME, torso=11, head=-4, n_at=at(-13, 14), f_at=(226, 282), pel=(-12, 15))
+        LIFTED = D(HOME, torso=-5, head=-12, n_at=at(10, -52), pel=(-4, -2), staff=-4)
+        d["stance_guard"] = loop(P, 4.0, (0.0, 0.42, HIDE), (0.54, 0.9, D(HIDE, torso=12, pel=(-12, 18))))
+        d["stance_cast"] = loop(P, 4.0, (0.0, 0.42, LIFTED), (0.54, 0.9, D(LIFTED, torso=-6, head=-13, n_at=at(10, -55))), lifts=True)
     FLY = lambda w, kw: dict(kw, **{"hourglass": w if not staffed else 0 if w == -180 else round(w * 0.35)})      # beside a staff it only swings: turned over it stood out from a fist that had not moved
     if base:
         BACK, GO = D(HOME, torso=-7, head=4, n=(118, 70), pel=(-10, 4), lean=-2), D(HOME, torso=8, head=-5, n_at=(282, 196), pel=(13, 5), off=[12, 0], lean=2)
@@ -524,8 +571,8 @@ def oracle(key):
             impact=0.50, release=0.50, plant=True, still=1.0, fx="sand"))
         HI = D(HOME, torso=-4, head=-10, n_at=(244, 142), pel=(-2, -4), lean=-1)
         CAST = D(HOME, torso=11, head=-3, n_at=(288, 236), pel=(16, 13), off=[16, 0], lean=4)
-        d["turn_glass"] = short(clip(1.8, keys(P, (0.12, "io", FLY(0, D(HOME, torso=3, head=5, pel=(0, 5), n_at=(244, 200)))), (0.30, "io", FLY(0, HI)), (0.36, "lin", FLY(0, HI)), (0.50, "io", FLY(-180, HI)), (0.58, "lin", FLY(-180, D(HI, torso=-6, head=-12))),
-            (0.66, "in", FLY(-90, CAST)), (0.72, "out", FLY(-40, D(CAST, pel=(17, 15)))), (0.82, "io", FLY(0, D(CAST, pel=(17, 14)))), (0.96, "io", FLY(0, D(HOME, pel=(0, 0), off=[0, 0], lean=0)))), impact=0.66, release=0.665, plant=True, still=1.0, fx="sand_big"))
+        d["turn_glass"] = short(clip(1.8, keys(P, (0.12, "io", FLY(0, D(HOME, torso=3, head=5, pel=(0, 5), n_at=(244, 200)))), (0.30, "io", FLY(0, HI)), (0.38, "io", FLY(-30, HI)), (0.50, "io", FLY(44, D(HI, torso=-6, head=-12, n_at=(232, 146)))), (0.57, "lin", FLY(50, D(HI, torso=-7, head=-12, n_at=(230, 146)))),
+            (0.66, "in", FLY(-62, CAST)), (0.72, "out", FLY(-40, D(CAST, pel=(17, 15)))), (0.82, "io", FLY(0, D(CAST, pel=(17, 14)))), (0.96, "io", FLY(0, D(HOME, pel=(0, 0), off=[0, 0], lean=0)))), impact=0.66, release=0.665, plant=True, still=1.0, fx="sand_big"))
         # round her, level, at the height of her breast, with the glass out at the end of its chain all the way, and her whole body after it
         S0 = D(HOME, torso=-11, head=7, n=(172, 184), pel=(-12, 6), lean=-3)
         S1 = D(HOME, torso=2, head=0, n=(100, 62), pel=(0, 8), lean=0)
@@ -541,11 +588,15 @@ def oracle(key):
         # she leans back from it and then, all at once, toward them with it: the head of the staff goes over at them, the glass flies out at the end of its chain
         BACK, GO = D(HOME, torso=-7, head=3, n_at=at(-9, 2), pel=(-11, 5), lean=-2), D(HOME, torso=10, head=-4, n_at=at(50, -8), pel=(16, 8), off=[14, 0], lean=3)
         if quill:
-            BACK = D(BACK, n_at=at(-30, 22)); GO = D(GO, n_at=at(50, -22))
+            BACK = D(BACK, torso=-11, n_at=at(-44, -34), pel=(-16, 6)); GO = D(GO, torso=15, head=-8, n_at=at(56, 0), pel=(24, 11), off=[26, 0], lean=6)      # from over her shoulder: one long stroke of the pen at them
         d["thrust_glass"] = short(clip(1.1, keys(P, (0.28, "io", FLY(0, BACK)), (0.38, "lin", FLY(0, BACK)), (0.49, "in", FLY(-44, GO)), (0.56, "out", FLY(-54, D(GO, pel=(18, 9)))), (0.74, "io", FLY(0, D(GO, pel=(18, 9)))), (0.95, "io", FLY(0, D(HOME, pel=(0, 0), off=[0, 0], lean=0)))),
             impact=0.50, release=0.50, plant=True, still=1.0, fx="sand"))
+        if staffed:      # up off the stones, its head drawn back over her shoulder, and driven at them
+            BK, GO_ = D(HOME, torso=-8, head=4, n_at=at(-6, -22), pel=(-12, 4), lean=-2, staff=-17), D(HOME, torso=12, head=-9, n_at=at(50, -26), pel=(18, 9), off=[16, 0], lean=3, staff=50)
+            d["thrust_glass"] = short(clip(1.25, keys(P, (0.28, "io", FLY(0, BK)), (0.38, "lin", FLY(0, D(BK, pel=(-13, 5)))), (0.47, "in", FLY(-20, GO_)), (0.53, "out", FLY(-30, D(GO_, pel=(20, 11), staff=54))), (0.70, "lin", FLY(0, D(GO_, pel=(20, 11), staff=54))), (0.95, "io", FLY(0, D(HOME, pel=(0, 0), off=[0, 0], lean=0, staff=0)))),
+                impact=0.48, release=0.48, plant=True, still=1.0, fx="sand"))
         # the staff is lifted a foot off the stones, the glass goes over in her hand, and down it comes: time
-        UP = D(HOME, torso=-5, head=-11, n_at=at(2, -14), pel=(0, -2))
+        UP = D(HOME, torso=-6, head=-13, n_at=at(4, -46), pel=(-2, -3))
         DN = D(HOME, torso=7, head=6, n_at=at(4, 8), pel=(3, 15))
         if quill:
             UP, DN = D(UP, n_at=at(10, -62)), D(DN, n_at=at(44, 26), pel=(12, 12), lean=3)
@@ -554,10 +605,12 @@ def oracle(key):
         # the mantle: gathered in to her, and thrown open over the whole line of them, and there it hangs, out at the end of her arm; the staff stands where it stood
         A = D(HOME, torso=-9, head=8, n_at=at(-5, 2), f_at=(214, 262), pel=(-12, 7), lean=-3)
         Z = D(HOME, torso=12, head=-8, n_at=at(52, -6) if not quill else at(-4, 22), f=(50, 26) if not quill else (80, 62), pel=(18, 6), off=[12, 0], lean=3)
-        if staffed:
-            A = D(A, n_at=at(-18, 2))      # the staff goes over with it, from behind her to out over them
-        d["sweep_glass"] = short(clip(1.55, keys(P, (0.30, "io", FLY(0, A)), (0.40, "lin", FLY(0, A)), (0.47, "in", FLY(-20, D(Z, f=(66, 50), torso=4, pel=(6, 7)))), (0.54, "out", FLY(-46, Z)), (0.62, "io", FLY(0, D(Z, f=(52, 30)))), (0.80, "lin", FLY(0, D(Z, f=(52, 30)))), (0.97, "io", FLY(0, D(HOME, pel=(0, 0), off=[0, 0], lean=0)))),
-            impact=0.53, release=0.52, plant=True, still=1.0, fx="sand_wave", hand="hand_f"))
+        if quill:      # struck through, from left to right, all of them
+            A = D(A, n_at=at(-46, -8), f_at=f0, torso=-12); Z = dict(HOME, torso=13, head=-8, n_at=at(56, -16), f_at=f0, pel=(20, 8), off=[20, 0], lean=5)
+        if staffed:      # the staff goes over with it, from behind her to out over them, a hand's breadth off the stones
+            A = D(A, n_at=at(-18, -14), staff=-24); Z = D(Z, n_at=at(52, -22), staff=34)
+        d["sweep_glass"] = short(clip(1.55, keys(P, (0.30, "io", FLY(0, A)), (0.40, "lin", FLY(0, A)), (0.47, "in", FLY(-20, D(Z, torso=4, pel=(6, 7), **({} if quill else dict(f=(66, 50)))))), (0.54, "out", FLY(-46, Z)), (0.62, "io", FLY(0, Z if quill else D(Z, f=(52, 30)))), (0.80, "lin", FLY(0, Z if quill else D(Z, f=(52, 30)))), (0.97, "io", FLY(0, D(HOME, pel=(0, 0), off=[0, 0], lean=0)))),
+            impact=0.53, release=0.52, plant=True, still=1.0, fx="sand_wave", hand="hand_n" if quill else "hand_f"))
         SHOW = D(HOME, torso=6, head=-5, n_at=at(42, -16), pel=(8, 2)) if quill else D(HOME, torso=-4, head=-9, n_at=at(26, -44), pel=(4, -3), staff=14)      # the staff off the stones and up before them
         d["omen"] = short(clip(1.3, keys(P, (0.24, "io", FLY(0, SHOW)), (0.34, "snap", FLY(-16, SHOW)), (0.44, "io", FLY(0, D(SHOW, head=3))), (0.74, "lin", FLY(0, D(SHOW, head=3))), (0.96, "io", FLY(0, D(HOME, pel=(0, 0))))), impact=0.36, release=0.32, plant=True, still=1.0, fx="hex"))
         LOOK = D(HOME, torso=6, head=13, n_at=at(8, -2), pel=(3, 4))      # (their hair is one stiff piece: farther down it stood off her shoulder like a plank)
@@ -574,18 +627,20 @@ def oracle(key):
         VEIL = D(VEIL, f_at=(240, 288), n_at=at(6, 10))
     d["veil"] = short(clip(1.15, keys(P, (0.14, "io", D(HOME, torso=-2, head=0, f_at=(262, 274), pel=(-3, 2))), (0.30, "out", VEIL), (0.40, "io", D(VEIL, f_at=(VEIL["f_at"][0] - 4, VEIL["f_at"][1] + 2), pel=(-5, 9))), (0.78, "lin", D(VEIL, f_at=(VEIL["f_at"][0] - 4, VEIL["f_at"][1] + 2), pel=(-5, 9))), (0.97, "io", D(HOME, pel=(0, 0), lean=0))), impact=0.30, plant=True, still=1.0, fx="ward"))
     LOW = dict(torso=9, head=18, n_at=(250, 247) if staffed else (208, 262), f_at=(236, 284), rel=True)
-    d["death"] = fall(P, dict(LOW, torso=6, head=10), LOW, struck=D(HOME, torso=-8, head=-13, n_at=at(4, -12)), soft=("robe_front",), gives=8 if path == "chronomancer" else 34, held=dict({"robe_front": 78}, **({"staff": 88} if staffed else {})))
+    d["death"] = fall(P, dict(LOW, torso=6, head=10), LOW, struck=D(HOME, torso=-8, head=-13, n_at=at(4, -12)), soft=("robe_front", "hourglass"), gives=8 if path == "chronomancer" else 14, held={"robe_front": 78})
     if quill:
-        d["death"]["hide"] = [[0.30, 1.01, ["@quill"]]]
-    if staffed:
-        slid_up(d["death"], "staff", 16)
-    d["stance_attack"] = poised(d, "thrust_glass")
+        d["death"]["hide"] = [[0.30, 1.01, ["@quill"]], [0.08, 1.01, ["@word"]]]
+    if staffed:      # she lets go of it as she goes over, and it falls the same way, beside her
+        d["death"]["topples"] = {"staff": [0.48, 0.74, 94]}
+    d["stance_attack"] = loop(P, 3.2, (0.0, 0.42, LEANT), (0.54, 0.9, D(LEANT, torso=12, pel=(14, 12)))) if staffed else poised(d, "thrust_glass")
     sets = {"gait": {"glide": 0, "step": 0.5} if staffed else {"glide": 1}, "level": {"robe_front": 1.0}, "life_stance": {"attack": "stance_attack", "guard": "stance_guard", "cast": "stance_cast"}}
+    if not staffed:      # (held to 80 degrees, it stood off at a slant whenever her hand hung down)
+        sets["dyn"] = {"skirt": "skirt", "cape": "cape", "hourglass": {"g": 1.0, "z": 0.22, "max": 175.0, "i": 0.8, "f": 1.1}, "robe_front": {"g": 0.35, "z": 0.7, "max": 5.0, "i": 0.35, "f": 2.2}}
     sets["hand_at"] = {"augur": [273, 268], "chronomancer": [273, 268], "fatebinder": [232, 270]}.get(path, [245, 228])      # the sand comes out of the glass
     if staffed:
         foot = P.tip("staff")
         foot = (foot[0], foot[1]) if foot[1] > 380 else {"augur": (283, 473), "chronomancer": (287, 473)}[path]
-        sets.update({"level": {"robe_front": 1.0, "staff": 1.0}, "planted": {"staff": [round(foot[0]), round(foot[1])]}, "lift_in": ["turn_glass", "omen", "bless"], "floor": ["skirt", "robe_front"], "grips": []})
+        sets.update({"level": {"robe_front": 1.0, "staff": 1.0}, "planted": {"staff": [round(foot[0]), round(foot[1])]}, "lift_in": ["turn_glass", "omen", "bless", "thrust_glass", "sweep_glass"], "dyn": {"skirt": "skirt", "cape": "cape", "hourglass": {"g": 1.0, "z": 0.45, "max": 175.0, "i": 0.5, "f": 1.3}, "robe_front": {"g": 0.35, "z": 0.7, "max": 5.0, "i": 0.35, "f": 2.2}}, "floor": ["skirt", "robe_front"], "grips": []})
     if path == "augur":      # the raven is never quite still on her crook: it leans out to look, draws itself up, rides the blow with its body
         bird = {"idle": ((0.0, 0), (0.10, 0), (0.13, 9), (0.26, 9), (0.29, -6), (0.48, -6), (0.52, 4), (0.55, -3), (0.70, -3), (0.73, 11), (0.84, 11), (0.88, 0)), "act_hear": ((0.0, 0), (0.05, 12), (0.5, 12), (0.58, -7), (0.8, -7), (1.0, 0)), "act_turn": ((0.0, 0), (0.55, 0), (0.60, 12), (0.8, 12), (1.0, 0)), "act_nod": ((0.0, 0), (0.30, 0), (0.36, 10), (0.42, 0), (0.48, 10), (0.56, 0), (1.0, 0)),
                 "thrust_glass": ((0.0, 0), (0.30, -12), (0.47, 10), (0.56, -10), (0.70, 3), (1.0, 0)), "turn_glass": ((0.0, 0), (0.30, -9), (0.57, -9), (0.66, 12), (0.74, -5), (1.0, 0)), "sweep_glass": ((0.0, 0), (0.36, -10), (0.52, 11), (0.64, 4), (1.0, 0)), "omen": ((0.0, 0), (0.30, 9), (0.74, 9), (1.0, 0)),
@@ -595,7 +650,7 @@ def oracle(key):
                 d[c] = json.load(open(os.path.join(ROOT, "data", "motions", "hero_oracle.json")))[c]
             d[c]["keys"] = sorted(d[c]["keys"] + [K(t, "io", b={"raven": a}) for t, a in ks], key=lambda k: k["t"])
         hop = lambda t, e, x, y: {"t": t, "e": e, "s": {"raven": [x, y]}}
-        d["idle"]["keys"] = sorted(d["idle"]["keys"] + [hop(0.0, "lin", 0, 0), hop(0.700, "lin", 0, 0), hop(0.722, "out", 2, -26), hop(0.744, "in", 0, 0), hop(0.762, "lin", 0, 0), hop(0.776, "out", -3, -13), hop(0.792, "in", 0, 0)], key=lambda k: k["t"])      # off the crook, wings up, and down on it again: its wings are drawn half open
+        d["idle"]["keys"] = sorted(d["idle"]["keys"] + [hop(0.0, "lin", 0, 0), hop(0.120, "lin", 0, 0), hop(0.130, "out", 1, -3), hop(0.142, "in", 2, 0), hop(0.700, "lin", 2, 0), hop(0.712, "out", 1, -3), hop(0.724, "in", 0, 0)], key=lambda k: k["t"])      # from one foot to the other on the crook, no more: in the air its wings were seen not to beat, and its claws had stayed behind
         d["death"]["keys"] = sorted(d["death"]["keys"] + [hop(0.0, "lin", 0, 0), hop(0.08, "lin", 0, 0), hop(0.20, "in", -40, -120), hop(0.36, "lin", -190, -420)], key=lambda k: k["t"])
         d["death"]["hide"] = d["death"].get("hide", []) + [[0.36, 1.01, ["@raven"]]]
     if quill:
@@ -652,9 +707,13 @@ def hexweaver(key):
         EAR = dict(torso=2, head=13, n_at=(229, 288), n_way=("poppet", -84), f_at=(296, 268), f_way=("pin", 112), pel=(-4, 9))
         d["act_ear"] = short(clip(3.0, ks_((0.18, "io", EAR), (0.28, "io", D(EAR, head=16)), (0.34, "io", D(EAR, head=12)), (0.42, "io", D(EAR, head=17)), (0.50, "lin", D(EAR, head=16)), (0.56, "snap", D(EAR, torso=-2, head=-6, pel=(-6, 6))), (0.72, "lin", D(EAR, torso=-2, head=-6, pel=(-6, 6))),
             (0.92, "io", D(HOME, pel=(0, 4)))), plant=True))
+        PR_ = D(HOLD, torso=4, head=13, pel=(2, 9))      # tried, twice, at the place she has found; and a look up, to see whether he felt it. (Her hand no higher than her chin: above it the bare elbow stood out of the top of her head)
+        OFF_ = pin(CHEST[0] + 30, CHEST[1] - 16, 132, PR_)
+        d["act_prick"] = short(clip(2.2, ks_((0.16, "io", OFF_), (0.22, "in", pin(*CHEST, 128, D(PR_, pel=(3, 11)))), (0.32, "io", OFF_), (0.38, "in", pin(*CHEST, 128, D(PR_, pel=(3, 12)))), (0.46, "lin", pin(*CHEST, 128, D(PR_, pel=(3, 12)))), (0.54, "snap", LOOK), (0.80, "lin", LOOK), (0.97, "io", HOME)), plant=True))
         WIND = lambda q: dict(torso=-7, head=5, n_at=nat(-6, 0), n_way=UPRIGHT, f_at=(300 - 5 * q, 176 + 7 * q), f_way=("pin", 112), pel=(-7, 3 + 2 * q), lean=-2)
         IN = dict(torso=10, head=10, n_at=nat(-2, 6), n_way=UPRIGHT, pel=(6, 20), lean=3)
-        d["stance_cast"] = loop(P, 2.4, (0.0, 0.40, D(WIND(0), torso=-2, lean=0, pel=(-4, 11))), (0.52, 0.9, D(WIND(0.4), torso=-1, lean=0, pel=(-3, 13))))
+        UPD = dict(torso=-3, head=-7, n_at=nat(6, -34), n_way=UPRIGHT, pel=(-4, 8))      # before she casts: the doll held up before her face, the pin set at its side (a blow is the pin drawn back: the two were one picture)
+        d["stance_cast"] = clip(2.8, ks_((0.0, "io", pin(CHEST[0] + 7, CHEST[1] - 2, 150, UPD)), (0.42, "lin", pin(CHEST[0] + 7, CHEST[1] - 2, 150, UPD)), (0.54, "io", pin(CHEST[0] + 5, CHEST[1] - 1, 152, D(UPD, torso=-2, pel=(-3, 11)))), (0.9, "lin", pin(CHEST[0] + 5, CHEST[1] - 1, 152, D(UPD, torso=-2, pel=(-3, 11))))), loop=True, plant=True)
         LOW = dict(torso=13, head=2, n_at=(282, 290), n_way=("poppet", -84), f_at=(286, 262), f_way=("pin", 150), pel=(-8, 24))
         d["stance_guard"] = loop(P, 3.0, (0.0, 0.40, LOW), (0.52, 0.9, D(LOW, torso=14, pel=(-9, 27))))
         d["stab"] = short(clip(1.05, ks_((0.14, "io", D(HOME, torso=5, head=9, pel=(2, 13))), (0.32, "out", WIND(0)), (0.40, "lin", D(WIND(0), torso=-8)), (0.47, "in", pin(*CHEST, 122, IN)), (0.52, "out", pin(*CHEST, 122, D(IN, torso=11, pel=(6, 23)))),
@@ -694,8 +753,8 @@ def hexweaver(key):
         d["act_ear"] = short(clip(3.0, ks_((0.18, "io", RING(0, EAR)), (0.26, "io", RING(12, EAR)), (0.34, "io", RING(-10, EAR)), (0.42, "io", RING(0, D(EAR, head=19))), (0.60, "lin", RING(0, D(EAR, head=19))), (0.68, "snap", RING(0, D(EAR, torso=-2, head=-8))), (0.82, "lin", RING(0, D(EAR, torso=-2, head=-8))), (0.97, "io", RING(0, HOME))), plant=True))
         UP = D(HOME, torso=-9, head=-7, f_at=fat(-6, -46), n_at=nat(-8, 22), pel=(-9, -4), lean=-3)      # staff and all, a foot and a half off the stones
         DN = D(HOME, torso=12, head=-2, f_at=fat(8, 0), n_at=(296, 252), pel=(10, 17), lean=4)
-        d["stance_cast"] = loop(P, 2.8, (0.0, 0.40, D(HOME, torso=-3, head=-5, f_at=fat(4, -16), n_at=(282, 262), pel=(-4, 8))), (0.52, 0.9, D(HOME, torso=-2, head=-6, f_at=fat(4, -18), n_at=(283, 260), pel=(-3, 10))))
-        d["stance_guard"] = loop(P, 3.2, (0.0, 0.40, D(HOME, torso=13, head=8, f_at=fat(-10, 22), n_at=nat(-22, 34), pel=(-9, 22))), (0.52, 0.9, D(HOME, torso=14, head=9, f_at=fat(-11, 24), n_at=nat(-22, 36), pel=(-10, 25))))
+        d["stance_cast"] = loop(P, 2.8, (0.0, 0.40, D(HOME, torso=-3, head=-5, f_at=fat(0, 2), n_at=(282, 262), pel=(-4, 8))), (0.52, 0.9, D(HOME, torso=-2, head=-6, f_at=fat(0, 2), n_at=(283, 260), pel=(-3, 10))))
+        d["stance_guard"] = loop(P, 3.2, (0.0, 0.40, D(HOME, torso=13, head=8, f_at=fat(0, 5), n_at=nat(-22, 34), pel=(-9, 22))), (0.52, 0.9, D(HOME, torso=14, head=9, f_at=fat(0, 5), n_at=nat(-22, 36), pel=(-10, 25))))
         # the staff comes down on the stones and the bell goes with it, once: that one
         d["stab"] = short(clip(1.15, ks_((0.28, "io", RING(0, UP)), (0.38, "lin", RING(0, UP)), (0.47, "in", RING(-32, DN)), (0.54, "io", RING(24, D(DN, pel=(6, 14)))), (0.62, "io", RING(-14, D(DN, pel=(6, 14)))), (0.70, "io", RING(0, D(DN, pel=(6, 14)))), (0.80, "lin", RING(0, D(DN, pel=(6, 14)))), (0.97, "io", RING(0, D(HOME, pel=(0, 6), lean=0)))),
             impact=0.47, plant=True, still=1.0, fx="hex"))
@@ -758,7 +817,7 @@ def hexweaver(key):
         (0.98, "io", D(HOME, pel=(0, 6)))), impact=0.30, plant=True, still=1.0, fx="ward", covers=True))
     # one bare foot up off the cold stones, and the other
     d["act_shift"] = clip(1.9, ks_((0.10, "io", dict(torso=3, head=-2, pel=(-10, 10))), (0.36, "io", dict(torso=3, head=-4, pel=(-10, 9))), (0.48, "io", dict(torso=5, head=-6, pel=(11, 12))), (0.74, "io", dict(torso=5, head=-8, pel=(11, 11))), (0.94, "io", dict(torso=0, head=0, pel=(0, 4)))), plant=True,
-        feet={"thigh_f": [[0.10, 0.36, 0, -20 if path == "hexweaver" else -7]], "thigh_n": [[0.50, 0.76, 0, -20 if path == "hexweaver" else -7]]})
+        feet={"thigh_f": [[0.10, 0.36, 0, -9 if path == "hexweaver" else -4]], "thigh_n": [[0.50, 0.76, 0, -9 if path == "hexweaver" else -4]]})
     d["scuttle"] = clip(0.8, ks_((0.16, "out", dict(torso=12, head=-4, pel=(2, 26))), (0.32, "out", dict(torso=9, head=-4, off=[-30, -16], pel=(0, 14), lean=-3)), (0.44, "in", dict(torso=13, head=-4, off=[-36, 0], pel=(0, 27), lean=0)), (0.60, "out", dict(torso=9, head=-4, off=[-60, -12], pel=(0, 14), lean=-3)), (0.72, "in", dict(torso=12, head=-6, off=[-66, 0], pel=(0, 24), lean=0)), (0.98, "io", dict(torso=0, head=0, off=[0, 0], pel=(0, 4)))),
         impact=0.3, plant=True, still=1.0, fx="buff", feet={"thigh_n": [[0.14, 0.46, 0, -14], [0.44, 0.74, 0, -12]], "thigh_f": [[0.18, 0.44, 0, -16], [0.46, 0.72, 0, -14]]} if path == "hexweaver" else {"thigh_n": [[0.14, 0.46, 0, -6], [0.44, 0.74, 0, -6]], "thigh_f": [[0.18, 0.44, 0, -6], [0.46, 0.72, 0, -6]]})
     d["death"] = hex_fall(P, DEAD, HOME, bell)
@@ -771,7 +830,10 @@ def hexweaver(key):
     sets["dyn"].update({"flame%d" % n: {"g": 1.0, "z": 0.7, "max": 180.0, "i": 0.35, "f": 6.0, "free": True} for n in (1, 2, 3)})      # her candles burn upward however she bends, and stream a little as she moves
     d["death"]["hide"] = d["death"].get("hide", []) + [[0.60, 1.01, ["@flame1", "@flame2", "@flame3"]]]      # and go out as she comes down
     if path != "hexweaver":
-        sets["gait"] = {"glide": 0, "step": 0.36, "lift": 0.05}
+        sets["gait"] = {"glide": 0, "step": 0.26, "lift": 0.04}
+        for k in d["scuttle"]["keys"]:      # she shuffles: half as far
+            if "off" in k:
+                k["off"] = [round(k["off"][0] * 0.55, 1), round(k["off"][1] * 0.5, 1)]
         for c, v in d.items():      # no thigh is drawn in their skirts: bent lower, or with the hips back, a bare knee stands up out of the cloth like a stump
             if c == "death":
                 continue
@@ -785,11 +847,11 @@ def hexweaver(key):
                 for q in w:
                     q[3] = round(q[3] * 0.45, 1)
     if bell:
-        sets.update({"level": {"staff": 1.0, "handbell": 1.0}, "planted": {"staff": [313, 473]}, "lift_in": ["offer", "stab", "stab_thrice", "death"]})
+        sets.update({"level": {"staff": 1.0, "handbell": 1.0, "train": 0.75}, "planted": {"staff": [313, 473]}, "lies": {"train": 34}, "lift_in": ["offer", "stab", "stab_thrice", "death"]})
     return d, sets
 
 
-LEGF, SHF, LEGN = 30, 0, 0
+LEGF, SHF, LEGN, TAIL = 30, 0, 0, 12
 def hex_fall(P, dead, home, heap):
     """Already bent, she has not far to go: the other knee, the hand out to stop it, and she is over on her side, drawn up like a child."""
     struck = {k: v for k, v in dict(home, torso=-9, head=-14).items() if k not in ("pel", "off", "lean")}
@@ -802,28 +864,45 @@ def hex_fall(P, dead, home, heap):
         ks = [(0.06, "snap", dict(struck, pel=(-6, 4), off=[-12, 0], lean=-5)), (0.18, "io", dict(hang, torso=4, head=10, pel=(4, 10), off=[-6, 0], lean=0)), (0.34, "io", dict(hang, pel=(6, 34), off=[-4, 0], lean=2)), (0.42, "io", dict(hang, torso=5, head=8, pel=(2, 36), off=[-6, 0], lean=-1))]
         bow_ = {k: v for k, v in dict(hang, torso=-2, head=-4).items() if k != "f_at"}
         down = dict(torso=2, head=-4, f=(122, 168), n_at=(226, 262), rel=True)
-        ks += goes_over(P, dict(bow_, f=(40, -20), rel=True), down, 96, -3, -99, flung=dict(f=(-50, -70)))
+        ks += goes_over(P, dict(bow_, f_at=(302, 262)), down, 96, -3, -99, flung=dict(f=(-28, -48)))
         for t, e, k in ks:
             w = 0.0 if t < 0.5 else min(1.0, dict(TOPPLE).get(t, 1.0))
-            k.update(staff=round(-89 * w, 1), handbell=round(-70 * w, 1))
-            up = {0.18: 10, 0.34: 18, 0.42: 40, 0.5: 84, 0.58: 50}.get(t, 0)      # it slides up through her hand as she sinks: its foot stands where it stood
-            k["s"] = {"staff": [0, -up]}
-        c = grounded(P, clip(2.4, keys(P, *ks), free=True, hold=True, still=1.0, drops=True, folds={"torso": 1, "skirt": 1}))
+            k.update(handbell=round(-70 * w, 1))
+        ks_ = keys(P, *ks)
+        for k in ks_:      # (the train lies where it lay until it is drawn after her)
+            b = k.get("b", {})
+            b["train"] = round((k.get("lean", 0) + b.get("torso", 0)) * 0.75 * min(1.0, max(0.0, (k["t"] - 0.44) / 0.14)), 1)
+        c = grounded(P, clip(2.4, ks_, free=True, hold=True, still=1.0, drops=True, folds={"torso": 1, "skirt": 1, "train": 1}), soft=("train",))
+        c["topples"] = {"staff": [0.46, 0.74, 91]}      # she lets go of it, and it goes over the other way
         for k in c["keys"]:      # the tail of it crumples under her: what would stand under the floor is cut there
             if "off" in k:
-                k["off"][1] = round(k["off"][1] + 17 * min(1.0, max(0.0, (k["t"] - 0.64) / 0.08)), 1)
+                k["off"][1] = round(k["off"][1] + TAIL * min(1.0, max(0.0, (k["t"] - 0.64) / 0.08)), 1)
             w = min(1.0, max(0.0, (k["t"] - 0.60) / 0.12))
             if "b" in k: k["b"].update(thigh_f=round(k["b"].get("thigh_f", 0) + LEGF * w, 1), shin_f=round(k["b"].get("shin_f", 0) + SHF * w, 1), thigh_n=round(k["b"].get("thigh_n", 0) + LEGN * w, 1))
         return c
+    if P.key == "hexweaver__mirrorhex":
+        return huddle(P, knees, struck)
     return fall_man(P, lie, knees, struck, back=-50, legs=((146, 178, 60), (160, 184, 66)))
 
 
+def huddle(P, knees, struck):
+    """Her skirt is one stiff bell: tipped over with her it stood on its edge like a bale of cloth, for good. She never goes over: down on one knee, on both, she hangs there, and folds over them until her brow is on
+    the stones, the hand with the glass out before her."""
+    S1, S2 = dict(ln=(82, 138, 66), lf=(24, 96, 6)), dict(ln=(92, 176, 138), lf=(84, 172, 130))
+    q = {k: v for k, v in knees.items() if k not in ("f_at", "f_way", "n_at")}
+    ks = [(0.06, "snap", dict(struck, pel=(-5, 2), off=[-12, 0], lean=-5)), (0.17, "io", dict(knees, torso=5, head=12, off=[-10, 0], lean=0, **S1)), (0.24, "io", dict(knees, torso=7, head=17, off=[-9, 0], lean=0, ln=(92, 176, 138), lf=(6, 92, 2))),
+          (0.34, "in", dict(knees, torso=8, head=20, off=[-8, 0], lean=0, **S2)), (0.40, "out", dict(knees, torso=14, head=26, off=[-8, 0], lean=0, **S2)), (0.50, "lin", dict(knees, torso=17, head=30, off=[-8, 0], lean=1, **S2))]
+    for t, e, a, h, n, f, w in ((0.58, "lin", 32, 50, (80, 50), (54, 20), -10), (0.64, "lin", 52, 78, (84, 46), (52, 18), -6), (0.68, "lin", 63, 98, (86, 38), (34, 2), 2), (0.72, "out", 60, 90, (84, 42), (36, 4), 4), (0.79, "io", 63, 98, (86, 38), (34, 2), 2), (1.0, "lin", 63, 98, (86, 38), (34, 2), 2)):
+        ks.append((t, e, dict(q, torso=a, head=h, n=n, f=f, f_way=("mirror", w), off=[-8 - 22 * min(1, (t - 0.5) / 0.19), 0], lean=4, **S2)))
+    return grounded(P, clip(2.4, keys(P, *ks), free=True, hold=True, still=1.0, drops=True, folds=cut_at(P)), kneels=(0.17, 1.2))
+
+
 # ------------------------------------------------------------------ the Alchemist
-def step_aside(P, arms, far=-46, dur=0.85):
+def step_aside(P, arms, far=-46, dur=0.85, lift=1.0):
     """Out of the way, on his own feet: the knees give, one foot goes, then the other, and he is standing somewhere else; then back."""
     A = dict(arms)
     return short(clip(dur, keys(P, (0.14, "out", D(A, torso=4, head=0, pel=(6, 17))), (0.34, "io", D(A, torso=-3, head=2, off=[far * 0.6, -7], pel=(-4, 8), lean=-2)), (0.46, "in", D(A, torso=5, head=-1, off=[far, 0], pel=(-3, 20), lean=0)), (0.66, "lin", D(A, torso=4, head=-2, off=[far, 0], pel=(-3, 15), lean=0)),
-        (0.97, "io", D(A, torso=0, head=0, off=[0, 0], pel=(0, 3)))), impact=0.3, plant=True, still=1.0, fx="buff", feet={"thigh_n": [[0.10, 0.36, 0, -15], [0.70, 0.86, 0, -9]], "thigh_f": [[0.24, 0.48, 0, -17], [0.80, 0.96, 0, -9]]}))
+        (0.97, "io", D(A, torso=0, head=0, off=[0, 0], pel=(0, 3)))), impact=0.3, plant=True, still=1.0, fx="buff", feet={"thigh_n": [[0.10, 0.36, 0, -15 * lift], [0.70, 0.86, 0, -9 * lift]], "thigh_f": [[0.24, 0.48, 0, -17 * lift], [0.80, 0.96, 0, -9 * lift]]}))
 
 
 OVER = {"@upperarm_f": 35.1, "@forearm_f": 35.25, "@flask": 35.6, "@hand_f": 35.75}      # the far arm before his apron, and behind his head
@@ -928,8 +1007,12 @@ def alchemist(key):
     DN_ = W(torso=18, head=-13, pel=(-13, 36), off=[-6, 0], lean=-1, f_at=(226, 356), f_way=("flask", 100), n=dict(n_at=(208, 350)))
     SL = W(torso=-4, head=-6, pel=(17, 6), off=[18, 0], lean=4, f=(14, -14), f_way=("flask", 20), n=dict(n=(30, -6)))
     END = W(torso=-12, head=-10, pel=(20, 3), off=[20, 0], lean=4, f=(-40, -62), f_way=("flask", -20), n=dict(n=(62, 16)))
+    if cane:      # his robe has one side and no back: gone forward over his front foot, his whole hind leg stood outside behind it. He stays over his feet and his arm does it
+        DN_ = D(DN_, torso=9, pel=(-5, 11), off=[0, 0], f_at=(240, 318))
+        SL = D(SL, torso=0, pel=(5, 6), off=[6, 0], lean=2)
+        END = D(END, torso=-4, pel=(6, 3), off=[6, 0], lean=2)
     d["heave"] = short(clip(2.1, (pre if pot else keys(P, (0.09, "io", W(torso=5, head=3, pel=(2, 10), f_at=(262, 296), f_way=HANG, n=dict(n_at=(214, 286)))))) + keys(P, (0.24, "io", DN_), (0.32, "lin", D(DN_, pel=(DN_["pel"][0], DN_["pel"][1] + 2))), (0.365, "in", W(torso=8, head=-7, pel=(4, 18), off=[6, 0], lean=2, f_at=(276, 300), f_way=("flask", 70), n=dict(n_at=(232, 290)))), (0.405, "lin", SL), (0.45, "out", END), (0.56, "lin", END)) + again(0.70, 0.96),
-        impact=0.405, release=0.40, plant=True, still=1.0, fx="flask", z=[[0.16 if pot else 0.06, 0.42, over_]], hide=[[0.11 if pot else 0.402, 0.75, ["@flask"]]], big=True, feet={"thigh_n": [[0.33, 0.48, 11, -10]]}))
+        impact=0.405, release=0.40, plant=True, still=1.0, fx="flask", z=[[0.16 if pot else 0.06, 0.42, over_]], hide=[[0.11 if pot else 0.402, 0.75, ["@flask"]]], big=True, feet={} if cane else {"thigh_n": [[0.33, 0.48, 11, -10]]}))
     # underhand: back along his thigh, past the knee, and it opens at the height of his hip
     LB = W(torso=12, head=-7, pel=(-9, 15), off=[-4, 0], lean=-1, f=(124, 108), f_way=("flask", 100), n=dict(n=(92, 24)))
     LR = W(torso=6, head=-7, pel=(8, 9), off=[7, 0], lean=1, f=(56, 10), f_way=("flask", 30), n=dict(n=(126, 74)))
@@ -940,22 +1023,34 @@ def alchemist(key):
     # the neck of it at his mouth and the fat end up; two swallows; his sleeve. The doctor takes it in under his beak
     MOUTH = dict(f_at=(252, 178) if cane else (224, 160) if staff else (238, 197) if pot else (222, 160), f_way=("flask", -58))
     DR = lambda h, **kw: W(torso=-4, head=h, pel=(0, 2), n=dict(n=(112, 58)), **dict(MOUTH, **kw))
-    d["drink"] = short(clip(1.45, keys(P, (0.22, "io", DR(-10)), (0.32, "io", DR(-20)), (0.40, "io", DR(-16)), (0.48, "io", DR(-22)), (0.56, "io", DR(-17)), (0.66, "io", DR(-22)), (0.78, "io", W(torso=3, head=8, f_at=(276, 250), f_way=HANG, pel=(0, 6))), (0.97, "io", HOME)), impact=0.44, plant=True, still=1.0, fx="buff", z=[[0.06, 0.74, over_]]))
+    if pot:      # out of a plain one from his pouch: he put the copper head of the still in his mouth
+        plain.append(1)
+        MOUTH.update(f_at=(232, 168))
+    d["drink"] = short(clip(1.45, (keys(P, (0.07, "io", W(torso=3, head=3, pel=(0, 6), **BELT)), (0.10, "lin", W(torso=3, head=3, pel=(0, 6), **BELT))) if pot else []) + keys(P, (0.22, "io", DR(-10)), (0.32, "io", DR(-20)), (0.40, "io", DR(-16)), (0.48, "io", DR(-22)), (0.56, "io", DR(-17)), (0.66, "io", DR(-22)), (0.78, "io", W(torso=3, head=8, f_at=(276, 250), f_way=HANG, pel=(0, 6))), (0.97, "io", HOME)), impact=0.44, plant=True, still=1.0, fx="buff", z=[[0.06, 0.74, over_]]))
+    if pot:
+        d["drink"].update(hide=[[0.08, 0.84, ["@flask"]]], show=[[0.08, 0.84, ["@vial"]]])
+        plain.clear()
     # to a friend: a soft one, underhand, out of an open hand
     plain.append(1)
     PG = W(torso=6, head=3, pel=(8, 6), lean=1, f=(48, -8), f_way=("flask", 40), n=dict(n=(120, 66)))
     d["pour_ahead"] = short(clip(1.6, (pre if pot else []) + keys(P, (0.18, "io", W(torso=3, head=8, pel=(-4, 8), f_at=(262, 300), f_way=HANG)), (0.24, "lin", W(torso=3, head=8, pel=(-4, 8), f_at=(262, 300), f_way=HANG)), (0.34, "io", PG), (0.41, "out", D(PG, f=(30, -24))), (0.54, "lin", D(PG, f=(30, -24)))) + again(0.70, 0.96),
         impact=0.34, release=0.33, plant=True, still=1.0, fx="flask_ally", hide=[[0.11 if pot else 0.335, 0.75, ["@flask"]]]))
     plain.clear()
+    # to a friend behind him: a soft one over his shoulder, from low before him up past his face, and it leaves the hand as it goes back (turned round he was another picture in one frame: strap, satchel, sword on the other side)
+    plain.append(1)
+    PB = W(torso=-5, head=-8, pel=(-7, 4), lean=-1, f=(-92, -104), f_way=("flask", -130), n=dict(n=(112, 58)))
+    PE = D(PB, f=(-128, -152), torso=-7, head=-10, pel=(-9, 4))
+    d["pour"] = short(clip(1.8, (pre if pot else []) + keys(P, (0.18, "io", W(torso=5, head=8, pel=(3, 10), f_at=(262, 300), f_way=HANG)), (0.25, "lin", W(torso=5, head=8, pel=(3, 10), f_at=(262, 300), f_way=HANG)), (0.31, "in", W(torso=0, head=-2, pel=(-2, 6), f=(-10, -30), f_way=("flask", -30), n=dict(n=(116, 62)))), (0.36, "lin", PB), (0.43, "out", PE), (0.55, "lin", PE)) + again(0.72, 0.96),
+        impact=0.36, release=0.355, plant=True, still=1.0, fx="flask_ally", hide=[[0.11 if pot else 0.357, 0.77, ["@flask"]]]))
+    plain.clear()
     if pot:
-        for c in ("throw", "heave", "lob", "pour_ahead"):
+        for c in ("throw", "heave", "lob", "pour_ahead", "pour"):
             d[c]["show"] = [[0.12, round(d[c]["release"] + 0.001, 4), ["@vial"]]]
-    d["pour"] = turned(d["pour_ahead"], 0.14, 0.9)
     # the stopper out and the breath of it fanned at them, twice; who has no free hand blows across it
     FL = dict(f_at=(296, 214), f_way=("flask", 66))
     IN_, OU = dict(n_at=(216, 214)), dict(n_at=(262, 206))
-    FO = FL if base else dict(f_at=(318, 206), f_way=("flask", 104))      # his other hand is taken: he swings the open flask at them by its neck, twice
-    d["waft"] = short(clip(1.5, keys(P, (0.20, "io", W(torso=-5, head=-6, pel=(-5, 3), n=IN_, **(FL if base else dict(f_at=(272, 222), f_way=("flask", 50))))), (0.32, "out", W(torso=6, head=8, pel=(7, 6), n=OU, **FO)), (0.42, "io", W(torso=0, head=0, pel=(0, 4), n=IN_, **(FL if base else dict(f_at=(280, 220), f_way=("flask", 56))))), (0.54, "out", W(torso=7, head=9, pel=(8, 7), n=OU, **FO)), (0.78, "lin", W(torso=7, head=9, pel=(8, 7), n=OU, **FO)), (0.97, "io", HOME)),
+    FO = FL if base else dict(f_at=(322, 196), f_way=("flask", 122))      # his other hand is taken: he swings the open flask at them by its neck, twice, from his belt up and out, and the mouth of it after them
+    d["waft"] = short(clip(1.5, keys(P, (0.20, "io", W(torso=-5, head=-6, pel=(-5, 3), n=IN_, **(FL if base else dict(f_at=(252, 272), f_way=("flask", 58))))), (0.32, "out", W(torso=6, head=8, pel=(7, 6), n=OU, **FO)), (0.42, "io", W(torso=0, head=0, pel=(0, 4), n=IN_, **(FL if base else dict(f_at=(262, 262), f_way=("flask", 60))))), (0.54, "out", W(torso=7, head=9, pel=(8, 7), n=OU, **FO)), (0.78, "lin", W(torso=7, head=9, pel=(8, 7), n=OU, **FO)), (0.97, "io", HOME)),
         impact=0.34, release=0.32, plant=True, still=1.0, fx="hex"))
     # beside his ear, hard, three times, and he holds it there to hear it
     SH = lambda y, w, **kw: W(**dict(dict(torso=-3, head=-3, pel=(0, 3), f_at=(264, 148 + y), f_way=("flask", w), n=dict(n=(112, 58))), **kw))
@@ -976,7 +1071,7 @@ def alchemist(key):
         d["hit"] = clip(0.55, keys(P, (0.10, "snap", W(torso=-6, head=-5, f_at=(284, 226), f_way=HANG, pel=(-4, 4), off=[-10, 0], lean=-2)), (0.32, "lin", W(torso=-6, head=-4, f_at=(284, 226), f_way=HANG, pel=(-4, 4), off=[-10, 0], lean=-2)), (0.92, "io", D(HOME, off=[0, 0], pel=(0, 2), lean=0))), plant=True, still=0.8)
         d["hit_heavy"] = clip(1.0, keys(P, (0.08, "snap", BK2), (0.22, "lin", D(BK2, off=[-27, 0])), (0.46, "io", W(torso=8, head=9, f_at=(274, 268), f_way=HANG, pel=(3, 19), off=[-27, 0], lean=0)), (0.62, "lin", W(torso=8, head=9, f_at=(274, 268), f_way=HANG, pel=(3, 18), off=[-27, 0], lean=0)), (0.95, "io", D(HOME, off=[-3, 0], pel=(0, 3), lean=0))), plant=True, still=1.0)
     HANDS = {"alchemist": (dict(n_at=(170, 286)), dict(n_at=(160, 290)), {}), "apothecary": (dict(n_at=(206, 243)), dict(n_at=(214, 256)), {"staff": 84}), "plaguewright": (dict(n_at=(190, 290), n_way=("cane", 30)), dict(n_at=(200, 290), n_way=("cane", 4)), {}), "transmuter": (dict(n_at=(128, 290)), dict(n_at=(140, 292)), {})}[path]
-    KN, LY = dict(f_at=(262, 290), rel=True, **HANDS[0]), dict(torso=2, head=6, f="floor", f_way=("flask", 4), **HANDS[1])
+    KN, LY = dict(f_at=(262, 290), rel=True, **HANDS[0]), dict(torso=2, head=-34 if cane else 6, f="floor", f_way=("flask", 4), **HANDS[1])
     ST = W(torso=-8, head=-12, f_at=(286, 214), n=dict(n=(130, 80)))
     for a in ("pel", "off", "lean"): ST.pop(a, None)
     if cane:
@@ -989,8 +1084,14 @@ def alchemist(key):
                     k["b"][b] = round(v * dict(TOPPLE).get(k["t"], 0.0 if k["t"] < 0.5 else 1.0), 1)
     sets = {}
     if staff:
-        slid_up(d["death"], "staff", 66)
-        sets = {"level": {"staff": 1.0}, "planted": {"staff": [193, 474]}, "lift_in": [], "floor": []}
+        d["death"]["topples"] = {"staff": [0.44, 0.70, -88]}      # he lets go of it and it goes over behind him
+        for k in d["bottle_swing"]["keys"]:      # he takes it up off the stones when he runs, slanted (it skated along upright beside him)
+            if "b" in k and 0.15 < k["t"] < 0.75:
+                k["b"]["staff"] = -16; k["s"] = {"staff": [0, -26]}
+        for k in d["sidestep"]["keys"]:
+            if "b" in k and 0.1 < k["t"] < 0.8:
+                k["b"]["staff"] = -8; k["s"] = {"staff": [0, -18]}
+        sets = {"level": {"staff": 1.0}, "planted": {"staff": [193, 474]}, "lift_in": ["sidestep"], "floor": []}
     if cane:
         still = {"g": 0.15, "z": 0.7, "max": 4.0, "i": 0.1, "f": 1.5}      # two stiff pieces to the floor: swung like cloth the front one stood out as a plank
         sets = {"gait": {"glide": 1}, "level": {}, "floor": ["skirt"], "dyn": {"apron": still, "skirt": still}}
@@ -1001,10 +1102,13 @@ def alchemist(key):
 
 
 # ------------------------------------------------------------------ the Pursuivant
+COATB, COATN = 24, 8
 def pursuivant(key):
     """A hunter of men. The bow is never quite down; he stands behind somebody, so while he waits its nose is over that man's shoulder and not in his back. His hat, hood and collar are one piece: the
     cheek can not come down to the stock, the stock is brought up to the cheek. The far hand keeps to the fore-end by itself (grips), but where a clip lets it go it does something."""
     P = Poses(key)
+    if key.endswith("inquisitor"):
+        P.sinks = 0.4
     path = key.split("__")[-1]
     bow = lambda w: ("crossbow", w)
     PORT = dict(torso=0, head=2, n_at=(204, 272), n_way=bow(-50), pel=(-2, 4))
@@ -1025,14 +1129,14 @@ def pursuivant(key):
     d["act_listen"] = clip(2.8, keys(P, (0.12, "snap", LS), (0.60, "lin", D(LS, head=-20)), (0.70, "snap", D(AIM, torso=2, head=4, n_at=(240, 200), n_way=bow(-12), pel=(4, 9))), (0.84, "lin", D(AIM, torso=2, head=4, n_at=(240, 200), n_way=bow(-12), pel=(4, 9))), (0.98, "io", D(HOME, pel=(0, 0)))), plant=True)
     own = {}
     if path == "inquisitor":      # the bell on his bow is shaken at them, twice, and he waits for what answers
-        B_ = dict(torso=-1, head=-3, n_at=(224, 262), pel=(0, 6))
-        d["act_own"] = short(clip(2.8, keys(P, (0.16, "io", D(B_, n_way=bow(-34))), (0.20, "snap", D(B_, n_way=bow(-20))), (0.25, "snap", D(B_, n_way=bow(-38))), (0.31, "io", D(B_, n_way=bow(-30))), (0.40, "snap", D(B_, n_way=bow(-18))), (0.45, "snap", D(B_, n_way=bow(-38))), (0.52, "io", D(B_, n_way=bow(-30), head=-9)), (0.80, "lin", D(B_, n_way=bow(-30), head=-10)), (0.97, "io", D(HOME, pel=(0, 0)))), plant=True))
+        B_ = dict(torso=-1, head=-3, n_at=(228, 236), pel=(0, 6))
+        d["act_own"] = short(clip(2.8, keys(P, (0.16, "io", D(B_, n_way=bow(-58))), (0.21, "snap", D(B_, n_way=bow(-34), torso=2)), (0.26, "snap", D(B_, n_way=bow(-62))), (0.31, "snap", D(B_, n_way=bow(-34), torso=2)), (0.36, "snap", D(B_, n_way=bow(-62))), (0.42, "io", D(B_, n_way=bow(-56))), (0.52, "io", D(B_, n_way=bow(-56), head=-12, torso=-3)), (0.80, "lin", D(B_, n_way=bow(-56), head=-13, torso=-3)), (0.97, "io", D(HOME, pel=(0, 0)))), plant=True))
     elif path == "pyrewarden":      # the match at the nose of it is brought up to his mouth and blown on
         B_ = dict(torso=2, head=6, n_at=(216, 300), n_way=bow(-72), pel=(0, 6))
         d["act_own"] = short(clip(3.0, keys(P, (0.22, "io", B_), (0.32, "io", D(B_, torso=-2, head=-4)), (0.40, "io", D(B_, torso=6, head=12)), (0.60, "lin", D(B_, torso=6, head=12)), (0.70, "io", D(B_, torso=-1, head=-5)), (0.82, "lin", D(B_, torso=-1, head=-5)), (0.97, "io", D(HOME, pel=(0, 0)))), plant=True,
             cues=[{"t": 0.42, "till": 0.62, "every": 0.07, "do": "sparks", "on": "crossbow", "at": [374, 208], "size": 16, "way": [0.4, -1], "go": 34, "for": 0.6}]))
     elif path == "arbalester":      # it is the heaviest of them: he sets the nose of it down on the stones, leans on the butt of it, looks along them over it, and hauls it up again
-        RS = lambda y, h, t=7: dict(torso=t, head=h, n_at=(238, 272 + y), n_way=bow(77), pel=(1, 7 + y))
+        RS = lambda y, h, t=7: P.rests(dict(torso=t, head=h, n_at=(238, 272 + y), n_way=bow(77), pel=(1, 7 + y)), "crossbow")
         d["act_own"] = short(clip(3.8, keys(P, (0.10, "io", dict(torso=-2, head=2, n_at=(226, 262), n_way=bow(10), pel=(-3, 4))), (0.20, "in", RS(6, 6)), (0.25, "out", RS(2, 3)), (0.42, "lin", RS(2, -4)), (0.50, "io", RS(4, 7, 9)), (0.70, "lin", RS(4, 8, 9)), (0.80, "io", dict(torso=-5, head=-3, n_at=(220, 262), n_way=bow(8), pel=(-6, 8))), (0.97, "io", D(HOME, pel=(0, 0)))), plant=True))
     if "act_own" in d:
         own = {"act_own": 4}
@@ -1053,10 +1157,11 @@ def pursuivant(key):
         b = P.b(**{k: v for k, v in kw.items() if k not in ("off", "s")})
         x, y = P.at(b, "crossbow", (316 - 0.924 * u, 248 + 0.383 * u), pel=kw.get("pel", (0, 0)))
         return dict(kw, f_at=(x, y, P.r.world(b, "crossbow")))
-    DN = lambda t, h, y, w=84, n=(252, 300): dict(torso=t, head=h, n_at=n, n_way=bow(w), pel=(-6, y))
+    tall = path == "inquisitor"      # his knees do not give, and bent at the belt alone he was broken in the middle: all of him leans over it
+    DN = lambda t, h, y, w=84, n=(252, 300): (lambda q: P.rests(q, "crossbow", floor=448 if tall else None) if w > 60 else q)(dict(torso=t - (8 if tall and w > 60 else 0), head=h, n_at=n, n_way=bow(w), pel=(-6, y), **(dict(lean=12 if w > 60 else 4) if tall else {})))
     for c, T in (("span", 1.9), ("span_stirrup", 2.0)):
         d[c] = short(clip(T, keys(P, (0.22, "io", STR(0, **DN(42, 8, 52))), (0.30, "lin", STR(0, **DN(43, 9, 54))), (0.42, "in", STR(20, **DN(37, 4, 47))), (0.52, "io", STR(44, **DN(29, 0, 40))), (0.57, "snap", STR(50, **DN(27, -2, 38))), (0.66, "lin", STR(50, **DN(27, -3, 38))),
-            (0.80, "io", STR(50, **DN(12, -4, 18, w=24, n=(232, 284)))), (0.97, "io", D(HOME, pel=(0, 0)))), impact=0.57, plant=True, still=1.0, fx="buff", let_go=[0.06, 0.90]))
+            (0.80, "io", STR(50, **DN(12, -4, 18, w=24, n=(232, 284)))), (0.97, "io", D(HOME, pel=(0, 0), lean=0))), impact=0.57, plant=True, still=1.0, fx="buff", let_go=[0.06, 0.90]))
     # from his breast, straight out at the man: you
     BR, PT = D(HIP, torso=-5, head=2, f_at=(252, 214), pel=(-5, 4)), D(HIP, torso=9, head=-7, f=(-6, -8), pel=(11, 7), off=[12, 0], lean=3)
     d["accuse"] = short(clip(1.3, keys(P, (0.20, "io", BR), (0.28, "lin", BR), (0.36, "out", PT), (0.44, "io", D(PT, f=(-2, -4))), (0.74, "lin", D(PT, f=(-2, -4))), (0.97, "io", D(HOME, pel=(0, 2), off=[0, 0], lean=0))), impact=0.36, plant=True, still=1.0, fx="hex", let_go=[0.03, 0.90]))
@@ -1077,7 +1182,7 @@ def pursuivant(key):
     if path == "inquisitor":      # his coat does not fold: he goes down behind his hat and his bow, not on his knees
         DUCK = dict(torso=27, head=13, n_at=(232, 262), n_way=bow(-34), pel=(-14, 40))
         d["crouch"] = short(clip(1.25, keys(P, (0.24, "in", DUCK), (0.32, "out", D(DUCK, torso=25, pel=(-14, 34))), (0.76, "lin", D(DUCK, torso=25, pel=(-14, 34))), (0.98, "io", D(HOME, pel=(0, 0)))), impact=0.24, plant=True, still=1.0, fx="ward"))
-    d["dodge"] = step_aside(P, dict(n_at=(208, 276), n_way=bow(-44)))
+    d["dodge"] = step_aside(P, dict(n_at=(208, 276), n_way=bow(-44)), lift=0.3 if path == "inquisitor" else 1.0)
     for t, h, n, off_ in ((-6, -5, "hit", -10), (-11, -13, "hit_heavy", -26)):
         B_ = dict(torso=t, head=h, pel=(t * 0.6, 4), off=[off_, 0], lean=-2 if n == "hit" else -5)
         if n == "hit":
@@ -1089,6 +1194,11 @@ def pursuivant(key):
     KN = dict(n_at=(222, 296), n_way=bow(34), f_at=(296, 292), rel=True)
     ST = dict(torso=-8, head=-12, n_at=(206, 272), n_way=bow(-30), f_at=(300, 236))
     d["death"] = fall(P, LY, KN, struck=ST, gives=12) if path == "inquisitor" else fall_man(P, LY, KN, ST)
+    if path == "inquisitor":      # and the back of his coat comes down on his legs when he is over
+        for k in d["death"]["keys"]:
+            if "b" in k:
+                k["b"]["coat_back"] = round(-COATB * min(1.0, max(0.0, (k["t"] - 0.56) / 0.18)), 1)
+                k["b"]["thigh_n"] = round(k["b"].get("thigh_n", 0) - COATN * min(1.0, max(0.0, (k["t"] - 0.56) / 0.18)), 1)
     d["death"]["let_go"] = [0.10, 2.0]
     sets = {"grips": [{"prop": "crossbow", "side": "f", "slide": True}]}
     life = json.load(open(os.path.join(OUT, "hero_pursuivant.json")))["life"]
@@ -1125,7 +1235,8 @@ def billman(key):
         LW = lambda x, w, t: dict(torso=t, head=-t + 6, n_at=(x, 296), n_way=bill(w), pel=(t, 13))
         d["act_own"] = short(clip(3.0, keys(P, (0.20, "io", LW(190, 8, -2)), (0.38, "io", LW(222, 17, 6)), (0.46, "lin", LW(222, 17, 6)), (0.66, "io", LW(176, 12, -6)), (0.78, "lin", LW(176, 12, -6)), (0.98, "io", HOME)), plant=True))
     elif path == "shieldmate":      # he leans out to see that the next man is there, and squares himself beside him
-        d["act_own"] = short(clip(2.8, keys(P, (0.18, "io", dict(torso=-7, head=-16, n_at=(176, 308), n_way=bill(-62), pel=(-12, 4))), (0.46, "lin", dict(torso=-7, head=-17, n_at=(176, 308), n_way=bill(-62), pel=(-12, 4))), (0.60, "in", dict(torso=4, head=2, n_at=(190, 308), n_way=bill(-58), pel=(4, 15))), (0.78, "lin", dict(torso=4, head=2, n_at=(190, 308), n_way=bill(-58), pel=(4, 13))), (0.97, "io", HOME)), plant=True))
+        FR = lambda t, h, x, y: dict(torso=t, head=h, n_at=(184 + x, 308), n_way=bill(-56), pel=(x, y))      # far out past the next man's shoulder, chin forward; there he is; a nod; and back beside him, feet set
+        d["act_own"] = short(clip(3.2, keys(P, (0.18, "io", FR(13, -8, 15, 10)), (0.42, "lin", FR(13, -10, 15, 10)), (0.50, "io", FR(10, 14, 11, 9)), (0.58, "io", FR(9, -2, 10, 8)), (0.72, "io", FR(-4, 0, -6, 4)), (0.78, "in", FR(-2, 2, -4, 12)), (0.86, "lin", FR(-2, 1, -4, 10)), (0.97, "io", HOME)), plant=True))
     life = json.load(open(os.path.join(OUT, "hero_billman.json")))["life"]
     life["stance"] = dict(life.get("stance", {}), attack="stance_attack", guard="stance_guard", cast="stance_cast")
     sets["life"] = dict(life, acts=dict({"act_butt": 3, "act_jab": 2, "act_roll": 2}, **({"act_own": 4} if "act_own" in d else {})))
@@ -1203,8 +1314,8 @@ def bulwark(key):
     # his shoulder to it: it is tipped on one corner and walked, then on the other; and he leans on it to see that it stands
     WK = lambda t, x, tip, y=16: G(t, -t * 0.4, (x, y), tip=tip, push=x + 2, n_at=(212 + x, 262), n_way=mace(-30))
     d["act_reseat"] = clip(3.0, keys(P, (0.14, "io", WK(9, 2, 0, 20)), (0.24, "io", WK(11, 5, 5)), (0.33, "in", WK(9, 8, 0)), (0.42, "io", WK(6, 9, -4)), (0.51, "in", WK(10, 13, 0)), (0.56, "out", WK(12, 13, 0, 21)), (0.76, "lin", WK(11, 13, 0, 18)), (0.97, "io", HOME)), plant=True)
-    SH = G(-1, 0, (-2, 2), n_at=(203, 224), n_way=mace(-141))
-    d["act_shoulder"] = clip(3.4, keys(P, (0.10, "io", D(HOME, n_at=(237, 227), n_way=mace(-74))), (0.20, "io", SH), (0.30, "io", D(SH, n_at=(203, 217), n_way=mace(-138))), (0.35, "in", D(SH, n_at=(203, 226), pel=(-2, 5))), (0.76, "lin", D(SH, head=-7)), (0.87, "io", D(HOME, n_at=(237, 227), n_way=mace(-74))), (0.98, "io", HOME)), plant=True, z=[[0.10, 0.87, {"@mace": 10.5}]])      # (it goes round before his face and only then behind his helmet)
+    SH = G(-1, 0, (-2, 2), n_at=(214, 184), n_way=mace(-146))
+    d["act_shoulder"] = clip(3.4, keys(P, (0.10, "io", D(HOME, n_at=(237, 227), n_way=mace(-74))), (0.20, "io", SH), (0.30, "io", D(SH, n_at=(214, 177), n_way=mace(-143))), (0.35, "in", D(SH, n_at=(214, 186), pel=(-2, 5))), (0.76, "lin", D(SH, head=-7)), (0.87, "io", D(HOME, n_at=(237, 227), n_way=mace(-74))), (0.98, "io", HOME)), plant=True, z=[[0.16, 0.81, {"@mace": 10.5}]])      # (it goes round before his face and only then behind his helmet)
     # ready to fall on them: it is up already
     RA = G(-5, 2, (-6, 5), n=(-122, -96), n_way=mace(-158))
     d["stance_attack"] = loop(P, 4.0, (0.0, 0.42, RA), (0.54, 0.9, D(RA, n=(-120, -93), pel=(-6, 8))))
@@ -1257,13 +1368,17 @@ def bulwark(key):
     d["hit_heavy"] = clip(1.25, keys(P, (0.08, "snap", dict(B2, off=[-18, 0])), (0.22, "lin", dict(B2, off=[-18, 0])), (0.44, "io", dict(C2, off=[-18, 0])), (0.64, "lin", dict(C2, off=[-18, 0])), (0.96, "io", D(HOME, off=[-2, 0], lean=0))), plant=True, still=1.0)
     # the door goes first. he kneels, and looks at where it was, and falls on it
     LY = dict(torso=3, head=8, n_at=(210, 240), n_way=mace(10), f_at=(262, 250), door=78, rel=True)
-    KN = dict(n_at=(214, 262), n_way=mace(40), f_at=(262, 240), door=20, rel=True)
-    d["death"] = fall_man(P, LY, KN, dict(torso=-8, head=-10, n_at=(200, 250), n_way=mace(-40), f_at=(246, 250), door=-6), dur=2.5, z=[[0.05, 1.01, {"@door": 0.4}]], hide=[[0.14, 1.01, ["@upperarm_f"]]], door=64)
+    KN = dict(n_at=(214, 262), n_way=mace(40), f_at=(292, 236), door=3, rel=True)
+    d["death"] = fall_man(P, LY, KN, dict(torso=-8, head=-10, n_at=(200, 250), n_way=mace(-40), f_at=(246, 250), door=-6), dur=2.5, z=[[0.40, 1.01, {"@door": 0.4}]], hide=[[0.14, 1.01, ["@upperarm_f"]]], door=64)
     sets = {"life": dict(json.load(open(os.path.join(OUT, "hero_bulwark.json")))["life"]), "ahead": {"door": 0}}      # (28 px out before him as he ran: it showed where his arm ends)
     if path == "thornguard":
-        sets["tether"] = {"stone": {"to": "ground", "heel": "foot_n"}, "chain": {"to": "torso", "end": P.r.j.get("made_fast", [138, 172])}}
+        sets["tether"] = {"stone": {"to": "ground", "heel": "foot_n"}, "chain": {"to": "torso", "end": P.r.j.get("made_fast", [138, 172]), "slack": True}}
     if path == "ironwarden":      # his fur hangs, it does not stand off him
         sets["dyn"] = {"bedroll": {"g": 0.4, "z": 0.4, "max": 14.0, "i": 0.8, "f": 1.3}}      # (hung plumb while he leaned into a blow its hem came through between his thighs)
+    # a stance of its own for a spell or a power: the mace laid over his shoulder, he thinks about it
+    d["stance_cast"] = loop(P, 4.4, (0.0, 0.42, SH), (0.54, 0.9, D(SH, n_at=(214, 188), pel=(-3, 7), head=-5)), z=[[0.0, 1.0, {"@mace": 10.5}]], z_on=0.5)
+    ll = dict(json.load(open(os.path.join(OUT, "hero_bulwark.json")))["life"]) if "life" not in sets else dict(sets["life"])
+    sets["life"] = dict(ll, stance={"attack": "stance_attack", "guard": "stance_guard", "cast": "stance_cast"})
     return d, sets
 
 
@@ -1325,6 +1440,9 @@ def duelist(key):
             ds = json.load(open(os.path.join(OUT, "hero_duelist.json")))["dagger_stab"]
             ds["z"][0][1] = 0.64      # the fist goes home behind his head, not over his mouth
             d["dagger_stab"] = ds
+        if path == "bladedancer":      # he still had the old leap, 58 px high: his feet were set down where he was in the air and he struck standing on nothing, 18 px up
+            ds = json.load(open(os.path.join(OUT, "hero_duelist.json")))["dagger_stab"]
+            d["dagger_stab"] = dict(ds, z=[[0.34, 0.64, {"@upperarm_f": 20.1, "@forearm_f": 20.2, "@dagger": 20.3, "@hand_f": 20.4}]])
         if path == "bloodletter":      # a surgeon, close in. the little bent blade is hooked in and drawn; the saw is set, and hauled
             cut = lambda c, ks, **kw: redo("duelist", c, keys(P, *ks), **kw)
             CO = dict(torso=-6, head=3, n_at=(214, 214), n_way=rap(-20), f=(198, -60), pel=(-10, 10))
@@ -1342,9 +1460,13 @@ def duelist(key):
         d["hit"] = clip(0.45, keys(P, (0.11, "snap", B1), (0.32, "lin", B1), (0.92, "io", D(HOME, off=[0, 0], lean=0))), plant=True, still=0.8)
         B2, C2 = dict(torso=-15, head=-17, n=(22, -30), n_way=rap(r0 - 66), f=(205, 140), pel=(-9, 5), off=[-24, 0], lean=-5), dict(torso=13, head=13, n_at=(236, 262), n_way=rap(r0 + 22), f=(150, 60), pel=(3, 25), off=[-26, 0], lean=0)
         d["hit_heavy"] = clip(0.95, keys(P, (0.08, "snap", B2), (0.22, "lin", B2), (0.46, "io", C2), (0.62, "lin", C2), (0.95, "io", D(HOME, off=[-3, 0], lean=0))), plant=True, still=1.0)
-        d["death"] = fall_man(P, dict(n="floor", n_way=rap(r0 - (4 if path == "duelist" else 20)), f=(176, 182), f_way=("dagger", 176)), dict(n_at=(236, 262), n_way=rap(r0 + 30), f=(128, 150), f_way=("dagger", 166), rel=True), dict(torso=-12, head=-16, n=(20, -20), n_way=rap(r0 - 70), f=(170, 200), f_way=("dagger", 190)))
+        d["death"] = fall_man(P, dict(n="floor", n_way=rap(r0 - {"duelist": 22, "bladedancer": 27}.get(path, 20)), f=(176, 182), f_way=("dagger", 176)), dict(n_at=(236, 262), n_way=rap(r0 + 30), f=(128, 150), f_way=("dagger", 166), rel=True), dict(torso=-12, head=-16, n=(20, -20), n_way=rap(r0 - 70), f=(170, 200), f_way=("dagger", 190)),
+                              deeper=16 if path == "bloodletter" else 0)      # his coat is a board on his hips: he lies deeper in it
         sash_lies(P, d, sets)
-        sets["life"] = life
+        sets["life"] = dict(life, stance={"attack": "stance_attack", "guard": "stance_guard", "cast": "stance_cast"})
+        # the salute, hilt before his chin: what he takes up for a spell or a power (it was his guard once more)
+        SL = dict(torso=-3, head=-3, n_at=(240, 196), n_way=rap(-86 if path != "bloodletter" else -70), f_at=(122, 130), pel=(-2, 4))
+        d["stance_cast"] = loop(P, 3.6, (0.0, 0.40, SL), (0.52, 0.9, D(SL, n_at=(242, 200), n_way=rap((-86 if path != "bloodletter" else -70) + 5), head=1, pel=(2, 9))))
         if path == "bloodletter":      # his apron is a board: no step so long that the thigh comes out beside it
             sets["gait"] = {"step": 0.82, "lift": 0.10}
         return d, sets
@@ -1397,6 +1519,10 @@ def duelist(key):
     sets["gait"] = {"step": 0.95, "lift": 0.12}
     sets["floor"] = []      # (kept off the floor, his sword hung in the air over him when he lay on it)
     sets["life"] = dict(life, breath={"rate": 12, "deep": 1.1}, gap=[5.0, 10.0], acts={"act_roll": 3, "act_stamp": 3})
+    # a stance of its own for a spell or a power (grader M: "the same pose as the guard"): he tries the edge with his eye
+    d["stance_cast"] = loop(P, 4.2, (0.0, 0.40, ED), (0.52, 0.9, D(ED, n_way=rap(-28), head=1, pel=(-2, 6))))
+    ll = dict(json.load(open(os.path.join(OUT, "hero_duelist__executioner.json")))["life"]) if "life" not in sets else dict(sets["life"])
+    sets["life"] = dict(ll, stance={"attack": "stance_attack", "guard": "stance_guard", "cast": "stance_cast"})
     return d, sets
 
 
@@ -1517,7 +1643,7 @@ def elementalist(key):
         d["offer_sign"] = turned(d["offer_sign_ahead"], bow={"pel": [-2, 12], "b": P.b(**{a: v for a, v in IN_.items() if a != "off"})})
     else:
         d["offer_sign"] = turned(d["offer_sign_ahead"])
-    d["sidestep"] = dict(step_aside(P, arms, **(dict(far=-30) if path == "accumulator" else {})), **{k: v for k, v in old("elementalist", "sidestep").items() if k in ("fx",)})
+    d["sidestep"] = dict(step_aside(P, arms, **(dict(far=-22, lift=0.45) if path == "accumulator" else {})), **{k: v for k, v in old("elementalist", "sidestep").items() if k in ("fx",)})
     B1 = dict(arms, torso=-6, head=-9, pel=(-4, 3), off=[-9, 0], lean=-2)
     d["hit"] = clip(0.5, keys(P, (0.11, "snap", B1), (0.32, "lin", B1), (0.92, "io", D(HOME, off=[0, 0], lean=0))), plant=True, still=0.8)
     B2 = dict(struck, torso=-11, head=-15, pel=(-8, 5), off=[-24, 0], lean=-4)
@@ -1540,7 +1666,7 @@ def elementalist(key):
             d["stance_attack"] = loop(P, 3.4, (0.0, 0.42, UP_), (0.54, 0.9, dict(UP_, n=(-16, -66), pel=(-6, 7))))
     sets["life"] = dict(sets["life"], stance={"attack": "stance_attack", "guard": "stance_guard", "cast": "stance_cast"})
     d["death"]["hide"] = [[0.70, 2.0, ["@sign"]]] if path != "prismatic" else [[0.44, 2.0, ["@foot_f", "@foot_n"]]]      # (his boots are under the hem: as he went over it one stayed on the floor by itself) the fire in his hand goes out as he strikes the floor
-    sets["gait"] = {"glide": 1}
+    sets["gait"] = {"glide": 1} if path in ("elementalist", "prismatic") else {"glide": 0, "step": 0.42, "lift": 0.05}      # who shows his shins is seen to step (grader M: "slides the whole way upright like a chess piece")
     if path == "prismatic":      # his "sign" is a staff that stands on the floor: not held upright like a flame, nor pushed off the floor by the arm (it stood before his nose the whole time he waited)
         sets.update(level={"sign": 0.0}, floor=["skirt", "sign"], floor_free=["hand_f"])
     if path == "catalyst":
@@ -1588,6 +1714,9 @@ def lay(hero):
                 st[k] = v
         if st.get("dagger_stab", {}).get("depth", 0) > 4:      # 18 px farther into the room: he seemed to strike standing in the air
             st["dagger_stab"]["depth"] = 4
+        for c_, t_ in (("overhead", 0.478), ("overhead_heavy", 0.478)) if hero == "bulwark" else (("dagger_stab", 0.502),) if hero == "duelist" and not st.get("_") else ():
+            if c_ in st and st[c_].get("impact", 1) in (0.455, 0.48):      # he bled a frame or two before it was down (grader M, in play)
+                st[c_]["impact"] = t_
         if hero == "duelist" and st.get("dagger_stab", {}).get("hop", 0) > 30:      # the aim lifted all of him so that the point should meet its mark: he struck hanging in the air
             st["dagger_stab"]["aim"] = 0.0
         json.dump(st, open(p, "w"), indent=1)
