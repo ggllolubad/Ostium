@@ -1,6 +1,0 @@
-== before
-gardeners_journal 0 places
-== book
-gardeners_journal 0 places
-== last
-gardeners_journal 0 places

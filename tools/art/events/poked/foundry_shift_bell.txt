@@ -1,0 +1,12 @@
+== before
+foundry_shift_bell 2 places
+     258 px at 1076,196: thing 5 (WOOD, ball 2.1253) through thing 9 (WOOD, ball 2.3752)
+      24 px at 375,559: thing 264 (SKIN, ball 0.1600) through thing 269 (HAIR, ball 0.1360)
+== rope
+foundry_shift_bell 3 places
+     258 px at 1076,196: thing 5 (WOOD, ball 2.1253) through thing 9 (WOOD, ball 2.3752)
+      25 px at 397,560: thing 264 (SKIN, ball 0.1600) through thing 269 (HAIR, ball 0.1360)
+      11 px at 418,889: thing 272 (CLOTH, ball 0.5600) through thing 278 (LEATHER, ball 0.2660)
+== bell
+foundry_shift_bell 1 places
+     258 px at 1076,196: thing 5 (WOOD, ball 2.1253) through thing 9 (WOOD, ball 2.3752)
