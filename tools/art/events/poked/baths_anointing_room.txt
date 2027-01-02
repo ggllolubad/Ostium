@@ -1,0 +1,6 @@
+== before
+baths_anointing_room 0 places
+== wrath
+baths_anointing_room 0 places
+== sloth
+baths_anointing_room 0 places
