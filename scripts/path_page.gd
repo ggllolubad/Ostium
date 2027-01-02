@@ -66,6 +66,8 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 	for cid in Data.CARDS:
 		if String(Data.CARDS[cid].get("sub", "")) == sel and not String(cid).ends_with("+"):
 			ids.append(cid)
+	var ground := Node2D.new()            # their shadows lie on the cloth, under all three: over a neighbour one was a grey slab across its words
+	c.shadows.add_child(ground)
 	for j in mini(3, ids.size()):
 		var a := deg_to_rad([3.0, 0.0, -3.0][j])
 		var r := Vector3(cos(a), 0, sin(a)) * 0.186
@@ -76,7 +78,7 @@ static func open(ui: RunUI, h: Dictionary, next: Callable) -> void:
 			var sh := Polygon2D.new()
 			sh.polygon = PackedVector2Array([m0 - r * (1.0 + w[1] * 3.0), m0 + r * (1.0 + w[1] * 3.0), m0 + r * (1.0 + w[1]) + Vector3(-w[0], 0, 0.44 + w[0]), m0 - r * (1.0 + w[1] * 2.0) + Vector3(-w[0] * 1.6, 0, 0.44 + w[0])].map(func(z): return c.far.see(z + Vector3(-w[0] * 0.5, 0, -w[1]))))
 			sh.color = Color(0.02, 0.014, 0.012, w[2])
-			c.shadows.add_child(sh)
+			ground.add_child(sh)
 		WrittenOn.card(c.shadows, ui.main, ids[j], q.map(func(z): return [z.x, z.y, z.z]), c.far, Color(1.0, 0.95, 0.86), true)
 		var b := Rect2(c.far.see(q[0]), Vector2.ZERO)
 		for z in q:

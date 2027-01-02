@@ -149,6 +149,12 @@ static func shore(on: Node, r: Rect2, dark := Color(0.022, 0.018, 0.02)) -> void
 		t.position = Vector2(r.position.x - 2.0 if left else r.end.x - 258.0, r.position.y)
 		t.size = Vector2(260, r.size.y)
 		on.add_child(t)
+		var on_ := ColorRect.new()                  # and the same dark goes on to the window's edge: the fill behind is lighter than it, and made a seam
+		on_.color = dark
+		on_.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		on_.position = Vector2(-3000.0 if left else 259.0, -600.0)
+		on_.size = Vector2(3001, r.size.y + 1200.0)
+		t.add_child(on_)
 		var see := func(): t.visible = vs.x > r.size.x + 4.0
 		see.call()
 		var root: Window = (Engine.get_main_loop() as SceneTree).root

@@ -154,8 +154,10 @@ def book():
     b.cloth(tube([(.0, .046, D / 2 - .02), (.003, .044, 0), (.001, .040, -D / 2 - .004), (.010, .006, -D / 2 - .030), (.030, .004, -D / 2 - .062)], .0052, 6), ('#b8321f', '#6a1a12'))
     # spectacles on the left page
     sp = lambda x, z: (x, float(Y(np.asarray(np.clip((-x - .002) / W, 0, 1)))) + .0085, z); g = kit.B(); cs = ((-.142, -.052), (-.070, -.074))
-    for x, z in cs: b.brass(tube([sp(x + np.cos(t) * .031, z + np.sin(t) * .031) for t in np.linspace(0, TAU, 33)[:-1]], .0036, 7, closed=True), .0, ('#d8a840', '#6a4c1e')); y_ = sp(x, z)[1]; b.glass(lathe([(.0001, .0022), (.018, .0018), (.029, .0004), (.029, 0), (.0001, 0)], 28).move(x, y_ - .001, z), '#9fc0c4', .20)
+    for x, z in cs: b.brass(tube([sp(x + np.cos(t) * .031, z + np.sin(t) * .031) for t in np.linspace(0, TAU, 33)[:-1]], .0036, 7, closed=True), .0, ('#d8a840', '#6a4c1e')); b.paint(tube([sp(x + np.cos(t) * .0225, z + np.sin(t) * .0225) for t in np.linspace(2.0, 3.1, 10)], np.linspace(.0006, .0016, 10), 5), '#f2f6ee', ink=0, shine=.6)          # clear glass: the page is read through it, one glint says it is there
     b.brass(tube(smooth_path([sp(-.113, -.055), tuple(A(sp(-.106, -.050)) + (0, .010, 0)), sp(-.099, -.062)], 6), .0032, 6), .0, ('#d8a840', '#6a4c1e'))
+    for (x0_, z0_), (x1_, z1_) in (((-.1725, -.046), (-.166, .060)), ((-.040, -.070), (-.050, .040))):          # the two arms, open, their ends bent down for the ears
+        b.brass(tube(smooth_path([sp(x0_, z0_), sp(x0_ + (x1_ - x0_) * .5 + .002, (z0_ + z1_) / 2), sp(x1_, z1_), sp(x1_ + .010, z1_ + .020)], 6), .0026, 6), .0, ('#d8a840', '#6a4c1e'))
     # ink and quill
     b.dark(lathe([(.0001, 0), (.034, 0), (.037, .010), (.034, .034), (.020, .042), (.021, .050), (.0145, .050), (.0145, .040), (.0001, .040)], 30, wear=.001, seed=2).move(.252, 0, .060), ('#3a4252', '#20242e')); b.paint(ball(.0150, .0014, .0150, 16).move(.252, .044, .060), '#0a0a12', shine=1.2)
     Q = smooth_path([(.250, .040, .062), (.262, .074, .080), (.292, .118, .124), (.318, .142, .190)], 14); b.bone(tube(Q, np.linspace(.0034, .0012, len(Q)), 7), ('#e8dfc6', '#a89a78')); n = len(Q); i0 = int(n * .26)

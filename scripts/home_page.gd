@@ -133,7 +133,7 @@ static func write(on_: Control, r: Rect2, head: String, lines: Array, most := 30
 	return fs
 
 ## A page lying there: its words, and pressed or pointed at it is held up to be read.
-static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Array, box: Rect2, head: String, lines: Array, left: bool, tall: float, short := 1.0, fs := 0, place := Rect2(18, 470, 560, 0)) -> int:
+static func _page(ui: RunUI, words: Control, nets: Array, hits: Control, net: Array, box: Rect2, head: String, lines: Array, left: bool, tall: float, short := 1.0, fs := 0, place := Rect2(18, 440, 560, 0)) -> int:
 	var leaf := WrittenOn.leaf(nets, net, tall)
 	var f := WrittenOn.frame(words, leaf)
 	var came := write(f, Rect2(Vector2(4, 4), leaf.size - Vector2(10, 6) - Vector2(0, leaf.size.y * (1.0 - short))), head, news(lines), 27, fs)
@@ -368,6 +368,8 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	# --- a candle for each of them, and their name before it
 	var n := mini(4, hs.size())
 	var dx := (4 - n) * 131.0
+	var ground := Node2D.new()                 # the pages' shadows lie on the cloth, under the name cards: over them they were smudges beside the word
+	c.shadows.add_child(ground)
 	var still: bool = _seen == id or UiStyle.reduced_motion()
 	_seen = id
 	var out := 0
@@ -427,7 +429,12 @@ static func _fallen(ui: RunUI, e: Dictionary) -> void:
 	_pile(ui, c, words, nets, hits, hs, e.lost, dx, e)
 	# --- the two pages
 	for i in 2:
-		c.shadows.add_child(WrittenOn.thing("fall_%d" % i, Color(1.0, 0.98, 0.96)))
+		var leaf := WrittenOn.thing("fall_%d" % i, Color(1.0, 0.98, 0.96))
+		c.shadows.add_child(leaf)
+		var sh: Node2D = leaf.get_node("shade")
+		leaf.remove_child(sh)
+		sh.position += leaf.position
+		ground.add_child(sh)
 	var came: Array = ([] if e.lost.is_empty() else ["[color=#84190f]%s left below, out of reach.[/color]" % SettingOutPages.plural(e.lost.size(), "find")]) + brief(e.home, true)
 	var opens: Array = e.opens if not e.opens.is_empty() else ["[i]Nothing this time. The door still stands open.[/i]"]
 	var fs := mini(size_for(ui, WrittenOn.net(T.fall_0.face, c.far), came, 1.12, 0.86), size_for(ui, WrittenOn.net(T.fall_1.face, c.far), opens, 1.12, 0.86) + 2)
