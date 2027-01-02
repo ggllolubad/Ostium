@@ -82,6 +82,24 @@ static func stand(ui: RunUI) -> void:
 	ui.screen.move_child(f, 1)
 	ui.screen.move_child(p, 1)                    # on the church's own picture, under the shade that lies over all of it
 	ui.screen.move_child(s, 1)
+	var field := slab()
+	ui.screen.add_child(field)
+	ui.screen.move_child(field, 1)
+
+## Its own field in the slab on the floor, drawn barred and shut: open now, it is laid out in the colours behind the door, as still as the other fields' stone.
+static func slab() -> Polygon2D:
+	var box := Rect2(756.0, 824.0, 70.5, 46.5)
+	var p := Polygon2D.new()
+	p.polygon = PackedVector2Array([Vector2(756.2, 870.2), Vector2(757.2, 837.5), Vector2(758.2, 830.0), Vector2(765.0, 827.0), Vector2(776.2, 825.4), Vector2(788.8, 824.8),
+		Vector2(802.5, 825.4), Vector2(813.8, 827.0), Vector2(820.2, 830.0), Vector2(822.0, 837.5), Vector2(826.0, 870.2)])
+	p.texture = UiCard.NOISE                       # a polygon without a picture has no place on it to give its shader
+	p.uv = PackedVector2Array(Array(p.polygon).map(func(v): return (v - box.position) / box.size * p.texture.get_size()))
+	var s := swirl(box, 0.62, Color8(40, 34, 44), 2.0)
+	p.material = s.material
+	(p.material as ShaderMaterial).set_shader_parameter("speed", 0.0)
+	s.free()
+	p.set_meta("no_flair", true)
+	return p
 
 static func _laid(ui: RunUI, n: String, d: Dictionary) -> TextureRect:
 	var t: TextureRect = ui._church_img(DIR + n + ".webp", Vector2.ZERO, Vector2.ZERO)

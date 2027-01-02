@@ -335,8 +335,8 @@ func point_to(name: String) -> void:
 	var r := spot(name)
 	var h := Sprite2D.new()
 	h.texture = load("res://assets/art/ui/ink/hand_l.png")
-	h.scale = Vector2.ONE * 27.0 / h.texture.get_width()
-	h.position = Vector2(r.position.x - 17.0, r.get_center().y + 2.0)        # on the wood before the card, as before every other way out
+	h.scale = Vector2.ONE * 32.0 / h.texture.get_width()
+	h.position = Vector2(r.position.x - 26.0, r.get_center().y + 2.0)        # on the wood before the card, as before every other way out
 	h.modulate = CREAM
 	hits.add_child(h)
 
