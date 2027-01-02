@@ -1,9 +1,0 @@
-== before
-barrow_paid_mourner 0 places
-== her
-barrow_paid_mourner 0 places
-== tomb
-barrow_paid_mourner 3 places
-      51 px at 976,673: thing 427 (CLOTH, ball 0.4650) through thing 431 (CLOTH, ball 0.3781)
-      18 px at 1144,735: thing 427 (CLOTH, ball 0.4650) through thing 424 (CLOTH, ball 0.6268)
-      12 px at 898,547: thing 372 (CLOTH, ball 0.2427) through thing 257 (CLOTH, ball 0.6113)
