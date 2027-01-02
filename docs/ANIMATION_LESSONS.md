@@ -237,6 +237,17 @@ Strength: *sentence* (only written), *tool* (built in, or a default), *check* (`
 | 187 | A thing held out as a wall that will not stay up is standing in the floor: the floor guard turns it. Lift it by as much | grader: the mirror sinks to 30 degrees in six pictures | the guard turns what is held when its edge goes under the floor | `desk/trace.py`: an angle that is not the keyed one and a height under nought | 1 |
 | 188 | Legs under a skirt are hidden for a stride | grader: a brown shoe beside the hem | the walk is made for legs that are seen | `hide=[[a, b, ["@thigh_n", ...]]]` | 1 |
 | 189 | One fault mended shows the next: a grader looks at the whole piece again, so the whole move is looked at again before it goes back, not the one mended moment | five foes, three rounds, each time one new fault in the same move | I looked at the seconds he had named | look: `clips.py` of the whole move, then the close film of it from end to end | 5 |
+| 190 | What he holds and what appears are one thing: it leaves the hand, arrives, and what follows begins in that place, in that frame, as large as it came | strict first grade, all eighteen wards | gift, ward and wall were written apart and each began where it liked | | tool: `Elements.Body` (a handful in flight, and the head of the ring), `ring_at`, `wall(..., hand)`, `SpellFx.held_at` | 18 |
+| 191 | Each course ends as it would. Fire goes out in one place after another, ice cracks and falls, liquid gives way and rains down, the void is drawn into itself. Never the whole thing smaller, or paler | first grades, wards | one `scale` and one `fade` for six things | | tool: `fade` in `fx_band`, `_ice_ring`, `_break`, `tail` | 6 |
+| 192 | Ice is broken ice: plates, lumps, icicles; points only here and there. It breaks into the very pieces it was made of | grader, every round | one six-sided prism for everything | | tool: kinds 2, 3, 4 in `fx_ice.gdshader`, `_crust`, `hang`, `_break` | 8 |
+| 193 | What breaks off falls, skips and lies there. A flat three-cornered piece with a black line round it is an arrowhead | first grade, Bulwark | `ElemFx.shards` faded in the air | | tool: `PowerFx.Shards` (`solid`, `long`) for every caller, foes too | 6 |
+| 194 | A tint is not an effect. If two cards look alike without their numbers, one of them has none yet | first grade: heal = taunt = taking light in | one `touched("mend")` for all | | before grading, put the effects of a hero side by side without titles | 3 |
+| 195 | Ask the scripts whether they load before filming, and never change a running shell script | me: eighteen minutes of an empty film, then a film deleted by the old copy of the script | a parse error stops the game without stopping the film | | tool: `tools/anim/film/effect.sh` | 2 |
+| 196 | A blade's stroke hangs on the blade: where the tip has just been, thin, gone in a tenth of a second. A painted stroke set at a spot in the picture is a tusk, a skewer or a whip | first grade of the Duelist: three D |
+| 197 | A card's effect starts at whoever plays it and crosses to whoever gets it; where one pays for the other, something is carried over (Staunch) | same: "the foe is cut by nobody" |
+| 198 | Blood is threads and dark streaks; a pale glint on every drop makes lipsticks, and on a pool pink bricks. Nothing liquid falls through the floor | same |
+| 199 | Sparks only where metal meets metal, stone or shell. Most die at once, few go far; all of one length is a dandelion | same |
+| 200 | What is thrown clears a friend's head, as a curve: two straight legs over him are a tent | round 4, and my own film |
 
 ## 3. Log
 
@@ -347,6 +358,7 @@ One line a fault: date, figure, who, *seen / missed / known / new*, what was don
 - 2027-01-01, the Familiar's stamp, grader, *known*, three rounds: I keyed the forelegs five times; the run of the player swung them. Found in ten minutes with a print before every step (now `desk/stages.py`). Lesson 185.
 - 2027-01-01, the stroke of a bell, grader, *new*, four makings: thin ticks ("rain blown sideways"), thick strokes ("quills, a shoal of fish"), long wavy ones (*mine*: worms, never shown to him), then no strokes at all, only the dust it throws up. **What has no outline in the world gets none in the picture.**
 - 2027-01-01, eleven foes, grader: 11 of 11 passed, because each went back until it did (two to five rounds). Ten rulers mended once or twice each: one figure passed. **Finish two, not begin ten.**
+- 2027-01-01, wards, Bulwark, Vessel, grader, first time seen by anyone but the maker, *missed*: C to B-, D, C. I had looked at each effect alone and large; he looked at where it comes from, whether it says what the card does, and how it ends. Those three questions come first now.
 
 ## 4. Scoreboard
 

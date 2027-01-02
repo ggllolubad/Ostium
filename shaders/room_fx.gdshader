@@ -74,7 +74,8 @@ float reach(int i, vec2 p) {
 	float rng = max(light_pos[i].z, 1.0);
 	float d = length((p - lp) * vec2(1.0, 1.25));
 	float win = pow(clamp(1.0 - pow(d / rng, 4.0), 0.0, 1.0), 2.0);
-	return light_col[i].w * win / (1.0 + pow(d / (rng * 0.3), 2.0));
+	// (what takes light: the wall's light comes a picture or two after the thing that throws it, and a black disc stood where the void had been, 2027-01-01)
+	return (light_col[i].w < 0.0 ? light_col[i].w * 0.42 : light_col[i].w) * win / (1.0 + pow(d / (rng * 0.3), 2.0));
 }
 
 void fragment() {

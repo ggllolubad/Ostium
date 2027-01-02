@@ -32,7 +32,7 @@ static func gather(layer: Node, at: Callable, e: String, dur: float, big := fals
 		Elements.drawn_in(layer, n.position, 90.0, 24, dur)
 
 ## Crosses from the hand to the target; awaitable, and ends as it strikes.
-static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false, small := 1.0) -> void:
+static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false, small := 1.0, hand := Callable()) -> void:      # hand: where the hand that throws is now (a stroke goes on leaving it while it lasts)
 	if not Elements.ok(layer):
 		return
 	var k := (1.4 if big else 1.0) * small
@@ -52,11 +52,30 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			if not Elements.ok(layer):
 				return
 			Elements.light(layer, from.lerp(to, 0.5), e, 2.4 * k, 1100.0, 0.22)
-			Elements.stroke(layer, from, to, {"w": 3.4 * k, "jag": 0.085, "forks": 9, "last": 0.24})
+			for i in 4:      # each beat of it leaves the hand where the hand is then (one that lasted hung in the air behind it)
+				if not Elements.ok(layer):
+					return
+				var at: Vector2 = hand.call() if hand.is_valid() else from
+				var ctrl := (at + to) * 0.5 + Vector2(0, -Elements.clears(layer, at, to, 12.0, 12.0))
+				_leap(layer, at, ctrl, to, [3.6, 2.6, 3.2, 1.8][i] * k)
+				if i == 0:
+					await layer.get_tree().create_timer(0.045).timeout
+				elif i < 3:
+					_again(layer, hand, from, to, 0.045 * i, k)
+					break
 			if big:
 				Elements.stroke(layer, from, to + Vector2(randf_range(-20, 20), randf_range(-40, 40)), {"w": 2.6, "jag": 0.12, "forks": 6, "last": 0.26, "delay": 0.05})
 			return
-		"water", "toxin":
+		"toxin":      # one heavy throw of it, a head and what it drags (of the splashes it was a stiff spindle, and a string of blobs that was left behind on a friend)
+			dur = clampf(L / 1250.0, 0.26, 0.50)
+			var h := Elements.clears(layer, from, to, 62.0) * 0.5
+			Elements.heave(layer, from, to, dur, h * 2.0, 21.0 * k)
+			if big:
+				Elements.heave(layer, from, to + Vector2(0, 34), dur * 1.12, h * 2.4, 16.0)
+			for i in 6:
+				var u := 0.2 + 0.13 * i
+				Elements.drip(layer, from.lerp(to, u) + Vector2(0, -4.0 * h * u * (1.0 - u) + 8.0), to.y + 128.0 + randf_range(-4, 10), dur * u, Elements.VENOM)
+		"water":
 			dur = clampf(L / (1500.0 if e == "water" else 1150.0), 0.26, 0.52)
 			var kind: Dictionary = Elements.CLEAR if e == "water" else Elements.VENOM
 			var high := 34.0 if e == "water" else 62.0
@@ -74,20 +93,37 @@ static func fly(layer: Node, from: Vector2, to: Vector2, e: String, big := false
 			var n := 8 if big else 5
 			for i in n:
 				var s := (float(i) / (n - 1) - 0.5) * 2.0
-				Elements.lance(layer, from + Vector2(0, s * 7.0), to + Vector2(-signf(way.x) * randf_range(26.0, 48.0), s * 44.0 + randf_range(-10, 10)), dur * randf_range(0.9, 1.15), [58.0, 30.0, 84.0, 38.0, 48.0, 26.0, 72.0, 44.0][i] * k, s * 30.0 - 18.0 + randf_range(-16, 16), 0.022 * ((i * 3) % n))
+				Elements.lance(layer, from + Vector2(0, s * 7.0), to + Vector2(-signf(way.x) * randf_range(26.0, 48.0), s * 44.0 + randf_range(-10, 10)), dur * randf_range(0.9, 1.15), [58.0, 30.0, 84.0, 38.0, 48.0, 26.0, 72.0, 44.0][i] * k, -Elements.clears(layer, from, to, 18.0, 30.0) + s * 30.0 + randf_range(-16, 16), 0.022 * ((i * 3) % n))
 			Elements.chips(layer, from, 4, 0.7, INF, 0.55 * k, way.angle(), 0.6)
 			Elements.smoke(layer, from + way * 8.0, 96.0 * k, 0.55, Elements.COLD, {"rise": way * 260.0, "from": 2.0})
 			dur += 0.05
 		"void":
 			dur = clampf(L / 1700.0, 0.28, 0.46)
 			var t0 := Time.get_ticks_msec()
-			var mid := (from + to) * 0.5 + Vector2(0, -44)
+			var mid := (from + to) * 0.5 + Vector2(0, -Elements.clears(layer, from, to, 44.0, 34.0))
 			var go := [0.0]
 			var mover := layer.create_tween()
 			mover.tween_method(func(u: float): go[0] = u * u * (1.4 - 0.4 * u), 0.0, 1.0, dur)
 			Elements.hole(layer, func() -> Vector2: return from.lerp(mid, go[0]).lerp(mid.lerp(to, go[0]), go[0]), 15.0 * k, dur + 0.06, {"open": 0.3})
 			Elements.drawn_in(layer, from, 110.0, 20, dur)
 	await layer.get_tree().create_timer(dur).timeout
+
+static func _again(layer: Node, hand: Callable, from: Vector2, to: Vector2, late: float, k: float) -> void:
+	for i in 2:
+		await Elements.wait(layer, 0.05)
+		if not Elements.ok(layer):
+			return
+		var at: Vector2 = hand.call() if hand.is_valid() else from
+		var ctrl := (at + to) * 0.5 + Vector2(0, -Elements.clears(layer, at, to, 12.0, 12.0))
+		_leap(layer, at, ctrl, to, [3.0, 1.8][i] * k)
+
+static func _leap(layer: Node, at: Vector2, ctrl: Vector2, to: Vector2, w: float) -> void:      # one stroke in five uneven legs over a bow (in two it was the ridge of a tent)
+	var was := at
+	for i in range(1, 6):
+		var q := 1.0 if i == 5 else clampf(i * 0.2 + randf_range(-0.06, 0.06), 0.0, 1.0)
+		var p := at.lerp(ctrl, q).lerp(ctrl.lerp(to, q), q) + (Vector2.ZERO if i == 5 else Vector2(randf_range(-10, 10), randf_range(-16, 6)))
+		Elements.stroke(layer, was, p, {"w": w, "jag": 0.10, "forks": 2, "last": 0.09})
+		was = p
 
 ## Given, not thrown: what he holds itself goes over to a friend, unhurried, over any head in the way; there it runs on round him (Elements.embrace), which begins where this ends.
 ## `to`: the place beside him where it arrives. `crown`: the top of the giver's head: if it lies between the hand and the friend, the gift goes over it, never through him.

@@ -22,6 +22,10 @@ what was filled in is under "What the grader gets" below.
 | One sheet an effect, every second or third frame | `python3 tools/anim/film/strips.py <folder>/<name> step=3 only=<part of the title>` | `<folder>/<name>/<nn>_<title>.png` |
 | Chosen moments, close | `python3 tools/anim/film/spots.py <folder>/<name> <out.png> "title@frame@x,y,w,h" ...` | three in a row |
 | A shader over a still of a fight, seconds instead of minutes | `bash tools/anim/rig/rig.sh fx <plan.json> <background.png> <frames>`; a line of the plan: `[shader, x, y, w, h, {settings}, {settings that run: [from, to]}]` | `/tmp/ostium_rig/fx/000.jpg` ... |
+| **The quick way while working:** checks that all effects scripts load, films, then says what went wrong | `OUT=<folder> EYE=380,230 bash tools/anim/film/effect.sh <name> "<steps as in film.sh effects>" [party]` | `<name>.mp4`, `.log`, and `<name>.done` when it is over. `EYE=440,230` shows both foes, `EYE=300,190,1.35` all heroes and foes |
+| Many chosen moments cut out, rows on one picture | `python3 tools/anim/film/cuts.py <film.mp4> <out.png> 480 "x0,y0,x1,y1 frame frame / ..."` | one picture |
+| Try a shader on a still and see chosen steps | `bash tools/anim/rig/look.sh tools/anim/rig/plans/<plan>.json <background.png> <out.png> 0,2,4,6,8,11 6` | one picture, in seconds |
+| What each film is meant to show, for the grader | `tools/anim/film/effects_meant.md` | he reads it after he has written down what he sees |
 | Does a script still load | `bash tools/anim/film/film.sh check <script.gd>` | nothing, or the error |
 | Frames of a sheet side by side, to look at while tuning | `python3 tools/fx/frames.py <out.png> water_rise:6:5:0,4,8,12,18,24 ...` (sheet:columns:rows:frames) | one picture |
 | Gas (fire, comet, burst, smoke, cold) | `python3 tools/fx/gas_sim.py <job>`; `FX_OUT=<folder>` for a trial | sheets in `assets/fx/` |
@@ -49,7 +53,10 @@ A new agent, high effort. First the brief of `art/process/GRADER_BRIEF.md`, then
 >
 > Answer in the brief's form: one line a piece with its grade, then faults (place and frame) and touch-ups, and the one to mend first. At the end the faults that several pieces share.
 
-There is no anchor for effects yet: make one of the first piece that passes. Say nothing to him about what was mended.
+Added in rounds 1 and 4 (2027-01-01), keep it: "Read, only after you have written down what you see in each film for yourself, the lines for these films in tools/anim/film/effects_meant.md. Do not read docs/EFFECTS_HANDOFF.md, docs/grades, the git history or any other chat's notes: they would
+tell you what others thought. Be strict: A- means it could ship beside the best hand-painted games. Write the whole answer into <file>; reply with the table of grades, each piece's worst fault in a line, and the shared faults (under 500 words)." One grader takes one or two films (about 300,000 tokens each time, ten minutes).
+
+There is no anchor for effects yet (Discharge is the first candidate: A- from one grader, a second has to look): make one of the first piece that passes. Say nothing to him about what was mended.
 
 ## Grades (independent grader, `GRADING.md` section 0; the bar is A-)
 
@@ -77,17 +84,39 @@ There is no anchor for effects yet: make one of the first piece that passes. Say
 | Toxic Pool | D | B- | B | two different splashes, rounder pool |
 | Blight | B- | B- | **B+** | cracks in patches |
 
-**Not graded yet by anyone else:** wards and gifts (`wards`), the heroes' cards (nine films), blood and hits (`bulwark`), the big ones (`big`), a warm room (`warm`). They were rebuilt before a grader saw the old ones, which was against the order of work
-(Cole asked for everything graded first); only the maker has looked at them. The films are made again in a day's small part: nothing is lost by grading them first thing.
-Three rounds are used. After eight without A- a piece goes to Cole.
-The same grader sat three rounds and says himself he is no fresh eye: a piece is called passed only after a second one has looked too.
+**Round 4 (a fresh grader, 2027-01-01; whole text `docs/grades/effects_r4_courses_conj.md`):** Fire, Frost, Lightning, Water B+; Toxin, Void B; Drown B-, Thermal Shock B+, Plasma B, Scald B, Combust B+, Hollow Flame C, Lockdown B, Freeze B+, Cryo-rot B-, Absolute Zero B, Electrocute B+, Neurotoxin B, **Discharge A-**, Toxic Pool B, Blight B+.
+All mended since (below), **not graded after**.
 
-### What the grader still names everywhere (begin here)
-1. Ice is clean quartz: straight prisms with one point. Its outline is chipped now; if that is not enough, build real broken ice (lumps, plates, icicles hanging from an arm) as solids.
-2. Liquids: no stamp twice in a picture, nothing ends in mid-air, nothing is there before it was thrown.
-3. Names and numbers hide some effects ("+2 Toxin" cannot be read on venom): the texts belong to another chat; tell it.
+**First grades of the rest** (each by a grader who saw it for the first time; the films were of the code before the mends):
+
+| Film | Grades | Whole text | Since then |
+|---|---|---|---|
+| wards | sigil: fire B, frost B-, lightning B+, water, venom, void B; self ward: fire B+, frost, lightning B, water, venom B-, void B+; his power: fire B, frost, lightning B-, water, venom, void C | `docs/grades/effects_r1_wards.md` | made again; white patches on guarded friends mended after the last film |
+| bulwark, blood and hits | overhead, door bash, brace, wound, heal B-; wide swing, taunt, interpose, stress, death C; rally, block D | `docs/grades/effects_r1_bulwark_vessel.md` | made again |
+| vessel | open hand, bear it B; both palms, halt, give back B-; spread, take in C | same | made again |
+| duelist | thrust B; riposte, dagger stab, flurry B-; sweep, feint, salute C; parry, en garde, dodge D | `docs/grades/effects_r1_duelist_billman.md` | made again (`scripts/steel_fx.gd`) |
+| billman | notch the edge B+; thrust, dodge B; hew, hook, brace B- | same | sparks, splinters and the butt's place mended; hook and hew only through what they share |
+| hexweaver, oracle, pursuivant, alchemist, big, warm | **never graded, not filmed since the rebuild** | | share the mended blood, sparks and weapon strokes |
+
+### What was made again in Spell effects 2
+- **Ice** is lumps, plates and icicles that break into their own pieces, which lie a moment (`fx_ice`, `worn`). **Black water** falls as a mass (`fx_curtain` kind 2), **venom** is thrown as one heavy body (kind 3, `Elements.heave`). **The black flame** is a fire of its own (`fx_fire`, hue 3), taller than whoever burns.
+- **What is thrown goes over a friend's head** (`Elements.clears`); lightning keeps leaving the hand where the hand is.
+- **Marks on bodies** (`fx_touch`): venom has thickness, the void eats in patches, the mark grows with the figure.
+- **Blood** (graded as wax lumps, lipsticks and pink bricks): threads that come out of the wound (`thin` in `fx_water`), dark streaks for drops, no glints, and it stops at the floor.
+- **Weapons:** the painted stroke (`BlowFx.mark` kind 0) was graded as tusk, skewer and whip and is out of every blow; a blade's stroke is `SteelFx.arc`, hung on the sword itself. Sparks: most gone at once, few far, cooling. No sparks out of flesh; splinters and shell out of a board.
+
+### Look at first
+1. Discharge with a second grader: if he agrees, it is the anchor (still and film into `docs/grades/`).
+2. Seen by the maker in the last films and not yet put right: Counter-Time's sweep lies partly behind the card's name; the mark of Pronounce Sentence on the far knight has only been seen cut off by the film's edge; the arc for En Garde comes ten frames after the stance; Freeze and Absolute Zero look alike; the hand's water still reads as spectacles.
+3. From the chat Enemy animation (the shared hit keeps rulers' effects under A-): blood in equal clumps, black chips on shins, straight pale needles, four equal blasts in a row over faces, and black fire, steam and breath that land as orange fireballs; ice and water under the floor line; bolts that begin in mid air; the heal as green dots;
+   equal smoke puffs. Blood, needles and the heal are made again since; the rest has to be looked at with a foe's blow on four heroes (`effects_faults` marked "shared" in `docs/grades/figures_rulers.json`).
+4. Not checked since these changes: the Forward+ renderer (this machine has no Vulkan; `shaders_check` passes), and the warm room.
+5. "void can do some bending and warping" (Cole, 2027-01-01): it is the only effect that may.
+6. Names and numbers hide some effects: the texts belong to another chat; tell it.
+
+After eight rounds without A- a piece goes to Cole. Courses and Conjunctions have had four, everything else one.
 
 ## Next, in this order
-1. Reference piece, then films: `OUT=<folder> bash tools/anim/film/effects_all.sh` from a frozen copy.
-2. A grader for `wards`, the nine hero films, `big`, `warm` (first grades), and a fresh one for `conj`, `courses` (fourth round).
-3. Mend the weakest first. 4. Both renderers and a warm room before it is called done.
+1. Reference piece, then films from a frozen copy: `OUT=<folder> bash tools/anim/film/effects_all.sh hexweaver oracle pursuivant alchemist big warm`, and after them `wards bulwark vessel duelist billman courses conj`.
+2. First grades for the six that have none; second round for wards, Bulwark, Vessel, Duelist, Billman; fifth for courses and Conjunctions.
+3. Mend the weakest first, a film for each batch. 4. The points under "Look at first".

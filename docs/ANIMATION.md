@@ -157,7 +157,9 @@ Cole: the elements should look "more like a realistic thing of that rather than 
 |---|---|---|
 | Fire (held, thrown, bursting) and smoke, steam, cold, fumes | `tools/fx/gas_sim.py`: a 3D gas simulation, looked through from the side | `fx_fire`, `fx_smoke` |
 | Water, venom, blood (splash, gout, crown on the floor, spurt, a wall of it, the fall that drowns) | `tools/fx/water_sim.py`: a particle liquid with its own skin's pull, broken on somebody with a head and a belly | `fx_water`; what lies on the floor `fx_pool` |
-| Ice | worked out at each pixel as solid six-sided crystals | `fx_ice` |
+| Ice, and the floor's stone broken up (`stone`) | worked out at each pixel as solids: grown with a point, broken off, a broken piece, an icicle (`set_.w` 0 to 4) | `fx_ice` |
+| A ring round somebody, its head what was thrown to him | `Elements.embrace`, `Body`, `_ice_ring` | `fx_band` |
+| A wall of water or venom | worked out: a sheet that runs up, tears and falls; ropes that melt into each other | `fx_curtain` |
 | A ball of water or venom in a hand | a lens with a trembling skin | `fx_orb` |
 | The void | a throat that goes down and round, veils of dark pulled into it, light only on one side of its lip; nothing behind it is bent | `fx_void` |
 | What the heroes carry (sand, yarn, pins, writs, glass, splinters of ice) | drawn by `scripts/power_fx.gd`, in the room's light | `fx_lit`, `fx_paper` |

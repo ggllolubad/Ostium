@@ -7,6 +7,7 @@ extends RefCounted
 
 const SH := preload("res://shaders/ink_blow.gdshader")
 const PowerFx := preload("res://scripts/power_fx.gd")
+const SteelFx := preload("res://scripts/steel_fx.gd")
 const LightThreads := preload("res://scripts/light_threads.gd")
 const BLOOD := Color("5c100c")
 const WET := Color("b8574a")
@@ -140,12 +141,23 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 	var body: Color = elem_col if elem_col.a > 0.0 else st.body
 	# what flies out is blood, whatever the blow carries; the course has its own show (Vfx.element)
 	Vfx.glow(layer, pos, core, 0.9 * k, 280.0 * k, 0.18)
+	var act_ := String(st.get("act", ""))
+	if st.get("guard", "") == "steel" and act_ == "sweep_cut":      # a fine red spray that goes with the blade and hangs
+		for i in 3:
+			Elements.smoke(layer, pos + way * (26.0 * i), 130.0 - 16.0 * i, 0.95 + 0.15 * i, Color(0.33, 0.030, 0.022, 0.46), {"rise": way * (90.0 - 20.0 * i) + Vector2(0, -14), "from": 2.0, "thick": 0.7, "delay": 0.03 + 0.03 * i})
+		Elements.fling(layer, pos, 26, (way + Vector2(0, -0.3)).normalized(), 420.0, feet.y, Elements.BLOOD, 0.34)
+	elif st.get("guard", "") == "steel" and act_ == "dagger_stab" and not wounds:
+		_spill(layer, pos, 12, 0.10, on)
 	if not wounds:   # taken on a shield or a shell: iron on iron, no blood
-		if String(st.get("act", "")) != "" and st.get("tip", Vector2.INF) != Vector2.INF and pos.distance_to(st.tip) < 110.0:      # where the head of it is in this very picture
+		if st.get("tip", Vector2.INF) != Vector2.INF and pos.distance_to(st.tip) < 190.0:      # where the head of it is in this very picture
 			pos = st.tip
-		sparks(layer, pos + way * 4.0, -way + Vector2(0, -0.5), int(26 * k), Color("ffd48a"), 1.15)
-		if on != null and is_instance_valid(on):
-			on.touched("glint", pos)
+		var board: bool = on != null and is_instance_valid(on) and on.bone != null and (on.bone.bones().has("door") or on.bone.bones().has("shield"))
+		sparks(layer, pos, -way + Vector2(0, -0.5), int((18 if board else 12) * k), Color("ffd48a"), 1.05)
+		if board:      # a board with what has grown on it: splinters, crumbs of shell, and a dust of both
+			ElemFx.shards(layer, pos, Color("6b4527"), int(7 * k), {"dir": (-way).angle() - 0.5 * signf(-way.x), "spread": 0.9, "vmin": 70.0, "vmax": 300.0, "smin": 2.0, "smax": 6.5, "floor": feet.y + 6.0})
+			ElemFx.shards(layer, pos, Color("a9b0a4"), int(6 * k), {"dir": -PI / 2, "spread": 1.3, "vmin": 50.0, "vmax": 230.0, "smin": 1.5, "smax": 4.0, "floor": feet.y + 6.0})
+			Elements.smoke(layer, pos, 74.0 * k, 0.55, Color(0.62, 0.60, 0.54, 0.40), {"rise": -way * 34.0 + Vector2(0, -8), "from": 2.0, "thick": 0.7})
+			SteelFx.on(layer).scar(on, pos - on.core_point() - way.rotated(0.9) * 15.0, pos - on.core_point() + way.rotated(0.9) * 15.0, 0.02, 2.2)
 		if kind == "crush":
 			dust(layer, feet, 380.0 * k)
 			Elements.smoke(layer, pos + way * 10.0, 120.0, 0.7, Color(0.60, 0.56, 0.50, 0.42), {"rise": -way * 40.0 + Vector2(0, -20), "from": 3.0, "thick": 0.8})
@@ -161,9 +173,7 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 	match kind:
 		"pierce":
 			# in at the front as a needle that ends where the blade goes in, out at the back as a torn spray
-			mark(layer, 0, pos - way * 62.0, Vector2(150, 30) * k, way.angle(), 0.24, core, body.lerp(Color("cfc8bc"), 0.5), {"bend": 0.0})
 			_bleed(layer, pos + way * 26.0, way, int(30 * bl), late, on)
-			sparks(layer, pos, -way + Vector2(0, -0.4), int(8 * k))
 		"crush":
 			_bleed(layer, pos + way * 8.0, way, int(20 * bl), late, on)
 			dust(layer, feet, 420.0 * k)
@@ -176,13 +186,10 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 			mark(layer, 6, feet, Vector2(420, 420) * k, 0.0, 1.3, Color("d9ccb4"), INK, {"flat": 0.3, "under": true})
 		_:
 			var a := way.angle()
-			var steel := body if elem_col.a > 0.0 else Color("a9a59c")      # the stroke is the blade's, not the blood's
 			var stays := float(st.get("bites", 0.0))
 			var goes_on := stays <= 0.0
-			if goes_on:
-				mark(layer, 0, pos, Vector2(270, 84) * k, a, 0.24, core, steel, {"a": 0.6, "bend": 0.42 * signf(way.y if absf(way.y) > 0.1 else 1.0)})
-			if big and goes_on:
-				mark(layer, 0, pos + Vector2(0, 14), Vector2(270, 64) * k, a + 0.5, 0.24, core, steel, {"a": 0.5, "bend": -0.3, "wait": 0.05})
+			if goes_on and act_ == "":      # nobody's weapon left a stroke of its own (BlowTrail): one clean arc through the wound
+				SteelFx.on(layer).arc(pos - way.orthogonal() * 120.0, 120.0, way.orthogonal().angle() - 0.9, way.orthogonal().angle() + 0.9, 0.12, {"wide": 22.0 * k})
 			# a stroke that goes on takes the blood with it; out of a blade that has stopped in them it comes up round the edge, back toward whoever holds it (2026-12-31)
 			# (a little at first; the rest when it is pulled out)
 			if stays > 0.0 and on != null and is_instance_valid(on):
@@ -190,7 +197,6 @@ static func land(layer: Node, kind: String, pos: Vector2, way: Vector2, feet: Ve
 				_spill(layer, pos, int(15 * bl), stays + 0.05, on)
 			else:
 				_bleed(layer, pos, way, int(26 * bl), late, on)
-			sparks(layer, pos, way, int(9 * k))
 
 ## Blood out of a wound that something was pulled from: it does not fly, it runs out and falls, drop by drop, and lies there.
 static func _spill(layer: Node, pos: Vector2, n: int, late: float, on: Variant) -> void:
@@ -238,6 +244,87 @@ static func cast(layer: Node, v, st: Dictionary, till: float) -> void:
 		await layer.get_tree().create_timer(0.06).timeout
 
 const BREATH := Color(0.74, 0.71, 0.60, 0.50)      # what the Alchemist burns: pale, a little yellow
+
+## A rapier's guard is made of the rapier: the point goes once round before him, a light runs up the blade, and there it stays. `slow`: drawn, not struck.
+static func _steel_guard(layer: Node, v, tv, feet: Vector2, f: float, act: String) -> void:
+	var n := SteelFx.on(layer)
+	var hand := func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else feet + Vector2(0, -150)
+	var tip := tip_of(v)
+	var h0: Vector2 = hand.call()
+	var r := clampf(h0.distance_to(tip), 70.0, 190.0) if tip != Vector2.INF else 120.0
+	var a := (tip - h0).angle() if tip != Vector2.INF else (-0.6 if f > 0.0 else PI + 0.6)
+	if act == "en_garde":      # the line he draws before his feet, and the point that settles on it
+		n.arc(feet + Vector2(20 * f, 2), 96.0, PI * 0.5 - 1.7 * f, PI * 0.5 + 1.5 * f, 0.42, {"flat": 0.24, "wide": 9.0, "a": 0.55, "tail": 2.2})
+		n.arc(hand, r, a - 0.95 * f, a, 0.24, {"late": 0.06, "wide": 38.0, "a": 0.95, "tail": 1.4})
+		step(layer, feet + Vector2(44 * f, 0), 130.0)
+	else:      # a beat: round, and back against whatever came
+		n.arc(hand, r, a - 1.9 * f, a + 0.25 * f, 0.15, {"wide": 44.0, "a": 1.0, "tail": 1.6})
+		n.arc(hand, r * 0.94, a + 0.25 * f, a - 1.1 * f, 0.16, {"late": 0.15, "wide": 34.0, "a": 0.85, "tail": 1.3})
+		Vfx.glow(layer, h0 + Vector2(f * 40.0, -40.0), Color(0.95, 0.97, 1.0), 0.8, 300.0, 0.16)
+	for i in 7:      # the light runs up the blade, guard to point
+		await Elements.wait(layer, 0.018)
+		if not Elements.ok(layer) or not is_instance_valid(v):
+			return
+		var t1 := tip_of(v)
+		if t1 == Vector2.INF:
+			return
+		var p: Vector2 = (hand.call() as Vector2).lerp(t1, 0.25 + 0.12 * i)
+		sparks(layer, p, (t1 - p).orthogonal() * f, 1 if act == "en_garde" else 3, Color("ffe2a8"), 0.5)
+		if i == 4:
+			Vfx.glow(layer, p, Color(0.95, 0.97, 1.0), 0.7, 220.0, 0.14)
+	if tv != v:
+		SteelFx.on(layer).arc(tv.position + tv.body_point() + Vector2(10 * f, 0), 96.0, -1.3 if f > 0.0 else PI + 1.3, 1.2 if f > 0.0 else PI - 1.2, 0.20, {"wide": 15.0, "a": 0.6})
+
+## He is not where they strike: what was meant for him goes by behind him, and his heels scrape.
+static func _slips(layer: Node, v, tv, feet: Vector2) -> void:
+	var f: float = tv.facing
+	var at: Vector2 = tv.position + tv.body_point()
+	var n := SteelFx.on(Elements.behind(tv))
+	for i in 3:
+		n.arc(at + Vector2(f * (146.0 - 20.0 * i), -120.0 + 70.0 * i), 230.0, (PI - 0.75) if f > 0.0 else 0.75, (PI + 0.65) if f > 0.0 else -0.65, 0.15, {"late": 0.07 * i, "wide": 26.0, "a": 0.70, "tilt": -0.35 * f + 0.45 * f * i, "tail": 0.9})
+	for i in 3:
+		Elements.smoke(layer, feet + Vector2(-f * (14.0 + 30.0 * i), 3), 96.0 + 18.0 * i, 0.75, Color(0.60, 0.57, 0.50, 0.38), {"rise": Vector2(-f * 44.0, -5), "flat": 0.36, "thick": 0.75, "from": 2.0, "delay": 0.05 * i})
+
+## The point says who is next: one cut in the air leaves his blade, crosses the hall and is found on them as two thin scratches. Nobody bleeds of a word.
+## Where he takes from what they have bled already (salute), it is drawn off them and over to the one it mends.
+static func _scorn(layer: Node, v, tv, act: String) -> void:
+	var at: Vector2 = tv.position + tv.body_point() + Vector2(0, -26)
+	var n := SteelFx.on(layer)
+	if act == "salute" and v != null and is_instance_valid(v):
+		var to: UiUnit = null
+		var low := 2.0
+		for u in layer.get_tree().get_nodes_in_group("fighters"):
+			if u is UiUnit and u.side == v.side and u.hp > 0 and float(u.hp) / maxf(1.0, float(u.max_hp)) < low:
+				low = float(u.hp) / maxf(1.0, float(u.max_hp))
+				to = u
+		if to != null:
+			_carried(layer, tv, to)
+		return
+	if v != null and is_instance_valid(v):
+		var h: Vector2 = v.position + v.hand_point()
+		var tip := tip_of(v)
+		var r := clampf(h.distance_to(tip), 70.0, 190.0) if tip != Vector2.INF else 120.0
+		var f: float = v.facing
+		n.arc(h, r, (-1.5 if f > 0.0 else PI + 1.5), (0.5 if f > 0.0 else PI - 0.5), 0.12, {"wide": 24.0, "a": 0.8})
+		var start := h + Vector2(f * 30.0, 0)
+		n.arc(start, 92.0, (-0.9 if f > 0.0 else PI + 0.9), (0.75 if f > 0.0 else PI - 0.75), 0.24, {"late": 0.07, "wide": 15.0, "a": 0.62, "fly": at - start - Vector2(f * 70.0, 0), "tail": 1.5})
+		await Elements.wait(layer, 0.24)
+		if not Elements.ok(layer) or not is_instance_valid(tv):
+			return
+	var c: Vector2 = at - tv.position - tv.body_point() + (tv.position + tv.body_point() - tv.core_point())
+	n = SteelFx.on(layer)
+	n.scar(tv, c + Vector2(-42, -44), c + Vector2(40, 46), 0.0, 1.8)
+	n.scar(tv, c + Vector2(43, -40), c + Vector2(-38, 44), 0.08, 1.8)
+	Elements.smoke(layer, at, 62.0, 0.5, Color(0.66, 0.63, 0.56, 0.34), {"rise": Vector2(0, -6), "from": 2.0, "thick": 0.6})
+
+## Drops lifted off one and carried over to another, in a loose string; where they arrive he mends.
+static func _carried(layer: Node, from: Variant, to: Variant) -> void:
+	var n := preload("res://scripts/carried_fx.gd").new()
+	n.from = from
+	n.to = to
+	n.material = RoomLight.material(SteelFx.LIT)
+	n.z_index = 3
+	layer.add_child(n)
 
 ## How many seconds before the blow lands something has to leave (-1: nothing crosses the room). A ward for himself crosses nothing.
 static func sends(st: Dictionary, fx: String, v, targets: Array, friends: bool) -> float:
@@ -300,12 +387,13 @@ static func prick(layer: Node, v, tv, st: Dictionary, first: bool) -> bool:
 
 ## A hero raises a guard.
 static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
+	if String(st.guard) != "":
+		tv.set_meta("braced", RoomLight.clock)      # (his block is shown by this; when the number comes up it is not shown a second time)
 	var at: Vector2 = tv.position + tv.body_point()
 	var feet: Vector2 = tv.position + tv.floor_point()
 	var f: float = tv.facing
 	match String(st.guard):
 		"door":
-			tv.set_meta("braced", RoomLight.clock)
 			if tv != v:      # he cannot stand before everyone: he drives the door into the floor where he is, it runs there under the stones, and they stand up before her
 				var own_feet: Vector2 = v.position + v.floor_point() + Vector2(60.0 * v.facing, 0)
 				dust(layer, own_feet, 380.0, Color("9a8464"))
@@ -325,11 +413,7 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			ElemFx.crystals(layer, at + Vector2(30 * f, 10), Color("b9c4bb"), 16, Vector2(62, 96), 7.0, 17.0, 0.5)
 			mark(layer, 6, at, Vector2(260, 330), randf() * TAU, 1.1, Color("eaf6ee"), Color("6fa79c"), {"ink": Color("c9dcd2")})
 		"steel":
-			# a blade's guard is a moment: two crossed strokes and a rain of sparks
-			mark(layer, 0, at + Vector2(66 * f, -34), Vector2(260, 84), -1.05 * f, 0.36, Color.WHITE, Color("aeb8c4"), {"bend": 0.35})
-			mark(layer, 0, at + Vector2(66 * f, -34), Vector2(230, 70), 0.85 * f, 0.34, Color.WHITE, st.body, {"bend": -0.3, "wait": 0.07})
-			sparks(layer, at + Vector2(70 * f, -36), Vector2(f, -0.5), 22, Color("ffe2a8"), 1.0)
-			Vfx.glow(layer, at + Vector2(60 * f, -30), Color.WHITE, 0.9, 260.0, 0.16)
+			_steel_guard(layer, v, tv, feet, f, String(st.get("act", "")))
 		"circle":
 			var e: String = v.held_course() if v.course != null else "frost"
 			var wide := clampf(tv.sprite_size.x * 0.30, 62.0, 96.0)
@@ -342,10 +426,19 @@ static func guard(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 				Elements.wall(layer, feet, f, e, clampf(tv.sprite_size.y * 0.62, 150.0, 260.0), SpellFx.held_at(v))
 		"haft":
 			# the butt goes into the floor and the ash takes the blow: grit, a split of wood, iron that rings
-			dust(layer, feet + Vector2(24 * f, 0), 330.0, Color("9a8464"))
-			ElemFx.shards(layer, feet + Vector2(26 * f, -4), Color("6b5a47"), 9, {"dir": -PI / 2 + 0.2 * f, "spread": 0.9, "vmin": 130.0, "vmax": 360.0, "smin": 3.0, "smax": 7.0})
-			sparks(layer, feet + Vector2(26 * f, -4), Vector2(f * 0.6, -0.8), 12, Color("ffc878"), 0.8)
-			tv.touched("glint", at)
+			if String(st.get("act", "")) == "dodge":      # he only steps in beside them: boots on stone
+				step(layer, feet, 190.0)
+				return true
+			var down := feet + Vector2(26 * f, -4)
+			if tv == v:
+				var g: Vector2 = v.position + v.hand_point()
+				var t_ := tip_of(v)
+				if t_ != Vector2.INF and g.y - t_.y > 20.0:      # down the shaft from its head through his hand to the floor
+					var d := (g - t_).normalized()
+					down = Vector2(clampf(g.x + d.x * (feet.y - g.y) / maxf(d.y, 0.2), feet.x - 170.0, feet.x + 170.0), feet.y - 2.0)
+			dust(layer, down + Vector2(0, 3), 300.0, Color("9a8464"))
+			ElemFx.shards(layer, down, Color(0.46, 0.45, 0.41), 9, {"dir": -PI / 2 + 0.2 * f, "spread": 0.9, "vmin": 100.0, "vmax": 320.0, "smin": 2.0, "smax": 6.0, "floor": feet.y + 6.0})
+			sparks(layer, down, Vector2(f * 0.6, -0.8), 8, Color("ffc878"), 0.8)
 		"yarn":
 			PowerFx.yarn_round(layer, Elements.behind(tv), feet, PowerFx.girth(tv), signf(v.position.x - tv.position.x) if tv != v else -f)
 		"sand":
@@ -424,9 +517,7 @@ static func boon(layer: Node, v, tv, st: Dictionary, col: Color) -> bool:
 			dust(layer, feet, 340.0, Color("9a8464"))
 			_struck_iron(layer, v, tv, feet)
 		"flourish":
-			for i in 3:
-				mark(layer, 0, at + Vector2(0, -20 + 22 * i), Vector2(250, 66), -0.5 + 0.45 * i, 0.36, Color("fff4ec"), st.body, {"bend": 0.55 if i % 2 == 0 else -0.55, "wait": 0.06 * i, "a": 0.9})
-			sparks(layer, at + Vector2(40, -50), Vector2(0.4, -1), 10, Color("ffd9d0"), 0.6)
+			_slips(layer, v, tv, feet)
 		"circle":
 			# what he holds goes round whoever he lifts; round himself it begins at his feet and climbs
 			var e: String = v.held_course() if v.course != null else (tv.held_course() if tv.course != null else "fire")
@@ -487,7 +578,7 @@ static func _comes_back(layer: Node, v, tv) -> void:
 			v.touched("mend", v.position + v.hand_point(), 0.8)
 
 ## A hero marks a foe without wounding it.
-static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> bool:
+static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float, v: Variant = null) -> bool:
 	var at: Vector2 = tv.position + tv.body_point()
 	match String(st.bane):
 		"challenge":
@@ -497,9 +588,7 @@ static func bane(layer: Node, tv, st: Dictionary, col: Color, way: float) -> boo
 		"song":
 			Elements.smoke(layer, at + Vector2(0, -78), 120.0, 1.3, Color(0.13, 0.17, 0.21, 0.6), {"rise": Vector2(0, -8), "from": 5.0})      # it closes round their heads
 		"scorn":
-			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), -0.75 * way, 0.34, Color.WHITE, st.body, {"bend": 0.1})
-			mark(layer, 0, at + Vector2(0, -34), Vector2(210, 52), 0.75 * way, 0.34, Color.WHITE, st.body, {"bend": -0.1, "wait": 0.08})
-			gore(layer, at + Vector2(0, -34), Vector2(way, -0.4), 7)
+			_scorn(layer, v, tv, String(st.get("act", "")))
 		"circle":
 			Vfx.glow(layer, at, col, 0.9, 300.0, 0.5)      # (what he threw has reached them: main.gd _send)
 		"pin", "writ":

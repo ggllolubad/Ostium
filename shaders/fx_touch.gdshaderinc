@@ -4,6 +4,7 @@ uniform vec2 touch_at = vec2(0.0); // canvas px
 uniform float touch_r = 0.0;       // how far it has spread
 uniform float touch_k = 0.0;       // how much of it there is
 uniform float touch_t = 0.0;
+uniform float touch_seed = 0.0;    // no two of a kind alike
 uniform int touch_kind2 = 0;       // what was on them before, while it goes (one is not wiped off by the next in one picture)
 uniform vec2 touch_at2 = vec2(0.0);
 uniform float touch_r2 = 0.0;
@@ -37,7 +38,7 @@ vec3 touched_(vec3 o, vec2 w, float open, vec3 light, int kind_, vec2 at_0, floa
 		vec3 rime = (vec3(l) * 1.35 + 0.10 + 0.22 * pow(fern, 4.0)) * vec3(0.84, 0.97, 1.08) * (0.45 + light * 0.65);      // the figure is still to be seen through it
 		o = mix(o, rime, ice * 0.80); o += light * smoothstep(0.80, 0.93, tn_(w * 0.55 + 20.0)) * ice * 0.28;
 	} else if (kind_ == 3) {
-		float jump = floor(t_0 * 22.0);
+		float jump = floor(t_0 * 22.0) + floor(touch_seed);
 		float v = abs(tn_(w * 0.021 + vec2(jump * 3.7, jump * 1.3)) * 0.74 + tn_(w * 0.047 + jump) * 0.26 - 0.5) * 1.15 + abs(tn_(w * 0.13 + jump) - 0.5) * 0.06;      // (long ones: the finer the noise, the more small rings)
 		float cut = smoothstep(0.46, 0.60, tn_(w * 0.040 + jump * 2.1));      // torn off here and there: run to the end, each line closed into a ring
 		float on_ = k_0 * smoothstep(0.62, 0.40, t_0), vein = smoothstep(0.020, 0.0, v) * in_ * cut * on_, halo = smoothstep(0.10, 0.0, v) * in_ * (0.35 + 0.65 * cut) * on_;
@@ -46,13 +47,15 @@ vec3 touched_(vec3 o, vec2 w, float open, vec3 light, int kind_, vec2 at_0, floa
 		o += vec3(0.50, 0.46, 1.0) * halo * 0.40 + vec3(0.95, 0.94, 1.0) * vein * 0.95 + o * vec3(0.8, 0.8, 1.2) * in_ * on_ * 0.5 * step(0.5, th_(vec2(jump, 2.0)));
 	} else if (kind_ == 4) {
 		float wet = smoothstep(0.15, 0.6, in_ + 0.2 * (n - 0.5));
-		o = mix(o, mix(vec3(l), o, 1.25) * 0.72, wet);
+		o = mix(o, mix(vec3(l), o, 1.25) * 0.60, wet);
 		float run = run_(w, l, t_0 * 1.1, 0.13), g = smoothstep(0.60, 0.72, run);
 		o += light * (g * 0.05 + smoothstep(0.70, 0.80, run) * 0.11 + open * 0.24) * wet;
 	} else if (kind_ == 5) {
 		float run = run_(w, l, t_0 * 0.45, 0.085), s = smoothstep(0.57, 0.64, in_ * 0.24 + run * 0.66) * smoothstep(0.02, 0.45, in_);
 		float lip = smoothstep(0.545, 0.575, in_ * 0.24 + run * 0.66) * (1.0 - s) * smoothstep(0.02, 0.45, in_);
-		vec3 slime = o * vec3(0.34, 0.42, 0.13) + vec3(0.060, 0.085, 0.014) * (0.3 + light * 0.8) + light * smoothstep(0.60, 0.72, run) * vec3(0.16, 0.20, 0.07);
+		float run2 = run_(w + vec2(1.6, 2.4), l, t_0 * 0.45, 0.085), bev = clamp((run - run2) * 9.0, -1.0, 1.0), curd = tn_(w * vec2(0.11, 0.05) - vec2(0.0, t_0 * 1.2));      // it stands up from them: lit on the side toward the light, dark under its lower lip
+		vec3 slime = mix(o * vec3(0.30, 0.38, 0.10), vec3(0.155, 0.215, 0.030) * (0.35 + light * 0.85), 0.72) * (0.78 + 0.45 * curd) * (1.0 - 0.55 * max(-bev, 0.0)) + light * vec3(0.52, 0.62, 0.26) * smoothstep(0.25, 0.75, bev) * 0.55;
+		float vein5 = smoothstep(0.030, 0.006, abs(tf_(w * 0.040 + 70.0) - 0.5)) * smoothstep(0.2, 0.7, in_) * smoothstep(0.15, 0.7, t_0) * (1.0 - s); o = mix(o, o * vec3(0.38, 0.52, 0.16) + vec3(0.02, 0.05, 0.0) * light, vein5 * 0.8);      // and what has got in goes along the veins
 		o = mix(o * (1.0 - 0.45 * lip), slime, s * 0.90);      // (an edge to it: it lies on them)
 	} else if (kind_ == 7) {      // light taken in: warm, from where it came, brightest where it is just arriving; the lines of them stay
 		float front = smoothstep(r_0 * 0.35, r_0 * 0.85, d + (n - 0.5) * 40.0) * in_ * 1.6;
@@ -61,7 +64,7 @@ vec3 touched_(vec3 o, vec2 w, float open, vec3 light, int kind_, vec2 at_0, floa
 		o += vec3(1.0, 0.82, 0.52) * (open * (0.10 + 0.34 * near) + front * 0.07) * in_ * (0.7 + 0.3 * f);
 	} else if (kind_ == 8) {      // a light that runs once over steel and leather as they brace
 		float s = dot(q, normalize(vec2(0.82, 0.42))) + (n - 0.5) * 14.0, at_ = mix(-170.0, 170.0, smoothstep(0.0, 0.42, t_0)), b = (s - at_) / 20.0;
-		o += (o * 1.5 + light * 0.07) * exp(-b * b) * k_0;
+		o += (o * 0.85 + light * 0.05) * exp(-b * b) * k_0 * smoothstep(0.30, 0.55, n + 0.25);      // (brighter, and the drawing was bleached out of a whole door)
 	} else if (kind_ == 9) {      // blight: what is alive in them goes. Grey and brown in spreading patches with a dark border, cracked inside, and a bloom of mould on it; not green all over
 		float eat = in_ * 1.05 + (f - 0.5) * 0.9 - 0.36 + 0.16 * min(t_0, 1.4), dead = smoothstep(0.02, 0.16, eat), lip = smoothstep(-0.05, 0.03, eat) * (1.0 - smoothstep(0.05, 0.17, eat));
 		float crack = smoothstep(0.050, 0.008, abs(tf_(w * 0.060 + 21.0) - 0.5) + abs(tn_(w * 0.21) - 0.5) * 0.06) * smoothstep(0.10, 0.30, eat) * smoothstep(0.34, 0.56, tn_(w * 0.018 + 60.0)), mould = smoothstep(0.56, 0.70, tf_(w * 0.085 + 40.0)) * smoothstep(0.12, 0.34, eat);
@@ -79,10 +82,11 @@ vec3 touched_(vec3 o, vec2 w, float open, vec3 light, int kind_, vec2 at_0, floa
 		float raw = smoothstep(0.30, 0.66, in_ * 0.8 + (f - 0.5) * 0.8 + 0.1); float bead = smoothstep(0.74, 0.86, tn_(w * 0.34 + vec2(0.0, -floor(t_0 * 5.0) * 0.3)));
 		o = mix(o, mix(vec3(l), o, 1.15) * vec3(1.10, 0.74, 0.66) * 0.86, raw * 0.58 * k_0); o += light * (open * 0.20 + bead * 0.16 + 0.05 * smoothstep(0.6, 0.75, run_(w, l, t_0 * 0.9, 0.13))) * in_;
 	} else {
-		float k = clamp(in_ * 1.3, 0.0, 1.0);
-		float grey = smoothstep(0.30, 0.60, in_ + (f - 0.5) * 0.7);      // what it took does not come back at once: ashen patches, last of all where it opened
-		k = mix(k, grey, smoothstep(0.5, 1.1, t_0));
+		float hole_ = f * 0.6 + n * 0.4, wane = smoothstep(0.5, 2.4, t_0) * 0.75, in6 = min(in_, 0.36 + 0.10 * open);
+		float k = smoothstep(0.02, 0.14, in6 * 1.35 - hole_ - wane + 0.12), lip6 = smoothstep(-0.03, 0.05, in6 * 1.35 - hole_ - wane + 0.12) * (1.0 - smoothstep(0.06, 0.20, in6 * 1.35 - hole_ - wane + 0.12));      // (one even film over him was a colour filter: it has eaten him in patches, and lets go of them one by one)
+		float grey = k;      // what it took does not come back at once: ashen patches, last of all where it opened
 		o = mix(o, vec3(l) * mix(vec3(0.44, 0.38, 0.56), vec3(0.62, 0.59, 0.70), smoothstep(0.6, 1.4, t_0)), k * 0.9);
+		o = mix(o, vec3(0.050, 0.026, 0.085) + o * 0.25, lip6 * k_0 * 0.85); o += vec3(0.46, 0.27, 0.80) * lip6 * k_0 * 0.16 * (0.5 + 0.5 * sin(t_0 * 11.0 + n * 20.0));
 		o += vec3(0.42, 0.24, 0.72) * open * k * 0.35 * smoothstep(1.4, 0.7, t_0);
 	}
 	return o;

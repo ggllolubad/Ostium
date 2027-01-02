@@ -10,6 +10,8 @@ uniform vec2 grid = vec2(6.0, 5.0);
 uniform float frames = 30.0;
 uniform float frame = 0.0;
 uniform float fade = 1.0;
+uniform float stop_y = 1e6;        // the floor under it, on the canvas: nothing of it is seen lower
+uniform float thin = 0.0;          // 0 to 1: only the middle of each strand is drawn: threads and sheets, not sausages (blood)
 uniform float turn = 0.0;          // how far the picture is turned on the screen, so its light is not turned with it
 uniform float flip = 1.0;
 uniform float flip_y = 1.0;
@@ -35,7 +37,8 @@ void fragment() {
 	}
 	// what flew out of the simulation's box thins before the box ends: it was cut off in a straight line (2026-12-31)
 	float in_box = smoothstep(0.0, 0.07, UV.x) * smoothstep(0.0, 0.07, 1.0 - UV.x) * smoothstep(0.0, 0.06, UV.y) * smoothstep(0.0, 0.03, 1.0 - UV.y);
-	float a = smoothstep(0.10, 0.60, s.a) * in_box * fade;      // (an edge, not a glow)
+	s.a = clamp((s.a - 0.62 * thin) / (1.0 - 0.62 * thin), 0.0, 1.0); s.b *= 1.0 - 0.45 * thin;
+	float a = smoothstep(0.10, 0.60, s.a) * in_box * fade * smoothstep(stop_y + 4.0, stop_y - 10.0, world.y + 9.0 * (fnoise(vec2(world.x * 0.06, 2.0)) - 0.5));      // (an edge, not a glow)
 	if (a < 0.01) { discard; }
 	vec2 wd_ = 5.0 / vec2(textureSize(tex, 0)) * grid; float mass = 0.0;      // is this part of a body of it, or spray
 	for (int i = 0; i < 4; i++) { mass += cell(UV + vec2(i < 2 ? 1.0 : -1.0, (i & 1) == 0 ? 1.0 : -1.0) * wd_, floor(frame)).a * 0.25; }

@@ -644,7 +644,7 @@ func _feed_trail(dt: float) -> void:
 		trail.z_index = 1
 		add_child(trail)
 		var st := BlowFx.style_of(self)
-		trail.tint(st.core, st.body.lerp(Color("b8bcc4"), 0.55) if side == "hero" else Color("9a8f86"))
+		trail.tint(Color("f4f4ee"), Color("aeb3b4") if side == "hero" else Color("9a9790"))      # (a blade's stroke is steel: with the blood's colour in it every one was pink)
 	if trail == null or (not on and trail.pts.is_empty()):
 		return
 	var said: Dictionary = mp.act.clip.get("edge", {}) if not mp.act.is_empty() else {}
@@ -1282,7 +1282,9 @@ func touched(e: String, at: Vector2, m := 1.0) -> void:
 			_touch_old = _touch
 			_touch_old["gone"] = 0.0
 			_touch_old["slow"] = 9.0 if e == "lightning" else 1.0      # (a charge runs over what is on them and does not wash it off)
-		_touch = {"k": TOUCH[e], "at": at, "t": 0.0, "m": m}
+		if body != null and body.material is ShaderMaterial:
+			(body.material as ShaderMaterial).set_shader_parameter("touch_seed", float(randi() % 900))
+		_touch = {"k": TOUCH[e], "at": at, "t": 0.0, "m": m * (pow(clampf(sprite_size.y / 300.0, 1.0, 1.8), 2.0) if e != "glint" and e != "mend" else 1.0)}      # (on a giant it ended at the knees)
 
 var _touch_old := {}
 func _touch_tick(dt: float) -> void:

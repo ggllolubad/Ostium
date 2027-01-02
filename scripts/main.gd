@@ -3803,7 +3803,7 @@ func _motion_fx(res: Dictionary, v: UiUnit, targets: Array, effect: String, elem
 			if spell:
 				for i in range(1, targets.size()):   # a wave goes to every one of them at once
 					SpellFx.fly(fx_layer, from, targets[i].position + targets[i].body_point(), elem, false)
-				await SpellFx.fly(fx_layer, from, to, elem, fx == "bolt_big")
+				await SpellFx.fly(fx_layer, from, to, elem, fx == "bolt_big", 1.0, func() -> Vector2: return v.position + v.hand_point() if is_instance_valid(v) else from)
 				fx_done = true
 			match "" if fx_done else fx:
 				"flask", "flask_high", "flask_ally":
@@ -3954,7 +3954,7 @@ func _motion_impact(fx: String, v: UiUnit, targets: Array, effect: String, elem:
 			continue
 		if effect != "heal" and (effect == "buff" or fx == "buff") and tv.side == v.side and BlowFx.boon(fx_layer, v, tv, own, own_col):
 			continue
-		if fx in ["hex", "hex_all"] and tv.side != v.side and BlowFx.bane(fx_layer, tv, own, own_col, v.facing):
+		if fx in ["hex", "hex_all"] and tv.side != v.side and BlowFx.bane(fx_layer, tv, own, own_col, v.facing, v):
 			if elem != "" and effect in ["hit", "spell", "dread"]:
 				Vfx.element(fx_layer, to, elem, false)
 			continue
