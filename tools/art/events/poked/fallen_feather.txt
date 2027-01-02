@@ -1,6 +1,0 @@
-== before
-fallen_feather 0 places
-== feather
-fallen_feather 0 places
-== angel
-fallen_feather 0 places
