@@ -1,6 +1,0 @@
-== before
-wreck_hold 0 places
-== cargo
-wreck_hold 0 places
-== brig
-wreck_hold 0 places
