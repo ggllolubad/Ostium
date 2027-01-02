@@ -1,6 +1,0 @@
-== before
-sky_unfinished_chord 0 places
-== choir
-sky_unfinished_chord 0 places
-== sixth
-sky_unfinished_chord 0 places
