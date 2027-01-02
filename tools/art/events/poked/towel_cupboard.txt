@@ -1,0 +1,9 @@
+== before
+towel_cupboard 0 places
+== rolls
+towel_cupboard 0 places
+== linen
+towel_cupboard 1 places
+     149 px at 167,728: thing 57 (CLOTH, ball 0.6600) through thing 59 (CLOTH, ball 0.2000)
+== back
+towel_cupboard 0 places
