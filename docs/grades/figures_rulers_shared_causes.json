@@ -89,5 +89,40 @@
   "crucible: fire bursts of one picture on both men, and again on single heroes 20 to 80 pictures after the blow (82, 107, 398, 455) [shared hit]",
   "bell_below: Drown! falls as a dark blue block with straight sides, 'a tombstone', 'a surfboard', one after another over all four, and hides each whole (1248 to 1305) [shared hit]",
   "bell_below: Soak: a second splash over all four about 20 pictures after the blow was shown (830 to 843) [shared hit]"
+ ],
+ "seen again 2027-01-01 (rulers_n2)": [
+  "drowned_king, last_hour: what is thrown passes in front of whoever stands between: the king's water goes over his own knight's helmet and chest (955, 1070, 1352, 1480) | change: behind the knight, or clear above his cross | cure: effect code, _over, _behind_row",
+  "drowned_king: what is left of a throw hangs on as a torn scrap of water in the air at the place it started from for 6 to 14 pictures (966 to 972 at the antlers, 1074 to 1085 at the sceptre) | change: the tail leaves with the throw or falls as drops | cure: effect code, water throw",
+  "last_hour, drowned_king: the same red streak at belt height on every one struck, for ice, lightning and water alike (190, 750, 1077, 1360) [shared hit]",
+  "last_hour: broken ice flies and lies far below the floor line, over names, bars and as far down as the card piles (83, 117, 452, 792) | change: it comes to rest on the floor line | cure: effect code [shared hit]",
+  "last_hour: a second round of lightning and the word Lockdown!, twice over itself, comes down on the heroes from the top of the picture 60 to 110 pictures after the blow (800 to 854) [shared hit]",
+  "drowned_king: Drown! falls as a dark blue block with straight sides, 'a tombstone', on one after another for three seconds and hides each whole (1183 to 1247) [shared hit]",
+  "drowned_king: a golden star of thin rays goes off on his belly when he has eaten; it has nothing to do with it (1579 to 1604) [shared hit]",
+  "drowned_king: water lies over the heroes' names and life bars (972, 1175 to 1183) | change: under them | cure: effect code, order"
+ ],
+ "seen again 2027-01-01 (rulers_n3)": [
+  "Ice that grows along the floor (`spikes`, `along` of ice) comes out as tilted slabs lying below the floor line, over names and life bars, 'broken window panes', not as ice standing up from the ground (227 to 236, 352 to 373, 846 to 854) | change: root every piece on the floor line, upright or leaning a little, growing from nothing | cure: effect code",
+  "Water and broken ice fall on through the floor and lie far under it, down to the card piles (84 to 104, 242 to 260, 880 to 900) | change: it comes to rest on the floor line | cure: effect code [shared hit]",
+  "Soak: a second splash over all four about 20 to 50 pictures after the blow was shown (113 to 122, 535 to 547, 924) [shared hit]",
+  "Freeze! and Shatter!: crystals over whole heroes for two seconds after the blow, with words over them (490, 900 to 976) [shared hit]",
+  "The same red streak at belt height on all four at once, for water and for ice (490, 880) [shared hit]"
+ ],
+ "seen again 2027-01-01 (rulers_n4)": [
+  "crucible, bell_below: the sound of a bell (`clang`) is a bunch of long thin outlined strokes, 'quills', 'a shoal of small fish', 'feathers', that fly out to both sides; it does not read as sound or as air pressed outward (654 to 664, 796 to 804, 1182, 1208, 1236 to 1242, 1402, 1428) | change: no outlined strokes: a faint bend of light and a ring of dust off the floor that runs out, with cloaks and flames blown as it passes | cure: effect code, clang",
+  "crucible, bell_below: those strokes go over the front man's face, body and badges (664, 804, 1242, 1406) | change: as above, low on the floor | cure: effect code, clang",
+  "bell_below: on each stroke a soft white smudge stands on the middle of the bronze, 'breath on a window' (792 to 796, 1182, 1208, 1232) | change: water and verdigris shaken off rim and shoulders all round, nothing in the middle | cure: effect code, clang at its start",
+  "crucible, bell_below: what lies or runs on the floor covers names and life bars, the ruler's and the heroes' (76 to 88, 796, 1208, 1236) | change: draw it under them | cure: effect code, order",
+  "Blood at belt height, the same streak on each, from sound, fire and lightning alike (88, 376 to 380, 1040, 1432) [shared hit]",
+  "crucible: one and the same ball of fire on both men, black smoke after it, and further bursts for 20 to 80 pictures (82 to 107, 384 to 455) [shared hit]",
+  "bell_below: Drown! falls as a dark blue block with straight sides, 'a tombstone', on one after another, hiding each whole, with violet rings (1248 to 1331) [shared hit]",
+  "bell_below: Soak: a second splash over all four about 20 pictures after the blow (830 to 843) [shared hit]"
+ ],
+ "seen again 2027-01-01 (rulers_n5.json)": [
+  "anvil_titan, riven_jarl: fire lands as one and the same ball on every hero at the same moment, 'a row of oranges', then black smoke (188 to 198, 413 to 424, 902 to 910, 1176) [shared hit]",
+  "anvil_titan, riven_jarl: Plasma!, Burn and Thermal Shock! go off one hero after another for 2 to 6 seconds after the move, each hiding the whole hero under smoke, fire or a ball of steam, the word over it (450 to 578, 1205 to 1222, 1550 to 1707) [shared hit]",
+  "anvil_titan, riven_jarl: the same branched red streak at belt height whatever struck, and again for each of several blows (73, 742, 748, 762, 1306, 1512) [shared hit]",
+  "anvil_titan: lightning from hero to hero goes up in tall spikes over heads and badges (411 to 416) | change: man to man at breast height | cure: effect code",
+  "riven_jarl, anvil_titan: steam, ice and blood fall below the floor line over names, bars and card piles (672, 1166, 1512 to 1550) [shared hit]",
+  "riven_jarl: his own two status badges stand over the post with the beast's head and, in two moves, over his raised fist (1272 to 1279, 1486 to 1520, 1770 to 1778) | change: higher or further right | cure: place of the badges (code)"
  ]
 }

@@ -1,51 +1,65 @@
 {
  "drowned_king": {
-  "figure": "B+",
+  "figure": "B",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_b.mp4",
   "figure_faults": [
-   "Gorge on the Court, 0.8 s, pictures 640-682: the hand comes up empty: nobody is in it, and he bites his own fist | change: one of his people in the fist from the water to the mouth, and gone after the second bite | cure: a layer on the hand",
-   "Drown the Court, 0.8 s, pictures 262-295: the decree is missed in play: the staff is lifted a hand's breadth and set down again (82 % as waiting) | change: staff up till its foot is at his knee, held eight pictures, head up with it, and down | cure: keys",
-   "Crown of Tides, 1.9 s, pictures 76-95: the foot of the staff sinks through the step into his name (Gorge on the Court 626-640 too) | change: lift it with the bow so that it stands on the step | cure: keys"
+   "Gorge on the Court, 0.8 to 0.9 s, 1520 to 1522: for two pictures the man he fetches stands whole and dry in front of the throne, to the right of the hand, then shoots across into it; a flash that is seen in play | change: show him only once he is in the hand and under the floor (the key that puts him there must come before the one that shows him, both with a hard step) | cure: keys (captive, the key at 0.22)",
+   "Gorge on the Court, 1.4 to 1.9 s, 1538 to 1553: the man hangs half behind hand, staff and beard, dark blue on dark blue; at play size it cannot be told that he is holding a person | change: hold him further out to the left and lower, clear of the staff, legs kicking, for 8 pictures before he goes to the mouth | cure: keys",
+   "Gorge on the Court, 1.9 to 2.6 s, 1553 to 1573: the bite is hidden by the hand before the mouth, and the jaw, which hangs open in every picture, is not seen to shut on him | change: head comes over and past the hand, jaw shut at the bite | cure: keys (jaw, if it is a part, else 3D)",
+   "Crown of Tides, 1.9 to 2.2 s, 957 to 966: bowing, he lays his antlers right across the sceptre that stands before him; its head sticks out between the tines | change: sceptre hand further out to the left and lower before the bow, or the bow 6 degrees less | cure: keys",
+   "Drown the Court, 0.9 to 1.2 s, 1146 to 1156: raised, the sceptre's head stands inside the front tine of the crown | change: raise it a hand's breadth further to the left | cure: keys",
+   "Sceptre Backhand, 0.3 to 1.0 s, 1045 to 1064: no gathering that can be read: the staff moves in by a hand's breadth, outline at 1060 91 % the same as waiting; then it is out within 3 pictures | change: bring the staff across to his far shoulder, chest turned away, and hold for 6 pictures | cure: keys",
+   "Royal Breath, 0.8 to 1.5 s, 1430 to 1452: he leans back a little and that is all: the robe does not fill, nothing tells of a breath that goes on and on; the same pose as in Crown of Tides (943) | change: shoulders and collar up, sleeves spread, head back in two slow pulls | cure: keys",
+   "Sceptre Backhand and Long Backhand, 1070 to 1080 and 1350 to 1356 (1.2, 1.5, 1.6, 1.8 s into the move): both end in the same pose, staff slanting up to the left | change: the long one to end high over his head with his back against the throne | cure: keys"
   ],
   "effects_faults": [
-   "Crown of Tides, 1.7 s, pictures 70-84: the water leaves the crown as a flat torn ribbon, goes out at the top of the picture and comes back as four equal slanted spears (Sceptre Backhand 188-197, Long Backhand 470-476 too) | change: one heavy sheet that stays in the picture, breaks over them and falls straight down | cure: effect code",
-   "Drown the Court, 2.0 s, pictures 300-345: each man is covered by the same black slab with a round top: 'a gravestone', over his sign too, then a lump of tar [shared hit] | change: water that climbs round him from the floor, thin enough to see him through, each a little different | cure: shared effect",
-   "Drown the Court, 1.8 s, pictures 294-306: the water on the floor lies over names and bars (Crown of Tides 88-96 too) | change: keep it above the floor line | cure: effect code",
-   "Royal Breath, 1.7 s, pictures 578-596: the breath is a small white puff that hangs behind the staff | change: out of the mouth, wider, low along the floor | cure: effect code",
-   "Gorge on the Court, 2.0 s, pictures 674-694: flat red clumps hang before his hand in the air | change: drops that fall from the fist | cure: effect code",
-   "Long Backhand, 1.8 s, pictures 478-484: blood in equal clumps [shared hit] | change: a thin spray | cure: shared effect"
+   "Crown of Tides, 1.7 to 1.9 s, 952 to 958: the water leaves the crown as a flat, level sheet of pointed pieces, 'a shoal of glass fish', and shoots straight out over the heads; what is poured falls | change: a broad fall that bends over and comes down on them in one curve | cure: effect code, deluge",
+   "Crown of Tides, 1.9 to 2.2 s, 958 to 966: on every hero stands an upright block of water with a round top, 'a glass tumbler', four alike | change: the one fall breaks over them from right to left | cure: effect code, deluge",
+   "Sceptre Backhand, 1067 to 1077, and Long Backhand, 1349 to 1356 (1.1, 1.4, 1.5, 1.8 s into the move): what flies is 'a feather', 'a crystal wing': a stiff pointed shape with a smooth edge that keeps its form all the way | change: a thrown arc of water, thick in front, tearing into drops and threads behind | cure: effect code, water throw",
+   "Long Backhand, 1.1 to 1.6 s, 1336 to 1352: the splash where the sceptre dips lies below the floor line over names and bars, and at the knight's feet | change: a hand's breadth higher and nearer the king | cure: effect code, place",
+   "Long Backhand, 1.7 to 1.9 s, 1355 to 1360: the water does not go through 'all of them': it stops at the shoulder of the front man, and the second reels without it | change: lower and on, breaking on each | cure: effect code",
+   "Drown the Court, 1.6 to 1.7 s, 1166 to 1170: the staff's stroke on the stone is a low brown haze; the floor does not answer | change: a ring of black water out of the joints round the staff's foot, then the run to them | cure: effect code",
+   "Royal Breath, 1.6 to 2.4 s, 1456 to 1480: the breath appears in front of his sleeve and hand, not at the mouth, as pale blue puffs that drift down over the knight | change: start between the lips, thick and low like fog off water, behind the knight, and round himself since it guards him | cure: effect code, place",
+   "Gorge on the Court, 2.0 to 3.0 s, 1556 to 1586: the blood is one stiff branched clot, 'a red coral', 'a lobster's claw', twice the same, that flies off sideways to the left and lands by his own foot | change: drips and runs down beard, hand and sleeve, a few drops | cure: effect code, spurt",
+   "Gorge on the Court, 0.8 to 1.4 s, 1519 to 1538: the splash begins on his hand as hard-edged glass and ends below the floor line over his own life bar | change: round the wrist, at the floor | cure: effect code"
   ],
   "touch_ups": [
-   "Sceptre Backhand: the gathering (169-185) could come in closer to the breast"
+   "The skull at his girdle and the charms on the crown could swing a beat late at every bow",
+   "The seat behind him stays dry after every flood"
   ],
-  "film": "/tmp/ostium_desk/films/r_8.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these needs 3D first; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "bell_below": {
   "figure": "B+",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_d.mp4",
   "figure_faults": [
-   "Knell, 0.3 s, pictures 1160-1235: three strokes, each from higher, it says; the bell stands on its stones and only the man inside shifts (87 % as waiting), so the heaviest move is the stillest | change: lift the rim off the stones 20, 40, 70 px, and let it come down three times | cure: keys",
-   "Reaching Dead, 1.0 s, pictures 904-920: the low corner of the rim goes down through the stones into the life bar | change: raise the whole bell as it leans, or turn it about that corner | cure: keys"
+   "The Clapper Wakes, 1.1 to 2.0 s, 1398 and 1422 to 1424: at both blows his head and breast vanish behind the edge of the hole; only one arm and the ropes are left, 'a headless man', and the blow with the head, the one thing the move is about, cannot be seen | change: turn him less, about -14 instead, and shift him so that the brow meets the torn edge in sight, 2 pictures of contact | cure: keys (clapper)",
+   "Reaching Dead, 1.0 to 2.3 s, 906 to 945: the hand stays flat and open with the chain lying beside the palm, nothing is held, and the arm turns from the shoulder in one piece like a lever | change: hand turned over at the catch so that the chain runs out from behind the fingers; arm thrust out along its length and drawn in again, not turned | cure: keys; a hand that shuts needs its own drawing"
   ],
   "effects_faults": [
-   "Reaching Dead, 1.1 s, pictures 906-935: out of the dead woman's bronze hand grows a green bramble with a square end beside the fingers: nothing of hers | change: her own arm of bronze and weed going out link by link, or a wet chain, with the hand shut on it | cure: effect code",
-   "The Clapper Wakes, 1.3 s, pictures 1400-1432: nothing crosses: green leaf-like chips jump at the woman's arm, and others at two heroes at the same moment | change: a ring through the air from the front of the bell to them, chips off the edge of the hole he strikes | cure: effect code",
-   "Knell, 2.5 s, pictures 1226-1240: the sound is not seen, only the same water on the floor three times, over names and bars (Toll 788-804 too) | change: rings running out over the water, each wider than the last, above the floor line | cure: effect code",
-   "Knell, 2.9 s, pictures 1240-1280: the black slab with a round top over each man [shared hit] | change: as for the Drowned King | cure: shared effect",
-   "The Clapper Wakes, 1.4 s, pictures 1404-1440: blood in equal clumps, twice the same [shared hit] | change: a thin spray each | cure: shared effect"
+   "Toll, 1.1 to 1.7 s, 788 to 804: the water at the foot is a flat strip of glass with a hard edge, and a patch of it runs ahead to the left, 'a wet cloth' | change: one ring round the foot that runs out on all sides, foam at its edge | cure: effect code, crown and along",
+   "Reaching Dead, 1.1 to 1.2 s, 909 to 912: an iron chain with a hook, which is not on her in the drawing, springs out of the bare hand and is over half the room in 3 pictures | change: weed or her own broken fetter, run out over 8 pictures | cure: effect code, tether",
+   "Reaching Dead, 1.2 to 2.4 s, 912 to 948: it passes over badges and heads on the way out, and on the way back lies across the front man's breast (948) | change: higher out, behind the front rank back | cure: effect code, _over, _behind_row",
+   "Reaching Dead, 2.0 to 2.4 s, 938 to 948: the hook lets go and comes home empty while the hero is still on the way | change: hold until the hero stands | cure: effect code",
+   "Swing, 1.7 to 1.9 s, 1024 to 1028: the water begins as hard-edged lumps of glass on the bell's own flank, over the letters, well above the floor | change: from under the rim at the floor, pushed ahead of it | cure: effect code, place",
+   "Swing, 2.0 to 2.5 s, 1032 to 1048: after the hit it hangs as a cloud of drops between man and bell and falls far below the floor line over bars and piles | change: falls where it struck, ends on the floor | cure: effect code",
+   "Knell, 0.7 to 2.6 s, 1176, 1202 and 1232: the three strokes raise the same low strip of foam each time | change: wider and higher with every stroke, the third a sheet all round with stones jumping | cure: effect code",
+   "Knell, 2.7 to 3.1 s, 1236 to 1248: between the last stroke and the drowning only a small patch of water runs out; the dark water then falls on them from the air | change: a wave from the rim that reaches each in turn and closes over him | cure: effect code",
+   "Low Hum, 1.0 to 1.5 s, 1104 to 1121: the shivering water is the foam of Toll again | change: fine rings standing close together round the rim, nothing splashing | cure: effect code",
+   "The Clapper Wakes, 1.1 to 2.0 s, 1398 and 1423 to 1424: a white star of sparks, 'a dandelion', on the breast of the bronze woman beside the hole, below where he strikes | change: at his brow on the torn edge, with flakes of green bronze flying out to the left | cure: effect code, place",
+   "The Clapper Wakes, 2.0 to 2.1 s, 1426 to 1428: a brown cloud stands over his body inside the bell, 'rust water' | change: outside, off the edge, or none | cure: effect code"
   ],
   "touch_ups": [
-   "the loose chain at the shoulder could strike the bronze after Swing"
+   "Low Hum: the shiver of the bronze (1104 to 1116) is so fine that it is not seen; the hanging chain could rattle with it",
+   "The small figures in the bronze could turn their heads at a stroke"
   ],
-  "film": "/tmp/ostium_desk/films/r_8.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these is the drawing's fault; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "mother_of_brine": {
   "figure": "B",
@@ -83,28 +97,41 @@
  "riven_jarl": {
   "figure": "B",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_e.mp4",
   "figure_faults": [
-   "Hoarfrost Crown, 0.7 s, pictures 143-168: the frozen fist goes over his own face and stays there; at 145 no face is left | change: up outside the horn and to the brow from the side, hand behind the helm | cure: keys: back of the head",
-   "Shatter, 0.9 s, pictures 444-478: the arm of the seat is broken off and is still there, whole, while a piece of it flies | change: hide that arm of the seat from the strike till the next move, or strike ice off the post instead | cure: a layer switched off for the move",
-   "Temper the Edge, 0.1 s, pictures 516-524: the axe head passes through behind his head and comes out on the other side | change: lower it in front of him, head first, past the knee | cure: keys",
-   "Temper the Edge, 0.8 s, pictures 535-566: the blade lies behind seat arm and sleeve: what the cold hand strokes cannot be seen (Burns and Freezes 927-960 too) | change: lay it 60 px farther toward the fire side, over both knees | cure: keys"
+   "Temper the Edge and Burns and Freezes, 1354 to 1372, 1743 to 1756 and 1810 to 1824 (0.1, 0.7, 0.1, 0.5, 2.3, 2.8 s into the move): the axe whirls round his hand by more than half a circle, the butt past behind his own head, the blade through the floor line, and the arm folds back on itself at the elbow (1360, 1750) | change: lay it down by the short way: butt out to the left and down, blade sinking into his lap, the hand keeping its grip | cure: keys",
+   "Burns and Freezes, 2.5 to 2.7 s, 1816 to 1822: on the way back the axe's head swings out to the left right across the front man, who is not meant to be struck again | change: as above, the blade stays over his own knees | cure: keys",
+   "Shatter, 1266 to 1280, and Burns and Freezes, 1766 to 1780 (0.3, 0.8, 0.8, 1.3 s into the move): the raised near arm is a stump: the upper arm stands up beside the shoulder as a black barrel with a round end, the forearm gone behind it, the hand loose by the post | change: lift the arm out to the side at shoulder height, no further, or behind the pelt so that only forearm and fist show | cure: keys, layer order; raised higher needs 3D",
+   "Shatter, 0.9 to 1.5 s, 1284 to 1302: nothing is broken off: the rail he strikes is whole afterwards, and his fist throws with nothing in it until the ice appears in the air | change: a lump of the seat's ice seen in the fist from the blow to the throw, the rail's icicles gone | cure: a layer or cue in the hand, keys",
+   "Hoarfrost Crown, 0.5 to 1.6 s, 978 to 986 and 1006 to 1011: the hand goes across mouth, eyes and brow on its way up and over the cheek on its way down | change: up outside the horn and down outside the shoulder, or behind the head | cure: keys",
+   "Hoarfrost Crown, 0.9 to 2.8 s, 990 to 1045: nothing grows on his brow that could be broken off, the fist never shuts on anything, and he does not breathe at them | change: an ice crown seen on helmet and horn that is gone after the grip; fist to the mouth, head forward, and then the breath | cure: layer, keys",
+   "The Split Runs Through, 1.5 to 2.9 s, 1484 to 1526: he spreads his arms and leans; the halves do not pull apart and no mouth opens; the largest move he has reads as a shrug | change: head thrown back, the burning half down and out to the left, the frozen one up to the right, a glowing crack down the middle, then dragged shut with a jerk | cure: keys; a body that parts needs 3D, the crack is an effect",
+   "Riven Cleave, 1.2 to 1.4 s, 896 to 901: the axe turns about his hand like a pointer while trunk and shoulder stay as they were; the weight does not take him along, and the haft's butt swings up across beard and belly | change: trunk and shoulder down and forward behind the blow, hand moving out to the left, butt passing under the arm | cure: keys",
+   "Open the Fissure, 1.6 to 2.6 s, 1153 to 1182: the haft lies across his beard up to the pelt, and the fist that is to press from the knee hangs beside it unused | change: hand further up and out, haft clear of the beard; the near fist set on the knee and the shoulder pushing | cure: keys",
+   "Temper the Edge, 0.9 to 1.8 s, 1378 to 1406: the cold hand is behind the blade and is not seen to go along it | change: in front of the blade, from heel to point in 12 pictures | cure: keys, layer order",
+   "Burns and Freezes, 1.3 to 1.4 s, 1780 to 1784: the fist does not reach the blade: it is a hand's breadth to the right of it when the burst hides it | change: down on the flat of the blade, 2 pictures of contact | cure: keys"
   ],
   "effects_faults": [
-   "Open the Fissure, 1.8 s, pictures 318-336: no fissure opens: a ball of fire at the axe, then low flames on a whole floor | change: a dark crack with a glowing edge that runs from the axe to the last man, flames out of it | cure: effect code",
-   "Hoarfrost Crown, 2.0 s, pictures 182-200: the frost leaves the fist as a white streak, not his mouth, and blows across his own burning half and the axe haft | change: from the open hand held out before him, past the haft | cure: effect code",
-   "Hoarfrost Crown, 2.3 s, pictures 190-196: white cut-out chips lie on the heroes' bodies before the cold is there | change: grow with the cold, from the floor | cure: effect code",
-   "Burns and Freezes, 1.5 s, pictures 946-952: a comet of fire with a brown tail and loose ice plates fly apart from the same blow | change: one burst of steam, splinters and sparks out of the blade | cure: effect code",
-   "Riven Cleave, 1.4 s, pictures 62-62: straight needles, orange here and in Open the Fissure 331, pale in The Split Runs Through 668, up through each man [shared hit] | change: take them out | cure: shared effect",
-   "The Split Runs Through, 2.5 s, pictures 676-690: blood in equal clumps, a row of it below the floor under the bars [shared hit] | change: spray that stops at the floor | cure: shared effect"
+   "Riven Cleave, 1.2 to 2.0 s, 896 to 920: shreds of flame hang in the air high over the heroes' heads where the blade passed, and stay there; 'burning leaves' | change: a trail that burns out within 4 pictures along the blade's way | cure: effect code, flame on the axe",
+   "Riven Cleave, 1.4 to 1.4 s, 902: with an axe in the shield, two balls of fire on two men hide the blow [shared hit]",
+   "Hoarfrost Crown, 2.0 to 2.5 s, 1022 to 1036: the breath comes out of his fist and the floor by his foot, as a round white cloud, 'cotton wool' | change: from his lips, low and long over the floor | cure: effect code, cold and gust, place",
+   "Hoarfrost Crown, 2.2 to 2.4 s, 1028 to 1034: crystals stand at the feet of all four before the cloud has reached the first | change: one after another as it comes | cure: effect code, time",
+   "Shatter, 1.4 to 1.6 s, 1299 to 1304: the ice is a row of two or three flat leaves, 'a paper bird', all at one slant, over the badges | change: one heavy lump that turns as it flies and bursts on the last hero | cure: effect code, frost throw",
+   "Open the Fissure, 1.9 to 2.4 s, 1162 to 1176: the crack is good near the axe, but it is as thin as a string at the heroes and lies over their names; fire then stands as four equal balls | change: the floor breaks up in plates along it, wider, flames out of the crack itself | cure: effect code, fissure; balls [shared hit]",
+   "Temper the Edge, 1.1 to 1.8 s, 1386 to 1406: for iron that screams there is one small white puff behind the words | change: a run of steam and sparks that follows the hand along the edge | cure: effect code",
+   "The Split Runs Through, 1.5 to 2.1 s, 1484 to 1504: fire out of one side is a small flame on the axe's haft above his fist; winter out of the other is a handful of chips and a grey veil on the sleeve | change: fire from every crack of the burning half, snow and frost off the whole white half | cure: effect code",
+   "The Split Runs Through, 2.0 to 2.3 s, 1500 to 1508: what crosses the floor is a few scraps of flame and ice at ankle height, too small for it | change: two fronts side by side, one burning, one white, as wide as the floor | cure: effect code, along",
+   "The Split Runs Through, 2.3 to 2.4 s, 1508 to 1512: a great white X of two long blades stands over each hero, 'scissors', the same on every one, as tall as they are and through names and bars | change: ice that grows up from the floor on one side and flame on the other | cure: effect code (perhaps [shared hit])",
+   "Burns and Freezes, 1.4 to 1.6 s, 1782 to 1790: the burst sits on his own lap as an orange ball with a white star in it, and hides fist and blade | change: a flat ring of steam and red splinters outward from the blade, behind the fist | cure: effect code",
+   "Burns and Freezes, 1.6 to 1.8 s, 1790 to 1796: what goes over to the front man is a thin veil and a few crumbs; he reels from it | change: a hard blast of steam with hot iron splinters in it that is seen to strike the shield | cure: effect code, gust and hurl"
   ],
   "touch_ups": [
-   "the steam off the horn could blow over when he swings the axe"
+   "The painted wisp of smoke over the burnt horn stays still in every pose",
+   "The glow in the cracks of the burning half could rise before each fire move"
   ],
-  "film": "/tmp/ostium_desk/films/r_7.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these needs 3D first; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "sleeper_under_the_hold": {
   "figure": "B",
@@ -160,51 +187,64 @@
   "graded": "2027-01-01, Enemy animation 5"
  },
  "anvil_titan": {
-  "figure": "B+",
+  "figure": "B",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_e.mp4",
   "figure_faults": [
-   "Plasma Furnace, 0.6 s, pictures 360-374: the fist should beat on its own breast; the forearm goes behind the body and only a round cut elbow is left (Become the Anvil 275-307 the same) | change: bring fist and forearm in front of the breastplate and strike it | cure: keys and layer order",
-   "Tap the Anvil, 1.0 s, pictures 49-60: between the two taps the hammer head hangs before the chin and visor | change: lift it back outside the far shoulder line, clear of the face | cure: keys"
+   "Plasma Furnace, 0.7 to 1.1 s, 362 to 375: the far arm comes apart: the forearm with its fist lies across the breast by itself while the upper arm is a dark round stump at the shoulder, with breast and air between them; 'a severed arm' | change: bring the elbow out to the left and only the fist to the breast, forearm turned no more than the elbow joint covers | cure: keys; an arm folded before the breast needs 3D",
+   "Plasma Furnace, 0.5 to 1.1 s, 356 to 375: the two blows of the fist on the breast are not told apart and have no weight | change: far out, hard in, out, in, the body jolting at each | cure: keys",
+   "Plasma Furnace, 1.2 to 3.2 s, 376 to 436: no door drops in the belly, and while the fire pours out for two seconds he stands in the waiting pose with the hammer up | change: lean back with breast and belly forward, both arms thrown out and down, braced against the push | cure: keys; the door as a small layer",
+   "Become the Anvil, 1.1 to 1.9 s, 295 to 320: no hand holds the hammer: the far hand hangs beside the haft, the near one ends at it with its closed wrist; haft, both arms and helmet are packed in one knot, and the far upper arm stands out behind as a dark stump | change: near hand on top of the haft's end, far arm folded below it or left on the anvil; head bowed clear above them | cure: keys",
+   "Become the Anvil, 0.9 to 1.1 s, 290 to 295: hammer and arm whip down and stand still within 5 pictures, the hammer turning by more than a quarter circle; too quick for a weight that is set down | change: 10 to 12 pictures and a settling | cure: keys",
+   "Rivet, 0.8 to 1.6 s, 636 to 660: no rivet is held between fingers and the blow comes from above like every other; at the hit the outline is 87 % that of The Full Blow and the move cannot be told from Tap the Anvil | change: far hand holds a glowing rivet on the iron, hammer drawn back low to the right and swung in flat from the side | cure: keys, a small layer or cue for the rivet",
+   "Tap the Anvil, The Full Blow, Every Blow Is Plasma, 66, 184, 752 (1.5, 2.0, 1.5 s into the move): every blow ends in the same bow over the anvil (Tap is 90 % the same as The Full Blow) | change: the taps from the wrist with an upright back; the full one with the knees bent, the back flat and the free arm flung behind | cure: keys",
+   "The Full Blow, 0.9 to 1.8 s, 150 to 176: the great wind-up rises only a hand's breadth above where the arm hangs when he waits, and then the hammer is down in 3 pictures | change: breast thrown back, hammer behind the back, held, with the whole body coming down after it | cure: keys",
+   "Tap the Anvil, Become the Anvil, Rivet, Every Blow Is Plasma, 32, 268 to 278, 620, 716 (0.4, 0.2, 0.5, 0.3, 0.3 s into the move): at the start of each the hammer goes up behind the parchment and its head is cut off or gone for 6 to 12 pictures | change: bring it over in a flatter bow, elbow bent, so that it stays below the edge | cure: keys"
   ],
   "effects_faults": [
-   "Plasma Furnace, 1.5 s, pictures 386-430: the furnace let out is a small orange crumb at the belly that stays the same for a second | change: grow it: a glow in the ribs, then a jet toward them | cure: effect code",
-   "Plasma Furnace, 2.1 s, pictures 404-412: a brown sausage of fire starts beside the helmet, not at the belly door | change: begin it at the door, smoke thin where it leaves | cure: effect code",
-   "The Full Blow, 1.9 s, pictures 179-186: sparks burst beside the hammer at his own belly, not under its face; then a ball of flame stands on the near hand (Rivet 655 the same) | change: on the line where hammer and iron meet, low and flat | cure: effect code",
-   "Rivet, 1.4 s, pictures 653-658: the rivet is a brown flat wedge | change: a short round glowing bolt with a thin trail | cure: effect code",
-   "Every Blow Is Plasma, 1.1 s, pictures 741-768: the blood flies back out of the shield toward the titan and hangs there [shared hit] | change: away from the blow, and down | cure: shared effect",
-   "Plasma Furnace, 2.4 s, pictures 414-426: four equal blasts over four heroes, blood clumps in one line; a straight needle through the Oracle in Rivet 659 [shared hit] | change: as for the others | cure: shared effect"
+   "Tap the Anvil, The Full Blow, Rivet, 43, 65, 180 to 181, 654 (0.8, 1.5, 1.9, 1.9, 1.4 s into the move): the sparks are a small white star, 'a dandelion', on the face of the hammer's side instead of spraying from between hammer and iron | change: a flat orange fan from the edge of the iron to both sides, with short dark trails, bouncing on the block | cure: effect code, place and kind",
+   "The Full Blow, 2.0 to 2.2 s, 182 to 189: an orange ball grows under the hammer and rolls off over his own far hand with a tail of black smoke, the bolt beside it: two things for one blow, and the ball reads as 'an orange' | change: one white-hot bolt that carries fire with it | cure: effect code",
+   "Become the Anvil, 1.1 to 1.9 s, 296 to 320: two grey puffs of cloud stand in the air left and right of him, joined to nothing; sparks start on his breast | change: a ring of dust off the block where the hammer is set down | cure: effect code, place (puffs perhaps [shared hit])",
+   "Plasma Furnace, 1.3 to 2.3 s, 380 to 410: the lightning bulges out into the air between rod and shoulder and ends on the breast, 'a wire loop' | change: close down the rod, over the seams of the armour, into the fire slits | cure: effect code, arc",
+   "Plasma Furnace, 1.2 to 3.2 s, 378 to 436: the fire lies as a flat rag before belly and anvil, hanging at one place, 'a burning cloth', not coming out of the slits | change: out of each slit, thin and white at the root, widening | cure: effect code, place and root",
+   "Plasma Furnace, 2.3 to 2.5 s, 410 to 416: what reaches the heroes is a few torn strands of flame that end at the front man, while four balls of fire are already on all four | change: a broad jet along the floor that takes them one after another | cure: effect code, jet and time",
+   "Every Blow Is Plasma, 0.8 to 2.1 s, 731 to 771: three bolts that hardly grow: the first two are thin threads to the shield, and a second little bolt stands up behind the hammer from the iron | change: each thicker than the last, the last with a flash on his whole front; the upright one away | cure: effect code",
+   "Every Blow Is Plasma and Tap the Anvil, 737 to 748 and 73 to 74 (1.0, 1.4, 1.8, 1.8 s into the move): the bolt fades to a pale thread that hangs in the air for 6 to 10 pictures after the hit | change: gone within 3 | cure: effect code"
   ],
   "touch_ups": [
-   "the lightning rod on its back could tremble after the full blow"
+   "At the blow the glowing face of the hammer looks up and the cold one strikes",
+   "The iron on the anvil could flare and cool with each blow"
   ],
-  "film": "/tmp/ostium_desk/films/r_5.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these is the drawing's fault; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "crucible": {
   "figure": "A-",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_d.mp4",
   "figure_faults": [],
   "effects_faults": [
-   "Wave of Bronze, 1.5 s, pictures 906-944: the bronze runs as a slug with a pale yellow head: 'a spoon'; it lies over the heroes' names and bars | change: a low broad sheet with a broken bright edge, dark crust behind, ending at their feet above the bar | cure: effect code",
-   "Wave of Bronze, 1.3 s, pictures 900-918: the top of the pour is cut off straight up and down inside the mouth of the pot | change: begin it under the lip, on the metal that stands in the pot | cure: effect code",
-   "Skimming Rod, 0.2 s, pictures 988-990: the thin stream from spout to bell is there in one picture and gone in the next (The Bell Rings 1452-1455 too), and comes back the same way | change: let it thin to drops over ten pictures, and start again from above | cure: effect code",
-   "Swing on the Chains, 0.3 s, pictures 1086-1129: while it swings the stream is another one: thick, orange, ruled outline, in place of the fine pale one | change: draw both the same | cure: effect code",
-   "The Bell Rings, 1.3 s, pictures 1484-1503: the clang sends only brown dust and chips; the heroes flinch 19 pictures later and nothing was seen to reach them | change: a ring through dust and air that runs out from the bell and arrives with the hit | cure: effect code",
-   "Skimming Rod, 1.1 s, pictures 1015-1024: the drops off the ladle are small lemon-yellow squares | change: same orange as the metal, longer as they fall | cure: effect code",
-   "Wave of Bronze, 2.0 s, pictures 920-932: two equal blasts stand on the men instead of metal, blood clumps in a row [shared hit] | change: hot splash at the feet, flame after it | cure: shared effect"
+   "Wave of Bronze, 1.7 to 2.3 s, 70 to 88: what reaches the heroes is a flat bar at ankle height with a straight upper edge, 'a plank', 'a red-hot rail'; no wave | change: a tongue with a thick rounded front, higher than a boot, that swells, splits round shield and feet and dulls from the back | cure: effect code, flood",
+   "Wave of Bronze, 2.1 to 2.5 s, 82 to 96: the bar breaks off from the stream with a cut right end, lies as a brown stripe and shrinks to the left | change: it runs thin, parts into pools, skins over, cools dark where it lies | cure: effect code, flood",
+   "Wave of Bronze, 1.9 to 2.7 s, 76 to 100: a round dark puff stands still in the air beside the mould, 'a ball of soot' | change: thin steam along the whole bronze, rising | cure: effect code, smoke",
+   "Wave of Bronze, 2.1 to 2.3 s, 82 to 88: two men struck at the ankles by metal go up in balls of fire as high as they are [shared hit]",
+   "Skimming Rod, 1.3 to 1.6 s, 181 to 190: the metal flies as one long stiff strip with an outline, 'a slice of bacon', 'a boomerang' | change: a lump that stretches, tears into three or four, and rains, each with its own glow | cure: effect code, molten",
+   "Sparks Down the Stream, 0.6 to 1.4 s, 341 to 364: the sparks round the mould are pale specks, hardly seen on the light ground | change: orange with dark tips, fewer and larger, bouncing on the mould | cure: effect code",
+   "Sparks Down the Stream, 1.5 to 1.6 s, 368 to 372: from a thick root at the stream the bolt thins at once to a bush of branches down to the floor and into its own life bar | change: one thick line to the front man's shield, two or three short branches, none below the floor line | cure: effect code",
+   "Sparks Down the Stream, 2.0 to 4.4 s, 384 to 455: more fire and webs of lightning on the same heroes for more than two seconds after the blow [shared hit]",
+   "The Fused Chains Spark, 0.3 to 1.9 s, 498 to 546: the current begins at one point in the middle of the chains, a hand's breadth below the edge, in every picture; it is to come down from the top | change: begin behind the parchment and run down link by link in the first half second | cure: effect code, arc start",
+   "The Fused Chains Spark, 0.6 to 1.9 s, 506 to 546: the bolts bulge out into the air left and right of the chains, 'a wire loop', and stop at the near end of the bar instead of running through the three men | change: close along links, strap and bands, and on to the bar's end | cure: effect code, arc",
+   "The Fused Chains Spark, 1.9 to 2.1 s, 546 to 552: from hero to hero the bolt goes up in tall spikes over the badges and covers them | change: man to man at breast height | cure: effect code",
+   "The Bell Rings, 1.3 to 1.7 s, 642 to 656: the lip touches the mould and the mould does not answer: small pale sparks and a wide haze, no metal thrown up, no shaking | change: a splash of bright metal out of the mould's mouth, the mould hops once, dust runs out as a ring | cure: effect code; the mould as a part of its own (layer)"
   ],
   "touch_ups": [
-   "Sparks Down the Stream: the three hops of the pot could be half as large again",
-   "The Bell Rings: the pot could sit on the bell two pictures longer"
+   "The Bell Rings: the lift before the drop (612 to 638) is small; twice as high would tell the blow better",
+   "Skimming Rod: pot and men could heave a little more with the throw (172 to 178)"
   ],
-  "film": "/tmp/ostium_desk/films/r_5.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "passes",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "storm_catcher": {
   "figure": "B",
@@ -556,29 +596,44 @@
   "graded": "2027-01-01, Enemy animation 6"
  },
  "leviathan_ice": {
-  "figure": "B+",
-  "effects": "B",
+  "figure": "B",
+  "effects": "B-",
+  "film": "/tmp/ostium_desk/films/n_c.mp4",
   "figure_faults": [
-   "Breach, 1.3 s, pictures 1286-1306: when it rises the neck ends in a straight cut above the floe and the backdrop shows under it; the throat hangs beside it as a loose ball | change: 15 to 20 px less height, or the floe and its broken ice 40 px higher in front for these pictures | cure: keys, or the floe layer",
-   "The Sea Freezes, 0.6 s, pictures 1656-1668: the jaw closes from below and the throat is left behind as a purple ball (Swallow Whole 1500-1510 too) | change: throat and jaw turn as one piece | cure: layer parent"
+   "Swallow Whole, 2.1 to 2.6 s, 644 to 659: the jaws never shut: at the bite there is still a gap as wide as the front man's head between the rows of teeth, and he stands in front of the snout, not in it; nobody is swallowed | change: reach a step further so that he is between the jaws, shut them until the teeth cross, hold 6 pictures, and let him come out again as it draws back | cure: keys (jaw, skull)",
+   "The Jaw Breaks Through, 1.0 to 2.3 s, 202 to 242: it does not come up anywhere else: it sinks by a third, still in full sight, and rises in the same place; the front man is struck from a good step away by an open mouth | change: down until only the light is left, then up at the man's feet with the snout first, and shut on him | cure: keys",
+   "Breach, 1.1 to 2.0 s, 440 to 466: the whole bank of ice it lies in lifts off the floor by a hand, with a strip of bare ground and the shadow under it, like a tray | change: the bank stays where it is, at most its blocks tip one by one; only head and back rise | cure: keys (plates 0 at the rise)",
+   "Breach, 1.2 to 1.9 s, 444 to 464: the snout and the light go up behind the parchment at the top and are cut off just at the height of the move | change: rise 60 to 70 points less and lean further out over the heroes | cure: keys",
+   "Breach, 1.9 to 2.5 s, 464 to 482: 'it lets itself fall', but it only dips its head by a little; no weight comes down | change: the whole neck down flat on the ice, head past the bank, jaws clapped shut, and a long stillness | cure: keys",
+   "Sound the Depths, 1.4 to 2.6 s, 336 to 373: it does not go under: half the snout, the eye's edge and the whole back with its wrecks stay above the ice | change: on down until only the light and two or three spines are left | cure: keys",
+   "White Breath and Draw Breath, 60 to 76 and 738 to 762 (1.3, 1.9, 1.5, 2.3 s into the move): the same pose, head up, mouth a little wider; 82 to 86 % the same as waiting | change: Draw Breath with the head stretched low and forward over the ice; White Breath thrown back first, then thrust out | cure: keys",
+   "White Breath, 1.9 to 2.7 s, 76 to 100: when the breath leaves, the head does not go with it; it comes down a little and stays where it waits | change: thrust forward by 100 points or more, mouth at its widest | cure: keys",
+   "Swallow Whole, 0.3 to 1.7 s, 590 to 632: the luring is not seen: the light stays on its snout and bobs by a finger's breadth, and the rest hardly moves (83 % the same) | change: the rod bent forward until the light hangs before the front man's face, turning, the head quite still behind it; then the snap | cure: keys (lure)"
   ],
   "effects_faults": [
-   "Breach, 1.4 s, pictures 1290-1312: the water runs down below the floor as a curtain, over life bar and belt (Swallow Whole 1488-1506 too) | change: stop it at the ice, let it run off sideways | cure: effect code",
-   "Breach, 2.5 s, pictures 1322-1328: the wave reaches them as a flat blue ribbon drawn across all four at the belt | change: a crest that rises and breaks, highest at the first man | cure: effect code",
-   "White Breath, 2.1 s, pictures 924-940: grey soot stands in the throat and the breath is a round white ball outside the teeth | change: one cone from the throat, thin at the tongue, torn and wide at the end | cure: effect code",
-   "The Jaw Breaks Through, 2.1 s, pictures 1078-1090: crystals lie slanting over the name and life bar of the man struck (The Sea Freezes 1700-1730 on all four) | change: above the floor line, upright, behind the bar | cure: effect code",
-   "Draw Breath, 1.3 s, pictures 1573-1603: nothing is seen to be drawn in: one small wisp behind the lure | change: snow and mist off the floe running into the throat, faster and faster | cure: effect code",
-   "White Breath, 2.8 s, pictures 946-954: the splash covers faces and words (Breach 1332-1340 too) [shared hit] | change: below the shoulder | cure: shared effect",
-   "Breach, 2.7 s, pictures 1330-1340: blood in equal clumps in one row [shared hit] | change: a thin spray each | cure: shared effect"
+   "White Breath, 2.1 to 3.1 s, 84 to 113: the breath is a round cloud, 'cotton wool', that appears between the jaws, covers the front man and ends there | change: a long low stream from the throat that runs over the floor past all four | cure: effect code, breath and gust",
+   "White Breath, 2.5 to 2.7 s, 96 to 100: crystals stand at the feet of the two at the back while the cloud has only just reached the first | change: one after another as it comes | cure: effect code, time",
+   "White Breath, 1.9 to 2.8 s, 76 to 104: small white chips pour off the tip of the lower jaw into the air for a second, joined to nothing, 'snow out of a bag' | change: icicles that break from the teeth, few and large | cure: effect code",
+   "The Jaw Breaks Through, 1.6 to 1.9 s, 220 to 231: the ice is not broken: no crack runs, nothing bursts where it comes up; the first slab appears after the head is already up | change: cracks from the bank to the man's feet while it is gone, then the floor flung up around the snout | cure: effect code, time and place",
+   "The Jaw Breaks Through, 2.0 to 2.3 s, 232 to 242: the water begins as hard-edged glass in front of the throat and inside the bank | change: from the hole round the snout, as foam | cure: effect code",
+   "Sound the Depths, 1.9 to 2.6 s, 350 to 373: two blocks of ice hang in the air above its back, beside a mast | change: on the bank, closing over the hole | cure: effect code, place",
+   "Sound the Depths, 1.3 to 2.2 s, 332 to 360: a patch of water lies over its own name; the two pulses of light are not seen | change: water in the gaps of the bank; the light clearly brighter and the rest darker, twice | cure: effect code",
+   "Breach, 1.1 to 2.0 s, 440 to 466: a mass like this comes up and there are two splashes no higher than the ice blocks | change: a wall of water as high as its jaw, and streams running off head and neck all the way up | cure: effect code, splash and drip",
+   "Breach, 2.1 to 2.5 s, 470 to 482: the wave runs out at knee height as a thin line of glass, then at 490 everything stands full of crystals at once | change: one breaker as high as a man that runs through them from right to left | cure: effect code, breaker",
+   "Swallow Whole, 2.3 to 2.6 s, 649 to 659: the blood is two stiff branched clots, 'red coral', one of which stays standing in the air under the jaw after the head has gone back | change: a few drops and threads from the teeth | cure: effect code, spurt",
+   "Swallow Whole, 2.1 to 2.5 s, 644 to 655: the front man's badges lie over its snout, light and front teeth at the bite | change: hide the badges of the one who is bitten for the time of the bite | cure: place of the badges (code)",
+   "Draw Breath, 1.1 to 2.3 s, 726 to 762: the indrawn air is a ring of thin black hairs all about head and back, 'scratches', also behind it where nothing is drawn in | change: snow and mist in long streams from the heroes' side into the throat, faster towards the mouth | cure: effect code, drawn",
+   "Draw Breath, 1.1 to 2.3 s, 726 to 762: pale grey puffs stand in the air beside the front man and above, joined to nothing | change: part of those streams, or none | cure: effect code",
+   "The Sea Freezes, 1.3 to 2.1 s, 834 to 860: the breath is a faint wisp at the front man's shield, away from the mouth; the ice seems to come by itself | change: a dense white stream out of the open jaws down onto the floor, the ice growing where it touches | cure: effect code, cold",
+   "The Sea Freezes, 1.7 to 2.8 s, 846 to 880: no sea and no wave stops: a few slabs by the bank, then crystals round all four at once | change: three low waves that run out and stand still as ice, one behind the other, the last over their feet | cure: effect code"
   ],
   "touch_ups": [
-   "the lure could lag a little more behind the head"
+   "The light's glow is two flat rings with an edge; a soft one would do",
+   "The eye never turns to the one it wants"
   ],
-  "film": "/tmp/ostium_desk/films/r_2c.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "the cut neck is the drawing's, but it is seen in play and less height has not been tried: conditions 2, 3 and 4 of 0a do not hold. 3D needs: a neck that goes on under the ice, a throat grown to the jaw",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  },
  "the_broadside": {
   "figure": "B",
@@ -646,27 +701,32 @@
  "last_hour": {
   "figure": "B+",
   "effects": "B",
+  "film": "/tmp/ostium_desk/films/n_b.mp4",
   "figure_faults": [
-   "Wind the Spring, 0.5 s, pictures 512-567: the weight goes up, but nobody winds it: his hand goes to and fro beside it by a few degrees and holds neither chain nor key | change: close the hand on the chain and pull it down once for every tick, weight up in the same pictures | cure: keys",
-   "The Chime, 0.4 s, pictures 250-300: the three quarters are Strike the Hour made smaller and are hardly seen in play | change: something else for each quarter: hand, moon, his head up to the bell | cure: keys"
+   "Midnight, 2.0 to 4.0 s, 700 to 760: the greatest move has the smallest end: hands on twelve, two strokes of the bell, and case, dial, weights and pendulum stand as if nothing happened; the pendulum hangs still all through; outline 92 to 96 % the same as waiting | change: at each stroke the whole case jolts on its stone, weights and chains leap, the pendulum stops dead out to one side | cure: keys",
+   "Strike the Hour, 0.3 to 1.4 s, 30 to 63: the hammer goes back evenly and the gears turn by a tooth that cannot be seen; five ticks are not told apart | change: hammer back in five clear jerks, second hand and wheels with it, each followed by a dead stop | cure: keys",
+   "Strike the Hour, 1.5 to 1.8 s, 64 to 75: after the stroke the blow is in the floor, but the clock itself gives no sign of sending it | change: the case rocks forward on its foot by 1.5 to 2 degrees and the weights swing | cure: keys",
+   "Strike the Hour and Pendulum, 20 to 83 and 117 to 204 (0.0, 2.1, 0.0, 2.9 s into the move): the man in the works sits with one arm up and never stirs while hammer and pendulum pass beside him | change: he ducks at the stroke, turns his head after the bob | cure: keys",
+   "Wind the Spring, 0.5 to 2.6 s, 519 to 584: he hauls with an open hand: the fingers lie flat beside the chain and weight, which then goes up by itself | change: the hand over the chain with the wrist turned in, chain in front of the palm; for the close look a shut hand | cure: keys and layer; a fist needs its own drawing"
   ],
   "effects_faults": [
-   "Stop All Clocks, 2.1 s, pictures 400-408: the cold begins as a round cloud on his hat and face and hides him as he puts up his hand (Midnight 704-710 the same) | change: from the edge of the dial outward, clear of him | cure: effect code",
-   "Stop All Clocks, 2.2 s, pictures 404-414: the bolt runs through Bulwark, Duelist and Elementalist at chest height | change: over their heads, or from man to man from above | cure: effect code",
-   "Pendulum, 1.6 s, pictures 164-186: the arc hangs in the air beside the bob, a little piece with two loose ends | change: both ends on the bob, or from bob to stone | cure: effect code",
-   "Strike the Hour, 1.6 s, pictures 68-84: ice stands on the clock's own plinth and over its name (Pendulum 184-196 too) | change: begin it on the floor in front of the plinth | cure: effect code",
-   "Pendulum, 2.3 s, pictures 186-196: ice comes up under the two who are not struck | change: only under those who are | cure: effect code",
-   "Midnight, 3.3 s, pictures 700-706: black outlined chips hang before its own pendulum | change: ice only | cure: effect code",
-   "Midnight, 3.6 s, pictures 710-726: blood in equal clumps, one row at the belts and then one over names and bars [shared hit] | change: a thin spray each, not at one moment | cure: shared effect"
+   "Midnight, 0.7 to 7.1 s, 660 to 854: two status badges lie over hammer and bell, so that the two strokes of twelve are hidden | change: keep badges of this ruler to the right of the bell or above it | cure: place of the badges (code), not the figure",
+   "Strike the Hour, 1.5 to 1.7 s, 64 to 72: nothing joins the bell at the top right with the ice at the front man's feet: it grows out of the floor beside him 4 pictures after the stroke | change: the ice runs from the foot of the clock along the floor to him, 8 to 10 pictures | cure: effect code, along of ice",
+   "Strike the Hour, The Chime, Midnight, 64, 259, 287, 721, 738 (1.5, 0.7, 1.6, 2.7, 3.3 s into the move): the stroke is a small white star of sparks, 'a dandelion', and there is no sign of sound | change: a ring of frost dust shaken off bell, rim and beams, all at once | cure: effect code",
+   "Pendulum, 1.1 to 2.2 s, 150 to 184: the spark from the bob runs down into the clock's own name and life bar | change: to the stone at its sides, or end at the plinth | cure: effect code, arc end",
+   "Pendulum, 2.3 to 2.3 s, 185 to 187: the bolt is thin from its start, with one branch straight up out of the picture, and crosses the front man's head | change: one thick root at the bob, few branches, a bow clear of the heads | cure: effect code",
+   "The Chime, 1.8 to 2.2 s, 291 to 305: a small scrap of cloud floats before the dial, joined to nothing, and the bolt leaves from the rim at the nine, not from the bell that was struck | change: from the bell or from the man's outstretched hand; the cloud away | cure: effect code, place",
+   "Stop All Clocks, 2.1 to 2.9 s, 406 to 430: the cold is a round blue-white ball of cloud, 'cotton wool', that hides the front man and half the pulley of the clock | change: a thin sheet of frost that runs low over the floor and up each of them | cure: effect code, cold",
+   "Stop All Clocks, 0.5 to 1.9 s, 360 to 400: ice and sparks out of the wheel are a few white specks, as if snow fell inside it | change: orange sparks where teeth meet, slabs of ice breaking off rim and pulleys | cure: effect code",
+   "Midnight, 3.4 to 4.0 s, 742 to 760: the same cloud, the same web of bolts and the same crystals as Stop All Clocks (410 to 430): the end of everything looks like the move before last | change: an act of its own: darkness, all light to the dial, twelve cold flashes, the ice from all sides | cure: effect code",
+   "Stop All Clocks and Midnight, 416 and 750 (2.4, 3.7 s into the move): bolts, crystals, cloud, badges and words all at once over four heroes, so that nobody can be seen | change: one thing at a time, cloud last and thin | cure: effect code"
   ],
   "touch_ups": [
-   "in the first quarter (257) the hammer stops a finger short of the bell; only close",
-   "the chains could slacken a moment when the weights stop"
+   "Chips of ice fall from the weights only, the many icicles on the beam never break",
+   "The green scarf among the wheels could be drawn in by them"
   ],
-  "film": "/tmp/ostium_desk/films/r_2c.mp4, game film 1600 x 1000, every own move; 8 pictures a move, then 2 to 8 apart round each blow",
-  "not_seen": "ten seconds of waiting (the film shows about a second between moves), being struck, falling, its own room; no close film was given",
+  "not_seen": "Waiting for ten seconds, being struck, falling; the room it stands in (plain backdrop); sound; not laid beside the anchor films; not every picture of the slow stretches between blows",
   "for_now": [],
-  "for_now_reason": "none of these is the drawing's fault; no 'for now'",
-  "graded": "2027-01-01, Enemy animation 5"
+  "graded": "2027-01-01, Enemy animation 6"
  }
 }

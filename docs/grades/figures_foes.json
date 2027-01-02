@@ -918,10 +918,10 @@
   }
  },
  "fen_hag": {
-  "grade": "B+",
-  "pass": false,
-  "left": "Fen Curse is mended: clear air between lips and sleeve (101-128). FAULT Foul Mud 1.13-1.43 s (34-43), the same thing in another move: as the arm goes up for the throw, the rim of the far sleeve lies against chin and lips and the forearm starts right at her mouth, so the arm seems to come out of it, most plainly at 42-43. It was there in the rounds before, and I called this move clean: my miss. Change: as in Fen Curse, head 10-12 degrees up and back from 33 to 43, or the far elbow 15-20 px lower and further forward, so that the sleeve passes under the chin with air between. Clean: Poison the Water, Bog Brew, staff, near fist, feet; moves apart (49-61 %). Touch-ups: (1) Foul Mud (34-43), the strings of muck stand 45 degrees aslant. (2) Bog Brew (246-252), the hand stops below the chin: 12 px higher, to the lips.",
-  "waits": "keys",
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. All four moves looked at. Foul Mud 1.07-2.07 s (32-62): lips and chin are free through the whole wind-up and throw, the arm passes under the chin (41-45), the muck hangs down off the palm in the follow-through (45-62). Fen Curse (101-128), Poison the Water (164-196) and Bog Brew (240-276): face free, muck hangs, staff planted, near fist on it, feet still. Touch-ups: (1) the strings of muck still stand 40-60 degrees aslant for a moment in the scoop of Foul Mud (20-32), on the way into Poison the Water (148-156) and in Bog Brew (240): the same level hand there. (2) Bog Brew 8.2-8.5 s (246-254), the hand stops below the chin, so the tasting is only hinted at: 12 px higher, to the lips.",
+  "waits": "none",
   "graded": "2027-01-01, Enemy animation 6"
  },
  "mire_toad": {
@@ -1088,10 +1088,10 @@
   "waits": "keys"
  },
  "tub_hurrier": {
-  "grade": "B+",
-  "pass": false,
-  "left": "The way home is mended: man and tub go back together at one pace (70-84), and the tub no longer runs into him. FAULT Drag the Burning Tub 1.6-2.7 s (48-80), only close: the shadow still stays where the tub stood; its right end does not move by a pixel (x 4719) while the tub goes 60 px to the left, so a strip of 45-65 px of shadow lies on bare floor behind it. Change: cut the tub's half of the shadow off the ground layer and hang it on the tub (moved sideways only, not tipped), or end the painted shadow under the man and let the tub's own one follow. Clean: the pull, the hop, Heave, chain on belt and hook; moves apart (68 %). Touch-ups: (1) Drag (56-62), the tub tips and hops with no weight behind it: half the height. (2) Rest on the Chain 5.7-6.9 s (172-206), the chain he should rest on hangs slack.",
-  "waits": "drawing",
+  "grade": "A-",
+  "pass": true,
+  "left": "No fault. Drag the Burning Tub: the shadow goes with the tub now, 5-7 px past its right edge all the way out and back (9 px in the hop of Heave, 119); the tub follows late, and man and tub go home together (70-86). Heave: arms far back to the rim, then the whole man down and the tub jumps on its chain. Rest on the Chain reads as a rest. Chain on belt and hook throughout; moves apart (outline over waiting 68-70 %). Touch-ups: (1) Drag 1.87-2.07 s (56-62), the tub tips and hops lightly for its weight: half the height. (2) Rest on the Chain 5.7-6.9 s (172-206), the chain he should rest on hangs slack: lean him back until it is straight.",
+  "waits": "none",
   "graded": "2027-01-01, Enemy animation 6"
  },
  "powder_ogre": {

@@ -125,46 +125,47 @@ Still, and why:
 | Clouds and smoke plume of rime_glacier, the skies of the Silence (silence_*) | not looked at; the Silence may be meant to stand still: read the lore first |
 | The aurora on the spire | on purpose: it is the stopped aurora of the Stilled Spire |
 
-## The figures: rulers and the other enemies (chats "Enemy animation 4" and "5"; 5 handed over to "Enemy animation 6", 2027-01-01)
+## The figures: rulers and the other enemies (chats "Enemy animation 4" to "6"; 6 handed over to "Enemy animation 7", 2027-01-01)
 Hub: work item "Animations and VFX: full revamp" (`nmy6ijmyb`). Heroes, the Abbey's people, spell and hit effects, and the rooms are other chats' now.
 
 **Every one of the 290 enemies has a blow of its own for every move it names.** They are written by `tools/anim/revamp_*.py`, a function a figure: rulers in `revamp_rulers.py`, the others by temper (`common`, `flying`, `steady`, `stately`, `rooted`, `drifting`, `frail`, `skittering`, `slithering`).
 
-**The bar changed on 2026-12-31 at 23:26:** A- for everything, effects too, by `art/process/GRADING.md` section 0; and section 0a, "A- for now", where only the 3D figure can cure it, after two ways round were tried.
+**The bar** (2026-12-31, 23:26): A- for everything, effects too, by `art/process/GRADING.md` section 0; and section 0a, "A- for now", where only the 3D figure can cure it, after two ways round were tried.
 Grades, fault by fault, with second and the one change: `docs/grades/figures_rulers.json`, `figures_rulers_shared_causes.json`, `figures_foes.json`.
 
 | What | By the new bar |
 |---|---|
-| Other enemies (245) | figure: **97 pass** (one of them, the Frozen Saint, "A- for now"), 148 do not: 124 need keys, 24 a mended drawing or 3D. Every fault with second and the one change: `figures_foes.json`, field `left`. Those with `graded` were looked at by Enemy animation 5 and have full lists; the older ones name only the worst fault |
-| Rulers (45) | 23 looked at: figure A- for 2 (Crucible, Mother of Brine), effects A- for none. 14 were graded again on 2027-01-01 by a stricter eye that named every fault (`graded`); 8 were mended after their last grade (`mended_after`). 22 were never graded |
+| Other enemies (245) | figure: **108 pass** (one, the Frozen Saint, "A- for now"), 137 do not. Those with `graded` have full lists (19 still open); the older ones name only the worst fault |
+| Rulers (45) | 23 looked at: figure A- for the Crucible (no fault left), effects A- for none. @@MENDED@@ 22 were never graded |
 
-**Done by Enemy animation 5**
-- 47 foes and 18 rulers mended, three rounds for most foes: 21 new passes.
-- `calm()` in `revamp_rulers.py` works on all 45 rulers as their sets are written: no burst under the one struck, smaller and fewer own bursts and breath, uneven ice partly behind. A cue that means it: `as_is=True`.
-- What goes into the ground is cut off at the floor in the real fight too (`ui_unit.gd`; until then only in the close films; 36 figures).
-- Thrown round shot (`hurl ... ball=True`), frost lances over heads, a gust that starts small, a chain with a hook that arcs over those it is not meant for (`tether_fx.gd`, `over`), beasts that keep some legs still (`stiff_legs`), the Last Hour's small cogs on axles of their own (`cut_pieces.py`).
+**Done by Enemy animation 6**
+- Eleven foes to A-, each taken round after round until it passed (crypt_rats, bath_mistress, automaton_tender, lead_dog, familiar, charred_destrier, rime_shade, patroness, speculum_bearer, tub_hurrier, fen_hag): every foe begun was finished.
+- Ten rulers mended from their full lists and filmed: crucible, bell_below, last_hour, drowned_king, leviathan_ice, anvil_titan, riven_jarl, sleeper_under_the_hold, iron_bull, the_broadside. The Crucible and the Bell Below twice: figure B to A-, and B to B+ with two faults.
+- New words and effects (all in `docs/ANIMATION.md`, last table): `strands`, `lands`, `lift` for one leg, tether to a `heap`, `clang`, `breaker`, `deluge`, `fissure`, `jet`, a pour that `stands`.
+- Lessons 180 to 189.
+
+**What I would do otherwise.** A ruler has 15 to 25 faults on its list, and mending ten of them once each moved none to A-. The foes and the Crucible passed because they went back to the grader again and again with everything named mended. So: **two rulers at a time, until they pass, then the next two.**
+Of each ruler's list a third is the shared hit (fire balls one picture for all, second splash, blood at belt height, Drown!, Thermal Shock): that is the effects chat's (Hub `effects-a-minus`). No ruler's effects can reach A- before it is done; the figure can.
 
 **Next, in this order**
-1. Film and grade what was mended after its last grade: rulers with `mended_after` (great_refractor; mother_of_brine; best_families, great_copper; owner, powder_mill; saint_unending, confessor).
-2. Foes one fault short, each with its cure in `left`: crypt_rats (Nip: the black rat must land on its forepaws, about 30 px lower at the hit), bath_mistress (Scrubbing Brush: take over the arm pose of Attend, both hands on the level shaft, strokes with the trunk),
-   automaton_tender (Wind the Machine: the key's head within 3 px of one spot, three strokes, a stop after each), lead_dog (Lunge, Drag: rub out the round outline at the top of the hind shin `23_leg_hn_2` and the tuft beside it, then a shorter hind stride; `as_one()` sets `pel` and `off` itself, so a leap comes from `pel` x over 12).
-3. Rulers from `figures_rulers.json`, fewest faults first: crucible (only effects: the bronze as a low sheet with crust, the thin stream), bell_below, last_hour, leviathan_ice, drowned_king, then anvil_titan, the_broadside, sleeper_under_the_hold, riven_jarl, iron_bull, storm_catcher, simmering_matron, firstbreaker, burning_lung, stilled_college.
-   Causes the grader found in most of them: **the act in the move's name does not happen or cannot be seen** (seven of eight); an effect that starts beside the mouth or fist; steam, water and black fire that land as orange fireballs; a fire comet with a brown tail; equal flames like stamps on the body; a hand over its own face.
-4. First films and grades of the 22 rulers (they have `calm()` already), in these pairs: barrow_king,rat_king; cold_star,hearth_grandmother; the_shrouds,dead_cart; unspoken_bear,thunder_whale; last_prize,wind_seller; hive_queen,procession; cicada_under_the_road,shattered_god; wheel_of_thrones,fourfold_beast; mire_mother,stilt_hall; old_heron,antlered_mother; lady_of_the_bower,green_lion. 12 to 19 minutes a pair.
-5. The other fails in `figures_foes.json`, those with `graded` first (21 foes with full lists, not mended since: beekeeper, fen_lurker, familiar, tub_hurrier, root_horror, rime_shade, charred_destrier, starless_eye, fissure_worm, blight_snails, fen_hag, timberman, jotun_thane, powder_ogre, rime_colossus, galvanic_beetle, speculum_bearer, mounted_overseer, patroness, talos_sentinel, sin_eater; then sea_lice, gravedigger, rot_witch, warden, stilt_fowler).
+1. bell_below (two faults in the figure: the hand that holds nothing in Reaching Dead wants two ways round, then "A- for now"; his head at the edge in The Clapper Wakes was mended after the grade) and last_hour (B+, five faults; mend first: Midnight ends with everything standing still).
+2. The effects of crucible and bell_below, all in code of this chat: the flood as a tongue with a round front (`molten_fx.gd`, `fx_molten.gdshader`), the thrown metal as a lump that tears, arcs that begin behind the parchment, water ring at the bell's foot, water from under the rim. The sound front was made again after the last grade (dust only, no strokes).
+3. The other mended rulers, two at a time: anvil_titan and riven_jarl, drowned_king and leviathan_ice, sleeper_under_the_hold and iron_bull, the_broadside (open: Reload's rammer should go along the bore) and stilled_college.
+   Then great_refractor, mother_of_brine, great_copper, best_families; owner, powder_mill, saint_unending, confessor (full lists since this chat; the longest: in most moves the outline at the hit is the waiting one); storm_catcher, simmering_matron, firstbreaker, burning_lung.
+4. Foes with full lists still open (19): beekeeper, fen_lurker, root_horror, starless_eye, fissure_worm, blight_snails, timberman, jotun_thane, powder_ogre, rime_colossus, galvanic_beetle, mounted_overseer, talos_sentinel, sin_eater, sea_lice, gravedigger, rot_witch, warden, stilt_fowler. Then the older lists.
    Largest causes: the hit looks like the waiting pose, or two moves end alike; something over the face in a wind-up or hold; cut ends, holes and stray marks in the drawing; planted things that leave or pierce the ground.
-   What waits for the drawing gets two ways round, then "A- for now" from a grader, then a line on the Hub item `waits-for-3d` (`for_now.needs` has the words).
-6. The shared hit belongs to the effects chat (Hub `effects-a-minus`, the list stands there): see that it is done before rulers are closed.
+5. First films and grades of the 22 rulers (they have `calm()` already), in these pairs: barrow_king,rat_king; cold_star,hearth_grandmother; the_shrouds,dead_cart; unspoken_bear,thunder_whale; last_prize,wind_seller; hive_queen,procession; cicada_under_the_road,shattered_god; wheel_of_thrones,fourfold_beast; mire_mother,stilt_hall; old_heron,antlered_mother; lady_of_the_bower,green_lion. 11 to 14 minutes a pair.
+6. What waits for the drawing gets two ways round, then "A- for now" from a grader, then a line on the Hub item `waits-for-3d` (`for_now.needs` has the words). None was given in this chat.
 7. Never looked at for any ruler: waiting, being struck, dying, and in its own room.
 
-**How a round goes (what worked).** One named fault mended a foe: 5 of 50 passed. All its moves looked at with `desk/clips.py` and its whole ledger mended: about half pass a round. So: `mv.py` to read, one script with `edit.py` for five foes, `gen.sh`, `clips.py`, look, `queue_close.txt`, grade, commit.
+**How a round goes (what worked).** All its moves looked at with `desk/clips.py` and its whole ledger mended; a close film; its worst moments looked at with `desk/at.py`; grade; again. Three to four rounds a foe, about ten minutes each, four to seven foes side by side. When a key does not do what it says: `desk/stages.py` before the second try.
 Graders are kept for the whole chat and get only this for a new round: "Next round, the same brief, the same words; grade each whole piece again, every move. Film ..., column 0 ..., 1 .... Ledger in the same form: ..., with every fault. Keep the cost down: about two sheets a foe (three a ruler). Answer with one line a foe and nothing else." Never what was mended.
 
-**Checks last run (2027-01-01, 13:16):** the whole gate passes (exit 0). The new chain, round shot and frost lance use no new shader; they were not compared on Vulkan.
+**Checks last run:** @@GATE@@
 void can do some bending and warping (Cole, 2027-01-01)
 
 ### Toolkit (figures)
-Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first import; let it finish). Model of the chat, its makers and its graders: claude-opus-5-6; the effort was not shown to the chat. All output goes to `$DESK` (default `/tmp/ostium_desk`), never into the repository.
+Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first import; let it finish). Model of the chat, its makers and its graders: claude-opus-5-6; the graders at high effort. All output goes to `$DESK` (default `/tmp/ostium_desk`), never into the repository.
 
 | Tool | For what | Command | Comes out |
 |---|---|---|---|
@@ -177,6 +178,12 @@ Set up a fresh machine: `bash tools/anim/setup.sh` (up to an hour, the first imp
 | `desk/clips.py` | chosen clips of several foes on one sheet, a row each, any part of a clip | `N=8 H=170 python3 tools/anim/desk/clips.py bath_mistress:scrub:.45-.9 crypt_rats:nip` | `$DESK/p/c.png` |
 | `desk/show.py` | quickest look: stills of every clip | `python3 tools/anim/desk/show.py 8 fuse_imp` | `$DESK/p/h.png` |
 | `desk/trace.py` | what the game's player really does with a bone | `python3 tools/anim/desk/trace.py fen_lurker ambush 10 tail_1 body` | text |
+| `desk/stages.py` | which step of the game's player turns or moves a bone away from its key | `python3 tools/anim/desk/stages.py familiar stamp_ leg_fn_1 0.56` | text, a line a step |
+| `desk/low.py` | how far the lowest point of some bones is over or under the floor | `python3 tools/anim/desk/low.py tub_hurrier drag 6 foot_n,foot_f` | text |
+| `desk/v.sh` | one clip large, any part of the picture | `COLS=4 bash tools/anim/desk/v.sh bell_below clapper 16 300,100,700,700 0.5 z` | `$DESK/p/z.png` |
+| `desk/ledger.py` | the grader's ledger laid over the one in the repository; how many pass | `python3 tools/anim/desk/ledger.py figures_foes.json $DESK/grade/foes_f1.json "Enemy animation 7"` (causes shared by several go into `figures_rulers_shared_causes.json` by themselves) | `docs/grades/` |
+| `cut_pieces.py` | pieces cut out of a drawing, longer chains, holes closed, a shadow for each. Changes nothing the second time | `python3 tools/anim/cut_pieces.py`, then an import | `assets/art/rigs_li/` |
+| `strand.py`, `court_piece.py` | the middle line of a drawn rope for `strands`; one of the King's court as two pieces in his hand | by the generators; `python3 tools/anim/court_piece.py` | |
 | `apart.py` | moves too like the waiting pose or each other (limit 21) | `python3 tools/anim/apart.py iron_bull` | text |
 | `desk/close.sh` | close film of every own move, up to five foes | `bash tools/anim/desk/close.sh g_1 antlion ice_eel` | `$DESK/films/g_1.mp4` |
 | `film/film.sh foes` | the game: every move with effects | `OUT=$DESK/films SMALL=1 PLAIN=1 OSTIUM_FLAT=1 bash tools/anim/film/film.sh foes r_x iron_bull,owner nave` (a part of a move's name as last word films that one) | film and log |
